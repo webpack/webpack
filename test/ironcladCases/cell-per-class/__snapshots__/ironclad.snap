@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "cell-per-class/index.js
-  32:2  error[E0596]  \`get\` called \`set\`, which takes \`&mut self\`, 1 time through its \`&self\`; add \`@mut this\` to the JSDoc of \`get\`                                        mutable-call-on-immutable
-  40:8  error[E0596]  \`plain\` was used to call \`set\`, which takes \`&mut self\`, 1 time, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const plain\`  mutable-call-on-immutable
+  32:2  error[E0596]  \`get\` called \`set\`, which takes \`&mut self\`, 1 time through its \`&self\`; Ironclad infers \`&mut self\` from the writes and calls it sees, so make them in \`get\`                 mutable-call-on-immutable
+  40:8  error[E0596]  \`plain\` was used to call \`set\`, which takes \`&mut self\`, 1 time, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ const plain\`  mutable-call-on-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 

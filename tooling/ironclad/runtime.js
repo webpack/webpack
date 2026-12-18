@@ -4096,7 +4096,7 @@ const describeViolation = ({
 		return `\`switch (${switchStatement.name})\` handles no case for ${missing} of the \`${switchStatement.declared}\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\``;
 	}
 	if (mutable) {
-		return `\`${mutable.name}\` is declared \`@mut\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`@mut\``;
+		return `\`${mutable.name}\` is declared \`Mutable<T>\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\``;
 	}
 	if (ignoredError) {
 		return `\`${ignoredError.name}\` is never read: the error this callback is handed is dropped unseen, as an unused \`Result\` Rust warns about; handle it, or name it \`_${ignoredError.name}\` to ignore it on purpose`;
@@ -4115,9 +4115,9 @@ const describeViolation = ({
 		return `\`${method.name}\` ${difference} in \`${base.name}\` (${base.file}), the class it extends; an override keeps the signature it overrides, as an impl keeps its trait's`;
 	}
 	if (rule === "mutated shared" && site) {
-		return `the \`@shared\` value made here, Rust's \`Rc\`, was changed ${times(
+		return `the \`ReferenceCounted<T>\` value made here, Rust's \`Rc\`, was changed ${times(
 			objects
-		)} through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`@cell\` field`;
+		)} through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in an \`InteriorMutable<T>\` field`;
 	}
 	if (privateAccess) {
 		const { name, kind } = privateAccess;
@@ -4249,18 +4249,18 @@ const describeViolation = ({
 				return `${callee} wrote through ${parameter} in ${plural(
 					objects,
 					"call"
-				)}, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing`;
+				)}, but \`Borrowed<T>\` is read-only; type it \`MutablyBorrowed<T>\` or stop writing`;
 			case "kept borrow":
 			case "kept mutable borrow":
 				return `${callee} kept ${plural(
 					objects,
 					"object"
-				)} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
+				)} it only borrowed as ${parameter}; a borrow ends with the call — type it \`Owned<T>\` or let go of it`;
 			case "called more than once":
 				return `${callee} called ${parameter} ${plural(
 					objects,
 					"extra time"
-				)}, but \`@once\` lets it run at most once per call (Rust's \`FnOnce\`)`;
+				)}, but \`Once<F>\` lets it run at most once per call (Rust's \`FnOnce\`)`;
 			case "mutable borrow of immutable": {
 				// Rust's `&mut x` needs `let mut x` where `x` is declared.
 				const sources = [...loan.immutableSources]
@@ -4272,9 +4272,9 @@ const describeViolation = ({
 				return `${callee} borrowed ${parameter} mutably ${plural(
 					objects,
 					"time"
-				)}, but the caller passes ${sources}, declared without \`@mut\`; declare ${
+				)}, but the caller passes ${sources}, declared without \`Mutable<T>\`; type ${
 					loan.immutableSources.size === 1 ? "it" : "them"
-				} \`@mut\`, or borrow with \`@borrow\``;
+				} \`Mutable<T>\`, or borrow with \`Borrowed<T>\``;
 			}
 			case "conflicting borrow":
 				return loan.kind === "move"
@@ -4285,7 +4285,7 @@ const describeViolation = ({
 					: `${callee} borrowed ${parameter} ${plural(
 							objects,
 							"time"
-						)} while a conflicting borrow was live; \`@borrowMut\` must be the only borrow`;
+						)} while a conflicting borrow was live; \`MutablyBorrowed<T>\` must be the only borrow`;
 			case "unreleased move":
 				if (loan.implicit) {
 					return `${plural(
@@ -4293,7 +4293,7 @@ const describeViolation = ({
 						"object"
 					)} passed to ${callee} as ${parameter} ${
 						objects === 1 ? "is" : "are"
-					} still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow ${
+					} still alive after dispose; an unannotated parameter takes ownership — type it \`@param {Borrowed<T>} ${
 						loan.parameter
 					}\` if ${callee} only uses it, or release ${
 						objects === 1 ? "it" : "them"
@@ -4320,13 +4320,13 @@ const describeViolation = ({
 			)} (${plural(
 				characters,
 				"character"
-			)}) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — declare it \`/** 'static */\` if that is intended`;
+			)}) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — type it \`/** @type {Owned<T, "static">} */\` if that is intended`;
 		case "held by static":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "is" : "are"
 			} held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets ${
 				objects === 1 ? "it" : "them"
-			} go — declare the container \`/** 'static */\` if that is intended`;
+			} go — type the container \`/** @type {Owned<T, "static">} */\` if that is intended`;
 		case "leak":
 			return `${plural(
 				objects,
@@ -4335,11 +4335,9 @@ const describeViolation = ({
 				objects === 1 ? "it" : "them"
 			}, declare what keeps ${
 				objects === 1 ? "it" : "them"
-			} \`/** 'static */\`, or take ${
+			} \`/** @type {Owned<T, "static">} */\`, or type ${
 				objects === 1 ? "it" : "them"
-			} with \`@move\` where ${
-				objects === 1 ? "it is" : "they are"
-			} handed over`;
+			} \`Owned<T>\` where ${objects === 1 ? "it is" : "they are"} handed over`;
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "was" : "were"
@@ -4352,7 +4350,7 @@ const describeViolation = ({
 			return `a function ${where} was called ${plural(
 				objects,
 				"extra time"
-			)}, but \`@once\` lets it run at most once (Rust's \`FnOnce\`)`;
+			)}, but \`Once<F>\` lets it run at most once (Rust's \`FnOnce\`)`;
 		case "freed static":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "was" : "were"
@@ -4375,10 +4373,10 @@ const times = (count) =>
  */
 const immutable = (binding) =>
 	binding.moduleLevel
-		? "a module's own binding is Rust's `static`, changed only behind `@cell`"
+		? "a module's own binding is Rust's `static`, changed only behind `InteriorMutable<T>`"
 		: `${
 				binding.kind === "parameter" ? "a parameter" : "a binding"
-			} is immutable unless it says \`@mut\``;
+			} is immutable unless its type is \`Mutable<T>\``;
 
 /**
  * @param {Binding} binding the binding
@@ -4389,10 +4387,10 @@ const immutable = (binding) =>
 const describeBinding = (binding, rule, count) => {
 	const name = `\`${binding.name}\``;
 	if (rule === "mutable static") {
-		return `${name} is a module's own binding declared \`@mut\`, Rust's \`static mut\`, and was changed ${plural(
+		return `${name} is a module's own binding declared \`Mutable<T>\`, Rust's \`static mut\`, and was changed ${plural(
 			count,
 			"time"
-		)} after its module loaded, which Rust allows only in \`unsafe\`; declare it \`/** @cell */\` instead, a \`static\` behind a \`Mutex\``;
+		)} after its module loaded, which Rust allows only in \`unsafe\`; type it \`/** @type {InteriorMutable<T>} */\` instead, a \`static\` behind a \`Mutex\``;
 	}
 	const methods = [...binding.mutableCalls.keys()]
 		.map((method) => `\`${method}\``)
@@ -4407,22 +4405,22 @@ const describeBinding = (binding, rule, count) => {
 		return `${name} ${how} ${plural(
 			count,
 			"time"
-		)}, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`@cell\` field`;
+		)}, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in an \`InteriorMutable<T>\` field`;
 	}
 	if (rule === "mutable call on immutable") {
 		const fix =
 			binding.kind === "parameter"
-				? `add \`@mut ${binding.name}\` to the JSDoc of \`${binding.owner}\``
+				? `type it \`@param {Mutable<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``
 				: binding.destructured
-					? `mark it \`/** @mut */ ${binding.name}\` in its pattern`
-					: `declare \`/** @${binding.moduleLevel ? "cell" : "mut"} */ ${binding.kind} ${binding.name}\``;
+					? `wrap the type of \`${binding.name}\` in \`Mutable<T>\` in the pattern's \`@type\``
+					: `declare \`/** @type {${binding.moduleLevel ? "InteriorMutable" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
 		return binding.kind === "self"
 			? `\`${binding.owner}\` called ${methods}, which ${
 					binding.mutableCalls.size === 1 ? "takes" : "take"
 				} \`&mut self\`, ${plural(
 					count,
 					"time"
-				)} through its \`&self\`; add \`@mut this\` to the JSDoc of \`${
+				)} through its \`&self\`; Ironclad infers \`&mut self\` from the writes and calls it sees, so make them in \`${
 					binding.owner
 				}\``
 			: `\`${binding.name}\` was used to call ${methods}, which ${
@@ -4432,16 +4430,16 @@ const describeBinding = (binding, rule, count) => {
 	if (binding.kind === "self") {
 		return `\`this\` was written through ${times(count)} in \`${
 			binding.owner
-		}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${
+		}\`, but a method may only write \`this\` as Rust's \`&mut self\`; Ironclad infers \`&mut self\` from the writes and calls it sees, so make them in \`${
 			binding.owner
 		}\``;
 	}
 	// A module's own binding is Rust's `static`: safely changed only behind a `Mutex`.
-	let fix = `declare \`/** @${binding.moduleLevel ? "cell" : "mut"} */ ${binding.kind} ${binding.name}\``;
+	let fix = `declare \`/** @type {${binding.moduleLevel ? "InteriorMutable" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
 	if (binding.kind === "parameter") {
-		fix = `add \`@mut ${binding.name}\` to the JSDoc of \`${binding.owner}\``;
+		fix = `type it \`@param {Mutable<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``;
 	} else if (binding.destructured) {
-		fix = `mark it \`/** @mut */ ${binding.name}\` in its pattern`;
+		fix = `wrap the type of \`${binding.name}\` in \`Mutable<T>\` in the pattern's \`@type\``;
 	}
 	switch (rule) {
 		case "mutated immutable":

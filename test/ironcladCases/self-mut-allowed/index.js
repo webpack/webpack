@@ -1,13 +1,12 @@
 "use strict";
 
-// `@mut this` is Rust's `&mut self`: the method may write the value.
+// A method that writes `this` is Rust's `&mut self`, inferred: it may write the value.
 class Counter {
 	constructor() {
 		this.count = 0;
 		this.history = [];
 	}
 
-	/** @mut this */
 	increment() {
 		this.count++;
 		this.history.push(this.count);

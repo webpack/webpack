@@ -1,7 +1,7 @@
 "use strict";
 
-// `@mut entry` is Rust's `mut entry: Entry`; `@borrowMut` is `&mut`, and a
-// `/** @mut */` before a name marks just that one.
+// `Mutable<Entry>` is Rust's `mut entry: Entry` and `MutablyBorrowed<T>` is
+// `&mut T`, each parameter marked by its own type.
 
 /**
  * @param {Mutable<{ state: string }>} entry what to reset
@@ -18,10 +18,10 @@ const grow = (list) => {
 };
 
 /**
- * @param {number} retries how many retries are left
+ * @param {Mutable<number>} retries how many retries are left
  * @returns {number} one fewer
  */
-const retry = (/** @mut */ retries) => --retries;
+const retry = (retries) => --retries;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {

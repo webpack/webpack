@@ -31,6 +31,7 @@ const {
 	lifetimeOf,
 	marker,
 	namedMarkers,
+	typeFieldMarker,
 	typeLifetime,
 	typeMarker,
 	typeMarkers,
@@ -410,9 +411,26 @@ const castAnnotation = (code, comments, position) => {
  * @param {string} code source
  * @param {number} start where a destructured name starts
  * @param {string} name the name
- * @returns {string} the field it takes: `b` of `{ a: b }` is `a`'s, a shorthand its own
+ * @returns {string} the field it takes: `b` of `{ a: b }` is `a`'s, a shorthand its own, and one of `[a, b]` its index
  */
 const destructuredKey = (code, start, name) => {
+	// In an array pattern a name is its element: its index.
+	let depth = 0;
+	let commas = 0;
+	for (let index = start - 1; index >= 0; index--) {
+		const char = code[index];
+		if (char === ")" || char === "]" || char === "}") {
+			depth++;
+		} else if (char === "(" || char === "[" || char === "{") {
+			if (depth === 0) {
+				if (char === "[") return String(commas);
+				break;
+			}
+			depth--;
+		} else if (char === "," && depth === 0) {
+			commas++;
+		}
+	}
 	const renamed = /([A-Za-z_$][\w$]*)\s*:\s*$/.exec(
 		code.slice(Math.max(0, start - 80), start)
 	);
@@ -712,6 +730,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} writtenThrough where each name a member assignment, update or `delete` writes through starts
  * @property {Set<number>} calledThrough where each name a method call is made through starts
  * @property {Map<number, string>} declaredTypes each JSDoc type a parameter or declared name is given, by where the name starts
+ * @property {{ start: number, end: number, type: string }[]} patternParameters each pattern parameter's span and the `@param` type written for it
  * @property {number[]} switches where each `switch` whose cases are all string literals, with no `default`, starts
  */
 
@@ -1085,7 +1104,22 @@ const resolveBindings = (
 					}
 					continue;
 				}
-				const own = annotationAt(code, comments, name.start);
+				// `@param {{ list: T, cache: Mutable<U> }} state` of `({ list, cache })`.
+				const pattern = facts.patternParameters.find(
+					({ start, end }) => start <= name.start && name.start < end
+				);
+				const field =
+					pattern === undefined
+						? null
+						: typeFieldMarker(
+								pattern.type,
+								destructuredKey(code, name.start, variable.name)
+							);
+				const own =
+					annotationAt(code, comments, name.start) ||
+					(field === "mut"
+						? { declared: null, lifetime: null, mutable: true }
+						: null);
 				if (own && own.mutable) {
 					defineMutable(name, variable.name, references);
 					continue;
@@ -1904,6 +1938,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		writtenThrough: new Set(),
 		calledThrough: new Set(),
 		declaredTypes: new Map(),
+		patternParameters: [],
 		switches: []
 	};
 	/** @type {ScopeAnalysis | undefined} */
@@ -1968,6 +2003,39 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		const start = site.start();
 		facts.contracts.set(start, contract);
 		if (doc) {
+			// Each `@param` type in order, for a pattern parameter that names none.
+			/** @type {string[]} */
+			const written = [];
+			for (const tag of doc.value.matchAll(/@param\s*\{/g)) {
+				let depth = 1;
+				let end = tag.index + tag[0].length;
+				for (; end < doc.value.length && depth > 0; end++) {
+					if (doc.value[end] === "{") depth++;
+					else if (doc.value[end] === "}") depth--;
+				}
+				written.push(doc.value.slice(tag.index + tag[0].length, end - 1));
+			}
+			for (const [index, parameter] of listOf(
+				site,
+				site.node,
+				Field.params
+			).entries()) {
+				const pattern =
+					site.type(parameter) === NodeType.AssignmentPattern
+						? child(site, parameter, Field.left)
+						: parameter;
+				if (
+					index < written.length &&
+					(site.type(pattern) === NodeType.ObjectPattern ||
+						site.type(pattern) === NodeType.ArrayPattern)
+				) {
+					facts.patternParameters.push({
+						start: site.start(pattern),
+						end: site.end(pattern),
+						type: written[index]
+					});
+				}
+			}
 			for (const parameter of listOf(site, site.node, Field.params)) {
 				if (site.type(parameter) !== NodeType.Identifier) continue;
 				const type = jsdocType(doc.value, "param", site.name(parameter));

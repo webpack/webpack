@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "borrow-typed-array-mutated/index.js
-  8:20   error[E0594]  \`zeroFirst\` wrote through \`bytes\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
-  15:16  error[E0596]  \`clear\` wrote through \`bytes\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing      mutated-borrow
+  8:20   error[E0594]  \`zeroFirst\` wrote through \`bytes\` in 3 calls, but \`Borrowed<T>\` is read-only; type it \`MutablyBorrowed<T>\` or stop writing  mutated-borrow
+  15:16  error[E0596]  \`clear\` wrote through \`bytes\` in 3 calls, but \`Borrowed<T>\` is read-only; type it \`MutablyBorrowed<T>\` or stop writing      mutated-borrow
 
 ✖ 2 problems (2 errors, 0 warnings)
 

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "param-callback-written/index.js
-  9:18  error[E0594]  \`item\` was written through 6 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut item\` to the JSDoc of \`items.forEach callback\`  mutated-immutable
+  9:18  error[E0594]  \`item\` was written through 6 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} item\` in the JSDoc of \`items.forEach callback\`  mutated-immutable
 
 ✖ 1 problem (1 error, 0 warnings)
 

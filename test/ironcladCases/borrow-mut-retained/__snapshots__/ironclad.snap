@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "borrow-mut-retained/index.js
-  10:15  error[E0521]  \`fill\` kept 3 objects it only borrowed as \`output\`; a borrow ends with the call — take it with \`@move\` or let go of it  kept-mutable-borrow
+  10:15  error[E0521]  \`fill\` kept 3 objects it only borrowed as \`output\`; a borrow ends with the call — type it \`Owned<T>\` or let go of it  kept-mutable-borrow
 
 ✖ 1 problem (1 error, 0 warnings)
 

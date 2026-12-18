@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "unused-mut/index.js
-  9:8   warning  \`kept\` is declared \`@mut\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`@mut\`  unused-mut
-  17:8  warning  \`read\` is declared \`@mut\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`@mut\`  unused-mut
+  9:8   warning  \`kept\` is declared \`Mutable<T>\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`  unused-mut
+  17:8  warning  \`read\` is declared \`Mutable<T>\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`  unused-mut
 
 ✖ 2 problems (0 errors, 2 warnings)
 

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "immutable-var-mutated/index.js
-  6:7  error[E0594]  \`settings\` was written through 3 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ var settings\`  mutated-immutable
+  6:7  error[E0594]  \`settings\` was written through 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ var settings\`  mutated-immutable
 
 ✖ 1 problem (1 error, 0 warnings)
 

@@ -21,8 +21,7 @@ class Base {
 	}
 
 	/**
-	 * A hook an override writes through, elsewhere: said, as a trait's method is.
-	 * @mut this
+	 * A hook no override writes through: `&self`, as nothing here can tell.
 	 * @returns {void}
 	 */
 	hook() {}

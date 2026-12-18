@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "immutable-nested-mutated/index.js
-  7:9  error[E0594]  \`options\` was written through 3 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const options\`  mutated-immutable
+  7:9  error[E0594]  \`options\` was written through 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ const options\`  mutated-immutable
 
 ✖ 1 problem (1 error, 0 warnings)
 

@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "static-unexecuted-writes/index.js
-  7:9  error[E0594]  \`config\` was written through on a path no run reached, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const config\`  mutated-immutable
-  8:7  error[E0384]  \`retries\` was reassigned on a path no run reached, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ let retries\`       reassigned-immutable
+  7:9  error[E0594]  \`config\` was written through on a path no run reached, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ const config\`  mutated-immutable
+  8:7  error[E0384]  \`retries\` was reassigned on a path no run reached, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ let retries\`       reassigned-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 

@@ -5250,6 +5250,12 @@ describe("ironclad/ownership types", () => {
 			markers.fieldMarker("/** @type {Mutable<Bag>} */", "list")
 		).toBeNull();
 		expect(
+			["0", "1", "2"].map((key) =>
+				markers.typeFieldMarker("[Map<string, number>, Mutable<number[]>]", key)
+			)
+		).toEqual([null, "mut", null]);
+		expect(markers.typeFieldMarker("Mutable<[A, B]>", "0")).toBeNull();
+		expect(
 			markers.typeMarker(
 				"/** @satisfies {Mutable<Record<string, TokenType>>} */"
 			)
@@ -5332,7 +5338,6 @@ describe("ironclad/mutability", () => {
 	it("infers `&mut self` from writes, mutators, lends and calls, past interior-mutable fields", () => {
 		expect(inferred("index.js")).toEqual([
 			"Base.bump",
-			"Base.hook",
 			// Overridden by a writing `Child.quiet` it can see: a trait's `&mut self` method.
 			"Base.quiet",
 			"Child.bindsMutably",
@@ -5350,8 +5355,8 @@ describe("ironclad/mutability", () => {
 		]);
 	});
 
-	it("keeps a base method `&self` where no override it requires writes, unless it says `@mut this`", () => {
-		expect(inferred("base.js")).toEqual(["Base.bump", "Base.hook"]);
+	it("keeps a base method `&self` where no override it requires writes", () => {
+		expect(inferred("base.js")).toEqual(["Base.bump"]);
 	});
 
 	it("reads nothing from a source that does not parse", () => {

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "once-param-called-twice/index.js
-  10:23  error[E0382]  \`work\` called \`done\` 1 extra time, but \`@once\` lets it run at most once per call (Rust's \`FnOnce\`)  called-more-than-once
+  10:23  error[E0382]  \`work\` called \`done\` 1 extra time, but \`Once<F>\` lets it run at most once per call (Rust's \`FnOnce\`)  called-more-than-once
 
 ✖ 1 problem (1 error, 0 warnings)
 

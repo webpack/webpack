@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "borrow-instance-mutated/index.js
-  16:15  error[E0596]  \`bump\` wrote through \`counter\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
+  16:15  error[E0596]  \`bump\` wrote through \`counter\` in 3 calls, but \`Borrowed<T>\` is read-only; type it \`MutablyBorrowed<T>\` or stop writing  mutated-borrow
 
 ✖ 1 problem (1 error, 0 warnings)
 

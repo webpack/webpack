@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "default-move-caller-keeps/index.js
-  12:19  error         3 objects passed to \`describe\` as \`item\` are still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow item\` if \`describe\` only uses it, or release them  unreleased-move
-  16:9   error[E0382]  \`item\` was used 3 times after its value moved into \`describe\` as \`item\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving                use-after-move
+  12:19  error         3 objects passed to \`describe\` as \`item\` are still alive after dispose; an unannotated parameter takes ownership — type it \`@param {Borrowed<T>} item\` if \`describe\` only uses it, or release them  unreleased-move
+  16:9   error[E0382]  \`item\` was used 3 times after its value moved into \`describe\` as \`item\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving                             use-after-move
 
 ✖ 2 problems (2 errors, 0 warnings)
 
