@@ -45,6 +45,29 @@ function inLoop(e) {
 	}
 	return total;
 }
+function readsOwnValue() {
+	var out = [];
+	for (var i = 0; i < 2; i++) {
+		out.push(
+			(function () {
+				var seen = [seen, i];
+				return seen.join("/");
+			})(),
+			(function () {
+				var kind = [typeof kind, i];
+				return kind.join("/");
+			})()
+		);
+	}
+	return out.join();
+}
+function readsOwnName(e) {
+	return (function named() {
+		var kind = typeof named;
+		kind += "!";
+		return kind + e;
+	})();
+}
 log.push(
 	hoisted({ target: "_blank" }),
 	hoisted({ target: "_self", meta: 0 }),
@@ -52,6 +75,8 @@ log.push(
 	intoFirstVar({ seen: 0 }),
 	shadowsGlobal({ name: "x" }),
 	captured({ kept: 3 }),
-	inLoop(1)
+	inLoop(1),
+	readsOwnValue(),
+	readsOwnName(1)
 );
 console.log(log.join());

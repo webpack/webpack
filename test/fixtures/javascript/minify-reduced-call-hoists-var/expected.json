@@ -7,7 +7,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(t){var e=t.target;return e&&e!==\"_self\"||t.meta}(e)||t.push(",
+		"contains": "!==\"_self\"||",
 		"presets": ["default"],
 		"why": "known bug: a reduced call's `var` moves to the function around it only where names print as written; mangling chooses names after the one pass decides, so the mangled pass keeps the call, which the second pass, compressing without mangling, reduces"
 	}

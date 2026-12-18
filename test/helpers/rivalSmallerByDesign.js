@@ -11,14 +11,6 @@
 const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
-		"A `var` set in a `with` body sets the object's property where the object has that name, its prototype's included. Dropping the write loses that property.",
-		[
-			"terser compress: issue-1105/check_drop_unused_in_peer_function",
-			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs.',
 		["swc minifier: fixture/issues/12187/input.js"]
 	],
