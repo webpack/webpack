@@ -18,6 +18,7 @@ module.exports = {
 			},
 			{ name: "tty", alias: path.resolve(__dirname, "tty-bare.js") },
 			{ name: "node:tty", alias: path.resolve(__dirname, "tty-prefixed.js") },
+			{ name: "node:events", alias: false },
 			{ name: "node:not-a-built-in", alias: false }
 		]
 	}
