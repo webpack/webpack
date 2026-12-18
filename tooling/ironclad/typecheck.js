@@ -2243,7 +2243,12 @@ const checkNumbers = (code, filename, facts) => {
 					name: className
 				});
 			}
-			const read = typeIn(className);
+			// Another file's `U` is written with that file's names.
+			const read = typeIn(
+				classes.has(className)
+					? className
+					: qualifyFrom(className, compiledAs.filename, 0)
+			);
 			if (read !== null) return read;
 		}
 		// A family's typedef named alone: its fields as written, in the family's record.
@@ -2829,7 +2834,11 @@ const checkNumbers = (code, filename, facts) => {
 		if (record === null) return null;
 		resolving.add(trimmed);
 		try {
-			const made = typeIn(record);
+			// Its fields are written in the file declaring it, with that file's names.
+			const declared = types.lookup(trimmed, filename);
+			const made = typeIn(
+				declared === null ? record : qualifyFrom(record, declared.filename, 0)
+			);
 			if (made !== null) {
 				markCells(made, types.cellFields(trimmed, filename));
 			}

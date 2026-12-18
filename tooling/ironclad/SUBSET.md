@@ -488,8 +488,8 @@ ordering them unit by unit as JavaScript does, `length`, `charCodeAt`,
 `toUpperCase`, template literals, and `switch` on string literals. A template,
 `` `a${b}c` ``, is Rust's `format!`: each part is written as `String(part)`
 writes it. `toLowerCase` and `toUpperCase`
-change ASCII letters; a unit past ASCII stops the program, where Node.js maps
-it by Unicode's tables. `repeat` of a negative count stops the program, where
+change ASCII letters; a string with a unit past ASCII is mapped by the host's
+Unicode tables, as `Math` past WebAssembly's instructions is. `repeat` of a negative count stops the program, where
 Node.js throws a `RangeError`. `+` between a string
 and a number is `mixed-types`: convert explicitly. A class field may hold a
 string: it keeps one reference, released when the field is written or its
@@ -776,8 +776,8 @@ as a callback written in place does.
 A borrowed parameter given an owned value, `t = r` or `t = { ...t, data }`,
 keeps it in a hidden owner released when the function returns, as Rust's
 `let held; t = { held = r; &held }`. `{ ...r, k: v }` is Rust's
-`R { k: v, ..r.clone() }`: strings are shared, a record field is cloned, and
-an array or map field is refused. **Writes differ:** on Node.js the copy shares
+`R { k: v, ..r.clone() }`: strings are shared, a record field or an array of
+numbers is cloned, and any other array or map field is refused. **Writes differ:** on Node.js the copy shares
 the record field with `r`, so a write through one shows through the other;
 compiled, each has its own. `a || b` of an owned record that may be absent is Rust's
 `a.unwrap_or_else(|| b)`. A record parameter written `{T=}` is a `T | undefined`.
@@ -811,8 +811,11 @@ its string or record reads `0`, nothing, where it holds another kind. A
 function that ends without `return`, of a type that may be `undefined`, gives
 `undefined`. `saved.field` of a record a
 function owns moves out of it, Rust's partial move, the field left empty for
-the record's drop. `const x = items[i];` tested next by `if (x === undefined)`
-is Rust's `items.get(i)`: past the end it gives none. A borrowed `@shared`
+the record's drop. `const x = items[i];` tested next by `if (x === undefined)`,
+or `!==`, is Rust's `items.get(i)`: past the end it gives none, as any read past
+the end of items that may be absent does; a write past their end fills the
+gap with absent ones, as JavaScript's holes read `undefined`. `stack.pop()` of
+an empty array of owned items gives none. A borrowed `@shared`
 value returned is one holder more, `Rc::clone`. `Map#clear` frees the table's
 blocks too. A call's new array or object read in place, `stack().top`, is
 Rust's temporary, released when its statement ends, and one whose result is

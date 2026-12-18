@@ -1433,6 +1433,9 @@ const compile = async (
 		// Each import of the host's `Math`, by its name and arity.
 		/** @type {Set<string>} */
 		const hostMath = new Set();
+		// Each import of the host's string case mapping, by its name.
+		/** @type {Set<string>} */
+		const hostText = new Set();
 
 		/**
 		 * @param {string} property what the host computes: a `Math` function, or `remainder`
@@ -4333,6 +4336,55 @@ const compile = async (
 					return module.call(STRINGS_PREFIX + name, args, returns);
 				};
 
+				/**
+				 * `toLowerCase` or `toUpperCase`: ASCII mapped in place, else by the
+				 * host's Unicode tables, as `Math` past WebAssembly's instructions is.
+				 * @param {"toLowerCase" | "toUpperCase"} method which
+				 * @param {ExpressionRef} text the string, read once
+				 * @returns {ExpressionRef} a new string
+				 */
+				const caseMapped = (method, text) => {
+					const name = `ironclad.text.${method}`;
+					if (!hostText.has(name)) {
+						hostText.add(name);
+						module.addFunctionImport(
+							name,
+							"ironclad.text",
+							method,
+							binaryen.i32,
+							binaryen.i32
+						);
+					}
+					const held = addLocal(binaryen.i32);
+					const mapped = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(held, text),
+							module.local.set(
+								mapped,
+								stringCall(
+									method === "toLowerCase"
+										? "stringToLowerCase"
+										: "stringToUpperCase",
+									[get(held)]
+								)
+							),
+							module.if(
+								module.i32.eqz(get(mapped)),
+								module.local.set(
+									mapped,
+									module.call(name, [get(held)], binaryen.i32)
+								)
+							),
+							get(mapped)
+						],
+						binaryen.i32
+					);
+				};
+
 				/** @type {Block[]} */
 				const blocks = [];
 				/**
@@ -6719,6 +6771,59 @@ const compile = async (
 					const listed = listElement(type);
 					if (listed !== null && site.flag(Flag.computed, node)) {
 						usesLists = true;
+						// A write past the length of items that may be absent fills the gap
+						// with absent ones, as JavaScript's holes read `undefined`.
+						if (writes && optionalBase(listed) !== null) {
+							const array = addLocal(binaryen.i32);
+							const index = addLocal(binaryen.i32);
+							const get = (/** @type {number} */ local) =>
+								module.local.get(local, binaryen.i32);
+							const label = `#holes${site.start(node)}`;
+							return {
+								address: module.block(
+									null,
+									[
+										module.local.set(array, holder()),
+										module.local.set(
+											index,
+											valueAs(site.field(0, Field.property, node), "i32")
+										),
+										module.loop(
+											label,
+											module.if(
+												module.i32.lt_s(
+													module.call(
+														`${ARRAYS_PREFIX}arrayLength`,
+														[get(array)],
+														binaryen.i32
+													),
+													get(index)
+												),
+												module.block(null, [
+													storeAt(
+														listed,
+														module.call(
+															`${ARRAYS_PREFIX}arrayPush`,
+															[get(array)],
+															binaryen.i32
+														),
+														absentValue(listed)
+													),
+													module.br(label)
+												])
+											)
+										),
+										module.call(
+											`${ARRAYS_PREFIX}arraySlotForWrite`,
+											[get(array), get(index)],
+											binaryen.i32
+										)
+									],
+									binaryen.i32
+								),
+								element: listed
+							};
+						}
 						return {
 							// A write at the length appends, as JavaScript's does.
 							address: module.call(
@@ -6860,7 +6965,18 @@ const compile = async (
 				 */
 				const lowerMember = (node) => {
 					refuseLeftOut(node);
-					if (testedItems.has(node)) {
+					const listType = site.flag(Flag.computed, node)
+						? facts.types.get(rangeKey(site, site.field(0, Field.object, node)))
+						: undefined;
+					const item =
+						listType === undefined || listType === null
+							? null
+							: listElement(listType);
+					// An item that may be absent reads past the end as absent, as a hole reads `undefined`.
+					if (
+						testedItems.has(node) ||
+						(item !== null && optionalBase(item) !== null)
+					) {
 						const element = /** @type {string} */ (
 							listElement(typeAt(site.field(0, Field.object, node)))
 						);
@@ -6901,7 +7017,9 @@ const compile = async (
 												binaryen.i32
 											)
 										),
-										constant(element, 0)
+										optionalBase(element) === null
+											? constant(element, 0)
+											: absentValue(element)
 									)
 								],
 								wasmType(element, binaryen)
@@ -8905,20 +9023,28 @@ const compile = async (
 							};
 						}
 						if (property === "pop" && count === 0) {
-							// The item moves out: a string comes with its reference, an owner whole.
+							const popped = loadAt(
+								listed,
+								module.call(`${ARRAYS_PREFIX}arrayPop`, [get()], binaryen.i32)
+							);
+							// The item moves out: a string comes with its reference, an owner
+							// whole; an empty array of owners gives none, the null pointer.
 							return {
 								expression: module.block(
 									null,
 									[
 										module.local.set(array, lent),
-										loadAt(
-											listed,
-											module.call(
-												`${ARRAYS_PREFIX}arrayPop`,
-												[get()],
-												binaryen.i32
-											)
-										)
+										isOwned(listed) && optionalBase(listed) === null
+											? module.if(
+													module.call(
+														`${ARRAYS_PREFIX}arrayLength`,
+														[get()],
+														binaryen.i32
+													),
+													popped,
+													module.i32.const(0)
+												)
+											: popped
 									],
 									wasmType(listed, binaryen)
 								),
@@ -9049,7 +9175,7 @@ const compile = async (
 								};
 							case "toLowerCase":
 								return {
-									expression: stringCall("stringToLowerCase", [text]),
+									expression: caseMapped("toLowerCase", text),
 									type: "string",
 									fresh: true
 								};
@@ -9119,7 +9245,7 @@ const compile = async (
 								};
 							case "toUpperCase":
 								return {
-									expression: stringCall("stringToUpperCase", [text]),
+									expression: caseMapped("toUpperCase", text),
 									type: "string",
 									fresh: true
 								};
@@ -9736,13 +9862,13 @@ const compile = async (
 					);
 				};
 
-				// Each `items[i]` a `const` holds that the next statement tests for
+				// Each `items[i]` a `const` holds that the next statement tests against
 				// `undefined`: read as Rust's `items.get(i)`, past the end giving none.
 				/** @type {Set<number>} */
 				const testedItems = new Set();
 
 				/**
-				 * Marks `const x = items[i]; if (x === undefined) …`'s item read.
+				 * Marks `const x = items[i]; if (x === undefined) …`'s item read, or `!==`'s.
 				 * @param {number} statement a statement
 				 * @param {number} next the one after it, `0` for none
 				 */
@@ -9766,7 +9892,8 @@ const compile = async (
 						site.flag(Flag.computed, init) &&
 						listElement(typeAt(site.field(0, Field.object, init))) !== null &&
 						site.type(test) === NodeType.BinaryExpression &&
-						site.textOf(Part.operator, test) === "===" &&
+						(site.textOf(Part.operator, test) === "===" ||
+							site.textOf(Part.operator, test) === "!==") &&
 						site.type(site.field(0, Field.left, test)) ===
 							NodeType.Identifier &&
 						site.name(site.field(0, Field.left, test)) === site.name(id) &&
@@ -10684,8 +10811,9 @@ const compile = async (
 					/**
 					 * @param {number} node a node
 					 * @param {number} loopEnd the end of the outermost loop begun after the declaration, `-1` outside one
+					 * @param {boolean} switched whether a `switch` begun after the declaration holds the node
 					 */
-					const visit = (node, loopEnd) => {
+					const visit = (node, loopEnd, switched) => {
 						for (const child of site.children(node)) {
 							const type = site.type(child);
 							const end =
@@ -10698,22 +10826,30 @@ const compile = async (
 									type === NodeType.DoWhileStatement)
 									? site.end(child)
 									: loopEnd;
+							const inSwitch =
+								switched ||
+								(type === NodeType.SwitchStatement &&
+									site.start(child) > declared);
 							const count =
 								type === NodeType.BlockStatement
 									? site.fieldCount(Field.body, child)
 									: 0;
-							const last =
-								count > 0
-									? site.type(site.field(count - 1, Field.body, child))
-									: 0;
-							// A `continue` ends the turn of a loop the binding is declared in; a
-							// `return` written alone, `if (x) return (…)`, ends the path too.
+							const lastNode =
+								count > 0 ? site.field(count - 1, Field.body, child) : 0;
+							const last = lastNode === 0 ? 0 : site.type(lastNode);
+							// A `continue` ends the turn of a loop the binding is declared in, and
+							// a `break` without a label leaves it; a `return` written alone,
+							// `if (x) return (…)`, ends the path too.
 							if (
 								site.start(child) <= at &&
 								at < site.end(child) &&
 								(last === NodeType.ReturnStatement ||
 									type === NodeType.ReturnStatement ||
-									(last === NodeType.ContinueStatement && loopEnd === -1))
+									(last === NodeType.ContinueStatement && loopEnd === -1) ||
+									(last === NodeType.BreakStatement &&
+										loopEnd === -1 &&
+										!switched &&
+										site.field(0, Field.label, lastNode) === 0))
 							) {
 								cuts.push(child);
 							}
@@ -10733,10 +10869,10 @@ const compile = async (
 									end === -1 ? site.end(child) : end
 								]);
 							}
-							visit(child, end);
+							visit(child, end, inSwitch);
 						}
 					};
-					visit(fn, -1);
+					visit(fn, -1, false);
 					return uses.some(
 						([start, until]) =>
 							until > at &&
@@ -12859,9 +12995,36 @@ const compile = async (
 						);
 					if (isOwned(type)) {
 						const base = optionalBase(type) || type;
+						const item = listElement(base);
+						// An array of numbers or booleans is cloned whole, as `slice()` clones it.
+						if (item !== null && /^(?:f64|i32|u32|u16|u8|bool)$/.test(item)) {
+							usesLists = true;
+							const held = addLocal(binaryen.i32);
+							const get = () => module.local.get(held, binaryen.i32);
+							return module.block(null, [
+								module.local.set(held, loadAt(type, at())),
+								storeAt(
+									type,
+									module.i32.add(record, module.i32.const(offset)),
+									module.if(
+										get(),
+										module.call(
+											`${ARRAYS_PREFIX}arraySlice`,
+											[
+												get(),
+												module.i32.const(0),
+												module.i32.const(0x7fffffff)
+											],
+											binaryen.i32
+										),
+										module.i32.const(0)
+									)
+								)
+							]);
+						}
 						if (!base.startsWith("record#")) {
 							throw new Refusal(
-								`a spread copies numbers, strings and records: its field of \`${recordShape(type)}\` would need a clone`,
+								`a spread copies numbers, strings, records and arrays of numbers: its field of \`${recordShape(type)}\` would need a clone`,
 								site.start(spread)
 							);
 						}
@@ -18552,6 +18715,17 @@ const instantiate = (compiled) => {
 			default:
 				break;
 		}
+		// A boxed number, string or boolean: the double itself, or a NaN tagged with its kind.
+		const box = boxedOf(named);
+		if (box !== null && box.pointer === null) {
+			const bits = memory.readBigUInt64LE(at);
+			if (bits === ABSENT_FLOAT_BITS) return undefined;
+			const tag = Number(bits >> BigInt(48));
+			const low = Number(bits & BigInt(0xffffffff));
+			if (tag === BOXED_STRING) return read(low);
+			if (tag === BOXED_BOOL) return low !== 0;
+			return memory.readDoubleLE(at);
+		}
 		const pointer = memory.readInt32LE(at);
 		// Nothing reads as the declared one: `null` for a `T | null`.
 		if (pointer === 0) {
@@ -18669,7 +18843,17 @@ const instantiate = (compiled) => {
 	};
 	const instance = new WebAssembly.Instance(
 		new WebAssembly.Module(compiled.binary),
-		{ "ironclad.host": host, "ironclad.math": hostMathImports() }
+		{
+			"ironclad.host": host,
+			"ironclad.math": hostMathImports(),
+			// Case mapping past ASCII, by the host's Unicode tables: a new string.
+			"ironclad.text": {
+				toLowerCase: (/** @type {number} */ text) =>
+					copyIn(read(text).toLowerCase()),
+				toUpperCase: (/** @type {number} */ text) =>
+					copyIn(read(text).toUpperCase())
+			}
+		}
 	);
 	raw = instance.exports;
 	const tag = /** @type {WebAssembly.Tag | undefined} */ (

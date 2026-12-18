@@ -573,6 +573,7 @@ module.exports = {
 	layoutOwner,
 	layoutUnion,
 	literalUnion,
+	lookup,
 	members,
 	numberType,
 	propertyType,
