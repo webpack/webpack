@@ -95,6 +95,17 @@ it("should keep each link a walk covering another one reaches", () => {
 	]);
 });
 
+it("should stop each walk at a link back to a directory above it", () => {
+	const copied = __STATS__.assets
+		.map((asset) => asset.name)
+		.filter((name) => name.startsWith("cycle-parent/"));
+
+	expect(copied.sort()).toEqual([
+		"cycle-parent/assets/file.txt",
+		"cycle-parent/target/back/file.txt"
+	]);
+});
+
 it("should climb a '..' out of a link leading back", () => {
 	const copied = __STATS__.assets
 		.map((asset) => asset.name)

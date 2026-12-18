@@ -86,6 +86,29 @@ const buildAliasTree = (source) => {
 };
 
 /**
+ * Builds `assets/file.txt`, a `link` beside it to `target` and a `back` in
+ * `target` leading to `assets` again.
+ * @param {string} source where the tree is built
+ * @returns {void}
+ */
+const buildCycleTree = (source) => {
+	removeTree(source);
+	fs.mkdirSync(path.join(source, "assets"), { recursive: true });
+	fs.mkdirSync(path.join(source, "target"), { recursive: true });
+	fs.writeFileSync(path.join(source, "assets/file.txt"), "file");
+	fs.symlinkSync(
+		path.join(source, "target"),
+		path.join(source, "assets/link"),
+		"junction"
+	);
+	fs.symlinkSync(
+		path.join(source, "assets"),
+		path.join(source, "target/back"),
+		"junction"
+	);
+};
+
+/**
  * The tree carries symlinks, so it is built outside the repository, next to the
  * suite's own output: two suites rebuild it while the other may be copying it.
  * @type {(env: ConfigurationEnv | undefined, argv: { testPath: string }) => Configuration}
@@ -93,6 +116,7 @@ const buildAliasTree = (source) => {
 module.exports = (env, { testPath }) => {
 	const source = `${testPath}-source`;
 	const aliasSource = `${testPath}-alias`;
+	const cycleSource = `${testPath}-cycle`;
 	return {
 		output: {
 			copy: [
@@ -118,6 +142,9 @@ module.exports = (env, { testPath }) => {
 				{ from: aliasSource, to: "alias-all" },
 				// the walk from `aliasSource` covers `a` and `b`, both links included
 				{ from: `${aliasSource}/*/**/../**/*.md`, to: "alias-overlap" },
+				// as `fs.globSync`, `link/back` leads back to `assets`, which the
+				// path to it already entered
+				{ from: `${cycleSource}/assets/**/../**`, to: "cycle-parent" },
 				// `**` does not enter `loop`, but `..` still leaves it
 				{ from: `${source}/real/**/../*.txt`, to: "loop-parent" },
 				{
@@ -134,6 +161,7 @@ module.exports = (env, { testPath }) => {
 				compiler.hooks.environment.tap(PLUGIN_NAME, () => {
 					buildTree(source);
 					buildAliasTree(aliasSource);
+					buildCycleTree(cycleSource);
 				});
 			}
 		]
