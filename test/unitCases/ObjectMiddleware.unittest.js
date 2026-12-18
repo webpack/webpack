@@ -281,6 +281,20 @@ describe("ObjectMiddleware", () => {
 		).toThrow(/while serializing Object \{ outer \} -> Object \{ inner \}/);
 	});
 
+	it("names a RegExp in the path by its source", () => {
+		const regExp = /a/g;
+		let reads = 0;
+		Object.defineProperty(regExp, "source", {
+			get() {
+				if (reads++ === 0) throw new Error("source unavailable");
+				return "a";
+			}
+		});
+		expect(() => middleware.serialize([{ regExp }], context)).toThrow(
+			/while serializing Object \{ regExp \} -> \/a\/g/
+		);
+	});
+
 	it("forgets a rolled back setCircularReference", () => {
 		expect(() =>
 			middleware.serialize([new RolledBackCycle()], context)

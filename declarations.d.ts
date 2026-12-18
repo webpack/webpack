@@ -13,6 +13,59 @@ type ThrownValue = unknown;
  */
 interface KnownLoaderData {}
 
+type SerializedValue =
+	import("./lib/serialization/types").ComplexSerializableType;
+
+/**
+ * The objects webpack's own serializers write, one property per kind of object.
+ * Their containers are named interfaces: a recursive type can only be deferred through one.
+ * A plugin types the classes it registers by declaration merging: `declare module "webpack" { interface KnownSerializedObjectTypes { myClass: MyClass } }`.
+ * @augmentable
+ */
+interface KnownSerializedObjectTypes {
+	/** a plain object, with or without a prototype */
+	object: SerializedRecord;
+	/** an array */
+	array: SerializedArray;
+	/** a map */
+	map: SerializedMap;
+	/** a set */
+	set: SerializedSet;
+	/** a date */
+	date: Date;
+	/** a regular expression */
+	regExp: RegExp;
+	/** an error, of any built-in error class */
+	error: Error;
+	/** a source of `webpack-sources` */
+	source: import("webpack-sources").Source;
+	/** a position of the JavaScript parser */
+	parserPosition: import("./lib/javascript/syntax-parser").ParserPosition;
+	/** an instance of a class passed to `makeSerializable` */
+	serializable: import("./lib/util/makeSerializable").SerializingInstance;
+}
+
+/** A plain object the serializer writes, by key. */
+interface SerializedRecord {
+	[key: string]: SerializedValue;
+}
+
+/** An array the serializer writes, by index: a type extending `Array` would print invalid in `types.d.ts`. */
+interface SerializedArray {
+	readonly length: number;
+	[index: number]: SerializedValue;
+}
+
+/** A map the serializer writes. */
+interface SerializedMap extends Map<SerializedValue, SerializedValue> {
+	[Symbol.iterator](): import("typescript-iterable").MapIterator<
+		[SerializedValue, SerializedValue]
+	>;
+}
+
+/** A set the serializer writes. */
+interface SerializedSet extends Set<SerializedValue> {}
+
 // Set only when webpack itself runs bundled by webpack.
 declare const __webpack_require__:
 	undefined | ((moduleId: string | number) => unknown);
@@ -72,6 +125,14 @@ declare module "typescript-iterable" {
 		unknown
 	> {
 		[Symbol.iterator](): SetIterator<T>;
+	}
+
+	export interface MapIterator<T> extends IteratorObject<
+		T,
+		BuiltinIteratorReturn,
+		unknown
+	> {
+		[Symbol.iterator](): MapIterator<T>;
 	}
 }
 

@@ -3467,7 +3467,7 @@ type CodeGenerationResultData = Omit<
 		| { carriesFullHash: boolean; names: string[] }
 		| Map<string, string>
 	>,
-	"get" | "set" | "has" | "delete"
+	"set" | "get" | "has" | "delete"
 > &
 	CodeGenMapOverloads;
 
@@ -3677,6 +3677,23 @@ type CommentsOption =
 declare interface CommonJsImportSettings {
 	name?: string;
 	context: string;
+}
+declare abstract class CommonJsRequireDependency extends ModuleDependency {
+	referencedExports: null | (string[] | ReferencedCall)[];
+	valueRange?: [number, number];
+	branchGuards?: DependencyGuard[];
+	usedByExports?: boolean | Set<string>;
+	callNew: boolean;
+	asiSafe?: boolean;
+
+	/**
+	 * Whether this require only evaluates the module (no exports read).
+	 */
+	isEvaluationOnly(): boolean;
+	rendersAsConcatenatedReference(
+		connection: ModuleGraphConnection,
+		concatenationScope: ConcatenationScope
+	): boolean;
 }
 
 /**
@@ -4832,8 +4849,8 @@ type ComplexSerializableType =
 	| number
 	| bigint
 	| boolean
-	| object
 	| Buffer
+	| SerializedObject
 	| (() => ComplexSerializableType[] | Promise<ComplexSerializableType[]>);
 
 /**
@@ -5589,6 +5606,16 @@ declare interface ConfigurationFactoryDefineConfigObject_2<
 }
 type ConnectionState =
 	boolean | typeof CIRCULAR_CONNECTION | typeof TRANSITIVE_ONLY;
+
+/**
+ * The data a const binding is tagged with: its value, when inlined.
+ */
+declare interface ConstBindingData {
+	/**
+	 * the inlined value
+	 */
+	value?: InlinedValue;
+}
 declare class ConstDependency extends NullDependency {
 	/**
 	 * Creates an instance of ConstDependency.
@@ -5680,7 +5707,7 @@ declare class ConstDependencyTemplate extends NullDependencyTemplate {
 /**
  * A class a serializer can be registered for; it finds one by an object's.
  */
-type Constructor = abstract new (...params: never[]) => object;
+type Constructor = abstract new (...params: never[]) => SerializedObject;
 declare class ConsumeSharedPlugin {
 	/**
 	 * Creates an instance of ConsumeSharedPlugin.
@@ -16772,8 +16799,11 @@ type JavascriptModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownJavascriptModuleBuildMeta;
 declare class JavascriptModulesPlugin {
-	constructor(options?: object);
-	options: object;
+	/**
+	 * Creates the plugin, which takes no options.
+	 */
+	constructor(options?: Record<string, never>);
+	options: Record<string, never>;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -18262,7 +18292,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		Expression,
 		Set<DestructuringAssignmentProperty>
 	>;
-	currentTagData?: TagData;
+	currentTagData?: exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes];
 	magicCommentContext: ContextImport;
 
 	/**
@@ -20303,20 +20333,18 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Returns tag data, typed by the tag it was stored under.
 	 */
-	getTagData<T extends TagData = TagData>(
-		name: string,
-		tag: symbol | Tag<T>
-	): undefined | T;
+	getTagData<
+		T extends exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes] =
+			exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
+	>(name: string, tag: symbol | Tag<T>): undefined | T;
 
 	/**
 	 * Processes the provided name.
 	 */
-	tagVariable<T extends TagData = TagData>(
-		name: string,
-		tag: symbol | Tag<T>,
-		data?: T,
-		flags?: 0 | 1 | 4 | 2
-	): void;
+	tagVariable<
+		T extends exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes] =
+			exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
+	>(name: string, tag: symbol | Tag<T>, data?: T, flags?: 0 | 1 | 4 | 2): void;
 
 	/**
 	 * Processes the provided name.
@@ -20930,7 +20958,9 @@ type JavascriptParserState = exports.KnownParserState & {
 	module: Built<JavascriptNormalModule>;
 } & Record<string, any> &
 	exports.KnownJavascriptParserState;
-type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
+type JavascriptParserTag<
+	T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
+> = symbol & { readonly __tagData?: T };
 type JavascriptProcessOptions = JavascriptReadOptions &
 	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
 
@@ -23249,6 +23279,119 @@ declare interface LiveBinding {
 	 */
 	registered: Set<string>;
 }
+
+/**
+ * A module-level declaration an export may name: a `let` or `var` statement, or a
+ * function or class, whose binding stays declared where it is. It is read by id,
+ * and compared by where it starts, which a preparsed AST's view keeps.
+ */
+declare interface LiveDeclaration {
+	/**
+	 * the declaration
+	 */
+	node: number;
+
+	/**
+	 * its `NodeType`
+	 */
+	type: number;
+
+	/**
+	 * a variable declaration's kind, `""` for others
+	 */
+	kind: string;
+
+	/**
+	 * where it starts
+	 */
+	start: number;
+
+	/**
+	 * where it ends
+	 */
+	end: number;
+}
+
+/**
+ * The occurrences of the names one claimed declaration binds, gathered while the
+ * module is walked.
+ */
+declare interface LiveExportGroup {
+	/**
+	 * the claimed declaration
+	 */
+	declaration: LiveDeclaration;
+
+	/**
+	 * one entry per name it binds
+	 */
+	names: LiveExportReferences[];
+
+	/**
+	 * flat triples of the occurrences renaming takes, of all its names
+	 */
+	occurrences: number[];
+
+	/**
+	 * where each of those starts
+	 */
+	starts: Set<number>;
+
+	/**
+	 * flat triples of where the module mirrors a write instead, of all its names
+	 */
+	mirrors: number[];
+
+	/**
+	 * where each of those starts, with its name and kind
+	 */
+	mirrorKeys: Set<string>;
+
+	/**
+	 * whether anything but its declaration assigns a name, the only way its copy can go stale
+	 */
+	written: boolean;
+
+	/**
+	 * whether the walk saw each `let` or `const` declarator, which a mirroring module needs
+	 */
+	declared: boolean;
+
+	/**
+	 * where a `let` or class declaration starts, before which a use throws; -1 for others
+	 */
+	lexicalStart: number;
+
+	/**
+	 * whether the module uses a `let` or class above its declaration, where it must throw
+	 */
+	earlyUse: boolean;
+}
+
+/**
+ * The occurrences of one name of a claimed declaration.
+ */
+declare interface LiveExportReferences {
+	/**
+	 * the declared name
+	 */
+	name: string;
+
+	/**
+	 * {@link ESMLiveExportDependency.KINDS_PER_NAME} times the name's index in its group
+	 */
+	kindBase: number;
+
+	/**
+	 * the group it belongs to
+	 */
+	group: LiveExportGroup;
+
+	/**
+	 * the `var` declarators of the name the walk saw
+	 */
+	varDeclarators: number;
+}
 declare interface LoadScriptCompilationHooks {
 	createScript: SyncWaterfallHook<[string, Chunk], string>;
 }
@@ -24169,6 +24312,10 @@ declare interface ManifestPluginOptions {
 	 * A function that receives the manifest object and returns the manifest string.
 	 */
 	serialize?: (manifest: ManifestObject) => string;
+}
+declare interface MapIterator<T> extends IteratorObject<T, undefined> {
+	[Symbol.iterator](): MapIterator<T>;
+	[Symbol.dispose](): void;
 }
 declare interface MapOptions {
 	/**
@@ -25179,6 +25326,7 @@ type MergedDefinitionNode =
 	  >[]
 	| Map<string, MergedDefinitionNode>;
 type Meta = exports.KnownMeta & Record<symbol, string[]> & Record<string, any>;
+type MetaKey = Module | Dependency;
 declare class MinChunkSizePlugin {
 	/**
 	 * Creates an instance of MinChunkSizePlugin.
@@ -26578,12 +26726,12 @@ declare class ModuleGraph {
 	/**
 	 * Returns metadata.
 	 */
-	getMeta(thing: object): Meta;
+	getMeta(thing: MetaKey): Meta;
 
 	/**
 	 * Gets meta if existing.
 	 */
-	getMetaIfExisting(thing: object): undefined | Meta;
+	getMetaIfExisting(thing: MetaKey): undefined | Meta;
 
 	/**
 	 * Processes the provided cache stage.
@@ -28429,6 +28577,11 @@ declare interface NormalizedModules {
 type NormalizedStatsOptions = exports.KnownNormalizedStatsOptions &
 	Omit<StatsOptions, keyof exports.KnownNormalizedStatsOptions> &
 	Record<string, any>;
+
+/**
+ * The marker a serializer throws, and the registry stores, for a class that cannot be serialized.
+ */
+declare abstract class NotSerializable {}
 declare class NullDependency extends Dependency {
 	constructor();
 	static Template: typeof NullDependencyTemplate;
@@ -28590,7 +28743,7 @@ declare interface ObjectEncodingOptionsResolver {
  * Defines the object serializer type used by this module.
  * Methods, so a serializer may narrow `value` to the class it is registered for.
  */
-declare interface ObjectSerializer<T extends object = object> {
+declare interface ObjectSerializer<T extends object = SerializedObject> {
 	serialize(
 		value: T,
 		context: ObjectSerializerContextObjectMiddlewareObject_2<
@@ -33520,7 +33673,7 @@ declare class Reference {
 	from: Scope;
 	resolved?: Variable;
 }
-type ReferenceableItem = string | object;
+type ReferenceableItem = string | SerializedObject;
 declare interface ReferencedCall {
 	/**
 	 * member path of the called method
@@ -33855,6 +34008,28 @@ declare class RequestShortener {
 	 * when one is provided.
 	 */
 	shorten(request?: null | string): undefined | null | string;
+}
+
+/**
+ * Per-`const NAME = require(LITERAL)` binding state used to forward
+ * member-access references on `NAME` to the `CommonJsRequireDependency`
+ * created for the `require()` call.
+ */
+declare interface RequireBindingData {
+	/**
+	 * request passed to `require()`
+	 */
+	request: string;
+
+	/**
+	 * mutable list, pushed to as `NAME.x.y` accesses are walked; null means the whole namespace is used. Separate from `dep` so a deferred require (walked after accesses on `NAME`) still collects them; becomes the dep's shared list on creation.
+	 */
+	referencedExports: null | (string[] | ReferencedCall)[];
+
+	/**
+	 * dependency for the `require()` call, null until the `require()` is walked; kept so a later whole-namespace use can null its list directly
+	 */
+	dep: null | CommonJsRequireDependency;
 }
 
 /**
@@ -36787,6 +36962,46 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 	  };
 
 /**
+ * An array the serializer writes, by index: a type extending `Array` would print invalid in `types.d.ts`.
+ */
+declare interface SerializedArray {
+	[index: number]: ComplexSerializableType;
+	readonly length: number;
+}
+
+/**
+ * A map the serializer writes.
+ */
+declare interface SerializedMap extends Map<
+	ComplexSerializableType,
+	ComplexSerializableType
+> {
+	[Symbol.iterator](): MapIterator<
+		[ComplexSerializableType, ComplexSerializableType]
+	>;
+}
+type SerializedObject =
+	| object
+	| exports.KnownSerializedObjectTypes[keyof exports.KnownSerializedObjectTypes];
+
+/**
+ * A plain object the serializer writes, by key.
+ */
+declare interface SerializedRecord {
+	[index: string]: ComplexSerializableType;
+}
+
+/**
+ * A set the serializer writes.
+ */
+declare interface SerializedSet extends Set<ComplexSerializableType> {
+	/**
+	 * Iterates over values in the set.
+	 */
+	[Symbol.iterator](): SetIterator<ComplexSerializableType>;
+}
+
+/**
  * Represents Serializer.
  */
 declare abstract class Serializer<DeserializedValue, SerializedValue, Context> {
@@ -39358,16 +39573,15 @@ declare interface SyntheticDependencyLocation {
 }
 declare const TOMBSTONE: unique symbol;
 declare const TRANSITIVE_ONLY: unique symbol;
-type Tag<T = TagData> = symbol & { readonly __tagData?: T };
-type TagData =
-	object | exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes];
+type Tag<T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]> =
+	symbol & { readonly __tagData?: T };
 
 /**
  * Defines the tag info type used by this module.
  */
 declare interface TagInfo {
-	tag: Tag<TagData>;
-	data?: TagData;
+	tag: Tag<exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]>;
+	data?: exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes];
 	next?: TagInfo;
 }
 type Tail<T> = T extends readonly [infer _First, ...infer R] ? R : T;
@@ -43098,6 +43312,63 @@ declare namespace exports {
 	}
 
 	/**
+	 * The objects webpack's own serializers write, one property per kind of object.
+	 * Their containers are named interfaces: a recursive type can only be deferred through one.
+	 * A plugin types the classes it registers by declaration merging: `declare module "webpack" { interface KnownSerializedObjectTypes { myClass: MyClass } }`.
+	 */
+	export interface KnownSerializedObjectTypes {
+		/**
+		 * a plain object, with or without a prototype
+		 */
+		object: SerializedRecord;
+
+		/**
+		 * an array
+		 */
+		array: SerializedArray;
+
+		/**
+		 * a map
+		 */
+		map: SerializedMap;
+
+		/**
+		 * a set
+		 */
+		set: SerializedSet;
+
+		/**
+		 * a date
+		 */
+		date: Date;
+
+		/**
+		 * a regular expression
+		 */
+		regExp: RegExp;
+
+		/**
+		 * an error, of any built-in error class
+		 */
+		error: Error;
+
+		/**
+		 * a source of `webpack-sources`
+		 */
+		source: Source;
+
+		/**
+		 * a position of the JavaScript parser
+		 */
+		parserPosition: ParserPosition;
+
+		/**
+		 * an instance of a class passed to `makeSerializable`
+		 */
+		serializable: SerializingInstance;
+	}
+
+	/**
 	 * Defines the known stats asset type used by this module.
 	 * A plugin types its own stats fields by declaration merging: `declare module "webpack" { interface KnownStatsAsset { myField?: MyType } }`.
 	 */
@@ -43516,6 +43787,21 @@ declare namespace exports {
 		 * a declaration renamed to avoid a clash with webpack's runtime names
 		 */
 		compatibility: CompatibilitySettings;
+
+		/**
+		 * a binding of a `require()` call's result
+		 */
+		requireBinding: RequireBindingData;
+
+		/**
+		 * the references of a live ESM export
+		 */
+		liveExport: LiveExportReferences;
+
+		/**
+		 * a const binding, with its value when inlined
+		 */
+		constBinding: ConstBindingData;
 	}
 
 	/**
@@ -45821,7 +46107,7 @@ declare namespace exports {
 				loader: (request: string) => boolean | Promise<boolean>
 			) => void;
 			export const registerNotSerializable: (Constructor: Constructor) => void;
-			export const NOT_SERIALIZABLE: object;
+			export const NOT_SERIALIZABLE: NotSerializable;
 			export const buffersSerializer: Serializer<
 				ComplexSerializableType,
 				BufferSerializableType[],
