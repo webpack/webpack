@@ -24723,6 +24723,7 @@ declare abstract class MinifierVariable extends Variable {
 	export: number;
 	mangledName: null | string;
 	referenceCount: number;
+	referencedInClosure: boolean;
 	written: boolean;
 	writes: number;
 	unreachedWrites: number;
@@ -39718,6 +39719,11 @@ declare interface TreeNames {
 	 * the names mangling must not give, which an edit that sets a name adds to
 	 */
 	reserved: null | Set<string>;
+
+	/**
+	 * whether script bindings or a name cache need global property reads
+	 */
+	needsGlobalNames: boolean;
 
 	/**
 	 * whether mangling renames the definitions, false where every name prints as written

@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Speed up the JavaScript minifier on functions with many aliases.
+Speed up JavaScript minification for captured aliases and wrapped scripts.
