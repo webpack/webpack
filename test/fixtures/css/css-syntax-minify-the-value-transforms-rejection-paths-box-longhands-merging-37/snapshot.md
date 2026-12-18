@@ -31,7 +31,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transition:Opacity.2s.1s}
+a{transition:opacity.2s.1s}
 ```
 
 ## prints {"mode":"copy"}: code

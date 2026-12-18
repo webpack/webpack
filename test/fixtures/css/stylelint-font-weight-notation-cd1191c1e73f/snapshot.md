@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{font-weight:INITIAL}
+a{font-weight:initial}
 ```
 
 ## prints {"mode":"copy"}: code

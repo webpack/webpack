@@ -35,7 +35,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{background:linear-gradient(RED 0% 50%,blue)}
+a{background:linear-gradient(red 0% 50%,blue)}
 ```
 
 ## prints {"mode":"copy"}: code

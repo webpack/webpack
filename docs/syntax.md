@@ -55,7 +55,7 @@ Every language's printer follows one split: plugins decide what the output says,
 - **The printer decides nothing about content.** Case folding, a quote choice, a number's spelling and a dropped or merged node are a plugin's. A `minify` branch in a node printer that changes more than separators breaks this policy.
 - **A print that turns no plugin on loads none**: prove it by counting loaded modules.
 
-No language follows this fully yet. CSS plugins rewrite a node's printed text rather than the node, and both CSS emitters still rewrite content (`beautifyIdent`, `beautifyNumericToken`, the `minify` branches of the node printers). Close a gap without changing output unless the change is the point.
+No language follows this fully yet. CSS plugins rewrite a node's printed text rather than the node. Case folding is the printer's in every mode, since CSS matches keywords ASCII case-insensitively: `foldIdent` lowercases an identifier the same way for minify and beautify, before the compression plugin sees it. Number spelling is still split (`beautifyNumericToken`, the compression plugin's numbers). Close a gap without changing output unless the change is the point.
 
 ## Shared names
 

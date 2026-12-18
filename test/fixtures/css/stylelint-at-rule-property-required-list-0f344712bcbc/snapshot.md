@@ -29,7 +29,7 @@ Stylesheet[0,55]
 ## prints {"mode":"minify"}: code
 
 ```
-@font-face{font-display:AUTO;font-family:ARVO}
+@font-face{font-display:auto;font-family:ARVO}
 ```
 
 ## prints {"mode":"copy"}: code

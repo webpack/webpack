@@ -1,185 +1,3 @@
-## prints {"mode":"beautify"}: code
-
-```
-@media screen and (min-width: 1px) {
-  .MyClass#MyId:hover::before:dir(rtl):nth-child(2n of .Item[DATA-X="Value" I]) {
-    color: #aabbcc;
-    color: rgb(0, 0, 0);
-    color: color-mix(in srgb, red 50%, blue);
-    background: linear-gradient(to right, red, blue);
-    border: 1px solid red;
-    display: block;
-    width: calc(pi * 1px + 1em);
-    margin: auto;
-    transform: rotate(45deg) translateX(1px);
-    font-family: MyFont, sans-serif;
-    animation: MyAnimation 1s linear both;
-    unknown: 1Q 2kHz 3Hz 4cqw 5rcap 6Foo 7MHz;
-  }
-}
-@keyframes MyAnimation {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@container Card (width > 1px) and style(--Theme: RED) {
-  .CaseSensitive {
-    color: CURRENTCOLOR;
-  }
-}
-@font-face {
-  font-family: MyFont;
-  font-display: swap;
-}
-@counter-style MyCounter {
-  system: cyclic;
-  symbols: "A";
-}
-@counter-style MyCounter2 {
-  system: extends MyCounter;
-}
-a {
-  grid-template-columns: repeat(auto-fit, minmax(1px, 1fr));
-}
-@page MyPage:left {
-  color: red;
-}
-@scope (.MyClass:hover) to (.Other:focus) {
-  a {
-    color: red;
-  }
-}
-.Lang:lang(en-us, de) {
-  animation-name: none;
-  counter-increment: none;
-  container: Card / inline-size scroll-state;
-  grid-row: span MyLine;
-  list-style-type: none;
-}
-
-```
-
-## prints {"mode":"minify"}: code
-
-```
-@media screen and (width>=1px){.MyClass#MyId:hover:before:dir(RTL):nth-child(2N OF .Item[DATA-X=Value I]){color:#000;color:color(srgb .5 0 .5);background:linear-gradient(90deg,RED,BLUE);border:1px solid red;display:block;width:calc(PI*1px + 1em);margin:AUTO;transform:rotate(45deg)translate(1px);font-family:MyFont,SANS-SERIF;animation:MyAnimation 1s LINEAR BOTH;unknown:1q 2kHz 3Hz 4cqw 5rcap 6foo 7mhz}}@keyframes MyAnimation{0%{opacity:0}TO{opacity:1}}@container Card (width>1px) AND STYLE(--Theme: RED){.CaseSensitive{color:currentcolor}}@font-face{font-family:MyFont;font-display:SWAP}@counter-style MyCounter{system:CYCLIC;symbols:"A"}@counter-style MyCounter2{system:EXTENDS MyCounter}a{grid-template-columns:repeat(AUTO-FIT,minmax(1px,1fr))}@page MyPage:LEFT{color:red}@scope(.MyClass:hover) TO (.Other:focus){a{color:red}}.Lang:lang(EN-US,DE){counter-increment:NONE;grid-row:SPAN MyLine;list-style-type:NONE;animation-name:NONE;container:Card/INLINE-SIZE SCROLL-STATE}
-```
-
-## prints {"mode":"beautify","transforms":{"foldCase":false},"source":"input.css"}: code
-
-```
-@MEDIA SCREEN AND (MIN-WIDTH: 1PX) {
-  .MyClass#MyId:HOVER::BEFORE:DIR(RTL):NTH-CHILD(2N OF .Item[DATA-X="Value" I]) {
-    COLOR: #AABBCC;
-    COLOR: RGB(0, 0, 0);
-    COLOR: COLOR-MIX(IN SRGB, RED 50%, BLUE);
-    BACKGROUND: LINEAR-GRADIENT(TO RIGHT, RED, BLUE);
-    BORDER: 1PX SOLID RED;
-    DISPLAY: BLOCK;
-    WIDTH: CALC(PI * 1PX + 1EM);
-    MARGIN: AUTO;
-    TRANSFORM: ROTATE(45DEG) translatex(1PX);
-    FONT-FAMILY: MyFont, SANS-SERIF;
-    ANIMATION: MyAnimation 1S LINEAR BOTH;
-    UNKNOWN: 1q 2KHZ 3Hz 4CQW 5RCAP 6Foo 7MHz;
-  }
-}
-@KEYFRAMES MyAnimation {
-  FROM {
-    OPACITY: 0;
-  }
-  TO {
-    OPACITY: 1;
-  }
-}
-@CONTAINER Card (WIDTH > 1PX) AND STYLE(--Theme: RED) {
-  .CaseSensitive {
-    COLOR: CURRENTCOLOR;
-  }
-}
-@FONT-FACE {
-  FONT-FAMILY: MyFont;
-  FONT-DISPLAY: SWAP;
-}
-@COUNTER-STYLE MyCounter {
-  SYSTEM: CYCLIC;
-  SYMBOLS: "A";
-}
-@COUNTER-STYLE MyCounter2 {
-  SYSTEM: EXTENDS MyCounter;
-}
-a {
-  GRID-TEMPLATE-COLUMNS: REPEAT(AUTO-FIT, MINMAX(1PX, 1FR));
-}
-@PAGE MyPage:LEFT {
-  COLOR: RED;
-}
-@SCOPE (.MyClass:HOVER) TO (.Other:FOCUS) {
-  a {
-    COLOR: RED;
-  }
-}
-.Lang:LANG(EN-US, DE) {
-  ANIMATION-NAME: NONE;
-  COUNTER-INCREMENT: NONE;
-  CONTAINER: Card / INLINE-SIZE SCROLL-STATE;
-  GRID-ROW: SPAN MyLine;
-  LIST-STYLE-TYPE: NONE;
-}
-
-```
-
-## prints {"mode":"minify","source":"input.css"}: code
-
-```
-@media screen and (width>=1px){.MyClass#MyId:hover:before:dir(RTL):nth-child(2N OF .Item[DATA-X=Value I]){color:#000;color:color(srgb .5 0 .5);background:linear-gradient(90deg,RED,BLUE);border:1px solid red;display:block;width:calc(PI*1px + 1em);margin:AUTO;transform:rotate(45deg)translate(1px);font-family:MyFont,SANS-SERIF;animation:MyAnimation 1s LINEAR BOTH;unknown:1q 2kHz 3Hz 4cqw 5rcap 6foo 7mhz}}@keyframes MyAnimation{0%{opacity:0}TO{opacity:1}}@container Card (width>1px) AND STYLE(--Theme: RED){.CaseSensitive{color:currentcolor}}@font-face{font-family:MyFont;font-display:SWAP}@counter-style MyCounter{system:CYCLIC;symbols:"A"}@counter-style MyCounter2{system:EXTENDS MyCounter}a{grid-template-columns:repeat(AUTO-FIT,minmax(1px,1fr))}@page MyPage:LEFT{color:red}@scope(.MyClass:hover) TO (.Other:focus){a{color:red}}.Lang:lang(EN-US,DE){counter-increment:NONE;grid-row:SPAN MyLine;list-style-type:NONE;animation-name:NONE;container:Card/INLINE-SIZE SCROLL-STATE}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@MEDIA SCREEN AND (MIN-WIDTH: 1PX) {
-  .MyClass#MyId:HOVER::BEFORE:DIR(RTL):NTH-CHILD(2N OF .Item[DATA-X="Value" I]) {
-    COLOR: #AABBCC;
-    COLOR: RGB(0, 0, 0);
-    COLOR: COLOR-MIX(IN SRGB, RED 50%, BLUE);
-    BACKGROUND: LINEAR-GRADIENT(TO RIGHT, RED, BLUE);
-    BORDER: 1PX SOLID RED;
-    DISPLAY: BLOCK;
-    WIDTH: CALC(PI * 1PX + 1EM);
-    MARGIN: AUTO;
-    TRANSFORM: ROTATE(45DEG) translatex(1PX);
-    FONT-FAMILY: MyFont, SANS-SERIF;
-    ANIMATION: MyAnimation 1S LINEAR BOTH;
-    UNKNOWN: 1q 2KHZ 3Hz 4CQW 5RCAP 6Foo 7MHz;
-  }
-}
-@KEYFRAMES MyAnimation {
-  FROM { OPACITY: 0; }
-  TO { OPACITY: 1; }
-}
-@CONTAINER Card (WIDTH > 1PX) AND STYLE(--Theme: RED) {
-  .CaseSensitive { COLOR: CURRENTCOLOR; }
-}
-@FONT-FACE { FONT-FAMILY: MyFont; FONT-DISPLAY: SWAP; }
-@COUNTER-STYLE MyCounter { SYSTEM: CYCLIC; SYMBOLS: "A"; }
-@COUNTER-STYLE MyCounter2 { SYSTEM: EXTENDS MyCounter; }
-a { GRID-TEMPLATE-COLUMNS: REPEAT(AUTO-FIT, MINMAX(1PX, 1FR)); }
-@PAGE MyPage:LEFT { COLOR: RED; }
-@SCOPE (.MyClass:HOVER) TO (.Other:FOCUS) { a { COLOR: RED; } }
-.Lang:LANG(EN-US, DE) {
-  ANIMATION-NAME: NONE;
-  COUNTER-INCREMENT: NONE;
-  CONTAINER: Card / INLINE-SIZE SCROLL-STATE;
-  GRID-ROW: SPAN MyLine;
-  LIST-STYLE-TYPE: NONE;
-}
-
-```
-
 ## tokenizes: tokens
 
 ```
@@ -449,4 +267,186 @@ Stylesheet[0,1220]
       value[2]: Ident[1185,1191] value="MyLine"
     declarations[4]: Declaration[1195,1216] name="LIST-STYLE-TYPE" name[1195,1210] value[1212,1216]
       value: Ident[1212,1216] value="NONE"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (min-width: 1px) {
+  .MyClass#MyId:hover::before:dir(rtl):nth-child(2n of .Item[DATA-X="Value" I]) {
+    color: #aabbcc;
+    color: rgb(0, 0, 0);
+    color: color-mix(in srgb, red 50%, blue);
+    background: linear-gradient(to right, red, blue);
+    border: 1px solid red;
+    display: block;
+    width: calc(pi * 1px + 1em);
+    margin: auto;
+    transform: rotate(45deg) translateX(1px);
+    font-family: MyFont, sans-serif;
+    animation: MyAnimation 1s linear both;
+    unknown: 1Q 2kHz 3Hz 4cqw 5rcap 6Foo 7MHz;
+  }
+}
+@keyframes MyAnimation {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@container Card (width > 1px) and style(--Theme: RED) {
+  .CaseSensitive {
+    color: CURRENTCOLOR;
+  }
+}
+@font-face {
+  font-family: MyFont;
+  font-display: swap;
+}
+@counter-style MyCounter {
+  system: cyclic;
+  symbols: "A";
+}
+@counter-style MyCounter2 {
+  system: extends MyCounter;
+}
+a {
+  grid-template-columns: repeat(auto-fit, minmax(1px, 1fr));
+}
+@page MyPage:left {
+  color: red;
+}
+@scope (.MyClass:hover) to (.Other:focus) {
+  a {
+    color: red;
+  }
+}
+.Lang:lang(en-us, de) {
+  animation-name: none;
+  counter-increment: none;
+  container: Card / inline-size scroll-state;
+  grid-row: span MyLine;
+  list-style-type: none;
+}
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media screen and (width>=1px){.MyClass#MyId:hover:before:dir(RTL):nth-child(2N OF .Item[DATA-X=Value I]){color:#000;color:color(srgb .5 0 .5);background:linear-gradient(90deg,red,blue);border:1px solid red;display:block;width:calc(pi*1px + 1em);margin:auto;transform:rotate(45deg)translate(1px);font-family:MyFont,sans-serif;animation:MyAnimation 1s linear both;unknown:1q 2kHz 3Hz 4cqw 5rcap 6foo 7mhz}}@keyframes MyAnimation{0%{opacity:0}TO{opacity:1}}@container Card (width>1px) AND STYLE(--Theme: RED){.CaseSensitive{color:currentcolor}}@font-face{font-family:MyFont;font-display:swap}@counter-style MyCounter{system:cyclic;symbols:"A"}@counter-style MyCounter2{system:extends MyCounter}a{grid-template-columns:repeat(auto-fit,minmax(1px,1fr))}@page MyPage:LEFT{color:red}@scope(.MyClass:hover) TO (.Other:focus){a{color:red}}.Lang:lang(EN-US,DE){counter-increment:none;grid-row:span MyLine;list-style-type:none;animation-name:none;container:Card/inline-size scroll-state}
+```
+
+## prints {"mode":"beautify","transforms":{"foldCase":false},"source":"input.css"}: code
+
+```
+@MEDIA SCREEN AND (MIN-WIDTH: 1PX) {
+  .MyClass#MyId:HOVER::BEFORE:DIR(RTL):NTH-CHILD(2N OF .Item[DATA-X="Value" I]) {
+    COLOR: #AABBCC;
+    COLOR: RGB(0, 0, 0);
+    COLOR: COLOR-MIX(IN SRGB, RED 50%, BLUE);
+    BACKGROUND: LINEAR-GRADIENT(TO RIGHT, RED, BLUE);
+    BORDER: 1PX SOLID RED;
+    DISPLAY: BLOCK;
+    WIDTH: CALC(PI * 1PX + 1EM);
+    MARGIN: AUTO;
+    TRANSFORM: ROTATE(45DEG) translatex(1PX);
+    FONT-FAMILY: MyFont, SANS-SERIF;
+    ANIMATION: MyAnimation 1S LINEAR BOTH;
+    UNKNOWN: 1q 2KHZ 3Hz 4CQW 5RCAP 6Foo 7MHz;
+  }
+}
+@KEYFRAMES MyAnimation {
+  FROM {
+    OPACITY: 0;
+  }
+  TO {
+    OPACITY: 1;
+  }
+}
+@CONTAINER Card (WIDTH > 1PX) AND STYLE(--Theme: RED) {
+  .CaseSensitive {
+    COLOR: CURRENTCOLOR;
+  }
+}
+@FONT-FACE {
+  FONT-FAMILY: MyFont;
+  FONT-DISPLAY: SWAP;
+}
+@COUNTER-STYLE MyCounter {
+  SYSTEM: CYCLIC;
+  SYMBOLS: "A";
+}
+@COUNTER-STYLE MyCounter2 {
+  SYSTEM: EXTENDS MyCounter;
+}
+a {
+  GRID-TEMPLATE-COLUMNS: REPEAT(AUTO-FIT, MINMAX(1PX, 1FR));
+}
+@PAGE MyPage:LEFT {
+  COLOR: RED;
+}
+@SCOPE (.MyClass:HOVER) TO (.Other:FOCUS) {
+  a {
+    COLOR: RED;
+  }
+}
+.Lang:LANG(EN-US, DE) {
+  ANIMATION-NAME: NONE;
+  COUNTER-INCREMENT: NONE;
+  CONTAINER: Card / INLINE-SIZE SCROLL-STATE;
+  GRID-ROW: SPAN MyLine;
+  LIST-STYLE-TYPE: NONE;
+}
+
+```
+
+## prints {"mode":"minify","source":"input.css"}: code
+
+```
+@media screen and (width>=1px){.MyClass#MyId:hover:before:dir(RTL):nth-child(2N OF .Item[DATA-X=Value I]){color:#000;color:color(srgb .5 0 .5);background:linear-gradient(90deg,red,blue);border:1px solid red;display:block;width:calc(pi*1px + 1em);margin:auto;transform:rotate(45deg)translate(1px);font-family:MyFont,sans-serif;animation:MyAnimation 1s linear both;unknown:1q 2kHz 3Hz 4cqw 5rcap 6foo 7mhz}}@keyframes MyAnimation{0%{opacity:0}TO{opacity:1}}@container Card (width>1px) AND STYLE(--Theme: RED){.CaseSensitive{color:currentcolor}}@font-face{font-family:MyFont;font-display:swap}@counter-style MyCounter{system:cyclic;symbols:"A"}@counter-style MyCounter2{system:extends MyCounter}a{grid-template-columns:repeat(auto-fit,minmax(1px,1fr))}@page MyPage:LEFT{color:red}@scope(.MyClass:hover) TO (.Other:focus){a{color:red}}.Lang:lang(EN-US,DE){counter-increment:none;grid-row:span MyLine;list-style-type:none;animation-name:none;container:Card/inline-size scroll-state}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@MEDIA SCREEN AND (MIN-WIDTH: 1PX) {
+  .MyClass#MyId:HOVER::BEFORE:DIR(RTL):NTH-CHILD(2N OF .Item[DATA-X="Value" I]) {
+    COLOR: #AABBCC;
+    COLOR: RGB(0, 0, 0);
+    COLOR: COLOR-MIX(IN SRGB, RED 50%, BLUE);
+    BACKGROUND: LINEAR-GRADIENT(TO RIGHT, RED, BLUE);
+    BORDER: 1PX SOLID RED;
+    DISPLAY: BLOCK;
+    WIDTH: CALC(PI * 1PX + 1EM);
+    MARGIN: AUTO;
+    TRANSFORM: ROTATE(45DEG) translatex(1PX);
+    FONT-FAMILY: MyFont, SANS-SERIF;
+    ANIMATION: MyAnimation 1S LINEAR BOTH;
+    UNKNOWN: 1q 2KHZ 3Hz 4CQW 5RCAP 6Foo 7MHz;
+  }
+}
+@KEYFRAMES MyAnimation {
+  FROM { OPACITY: 0; }
+  TO { OPACITY: 1; }
+}
+@CONTAINER Card (WIDTH > 1PX) AND STYLE(--Theme: RED) {
+  .CaseSensitive { COLOR: CURRENTCOLOR; }
+}
+@FONT-FACE { FONT-FAMILY: MyFont; FONT-DISPLAY: SWAP; }
+@COUNTER-STYLE MyCounter { SYSTEM: CYCLIC; SYMBOLS: "A"; }
+@COUNTER-STYLE MyCounter2 { SYSTEM: EXTENDS MyCounter; }
+a { GRID-TEMPLATE-COLUMNS: REPEAT(AUTO-FIT, MINMAX(1PX, 1FR)); }
+@PAGE MyPage:LEFT { COLOR: RED; }
+@SCOPE (.MyClass:HOVER) TO (.Other:FOCUS) { a { COLOR: RED; } }
+.Lang:LANG(EN-US, DE) {
+  ANIMATION-NAME: NONE;
+  COUNTER-INCREMENT: NONE;
+  CONTAINER: Card / INLINE-SIZE SCROLL-STATE;
+  GRID-ROW: SPAN MyLine;
+  LIST-STYLE-TYPE: NONE;
+}
+
 ```

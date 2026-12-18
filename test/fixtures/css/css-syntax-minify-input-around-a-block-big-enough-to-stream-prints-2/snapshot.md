@@ -69,8 +69,8 @@ margin: 1698px;
 ## prints {"mode":"minify"}: code
 
 ```
-length 59654, sha256 97ef01e1dc58266a
-@layer x{@media print{@layer X{A{color:color-mix(IN SRGB,#123,RED)}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;mar
+length 59654, sha256 caae4faea66508a3
+@layer x{@media print{@layer X{A{color:color-mix(in srgb,#123,red)}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;mar
 …
 x}.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{b:c;b\:c}}}
 ```

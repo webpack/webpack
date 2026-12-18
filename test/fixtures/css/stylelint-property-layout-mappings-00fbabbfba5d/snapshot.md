@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transition-property:MARGIN-LEFT}
+a{transition-property:margin-left}
 ```
 
 ## prints {"mode":"copy"}: code

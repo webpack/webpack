@@ -1965,11 +1965,7 @@ describe("CssSyntax — beautifying the parsing corpus", () => {
 
 	// Canonical casing can expose duplicate declarations; equivalent string
 	// quotes can also tie for shortest. Record both spellings in those cases.
-	const distinctMinifiedForms = new Set([
-		"function.css",
-		"urls.css",
-		"values.css"
-	]);
+	const distinctMinifiedForms = new Set(["urls.css", "values.css"]);
 	for (const [name, code] of cases) {
 		it(`should minify "${name}" from either form`, () => {
 			const direct = print(code, "minify");
@@ -2860,7 +2856,7 @@ describe("CssSyntax minify — input around a block big enough to stream", () =>
 			"css-syntax-minify-input-around-a-block-big-enough-to-stream-prints-2",
 			{ environment: { browsers: ["chrome 100"] } },
 			59668,
-			"de61e70d773e560c",
+			"aeca7a668959f6bc",
 			"@layer x{@media print{@layer X{A{color:#88111a;color:color-m"
 		],
 		[

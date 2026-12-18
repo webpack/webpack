@@ -216,13 +216,13 @@ Stylesheet[0,824]
 ## prints {"mode":"minify"}: code
 
 ```
-@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:ImportedColor;border-color:red;outline-color:red;width:localSize;height:importedSize;animation-duration:calc(importedSize*2);display:block;bottom:OtherSize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localSize}@scope([class=card]) to (.card .after){.card{color:importedname}}
+@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:importedcolor;border-color:red;outline-color:red;width:localsize;height:importedsize;animation-duration:calc(importedsize*2);display:block;bottom:othersize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localsize}@scope([class=card]) to (.card .after){.card{color:importedname}}
 ```
 
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:ImportedColor;border-color:red;outline-color:red;width:localSize;height:importedSize;animation-duration:calc(importedSize*2);display:block;bottom:OtherSize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localSize}@scope([class=card]) to (.card .after){.card{color:importedname}}
+@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:importedcolor;border-color:red;outline-color:red;width:localsize;height:importedsize;animation-duration:calc(importedsize*2);display:block;bottom:othersize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localsize}@scope([class=card]) to (.card .after){.card{color:importedname}}
 ```
 
 ## prints {"mode":"copy"}: code

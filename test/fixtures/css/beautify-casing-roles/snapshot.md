@@ -1,64 +1,3 @@
-## prints {"mode":"beautify"}: code
-
-```
-a {
-  animation:
-    LINEAR 1s steps(2),
-    1s linear MyAnimation,
-    1s linear LINEAR,
-    INFINITE 1s 2,
-    1s infinite INFINITE;
-  transition:
-    opacity 1s ease,
-    --MyProperty 2s allow-discrete;
-  font: bold 400 12px BOLD;
-  font: oblique 20deg 12px MyFont;
-  font: 16px / normal serif;
-  font: 16px Some SERIF;
-  font: caption;
-}
-a:nth-child(2n + 01 of .OF#MyId):nth-child(odd of [title="OF"]):nth-child(2n of .Thing OF #Name):nth-child(999999999999999999999N) {
-}
-[I][a="I"][NS|Attr="BAR" I][a="bar" I] {
-}
-@supports (font-family: MyFont) and (color: red) and (--Theme: RED 1PX) {
-  a {
-    color: red;
-  }
-}
-
-```
-
-## prints {"mode":"minify"}: code
-
-```
-a{font:700 400 12px BOLD;font:OBLIQUE 20deg 12px MyFont;font:16px/NORMAL SERIF;font:16px Some SERIF;font:CAPTION;transition:OPACITY 1s,--MyProperty 2s ALLOW-DISCRETE;animation:LINEAR 1s steps(2),1s LINEAR MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) AND (COLOR:RED) AND (--Theme:RED 1px){a{color:red}}
-```
-
-## prints {"mode":"minify","source":"input.css"}: code
-
-```
-a{font:700 400 12px BOLD;font:OBLIQUE 20deg 12px MyFont;font:16px/NORMAL SERIF;font:16px Some SERIF;font:CAPTION;transition:OPACITY 1s,--MyProperty 2s ALLOW-DISCRETE;animation:LINEAR 1s steps(2),1s LINEAR MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) AND (COLOR:RED) AND (--Theme:RED 1px){a{color:red}}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-a {
-  animation: LINEAR 1S STEPS(2), 1S LINEAR MyAnimation, 1s linear LINEAR, INFINITE 1s 2, 1s infinite INFINITE;
-  transition: OPACITY 1S EASE, --MyProperty 2S ALLOW-DISCRETE;
-  font: BOLD 400 12PX BOLD;
-  font: OBLIQUE 20DEG 12PX MyFont;
-  font: 16PX / NORMAL SERIF;
-  font: 16PX Some SERIF;
-  font: CAPTION;
-}
-a:NTH-CHILD(2N + 01 OF .OF#MyId):NTH-CHILD(ODD OF [title="OF"]):NTH-CHILD(2N OF .Thing OF #Name):NTH-CHILD(999999999999999999999N) {}
-[I][a=I][NS|Attr=BAR I][a='bar'I] {}
-@supports (FONT-FAMILY: MyFont) AND (COLOR: RED) AND (--Theme: RED 1PX) { a { COLOR: RED; } }
-
-```
-
 ## tokenizes: tokens
 
 ```
@@ -245,4 +184,65 @@ Stylesheet[0,579]
       prelude[1]: Whitespace[560,561] value=" "
       declarations: Declaration[563,573] name="COLOR" name[563,568] value[570,573]
         value: Ident[570,573] value="RED"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+  animation:
+    LINEAR 1s steps(2),
+    1s linear MyAnimation,
+    1s linear LINEAR,
+    INFINITE 1s 2,
+    1s infinite INFINITE;
+  transition:
+    opacity 1s ease,
+    --MyProperty 2s allow-discrete;
+  font: bold 400 12px BOLD;
+  font: oblique 20deg 12px MyFont;
+  font: 16px / normal serif;
+  font: 16px Some SERIF;
+  font: caption;
+}
+a:nth-child(2n + 01 of .OF#MyId):nth-child(odd of [title="OF"]):nth-child(2n of .Thing OF #Name):nth-child(999999999999999999999N) {
+}
+[I][a="I"][NS|Attr="BAR" I][a="bar" I] {
+}
+@supports (font-family: MyFont) and (color: red) and (--Theme: RED 1PX) {
+  a {
+    color: red;
+  }
+}
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{font:700 400 12px BOLD;font:oblique 20deg 12px MyFont;font:16px/normal serif;font:16px Some SERIF;font:caption;transition:opacity 1s,--MyProperty 2s allow-discrete;animation:LINEAR 1s steps(2),1s linear MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) AND (COLOR:RED) AND (--Theme:RED 1px){a{color:red}}
+```
+
+## prints {"mode":"minify","source":"input.css"}: code
+
+```
+a{font:700 400 12px BOLD;font:oblique 20deg 12px MyFont;font:16px/normal serif;font:16px Some SERIF;font:caption;transition:opacity 1s,--MyProperty 2s allow-discrete;animation:LINEAR 1s steps(2),1s linear MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) AND (COLOR:RED) AND (--Theme:RED 1px){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+  animation: LINEAR 1S STEPS(2), 1S LINEAR MyAnimation, 1s linear LINEAR, INFINITE 1s 2, 1s infinite INFINITE;
+  transition: OPACITY 1S EASE, --MyProperty 2S ALLOW-DISCRETE;
+  font: BOLD 400 12PX BOLD;
+  font: OBLIQUE 20DEG 12PX MyFont;
+  font: 16PX / NORMAL SERIF;
+  font: 16PX Some SERIF;
+  font: CAPTION;
+}
+a:NTH-CHILD(2N + 01 OF .OF#MyId):NTH-CHILD(ODD OF [title="OF"]):NTH-CHILD(2N OF .Thing OF #Name):NTH-CHILD(999999999999999999999N) {}
+[I][a=I][NS|Attr=BAR I][a='bar'I] {}
+@supports (FONT-FAMILY: MyFont) AND (COLOR: RED) AND (--Theme: RED 1PX) { a { COLOR: RED; } }
+
 ```
