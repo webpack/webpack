@@ -23,9 +23,9 @@ const { compile, instantiate } = require("./compile");
 
 const ENTRY = path.join(__dirname, "js-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
-// The parse-error callback: no parse through the facade reaches it, so it
-// stays refused, a trap.
-const STUBS = ["reportParseError"];
+// Every function the parser reaches compiles: none stays a trap.
+/** @type {string[]} */
+const STUBS = [];
 
 const kValue = Symbol("value");
 const kRange = Symbol("range");
@@ -97,7 +97,13 @@ const loadJsParser = async (compiled) => {
 		try {
 			return call();
 		} catch (error) {
-			if (error instanceof WebAssembly.RuntimeError) wasm = instantiate(module);
+			// Running out of stack leaves the instance mid-parse too, a trap or not.
+			if (
+				error instanceof WebAssembly.RuntimeError ||
+				error instanceof RangeError
+			) {
+				wasm = instantiate(module);
+			}
 			throw error;
 		}
 	};
@@ -222,86 +228,108 @@ const loadJsParser = async (compiled) => {
 		 * @param {string} input a program
 		 * @param {number=} pos where it starts
 		 * @param {import("../../lib/javascript/syntax-parser").JavascriptParseOptions=} options what to read it as
-		 * @returns {number} the program node
+		 * @returns {number | undefined} the program node, none where an error the callback was told of stopped the parse
 		 */
-		parseProgram: (input, pos = 0, options = {}) => {
-			const collected = options.comments;
-			/** @type {{ type: "Block" | "Line", start: number, end: number, value: string }[]} */
-			const lentComments = [];
-			const reported = Array.isArray(options.onComment)
-				? options.onComment
-				: undefined;
-			/** @type {ReportedComment[]} */
-			const lentReported = [];
-			parses++;
-			const program = guarded(
-				() =>
-					/** @type {number} */ (
-						wasm.parse(
-							input,
-							pos,
-							collected === undefined && reported === undefined
-								? options
-								: {
-										...options,
-										...(collected !== undefined && { comments: lentComments }),
-										...(reported !== undefined && { onComment: lentReported })
-									}
-						)
-					)
-			);
-			// Copied back in a record's field order; pushed again in acorn's.
-			if (reported !== undefined) {
-				for (const { type, value, start, end, loc, range } of lentReported) {
-					/** @type {ReportedComment} */
-					const comment = { type, value, start, end };
-					if (loc !== undefined) comment.loc = loc;
-					if (range !== undefined) comment.range = range;
-					reported.push(comment);
-				}
-			}
-			if (collected !== undefined) {
-				for (const { type, start, end, value } of lentComments) {
-					collected.push(
-						/** @type {CollectedComment} */ (
-							/** @type {unknown} */ (
-								new CopiedComment(type, start, end, value)
+		// One function for both overloads: `undefined` only where a callback was given.
+		parseProgram: /** @type {JavascriptParserExports["parseProgram"]} */ (
+			/** @type {unknown} */ (
+				(
+					/** @type {string} */ input,
+					/** @type {number} */ pos = 0,
+					/** @type {import("../../lib/javascript/syntax-parser").JavascriptParseOptions} */ options = {}
+				) => {
+					const collected = options.comments;
+					/** @type {{ type: "Block" | "Line", start: number, end: number, value: string }[]} */
+					const lentComments = [];
+					const reported = Array.isArray(options.onComment)
+						? options.onComment
+						: undefined;
+					/** @type {ReportedComment[]} */
+					const lentReported = [];
+					parses++;
+					const program = guarded(
+						() =>
+							/** @type {number} */ (
+								wasm.parse(
+									input,
+									pos,
+									collected === undefined && reported === undefined
+										? options
+										: {
+												...options,
+												...(collected !== undefined && {
+													comments: lentComments
+												}),
+												...(reported !== undefined && {
+													onComment: lentReported
+												})
+											}
+								)
 							)
-						)
 					);
+					// Copied back in a record's field order; pushed again in acorn's.
+					if (reported !== undefined) {
+						for (const {
+							type,
+							value,
+							start,
+							end,
+							loc,
+							range
+						} of lentReported) {
+							/** @type {ReportedComment} */
+							const comment = { type, value, start, end };
+							if (loc !== undefined) comment.loc = loc;
+							if (range !== undefined) comment.range = range;
+							reported.push(comment);
+						}
+					}
+					if (collected !== undefined) {
+						for (const { type, start, end, value } of lentComments) {
+							collected.push(
+								/** @type {CollectedComment} */ (
+									/** @type {unknown} */ (
+										new CopiedComment(type, start, end, value)
+									)
+								)
+							);
+						}
+					}
+					// An error the callback was told of stopped the parse: no tree, as on Node.js.
+					if (program === -1) return undefined;
+					const lent = /** @type {Record<string, unknown>} */ (wasm.tree());
+					// The path reads a tree of its own module whose columns are the compiled
+					// parse's; its values are copied once, as each read of them copies all.
+					const tree = new javascript.SyntaxTree();
+					for (const { name, type } of module.classes.SyntaxTree.fields) {
+						// A rebuild callback is the editor's, unset after a parse.
+						if (
+							type === null ||
+							type.includes("=>") ||
+							name === "_values" ||
+							name === "_legacyAsserts"
+						) {
+							continue;
+						}
+						/** @type {Record<string, unknown>} */ (
+							/** @type {unknown} */ (tree)
+						)[name] = lent[name];
+					}
+					tree._values = lazyValues(tree._valueCount);
+					builtLiterals(tree, input);
+					if (wasm.hasLegacyAsserts()) {
+						/** @type {Set<number>} */
+						const marked = new Set();
+						for (let node = 0; node < tree._nodeCount; node++) {
+							if (wasm.isLegacyAssert(node)) marked.add(node);
+						}
+						tree._legacyAsserts = marked;
+					}
+					javascript.readParsedTree(tree, input);
+					return program;
 				}
-			}
-			const lent = /** @type {Record<string, unknown>} */ (wasm.tree());
-			// The path reads a tree of its own module whose columns are the compiled
-			// parse's; its values are copied once, as each read of them copies all.
-			const tree = new javascript.SyntaxTree();
-			for (const { name, type } of module.classes.SyntaxTree.fields) {
-				// A rebuild callback is the editor's, unset after a parse.
-				if (
-					type === null ||
-					type.includes("=>") ||
-					name === "_values" ||
-					name === "_legacyAsserts"
-				) {
-					continue;
-				}
-				/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (tree))[
-					name
-				] = lent[name];
-			}
-			tree._values = lazyValues(tree._valueCount);
-			builtLiterals(tree, input);
-			if (wasm.hasLegacyAsserts()) {
-				/** @type {Set<number>} */
-				const marked = new Set();
-				for (let node = 0; node < tree._nodeCount; node++) {
-					if (wasm.isLegacyAssert(node)) marked.add(node);
-				}
-				tree._legacyAsserts = marked;
-			}
-			javascript.readParsedTree(tree, input);
-			return program;
-		}
+			)
+		)
 	};
 };
 

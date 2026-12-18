@@ -19,10 +19,11 @@ const { A, parseProgram } = require("../../lib/javascript/syntax-parser");
  * @param {string} input a program
  * @param {i32} pos where it starts
  * @param {JavascriptParseOptions} options what to read it as
- * @returns {i32} the program node
+ * @returns {i32} the program node, `-1` where an error the `parseError` callback was told of stopped the parse
  */
 function parse(input, pos, options) {
-	return /** @type {i32} */ (parseProgram(input, pos, options));
+	const program = parseProgram(input, pos, options);
+	return program === undefined ? -1 : program;
 }
 
 /**

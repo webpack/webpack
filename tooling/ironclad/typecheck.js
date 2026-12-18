@@ -1240,6 +1240,18 @@ const preludeOf = (code) => {
 };
 
 /**
+ * An `@overload` promising `T` of a function that may give `T | undefined`:
+ * its copy gives what the body can, as no field of an argument decides it.
+ * @param {string | null} written what the overload says it returns
+ * @param {string | null} own what the function says it returns
+ * @returns {string | null} what its copy returns
+ */
+const widenedReturn = (written, own) =>
+	written !== null && own !== null && optionalBase(own) === written
+		? own
+		: written;
+
+/**
  * @returns {Facts} facts with nothing recorded
  */
 const emptyFacts = () => ({
@@ -3524,8 +3536,12 @@ const checkNumbers = (code, filename, facts) => {
 											? `${type} | undefined`
 											: `(${type}) | undefined`;
 								}),
-								returns: typeIn(
-									types.tagType(doc, "returns") || types.tagType(doc, "return")
+								returns: widenedReturn(
+									typeIn(
+										types.tagType(doc, "returns") ||
+											types.tagType(doc, "return")
+									),
+									own.returns
 								),
 								modes: positions.map((place) => own.modes[place]),
 								mutatesThis: false,

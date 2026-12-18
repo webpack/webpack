@@ -907,7 +907,9 @@ any name the file declaring it gives it. In a copy, a function parameter
 written `{F=}` is Rust's `Option<Box<dyn Fn>>`, a host object written `{H=}`
 with `= {}` an empty one where left out, and a host's function fits where a
 copy takes a function. Each copy of a caller calls the copy its own
-arguments fit.
+arguments fit. A copy whose overload promises `T` of a function that may give
+`T | undefined` gives `T | undefined`: what decides it is an argument's field,
+`parseProgram`'s `parseError`, which no copy reads.
 `const g = f` names a function `f` by another name, and so does
 `const g = makeCacheable(f)`, which calls `f` when given no object to cache
 on. A module-level `"x".charCodeAt(0)` is an `i32` constant, and a number
