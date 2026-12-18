@@ -309,11 +309,11 @@ describe("StackedMap", () => {
 		root.set("a", 1);
 		expect(root.get("missing")).toBeUndefined();
 		expect(root.has("missing")).toBe(false);
-		expect(/** @type {Map<string, unknown>} */ (root.map).size).toBe(1);
+		expect(/** @type {NonNullable<TestMap["map"]>} */ (root.map).size).toBe(1);
 		const child = root.createChild();
 		expect(child.get("missing")).toBeUndefined();
 		expect(child.has("other")).toBe(false);
-		expect(/** @type {Map<string, unknown>} */ (root.map).size).toBe(1);
+		expect(/** @type {NonNullable<TestMap["map"]>} */ (root.map).size).toBe(1);
 		expect(child.asArray()).toEqual(["a"]);
 	});
 
