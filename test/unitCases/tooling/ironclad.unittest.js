@@ -2669,7 +2669,7 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
-	it("matches Node.js on the JavaScript parser compiled whole, its comments collected, its regular expressions validated and its error callbacks left as traps", async () => {
+	it("matches Node.js on the JavaScript parser compiled whole, its comments collected and its regular expressions validated, no function left a trap", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -2748,9 +2748,7 @@ describe("ironclad/compiled programs", () => {
 			),
 			{
 				compile: async (code, file) => {
-					const compiled = await compile(code, file, filename, {
-						stubs: ["reportParseError"]
-					});
+					const compiled = await compile(code, file, filename);
 					trapped.push(...compiled.trapped);
 					built = compiled;
 					return compiled;
@@ -2804,7 +2802,7 @@ describe("ironclad/compiled programs", () => {
 				}))
 			);
 		}
-		expect(trapped.sort()).toEqual(["reportParseError"]);
+		expect(trapped).toEqual([]);
 	}, 240000);
 
 	it("matches Node.js on the CSS tokenizer compiled whole, its token lent through every lexing function", async () => {
@@ -3111,10 +3109,31 @@ describe("ironclad/compiled programs", () => {
 			return JSON.stringify(comments);
 		};
 		expect(reported(facade)).toBe(reported(real));
-		// The parse-error callback traps, and the next parse gets a fresh instance.
+		// The parse-error callback is told of each error; one that stops the parse gives no program.
+		/**
+		 * @param {typeof real} parser the parser
+		 * @returns {string} what it gives and each error the callback is told of
+		 */
+		const reportedErrors = (parser) => {
+			/** @type {unknown[][]} */
+			const told = [];
+			const program = parser.parseProgram(invalid, 0, {
+				parseError: (input, code, start, end, severity) => {
+					told.push([code, start, end, severity]);
+				}
+			});
+			return JSON.stringify([program === undefined, told]);
+		};
+		expect(reportedErrors(facade)).toBe(reportedErrors(real));
+		// Running out of stack, a trap or a `RangeError`, and the next parse gets a fresh instance.
 		expect(() =>
-			facade.parseProgram(invalid, 0, { parseError: () => {} })
-		).toThrow(WebAssembly.RuntimeError);
+			facade.parseProgram(
+				fixture(
+					"javascript",
+					"webpack-parser-expressions-spreads-and-parameter-checks-should-report-stack-2"
+				)
+			)
+		).toThrow();
 		expect(parses(facade, commented, { sourceType: "script" })).toBe(
 			parses(real, commented, { sourceType: "script" })
 		);
