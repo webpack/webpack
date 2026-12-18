@@ -52,7 +52,7 @@ describe("Markdown bounded inline searches", () => {
 			}
 		);
 		expect(deletions).toBe(1);
-		expect(emphasis).toBe(0);
+		expect(emphasis).toBe(1);
 		expect(result.code).toBe(source);
 	});
 
@@ -60,11 +60,11 @@ describe("Markdown bounded inline searches", () => {
 	const registrationControls = [
 		["review-gfm-cached-deletion-attention-first", 0, 1],
 		["review-deletion-first", 1, 0],
-		["review-deletion-after-emphasis", 0, 2]
+		["review-deletion-after-emphasis", 1, 1]
 	];
 
 	it.each(registrationControls)(
-		"preserves resolver registration in %s",
+		"resolves crossing delimiters in %s",
 		(name, expectedDelete, expectedEmphasis) => {
 			let deletions = 0;
 			let emphasis = 0;

@@ -254,8 +254,8 @@ describe("Markdown syntax editor", () => {
 	/** @type {[number, string[]][]} */
 	const scopeReplacements = [
 		[6, ["~~*a~~", "*c*"]],
-		[7, ["*b~~ c*"]],
-		[8, ["_b~~ c_d_"]]
+		[7, ["~~*b~~", "*d*"]],
+		[8, ["~~_b~~"]]
 	];
 	it.each(scopeReplacements)(
 		"keeps GFM emphasis scope in replacement fragment %s",
