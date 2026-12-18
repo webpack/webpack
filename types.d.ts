@@ -6307,28 +6307,9 @@ declare interface CreateParserHookMap {
  * Defines the create read stream fs implementation type used by this module.
  */
 declare interface CreateReadStreamFSImplementation {
-	open?: (
-		path: PathLikeFs,
-		flags: undefined | string | number,
-		mode: undefined | null | string | number,
-		callback: (err: null | NodeJS.ErrnoException, fd?: number) => void
-	) => void;
-	close?: (
-		fd: number,
-		callback: (err: null | NodeJS.ErrnoException) => void
-	) => void;
-	read: (
-		fd: number,
-		buffer: Buffer,
-		offset: number,
-		length: number,
-		position: null | number,
-		callback: (
-			err: null | NodeJS.ErrnoException,
-			bytesRead?: number,
-			buffer?: Buffer
-		) => void
-	) => void;
+	open?: (...args: any[]) => any;
+	close?: (...args: any[]) => any;
+	read: (...args: any[]) => any;
 }
 type CreateStatsOptionsContext = exports.KnownCreateStatsOptionsContext &
 	Record<string, any>;
@@ -6337,38 +6318,10 @@ type CreateStatsOptionsContext = exports.KnownCreateStatsOptionsContext &
  * Defines the create write stream fs implementation type used by this module.
  */
 declare interface CreateWriteStreamFSImplementation {
-	open?: (
-		path: PathLikeFs,
-		flags: undefined | string | number,
-		mode: undefined | null | string | number,
-		callback: (err: null | NodeJS.ErrnoException, fd?: number) => void
-	) => void;
-	close?: (
-		fd: number,
-		callback: (err: null | NodeJS.ErrnoException) => void
-	) => void;
-	write: (
-		fd: number,
-		buffer: Buffer,
-		offset: number,
-		length: number,
-		position: null | number,
-		callback: (
-			err: null | NodeJS.ErrnoException,
-			written?: number,
-			buffer?: Buffer
-		) => void
-	) => void;
-	writev?: (
-		fd: number,
-		buffers: Buffer[],
-		position: null | number,
-		callback: (
-			err: null | NodeJS.ErrnoException,
-			bytesWritten?: number,
-			buffers?: Buffer[]
-		) => void
-	) => void;
+	open?: (...args: any[]) => any;
+	close?: (...args: any[]) => any;
+	write: (...args: any[]) => any;
+	writev?: (...args: any[]) => any;
 }
 type CreatedObject<T, F> = T extends ChunkGroupInfoWithName[]
 	? Record<string, StatsChunkGroup>
