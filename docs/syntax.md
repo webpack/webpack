@@ -43,6 +43,20 @@ Beautify mode uses the shared document renderer in `lib/util/printDoc.js`: strin
 
 Arrays concatenate documents and `join` inserts separators. Named groups let `ifBreak` select contents from a containing or already printed group's layout. `fill` packs alternating content and line separators; XML uses it to keep whole attributes together. HTML keeps tag documents through a final layout pass, so wrapping considers surrounding content and nesting. Breaks stay inside tags; text-node whitespace is preserved without inferring CSS `display` or `white-space`. Known token-list, image-candidate and permission-policy attributes use their grammars to normalize value separators. Unknown values stay opaque. `lineSuffix` defers trailing JavaScript comments until a line break, an explicit `lineSuffixBoundary`, or the end of output. JavaScript assignments, binary expressions and method chains add break opportunities at syntax boundaries.
 
+## Print modes and plugins
+
+Every language's printer follows one split: plugins decide what the output says, and the printer decides only how it is laid out.
+
+- **Plugins change the AST, nothing else.** A plugin (compression, lowering, prefixing, custom media, custom selectors) drops, merges, rewrites or adds nodes. It never writes whitespace or line breaks and never reads the print mode.
+- **Options turn plugins on, not the mode.** Minify turns compression on by default; any mode may turn on lowering or prefixing, and beautify lays out what they add like any other node.
+- **Copy** loads no plugin and writes each node's source as written.
+- **Minify** writes the tree with only the separators its grammar needs: no indentation, no optional spaces or line breaks, and no `lib/util/printDoc.js` structure.
+- **Beautify** loads no plugin by default and lays the tree out only through `printDoc` structures (`group`, `indent`, `line`, `fill`).
+- **The printer decides nothing about content.** Case folding, a quote choice, a number's spelling and a dropped or merged node are a plugin's. A `minify` branch in a node printer that changes more than separators breaks this policy.
+- **A print that turns no plugin on loads none**: prove it by counting loaded modules.
+
+No language follows this fully yet. CSS plugins rewrite a node's printed text rather than the node, and both CSS emitters still rewrite content (`beautifyIdent`, `beautifyNumericToken`, the `minify` branches of the node printers). Close a gap without changing output unless the change is the point.
+
 ## Shared names
 
 The three parsers store a tree the same way, so the same concept has the same name in every `syntax-*.js`: a reader who knows one language reads the others. A new name for a shared concept goes in this table and replaces every other language's spelling in the same change; a concept only one grammar has (HTML's sibling links and attribute columns, CSS's `_aux0`/`_aux1`, JavaScript's `_slots`/`_bases`) keeps its own name.
