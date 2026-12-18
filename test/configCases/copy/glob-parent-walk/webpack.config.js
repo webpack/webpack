@@ -21,6 +21,8 @@ const output = {
 		},
 		// `*/..` folds, so the copied names start below `sub` as before
 		{ from: "tree/assets/*/../sub/*.txt", to: "fold" },
+		// the `**` alternative climbs out of `sub`, which the `x` one cannot
+		{ from: "tree/assets/sub/{**,x}/../.hidden/*.txt", to: "brace-fold" },
 		// the path `**/..` folds to exists, but the glob reaches one more file
 		{ from: "tree/assets/**/../keep.txt", to: "both" },
 		// `**` matches no directory only inside one that exists

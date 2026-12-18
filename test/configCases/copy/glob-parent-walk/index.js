@@ -25,6 +25,10 @@ it("should name what a folded '*/..' copies from the folded base", () => {
 	expect(exists("fold/sub/deep.txt")).toBe(false);
 });
 
+it("should not fold a brace alternative offering '**' before a '..'", () => {
+	expect(copied("brace-fold")).toEqual(["brace-fold/.hidden/h.txt"]);
+});
+
 it("should glob a '**/..' even when the path it folds to exists", () => {
 	expect(copied("both")).toEqual(["both/assets/keep.txt", "both/keep.txt"]);
 });
