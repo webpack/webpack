@@ -36,7 +36,29 @@ it("should copy what a '..' after a glob climbs to", () => {
 
 it("should copy what a '..' right before the file name climbs to", () => {
 	expect(read("parent-file/keep.txt")).toBe("keep");
-	expect(read("parent-file/sub/deep.txt")).toBe("deep");
+	// `sub` holds no directory for `**` to enter and `..` to leave
+	expect(exists("parent-file/sub/deep.txt")).toBe(false);
+});
+
+it("should climb a '..' only out of directories that exist", () => {
+	expect(read("parent-walk/assets/keep.txt")).toBe("keep");
+	expect(read("parent-walk/assets/.hidden/inside.txt")).toBe("inside");
+	expect(exists("parent-walk/assets/sub/deep.txt")).toBe(false);
+});
+
+it("should count 'deep' from the directory a '..' climbs to", () => {
+	expect(read("parent-deep/assets/keep.txt")).toBe("keep");
+	expect(exists("parent-deep/assets/.hidden/inside.txt")).toBe(false);
+});
+
+it("should not walk an ignored directory a '..' climbs from", () => {
+	expect(read("parent-ignore/assets/keep.txt")).toBe("keep");
+	expect(exists("parent-ignore/assets/.hidden/inside.txt")).toBe(false);
+});
+
+it("should copy only the brace alternatives naming files", () => {
+	expect(read("parent-brace/keep.txt")).toBe("keep");
+	expect(exists("parent-brace/sub/deep.txt")).toBe(false);
 });
 
 it("should resolve a '..' in an 'ignore' glob", () => {

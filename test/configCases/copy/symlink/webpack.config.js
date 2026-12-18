@@ -85,6 +85,8 @@ module.exports = (env, { testPath }) => {
 					to: "named-link"
 				},
 				{ from: path.join(source, "relative.txt"), to: "named-followed" },
+				// `**` enters `link` but not `loop`, which leads back to `source`
+				{ from: `${source}/**/../real/*.txt`, to: "parent-link" },
 				{
 					// `ignore` is resolved from the context, which the tree is outside of
 					context: source,

@@ -66,3 +66,11 @@ it("should skip a link 'ignore' names when not following", () => {
 	expect(exists("ignored-link/relative.txt")).toBe(false);
 	expect(read("ignored-link/real/a.txt")).toBe("a");
 });
+
+it("should climb a '..' out of a symlinked directory without looping", () => {
+	const copied = __STATS__.assets
+		.map((asset) => asset.name)
+		.filter((name) => name.startsWith("parent-link/"));
+
+	expect(copied).toEqual(["parent-link/symlink-source/real/a.txt"]);
+});
