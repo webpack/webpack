@@ -110,9 +110,7 @@ const OXC_SMALLER_BY_REASON = [
 	["a shorter operator oxc writes: `**` for `Math.pow` of numbers", []],
 	[
 		"oxc writes an `if` without `else` as `t&&e` or `t||e`, `foo||(bar(),baz())` or `a()||b()&&c()`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839"
-		]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `issue-368` tests cover",

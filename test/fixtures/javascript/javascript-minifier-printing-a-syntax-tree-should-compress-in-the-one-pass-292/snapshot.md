@@ -51,7 +51,7 @@ function f(a,b){void function(){0}();if(a)return;if(b)g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f,i){if(!f&&i)g()}
+function f(f,i){f||i&&g()}
 ```
 
 ## prints {"mode":"copy"}: code
