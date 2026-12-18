@@ -22,6 +22,7 @@ const { compiledValues } = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
 const { mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
+const { loadTimeClasses } = require("./statics");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
@@ -1860,6 +1861,10 @@ const compile = async (
 		// the count is the instance's first word, and the last release frees it.
 		/** @type {Set<string>} */
 		const programShared = new Set();
+		// Each `@shared` class only the program's loading makes: no holder is
+		// counted, and none frees one, as Rust's `&'static` is never dropped.
+		/** @type {Set<string>} */
+		const programStatic = new Set();
 		// Each field, `Class.field`, its constructor sets to a static: Rust's `&'static`.
 		/** @type {Set<string>} */
 		const staticFields = new Set();
@@ -2246,6 +2251,8 @@ const compile = async (
 				const type = base === null ? owned : base;
 				if (type === "string") usesStrings = true;
 				if (type === MATCH) usesMatches = true;
+				// The value may come from a call, `release(list.pop())`: it still runs.
+				if (programStatic.has(type)) return module.drop(value);
 				return module.call(
 					type === "string"
 						? `${STRINGS_PREFIX}stringRelease`
@@ -10805,6 +10812,9 @@ const compile = async (
 				 * @returns {ExpressionRef} the instance, held once more
 				 */
 				const sharedCopy = (node) => {
+					if (programStatic.has(optionalBase(typeAt(node)) || typeAt(node))) {
+						return lower(node).expression;
+					}
 					const held = addLocal(binaryen.i32);
 					const get = () => module.local.get(held, binaryen.i32);
 					const at = holdersAt(typeAt(node));
@@ -17681,6 +17691,11 @@ const compile = async (
 			);
 		}
 		layOutClasses();
+		for (const className of loadTimeClasses(files)) {
+			if (programShared.has(className) && !classIds.has(className)) {
+				programStatic.add(className);
+			}
+		}
 		// Every file's literals before the memory is laid out, which the first file to read it does.
 		for (const program of files) {
 			placeFileLiterals(program.code, program.filename);

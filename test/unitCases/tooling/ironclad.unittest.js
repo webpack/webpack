@@ -3756,6 +3756,22 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("finds the classes only a module's loading makes, which no holder counts", () => {
+		const fs = require("fs");
+		const { loadTimeClasses } = require("../../../tooling/ironclad/statics");
+		const directory = path.join(__dirname, "../../fixtures/ironclad-programs");
+		// A file that does not parse makes nothing.
+		expect([
+			...loadTimeClasses(
+				["load-time-classes.js", "load-time-classes-unparsed.txt"].map(
+					(file) => ({
+						code: fs.readFileSync(path.join(directory, file), "utf8")
+					})
+				)
+			)
+		]).toEqual(["Loaded", "Helped"]);
+	});
+
 	it("refuses a `@shared` class extending one that is not, or with a `@drop` method", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const filename = path.join(
