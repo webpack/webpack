@@ -9,13 +9,15 @@
 const {
 	A,
 	NodeType,
-	_attributeList,
-	_firstChild,
-	_namespaceOf,
-	_nextSibling,
-	_tagNameOf,
+	attributeList,
+	namespaceOf,
 	parseHtml
 } = require("../../../lib/html/syntax-parser");
+const {
+	firstChild,
+	nextSibling,
+	tagNameOf
+} = require("../../../lib/html/syntax-core");
 
 /**
  * @param {i32} node a node
@@ -25,21 +27,21 @@ const {
 function shape(node, depth) {
 	let out = "";
 	for (
-		let child = _firstChild(node);
+		let child = firstChild(node);
 		child !== 0;
-		child = _nextSibling(child)
+		child = nextSibling(child)
 	) {
 		// Only an element's columns hold a namespace and attributes.
 		let element = "";
 		if (A.type(child) === NodeType.Element) {
-			element = `[${_namespaceOf(child)}`;
-			const list = _attributeList(child);
+			element = `[${namespaceOf(child)}`;
+			const list = attributeList(child);
 			for (let i = 0; i < list.length; i++) {
 				element += ` ${list[i].name}=${list[i].value}`;
 			}
 			element += "]";
 		}
-		out += `${depth}:${_tagNameOf(child)}${element}(${shape(child, depth + 1)})`;
+		out += `${depth}:${tagNameOf(child)}${element}(${shape(child, depth + 1)})`;
 	}
 	return out;
 }

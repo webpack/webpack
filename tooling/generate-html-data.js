@@ -2992,7 +2992,7 @@ const HTML_ATTRIBUTES = ${mapLiteral(
  * @returns {Record<string, string>} the table
  */
 const adjusted = (names) => {
-	/** @type {Record<string, string>} */
+	/** @type {Mutable<Record<string, string>>} */
 	const table = Object.create(null);
 	for (const name of names) table[name.toLowerCase()] = name;
 	return table;
@@ -3167,13 +3167,13 @@ const REGION_REGEXP =
 	/\/\/ #region html entities\r?\n[\s\S]+?\/\/ #endregion\r?\n/;
 
 /**
- * Spell the entity table as an object literal. `JSON.stringify` would leave a
+ * Spell the entity table as an array of `[name, characters]` pairs. `JSON.stringify` would leave a
  * U+2028 or U+2029 raw, and both end a JS string literal though not a JSON one.
  * @param {Record<string, string>} map entity name to the characters it names
  * @returns {string} the literal, on one line
  */
 const entityLiteral = (map) =>
-	`{${Object.keys(map)
+	`[${Object.keys(map)
 		.map(
 			(name) =>
 				`${toJsStringLiteral(name)}:${toJsStringLiteral(map[name]).replace(
@@ -3181,11 +3181,11 @@ const entityLiteral = (map) =>
 					"\\u{A0}"
 				)}`
 		)
-		.join(",")}}`;
+		.join(",")}]`;
 
 /**
  * Render the `// #region html entities` block. The table is emitted as a
- * single-line frozen object literal so the engine builds it once at load.
+ * single-line `Map` of literal pairs, which ironclad compiles as a static table.
  * @param {Record<string, { characters: string }>} entities the WHATWG table
  * @returns {string} the block, newline-terminated
  */
@@ -3203,15 +3203,14 @@ const renderEntities = (entities) => {
 // WHATWG named character references, keyed without the leading \`&\`: the keys
 // that do not end in \`;\` are the legacy names matching unterminated.
 
-// Null-prototype, so \`&toString;\` cannot reach an inherited \`Object.prototype\`
-// key and read back as a matched reference.
+// A \`Map\`, so \`&toString;\` cannot reach an inherited \`Object.prototype\` key
+// and read back as a matched reference.
 
-/** @type {Readonly<Record<string, string>>} */
+// cspell:disable
 // prettier-ignore
-// cspell:disable-next-line
-const HTML_ENTITIES = Object.freeze(Object.assign(Object.create(null), ${entityLiteral(
-		map
-	)}));
+/** @type {Map<string, string>} */
+const HTML_ENTITIES = new Map(${entityLiteral(map)});
+// cspell:enable
 // #endregion
 `;
 };

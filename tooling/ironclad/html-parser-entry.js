@@ -15,7 +15,8 @@
 /** @import { HtmlTokenCallbacks } from "../../lib/html/syntax-tokenizer.js" */
 /** @typedef {SyntaxParser["_tree"]} SyntaxTree */
 
-const { A, _S, parseHtml, tokenize } = require("../../lib/html/syntax-parser");
+const { S } = require("../../lib/html/syntax-core");
+const { A, parseHtml, tokenize } = require("../../lib/html/syntax-parser");
 
 /**
  * @param {string} input HTML or XML source
@@ -41,14 +42,14 @@ function tokens(input, pos, callbacks) {
  * @returns {SyntaxTree} the tree the last parse built, lent
  */
 function tree() {
-	return _S._tree;
+	return S._tree;
 }
 
 /**
  * @returns {SyntaxParser} the parser's state after the last parse, lent
  */
 function state() {
-	return _S;
+	return S;
 }
 
 /**
@@ -56,7 +57,7 @@ function state() {
  * @returns {string | undefined} its target
  */
 function piTarget(node) {
-	return _S._piTargets.get(node);
+	return S._piTargets.get(node);
 }
 
 /**

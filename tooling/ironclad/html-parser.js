@@ -22,6 +22,7 @@ const { compile, instantiate } = require("./compile");
 
 const ENTRY = path.join(__dirname, "html-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/html/syntax-parser.js");
+const CORE = path.join(__dirname, "../../lib/html/syntax-core.js");
 // The tree walkers no parse reaches: they stay refused, a trap each.
 const STUBS = ["enterNode", "exitNode", "walkRun"];
 // A parser field's types read as one JavaScript value, copied after each parse.
@@ -75,8 +76,14 @@ const loadHtmlParser = async (compiled) => {
 			throw error;
 		}
 	};
-	const javascript = loadFresh(PARSER);
-	const state = /** @type {Record<string, EXPECTED_ANY>} */ (javascript._S);
+	/** @type {Map<string, { exports: Record<string, unknown> }>} */
+	const modules = new Map();
+	const javascript = loadFresh(PARSER, modules);
+	// The parse state is the core's, which this copy of the parser loaded.
+	const state = /** @type {Record<string, EXPECTED_ANY>} */ (
+		/** @type {{ exports: Record<string, unknown> }} */ (modules.get(CORE))
+			.exports.S
+	);
 	const tree = state._tree;
 	/**
 	 * @param {string} name a column of the tree
