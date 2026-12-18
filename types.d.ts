@@ -3274,23 +3274,6 @@ declare abstract class ChunkTemplate {
 }
 
 /**
- * Pre-shaped `ClassDeclaration`/`ClassExpression`: acorn fills class nodes
- * through shared subroutines (`parseClassId`/`parseClassSuper`), so like
- * `FunctionNode` the fields are declared up-front in acorn's write order -
- * one hidden class for both node types, no transitions.
- */
-declare abstract class ClassNode extends LazyLocNode {
-	id: any;
-	superClass: any;
-	body: any;
-
-	/**
-	 * Clears the record for the next class read at its depth.
-	 */
-	reset(start: number): void;
-}
-
-/**
  * Advanced options for cleaning assets.
  */
 declare interface CleanOptions {
@@ -9548,18 +9531,6 @@ declare interface DotenvPluginOptions {
 	 */
 	template?: string[];
 }
-type DraftOptions = Omit<
-	ResolvedOptionsSyntaxParser,
-	| "ecmaVersion"
-	| "allowReserved"
-	| "allowAwaitOutsideFunction"
-	| "allowSuperOutsideMethod"
-> & {
-	ecmaVersion: null | number | "latest";
-	allowReserved: null | boolean | "never";
-	allowAwaitOutsideFunction: null | boolean;
-	allowSuperOutsideMethod: null | boolean;
-};
 
 /**
  * `mangle` options, as `minify` defaults them.
@@ -21293,7 +21264,7 @@ type JavascriptPlugin = TreePlugin<never, never> & {
 	option: "compress" | "mangle";
 };
 type JavascriptProcessOptions = JavascriptReadOptions &
-	Omit<MinifyOptions, "sourceType" | "format" | "output" | "sourceMap">;
+	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
 
 /**
  * what the JavaScript `SourceProcessor` reads its source as, and prints it with
@@ -21402,7 +21373,7 @@ declare class JavascriptSyntaxParser extends JavascriptTokenizer {
 	awaitPos: number;
 	yieldPos: number;
 	labels: LabelLike[];
-	undefinedExports: Map<string, number>;
+	undefinedExports: Record<string, NodeLike>;
 	scopeStack: ParserScope[];
 	privateNameStack: any[];
 	enterScope(flags: number): void;
@@ -22223,32 +22194,6 @@ declare abstract class JavascriptTokenizer {
 	 */
 	raiseRecoverable(pos: number, message: string): void;
 	curPosition(): undefined | Position;
-
-	/**
-	 * Hands a comment to `options.onComment`: pushed onto its array, or passed
-	 * to its callback, as Rust matches an `enum`.
-	 */
-	reportComment(
-		block: boolean,
-		text: string,
-		start: number,
-		end: number,
-		startLoc?: null | Position,
-		endLoc?: null | Position
-	): void;
-
-	/**
-	 * Pushes a comment onto `options.onComment`'s array, as acorn's callback for
-	 * an array does.
-	 */
-	collectComment(
-		block: boolean,
-		text: string,
-		start: number,
-		end: number,
-		startLoc?: null | Position,
-		endLoc?: null | Position
-	): void;
 	skipLineComment(startSkip: number): void;
 	curContext(): TokContextLike;
 
@@ -22552,15 +22497,6 @@ declare interface KeptTree {
 	 * hand the tree's storage back
 	 */
 	release: () => void;
-}
-
-/**
- * What a property, a method and a field share: the key `parsePropertyName`
- * reads into them, and whether it was computed.
- */
-declare abstract class KeyedLocNode extends LazyLocNode {
-	computed: boolean;
-	key: null | number | any;
 }
 declare interface KnownContext {
 	/**
@@ -24322,11 +24258,6 @@ declare class LoaderTargetPlugin {
 	 */
 	apply(compiler: Compiler): void;
 }
-
-/**
- * Line and column of an offset, for one input. A tokenizer, its parser's state
- * and a tree taken out of it may all keep the same one.
- */
 declare abstract class LocConverter {
 	line: number;
 	column: number;
@@ -30903,7 +30834,7 @@ declare interface OptionsSyntaxParser {
 	/**
 	 * where tokens are reported
 	 */
-	onToken?: Token[] | ((token: Token) => void);
+	onToken?: ((token: Token) => void) | Token[];
 
 	/**
 	 * the parser itself at each token, for a reader that copies what it needs rather than taking a token of its own
@@ -30946,7 +30877,7 @@ declare interface OriginRecord {
 }
 declare class OriginalSource extends Source {
 	constructor(
-		value: string | Uint8Array,
+		value: string | Buffer,
 		name: string,
 		scopeBindings?: Map<string, string>
 	);
@@ -32185,9 +32116,13 @@ declare abstract class ParserScope {
 	firstLexical?: string;
 	hoisted?: (number | NodeLike)[];
 }
+
+/**
+ * The `loc` a node carries when `options.locations` is on.
+ */
 declare class ParserSourceLocation {
 	constructor(
-		p: SourceNamer,
+		p: { sourceFile: null | string },
 		start?: null | PositionLike,
 		end?: null | PositionLike
 	);
@@ -32664,7 +32599,7 @@ declare class PrefetchPlugin {
 	apply(compiler: Compiler): void;
 }
 declare class PrefixSource extends Source {
-	constructor(prefix: string, source: string | Source | Uint8Array);
+	constructor(prefix: string, source: string | Buffer | Source);
 	getPrefix(): string;
 	original(): Source;
 	streamChunks(
@@ -33287,21 +33222,6 @@ declare interface ProgressPluginOptionsProgressBarBranch3Object {
 }
 
 /**
- * Pre-shaped `PropertyDefinition` - `kind`-less, matching acorn's key set, so
- * it cannot share `MethodDefinitionNode`'s shape: `value` lands in
- * `parseClassField`, `finishNode` sets `type` and `end`.
- */
-declare abstract class PropertyDefinitionNode extends KeyedLocNode {
-	static: boolean;
-	value: any;
-
-	/**
-	 * Clears the record for the next field read at its depth.
-	 */
-	reset(start: number): void;
-}
-
-/**
  * `mangle.properties` options, as `propertyNames` defaults them.
  */
 declare interface PropertyMangleOptions {
@@ -33476,7 +33396,7 @@ declare interface RawLoaderDefinitionFunction<
 	): void | string | Buffer | Promise<string | Buffer>;
 }
 declare class RawSource extends Source {
-	constructor(value: string | Uint8Array, convertToString?: boolean);
+	constructor(value: string | Buffer, convertToString?: boolean);
 	isBuffer(): boolean;
 	streamChunks(
 		options: OptionsStreamChunks,
@@ -34589,7 +34509,6 @@ declare class Replacement {
 	name?: string;
 	index?: number;
 }
-type ReportedComment = CommentImport & { start: number; end: number };
 declare interface RequestRecord {
 	[index: string]: string | string[];
 }
@@ -35069,7 +34988,7 @@ declare interface ResolvedOptionsSyntaxParser {
 	/**
 	 * where tokens are reported
 	 */
-	onToken: null | ((token: Token) => void) | Token[];
+	onToken: null | ((token: Token) => void);
 
 	/**
 	 * the parser itself at each token
@@ -35088,8 +35007,7 @@ declare interface ResolvedOptionsSyntaxParser {
 				end: number,
 				startLoc?: null | Position,
 				endLoc?: null | Position
-		  ) => void)
-		| ReportedComment[];
+		  ) => void);
 
 	/**
 	 * whether nodes carry `range`
@@ -38382,16 +38300,6 @@ declare interface SourceLike {
 	buffers?: () => Buffer[];
 
 	/**
-	 * bytes
-	 */
-	bytes?: () => Uint8Array;
-
-	/**
-	 * list of bytes
-	 */
-	bytesList?: () => Uint8Array[];
-
-	/**
 	 * size
 	 */
 	size?: () => number;
@@ -38548,11 +38456,11 @@ declare interface SourceMapOptions {
 }
 declare class SourceMapSource extends Source {
 	constructor(
-		value: string | Uint8Array,
+		value: string | Buffer,
 		name: string,
-		sourceMap?: string | RawSourceMap | Uint8Array,
-		originalSource?: string | Uint8Array,
-		innerSourceMap?: null | string | RawSourceMap | Uint8Array,
+		sourceMap?: string | Buffer | RawSourceMap,
+		originalSource?: string | Buffer,
+		innerSourceMap?: null | string | Buffer | RawSourceMap,
 		removeOriginalSource?: boolean
 	);
 	getArgsAsBuffers(): [
@@ -38582,13 +38490,6 @@ declare class SourceMapSource extends Source {
 		) => void,
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
-}
-
-/**
- * what names a location's source: the parser, or any object with its `sourceFile`
- */
-declare interface SourceNamer {
-	sourceFile: null | string;
 }
 
 /**
@@ -40956,7 +40857,6 @@ declare interface TimestampAndHash {
 /**
  * A tokenizer context: what kind of brace, paren or template the tokenizer is
  * inside, which decides how the next `/` or `}` reads.
- * `tokContexts` and every context stack keep the same ones.
  */
 declare class TokContext {
 	constructor(
@@ -40994,7 +40894,7 @@ declare class Token {
 	start: number;
 	end: number;
 	loc?: ParserSourceLocation;
-	range?: [number, number];
+	range?: number[];
 }
 
 /**
@@ -41010,11 +40910,22 @@ declare interface TokenRead {
 /**
  * A token's kind, carrying what the parser needs to know about it without
  * re-inspecting the source: whether an expression may follow, its binary
- * precedence, and how it updates the tokenizer's context. `tokTypes` and
- * `keywordTypes` keep the same ones.
+ * precedence, and how it updates the tokenizer's context.
  */
 declare class TokenType {
-	constructor(label: string, conf?: TokenTypeOptions);
+	constructor(
+		label: string,
+		conf?: {
+			keyword?: string;
+			beforeExpr?: boolean;
+			startsExpr?: boolean;
+			isLoop?: boolean;
+			isAssign?: boolean;
+			prefix?: boolean;
+			postfix?: boolean;
+			binop?: number;
+		}
+	);
 	label: string;
 	keyword?: string;
 	beforeExpr: boolean;
@@ -41024,22 +40935,7 @@ declare class TokenType {
 	prefix: boolean;
 	postfix: boolean;
 	binop: null | number;
-	updateContext:
-		null | ((this: JavascriptTokenizer, prevType: TokenType) => void);
-}
-
-/**
- * what a token type allows
- */
-declare interface TokenTypeOptions {
-	keyword?: string;
-	beforeExpr?: boolean;
-	startsExpr?: boolean;
-	isLoop?: boolean;
-	isAssign?: boolean;
-	prefix?: boolean;
-	postfix?: boolean;
-	binop?: number;
+	updateContext: null | ((prevType: TokenType) => void);
 }
 declare class TopLevelSymbol {
 	/**
@@ -42238,10 +42134,6 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	): void;
 	checkYieldAwaitInDefaultParams(): void;
 	isSimpleAssignTarget(expr?: any): boolean;
-
-	/**
-	 * A parenthesized expression, its parentheses read and left out.
-	 */
 	parseParenExpression(): any;
 	isUsing(isFor?: boolean): boolean;
 	isAwaitUsing(isFor?: boolean): boolean;
@@ -42263,11 +42155,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		exprList: any[],
 		forInit?: string | boolean
 	): any;
-
-	/**
-	 * The `AfterLeftParse` hook a parenthesized item is read with.
-	 */
-	parseParenItem(item: any, startPos: number, startLoc?: Position): any;
+	parseParenItem(item?: any): any;
 	parseAssignableListItem(allowModifiers?: boolean): any;
 	parseBindingListItem(param?: any): any;
 	parseCatchClauseParam(): any;
@@ -42276,7 +42164,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	currentScope(): ParserScope;
 	currentVarScope(): ParserScope;
 	currentThisScope(): ParserScope;
-	treatFunctionsAsVarInScope(scope: ParserScope): boolean;
+	treatFunctionsAsVarInScope(scope: { flags: number }): number | boolean;
 	get inFunction(): boolean;
 	get inGenerator(): boolean;
 	get inAsync(): boolean;
@@ -42284,7 +42172,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	get allowReturn(): boolean;
 	get allowSuper(): boolean;
 	get allowDirectSuper(): boolean;
-	get treatFunctionsAsVar(): boolean;
+	get treatFunctionsAsVar(): number | boolean;
 	get allowNewDotTarget(): boolean;
 	get allowUsing(): boolean;
 	get inClassStaticBlock(): boolean;
@@ -42626,16 +42514,16 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
 	parseClassMethod(
-		method: MethodDefinitionNode,
+		method: any,
 		isGenerator: boolean,
 		isAsync: boolean,
 		allowsDirectSuper: boolean
-	): void;
-	parseClassField(field: PropertyDefinitionNode): void;
+	): any;
+	parseClassField(field?: any): any;
 	parseClassStaticBlock(start: number): any;
 	parseClassId(node?: any, isStatement?: string | boolean): void;
-	parseClassSuper(node: ClassNode): void;
-	enterClassBody(): void;
+	parseClassSuper(node?: any): void;
+	enterClassBody(): any;
 	exitClassBody(): void;
 	parseMethod(
 		isGenerator?: boolean,
@@ -42673,11 +42561,6 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	declareName(name: string, bindingType: number, pos: number): void;
 	checkLocalExport(id?: any): void;
-
-	/**
-	 * Reads a `with` clause, or a legacy `assert` one, which it records in
-	 * `_legacyAssert` for the declaration writing it into the tree.
-	 */
 	parseWithClause(): any[];
 	parseImportAttribute(): any;
 	parseModuleExportName(): any;
@@ -42697,7 +42580,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	/**
 	 * Reads the current token, a private name, as every caller checked.
 	 */
-	parsePrivateIdent(): TreeNode<"PrivateIdentifier">;
+	parsePrivateIdent(): any;
 	parseImportSpecifiers(): any[];
 	parseDynamicImport(start: number, phase?: "defer" | "source"): any;
 	parseExprImport(forNew?: boolean): any;
@@ -45309,7 +45192,27 @@ declare namespace exports {
 					source: string,
 					options?: { typescript?: boolean }
 				) => Map<string, boolean>;
-				export let defaultOptions: DraftOptions;
+				export namespace defaultOptions {
+					export let ecmaVersion: null;
+					export let sourceType: string;
+					export let strict: boolean;
+					export let onInsertedSemicolon: null;
+					export let onTrailingComma: null;
+					export let allowReserved: null;
+					export let allowReturnOutsideFunction: boolean;
+					export let allowImportExportEverywhere: boolean;
+					export let allowAwaitOutsideFunction: null;
+					export let allowSuperOutsideMethod: null;
+					export let allowHashBang: boolean;
+					export let checkPrivateFields: boolean;
+					export let locations: boolean;
+					export let onToken: null;
+					export let onTokenRead: null;
+					export let onComment: null;
+					export let ranges: boolean;
+					export let sourceFile: null;
+					export let preserveParens: boolean;
+				}
 				export let fromEstreeObject: (
 					program: Program,
 					input: string
