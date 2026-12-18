@@ -19,7 +19,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: benches-full/three.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"terser compress: transform/if_return"
 		]
