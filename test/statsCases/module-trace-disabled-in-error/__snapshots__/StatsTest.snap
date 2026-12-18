@@ -7,10 +7,10 @@ exports[`StatsTestCases module-trace-disabled-in-error should print correct stat
 ./not-existing.js X bytes [built] [code generated]
 ./parse-error.js X bytes [built] [code generated] [1 error]
 
-ERROR in ./not-existing.js 1:0-25
+ERROR[ERR_WEBPACK_MODULE_NOT_FOUND] in ./not-existing.js 1:0-25
 Module not found: Error: Can't resolve 'does-not-exist' in 'Xdir/module-trace-disabled-in-error'
 
-ERROR in ./parse-error.js 3:4
+ERROR[ERR_WEBPACK_MODULE_PARSE] in ./parse-error.js 3:4
 Module parse failed: Unexpected token (3:4)
 File was parsed as module type 'javascript/auto'.
 You may need an appropriate loader to handle this file type, currently no loaders are configured to process this file. See https://webpack.js.org/concepts#loaders

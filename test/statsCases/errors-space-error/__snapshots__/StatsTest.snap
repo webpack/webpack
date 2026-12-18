@@ -4,11 +4,11 @@ exports[`StatsTestCases errors-space-error should print correct stats for errors
 "assets by status X bytes [cached] 1 asset
 ./loader.js!./index.js X bytes [built] [code generated] [2 errors]
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error1
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error2
 
@@ -20,11 +20,11 @@ webpack x.x.x compiled with 2 errors in X ms
 assets by status X bytes [cached] 1 asset
 ./loader.js!./index.js X bytes [built] [code generated] [2 errors]
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error1
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error2
 
@@ -36,11 +36,11 @@ webpack x.x.x compiled with 2 errors in X ms
 assets by status X bytes [cached] 1 asset
 ./loader.js!./index.js X bytes [built] [code generated] [2 errors]
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error1
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error2
 
@@ -52,13 +52,13 @@ webpack x.x.x compiled with 2 errors in X ms
 assets by status X bytes [cached] 1 asset
 ./loader.js!./index.js X bytes [built] [code generated] [2 errors]
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error1
 stack1
 + 2 hidden lines
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error2
 
@@ -70,14 +70,14 @@ webpack x.x.x compiled with 2 errors in X ms
 assets by status X bytes [cached] 1 asset
 ./loader.js!./index.js X bytes [built] [code generated] [2 errors]
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error1
 stack1
 stack2
 stack3
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error2
 
@@ -89,14 +89,14 @@ webpack x.x.x compiled with 2 errors in X ms
 assets by status X bytes [cached] 1 asset
 ./loader.js!./index.js X bytes [built] [code generated] [2 errors]
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error1
 stack1
 stack2
 stack3
 
-ERROR in ./index.js (./loader.js!./index.js)
+ERROR[ERR_WEBPACK_MODULE] in ./index.js (./loader.js!./index.js)
 Module Error (from ./loader.js):
 loader error2
 stack1

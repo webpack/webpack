@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`StatsTestCases module-not-found-error should print correct stats for module-not-found-error 1`] = `
-"ERROR in ./index.js 1:0-14
+"ERROR[ERR_WEBPACK_MODULE_NOT_FOUND] in ./index.js 1:0-14
 Module not found: Error: Can't resolve 'tty' in 'Xdir/module-not-found-error'
 
 BREAKING CHANGE: webpack < 5 used to include polyfills for node.js core modules by default.
@@ -13,7 +13,7 @@ If you want to include a polyfill, you need to:
 If you don't want to include a polyfill, you can use an empty module like this:
 	resolve.fallback: { \\"tty\\": false }
 
-ERROR in ./index.js 2:0-13
+ERROR[ERR_WEBPACK_MODULE_NOT_FOUND] in ./index.js 2:0-13
 Module not found: Error: Can't resolve 'os' in 'Xdir/module-not-found-error'
 
 BREAKING CHANGE: webpack < 5 used to include polyfills for node.js core modules by default.

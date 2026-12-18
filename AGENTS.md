@@ -124,7 +124,7 @@ Rules from the map that apply everywhere:
 
 > [!REQUIRED]
 
-**Error and warning classes live in `lib/errors/`**, whatever raises them; the raising plugin stays where it belongs.
+**Error and warning classes live in `lib/errors/`**, whatever raises them; the raising plugin stays where it belongs. Each sets a unique `ERR_WEBPACK_*` or `WARN_WEBPACK_*` `code` ([rules](./docs/code-style.md#error-codes)).
 
 A hint reuses existing reporting: `SizeLimitsPlugin` and `DuplicatePackagesPlugin` both end in `hints === "error" ? compilation.errors : compilation.warnings`; hardcoding one list makes a hint impossible to escalate. Prefer an option saying _whether_ to run the check and leave severity to `performance.hints`.
 

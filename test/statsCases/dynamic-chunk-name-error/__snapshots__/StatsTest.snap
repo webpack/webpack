@@ -9,10 +9,10 @@ cacheable modules X bytes
   ./entry-3.js X bytes [built] [code generated]
   ./dynamic.js X bytes [built] [code generated]
 
-ERROR in ./entry-1.js 1:7-58
+ERROR[ERR_WEBPACK_ASYNC_DEPENDENCY_TO_INITIAL_CHUNK] in ./entry-1.js 1:7-58
 It's not allowed to load an initial chunk on demand. The chunk name \\"entry2\\" is already used by an entrypoint.
 
-ERROR in ./entry-3.js 1:7-58
+ERROR[ERR_WEBPACK_ASYNC_DEPENDENCY_TO_INITIAL_CHUNK] in ./entry-3.js 1:7-58
 It's not allowed to load an initial chunk on demand. The chunk name \\"entry3\\" is already used by an entrypoint.
 
 webpack x.x.x compiled with 2 errors in X ms"
