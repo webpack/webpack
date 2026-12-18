@@ -337,6 +337,8 @@ Runtime-emitting code (chunk loading, resource hints, library and externals pres
 
 Users measure a build tool by build time and peak heap. Much of `lib/` sits on per-module hot paths (sometimes per module × runtime, or per chunk × module), so constant factors compound: weigh time and memory in every change, bug fixes and refactors included. Less allocation, smaller `Map`/`Set` footprints and fewer closures retained on hot paths are wins. Ask whether per-`Compilation` state can be released after seal/emit so large structures aren't retained longer than needed (see #15521). Sanity-check perf changes with `FILTER="<case-name>" yarn benchmark` before CI's benchmarks flag them.
 
+**Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
+
 ### Startup cost
 
 Every process starts cold, and loading code is most of that start, so pay only for what this input and these options use:
