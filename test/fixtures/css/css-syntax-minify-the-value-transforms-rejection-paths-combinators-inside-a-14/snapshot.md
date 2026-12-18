@@ -29,7 +29,7 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(.a:hover > .b) {
+@supports selector(.a:HOVER > .b) {
   c {
     color: red;
   }

@@ -483,7 +483,7 @@ Stylesheet[234,2338]
   }
 }
 /*! kept: the selector under test */
-@supports selector(*.a:hover) {
+@supports selector(*.a:HOVER) {
   .k03 {
     color: red;
   }

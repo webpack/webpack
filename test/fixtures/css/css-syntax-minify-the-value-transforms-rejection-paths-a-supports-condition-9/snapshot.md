@@ -22,7 +22,7 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(:hover) {
+@supports selector(:HOVER) {
   a {
     color: red;
   }

@@ -48,7 +48,7 @@ Stylesheet[0,53]
 ## prints {"mode":"minify"}: code
 
 ```
-@supports((a:b) OR/**/(c:d)) and (e:f){a{color:red}}
+@supports((a:b) or/**/(c:d)) and (e:f){a{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code
