@@ -9,7 +9,7 @@ it("should hand a path tap every parser API by node id", () => {
 		callNode: "CallExpression",
 		declared: ["d:true"],
 		destructuring: "number",
-		walkedMembers: ["chain.a.b", "chain.a"],
+		walkedMembers: ["chain.a.b", "chain.a", "swapped"],
 		string: "ab",
 		notString: "MemberExpression is not supported as parameter for require",
 		sameAsObjects: true,
@@ -24,6 +24,8 @@ it("should hand a path tap every parser API by node id", () => {
 		],
 		estreeObjects: 0,
 		statementPathLive: true,
-		prevStatementKept: true
+		prevStatementKept: true,
+		statementLevelAfterLegacy: true,
+		idsOutsideWalk: [[], 0]
 	});
 });

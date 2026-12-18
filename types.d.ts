@@ -20170,7 +20170,8 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	get statementDepth(): number;
 
 	/**
-	 * The statements the walk is in, innermost last, each as its node id.
+	 * The statements the walk is in, innermost last, each as its node id:
+	 * none outside a walk.
 	 */
 	get statementPathNodes(): number[];
 
@@ -20182,7 +20183,8 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	statementPath?: StatementPathItem[];
 
 	/**
-	 * The statement walked last before the current one, as its node id.
+	 * The statement walked last before the current one, as its node id: `0`,
+	 * the tree's "no node", when there is none.
 	 */
 	get prevStatementNode(): number;
 

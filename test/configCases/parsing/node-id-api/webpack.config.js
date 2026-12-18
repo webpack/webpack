@@ -34,6 +34,9 @@ const tapParser = (parser, webpack) => {
 	parser.hooks.expression.for("chain.a").tap(tap, () => {
 		walkedMembers.push("chain.a");
 	});
+	parser.hooks.expression.for("swapped").tap(tap, () => {
+		walkedMembers.push("swapped");
+	});
 	parser.hooks.collectDestructuringAssignmentProperties.tap(
 		tap,
 		(path, node) =>
@@ -151,8 +154,50 @@ const tapParser = (parser, webpack) => {
 			const asiAfter = parser.isAsiPosition(statementStart);
 			legacyPrevious.range = originalRange;
 			const prevStatementKept = !asiBefore && asiAfter;
+			// after the legacy read made the entry an object, ids still compare
+			const statementLevelAfterLegacy = parser.isStatementLevelExpression(
+				parser.statementPathNodes[0]
+			);
+			// the deprecated object form walks what `onUnhandled` put in the object
+			/** @type {import("estree").MemberExpression} */
+			const edited = {
+				type: "MemberExpression",
+				object: { type: "Identifier", name: "original", range: [0, 0] },
+				property: { type: "Identifier", name: "x", range: [0, 0] },
+				computed: false,
+				optional: false,
+				range: [0, 0]
+			};
+			parser.walkMemberExpressionWithExpressionName(
+				edited,
+				"original.x",
+				"original",
+				["x"],
+				() => {
+					edited.object = {
+						type: "Identifier",
+						name: "swapped",
+						range: [0, 0]
+					};
+					return false;
+				}
+			);
+			// ids exist only during a walk: none before or after one
+			const fresh = new webpack.javascript.JavascriptParser();
+			fresh.statementPath = [legacyPrevious];
+			const idsOutsideWalk = [
+				fresh.statementPathNodes,
+				fresh.prevStatementNode
+			];
 			const dep = new webpack.dependencies.ConstDependency(
-				JSON.stringify({ ...result, statementPathLive, prevStatementKept }),
+				JSON.stringify({
+					...result,
+					statementPathLive,
+					prevStatementKept,
+					statementLevelAfterLegacy,
+					walkedMembers,
+					idsOutsideWalk
+				}),
 				path.range(node)
 			);
 			dep.loc = parser.getLocation(node);
