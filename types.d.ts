@@ -1793,6 +1793,7 @@ declare interface CalculatedStringResult {
 type CallExpression = SimpleCallExpression | NewExpression;
 declare interface CallExpressionInfo {
 	type: "call";
+	callNode: number;
 	call: CallExpression;
 	calleeName: string;
 	rootInfo: string | VariableInfo;
@@ -18302,6 +18303,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Gets rename identifier.
 	 */
+	getRenameIdentifier(expr: number): undefined | string | VariableInfo;
+
+	/**
+	 * Gets rename identifier.
+	 */
 	getRenameIdentifier(
 		expr:
 			| ImportExpressionImport
@@ -18333,6 +18339,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 			| YieldExpression
 			| SpreadElement
 	): undefined | string | VariableInfo;
+
+	/**
+	 * Processes the provided classy.
+	 */
+	walkClass(classy: number): void;
 
 	/**
 	 * Processes the provided classy.
@@ -18530,6 +18541,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walking iterates the statements and expressions and processes them
 	 */
+	walkStatements(statements: number[]): void;
+
+	/**
+	 * Walking iterates the statements and expressions and processes them
+	 */
 	walkStatements(
 		statements: (
 			| ImportDeclaration
@@ -18560,6 +18576,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 			| VariableDeclaration
 		)[]
 	): void;
+
+	/**
+	 * Walking iterates the statements and expressions and processes them
+	 */
+	preWalkStatement(statement: number): void;
 
 	/**
 	 * Walking iterates the statements and expressions and processes them
@@ -18595,6 +18616,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 			| ForOfStatement
 			| VariableDeclaration
 	): void;
+
+	/**
+	 * Block pre walk statement.
+	 */
+	blockPreWalkStatement(statement: number): void;
 
 	/**
 	 * Block pre walk statement.
@@ -18672,12 +18698,29 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * and can potentially be a non-block statement.
 	 * This enforces the nested statement to never be in ASI position.
 	 */
+	walkNestedStatement(statement: number): void;
+
+	/**
+	 * Walks a statements that is nested within a parent statement
+	 * and can potentially be a non-block statement.
+	 * This enforces the nested statement to never be in ASI position.
+	 */
 	walkNestedStatement(statement: Statement): void;
 
 	/**
 	 * Walk block statement.
 	 */
+	walkBlockStatement(statement: number): void;
+
+	/**
+	 * Walk block statement.
+	 */
 	walkBlockStatement(statement: BlockStatement | StaticBlock): void;
+
+	/**
+	 * Walk expression statement.
+	 */
+	walkExpressionStatement(statement: number): void;
 
 	/**
 	 * Walk expression statement.
@@ -18696,7 +18739,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Processes the provided statement.
 	 */
+	walkIfStatement(statement: number): void;
+
+	/**
+	 * Processes the provided statement.
+	 */
 	walkIfStatement(statement: IfStatement): void;
+
+	/**
+	 * Walk labeled statement.
+	 */
+	walkLabeledStatement(statement: number): void;
 
 	/**
 	 * Walk labeled statement.
@@ -18706,7 +18759,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk with statement.
 	 */
+	walkWithStatement(statement: number): void;
+
+	/**
+	 * Walk with statement.
+	 */
 	walkWithStatement(statement: WithStatement): void;
+
+	/**
+	 * Walk switch statement.
+	 */
+	walkSwitchStatement(statement: number): void;
 
 	/**
 	 * Walk switch statement.
@@ -18716,7 +18779,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk terminating statement.
 	 */
+	walkTerminatingStatement(statement: number): void;
+
+	/**
+	 * Walk terminating statement.
+	 */
 	walkTerminatingStatement(statement: ReturnStatement | ThrowStatement): void;
+
+	/**
+	 * Walk return statement.
+	 */
+	walkReturnStatement(statement: number): void;
 
 	/**
 	 * Walk return statement.
@@ -18726,7 +18799,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk throw statement.
 	 */
+	walkThrowStatement(statement: number): void;
+
+	/**
+	 * Walk throw statement.
+	 */
 	walkThrowStatement(statement: ThrowStatement): void;
+
+	/**
+	 * Walk try statement.
+	 */
+	walkTryStatement(statement: number): void;
 
 	/**
 	 * Walk try statement.
@@ -18736,7 +18819,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk while statement.
 	 */
+	walkWhileStatement(statement: number): void;
+
+	/**
+	 * Walk while statement.
+	 */
 	walkWhileStatement(statement: WhileStatement): void;
+
+	/**
+	 * Walk do while statement.
+	 */
+	walkDoWhileStatement(statement: number): void;
 
 	/**
 	 * Walk do while statement.
@@ -18746,7 +18839,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk for statement.
 	 */
+	walkForStatement(statement: number): void;
+
+	/**
+	 * Walk for statement.
+	 */
 	walkForStatement(statement: ForStatement): void;
+
+	/**
+	 * Walk for in statement.
+	 */
+	walkForInStatement(statement: number): void;
 
 	/**
 	 * Walk for in statement.
@@ -18756,7 +18859,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk for of statement.
 	 */
+	walkForOfStatement(statement: number): void;
+
+	/**
+	 * Walk for of statement.
+	 */
 	walkForOfStatement(statement: ForOfStatement): void;
+
+	/**
+	 * Pre walk function declaration.
+	 */
+	preWalkFunctionDeclaration(statement: number): void;
 
 	/**
 	 * Pre walk function declaration.
@@ -18769,9 +18882,20 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Bind a function declaration in the block holding it, when it does not
 	 * hoist to the enclosing scope.
 	 */
+	blockPreWalkFunctionDeclaration(statement: number): void;
+
+	/**
+	 * Bind a function declaration in the block holding it, when it does not
+	 * hoist to the enclosing scope.
+	 */
 	blockPreWalkFunctionDeclaration(
 		statement: FunctionDeclaration | MaybeNamedFunctionDeclaration
 	): void;
+
+	/**
+	 * Walk function declaration.
+	 */
+	walkFunctionDeclaration(statement: number): void;
 
 	/**
 	 * Walk function declaration.
@@ -18783,12 +18907,30 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Block pre walk expression statement.
 	 */
+	blockPreWalkExpressionStatement(statement: number): void;
+
+	/**
+	 * Block pre walk expression statement.
+	 */
 	blockPreWalkExpressionStatement(statement: ExpressionStatement): void;
 
 	/**
 	 * Pre walk assignment expression.
 	 */
+	preWalkAssignmentExpression(expression: number): void;
+
+	/**
+	 * Pre walk assignment expression.
+	 */
 	preWalkAssignmentExpression(expression: AssignmentExpression): void;
+
+	/**
+	 * Enter destructuring assignment.
+	 */
+	enterDestructuringAssignment(
+		pattern: number,
+		expression: number
+	): undefined | number;
 
 	/**
 	 * Enter destructuring assignment.
@@ -18829,7 +18971,20 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Module pre walk import declaration.
 	 */
+	modulePreWalkImportDeclaration(statement: number): void;
+
+	/**
+	 * Module pre walk import declaration.
+	 */
 	modulePreWalkImportDeclaration(statement: ImportDeclaration): void;
+
+	/**
+	 * Processes the provided declaration.
+	 */
+	enterDeclaration(
+		declaration: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
 
 	/**
 	 * Processes the provided declaration.
@@ -18842,7 +18997,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Module pre walk export named declaration.
 	 */
+	modulePreWalkExportNamedDeclaration(statement: number): void;
+
+	/**
+	 * Module pre walk export named declaration.
+	 */
 	modulePreWalkExportNamedDeclaration(statement: ExportNamedDeclaration): void;
+
+	/**
+	 * Block pre walk export named declaration.
+	 */
+	blockPreWalkExportNamedDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk export named declaration.
@@ -18852,7 +19017,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk export named declaration.
 	 */
+	walkExportNamedDeclaration(statement: number): void;
+
+	/**
+	 * Walk export named declaration.
+	 */
 	walkExportNamedDeclaration(statement: ExportNamedDeclaration): void;
+
+	/**
+	 * Block pre walk export default declaration.
+	 */
+	blockPreWalkExportDefaultDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk export default declaration.
@@ -18864,7 +19039,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk export default declaration.
 	 */
+	walkExportDefaultDeclaration(statement: number): void;
+
+	/**
+	 * Walk export default declaration.
+	 */
 	walkExportDefaultDeclaration(statement: ExportDefaultDeclaration): void;
+
+	/**
+	 * Module pre walk export all declaration.
+	 */
+	modulePreWalkExportAllDeclaration(statement: number): void;
 
 	/**
 	 * Module pre walk export all declaration.
@@ -18874,7 +19059,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Pre walk variable declaration.
 	 */
+	preWalkVariableDeclaration(statement: number): void;
+
+	/**
+	 * Pre walk variable declaration.
+	 */
 	preWalkVariableDeclaration(statement: VariableDeclaration): void;
+
+	/**
+	 * Block pre walk variable declaration.
+	 */
+	blockPreWalkVariableDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk variable declaration.
@@ -18884,12 +19079,27 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Pre walk variable declarator.
 	 */
+	preWalkVariableDeclarator(declarator: number): void;
+
+	/**
+	 * Pre walk variable declarator.
+	 */
 	preWalkVariableDeclarator(declarator: VariableDeclarator): void;
 
 	/**
 	 * Walk variable declaration.
 	 */
+	walkVariableDeclaration(statement: number): void;
+
+	/**
+	 * Walk variable declaration.
+	 */
 	walkVariableDeclaration(statement: VariableDeclaration): void;
+
+	/**
+	 * Block pre walk class declaration.
+	 */
+	blockPreWalkClassDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk class declaration.
@@ -18901,9 +19111,19 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk class declaration.
 	 */
+	walkClassDeclaration(statement: number): void;
+
+	/**
+	 * Walk class declaration.
+	 */
 	walkClassDeclaration(
 		statement: ClassDeclaration | MaybeNamedClassDeclaration
 	): void;
+
+	/**
+	 * Processes the provided switch case.
+	 */
+	walkSwitchCases(switchCases: number[]): void;
 
 	/**
 	 * Processes the provided switch case.
@@ -18913,7 +19133,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Processes the provided catch clause.
 	 */
+	walkCatchClause(catchClause: number): void;
+
+	/**
+	 * Processes the provided catch clause.
+	 */
 	walkCatchClause(catchClause: CatchClause): void;
+
+	/**
+	 * Processes the provided pattern.
+	 */
+	walkPattern(pattern: number): void;
 
 	/**
 	 * Processes the provided pattern.
@@ -18923,7 +19153,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk assignment pattern.
 	 */
+	walkAssignmentPattern(pattern: number): void;
+
+	/**
+	 * Walk assignment pattern.
+	 */
 	walkAssignmentPattern(pattern: AssignmentPattern): void;
+
+	/**
+	 * Walk object pattern.
+	 */
+	walkObjectPattern(pattern: number): void;
 
 	/**
 	 * Walk object pattern.
@@ -18933,12 +19173,27 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk array pattern.
 	 */
+	walkArrayPattern(pattern: number): void;
+
+	/**
+	 * Walk array pattern.
+	 */
 	walkArrayPattern(pattern: ArrayPattern): void;
 
 	/**
 	 * Processes the provided pattern.
 	 */
+	walkRestElement(pattern: number): void;
+
+	/**
+	 * Processes the provided pattern.
+	 */
 	walkRestElement(pattern: RestElement): void;
+
+	/**
+	 * Processes the provided expression.
+	 */
+	walkExpressions(expressions: number[]): void;
 
 	/**
 	 * Processes the provided expression.
@@ -19018,7 +19273,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk await expression.
 	 */
+	walkAwaitExpression(expression: number): void;
+
+	/**
+	 * Walk await expression.
+	 */
 	walkAwaitExpression(expression: AwaitExpression): void;
+
+	/**
+	 * Walk array expression.
+	 */
+	walkArrayExpression(expression: number): void;
 
 	/**
 	 * Walk array expression.
@@ -19028,7 +19293,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk spread element.
 	 */
+	walkSpreadElement(expression: number): void;
+
+	/**
+	 * Walk spread element.
+	 */
 	walkSpreadElement(expression: SpreadElement): void;
+
+	/**
+	 * Walk object expression.
+	 */
+	walkObjectExpression(expression: number): void;
 
 	/**
 	 * Walk object expression.
@@ -19038,7 +19313,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Processes the provided prop.
 	 */
+	walkProperty(prop: number): void;
+
+	/**
+	 * Processes the provided prop.
+	 */
 	walkProperty(prop: Property | SpreadElement): void;
+
+	/**
+	 * Walk function expression.
+	 */
+	walkFunctionExpression(expression: number): void;
 
 	/**
 	 * Walk function expression.
@@ -19048,7 +19333,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk arrow function expression.
 	 */
+	walkArrowFunctionExpression(expression: number): void;
+
+	/**
+	 * Walk arrow function expression.
+	 */
 	walkArrowFunctionExpression(expression: ArrowFunctionExpression): void;
+
+	/**
+	 * Walk sequence expression.
+	 */
+	walkSequenceExpression(expression: number): void;
 
 	/**
 	 * Walk sequence expression.
@@ -19058,12 +19353,27 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk update expression.
 	 */
+	walkUpdateExpression(expression: number): void;
+
+	/**
+	 * Walk update expression.
+	 */
 	walkUpdateExpression(expression: UpdateExpression): void;
 
 	/**
 	 * Walk unary expression.
 	 */
+	walkUnaryExpression(expression: number): void;
+
+	/**
+	 * Walk unary expression.
+	 */
 	walkUnaryExpression(expression: UnaryExpression): void;
+
+	/**
+	 * Walk left right expression.
+	 */
+	walkLeftRightExpression(expression: number): void;
 
 	/**
 	 * Walk left right expression.
@@ -19075,7 +19385,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk binary expression.
 	 */
+	walkBinaryExpression(expression: number): void;
+
+	/**
+	 * Walk binary expression.
+	 */
 	walkBinaryExpression(expression: BinaryExpression): void;
+
+	/**
+	 * Walk logical expression.
+	 */
+	walkLogicalExpression(expression: number): void;
 
 	/**
 	 * Walk logical expression.
@@ -19085,7 +19405,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk assignment expression.
 	 */
+	walkAssignmentExpression(expression: number): void;
+
+	/**
+	 * Walk assignment expression.
+	 */
 	walkAssignmentExpression(expression: AssignmentExpression): void;
+
+	/**
+	 * Walk conditional expression.
+	 */
+	walkConditionalExpression(expression: number): void;
 
 	/**
 	 * Walk conditional expression.
@@ -19095,7 +19425,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk new expression.
 	 */
+	walkNewExpression(expression: number): void;
+
+	/**
+	 * Walk new expression.
+	 */
 	walkNewExpression(expression: NewExpression): void;
+
+	/**
+	 * Walk yield expression.
+	 */
+	walkYieldExpression(expression: number): void;
 
 	/**
 	 * Walk yield expression.
@@ -19105,7 +19445,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk template literal.
 	 */
+	walkTemplateLiteral(expression: number): void;
+
+	/**
+	 * Walk template literal.
+	 */
 	walkTemplateLiteral(expression: TemplateLiteral): void;
+
+	/**
+	 * Walk tagged template expression.
+	 */
+	walkTaggedTemplateExpression(expression: number): void;
 
 	/**
 	 * Walk tagged template expression.
@@ -19115,7 +19465,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk class expression.
 	 */
+	walkClassExpression(expression: number): void;
+
+	/**
+	 * Walk class expression.
+	 */
 	walkClassExpression(expression: ClassExpression): void;
+
+	/**
+	 * Walk chain expression.
+	 */
+	walkChainExpression(expression: number): void;
 
 	/**
 	 * Walk chain expression.
@@ -19125,7 +19485,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk import expression.
 	 */
+	walkImportExpression(expression: number): void;
+
+	/**
+	 * Walk import expression.
+	 */
 	walkImportExpression(expression: ImportExpressionJavascriptParser): void;
+
+	/**
+	 * Walk call expression.
+	 */
+	walkCallExpression(expression: number): void;
 
 	/**
 	 * Walk call expression.
@@ -19135,7 +19505,23 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk member expression.
 	 */
+	walkMemberExpression(expression: number): void;
+
+	/**
+	 * Walk member expression.
+	 */
 	walkMemberExpression(expression: MemberExpression): void;
+
+	/**
+	 * Walk member expression with expression name.
+	 */
+	walkMemberExpressionWithExpressionName<R>(
+		expression: number,
+		name: string,
+		rootInfo: string | VariableInfo,
+		members: string[],
+		onUnhandled: () => undefined | R
+	): void;
 
 	/**
 	 * Walk member expression with expression name.
@@ -19151,12 +19537,27 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Walk this expression.
 	 */
+	walkThisExpression(expression: number): void;
+
+	/**
+	 * Walk this expression.
+	 */
 	walkThisExpression(expression: ThisExpression): void;
 
 	/**
 	 * Processes the provided expression.
 	 */
+	walkIdentifier(expression: number): void;
+
+	/**
+	 * Processes the provided expression.
+	 */
 	walkIdentifier(expression: Identifier): void;
+
+	/**
+	 * Walk meta property.
+	 */
+	walkMetaProperty(metaProperty: number): void;
 
 	/**
 	 * Walk meta property.
@@ -19169,6 +19570,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	callHooksForExpression<T, R>(
 		hookMap: HooksByName<T, R>,
 		expr:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
 			| ClassExpression
@@ -19206,6 +19608,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	callHooksForExpressionWithFallback<T, R>(
 		hookMap: HooksByName<T, R>,
 		expr:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
 			| ClassExpression
@@ -19307,6 +19710,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Processes the provided has thi.
 	 */
+	inClassScope(hasThis: boolean, params: number[], fn: () => void): void;
+
+	/**
+	 * Processes the provided has thi.
+	 */
 	inClassScope(hasThis: boolean, params: Identifier[], fn: () => void): void;
 
 	/**
@@ -19331,6 +19739,15 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Processes the provided fn.
 	 */
 	inBlockScope(fn: () => void, inExecutedPath?: boolean): void;
+
+	/**
+	 * The directive a statement spells, or `undefined` when it is not one.
+	 */
+	getDirective(statement: number): undefined | string;
+
+	/**
+	 * The directive a statement spells, or `undefined` when it is not one.
+	 */
 
 	/**
 	 * The directive a statement spells, or `undefined` when it is not one. An
@@ -19367,6 +19784,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 			| VariableDeclaration
 			| Directive
 	): undefined | string;
+
+	/**
+	 * Processes the provided statement.
+	 */
+	detectMode(statements: number[]): void;
 
 	/**
 	 * Processes the provided statement.
@@ -19452,8 +19874,24 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Processes the provided pattern.
 	 */
 	enterIdentifier(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
+
+	/**
+	 * Processes the provided pattern.
+	 */
+	enterIdentifier(
 		pattern: Identifier,
 		onIdent: (ident: string, identifier: Identifier) => void
+	): void;
+
+	/**
+	 * Enter object pattern.
+	 */
+	enterObjectPattern(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
 	): void;
 
 	/**
@@ -19468,6 +19906,14 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Enter array pattern.
 	 */
 	enterArrayPattern(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
+
+	/**
+	 * Enter array pattern.
+	 */
+	enterArrayPattern(
 		pattern: ArrayPattern,
 		onIdent: (ident: string, identifier: Identifier) => void
 	): void;
@@ -19476,8 +19922,24 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Enter rest element.
 	 */
 	enterRestElement(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
+
+	/**
+	 * Enter rest element.
+	 */
+	enterRestElement(
 		pattern: RestElement,
 		onIdent: (ident: string, identifier: Identifier) => void
+	): void;
+
+	/**
+	 * Enter assignment pattern.
+	 */
+	enterAssignmentPattern(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
 	): void;
 
 	/**
@@ -19529,7 +19991,17 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Returns parsed string.
 	 */
+	parseString(expression: number): string;
+
+	/**
+	 * Returns parsed string.
+	 */
 	parseString(expression: Expression): string;
+
+	/**
+	 * Parses calculated string.
+	 */
+	parseCalculatedString(expression: number): CalculatedStringResult;
 
 	/**
 	 * Parses calculated string.
@@ -19698,12 +20170,26 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	get statementDepth(): number;
 
 	/**
+	 * The statements the walk is in, innermost last, each as its node id.
+	 */
+	get statementPathNodes(): number[];
+
+	/**
 	 * The statements the walk is in, innermost last, each as its object.
+	 * @deprecated use `statementPathNodes`; TODO in the next major release: remove
+	 * @deprecated the walk keeps the statements; TODO in the next major release: remove
 	 */
 	statementPath?: StatementPathItem[];
 
 	/**
+	 * The statement walked last before the current one, as its node id.
+	 */
+	get prevStatementNode(): number;
+
+	/**
 	 * The statement walked last before the current one, as its object.
+	 * @deprecated use `prevStatementNode`; TODO in the next major release: remove
+	 * @deprecated the walk keeps the statement; TODO in the next major release: remove
 	 */
 	prevStatement?:
 		| ImportDeclaration
@@ -19869,10 +20355,19 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	};
 
 	/**
+	 * Finds the root object of a member expression chain.
+	 */
+
+	/**
 	 * Finds the root object of a member expression chain without allocating the
 	 * member arrays. The traversal/break logic must stay in sync with
 	 * `extractMemberExpressionChain`; it lets `getMemberExpressionInfo` reject
 	 * unrecognized roots (~77% of calls) before paying for the arrays.
+	 */
+	getMemberExpressionRoot(expression: number): number;
+
+	/**
+	 * Finds the root object of a member expression chain.
 	 */
 	getMemberExpressionRoot(
 		expression:
@@ -19933,6 +20428,16 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		| UpdateExpression
 		| YieldExpression
 		| Super;
+
+	/**
+	 * Extract member expression chain.
+	 */
+	extractMemberExpressionChain(expression: number): {
+		members: string[];
+		object: number;
+		membersOptionals: boolean[];
+		memberRanges: [number, number][];
+	};
 
 	/**
 	 * Extract member expression chain.
