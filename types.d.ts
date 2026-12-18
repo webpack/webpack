@@ -35597,6 +35597,12 @@ declare abstract class RuntimeTemplate {
 	restoreAnalyzableDemand(): void;
 
 	/**
+	 * Records the stand-ins a generated source carries. A generator that answered with a
+	 * promise wrote them while no collection was open, so they are read back from its code.
+	 */
+	recordAnalyzableDemandOf(source: Source): void;
+
+	/**
 	 * Reapplies the bailouts a cached code generation result was stored with, so a
 	 * restored module reports the same reasons a generated one does.
 	 */
