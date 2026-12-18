@@ -3029,6 +3029,81 @@ describe("ironclad/compiled programs", () => {
 		expect(() => facade.parseAStylesheet(stream)).toThrow(TypeError);
 	}, 240000);
 
+	it("parses JavaScript through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
+		const { loadJsParser } = require("../../../tooling/ironclad/js-parser");
+		const real = require("../../../lib/javascript/syntax-parser");
+		const { fixture } = require("../../helpers/fixture");
+		const facade = await loadJsParser();
+		/**
+		 * @param {typeof real} parser the parser
+		 * @param {string} source a program
+		 * @param {import("../../../lib/javascript/syntax-parser").JavascriptParseOptions} options what to read it as
+		 * @returns {string} its ESTree objects with ranges and locations, and its comments
+		 */
+		const parses = (parser, source, options) => {
+			/** @type {import("../../../lib/javascript/syntax-parser").CollectedComment[]} */
+			const comments = [];
+			const program = /** @type {number} */ (
+				parser.parseProgram(source, 0, { ...options, comments })
+			);
+			return JSON.stringify(
+				{
+					ast: parser.toEstreeObject(program, {
+						ranges: true,
+						locations: true
+					}),
+					comments: comments.map(({ type, value, start, end }) => ({
+						type,
+						value,
+						start,
+						end
+					}))
+				},
+				(key, value) =>
+					typeof value === "bigint"
+						? `${value}n`
+						: value instanceof RegExp
+							? `${value}`
+							: value
+			);
+		};
+		/** @type {[string, import("../../../lib/javascript/syntax-parser").JavascriptParseOptions][]} */
+		const programs = [
+			// A regular expression and a BigInt, which compiled code builds none of.
+			["babel-parser-core-categorized-regex-after-block-js-3eb7ed361d", {}],
+			["babel-parser-es2020-bigint-valid-hex-js-05fbad842b", {}],
+			// A legacy `assert` clause, marked in a set of the tree's.
+			["parse-program-export-from-keeps-a-legacy-assert", {}],
+			// Comments, and a tagged template whose escape leaves no cooked text.
+			["minify-string-shift-folds", { sourceType: "script" }],
+			[
+				"babel-parser-experimental-template-literal-invalid-escapes-tagged-17-js-03ed9ecfe0",
+				{ sourceType: "script" }
+			]
+		];
+		for (const [name, options] of programs) {
+			const source = fixture("javascript", name);
+			expect(parses(facade, source, options)).toBe(
+				parses(real, source, options)
+			);
+		}
+		const invalid = fixture("javascript", "reg-exp-validator-pattern-12");
+		expect(() => facade.parseProgram(invalid)).toThrow(
+			"numbers out of order in {} quantifier (1:1)"
+		);
+		// Comments pushed onto an `onComment` array trap, and the next parse gets a fresh instance.
+		const commented = fixture("javascript", "minify-string-shift-folds");
+		expect(() =>
+			facade.parseProgram(commented, 0, {
+				sourceType: "script",
+				onComment: []
+			})
+		).toThrow(WebAssembly.RuntimeError);
+		expect(parses(facade, commented, { sourceType: "script" })).toBe(
+			parses(real, commented, { sourceType: "script" })
+		);
+	}, 240000);
+
 	it("matches Node.js on what the html5lib and xmlconf harnesses call, compiled with the parser", async () => {
 		const {
 			compile,
