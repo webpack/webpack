@@ -84,13 +84,6 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: collapse_vars/collapse_vars_array"]
 	],
 	[
-		"oxc drops a `var` written in a `with` body, where the write may set a property of the `with` object instead",
-		[
-			"terser compress: issue-1105/check_drop_unused_in_peer_function",
-			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
-		]
-	],
-	[
 		"oxc's mangler picks shorter or better-compressing names",
 		["swc minifier: fixture/projects/mootools/8/input.js"]
 	],
