@@ -17106,10 +17106,8 @@ const compile = async (
 				checkMoves(blocks);
 				// Closures of a top-level function that capture nothing get a null frame, never read.
 				// Binaryen's typings leave out the constant's setter its API has.
-				const constants =
-					/** @type {{ setValueI32: (expression: number, value: number) => void }} */ (
-						Reflect.get(binaryen, "Const")
-					);
+				/** @type {{ setValueI32: (expression: number, value: number) => void }} */
+				const constants = Reflect.get(binaryen, "Const");
 				for (const size of frameSizes) constants.setValueI32(size, frameSize);
 				const framed = frameIndex !== -1 && frameSize > 0;
 				if (framed) {
@@ -18660,9 +18658,8 @@ const instantiate = (compiled) => {
 			});
 			prototypes.set(className, prototype);
 		}
-		const made = /** @type {Record<string, unknown>} */ (
-			Object.create(prototype)
-		);
+		/** @type {Record<string, unknown>} */
+		const made = Object.create(prototype);
 		facades.set(made, {
 			address,
 			root: root === null ? { live: true } : root,
@@ -18696,7 +18693,8 @@ const instantiate = (compiled) => {
 			) {
 				throw err;
 			}
-			const thrown = /** @type {number} */ (err.getArg(tag, 0));
+			/** @type {number} */
+			const thrown = err.getArg(tag, 0);
 			const part = (/** @type {string} */ name) =>
 				read(
 					/** @type {(error: number) => number} */ (

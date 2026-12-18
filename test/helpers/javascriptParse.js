@@ -134,10 +134,8 @@ const parseEstree = (code, options = {}) => {
 	}
 	if (onToken !== undefined) {
 		parseOptions.onToken = (token) => {
-			const reported =
-				/** @type {Token & { loc?: Location, range?: [number, number] }} */ (
-					token
-				);
+			/** @type {Token & { loc?: Location, range?: [number, number] }} */
+			const reported = token;
 			if (locations) {
 				reported.loc = locationOf(
 					positionOf,
