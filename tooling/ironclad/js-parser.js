@@ -19,13 +19,13 @@ const { compile, instantiate } = require("./compile");
 
 /** @import { CompiledModule } from "./compile.js" */
 /** @typedef {typeof import("../../lib/javascript/syntax-parser")} JavascriptParserExports */
-/** @import { CollectedComment, SyntaxTree, TreeValue } from "../../lib/javascript/syntax-parser.js" */
+/** @import { CollectedComment, ReportedComment, SyntaxTree, TreeValue } from "../../lib/javascript/syntax-parser.js" */
 
 const ENTRY = path.join(__dirname, "js-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
-// Comments pushed onto an `onComment` array and the parse-error callback: no
-// parse through the facade reaches them, so they stay refused, a trap each.
-const STUBS = ["Tokenizer.collectComment", "reportParseError"];
+// The parse-error callback: no parse through the facade reaches it, so it
+// stays refused, a trap.
+const STUBS = ["reportParseError"];
 
 const kValue = Symbol("value");
 const kRange = Symbol("range");
@@ -228,6 +228,11 @@ const loadJsParser = async (compiled) => {
 			const collected = options.comments;
 			/** @type {{ type: "Block" | "Line", start: number, end: number, value: string }[]} */
 			const lentComments = [];
+			const reported = Array.isArray(options.onComment)
+				? options.onComment
+				: undefined;
+			/** @type {ReportedComment[]} */
+			const lentReported = [];
 			parses++;
 			const program = guarded(
 				() =>
@@ -235,12 +240,26 @@ const loadJsParser = async (compiled) => {
 						wasm.parse(
 							input,
 							pos,
-							collected === undefined
+							collected === undefined && reported === undefined
 								? options
-								: { ...options, comments: lentComments }
+								: {
+										...options,
+										...(collected !== undefined && { comments: lentComments }),
+										...(reported !== undefined && { onComment: lentReported })
+									}
 						)
 					)
 			);
+			// Copied back in a record's field order; pushed again in acorn's.
+			if (reported !== undefined) {
+				for (const { type, value, start, end, loc, range } of lentReported) {
+					/** @type {ReportedComment} */
+					const comment = { type, value, start, end };
+					if (loc !== undefined) comment.loc = loc;
+					if (range !== undefined) comment.range = range;
+					reported.push(comment);
+				}
+			}
 			if (collected !== undefined) {
 				for (const { type, start, end, value } of lentComments) {
 					collected.push(

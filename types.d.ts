@@ -34589,6 +34589,7 @@ declare class Replacement {
 	name?: string;
 	index?: number;
 }
+type ReportedComment = CommentImport & { start: number; end: number };
 declare interface RequestRecord {
 	[index: string]: string | string[];
 }
@@ -35088,7 +35089,7 @@ declare interface ResolvedOptionsSyntaxParser {
 				startLoc?: null | Position,
 				endLoc?: null | Position
 		  ) => void)
-		| CollectedComment[];
+		| ReportedComment[];
 
 	/**
 	 * whether nodes carry `range`

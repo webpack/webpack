@@ -141,6 +141,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} start where it is declared, where a missed drop is reported
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
  * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
+ * @property {number=} keeper for a boxed value, the local owning the new string last written into it
  */
 
 /**
@@ -4846,6 +4847,19 @@ const compile = async (
 						(from === "f64" || from === "f32") &&
 						SMALL_INTEGER_BITS.has(to)
 					) {
+						// A constant that is no such integer would stop every run: refused now.
+						if (binaryen.getExpressionId(expression) === binaryen.ConstId) {
+							const { value } =
+								/** @type {import("binaryen").default.ConstInfo} */ (
+									binaryen.getExpressionInfo(expression)
+								);
+							if (typeof value === "number" && !Number.isInteger(value)) {
+								throw new Refusal(
+									`\`${value}\` is no \`${to}\`: type the binding \`number\``,
+									site.start(node)
+								);
+							}
+						}
 						const double = addLocal(binaryen.f64);
 						const integer = addLocal(binaryen.i32);
 						const get = () => module.local.get(double, binaryen.f64);
@@ -5915,6 +5929,36 @@ const compile = async (
 				};
 
 				/**
+				 * The local owning the new string a boxed binding last took, released
+				 * with the binding's scope, as an owned string binding is.
+				 * @param {Binding} binding a boxed local
+				 * @returns {number} its keeper's local, `0` until a string is kept
+				 */
+				const keeperOf = (binding) => {
+					if (binding.keeper !== undefined) return binding.keeper;
+					const keeper = addLocal(binaryen.i32);
+					binding.keeper = keeper;
+					let scope = scopes[scopes.length - 1];
+					for (let i = scopes.length - 1; i >= 0; i--) {
+						if (scopes[i].get(binding.name) === binding) {
+							scope = scopes[i];
+							break;
+						}
+					}
+					declare(scope, `#kept:${binding.name}`, {
+						index: keeper,
+						type: "string",
+						global: null,
+						owned: true,
+						mode: "value",
+						mutable: true,
+						name: "",
+						start: binding.start
+					});
+					return keeper;
+				};
+
+				/**
 				 * @param {Lowered} lowered a string
 				 * @returns {ExpressionRef} its code; a new one is released when the statement ends
 				 */
@@ -5929,9 +5973,10 @@ const compile = async (
 				/**
 				 * @param {number} node an expression
 				 * @param {string} type the type wanted
+				 * @param {((temporary: number) => void)=} keep takes a new string's local, kept past the statement
 				 * @returns {ExpressionRef} its code, converted to that type
 				 */
-				const valueAs = (node, type) => {
+				const valueAs = (node, type, keep) => {
 					// A record written in place goes in a boxed value as its pointer.
 					const boxed = boxedOf(unwrapped(type) || type);
 					if (
@@ -5981,7 +6026,8 @@ const compile = async (
 					// A new string only read here is released when its statement ends.
 					if (lowered.fresh) {
 						const temporary = addLocal(binaryen.i32);
-						pendingTemps.push(temporary);
+						if (keep === undefined) pendingTemps.push(temporary);
+						else keep(temporary);
 						unwound(temporary, "string");
 						return convert(
 							module.local.tee(temporary, lowered.expression, binaryen.i32),
@@ -7817,6 +7863,47 @@ const compile = async (
 					}
 					/** @type {ExpressionRef} */
 					let value;
+					// A boxed value borrows its string: a new one is owned by a keeper the
+					// binding's scope releases, the one it replaces let go.
+					if (
+						operator === "=" &&
+						written.global === null &&
+						boxedOf(unwrapped(type) || type) !== null
+					) {
+						/** @type {number | undefined} */
+						let held;
+						const boxedValue = valueAs(right, type, (temporary) => {
+							held = temporary;
+						});
+						if (held === undefined) {
+							return {
+								expression: teeBinding(written, boxedValue, wasm),
+								type
+							};
+						}
+						const keeper = keeperOf(written);
+						const next = addLocal(wasm);
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(next, boxedValue),
+									stringCall("stringRelease", [
+										module.local.get(keeper, binaryen.i32)
+									]),
+									module.local.set(
+										keeper,
+										module.local.get(held, binaryen.i32)
+									),
+									module.local.set(held, module.i32.const(0)),
+									writeBinding(written, module.local.get(next, wasm)),
+									module.local.get(next, wasm)
+								],
+								wasm
+							),
+							type
+						};
+					}
 					if (operator === "=") {
 						value = valueAs(right, type);
 					} else {
@@ -16550,6 +16637,9 @@ const compile = async (
 								const index = addLocal(wasmType(type, binaryen));
 								// A string binding holds one reference, released with its scope.
 								const counted = isText(type);
+								// A boxed one borrows its string: a new one goes to its keeper.
+								/** @type {number | undefined} */
+								let held;
 								current.code.push(
 									module.local.set(
 										index,
@@ -16557,7 +16647,11 @@ const compile = async (
 											? ownedValue(init, type)
 											: counted
 												? ownedString(init, type)
-												: valueAs(init, type)
+												: boxedOf(unwrapped(type) || type) === null
+													? valueAs(init, type)
+													: valueAs(init, type, (temporary) => {
+															held = temporary;
+														})
 									)
 								);
 								declare(scopes[scopes.length - 1], site.name(id), {
@@ -16570,6 +16664,20 @@ const compile = async (
 									name: site.name(id),
 									start: site.start(id)
 								});
+								if (held !== undefined) {
+									const keeper = keeperOf(
+										/** @type {Binding} */ (
+											scopes[scopes.length - 1].get(site.name(id))
+										)
+									);
+									current.code.push(
+										module.local.set(
+											keeper,
+											module.local.get(held, binaryen.i32)
+										),
+										module.local.set(held, module.i32.const(0))
+									);
+								}
 								if (owned) {
 									current.events.push({
 										kind: "init",

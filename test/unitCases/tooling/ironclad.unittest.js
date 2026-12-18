@@ -2749,7 +2749,7 @@ describe("ironclad/compiled programs", () => {
 			{
 				compile: async (code, file) => {
 					const compiled = await compile(code, file, filename, {
-						stubs: ["Tokenizer.collectComment", "reportParseError"]
+						stubs: ["reportParseError"]
 					});
 					trapped.push(...compiled.trapped);
 					built = compiled;
@@ -2804,10 +2804,7 @@ describe("ironclad/compiled programs", () => {
 				}))
 			);
 		}
-		expect(trapped.sort()).toEqual([
-			"Tokenizer.collectComment",
-			"reportParseError"
-		]);
+		expect(trapped.sort()).toEqual(["reportParseError"]);
 	}, 240000);
 
 	it("matches Node.js on the CSS tokenizer compiled whole, its token lent through every lexing function", async () => {
@@ -3098,13 +3095,25 @@ describe("ironclad/compiled programs", () => {
 		expect(() => values[values.length - 1]).toThrow(
 			"a tree's values are gone once the next parse starts"
 		);
-		// Comments pushed onto an `onComment` array trap, and the next parse gets a fresh instance.
+		// Comments pushed onto an `onComment` array, in acorn's key order.
 		const commented = fixture("javascript", "minify-string-shift-folds");
-		expect(() =>
-			facade.parseProgram(commented, 0, {
+		/**
+		 * @param {typeof real} parser the parser
+		 * @returns {string} the comments it pushes
+		 */
+		const reported = (parser) => {
+			/** @type {import("../../../lib/javascript/syntax-parser").ReportedComment[]} */
+			const comments = [];
+			parser.parseProgram(commented, 0, {
 				sourceType: "script",
-				onComment: []
-			})
+				onComment: comments
+			});
+			return JSON.stringify(comments);
+		};
+		expect(reported(facade)).toBe(reported(real));
+		// The parse-error callback traps, and the next parse gets a fresh instance.
+		expect(() =>
+			facade.parseProgram(invalid, 0, { parseError: () => {} })
 		).toThrow(WebAssembly.RuntimeError);
 		expect(parses(facade, commented, { sourceType: "script" })).toBe(
 			parses(real, commented, { sourceType: "script" })
@@ -3746,6 +3755,16 @@ describe("ironclad/compiled programs", () => {
 		expect(await differences("lazy-left-out", [["entry", ["a"]]])).toEqual([]);
 	});
 
+	it("keeps a new string written into a boxed binding until the binding's scope ends", async () => {
+		expect(
+			await differences("boxed-fresh-strings", [
+				["readMany", ["0x1_0n"]],
+				["readMany", ["1n"]],
+				["startsBoxed", ["a_bc"]]
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on acorn's token types: options left out, a namespace of shared instances and `this` hooks", async () => {
 		expect(
 			await differences("token-types", [
@@ -3770,6 +3789,24 @@ describe("ironclad/compiled programs", () => {
 				)
 			)
 		]).toEqual(["Loaded", "Helped"]);
+	});
+
+	it("refuses a constant no integer is where an integer binding takes it", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-infinity.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-infinity.js",
+				filename
+			)
+		).rejects.toThrow(
+			"refused-infinity.js:15:15: `Infinity` is no `i32`: type the binding `number`"
+		);
 	});
 
 	it("refuses a `@shared` class extending one that is not, or with a `@drop` method", async () => {
