@@ -41343,7 +41343,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseImportSpecifiers(): any[];
 	parseDynamicImport(node?: any): any;
 	parseExprImport(forNew?: boolean): any;
-	parseImportMeta(node?: any): any;
+	parseImportMeta(start: number, meta: number): any;
 	[Symbol.iterator](): Iterator<Token, Token>;
 	static tokenizer(
 		input: string,
