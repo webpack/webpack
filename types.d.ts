@@ -6319,14 +6319,14 @@ declare interface CreateReadStreamFSImplementation {
 	) => void;
 	read: (
 		fd: number,
-		buffer: NodeJS.ArrayBufferView,
+		buffer: Buffer,
 		offset: number,
 		length: number,
 		position: null | number | bigint,
 		callback: (
 			err: null | NodeJS.ErrnoException,
 			bytesRead: number,
-			buffer: NodeJS.ArrayBufferView
+			buffer: Buffer
 		) => void
 	) => void;
 }
@@ -6349,24 +6349,24 @@ declare interface CreateWriteStreamFSImplementation {
 	) => void;
 	write: (
 		fd: number,
-		buffer: NodeJS.ArrayBufferView,
+		buffer: Buffer,
 		offset: number,
 		length: number,
 		position: null | number,
 		callback: (
 			err: null | NodeJS.ErrnoException,
 			written: number,
-			buffer: NodeJS.ArrayBufferView
+			buffer: Buffer
 		) => void
 	) => void;
 	writev?: (
 		fd: number,
-		buffers: NodeJS.ArrayBufferView[],
+		buffers: Buffer[],
 		position: null | number,
 		callback: (
 			err: null | NodeJS.ErrnoException,
 			bytesWritten: number,
-			buffers: NodeJS.ArrayBufferView[]
+			buffers: Buffer[]
 		) => void
 	) => void;
 }
