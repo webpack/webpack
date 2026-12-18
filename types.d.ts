@@ -20058,6 +20058,12 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	): boolean;
 
 	/**
+	 * Sets a dependency's location to the span between two offsets of the source
+	 * being parsed, making no location object on the way.
+	 */
+	setLocation(dependency: Dependency, start: number, end: number): void;
+
+	/**
 	 * Returns the location of a node or comment, computed from its offsets so
 	 * ASTs from parsers without location support work too. Falls back to the
 	 * node's own `loc` only when no source text is available (preparsed ASTs).
@@ -37987,6 +37993,11 @@ declare abstract class StackedMap<K, V> {
 	 * Returns the visible keys as an array after collapsing the stack.
 	 */
 	asArray(): K[];
+
+	/**
+	 * Returns the visible keys after collapsing the stack, without copying them.
+	 */
+	keys(): IterableIterator<K>;
 
 	/**
 	 * Returns the visible keys as a `Set` after collapsing the stack.
