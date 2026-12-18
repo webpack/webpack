@@ -4,6 +4,8 @@ import path from "path";
 import prefixedPath from "node:path";
 import url from "url";
 import * as zlib from "zlib";
+import * as streamPromises from "stream/promises";
+import * as prefixedStreamPromises from "node:stream/promises";
 import tty from "tty";
 import prefixedTty from "node:tty";
 import os from "os";
@@ -26,6 +28,11 @@ it("applies an exact node: alias to the bare built-in", () => {
 
 it("ignores the bare built-in when the node: alias is false", () => {
 	expect(Object.keys(zlib)).toEqual([]);
+});
+
+it("keeps the first node: entry that covers a bare subpath", () => {
+	expect(Object.keys(streamPromises)).toEqual([]);
+	expect(Object.keys(prefixedStreamPromises)).toEqual([]);
 });
 
 it("prefers an alias written for the bare name", () => {

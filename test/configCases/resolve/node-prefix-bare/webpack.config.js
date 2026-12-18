@@ -14,6 +14,8 @@ module.exports = {
 			"node:path": path.resolve(__dirname, "path.js"),
 			"node:url$": path.resolve(__dirname, "url.js"),
 			"node:zlib": false,
+			"node:stream": false,
+			"node:stream/promises": path.resolve(__dirname, "stream-promises.js"),
 			tty: path.resolve(__dirname, "tty-bare.js"),
 			"node:tty": path.resolve(__dirname, "tty-prefixed.js")
 		},
