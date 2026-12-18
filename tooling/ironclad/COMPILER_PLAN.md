@@ -473,27 +473,6 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Size:** HTML 988,666 bytes, compiled in 76 s; CSS 374,894 bytes, 11.3 s;
   JavaScript 761,129 bytes, 15.3 s.
 
-### Phase 6: the rest of webpack
-
-| #   | Size | Step                                                                                                                       | Done when                                                         |
-| --- | ---- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 6.2 | M    | `lib/util/`: hashing, identifiers, comparators, `LazySet` and the other helpers                                            | their unit tests pass compiled                                    |
-| 6.3 | M    | Host API for what webpack reads and writes: files, paths, processes, timers, through imports or WASI                       | a compiled program reads and writes files on Node.js and natively |
-| 6.4 | M    | `async`, Promises and callbacks lowered to state machines                                                                  | the async parts of `util/` pass                                   |
-| 6.5 | M    | Dependencies webpack runs: `tapable`, `webpack-sources`, `enhanced-resolve`, `watchpack` — annotated in a fork or replaced | each passes its own tests compiled                                |
-| 6.6 | M    | The module graph: `Module`, `Dependency`, `ModuleGraph`, `ChunkGraph` with `@shared`, `@weak` and per-compilation arenas   | the cyclic graph frees all at once when a compilation ends        |
-| 6.7 | M    | `Compiler` and `Compilation`, one subsystem at a time (entry, resolve, build, seal, emit)                                  | each subsystem's tests pass with the rest still on Node.js        |
-| 6.8 | M    | Plugins under `lib/`, a directory at a time                                                                                | `configCases/` for that directory pass compiled                   |
-| 6.9 | M    | Replace each remaining TypeScript call with our checker; drop the dependency                                               | the compiler builds `lib/` with TypeScript uninstalled            |
-
-### Milestone C: webpack compiled
-
-| #   | Size | Step                                                                                    | Done when                                                             |
-| --- | ---- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| C.1 | M    | The whole of `lib/` as one module, run through a thin Node.js shim                      | `test:basic` and `configCases/` pass with the compiled webpack        |
-| C.2 | M    | A native binary through `wasm2c` or ahead-of-time compilation, until Phase N's backends | the binary builds the benchmark projects to the same bytes as Node.js |
-| C.3 | S    | Benchmarks: build time and peak memory against webpack on Node.js                       | the results published with the method                                 |
-
 ### Phase N: native backends, last
 
 WebAssembly stays the first goal and the reference: every native backend must
@@ -539,6 +518,30 @@ Postponed to the end: every parser step comes first.
 | B.3 | M    | JavaScript: `javascript/syntax-printer.js` in parts, with `ScopeAnalyzer.js` and `regexp.js` | every JavaScript printer and minifier fixture prints the same bytes   |
 | B.4 | S    | The minify corpora against the compiled printers                                             | the same output as on Node.js, file for file                          |
 | B.5 | S    | Benchmark the parse and print round trip per language                                        | time and peak memory measured against Node.js                         |
+
+### Phase 6: the rest of webpack, last
+
+Postponed to the end with the printers: the parsers come first, as they are
+ready and change rarely.
+
+| #   | Size | Step                                                                                                                       | Done when                                                         |
+| --- | ---- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 6.2 | M    | `lib/util/`: hashing, identifiers, comparators, `LazySet` and the other helpers                                            | their unit tests pass compiled                                    |
+| 6.3 | M    | Host API for what webpack reads and writes: files, paths, processes, timers, through imports or WASI                       | a compiled program reads and writes files on Node.js and natively |
+| 6.4 | M    | `async`, Promises and callbacks lowered to state machines                                                                  | the async parts of `util/` pass                                   |
+| 6.5 | M    | Dependencies webpack runs: `tapable`, `webpack-sources`, `enhanced-resolve`, `watchpack` — annotated in a fork or replaced | each passes its own tests compiled                                |
+| 6.6 | M    | The module graph: `Module`, `Dependency`, `ModuleGraph`, `ChunkGraph` with `@shared`, `@weak` and per-compilation arenas   | the cyclic graph frees all at once when a compilation ends        |
+| 6.7 | M    | `Compiler` and `Compilation`, one subsystem at a time (entry, resolve, build, seal, emit)                                  | each subsystem's tests pass with the rest still on Node.js        |
+| 6.8 | M    | Plugins under `lib/`, a directory at a time                                                                                | `configCases/` for that directory pass compiled                   |
+| 6.9 | M    | Replace each remaining TypeScript call with our checker; drop the dependency                                               | the compiler builds `lib/` with TypeScript uninstalled            |
+
+### Milestone C: webpack compiled
+
+| #   | Size | Step                                                                                    | Done when                                                             |
+| --- | ---- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| C.1 | M    | The whole of `lib/` as one module, run through a thin Node.js shim                      | `test:basic` and `configCases/` pass with the compiled webpack        |
+| C.2 | M    | A native binary through `wasm2c` or ahead-of-time compilation, until Phase N's backends | the binary builds the benchmark projects to the same bytes as Node.js |
+| C.3 | S    | Benchmarks: build time and peak memory against webpack on Node.js                       | the results published with the method                                 |
 
 ## Testing
 
