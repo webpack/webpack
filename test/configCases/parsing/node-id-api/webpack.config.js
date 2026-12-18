@@ -135,8 +135,24 @@ const tapParser = (parser, webpack) => {
 				parser.statementPathNodes !== undefined &&
 				typeNames[path.type(parser.statementPathNodes[0])] ===
 					legacyPath[0].type;
+			// an edit to the previous statement's object reaches the ASI check:
+			// cutting `let d;` back to `let ` puts an ASI position at the next start
+			const legacyPrevious =
+				/** @type {import("estree").Statement} */
+				(parser.prevStatement);
+			const statementStart = path.range(
+				/** @type {number[]} */ (parser.statementPathNodes)[0]
+			)[0];
+			const originalRange = /** @type {[number, number]} */ (
+				legacyPrevious.range
+			);
+			const asiBefore = parser.isAsiPosition(statementStart);
+			legacyPrevious.range = [originalRange[0], originalRange[1] - 2];
+			const asiAfter = parser.isAsiPosition(statementStart);
+			legacyPrevious.range = originalRange;
+			const prevStatementKept = !asiBefore && asiAfter;
 			const dep = new webpack.dependencies.ConstDependency(
-				JSON.stringify({ ...result, statementPathLive }),
+				JSON.stringify({ ...result, statementPathLive, prevStatementKept }),
 				path.range(node)
 			);
 			dep.loc = parser.getLocation(node);
