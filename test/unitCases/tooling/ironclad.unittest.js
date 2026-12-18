@@ -6156,7 +6156,7 @@ describe("ironclad/regexps", () => {
 	it("runs on Node.js as RegExp does: every regular expression of the syntax layers, captures included", () => {
 		const root = path.join(__dirname, "../../../lib");
 		const files = ["css", "html", "javascript"].flatMap((lang) =>
-			["tokenizer", "parser", "printer"].map((part) =>
+			["tokenizer", "core", "parser", "printer"].map((part) =>
 				path.join(root, lang, `syntax-${part}.js`)
 			)
 		);
