@@ -275,21 +275,6 @@
         ]
       },
       "commonmarkHtml": "<p><code>a b</code></p>\n",
-      "difference": "Continuation indentation remains in code spans; CommonMark 4.8 removes it before inline parsing. markdown-it 15.0.3 agrees only for the lazy list case.",
-      "webpackTree": {
-        "type": "root",
-        "children": [
-          {
-            "type": "paragraph",
-            "children": [
-              {
-                "type": "inlineCode",
-                "value": "a  b"
-              }
-            ]
-          }
-        ]
-      },
       "markdownItHtml": "<p><code>a  b</code></p>\n",
       "additionalHtml": {
         "marked": "<p><code>a  b</code></p>\n",
@@ -314,7 +299,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "`a\n b`",
+        "`a b`"
+      ]
     },
     {
       "issue": 266,
@@ -339,26 +328,6 @@
         ]
       },
       "commonmarkHtml": "<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
-      "difference": "Continuation indentation remains in code spans; CommonMark 4.8 removes it before inline parsing. markdown-it 15.0.3 agrees only for the lazy list case.",
-      "webpackTree": {
-        "type": "root",
-        "children": [
-          {
-            "type": "blockquote",
-            "children": [
-              {
-                "type": "paragraph",
-                "children": [
-                  {
-                    "type": "inlineCode",
-                    "value": "a  b"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
       "markdownItHtml": "<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
       "additionalHtml": {
         "marked": "<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
@@ -388,7 +357,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "> `a\n b`",
+        "> `a b`"
+      ]
     },
     {
       "issue": 266,
@@ -420,33 +393,6 @@
         ]
       },
       "commonmarkHtml": "<ul>\n<li><code>c &lt;</code></li>\n</ul>\n",
-      "difference": "Continuation indentation remains in code spans; CommonMark 4.8 removes it before inline parsing. markdown-it 15.0.3 agrees only for the lazy list case.",
-      "webpackTree": {
-        "type": "root",
-        "children": [
-          {
-            "type": "list",
-            "ordered": false,
-            "start": null,
-            "children": [
-              {
-                "type": "listItem",
-                "children": [
-                  {
-                    "type": "paragraph",
-                    "children": [
-                      {
-                        "type": "inlineCode",
-                        "value": "c  <"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
       "additionalHtml": {
         "marked": "<ul>\n<li><code>c  &lt;</code></li>\n</ul>\n",
         "ironmark": "<ul>\n<li><code>c &lt;</code></li>\n</ul>\n",
@@ -485,7 +431,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "* `c\n <`",
+        "* `c <`"
+      ]
     },
     {
       "issue": 260,
@@ -2365,21 +2315,6 @@
         ]
       },
       "commonmarkHtml": "<p><code>a b</code></p>\n",
-      "difference": "Continuation indentation remains in code spans; CommonMark 4.8 removes it before inline parsing. markdown-it 15.0.3 agrees only for the lazy list case.",
-      "webpackTree": {
-        "type": "root",
-        "children": [
-          {
-            "type": "paragraph",
-            "children": [
-              {
-                "type": "inlineCode",
-                "value": "a   b"
-              }
-            ]
-          }
-        ]
-      },
       "markdownItHtml": "<p><code>a   b</code></p>\n",
       "additionalHtml": {
         "marked": "<p><code>a   b</code></p>\n",
@@ -2404,7 +2339,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "`a\n  b`",
+        "`a b`"
+      ]
     },
     {
       "issue": 266,
@@ -2424,21 +2363,6 @@
         ]
       },
       "commonmarkHtml": "<p><code>a b</code></p>\n",
-      "difference": "Continuation indentation remains in code spans; CommonMark 4.8 removes it before inline parsing. markdown-it 15.0.3 agrees only for the lazy list case.",
-      "webpackTree": {
-        "type": "root",
-        "children": [
-          {
-            "type": "paragraph",
-            "children": [
-              {
-                "type": "inlineCode",
-                "value": "a \tb"
-              }
-            ]
-          }
-        ]
-      },
       "markdownItHtml": "<p><code>a \tb</code></p>\n",
       "additionalHtml": {
         "marked": "<p><code>a \tb</code></p>\n",
@@ -2463,7 +2387,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "`a\n\tb`",
+        "`a b`"
+      ]
     },
     {
       "issue": 266,
@@ -2488,26 +2416,6 @@
         ]
       },
       "commonmarkHtml": "<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
-      "difference": "Continuation indentation remains in code spans; CommonMark 4.8 removes it before inline parsing. markdown-it 15.0.3 agrees only for the lazy list case.",
-      "webpackTree": {
-        "type": "root",
-        "children": [
-          {
-            "type": "blockquote",
-            "children": [
-              {
-                "type": "paragraph",
-                "children": [
-                  {
-                    "type": "inlineCode",
-                    "value": "a  b"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
       "markdownItHtml": "<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
       "additionalHtml": {
         "marked": "<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
@@ -2537,7 +2445,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "> `a\n>  b`",
+        "> `a b`"
+      ]
     },
     {
       "issue": 266,
@@ -2607,7 +2519,11 @@
             ]
           }
         ]
-      }
+      },
+      "verifiedPrints": [
+        "- `a\n  b`",
+        "- `a b`"
+      ]
     },
     {
       "issue": 241,
@@ -7095,6 +7011,996 @@
       "verifiedPrints": [
         "> a\n=\n<span>\n*tail*\n\n> > a\n> =\n> <span>\n> *tail*\n\n> - a\n> =\n> <span>\n> *tail*\n\n- a\n=\n<span>\n*tail*\n\n- a\n  =\n  <span>\n",
         "> a\n> \\=\n> <span>\n> *tail*\n\n> > a\n> > \\=\n> > <span>\n> > *tail*\n\n> - a\n>   \\=\n>   <span>\n>   *tail*\n\n- a\n  \\=\n  <span>\n  *tail*\n\n- a\n  ===\n  <span>\n"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "code-span-indentation",
+      "fixture": "micromark-code-span-indentation",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": true,
+            "start": 1,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "inlineCode",
+                        "value": "a b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "type": "blockquote",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "inlineCode",
+                        "value": "a b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "type": "list",
+                "ordered": false,
+                "start": null,
+                "children": [
+                  {
+                    "type": "listItem",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "inlineCode",
+                            "value": "a b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": null,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "blockquote",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "inlineCode",
+                            "value": "a b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "depth": 1,
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "inlineCode",
+                    "value": "a b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "link",
+                "url": "/url",
+                "title": null,
+                "children": [
+                  {
+                    "type": "inlineCode",
+                    "value": "a b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a  b"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "foo   bar  baz"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a\tb"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a  b"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a ﻿b"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "  "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "`a"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "b`"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "value": "a\n  b",
+            "lang": "text"
+          },
+          {
+            "type": "code",
+            "value": "a\n  b",
+            "lang": null
+          }
+        ]
+      },
+      "commonmarkHtml": "<p><code>a b</code></p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a b</code></h1>\n<p><em><code>a b</code></em></p>\n<p><a href=\"/url\"><code>a b</code></a></p>\n<p><code>a b</code></p>\n<p><code>a  b</code></p>\n<p><code>foo   bar  baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a  b</code></p>\n<p><code>a ﻿b</code></p>\n<p><code>  </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+      "additionalHtml": {
+        "marked": "<p><code>a         b</code></p>\n<ol>\n<li><code>a  b</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a  b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li><blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a   b</code></h1>\n<p><em><code>a  b</code></em></p>\n<p><a href=\"/url\"><code>a  b</code></a></p>\n<p>    <code>a \tb</code></p>\n<p><code>a  b</code></p>\n<p><code>foo   bar   baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a   b</code></p>\n<p><code>a  ﻿b</code></p>\n<p><code>     </code></p>\n<p>`a</p>\n<p> b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+        "ironmark": "<p><code>a b</code></p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a b</code></h1>\n<p><em><code>a b</code></em></p>\n<p><a href=\"/url\"><code>a b</code></a></p>\n<p><code>a b</code></p>\n<p><code>a  b</code></p>\n<p><code>foo   bar  baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a  b</code></p>\n<p><code>a ﻿b</code></p>\n<p><code>  </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+        "markdown-exit": "<p><code>a         b</code></p>\n<ol>\n<li><code>a  \tb</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a  b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li>\n<blockquote>\n<p><code>a    b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a   b</code></h1>\n<p><em><code>a  b</code></em></p>\n<p><a href=\"/url\"><code>a  b</code></a></p>\n<pre><code>`a\nb`\n</code></pre>\n<p><code>a  b</code></p>\n<p><code>foo   bar   baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a   b</code></p>\n<p><code>a  ﻿b</code></p>\n<p><code>     </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+        "markdoc": "<article><p><code>a         b</code></p><ol><li><code>a  \tb</code></li></ol><blockquote><blockquote><p><code>a  b</code></p></blockquote></blockquote><blockquote><ul><li><code>a  b</code></li></ul></blockquote><ul><li><blockquote><p><code>a    b</code></p></blockquote></li></ul><p><code>a   b</code> ===</p><p><em><code>a  b</code></em></p><p><a href=\"/url\"><code>a  b</code></a></p><p><code>a \tb</code></p><p><code>a  b</code></p><p><code>foo   bar   baz</code></p><p><code>a\tb</code></p><p><code>a   b</code></p><p><code>a  ﻿b</code></p><p><code>     </code></p><p>`a</p><p>b`</p><pre data-language=\"text\">a\n  b\n</pre><p>a b</p></article>",
+        "micromark": "<p><code>a         b</code></p>\n<ol>\n<li><code>a  \tb</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a  b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a   b</code></h1>\n<p><em><code>a  b</code></em></p>\n<p><a href=\"/url\"><code>a  b</code></a></p>\n<p><code>a \tb</code></p>\n<p><code>a  b</code></p>\n<p><code>foo   bar   baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a   b</code></p>\n<p><code>a  ﻿b</code></p>\n<p><code>     </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+        "cmark": "<p><code>a b</code></p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a b</code></h1>\n<p><em><code>a b</code></em></p>\n<p><a href=\"/url\"><code>a b</code></a></p>\n<p><code>a b</code></p>\n<p><code>a  b</code></p>\n<p><code>foo   bar  baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a  b</code></p>\n<p><code>a ﻿b</code></p>\n<p><code>  </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+        "md4c": "<p><code>a b</code></p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li><blockquote>\n<p><code>a b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a b</code></h1>\n<p><em><code>a b</code></em></p>\n<p><a href=\"/url\"><code>a b</code></a></p>\n<p><code>a b</code></p>\n<p><code>a  b</code></p>\n<p><code>foo   bar baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a  b</code></p>\n<p><code>a ﻿b</code></p>\n<p><code> </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+        "mistune": "<p><code>a         b</code></p>\n<ol>\n<li><code>a      b</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a  b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li><blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a   b</code></h1>\n<p><em><code>a  b</code></em></p>\n<p><a href=\"/url\"><code>a  b</code></a></p>\n<pre><code>`a\nb`</code></pre>\n<p><code>a  b</code></p>\n<p><code>foo   bar   baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a   b</code></p>\n<p><code>a  ﻿b</code></p>\n<p><code>     </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b</code></pre>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n        b"
+              }
+            ]
+          },
+          {
+            "type": "List",
+            "ordered": true,
+            "start": 1,
+            "spread": false,
+            "children": [
+              {
+                "type": "ListItem",
+                "spread": false,
+                "checked": null,
+                "children": [
+                  {
+                    "type": "Paragraph",
+                    "children": [
+                      {
+                        "type": "Code",
+                        "value": "a\n \tb"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "BlockQuote",
+            "children": [
+              {
+                "type": "BlockQuote",
+                "children": [
+                  {
+                    "type": "Paragraph",
+                    "children": [
+                      {
+                        "type": "Code",
+                        "value": "a\n b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "BlockQuote",
+            "children": [
+              {
+                "type": "List",
+                "ordered": false,
+                "start": null,
+                "spread": false,
+                "children": [
+                  {
+                    "type": "ListItem",
+                    "spread": false,
+                    "checked": null,
+                    "children": [
+                      {
+                        "type": "Paragraph",
+                        "children": [
+                          {
+                            "type": "Code",
+                            "value": "a\n b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "List",
+            "ordered": false,
+            "start": null,
+            "spread": false,
+            "children": [
+              {
+                "type": "ListItem",
+                "spread": false,
+                "checked": null,
+                "children": [
+                  {
+                    "type": "BlockQuote",
+                    "children": [
+                      {
+                        "type": "Paragraph",
+                        "children": [
+                          {
+                            "type": "Code",
+                            "value": "a\n b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Header",
+            "depth": 1,
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n  b"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Emphasis",
+                "children": [
+                  {
+                    "type": "Code",
+                    "value": "a\n b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Link",
+                "url": "/url",
+                "title": null,
+                "children": [
+                  {
+                    "type": "Code",
+                    "value": "a\n b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Definition",
+            "url": "/url",
+            "title": null,
+            "identifier": "x",
+            "label": "x"
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n\tb"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a  b"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "foo   bar \n baz"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\tb"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n  b"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n ﻿b"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": " \n   "
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Str",
+                "value": "`a"
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Str",
+                "value": "b`"
+              }
+            ]
+          },
+          {
+            "type": "CodeBlock",
+            "value": "a\n  b",
+            "lang": "text",
+            "meta": null
+          },
+          {
+            "type": "CodeBlock",
+            "value": "a\n  b",
+            "lang": null,
+            "meta": null
+          }
+        ]
+      },
+      "markdownItHtml": "<p><code>a         b</code></p>\n<ol>\n<li><code>a  \tb</code></li>\n</ol>\n<blockquote>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n</blockquote>\n<blockquote>\n<ul>\n<li><code>a  b</code></li>\n</ul>\n</blockquote>\n<ul>\n<li>\n<blockquote>\n<p><code>a    b</code></p>\n</blockquote>\n</li>\n</ul>\n<h1><code>a   b</code></h1>\n<p><em><code>a  b</code></em></p>\n<p><a href=\"/url\"><code>a  b</code></a></p>\n<pre><code>`a\nb`\n</code></pre>\n<p><code>a  b</code></p>\n<p><code>foo   bar   baz</code></p>\n<p><code>a\tb</code></p>\n<p><code>a   b</code></p>\n<p><code>a  ﻿b</code></p>\n<p><code>     </code></p>\n<p>`a</p>\n<p>b`</p>\n<pre><code class=\"language-text\">a\n  b\n</code></pre>\n<pre><code>a\n  b\n</code></pre>\n",
+      "verifiedPrints": [
+        "`a\n        b`\n\n1. `a\n    \tb`\n\n> > `a\n> >  b`\n\n> - `a\n>    b`\n\n- > `a\n   b`\n\n`a\n  b`\n===\n\n*`a\n b`*\n\n[`a\n b`](/url)\n\n[x]: /url\n    `a\n\tb`\n\n`a  b`\n\n`foo   bar \n baz`\n\n`a\tb`\n\n`a\n  b`\n\n`a\n ﻿b`\n\n` \n   `\n\n`a\n\n b`\n\n```text\na\n  b\n```\n\n    a\n      b\n",
+        "`a b`\n\n1. `a b`\n\n> > `a b`\n\n> - `a b`\n\n- > `a b`\n\n`a b`\n===\n\n*`a b`*\n\n[`a b`](/url)\n\n[x]: /url\n\n`a b`\n\n`a  b`\n\n`foo   bar  baz`\n\n`a\tb`\n\n`a  b`\n\n`a ﻿b`\n\n`  `\n\n`a\n\nb`\n\n```text\na\n  b\n```\n\n    a\n      b"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "code-span-crlf",
+      "fixture": "micromark-code-span-crlf",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "inlineCode",
+                    "value": "a b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "commonmarkHtml": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+      "additionalHtml": {
+        "marked": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
+        "ironmark": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "markdown-exit": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
+        "markdoc": "<article><p><code>a  \tb</code></p><blockquote><p><code>a  b</code></p></blockquote></article>",
+        "micromark": "<p><code>a  \tb</code></p>\r\n<blockquote>\r\n<p><code>a  b</code></p>\r\n</blockquote>\r\n",
+        "cmark": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "md4c": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "mistune": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\r\n \tb"
+              }
+            ]
+          },
+          {
+            "type": "BlockQuote",
+            "children": [
+              {
+                "type": "Paragraph",
+                "children": [
+                  {
+                    "type": "Code",
+                    "value": "a\r\n b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "markdownItHtml": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
+      "verifiedPrints": [
+        "`a\r\n \tb`\r\n\r\n> `a\r\n>  b`\r\n",
+        "`a b`\n\n> `a b`"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "code-span-cr",
+      "fixture": "micromark-code-span-cr",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "inlineCode",
+                    "value": "a b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "commonmarkHtml": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+      "additionalHtml": {
+        "marked": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
+        "ironmark": "<p><code>a\r \tb</code>\r\r&gt; <code>a\r&gt;  b</code></p>\n",
+        "markdown-exit": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
+        "markdoc": "<article><p><code>a  \tb</code></p><blockquote><p><code>a  b</code></p></blockquote></article>",
+        "micromark": "<p><code>a  \tb</code></p>\r<blockquote>\r<p><code>a  b</code></p>\r</blockquote>\r",
+        "cmark": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "md4c": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "mistune": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\r \tb"
+              }
+            ]
+          },
+          {
+            "type": "BlockQuote",
+            "children": [
+              {
+                "type": "Paragraph",
+                "children": [
+                  {
+                    "type": "Code",
+                    "value": "a\r b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "markdownItHtml": "<p><code>a  \tb</code></p>\n<blockquote>\n<p><code>a  b</code></p>\n</blockquote>\n",
+      "verifiedPrints": [
+        "`a\r \tb`\r\r> `a\r>  b`\r",
+        "`a b`\n\n> `a b`"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "code-span-tab-range",
+      "fixture": "micromark-code-span-tab-range",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "prefix😀"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": true,
+            "start": 1,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "inlineCode",
+                        "value": "a b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "suffix"
+              }
+            ]
+          }
+        ]
+      },
+      "commonmarkHtml": "<p>prefix😀</p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<p>suffix</p>\n",
+      "additionalHtml": {
+        "marked": "<p>prefix😀</p>\n<ol>\n<li><code>a  b</code></li>\n</ol>\n<p>suffix</p>\n",
+        "ironmark": "<p>prefix😀</p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<p>suffix</p>\n",
+        "markdown-exit": "<p>prefix😀</p>\n<ol>\n<li><code>a  \tb</code></li>\n</ol>\n<p>suffix</p>\n",
+        "markdoc": "<article><p>prefix😀</p><ol><li><code>a  \tb</code></li></ol><p>suffix</p></article>",
+        "micromark": "<p>prefix😀</p>\r\n<ol>\r\n<li><code>a  \tb</code></li>\r\n</ol>\r\n<p>suffix</p>\r\n",
+        "cmark": "<p>prefix😀</p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<p>suffix</p>\n",
+        "md4c": "<p>prefix😀</p>\n<ol>\n<li><code>a b</code></li>\n</ol>\n<p>suffix</p>\n",
+        "mistune": "<p>prefix😀</p>\n<ol>\n<li><code>a      b</code></li>\n</ol>\n<p>suffix</p>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Str",
+                "value": "prefix😀"
+              }
+            ]
+          },
+          {
+            "type": "List",
+            "ordered": true,
+            "start": 1,
+            "spread": false,
+            "children": [
+              {
+                "type": "ListItem",
+                "spread": false,
+                "checked": null,
+                "children": [
+                  {
+                    "type": "Paragraph",
+                    "children": [
+                      {
+                        "type": "Code",
+                        "value": "a\r\n \tb"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Str",
+                "value": "suffix"
+              }
+            ]
+          }
+        ]
+      },
+      "markdownItHtml": "<p>prefix😀</p>\n<ol>\n<li><code>a  \tb</code></li>\n</ol>\n<p>suffix</p>\n",
+      "verifiedPrints": [
+        "prefix😀\r\n\r\n1. `a\r\n    \tb`\r\n\r\nsuffix\r\n",
+        "prefix😀\n\n1. `a b`\n\nsuffix"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "paragraph-code-tabs",
+      "fixture": "reference-code-span-tabs",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "inlineCode",
+                    "value": "a b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "commonmarkHtml": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+      "additionalHtml": {
+        "marked": "<p><code>a \tb</code></p>\n<blockquote>\n<p><code>a   b</code></p>\n</blockquote>\n",
+        "ironmark": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "markdown-exit": "<p><code>a \tb</code></p>\n<blockquote>\n<p><code>a \tb</code></p>\n</blockquote>\n",
+        "markdoc": "<article><p><code>a \tb</code></p><blockquote><p><code>a \tb</code></p></blockquote></article>",
+        "micromark": "<p><code>a \tb</code></p>\n<blockquote>\n<p><code>a \tb</code></p>\n</blockquote>\n",
+        "cmark": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "md4c": "<p><code>a b</code></p>\n<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n",
+        "mistune": "<p><code>a \tb</code></p>\n<blockquote>\n<p><code>a   b</code></p>\n</blockquote>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n\tb"
+              }
+            ]
+          },
+          {
+            "type": "BlockQuote",
+            "children": [
+              {
+                "type": "Paragraph",
+                "children": [
+                  {
+                    "type": "Code",
+                    "value": "a\n\tb"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "markdownItHtml": "<p><code>a \tb</code></p>\n<blockquote>\n<p><code>a \tb</code></p>\n</blockquote>\n",
+      "verifiedPrints": [
+        "`a\n\tb`\n\n> `a\n> \tb`\n",
+        "`a b`\n\n> `a b`"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "paragraph-code-spaces",
+      "fixture": "reference-inline-code-continuation-spaces",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "a b"
+              }
+            ]
+          }
+        ]
+      },
+      "commonmarkHtml": "<p><code>a b</code></p>\n",
+      "additionalHtml": {
+        "marked": "<p><code>a   b</code></p>\n",
+        "ironmark": "<p><code>a b</code></p>\n",
+        "markdown-exit": "<p><code>a   b</code></p>\n",
+        "markdoc": "<article><p><code>a   b</code></p></article>",
+        "micromark": "<p><code>a   b</code></p>\n",
+        "cmark": "<p><code>a b</code></p>\n",
+        "md4c": "<p><code>a b</code></p>\n",
+        "mistune": "<p><code>a   b</code></p>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "a\n  b"
+              }
+            ]
+          }
+        ]
+      },
+      "markdownItHtml": "<p><code>a   b</code></p>\n",
+      "verifiedPrints": [
+        "`a\n  b`\n",
+        "`a b`"
+      ]
+    },
+    {
+      "issue": 266,
+      "name": "prettier-code-spaces",
+      "fixture": "prettier-tests-format-markdown-inlinecode-inline-code-multiple-spaces-md-6e7553e91dbf",
+      "commonmarkTree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "  three   spaces   everywhere  "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "  three   spaces everywhere  "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "inlineCode",
+                "value": "  three   spaces  everywhere  "
+              }
+            ]
+          }
+        ]
+      },
+      "commonmarkHtml": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces everywhere  </code></p>\n<p><code>  three   spaces  everywhere  </code></p>\n",
+      "additionalHtml": {
+        "marked": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n",
+        "ironmark": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces everywhere  </code></p>\n<p><code>  three   spaces  everywhere  </code></p>\n",
+        "markdown-exit": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n",
+        "markdoc": "<article><p><code>  three   spaces   everywhere  </code></p><p><code>  three   spaces   everywhere  </code></p><p><code>  three   spaces   everywhere  </code></p></article>",
+        "micromark": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n",
+        "cmark": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces everywhere  </code></p>\n<p><code>  three   spaces  everywhere  </code></p>\n",
+        "md4c": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces everywhere  </code></p>\n<p><code>  three   spaces everywhere  </code></p>\n",
+        "mistune": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n"
+      },
+      "textlintTree": {
+        "type": "Document",
+        "children": [
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "  three   spaces   everywhere  "
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "  three   spaces\n  everywhere  "
+              }
+            ]
+          },
+          {
+            "type": "Paragraph",
+            "children": [
+              {
+                "type": "Code",
+                "value": "  three   spaces \n everywhere  "
+              }
+            ]
+          }
+        ]
+      },
+      "markdownItHtml": "<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n<p><code>  three   spaces   everywhere  </code></p>\n",
+      "verifiedPrints": [
+        "`   three   spaces   everywhere   `\n\n`   three   spaces\n  everywhere   `\n\n`   three   spaces \n everywhere   `\n",
+        "`   three   spaces   everywhere   `\n\n`   three   spaces everywhere   `\n\n`   three   spaces  everywhere   `"
       ]
     }
   ],

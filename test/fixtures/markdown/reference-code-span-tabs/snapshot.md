@@ -9,18 +9,18 @@ enter:paragraph[0,7] enter:chunk-text[0,6] enter:code-text[0,6] enter:code-text-
 ```
 Root[0,19]
   children[0]: Paragraph[0,7]
-    children: InlineCode[0,6] value="a \tb"
+    children: InlineCode[0,6] value="a b"
   children[1]: Blockquote[8,19]
     children: Paragraph[10,19]
-      children: InlineCode[10,18] value="a \tb"
+      children: InlineCode[10,18] value="a b"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-`a 	b`
+`a b`
 
-> `a 	b`
+> `a b`
 ```
 
 ## prints {"mode":"copy"}: code

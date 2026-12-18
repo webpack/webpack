@@ -5,11 +5,11 @@
 Reviewed all 23 open issues at [micromark/micromark](https://github.com/micromark/micromark/issues) on 2026-12-17, excluding pull requests.
 The webpack baseline is `7ed21fe031e1969d66dd5aea89b59e2ee7a1d8ee`.
 The comparison includes ten alternative parser views and a micromark control.
-The current change fixes #241, #162 and #245 in webpack and adds independent regression checks.
+Webpack fixes #241, #162 and #245; the code-span correction also fixes #266 with independent regression checks.
 
-The baseline reproduced four issue groups. Three are now fixed; #266 remains verified and unfixed.
+The baseline reproduced four native correctness issue groups. All four are now fixed.
 The title and emphasis fixes replace the earlier micromark compatibility choices with CommonMark behavior.
-There are no new native correctness failures in the checked cases: three issue groups closed, none introduced.
+There are no new native correctness failures in the checked cases: four issue groups closed, none introduced.
 Streaming, extension APIs and packaging remain upstream concerns; memory remains unmeasured.
 
 | Fix  | Input          | Before                            | After                                                                 |
@@ -17,9 +17,9 @@ Streaming, extension APIs and packaging remain upstream concerns; memory remains
 | #241 | `> a\n<b>`     | HTML outside the quote paragraph. | Inline HTML inside that paragraph, in both tree and tokenizer output. |
 | #162 | `*a***b*`      | `<em>a</em>**b*`                  | `<em>a</em>*<em>b</em>`                                               |
 | #245 | `[a](b (c(d))` | A link with title `c(d`.          | Literal text. Escaped parentheses and quoted titles remain valid.     |
+| #266 | `` `a\n b` ``  | Code value `a  b`.                | Code value `a b`, preserving interior whitespace and physical ranges. |
 
-**#266 verification:** `` `a\n b` `` still has native code value `a  b`; commonmark.js, MD4C and ironmark produce `a b`.
-The tests assert that this difference still exists. It is not counted as fixed.
+**#266 is fixed:** `` `a\n b` `` now has code value `a b`. Leading ASCII spaces and tabs are removed from paragraph continuation lines before inline parsing. Interior spaces, tabs inside a line and spaces before a line ending remain content. CRLF, CR, nested containers and partial tabs retain their original source ranges.
 
 ## Reproduce
 
@@ -40,10 +40,10 @@ Related implementations and dialect differences are identified below; they are n
 The unit suite also runs offline without `WEBPACK_MARKDOWN_ISSUES_LIVE` or the comparison corpus.
 It then checks the captured semantic expectations, native round trips, and counted work.
 
-The [catalogue](../test/fixtures/markdown/_shared/micromark-issues.json) records 63 inputs and controls, independent trees, exact HTML, and explicit differences.
+The [catalogue](../test/fixtures/markdown/_shared/micromark-issues.json) records 70 inputs and controls, independent trees, exact HTML, and explicit differences.
 Sources live under [the issue fixtures](../test/fixtures/markdown/_shared/micromark-issues/).
 The [test suite](../test/unitCases/markdown/micromark-issues.unittest.js) checks native parsing under both CommonMark and GFM.
-It checks copy, beautify and minify against the native tree, including known differences.
+It checks copy, beautify and minify against the native tree, including known differences. For #266, all ten HTML renderers also check the exact inline-code text of beautify and minify output against independent values; code blocks retain their separate rendering rules.
 A passing audit therefore means the recorded disposition still holds; it does **not** mean every issue is fixed.
 
 The independent tree comparison includes text, nesting, code values, heading levels, list starts, URLs and titles.
@@ -98,28 +98,28 @@ yarn test:base --runInBand --testPathPatterns=unitCases/markdown/micromark-issue
 ```
 
 The full comparison and the affected native regression suites run under Node.js 24.22.3.
-All 63 inputs retain exact results for each reference parser.
+All 70 inputs retain exact results for each reference parser.
 The offline run checks the captured native expectations without requiring these tools.
 Exact HTML is stored per renderer, with no whitespace normalization or majority-based expectation.
 Version checks fail if a supplied runtime differs from the pinned version.
 
 ## Correctness results
 
-| Issue                                                     | Reported behavior                                                | Webpack result                                                                                                                                                               | Disposition                                                                                                                                                     |
-| --------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [#272](https://github.com/micromark/micromark/issues/272) | Lists after indented code inherit paragraph restrictions.        | Starts ordered and empty lists correctly, with or without a blank line. commonmark.js and markdown-it agree.                                                                 | Reported bug absent. Existing boundary regression tests also cover it.                                                                                          |
-| [#266](https://github.com/micromark/micromark/issues/266) | Code spans retain continuation indentation.                      | Keeps two spaces in all three reported shapes. commonmark.js keeps one. markdown-it agrees with webpack for ordinary paragraphs and quotes, but keeps one for the lazy list. | Shared, fixable parser defect. CommonMark §4.8 removes paragraph continuation indentation before §6.1 normalizes code-span line endings.                        |
-| [#260](https://github.com/micromark/micromark/issues/260) | Definitions cause following code/HTML line endings to disappear. | Native code and HTML values retain their line endings. commonmark.js agrees; markdown-it renders the same values.                                                            | Native bug absent. The micromark HTML compiler remains an upstream concern.                                                                                     |
-| [#259](https://github.com/micromark/micromark/issues/259) | Code after an empty container splits into several blocks.        | Produces one code block in each reproduction, retaining blank lines. commonmark.js and markdown-it agree on content.                                                         | Reported bug absent. Empty-blockquote HTML formatting differs between the independent renderers.                                                                |
-| [#257](https://github.com/micromark/micromark/issues/257) | Odd runs of `]` prevent CDATA termination.                       | Both odd and even controls close before the next paragraph. commonmark.js and markdown-it agree.                                                                             | Reported bug absent.                                                                                                                                            |
-| [#254](https://github.com/micromark/micromark/issues/254) | Leading-zero list number 1 cannot interrupt a paragraph.         | Both `01)` and `001.` start lists. commonmark.js and markdown-it agree.                                                                                                      | Reported bug absent.                                                                                                                                            |
-| [#252](https://github.com/micromark/micromark/issues/252) | A nested list inherits the outer paragraph restriction.          | Keeps the nested ordered list starting at 2 and the nested empty list. commonmark.js and markdown-it agree.                                                                  | Reported bug absent. The existing reference helper already handles this upstream discrepancy.                                                                   |
-| [#245](https://github.com/micromark/micromark/issues/245) | Parenthesized titles accept unescaped `(`.                       | Now rejects it in resources and definitions, as commonmark.js and markdown-it do. Escaped `\(` works.                                                                        | Fixed here for resources and multiline definitions. The incomplete-title workload still passes the counted-work check.                                          |
-| [#241](https://github.com/micromark/micromark/issues/241) | Complete HTML interrupts lazy paragraphs.                        | Now keeps `<b>` inline inside the quote/list paragraph, as commonmark.js and markdown-it do.                                                                                 | Fixed here in native parsing and tokenization, at EOF and newline+EOF.                                                                                          |
-| [#206](https://github.com/micromark/micromark/issues/206) | A tab before two spaces cancels a hard break.                    | Keeps the tab and hard break, as commonmark.js and markdown-it do.                                                                                                           | Reported bug absent. An extra soft-break control drops the tab where commonmark.js and markdown-it retain it; retain this as a separate whitespace discrepancy. |
-| [#201](https://github.com/micromark/micromark/issues/201) | A fenced code block in a tight list loses line endings.          | Native code retains all lines and indentation. commonmark.js agrees. markdown-it also retains the code, with different surrounding HTML whitespace.                          | Native bug absent. Webpack does not expose micromark's HTML compiler.                                                                                           |
-| [#189](https://github.com/micromark/micromark/issues/189) | Non-BMP symbols and punctuation misclassify emphasis delimiters. | Leaves all four symbol/punctuation cases literal, matching markdown-it and Unicode categories. commonmark.js shares micromark's bug.                                         | Reported bug absent. A single independent oracle would give the wrong verdict here.                                                                             |
-| [#162](https://github.com/micromark/micromark/issues/162) | Adjacent emphasis leaves extra asterisks.                        | Now reuses the remaining delimiters, as commonmark.js and markdown-it do.                                                                                                    | Fixed here. Original delimiter-run lengths now govern reuse.                                                                                                    |
+| Issue                                                     | Reported behavior                                                | Webpack result                                                                                                                                      | Disposition                                                                                                                                                     |
+| --------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [#272](https://github.com/micromark/micromark/issues/272) | Lists after indented code inherit paragraph restrictions.        | Starts ordered and empty lists correctly, with or without a blank line. commonmark.js and markdown-it agree.                                        | Reported bug absent. Existing boundary regression tests also cover it.                                                                                          |
+| [#266](https://github.com/micromark/micromark/issues/266) | Code spans retain continuation indentation.                      | Removes paragraph-leading ASCII spaces and tabs before inline parsing, matching commonmark.js, MD4C and ironmark across the controls.               | Fixed here for paragraphs, setext headings and nested containers. Code-span interior whitespace and source ranges stay intact.                                  |
+| [#260](https://github.com/micromark/micromark/issues/260) | Definitions cause following code/HTML line endings to disappear. | Native code and HTML values retain their line endings. commonmark.js agrees; markdown-it renders the same values.                                   | Native bug absent. The micromark HTML compiler remains an upstream concern.                                                                                     |
+| [#259](https://github.com/micromark/micromark/issues/259) | Code after an empty container splits into several blocks.        | Produces one code block in each reproduction, retaining blank lines. commonmark.js and markdown-it agree on content.                                | Reported bug absent. Empty-blockquote HTML formatting differs between the independent renderers.                                                                |
+| [#257](https://github.com/micromark/micromark/issues/257) | Odd runs of `]` prevent CDATA termination.                       | Both odd and even controls close before the next paragraph. commonmark.js and markdown-it agree.                                                    | Reported bug absent.                                                                                                                                            |
+| [#254](https://github.com/micromark/micromark/issues/254) | Leading-zero list number 1 cannot interrupt a paragraph.         | Both `01)` and `001.` start lists. commonmark.js and markdown-it agree.                                                                             | Reported bug absent.                                                                                                                                            |
+| [#252](https://github.com/micromark/micromark/issues/252) | A nested list inherits the outer paragraph restriction.          | Keeps the nested ordered list starting at 2 and the nested empty list. commonmark.js and markdown-it agree.                                         | Reported bug absent. The existing reference helper already handles this upstream discrepancy.                                                                   |
+| [#245](https://github.com/micromark/micromark/issues/245) | Parenthesized titles accept unescaped `(`.                       | Now rejects it in resources and definitions, as commonmark.js and markdown-it do. Escaped `\(` works.                                               | Fixed here for resources and multiline definitions. The incomplete-title workload still passes the counted-work check.                                          |
+| [#241](https://github.com/micromark/micromark/issues/241) | Complete HTML interrupts lazy paragraphs.                        | Now keeps `<b>` inline inside the quote/list paragraph, as commonmark.js and markdown-it do.                                                        | Fixed here in native parsing and tokenization, at EOF and newline+EOF.                                                                                          |
+| [#206](https://github.com/micromark/micromark/issues/206) | A tab before two spaces cancels a hard break.                    | Keeps the tab and hard break, as commonmark.js and markdown-it do.                                                                                  | Reported bug absent. An extra soft-break control drops the tab where commonmark.js and markdown-it retain it; retain this as a separate whitespace discrepancy. |
+| [#201](https://github.com/micromark/micromark/issues/201) | A fenced code block in a tight list loses line endings.          | Native code retains all lines and indentation. commonmark.js agrees. markdown-it also retains the code, with different surrounding HTML whitespace. | Native bug absent. Webpack does not expose micromark's HTML compiler.                                                                                           |
+| [#189](https://github.com/micromark/micromark/issues/189) | Non-BMP symbols and punctuation misclassify emphasis delimiters. | Leaves all four symbol/punctuation cases literal, matching markdown-it and Unicode categories. commonmark.js shares micromark's bug.                | Reported bug absent. A single independent oracle would give the wrong verdict here.                                                                             |
+| [#162](https://github.com/micromark/micromark/issues/162) | Adjacent emphasis leaves extra asterisks.                        | Now reuses the remaining delimiters, as commonmark.js and markdown-it do.                                                                           | Fixed here. Original delimiter-run lengths now govern reuse.                                                                                                    |
 
 The corrected title and emphasis rules are in [the Markdown syntax documentation](./syntax.md#markdown).
 The list-boundary workaround lives only in [the test reference helper](../test/helpers/markdownReference.js).
@@ -137,23 +137,23 @@ In this table, `\n` denotes a line ending in the input.
 | `[a](b (c(d))`   | Link to `b` with title `c(d`. Beautify prints `[a](b "c(d")`. | commonmark.js and markdown-it: literal text.                                                     |
 | `***123****456*` | One emphasis node containing strong `123` and text `**456`.   | commonmark.js and markdown-it: emphasis containing strong `123`, then emphasis containing `456`. |
 
-Native round trips can preserve these defects.
-For example, beautify turns a disputed multiline code span into an undisputed single-line span with two spaces.
-That preserves webpack's tree while changing commonmark.js's interpretation.
+Before these fixes, native round trips could preserve these defects.
+Before the #266 correction, beautify turned a disputed multiline code span into an undisputed single-line span with two spaces.
+That preserved webpack's tree while changing commonmark.js's interpretation.
 Self-consistency alone cannot prove conformance.
 
 ## Divergences exposed by the wider comparison
 
 Twelve additional controls cover indentation, tabs, explicit container prefixes, HTML closing tags, continued lazy lines, quoted titles, delimiter remainders, CDATA and non-BMP emoji.
-The reference-parser divergences below remain recorded. Webpack now corrects #241, #162 and #245; #266 still reproduces.
-Nineteen existing and new regression fixtures supplement the original 44 inputs.
+The reference-parser divergences below remain recorded. Webpack now corrects #241, #162, #245 and #266.
+26 existing and new regression fixtures supplement the original 44 inputs.
 Raw micromark APIs remain unchanged. For the exact registered regression sources and their independently verified printed forms, the reference comparer uses commonmark.js instead.
 It compares the candidate tree with a freshly parsed independent tree; a wrong candidate is still rejected.
 The browser behavior checks use the same exact renderer profiles; raw micromark rendering remains available unchanged.
 
 | Case                                              | Wider result                                                                                                                                                                                                    | Effect on the conclusion                                                                                                                 |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| #266: ordinary multiline code span                | cmark, MD4C and ironmark produce one space; marked and Mistune retain two, as webpack does. markdown-it lineage also retains two.                                                                               | Additional implementations support both results. CommonMark paragraph indentation rules remain the reason to change webpack.             |
+| #266: ordinary multiline code span                | cmark, MD4C and ironmark produce one space; marked and Mistune retain two, as webpack previously did. markdown-it lineage also retains two.                                                                     | Native parsing now follows the CommonMark paragraph indentation rule; the original foreign disagreements remain recorded.                |
 | #266: code span on a lazy quote/list continuation | cmark 0.31.2 retains the extra space, despite commonmark.js 0.31.2 removing it. MD4C and ironmark remove it. Marked and Mistune retain it. An explicit list continuation agrees across HTML engines.            | The same version number on the C and JavaScript implementations does not establish identical behavior. Container controls are necessary. |
 | #241: lazy HTML after a quote paragraph           | cmark, MD4C, marked and Mistune keep HTML inline inside the paragraph. textlint's AST agrees. Ironmark closes the quote and emits HTML outside it, like webpack's quote case.                                   | Webpack now follows the paragraph-interruption rule. Ironmark supplies a counterexample to unanimity among the references.               |
 | #241: lazy HTML after a list item                 | Ironmark emits HTML outside the list; webpack previously formed a separate block inside the item and now keeps it inline. Other HTML-capable engines keep it inline.                                            | There are three distinct placements, not a binary parser disagreement.                                                                   |
@@ -207,8 +207,7 @@ Dependency fixes belong upstream rather than in production workarounds here.
 
 ## Remaining work
 
-1. Resolve #266's paragraph-continuation whitespace separately; it remains explicitly checked against independent parsers.
-2. Investigate #206 whitespace against the specification; cmark agrees with webpack, while other engines preserve different whitespace.
-3. Measure native peak and retained memory separately if memory guarantees are needed.
+1. Investigate #206 whitespace against the specification; cmark agrees with webpack, while other engines preserve different whitespace.
+2. Measure native peak and retained memory separately if memory guarantees are needed.
 
-The current change closes three native issue groups. It does not claim a fix for #266 or the upstream-only APIs.
+All four native correctness issue groups reproduced by the baseline are fixed. The upstream API and memory limits remain.
