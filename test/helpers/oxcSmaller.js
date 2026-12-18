@@ -111,9 +111,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc writes an `if` without `else` as `t&&e` or `t||e`, `foo||(bar(),baz())` or `a()||b()&&c()`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped",
 		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
-			"terser compress: conditionals/ifs_5",
-			"terser compress: issue-1006/issue_1006"
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839"
 		]
 	],
 	[

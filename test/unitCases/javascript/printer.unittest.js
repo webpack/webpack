@@ -118,6 +118,38 @@ describe("syntax-printer", () => {
 		expect(runProgram(kept + calls)).toBe(runProgram(dropped + calls));
 	});
 
+	it("should map a run of exits printed as one `||` guard", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-merged-exit-guard-count");
+		const options = { ecma: 2020, compress: {}, mangle: false, module: false };
+		const plain = minifyOnePass(source, options).code;
+		expect(plain).toContain("foo||bar||baz||baa||(console.log(");
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(plain);
+		const segments = decodeLine(mapped.map.mappings);
+		let from = source.indexOf("function g");
+		let at = mapped.code.indexOf("function g");
+		// The second `console` is the body's, past the `(` the guard opened.
+		for (const text of ["foo", "bar", "baa", "console", "console"]) {
+			const index = source.indexOf(text, from);
+			const lineStart = source.lastIndexOf("\n", index) + 1;
+			const line = source.slice(0, lineStart).split("\n").length - 1;
+			expect(segments.get(mapped.code.indexOf(text, at))).toEqual([
+				line,
+				index - lineStart
+			]);
+			from = index + 1;
+			at = mapped.code.indexOf(text, at) + 1;
+		}
+	});
+
 	it("should settle switch tests without moving its selected argument read", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const options = { ecma: 2020, compress: {}, mangle: false, module: false };
