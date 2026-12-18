@@ -91,13 +91,6 @@ import {
 	WithStatement,
 	YieldExpression
 } from "estree";
-import {
-	close as fsClose,
-	open as fsOpen,
-	read as fsRead,
-	write as fsWrite,
-	writev as fsWritev
-} from "fs";
 import { FileHandle } from "fs/promises";
 import {
 	Server as ServerImportHttp,
@@ -6314,9 +6307,28 @@ declare interface CreateParserHookMap {
  * Defines the create read stream fs implementation type used by this module.
  */
 declare interface CreateReadStreamFSImplementation {
-	open?: typeof fsOpen;
-	close?: typeof fsClose;
-	read: typeof fsRead;
+	open?: (
+		path: PathLikeFs,
+		flags: undefined | string | number,
+		mode: undefined | null | string | number,
+		callback: (err: null | NodeJS.ErrnoException, fd: number) => void
+	) => void;
+	close?: (
+		fd: number,
+		callback: (err: null | NodeJS.ErrnoException) => void
+	) => void;
+	read: (
+		fd: number,
+		buffer: NodeJS.ArrayBufferView,
+		offset: number,
+		length: number,
+		position: null | number | bigint,
+		callback: (
+			err: null | NodeJS.ErrnoException,
+			bytesRead: number,
+			buffer: NodeJS.ArrayBufferView
+		) => void
+	) => void;
 }
 type CreateStatsOptionsContext = exports.KnownCreateStatsOptionsContext &
 	Record<string, any>;
@@ -6325,10 +6337,38 @@ type CreateStatsOptionsContext = exports.KnownCreateStatsOptionsContext &
  * Defines the create write stream fs implementation type used by this module.
  */
 declare interface CreateWriteStreamFSImplementation {
-	open?: typeof fsOpen;
-	close?: typeof fsClose;
-	write: typeof fsWrite;
-	writev?: typeof fsWritev;
+	open?: (
+		path: PathLikeFs,
+		flags: undefined | string | number,
+		mode: undefined | null | string | number,
+		callback: (err: null | NodeJS.ErrnoException, fd: number) => void
+	) => void;
+	close?: (
+		fd: number,
+		callback: (err: null | NodeJS.ErrnoException) => void
+	) => void;
+	write: (
+		fd: number,
+		buffer: NodeJS.ArrayBufferView,
+		offset: number,
+		length: number,
+		position: null | number,
+		callback: (
+			err: null | NodeJS.ErrnoException,
+			written: number,
+			buffer: NodeJS.ArrayBufferView
+		) => void
+	) => void;
+	writev?: (
+		fd: number,
+		buffers: NodeJS.ArrayBufferView[],
+		position: null | number,
+		callback: (
+			err: null | NodeJS.ErrnoException,
+			bytesWritten: number,
+			buffers: NodeJS.ArrayBufferView[]
+		) => void
+	) => void;
 }
 type CreatedObject<T, F> = T extends ChunkGroupInfoWithName[]
 	? Record<string, StatsChunkGroup>
