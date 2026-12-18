@@ -30,3 +30,9 @@ it("should walk function arguments through the AMD handler's path overload", () 
 it("should define through the AMD define handler's path overload", () => {
 	expect(require("./c")).toBe("ac");
 });
+
+it("should give a dynamic import's node and its deprecated object in the tag data", async () => {
+	const namespace = await import("./a");
+	expect(namespace.default).toBe("a");
+	expect(IMPORT_SETTINGS_PROBE).toBe("true:ImportExpression");
+});

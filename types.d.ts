@@ -9571,6 +9571,24 @@ declare class DynamicEntryPlugin {
 }
 
 /**
+ * The tag data of a binding a dynamic `import()` resolves to.
+ */
+declare abstract class DynamicImportSettings {
+	references: (string[] | ReferencedCall)[];
+
+	/**
+	 * The `import()` expression's id in the parse.
+	 */
+	node: number;
+
+	/**
+	 * use `node`, the expression's id
+	 * @deprecated
+	 */
+	get expression(): ImportExpressionJavascriptParser;
+}
+
+/**
  * Dependency for static evaluating import specifier. e.g.
  */
 declare abstract class ESMEvaluatedImportSpecifierDependency extends ESMImportSpecifierDependency {
@@ -16345,10 +16363,6 @@ declare interface ImportModuleOptions {
 	baseUri?: string;
 }
 type ImportPhaseType = 0 | 1 | 2;
-declare interface ImportSettings {
-	references: (string[] | ReferencedCall)[];
-	expression: ImportExpressionJavascriptParser;
-}
 type ImportSource =
 	undefined | null | string | SimpleLiteral | RegExpLiteral | BigIntLiteral;
 type Imported = true | [string, string][];
@@ -20808,6 +20822,21 @@ declare class JavascriptSyntaxTree {
 	 * the lazy objects already made reading the columns the write may grow.
 	 */
 	appendEstree(object: EstreeInput, input: string): number;
+
+	/**
+	 * Writes a node from its record, as `addNode` does, while this tree is
+	 * read, keeping the lazy objects already made reading the grown columns.
+	 */
+	appendNode(
+		type: number,
+		start: number,
+		end: number,
+		flags: number,
+		slot0?: null | number,
+		slot1?: null | number,
+		slot2?: null | number,
+		slot3?: null | number
+	): number;
 
 	/**
 	 * Grows the columns once to hold this many more nodes, slots, lists and
@@ -42958,7 +42987,7 @@ declare namespace exports {
 		/**
 		 * settings of a binding of a dynamic `import()`
 		 */
-		import: ImportSettings;
+		import: DynamicImportSettings;
 
 		/**
 		 * settings of a CommonJS `require` binding

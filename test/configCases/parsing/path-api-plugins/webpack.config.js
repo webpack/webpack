@@ -5,7 +5,8 @@ const AMDRequireDependenciesBlockParserPlugin = require("../../../../lib/depende
 const CommonJsImportsParserPlugin = require("../../../../lib/dependencies/commonjs/CommonJsImportsParserPlugin");
 
 /** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import JavascriptParser from "../../../../lib/javascript/JavascriptParser.js" */
+/** @import JavascriptParser, { TagInfo, VariableInfo } from "../../../../lib/javascript/JavascriptParser.js" */
+/** @import { ImportSettings } from "../../../../lib/dependencies/import/ImportParserPlugin.js" */
 /** @import { JavascriptParserOptions } from "../../../../declarations/WebpackOptions.js" */
 /** @import { Configuration } from "../../../../" */
 
@@ -16,10 +17,11 @@ const PLUGIN_NAME = "path-api-plugins";
  * path overloads, under names of its own, so each handler gets node ids.
  * @param {JavascriptParser} parser the parser
  * @param {JavascriptParserOptions} options the resolved parser options
- * @param {Compiler["webpack"]["javascript"]["syntax"]["parser"]["Field"]} Field the parser's field names
+ * @param {Compiler["webpack"]} webpack the webpack the compiler runs
  * @returns {void}
  */
-const tapParser = (parser, options, Field) => {
+const tapParser = (parser, options, webpack) => {
+	const { Field, NodeType } = webpack.javascript.syntax.parser;
 	const getContext = () => undefined;
 	const tap = { name: PLUGIN_NAME, path: /** @type {const} */ (true) };
 	parser.hooks.call
@@ -73,6 +75,25 @@ const tapParser = (parser, options, Field) => {
 		}
 		return true;
 	});
+	// the `import()` a binding resolves to, as its tag data gives it
+	parser.hooks.expression
+		.for("IMPORT_SETTINGS_PROBE")
+		.tap(tap, (path, node) => {
+			const info = /** @type {InstanceType<typeof VariableInfo>} */ (
+				parser.getVariableInfo("namespace")
+			);
+			const settings = /** @type {ImportSettings} */ (
+				/** @type {TagInfo} */ (info.tagInfo).data
+			);
+			const result = `${path.type(settings.node) === NodeType.ImportExpression}:${settings.expression.type}`;
+			const dep = new webpack.dependencies.ConstDependency(
+				JSON.stringify(result),
+				path.range(node)
+			);
+			dep.loc = parser.getLocation(node);
+			parser.state.module.addPresentationalDependency(dep);
+			return true;
+		});
 };
 
 /**
@@ -81,14 +102,17 @@ const tapParser = (parser, options, Field) => {
  * @returns {void}
  */
 const plugin = (compiler) => {
-	const { Field } = compiler.webpack.javascript.syntax.parser;
 	compiler.hooks.compilation.tap(
 		PLUGIN_NAME,
 		(compilation, { normalModuleFactory }) => {
 			normalModuleFactory.hooks.parser
 				.for("javascript/auto")
 				.tap(PLUGIN_NAME, (parser, options) =>
-					tapParser(/** @type {JavascriptParser} */ (parser), options, Field)
+					tapParser(
+						/** @type {JavascriptParser} */ (parser),
+						options,
+						compiler.webpack
+					)
 				);
 		}
 	);
