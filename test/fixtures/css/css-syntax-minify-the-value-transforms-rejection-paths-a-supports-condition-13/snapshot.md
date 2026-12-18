@@ -22,7 +22,7 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(.a) {
+@supports SELECTOR(.a) {
   a {
     color: red;
   }

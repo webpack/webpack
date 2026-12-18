@@ -3058,7 +3058,7 @@ div {
   width: 100px2p;
   width: 100px;
   width: 100px;
-  width: 100UNKNOWN;
+  width: 100unknown;
   width: 100НЕИЗВЕСТНО;
 }
 

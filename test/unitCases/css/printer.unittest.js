@@ -1279,7 +1279,7 @@ describe("CssSyntax — print modes", () => {
 		expect(code).toContain("token: { .5000 1E+002 };");
 		expect(code).toContain('content: ".5000 1E+002";');
 		expect(code).toContain("calc(-0px + +0.5px)");
-		expect(code).toContain("exponent-unit: 1e0e3 1e0e+1 1e0E3 1e0E+1;");
+		expect(code).toContain("exponent-unit: 1e0e3 1e0e+1 1e0e3 1e0e+1;");
 		expect(code).toContain("repeat(1.0, 1fr)");
 		expect(code).toContain("@supports (z-index: 1.0) and (width: 1px)");
 		expect(code).toContain("@media (min-width: 0.5em)");

@@ -31,7 +31,7 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(:is(.a > .b)) {
+@supports selector(:IS(.a > .b)) {
   a {
     color: red;
   }

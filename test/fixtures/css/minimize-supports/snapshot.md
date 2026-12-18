@@ -512,7 +512,7 @@ Stylesheet[234,2338]
   }
 }
 /*! kept: An+B, case and quotes of the selector under test */
-@supports selector(a:nth-child(2n + 1)) and selector([data-x="y"]) {
+@supports selector(a:NTH-CHILD(2n + 1)) and selector([data-x="y"]) {
   .k06 {
     color: red;
   }

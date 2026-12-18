@@ -36,7 +36,7 @@ Stylesheet[0,43]
 
 ```
 a {
-  p: U+A5, U+4-9FFF, U+30??, U+FF00-FF9F;
+  p: U+A5, U+4-9fff, U+30??, U+FF00-FF9F;
 }
 
 ```

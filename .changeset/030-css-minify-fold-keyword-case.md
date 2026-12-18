@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Lowercase CSS keywords the same way when minifying as when beautifying.
+Fold CSS keyword, unit and function name case the same way in minify and beautify.
