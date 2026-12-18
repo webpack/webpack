@@ -1441,6 +1441,29 @@ describe("syntax-printer", () => {
 		expect(runProgram(code)).toBe(runProgram(source));
 	});
 
+	it("should keep child visits linear for aliases captured by a function", () => {
+		const {
+			capturedAliases
+		} = require("../../fixtures/javascript/minify-redeclaration-scaling/fixture");
+		const { SyntaxTree } = require("../../../lib/javascript/syntax").parser;
+		const visits = jest.spyOn(SyntaxTree.prototype, "writeChildren");
+		try {
+			let previous = 0;
+			for (const size of [32, 64]) {
+				const source = capturedAliases(size);
+				visits.mockClear();
+				const { code } = minifyOnePass(source, { compress: {}, mangle: true });
+				expect(runProgram(code)).toBe(runProgram(source));
+				const count = visits.mock.calls.length;
+				expect(count).toBeGreaterThan(0);
+				if (previous !== 0) expect(count).toBeLessThan(previous * 3);
+				previous = count;
+			}
+		} finally {
+			visits.mockRestore();
+		}
+	});
+
 	it("should eliminate uninitialized variables with linear work", () => {
 		const {
 			uninitialized
