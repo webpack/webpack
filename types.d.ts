@@ -18661,7 +18661,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Processes the provided statement.
 	 */
 	walkStatement(
-		statement:
+		node:
 			| number
 			| ImportDeclaration
 			| ExportNamedDeclaration
