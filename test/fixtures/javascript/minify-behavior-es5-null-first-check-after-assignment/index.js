@@ -34,6 +34,22 @@ function readVoidOne(value) {
 	var html = value.html;
 	return void 1 !== html && null !== html;
 }
+// An unset local and `void x` print as themselves, so neither pairs.
+var seen = [];
+function pushUnset(target, value) {
+	var missing;
+	seen.push(missing);
+	value = value.html;
+	missing !== value && null !== value && target.push("" + value);
+}
+function readVoidRight(value, other) {
+	var html = value.html;
+	return html !== void other && null !== html;
+}
+function pushVoidRight(target, value, other) {
+	value = value.html;
+	value !== void other && null !== value && target.push("" + value);
+}
 var reads = 0;
 var counted = {
 	get html() {
@@ -53,3 +69,10 @@ console.log(readConditional({ html: "x" }, true), readConditional({}, false));
 console.log(readCall({ html: "x" }), readCall({ html: null }));
 console.log(readVoidName(counted, 1), readVoidOne(counted), reads);
 console.log(readVoidName({}, 1), readVoidOne({ html: null }));
+var unset = [];
+pushUnset(unset, { html: "{}" });
+pushUnset(unset, { html: null });
+pushVoidRight(unset, { html: "[]" }, 1);
+pushVoidRight(unset, { html: null }, 1);
+console.log(unset.join("|"), seen.length);
+console.log(readVoidRight(counted, 1), readVoidRight({}, 1), reads);
