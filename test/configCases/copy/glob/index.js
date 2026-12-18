@@ -34,6 +34,16 @@ it("should copy what a '..' after a glob climbs to", () => {
 	expect(exists("parent/.hidden/deeper/ignored.txt")).toBe(false);
 });
 
+it("should copy what a '..' right before the file name climbs to", () => {
+	expect(read("parent-file/keep.txt")).toBe("keep");
+	expect(read("parent-file/sub/deep.txt")).toBe("deep");
+});
+
+it("should resolve a '..' in an 'ignore' glob", () => {
+	expect(exists("ignore-parent/keep.txt")).toBe(false);
+	expect(read("ignore-parent/sub/deep.txt")).toBe("deep");
+});
+
 it("should copy an absolute directory 'from'", () => {
 	expect(read("absolute-dir/deep.txt")).toBe("deep");
 });

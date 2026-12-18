@@ -296,7 +296,7 @@ const PATHS = [
 
 describe("globUtils", () => {
 	describe("resolveGlobParents", () => {
-		it("resolves `..` as path.matchesGlob does", () => {
+		it("resolves `..` as a file system walk does", () => {
 			expect(resolveGlobParents("/t/sub/**/../.hidden/*.txt")).toEqual([
 				"/t/.hidden/*.txt",
 				"/t/sub/**/.hidden/*.txt"
@@ -304,6 +304,15 @@ describe("globUtils", () => {
 			expect(resolveGlobParents("a/{b,c}/*/../d.js")).toEqual([
 				"a/b/d.js",
 				"a/c/d.js"
+			]);
+			expect(resolveGlobParents("a/sub/**/../*.txt")).toEqual([
+				"a/*.txt",
+				"a/sub/**/*.txt"
+			]);
+			expect(resolveGlobParents("a/b/**/../../c.js")).toEqual([
+				"c.js",
+				"a/c.js",
+				"a/b/**/c.js"
 			]);
 		});
 

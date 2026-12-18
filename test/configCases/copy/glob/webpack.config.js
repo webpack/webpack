@@ -23,6 +23,14 @@ module.exports = {
 			{ from: path.resolve(__dirname, "assets/sub"), to: "absolute-dir" },
 			// `**` may match no directory, so `..` climbs above `assets/sub`
 			{ from: "assets/sub/**/../.hidden/*.txt", to: "parent" },
+			// a `..` right before the file name climbs from `**` as well
+			{ from: "assets/sub/**/../*.txt", to: "parent-file" },
+			{
+				// `*/..` steps back into `assets`, so this names `assets/keep.txt`
+				from: "assets/**/*.txt",
+				globOptions: { ignore: ["assets/*/../keep.txt"] },
+				to: "ignore-parent"
+			},
 			{
 				// a `\` in an absolute pattern separates, as `path.join` writes it
 				from: [path.resolve(__dirname, "assets"), "*.txt"].join("\\"),
