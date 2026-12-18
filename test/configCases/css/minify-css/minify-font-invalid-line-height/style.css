@@ -1,0 +1,9 @@
+/* `/bogus` is not a line height, so the `font` is dropped whole and the
+   longhand is the only line height that applies. Folding into it would make
+   an invalid shorthand apply and override the inherited size and family. */
+.a { font: 16px/bogus serif; line-height: 2 }
+
+/* The same shorthand with a line height an engine reads still folds. */
+.b { font: 16px serif; line-height: 2 }
+.c { font: 16px/normal serif; line-height: 2 }
+.c2 { font: italic 16px/1.2 serif; line-height: 2 }
