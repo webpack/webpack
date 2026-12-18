@@ -26,6 +26,8 @@ it("should hand a path tap every parser API by node id", () => {
 		statementPathLive: true,
 		prevStatementKept: true,
 		statementLevelAfterLegacy: true,
+		swappedChildCompared: true,
+		statementLevelWithoutTree: true,
 		idsOutsideWalk: [[], 0]
 	});
 });

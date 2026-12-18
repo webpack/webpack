@@ -158,6 +158,27 @@ const tapParser = (parser, webpack) => {
 			const statementLevelAfterLegacy = parser.isStatementLevelExpression(
 				parser.statementPathNodes[0]
 			);
+			// a child the plugin swapped into that object is the one compared
+			const legacyStatement =
+				/** @type {import("estree").ExpressionStatement} */
+				(/** @type {import("estree").Statement[]} */ (legacyPath)[0]);
+			const originalExpression = legacyStatement.expression;
+			legacyStatement.expression = /** @type {import("estree").Identifier} */ (
+				/** @type {import("estree").VariableDeclaration} */ (legacyPrevious)
+					.declarations[0].id
+			);
+			const swappedChildCompared =
+				parser.isStatementLevelExpression(
+					path.field(
+						0,
+						Field.id,
+						path.field(0, Field.declarations, parser.prevStatementNode)
+					)
+				) &&
+				!parser.isStatementLevelExpression(
+					path.field(0, Field.expression, parser.statementPathNodes[0])
+				);
+			legacyStatement.expression = originalExpression;
 			// the deprecated object form walks what `onUnhandled` put in the object
 			/** @type {import("estree").MemberExpression} */
 			const edited = {
@@ -189,12 +210,24 @@ const tapParser = (parser, webpack) => {
 				fresh.statementPathNodes,
 				fresh.prevStatementNode
 			];
+			// with no tree, objects are still compared as objects
+			const statementObject =
+				/** @type {import("estree").ExpressionStatement} */ ({
+					type: "ExpressionStatement",
+					expression: { type: "Identifier", name: "e" }
+				});
+			fresh.statementPath = [statementObject];
+			const statementLevelWithoutTree = fresh.isStatementLevelExpression(
+				statementObject.expression
+			);
 			const dep = new webpack.dependencies.ConstDependency(
 				JSON.stringify({
 					...result,
 					statementPathLive,
 					prevStatementKept,
 					statementLevelAfterLegacy,
+					swappedChildCompared,
+					statementLevelWithoutTree,
 					walkedMembers,
 					idsOutsideWalk
 				}),
