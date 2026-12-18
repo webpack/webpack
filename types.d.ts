@@ -6325,8 +6325,8 @@ declare interface CreateReadStreamFSImplementation {
 		position: null | number | bigint,
 		callback: (
 			err: null | NodeJS.ErrnoException,
-			bytesRead: number,
-			buffer: Buffer
+			bytesRead?: number,
+			buffer?: Buffer
 		) => void
 	) => void;
 }
@@ -6355,8 +6355,8 @@ declare interface CreateWriteStreamFSImplementation {
 		position: null | number,
 		callback: (
 			err: null | NodeJS.ErrnoException,
-			written: number,
-			buffer: Buffer
+			written?: number,
+			buffer?: Buffer
 		) => void
 	) => void;
 	writev?: (
@@ -6365,8 +6365,8 @@ declare interface CreateWriteStreamFSImplementation {
 		position: null | number,
 		callback: (
 			err: null | NodeJS.ErrnoException,
-			bytesWritten: number,
-			buffers: Buffer[]
+			bytesWritten?: number,
+			buffers?: Buffer[]
 		) => void
 	) => void;
 }
