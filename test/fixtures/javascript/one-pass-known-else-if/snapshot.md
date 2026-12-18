@@ -368,19 +368,19 @@ function a(x){if(x){console.log("a1")}else if(false){console.log("a2")}else{cons
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-function o(o){o?console.log("a1"):console.log("a3")}function e(o){o?console.log("b1"):(console.log("b2"),console.log("b3"))}function l(o,e){return o?console.log("c1"):console.log(e?"c3":"c4"),1}function n(o){o&&console.log("d1")}function c(o){o?console.log("e1"):console.log("e2")}function s(o){o?console.log("f1"):console.log("f"+void 0)}o(0),o(1),e(0),e(1),l(0,0),l(0,1),l(1,0),n(0),n(1),c(0),c(1),s(0),s(1);function f(o,e,l){if("object"==typeof o)if(o.type)e=o;else console.log("unsupported");else l=o;return[e,l]}console.log(f({type:1}),f({}),f(2));
+function o(o){o?console.log("a1"):console.log("a3")}function e(o){o?console.log("b1"):(console.log("b2"),console.log("b3"))}function l(o,e){return o?console.log("c1"):console.log(e?"c3":"c4"),1}function n(o){o&&console.log("d1")}function c(o){o?console.log("e1"):console.log("e2")}function s(o){o?console.log("f1"):console.log("fundefined")}o(0),o(1),e(0),e(1),l(0,0),l(0,1),l(1,0),n(0),n(1),c(0),c(1),s(0),s(1);function f(o,e,l){if("object"==typeof o)if(o.type)e=o;else console.log("unsupported");else l=o;return[e,l]}console.log(f({type:1}),f({}),f(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function a(x){x?console.log("a1"):console.log("a3")}function b(x){x?console.log("b1"):(console.log("b2"),console.log("b3"))}function c(x,y){return x?console.log("c1"):console.log(y?"c3":"c4"),1}function d(x){x&&console.log("d1")}function e(x){x?console.log("e1"):console.log("e2")}function f(x){x?console.log("f1"):console.log("f"+void 0)}a(0),a(1),b(0),b(1),c(0,0),c(0,1),c(1,0),d(0),d(1),e(0),e(1),f(0),f(1);function pick(value,found,text){if("object"==typeof value)if(value.type)found=value;else console.log("unsupported");else text=value;return[found,text]}console.log(pick({type:1}),pick({}),pick(2));
+function a(x){x?console.log("a1"):console.log("a3")}function b(x){x?console.log("b1"):(console.log("b2"),console.log("b3"))}function c(x,y){return x?console.log("c1"):console.log(y?"c3":"c4"),1}function d(x){x&&console.log("d1")}function e(x){x?console.log("e1"):console.log("e2")}function f(x){x?console.log("f1"):console.log("fundefined")}a(0),a(1),b(0),b(1),c(0,0),c(0,1),c(1,0),d(0),d(1),e(0),e(1),f(0),f(1);function pick(value,found,text){if("object"==typeof value)if(value.type)found=value;else console.log("unsupported");else text=value;return[found,text]}console.log(pick({type:1}),pick({}),pick(2));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function a(x){x?console.log("a1"):console.log("a3")}function b(x){x?console.log("b1"):(console.log("b2"),console.log("b3"))}function c(x,y){return x?console.log("c1"):console.log(y?"c3":"c4"),1}function d(x){x&&console.log("d1")}function e(x){x?console.log("e1"):console.log("e2")}function f(x){x?console.log("f1"):console.log("f"+void 0)}a(0),a(1),b(0),b(1),c(0,0),c(0,1),c(1,0),d(0),d(1),e(0),e(1),f(0),f(1);function pick(value,found,text){if("object"==typeof value)if(value.type)found=value;else console.log("unsupported");else text=value;return[found,text]}console.log(pick({type:1}),pick({}),pick(2));
+function a(x){x?console.log("a1"):console.log("a3")}function b(x){x?console.log("b1"):(console.log("b2"),console.log("b3"))}function c(x,y){return x?console.log("c1"):console.log(y?"c3":"c4"),1}function d(x){x&&console.log("d1")}function e(x){x?console.log("e1"):console.log("e2")}function f(x){x?console.log("f1"):console.log("fundefined")}a(0),a(1),b(0),b(1),c(0,0),c(0,1),c(1,0),d(0),d(1),e(0),e(1),f(0),f(1);function pick(value,found,text){if("object"==typeof value)if(value.type)found=value;else console.log("unsupported");else text=value;return[found,text]}console.log(pick({type:1}),pick({}),pick(2));
 ```
 
 ## prints {"mode":"copy"}: code
