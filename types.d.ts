@@ -397,6 +397,11 @@ declare interface ArgumentConfig {
 	negatedDescription?: string;
 	path: string;
 	multiple: boolean;
+
+	/**
+	 * path of the tuple array this argument sets an item of
+	 */
+	tuple?: string;
 	type: "string" | "number" | "boolean" | "path" | "enum" | "RegExp" | "reset";
 	values?: EnumValue[];
 }
