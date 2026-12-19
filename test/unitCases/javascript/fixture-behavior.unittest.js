@@ -51,7 +51,7 @@ setTimeout(() => {}, 50);`;
 			"--experimental-vm-modules",
 			"--no-warnings",
 			"-e",
-			`const { Worker } = require('worker_threads'); new Worker(${JSON.stringify(worker)}, { eval: true, workerData: { source: require('fs').readFileSync(0, 'utf8'), rejectOutside: ${JSON.stringify(rejectOutside)} } });`
+			`const { Worker } = require('worker_threads'); new Worker(${JSON.stringify(worker)}, { eval: true, workerData: { behaviorRunner: true, source: require('fs').readFileSync(0, 'utf8'), rejectOutside: ${JSON.stringify(rejectOutside)} } });`
 		],
 		{ input: code, encoding: "utf8", timeout: 5000 }
 	);

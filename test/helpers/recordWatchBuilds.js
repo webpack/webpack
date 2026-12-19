@@ -66,6 +66,7 @@ const staleMissingFiles = (compiler) => {
 			continue;
 		}
 		for (const entry of entries) {
+			if (visited >= 500) break;
 			if (entry.name === "node_modules") continue;
 			const file = path.join(directory, entry.name);
 			visited++;
