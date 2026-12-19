@@ -2,6 +2,7 @@
 
 /** @import { Configuration } from "../../../../" */
 
+/** @type {Configuration} */
 const base = {
 	target: ["web", "node"],
 	mode: "development",

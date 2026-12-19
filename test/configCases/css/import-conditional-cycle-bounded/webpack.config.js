@@ -2,18 +2,24 @@
 
 const webpack = require("../../../../");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, EntryObject } from "../../../../" */
 
 /** @type {Configuration[]} */
-module.exports = ["link", "style", "text", "css-style-sheet"].map(
-	(exportType, i) => ({
+module.exports =
+	/** @satisfies {("link" | "style" | "text" | "css-style-sheet")[]} */ ([
+		"link",
+		"style",
+		"text",
+		"css-style-sheet"
+	]).map((exportType, i) => ({
 		target: "web",
 		mode: "development",
 		devtool: false,
-		entry:
+		entry: /** @type {EntryObject} */ (
 			exportType === "link"
 				? { main: "./link.js", x: "./x.css" }
-				: { main: "./index.js" },
+				: { main: "./index.js" }
+		),
 		output: {
 			uniqueName: exportType,
 			filename: `bundle${i}-[name].js`,
@@ -29,5 +35,4 @@ module.exports = ["link", "style", "text", "css-style-sheet"].map(
 		],
 		node: { __dirname: false },
 		experiments: { css: true }
-	})
-);
+	}));

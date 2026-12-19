@@ -2,6 +2,7 @@
 
 /** @import { Configuration } from "../../../../" */
 
+/** @type {Configuration} */
 const common = {
 	mode: "development",
 	target: "web",

@@ -4,7 +4,7 @@ const webpack = require("../../../../../");
 const { minifyEmittedAssets } = require("../../../../helpers/minimizerCases");
 
 /** @import { Configuration } from "../../../../../" */
-/** @typedef {import("../../../../../").javascript.jsMinify} JsMinify */
+/** @typedef {typeof import("../../../../../").javascript.jsMinify} JsMinify */
 /** @typedef {NonNullable<Parameters<JsMinify>[2]>} JsMinifyOptions */
 
 /**

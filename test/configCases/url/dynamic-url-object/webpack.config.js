@@ -26,10 +26,11 @@ module.exports = [
 				publicPath: "assets/",
 				module: target === "deno" || target === "universal"
 			},
-			experiments: { outputModule: true },
 			module: {
 				parser: {
-					javascript: { url: relative ? "relative" : true }
+					javascript: {
+						url: /** @type {"relative" | true} */ (relative ? "relative" : true)
+					}
 				}
 			}
 		}))

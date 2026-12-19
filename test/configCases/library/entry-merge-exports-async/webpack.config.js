@@ -7,7 +7,6 @@ module.exports = {
 	entry: {
 		main: ["./a.js", "./index.js"]
 	},
-	experiments: { topLevelAwait: true },
 	output: {
 		library: {
 			entryExports: "all",

@@ -4,7 +4,7 @@
 
 // a minimizer turns `/*!` pathinfo comments into a license banner that names
 // the bundle, and so changes the content hashes compared here
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		output: {

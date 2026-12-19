@@ -2,9 +2,8 @@
 
 const { sources } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import Chunk from "../../../../lib/graph/Chunk.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Chunk, Compilation, Compiler, Configuration } from "../../../../" */
+/** @typedef {Compilation["runtimeTemplate"] & { _hashRoundBefore(chunk: Chunk, target: Chunk): boolean }} RuntimeTemplate */
 
 const PLUGIN_NAME = "ChunkHashOrderPlugin";
 
@@ -49,7 +48,12 @@ class ChunkHashOrderPlugin {
 						if (round(chunk) !== round(target)) continue;
 						compared++;
 						const before = hashed.indexOf(chunk) < hashed.indexOf(target);
-						if (runtimeTemplate._hashRoundBefore(chunk, target) !== before) {
+						if (
+							/** @type {RuntimeTemplate} */ (runtimeTemplate)._hashRoundBefore(
+								chunk,
+								target
+							) !== before
+						) {
 							mismatches.push(`${chunk.name} before ${target.name}`);
 						}
 					}

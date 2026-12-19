@@ -3,7 +3,10 @@
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration[]} */
-module.exports = ["development", "production"].map((mode, idx) => ({
+module.exports = /** @satisfies {("development" | "production")[]} */ ([
+	"development",
+	"production"
+]).map((mode, idx) => ({
 	name: mode,
 	devtool: false,
 	entry: "./index.js",

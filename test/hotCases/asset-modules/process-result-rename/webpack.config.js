@@ -1,10 +1,9 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
+/** @import { Compiler, Configuration } from "../../../../" */
 /** @import { AssetModuleBuildInfo } from "../../../../lib/asset/AssetModule.js" */
-/** @import { Configuration } from "../../../../" */
 
 /**
  * A minimal WebP container, so the emitted bytes are what the new extension

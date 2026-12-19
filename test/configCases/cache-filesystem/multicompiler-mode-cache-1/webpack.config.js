@@ -4,7 +4,7 @@
 
 // default settings. should just work
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		mode: "production",

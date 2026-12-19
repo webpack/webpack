@@ -8,8 +8,7 @@ const {
 	HTML_TYPE
 } = require("../../lib/module/ModuleSourceTypeConstants");
 
-/** @import Compiler from "../../lib/Compiler.js" */
-/** @import Module from "../../lib/module/Module.js" */
+/** @import { Compiler, Module } from "../../" */
 /** @import { Source } from "webpack-sources" */
 /** @import { EmbeddedSourceRenderer } from "../../lib/html/syntax-parser.js" */
 /** @import { CssProcessOptions } from "../../lib/css/syntax-parser.js" */

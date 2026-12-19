@@ -3,11 +3,11 @@
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration[]} */
-module.exports = [
+module.exports = /** @satisfies {Configuration[]} */ ([
 	{ cache: { type: "memory" } },
 	{ cache: { type: "filesystem" } },
 	{ cache: { type: "memory" }, experiments: { cacheUnaffected: true } }
-].map((options, index) => ({
+]).map((options, index) => ({
 	...options,
 	mode: "production",
 	output: { filename: `bundle${index}.js`, clean: false },

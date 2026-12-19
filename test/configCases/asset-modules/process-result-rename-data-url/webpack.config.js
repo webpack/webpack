@@ -1,10 +1,9 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
+/** @import { Compiler, Configuration } from "../../../../" */
 /** @import { AssetModuleBuildInfo } from "../../../../lib/asset/AssetModule.js" */
-/** @import { Configuration } from "../../../../" */
 
 // A module read from a `data:` URI carries its own media type. Once a tap
 // re-encodes it, that type describes what was read, not what is emitted.

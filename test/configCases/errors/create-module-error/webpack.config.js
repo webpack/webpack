@@ -1,7 +1,6 @@
 "use strict";
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // A `createModule` tap that fails must fail the module, not be dropped while a
 // default module is built in its place.

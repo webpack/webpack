@@ -20,7 +20,7 @@ const plugins = [
 	}
 ];
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		mode: "development",

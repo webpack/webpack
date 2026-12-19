@@ -3,7 +3,10 @@
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration[]} */
-module.exports = ["development", "production"].map((mode, index) => ({
+module.exports = /** @satisfies {("development" | "production")[]} */ ([
+	"development",
+	"production"
+]).map((mode, index) => ({
 	target: "web",
 	mode,
 	devtool: false,

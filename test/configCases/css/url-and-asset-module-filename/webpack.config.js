@@ -12,7 +12,7 @@ const common = {
 	}
 };
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		...common,

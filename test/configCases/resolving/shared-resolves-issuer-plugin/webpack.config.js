@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Resolver } from "enhanced-resolve" */
+/** @import { Configuration, Resolver } from "../../../../" */
 
 class IssuerPlugin {
 	/**
@@ -30,7 +30,7 @@ class IssuerPlugin {
 	}
 }
 
-/** @type {import("../../../../").Configuration} */
+/** @type {Configuration} */
 module.exports = {
 	resolve: {
 		// the cache suite turns `cache` on, which would turn `resolve.cache` on too

@@ -42,7 +42,6 @@ module.exports = {
 		module: true,
 		library: { entryExports: "all", type: "module" }
 	},
-	experiments: { outputModule: true },
 	optimization: { concatenateModules: false },
 	plugins: [expectExportNames]
 };

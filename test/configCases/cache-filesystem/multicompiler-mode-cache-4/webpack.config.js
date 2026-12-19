@@ -4,7 +4,7 @@
 
 /** @import { Configuration, Compiler, FileCacheOptions } from "../../../../" */
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		mode: "production",

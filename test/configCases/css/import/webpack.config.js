@@ -12,7 +12,7 @@ const lessLoader =
 		? { loader: "less-loader", options: { implementation: require("less") } }
 		: "less-loader";
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		target: "web",

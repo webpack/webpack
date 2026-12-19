@@ -8,7 +8,6 @@ module.exports = {
 	mode: "development",
 	devtool: false,
 	experiments: {
-		outputModule: true,
 		css: true
 	},
 	optimization: {

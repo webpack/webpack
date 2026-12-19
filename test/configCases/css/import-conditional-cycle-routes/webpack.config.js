@@ -2,7 +2,7 @@
 
 const webpack = require("../../../../");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, EntryObject } from "../../../../" */
 
 const builds = ["link", "text", "shared", "conflict", "agree"];
 
@@ -11,7 +11,7 @@ module.exports = builds.map((name, i) => ({
 	target: "web",
 	mode: "development",
 	devtool: false,
-	entry:
+	entry: /** @type {EntryObject} */ (
 		name === "link"
 			? {
 					main: "./link.js",
@@ -28,7 +28,8 @@ module.exports = builds.map((name, i) => ({
 					? { main: "./shared.js", other: "./roots-reversed.js" }
 					: name === "agree"
 						? { main: "./shared.js", other: "./roots-agree.js" }
-						: { main: "./text.js" },
+						: { main: "./text.js" }
+	),
 	output: {
 		uniqueName: `routes-${name}`,
 		filename: `bundle${i}-[name].js`,
