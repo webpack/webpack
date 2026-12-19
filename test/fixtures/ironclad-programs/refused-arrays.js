@@ -107,8 +107,8 @@ class Closer {
 		this.open = 1;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 }
 
 class HoldsCloser {

@@ -10,11 +10,11 @@
  * reads markers shares one definition of what each spelling means.
  */
 
-// The ownership tags that have no type yet: `@drop`, Rust's `Drop`, and
-// `@unsafe`, Rust's `unsafe`. Every other marker is written as a type.
-const MARKERS = ["drop", "unsafe"];
+// The ownership tag that has no type yet: `@unsafe`, Rust's `unsafe`. Every
+// other marker is written as a type, and `Drop` as `[Symbol.dispose]()`.
+const MARKERS = ["unsafe"];
 
-// Each tag that ownership was once written with, and the type that replaced it.
+// Each tag that ownership was once written with, and what replaced it.
 const REMOVED_MARKERS = new Map([
 	["b", "type it `Borrowed<T>`"],
 	["bm", "type it `MutablyBorrowed<T>`"],
@@ -23,6 +23,10 @@ const REMOVED_MARKERS = new Map([
 	[
 		"cell",
 		"type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`"
+	],
+	[
+		"drop",
+		"write the method as `[Symbol.dispose]() {…}`, run by `x[Symbol.dispose]()` or by `using x = …` at the scope's end"
 	],
 	["m", "type it `Owned<T>`, or cast a closure to `Move<F>`"],
 	["move", "type it `Owned<T>`, or cast a closure to `Move<F>`"],
@@ -40,7 +44,7 @@ const REMOVED_MARKERS = new Map([
 // a function compiled as returning that value.
 const COMPILER_TAGS = ["ironclad"];
 
-// A JSDoc tag, so `@drop` counts and `docs@drop` does not.
+// A JSDoc tag, so `@unsafe` counts and `docs@unsafe` does not.
 const MARKER_REGEXP = new RegExp(`(?:^|[\\s*])@(${MARKERS.join("|")})\\b`);
 
 // Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.

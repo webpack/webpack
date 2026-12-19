@@ -14,7 +14,7 @@ const fill = (input, output) => {
 	output.size = input.size;
 };
 
-/** @shared */
+/** @shared @drop */
 class Node {}
 
 module.exports.run = () => {

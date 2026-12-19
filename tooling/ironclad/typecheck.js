@@ -15,7 +15,12 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
-const { implementedClass, withImplBlocks } = require("./impls");
+const {
+	DROP_METHOD,
+	implementedClass,
+	withDropMethods,
+	withImplBlocks
+} = require("./impls");
 const {
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
@@ -343,7 +348,7 @@ const isPropertyName = (site) => {
  * @property {string | null} returns its return type
  * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `Borrowed<T>` or `MutablyBorrowed<T>` names it, mutable when `Mutable<T>` does
  * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `&mut self`, or a constructor
- * @property {boolean} drops whether a method is its class's `@drop`, which consumes the instance
+ * @property {boolean} drops whether a method is its class's `[Symbol.dispose]()`, Rust's `drop(x)`, which consumes the instance
  * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
  * @property {boolean=} rest whether its last parameter is a rest parameter, an `Array<T>` of what is passed from there on
@@ -3114,7 +3119,6 @@ const checkNumbers = (code, filename, facts) => {
 					: undefined
 			);
 		}
-		const drops = /(?:^|[\s*])@drop\b/.test(doc);
 		const body = site.field(0, Field.body, fn);
 		const lendsThis =
 			site.type(body) === NodeType.BlockStatement && returnsThis(site, body);
@@ -3123,11 +3127,10 @@ const checkNumbers = (code, filename, facts) => {
 			names,
 			signature: {
 				parameters,
-				// A `@drop` method returns nothing, as Rust's `drop` does.
-				returns: returns === null && drops ? "void" : returns,
+				returns,
 				modes,
 				mutatesThis: marked.get("this") === "mut",
-				drops,
+				drops: false,
 				required,
 				...(rest && { rest }),
 				...(lendsThis && { lendsThis }),
@@ -3423,6 +3426,11 @@ const checkNumbers = (code, filename, facts) => {
 	eachFunction((site, fn, name, doc, thisType) => {
 		const { signature } = signatureOf(site, fn, doc);
 		if (thisType !== null && mutating.has(name)) signature.mutatesThis = true;
+		// `[Symbol.dispose]()` is Rust's `drop(x)`: it takes the instance, returns nothing.
+		if (thisType !== null && name === `${thisType}.${DROP_METHOD}`) {
+			signature.drops = true;
+			if (signature.returns === null) signature.returns = "void";
+		}
 		// A class reading or writing a slot holds it, as each instance's own field.
 		if (thisType !== null && slotTypes.size > 0) {
 			const text = code.slice(site.start(fn), site.end(fn));
@@ -7374,12 +7382,13 @@ const checkNumbers = (code, filename, facts) => {
 };
 
 /**
- * @param {string} code a JavaScript file's source
+ * @param {string} written a JavaScript file's source
  * @param {string} filename its absolute path, to follow `@import` from
  * @param {Facts=} facts what to record for the compiler, as `checkNumbers` records it
  * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
  */
-const checkSubset = (code, filename, facts) => {
+const checkSubset = (written, filename, facts) => {
+	const code = withDropMethods(written);
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Problem[]} */
 	const problems = [];

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "drop-missed/index.js
-  26:19  error  3 instances of \`Watcher\` made during the run were never dropped: \`close\` (the \`@drop\` of \`Watcher\`) did not run before they were let go of; call it when done with them  missed-drop
+  26:19  error  3 instances of \`Watcher\` made during the run were never dropped: \`[Symbol.dispose]()\` did not run before they were let go of; call \`x[Symbol.dispose]()\` when done with them, or declare them with \`using\`  missed-drop
 
 ✖ 1 problem (1 error, 0 warnings)
 

@@ -182,7 +182,7 @@ drop lets go of one; the last frees it. Its fields are written through any
 holder, unchecked. A class extending a shared one is shared too, its count
 after its class id, as `Error` and its subclasses are: a module's constant
 error is thrown again and again and caught as that constant. A shared class
-extends no class that is not shared, and has no `@drop` method. A binding
+extends no class that is not shared, and has no `[Symbol.dispose]()` method. A binding
 holding one may be given another: an owning one takes a holder on the new and
 lets go of the old, a borrowing one borrows it.
 A shared class the module's loading alone makes, as the JavaScript tokenizer's
@@ -689,11 +689,12 @@ not, but to a field typed `Cell<T>` or `RefCell<T>`; a primitive, function,
 typed array or `RegExp` stays as it is, and `tsc` cannot tell a method that
 writes. The type generator leaves them out of `types.d.ts`.
 
-Two tags have no type yet and stay tags: `@drop` (see [Drops](#drops)) and
-`@unsafe`, Rust's `unsafe`, on a function or a field. Every tag a type
-replaced, `@borrow` and `@b`, `@borrowMut` and `@bm`, `@mut`, `@move` and `@m`,
-`@once` and `@o`, `@cell`, `@shared` and `@outlives`, is refused wherever it is
-written, with the type to write instead:
+One tag has no type yet and stays a tag: `@unsafe`, Rust's `unsafe`, on a
+function or a field. `Drop` is a `[Symbol.dispose]()` method (see
+[Drops](#drops)). Every tag a type or that method replaced, `@borrow` and `@b`,
+`@borrowMut` and `@bm`, `@mut`, `@move` and `@m`, `@once` and `@o`, `@cell`,
+`@shared`, `@outlives` and `@drop`, is refused wherever it is written, with
+what to write instead:
 
 | Id               | Rule                                  | Rust          |
 | ---------------- | ------------------------------------- | ------------- |
@@ -733,14 +734,54 @@ as made on every path, so it can be reported where Rust would not.
 
 ## Drops
 
-A class's `@drop` method is Rust's `drop(x)`: calling it moves the instance
-in, runs the method, then frees it, so a second call or a later use is E0382.
-JavaScript never runs a `@drop` method itself, so the compiler asks for the
-call: an owner that reaches the end of its scope on some path without it, or
-without having moved, is `drop-missed`, ironclad's rule. What JavaScript's
-collector reclaims, compiled code frees itself: a field that owns an array or
-instance is freed with its holder, and replacing it frees the old value.
-`compare` checks that nothing is live once the calls end.
+A class's `[Symbol.dispose]()` method is its `impl Drop`, and a call
+`x[Symbol.dispose]()` is Rust's `drop(x)`: it moves the instance in, runs the
+method, then frees it, so a second call or a later use is E0382. The compiler
+and checker read it as a method named `Symbol$dispose$`, one character
+shorter than the brackets so offsets stay (`impls.js`). A class may write
+`@implements {Disposable}`, TypeScript's interface for it.
+
+```js
+class Watcher {
+	[Symbol.dispose]() {}
+}
+function watch() {
+	using watcher = new Watcher();
+	poll(watcher); // lent
+} // dropped here, as on every return, `break`, `continue` and throw
+```
+
+```rust
+fn watch() {
+    let watcher = Watcher::new();
+    poll(&watcher);
+} // dropped here
+```
+
+`using x = …` runs `x[Symbol.dispose]()` at the end of its block on every
+exit, a return, `break`, `continue` or throw included, the last declared
+first, as Rust drops its locals; a throw runs it while it unwinds. It takes a
+new instance, a call's or a local's moved in; any other value would drop what
+another owns, so it is refused. Unlike Rust, JavaScript drops it at the block's
+end whatever holds it then, so it never moves out: returning it, storing it in
+a field or array, giving it to an outer binding or passing it where `Owned<T>`
+is taken is E0505, and so is dropping it by hand, which would drop it twice.
+Lending it, `Borrowed<T>` or `MutablyBorrowed<T>`, and calling its methods is
+fine. `using` in a `for…of` head is refused; `await using`, `AsyncDisposable`,
+`DisposableStack` and `SuppressedError`, a drop throwing while another error
+unwinds, are not modelled yet.
+
+JavaScript runs `[Symbol.dispose]()` only where a call or `using` says, so the
+compiler asks for one: an owner that reaches the end of its scope on some path
+without either, or without having moved, is `drop-missed`, ironclad's rule.
+What JavaScript's collector reclaims, compiled code frees itself: a field that
+owns an array or instance is freed with its holder, and replacing it frees the
+old value. `compare` checks that nothing is live once the calls end.
+
+| Id            | Rule                                                     | Rust                      |
+| ------------- | -------------------------------------------------------- | ------------------------- |
+| `drop-missed` | an owner let go without `x[Symbol.dispose]()` or `using` | Rust drops it itself      |
+| E0505         | a `using` binding moved out, or dropped by hand          | moving out while borrowed |
 
 ## Classes
 
@@ -754,7 +795,7 @@ Returning a `new` value, or an owned local, moves it to the caller, whose
 `const` then owns it, as a Rust function returns a value. `static` members and
 class fields are refused for now; so is a call's new value used without a `const` to own it. A field may
 own a typed array, an array, a map, a set or an instance, unless its class has
-a `@drop` method, or a string.
+a `[Symbol.dispose]()` method, or a string.
 
 A class may extend another class of its file. The subclass keeps its base's
 fields at the same offsets and adds its own; every class that extends or is

@@ -17,7 +17,7 @@ const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
-const { implementedClass, withImplBlocks } = require("./impls");
+const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { compiledValues } = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
@@ -143,6 +143,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
  * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
  * @property {number=} keeper for a boxed value, the local owning the new string last written into it
+ * @property {boolean=} using whether `using` declares it: its `[Symbol.dispose]()` runs at its scope's end, so it never moves out
  */
 
 /**
@@ -970,7 +971,7 @@ const movedUses = (blocks) => {
 
 /**
  * The other side of the move check: the bindings moved on every path, so an
- * owner let go at its scope's end without its `@drop` having run is found.
+ * owner let go at its scope's end without its `[Symbol.dispose]()` having run is found.
  * @param {Block[]} blocks the function's blocks, the entry first
  * @returns {OwnershipEvent[]} each `release` of a binding not moved or dropped on some path to it
  */
@@ -1866,9 +1867,9 @@ const compile = async (
 		// Each class's fields at their offsets, natural alignment, and its size.
 		/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
 		const layouts = new Map();
-		// Each class's `@drop` method, by class name.
-		/** @type {Map<string, string>} */
-		const dropMethods = new Map();
+		// Each class with a `[Symbol.dispose]()` method, Rust's `impl Drop`.
+		/** @type {Set<string>} */
+		const dropMethods = new Set();
 		// Each `Shared` class, whose instances count their holders as Rust's `Rc<T>`:
 		// the count is the instance's first word, and the last release frees it.
 		/** @type {Set<string>} */
@@ -1917,7 +1918,7 @@ const compile = async (
 			return false;
 		};
 
-		// Once every program file's classes are recorded: ids, layouts and `@drop` methods.
+		// Once every program file's classes are recorded: ids, layouts and `[Symbol.dispose]()` methods.
 		const layOutClasses = () => {
 			for (const [child, parent] of programParents) {
 				for (const className of [parent, child]) {
@@ -1992,10 +1993,10 @@ const compile = async (
 				if (signature.drops) {
 					if (programShared.has(name.slice(0, dot))) {
 						throw new Error(
-							`the class \`${name.slice(0, dot)}\` implements \`Shared\` and has a \`@drop\` method: its last holder frees it`
+							`the class \`${name.slice(0, dot)}\` implements \`Shared\` and has a \`[Symbol.dispose]()\` method: its last holder frees it`
 						);
 					}
-					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
+					dropMethods.add(name.slice(0, dot));
 				}
 			}
 		};
@@ -2252,7 +2253,7 @@ const compile = async (
 
 			/**
 			 * Frees an owned value: an array's block, or an instance through its
-			 * class's drop glue. A `@drop` method is the program's to call.
+			 * class's drop glue. A `[Symbol.dispose]()` method is the program's to call.
 			 * @param {string} owned a typed array, class, collection or string, or `T | undefined` of one
 			 * @param {ExpressionRef} value its address, `0` for none
 			 * @returns {ExpressionRef} the call
@@ -3661,7 +3662,7 @@ const compile = async (
 						if (type === null) continue;
 						if (dropMethods.has(type)) {
 							throw new Refusal(
-								`the field \`${field}\` holds a value with \`@drop\`, which only its holder's \`@drop\` could run: not supported yet`,
+								`the field \`${field}\` holds a value with \`[Symbol.dispose]()\`, which only its holder's \`[Symbol.dispose]()\` could run: not supported yet`,
 								site.start(node)
 							);
 						}
@@ -9292,6 +9293,15 @@ const compile = async (
 						}
 						const returnType = method.returns;
 						if (method.drops) {
+							const holder = bindingOf(object);
+							if (holder !== null && holder.using === true) {
+								borrowError(
+									"E0505",
+									`cannot drop \`${holder.name}\` here: \`using\` drops it at the end of its scope, so it would be dropped twice`,
+									object
+								);
+								return { expression: module.nop(), type: "void" };
+							}
 							// Rust's `drop(x)`: the instance moves in, the method runs, then it is freed.
 							const dropped = addLocal(binaryen.i32);
 							const instance = () => module.local.get(dropped, binaryen.i32);
@@ -10409,10 +10419,6 @@ const compile = async (
 						.slice(depth)
 						.some((scope) => [...scope.values()].some(({ owned }) => owned));
 
-				// The `@drop` method of each local whose scope's end lets it go, for messages.
-				/** @type {Map<number, string>} */
-				const dropNames = new Map();
-
 				/**
 				 * Releases each typed array owned by the scopes from `depth` on, the
 				 * innermost first; a released local is set to `0`, which `release` skips.
@@ -10424,11 +10430,8 @@ const compile = async (
 						for (const binding of [...scopes[i].values()].reverse()) {
 							const { index, owned, type } = binding;
 							if (!owned || index === kept) continue;
-							if (dropMethods.has(type)) {
-								dropNames.set(
-									index,
-									/** @type {string} */ (dropMethods.get(type))
-								);
+							// `using` drops it here itself; any other owner owes a call.
+							if (dropMethods.has(type) && binding.using !== true) {
 								current.events.push({
 									kind: "release",
 									index,
@@ -10436,10 +10439,7 @@ const compile = async (
 									start: binding.start
 								});
 							}
-							current.code.push(
-								releaseValue(type, module.local.get(index, binaryen.i32)),
-								module.local.set(index, module.i32.const(0))
-							);
+							current.code.push(...releaseBinding(binding));
 						}
 					}
 				};
@@ -10729,11 +10729,7 @@ const compile = async (
 						missed.add(event.index);
 						refused.push(
 							new Refusal(
-								`error[drop-missed]: \`${
-									event.name
-								}\` is let go on some path without \`${dropNames.get(
-									event.index
-								)}()\`: JavaScript never runs a \`@drop\` method itself, so call it`,
+								`error[drop-missed]: \`${event.name}\` is let go on some path without being dropped: JavaScript runs \`[Symbol.dispose]()\` only where told, so call \`${event.name}[Symbol.dispose]()\` or declare \`using ${event.name} = …\``,
 								event.start
 							)
 						);
@@ -11089,6 +11085,20 @@ const compile = async (
 				};
 
 				/**
+				 * Rust's E0505 for what `using` declares: JavaScript drops it at its
+				 * scope's end whatever holds it then, so it never moves out.
+				 * @param {Binding} binding a `using` binding
+				 * @param {number} node where it moves
+				 */
+				const usingMoved = (binding, node) => {
+					borrowError(
+						"E0505",
+						`cannot move out of \`${binding.name}\`: \`using\` drops it at the end of its scope whatever holds it then, so lend it instead`,
+						node
+					);
+				};
+
+				/**
 				 * Moves an owned value out of where it is: a binding, set to `0` as
 				 * Rust's drop flag, so its scope's end releases nothing; or a new value.
 				 * @param {number} node what moves
@@ -11122,6 +11132,7 @@ const compile = async (
 						);
 						return module.local.get(binding.index, binaryen.i32);
 					}
+					if (binding.using === true) usingMoved(binding, node);
 					if (
 						lent.some(({ index }) => index === binding.index) ||
 						isLent(binding.name, site.start(node))
@@ -14330,6 +14341,13 @@ const compile = async (
 				 * @param {number} node a `for…of`
 				 */
 				const lowerForOf = (node) => {
+					const head = site.field(0, Field.left, node);
+					if (
+						site.type(head) === NodeType.VariableDeclaration &&
+						site.textOf(Part.kind, head) === "using"
+					) {
+						throw notSupported(head);
+					}
 					const swapped = lowerFieldSwap(node) || lowerFieldCopy(node);
 					if (swapped !== null) {
 						current.code.push(swapped);
@@ -15913,17 +15931,42 @@ const compile = async (
 				};
 
 				/**
+				 * @param {Binding} binding an owning local
+				 * @returns {ExpressionRef[]} it released, its `[Symbol.dispose]()` run first when `using` declares it, then set to `0`, which a release skips
+				 */
+				const releaseBinding = (binding) => {
+					const value = () => module.local.get(binding.index, binaryen.i32);
+					/** @type {ExpressionRef[]} */
+					const dropped = [];
+					if (binding.using === true) {
+						const own = /** @type {string} */ (
+							methodOf(binding.type, DROP_METHOD)
+						);
+						const { returns } = /** @type {Signature} */ (
+							programMethods.get(own)
+						);
+						const call = module.call(
+							methodTarget(binding.type, DROP_METHOD, binding.start),
+							[value()],
+							wasmType(/** @type {string} */ (returns), binaryen)
+						);
+						dropped.push(
+							module.if(value(), returns === "void" ? call : module.drop(call))
+						);
+					}
+					return [
+						...dropped,
+						releaseValue(binding.type, value()),
+						module.local.set(binding.index, module.i32.const(0))
+					];
+				};
+
+				/**
 				 * @param {Binding[]} owners owning locals
-				 * @returns {ExpressionRef[]} each released, then set to `0`, which a release skips
+				 * @returns {ExpressionRef[]} each released, the last declared first, then set to `0`, which a release skips
 				 */
 				const releaseAll = (owners) =>
-					owners.flatMap((binding) => [
-						releaseValue(
-							binding.type,
-							module.local.get(binding.index, binaryen.i32)
-						),
-						module.local.set(binding.index, module.i32.const(0))
-					]);
+					[...owners].reverse().flatMap(releaseBinding);
 
 				/**
 				 * Starts a `try` region: its code runs with the handler local naming it.
@@ -16390,6 +16433,7 @@ const compile = async (
 							argument
 						);
 					} else if (moved !== null) {
+						if (moved.using === true) usingMoved(moved, argument);
 						current.events.push({
 							kind: "move",
 							index: moved.index,
@@ -16462,6 +16506,40 @@ const compile = async (
 					}
 				};
 				/**
+				 * Refuses a `using` declarator but of a new instance of a class with
+				 * `[Symbol.dispose]()`, a call's or a local's moved in: one lent would drop what another owns.
+				 * @param {number} declarator a declarator of a `using` declaration
+				 */
+				const checkUsing = (declarator) => {
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					const type =
+						site.type(id) === NodeType.Identifier
+							? facts.types.get(rangeKey(site, id))
+							: undefined;
+					const fresh =
+						init !== 0 &&
+						(site.type(init) === NodeType.NewExpression ||
+							(site.type(init) === NodeType.CallExpression &&
+								tableReceiver(init) === init &&
+								!isStaticCall(init)) ||
+							(site.type(init) === NodeType.Identifier &&
+								lookupLocal(site.name(init)) &&
+								lookup(site.name(init), init).mode === "own"));
+					if (
+						!fresh ||
+						typeof type !== "string" ||
+						!programClasses.has(type) ||
+						methodOf(type, DROP_METHOD) === null
+					) {
+						throw new Refusal(
+							"`using` takes an instance of a class with `[Symbol.dispose]()`, made or moved in where it is declared",
+							site.start(declarator)
+						);
+					}
+				};
+
+				/**
 				 * @param {number} node a statement
 				 */
 				const lowerStatementCode = (node) => {
@@ -16479,8 +16557,11 @@ const compile = async (
 							break;
 						case NodeType.VariableDeclaration: {
 							const count = site.fieldCount(Field.declarations, node);
+							// `using x = …` runs `x[Symbol.dispose]()` at the scope's end, on every exit.
+							const using = site.textOf(Part.kind, node) === "using";
 							for (let i = 0; i < count; i++) {
 								const declarator = site.field(i, Field.declarations, node);
+								if (using) checkUsing(declarator);
 								// A `require` in a function, which Node.js runs late: linked, it is a name.
 								const imported = importOf(site, declarator, filename);
 								if (imported !== null) {
@@ -16872,7 +16953,8 @@ const compile = async (
 									mode: owned ? "own" : "value",
 									mutable: facts.mutable.has(rangeKey(site, id)),
 									name: site.name(id),
-									start: site.start(id)
+									start: site.start(id),
+									...(using && { using })
 								});
 								if (held !== undefined) {
 									const keeper = keeperOf(

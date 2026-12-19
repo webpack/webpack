@@ -20,6 +20,91 @@ const IMPL_SUFFIX = "$impl";
 const INSTALLER_REGEXP =
 	/^const\s+[A-Za-z_$][\w$]*\s*=\s*\(\)\s*=>\s*\{\s*const\s+[A-Za-z_$][\w$]*\s*=\s*[A-Za-z_$][\w$]*\.prototype;/m;
 
+// `[Symbol.dispose]`, Rust's `impl Drop`, as the compiler and checker name the
+// method: an identifier one shorter than the brackets, so offsets stay.
+const DROP_METHOD = "Symbol$dispose$";
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a computed key or a computed member's property
+ * @returns {boolean} whether it is `Symbol.dispose`, the key of Rust's `impl Drop`
+ */
+const isDisposeSymbol = (site, node) => {
+	if (
+		node === 0 ||
+		site.type(node) !== NodeType.MemberExpression ||
+		site.flag(Flag.computed, node)
+	) {
+		return false;
+	}
+	const object = site.field(0, Field.object, node);
+	const property = site.field(0, Field.property, node);
+	return (
+		site.type(object) === NodeType.Identifier &&
+		site.name(object) === "Symbol" &&
+		site.type(property) === NodeType.Identifier &&
+		site.name(property) === "dispose"
+	);
+};
+
+/**
+ * Names each `[Symbol.dispose]() {…}` method and each `x[Symbol.dispose]`
+ * read `DROP_METHOD`, as identifiers the tools read. Offsets and lines stay.
+ * @param {string} written a file's source
+ * @returns {string} it with each such key and member renamed
+ */
+const withDropMethods = (written) => {
+	if (!written.includes("Symbol.dispose")) return written;
+	/** @type {[number, number, string][]} */
+	const spans = [];
+	/**
+	 * @param {number} start where `Symbol.dispose` starts
+	 * @param {number} end where it ends
+	 * @param {boolean} member whether it is read off a value, `x[Symbol.dispose]`
+	 */
+	const rename = (start, end, member) => {
+		const open = written.lastIndexOf("[", start);
+		const close = written.indexOf("]", end);
+		// `x?.[Symbol.dispose]` keeps its own `?.`.
+		const dotted = member && written[open - 1] !== ".";
+		spans.push([open, close + 1, `${dotted ? "." : ""}${DROP_METHOD}`]);
+	};
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.MethodDefinition]: (site) => {
+				const key = site.field(0, Field.key, site.node);
+				if (site.flag(Flag.computed, site.node) && isDisposeSymbol(site, key)) {
+					rename(site.start(key), site.end(key), false);
+				}
+			},
+			[NodeType.MemberExpression]: (site) => {
+				const property = site.field(0, Field.property, site.node);
+				if (
+					site.flag(Flag.computed, site.node) &&
+					isDisposeSymbol(site, property)
+				) {
+					rename(site.start(property), site.end(property), true);
+				}
+			}
+		})
+		.process(written, { sourceType: "script" });
+	return applySpans(written, spans);
+};
+
+/**
+ * @param {string} written a file's source
+ * @param {[number, number, string][]} spans each range to replace and its text, no longer than the range
+ * @returns {string} the source with each range replaced, padded so offsets and lines stay
+ */
+const applySpans = (written, spans) => {
+	let out = written;
+	for (const [start, end, text] of spans.sort((a, b) => b[0] - a[0])) {
+		const rest = blank(written.slice(start, end));
+		out = `${out.slice(0, start)}${text}${rest.slice(text.length)}${out.slice(end)}`;
+	}
+	return out;
+};
+
 /**
  * @param {string} name a class declaration's name
  * @returns {string | null} the class an impl block of that name adds methods to, `null` for a class of its own
@@ -36,11 +121,13 @@ const blank = (text) => text.replace(/[^\n]/g, " ");
 /**
  * Each top-level `const install = () => { const proto = C.prototype; proto.m =
  * function m() {}; … }` called once, `install();`, becomes `class C$impl { m() {} … }`,
- * as Rust's `impl C` adds methods in another module. Offsets and lines stay.
- * @param {string} written a file's source
+ * as Rust's `impl C` adds methods in another module; `[Symbol.dispose]`, Rust's
+ * `impl Drop`, is named `DROP_METHOD`. Offsets and lines stay.
+ * @param {string} source a file's source
  * @returns {string} it with each such installer rewritten
  */
-const withImplBlocks = (written) => {
+const withImplBlocks = (source) => {
+	const written = withDropMethods(source);
 	if (!INSTALLER_REGEXP.test(written)) return written;
 	/** @type {{ name: string, header: [number, number, string], installs: [number, number][] }[]} */
 	const installers = [];
@@ -190,12 +277,13 @@ const withImplBlocks = (written) => {
 		for (const [from, to] of installs) spans.push([from, to, ""]);
 		spans.push([called[0][0], called[0][1], ""]);
 	}
-	let out = written;
-	for (const [start, end, text] of spans.sort((a, b) => b[0] - a[0])) {
-		const rest = blank(written.slice(start, end));
-		out = `${out.slice(0, start)}${text}${rest.slice(text.length)}${out.slice(end)}`;
-	}
-	return out;
+	return applySpans(written, spans);
 };
 
-module.exports = { implementedClass, withImplBlocks };
+module.exports = {
+	DROP_METHOD,
+	implementedClass,
+	isDisposeSymbol,
+	withDropMethods,
+	withImplBlocks
+};

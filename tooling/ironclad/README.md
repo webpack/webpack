@@ -59,8 +59,9 @@ its constructor, methods taking `this` first; an instance is owned like an
 array, and returning one moves it to the caller. Moves and borrows are checked on every
 path of each function's control-flow graph, with rustc's codes (E0382, E0499,
 E0502, E0505, E0507, E0594, E0596): see [`SUBSET.md`](./SUBSET.md#ownership). A
-`@drop` method runs where the program calls it, as Rust's `drop(x)`; one never
-called on some path is `drop-missed`. `compare` reports any block a compiled
+`[Symbol.dispose]()` method runs where the program calls it, as Rust's `drop(x)`,
+and where a `using` declaration's block ends, on every exit, as Rust drops a
+local; one neither called nor `using` on some path is `drop-missed`. `compare` reports any block a compiled
 program leaves live. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned. Every module is validated;
 `compile` also runs Binaryen's optimizer
@@ -154,8 +155,9 @@ how many objects it made and how many are alive after `run()` and `dispose()`.
 
 Rust puts ownership on values and borrows in signatures, and so does ironclad,
 as types `declarations.d.ts` declares; [`SUBSET.md`](./SUBSET.md#ownership)
-lists them. Only `@drop` and `@unsafe` are still tags; any other ownership tag,
-such as `@borrow` or `@mut`, is refused with the type to write instead.
+lists them. Only `@unsafe` is still a tag; `Drop` is a `[Symbol.dispose]()`
+method, and any other ownership tag, such as `@borrow`, `@mut` or `@drop`, is
+refused with what to write instead.
 
 **Defaults**, when nothing is written, are Rust's:
 
@@ -307,10 +309,12 @@ instance may keep it in a field, and `const parser = new Parser(hooks)` then
 borrows `hooks` until the last use of `parser`, as `b = f(x)` does: changed
 meanwhile is E0502 or E0506, moved E0505, out of scope first E0597.
 
-**Drop.** `/** @drop */` on a class method — `close()`, `dispose()` — is the
-class's `impl Drop`. Rust runs it when the owner lets go; JavaScript never does,
-so every instance made during a run must have it called, once, before it is let
-go of — collected, or still alive after the entry's `dispose()`. A missed drop
+**Drop.** A class's `[Symbol.dispose]()` method is its `impl Drop`, and
+`x[Symbol.dispose]()` is Rust's `drop(x)`. Rust runs it when the owner lets go;
+JavaScript runs it only by that call or at the end of a `using x = …`
+declaration's block, so every instance made during a run must have it run,
+once, before it is let go of — collected, or still alive after the entry's
+`dispose()`. A missed drop
 is reported where the instance was made; a method called after the drop, or the
 drop run again, is E0382, as Rust's `drop(x); x.f()` and `drop(x); drop(x)`
 are, reported where it was called: the stack frame of the call is mapped back

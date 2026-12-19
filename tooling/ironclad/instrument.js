@@ -22,6 +22,7 @@ const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const coverage = require("./coverage");
+const { isDisposeSymbol } = require("./impls");
 const {
 	LIFETIME_REGEXP,
 	MARKER_REGEXP,
@@ -126,7 +127,7 @@ const isMethodBody = (site) => {
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
 /** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, borrowedMut: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
 
-// Every marker tag in a comment, where `@unsafe @drop` writes two.
+// Every marker tag in a comment, however many it writes.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
 
 /**
@@ -230,9 +231,12 @@ const hasMarker = (text, kind) =>
 			!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
 	);
 
+// The drop method's key as written, Rust's `impl Drop`.
+const DISPOSE_KEY = "[Symbol.dispose]";
+
 /**
  * @param {JavascriptPath} site path at a function expression
- * @returns {{ start: number, node: number, method: string, kind: string } | null} the class it is a method of, and its name and kind
+ * @returns {{ start: number, node: number, method: string, kind: string } | null} the class it is a method of, and its name, `[Symbol.dispose]` for the drop, and kind
  */
 const classOfMethod = (site) => {
 	const definition = site.parent;
@@ -245,19 +249,21 @@ const classOfMethod = (site) => {
 	}
 	const key = child(site, definition, Field.key);
 	const owner = site.ancestor(2);
+	const computed = site.flag(Flag.computed, definition);
 	if (
 		!owner ||
 		(site.type(owner) !== NodeType.ClassDeclaration &&
 			site.type(owner) !== NodeType.ClassExpression) ||
-		site.type(key) !== NodeType.Identifier ||
-		site.flag(Flag.computed, definition)
+		(computed
+			? !isDisposeSymbol(site, key)
+			: site.type(key) !== NodeType.Identifier)
 	) {
 		return null;
 	}
 	return {
 		start: site.start(owner),
 		node: owner,
-		method: site.name(key),
+		method: computed ? DISPOSE_KEY : site.name(key),
 		kind: /** @type {string} */ (site.textOf(Part.kind, definition))
 	};
 };
@@ -627,7 +633,7 @@ const patternNames = (site, pattern, names = []) => {
 /**
  * What declares a name: a parameter of a function, or a `const`, `let` or
  * `var` — Rust's `let` — with the declaration and its initializer.
- * @typedef {{ kind: "parameter", function: number } | { kind: "variable", declaration: number, declarationKind: "const" | "let" | "var", init: number | null, destructured: boolean }} Declared
+ * @typedef {{ kind: "parameter", function: number } | { kind: "variable", declaration: number, declarationKind: "const" | "let" | "var" | "using" | "await using", init: number | null, destructured: boolean }} Declared
  */
 
 /**
@@ -717,7 +723,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
  * @property {Set<number>} moveClosures where each function marked `Move<F>`, Rust's `move ||`, starts
- * @property {Map<number, string>} dropMethods each class with a `@drop` method, by where the class starts, to that method's name
+ * @property {Map<number, string>} dropMethods each class with a `[Symbol.dispose]()` method, by where the class starts, to that method's key
  * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
@@ -1179,7 +1185,12 @@ const resolveBindings = (
 				destructured: declaration.destructured,
 				file,
 				owner: null,
-				kind: declaration.declarationKind,
+				// A `using` binding is never assigned again, as a `const` is.
+				kind:
+					declaration.declarationKind === "using" ||
+					declaration.declarationKind === "await using"
+						? "const"
+						: declaration.declarationKind,
 				name: variable.name,
 				shared,
 				mayReassign: shared && Boolean(annotation && annotation.mutable),
@@ -1659,10 +1670,6 @@ const MARKER_HOMES = new Map([
 	[
 		"unsafe",
 		"Rust's `unsafe` covers code: write it in the JSDoc of the function whose body breaks the rules on purpose"
-	],
-	[
-		"drop",
-		"Rust's `Drop` is a type's own method: write it in the JSDoc of the class method that cleans up, `/** @drop */ close() {…}`"
 	]
 ]);
 
@@ -2023,9 +2030,9 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		}
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
 		if (doc && hasMarker(doc.value, "unsafe")) facts.unsafeFunctions.add(start);
-		// `/** @drop */ close() {…}` is the class's `impl Drop`.
+		// `[Symbol.dispose]() {…}` is the class's `impl Drop`.
 		const holder = classOfMethod(site);
-		if (holder !== null && doc && hasMarker(doc.value, "drop")) {
+		if (holder !== null && holder.method === DISPOSE_KEY) {
 			facts.dropMethods.set(holder.start, holder.method);
 		}
 		anchors.set(start, "function");
@@ -2385,9 +2392,10 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 						facts.declared.set(site.start(name), {
 							kind: "variable",
 							declaration: site.start(declaration),
-							declarationKind: /** @type {"const" | "let" | "var"} */ (
-								site.textOf(Part.kind, declaration)
-							),
+							declarationKind:
+								/** @type {"const" | "let" | "var" | "using" | "await using"} */ (
+									site.textOf(Part.kind, declaration)
+								),
 							init: init === 0 ? null : site.start(init),
 							destructured
 						});
@@ -2730,12 +2738,12 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	}
 	/** @type {Map<number, number>} */
 	const frameBodies = new Map();
-	// The drop of each class with a `@drop` method, by where the class starts.
+	// The drop of each class with a `[Symbol.dispose]()` method, by where the class starts.
 	/** @type {Map<number, number>} */
 	const dropIds = new Map();
 
 	/**
-	 * Registers a class with a `@drop` method once it exists: after a
+	 * Registers a class with a `[Symbol.dispose]()` method once it exists: after a
 	 * declaration, around an expression.
 	 * @param {JavascriptPath} site the path
 	 * @param {number} node the class
@@ -3177,7 +3185,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			});
 			statements.unshift(`${RUNTIME_GLOBAL}.unsafeRan(${id});`);
 		}
-		// A class with a `@drop` method, Rust's `impl Drop`: its drop runs once,
+		// A class with a `[Symbol.dispose]()` method, Rust's `impl Drop`: its drop runs once,
 		// and nothing else of it runs after.
 		const holder = classOfMethod(site);
 		const dropMethod =
@@ -3720,7 +3728,8 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			const kind = /** @type {string} */ (site.textOf(Part.kind, statement));
 			if (kind === "var") continue;
 			const names = declaredNames(site, statement);
-			if (names.some((name) => !dropped.has(name))) {
+			// `using` keeps its statement: JavaScript disposes it at the scope's end.
+			if (kind.endsWith("using") || names.some((name) => !dropped.has(name))) {
 				for (const name of names) dropped.delete(name);
 				continue;
 			}
@@ -3868,7 +3877,13 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		if (init === 0 || site.type(init) !== NodeType.VariableDeclaration) return;
 		const kind = /** @type {string} */ (site.textOf(Part.kind, init));
 		const declared = declaredNames(site, init);
-		if (kind === "var" || declared.some((name) => !names.has(name))) return;
+		if (
+			kind === "var" ||
+			kind.endsWith("using") ||
+			declared.some((name) => !names.has(name))
+		) {
+			return;
+		}
 		const start = site.start(init);
 		insertions.push(
 			{ depth: Infinity, open: true, position: start, text: "/*" },
@@ -3904,7 +3919,13 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		if (site.type(left) !== NodeType.VariableDeclaration) return;
 		const kind = /** @type {string} */ (site.textOf(Part.kind, left));
 		const declared = declaredNames(site, left);
-		if (kind === "var" || declared.some((name) => !names.has(name))) return;
+		if (
+			kind === "var" ||
+			kind.endsWith("using") ||
+			declared.some((name) => !names.has(name))
+		) {
+			return;
+		}
 		if (kind === "const") {
 			const start = site.start(left);
 			undeclared.add(start);
@@ -4158,12 +4179,13 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			}
 			if (uninitialized !== undefined) checkInitialized(site, uninitialized);
 			if (lastUseOf !== undefined && !shorthand) {
-				// A `const` still declared as one cannot be dropped.
+				// A `const` or `using` still declared as one cannot be dropped.
 				const declared = facts.declared.get(lastUseOf);
 				if (
 					declared === undefined ||
 					declared.kind === "parameter" ||
-					declared.declarationKind !== "const" ||
+					(declared.declarationKind !== "const" &&
+						!declared.declarationKind.endsWith("using")) ||
 					undeclared.has(declared.declaration)
 				) {
 					surround(
