@@ -493,7 +493,9 @@ describe("WebpackParser", () => {
 			for (const code of ["a,b", "a ,b", "a\t,b", "a//c\n,b", "a/* c */,b"]) {
 				const parser = new JavascriptParser("auto");
 				parser._source = code;
-				expect(parser._isAsiPosition(1)).toBe(false);
+				expect(
+					parser._isAsiPosition(1, { type: "Identifier", name: "a" })
+				).toBe(false);
 			}
 			// a genuine line break with no separator is an ASI position; a lone
 			// slash (division) is a token, not a comment, so it stays ASI too
@@ -510,7 +512,9 @@ describe("WebpackParser", () => {
 			]) {
 				const parser = new JavascriptParser("auto");
 				parser._source = code;
-				expect(parser._isAsiPosition(1)).toBe(true);
+				expect(
+					parser._isAsiPosition(1, { type: "Identifier", name: "a" })
+				).toBe(true);
 			}
 		});
 
@@ -526,7 +530,12 @@ describe("WebpackParser", () => {
 			]) {
 				const parser = new JavascriptParser("auto");
 				parser._source = /** @type {string} */ (code);
-				expect(parser._isAsiPosition(/** @type {number} */ (pos))).toBe(false);
+				expect(
+					parser._isAsiPosition(/** @type {number} */ (pos), {
+						type: "Identifier",
+						name: "a"
+					})
+				).toBe(false);
 			}
 		});
 

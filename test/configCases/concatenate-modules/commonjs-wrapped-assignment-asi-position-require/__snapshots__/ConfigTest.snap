@@ -40,27 +40,27 @@ const log = []
 {
 	log.push(\\"assign\\")
 }
-;(store_namespaceFn().nested).value = \\"assigned\\"
+(store_namespaceFn().nested).value = \\"assigned\\"
 
 {
 	log.push(\\"compound\\")
 }
-;(store_namespaceFn().nested).count += 2
+(store_namespaceFn().nested).count += 2
 
 {
 	log.push(\\"update\\")
 }
-;(store_namespaceFn().nested).count++
+(store_namespaceFn().nested).count++
 
 {
 	log.push(\\"computed\\")
 }
-;(store_namespaceFn().nested)[\\"flag\\"] = true
+(store_namespaceFn().nested)[\\"flag\\"] = true
 
 {
 	log.push(\\"deep\\")
 }
-;(store_namespaceFn().nested).deep.leaf = \\"reassigned\\"
+(store_namespaceFn().nested).deep.leaf = \\"reassigned\\"
 
 {
 	log.push(\\"delete\\")
@@ -70,7 +70,7 @@ delete (store_namespaceFn().nested).gone
 {
 	log.push(\\"read\\")
 }
-;(store_namespaceFn().nested).value
+(store_namespaceFn().nested).value
 
 module.exports.z = () => log
 module.exports.L = () => (store_namespaceFn().nested)
