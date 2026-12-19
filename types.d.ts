@@ -12854,7 +12854,7 @@ declare interface FileCacheOptions {
 	maxMemoryGenerations?: number;
 
 	/**
-	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory.
+	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.
 	 */
 	memoryCacheUnaffected?: boolean;
 
@@ -25374,7 +25374,7 @@ type MemCacheValue<K> =
  */
 declare interface MemoryCacheOptions {
 	/**
-	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules.
+	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.
 	 */
 	cacheUnaffected?: boolean;
 

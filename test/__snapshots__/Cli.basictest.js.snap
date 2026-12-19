@@ -167,13 +167,13 @@ Object {
   "cache-cache-unaffected": Object {
     "configs": Array [
       Object {
-        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules.",
+        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.",
         "multiple": false,
         "path": "cache.cacheUnaffected",
         "type": "boolean",
       },
     ],
-    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules.",
+    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.",
     "multiple": false,
     "simpleType": "boolean",
   },
@@ -354,13 +354,13 @@ Object {
   "cache-memory-cache-unaffected": Object {
     "configs": Array [
       Object {
-        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory.",
+        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.",
         "multiple": false,
         "path": "cache.memoryCacheUnaffected",
         "type": "boolean",
       },
     ],
-    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory.",
+    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.",
     "multiple": false,
     "simpleType": "boolean",
   },
