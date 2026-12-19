@@ -973,6 +973,24 @@ describe("Validation", () => {
 			   -> Options object for splitting chunks into smaller chunks."
 		`)
 		);
+		createTestCase(
+			"process",
+			{
+				process: false
+			},
+			(msg) =>
+				expect(msg).toMatchInlineSnapshot(`
+			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
+			 - configuration has an unknown property 'process'. These properties are valid:
+			   object { amd?, bail?, cache?, context?, dependencies?, devServer?, devtool?, dotenv?, entry?, experiments?, extends?, externals?, externalsPresets?, externalsType?, ignoreWarnings?, infrastructureLogging?, loader?, mode?, module?, name?, node?, optimization?, output?, parallelism?, performance?, plugins?, profile?, recordsInputPath?, recordsOutputPath?, recordsPath?, resolve?, resolveLoader?, snapshot?, stats?, target?, validate?, watch?, watchOptions? }
+			   -> Options object as provided by the user.
+			   Did you mean to use the ProvidePlugin to process the process variable to modules as polyfill
+			   BREAKING CHANGE: webpack 5 no longer provided Node.js polyfills by default.
+			   Note: if you are using 'node.process: false', you can just remove that as this is the default behavior now.
+			   To provide a polyfill to modules use:
+			   new ProvidePlugin({ process: \\"process\\" }) and npm install process.?"
+		`)
+		);
 	});
 
 	it("accepts the conditions a rule's test takes as loader source tests", () => {
