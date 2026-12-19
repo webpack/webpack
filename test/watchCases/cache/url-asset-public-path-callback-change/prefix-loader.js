@@ -5,7 +5,7 @@ const path = require("path");
 
 // The asset bytes stay the same; only what the `publicPath` callback reads changes.
 /** @type {import("../../../../").RawLoaderDefinition} */
-module.exports = function prefixLoader(content) {
+const prefixLoader = function prefixLoader(content) {
 	const module = /** @type {import("../../../../").NormalModule} */ (
 		this._module
 	);
@@ -16,4 +16,6 @@ module.exports = function prefixLoader(content) {
 	return content;
 };
 
-module.exports.raw = true;
+prefixLoader.raw = true;
+
+module.exports = prefixLoader;

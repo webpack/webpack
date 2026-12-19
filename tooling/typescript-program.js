@@ -84,7 +84,9 @@ const forgetSharedTypeScriptPrograms = () => {
 	sharedPrograms.clear();
 };
 
+createTypeScriptProgram.forgetSharedTypeScriptPrograms =
+	forgetSharedTypeScriptPrograms;
+createTypeScriptProgram.getSharedTypeScriptProgram = getSharedTypeScriptProgram;
+createTypeScriptProgram.printDiagnostic = printDiagnostic;
+
 module.exports = createTypeScriptProgram;
-module.exports.forgetSharedTypeScriptPrograms = forgetSharedTypeScriptPrograms;
-module.exports.getSharedTypeScriptProgram = getSharedTypeScriptProgram;
-module.exports.printDiagnostic = printDiagnostic;
