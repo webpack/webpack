@@ -7120,7 +7120,7 @@ b`,x=`a
 b`,y=`c
 d`,z=`e
 f`,t`g\nh`,w=`		
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t\nu`;
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import(`j\nk`),u.v=1;import"l\nm"with{type:"n\no"};x=`t\nu`;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
@@ -8129,7 +8129,7 @@ b`,x=`a
 b`,y=`c
 d`,z=`e
 f`,t`g\nh`,w=`		
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t\nu`;
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import(`j\nk`),u.v=1;import"l\nm"with{type:"n\no"};x=`t\nu`;
 ```
 
 ## prints {"mode":"copy"}: code

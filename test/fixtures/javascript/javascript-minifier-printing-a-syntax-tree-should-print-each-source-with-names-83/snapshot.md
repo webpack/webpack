@@ -172,13 +172,13 @@ async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,aw
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import("x")}
+async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import(`x`)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import("x")}
+async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import(`x`)}
 ```
 
 ## prints {"mode":"copy"}: code
