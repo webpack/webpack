@@ -436,18 +436,19 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 
 | Input                       | Size         | Node.js  | Wasm     | Node.js peak | Wasm peak |
 | --------------------------- | ------------ | -------- | -------- | ------------ | --------- |
-| HTML, 7000 sections         | 2.45 M units | 34.3 ms  | 58.0 ms  | 27 MB        | 44 MB     |
-| HTML fragment, `tr` context | 0.26 M units | 4.6 ms   | 8.7 ms   | 11 MB        | 36 MB     |
-| SVG, 4000 groups            | 1.38 M units | 8.2 ms   | 12.1 ms  | 14 MB        | 23 MB     |
-| tailwind.min.css            | 1.97 M units | 15.1 ms  | 29.3 ms  | 38 MB        | 36 MB     |
-| typescript.js               | 9.14 M units | 122.0 ms | 192.2 ms | 81 MB        | 98 MB     |
-| three.module.js             | 0.66 M units | 7.4 ms   | 12.9 ms  | 10 MB        | 27 MB     |
-| react-dom.development.js    | 0.02 M units | 0.8 ms   | 0.5 ms   | 1 MB         | 5 MB      |
-| lodash.js                   | 0.55 M units | 3.9 ms   | 6.6 ms   | 7 MB         | 22 MB     |
+| HTML, 7000 sections         | 2.45 M units | 33.6 ms  | 59.4 ms  | 27 MB        | 48 MB     |
+| HTML fragment, `tr` context | 0.26 M units | 4.8 ms   | 8.7 ms   | 11 MB        | 35 MB     |
+| SVG, 4000 groups            | 1.38 M units | 8.2 ms   | 12.6 ms  | 15 MB        | 24 MB     |
+| tailwind.min.css            | 1.97 M units | 16.0 ms  | 29.2 ms  | 39 MB        | 40 MB     |
+| typescript.js               | 9.14 M units | 126.6 ms | 199.3 ms | 82 MB        | 94 MB     |
+| three.module.js             | 0.66 M units | 7.2 ms   | 12.8 ms  | 11 MB        | 27 MB     |
+| react-dom.development.js    | 0.02 M units | 0.6 ms   | 0.5 ms   | 1 MB         | 5 MB      |
+| lodash.js                   | 0.55 M units | 3.8 ms   | 6.6 ms   | 8 MB         | 23 MB     |
 | lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.5 ms   | 0 MB         | 8 MB      |
+| rxjs/CHANGELOG.md           | 0.26 M units | 16.4 ms  | 20.2 ms  | 18 MB        | 29 MB     |
 
-- **Time:** on inputs over 0.1 M units the compiled parse is 1.5 to 2.0 times
-  slower than Node.js.
+- **Time:** on inputs over 0.1 M units the compiled parse is 1.5 to 1.9 times
+  slower than Node.js; the Markdown parse, 1.2 times.
 - **Optimizer:** `compile` runs Binaryen at `-O3` on every module. Before it
   ran on the HTML and CSS parsers, they took 108.1 ms and 208 MB on the HTML
   document, 46.2 ms and 36 MB on `tailwind.min.css`.
