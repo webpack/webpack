@@ -298,7 +298,7 @@ let output={fast:!1,log:console.log};function write(target,value){Array.isArray(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let e={fast:!1,log:console.log};function t(e,t){Array.isArray(t.data)?!function(e,t){if(e.fast)e.log(t[0]);else for(let r of t)e.log(r)}(e,t.data):function(e,t){e.fast?e.log(t.id):e.log(t.id+1)}(e,t)}t(e,{data:[1,2]}),t(e,{id:5});function r(e){if(e)return console.log("before"),console.log("return");console.log("rest")}r(!0),r(!1);let a={write:console.log};function u(e,t){if(t>1){let r=t+1;e.write(r)}else e.write(t)}u(a,0),u(a,3);
+let e={fast:!1,log:console.log};function t(e,t){Array.isArray(t.data)?!function(e,t){if(e.fast)e.log(t[0]);else for(let r of t)e.log(r)}(e,t.data):function(e,t){e.fast?e.log(t.id):e.log(t.id+1)}(e,t)}t(e,{data:[1,2]}),t(e,{id:5});function r(e){if(e)return console.log("before"),console.log("return");console.log("rest")}r(!0),r(!1);let a={write:console.log};function u(e,t){t>1?function(e,t){let r=t+1;e.write(r)}(e,t):e.write(t)}u(a,0),u(a,3);
 ```
 
 ## prints {"mode":"copy"}: code

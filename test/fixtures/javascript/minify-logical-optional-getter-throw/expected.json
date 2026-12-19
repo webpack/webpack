@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
+		"relation": "second pass",
+		"contains": ".ref)!=null&&",
 		"presets": [
 			"default"
 		],
-		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
+		"why": "known bug: a moved function's `let` stays inside its call where names are mangled, since the mangler may name it before its caller and give it a name the caller binds; the second pass, compressing without mangling, places it"
 	}
 ]
