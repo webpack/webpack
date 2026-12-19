@@ -12221,7 +12221,7 @@ const compile = async (
 				};
 
 				/**
-				 * `array.length = n`: Rust's `truncate`, each item past `n` released; a
+				 * `array.length = n`: Rust's `truncate`, each item past `n` released, a boxed one by its glue; a
 				 * longer one Rust's `resize`, each new item its type's default (`""`, `0`,
 				 * absent) where JavaScript leaves a hole, an owned one stopping the program.
 				 * @param {number} target `array.length`
@@ -12285,7 +12285,13 @@ const compile = async (
 									module.block(null, [
 										isOwned(listed) || isText(listed)
 											? releaseValue(listed, loadAt(listed, popped))
-											: module.drop(popped),
+											: boxedOf(optionalBase(listed) || listed) !== null
+												? module.call(
+														boxedGlue(listed),
+														[module.f64.load(0, 8, popped)],
+														binaryen.none
+													)
+												: module.drop(popped),
 										module.br(label)
 									])
 								)
@@ -12327,7 +12333,7 @@ const compile = async (
 
 				/**
 				 * `a.fill(value, start, end)` of a typed array or an array of copied items,
-				 * a string one released as it is replaced; `a.set(b, at)` of two typed
+				 * a string or boxed one released as it is replaced; `a.set(b, at)` of two typed
 				 * arrays of one class, a copy, past `a`'s end stopping the program as
 				 * JavaScript throws a `RangeError`.
 				 * @param {number} node the call
@@ -12446,7 +12452,28 @@ const compile = async (
 													module.local.get(value, wasm)
 												])
 											]
-										: []),
+										: boxedOf(optionalBase(element) || element) !== null
+											? [
+													module.call(
+														boxedGlue(element),
+														[module.f64.load(0, 8, address())],
+														binaryen.none
+													),
+													module.if(
+														boxedIs(
+															module.local.get(value, wasm),
+															BOXED_STRING
+														),
+														stringCall("stringRetain", [
+															module.i32.wrap(
+																module.i64.reinterpret(
+																	module.local.get(value, wasm)
+																)
+															)
+														])
+													)
+												]
+											: []),
 									storeAt(element, address(), module.local.get(value, wasm)),
 									module.local.set(
 										index,
