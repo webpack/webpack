@@ -448,6 +448,10 @@ describe("Compiler", () => {
 			expect(/** @type {Error} */ (err).message).toMatch(
 				/Unable to set the times of '.*stamped\.txt': the output file system cannot set them/
 			);
+			expect(err).toHaveProperty(
+				"code",
+				"ERR_WEBPACK_ASSET_TIMESTAMPS_NOT_SUPPORTED"
+			);
 			done();
 		});
 	});
@@ -499,6 +503,10 @@ describe("Compiler", () => {
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toMatch(
 				/Unable to set the permissions of '.*stamped\.txt': the output file system cannot set them/
+			);
+			expect(err).toHaveProperty(
+				"code",
+				"ERR_WEBPACK_ASSET_MODE_NOT_SUPPORTED"
 			);
 			done();
 		});
