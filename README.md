@@ -287,7 +287,7 @@ Opt-in features under [`experiments`](https://webpack.js.org/configuration/exper
 | `experiments.deferImport`     | Supports the TC39 [`import defer`](https://github.com/tc39/proposal-defer-import-eval) proposal.                     |
 | `experiments.sourceImport`    | Supports the TC39 [`import source`](https://github.com/tc39/proposal-source-phase-imports) proposal.                 |
 | `experiments.buildHttp`       | Bundles `http(s):` imports with a lockfile and a content cache.                                                      |
-| `experiments.cacheUnaffected` | Caches unchanged modules in memory between rebuilds.                                                                 |
+| `experiments.cacheUnaffected` | Caches unchanged modules in memory between rebuilds; on by default in development mode.                              |
 | `experiments.lazyCompilation` | Compiles entries and `import()` targets on first use.                                                                |
 | `experiments.futureDefaults`  | Applies the defaults of the next major release.                                                                      |
 
