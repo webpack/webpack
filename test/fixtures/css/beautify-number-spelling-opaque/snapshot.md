@@ -167,7 +167,7 @@ a:nth-child(2n + 01) {
   token: { .5000 1E+002 };
   content: ".5000 1E+002";
   math: calc(-0px + +0.5px);
-  exponent-unit: 1e0e3 1e0e+1 1e0E3 1e0E+1;
+  exponent-unit: 1e0e3 1e0e+1 1e0e3 1e0e+1;
   grid-template-columns: repeat(1.0, 1fr);
 }
 @supports (z-index: 1.0) and (width: 1px) {

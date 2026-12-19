@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{container-name:REVERT}
+a{container-name:revert}
 ```
 
 ## prints {"mode":"copy"}: code

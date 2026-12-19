@@ -41,7 +41,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{animation:3s EASE-IN 1s 2 REVERSE BOTH PAUSED ANIMATION-NAME}
+a{animation:3s ease-in 1s 2 reverse both paused ANIMATION-NAME}
 ```
 
 ## prints {"mode":"copy"}: code

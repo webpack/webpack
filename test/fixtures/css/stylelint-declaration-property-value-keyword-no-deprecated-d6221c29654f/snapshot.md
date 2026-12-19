@@ -42,7 +42,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{color:color(from InactiveCaptionText srgb r g b / .5)}
+a{color:color(from inactivecaptiontext srgb r g b / .5)}
 ```
 
 ## prints {"mode":"copy"}: code

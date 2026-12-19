@@ -29,7 +29,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{x:4q}
+a{x:4Q}
 ```
 
 ## prints {"mode":"copy"}: code

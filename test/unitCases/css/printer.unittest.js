@@ -1279,7 +1279,7 @@ describe("CssSyntax — print modes", () => {
 		expect(code).toContain("token: { .5000 1E+002 };");
 		expect(code).toContain('content: ".5000 1E+002";');
 		expect(code).toContain("calc(-0px + +0.5px)");
-		expect(code).toContain("exponent-unit: 1e0e3 1e0e+1 1e0E3 1e0E+1;");
+		expect(code).toContain("exponent-unit: 1e0e3 1e0e+1 1e0e3 1e0e+1;");
 		expect(code).toContain("repeat(1.0, 1fr)");
 		expect(code).toContain("@supports (z-index: 1.0) and (width: 1px)");
 		expect(code).toContain("@media (min-width: 0.5em)");
@@ -1965,11 +1965,7 @@ describe("CssSyntax — beautifying the parsing corpus", () => {
 
 	// Canonical casing can expose duplicate declarations; equivalent string
 	// quotes can also tie for shortest. Record both spellings in those cases.
-	const distinctMinifiedForms = new Set([
-		"function.css",
-		"urls.css",
-		"values.css"
-	]);
+	const distinctMinifiedForms = new Set(["urls.css", "values.css"]);
 	for (const [name, code] of cases) {
 		it(`should minify "${name}" from either form`, () => {
 			const direct = print(code, "minify");
@@ -2860,7 +2856,7 @@ describe("CssSyntax minify — input around a block big enough to stream", () =>
 			"css-syntax-minify-input-around-a-block-big-enough-to-stream-prints-2",
 			{ environment: { browsers: ["chrome 100"] } },
 			59668,
-			"de61e70d773e560c",
+			"aeca7a668959f6bc",
 			"@layer x{@media print{@layer X{A{color:#88111a;color:color-m"
 		],
 		[

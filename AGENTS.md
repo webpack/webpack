@@ -181,6 +181,10 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
 
+**Plugins change the AST; the printer only lays it out**: copy writes the source, minify adds no optional whitespace, beautify uses only `printDoc` ([policy](./docs/syntax.md#print-modes-and-plugins)).
+
+**Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
+
 **Every language's `syntax` facade and the JavaScript parser's `{ path: true }` taps are experimental**: tag each new public name they expose with `@experimental <where it is exposed>; unstable API` ([convention](./docs/options.md)).
 
 ### Source file headers
@@ -349,5 +353,3 @@ Every process starts cold, and loading code is most of that start, so pay only f
 ### Keep instance shapes stable
 
 Initialize **every** instance field in the constructor (`undefined`/`null` for those first assigned later) and never `delete` one: set it to `undefined`; symbol-keyed sparse slots are the documented exception. Why (V8 shapes, inline caches, `wrong map` deopts): [docs/performance.md](./docs/performance.md#keep-instance-shapes-stable).
-
-Adding a public (non-`_`) field to a class compiled into `types.d.ts` needs `yarn fix:special`: constructor order sets member order in the generated declarations.

@@ -31,7 +31,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{grid-column:auto/AUTO}
+a{grid-column:auto/auto}
 ```
 
 ## prints {"mode":"copy"}: code

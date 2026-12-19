@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 @font-face {
-  color: u+0100-024F;
+  color: u+0100-024f;
 }
 
 ```

@@ -142,7 +142,7 @@ Stylesheet[0,443]
 ## prints {"mode":"minify"}: code
 
 ```
-@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page vertical{size:A4 portrait}@page:first{counter-reset:page 1}
+@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page{margin:1cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page :first{margin:2cm}@page vertical{size:a4 portrait}@page:first{counter-reset:page 1}
 ```
 
 ## prints {"mode":"copy"}: code

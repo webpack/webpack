@@ -37,7 +37,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{grid-column:5 somegridarea SPAN/2 SPAN}
+a{grid-column:5 somegridarea span/2 span}
 ```
 
 ## prints {"mode":"copy"}: code

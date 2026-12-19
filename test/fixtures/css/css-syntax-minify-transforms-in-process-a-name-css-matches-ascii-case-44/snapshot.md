@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transform:translatey(1px)}
+a{transform:translateY(1px)}
 ```
 
 ## prints {"mode":"copy"}: code

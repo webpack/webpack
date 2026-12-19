@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-  transition-property: inline-size;
+  transition-property: INLINE-SIZE;
 }
 
 ```

@@ -41,7 +41,7 @@ Stylesheet[0,52]
 ## prints {"mode":"minify"}: code
 
 ```
-@supports(display:grid) AND (gap:1px){a{color:red}}
+@supports(display:grid) and (gap:1px){a{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code

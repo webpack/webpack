@@ -33,7 +33,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{animation:3s LINEAR 1s ANIMATION-NAME}
+a{animation:3s linear 1s ANIMATION-NAME}
 ```
 
 ## prints {"mode":"copy"}: code

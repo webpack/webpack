@@ -23,7 +23,7 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(::before) {
+@supports selector(::BEFORE) {
   a {
     color: red;
   }
