@@ -178,10 +178,6 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/next/outstatic/1/input.js"]
 	],
 	[
-		"a second pass substitutes the constant key into the accessor after the inlined object is written, through the size decision that keeps the first-pass form",
-		["swc minifier: fixture/issues/object-accessor-function-boundary/input.js"]
-	],
-	[
 		"a second pass collapses declarations into arithmetic after earlier dead stores and unused values go",
 		["terser compress: collapse_vars/collapse_vars_lvalues_drop_assign"]
 	],
