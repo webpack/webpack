@@ -40438,6 +40438,11 @@ declare interface TreeNames {
 	deadFunctionReads: null | number[];
 
 	/**
+	 * the moved declarations whose retained own binding keeps their name and frame
+	 */
+	selfMovedFunctions: null | number[];
+
+	/**
 	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints, how many reads of each go and which script globals keep their names
 	 */
 	nameDefinitions:

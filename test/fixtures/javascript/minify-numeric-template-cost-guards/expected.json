@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Template folding and other first-print cleanup change the program seen by the next mangling round, which only renames the tag callback's second parameter consistently (l to n here). The tagged raw template and its value are not changed by this reported difference."
+	}
+]

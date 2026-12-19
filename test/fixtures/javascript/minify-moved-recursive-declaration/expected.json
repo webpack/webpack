@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function n(f){return f?f*n(f-1):1}console.log(n(5));",
+		"presets": [
+			"default"
+		],
+		"why": "The invariant's compression-only second pass disables mangling, enabling the self-reading declaration move while retaining its name and call frame."
+	}
+]

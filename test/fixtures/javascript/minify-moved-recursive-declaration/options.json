@@ -1,0 +1,13 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"reduce_vars": true,
+			"toplevel": true,
+			"unused": true
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

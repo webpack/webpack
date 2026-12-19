@@ -1,0 +1,3 @@
+[
+	{ "mode": "minify", "compress": { "defaults": false, "loops": true, "dead_code": true }, "mangle": false }
+]
