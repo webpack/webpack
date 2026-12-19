@@ -12,7 +12,6 @@ module.exports = Array.from({ length: 4 }, (_, index) => ({
 	devtool: false,
 	entry: { a: "./a.js", b: "./b.js", tick: "./tick.js" },
 	cache: { type: index % 2 === 0 ? "memory" : "filesystem" },
-	experiments: { cacheUnaffected: true },
 	output: { filename: `${index}-[name].js`, clean: false },
 	optimization: {
 		splitChunks:

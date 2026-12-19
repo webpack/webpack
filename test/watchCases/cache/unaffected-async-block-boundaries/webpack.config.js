@@ -12,7 +12,6 @@ module.exports = ["memory", "filesystem"].map((type) => ({
 	devtool: false,
 	entry: { main: "./index.js", trigger: "./tick.js" },
 	cache: { type: type === "memory" ? "memory" : "filesystem" },
-	experiments: { cacheUnaffected: true },
 	optimization: {
 		splitChunks: false,
 		concatenateModules: false,

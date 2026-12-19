@@ -1617,12 +1617,6 @@
           "experimental": true,
           "added": "5.49.0"
         },
-        "cacheUnaffected": {
-          "description": "Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.",
-          "type": "boolean",
-          "experimental": true,
-          "added": "5.54.0"
-        },
         "css": {
           "description": "Enable css support. `\"auto\"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.",
           "anyOf": [
@@ -1755,12 +1749,6 @@
           ],
           "experimental": true,
           "added": "5.49.0"
-        },
-        "cacheUnaffected": {
-          "description": "Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.",
-          "type": "boolean",
-          "experimental": true,
-          "added": "5.54.0"
         },
         "css": {
           "description": "Enable css support. `\"auto\"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.",

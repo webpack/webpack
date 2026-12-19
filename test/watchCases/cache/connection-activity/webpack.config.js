@@ -8,7 +8,6 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 /** @type {Configuration} */
 module.exports = {
 	entry: { main: "./index.js", trigger: "./tick.js" },
-	experiments: { cacheUnaffected: true },
 	output: { filename: "[name].js" },
 	plugins: [
 		(compiler) => {

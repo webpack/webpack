@@ -10,9 +10,6 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 /** @type {Configuration} */
 module.exports = {
 	mode: "development",
-	experiments: {
-		cacheUnaffected: true
-	},
 	cache: {
 		type: "memory"
 	},

@@ -244,8 +244,12 @@ const createConfig = (dir, variant, cache, logs) => ({
 	},
 	module: { rules: [{ test: /\.txt$/, type: "asset/source" }] },
 	plugins: variant.hot ? [new webpack.HotModuleReplacementPlugin()] : undefined,
-	cache,
-	experiments: variant.cacheUnaffected ? { cacheUnaffected: true } : undefined,
+	cache:
+		cache === false || cache === undefined || cache === true
+			? cache
+			: cache.type === "memory"
+				? { ...cache, cacheUnaffected: Boolean(variant.cacheUnaffected) }
+				: { ...cache, memoryCacheUnaffected: Boolean(variant.cacheUnaffected) },
 	infrastructureLogging: {
 		level: "log",
 		console: /** @type {Console} */ (

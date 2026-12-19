@@ -17,7 +17,6 @@ module.exports = Array.from({ length: 4 }, (_, index) => ({
 		trigger: "./tick.js"
 	},
 	cache: { type: index % 2 === 0 ? "memory" : "filesystem" },
-	experiments: { cacheUnaffected: true },
 	output: { filename: `${index}-[name].js`, clean: false },
 	plugins: [
 		(compiler) => {

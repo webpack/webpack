@@ -158,7 +158,6 @@ describe("snapshots", () => {
 		    "asyncWebAssembly": "auto",
 		    "backCompat": true,
 		    "buildHttp": undefined,
-		    "cacheUnaffected": false,
 		    "css": "auto",
 		    "deferImport": false,
 		    "futureDefaults": false,
@@ -1484,7 +1483,7 @@ describe("snapshots", () => {
 		@@ ... @@
 		-   "cache": false,
 		+   "cache": Object {
-		+     "cacheUnaffected": false,
+		+     "cacheUnaffected": true,
 		+     "maxGenerations": Infinity,
 		+     "type": "memory",
 		+   },
@@ -1741,7 +1740,7 @@ describe("snapshots", () => {
 			@@ ... @@
 			-   "cache": false,
 			+   "cache": Object {
-			+     "cacheUnaffected": false,
+			+     "cacheUnaffected": true,
 			+     "maxGenerations": Infinity,
 			+     "type": "memory",
 			+   },
@@ -1897,7 +1896,7 @@ describe("snapshots", () => {
 			@@ ... @@
 			-   "cache": false,
 			+   "cache": Object {
-			+     "cacheUnaffected": false,
+			+     "cacheUnaffected": true,
 			+     "maxGenerations": Infinity,
 			+     "type": "memory",
 			+   },
@@ -2027,9 +2026,7 @@ describe("snapshots", () => {
 			+     "asyncWebAssembly": true,
 			+     "backCompat": false,
 			@@ ... @@
-			-     "cacheUnaffected": false,
 			-     "css": "auto",
-			+     "cacheUnaffected": true,
 			+     "css": true,
 			@@ ... @@
 			-     "futureDefaults": false,
@@ -2049,7 +2046,7 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)raw(&|$)/,
 			+             "type": "asset/source",
-			@@ ... @@
+			+           },
 			+           Object {
 			+             "resourceQuery": /(\\?|&)url(&|$)/,
 			+             "type": "asset/resource",
@@ -2057,7 +2054,7 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)no-inline(&|$)/,
 			+             "type": "asset/resource",
-			+           },
+			@@ ... @@
 			+           Object {
 			+             "resourceQuery": /(\\?|&)inline(&|$)/,
 			+             "type": "asset/inline",
@@ -2127,10 +2124,11 @@ describe("snapshots", () => {
 			-     "devtoolNamespace": "webpack",
 			+     "devtoolNamespace": "myLib",
 			@@ ... @@
-			-     "enabledLibraryTypes": Array [],
+			+     ],
 			+     "enabledLibraryTypes": Array [
 			+       "var",
-			+     ],
+			@@ ... @@
+			-     "enabledLibraryTypes": Array [],
 			@@ ... @@
 			-     "hashDigestLength": 20,
 			-     "hashFunction": "md4",
@@ -4601,6 +4599,197 @@ describe("snapshots", () => {
 			+     "idleTimeoutForInitialStore": 5000,
 			+     "maxAge": 5184000000,
 			+     "maxMemoryGenerations": 5,
+			+     "memoryCacheUnaffected": true,
+			+     "name": "default-development",
+			+     "profile": false,
+			+     "readonly": false,
+			+     "store": "pack",
+			+     "type": "filesystem",
+			+     "version": "",
+			+   },
+			@@ ... @@
+			-   "devtool": false,
+			+   "devtool": Array [
+			+     Object {
+			+       "type": "css",
+			+       "use": "source-map",
+			+     },
+			+     Object {
+			+       "type": "javascript",
+			+       "use": "eval",
+			+     },
+			+   ],
+			@@ ... @@
+			-   "mode": "none",
+			+   "mode": "development",
+			@@ ... @@
+			-         "localIdentName": "[fullhash]",
+			+         "localIdentName": "[uniqueName]-[id]-[local]",
+			@@ ... @@
+			-         "localIdentName": "[fullhash]",
+			+         "localIdentName": "[uniqueName]-[id]-[local]",
+			@@ ... @@
+			-         "localIdentName": "[fullhash]",
+			+         "localIdentName": "[uniqueName]-[id]-[local]",
+			@@ ... @@
+			-         "exportsDepth": Infinity,
+			+         "exportsDepth": 1,
+			@@ ... @@
+			-     "unsafeCache": false,
+			+     "unsafeCache": [Function anonymous],
+			@@ ... @@
+			-     "chunkIds": "natural",
+			+     "chunkIds": "named",
+			@@ ... @@
+			-     "moduleIds": "natural",
+			-     "nodeEnv": false,
+			+     "moduleIds": "named",
+			+     "nodeEnv": "development",
+			@@ ... @@
+			-       "minRemainingSize": undefined,
+			+       "minRemainingSize": 0,
+			@@ ... @@
+			-     "pathinfo": false,
+			+     "pathinfo": true,
+			@@ ... @@
+			-     "strictModuleResolution": false,
+			+     "strictModuleResolution": true,
+			@@ ... @@
+			-           "production",
+			+           "development",
+			@@ ... @@
+			-           "production",
+			+           "development",
+			@@ ... @@
+			-           "production",
+			+           "development",
+			@@ ... @@
+			-     "cache": false,
+			+     "cache": true,
+			@@ ... @@
+			-       "production",
+			+       "development",
+			@@ ... @@
+			-     "cache": false,
+			+     "cache": true,
+		`)
+	);
+
+	test(
+		"cache memory development without cacheUnaffected",
+		{ mode: "development", cache: { type: "memory", cacheUnaffected: false } },
+		(e) =>
+			e.toMatchInlineSnapshot(`
+			- Expected
+			+ Received
+
+			@@ ... @@
+			-   "cache": false,
+			+   "cache": Object {
+			+     "cacheUnaffected": false,
+			+     "maxGenerations": Infinity,
+			+     "type": "memory",
+			+   },
+			@@ ... @@
+			-   "devtool": false,
+			+   "devtool": Array [
+			+     Object {
+			+       "type": "css",
+			+       "use": "source-map",
+			+     },
+			+     Object {
+			+       "type": "javascript",
+			+       "use": "eval",
+			+     },
+			+   ],
+			@@ ... @@
+			-   "mode": "none",
+			+   "mode": "development",
+			@@ ... @@
+			-         "localIdentName": "[fullhash]",
+			+         "localIdentName": "[uniqueName]-[id]-[local]",
+			@@ ... @@
+			-         "localIdentName": "[fullhash]",
+			+         "localIdentName": "[uniqueName]-[id]-[local]",
+			@@ ... @@
+			-         "localIdentName": "[fullhash]",
+			+         "localIdentName": "[uniqueName]-[id]-[local]",
+			@@ ... @@
+			-         "exportsDepth": Infinity,
+			+         "exportsDepth": 1,
+			@@ ... @@
+			-     "unsafeCache": false,
+			+     "unsafeCache": [Function anonymous],
+			@@ ... @@
+			-     "chunkIds": "natural",
+			+     "chunkIds": "named",
+			@@ ... @@
+			-     "moduleIds": "natural",
+			-     "nodeEnv": false,
+			+     "moduleIds": "named",
+			+     "nodeEnv": "development",
+			@@ ... @@
+			-       "minRemainingSize": undefined,
+			+       "minRemainingSize": 0,
+			@@ ... @@
+			-     "pathinfo": false,
+			+     "pathinfo": true,
+			@@ ... @@
+			-     "strictModuleResolution": false,
+			+     "strictModuleResolution": true,
+			@@ ... @@
+			-           "production",
+			+           "development",
+			@@ ... @@
+			-           "production",
+			+           "development",
+			@@ ... @@
+			-           "production",
+			+           "development",
+			@@ ... @@
+			-     "cache": false,
+			+     "cache": true,
+			@@ ... @@
+			-       "production",
+			+       "development",
+			@@ ... @@
+			-     "cache": false,
+			+     "cache": true,
+		`)
+	);
+
+	test(
+		"cache filesystem development without memoryCacheUnaffected",
+		{
+			mode: "development",
+			cache: { type: "filesystem", memoryCacheUnaffected: false }
+		},
+		(e) =>
+			e.toMatchInlineSnapshot(`
+			- Expected
+			+ Received
+
+			@@ ... @@
+			-   "cache": false,
+			+   "cache": Object {
+			+     "allowCollectingMemory": true,
+			+     "buildDependencies": Object {
+			+       "defaultWebpack": Array [
+			+         Object {
+			+           "dependency": "<cwd>/lib/",
+			+           "optional": false,
+			+         },
+			+       ],
+			+     },
+			+     "cacheDirectory": "<cwd>/node_modules/.cache/webpack",
+			+     "cacheLocation": "<cwd>/node_modules/.cache/webpack/default-development",
+			+     "compression": false,
+			+     "hashAlgorithm": "md4",
+			+     "idleTimeout": 60000,
+			+     "idleTimeoutAfterLargeChanges": 1000,
+			+     "idleTimeoutForInitialStore": 5000,
+			+     "maxAge": 5184000000,
+			+     "maxMemoryGenerations": 5,
 			+     "memoryCacheUnaffected": false,
 			+     "name": "default-development",
 			+     "profile": false,
@@ -4720,9 +4909,7 @@ describe("snapshots", () => {
 			+     "asyncWebAssembly": true,
 			+     "backCompat": false,
 			@@ ... @@
-			-     "cacheUnaffected": false,
 			-     "css": "auto",
-			+     "cacheUnaffected": true,
 			+     "css": true,
 			@@ ... @@
 			-     "futureDefaults": false,
@@ -4750,7 +4937,7 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)raw(&|$)/,
 			+             "type": "asset/source",
-			@@ ... @@
+			+           },
 			+           Object {
 			+             "resourceQuery": /(\\?|&)url(&|$)/,
 			+             "type": "asset/resource",
@@ -4758,13 +4945,14 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)no-inline(&|$)/,
 			+             "type": "asset/resource",
-			+           },
+			@@ ... @@
 			+           Object {
 			+             "resourceQuery": /(\\?|&)inline(&|$)/,
 			+             "type": "asset/inline",
 			+           },
-			+         ],
+			@@ ... @@
 			+       },
+			+     ],
 			@@ ... @@
 			-         "localIdentHashFunction": "md4",
 			+         "localIdentHashFunction": "xxhash64",
@@ -5266,9 +5454,7 @@ describe("snapshots", () => {
 			+     "asyncWebAssembly": true,
 			+     "backCompat": false,
 			@@ ... @@
-			-     "cacheUnaffected": false,
 			-     "css": "auto",
-			+     "cacheUnaffected": true,
 			+     "css": true,
 			@@ ... @@
 			-     "futureDefaults": false,
@@ -5290,7 +5476,6 @@ describe("snapshots", () => {
 			-       "module": undefined,
 			+       "module": true,
 			@@ ... @@
-			+       },
 			+       Object {
 			+         "oneOf": Array [
 			+           Object {
@@ -5310,6 +5495,7 @@ describe("snapshots", () => {
 			+             "type": "asset/inline",
 			+           },
 			+         ],
+			+       },
 			@@ ... @@
 			-         "localIdentHashFunction": "md4",
 			+         "localIdentHashFunction": "xxhash64",
@@ -5437,9 +5623,7 @@ describe("snapshots", () => {
 			+     "asyncWebAssembly": true,
 			+     "backCompat": false,
 			@@ ... @@
-			-     "cacheUnaffected": false,
 			-     "css": "auto",
-			+     "cacheUnaffected": true,
 			+     "css": false,
 			@@ ... @@
 			-     "futureDefaults": false,
@@ -5482,20 +5666,17 @@ describe("snapshots", () => {
 			-         "with": Object {
 			-           "type": "css",
 			-         },
-			-       },
-			-       Object {
+			@@ ... @@
 			-         "assert": Object {
 			-           "type": "css",
 			-         },
 			-         "parser": Object {
 			-           "exportType": "css-style-sheet",
 			-         },
-			-         "resolve": Object {
-			-           "fullySpecified": true,
-			-           "preferRelative": true,
+			@@ ... @@
 			-         },
 			-         "type": "css/auto",
-			-       },
+			@@ ... @@
 			-       Object {
 			-         "mimetype": "text/css+module",
 			-         "resolve": Object {
@@ -5527,9 +5708,14 @@ describe("snapshots", () => {
 			-         "resolve": Object {
 			-           "fullySpecified": true,
 			-           "preferRelative": true,
-			@@ ... @@
+			-         },
 			-         "type": "css/global",
 			-       },
+			-       Object {
+			-         "resolve": Object {
+			-           "fullySpecified": true,
+			-           "preferRelative": true,
+			-         },
 			@@ ... @@
 			-         },
 			-         "resolve": Object {
@@ -5642,7 +5828,7 @@ describe("snapshots", () => {
 			-         "dashedIdents": true,
 			-         "function": true,
 			-         "grid": true,
-			@@ ... @@
+			-       },
 			-       "css/module": Object {
 			-         "animation": true,
 			-         "container": true,
@@ -5652,7 +5838,6 @@ describe("snapshots", () => {
 			-         "dashedIdents": true,
 			-         "function": true,
 			-         "grid": true,
-			-       },
 			@@ ... @@
 			+         "exportsPresence": "error",
 			@@ ... @@

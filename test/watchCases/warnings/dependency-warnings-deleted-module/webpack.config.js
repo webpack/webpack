@@ -6,7 +6,7 @@
 module.exports = /** @satisfies {Configuration[]} */ ([
 	{ cache: { type: "memory" } },
 	{ cache: { type: "filesystem" } },
-	{ cache: { type: "memory" }, experiments: { cacheUnaffected: true } }
+	{ cache: { type: "memory", cacheUnaffected: true } }
 ]).map((options, index) => ({
 	...options,
 	mode: "production",

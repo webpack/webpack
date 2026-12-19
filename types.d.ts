@@ -11421,13 +11421,6 @@ declare interface Experiments {
 	buildHttp?: HttpUriOptions | HttpUriOptionsAllowedUrisItem[];
 
 	/**
-	 * Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.
-	 * @since 5.54.0
-	 * @experimental
-	 */
-	cacheUnaffected?: boolean;
-
-	/**
 	 * Enable css support. `"auto"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.
 	 * @since 5.66.0
 	 * @experimental
@@ -11515,13 +11508,6 @@ declare interface ExperimentsNormalized {
 	 * @experimental
 	 */
 	buildHttp?: HttpUriOptions;
-
-	/**
-	 * Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.
-	 * @since 5.54.0
-	 * @experimental
-	 */
-	cacheUnaffected?: boolean;
 
 	/**
 	 * Enable css support. `"auto"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.

@@ -13,9 +13,6 @@ module.exports = {
 	cache: {
 		type: "memory"
 	},
-	experiments: {
-		cacheUnaffected: true
-	},
 	entry: {
 		first: "./first.js",
 		second: "./second.js",

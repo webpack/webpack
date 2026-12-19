@@ -856,19 +856,6 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
-  "experiments-cache-unaffected": Object {
-    "configs": Array [
-      Object {
-        "description": "Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.",
-        "multiple": false,
-        "path": "experiments.cacheUnaffected",
-        "type": "boolean",
-      },
-    ],
-    "description": "Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.",
-    "multiple": false,
-    "simpleType": "boolean",
-  },
   "experiments-css": Object {
     "configs": Array [
       Object {
