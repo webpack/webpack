@@ -22,3 +22,6 @@
 [submodule "test/external/xml-conformance-suite"]
 	path = test/external/xml-conformance-suite
 	url = https://github.com/lddubeau/xml-conformance-suite.git
+[submodule "test/external/prettier"]
+	path = test/external/prettier
+	url = https://github.com/prettier/prettier

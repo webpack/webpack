@@ -57,6 +57,7 @@ export default defineConfig([
 		"test/external/terser/**",
 		"test/external/swc/**",
 		"test/external/oxc/**",
+		"test/external/prettier/**",
 		"test/external/xml-conformance-suite/**/*.*",
 
 		// Ignore some folders

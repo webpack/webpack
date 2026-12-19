@@ -1,0 +1,478 @@
+{
+  "prettier-tests-format-html-errors-start-tag-comments-block-comment-html-1698c9466913/width-80-tab-2": {
+    "sha256": "47475b8811be2881da8c963aadbdd6738978f9872fbd3e9e789ef0f725dc79cc",
+    "why": "Webpack code, Prettier refused; review the paired diagnostic."
+  },
+  "prettier-tests-format-html-errors-start-tag-comments-line-comment-html-79fec83dc377/width-80-tab-2": {
+    "sha256": "d1f37ae13496944fee6139fb3d632365c52ff65833dba7147e8f92476d73f81f",
+    "why": "Webpack code, Prettier refused; review the paired diagnostic."
+  },
+  "prettier-tests-format-html-attributes-attributes-html-2d99b2dbafc4/width-80-tab-2": {
+    "sha256": "38dc5505270a53a1d8635831b18db0743105b358b40b1a12f71bcc6cf93abc1a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-boolean-html-c865de5214a9/width-80-tab-2": {
+    "sha256": "26082d2ede39d228641c24a7247d9cdfd2ce1dca973e510e7da32720b3f3a2f0",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-class-bem1-html-d5a0a4949fc3/width-80-tab-2": {
+    "sha256": "0c3a00e8a17e438f112a51eb38a747d7a4f86125ecd3ca7ab36a014d6112c40c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-class-names-html-940e9b973c9c/width-80-tab-2": {
+    "sha256": "ec3d241642f117476e13ba158800b1a4f5045171d68235e622f0deebe4ffaedf",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-class-print-width-edge-html-9581d2daadb7/width-80-tab-2": {
+    "sha256": "a699225cb24922217c62e3599559763baf0526327cdc5da0c838d431e0428030",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-event-attributes-html-81caa64767d1/width-80-tab-2": {
+    "sha256": "87d0fa2188d2a085d88292fe7e4052cf64b370ed1847a324a0d69380489729f1",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-no-semi-event-attributes-html-94e475b592ef/width-80-tab-2": {
+    "sha256": "fed6666295057221ec85e8d00ff24386ad95365199fc1f52f05381b50035cc1e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-attributes-style-html-57731318044f/width-80-tab-2": {
+    "sha256": "f44247d773bd9828eb9fcf99273ad8d1dc748f2f08d86a5db4aadb2b46ec3cdc",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-broken-html-html-ee66c749a6dd/width-80-tab-2": {
+    "sha256": "2728dd177a05af77469c2174ad0008ff9cf2cb4aafea962ce26a714e619529bd",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-empty-doc-html-05d1f5de6339/width-80-tab-2": {
+    "sha256": "478e9182849c8a7ac373332382a8e6b683007383e12fb131a0709d54ae0092d8",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-form-html-80f45db4c164/width-80-tab-2": {
+    "sha256": "2847a3adb5729b0a7ae7888aa8169449a38bdd35516c6fafc64965a2c32c321c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-hello-world-html-b115d0a68c21/width-80-tab-2": {
+    "sha256": "cce5710d887b6ca7bfd60c84b214eab2f5770b758bcdbc45ed899a004889f187",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-html5-boilerplate-html-ab0f72c2103c/width-80-tab-2": {
+    "sha256": "33dd4f8ee6ab8bc5f241a9075c83654822a97950d2f24010411f2c9662b142df",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-more-html-html-a04155f65e26/width-80-tab-2": {
+    "sha256": "de77fc9401451d88a4ae7101f919bb5f95f62b79447698c5567d1367ee1315e3",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-void-elements-2-html-44e64ded7626/width-80-tab-2": {
+    "sha256": "3544387eeb51d970bf462a0ecc5cbc128070fc1fec572b8f4bc6beb3ea2a17ab",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-void-elements-html-e29c65ca70ce/width-80-tab-2": {
+    "sha256": "068be273be2792b87536120c9720311c4523da4a18f3145a27eed46c6440c9db",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-basics-with-colon-html-39db6d369931/width-80-tab-2": {
+    "sha256": "7d3ed2484ef31fa60781f777a9bb70ec3dbc185dad34291aac7808b1472889f7",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-bracket-same-line-block-html-91126a3bdaa7/width-80-tab-2": {
+    "sha256": "c33b2ded10a138e4089c1ccbaf42b984732a5bce91461a254f2a57abeaf1c7b0",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-bracket-same-line-embed-html-6955f762333c/width-80-tab-2": {
+    "sha256": "9b9055161bd58b84b920aa90061c2bc3a839d5922deda1be9f4e4e1836bf3f77",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-bracket-same-line-inline-html-148949be6e79/width-80-tab-2": {
+    "sha256": "c9997d6b6f9e558e6cdac5d8ca937d1e52f4a60830d0d8e92bfddcaebfbb3619",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-case-case-html-dbe4bd0f367d/width-80-tab-2": {
+    "sha256": "292d2c4587183488e0aaa89be7f069da276d964dd6b2c2fae369c48bbaf4f754",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cdata-adjacent-html-69c179c48653/width-80-tab-2": {
+    "sha256": "9e8337e3aa9e61045335680f538c3b2cf230b926d922af475a3fb89c19ec9979",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cdata-example-html-17114a0555eb/width-80-tab-2": {
+    "sha256": "631f794e814dfcdcae31627994a894a783ea18aa199986f77e04125520d99c7c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cdata-nested-html-f8d4e2162b00/width-80-tab-2": {
+    "sha256": "308f1fd03662fa5fe2c74423c6e83c8334ca905155e35b2c74a423b8228948b0",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-comments-comment-after-element-html-c662840f61ae/width-80-tab-2": {
+    "sha256": "617cc819e7617535887d209dee964c403b70cbc147f3a070f6257765c07b2dd2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-comments-conditional-html-d650d3557678/width-80-tab-2": {
+    "sha256": "241dea2c08a6b37b90a40c14099f963410c0e465f42e05c33d3a6fd8bf024f78",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-comments-for-debugging-html-461019e432b8/width-80-tab-2": {
+    "sha256": "75f15a1f2fda49917b28c270b20c426b31a99962894479d2096c51ec0c28f174",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-comments-hidden-html-3f982e4387b0/width-80-tab-2": {
+    "sha256": "b3d083361f8655d402a4842d64c99f538deec89a0c01acad80b595c972400fc6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-comments-surrounding-empty-line-html-522035431d5d/width-80-tab-2": {
+    "sha256": "f8fae486cd9b9c73b690e3fddb17b5494efc6d189aee910ae6c26cbc8a0649d2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-css-less-html-1c8051eeeec6/width-80-tab-2": {
+    "sha256": "62b5323e2f00b411955a1f407b77a68772fa8bb423ebc4ac249e00f824a2f371",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-css-mj-style-html-7f8cc32864cd/width-80-tab-2": {
+    "sha256": "6695ec2739cc301c69abe6e1742a222f3bb3cbb561f6f79e7cb53d80e61c6a9a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-css-postcss-html-99a7059428b2/width-80-tab-2": {
+    "sha256": "ee43b0974947d785d9a6b6d6a88f8ed3f25bf3217688d33df92410815a06ebbb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-css-scss-html-f50ba0f40884/width-80-tab-2": {
+    "sha256": "e8c611decea415d365adb2f84617cd507ca8eabb05026f895ed2e1a7fc08d995",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-css-simple-html-07d6d8e8ae1d/width-80-tab-2": {
+    "sha256": "e09de3b656640ebc89d6ca19fed9957ef4ffd12652dbdabeb51b1403f3ad4184",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-css-single-style-html-19f079685145/width-80-tab-2": {
+    "sha256": "8717838d09b2a712c26bfb95d34bfdd9a63d307c00b34810b5d17b004fbd2752",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-0-html-1b02cd65d47f/width-80-tab-2": {
+    "sha256": "4941a7d0cf55b76877558e0a4613060d9e777ea5bfe037f6d301f8bbcab403cc",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-1-html-863eb9af0e91/width-80-tab-2": {
+    "sha256": "67fbe13de8606e52223207ad5feae6f603dce161d2caeec09653f3bb9df232eb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-2-html-f28112143586/width-80-tab-2": {
+    "sha256": "aae78949f75a844ccb51747deb75dbd201a26df985bccfd0ca6edea1a30a2206",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-3-html-f1cab2a409d7/width-80-tab-2": {
+    "sha256": "035d4f6a38c8c5e442632a3df1964030072bd0d07144029df8bc0b4906e62693",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-4-html-507105b3ba1c/width-80-tab-2": {
+    "sha256": "554b6185bdca2512fd7c9555500b34b084b68b7a40de8c5458f40c9a95a2e0b7",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-5-html-fb0ed8d9775e/width-80-tab-2": {
+    "sha256": "bc615790c386df0ccd176886d8490ed9f454650f89472b5417d3d2668949442b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-6-html-8fe305bd4014/width-80-tab-2": {
+    "sha256": "cf6cfe604edefbbda399a3d6e90440f2042bc9927b16156d4a0bdc2722d6e75d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-7-html-7cae92d76091/width-80-tab-2": {
+    "sha256": "e5a443a6bba21783f466aed2591d422e61120de8814e5e77b3291dd6792cbe5e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-cursor-cursor-8-html-fd599401b5a4/width-80-tab-2": {
+    "sha256": "cee720dcb14d4c85422c38e4ec1496b6e45a2092a3326b50133e24debf677698",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-doctype-declarations-xhtml1-1-html-dc373d801af6/width-80-tab-2": {
+    "sha256": "286a0c9b196feba45b88107b05af664983a984448e04f1508d34cb6513447684",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-front-matter-custom-parser-html-b9cb7bdea891/width-80-tab-2": {
+    "sha256": "9dd6a97a47c009f15acfa4046f76abc1941e25b3e9da48e53214c0efd7284b3b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-front-matter-empty-html-dfb2a399776e/width-80-tab-2": {
+    "sha256": "8b2442a04fa30885d813d5e3ab2e0adf7cd6f574bd3406f70a3f3005ae2fbac2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-front-matter-empty2-html-98ce1bbe9ef5/width-80-tab-2": {
+    "sha256": "38a8579bde3d6589896f8914e685362fc7ffb050d7ac91fccbc280ff2ebf899b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-front-matter-issue-9042-no-empty-line-html-5697bc38f77a/width-80-tab-2": {
+    "sha256": "35ea6237e1fc27d64f7de5174ff95b251b1f75a27914bdc765275194ef537628",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-handlebars-venerable-template-html-9f8380f3c563/width-80-tab-2": {
+    "sha256": "06f48aea3165a938b02ad868aa92a14776c19b45f14b1df93a32b511a8973d7d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-interpolation-example-html-48d81fddfd57/width-80-tab-2": {
+    "sha256": "7386dcb739cebde24fe7541446f12a3bd582d5e6ca63dc2fedb5d28e53842a0d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-js-js-html-467ef58d4390/width-80-tab-2": {
+    "sha256": "b91b9bbbd2759f3aee49e66aa604f089c6e4c798499b20dd9d70c897f71a9acb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-js-simple-html-a65007a2fcfe/width-80-tab-2": {
+    "sha256": "d507016f20a86f750387630247dca2c080a32fac8ddd5cca83f9f186f8afd033",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-js-single-script-html-a013dc285342/width-80-tab-2": {
+    "sha256": "7e079e9fab2e61e5baf3c5a2b18ea5eb77df283d516ce0aed4f1ce24e0f98700",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-js-something-else-html-b93e436458c1/width-80-tab-2": {
+    "sha256": "003cb3f50a6735c5d01141cb146ef0ec073bd41902f8356aac5e4fff3ca673e4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-js-template-literal-html-496f31ef6cb4/width-80-tab-2": {
+    "sha256": "6edb18b0b646ab2753ae23d21bf5fa1e5fd02ce39cfe2af2d2a2b79a6d38f9e5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-js-typescript-html-1afe3548107c/width-80-tab-2": {
+    "sha256": "b18c4b326c3f9c5ba93ff9b709d17e20678a0edadc3efdd6845975712309053c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-magic-comments-display-html-ce469323e5ed/width-80-tab-2": {
+    "sha256": "0cc98da001a490a19eb05c5fe4f8a7018098d22f884492029ff297c5521ba7e3",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-multiparser-css-html-with-css-style-html-4aef93c29e7c/width-80-tab-2": {
+    "sha256": "ce6ead117710d9510a18d9c01cf4592e1434ecc9540e30fd80efab247f39d031",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-multiparser-js-html-with-js-script-html-cc90cd152b22/width-80-tab-2": {
+    "sha256": "46a8384b4dca9eff49d06b1306db603d76fcff59c09c9e2463676a689c1fc57a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-multiparser-js-script-tag-escaping-html-da59cac99a27/width-80-tab-2": {
+    "sha256": "65125c9408a985a35c434173d1ac3cce70387b5f5556f23ae0c7a953c0ef3d7e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-multiparser-markdown-html-with-markdown-script-html-a514837889ab/width-80-tab-2": {
+    "sha256": "2c750d3c7f23000b7ca1f8243b87a1f19e6b1c05323a06e3f20c7a426b635aa2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-multiparser-ts-html-with-ts-script-html-42e457789926/width-80-tab-2": {
+    "sha256": "fca999cc581344a100d755c2c5d3a5b5ec450a0e860cc2f1d7abd0da6cbf35b0",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-multiparser-unknown-unknown-lang-html-645bb1d7d5da/width-80-tab-2": {
+    "sha256": "3e3e479bfc63af227441fb7040398751b8bcd909eaa27c4d7884fcc9b47cf54e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pragma-no-pragma-html-9638ee5645a1/width-80-tab-2": {
+    "sha256": "741d996fb7175874aa232245615fd3f248198c4e85b9b791e70397994d1d30b2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pragma-with-pragma-2-html-61b8bb3cc26c/width-80-tab-2": {
+    "sha256": "004118d025cc54921d2e63b3428ae5ac5a759e367ca96956d07e163557acd096",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pragma-with-pragma-html-d773de7cf1d1/width-80-tab-2": {
+    "sha256": "dc7e95c1c875a6f1ed9a9906a2966800d6fdfbee3b60e370bbdb8a9e59a409e6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pre-with-elements-after-element-html-e9bccbd7e46d/width-80-tab-2": {
+    "sha256": "be53f4f08cc0b5f535e7d891c627be94c4e99850e3b2fc5320ec8a7713d0d41c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pre-with-elements-before-element-html-3b1207727dce/width-80-tab-2": {
+    "sha256": "14967a9fa20b9147697d167709f782eca4f0247bb9914a8f4e3ae2b2343c6415",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pre-with-elements-before-text-html-e0ce2cc7ce87/width-80-tab-2": {
+    "sha256": "2d793771c180808e3ca602de3a85d01512f23da2f639bcc695afb10d2ee1e64a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pre-with-elements-between-elements-html-909eccde9209/width-80-tab-2": {
+    "sha256": "79e5a4ec1c4b002b1a58777eb7441cdb5c5b2b7122d32667ebec895b7b934860",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-pre-with-elements-inside-element-html-98fd81a0a4ae/width-80-tab-2": {
+    "sha256": "1acb5c620f3ee1a2acc03a82b19b01406d9aaba0b2818c0d8eca93e9837da21d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-prettier-ignore-issue-15738-html-87ed727a432f/width-80-tab-2": {
+    "sha256": "7a00d1c1a7ce1992a206b5ac4ea7d6fc0699d025a5e83abfeebd808c69f7fd42",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-prettier-ignore-long-lines-html-0d54d41efca4/width-80-tab-2": {
+    "sha256": "b4264aae6a5227323db3e561d6319f6738a813e47f4ceb863f9b9d266c7e1eb6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-prettier-ignore-unclosed-html-9d2b3d94d7cb/width-80-tab-2": {
+    "sha256": "78ce250384b1aaec2a5661c6ccdff52c6285c670936255b06e204b7bbb49a8f5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-prettier-ignore-unclosed2-html-396eda2c6591/width-80-tab-2": {
+    "sha256": "5bd0b8b53944a5769f36faa28c8ca28bf3eee06b4c11f3594a012d77dd72fb2a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-script-babel-html-17fe05bc10e2/width-80-tab-2": {
+    "sha256": "f0a4895bba5c556846222911bb0553ace5f59d0df2265d6cb40704cc37a88381",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-script-legacy-html-2c905f0afdd1/width-80-tab-2": {
+    "sha256": "cedb88bbc7b072b74b905ed4cf658bdd72b5cacfb4e7a3c93670d33f68366a78",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-script-module-html-acf229492f9a/width-80-tab-2": {
+    "sha256": "0a67650028aee0183002f1f768c69db82d3dcc862ab745e258e32be4102ab9ed",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-script-script-html-2ffffdac79e0/width-80-tab-2": {
+    "sha256": "f498def10f19e3138a4dfd51de73ebdfd24fe21a22a32228c85c901dcc480f3a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-single-attribute-per-line-single-attribute-per-line-ht-452b6d522067/width-80-tab-2": {
+    "sha256": "4ba7f6583a2c799b877b75c4767d6e24e6b3edd1f2fcc324e4e2c9ee8f0f31b8",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-svg-embeded-svg-html-a77862a30d6b/width-80-tab-2": {
+    "sha256": "1ba3511ecd69bc128722bf2d6f644e9a49ad95922ecdd75b6d60542fd6942fe6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-svg-svg-html-d34a9303546c/width-80-tab-2": {
+    "sha256": "203f646dea77f53654075bc174215849457ced3a8d4644c3a596aa3b83441289",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-closing-at-start-html-7cf92f3ae093/width-80-tab-2": {
+    "sha256": "b8ead4ae1d508bf01dac481a301d660ca3d8586b4e3570e559b2214191d58189",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-marquee-html-87fc51e8ffd2/width-80-tab-2": {
+    "sha256": "e588da8024777a15712711d20bfded9d061c3fa7631c78bbc1c0b9b44999949b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-openging-at-end-html-f20b63d3a8b3/width-80-tab-2": {
+    "sha256": "299d3de5e1398ad12dfcabdcc5c0502113beec3ffa6d39e601e3641f0a7557cb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-option-html-b2f898cb2d5c/width-80-tab-2": {
+    "sha256": "6dd7ad39badb4407d399bb839ab9a6633331ae85882f4ecc2af664fcdecec99d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-pre-html-8403c23a5417/width-80-tab-2": {
+    "sha256": "3ca7c62b6c9ae39c9de4a21cbd001fff80685f1bf4598b6dd1a4574087af2931",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-seach-html-63cbe23996ca/width-80-tab-2": {
+    "sha256": "828860e71302db9379032d40074d4bdc5e764e35aee5f5169f969db5b34b5745",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-tags-html-8de7fce22d96/width-80-tab-2": {
+    "sha256": "c7ce8c6ecf6fd7fdc19883644b10949b1f3aa9fdddbd5845467a859316698387",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-tags-tags2-html-da9bcda6c87a/width-80-tab-2": {
+    "sha256": "10b929ecbbe235e26e5478665f252f0614272a504a3e9dfd82e97fcca3695dd1",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-text-tag-should-in-fill-html-8444aa51022f/width-80-tab-2": {
+    "sha256": "521f5d21e2e580fccca5cbc3b445c0712e82357586dd106560bd04a33ee287f1",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-break-tags-html-0665e60b10b9/width-80-tab-2": {
+    "sha256": "c53bbcfa83ac944eb23f83a0b4128b19c3f3de50c78675481ef0bb34857c7350",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-display-inline-block-html-574ddffa916d/width-80-tab-2": {
+    "sha256": "4a1d510618995881da7fb6ffb8f50eff1226592b4bc22171a1078c4720f2cfbd",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-display-none-html-d93f2b3e0e91/width-80-tab-2": {
+    "sha256": "f0a8e0b938d1704d0c7b8b57026518cc81ab3aa3baa519aec4e668a9a6ddefad",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-fill-html-e70d04402234/width-80-tab-2": {
+    "sha256": "5bffe802f2326f9b1e67edae11f73f0af13909a7fc66fd9b4e42288c3f925ba4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-inline-nodes-html-3e9c3f6cdc90/width-80-tab-2": {
+    "sha256": "7ff448eb2b7390b84637fbe6df94653f5a9f528fe795e2b01079e48484ef24dd",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-nested-inline-without-whitespace-html-62c3246918ae/width-80-tab-2": {
+    "sha256": "b77131cab5cfa6ada72a969395b5e7220199ea28fd9b37dcdd2212d75ed59cb5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-non-breaking-whitespace-html-749b874812e6/width-80-tab-2": {
+    "sha256": "cc3f9bd07234fc8486ad9eb7183c0b0131a6cb310062e6c60c7f046df0ad6a25",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-surrounding-linebreak-html-7811408129ec/width-80-tab-2": {
+    "sha256": "516a26d0e3ab21ed85f42956ed1e5e5a1ad05846747169adffee2865dece8f25",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-whitespace-table-html-14ee85a007ed/width-80-tab-2": {
+    "sha256": "5aa8e3ab1c38b5e0694fb3b3491836fd32ea390b18c43270a87dd153fd40fb06",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-yaml-invalid-html-85a97f9030db/width-80-tab-2": {
+    "sha256": "cfa17ba981c23135fee725f54196f65dfb52d26eb63fbd10efcfa11c025a38d5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-html-yaml-yaml-html-1b9bdfd1a7c3/width-80-tab-2": {
+    "sha256": "c155bd5d5688c5fd7fbb43c6f29db9953914f7defd9e6985f0f3ac2dd815153e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-disabled-html-with-noformat-pragma-7eaed3ef42b9/width-80-tab-2": {
+    "sha256": "69928117d2b791a37be0c2ad79de75ff046e3f78a0863c6fee06f5bc91aa59a6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-disabled-html-with-noprettier-prag-acaca57d87ae/width-80-tab-2": {
+    "sha256": "1db323f40e646cc3c890f40216a58900cece1b5b0ee44e05b3cb3d7507e3ba68",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-html-with-noformat-pragma-html-e77b83b7e1c5/width-80-tab-2": {
+    "sha256": "79744b7090df7f25b98ff63231a03f13a86918e7683d23ebe3721e2215677f84",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-html-with-noprettier-pragma-html-ff597af84531/width-80-tab-2": {
+    "sha256": "dcc4daa24b8c2019ea2d393dd30cad2cef99b508e6213c937a551ab3ecf00659",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-html-without-pragma-html-ca61d5cad47b/width-80-tab-2": {
+    "sha256": "6a4f7fc1d001ab4a864b91e34c564561b5753e10f09fbf81296400a1a6d579e5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-html-front-matter-toml-d0467a40cabd/width-80-tab-2": {
+    "sha256": "5600ff0ccb50661fc7b853ab0022e9b2dd8f7e9a7b2cb9cfe4529d6709886c1d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-html-front-matter-yaml-5b824e2ec1c1/width-80-tab-2": {
+    "sha256": "04f5e977aab123c0bbb617504bdeddad5045a13c056f31e26337426868be3cb1",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-html-test-html-601d0fe7561d/width-80-tab-2": {
+    "sha256": "a7d6f8441a3fd5bfede979e523dc7d3a53979638bd717f8f426161e536e8f053",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-filename-matters-html-doctype-xhtml-doctype-xhtml-9e32807f5e04/width-80-tab-2": {
+    "sha256": "dff92f86591a8e849696997a1b06e63be912fba052dad8ba8716bd68291d66a0",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-insert-pragma-html-with-pragma-html-7c785b23de6c/width-80-tab-2": {
+    "sha256": "398a55c76b27293f03f48237617be71d9f360e1d4cdb3aab207d3b60612731f2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-insert-pragma-html-without-pragma-html-abeed0b83c73/width-80-tab-2": {
+    "sha256": "7da6024ade5648e685650fbfb7f4282657309f202116933ca9f42fc406b8b98c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-parser-inference-test-html-d5f7dde46a40/width-80-tab-2": {
+    "sha256": "9d124bcd0a0b419a5c7602bff3e3c1950ca49833c5d533c6e964cebb7278d502",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-html-with-pragma-html-bf215d17f929/width-80-tab-2": {
+    "sha256": "317bade94aa1cd96e14e6654f017eebe92ae24f3981a3cea4527541bb53152f4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-html-without-pragma-html-cb47ffa91a40/width-80-tab-2": {
+    "sha256": "12642433e9b39663fe6d64960270cbf85a8cbdfa1078b7e120bdbd3f91704d9a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  }
+}
