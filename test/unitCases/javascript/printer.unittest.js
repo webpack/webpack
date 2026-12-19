@@ -7505,9 +7505,10 @@ describe("OXC gap reductions", () => {
 		const options = { ecma: 2020, compress: {}, mangle: false };
 		const { code } = minifyOnePass(source, options);
 		expect(code).toContain("keys(){return");
-		expect(
-			require("zlib").gzipSync(code, { level: 9 }).length
-		).toBeLessThanOrEqual(191);
+		// Deno's and Bun's zlib pack this 1 byte larger than Node's: pin it.
+		expect(code).toBe(
+			"function getKeys(object){return object.keys({1:`x`})}console.log(getKeys({keys(){return[`custom`]}}).join(`,`));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);"
+		);
 		expect(code).toContain("[Symbol.iterator]:()=>");
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
