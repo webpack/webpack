@@ -29110,7 +29110,7 @@ declare interface Optimization {
 				/**
 				 * The name or name factory for the runtime chunks.
 				 */
-				name?: string | ((entrypoint: { name: string }) => string);
+				name?: string | ((entrypoint: { name: string }) => undefined | string);
 		  };
 
 	/**
@@ -29881,7 +29881,7 @@ declare interface OptimizationNormalized {
 				/**
 				 * The name factory for the runtime chunks.
 				 */
-				name?: (entrypoint: { name: string }) => string;
+				name?: (entrypoint: { name: string }) => undefined | string;
 		  };
 
 	/**
@@ -29907,7 +29907,7 @@ type OptimizationNormalizedWithDefaults = OptimizationNormalized & {
 				/**
 				 * The name factory for the runtime chunks.
 				 */
-				name?: (entrypoint: { name: string }) => string;
+				name?: (entrypoint: { name: string }) => undefined | string;
 		  }
 	>;
 	splitChunks: NonNullable<undefined | false | OptimizationSplitChunksOptions>;
@@ -35502,9 +35502,11 @@ declare class RuntimeChunkPlugin {
 		/**
 		 * The name factory for the runtime chunks.
 		 */
-		name?: (entrypoint: { name: string }) => string;
+		name?: (entrypoint: { name: string }) => undefined | string;
 	});
-	options: { name: string | ((entrypoint: { name: string }) => string) };
+	options: {
+		name: string | ((entrypoint: { name: string }) => undefined | string);
+	};
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
