@@ -9,9 +9,9 @@ exports[`ironclad 1`] = `
 --details
 returned borrow without lifetime [E0621]: 2 objects at 1 function
 
-function      parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-11:17 larger  first      @borrow 'a  3      3       0          0        0          0                -                    handed back
-11:24 larger  second     @borrow     3      3       0          0        0          0                -                    handed back
+function      parameter  kind         calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+11:17 larger  first      Borrowed 'a  3      3       0          0        0          0                -                    handed back
+11:24 larger  second     Borrowed     3      3       0          0        0          0                -                    handed back
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
 15:15  ObjectExpression  -       3          0                -                    freed

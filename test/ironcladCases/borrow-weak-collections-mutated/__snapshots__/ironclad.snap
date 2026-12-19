@@ -10,9 +10,9 @@ exports[`ironclad 1`] = `
 --details
 mutated borrow [E0596]: 6 objects in 2 parameters
 
-function        parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-9:20 fillCache  cache      @borrow  3      3       0          3        0          0                -                    mutated borrow
-16:19 markSeen  seen       @borrow  3      3       0          3        0          0                -                    mutated borrow
+function        parameter  kind      calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+9:20 fillCache  cache      Borrowed  3      3       0          3        0          0                -                    mutated borrow
+16:19 markSeen  seen       Borrowed  3      3       0          3        0          0                -                    mutated borrow
 
 site   kind           marker  allocated  alive after run  alive after dispose  verdict
 22:13  NewExpression  -       3          0                -                    freed

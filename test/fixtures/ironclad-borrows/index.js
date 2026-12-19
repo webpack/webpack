@@ -175,7 +175,7 @@ function borrowMutTwice() {
 }
 
 /**
- * @returns {void} rejected: E0596 and E0594, `pair` not declared `@mut`
+ * @returns {void} rejected: E0596 and E0594, `pair` not declared `Mutable<T>`
  */
 function notDeclaredMutable() {
 	const pair = new Int32Array(1);
@@ -240,7 +240,7 @@ function lendBorrowedMutably(column) {
 }
 
 /**
- * @returns {void} rejected: E0594, `chunk` not declared `@mut`
+ * @returns {void} rejected: E0594, `chunk` not declared `Mutable<T>`
  */
 function writeNotMutable() {
 	const chunk = new Chunk(1);
@@ -266,7 +266,7 @@ function dropUsedAfter() {
 }
 
 /**
- * @returns {void} rejected: E0596, a push needs `@mut`
+ * @returns {void} rejected: E0596, a push needs `Mutable<T>`
  */
 function pushNotMutable() {
 	const list = [1];
@@ -283,7 +283,7 @@ function listUsedAfterMove() {
 }
 
 /**
- * @returns {void} rejected: E0596, an insert needs `@mut`
+ * @returns {void} rejected: E0596, an insert needs `Mutable<T>`
  */
 function insertNotMutable() {
 	/** @type {Map<i32, i32>} */
@@ -360,7 +360,7 @@ function fieldWhileIterating() {
 }
 
 /**
- * @returns {void} rejected: E0502, a `@mut this` method borrows all of `bundle`
+ * @returns {void} rejected: E0502, a `&mut self` method borrows all of `bundle`
  */
 function methodWhileIterating() {
 	/** @type {Mutable<Bundle>} */

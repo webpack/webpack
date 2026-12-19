@@ -45,8 +45,8 @@ meet as `number`, and a field only some members have is there all the same.
 A literal of one member leaves the others' fields out; they hold a zero,
 which no code reads before testing which member it has. Members that
 disagree on a field's type are refused where the union is used. A
-`@cell field` tag in a record's `@typedef` comment makes that number or
-boolean field Rust's `Cell`: it may be written through a shared borrow, as
+number or boolean field typed `Cell<T>` in a record's `@typedef` is Rust's
+`Cell`: it may be written through a shared borrow, as
 `Cell::set` does; on any other field it changes nothing. `Math.min` and `Math.max`
 of integers of one type keep that type, as the least or greatest is one of
 them.
@@ -175,7 +175,7 @@ function expression is a function. A `let` of a string or number that may be
 absent starts so where it has no value or `undefined`; a class may extend
 another through a `const` naming it, `const Base = Parser`.
 
-A class marked `@shared` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
+A class with `@implements {Shared}` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
 `LocConverter` is: its instance counts its holders in its first word.
 Passing, storing or binding one copies it, one holder more, and each holder's
 drop lets go of one; the last frees it. Its fields are written through any
@@ -247,7 +247,7 @@ the old value when written; `null` and `undefined` are one value there.
 `boolean | C` of a class is one pointer whose spare values are `undefined`
 (0), `true` (1) and `false` (2), as Rust packs `Option<Box<T>>`: `instanceof
 C` tests for an instance and narrows to it, `=== true` for the boolean. A
-module `let` of a `@shared` class holds its instance, one holder more, and
+module `let` of a `Shared` class holds its instance, one holder more, and
 lets go of the old one it held.
 
 A function or an array, `((token: Token) => void) | Token[]` as acorn's
@@ -321,7 +321,7 @@ A static method, or a method of a computed name, is left out of its class.
 
 A top-level `const` holding `new Class(…)` is an instance the module owns,
 built when the program starts, as Rust's `static`: functions borrow it and
-cannot write it. Declared `/** @mut */`, it is Rust's `static mut`: functions
+cannot write it. Typed `Mutable<T>`, it is Rust's `static mut`: functions
 write its fields and lend it mutably. A top-level `let` of a class type,
 `T | null`, is Rust's `static mut X: Option<*mut T>`, unchecked as in
 `unsafe`: it holds a pointer no one frees, a read lends what it points at
@@ -365,7 +365,7 @@ variables first and reloads them after. A function value is only called or
 passed to a call: kept in a variable, returned or exported, it is refused. A
 closure of a method passed as a value reads `this` from a slot of the method's
 frame. Its array or instance parameters are lent, so a function passed as a
-value marks them `@borrow`. `Array.from(items, fn)` maps as `items.map(fn)`.
+value types them `Borrowed<T>`. `Array.from(items, fn)` maps as `items.map(fn)`.
 
 ## Objects a host passes in
 
@@ -547,12 +547,12 @@ booleans `slice(start, end)` copies the items between into a new array. `a.lengt
 Rust's `truncate`, each item past `n` released; a longer one is Rust's
 `resize`, each new item `0`, `""` or absent. **Holes differ:** Node.js reads
 one as `undefined`; over owned items a longer length stops the program. A callback may be a function of the file named,
-`a.some(isEmpty)`, taking an instance or an array it is given by `@borrow`.
+`a.some(isEmpty)`, taking an instance or an array it is given as `Borrowed<T>`.
 
 An array is owned like a typed array, and owns its items, as a Rust `Vec`
 does: freeing it releases each string, drops each instance and frees each
 nested array; `a[i] = v` releases the item it replaces; `pop` moves the last
-item out. `push` and writes need the array `@mut`. `arrays.js`, written in this
+item out. `push` and writes need the array `Mutable<T>`. `arrays.js`, written in this
 subset, grows the data block by doubling it.
 
 **Out of range differs:** an index past the end reads `undefined` on Node.js,
@@ -571,7 +571,7 @@ nothing to chain.
 A table owns its keys and values as `HashMap` does: `set` and `add` move them
 in; replacing a value releases the old one and the new key; `delete`, `clear`
 and freeing the table release what they take out. `get` lends the value. Writes
-need the table `@mut`. `maps.js`, written in this subset, chains entries by
+need the table `Mutable<T>`. `maps.js`, written in this subset, chains entries by
 hash and doubles them as they fill.
 
 **A missing key differs:** `get` of a key the map does not have gives
@@ -602,7 +602,7 @@ when the turn ends. A hole skips a part, as in `[, value]`.
 
 The loop lends what it walks for its whole body, as Rust's `for x in &v` does.
 Changing it in the body is refused with rustc's codes: a `push`, `set` or item
-write is E0502, a `@mut this` call on its holder is E0502, and assigning the
+write is E0502, a `&mut self` call on its holder is E0502, and assigning the
 field it walks is E0506. Writing another field of the same holder is allowed.
 
 ```js
@@ -649,75 +649,84 @@ fn sum_of_squares(count: i32) -> i32 {
 
 ## Ownership
 
-Arrays and instances follow Rust's rules, written as ironclad writes them,
-and the compiler checks them on every path of each function's control-flow
-graph, with rustc's codes:
+Arrays and instances follow Rust's rules, written as types `declarations.d.ts`
+declares, and the compiler checks them on every path of each function's
+control-flow graph, with rustc's codes:
 
-| Written                           | Rust        | Means                                          |
-| --------------------------------- | ----------- | ---------------------------------------------- |
-| a parameter that says nothing     | `x: T`      | taken by move: the callee owns and releases it |
-| `@borrow x`                       | `x: &T`     | lent read-only                                 |
-| `@borrowMut x`                    | `x: &mut T` | lent writable                                  |
-| `@mut x` on a parameter           | `mut x: T`  | taken by move, writable                        |
-| a method that writes `this`       | `&mut self` | inferred; else `&self`                         |
-| `/** @mut */ const x = …`         | `let mut x` | what `x` owns can be written                   |
-| `/** @bm */ const x = a.field`    | `&mut`      | the field is lent writable while `x` is used   |
-| `const b = a`, `f(a)`, `return a` | a move      | `a` cannot be used after, on any path          |
+| Written                                           | Rust        | Means                                          |
+| ------------------------------------------------- | ----------- | ---------------------------------------------- |
+| a parameter that says nothing                     | `x: T`      | taken by move: the callee owns and releases it |
+| `@param {Owned<T>} x`                             | `x: T`      | the same, said                                 |
+| `@param {Borrowed<T>} x`                          | `x: &T`     | lent read-only                                 |
+| `@param {MutablyBorrowed<T>} x`                   | `x: &mut T` | lent writable                                  |
+| `@param {Mutable<T>} x`                           | `mut x: T`  | taken by move, writable                        |
+| a method that writes `this`                       | `&mut self` | inferred; else `&self`                         |
+| `/** @type {Mutable<T>} */ const x = …`           | `let mut x` | what `x` owns can be written                   |
+| `/** @type {MutablyBorrowed<T>} */ const x = a.f` | `&mut`      | the field is lent writable while `x` is used   |
+| `const b = a`, `f(a)`, `return a`                 | a move      | `a` cannot be used after, on any path          |
 
-Each marker on a parameter or a typed binding may be its type instead, as
-Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
-`{MutablyBorrowed<T>}` is `@borrowMut`, `{Mutable<T>}` is `@mut` and
-`{Owned<T>}` is `@move`; `/** @type {Mutable<T[]>} */ const x` is `let mut x`.
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, and a
-bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what `@returns` gives or a binding, `RefCell<T, "static">`
-as Rust's `static`; `Once<F>` is `@once`, Rust's `FnOnce`, and a closure
-cast `/** @type {Move<F>} */ (() => …)` is `/** @move */`, Rust's
-`move ||`. Wrappers nest, `Mutable<ReferenceCounted<T>>` as Rust's
-`let mut x: Rc<T>`, each one a marker. A
-field typed `RawPointer<T>` is `@unsafe`, `*mut T`, and one typed
-`Cell<T>` (a string, number or boolean, replaced whole) or `RefCell<T>`
-(anything else), in a class or a `@typedef`, is `@cell`; a class with
-`@implements {Shared}` is `@shared`, Rust's `Rc`. A pattern's own type marks each
-name by its field, `/** @type {{ taken: Piece, span: Mutable<Span> }} */ const
-{ taken, span }` as Rust's `let Rule { taken, mut span }`, its value keeping
-the type its initializer gives; a cast's wrapper marks the binding it
-initializes, `const err = /** @type {Mutable<E>} */ (new SyntaxError(m))`,
-and `@satisfies {Mutable<T>}` one whose literal keeps its own type.
-`declarations.d.ts` declares them for TypeScript, `Borrowed<T>` read-only
-all the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
-`ReadonlySet` inside), so `tsc` refuses a write through a borrow too, nested
-or not, but to a field typed `Cell<T>` or `RefCell<T>`, which `@cell` marks for
-ironclad; a primitive, function, typed array or `RegExp` stays as it is, and
-`tsc` cannot tell a method that writes. The type generator leaves them out of
-`types.d.ts`.
+bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what
+`@returns` gives or a binding; `RefCell<T, "static">` and `Owned<T, "static">`
+are Rust's `static`. `Once<F>` is Rust's `FnOnce`, and a closure cast
+`/** @type {Move<F>} */ (() => …)` is Rust's `move ||`. Wrappers nest,
+`Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
+`RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number
+or boolean, replaced whole) or `RefCell<T>` (anything else), in a class or a
+`@typedef`, is written through a shared borrow; a class with
+`@implements {Shared}` is Rust's `Rc`, and `ReferenceCounted<T>` a binding of
+one. `WeakReference<T>` is Rust's `Weak`, read as no ownership yet. A
+pattern's own type marks each name by its field, `/** @type {{ taken: Piece,
+span: Mutable<Span> }} */ const { taken, span }` as Rust's `let Rule { taken,
+mut span }`, its value keeping the type its initializer gives; a cast's wrapper
+marks the binding it initializes, `const err = /** @type {Mutable<E>} */ (new
+SyntaxError(m))`, and `@satisfies {Mutable<T>}` one whose literal keeps its
+own type. `CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad.
+`declarations.d.ts` declares them for TypeScript, `Borrowed<T>` read-only all
+the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
+`ReadonlySet` inside), so `tsc` refuses a write through a borrow too, nested or
+not, but to a field typed `Cell<T>` or `RefCell<T>`; a primitive, function,
+typed array or `RegExp` stays as it is, and `tsc` cannot tell a method that
+writes. The type generator leaves them out of `types.d.ts`.
+
+Two tags have no type yet and stay tags: `@drop` (see [Drops](#drops)) and
+`@unsafe`, Rust's `unsafe`, on a function or a field. Every tag a type
+replaced, `@borrow` and `@b`, `@borrowMut` and `@bm`, `@mut`, `@move` and `@m`,
+`@once` and `@o`, `@cell`, `@shared` and `@outlives`, is refused wherever it is
+written, with the type to write instead:
+
+| Id               | Rule                                  | Rust          |
+| ---------------- | ------------------------------------- | ------------- |
+| `removed-marker` | Ownership is a type, never an old tag | the type says |
 
 A method takes `this` as `&mut self` when it writes a field short of a
-`@cell`, `@unsafe` or `@shared` one, calls a built-in mutator on one
+`Cell<T>`, `RefCell<T>`, `RawPointer<T>`, `@unsafe` or `Shared` one, calls a built-in mutator on one
 (`push`, `set`), lends one where `&mut` is wanted, or calls such a method,
 inherited or reached through a field; a setter always does, and a getter's
 own writes fill caches. An override and the method it overrides take `this`
 alike, as each implementation of a trait matches its signature. `mutability.js` infers it from
 each file and what it requires at its top level, and the compiler again over
 the whole program, so a base method only an override in another file writes
-through is `&mut self` too; `@mut this` still says so where written.
+through is `&mut self` too.
 
 A write through a holder is one to its root, `b.inner.size = 1` as `b`'s,
-as Rust's `&` is deep: a field reached through a `@cell`, `@unsafe` or
-`@shared` one is the exception. `nested.js` beside `nested.rs` holds the cases.
+as Rust's `&` is deep: a field reached through a `Cell<T>`, `RefCell<T>`,
+`RawPointer<T>`, `@unsafe` or `Shared` one is the exception. `nested.js` beside `nested.rs` holds the cases.
 
-| Code  | Found when                                                                                                                      |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------- |
-| E0382 | a value is used, or moved again, after it moved on some path, loops included                                                    |
-| E0505 | a call moves a value it also borrows, after the borrow                                                                          |
-| E0499 | a call borrows a value mutably twice                                                                                            |
-| E0502 | a call borrows a value mutably and shared                                                                                       |
-| E0596 | a mutable borrow, or an element write, of an owner not `@mut`, or of a `@borrow`, or of a field of either                       |
-| E0594 | a write through a `@borrow`, through `this` in a method without `@mut this`, or to a field of an owner not `@mut`, at any depth |
-| E0507 | moving out of a borrow                                                                                                          |
+| Code  | Found when                                                                                                                           |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| E0382 | a value is used, or moved again, after it moved on some path, loops included                                                         |
+| E0505 | a call moves a value it also borrows, after the borrow                                                                               |
+| E0499 | a call borrows a value mutably twice                                                                                                 |
+| E0502 | a call borrows a value mutably and shared                                                                                            |
+| E0596 | a mutable borrow, or an element write, of an owner not `Mutable<T>`, or of a `Borrowed<T>`, or of a field of either                  |
+| E0594 | a write through a `Borrowed<T>`, through `this` in a method taking `&self`, or to a field of an owner not `Mutable<T>`, at any depth |
+| E0507 | moving out of a borrow                                                                                                               |
 
 A value moved on one path only is released at its scope's end by a drop flag,
-as Rust does: the moved-from local is set to `0`. A marker may sit in its own comment beside
-the declaration's JSDoc, `/** @mut */ /** @type {T[]} */ const x = [];`. `test/fixtures/ironclad-borrows/`
+as Rust does: the moved-from local is set to `0`. A lifetime may sit in its own comment beside
+the declaration's JSDoc, `/** 'static */ /** @type {T[]} */ const x = [];`, but
+TypeScript then reads only the closer block. `test/fixtures/ironclad-borrows/`
 holds twins of ironclad's cases with a `main.rs` rustc rejects with the same 15
 errors, in the same order. A move inside one arm of `?:`, `&&` or `||` counts
 as made on every path, so it can be reported where Rust would not.
@@ -799,7 +808,7 @@ statement ends.
 `const [a, b] = f()` and `const { a, b: c } = record` are Rust's
 `let (a, b) = f();` and `let R { a, b: c, .. } = &record;`: a new value is
 held until the scope ends, another is lent, and each name binds a field or an
-item, an owned one lent (mutably under `@bm`), a string with a reference of
+item, an owned one lent (mutably under `MutablyBorrowed<T>`), a string with a reference of
 its own; a callback's parameter, `([tag, name]) => …`, takes its item apart
 alike; an object pattern lends only the fields it names, as Rust splits a
 borrow by field. Defaults, rest elements and nested patterns are refused. A
@@ -826,11 +835,11 @@ the record's drop. `const x = items[i];` tested next by `if (x === undefined)`,
 or `!==`, is Rust's `items.get(i)`: past the end it gives none, as any read past
 the end of items that may be absent does; a write past their end fills the
 gap with absent ones, as JavaScript's holes read `undefined`. `stack.pop()` of
-an empty array of owned items gives none. A borrowed `@shared`
+an empty array of owned items gives none. A borrowed `Shared`
 value returned is one holder more, `Rc::clone`. `Map#clear` frees the table's
 blocks too. A call's new array or object read in place, `stack().top`, is
 Rust's temporary, released when its statement ends, and one whose result is
-unused, `stack.pop();`, is let go at once. A `@shared` field bound to a name,
+unused, `stack.pop();`, is let go at once. A `Shared` field bound to a name,
 `const prevType = this.type`, or an item, `const context = stack[i]`, is one
 holder more, so the field may be written meanwhile. A labeled loop is left or continued by its label, `continue
 outer`, and `a, b` runs both, giving `b`. A regular expression another file
@@ -842,12 +851,12 @@ array's item is lent as a field is. `new Array(n)` of items that may be absent
 is Rust's `vec![None; n]`. A default
 written as a number or boolean literal is passed where a call leaves it out. An
 override written with `number` where what it overrides has an integer, or
-without its `@mut this`, takes that signature, as a Rust trait's impl does. A
+without its `&mut self`, takes that signature, as a Rust trait's impl does. A
 function returning a static's field or `null` lends an
 `Option<&'static mut T>`; one returning the static itself, `return S`, lends
-it whole. A `@mut` static stays one in a file that requires it by another name.
+it whole. A `Mutable<T>` static stays one in a file that requires it by another name.
 A function returning something owned lends back, the same way and as unchecked,
-a `@borrowMut` parameter it returns, `Option<&'a mut T>` in Rust; a method
+a `MutablyBorrowed<T>` parameter it returns, `Option<&'a mut T>` in Rust; a method
 lends a field of `this` so; and a binding holding such a call's result, or a
 call of such a function in another file, lends what the call does, and so does
 `holder.method()` where the holder's class says its method lends. A borrow
@@ -870,7 +879,7 @@ when the program compiles, as an `@overload` copy does. `new
 type, and `new Int8Array(n).fill(-1)` is the filled array. A write at an
 array's length appends, its slot empty for the old value let go. `c ? [] :
 text.split(" ")` is a new array either way, owned by the loop it feeds. A
-`@shared` holder bound to a name is written through without `@mut`, as a
+`Shared` holder bound to a name is written through without `Mutable<T>`, as a
 `RefCell` is. `T | null` goes where `T | null | undefined` does; an array of
 `T | null` cast to one of `T` is the same array; a number that may be absent
 cast to a number is its double as it is, a NaN where absent, which `| 0`
@@ -975,7 +984,7 @@ releases nothing, as Rust's `panic=abort`.
 ## Instances shared with JavaScript
 
 An exported function may return an instance of a class, which moves it to
-JavaScript, and take one by `@borrow` or `@borrowMut`. `instantiate` hands
+JavaScript, and take one as `Borrowed<T>` or `MutablyBorrowed<T>`. `instantiate` hands
 JavaScript a facade: an object with one getter per field, reading the
 instance where it is, so code written for the JavaScript object reads it
 unchanged. A typed array field is a view over the module's memory, not a

@@ -11,7 +11,7 @@ owner changed while borrowed [E0502]: 3 objects at 1 borrow
 
 function                              parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 15:14 removeChunk                     id         move (default)  3      0       0          -        0          0                -                    released
-16:87 this.chunks.findIndex callback  chunk      @borrow         3      3       0          0        0          0                -                    ended
+16:87 this.chunks.findIndex callback  chunk      Borrowed        3      3       0          0        0          0                -                    ended
 
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
 8:17   ArrayExpression          -       3          0                -                    freed

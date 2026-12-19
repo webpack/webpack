@@ -9,9 +9,9 @@ exports[`ironclad 1`] = `
 --details
 mutated immutable [E0594]: 6 objects at 1 binding
 
-function                      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-9:18 items.forEach callback   item       move (default)  6      6       0          -        0          0                -                    released
-12:74 items.forEach callback  item       @borrowMut      6      6       0          -        0          0                -                    ended
+function                      parameter  kind             calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+9:18 items.forEach callback   item       move (default)   6      6       0          -        0          0                -                    released
+12:74 items.forEach callback  item       MutablyBorrowed  6      6       0          -        0          0                -                    ended
 
 binding    kind       writes  reassigned  verdict
 9:18 item  parameter  6       0           mutated immutable

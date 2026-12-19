@@ -1,31 +1,28 @@
 "use strict";
 
 // Rust puts `mut` on the binding and `static` on the item, never on the value:
-// a marker on the value is reported as misplaced, and one on the declaration
-// counts, in its own comment or in the JSDoc block that also holds the type.
+// the type goes on the declaration's `@type`, or on a cast of its initializer,
+// and a lifetime behind that `@type` block hides it from TypeScript.
 
-/**
- * @cell 'static
- * @type {Map<string, number>}
- */
+/** @type {RefCell<Map<string, number>, "static">} */
 const counts = new Map();
 
-/** @type {{ id: number }[]} */
-/** @cell 'static */
+/** @type {RefCell<{ id: number }[]>} */
+/** 'static */
 const moved = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const onValue = /** @mut */ { size: 0 };
+		/** @type {{ size: number }} */
+		const onValue = { size: 0 };
 		onValue.size++;
-		/**
-		 * @mut
-		 * @type {{ size: number }}
-		 */
+		/** @type {Mutable<{ size: number }>} */
 		const onDeclaration = { size: 0 };
 		onDeclaration.size++;
-		counts.set(`run-${i}`, onDeclaration.size);
+		const onCast = /** @type {Mutable<{ size: number }>} */ ({ size: 0 });
+		onCast.size++;
+		counts.set(`run-${i}`, onDeclaration.size + onCast.size);
 		// A move is the callee's to declare: `push` takes its value by value.
-		moved.push(/** @move */ { id: i });
+		moved.push({ id: i });
 	}
 };

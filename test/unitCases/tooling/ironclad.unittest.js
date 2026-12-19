@@ -178,7 +178,7 @@ describe("ironclad/instrument", () => {
 				"\t\t\tconst m = n;",
 				"\t\t\tuse(m);",
 				"\t}",
-				"\t/** @b */",
+				"\t/** @type {Borrowed<Entry[]>} */",
 				"\tconst entries = map.entries;",
 				"\tconst size = entries.length;",
 				"\treturn size;",
@@ -264,7 +264,7 @@ describe("ironclad/instrument", () => {
 		const code = wrap(
 			[
 				"function f(map, list) {",
-				"\t/** @b */",
+				"\t/** @type {Borrowed<Entry[]>} */",
 				"\tconst entries = map.entries;",
 				"\tfor (const item of list) use(entries, item);",
 				"}"
@@ -288,23 +288,24 @@ describe("ironclad/instrument", () => {
 			null,
 			"'static"
 		]);
-		expect(annotation("/** @mut 'static */\nconst b = [];")).toEqual([
-			null,
-			"'static"
-		]);
+		expect(
+			annotation('/** @type {Mutable<number[], "static">} */\nconst b = [];')
+		).toEqual([null, "'static"]);
 		// One JSDoc block with the type, which TypeScript reads as well.
 		expect(
 			annotation(
 				"/**\n * 'static\n * @type {Map<string, number>}\n */\nconst c = new Map();"
 			)
 		).toEqual([null, "'static"]);
-		expect(annotation("/** @once */\nconst d = () => {};")).toEqual([
-			"once",
+		expect(
+			annotation("/** @type {Once<() => void>} */\nconst d = () => {};")
+		).toEqual(["once", null]);
+		// On the value, a lifetime means nothing; a tag a type replaced, nothing anywhere.
+		expect(annotation("const e = /** 'static */ {};")).toEqual([null, null]);
+		expect(annotation("/** @once */\nconst f = () => {};")).toEqual([
+			null,
 			null
 		]);
-		// On the value, or `@move` anywhere: a move is the callee's to declare.
-		expect(annotation("const e = /** 'static */ {};")).toEqual([null, null]);
-		expect(annotation("/** @move */\nconst f = {};")).toEqual([null, null]);
 		expect(annotation("list.push(/** @move */ {});")).toEqual([null, null]);
 		expect(annotation("const g = /** 'staticky */ {};")).toEqual([null, null]);
 	});
@@ -313,8 +314,9 @@ describe("ironclad/instrument", () => {
 		const code = wrap(
 			[
 				"/**",
-				" * @borrow input",
-				" * @borrowMut output",
+				" * @param {Borrowed<number>} input read",
+				" * @param {MutablyBorrowed<number[]>} output written",
+				" * @param {number[]} other taken",
 				" */",
 				"function fill(input, output, other) {",
 				'\t"use strict";',
@@ -340,7 +342,9 @@ describe("ironclad/instrument", () => {
 	});
 
 	it("turns a concise arrow into a block that ends its borrows", () => {
-		const code = wrap("/** @borrow item */\nconst first = (item) => [item];");
+		const code = wrap(
+			"/** @param {Borrowed<Item>} item lent */\nconst first = (item) => [item];"
+		);
 		expect(code).toMatch(
 			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ try \{ return __ironclad\.returned\(\( __ironclad\.track\(\[item\], \d+\)\), \d+, \[\]\); \} finally \{ item = void 0; \} \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
 		);
@@ -350,7 +354,9 @@ describe("ironclad/instrument", () => {
 	});
 
 	it("hands a moved parameter over untouched", () => {
-		const code = wrap("/** @m child */\nfunction adopt(child) {}");
+		const code = wrap(
+			"/** @param {Owned<Node>} child taken */\nfunction adopt(child) {}"
+		);
 		expect(code).toMatch(/child = __ironclad\.take\(child, \d+\);/);
 		const loan = ironcladRuntime.loans[ironcladRuntime.loans.length - 1];
 		expect([loan.callee, loan.parameter, loan.kind]).toEqual([
@@ -360,7 +366,7 @@ describe("ironclad/instrument", () => {
 		]);
 	});
 
-	it("reads the one-letter spellings of borrow markers", () => {
+	it("reads no ownership from a tag a type replaced, and refuses it", () => {
 		wrap(
 			[
 				"/**",
@@ -376,8 +382,8 @@ describe("ironclad/instrument", () => {
 				.slice(-3)
 				.map((loan) => [loan.parameter, loan.kind, loan.implicit])
 		).toEqual([
-			["input", "borrow", false],
-			["output", "borrowMut", false],
+			["input", "move", true],
+			["output", "move", true],
 			["other", "move", true]
 		]);
 	});
@@ -393,7 +399,7 @@ describe("ironclad/instrument", () => {
 			"items.forEach callback"
 		);
 		const annotated = wrap(
-			"items.forEach(/** @bm item */ function (item) { item.seen = true; });"
+			"items.forEach(/** @param {MutablyBorrowed<Item>} item */ function (item) { item.seen = true; });"
 		);
 		expect(annotated).toMatch(
 			/item = __ironclad\.borrow\(item, \d+, __ironcladCall\);/
@@ -421,9 +427,9 @@ describe("ironclad/instrument", () => {
 			[
 				"const holder = {",
 				"\t/**",
-				"\t * @borrow value 'a",
-				"\t * @borrow other 'b",
-				"\t * @borrowMut kept 'static",
+				'\t * @param {Borrowed<object, "a">} value lent',
+				'\t * @param {Borrowed<object, "b">} other lent',
+				'\t * @param {MutablyBorrowed<object, "static">} kept kept',
 				"\t * @returns {'b' | object} 'a",
 				"\t */",
 				"\tpick(value, other, kept) { return value; }",
@@ -441,7 +447,7 @@ describe("ironclad/instrument", () => {
 		]);
 	});
 
-	it("checks writes through an immutable binding, and none through a @cell one", () => {
+	it("checks writes through an immutable binding, and none through a `RefCell<T>` one", () => {
 		const code = wrap(
 			[
 				"const a = {};",
@@ -450,8 +456,8 @@ describe("ironclad/instrument", () => {
 				"a.list.push(1);",
 				"let n = 0;",
 				"n++;",
-				// At module level `@mut` is `static mut`; `@cell` is changed safely.
-				"/** @cell */ const b = [];",
+				// At module level `Mutable<T>` is `static mut`; `RefCell<T>` is changed safely.
+				"/** @type {RefCell<number[]>} */ const b = [];",
 				"b.x = 1;",
 				"b.push(1);"
 			].join("\n")
@@ -791,7 +797,7 @@ describeOnNode("ironclad/drop uses", () => {
 });
 
 describe("ironclad/private fields", () => {
-	it("reads a #field off a @shared value's real object, and counts a write", () => {
+	it("reads a #field off a `Shared` value's real object, and counts a write", () => {
 		const id = ironcladRuntime.defineSite({
 			column: 1,
 			declared: "shared",
@@ -1225,9 +1231,9 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:149:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:157:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:165:9: CallExpression is not supported yet",
-				"refused-arrays.js:170:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
-				"refused-arrays.js:171:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
-				"refused-arrays.js:172:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet"
+				"refused-arrays.js:170:2: an exported function takes and returns numbers, strings and instances only, an instance taken as `Borrowed<T>`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:171:2: an exported function takes and returns numbers, strings and instances only, an instance taken as `Borrowed<T>`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:172:2: an exported function takes and returns numbers, strings and instances only, an instance taken as `Borrowed<T>`: an array or table is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -1750,7 +1756,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-array-callbacks.js:48:8: a variable needs a number type and an initial value",
 				"refused-array-callbacks.js:59:17: a pattern takes apart a record, a tuple or an array",
 				"refused-array-callbacks.js:102:14: `threeParameters` takes 2 arguments at most here (mismatched-types)",
-				"refused-array-callbacks.js:103:16: `takesEntry` is given items lent: it needs `@borrow` on its parameter (mismatched-types)",
+				"refused-array-callbacks.js:103:16: `takesEntry` is given items lent: it needs its parameter typed `Borrowed<T>` (mismatched-types)",
 				"refused-array-callbacks.js:104:15: expected `bool`, found `i32` (mismatched-types)",
 				"refused-array-callbacks.js:113:16: CallExpression is not supported yet",
 				"refused-array-callbacks.js:122:29: an expression needs a number type",
@@ -1819,7 +1825,7 @@ describe("ironclad/compiled programs", () => {
 		await expect(compiled("refused-function-values")).rejects.toThrow(
 			[
 				"refused-function-values.js:30:16: a function value is only called, or passed to a call, yet",
-				"refused-function-values.js:55:17: a function value lends what it takes: mark an array or instance parameter `@borrow`",
+				"refused-function-values.js:55:17: a function value lends what it takes: type an array or instance parameter `Borrowed<T>`",
 				"refused-function-values.js:63:15: a function value is a closure, a callback written in place or a function's name yet",
 				"refused-function-values.js:79:9: `make` takes 0 arguments",
 				"refused-function-values.js:86:22: a parameter needs a name and a number type",
@@ -2400,8 +2406,7 @@ describe("ironclad/compiled programs", () => {
 					"\treturn 1;",
 					"}",
 					"/**",
-					" * @borrow box",
-					" * @param {Box} box a box",
+					" * @param {Borrowed<Box>} box a box",
 					" * @returns {number} one",
 					" */",
 					"function taken(box) {",
@@ -2416,8 +2421,8 @@ describe("ironclad/compiled programs", () => {
 			[
 				"left-out.js:6:2: only constructors and methods are supported in a class yet",
 				"left-out.js:10:8: `Box` is left out: only constructors and methods are supported in a class yet",
-				"left-out.js:18:16: `Box` is left out: only constructors and methods are supported in a class yet",
-				"left-out.js:21:5: ArrayPattern is not supported yet"
+				"left-out.js:17:16: `Box` is left out: only constructors and methods are supported in a class yet",
+				"left-out.js:20:5: ArrayPattern is not supported yet"
 			].join("\n")
 		);
 	});
@@ -2454,7 +2459,7 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
-	it("matches Node.js on class instances a module owns, and refuses writing one not `@mut`", async () => {
+	it("matches Node.js on class instances a module owns, and refuses writing one not `Mutable<T>`", async () => {
 		expect(
 			await differences("instances", [
 				...callsOf("add", [[1], [2], [5], [1]]),
@@ -3912,7 +3917,7 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
-	it("matches Node.js on a `@shared` class, its instance kept by several holders and freed by the last", async () => {
+	it("matches Node.js on a `Shared` class, its instance kept by several holders and freed by the last", async () => {
 		expect(
 			await differences("shared", [
 				...callsOf("lines", [
@@ -4016,7 +4021,7 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
-	it("refuses a `@shared` class extending one that is not, or with a `@drop` method", async () => {
+	it("refuses a `Shared` class extending one that is not, or with a `@drop` method", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const filename = path.join(
 			__dirname,
@@ -4042,17 +4047,19 @@ describe("ironclad/compiled programs", () => {
 			);
 		await expect(
 			compiled(
-				["class Base {}", "/** @shared */", "class Child extends Base {}"].join(
-					"\n"
-				)
+				[
+					"class Base {}",
+					"/** @implements {Shared} */",
+					"class Child extends Base {}"
+				].join("\n")
 			)
 		).rejects.toThrow(
-			"the class `Child` is `@shared` and extends `Base`, which is not: a family is counted from its root"
+			"the class `Child` implements `Shared` and extends `Base`, which is not: a family is counted from its root"
 		);
 		await expect(
 			compiled(
 				[
-					"/** @shared */",
+					"/** @implements {Shared} */",
 					"class Held {",
 					"	/**",
 					"	 * @returns {void}",
@@ -4063,7 +4070,7 @@ describe("ironclad/compiled programs", () => {
 				].join("\n")
 			)
 		).rejects.toThrow(
-			"the class `Held` is `@shared` and has a `@drop` method: its last holder frees it"
+			"the class `Held` implements `Shared` and has a `@drop` method: its last holder frees it"
 		);
 	});
 
@@ -4207,8 +4214,8 @@ describe("ironclad/compiled programs", () => {
 				"refused-state.js:81:20: an expression needs a number type",
 				"refused-state.js:89:20: `NONE`: an expression needs a number type",
 				"refused-state.js:97:20: an expression needs a number type",
-				"refused-state.js:105:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
-				"refused-state.js:113:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+				"refused-state.js:105:2: `mem::swap` of fields needs two instances of one class, the module's one typed `Mutable<T>`",
+				"refused-state.js:113:2: `mem::swap` of fields needs two instances of one class, the module's one typed `Mutable<T>`",
 				"refused-state.js:121:20: an expression needs a number type",
 				"refused-state.js:134:33: an owning binding needs a `new` value, a call that returns one, or a binding to move",
 				"refused-state.js:145:27: an owning binding needs a `new` value, a call that returns one, or a binding to move",
@@ -5151,6 +5158,20 @@ describe("ironclad/subset", () => {
 		).toEqual(["5:6 condition-not-bool"]);
 	});
 
+	it("refuses an ownership tag a type replaced, naming the type", () => {
+		expect(
+			checkSubset(
+				"/**\n * @borrow input\n * @param {number[]} input read\n * @returns {number} its length\n */\nconst size = (input) => input.length;\n/** @cell */\nlet count = size([]);\n",
+				FIXTURE
+			).map(({ line, column, rule, message }) =>
+				[`${line}:${column}`, rule, message].join(" ")
+			)
+		).toEqual([
+			"2:4 removed-marker `@borrow` is gone: type it `Borrowed<T>`",
+			"7:5 removed-marker `@cell` is gone: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`"
+		]);
+	});
+
 	it("reports with, which strict mode cannot parse", () => {
 		expect(check("with (Math) max(1, 2);")).toEqual(["1:1 no-with"]);
 	});
@@ -5842,7 +5863,7 @@ describe("ironclad/ownership types", () => {
 		withoutOwnership
 	} = require("../../../tooling/ironclad/markers");
 
-	it("reads `Borrowed<T>`, `MutablyBorrowed<T>` and `Mutable<T>` as the markers they stand for", () => {
+	it("reads `Borrowed<T>`, `MutablyBorrowed<T>` and `Mutable<T>` as the markers they stand for, and nothing from a tag they replaced", () => {
 		expect(
 			namedMarkers(
 				[
@@ -5855,8 +5876,6 @@ describe("ironclad/ownership types", () => {
 				].join("\n")
 			)
 		).toEqual([
-			{ kind: "borrow", name: "other", lifetime: "'a", outlives: null },
-			{ kind: "mut", name: "this", lifetime: null, outlives: null },
 			{ kind: "borrow", name: "node", lifetime: null, outlives: null },
 			{ kind: "borrowMut", name: "options", lifetime: null, outlives: null },
 			{ kind: "mut", name: "list", lifetime: null, outlives: null }

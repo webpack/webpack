@@ -1,6 +1,6 @@
 "use strict";
 
-// `var` is a binding like any other: immutable unless it says `@mut`.
+// `var` is a binding like any other: immutable unless it is typed `Mutable<T>`.
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		var settings = { level: "info" };

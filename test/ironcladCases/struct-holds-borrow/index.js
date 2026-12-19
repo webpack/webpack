@@ -1,7 +1,7 @@
 "use strict";
 
 // Rust's `struct Parser<'a> { hooks: &'a Hooks }`: a lifetime on the
-// constructor's `@borrow` lets the instance keep the borrow, and the caller's
+// constructor's `Borrowed<T, "a">` lets the instance keep the borrow, and the caller's
 // value is then borrowed until the instance's last use (E0502 meanwhile).
 class Parser {
 	/**

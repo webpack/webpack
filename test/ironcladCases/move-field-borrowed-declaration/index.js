@@ -1,6 +1,6 @@
 "use strict";
 
-// `/** @b */ const b = …` declares a reference — Rust's `let b = &self.graph;`
+// `Borrowed<T>` on `const b = …` declares a reference — Rust's `let b = &self.graph;`
 // — so nothing moves, out of `this` or out of a local.
 class Compilation {
 	constructor() {

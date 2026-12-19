@@ -1,0 +1,34 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"marker-removed/index.js
+  7:4    error         \`@borrow\` is gone: type it \`Borrowed<T>\`                                                                                                                         removed-marker
+  8:4    error         \`@bm\` is gone: type it \`MutablyBorrowed<T>\`                                                                                                                      removed-marker
+  9:4    error         \`@outlives\` is gone: name the bound in the lifetime, \`Borrowed<T, \\"a: b\\">\`                                                                                       removed-marker
+  13:22  error[E0594]  \`output\` was written through 3 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} output\` in the JSDoc of \`fill\`  mutated-immutable
+  17:5   error         \`@shared\` is gone: write \`@implements {Shared}\` on the class, or type it \`ReferenceCounted<T>\`                                                                   removed-marker
+  22:7   error         \`@mut\` is gone: type it \`Mutable<T>\`                                                                                                                             removed-marker
+  24:7   error         \`@cell\` is gone: type it \`Cell<T>\` for a string, number or boolean, else \`RefCell<T>\`                                                                            removed-marker
+  24:13  error         \`@once\` is gone: type it \`Once<F>\`                                                                                                                               removed-marker
+  24:19  error         \`@m\` is gone: type it \`Owned<T>\`, or cast a closure to \`Move<F>\`                                                                                                 removed-marker
+
+✖ 9 problems (9 errors, 0 warnings)
+
+--details
+removed marker: 8 markers at 8 comments
+mutated immutable [E0594]: 3 objects at 1 binding
+
+function    parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+13:15 fill  input      move (default)  3      3       0          -        0          0                -                    released
+13:22 fill  output     move (default)  3      3       0          -        0          0                -                    released
+
+binding       kind       writes  reassigned  verdict
+13:22 output  parameter  3       0           mutated immutable
+
+site   kind                     marker  allocated  alive after run  alive after dispose  verdict
+23:16  ArrayExpression          -       3          0                -                    freed
+23:17  NewExpression            -       3          0                -                    freed
+25:16  ArrowFunctionExpression  -       3          0                -                    freed
+26:8   ObjectExpression         -       3          0                -                    freed
+26:26  ObjectExpression         -       3          0                -                    freed"
+`;

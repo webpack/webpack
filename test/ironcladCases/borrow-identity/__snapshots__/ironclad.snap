@@ -6,9 +6,9 @@ exports[`ironclad 1`] = `
 --details
 no violations
 
-function         parameter   kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-17:20 recognize  module      @borrow  3      3       0          0        0          0                0                    ended
-17:28 recognize  connection  @borrow  3      6       0          0        0          0                0                    ended
+function         parameter   kind      calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+17:20 recognize  module      Borrowed  3      3       0          0        0          0                0                    ended
+17:28 recognize  connection  Borrowed  3      6       0          0        0          0                0                    ended
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
 35:18  ObjectExpression  -       3          3                0                    freed

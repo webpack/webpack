@@ -88,7 +88,7 @@ class Counter extends Scanner {
 	}
 
 	// Written as the HTML parser writes its overrides: `number`, and no
-	// `@mut this`, both taken from the method it overrides.
+	// `&mut self`, both taken from the method it overrides.
 	/**
 	 * @param {string} input the input
 	 * @param {number} start where the tag starts

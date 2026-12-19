@@ -24,7 +24,7 @@ class Other {
 
 /** @type {Mutable<State>} */
 const CURRENT = new State();
-// Not `@mut`: no swap may write it.
+// Not `Mutable<T>`: no swap may write it.
 const FIXED = new State();
 const COUNT = 3;
 
@@ -99,7 +99,7 @@ const copyAll = (other) => {
 
 /**
  * @param {MutablyBorrowed<State>} other another state
- * @returns {void} rejected: the module's instance is not `@mut`
+ * @returns {void} rejected: the module's instance is not `Mutable<T>`
  */
 const swapIntoFixed = (other) => {
 	for (const key of ALL_FIXED) swapFixed(other, key);

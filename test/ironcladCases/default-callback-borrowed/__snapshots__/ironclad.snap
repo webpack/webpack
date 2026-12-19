@@ -6,9 +6,9 @@ exports[`ironclad 1`] = `
 --details
 no violations
 
-function                      parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-9:14 sum                      items      @borrow  3      9       0          0        0          0                -                    ended
-12:63 items.forEach callback  item       @borrow  6      6       0          0        0          0                -                    ended
+function                      parameter  kind      calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+9:14 sum                      items      Borrowed  3      9       0          0        0          0                -                    ended
+12:63 items.forEach callback  item       Borrowed  6      6       0          0        0          0                -                    ended
 
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
 12:62  ArrowFunctionExpression  -       3          0                -                    freed

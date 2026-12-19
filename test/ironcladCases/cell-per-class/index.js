@@ -1,6 +1,6 @@
 "use strict";
 
-// A `@cell` belongs to one class's field, as Rust's `RefCell` is one struct's
+// A `RefCell<T>` belongs to one class's field, as Rust's `RefCell` is one struct's
 // field type: another class's field of the same name is not lifted, so writing
 // it through `&self` or an immutable binding is still E0596.
 

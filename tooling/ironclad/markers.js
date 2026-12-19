@@ -10,41 +10,44 @@
  * reads markers shares one definition of what each spelling means.
  */
 
-// Every spelling of a marker, mapped to the one the tools use: the full name,
-// or one letter (`bm` for `borrowMut`, which `b` already stands beside).
-// `mut` is Rust's own word, and already short.
-const MARKER_ALIASES = new Map([
-	["b", "borrow"],
-	["bm", "borrowMut"],
-	["borrow", "borrow"],
-	["borrowMut", "borrowMut"],
-	["cell", "cell"],
-	["drop", "drop"],
-	["m", "move"],
-	["move", "move"],
-	["mut", "mut"],
-	["o", "once"],
-	["once", "once"],
-	["outlives", "outlives"],
-	["shared", "shared"],
-	["unsafe", "unsafe"]
+// The ownership tags that have no type yet: `@drop`, Rust's `Drop`, and
+// `@unsafe`, Rust's `unsafe`. Every other marker is written as a type.
+const MARKERS = ["drop", "unsafe"];
+
+// Each tag that ownership was once written with, and the type that replaced it.
+const REMOVED_MARKERS = new Map([
+	["b", "type it `Borrowed<T>`"],
+	["bm", "type it `MutablyBorrowed<T>`"],
+	["borrow", "type it `Borrowed<T>`"],
+	["borrowMut", "type it `MutablyBorrowed<T>`"],
+	[
+		"cell",
+		"type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`"
+	],
+	["m", "type it `Owned<T>`, or cast a closure to `Move<F>`"],
+	["move", "type it `Owned<T>`, or cast a closure to `Move<F>`"],
+	["mut", "type it `Mutable<T>`"],
+	["o", "type it `Once<F>`"],
+	["once", "type it `Once<F>`"],
+	["outlives", 'name the bound in the lifetime, `Borrowed<T, "a: b">`'],
+	[
+		"shared",
+		"write `@implements {Shared}` on the class, or type it `ReferenceCounted<T>`"
+	]
 ]);
 
 // Tags the compiler reads that are no ownership marker: `@ironclad <value>`,
 // a function compiled as returning that value.
 const COMPILER_TAGS = ["ironclad"];
 
+// A JSDoc tag, so `@drop` counts and `docs@drop` does not.
+const MARKER_REGEXP = new RegExp(`(?:^|[\\s*])@(${MARKERS.join("|")})\\b`);
+
 // Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
-const MARKER_ALTERNATION = [...MARKER_ALIASES.keys()]
-	.sort((a, b) => b.length - a.length)
-	.join("|");
-
-// A JSDoc tag, so `@move` counts and `docs@move` does not.
-const MARKER_REGEXP = new RegExp(`(?:^|[\\s*])@(${MARKER_ALTERNATION})\\b`);
-
-// `@move config` in a function's JSDoc, naming the parameter it applies to.
-const NAMED_MARKER_REGEXP = new RegExp(
-	`(?:^|[\\s*])@(${MARKER_ALTERNATION})[ \\t]+([A-Za-z_$][\\w$]*)(?:[ \\t]+('?[A-Za-z_$][\\w$]*))?`,
+const REMOVED_MARKER_REGEXP = new RegExp(
+	`(?:^|[\\s*])@(${[...REMOVED_MARKERS.keys()]
+		.sort((a, b) => b.length - a.length)
+		.join("|")})\\b`,
 	"g"
 );
 
@@ -52,7 +55,7 @@ const NAMED_MARKER_REGEXP = new RegExp(
 // satisfy it.
 const STATIC_LIFETIME = "'static";
 
-// A lifetime written beside, or instead of, a marker: `/** @move 'static */`.
+// A lifetime written on its own before a declaration: `/** 'static */`.
 const LIFETIME_REGEXP = /(?:^|[\s*])('static)(?![\w$])/;
 
 // Expressions whose value is always an object, so a `FinalizationRegistry` can
@@ -68,10 +71,16 @@ const OBJECT_SITE_TYPES = new Set([
 ]);
 
 /**
- * @param {string} alias marker as it was written
- * @returns {string} the spelling the tools use
+ * Each ownership tag a comment still writes, which a type has replaced.
+ * @param {string} text a JSDoc comment's text
+ * @returns {{ tag: string, at: number, hint: string }[]} each tag as written, where its `@` is, and the type to write instead
  */
-const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
+const removedMarkers = (text) =>
+	Array.from(text.matchAll(REMOVED_MARKER_REGEXP), (match) => ({
+		tag: `@${match[1]}`,
+		at: match.index + match[0].indexOf("@"),
+		hint: /** @type {string} */ (REMOVED_MARKERS.get(match[1]))
+	}));
 
 // Ownership written as a type, `@param {Borrowed<T>} p`, as Rust writes `&T`:
 // each wrapper `declarations.d.ts` declares, and the marker it stands for.
@@ -133,18 +142,15 @@ const ownershipOf = (type) => {
 	};
 };
 
-// A class that is Rust's `Rc`: `@shared`, or `@implements {Shared}` as
-// TypeScript reads it.
-const SHARED_CLASS_REGEXP =
-	/(?:^|[\s*])(?:@shared\b|@implements\s*\{\s*Shared\s*\})/;
+// A class that is Rust's `Rc`: `@implements {Shared}`, as TypeScript reads it.
+const SHARED_CLASS_REGEXP = /(?:^|[\s*])@implements\s*\{\s*Shared\s*\}/;
 
 // A field that is a raw pointer, Rust's `*mut T`: `@unsafe`, or typed `RawPointer<T>`.
 const RAW_FIELD_REGEXP = /(?:^|[\s*])(?:@unsafe\b|@type\s*\{\s*RawPointer\s*<)/;
 
-// A field written through a shared borrow, Rust's `Cell`: `@cell`, or typed
-// `Cell<T>` or `RefCell<T>`.
-const CELL_FIELD_REGEXP =
-	/(?:^|[\s*])(?:@cell\b|@type\s*\{\s*(?:Ref)?Cell\s*<)/;
+// A field written through a shared borrow, Rust's `Cell`: typed `Cell<T>` or
+// `RefCell<T>`.
+const CELL_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*(?:Ref)?Cell\s*</;
 
 // `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
 // memory has no use for.
@@ -240,22 +246,14 @@ const braceEnd = (text, start) => {
 };
 
 /**
- * Each marker a function's JSDoc names a parameter by: a tag, `@borrow p`, or
- * the wrapper of its `@param` type, `@param {Borrowed<T>} p`.
+ * Each marker a function's JSDoc names a parameter by: the wrapper of its
+ * `@param` type, `@param {Borrowed<T>} p`.
  * @param {string} doc a function's JSDoc
  * @returns {{ kind: string, name: string, lifetime: string | null, outlives: string | null }[]} each marker, as the tools spell it, the parameter or `this` it names, its lifetime and the one that outlives
  */
 const namedMarkers = (doc) => {
 	/** @type {{ kind: string, name: string, lifetime: string | null, outlives: string | null }[]} */
-	const found = Array.from(
-		doc.matchAll(new RegExp(NAMED_MARKER_REGEXP.source, "g")),
-		(match) => ({
-			kind: marker(match[1]),
-			name: match[2],
-			lifetime: match[3] || null,
-			outlives: null
-		})
-	);
+	const found = [];
 	for (const match of doc.matchAll(/@param\s*(?=\{)/g)) {
 		const open = match.index + match[0].length;
 		const end = braceEnd(doc, open);
@@ -285,7 +283,7 @@ const lifetimeOf = (type) => {
 
 /**
  * @param {string} text a binding's JSDoc
- * @returns {string | null} the marker the wrapper of its `@type` stands for, `@type {Mutable<T>}` the one of `@mut`; or of its `@satisfies`, which keeps a literal's own type
+ * @returns {string | null} the marker the wrapper of its `@type` stands for, `@type {Mutable<T>}` Rust's `let mut`; or of its `@satisfies`, which keeps a literal's own type
  */
 const typeMarker = (text) => {
 	const markers = typeMarkers(text);
@@ -387,10 +385,8 @@ module.exports = {
 	CELL_FIELD_REGEXP,
 	COMPILER_TAGS,
 	LIFETIME_REGEXP,
-	MARKER_ALIASES,
-	MARKER_ALTERNATION,
+	MARKERS,
 	MARKER_REGEXP,
-	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
@@ -399,8 +395,8 @@ module.exports = {
 	compiledValues,
 	fieldMarker,
 	lifetimeOf,
-	marker,
 	namedMarkers,
+	removedMarkers,
 	typeFieldMarker,
 	typeLifetime,
 	typeMarker,
