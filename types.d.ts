@@ -7712,7 +7712,7 @@ declare interface CssProcessOptions {
 	recurseBlocks?: boolean;
 
 	/**
-	 * which top-level production to consume the source as (see `TOP_LEVEL_CONSUMERS`): `"stylesheet"` (default) or `"block-contents"` (a block's contents, e.g. an HTML `style` attribute)
+	 * which top-level production to consume the source as: `"stylesheet"` (default) or `"block-contents"` (a block's contents, e.g. an HTML `style` attribute)
 	 */
 	as?: "stylesheet" | "block-contents";
 
