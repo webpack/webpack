@@ -4,7 +4,8 @@ module.exports = [
 	[
 		{
 			message: /"eval" is not allowed as a binding name/,
-			moduleName: /mod\.js/
+			moduleName: /mod\.js/,
+			code: /^WARN_WEBPACK_STRICT_MODE_VIOLATION$/
 		}
 	],
 	[{ message: /"static" is a reserved word in strict mode/ }],
