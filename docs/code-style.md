@@ -107,3 +107,7 @@ module.exports = function filter() {
 ```
 
 Otherwise write it in baseline syntax so it runs everywhere. This capability gate is unrelated to the cache-suite silencing [AGENTS.md forbids](../AGENTS.md#the-persistent-cache-has-to-keep-working) — a filtered case still runs in both suites wherever it can execute.
+
+## Security stopgaps expire with the update that fixes them
+
+`osv-scanner.toml` (root and `tooling/comparison/*/`) ignores advisories with no reachable fix, and `package.json` `resolutions` forces patched versions. On every dependency update, re-run `yarn audit` (or `npm audit --package-lock-only` beside a `package-lock.json`) and delete each entry the update fixed or whose package left the lockfile.
