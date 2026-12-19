@@ -13,7 +13,13 @@
 
 /** @import { i32 } from "./numbers.d.ts" */
 
-const { allocate, allocatePermanent, blockSize, release } = require("./heap");
+const {
+	allocate,
+	allocateInRegion,
+	allocatePermanent,
+	blockSize,
+	release
+} = require("./heap");
 const {
 	find16,
 	find8,
@@ -35,6 +41,9 @@ const LITERAL = -1;
 const STRING_TABLE = 344;
 // What `slice` gets for an end left out: past any string's end.
 const TO_END = 2147483647;
+// A slice longer than this comes from the heap's region. Shorter ones are
+// left out: a program may cache them, and one cached block keeps its chunk.
+const REGION_SLICE = 12;
 
 /**
  * @param {i32} length how many characters
@@ -43,6 +52,22 @@ const TO_END = 2147483647;
  */
 function stringNew(length, width) {
 	const text = allocate(CHARACTERS + length * width);
+	if (text === 0) trap();
+	store32(text, 1);
+	store32(text + LENGTH, length);
+	store32(text + WIDTH, width);
+	return text;
+}
+
+/**
+ * `stringNew` in the heap's region, for a string likely released with the
+ * others made near it, as a parse's tokens are.
+ * @param {i32} length how many characters
+ * @param {i32} width bytes per character, 1 or 2
+ * @returns {i32} a new string with a count of one, its characters not yet written
+ */
+function stringInRegion(length, width) {
+	const text = allocateInRegion(CHARACTERS + length * width);
 	if (text === 0) trap();
 	store32(text, 1);
 	store32(text + LENGTH, length);
@@ -292,7 +317,11 @@ function stringSlice(text, start, end) {
 	if (count === 1 && unitAt(text, from) < 256) {
 		return stringOfByte(unitAt(text, from));
 	}
-	const slice = stringNew(count, load32(text + WIDTH));
+	const width = load32(text + WIDTH);
+	const slice =
+		count > REGION_SLICE
+			? stringInRegion(count, width)
+			: stringNew(count, width);
 	copyUnits(text, from, count, slice, 0);
 	return slice;
 }

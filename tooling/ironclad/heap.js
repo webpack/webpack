@@ -16,14 +16,22 @@
 const { growMemory, load32, memoryPages, store32, trap } = require("./memory");
 
 // The heap's first bytes: the bump pointer, the live count, 84 free lists,
-// then at 344 the word `strings.js` keeps its one-unit strings in.
+// at 344 the word `strings.js` keeps its one-unit strings in, then the
+// region's chunk that `allocateInRegion` bumps through.
 const BUMP = 0;
 const LIVE = 4;
 const FREE_LISTS = 8;
+const REGION = 348;
 const HEAP_START = 352;
-// A block's header: its size class, then whether it is allocated.
+// A block's header: its size class, or for a region's block the chunk
+// holding it; then whether it is allocated, the low bit.
 const HEADER = 8;
 const ALLOCATED = 1;
+// A region's chunk: its live count and bump pointer, then its blocks.
+const CHUNK_SIZE = 65536;
+const CHUNK_HEADER = 8;
+// The largest block a region holds; a larger one comes from `allocate`.
+const REGION_LIMIT = 1024;
 // Sizes up to 1024 bytes in 16-byte steps, then powers of two up to 1 GiB.
 const SMALL_LIMIT = 1024;
 const SMALL_CLASSES = 64;
@@ -80,6 +88,40 @@ function allocate(size) {
 }
 
 /**
+ * A block bump-allocated in a chunk, as an arena gives one, and released as
+ * any block: its chunk goes back to the heap once none of its blocks is live.
+ * @param {i32} size how many bytes are needed
+ * @returns {i32} the address of a block holding them, `0` when memory runs out
+ */
+function allocateInRegion(size) {
+	if (size < 1 || size > REGION_LIMIT) return allocate(size);
+	const bytes = (HEADER + size + 7) & -8;
+	let chunk = load32(REGION);
+	if (chunk !== 0 && load32(chunk + 4) + bytes > chunk + CHUNK_SIZE) {
+		if (load32(chunk) === 0) {
+			store32(chunk + 4, chunk + CHUNK_HEADER);
+		} else {
+			// its last release gives it back, as it is no longer the current one
+			chunk = 0;
+		}
+	}
+	if (chunk === 0) {
+		chunk = allocatePermanent(CHUNK_SIZE);
+		if (chunk === 0) return 0;
+		store32(chunk, 0);
+		store32(chunk + 4, chunk + CHUNK_HEADER);
+		store32(REGION, chunk);
+	}
+	const block = load32(chunk + 4);
+	store32(chunk + 4, block + bytes);
+	store32(chunk, load32(chunk) + 1);
+	store32(block, chunk);
+	store32(block + 4, ((bytes - HEADER) << 1) | ALLOCATED);
+	store32(LIVE, load32(LIVE) + 1);
+	return block + HEADER;
+}
+
+/**
  * A block never given back, as a Rust `static`: left out of `liveBlocks`.
  * @param {i32} size how many bytes are needed
  * @returns {i32} the address of a block holding them, `0` when memory runs out
@@ -91,6 +133,24 @@ function allocatePermanent(size) {
 }
 
 /**
+ * Counts a region's block out of its chunk, kept apart so that `release`
+ * stays small enough to inline: an emptied chunk goes back to the heap.
+ * @param {i32} chunk the chunk that held the block
+ * @returns {void}
+ */
+function releaseFromChunk(chunk) {
+	const live = load32(chunk) - 1;
+	store32(chunk, live);
+	if (live !== 0) return;
+	if (chunk === load32(REGION)) {
+		store32(chunk + 4, chunk + CHUNK_HEADER);
+	} else {
+		store32(LIVE, load32(LIVE) + 1);
+		release(chunk);
+	}
+}
+
+/**
  * Gives a block back; giving one back twice stops the program.
  * @param {i32} address what `allocate` returned, or `0` for nothing
  * @returns {void}
@@ -98,12 +158,17 @@ function allocatePermanent(size) {
 function release(address) {
 	if (address === 0) return;
 	const block = address - HEADER;
-	if (load32(block + 4) !== ALLOCATED) trap();
+	if ((load32(block + 4) & ALLOCATED) === 0) trap();
 	store32(block + 4, 0);
-	const list = FREE_LISTS + (load32(block) << 2);
+	store32(LIVE, load32(LIVE) - 1);
+	const owner = load32(block);
+	if (owner >= HEAP_START) {
+		releaseFromChunk(owner);
+		return;
+	}
+	const list = FREE_LISTS + (owner << 2);
 	store32(address, load32(list));
 	store32(list, block);
-	store32(LIVE, load32(LIVE) - 1);
 }
 
 /**
@@ -112,7 +177,9 @@ function release(address) {
  * its size class rounds up
  */
 function blockSize(address) {
-	return classSize(load32(address - HEADER));
+	const owner = load32(address - HEADER);
+	if (owner >= HEAP_START) return load32(address - HEADER + 4) >> 1;
+	return classSize(owner);
 }
 
 /**
@@ -125,6 +192,7 @@ function liveBlocks() {
 module.exports = {
 	HEAP_START,
 	allocate,
+	allocateInRegion,
 	allocatePermanent,
 	blockSize,
 	liveBlocks,

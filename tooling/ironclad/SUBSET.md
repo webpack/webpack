@@ -466,6 +466,14 @@ What a required name brings with it:
 instruction it stands for. `heap.js`, the allocator compiled programs use, is
 written with them in this subset, so it compiles and runs on Node.js alike.
 
+`allocateInRegion` gives a block bump-allocated in a 64 KiB chunk, as an
+arena does, released as any other block: its chunk counts the blocks live in
+it and goes back to the heap once the count reaches zero, the current chunk
+bumping from its start again. Blocks made in a row and released in a row, as
+a parse's tokens are, then sit next to each other, where blocks reused from
+the free lists sit wherever earlier ones were freed. One block kept for long
+keeps its whole chunk; a block over 1024 bytes comes from `allocate`.
+
 ```js
 const { load32, store32 } = require("../../tooling/ironclad/memory");
 ```
@@ -478,8 +486,10 @@ binding or returning one adds a reference; a parameter borrows. A new string
 read only inside an expression, as in `(a + b).length`, is released when its
 statement ends. Each one is stored with one byte per character when every
 character fits, else with two (UTF-16); literals are placed once, before the
-heap, and never freed. `strings.js`, written in this subset over `memory.js`
-and `heap.js`, does the work.
+heap, and never freed. A slice longer than 12 units comes from the heap's
+region (see Memory); shorter ones, the names a program caches, do not.
+`strings.js`, written in this subset over `memory.js` and `heap.js`, does the
+work.
 
 The subset has `+` between strings, `===` and `!==`, `<`, `<=`, `>` and `>=`
 ordering them unit by unit as JavaScript does, `length`, `charCodeAt`,
