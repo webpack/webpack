@@ -476,6 +476,28 @@ describe("CssSyntax — SourceProcessor", () => {
 			return result && result.code;
 		};
 
+		it("shortens a media feature to range syntax as a visitor edited it", () => {
+			const css = fixture(
+				"css",
+				"css-syntax-minify-range-feature-after-a-visitor-edit"
+			);
+			expect(print(css, {})).toBe("@media (width>=100px){a{color:red}}");
+			expect(
+				print(css, {
+					[NodeType.Ident]: (path) => {
+						if (path.source() === "min-width") path.replaceWith("max-width");
+					}
+				})
+			).toBe("@media (width<=100px){a{color:red}}");
+			expect(
+				print(css, {
+					[NodeType.Ident]: (path) => {
+						if (path.source() === "min-width") path.setValue("max-width");
+					}
+				})
+			).toBe("@media (width<=100px){a{color:red}}");
+		});
+
 		it("prints a value token, a declaration and a rule as their replacement", () => {
 			const css = fixture(
 				"css",

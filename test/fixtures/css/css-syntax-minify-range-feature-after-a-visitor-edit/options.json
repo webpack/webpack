@@ -1,0 +1,18 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": ["Ident"],
+			"fields": ["source"],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"source": "min-width",
+					"do": "replace",
+					"with": "max-width"
+				}
+			]
+		}
+	}
+]
