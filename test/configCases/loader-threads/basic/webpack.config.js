@@ -1,6 +1,8 @@
 "use strict";
 
-const { LoaderOptionsPlugin } = require("../../../../");
+const webpack = require("../../../../");
+
+const { LoaderOptionsPlugin } = webpack;
 
 /** @type {import("../../../../").Configuration} */
 module.exports = {
@@ -16,10 +18,26 @@ module.exports = {
 	plugins: [
 		{
 			apply(compiler) {
-				// The loader reads `this._compilation`, which logs an info; keep it off stderr
-				compiler.hooks.infrastructureLog.tap("QuietLoaderThreads", (origin) =>
-					origin === "webpack.LoaderThreads" ? true : undefined
+				// The loader reads `this._compilation`, which logs an info; keep it off
+				// stderr. A warning or error says why a module left its thread, which
+				// the failure then names.
+				/** @type {string[]} */
+				const reports = [];
+				compiler.hooks.infrastructureLog.tap(
+					"QuietLoaderThreads",
+					(origin, type, args) => {
+						if (origin !== "webpack.LoaderThreads") return;
+						if (type === "warn" || type === "error") {
+							reports.push(`${origin} ${type}: ${(args || []).join(" ")}`);
+						}
+						return true;
+					}
 				);
+				compiler.hooks.done.tap("QuietLoaderThreads", (stats) => {
+					for (const report of reports.splice(0)) {
+						stats.compilation.errors.push(new webpack.WebpackError(report));
+					}
+				});
 			}
 		},
 		new LoaderOptionsPlugin({
