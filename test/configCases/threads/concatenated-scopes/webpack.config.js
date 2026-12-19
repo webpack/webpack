@@ -1,5 +1,6 @@
 "use strict";
 
+const { DefinePlugin } = require("../../../../");
 const WorkerPool = require("../../../../lib/worker/WorkerPool");
 
 /** @type {import("../../../../").Configuration} */
@@ -15,6 +16,7 @@ module.exports = {
 		}
 	},
 	plugins: [
+		new DefinePlugin({ MATCHER: "/^c$/" }),
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				let batches = 0;
