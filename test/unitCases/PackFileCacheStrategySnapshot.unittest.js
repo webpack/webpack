@@ -7,7 +7,7 @@ const PackFileCacheStrategy = require("../../lib/cache/PackFileCacheStrategy");
 const { Logger } = require("../../lib/logging/Logger");
 
 /** @typedef {import("../../lib/fs/fs").IntermediateFileSystem} IntermediateFileSystem */
-/** @import { Snapshot } from "../../lib/fs/FileSystemInfo" */
+/** @typedef {InstanceType<typeof import("../../lib/fs/FileSystemInfo").Snapshot>} Snapshot */
 
 describe("PackFileCacheStrategy snapshot", () => {
 	it("takes an unmanaged path inside a managed package as unmanaged", (done) => {
@@ -44,7 +44,7 @@ describe("PackFileCacheStrategy snapshot", () => {
 			{ timestamp: true },
 			(err, snapshot) => {
 				if (err) return done(err);
-				const created = /** @type {InstanceType<Snapshot>} */ (snapshot);
+				const created = /** @type {Snapshot} */ (snapshot);
 				expect([...created.getFileIterable()]).toEqual([file]);
 				expect(created.managedFiles).toBeUndefined();
 				done();

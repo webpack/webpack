@@ -1000,7 +1000,7 @@ const startsIdentifier = (name) => {
 };
 
 /**
- * @param {TreeEvents} events the tree so far
+ * @param {InstanceType<typeof TreeEvents>} events the tree so far
  * @param {string} property a declaration's name
  * @param {string} value its value
  * @param {boolean} important whether it carries `!important`
@@ -1035,7 +1035,7 @@ const atRuleOf = (name, prelude, block, decode) => {
  * mixing declarations and rules, and reads an at-rule's block as rules alone, so
  * both are read again below.
  * @param {string} css a stylesheet
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const cssTreeTree = (css) => {
 	const cssTree = load("css-tree");
@@ -1177,7 +1177,7 @@ const cssTreeTree = (css) => {
  * declarations before its nested rules (the parse-css.js model, §5.4.5), so a
  * block's contents are put back in source order, the order a printer keeps.
  * @param {string} css a stylesheet
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const webpackTree = (css) => {
 	/** @type {HeldNode} */
@@ -1289,7 +1289,7 @@ const webpackTree = (css) => {
  * the source wrote it, which postcss keeps in `raws` where a comment cleaned it,
  * and each declaration's name with the IE hack (`_`, `*`) it moves into `raws`.
  * @param {string} css a stylesheet
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const postcssTree = (css) => {
 	const postcss = load("postcss");
