@@ -12,6 +12,7 @@ module.exports = {
 	 */
 	watchError(error, compiler) {
 		expect(error.message).toMatch(/only differs in casing or query string/);
+		expect(error).toHaveProperty("code", "ERR_WEBPACK_SIMILAR_ASSET_PATH");
 		const watching = /** @type {Compiler} */ (compiler).watching;
 		return new Promise((resolve, reject) => {
 			// the failing build drains its invalidation callbacks after reporting the error

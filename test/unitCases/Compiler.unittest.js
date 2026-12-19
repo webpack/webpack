@@ -448,6 +448,10 @@ describe("Compiler", () => {
 			expect(/** @type {Error} */ (err).message).toMatch(
 				/Unable to set the times of '.*stamped\.txt': the output file system cannot set them/
 			);
+			expect(err).toHaveProperty(
+				"code",
+				"ERR_WEBPACK_ASSET_TIMESTAMPS_NOT_SUPPORTED"
+			);
 			done();
 		});
 	});
@@ -499,6 +503,41 @@ describe("Compiler", () => {
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toMatch(
 				/Unable to set the permissions of '.*stamped\.txt': the output file system cannot set them/
+			);
+			expect(err).toHaveProperty(
+				"code",
+				"ERR_WEBPACK_ASSET_MODE_NOT_SUPPORTED"
+			);
+			done();
+		});
+	});
+
+	it("should fail when the output file system cannot create a symbolic link", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "helpers/compiler"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [
+				emitAssetWithFileAttributes({
+					symlink: { target: "bundle.js", isDirectory: false }
+				})
+			]
+		});
+		compiler.outputFileSystem = {
+			...asOutputFileSystem(),
+			// no symlink, as on a file system without it
+			symlink: undefined
+		};
+		compiler.run((err) => {
+			expect(/** @type {Error} */ (err).message).toMatch(
+				/Unable to emit 'stamped\.txt' as a symbolic link: the output file system cannot create one/
+			);
+			expect(err).toHaveProperty(
+				"code",
+				"ERR_WEBPACK_ASSET_SYMLINK_NOT_SUPPORTED"
 			);
 			done();
 		});
