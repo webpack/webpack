@@ -102,13 +102,13 @@ Program[0,241] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{let calls=[],read=(name,value)=>(calls.push(name),value);read("a",1)<read("b",2),read("c",3)>=4;try{missing<=1}catch(error){calls.push(error.name)}console.log(calls.join())}
+{let calls=[],read=(name,value)=>(calls.push(name),value);read("a",1)<read("b",2),read("c",3)<4;try{missing<1}catch(error){calls.push(error.name)}console.log(calls.join())}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-{let calls=[],read=(name,value)=>(calls.push(name),value);read(`a`,1)<read(`b`,2),read(`c`,3)>=4;try{missing<=1}catch(error){calls.push(error.name)}console.log(calls.join())}
+{let calls=[],read=(name,value)=>(calls.push(name),value);read(`a`,1)<read(`b`,2),read(`c`,3)<4;try{missing<1}catch(error){calls.push(error.name)}console.log(calls.join())}
 ```
 
 ## prints {"mode":"copy"}: code

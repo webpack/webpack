@@ -133,13 +133,13 @@ function getKeys(object){return object.keys({1:"x"})}console.log(getKeys({keys()
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function getKeys(object){return object.keys({1:`x`})}console.log(getKeys({keys:()=>[`custom`]}).join(`,`));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);
+function getKeys(object){return object.keys({1:`x`})}console.log(getKeys({keys(){return[`custom`]}}).join(`,`));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function getKeys(e){return e.keys({1:`x`})}console.log(getKeys({keys:()=>[`custom`]}).join(`,`));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);
+function getKeys(e){return e.keys({1:`x`})}console.log(getKeys({keys(){return[`custom`]}}).join(`,`));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);
 ```
 
 ## prints {"mode":"copy"}: code

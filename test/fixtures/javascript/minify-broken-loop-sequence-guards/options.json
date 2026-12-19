@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "compress": { "defaults": false, "loops": true, "dead_code": true }, "mangle": false, "behavior": true },
+	{ "mode": "minify", "compress": {}, "mangle": false, "behavior": true }
+]

@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{keys:()=>[\"custom\"]}.keys({1:\"x\"}).join(\",\"))",
+		"contains": "{keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\"))",
 		"presets": [
 			"default"
 		],
-		"why": "Known second-pass reduction: exposing the arrow-valued singleton method leaves a call through the object property; reanalysis removes the object wrapper while preserving argument evaluation."
+		"why": "Retaining the array-returning singleton method leaves its call through the object property. Reanalysis removes the object wrapper and preserves argument evaluation."
 	}
 ]

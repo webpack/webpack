@@ -5,7 +5,7 @@ const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining
 const supportsClassFields = require("../../helpers/supportsClassFields");
 
 // cspell:ignore binop, fnames, propmangle, fargs, domprops, argnames, nondeferred, loopcontrol, Defun, defun, NOINLINE, Funarg, unmangleable, Unmangleable, thedef, funs
-// cspell:ignore fnames effectful
+// cspell:ignore fnames effectful microfront bazbaz
 // cspell:ignore argnames, bcatch, bfinally, argname, truenull
 // cspell:ignore AAAWA MAAH EAAI EAAIA EAAGC ACAA IAAYC EAAWC IAAIC CAAI IAAK EAAE
 // cspell:ignore endline, endcol, endpos, nlb, thedef, ymgsid, dgimsy, elta
@@ -7556,11 +7556,15 @@ describe("OXC gap reductions", () => {
 		).toBe(code);
 	});
 
-	it("should expose singleton methods that do not read their own context", () => {
+	it("should retain passed array methods while exposing other singleton methods", () => {
 		const source = fixture("javascript", "one-pass-retained-singleton-methods");
 		const options = { ecma: 2020, compress: {}, mangle: false };
 		const { code } = minifyOnePass(source, options);
-		expect(code).toContain("keys:()=>");
+		expect(code).toContain("keys(){return");
+		// Deno's and Bun's zlib pack this 1 byte larger than Node's: pin it.
+		expect(code).toBe(
+			"function getKeys(object){return object.keys({1:`x`})}console.log(getKeys({keys(){return[`custom`]}}).join(`,`));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);"
+		);
 		expect(code).toContain("[Symbol.iterator]:()=>");
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
@@ -8337,6 +8341,402 @@ describe("late returned constants", () => {
 });
 
 describe("gzip output choices", () => {
+	it("should shorten an unread inclusive relation while retaining coercion", () => {
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		const source = fixture("javascript", "minify-unread-inclusive-relations");
+		const { code } = minifyOnePass(source, options);
+		expect(code).toBe("foo<bar,foo<bar;");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const behavior = fixture(
+			"javascript",
+			"minify-unread-inclusive-relations-behavior"
+		);
+		const printed = minifyOnePass(behavior, options).code;
+		expect(runProgram(printed)).toBe(runProgram(behavior));
+		expect(
+			minifyOnePass(behavior, {
+				...options,
+				source: "input.js",
+				content: behavior
+			}).code
+		).toBe(printed);
+	});
+
+	it("should keep used inclusive relations and disabled comparison folds", () => {
+		const source = fixture(
+			"javascript",
+			"minify-unread-inclusive-relations-behavior"
+		);
+		const { code } = minifyOnePass(source, { compress: {}, mangle: false });
+		expect(code).toContain("a<=b");
+		expect(code).toContain("a>=b");
+		const unread = fixture("javascript", "minify-unread-inclusive-relations");
+		for (const compress of [
+			false,
+			{ comparisons: false },
+			{ side_effects: false },
+			{ expression: true },
+			{ defaults: false, side_effects: true }
+		]) {
+			const printed = minifyOnePass(unread, { compress, mangle: false }).code;
+			expect(printed).toContain("foo<=bar");
+			expect(printed).toContain("foo>=bar");
+		}
+	});
+
+	it("should fold repeated escaped surrogate results of empty-search replaceAll", () => {
+		const source = fixture(
+			"javascript",
+			"minify-repeated-surrogate-replace-all"
+		);
+		const options = { compress: { ecma: 2020 }, ecma: 2020, mangle: true };
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("replaceAll");
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(38);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const behavior = fixture(
+			"javascript",
+			"minify-repeated-surrogate-replace-all-behavior"
+		);
+		expect(runProgram(minifyOnePass(behavior, options).code)).toBe(
+			runProgram(behavior)
+		);
+	});
+
+	it("should move an unmangled self-reading declaration with its name and frame", () => {
+		const source = fixture("javascript", "minify-moved-recursive-declaration");
+		const options = {
+			compress: {
+				defaults: false,
+				reduce_vars: true,
+				toplevel: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("console.log(function f(n)");
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(71);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const bootstrap = fixture(
+			"javascript",
+			"minify-moved-self-passed-declaration"
+		);
+		const bootstrapOptions = { compress: { toplevel: false }, mangle: false };
+		const printed = minifyOnePass(bootstrap, bootstrapOptions).code;
+		expect(printed).toContain("function __webpack_require__(moduleId)");
+		expect(printed).toContain("specific_microfront=__webpack_require__(");
+		expect(
+			minifyOnePass(bootstrap, {
+				...bootstrapOptions,
+				source: "input.js",
+				content: bootstrap
+			}).code
+		).toBe(printed);
+		const returned = fixture(
+			"javascript",
+			"minify-moved-self-returned-closure"
+		);
+		const returnedOptions = {
+			compress: { toplevel: true, keep_fargs: false },
+			mangle: false
+		};
+		const returnedCode = minifyOnePass(returned, returnedOptions).code;
+		expect(returnedCode).toContain("function retained(");
+		expect(runProgram(returnedCode)).toBe(runProgram(returned));
+		expect(
+			minifyOnePass(returned, {
+				...returnedOptions,
+				source: "input.js",
+				content: returned
+			}).code
+		).toBe(returnedCode);
+		const guards = fixture(
+			"javascript",
+			"minify-moved-self-declaration-guards"
+		);
+		for (const mangle of [false, true]) {
+			const guardedOptions = {
+				compress: { toplevel: true },
+				mangle,
+				keep_fnames: true,
+				ecma: 2020
+			};
+			const output = minifyOnePass(guards, guardedOptions).code;
+			expect(runProgram(output)).toBe(runProgram(guards));
+			expect(
+				minifyOnePass(guards, {
+					...guardedOptions,
+					source: "input.js",
+					content: guards
+				}).code
+			).toBe(output);
+		}
+	});
+
+	it("should join a discarded property read into a constant boolean return", () => {
+		const source = fixture("javascript", "minify-property-boolean-return");
+		const options = {
+			compress: {
+				defaults: false,
+				booleans: true,
+				collapse_vars: true,
+				comparisons: true,
+				conditionals: true,
+				dead_code: true,
+				evaluate: true,
+				hoist_funs: true,
+				if_return: true,
+				join_vars: true,
+				keep_fargs: true,
+				loops: true,
+				properties: true,
+				sequences: true,
+				side_effects: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("return o[p],!1");
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(110);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const behavior = fixture(
+			"javascript",
+			"minify-property-boolean-return-behavior"
+		);
+		const output = minifyOnePass(behavior, options).code;
+		expect(runProgram(output)).toBe(runProgram(behavior));
+		expect(
+			minifyOnePass(behavior, {
+				...options,
+				source: "input.js",
+				content: behavior
+			}).code
+		).toBe(output);
+	});
+
+	it("should ignore private spellings that the name allocator will replace", () => {
+		const left = fixture("javascript", "minify-private-frequency-left");
+		const right = fixture("javascript", "minify-private-frequency-right");
+		const options = { compress: {}, mangle: true, ecma: 2022 };
+		const code = minifyOnePass(left, options).code;
+		expect(minifyOnePass(right, options).code).toBe(code);
+		expect(runProgram(code)).toBe(runProgram(left));
+		for (const source of [left, right]) {
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+		const guards = fixture("javascript", "minify-private-frequency-guards");
+		const guarded = minifyOnePass(guards, options).code;
+		expect(guarded).toContain("#kept");
+		expect(runProgram(guarded)).toBe(runProgram(guards));
+		expect(
+			minifyOnePass(guards, { ...options, source: "input.js", content: guards })
+				.code
+		).toBe(guarded);
+	});
+
+	it("should separate repeated member calls with equal string arguments", () => {
+		const source = fixture(
+			"javascript",
+			"minify-repeated-member-string-separators"
+		);
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toBe("assert.same(`a`,`a`);assert.same(`b`,`b`);");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const behavior = fixture(
+			"javascript",
+			"minify-repeated-member-string-separator-behavior"
+		);
+		const output = minifyOnePass(behavior, options).code;
+		expect(runProgram(output)).toBe(runProgram(behavior));
+		expect(
+			minifyOnePass(behavior, {
+				...options,
+				source: "input.js",
+				content: behavior
+			}).code
+		).toBe(output);
+	});
+
+	it("should repeat a precision string already written as the next argument", () => {
+		const source = fixture("javascript", "minify-repeated-precision-strings");
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("12345e23.toPrecision(19)");
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(469);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		for (const name of [
+			"minify-repeated-precision-string-behavior",
+			"minify-repeated-precision-string-guards"
+		]) {
+			const input = fixture("javascript", name);
+			const output = minifyOnePass(input, options).code;
+			expect(runProgram(output)).toBe(runProgram(input));
+			expect(
+				minifyOnePass(input, { ...options, source: "input.js", content: input })
+					.code
+			).toBe(output);
+		}
+	});
+
+	it("should retain a numeric template when folding its text would not shorten it", () => {
+		const source = fixture("javascript", "minify-numeric-template-cost");
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("b=`${4**12}`");
+		expect(code).toContain("bazbaz=`This is ${1/0}`");
+		expect(code).toContain("c=`${4**14}`");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const guards = fixture("javascript", "minify-numeric-template-cost-guards");
+		const output = minifyOnePass(guards, options).code;
+		expect(runProgram(output)).toBe(runProgram(guards));
+		expect(
+			minifyOnePass(guards, { ...options, source: "input.js", content: guards })
+				.code
+		).toBe(output);
+	});
+
+	it("should keep broken loop strings from becoming directives", () => {
+		const source = fixture("javascript", "minify-broken-loop-directive-guards");
+		/** @type {ProcessOptions} */
+		const options = {
+			ecma: 5,
+			module: false,
+			sourceType: "script",
+			compress: {
+				defaults: false,
+				loops: true,
+				dead_code: true,
+				side_effects: false
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should separate a broken loop's effects when sequences are disabled", () => {
+		const source = fixture(
+			"javascript",
+			"minify-broken-loop-sequences-disabled"
+		);
+		const options = {
+			compress: { defaults: false, loops: true, dead_code: true },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toBe("a();b();c();d();f();h();j();k();");
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(50);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const guards = fixture("javascript", "minify-broken-loop-sequence-guards");
+		const guarded = minifyOnePass(guards, options).code;
+		expect(runProgram(guarded)).toBe(runProgram(guards));
+		expect(
+			minifyOnePass(guards, { ...options, source: "input.js", content: guards })
+				.code
+		).toBe(guarded);
+	});
+
+	it("should retain array-returning methods passed to another function", () => {
+		const source = fixture("javascript", "minify-passed-array-methods");
+		for (const { options, maximum } of [
+			{
+				options: {
+					compress: { defaults: false, evaluate: true },
+					mangle: false
+				},
+				maximum: 100
+			},
+			{
+				options: { compress: {}, mangle: true, module: false, ecma: 2020 },
+				maximum: 95
+			}
+		]) {
+			const { code } = minifyOnePass(source, options);
+			expect(
+				require("zlib").gzipSync(code, { level: 9 }).length
+			).toBeLessThanOrEqual(maximum);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+		const guards = fixture("javascript", "minify-passed-array-method-guards");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(guards, options);
+		expect(runProgram(code)).toBe(runProgram(guards));
+		expect(code).not.toContain("keys:()=>[`direct`]");
+		expect(
+			minifyOnePass(guards, { ...options, source: "input.js", content: guards })
+				.code
+		).toBe(code);
+	});
+
 	it("should retain const when its keyword repeats exported constants", () => {
 		const source = fixture(
 			"javascript",

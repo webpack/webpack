@@ -328,13 +328,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"The escaped string with lone surrogates prints 2 bytes longer than the call and gzips smaller.",
-		[
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:cfb85828"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		"A computed class key converts its value to a property key. Evaluating the expression alone skips conversion hooks and possible exceptions.",
 		[
 			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:156dadf3",
@@ -384,16 +377,8 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"A discarded comparison can invoke an operand's valueOf or throw on a Symbol. Reading the operands alone skips coercion.",
 		[
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:058afa31",
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:7bd2777e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:05b9c5f0",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:3a822217",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:6707edcf",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:92dd079c",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:94cacb1f",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:d5113039",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:058afa31",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:7bd2777e",
 			"oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:1e74211c",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:308ef147",
@@ -937,9 +922,7 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/2044/full/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
 			"swc minifier: fixture/projects/underscore/7/input.js",
-			"terser compress: class-properties/private_properties_can_be_mangled",
 			"terser compress: collapse_vars/issue_2313_1",
-			"terser compress: issue_1014/ternary_and_private_methods",
 			"terser compress: sequences/issue_2313"
 		]
 	],
@@ -1005,11 +988,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Keeping repeated toPrecision calls costs 424 raw bytes but saves 18 gzip bytes.",
-		["swc minifier: fixture/issues/6957/exponential/input.js"]
-	],
-	[
-		"OXC_SMALLER",
 		"Negating the function call instead of wrapping the function in parentheses saves 1 raw byte but costs 2 gzip bytes here.",
 		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
 	],
@@ -1027,11 +1005,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"Replacing methods with arrows saves 12 raw bytes but costs 3 gzip bytes here.",
 		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Keeping the method saves 2 gzip bytes here. Keeping array-returning methods delays inlining in the singleton method fixture and leaves the 21-bundle gzip total unchanged.",
-		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
 	],
 	[
 		"OXC_SMALLER",
@@ -1064,11 +1037,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Both forms use 250 raw bytes. Repeating 0/0 and -1/0 gzips to 145 bytes versus 148 with NaN and 1/-0.",
 		["swc minifier: fixture/non-finite-number-literals/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 32 raw bytes. Separate statements gzip to 50 bytes versus 52 with comma expressions.",
-		["terser compress: loops/issue_2740_1"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1134,11 +1102,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Keeping the method saves 2 gzip bytes here. Keeping array-returning methods delays inlining in the singleton method fixture and leaves the 21-bundle gzip total unchanged.",
-		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
-	],
-	[
-		"SWC_SMALLER",
 		"Reversing the strict comparisons with false saves 1 gzip byte at equal raw size.",
 		["swc minifier: fixture/projects/jquery/5/input.js"]
 	],
@@ -1151,11 +1114,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"The rival puts the constant first and keeps const. This costs two raw bytes and saves three gzip bytes.",
 		["terser compress: const/issue_1396"]
-	],
-	[
-		"SWC_SMALLER",
-		"The rival separates statements and folds more toPrecision calls. It spends 16 raw bytes to save 24 gzip bytes.",
-		["swc minifier: fixture/issues/6957/exponential/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1290,11 +1248,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Keeping the property read before return saves one raw byte. Joining it to the return with a comma saves two gzip bytes.",
-		["terser compress: collapse_vars/collapse_vars_unary"]
-	],
-	[
-		"SWC_SMALLER",
 		"The empty object can inherit bar from Object.prototype. Replacing the read with undefined always throws before the optional call.",
 		["swc minifier: fixture/member_expr/callee/input.js"]
 	],
@@ -1369,13 +1322,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"Webpack keeps the mutable script binding i in the case tests. With toplevel enabled it folds the switch to console.log(1).",
 		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Webpack evaluates the powers of four in the templates. Leaving those powers for runtime lets gzip reuse their common spelling.",
-		[
-			"terser compress: template-string/template_string_with_predefined_constants"
-		]
 	],
 	[
 		"OXC_SMALLER",
