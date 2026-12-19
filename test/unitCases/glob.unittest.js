@@ -60,9 +60,32 @@ describe("webpack.util.glob", () => {
 			["/app/b!(c)", "/app", "b!(c)"],
 			["/app/+(c)/d", "/app", "+(c)/d"],
 			["/app/{a,b}/c", "/app", "{a,b}/c"],
-			["/app/a?", "/app", "a?"]
+			["/app/a?", "/app", "a?"],
+			["/a/b/**/../c/d.js", "/a", "b/**/../c/d.js"],
+			["/a/b/*/x/../../c.js", "/a/b", "*/x/../../c.js"],
+			["/a/b/*/**/../../c.js", "/a", "b/*/**/../../c.js"],
+			["src/**/../shared/*.txt", "", "src/**/../shared/*.txt"],
+			["/a/**/../../c.js", "/", "a/**/../../c.js"],
+			["C:/a/**/../c.js", "C:/", "a/**/../c.js"],
+			["C:/a/*/../c.js", "C:/a", "*/../c.js"],
+			["/a/b/{**,x}/../c/d.js", "/a", "b/{**,x}/../c/d.js"],
+			["/x/y/../z/*.js", "/x/z", "*.js"],
+			["/x/y/../z/**/../../c.js", "/", "x/z/**/../../c.js"],
+			["/a/../*.js", "/", "*.js"],
+			["a/../*.js", "", "*.js"],
+			["C:/a/../*.js", "C:/", "*.js"],
+			["//server/share/a/../*.js", "//server/share", "*.js"],
+			["/a/b/{Z..a}/../c/d.js", "/a", "b/{Z..a}/../c/d.js"],
+			["/a/b/**/{.,x}./c/d.js", "/a", "b/**/{.,x}./c/d.js"]
 		])("splits %j", (pattern, base, rest) => {
 			expect(glob.scan(pattern)).toEqual({ base, glob: rest });
+		});
+
+		it("returns a base every path the pattern matches sits under", () => {
+			const pattern = "/a/b/**/../c/d.js";
+			const { base } = glob.scan(pattern);
+			expect(glob.compile(pattern)("/a/c/d.js")).toBe(true);
+			expect("/a/c/d.js".startsWith(`${base}/`)).toBe(true);
 		});
 
 		it("reads an escaped character as part of the base", () => {
