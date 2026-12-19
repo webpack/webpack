@@ -28,7 +28,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transform:rotatex(60deg)}
+a{transform:rotateX(60deg)}
 ```
 
 ## prints {"mode":"copy"}: code

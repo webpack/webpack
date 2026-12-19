@@ -35,7 +35,7 @@ Stylesheet[0,57]
 ## prints {"mode":"minify"}: code
 
 ```
-.foo{background:linear-gradient(bOtToM,#fff,#000)}
+.foo{background:linear-gradient(bottom,#fff,#000)}
 ```
 
 ## prints {"mode":"copy"}: code

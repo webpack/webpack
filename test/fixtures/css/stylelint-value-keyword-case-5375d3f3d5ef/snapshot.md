@@ -36,7 +36,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{font:italic 2em fOnT-fAmIlY,SANS-SERIF}
+a{font:italic 2em fOnT-fAmIlY,sans-serif}
 ```
 
 ## prints {"mode":"copy"}: code

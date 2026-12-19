@@ -31,7 +31,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{p:2hz}
+a{p:2Hz}
 ```
 
 ## prints {"mode":"copy"}: code

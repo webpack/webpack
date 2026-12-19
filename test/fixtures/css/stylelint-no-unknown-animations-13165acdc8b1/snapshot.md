@@ -39,7 +39,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{animation:BAZ.1s EASE-IN BACKWARDS}@keyframes BAR{}
+a{animation:BAZ.1s ease-in backwards}@keyframes BAR{}
 ```
 
 ## prints {"mode":"copy"}: code

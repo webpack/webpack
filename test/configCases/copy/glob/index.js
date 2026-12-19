@@ -29,6 +29,42 @@ it("should copy an absolute 'from' which walks back up a directory", () => {
 	expect(read("dots/keep.txt")).toBe("keep");
 });
 
+it("should copy what a '..' after a glob climbs to", () => {
+	expect(read("parent/.hidden/inside.txt")).toBe("inside");
+	expect(exists("parent/.hidden/deeper/ignored.txt")).toBe(false);
+});
+
+it("should not climb a last '..' out of a directory holding none", () => {
+	expect(exists("parent-file/keep.txt")).toBe(false);
+	expect(exists("parent-file/sub/deep.txt")).toBe(false);
+});
+
+it("should climb a '..' only out of directories that exist", () => {
+	expect(read("parent-walk/assets/keep.txt")).toBe("keep");
+	expect(read("parent-walk/assets/.hidden/inside.txt")).toBe("inside");
+	expect(exists("parent-walk/assets/sub/deep.txt")).toBe(false);
+});
+
+it("should count 'deep' from the directory a '..' climbs to", () => {
+	expect(read("parent-deep/assets/keep.txt")).toBe("keep");
+	expect(exists("parent-deep/assets/.hidden/inside.txt")).toBe(false);
+});
+
+it("should not walk an ignored directory a '..' climbs from", () => {
+	expect(read("parent-ignore/assets/keep.txt")).toBe("keep");
+	expect(exists("parent-ignore/assets/.hidden/inside.txt")).toBe(false);
+});
+
+it("should copy only the brace alternatives naming files", () => {
+	expect(read("parent-brace/assets/keep.txt")).toBe("keep");
+	expect(exists("parent-brace/assets/sub/deep.txt")).toBe(false);
+});
+
+it("should resolve a '..' in an 'ignore' glob", () => {
+	expect(exists("ignore-parent/keep.txt")).toBe(false);
+	expect(read("ignore-parent/sub/deep.txt")).toBe("deep");
+});
+
 it("should copy an absolute directory 'from'", () => {
 	expect(read("absolute-dir/deep.txt")).toBe("deep");
 });

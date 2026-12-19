@@ -30,7 +30,7 @@ p {
 ## prints {"mode":"minify"}: code
 
 ```
-p{width:-MOZ-fit-content;width:fit-content}
+p{width:-moz-fit-content;width:fit-content}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{animation:INITIAL}
+a{animation:initial}
 ```
 
 ## prints {"mode":"copy"}: code

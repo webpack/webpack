@@ -33,13 +33,13 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{font:700 LARGE/1.5 serif}
+a{font:700 large/1.5 serif}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
-a{font:700 LARGE/1.5 serif}
+a{font:700 large/1.5 serif}
 ```
 
 ## prints {"mode":"copy"}: code

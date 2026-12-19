@@ -29,7 +29,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{grid-column-start:SPAN camelCaseArea}
+a{grid-column-start:span camelCaseArea}
 ```
 
 ## prints {"mode":"copy"}: code

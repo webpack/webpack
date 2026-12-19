@@ -5,11 +5,11 @@ exports[`StatsTestCases ignore-warnings should print correct stats for ignore-wa
 orphan modules X bytes [orphan] 9 modules
 ./index.js + 9 modules X bytes [built] [code generated]
 
-WARNING in ./module.js?4 3:12-20
+WARNING[WARN_WEBPACK_MODULE_DEPENDENCY] in ./module.js?4 3:12-20
 Should not import the named export 'homepage' (imported as 'homepage') from default-exporting module (only default export is available soon)
  @ ./index.js 4:0-20
 
-WARNING in ./module2.js?1 3:12-16
+WARNING[WARN_WEBPACK_MODULE_DEPENDENCY] in ./module2.js?1 3:12-16
 Should not import the named export 'name' (imported as 'name') from default-exporting module (only default export is available soon)
  @ ./index.js 6:0-21
 

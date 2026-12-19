@@ -14,19 +14,19 @@ cacheable modules X KiB
   <CLR=BOLD>./d.js</CLR> X bytes <CLR=33,BOLD>[built]</CLR> <CLR=33,BOLD>[code generated]</CLR>
   <CLR=BOLD>./e.js</CLR> X bytes <CLR=33,BOLD>[built]</CLR> <CLR=33,BOLD>[code generated]</CLR>
 
-<CLR=33,BOLD>WARNING</CLR> in <CLR=BOLD>asset size limit: The following asset(s) exceed the recommended size limit (X KiB).
+<CLR=33,BOLD>WARNING</CLR>[WARN_WEBPACK_ASSETS_OVER_SIZE_LIMIT] in <CLR=BOLD>asset size limit: The following asset(s) exceed the recommended size limit (X KiB).
 This can impact web performance.
 Assets: 
   main.js (X KiB)
     Largest modules: ./a.js (X KiB), webpack/runtime/jsonp chunk loading (X KiB), webpack/runtime/load script (X KiB)</CLR>
 
-<CLR=33,BOLD>WARNING</CLR> in <CLR=BOLD>entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (X KiB). This can impact web performance.
+<CLR=33,BOLD>WARNING</CLR>[WARN_WEBPACK_ENTRYPOINTS_OVER_SIZE_LIMIT] in <CLR=BOLD>entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (X KiB). This can impact web performance.
 Entrypoints:
   main (X KiB)
       main.js
 </CLR>
 
-<CLR=33,BOLD>WARNING</CLR> in <CLR=BOLD>webpack performance recommendations: 
+<CLR=33,BOLD>WARNING</CLR>[WARN_WEBPACK_RUNTIME_IN_LARGE_CHUNK] in <CLR=BOLD>webpack performance recommendations: 
 The runtime is part of the initial chunk of main. It describes every other chunk, so a change anywhere in the build rewrites these assets and clients download them again.
 Set 'optimization.runtimeChunk' to emit the runtime as its own chunk.
 For more info visit https://webpack.js.org/configuration/optimization/#optimizationruntimechunk</CLR>

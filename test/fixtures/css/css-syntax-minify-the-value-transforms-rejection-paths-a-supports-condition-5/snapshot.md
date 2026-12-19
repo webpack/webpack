@@ -29,7 +29,7 @@ Stylesheet[0,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) supports(selector(a:nth-child(2n + 1)));
+@import url(a.css) supports(selector(a:NTH-CHILD(2n + 1)));
 
 ```
 

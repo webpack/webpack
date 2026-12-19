@@ -36,7 +36,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{color:lab(FROM red 50% a b)}
+a{color:lab(from red 50% a b)}
 ```
 
 ## prints {"mode":"copy"}: code

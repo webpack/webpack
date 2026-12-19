@@ -1,0 +1,2 @@
+a{width:calc(1q + 1q);height:calc(2Q * 2)}
+@container STYLE(--Theme: RED){a{b:c}}

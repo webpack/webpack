@@ -16,7 +16,7 @@ Root[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-[https\:\/\/example\.com\/a&amp;copy;b](https://example.com/a&amp;copy;b)
+<https://example.com/a&copy;b>
 ```
 
 ## prints {"mode":"copy"}: code

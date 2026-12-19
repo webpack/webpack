@@ -1,0 +1,4 @@
+a{transition-property:ALL, INVALID, SYNTAX, SRC}
+b{transition:FooBar 1S EASE-IN, COLOR 2s ALLOW-DISCRETE}
+c{transition-property:NONE}
+d{transition:ALL 1s}

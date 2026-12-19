@@ -1064,6 +1064,19 @@ describe("syntax-printer", () => {
 		).toBe(code);
 	});
 
+	it("should count computed accessor keys before seeing the argument", () => {
+		const source = fixture("javascript", "minify-accessor-parameter-key");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("get value()");
+		expect(code).toContain("set value(");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
 	if (supportsOptionalChaining()) {
 		it("should collapse a strict null pair into its optional chain base", () => {
 			const source = fixture(
@@ -1439,6 +1452,29 @@ describe("syntax-printer", () => {
 			mangle: false
 		});
 		expect(runProgram(code)).toBe(runProgram(source));
+	});
+
+	it("should keep child visits linear for aliases captured by a function", () => {
+		const {
+			capturedAliases
+		} = require("../../fixtures/javascript/minify-redeclaration-scaling/fixture");
+		const { SyntaxTree } = require("../../../lib/javascript/syntax").parser;
+		const visits = jest.spyOn(SyntaxTree.prototype, "writeChildren");
+		try {
+			let previous = 0;
+			for (const size of [32, 64]) {
+				const source = capturedAliases(size);
+				visits.mockClear();
+				const { code } = minifyOnePass(source, { compress: {}, mangle: true });
+				expect(runProgram(code)).toBe(runProgram(source));
+				const count = visits.mock.calls.length;
+				expect(count).toBeGreaterThan(0);
+				if (previous !== 0) expect(count).toBeLessThan(previous * 3);
+				previous = count;
+			}
+		} finally {
+			visits.mockRestore();
+		}
 	});
 
 	it("should eliminate uninitialized variables with linear work", () => {
@@ -7018,7 +7054,8 @@ describe("one-pass mapped folds", () => {
 		"minify-identity-returned-function",
 		"minify-folded-call-receiver",
 		"minify-typeof-relational-equality",
-		"minify-mapped-typeof-negation"
+		"minify-mapped-typeof-negation",
+		"minify-alias-of-constant-parameter"
 	])("should print %s the same with a source map", (name) => {
 		const source = fixture("javascript", name);
 		const options = {

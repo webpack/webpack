@@ -205,13 +205,13 @@ Stylesheet[0,534]
 ## prints {"mode":"minify"}: code
 
 ```
-@keyframes fadeIn{0%{top:0}}@keyframes LINEAR{0%{top:0}}@keyframes spin{0%{top:0}}@keyframes "spin"{0%{top:1px}}@keyframes slide{0%{top:0}}@keyframes unusedName{0%{top:0}}.a{animation-name:"fade\49 n"}.b{animation:1s LINEAR}.c{animation:spin 1s}.d{animation:slide var(--duration)}.e{animation:"\61"}@keyframes bounceIn{0%{top:0}}.f{animation:1s bounceIn}@keyframes spinX{0%{top:0}}.g{animation:spinX --duration()}
+@keyframes fadeIn{0%{top:0}}@keyframes LINEAR{0%{top:0}}@keyframes spin{0%{top:0}}@keyframes "spin"{0%{top:1px}}@keyframes slide{0%{top:0}}@keyframes unusedName{0%{top:0}}.a{animation-name:"fade\49 n"}.b{animation:1s linear}.c{animation:spin 1s}.d{animation:slide var(--duration)}.e{animation:"\61"}@keyframes bounceIn{0%{top:0}}.f{animation:1s bounceIn}@keyframes spinX{0%{top:0}}.g{animation:spinX --duration()}
 ```
 
 ## prints {"mode":"minify","transforms":{"renameKeyframes":true}}: code
 
 ```
-@keyframes fadeIn{0%{top:0}}@keyframes LINEAR{0%{top:0}}@keyframes spin{0%{top:0}}@keyframes "spin"{0%{top:1px}}@keyframes slide{0%{top:0}}@keyframes b{0%{top:0}}.a{animation-name:"fade\49 n"}.b{animation:1s LINEAR}.c{animation:spin 1s}.d{animation:slide var(--duration)}.e{animation:"\61"}@keyframes c{0%{top:0}}.f{animation:1s c}@keyframes spinX{0%{top:0}}.g{animation:spinX --duration()}
+@keyframes fadeIn{0%{top:0}}@keyframes LINEAR{0%{top:0}}@keyframes spin{0%{top:0}}@keyframes "spin"{0%{top:1px}}@keyframes slide{0%{top:0}}@keyframes b{0%{top:0}}.a{animation-name:"fade\49 n"}.b{animation:1s linear}.c{animation:spin 1s}.d{animation:slide var(--duration)}.e{animation:"\61"}@keyframes c{0%{top:0}}.f{animation:1s c}@keyframes spinX{0%{top:0}}.g{animation:spinX --duration()}
 ```
 
 ## prints {"mode":"minify","unusedSymbols":["unusedName","a"],"transforms":{"renameKeyframes":true,"foldCase":false}}: code

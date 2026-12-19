@@ -26,7 +26,7 @@ Stylesheet[0,34]
 ## prints {"mode":"minify"}: code
 
 ```
-@font-face{font-display:AUTO}
+@font-face{font-display:auto}
 ```
 
 ## prints {"mode":"copy"}: code

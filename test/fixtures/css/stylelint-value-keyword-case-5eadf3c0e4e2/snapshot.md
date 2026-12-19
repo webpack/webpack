@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{list-style:NONE}
+a{list-style:none}
 ```
 
 ## prints {"mode":"copy"}: code

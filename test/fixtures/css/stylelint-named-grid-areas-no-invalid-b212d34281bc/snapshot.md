@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{grid-template-areas:NONE}
+a{grid-template-areas:none}
 ```
 
 ## prints {"mode":"copy"}: code

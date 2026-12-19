@@ -24,7 +24,7 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(a:nth-child(even)) {
+@supports selector(a:NTH-CHILD(even)) {
   a {
     color: red;
   }

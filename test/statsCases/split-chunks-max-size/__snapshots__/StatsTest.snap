@@ -204,12 +204,12 @@ switched:
     > ./ main
     ./very-big.js?3 X KiB [built] [code generated]
 
-  WARNING in SplitChunksPlugin
+  WARNING[WARN_WEBPACK_MIN_MAX_SIZE] in SplitChunksPlugin
   Cache group defaultVendors
   Configured minSize (X bytes) is bigger than maxSize (X bytes).
   This seem to be a invalid optimization.splitChunks configuration.
 
-  WARNING in SplitChunksPlugin
+  WARNING[WARN_WEBPACK_MIN_MAX_SIZE] in SplitChunksPlugin
   Fallback cache group
   Configured minSize (X bytes) is bigger than maxSize (X bytes).
   This seem to be a invalid optimization.splitChunks configuration.

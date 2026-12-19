@@ -26,7 +26,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{p:1hz}
+a{p:1Hz}
 ```
 
 ## prints {"mode":"copy"}: code

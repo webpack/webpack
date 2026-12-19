@@ -24,7 +24,7 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(:is(.a)) {
+@supports selector(:IS(.a)) {
   a {
     color: red;
   }

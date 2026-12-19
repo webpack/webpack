@@ -1,0 +1,5 @@
+@value Foo: red;
+@media (--n) { a { color: Foo } }
+:--h b{color:Foo}
+@custom-media --n (min-width: 1px);
+@custom-selector :--h h1, h2;
