@@ -7712,7 +7712,7 @@ declare interface CssProcessOptions {
 	recurseBlocks?: boolean;
 
 	/**
-	 * which top-level production to consume the source as (see `TOP_LEVEL_CONSUMERS`): `"stylesheet"` (default) or `"block-contents"` (a block's contents, e.g. an HTML `style` attribute)
+	 * which top-level production to consume the source as: `"stylesheet"` (default) or `"block-contents"` (a block's contents, e.g. an HTML `style` attribute)
 	 */
 	as?: "stylesheet" | "block-contents";
 
@@ -45521,10 +45521,37 @@ declare namespace exports {
 				export { CssSyntaxParser as Parser, CssTokenizer as Tokenizer };
 			}
 			/** exposed as `webpack.css.syntax.printer`; unstable API @experimental */ export namespace printer {
+				export let foldFunctionName: (written: string, name: string) => string;
+				export let foldIdent: (
+					path: CssSyntaxPath,
+					raw: string,
+					minify: boolean
+				) => string;
+				export let foldIdentText: (
+					path: CssSyntaxPath,
+					raw: string,
+					minify: boolean,
+					unescaped: boolean
+				) => null | string;
+				export let foldUnit: (text: string, fallback: boolean) => string;
+				export let foldUrlName: (raw: string) => string;
+				export let foldsPropertyName: (meaning: string) => boolean;
+				export let minifiedFunctionArguments: (
+					path: CssSyntaxPath,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,
+					name: string
+				) => string;
 				export let printer: (
 					path: CssSyntaxPath,
 					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>
 				) => string;
+				export let styleQueryText: (
+					path: CssSyntaxPath,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,
+					written: string,
+					name: string,
+					shown: string
+				) => null | string;
 			}
 			export { CssSourceProcessor as SourceProcessor };
 		}
