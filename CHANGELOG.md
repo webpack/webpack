@@ -1,5 +1,39 @@
 # webpack
 
+## 5.115.0
+
+### Minor Changes
+
+- Add a `code` to the error and warning classes, and print it in stats output. (by [@alexander-akait](https://github.com/alexander-akait) in [#24228](https://github.com/webpack/webpack/pull/24228))
+
+### Patch Changes
+
+- Keep a constant argument read through an alias in the JavaScript minifier. (by [@bjohansebas](https://github.com/bjohansebas) in [#24227](https://github.com/webpack/webpack/pull/24227))
+
+- Keep an inlined function's locals from colliding with its caller's parameters. (by [@alexander-akait](https://github.com/alexander-akait) in [#24239](https://github.com/webpack/webpack/pull/24239))
+
+- Parenthesize a sequence the minifier prints as a nested conditional's test. (by [@aryanraj45](https://github.com/aryanraj45) in [#24250](https://github.com/webpack/webpack/pull/24250))
+
+- Fix minified `null` checks written `null` first or against an unbuilt regexp. (by [@alexander-akait](https://github.com/alexander-akait) in [#24220](https://github.com/webpack/webpack/pull/24220))
+
+- Bundle workers imported from `node:worker_threads`. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#24232](https://github.com/webpack/webpack/pull/24232))
+
+- Stop CSS minification from folding `line-height` into an invalid `font`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24241](https://github.com/webpack/webpack/pull/24241))
+
+- Fold CSS name case the same way in minify and beautify. (by [@alexander-akait](https://github.com/alexander-akait) in [#24230](https://github.com/webpack/webpack/pull/24230))
+
+- Keep a `<script type>` the HTML minifier needs over a non-JavaScript `language`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24219](https://github.com/webpack/webpack/pull/24219))
+
+- Report loader modules moved to the main thread after their threads exit. (by [@alexander-akait](https://github.com/alexander-akait) in [#24240](https://github.com/webpack/webpack/pull/24240))
+
+- Match `output.copy` globs as Node.js `fs.globSync` does for a `..` after `**`, for an `ignore` naming a directory above the copied files, and for symlinks to one directory. (by [@alexander-akait](https://github.com/alexander-akait) in [#24209](https://github.com/webpack/webpack/pull/24209))
+
+- Preserve Markdown autolink destinations, labels, and edits when printing. (by [@alexander-akait](https://github.com/alexander-akait) in [#24218](https://github.com/webpack/webpack/pull/24218))
+
+- Speed up JavaScript minification by reducing repeated work when analyzing calls, classes and wrapped scripts, choosing names and printing expressions. (by [@aryanraj45](https://github.com/aryanraj45) in [#24229](https://github.com/webpack/webpack/pull/24229))
+
+- Speed up the JavaScript minifier on many imports, classes or chained calls. (by [@bjohansebas](https://github.com/bjohansebas) in [#24223](https://github.com/webpack/webpack/pull/24223))
+
 ## 5.114.1
 
 ### Patch Changes
