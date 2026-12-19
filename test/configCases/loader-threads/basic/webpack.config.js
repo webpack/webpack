@@ -43,8 +43,9 @@ module.exports = {
 							throw new Error("threads must not change module identifiers");
 						}
 					}
-					// a cached rebuild does not run the loader, so it logs nothing
-					if (!built) return;
+					// a cached rebuild does not run the loader, so it logs nothing; a failed
+					// one logs nothing either, and its errors are the failure to report
+					if (!built || stats.hasErrors()) return;
 					const logging = stats.toJson({ logging: "verbose" }).logging || {};
 					const found = Object.values(logging).some((group) =>
 						(group.entries || []).some((entry) =>
