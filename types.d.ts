@@ -5003,6 +5003,11 @@ declare interface CompressOptions {
 	unsafeArrows: boolean;
 
 	/**
+	 * whether a `let` or `const` read in a function declaration is taken to run after the name is set, so a read that would throw in its dead zone may print its value
+	 */
+	unsafeDeadZone: boolean;
+
+	/**
 	 * whether a constant holding a regular expression prints that expression at each read, a new object each time
 	 */
 	unsafeRegexp: boolean;
