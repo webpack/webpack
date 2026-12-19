@@ -1,0 +1,1341 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should compile: bundle0.js 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ \\"./declarations.js\\"
+/*!*************************!*\\\\
+  !*** ./declarations.js ***!
+  \\\\*************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Declared: () => (/* binding */ Declared),
+/* harmony export */   declared: () => (/* binding */ declared),
+/* harmony export */   \\"default\\": () => (/* binding */ Default),
+/* harmony export */   exported: () => (/* binding */ exported)
+/* harmony export */ });
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+
+/***/ },
+
+/***/ \\"./expressions.js\\"
+/*!************************!*\\\\
+  !*** ./expressions.js ***!
+  \\\\************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   \\"ClassExpression\\", 0, /* binding */ ClassExpression,
+/* harmony export */   \\"exportedExpression\\", 0, /* binding */ exportedExpression,
+/* harmony export */   \\"expression\\", 0, /* binding */ expression,
+/* harmony export */   \\"object\\", 0, /* binding */ object,
+/* harmony export */   \\"values\\", 0, /* binding */ values
+/* harmony export */ ]);
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error(\\"Cannot find module '\\" + moduleId + \\"'\\");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		if(Array.isArray(definition)) {
+/******/ 			var i = 0;
+/******/ 			while(i < definition.length) {
+/******/ 				var key = definition[i++];
+/******/ 				var binding = definition[i++];
+/******/ 				var descriptor = { enumerable: true, [binding ? \\"get\\" : \\"value\\"]: binding || definition[i++] };
+/******/ 				if(!__webpack_require__.o(exports, key)) Object.defineProperty(exports, key, descriptor);
+/******/ 			}
+/******/ 		} else {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+/*!******************!*\\\\
+  !*** ./index.js ***!
+  \\\\******************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _declarations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./declarations */ \\"./declarations.js\\");
+/* harmony import */ var _expressions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./expressions */ \\"./expressions.js\\");
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(_expressions__WEBPACK_IMPORTED_MODULE_1__.values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should compile: bundle0.js 2`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ \\"./declarations.js\\"
+/*!*************************!*\\\\
+  !*** ./declarations.js ***!
+  \\\\*************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Declared: () => (/* binding */ Declared),
+/* harmony export */   declared: () => (/* binding */ declared),
+/* harmony export */   \\"default\\": () => (/* binding */ Default),
+/* harmony export */   exported: () => (/* binding */ exported)
+/* harmony export */ });
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+
+/***/ },
+
+/***/ \\"./expressions.js\\"
+/*!************************!*\\\\
+  !*** ./expressions.js ***!
+  \\\\************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   \\"ClassExpression\\", 0, /* binding */ ClassExpression,
+/* harmony export */   \\"exportedExpression\\", 0, /* binding */ exportedExpression,
+/* harmony export */   \\"expression\\", 0, /* binding */ expression,
+/* harmony export */   \\"object\\", 0, /* binding */ object,
+/* harmony export */   \\"values\\", 0, /* binding */ values
+/* harmony export */ ]);
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error(\\"Cannot find module '\\" + moduleId + \\"'\\");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		if(Array.isArray(definition)) {
+/******/ 			var i = 0;
+/******/ 			while(i < definition.length) {
+/******/ 				var key = definition[i++];
+/******/ 				var binding = definition[i++];
+/******/ 				var descriptor = { enumerable: true, [binding ? \\"get\\" : \\"value\\"]: binding || definition[i++] };
+/******/ 				if(!__webpack_require__.o(exports, key)) Object.defineProperty(exports, key, descriptor);
+/******/ 			}
+/******/ 		} else {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+/*!******************!*\\\\
+  !*** ./index.js ***!
+  \\\\******************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _declarations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./declarations */ \\"./declarations.js\\");
+/* harmony import */ var _expressions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./expressions */ \\"./expressions.js\\");
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(_expressions__WEBPACK_IMPORTED_MODULE_1__.values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should compile: bundle1.js 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/*!******************************!*\\\\
+  !*** ./index.js + 2 modules ***!
+  \\\\******************************/
+
+;// ./declarations.js
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+;// ./expressions.js
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+;// ./index.js
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect(declared()).toBe(1);
+	expect(new Declared()).toBeInstanceOf(Declared);
+	expect(exported()).toBe(2);
+	expect(new Default()).toBeInstanceOf(Default);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should compile: bundle1.js 2`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/*!******************************!*\\\\
+  !*** ./index.js + 2 modules ***!
+  \\\\******************************/
+
+;// ./declarations.js
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+;// ./expressions.js
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+;// ./index.js
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect(declared()).toBe(1);
+	expect(new Declared()).toBeInstanceOf(Declared);
+	expect(exported()).toBe(2);
+	expect(new Default()).toBeInstanceOf(Default);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should pre-compile to fill disk cache (1st): bundle0.js 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ \\"./declarations.js\\"
+/*!*************************!*\\\\
+  !*** ./declarations.js ***!
+  \\\\*************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Declared: () => (/* binding */ Declared),
+/* harmony export */   declared: () => (/* binding */ declared),
+/* harmony export */   \\"default\\": () => (/* binding */ Default),
+/* harmony export */   exported: () => (/* binding */ exported)
+/* harmony export */ });
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+
+/***/ },
+
+/***/ \\"./expressions.js\\"
+/*!************************!*\\\\
+  !*** ./expressions.js ***!
+  \\\\************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   \\"ClassExpression\\", 0, /* binding */ ClassExpression,
+/* harmony export */   \\"exportedExpression\\", 0, /* binding */ exportedExpression,
+/* harmony export */   \\"expression\\", 0, /* binding */ expression,
+/* harmony export */   \\"object\\", 0, /* binding */ object,
+/* harmony export */   \\"values\\", 0, /* binding */ values
+/* harmony export */ ]);
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error(\\"Cannot find module '\\" + moduleId + \\"'\\");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		if(Array.isArray(definition)) {
+/******/ 			var i = 0;
+/******/ 			while(i < definition.length) {
+/******/ 				var key = definition[i++];
+/******/ 				var binding = definition[i++];
+/******/ 				var descriptor = { enumerable: true, [binding ? \\"get\\" : \\"value\\"]: binding || definition[i++] };
+/******/ 				if(!__webpack_require__.o(exports, key)) Object.defineProperty(exports, key, descriptor);
+/******/ 			}
+/******/ 		} else {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+/*!******************!*\\\\
+  !*** ./index.js ***!
+  \\\\******************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _declarations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./declarations */ \\"./declarations.js\\");
+/* harmony import */ var _expressions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./expressions */ \\"./expressions.js\\");
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(_expressions__WEBPACK_IMPORTED_MODULE_1__.values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should pre-compile to fill disk cache (1st): bundle1.js 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/*!******************************!*\\\\
+  !*** ./index.js + 2 modules ***!
+  \\\\******************************/
+
+;// ./declarations.js
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+;// ./expressions.js
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+;// ./index.js
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect(declared()).toBe(1);
+	expect(new Declared()).toBeInstanceOf(Declared);
+	expect(exported()).toBe(2);
+	expect(new Default()).toBeInstanceOf(Default);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should pre-compile to fill disk cache (2nd): bundle0.js 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ \\"./declarations.js\\"
+/*!*************************!*\\\\
+  !*** ./declarations.js ***!
+  \\\\*************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Declared: () => (/* binding */ Declared),
+/* harmony export */   declared: () => (/* binding */ declared),
+/* harmony export */   \\"default\\": () => (/* binding */ Default),
+/* harmony export */   exported: () => (/* binding */ exported)
+/* harmony export */ });
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+
+/***/ },
+
+/***/ \\"./expressions.js\\"
+/*!************************!*\\\\
+  !*** ./expressions.js ***!
+  \\\\************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   \\"ClassExpression\\", 0, /* binding */ ClassExpression,
+/* harmony export */   \\"exportedExpression\\", 0, /* binding */ exportedExpression,
+/* harmony export */   \\"expression\\", 0, /* binding */ expression,
+/* harmony export */   \\"object\\", 0, /* binding */ object,
+/* harmony export */   \\"values\\", 0, /* binding */ values
+/* harmony export */ ]);
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error(\\"Cannot find module '\\" + moduleId + \\"'\\");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		if(Array.isArray(definition)) {
+/******/ 			var i = 0;
+/******/ 			while(i < definition.length) {
+/******/ 				var key = definition[i++];
+/******/ 				var binding = definition[i++];
+/******/ 				var descriptor = { enumerable: true, [binding ? \\"get\\" : \\"value\\"]: binding || definition[i++] };
+/******/ 				if(!__webpack_require__.o(exports, key)) Object.defineProperty(exports, key, descriptor);
+/******/ 			}
+/******/ 		} else {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+/*!******************!*\\\\
+  !*** ./index.js ***!
+  \\\\******************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _declarations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./declarations */ \\"./declarations.js\\");
+/* harmony import */ var _expressions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./expressions */ \\"./expressions.js\\");
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
+	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(_expressions__WEBPACK_IMPORTED_MODULE_1__.values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigCacheTestCases parsing asi-declaration-boundaries asi-declaration-boundaries should pre-compile to fill disk cache (2nd): bundle1.js 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/*!******************************!*\\\\
+  !*** ./index.js + 2 modules ***!
+  \\\\******************************/
+
+;// ./declarations.js
+function declared() {
+	return 1;
+}
+
+
+class Declared {}
+
+
+{}
+
+
+if (global.flag) {}
+
+
+if (global.flag) {} else {}
+
+
+for (let index = 0; index < 0; index++) {}
+
+
+for (const key in {}) {}
+
+
+for (const value of []) {}
+
+
+while (global.flag) {}
+
+
+label: {}
+
+
+switch (global.flag) {
+	default:
+		break;
+}
+
+
+try {} catch (error) {}
+
+
+function exported() {
+	return 2;
+}
+
+
+class Default {}
+
+
+if (global.flag) while (global.flag) {}
+
+
+;// ./expressions.js
+const values = [];
+
+const object = { value: 3 }
+;
+(function () { values.push(object.value); })();
+
+const expression = function () { return 4; }
+;
+(function () { values.push(expression()); })();
+
+const ClassExpression = class {}
+;
+(function () { values.push(new ClassExpression() instanceof ClassExpression); })();
+
+if (global.flag) values.push(0); else values.push(5)
+;
+(function () { values.push(6); })();
+
+for (let index = 0; index < 1; index++) values.push(7)
+;
+(function () { values.push(8); })();
+
+label: values.push(9)
+;
+(function () { values.push(10); })();
+
+let assigned;
+if (global.flag) {} else assigned = { value: 11 }
+;
+(function () { values.push(assigned.value); })();
+
+for (let index = 0; index < 1; index++) assigned = { value: 12 }
+;
+(function () { values.push(assigned.value); })();
+
+const exportedExpression = function () { return 13; }
+;
+(function () { values.push(exportedExpression()); })();
+
+;// ./index.js
+
+
+
+it(\\"should preserve declarations without redundant export separators\\", () => {
+	expect(declared()).toBe(1);
+	expect(new Declared()).toBeInstanceOf(Declared);
+	expect(exported()).toBe(2);
+	expect(new Default()).toBeInstanceOf(Default);
+});
+
+it(\\"should keep separators after expressions ending in braces or loop bodies\\", () => {
+	expect(values).toEqual([3, 4, true, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
+/******/ })()
+;"
+`;
