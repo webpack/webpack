@@ -32652,7 +32652,7 @@ declare class ProgressPlugin {
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
-	apply(compiler: MultiCompiler | Compiler): void;
+	apply(compiler: Compiler | MultiCompiler): void;
 
 	/**
 	 * Returns a progress reporter, if any.
@@ -42488,7 +42488,40 @@ type WriteStreamOptions = StreamOptions & {
 	fs?: null | CreateWriteStreamFSImplementation;
 	flush?: boolean;
 };
-declare interface _functionDefineConfig {
+
+/**
+ * Defines the chunk module hash map type used by this module.
+ */
+declare interface chunkModuleHashMap {
+	[index: number]: string;
+	[index: string]: string;
+}
+declare interface decodeEntities {
+	/**
+	 * Decode HTML character references in a string. Handles all numeric
+	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
+	 * C1 Windows-1252 table) and the full WHATWG named character references
+	 * table. Unknown or malformed references are left as literal text.
+	 * When `isAttribute` is `true`, applies the WHATWG
+	 * "consumed-as-part-of-an-attribute" rule: a named reference without a
+	 * trailing `;` whose next character is `=` or ASCII alphanumeric is left
+	 * undecoded, so e.g. `&amp=foo` stays literal in an attribute value but
+	 * decodes to `&=foo` in text.
+	 * With `withMap` the result also carries a boundary map from the decoded
+	 * string back to raw offsets, so spans computed on the decoded text (e.g.
+	 * srcset candidate URLs) can be translated to source ranges. `map[i]` is the
+	 * raw offset of decoded boundary `i` (`0..text.length`); boundaries inside a
+	 * reference's decoded text map to the reference start. `map` is `undefined`
+	 * when nothing was decoded (then `text === str`).
+	 */
+	(str: string, isAttribute?: boolean): string;
+	(
+		str: string,
+		isAttribute: undefined | boolean,
+		withMap: true
+	): DecodedEntitiesWithMap;
+}
+declare interface defineConfig {
 	/**
 	 * A type helper for a function style configuration, no-op at runtime: the
 	 * function's own `env` and `argv` types are kept, else they are webpack-cli's.
@@ -42522,98 +42555,6 @@ declare interface _functionDefineConfig {
 	 * A type helper for authoring configuration files, no-op at runtime.
 	 */
 	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
-}
-declare interface _functionSyntaxCore {
-	/**
-	 * Decode HTML character references in a string. Handles all numeric
-	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
-	 * C1 Windows-1252 table) and the full WHATWG named character references
-	 * table. Unknown or malformed references are left as literal text.
-	 * When `isAttribute` is `true`, applies the WHATWG
-	 * "consumed-as-part-of-an-attribute" rule: a named reference without a
-	 * trailing `;` whose next character is `=` or ASCII alphanumeric is left
-	 * undecoded, so e.g. `&amp=foo` stays literal in an attribute value but
-	 * decodes to `&=foo` in text.
-	 * With `withMap` the result also carries a boundary map from the decoded
-	 * string back to raw offsets, so spans computed on the decoded text (e.g.
-	 * srcset candidate URLs) can be translated to source ranges. `map[i]` is the
-	 * raw offset of decoded boundary `i` (`0..text.length`); boundaries inside a
-	 * reference's decoded text map to the reference start. `map` is `undefined`
-	 * when nothing was decoded (then `text === str`).
-	 */
-	(str: string, isAttribute?: boolean): string;
-	(
-		str: string,
-		isAttribute: undefined | boolean,
-		withMap: true
-	): DecodedEntitiesWithMap;
-}
-declare interface _functionSyntaxParser {
-	/**
-	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
-	 * `A`, its node ids valid until the next JavaScript parse.
-	 */
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions & { parseError?: undefined }
-	): number;
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions
-	): undefined | number;
-}
-declare interface _functionSyntaxPrinter {
-	/**
-	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
-	 * minifies, which the node printer then compresses as it prints.
-	 */
-	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
-	(
-		text: string,
-		options: JavascriptProcessOptions,
-		kept?: KeptRead
-	): PreparedMinify;
-}
-
-/**
- * Returns compiler or MultiCompiler.
- */
-declare interface _functionWebpack {
-	/**
-	 * Returns the compiler object.
-	 */
-	(
-		options: Configuration,
-		callback: CallbackWebpack<Stats, void>
-	): null | Compiler;
-
-	/**
-	 * Returns the compiler object.
-	 */
-	(options: Configuration): Compiler;
-
-	/**
-	 * Returns the multi compiler object.
-	 */
-	(
-		options: MultiConfiguration,
-		callback: CallbackWebpack<MultiStats, void>
-	): null | MultiCompiler;
-
-	/**
-	 * Returns the multi compiler object.
-	 */
-	(options: MultiConfiguration): MultiCompiler;
-}
-
-/**
- * Defines the chunk module hash map type used by this module.
- */
-declare interface chunkModuleHashMap {
-	[index: number]: string;
-	[index: string]: string;
 }
 declare function exports(
 	options: Configuration,
@@ -44220,8 +44161,8 @@ declare namespace exports {
 		moduleTraceItem: StatsModuleTraceItem;
 		moduleTraceDependency: StatsModuleTraceDependency;
 	}
-	export const webpack: _functionWebpack;
-	export const defineConfig: _functionDefineConfig;
+	export const webpack: webpack;
+	export const defineConfig: defineConfig;
 	export const validate: (
 		configuration: Configuration | MultiConfiguration
 	) => void;
@@ -44451,7 +44392,7 @@ declare namespace exports {
 		export { Cache, MemoryCachePlugin };
 	}
 	export namespace config {
-		export const defineConfig: _functionDefineConfig;
+		export const defineConfig: defineConfig;
 		export const validateSchema: (
 			schema: Parameters<typeof validateFunction>[0],
 			options: Parameters<typeof validateFunction>[1],
@@ -44828,7 +44769,7 @@ declare namespace exports {
 					pos?: number,
 					strict?: boolean
 				) => string;
-				export let parseProgram: _functionSyntaxParser;
+				export let parseProgram: parseProgram;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
@@ -45023,7 +44964,7 @@ declare namespace exports {
 				export let minifyOptionsKey: (
 					options: JavascriptProcessOptions
 				) => string;
-				export let prepareMinify: _functionSyntaxPrinter;
+				export let prepareMinify: prepareMinify;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
@@ -45739,7 +45680,7 @@ declare namespace exports {
 					input: string
 				) => undefined | "utf8" | "other";
 				export let declaresUtf8: (input: string) => boolean;
-				export let decodeEntities: _functionSyntaxCore;
+				export let decodeEntities: decodeEntities;
 				export let decodeXmlAttribute: (value: string) => string;
 				export let decodeXmlEntities: (value: string) => string;
 				export let escapeAttribute: (
@@ -46678,6 +46619,65 @@ declare namespace exports {
 		RawLoaderDefinitionFunction,
 		LoaderContextLibIndex as LoaderContext
 	};
+}
+declare interface parseProgram {
+	/**
+	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
+	 * `A`, its node ids valid until the next JavaScript parse.
+	 */
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions & { parseError?: undefined }
+	): number;
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions
+	): undefined | number;
+}
+declare interface prepareMinify {
+	/**
+	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
+	 * minifies, which the node printer then compresses as it prints.
+	 */
+	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
+	(
+		text: string,
+		options: JavascriptProcessOptions,
+		kept?: KeptRead
+	): PreparedMinify;
+}
+
+/**
+ * Returns compiler or MultiCompiler.
+ */
+declare interface webpack {
+	/**
+	 * Returns the compiler object.
+	 */
+	(
+		options: Configuration,
+		callback: CallbackWebpack<Stats, void>
+	): null | Compiler;
+
+	/**
+	 * Returns the compiler object.
+	 */
+	(options: Configuration): Compiler;
+
+	/**
+	 * Returns the multi compiler object.
+	 */
+	(
+		options: MultiConfiguration,
+		callback: CallbackWebpack<MultiStats, void>
+	): null | MultiCompiler;
+
+	/**
+	 * Returns the multi compiler object.
+	 */
+	(options: MultiConfiguration): MultiCompiler;
 }
 
 export = exports;
