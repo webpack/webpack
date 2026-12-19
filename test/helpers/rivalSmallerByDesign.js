@@ -177,7 +177,6 @@ const BY_DESIGN = [
 			"terser compress: harmony/issue_t80",
 			"terser compress: reduce_vars/var_assign_5",
 			"swc minifier: fixture/issues/8161/input.js",
-			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/next/30498/1/input.js",
 			"swc minifier: fixture/projects/react/12/input.js",
 			"swc minifier: full/next-30498/1/input.js",
@@ -186,9 +185,6 @@ const BY_DESIGN = [
 			"swc exec: terser_reduce_vars_shorthand_proto_null",
 			"swc exec: terser_harmony_issue_t80",
 			"oxc minifier: peephole/minimize_conditions.rs:test_combine_ifs2:a65c42db",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_esm_minification_edge_cases:f254c905",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5",
 			"swc minifier: fixture/issues/string-from-char-code-uint16/input.js",
 			"terser compress: issue-368/collapse",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
@@ -245,7 +241,6 @@ const BY_DESIGN = [
 			"terser compress: async/async_function_declaration",
 			"terser compress: drop-unused/issue_3192",
 			"terser compress: numbers/unary_binary_parenthesis",
-			"terser compress: evaluate/issue_2207_3",
 			"terser compress: sequences/lift_sequences_4",
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/issues/9460/strict-mode/input.js",
@@ -303,18 +298,8 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"The if prints 3 bytes shorter than the && form, which gzips 2 bytes smaller.",
-		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
-	],
-	[
-		"OXC_SMALLER",
 		"Inside with (x), undefined can read x.undefined. The rival prints void 0 there.",
 		["oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881"]
-	],
-	[
-		"SWC_SMALLER",
-		"An empty array literal's read prints shorter than void 0, as webpack keeps it. The rival's repeated void 0 prints 2 bytes longer and gzips smaller.",
-		["swc minifier: fixture/member_expr/array_side_effects/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -796,11 +781,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"String.prototype can supply a getter for a. Folding both reads to NaN skips those calls.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"Subtracting a can run valueOf and change o.run. Inlining the subtraction reads the method too early.",
 		["terser compress: collapse_vars/issue_2364_5"]
 	],
@@ -964,20 +944,8 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Calling an async arrow directly saves 11 raw bytes but costs 6 gzip bytes here.",
-		["terser compress: properties/issue_2208_8"]
-	],
-	[
-		"OXC_SMALLER",
 		"Changing quotes, comparison order, assignment placement and local names saves 1 gzip byte at equal raw size.",
 		["swc minifier: fixture/issues/10473/input.js"]
-	],
-	[
-		"OXC_SMALLER",
-		"Joining declarations with comma expressions saves 4 raw bytes but costs 3 gzip bytes here.",
-		[
-			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js"
-		]
 	],
 	[
 		"OXC_SMALLER",
@@ -998,16 +966,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Replacing Number.MIN_VALUE with 5e-324 saves 10 raw bytes but costs 5 gzip bytes here.",
-		["terser compress: evaluate/issue_2207_3"]
-	],
-	[
-		"OXC_SMALLER",
-		"Replacing methods with arrows saves 12 raw bytes but costs 3 gzip bytes here.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"Reversing the typeof comparison saves 1 gzip byte at equal raw size.",
 		[
 			"oxc minifier: peephole/minimize_statements.rs:test_for_break_preserves_block_function_scope_in_module:b6a43d73"
@@ -1017,11 +975,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"Separate assignments and different local names cost one raw byte but save one gzip byte.",
 		["swc minifier: fixture/issues/6864/input.js"]
-	],
-	[
-		"OXC_SMALLER",
-		"The rival keeps method syntax and joins calls with throw. Its output costs seven raw bytes and saves three gzip bytes.",
-		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1037,11 +990,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Both forms use 250 raw bytes. Repeating 0/0 and -1/0 gzips to 145 bytes versus 148 with NaN and 1/-0.",
 		["swc minifier: fixture/non-finite-number-literals/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 419 bytes. Keeping expression statements separate saves two gzip bytes here.",
-		["swc minifier: fixture/issues/11684/identifier-aliases/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1067,13 +1015,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Joining declarations and negating function calls saves 8 raw bytes but costs 3 gzip bytes here.",
 		["swc minifier: fixture/issues/12222/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Joining declarations with comma expressions saves 4 raw bytes but costs 3 gzip bytes here.",
-		[
-			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js"
-		]
 	],
 	[
 		"SWC_SMALLER",
@@ -1117,21 +1058,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"The two guard forms use equal space. The choice of && or || changes gzip by one byte.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Using separate statements and 0/0 for NaN costs 2 raw bytes but saves 2 gzip bytes.",
-		["swc minifier: fixture/issues/non-finite-number-method-call/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"The arrow shortens the first foo method. Keeping both method headers alike costs raw bytes but compresses better.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"The call can install getters on Array.prototype or Object.prototype. Replacing the missing properties with undefined skips those getters.",
 		["swc minifier: fixture/member_expr/seq/input.js"]
 	],
@@ -1150,21 +1076,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/11730_class_expr/input.js",
 			"swc minifier: fixture/issues/11730/input.js"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		"The arrow shortens the iterator's next method. Repeating method syntax costs raw bytes but compresses better.",
-		["swc minifier: fixture/issues/12218/dynamic-spread/input.js"]
-	],
-	[
-		"OXC_SMALLER",
-		"Removing the first do loop saves raw bytes. Keeping its body wrapped repeats the next loop's syntax and compresses better.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"The arrow shortens the first foo method. Keeping both method headers alike costs raw bytes but compresses better.",
-		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1253,11 +1164,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Number converts a BigInt to a number. Unary plus throws on the same input.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"The shorter output omits the assignment to i. A later read must see the string bigint.",
 		["terser compress: typeof/typeof_evaluation"]
 	],
@@ -1273,11 +1179,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Dropping two unused constructor arguments saves four raw bytes. Here the repeated argument lists gzip one byte smaller.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"The asm.js body keeps the double initializer 0.0 and separate integer coercions. Rewriting them like the ordinary function makes the two bodies compress better together.",
 		["terser compress: asm/asm_mixed"]
 	],
@@ -1290,20 +1191,10 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Removing one-trip loops saves 41 raw bytes. Keeping the repeated do and while wrappers saves one gzip byte here.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"The comparison calls valueOf, which sets x to 1. Moving the earlier read of x after the comparison changes the second array element from undefined to 1.",
 		[
 			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		"Webpack keeps the read of the mutable script binding four in the computed key. With toplevel enabled it folds the key to 3.",
-		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1312,16 +1203,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/cycle-1/input.js",
 			"swc minifier: fixture/issues/cycle-2/input.js"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		"When _a is document.all, the loose null test evaluates b. The nullish coalescing operator skips b.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Webpack keeps the mutable script binding i in the case tests. With toplevel enabled it folds the switch to console.log(1).",
-		[]
 	],
 	[
 		"OXC_SMALLER",

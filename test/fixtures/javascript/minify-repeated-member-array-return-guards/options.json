@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "if_return": true
+    },
+    "mangle": false,
+    "format": {
+      "comments": "all"
+    },
+    "behavior": true
+  }
+]

@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the constructor aliases and effect helpers changes the source frequencies used to rank their names."
+	},
+	{
+		"relation": "second pass",
+		"contains": ".instance=new",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass keeps a statement boundary around the original constructor export/new pair. Alias reduction changes that pair shape in the emitted code, so reparsing joins the instance assignment back to the preceding expression chain without changing order."
+	}
+]

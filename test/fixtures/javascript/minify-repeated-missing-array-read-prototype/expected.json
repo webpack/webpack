@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the prototype getter control changes the frequencies used to rank the result binding and consumer function names."
+	}
+]

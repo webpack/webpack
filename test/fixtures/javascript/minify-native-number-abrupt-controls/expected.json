@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(){return\"custom\"}(-1)",
+		"presets": [
+			"default"
+		],
+		"why": "The original custom toFixed member read first prints as a call of its fixed-return function. Reparsing reduces that exposed call to custom and also sees the sole remaining digits-object read for collapse."
+	}
+]

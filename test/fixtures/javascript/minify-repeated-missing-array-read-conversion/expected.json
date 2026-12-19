@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the conversion guards changes the frequencies used to rank the consumer function, key object and saved conversion bindings."
+	}
+]

@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"unused": true,
+			"reduce_vars": false,
+			"passes": 10
+		},
+		"mangle": false
+	}
+]

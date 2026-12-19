@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Dropping the unreachable tails changes the frequencies used to rank the catch parameters."
+	}
+]

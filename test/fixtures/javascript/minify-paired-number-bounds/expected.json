@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "Number.MIN_VALUE",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass keeps MIN_VALUE beside its original adjacent MAX_VALUE call for gzip. Statement joining emits those calls in one sequence, so reparsing no longer sees the adjacent statement pair and folds MIN_VALUE to 5e-324."
+	}
+]

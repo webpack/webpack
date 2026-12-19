@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the repeated calls changes source frequencies, so the next mangling pass exchanges the retained callee parameters."
+	},
+	{
+		"relation": "second pass",
+		"contains": "e.step(2),e.step(2);return 5",
+		"presets": [
+			"default"
+		],
+		"why": "Collapsing the block-local aliases first leaves two calls followed by return 5 in blockScope. Reparsing sees that exposed terminal statement run and joins the calls into the return."
+	}
+]

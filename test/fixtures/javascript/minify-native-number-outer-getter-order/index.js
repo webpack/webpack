@@ -1,0 +1,1 @@
+var trace=[];var sink={get out(){trace.push("get");return function(){trace.push("outer")}}};try{sink.out(trace.push("first"),(1.23).toFixed(-1));trace.push("unreached")}catch(e){trace.push(e.name)}console.log(trace.join(","));

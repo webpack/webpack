@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_funcs": [
+				"unrelated"
+			]
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]
