@@ -15,5 +15,20 @@ module.exports = [
 				" {4}Used by 1 module\\(s\\), i\\. e\\.\\n" +
 				" {4}[^\\n]*[\\\\/]index\\.js$"
 		)
+	],
+	[
+		{ moduleName: /^\.\/file\.js\?Bb$/ },
+		new RegExp(
+			"Compare these module identifiers:\\n" +
+				"\\* [^\\n]*[\\\\/]file\\.js\\?Bb\\n" +
+				" {4}Used by 1 module\\(s\\), i\\. e\\.\\n" +
+				" {4}[^\\n]*[\\\\/]index\\.js\\n" +
+				"\\* [^\\n]*[\\\\/]file\\.js\\?bB\\n" +
+				" {4}Used by 1 module\\(s\\), i\\. e\\.\\n" +
+				" {4}[^\\n]*[\\\\/]index\\.js\\n" +
+				"\\* [^\\n]*[\\\\/]file\\.js\\?bb\\n" +
+				" {4}Used by 1 module\\(s\\), i\\. e\\.\\n" +
+				" {4}[^\\n]*[\\\\/]index\\.js$"
+		)
 	]
 ];
