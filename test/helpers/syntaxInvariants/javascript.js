@@ -1692,6 +1692,19 @@ const DENO_MODULE_RUN_WAIT = 1000;
 let behaviorRunner;
 
 /**
+ * Whether this thread is a behavior runner, which runs programs itself.
+ * @returns {boolean} true on a runner's thread
+ */
+const isBehaviorRunner = () => {
+	const { workerData } = require("worker_threads");
+	return (
+		workerData !== null &&
+		typeof workerData === "object" &&
+		workerData.behaviorRunner === true
+	);
+};
+
+/**
  * The code a behavior runner's thread runs: each message is a program, whether
  * it is a module and whether to watch the built-ins, answered once the word is flipped.
  * @returns {string} the worker's source
@@ -1726,7 +1739,7 @@ const threadBehavior = (code, module, watch) => {
 			eval: true,
 			// Without the flag's warning on every new thread.
 			execArgv: ["--experimental-vm-modules", "--no-warnings"],
-			workerData: { port: port2, answered },
+			workerData: { port: port2, answered, behaviorRunner: true },
 			transferList: [port2]
 		});
 		worker.unref();
@@ -1777,15 +1790,10 @@ const behaviorOf = (code, module, watch = false) => {
 	if (process.versions.bun !== undefined && MAKES_PROMISES.test(code)) {
 		return { transcript: undefined, patched: false };
 	}
-	// WHY: a program can switch off V8's fast paths for its whole isolate, which
-	// `delete` and a new context do not undo, so it runs on a thread of its own;
-	// Bun, whose engine has no such switch, runs scripts here.
-	if (
-		!require("worker_threads").isMainThread ||
-		(!module && process.versions.bun !== undefined)
-	) {
-		return behaviorHere(code, module, watch);
-	}
+	// WHY: a program can switch off the engine's fast paths for its whole thread,
+	// which `delete` and a new context do not undo, and under Bun the switch walks
+	// the thread's heap, so it runs on a thread of its own with a small heap.
+	if (isBehaviorRunner()) return behaviorHere(code, module, watch);
 	// Run without the flag, or by a runtime without `vm` modules, no module runs.
 	return !module || runsModules()
 		? threadBehavior(code, module, watch)
