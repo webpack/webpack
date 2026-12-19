@@ -40,6 +40,50 @@ const hashOnDisk = (file) => {
 };
 
 /**
+ * Lists the files under a compiler's context that its cached file system reports
+ * missing although they exist on disk, as a stale stat makes a resolve fail.
+ * @param {Compiler} compiler a watched compiler
+ * @returns {string[]} paths relative to the context
+ */
+const staleMissingFiles = (compiler) => {
+	const { context, inputFileSystem } = compiler;
+	if (!inputFileSystem || typeof inputFileSystem.statSync !== "function") {
+		return [];
+	}
+	const statSync = inputFileSystem.statSync.bind(inputFileSystem);
+	/** @type {string[]} */
+	const stale = [];
+	/** @type {string[]} */
+	const directories = [context];
+	let visited = 0;
+	while (directories.length > 0 && visited < 500) {
+		const directory = /** @type {string} */ (directories.pop());
+		/** @type {fs.Dirent[]} */
+		let entries;
+		try {
+			entries = fs.readdirSync(directory, { withFileTypes: true });
+		} catch (_err) {
+			continue;
+		}
+		for (const entry of entries) {
+			if (entry.name === "node_modules") continue;
+			const file = path.join(directory, entry.name);
+			visited++;
+			if (entry.isDirectory()) {
+				directories.push(file);
+				continue;
+			}
+			try {
+				statSync(file);
+			} catch (_err) {
+				stale.push(path.relative(context, file));
+			}
+		}
+	}
+	return stale;
+};
+
+/**
  * Records every build of the watched compilers until the next `reset`.
  * @param {Compiler[]} compilers the watched compilers
  * @returns {{ reset: () => void, describe: () => string, annotate: (error: ThrownValue) => void }} reset at each step's write, annotate a failure
@@ -114,7 +158,11 @@ const recordWatchBuilds = (compilers) => {
 				 */
 				const relative = (file) => path.relative(context, file);
 				lines.push(
-					`  compiler ${build.compilerIndex}, started ${build.startedAfter} ms after the write: modified ${JSON.stringify(build.modified.map(relative))}, removed ${JSON.stringify(build.removed.map(relative))}`
+					`  compiler ${build.compilerIndex}, started ${
+						build.startedAfter
+					} ms after the write: modified ${JSON.stringify(
+						build.modified.map(relative)
+					)}, removed ${JSON.stringify(build.removed.map(relative))}`
 				);
 				for (const [resource, hash] of build.read) {
 					const disk = hashOnDisk(resource);
@@ -125,6 +173,16 @@ const recordWatchBuilds = (compilers) => {
 					);
 				}
 				if (!build.finished) lines.push("    did not finish");
+			}
+			for (const [compilerIndex, compiler] of compilers.entries()) {
+				const stale = staleMissingFiles(compiler);
+				if (stale.length > 0) {
+					lines.push(
+						`  compiler ${compilerIndex} file system cache says missing, disk has: ${JSON.stringify(
+							stale
+						)}`
+					);
+				}
 			}
 			return lines.join("\n");
 		},
@@ -143,7 +201,9 @@ const recordWatchBuilds = (compilers) => {
 			// Jest prints `stack`, which V8 rendered with the old message and
 			// JavaScriptCore (Bun) renders without any message at all.
 			const frames = typeof stack === "string" ? stack.search(/\n\s+at /) : -1;
-			failure.stack = `${failure.name}: ${failure.message}${frames === -1 ? "" : /** @type {string} */ (stack).slice(frames)}`;
+			failure.stack = `${failure.name}: ${failure.message}${
+				frames === -1 ? "" : /** @type {string} */ (stack).slice(frames)
+			}`;
 		}
 	};
 };
