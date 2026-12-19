@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Speed up source map generation during JavaScript minification.
+Reduce repeated syntax tree searches and source map lookups during JavaScript minification.
