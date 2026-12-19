@@ -4119,7 +4119,7 @@ const describeViolation = ({
 	if (rule === "mutated shared" && site) {
 		return `the \`ReferenceCounted<T>\` value made here, Rust's \`Rc\`, was changed ${times(
 			objects
-		)} through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in an \`InteriorMutable<T>\` field`;
+		)} through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`RefCell<T>\` field`;
 	}
 	if (privateAccess) {
 		const { name, kind } = privateAccess;
@@ -4375,7 +4375,7 @@ const times = (count) =>
  */
 const immutable = (binding) =>
 	binding.moduleLevel
-		? "a module's own binding is Rust's `static`, changed only behind `InteriorMutable<T>`"
+		? "a module's own binding is Rust's `static`, changed only behind `RefCell<T>`"
 		: `${
 				binding.kind === "parameter" ? "a parameter" : "a binding"
 			} is immutable unless its type is \`Mutable<T>\``;
@@ -4392,7 +4392,7 @@ const describeBinding = (binding, rule, count) => {
 		return `${name} is a module's own binding declared \`Mutable<T>\`, Rust's \`static mut\`, and was changed ${plural(
 			count,
 			"time"
-		)} after its module loaded, which Rust allows only in \`unsafe\`; type it \`/** @type {InteriorMutable<T>} */\` instead, a \`static\` behind a \`Mutex\``;
+		)} after its module loaded, which Rust allows only in \`unsafe\`; type it \`/** @type {RefCell<T>} */\` instead, a \`static\` behind a \`Mutex\``;
 	}
 	const methods = [...binding.mutableCalls.keys()]
 		.map((method) => `\`${method}\``)
@@ -4407,7 +4407,7 @@ const describeBinding = (binding, rule, count) => {
 		return `${name} ${how} ${plural(
 			count,
 			"time"
-		)}, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in an \`InteriorMutable<T>\` field`;
+		)}, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
 	}
 	if (rule === "mutable call on immutable") {
 		const fix =
@@ -4415,7 +4415,7 @@ const describeBinding = (binding, rule, count) => {
 				? `type it \`@param {Mutable<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``
 				: binding.destructured
 					? `wrap the type of \`${binding.name}\` in \`Mutable<T>\` in the pattern's \`@type\``
-					: `declare \`/** @type {${binding.moduleLevel ? "InteriorMutable" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
+					: `declare \`/** @type {${binding.moduleLevel ? "RefCell" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
 		return binding.kind === "self"
 			? `\`${binding.owner}\` called ${methods}, which ${
 					binding.mutableCalls.size === 1 ? "takes" : "take"
@@ -4437,7 +4437,7 @@ const describeBinding = (binding, rule, count) => {
 		}\``;
 	}
 	// A module's own binding is Rust's `static`: safely changed only behind a `Mutex`.
-	let fix = `declare \`/** @type {${binding.moduleLevel ? "InteriorMutable" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
+	let fix = `declare \`/** @type {${binding.moduleLevel ? "RefCell" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
 	if (binding.kind === "parameter") {
 		fix = `type it \`@param {Mutable<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``;
 	} else if (binding.destructured) {

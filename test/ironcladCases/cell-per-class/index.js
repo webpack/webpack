@@ -6,7 +6,7 @@
 
 class Memo {
 	constructor() {
-		/** @type {InteriorMutable<Map<string, number>>} */
+		/** @type {RefCell<Map<string, number>>} */
 		this.cache = new Map();
 	}
 

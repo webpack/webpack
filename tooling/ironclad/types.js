@@ -190,18 +190,18 @@ const fileTypes = (filename) => {
 			compiledAs === null ? found[0] : compiledAs.typescript
 		);
 		if (compiledAs !== null) types.compiled.set(name[1], compiledAs.compiled);
-		// `@cell field`, or a field typed `InteriorMutable<T>`: Rust's `Cell`, a
+		// `@cell field`, or a field typed `RefCell<T>`: Rust's `Cell`, a
 		// field written through a shared borrow.
 		const cells = [
 			...[...comment.matchAll(/@cell\s+([A-Za-z_$][\w$]*)/g)].map(
 				(cell) => cell[1]
 			),
 			...[
-				...found[0].matchAll(/([A-Za-z_$][\w$]*)\??\s*:\s*InteriorMutable\s*</g)
+				...found[0].matchAll(/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g)
 			].map((cell) => cell[1]),
 			...[
 				...comment.matchAll(
-					/@property\s*\{\s*InteriorMutable\s*<[^\n]*\}=?\s*\[?([A-Za-z_$][\w$]*)/g
+					/@property\s*\{\s*(?:Ref)?Cell\s*<[^\n]*\}=?\s*\[?([A-Za-z_$][\w$]*)/g
 				)
 			].map((cell) => cell[1])
 		];

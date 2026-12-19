@@ -202,7 +202,7 @@ const annotationAt = (code, comments, position, field) => {
 	// `/** @type {Mutable<T>} */`: the marker its type's wrapper stands for.
 	markers.push(...typeMarkers(text));
 	const lifetime = LIFETIME_REGEXP.exec(text);
-	// `/** @type {InteriorMutable<T, "static">} */`: the lifetime its type names.
+	// `/** @type {RefCell<T, "static">} */`: the lifetime its type names.
 	const typedLifetime = lifetime ? lifetime[1] : typeLifetime(text);
 	if (markers.length === 0 && typedLifetime === null) return null;
 	return {

@@ -23,7 +23,7 @@ class Child extends Parent {
 		super();
 		/** @type {number[]} */
 		this.list = [];
-		/** @type {InteriorMutable<number[]>} */
+		/** @type {RefCell<number[]>} */
 		this.cache = [];
 		/** @type {RawPointer<number[]>} */
 		this.raw = [];

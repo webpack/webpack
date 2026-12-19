@@ -1830,7 +1830,6 @@ declare interface CappedSplit {
 	 */
 	modules: number;
 }
-type Cell<T> = undefined | T;
 type Child = string | Source | SourceLike;
 
 /**
@@ -38992,7 +38991,7 @@ declare abstract class StackedMap<K, V> {
 	 * nearest `Map`-bearing layer so repeated lookups (from this layer or any
 	 * sibling below that layer) answer with a single probe.
 	 */
-	get(item: K): Cell<V>;
+	get(item: K): StackedValue<V>;
 
 	/**
 	 * Returns the visible keys as an array after collapsing the stack.
@@ -39012,12 +39011,12 @@ declare abstract class StackedMap<K, V> {
 	/**
 	 * Returns visible key/value pairs using the external representation.
 	 */
-	asPairArray(): [K, Cell<V>][];
+	asPairArray(): [K, StackedValue<V>][];
 
 	/**
 	 * Returns the visible contents as a plain `Map`.
 	 */
-	asMap(): Map<K, Cell<V>>;
+	asMap(): Map<K, StackedValue<V>>;
 
 	/**
 	 * Returns the number of visible keys after collapsing the stack.
@@ -39030,6 +39029,7 @@ declare abstract class StackedMap<K, V> {
 	 */
 	createChild(): StackedMap<K, V>;
 }
+type StackedValue<T> = undefined | T;
 
 /**
  * Defines the object deserializer context type used by this module.

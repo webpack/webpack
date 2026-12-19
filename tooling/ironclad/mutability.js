@@ -167,7 +167,7 @@ const mutatingMethods = (sources) => {
 		for (const comment of comments) {
 			const text = code.slice(comment.start, comment.end);
 			for (const cell of text.matchAll(
-				/@cell[ \t]+([A-Za-z_$][\w$]*)|([A-Za-z_$][\w$]*)\??\s*:\s*InteriorMutable\s*</g
+				/@cell[ \t]+([A-Za-z_$][\w$]*)|([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
 			)) {
 				interiorFields.add(cell[1] || cell[2]);
 			}

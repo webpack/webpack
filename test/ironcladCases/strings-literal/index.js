@@ -1,9 +1,9 @@
 "use strict";
 
 // Literals live in the source already: storing them makes no new string.
-/** @type {InteriorMutable<Map<string, string>>} */
+/** @type {RefCell<Map<string, string>>} */
 const status = new Map();
-/** @type {InteriorMutable<string[]>} */
+/** @type {RefCell<string[]>} */
 const steps = [];
 
 module.exports.run = () => {

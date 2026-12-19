@@ -669,13 +669,14 @@ Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
 `{MutablyBorrowed<T>}` is `@borrowMut`, `{Mutable<T>}` is `@mut` and
 `{Owned<T>}` is `@move`; `/** @type {Mutable<T[]>} */ const x` is `let mut x`.
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, and a
-bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what `@returns` gives or a binding, `InteriorMutable<T, "static">`
+bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what `@returns` gives or a binding, `RefCell<T, "static">`
 as Rust's `static`; `Once<F>` is `@once`, Rust's `FnOnce`, and a closure
 cast `/** @type {Move<F>} */ (() => …)` is `/** @move */`, Rust's
 `move ||`. Wrappers nest, `Mutable<ReferenceCounted<T>>` as Rust's
 `let mut x: Rc<T>`, each one a marker. A
 field typed `RawPointer<T>` is `@unsafe`, `*mut T`, and one typed
-`InteriorMutable<T>`, in a class or a `@typedef`, is `@cell`; a class with
+`Cell<T>` (a string, number or boolean, replaced whole) or `RefCell<T>`
+(anything else), in a class or a `@typedef`, is `@cell`; a class with
 `@implements {Shared}` is `@shared`, Rust's `Rc`. A pattern's own type marks each
 name by its field, `/** @type {{ taken: Piece, span: Mutable<Span> }} */ const
 { taken, span }` as Rust's `let Rule { taken, mut span }`, its value keeping
@@ -685,7 +686,7 @@ and `@satisfies {Mutable<T>}` one whose literal keeps its own type.
 `declarations.d.ts` declares them for TypeScript, `Borrowed<T>` read-only
 all the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
 `ReadonlySet` inside), so `tsc` refuses a write through a borrow too, nested
-or not, but to a field typed `InteriorMutable<T>`, which `@cell` marks for
+or not, but to a field typed `Cell<T>` or `RefCell<T>`, which `@cell` marks for
 ironclad; a primitive, function, typed array or `RegExp` stays as it is, and
 `tsc` cannot tell a method that writes. The type generator leaves them out of
 `types.d.ts`.

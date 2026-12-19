@@ -8,7 +8,7 @@
  */
 const measure = (input) => input.size;
 
-/** @type {InteriorMutable<{ size: number }[]>} */
+/** @type {RefCell<{ size: number }[]>} */
 const owned = [];
 
 module.exports.run = () => {

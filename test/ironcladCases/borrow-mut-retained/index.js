@@ -1,7 +1,7 @@
 "use strict";
 
 // The borrower keeps what it was lent mutably.
-/** @type {InteriorMutable<number[][]>} */
+/** @type {RefCell<number[][]>} */
 const buffers = [];
 
 /**
