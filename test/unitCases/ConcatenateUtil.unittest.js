@@ -6,7 +6,7 @@
 
 const { fixture } = require("../helpers/fixture");
 
-const analyzeScope = require("../../lib/javascript/ScopeAnalyzer");
+const { analyzeScope } = require("../../lib/javascript/ScopeAnalyzer");
 const { parseProgram } = require("../../lib/javascript/syntax").parser;
 const {
 	getAllReferences,

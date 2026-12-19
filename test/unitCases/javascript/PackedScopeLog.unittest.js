@@ -6,7 +6,10 @@ const {
 	scopeLogOfEdited,
 	scopeLogOfSource
 } = require("../../../lib/javascript/PackedScopeLog");
-const analyzeScope = require("../../../lib/javascript/ScopeAnalyzer");
+const {
+	analyzeScope,
+	analyzeScopeLog
+} = require("../../../lib/javascript/ScopeAnalyzer");
 const {
 	insertedTextsOf,
 	replaceLogged
@@ -890,7 +893,7 @@ describe("PackedScopeLog", () => {
 			const original = fixture("javascript", source);
 			const { code, log } = mapEdits(original, edits, prefix, suffix);
 			expect(log).toBeDefined();
-			const analysis = analyzeScope.analyzeScopeLog(
+			const analysis = analyzeScopeLog(
 				/** @type {InstanceType<typeof ScopeLog>} */ (log),
 				0
 			);
@@ -924,10 +927,8 @@ describe("PackedScopeLog", () => {
 		const log = scopeLogOfEdited(packed, escaped, [], undefined, "", escaped);
 		expect(log).toBeDefined();
 		expect(
-			analyzeScope.analyzeScopeLog(
-				/** @type {InstanceType<typeof ScopeLog>} */ (log),
-				0
-			).moduleScope
+			analyzeScopeLog(/** @type {InstanceType<typeof ScopeLog>} */ (log), 0)
+				.moduleScope
 		).toEqual(analyzeParsed(escaped).moduleScope);
 	});
 
