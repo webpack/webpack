@@ -24324,10 +24324,6 @@ declare interface ManifestPluginOptions {
 	 */
 	serialize?: (manifest: ManifestObject) => string;
 }
-declare interface MapIterator<T> extends IteratorObject<T, undefined> {
-	[Symbol.iterator](): MapIterator<T>;
-	[Symbol.dispose](): void;
-}
 declare interface MapOptions {
 	/**
 	 * need columns?
@@ -36987,11 +36983,7 @@ declare interface SerializedArray {
 declare interface SerializedMap extends Map<
 	ComplexSerializableType,
 	ComplexSerializableType
-> {
-	[Symbol.iterator](): MapIterator<
-		[ComplexSerializableType, ComplexSerializableType]
-	>;
-}
+> {}
 type SerializedObject =
 	| object
 	| exports.KnownSerializedObjectTypes[keyof exports.KnownSerializedObjectTypes];
@@ -37006,12 +36998,7 @@ declare interface SerializedRecord {
 /**
  * A set the serializer writes.
  */
-declare interface SerializedSet extends Set<ComplexSerializableType> {
-	/**
-	 * Iterates over values in the set.
-	 */
-	[Symbol.iterator](): SetIterator<ComplexSerializableType>;
-}
+declare interface SerializedSet extends Set<ComplexSerializableType> {}
 
 /**
  * Represents Serializer.
