@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-  transition-property: margin-left;
+  transition-property: MARGIN-LEFT;
 }
 
 ```
@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transition-property:margin-left}
+a{transition-property:MARGIN-LEFT}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-  transition-property: inline-size;
+  transition-property: INLINE-SIZE;
 }
 
 ```
@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transition-property:inline-size}
+a{transition-property:INLINE-SIZE}
 ```
 
 ## prints {"mode":"copy"}: code

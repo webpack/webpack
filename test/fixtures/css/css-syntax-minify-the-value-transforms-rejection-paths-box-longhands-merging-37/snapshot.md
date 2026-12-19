@@ -22,7 +22,7 @@ Stylesheet[0,46]
 
 ```
 a {
-  transition: opacity 0.2s;
+  transition: Opacity 0.2s;
   transition-delay: 0.1s;
 }
 
@@ -31,7 +31,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transition:opacity.2s.1s}
+a{transition:Opacity.2s.1s}
 ```
 
 ## prints {"mode":"copy"}: code

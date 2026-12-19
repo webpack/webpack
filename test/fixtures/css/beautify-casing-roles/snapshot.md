@@ -197,7 +197,7 @@ a {
     INFINITE 1s 2,
     1s infinite INFINITE;
   transition:
-    opacity 1s ease,
+    OPACITY 1s ease,
     --MyProperty 2s allow-discrete;
   font: bold 400 12px BOLD;
   font: oblique 20deg 12px MyFont;
@@ -220,13 +220,13 @@ a:nth-child(2n + 01 of .OF#MyId):nth-child(odd of [title="OF"]):nth-child(2n of 
 ## prints {"mode":"minify"}: code
 
 ```
-a{font:700 400 12px BOLD;font:oblique 20deg 12px MyFont;font:16px/normal serif;font:16px Some SERIF;font:caption;transition:opacity 1s,--MyProperty 2s allow-discrete;animation:LINEAR 1s steps(2),1s linear MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) and (COLOR:RED) and (--Theme:RED 1px){a{color:red}}
+a{font:700 400 12px BOLD;font:oblique 20deg 12px MyFont;font:16px/normal serif;font:16px Some SERIF;font:caption;transition:OPACITY 1s,--MyProperty 2s allow-discrete;animation:LINEAR 1s steps(2),1s linear MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) and (COLOR:RED) and (--Theme:RED 1px){a{color:red}}
 ```
 
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-a{font:700 400 12px BOLD;font:oblique 20deg 12px MyFont;font:16px/normal serif;font:16px Some SERIF;font:caption;transition:opacity 1s,--MyProperty 2s allow-discrete;animation:LINEAR 1s steps(2),1s linear MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) and (COLOR:RED) and (--Theme:RED 1px){a{color:red}}
+a{font:700 400 12px BOLD;font:oblique 20deg 12px MyFont;font:16px/normal serif;font:16px Some SERIF;font:caption;transition:OPACITY 1s,--MyProperty 2s allow-discrete;animation:LINEAR 1s steps(2),1s linear MyAnimation,1s linear LINEAR,INFINITE 1s 2,1s infinite INFINITE}@supports(FONT-FAMILY:MyFont) and (COLOR:RED) and (--Theme:RED 1px){a{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code
