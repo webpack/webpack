@@ -5641,7 +5641,7 @@ describe("ironclad/ownership types", () => {
 			markers.typeMarkers("/** @type {Mutable<ReferenceCounted<T>>} */")
 		).toEqual(["mut", "shared"]);
 		expect(
-			markers.typeLifetime('/** @type {InteriorMutable<number[], "static">} */')
+			markers.typeLifetime('/** @type {RefCell<number[], "static">} */')
 		).toBe("'static");
 		expect(markers.typeLifetime("/** @type {Mutable<number[]>} */")).toBeNull();
 		expect(markers.lifetimeOf("Borrowed<Map<string, number>>")).toBeNull();
@@ -5714,8 +5714,11 @@ describe("ironclad/ownership types", () => {
 		expect(
 			markers.SHARED_CLASS_REGEXP.test("/**\n * @implements {Shared}\n */")
 		).toBe(true);
+		expect(markers.CELL_FIELD_REGEXP.test("/** @type {Cell<number>} */")).toBe(
+			true
+		);
 		expect(
-			markers.CELL_FIELD_REGEXP.test("/** @type {InteriorMutable<number>} */")
+			markers.CELL_FIELD_REGEXP.test("/** @type {RefCell<number[]>} */")
 		).toBe(true);
 		expect(
 			types.cellFields(
@@ -5868,7 +5871,7 @@ describe("ironclad/ownership types", () => {
 		expect([
 			withoutOwnership("Borrowed<Map<string, Node>>"),
 			withoutOwnership("MutablyBorrowed<Owned<T>>="),
-			withoutOwnership("InteriorMutable<boolean>"),
+			withoutOwnership("Cell<boolean>"),
 			// Two wrappers in a union are no one wrapper around it.
 			withoutOwnership("Borrowed<A> | Borrowed<B>")
 		]).toEqual([

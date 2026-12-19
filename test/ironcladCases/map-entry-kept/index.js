@@ -1,7 +1,7 @@
 "use strict";
 
 // A Map holds its values until they are deleted.
-/** @type {InteriorMutable<Map<number, { id: number }>>} */
+/** @type {RefCell<Map<number, { id: number }>>} */
 const registry = new Map();
 
 module.exports.run = () => {

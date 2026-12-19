@@ -1,7 +1,7 @@
 "use strict";
 
 // A WeakRef does not keep its target alive.
-/** @type {InteriorMutable<WeakRef<{ id: number }>[]>} */
+/** @type {RefCell<WeakRef<{ id: number }>[]>} */
 const refs = [];
 
 module.exports.run = () => {

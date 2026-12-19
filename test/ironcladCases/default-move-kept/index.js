@@ -2,7 +2,7 @@
 
 // No annotation, so `remember` takes `item` by value, as Rust would — and its
 // owner never lets go.
-/** @type {InteriorMutable<{ id: number }[]>} */
+/** @type {RefCell<{ id: number }[]>} */
 const remembered = [];
 
 /**

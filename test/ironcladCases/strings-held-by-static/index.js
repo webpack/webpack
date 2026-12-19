@@ -2,7 +2,7 @@
 
 // A module-level cache gains strings no registry can watch, and objects: both
 // are what a Rust `static` cache would hold, reported as warnings.
-/** @type {InteriorMutable<Map<string, string | { value: number }>>} */
+/** @type {RefCell<Map<string, string | { value: number }>>} */
 const cache = new Map();
 
 module.exports.run = () => {

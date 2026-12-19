@@ -1,7 +1,7 @@
 "use strict";
 
 // Every entry added during the run is deleted before it ends: nothing is held.
-/** @type {InteriorMutable<Map<string, string>>} */
+/** @type {RefCell<Map<string, string>>} */
 const cache = new Map();
 
 module.exports.run = () => {

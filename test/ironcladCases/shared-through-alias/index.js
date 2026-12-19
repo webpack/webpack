@@ -8,7 +8,7 @@
 class Node {
 	constructor() {
 		this.id = 0;
-		/** @type {InteriorMutable<number[]>} */
+		/** @type {RefCell<number[]>} */
 		this.seen = [];
 		this.children = [];
 	}

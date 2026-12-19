@@ -2217,7 +2217,7 @@ const checkNumbers = (code, filename, facts) => {
 			);
 		}
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
-		// `Borrowed<T>` and `InteriorMutable<T>` are `T`: their markers are read apart.
+		// `Borrowed<T>` and `RefCell<T>` are `T`: their markers are read apart.
 		const unwrappedOwnership = withoutOwnership(trimmed);
 		if (unwrappedOwnership !== trimmed) return typeIn(unwrappedOwnership);
 		const ownCompiled = compiledTypedefs.get(trimmed);

@@ -12,7 +12,7 @@ const END = 3;
 /** @typedef {{ start: number, count: number }} Span */
 /** @typedef {{ type: typeof WORD, text: string, span: Span }} WordToken */
 /**
- * @typedef {{ type: typeof MARK, text: string, closing?: InteriorMutable<boolean> }} MarkToken
+ * @typedef {{ type: typeof MARK, text: string, closing?: Cell<boolean> }} MarkToken
  * `closing` is marked through the token a reader is lent, as Rust's `Cell`
  */
 /** @typedef {{ type: i32 }} EndToken */

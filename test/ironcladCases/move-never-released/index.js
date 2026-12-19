@@ -1,7 +1,7 @@
 "use strict";
 
 // Disposing the owner forgets to release what was moved into it.
-/** @type {InteriorMutable<{ children: { id: number; }[]; closed: boolean; }>} */
+/** @type {RefCell<{ children: { id: number; }[]; closed: boolean; }>} */
 const owner = { children: /** @type {{ id: number }[]} */ ([]), closed: false };
 
 module.exports.run = () => {

@@ -82,7 +82,8 @@ const OWNERSHIP_TYPES = new Map([
 	["Owned", "move"],
 	["ReferenceCounted", "shared"],
 	["WeakReference", null],
-	["InteriorMutable", "cell"],
+	["Cell", "cell"],
+	["RefCell", "cell"],
 	["RawPointer", "unsafe"],
 	["Once", "once"],
 	["Move", "move"]
@@ -141,9 +142,9 @@ const SHARED_CLASS_REGEXP =
 const RAW_FIELD_REGEXP = /(?:^|[\s*])(?:@unsafe\b|@type\s*\{\s*RawPointer\s*<)/;
 
 // A field written through a shared borrow, Rust's `Cell`: `@cell`, or typed
-// `InteriorMutable<T>`.
+// `Cell<T>` or `RefCell<T>`.
 const CELL_FIELD_REGEXP =
-	/(?:^|[\s*])(?:@cell\b|@type\s*\{\s*InteriorMutable\s*<)/;
+	/(?:^|[\s*])(?:@cell\b|@type\s*\{\s*(?:Ref)?Cell\s*<)/;
 
 // `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
 // memory has no use for.

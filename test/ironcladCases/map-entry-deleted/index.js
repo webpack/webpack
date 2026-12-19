@@ -1,6 +1,6 @@
 "use strict";
 
-/** @type {InteriorMutable<Map<number, { id: number }>>} */
+/** @type {RefCell<Map<number, { id: number }>>} */
 const registry = new Map();
 
 module.exports.run = () => {

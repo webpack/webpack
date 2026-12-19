@@ -22,10 +22,17 @@ type f64 = number;
 
 // Ironclad's ownership, Rust's references and smart pointers, in types: what
 // TypeScript checks of each, and what the compiler reads it as.
-// A field Ironclad's `@cell` marks, Rust's `RefCell`: written through a borrow,
-// which `Borrowed<T>` leaves writable.
+// Rust's `Cell` and `RefCell`: a field or `static` written through a borrow,
+// which `Borrowed<T>` leaves writable. `Cell` holds a value replaced whole, a
+// string, number or boolean, as Rust's `Cell::get` needs `Copy`.
 declare const interiorMutableBrand: unique symbol;
-type InteriorMutable<T, _Lifetime extends string = never> = T & {
+type Cell<
+	T extends string | number | bigint | boolean | symbol | null | undefined,
+	_Lifetime extends string = never
+> = T & {
+	readonly [interiorMutableBrand]?: true;
+};
+type RefCell<T, _Lifetime extends string = never> = T & {
 	readonly [interiorMutableBrand]?: true;
 };
 type InteriorMutableKeys<T> = {
