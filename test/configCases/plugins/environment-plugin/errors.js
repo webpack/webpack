@@ -24,7 +24,11 @@ const modules = [
 		name: "ddd",
 		variables: [],
 		allowedErrors: [
-			[{ compilerPath: /ddd/ }, /DDD environment variable is undefined./]
+			[
+				{ compilerPath: /ddd/ },
+				/DDD environment variable is undefined./,
+				{ code: /^ERR_WEBPACK_ENV_VARIABLE_NOT_DEFINED$/ }
+			]
 		]
 	},
 	{
