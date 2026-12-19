@@ -166,3 +166,9 @@ console.log(`once`),function(callback){callback(),callback()}(()=>{console.log(`
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+console.log("once"),function(c){c(),c()}(()=>{console.log("twice")}),function(c){c=2,console.log(c,arguments[0])}(1);
+```
