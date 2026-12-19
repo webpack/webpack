@@ -181,7 +181,7 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
 
-**Plugins change the AST; the printer only lays it out**: copy writes the source, minify adds no optional whitespace, beautify uses only `printDoc` ([policy](./docs/syntax.md#print-modes-and-plugins)).
+**Plugins change the AST; the printer only lays it out** ([policy](./docs/syntax.md#print-modes-and-plugins)).
 
 **Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
 
@@ -213,7 +213,7 @@ Work waiting for the next breaking release is marked `// TODO in the next major 
 
 When the root cause is in a dependency (`watchpack`, `enhanced-resolve`, `webpack-sources`, …), **fix it there**: a PR to that repository with its own test, never a workaround here, which hides the bug from the package's other users. This repository's PR then only bumps the dependency to the release with the fix, plus a regression test showing the symptom gone. Only if the requester asks for a stopgap, open its comment with `// WORKAROUND(<package>):` naming the gap, so `grep -rn "WORKAROUND(" lib` lists what to remove after the bump.
 
-**Security stopgaps expire with the update that fixes them.** `osv-scanner.toml` (root and `tooling/comparison/*/`) ignores advisories with no reachable fix, and `package.json` `resolutions` forces patched versions. On every dependency update, re-run `yarn audit` (or `npm audit --package-lock-only` beside a `package-lock.json`) and delete each entry the update fixed or whose package left the lockfile.
+**Security stopgaps expire with the update that fixes them**: delete each `osv-scanner.toml` and `resolutions` entry it fixed ([how](./docs/code-style.md#security-stopgaps-expire-with-the-update-that-fixes-them)).
 
 ## Testing
 
@@ -343,12 +343,12 @@ Users measure a build tool by build time and peak heap. Much of `lib/` sits on p
 
 ### Startup cost
 
-Every process starts cold, and loading code is most of that start, so pay only for what this input and these options use:
+Pay at startup only for what this input and these options use ([details](./docs/performance.md#startup-cost)):
 
-- **Load on first use**: reach a module some inputs or options never need through one lazy accessor, not a top-of-file import.
-- **Keep cheap things light**: constants and option helpers callers need live apart from the heavy code that uses them.
-- **Turned-off work costs nothing**: build tables, regexes and closures on first use, not at load or construction.
-- **Prove it by counting** which modules a fresh process loads, not by timing it: CI's Module Loading report compares the counts with the base for each way webpack is used, and `yarn lint:module-loading` prints them and fails when a `lib/` file another package loads reaches `lib/index.js` (hand the package a function, not a path) or when using one language's syntax or minifier loads `lib/Compiler.js`.
+- **Load on first use**: a lazy accessor, not a top-of-file import.
+- **Keep cheap things light**: constants and option helpers apart from the heavy code.
+- **Turned-off work costs nothing**: build tables, regexes and closures on first use.
+- **Prove it by counting** loaded modules, not by timing: `yarn lint:module-loading`.
 
 ### Keep instance shapes stable
 

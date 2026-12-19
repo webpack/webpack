@@ -32,6 +32,25 @@ const minifyOnePass = (source, options) => {
 };
 
 /**
+ * Holds code to a gzip budget measured by Node.js zlib. Bun and Deno build zlib
+ * differently, so the same bytes compress to another length there.
+ * @param {string} code the minified code
+ * @param {number} limit the most gzip bytes allowed
+ * @returns {void}
+ */
+const expectGzipAtMost = (code, limit) => {
+	if (
+		process.versions.bun !== undefined ||
+		process.versions.deno !== undefined
+	) {
+		return;
+	}
+	expect(
+		require("zlib").gzipSync(code, { level: 9 }).length
+	).toBeLessThanOrEqual(limit);
+};
+
+/**
  * @param {string} code a program
  * @returns {string} what it prints, or the error it throws
  */
@@ -8725,9 +8744,7 @@ describe("gzip output choices", () => {
 		);
 		const options = { compress: {}, mangle: true, module: true, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
-		expect(
-			require("zlib").gzipSync(code, { level: 9 }).length
-		).toBeLessThanOrEqual(86);
+		expectGzipAtMost(code, 86);
 		expect(code.match(/\bconst /g)).toHaveLength(3);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -8774,9 +8791,7 @@ describe("gzip output choices", () => {
 		const source = fixture("javascript", "minify-nested-do-else-braces");
 		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
-		expect(
-			require("zlib").gzipSync(code, { level: 9 }).length
-		).toBeLessThanOrEqual(74);
+		expectGzipAtMost(code, 74);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -8844,9 +8859,7 @@ describe("gzip output choices", () => {
 		);
 		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
-		expect(
-			require("zlib").gzipSync(code, { level: 9 }).length
-		).toBeLessThanOrEqual(71);
+		expectGzipAtMost(code, 71);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -8879,9 +8892,7 @@ describe("gzip output choices", () => {
 		);
 		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
-		expect(
-			require("zlib").gzipSync(code, { level: 9 }).length
-		).toBeLessThanOrEqual(54);
+		expectGzipAtMost(code, 54);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -8958,9 +8969,7 @@ describe("spread call arguments", () => {
 		};
 		for (const [index, source] of sources.entries()) {
 			const { code } = minifyOnePass(source, options);
-			expect(
-				require("zlib").gzipSync(code, { level: 9 }).length
-			).toBeLessThanOrEqual(index === 0 ? 40 : 44);
+			expectGzipAtMost(code, index === 0 ? 40 : 44);
 			expect(
 				minifyOnePass(source, {
 					...options,
@@ -9729,9 +9738,7 @@ describe("call sequence gzip regressions", () => {
 			module: false,
 			format: { comments: false, shorthand: true }
 		}).code;
-		expect(
-			require("zlib").gzipSync(normalized, { level: 9 }).length
-		).toBeLessThanOrEqual(maximum);
+		expectGzipAtMost(normalized, maximum);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code

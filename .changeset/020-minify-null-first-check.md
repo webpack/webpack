@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep an assignment the minifier folds into a `null !== x` check.
+Fix minified `null` checks written `null` first or against an unbuilt regexp.
