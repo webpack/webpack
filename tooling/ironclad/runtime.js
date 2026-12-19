@@ -159,7 +159,7 @@
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
  * @property {(Misplaced | null)=} misplaced marker written where it means nothing
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
- * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
+ * @property {(Drop | null)=} drop class whose `[Symbol.dispose]()` was missed, repeated or followed by a use
  * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
  * @property {(Override | null)=} override method whose signature differs from the one it overrides
  * @property {(IgnoredError | null)=} ignoredError callback's error parameter never read
@@ -1864,13 +1864,13 @@ const defineClosure = (descriptor) => {
 };
 
 /**
- * A class with a `@drop` method, Rust's `impl Drop`.
+ * A class with a `[Symbol.dispose]()` method, Rust's `impl Drop`.
  * @typedef {object} Drop
  * @property {string} file file it is written in
  * @property {number} line 1-based line
  * @property {number} column 1-based column
  * @property {string} className the class
- * @property {string} method its `@drop` method
+ * @property {string} method its drop method as written, `[Symbol.dispose]`
  * @property {number} ran instances whose drop ran
  */
 
@@ -1919,7 +1919,7 @@ const defineDrop = (descriptor) => {
 
 /**
  * @template T
- * @param {T} type a class with a `@drop` method, once it exists
+ * @param {T} type a class with a `[Symbol.dispose]()` method, once it exists
  * @param {number} id its drop
  * @returns {T} `type` itself
  */
@@ -1934,7 +1934,7 @@ const dropType = (type, id) => {
 };
 
 /**
- * An instance made during a run of a class with a `@drop` method owes its drop.
+ * An instance made during a run of a class with a `[Symbol.dispose]()` method owes its drop.
  * @param {EXPECTED_OBJECT} object a fresh object
  * @param {number} site where it was made
  */
@@ -1956,7 +1956,7 @@ const watchDrop = (object, site) => {
 };
 
 /**
- * On entry to a `@drop` method.
+ * On entry to a `[Symbol.dispose]()` method.
  * @param {EXPECTED_OBJECT} instance `this`
  * @param {number} id its class's drop
  */
@@ -1975,7 +1975,7 @@ const dropRan = (instance, id) => {
 };
 
 /**
- * On entry to any other method of a class with a `@drop` method.
+ * On entry to any other method of a class with a `[Symbol.dispose]()` method.
  * @param {EXPECTED_OBJECT} instance `this`
  * @param {number} id its class's drop
  * @param {string} method the method entered
@@ -4065,7 +4065,7 @@ const MARKER_TYPES = new Map([
 /**
  * @param {string | null} kind a marker, as the tools spell it
  * @param {string | null} lifetime the lifetime written with it
- * @returns {string} the type it is written as and its lifetime, `Borrowed 'a`; a tag still written as one, `@drop`
+ * @returns {string} the type it is written as and its lifetime, `Borrowed 'a`; a tag still written as one, `@unsafe`
  */
 const markerLabel = (kind, lifetime) =>
 	[kind && (MARKER_TYPES.get(kind) || `@${kind}`), lifetime]
@@ -4165,15 +4165,15 @@ const describeViolation = ({
 		)}: a \`static mut\` it changes is not checked there, as in Rust's \`unsafe\``;
 	}
 	if (drop) {
-		const what = `\`${drop.method}\` (the \`@drop\` of \`${drop.className}\`)`;
+		const what = `\`${drop.method}()\``;
 		if (rule === "use after drop") {
 			const called = dropUse ? `\`${dropUse.method}\` was called on ` : "";
 			return `${called}an instance of \`${drop.className}\` ${
 				dropUse ? "" : "was used "
-			}${plural(objects, "time")} after ${what} ran; a dropped value cannot be used`;
+			}${plural(objects, "time")} after its ${what} ran; a dropped value cannot be used`;
 		}
 		if (rule === "dropped twice") {
-			return `${what} ran again on the same instance ${plural(
+			return `${what} of \`${drop.className}\` ran again on the same instance ${plural(
 				objects,
 				"time"
 			)}; a value is dropped once`;
@@ -4184,7 +4184,9 @@ const describeViolation = ({
 			objects === 1 ? "was" : "were"
 		} never dropped: ${what} did not run before ${
 			objects === 1 ? "it was" : "they were"
-		} let go of; call it when done with ${objects === 1 ? "it" : "them"}`;
+		} let go of; call \`x${drop.method}()\` when done with ${
+			objects === 1 ? "it" : "them"
+		}, or declare ${objects === 1 ? "it" : "them"} with \`using\``;
 	}
 	if (closure) {
 		return `a closure made here was called ${plural(

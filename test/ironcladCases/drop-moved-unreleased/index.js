@@ -10,8 +10,8 @@ class Watcher {
 		this.path = path;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 
 	/**
 	 * @returns {string} what it watches

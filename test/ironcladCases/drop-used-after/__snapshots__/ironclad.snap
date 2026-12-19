@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "drop-used-after/index.js
-  27:11  error[E0382]  \`poll\` was called on an instance of \`Watcher\` 3 times after \`close\` (the \`@drop\` of \`Watcher\`) ran; a dropped value cannot be used  use-after-drop
+  27:11  error[E0382]  \`poll\` was called on an instance of \`Watcher\` 3 times after its \`[Symbol.dispose]()\` ran; a dropped value cannot be used  use-after-drop
 
 ✖ 1 problem (1 error, 0 warnings)
 

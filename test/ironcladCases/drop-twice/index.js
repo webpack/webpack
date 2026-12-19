@@ -9,8 +9,8 @@ class Watcher {
 		this.path = path;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 
 	/**
 	 * @returns {string} what it watches
@@ -23,7 +23,7 @@ class Watcher {
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const watcher = new Watcher("src");
-		watcher.close();
-		watcher.close();
+		watcher[Symbol.dispose]();
+		watcher[Symbol.dispose]();
 	}
 };

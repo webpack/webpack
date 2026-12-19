@@ -27,8 +27,8 @@ class Watcher {
 		this.events[event & 3] += 1;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 }
 
 class Compilation {
@@ -78,7 +78,7 @@ function count(sizes) {
  */
 function finish(watcher) {
 	const path = watcher.poll();
-	watcher.close();
+	watcher[Symbol.dispose]();
 	return path;
 }
 
@@ -97,7 +97,7 @@ function watch(rounds) {
 			continue;
 		}
 		total += watcher.poll();
-		watcher.close();
+		watcher[Symbol.dispose]();
 	}
 	return total;
 }

@@ -1,8 +1,8 @@
 "use strict";
 
-// ironclad's `drop-missed`: a value with a `@drop` method let go without it.
-// Rust would drop it there; JavaScript never runs it, so the compiler asks for
-// the call, which keeps the compiled program equal to the JavaScript.
+// ironclad's `drop-missed`: a value with `[Symbol.dispose]()` let go without it.
+// Rust would drop it there; JavaScript runs it only by a call or `using`, so
+// the compiler asks for one, which keeps the compiled program equal to it.
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
@@ -14,8 +14,8 @@ class Watcher {
 		this.path = path;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 }
 
 /**
@@ -33,7 +33,7 @@ function dropMissed() {
  */
 function dropMissedOnOnePath(flag) {
 	const watcher = new Watcher(1);
-	if (flag > 0) watcher.close();
+	if (flag > 0) watcher[Symbol.dispose]();
 }
 
 /**
@@ -51,7 +51,7 @@ function movedInAndMissed(watcher) {
 function dropHonoured(flag) {
 	const watcher = new Watcher(1);
 	if (flag > 0) {
-		watcher.close();
+		watcher[Symbol.dispose]();
 	} else {
 		movedInAndMissed(watcher);
 	}

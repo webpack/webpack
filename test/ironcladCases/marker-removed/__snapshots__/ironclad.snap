@@ -7,15 +7,16 @@ exports[`ironclad 1`] = `
   9:4    error         \`@outlives\` is gone: name the bound in the lifetime, \`Borrowed<T, \\"a: b\\">\`                                                                                       removed-marker
   13:22  error[E0594]  \`output\` was written through 3 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} output\` in the JSDoc of \`fill\`  mutated-immutable
   17:5   error         \`@shared\` is gone: write \`@implements {Shared}\` on the class, or type it \`ReferenceCounted<T>\`                                                                   removed-marker
+  17:13  error         \`@drop\` is gone: write the method as \`[Symbol.dispose]() {…}\`, run by \`x[Symbol.dispose]()\` or by \`using x = …\` at the scope's end                               removed-marker
   22:7   error         \`@mut\` is gone: type it \`Mutable<T>\`                                                                                                                             removed-marker
   24:7   error         \`@cell\` is gone: type it \`Cell<T>\` for a string, number or boolean, else \`RefCell<T>\`                                                                            removed-marker
   24:13  error         \`@once\` is gone: type it \`Once<F>\`                                                                                                                               removed-marker
   24:19  error         \`@m\` is gone: type it \`Owned<T>\`, or cast a closure to \`Move<F>\`                                                                                                 removed-marker
 
-✖ 9 problems (9 errors, 0 warnings)
+✖ 10 problems (10 errors, 0 warnings)
 
 --details
-removed marker: 8 markers at 8 comments
+removed marker: 9 markers at 9 comments
 mutated immutable [E0594]: 3 objects at 1 binding
 
 function    parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict

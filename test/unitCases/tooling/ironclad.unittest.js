@@ -521,6 +521,17 @@ describe("ironclad/instrument", () => {
 const describeOnNode =
 	"Bun" in globalThis || "Deno" in globalThis ? describe.skip : describe;
 
+// Node.js parses `using` from 24 on: a case running it is skipped before.
+const parsesUsing = (() => {
+	try {
+		new Function("{ using x = null; }");
+		return true;
+	} catch (_err) {
+		return false;
+	}
+})();
+const itParsingUsing = parsesUsing ? it : it.skip;
+
 describeOnNode("ironclad/lifetimes", () => {
 	const fs = require("fs");
 	const path = require("path");
@@ -586,7 +597,7 @@ describeOnNode("ironclad/lifetimes", () => {
 	const codesByCase = new Map();
 
 	for (const name of fs.readdirSync(CASES).sort()) {
-		it(name, async () => {
+		(name.startsWith("using-") ? itParsingUsing : it)(name, async () => {
 			const file = `${name}/index.js`;
 			const result = await ironcladRuntime.audit(
 				/** @type {Fixture} */ (load(file).exports)
@@ -647,9 +658,12 @@ describeOnNode("ironclad/lifetimes", () => {
 
 	for (const name of fs.readdirSync(CASES).sort()) {
 		if (!fs.existsSync(path.join(CASES, name, "main.rs"))) continue;
-		itWithRustc(`${name} matches rustc`, () => {
-			expect(rustcCodes(name)).toEqual(codesByCase.get(name));
-		});
+		(name.startsWith("using-") && !parsesUsing ? it.skip : itWithRustc)(
+			`${name} matches rustc`,
+			() => {
+				expect(rustcCodes(name)).toEqual(codesByCase.get(name));
+			}
+		);
 	}
 });
 
@@ -748,7 +762,7 @@ describeOnNode("ironclad/drop uses", () => {
 			column: 1,
 			file: "probe.js",
 			line: 1,
-			method: "close"
+			method: "[Symbol.dispose]"
 		});
 		const instance = {};
 		const baseline = ironcladRuntime.checkpoint();
@@ -1227,7 +1241,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:61:1: a class may extend only a class of the program",
 				"refused-arrays.js:71:3: `Counter` is left out: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:81:2: only constructors and methods are supported in a class yet",
-				"refused-arrays.js:114:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
+				"refused-arrays.js:114:1: the field `closer` holds a value with `[Symbol.dispose]()`, which only its holder's `[Symbol.dispose]()` could run: not supported yet",
 				"refused-arrays.js:149:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:157:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:165:9: CallExpression is not supported yet",
@@ -4021,7 +4035,7 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
-	it("refuses a `Shared` class extending one that is not, or with a `@drop` method", async () => {
+	it("refuses a `Shared` class extending one that is not, or with a `[Symbol.dispose]()` method", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const filename = path.join(
 			__dirname,
@@ -4063,14 +4077,13 @@ describe("ironclad/compiled programs", () => {
 					"class Held {",
 					"	/**",
 					"	 * @returns {void}",
-					"	 * @drop",
 					"	 */",
-					"	close() {}",
+					"	[Symbol.dispose]() {}",
 					"}"
 				].join("\n")
 			)
 		).rejects.toThrow(
-			"the class `Held` implements `Shared` and has a `@drop` method: its last holder frees it"
+			"the class `Held` implements `Shared` and has a `[Symbol.dispose]()` method: its last holder frees it"
 		);
 	});
 
@@ -5953,23 +5966,25 @@ describe("ironclad/drops", () => {
 		formatMismatch
 	} = require("../../../tooling/ironclad/compare");
 
-	it("asks for each `@drop` JavaScript would never run, on every path", async () => {
+	it("asks for each drop JavaScript would never run, on every path", async () => {
 		const file = path.join(
 			__dirname,
 			"../../fixtures/ironclad-borrows/missed.js"
 		);
+		const missed =
+			"error[drop-missed]: `watcher` is let go on some path without being dropped: JavaScript runs `[Symbol.dispose]()` only where told, so call `watcher[Symbol.dispose]()` or declare `using watcher = …`";
 		await expect(
 			compile(fs.readFileSync(file, "utf8"), "missed.js", file)
 		).rejects.toThrow(
 			[
-				"missed.js:26:8: error[drop-missed]: `watcher` is let go on some path without `close()`: JavaScript never runs a `@drop` method itself, so call it",
-				"missed.js:35:8: error[drop-missed]: `watcher` is let go on some path without `close()`: JavaScript never runs a `@drop` method itself, so call it",
-				"missed.js:43:27: error[drop-missed]: `watcher` is let go on some path without `close()`: JavaScript never runs a `@drop` method itself, so call it"
+				`missed.js:26:8: ${missed}`,
+				`missed.js:35:8: ${missed}`,
+				`missed.js:43:27: ${missed}`
 			].join("\n")
 		);
 	});
 
-	it("runs `@drop` methods where the program calls them, frees owning fields, and leaks nothing", async () => {
+	it("runs `[Symbol.dispose]()` where the program calls it, frees owning fields, and leaks nothing", async () => {
 		const file = path.join(
 			__dirname,
 			"../../fixtures/ironclad-programs/drops.js"
@@ -5984,6 +5999,55 @@ describe("ironclad/drops", () => {
 				])
 			).map(formatMismatch)
 		).toEqual([]);
+	});
+
+	itParsingUsing(
+		"drops what `using` declares at each exit of its block, the last first, as Node.js does",
+		async () => {
+			const file = path.join(
+				__dirname,
+				"../../fixtures/ironclad-programs/using.js"
+			);
+			expect(
+				(
+					await compare(file, [
+						["nested", []],
+						["early", [0]],
+						["early", [1]],
+						["thrown", [0]],
+						["thrown", [1]],
+						["loop", [3]],
+						["loop", [9]],
+						["movedIn", []]
+					])
+				).map(formatMismatch)
+			).toEqual([]);
+		}
+	);
+
+	it("refuses moving out of a `using` binding or dropping it by hand, `using` of what it cannot drop, and in a `for…of` head", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-using.js"
+		);
+		const moved =
+			"error[E0505]: cannot move out of `guard`: `using` drops it at the end of its scope whatever holds it then, so lend it instead";
+		const taken =
+			"`using` takes an instance of a class with `[Symbol.dispose]()`, made or moved in where it is declared";
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "refused-using.js", file)
+		).rejects.toThrow(
+			[
+				`refused-using.js:43:9: ${moved}`,
+				`refused-using.js:51:14: ${moved}`,
+				`refused-using.js:60:17: ${moved}`,
+				`refused-using.js:80:10: ${moved}`,
+				`refused-using.js:90:8: ${taken}`,
+				`refused-using.js:111:8: ${taken}`,
+				"refused-using.js:119:2: error[E0505]: cannot drop `guard` here: `using` drops it at the end of its scope, so it would be dropped twice",
+				"refused-using.js:127:7: VariableDeclaration is not supported yet"
+			].join("\n")
+		);
 	});
 });
 

@@ -50,8 +50,8 @@ class Watcher {
 		return this.path;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 }
 
 /**
@@ -252,8 +252,8 @@ function writeNotMutable() {
  */
 function dropTwice() {
 	const watcher = new Watcher(1);
-	watcher.close();
-	watcher.close();
+	watcher[Symbol.dispose]();
+	watcher[Symbol.dispose]();
 }
 
 /**
@@ -261,7 +261,7 @@ function dropTwice() {
  */
 function dropUsedAfter() {
 	const watcher = new Watcher(2);
-	watcher.close();
+	watcher[Symbol.dispose]();
 	return watcher.poll();
 }
 

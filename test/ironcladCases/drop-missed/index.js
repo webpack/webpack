@@ -1,7 +1,7 @@
 "use strict";
 
-// Rust's `Drop` runs when its owner lets go; JavaScript never runs it, so a
-// `@drop` method that never ran is a missed cleanup: a handle left open.
+// Rust's `Drop` runs when its owner lets go; JavaScript runs it only by a call
+// or `using`, so one that never ran is a missed cleanup: a handle left open.
 class Watcher {
 	/**
 	 * @param {string} path what it watches
@@ -10,8 +10,8 @@ class Watcher {
 		this.path = path;
 	}
 
-	/** @drop */
-	close() {}
+	/** Rust's `impl Drop`, run by `x[Symbol.dispose]()`. */
+	[Symbol.dispose]() {}
 
 	/**
 	 * @returns {string} what it watches

@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"no problems
+
+--details
+no violations
+
+function           parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+14:14 constructor  path       move (default)  36     0       0          -        0          0                -                    released
+35:18 inspect      watcher    Borrowed        15     15      0          0        0          0                -                    ended
+41:16 leave        early      move (default)  6      0       0          -        0          0                -                    released
+
+site   kind             marker  allocated  alive after run  alive after dispose  verdict
+42:16  NewExpression    -       6          0                -                    freed
+44:17  NewExpression    -       6          0                -                    freed
+47:15  NewExpression    -       3          0                -                    freed
+55:16  NewExpression    -       3          0                -                    freed
+56:17  NewExpression    -       3          0                -                    freed
+57:8   NewExpression    -       3          0                -                    freed
+70:22  ArrayExpression  -       3          0                -                    freed
+71:20  NewExpression    -       9          0                -                    freed
+76:25  ArrayExpression  -       3          0                -                    freed
+76:26  NewExpression    -       3          0                -                    freed
+79:24  NewExpression    -       3          0                -                    freed"
+`;
