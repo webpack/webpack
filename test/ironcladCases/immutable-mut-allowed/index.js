@@ -1,6 +1,6 @@
 "use strict";
 
-// `@mut` is Rust's `let mut`: the value may be written to.
+// `Mutable<T>` is Rust's `let mut`: the value may be written to.
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		/** @type {Mutable<(number | string)[]>} */

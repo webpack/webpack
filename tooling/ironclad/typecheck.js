@@ -17,14 +17,13 @@ const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const { implementedClass, withImplBlocks } = require("./impls");
 const {
-	MARKER_REGEXP,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
 	compiledAsOf,
 	compiledValues,
 	fieldMarker,
-	marker,
 	namedMarkers,
+	removedMarkers,
 	typeMarkers,
 	withoutOwnership
 } = require("./markers");
@@ -86,7 +85,7 @@ const overloadsBefore = (code, comments, position) => {
 };
 
 /**
- * Every comment run up against a declaration counts, a marker's own beside
+ * Every comment run up against a declaration counts, a type's own beside
  * its JSDoc's, as `instrument.js` reads them.
  * @param {string} code the source
  * @param {{ type: string, start: number, end: number }[]} comments its comments, in order
@@ -110,15 +109,11 @@ const markedMut = (code, comments, position, wanted, init) => {
 			break;
 		}
 	}
-	const markers = new RegExp(MARKER_REGEXP.source, "g");
 	for (let index = comments.length - 1; index >= 0; index--) {
 		const comment = comments[index];
 		if (comment.end > position) continue;
 		if (!/^\s*$/.test(code.slice(comment.end, position))) return false;
 		const text = code.slice(comment.start, comment.end);
-		for (const found of text.matchAll(markers)) {
-			if (marker(found[1]) === wanted) return true;
-		}
 		if (typeMarkers(text).includes(wanted)) return true;
 		position = comment.start;
 	}
@@ -311,7 +306,8 @@ const RULES = {
 	"mismatched-types":
 		"a value assigned, passed or returned needs its target's type",
 	"literal-out-of-range": "a literal needs to fit in its type",
-	"condition-not-bool": "a condition needs a value; `void` has no truth"
+	"condition-not-bool": "a condition needs a value; `void` has no truth",
+	"removed-marker": "an ownership tag a type replaced is refused"
 };
 
 /** @typedef {keyof typeof RULES} Rule */
@@ -345,8 +341,8 @@ const isPropertyName = (site) => {
  * @typedef {object} Signature
  * @property {(string | null)[]} parameters each parameter's type
  * @property {string | null} returns its return type
- * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `@borrow` or `@borrowMut` names it, mutable when `@mut` does
- * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `@mut this`, or a constructor
+ * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `Borrowed<T>` or `MutablyBorrowed<T>` names it, mutable when `Mutable<T>` does
+ * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `&mut self`, or a constructor
  * @property {boolean} drops whether a method is its class's `@drop`, which consumes the instance
  * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
@@ -895,7 +891,7 @@ const RECORD_SHAPES = new Map();
 // leaves out the others' fields, which code reads only after testing the member.
 /** @type {Set<string>} */
 const LAYOUTS = new Set();
-// Each record's field its `@typedef` marks `@cell`, `record#3.done`: Rust's
+// Each record's field its `@typedef` marks `RefCell<T>`, `record#3.done`: Rust's
 // `Cell`, a number or boolean written through a shared borrow.
 /** @type {Set<string>} */
 const CELL_FIELDS = new Set();
@@ -1341,14 +1337,14 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, Map<string, string | null>>} classes each top-level class's fields and their types, its base's first, then in the order its constructor sets them, by class name
  * @property {Map<string, string>} parents each class that extends another, with the class it extends
  * @property {Map<string, Map<string, HostMember>>} hosts each object type a host passes in, a `@typedef {object}`, with each property code reads, by type name
- * @property {Set<string>} mutable each binding declared `@mut`, by its `start:end` range
- * @property {Set<string>} lentMutably each binding declared `@bm`, Rust's `let b = &mut x.field`, by its `start:end` range
+ * @property {Set<string>} mutable each binding declared `Mutable<T>`, by its `start:end` range
+ * @property {Set<string>} lentMutably each binding declared `MutablyBorrowed<T>`, Rust's `let b = &mut x.field`, by its `start:end` range
  * @property {Map<string, string | null>} constants each top-level constant's type by name, an enum member's as `Enum.member`
  * @property {Map<string, { filename: string, name: string }>} origins each name another file declares, with that file and the name it has there
  * @property {Map<string, Specialization[]>} specializations each function written with `@overload`s, its copies, by name
  * @property {Map<string, string>} calls each call of such a function, by its `start:end` range, after `name#k@` in a copy, with the copy it calls
  * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
- * @property {Set<string>} shared each class marked `@shared`, whose instances are counted as Rust's `Rc<T>`
+ * @property {Set<string>} shared each class marked `Shared`, whose instances are counted as Rust's `Rc<T>`
  * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
  * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
  * @property {Set<string>} diverging each `return f()` of a call that never returns, by the call's `start:end` range
@@ -2850,7 +2846,7 @@ const checkNumbers = (code, filename, facts) => {
 
 	/**
 	 * @param {string} record a record's class
-	 * @param {Set<string>} cells the fields a `@typedef` marks `@cell`
+	 * @param {Set<string>} cells the fields a `@typedef` marks `RefCell<T>`
 	 */
 	const markCells = (record, cells) => {
 		const fields = /** @type {Map<string, string | null>} */ (
@@ -3422,7 +3418,7 @@ const checkNumbers = (code, filename, facts) => {
 		slotTypes.set(`$${slot[3]}`, slot[1] || slot[2]);
 	}
 
-	// A method that writes `this` takes it as `&mut self`, with no `@mut this` written.
+	// A method that writes `this` takes it as `&mut self`, inferred from its body.
 	const mutating = mutatingMethodsOf(code, filename);
 	eachFunction((site, fn, name, doc, thisType) => {
 		const { signature } = signatureOf(site, fn, doc);
@@ -3582,7 +3578,7 @@ const checkNumbers = (code, filename, facts) => {
 		.process(code, { sourceType: "script" });
 
 	// An override written with `number` where what it overrides has an integer,
-	// or without its `@mut this`, takes that signature, as a Rust trait's impl does.
+	// or without its `&mut self`, takes that signature, as a Rust trait's impl does.
 	for (const [name, signature] of signatures) {
 		const dot = name.indexOf(".");
 		if (dot === -1 || name.endsWith(".constructor") || name.includes(":")) {
@@ -3999,7 +3995,7 @@ const checkNumbers = (code, filename, facts) => {
 						constants.set(site.name(id), type);
 						if (facts) {
 							facts.types.set(rangeKey(site, id), type);
-							// `@mut` on a module's own binding is Rust's `static mut`.
+							// `Mutable<T>` on a module's own binding is Rust's `static mut`.
 							if (
 								markedMut(
 									code,
@@ -6736,7 +6732,7 @@ const checkNumbers = (code, filename, facts) => {
 					report(
 						"mismatched-types",
 						site.start(fn),
-						`\`${site.name(fn)}\` is given items lent: it needs \`@borrow\` on its parameter`
+						`\`${site.name(fn)}\` is given items lent: it needs its parameter typed \`Borrowed<T>\``
 					);
 				}
 			}
@@ -7406,6 +7402,18 @@ const checkSubset = (code, filename, facts) => {
 			declaration.kind === "parameter" ? "typed-parameter" : "typed-return";
 		const { line, column } = declaration;
 		problems.push({ rule, line, column, message: RULES[rule] });
+	}
+
+	for (const block of code.matchAll(/\/\*\*(?:[^*]|\*(?!\/))*\*\//g)) {
+		for (const { tag, at, hint } of removedMarkers(block[0])) {
+			const { line, column } = locations.get(block.index + at);
+			problems.push({
+				rule: "removed-marker",
+				line,
+				column: column + 1,
+				message: `\`${tag}\` is gone: ${hint}`
+			});
+		}
 	}
 
 	/**

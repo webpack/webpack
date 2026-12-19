@@ -29,8 +29,8 @@ const {
 	STATIC_LIFETIME,
 	fieldMarker,
 	lifetimeOf,
-	marker,
 	namedMarkers,
+	removedMarkers,
 	typeFieldMarker,
 	typeLifetime,
 	typeMarker,
@@ -126,7 +126,7 @@ const isMethodBody = (site) => {
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
 /** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, borrowedMut: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
 
-// Every marker in a comment, where `@move @mut` writes two.
+// Every marker tag in a comment, where `@unsafe @drop` writes two.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
 
 /**
@@ -171,7 +171,7 @@ const jsdocType = (text, tag, name) => {
  * @returns {Annotation | null} marker and lifetime written immediately before it
  */
 const annotationAt = (code, comments, position, field) => {
-	// Every comment run up against the site counts: `/** 'static */ /** @mut */`.
+	// Every comment run up against the site counts: `/** 'static */ /** @type {T} */`.
 	let text = "";
 	let edge = position;
 	for (let index = comments.length - 1; index >= 0; index--) {
@@ -193,12 +193,12 @@ const annotationAt = (code, comments, position, field) => {
 				};
 	}
 	const markers = allMatches(ALL_MARKERS_REGEXP, text)
-		// `@once done` names a parameter of the function the comment documents.
+		// `@unsafe p` names a parameter of the function the comment documents.
 		.filter(
 			(match) =>
 				!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
 		)
-		.map((match) => marker(match[1]));
+		.map((match) => match[1]);
 	// `/** @type {Mutable<T>} */`: the marker its type's wrapper stands for.
 	markers.push(...typeMarkers(text));
 	const lifetime = LIFETIME_REGEXP.exec(text);
@@ -214,10 +214,9 @@ const annotationAt = (code, comments, position, field) => {
 
 /**
  * @param {string} text a JSDoc comment's text
- * @returns {boolean} whether it says `@move` of the function itself, Rust's `move ||`
+ * @returns {boolean} whether it types the function itself `Move<F>`, Rust's `move ||`
  */
-const hasMoveMarker = (text) =>
-	hasMarker(text, "move") || typeMarker(text) === "move";
+const hasMoveMarker = (text) => typeMarker(text) === "move";
 
 /**
  * @param {string} text a JSDoc comment's text
@@ -227,7 +226,7 @@ const hasMoveMarker = (text) =>
 const hasMarker = (text, kind) =>
 	allMatches(ALL_MARKERS_REGEXP, text).some(
 		(match) =>
-			marker(match[1]) === kind &&
+			match[1] === kind &&
 			!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
 	);
 
@@ -264,8 +263,8 @@ const classOfMethod = (site) => {
 };
 
 /**
- * `/** @move *\/ const a = {}` marks the statement, not the expression, so the
- * declaration is where the marker has to be looked for as well.
+ * A type before `const a = {}`, `Owned<T>`, marks the statement, not the
+ * expression, so the declaration is where the marker has to be looked for as well.
  * @param {JavascriptPath} site path at an allocation
  * @returns {number} offset of the declaration that introduces it, else its own
  */
@@ -333,9 +332,6 @@ const FUNCTION_HOLDERS = new Set([
 // Lifetimes named on `@returns`, with its `{type}` dropped so `{'a' | 'b'}` reads as types.
 const RETURNS_REGEXP = /@returns?\b([^\n]*)/g;
 const RETURN_LIFETIME_REGEXP = /'[A-Za-z_$][\w$]*/g;
-// `@outlives 'a 'b`: Rust's bound `'a: 'b`.
-const OUTLIVES_REGEXP =
-	/(?:^|[\s*])@outlives[ \t]+('[A-Za-z_$][\w$]*)[ \t]+('[A-Za-z_$][\w$]*)/g;
 
 /**
  * @param {RegExp} regexp a global regexp
@@ -712,7 +708,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
  * @property {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
  * @property {Set<number>} arguments where each identifier passed as a call's argument starts
- * @property {Map<number, BorrowDeclaration>} borrowDeclarations each `const b = x.path` marked `@b`, and each `b = f(x)`, by where `b` starts
+ * @property {Map<number, BorrowDeclaration>} borrowDeclarations each `const b = x.path` marked `Borrowed<T>`, and each `b = f(x)`, by where `b` starts
  * @property {[number, number][]} loops where each loop starts and ends
  * @property {[number, number, number, number][]} arms each branch arm, `[group, arm, start, end]`: an `if`'s or `?:`'s two sides, a `switch`'s cases
  * @property {[number, number][]} exits where each `return` and `throw` starts and ends
@@ -720,12 +716,12 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, number>} blockEnds where each node that can open a scope ends, by where it starts
  * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
- * @property {Set<number>} moveClosures where each function marked `@move`, Rust's `move ||`, starts
+ * @property {Set<number>} moveClosures where each function marked `Move<F>`, Rust's `move ||`, starts
  * @property {Map<number, string>} dropMethods each class with a `@drop` method, by where the class starts, to that method's name
  * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
- * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `@cell` field, by where it starts
+ * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `RefCell<T>` field, by where it starts
  * @property {Set<number>} errorParameters where each callback's first parameter named `err` or `error` starts
  * @property {Set<number>} writtenThrough where each name a member assignment, update or `delete` writes through starts
  * @property {Set<number>} calledThrough where each name a method call is made through starts
@@ -736,22 +732,22 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
 
 /**
  * A class's members named `_x`, private by webpack's convention: Rust's
- * fields and methods without `pub`; and its fields declared `@cell`.
+ * fields and methods without `pub`; and its fields declared `RefCell<T>`.
  * @typedef {object} ClassMembers
  * @property {Map<string, "field" | "method">} instance private on its instances
  * @property {Map<string, "field" | "method">} statics private on the class itself
- * @property {Set<string>} cells its instances' fields declared `@cell`
+ * @property {Set<string>} cells its instances' fields declared `RefCell<T>`
  */
 
 /**
- * `/** @b *\/ const b = x.path`, Rust's `let b = &x.path;` — or `b = f(x)`,
+ * `const b = x.path` typed `Borrowed<T>`, Rust's `let b = &x.path;` — or `b = f(x)`,
  * which borrows `x` when `f` hands back a borrow of it.
  * @typedef {object} BorrowDeclaration
  * @property {{ start: number, path: string, method: number }[]} owners each `x` it may borrow from, the path, and for `this` the method it is in (-1 otherwise)
- * @property {boolean} mutable whether it is `@bm`, Rust's `&mut`
+ * @property {boolean} mutable whether it is `MutablyBorrowed<T>`, Rust's `&mut`
  * @property {string} text the borrowed expression as written
  * @property {number} end where the declaration or assignment ends, and the borrow begins
- * @property {string} call the call's range as `start:end`, empty for a `@b` declaration
+ * @property {string} call the call's range as `start:end`, empty for a `Borrowed<T>` declaration
  */
 
 /**
@@ -776,7 +772,7 @@ const scopesOf = (scope, scopes = []) => {
 };
 
 /**
- * Every `const`, `let`, `var` and parameter without `@mut`, keyed by the
+ * Every `const`, `let`, `var` and parameter without `Mutable<T>`, keyed by the
  * offset of each identifier that refers to one; and, as Rust's `let b = a;`
  * moves `a`'s value and `let b = x.path;` moves that path out of `x`, every
  * binding something is moved out of, with the references that move it, read
@@ -788,7 +784,7 @@ const scopesOf = (scope, scopes = []) => {
  * @param {string} file name to report bindings under
  * @param {Map<Variable, [number, number][]>} movedIntoClosures each binding a `move` closure captures, with where those closures are
  * @param {string} filename its absolute path, which the JSDoc types it imports resolve from
- * @returns {{ byReference: Map<number, number>, moves: MoveRoles, byMutable: Map<number, number> }} reference offset to binding id, where values move, and reference offset to each `@mut` binding whose need for it only a run tells
+ * @returns {{ byReference: Map<number, number>, moves: MoveRoles, byMutable: Map<number, number> }} reference offset to binding id, where values move, and reference offset to each `Mutable<T>` binding whose need for it only a run tells
  */
 const resolveBindings = (
 	code,
@@ -804,7 +800,7 @@ const resolveBindings = (
 	/** @type {Map<number, number>} */
 	const byMutable = new Map();
 	/**
-	 * A `@mut` binding, Rust's `let mut`: unless the source writes it, passes it
+	 * A `Mutable<T>` binding, Rust's `let mut`: unless the source writes it, passes it
 	 * on or calls a method through it, it never needed `mut` (`unused_mut`).
 	 * @param {{ start: number }} name where it is declared
 	 * @param {string} bindingName its name
@@ -986,7 +982,7 @@ const resolveBindings = (
 	 */
 	const staticUseAfterMove = (variable, declaration) => {
 		if (!holdsObject(variable, declaration)) return null;
-		// `@shared` is Rust's `Rc`: handing it on clones it.
+		// `Shared` is Rust's `Rc`: handing it on clones it.
 		const annotation =
 			declaration.kind === "variable"
 				? annotationAt(code, comments, declaration.declaration)
@@ -1088,7 +1084,7 @@ const resolveBindings = (
 				if (after !== null) runtime.defineStaticMove(id, after);
 			}
 
-			// The binding itself: written only with `@mut`, as Rust's `let mut`.
+			// The binding itself: written only with `Mutable<T>`, as Rust's `let mut`.
 			if (declaration.kind === "parameter") {
 				const contract = contracts.get(declaration.function);
 				if (
@@ -1135,7 +1131,7 @@ const resolveBindings = (
 				for (const start of references) byReference.set(start, id);
 				continue;
 			}
-			// `@mut` on the declaration covers every name in it; one in front of a
+			// `Mutable<T>` on the declaration covers every name in it; one in front of a
 			// destructured name covers that name, as `let (a, mut b)` does. Rust
 			// puts `mut` on the binding, never on the value.
 			// `const err = /** @type {Mutable<T>} */ (…)`: the cast's wrapper marks the binding.
@@ -1153,12 +1149,12 @@ const resolveBindings = (
 						destructuredKey(code, name.start, variable.name)
 					)
 				: null;
-			// `@shared` is Rust's `Rc`: no binding may write its data, `mut` only
+			// `Shared` is Rust's `Rc`: no binding may write its data, `mut` only
 			// lets the binding itself be given another value.
 			const shared = Boolean(annotation && annotation.declared === "shared");
-			// `@cell` is Rust's `RefCell`, or a `static` behind a `Mutex`: written freely.
+			// `RefCell<T>` is Rust's `RefCell`, or a `static` behind a `Mutex`: written freely.
 			if (annotation && annotation.declared === "cell") continue;
-			// A module's own binding is Rust's `static`; `@mut` on it is `static
+			// A module's own binding is Rust's `static`; `Mutable<T>` on it is `static
 			// mut`, which Rust lets code change only in `unsafe` (E0133).
 			const moduleLevel =
 				scope.variableScope.type === "module" ||
@@ -1171,7 +1167,7 @@ const resolveBindings = (
 				(annotation && annotation.declared === "borrowMut") ||
 				(own && own.declared === "borrowMut")
 			);
-			// `@bm` holds `&mut`: written through without `let mut`, as Rust's `let b = &mut x`.
+			// `MutablyBorrowed<T>` holds `&mut`: written through without `let mut`, as Rust's `let b = &mut x`.
 			if (!shared && !staticMut && (mutable || lentMutably)) {
 				if (mutable && !lentMutably) {
 					defineMutable(name, variable.name, references);
@@ -1652,67 +1648,27 @@ const overlaps = (borrowed, used) =>
 	used.startsWith(`${borrowed}.`);
 
 // What a declaration may say of its binding or value.
-const DECLARATION_MARKERS = new Set([
-	"mut",
-	"once",
-	"borrow",
-	"borrowMut",
-	"shared",
-	"cell",
-	"'static"
-]);
+const DECLARATION_MARKERS = new Set(["'static"]);
 
 // Where each marker belongs, for the report on one written anywhere else.
 const MARKER_HOMES = new Map([
 	[
-		"mut",
-		"Rust puts `mut` on the binding, so write it before the declaration, `/** @mut */ const x`, or before a name in a pattern or parameter list"
-	],
-	[
 		"'static",
-		"a lifetime goes before the declaration of what keeps the value, as Rust's `static CACHE`, or after a parameter in a function's JSDoc"
-	],
-	[
-		"move",
-		"a move is the callee's to declare, as `@move p` in its JSDoc; a built-in's `push`, `set` and `add` already take their value by value"
-	],
-	[
-		"once",
-		"it goes before the declaration of the function, or as `@once p` in a function's JSDoc"
-	],
-	[
-		"borrow",
-		"a borrow is declared on the binding, `/** @b */ const b = x.f`, or as `@borrow p` in a function's JSDoc"
-	],
-	[
-		"shared",
-		"Rust's `Rc` owns a value from its declaration: write it before the declaration, `/** @shared */ const x`"
+		"a lifetime goes before the declaration of what keeps the value, as Rust's `static CACHE`, or as its type's second argument, `RefCell<T, \"static\">`"
 	],
 	[
 		"unsafe",
 		"Rust's `unsafe` covers code: write it in the JSDoc of the function whose body breaks the rules on purpose"
 	],
 	[
-		"outlives",
-		"a bound between lifetimes belongs in a function's JSDoc, beside the `@borrow` lines it relates"
-	],
-	[
 		"drop",
 		"Rust's `Drop` is a type's own method: write it in the JSDoc of the class method that cleans up, `/** @drop */ close() {…}`"
-	],
-	[
-		"cell",
-		"Rust's `RefCell` or `Mutex` holds a value: write it before the declaration or the field, `/** @cell */ const cache = …` or `/** @cell */ this.cache = …`"
-	],
-	[
-		"borrowMut",
-		"a mutable borrow is declared on the binding, `/** @bm */ const b = x.f`, or as `@borrowMut p` in a function's JSDoc"
 	]
 ]);
 
 /**
- * Reports each marker written where no rule reads it: on a value, a `@move`
- * outside a signature, or behind a `@type` block TypeScript then no longer sees.
+ * Reports each marker written where no rule reads it, or behind a `@type` block
+ * TypeScript then no longer sees, and each ownership tag a type has replaced.
  * @param {string} code source
  * @param {Comment[]} comments all of its comments
  * @param {Map<number, "declaration" | "function" | "name" | "field">} anchors what may carry a marker, by where it starts
@@ -1728,17 +1684,24 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 	for (const [index, comment] of comments.entries()) {
 		if (!code.startsWith("/**", comment.start)) continue;
 		const text = comment.value;
-		/** @type {{ marker: string, kind: string, named: boolean, at: number }[]} */
-		const found = [];
+		/** @type {{ marker: string, kind: string, named: boolean, at: number, gone: string | null }[]} */
+		const found = removedMarkers(text).map(({ tag, at, hint }) => ({
+			marker: tag,
+			kind: tag,
+			named: false,
+			at,
+			gone: hint
+		}));
 		for (const match of allMatches(ALL_MARKERS_REGEXP, text)) {
 			const named = /^[ \t]+[A-Za-z_$]/.test(
 				text.slice(match.index + match[0].length)
 			);
 			found.push({
 				marker: `@${match[1]}`,
-				kind: marker(match[1]),
+				kind: match[1],
 				named,
-				at: match.index + match[0].indexOf("@")
+				at: match.index + match[0].indexOf("@"),
+				gone: null
 			});
 		}
 		const lifetime = LIFETIME_REGEXP.exec(text);
@@ -1748,7 +1711,8 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 				marker: "'static",
 				kind: "'static",
 				named: false,
-				at: lifetime.index + lifetime[0].indexOf("'")
+				at: lifetime.index + lifetime[0].indexOf("'"),
+				gone: null
 			});
 		}
 		if (found.length === 0) continue;
@@ -1776,7 +1740,9 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 		for (const entry of found) {
 			/** @type {string | null} */
 			let hint = null;
-			if (hidesType) {
+			if (entry.gone !== null) {
+				hint = entry.gone;
+			} else if (hidesType) {
 				hint =
 					"TypeScript reads only the JSDoc block closest to the declaration, so this one hides the `@type` above it; write the marker in that block, or before it";
 			} else if (home === "function") {
@@ -1787,11 +1753,7 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 				home === "declaration" &&
 				DECLARATION_MARKERS.has(entry.kind)
 			) {
-				// `@mut`, `@once`, `@b`, `@bm` and `'static` belong here.
-			} else if (home === "name" && entry.kind === "mut") {
-				// `{ a, /** @mut */ b }` and `(/** @mut */ p)`.
-			} else if (home === "field" && entry.kind === "cell") {
-				// `/** @cell */ this.cache = …`, Rust's `RefCell` field.
+				// `'static` belongs here.
 			} else {
 				hint = /** @type {string} */ (MARKER_HOMES.get(entry.kind));
 			}
@@ -1805,7 +1767,8 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 				file,
 				hint,
 				line: location.line,
-				marker: entry.marker
+				marker: entry.marker,
+				removed: entry.gone !== null
 			});
 		}
 	}
@@ -1982,7 +1945,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		};
 		if (doc) {
 			for (const { kind, name } of namedMarkers(doc.value)) {
-				// `@mut this` is Rust's `&mut self`.
+				// `this` typed `Mutable<T>` is Rust's `&mut self`.
 				if ((kind === "mut" || kind === "borrowMut") && name === "this") {
 					contract.mutableSelf = true;
 				} else if (kind === "mut" || kind === "borrowMut") {
@@ -2042,7 +2005,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				if (type !== null) facts.declaredTypes.set(site.start(parameter), type);
 			}
 		}
-		// `items.forEach(/** @bm item *\/ …)` is `iter_mut`: it writes through `items`.
+		// `items.forEach(/** @param {MutablyBorrowed<T>} item *\/ …)` is `iter_mut`: it writes through `items`.
 		const call = site.parent;
 		if (
 			contract.borrowedMut.size > 0 &&
@@ -2290,7 +2253,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		}
 	};
 	/**
-	 * `this.cache = new Map();` as a statement declares a field: `@cell` before
+	 * `this.cache = new Map();` as a statement declares a field: `RefCell<T>` before
 	 * it is Rust's `RefCell`, which `&self` may write through.
 	 * @param {JavascriptPath} site path at an assignment
 	 * @param {number} left what it assigns
@@ -2374,7 +2337,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		}
 	};
 	try {
-		// First every comment, so a binding's `@mut` is known before its first use.
+		// First every comment, so a binding's `Mutable<T>` is known before its first use.
 		parseProgram(code, 0, { sourceType: SOURCE_TYPE, comments });
 	} catch (_err) {
 		// Not JavaScript the parser reads: left as written.
@@ -2407,7 +2370,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 					readFunction(site);
 				},
 				// `const b = a`, `b = a` and `x.f = a` move `a`'s value; `const b = x.f`
-				// moves `f` out of `x`. A declaration marked `@b` or `@bm` borrows instead.
+				// moves `f` out of `x`. A declaration marked `Borrowed<T>` or `MutablyBorrowed<T>` borrows instead.
 				[NodeType.VariableDeclarator]: (site) => {
 					const declarator = site.node;
 					const declaration = /** @type {number} */ (site.parent);
@@ -2806,7 +2769,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	const selfBindings = new Map();
 	/**
 	 * `this` of the method a write sits in, as a binding: Rust's `&self`, unless
-	 * its JSDoc says `@mut this`. Arrow functions share their method's `this`; a
+	 * it writes `this`, `&mut self`. Arrow functions share their method's `this`; a
 	 * constructor or a field initializer builds the value, so it may write.
 	 * @param {JavascriptPath} site path at the write
 	 * @returns {number | undefined} the binding, or undefined when `this` may be written
@@ -2932,7 +2895,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			lifetime: annotation.lifetime,
 			line: location.line
 		});
-		// A function made `@once` is handed out behind a call counter.
+		// A function made `Once<F>` is handed out behind a call counter.
 		const wrapper =
 			annotation.declared === "once" &&
 			(type === NodeType.FunctionExpression ||
@@ -2990,7 +2953,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		const node = site.node;
 		/** @type {Set<string>} */
 		const returnLifetimes = new Set();
-		// `@outlives 'a 'b`, Rust's `'a: 'b`.
+		// `Borrowed<T, "a: b">`, Rust's `'a: 'b`.
 		/** @type {[string, string][]} */
 		const bounds = [];
 		/** @type {Map<string, { kind: string, lifetime: string | null }>} */
@@ -3005,9 +2968,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
 					returnLifetimes.add(lifetime[0]);
 				}
-			}
-			for (const bound of allMatches(OUTLIVES_REGEXP, doc.value)) {
-				bounds.push([bound[1], bound[2]]);
 			}
 			// `@param {Borrowed<T, "a: b">} p`: Rust's `<'a: 'b>`, the bound where `'a` is.
 			for (const { lifetime, outlives } of namedMarkers(doc.value)) {
@@ -3179,7 +3139,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			}
 		}
 		// A closure borrowing locals of a function that already returned: E0373,
-		// unless it says `@move`, Rust's `move ||`, and owns them.
+		// unless it says `Move<F>`, Rust's `move ||`, and owns them.
 		const borrowedFrom = closureBorrows.get(site.start());
 		if (borrowedFrom !== undefined && !(doc && hasMoveMarker(doc.value))) {
 			const location = locationOf(site);
@@ -3246,7 +3206,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				);
 			}
 		}
-		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
+		// A method taking `&mut self` checks how it was reached.
 		const contract = contracts.get(site.start());
 		if (
 			contract &&
@@ -3410,14 +3370,14 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	/**
 	 * @param {string | null} field the first field of a written path
 	 * @param {string} base what the path starts at, as code
-	 * @returns {string} the arguments telling the runtime whether that field is a `@cell` of its class
+	 * @returns {string} the arguments telling the runtime whether that field is a `RefCell<T>` of its class
 	 */
 	const cellArguments = (field, base) =>
 		field === null ? "" : `, ${JSON.stringify(field)}, ${base}`;
 
 	/**
 	 * @param {JavascriptPath} site the path
-	 * @returns {Set<string>} the `@cell` fields of the class whose `this` the walk sees
+	 * @returns {Set<string>} the `RefCell<T>` fields of the class whose `this` the walk sees
 	 */
 	const ownCells = (site) => {
 		const owner = classOfThis(site);
@@ -3465,7 +3425,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			return;
 		}
 		if (id !== undefined) {
-			// Through a `@cell` field, Rust's `RefCell`, `&self` may write.
+			// Through a `RefCell<T>` field, Rust's `RefCell`, `&self` may write.
 			const field = firstField(site, target);
 			const base = baseText(site, target);
 			if (field !== null && base === "this" && ownCells(site).has(field)) {
@@ -4052,7 +4012,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	};
 
 	/**
-	 * `/** @move *\/ () => x` takes `x` when it is made, as Rust's `move ||`:
+	 * A closure cast `Move<F>`, `() => x`, takes `x` when it is made, as Rust's `move ||`:
 	 * reading `x` afterwards is a use after move, unless it holds a `Copy` value.
 	 * @param {JavascriptPath} site path at a function expression
 	 */
@@ -4405,7 +4365,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				moves.passes.has(site.start(argument))
 			);
 			const base = baseOf(site, callee);
-			// A `@mut` binding a method is called through: the run tells if it writes.
+			// A `Mutable<T>` binding a method is called through: the run tells if it writes.
 			const mutableId =
 				receiver === null || site.type(base) !== NodeType.Identifier
 					? undefined
@@ -4518,7 +4478,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		}
 		return methods;
 	};
-	// A class with methods, `_` members or `@cell` fields, registered once it exists.
+	// A class with methods, `_` members or `RefCell<T>` fields, registered once it exists.
 	for (const nodeType of [
 		NodeType.ClassDeclaration,
 		NodeType.ClassExpression

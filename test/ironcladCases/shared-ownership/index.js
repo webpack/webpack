@@ -1,7 +1,7 @@
 "use strict";
 
-// Rust's `Rc`: a `@shared` value has many owners, so handing it on clones it
-// rather than moving it, and no owner may change its data (E0594); `@mut`
+// Rust's `Rc`: a `Shared` value has many owners, so handing it on clones it
+// rather than moving it, and no owner may change its data (E0594); `Mutable<T>`
 // only lets the binding be given another `Rc`.
 
 /**

@@ -23,7 +23,7 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
- * @property {number} extraCalls calls past the first of a `@once` function made here
+ * @property {number} extraCalls calls past the first of a `Once<F>` function made here
  * @property {number} loadAllocated objects made while a module's top-level code ran
  * @property {number} loadFinalized of those, the ones the collector reclaimed
  * @property {number} promoted objects made during a run that became `'static`, stored into a `'static` container
@@ -36,7 +36,7 @@
  * @property {number} dropsMade instances made during a run that owe their drop
  * @property {number} dropsRan of those, the ones whose drop ran
  * @property {number} dropsMissed of those, the ones freed before it ran
- * @property {number} sharedWrites writes to a `@shared` value made here, through an owner other than its declaration
+ * @property {number} sharedWrites writes to a `Shared` value made here, through an owner other than its declaration
  * @property {Set<RustCode>} sharedCodes E0594 for an assignment among them, E0596 for a `&mut self` method
  */
 
@@ -51,7 +51,7 @@
  */
 
 /**
- * A `const`, `let`, `var` or parameter without `@mut`: Rust's `let` or
+ * A `const`, `let`, `var` or parameter without `Mutable<T>`: Rust's `let` or
  * `fn f(p: T)`, which may be neither written through nor reassigned.
  * @typedef {object} Binding
  * @property {string} file file it is declared in
@@ -61,13 +61,13 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
- * @property {boolean} shared declared `@shared`, Rust's `Rc`: its data is never written through it
- * @property {boolean} mayReassign `@shared` and `@mut`: the binding itself may be given another value
+ * @property {boolean} shared declared `Shared`, Rust's `Rc`: its data is never written through it
+ * @property {boolean} mayReassign `Shared` and `Mutable<T>`: the binding itself may be given another value
  * @property {boolean} moduleLevel its module's own binding, Rust's `static`
- * @property {boolean} staticMut a module's own binding declared `@mut`, Rust's `static mut`
+ * @property {boolean} staticMut a module's own binding declared `Mutable<T>`, Rust's `static mut`
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
- * @property {Map<string, number>} mutableCalls calls through it of `@mut this` methods, by method
+ * @property {Map<string, number>} mutableCalls calls through it of `&mut self` methods, by method
  * @property {number} writeSites places in the source that write through it, run or not
  * @property {number} rebindSites places in the source that reassign it, run or not
  */
@@ -81,10 +81,10 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
- * @property {boolean=} shared declared `@shared`, Rust's `Rc`
- * @property {boolean=} mayReassign `@shared` and `@mut`
+ * @property {boolean=} shared declared `Shared`, Rust's `Rc`
+ * @property {boolean=} mayReassign `Shared` and `Mutable<T>`
  * @property {boolean=} moduleLevel its module's own binding
- * @property {boolean=} staticMut a module's own binding declared `@mut`
+ * @property {boolean=} staticMut a module's own binding declared `Mutable<T>`
  */
 
 /**
@@ -113,7 +113,7 @@
  * @property {Set<RustCode>} mutatedCodes rustc's code for each kind of write through a shared borrow
  * @property {number} mutableOfImmutable mutable borrows of an immutable value
  * @property {Set<number>} immutableSources the immutable bindings those values were passed by
- * @property {number} extraCalls calls past the first of a `@once` argument
+ * @property {number} extraCalls calls past the first of a `Once<F>` argument
  */
 
 /**
@@ -140,7 +140,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053" | "E0004"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -155,7 +155,7 @@
  * @property {(Movable | null)=} movable binding used after its value moved
  * @property {(FieldMove | null)=} fieldMove place a value is moved out of a reference
  * @property {(Iteration | null)=} iteration loop whose collection changed while it ran
- * @property {(Borrow | null)=} borrow `@b` binding whose owner was written while it lived
+ * @property {(Borrow | null)=} borrow `Borrowed<T>` binding whose owner was written while it lived
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
  * @property {(Misplaced | null)=} misplaced marker written where it means nothing
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
@@ -163,7 +163,7 @@
  * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
  * @property {(Override | null)=} override method whose signature differs from the one it overrides
  * @property {(IgnoredError | null)=} ignoredError callback's error parameter never read
- * @property {(Mutable | null)=} mutable binding declared `@mut` that nothing wrote
+ * @property {(Mutable | null)=} mutable binding declared `Mutable<T>` that nothing wrote
  * @property {(NonExhaustive | null)=} nonExhaustive `switch` missing a member of its union
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
@@ -184,9 +184,9 @@
  * @property {number[]} sites allocations per site
  * @property {number[]} loans calls per loan
  * @property {number[]} writes writes per immutable binding
- * @property {number[]} extraCalls extra calls per `@once` site
+ * @property {number[]} extraCalls extra calls per `Once<F>` site
  * @property {number[]} rebinds reassignments per immutable binding
- * @property {number[]} mutableCalls `@mut this` calls per immutable binding
+ * @property {number[]} mutableCalls `&mut self` calls per immutable binding
  * @property {number[]} usesAfterMove uses after move per moved binding
  * @property {number[]} fromReference moves out of a reference per field move
  * @property {number[]} iterationChanges loop runs that changed their collection, per loop
@@ -204,7 +204,7 @@
  * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
- * @property {number[]} sharedWrites per site, writes to its `@shared` values through another owner
+ * @property {number[]} sharedWrites per site, writes to its `Shared` values through another owner
  */
 
 /**
@@ -380,7 +380,8 @@ const defineLoan = (descriptor) => {
  * @property {number} line 1-based line of the marker
  * @property {number} column 1-based column of the marker
  * @property {string} marker the marker as written
- * @property {string} hint where it belongs
+ * @property {string} hint where it belongs, or the type that replaced it
+ * @property {boolean} removed whether it is an ownership tag a type replaced, refused wherever it is written
  */
 
 /** @type {Misplaced[]} */
@@ -435,7 +436,7 @@ const track = (value, id) => {
 /**
  * The object of `other.#x`: a private field is read off the real object, as
  * JavaScript's brand check demands; written through a shared borrow or a
- * `@shared` value, it is E0594.
+ * `Shared` value, it is E0594.
  * @template T
  * @param {T} object what `#x` is read off, maybe a proxy
  * @param {boolean} written whether `#x` is assigned
@@ -462,12 +463,12 @@ const privateField = (object, written) => {
 	return target;
 };
 
-// Set by a write through a `@shared` value's own declaration, already counted there.
+// Set by a write through a `Shared` value's own declaration, already counted there.
 let ownerWrite = false;
 
 /**
  * Rust's `Rc`: no owner may change its data, so a write through any of them,
- * or through anything reached from it, is seen, unless through a `@cell`.
+ * or through anything reached from it, is seen, unless through a `RefCell<T>`.
  * @param {Site} site where the value was made
  * @returns {ProxyHandler<EXPECTED_OBJECT>} the handler its proxy uses
  */
@@ -886,7 +887,7 @@ const MUTATING_METHODS = {
 		)
 	),
 	typedArray: new Set(["copyWithin", "fill", "reverse", "set", "sort"]),
-	// A class says which of its methods write, with `@mut this`.
+	// A class's methods that write `this`, which take `&mut self`.
 	instance: new Set()
 };
 
@@ -1024,7 +1025,7 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 						callMethod(target, () => method.apply(target, args));
 				}
 				if (lendKind(value) === null) return value;
-				// A `@cell` field is Rust's `RefCell`: written through `&self` freely.
+				// A `RefCell<T>` field is Rust's `RefCell`: written through `&self` freely.
 				if (typeof key === "string" && declaresCell(target, key)) return value;
 				const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
 				if (descriptor && !descriptor.configurable && !descriptor.writable) {
@@ -1139,7 +1140,7 @@ const createLoanHandler = (id, argument) => {
 		},
 		(target, call) => {
 			if (!readOnly) return call();
-			// A `@mut this` method entered meanwhile is `&mut self` through `&self`.
+			// A `&mut self` method entered meanwhile writes through `&self`.
 			sharedReceivers.push({ target, recordWrite });
 			try {
 				return call();
@@ -1220,7 +1221,7 @@ const defineStaticMove = (id, use) => {
 const isMoved = (value) =>
 	value !== null && typeof value === "object" && !sharedValues.has(value);
 
-// Values declared `@shared`, Rust's `Rc`: handing one on clones it, never moves it.
+// Values declared `Shared`, Rust's `Rc`: handing one on clones it, never moves it.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const sharedValues = new WeakSet();
 
@@ -1590,7 +1591,7 @@ const iterate = (collection, id) => {
 };
 
 /**
- * `/** @b *\/ const b = x.path`, Rust's `let b = &x.path;` — or `b = f(x)` when
+ * `const b = x.path` typed `Borrowed<T>`, Rust's `let b = &x.path;` — or `b = f(x)` when
  * `f` hands back a borrow of `x` — which lives until the last use of `b`.
  * @typedef {object} Borrow
  * @property {string} file file it is written in
@@ -1600,7 +1601,7 @@ const iterate = (collection, id) => {
  * @property {string} owner the binding it borrows from
  * @property {string} text the borrowed expression, as written
  * @property {boolean} result whether it is a call's result, a borrow only when the call hands one back
- * @property {boolean} mutable whether it is `@bm`, Rust's `&mut`, which no other use may overlap
+ * @property {boolean} mutable whether it is `MutablyBorrowed<T>`, Rust's `&mut`, which no other use may overlap
  * @property {WeakReference | undefined} active for a call's result, the owner it borrows right now
  * @property {number} conflicts writes to the borrowed path while it lived
  * @property {Set<RustCode>} codes rustc's code for each kind of write seen
@@ -1771,7 +1772,7 @@ const borrowedWrite = (owner, id, what) => {
 
 /**
  * `x.path.method()` while a path it overlaps is borrowed: a built-in's writing
- * method is a `&mut self` call, decided here; a `@mut this` method decides it
+ * method is a `&mut self` call, decided here; a `&mut self` method decides it
  * itself on entry, through `mutableSelf`.
  * @template T
  * @param {T} owner the owner the call is made through
@@ -1808,7 +1809,7 @@ const borrowedCall = (owner, id, name, path, method) => {
 			`${called} wrote to it`
 		);
 	} else {
-		// Settled once the call returns: whether a `@mut this` method ran.
+		// Settled once the call returns: whether a `&mut self` method ran.
 		callArguments.push({
 			value: receiver,
 			id,
@@ -2206,7 +2207,7 @@ const assigned = (value, id) => {
 
 /**
  * A class declaring members named `_x`, private by webpack's convention, or
- * fields declared `@cell`.
+ * fields declared `RefCell<T>`.
  * @typedef {object} ClassFacts
  * @property {string} file file it is declared in, Rust's module
  * @property {number} line 1-based line
@@ -2214,7 +2215,7 @@ const assigned = (value, id) => {
  * @property {string} name the class
  * @property {Map<string, "field" | "method">} instance its instances' private members
  * @property {Map<string, "field" | "method">} statics its own private members
- * @property {Set<string>} cells its instances' fields declared `@cell`, Rust's `RefCell`
+ * @property {Set<string>} cells its instances' fields declared `RefCell<T>`, Rust's `RefCell`
  * @property {Map<string, MethodSignature>} methods its instance methods' signatures
  */
 
@@ -2280,7 +2281,7 @@ const defineNonExhaustive = (descriptor) => {
 };
 
 /**
- * A binding declared `@mut`, Rust's `let mut`: if nothing needed `mut`, rustc
+ * A binding declared `Mutable<T>`, Rust's `let mut`: if nothing needed `mut`, rustc
  * warns (`unused_mut`).
  * @typedef {object} Mutable
  * @property {string} file file it is declared in
@@ -2306,8 +2307,8 @@ const defineMutable = (descriptor) => {
 };
 
 /**
- * The receiver of a method called through a `@mut` binding: a built-in
- * mutator, or a `@mut this` method entered meanwhile, needed the `mut`.
+ * The receiver of a method called through a `Mutable<T>` binding: a built-in
+ * mutator, or a `&mut self` method entered meanwhile, needed the `mut`.
  * @template T
  * @param {T} object the receiver
  * @param {number} id the binding
@@ -2369,7 +2370,7 @@ const defineClass = (descriptor) => {
 };
 
 /**
- * Once a class declaring `_` members or `@cell` fields exists.
+ * Once a class declaring `_` members or `RefCell<T>` fields exists.
  * @template T
  * @param {T} value the class
  * @param {number} id its registration
@@ -2493,7 +2494,7 @@ const declaredBy = (value, name) => {
 /**
  * @param {unknown} value an instance
  * @param {string} field one of its fields
- * @returns {boolean} whether its class, or one it extends, declares the field `@cell`
+ * @returns {boolean} whether its class, or one it extends, declares the field `RefCell<T>`
  */
 const declaresCell = (value, field) => {
 	if (value === null || typeof value !== "object") return false;
@@ -2695,7 +2696,7 @@ const noteWriteSite = (id, rebind) => {
 /**
  * Called before an assignment, update or `delete` through an immutable binding.
  * @param {number} id the binding
- * @param {string=} field the field right after it, which may be a `@cell`
+ * @param {string=} field the field right after it, which may be a `RefCell<T>`
  * @param {unknown=} base the object the field is read off, whose class says
  */
 const wrote = (id, field, base) => {
@@ -2705,13 +2706,13 @@ const wrote = (id, field, base) => {
 	bindings[id].writes++;
 };
 
-// Names of fields declared `@cell`: a write through one may be lifted, so it
+// Names of fields declared `RefCell<T>`: a write through one may be lifted, so it
 // is left to the run rather than counted where it is written.
 /** @type {Set<string>} */
 const cellFields = new Set();
 
 /**
- * @param {string} name a field declared `/** @cell *\/`
+ * @param {string} name a field typed `Cell<T>` or `RefCell<T>`
  */
 const defineCell = (name) => {
 	cellFields.add(name);
@@ -2719,13 +2720,13 @@ const defineCell = (name) => {
 
 /**
  * @param {string} name a field
- * @returns {boolean} whether it was declared `@cell`
+ * @returns {boolean} whether it was declared `RefCell<T>`
  */
 const isCell = (name) => cellFields.has(name);
 
 /**
  * @param {number} id a binding
- * @returns {boolean} whether it is a module's own binding declared `@mut`, Rust's `static mut`
+ * @returns {boolean} whether it is a module's own binding declared `Mutable<T>`, Rust's `static mut`
  */
 const isStaticMut = (id) => bindings[id].staticMut;
 
@@ -2749,7 +2750,7 @@ const rebound = (id, value) => {
  * @param {T} object the receiver
  * @param {number} id the binding it was reached through
  * @param {string} method the method about to be called
- * @param {string=} field the field the receiver was reached through, which may be a `@cell`
+ * @param {string=} field the field the receiver was reached through, which may be a `RefCell<T>`
  * @param {unknown=} base the object that field is read off, whose class says
  * @returns {T} `object` itself
  */
@@ -2785,7 +2786,7 @@ const via = (object, id, method, field, base) => {
 const callArguments = [];
 
 /**
- * Called on entry to a `@mut this` method: reached through an immutable
+ * Called on entry to a `&mut self` method: reached through an immutable
  * binding — or `this` of a `&self` method — it is Rust's "cannot borrow as
  * mutable".
  * @param {unknown} self the method's `this`
@@ -2820,7 +2821,7 @@ const mutableSelf = (self, method) => {
 const mark = () => callArguments.length;
 
 /**
- * Tags an argument passed by an immutable binding, so a `@borrowMut` parameter
+ * Tags an argument passed by an immutable binding, so a `MutablyBorrowed<T>` parameter
  * receiving it is Rust's "cannot borrow as mutable".
  * @template T
  * @param {T} value the argument
@@ -2889,7 +2890,7 @@ const leave = (frame) => {
  */
 const checkAliasing = (value, loan, frame) => {
 	const mutable = loan.kind === "borrowMut";
-	// Rust's "cannot borrow as mutable": the value was never declared `@mut`.
+	// Rust's "cannot borrow as mutable": the value was never declared `Mutable<T>`.
 	if (mutable) {
 		const argument = callArguments.find(
 			(candidate) => candidate.kind === "lent" && candidate.value === value
@@ -3037,7 +3038,7 @@ const countCalls = (fn, recordExtraCall) => {
 };
 
 /**
- * Called on entry to a function whose JSDoc says `@once` of a parameter: Rust's
+ * Called on entry to a function whose JSDoc says `Once<F>` of a parameter: Rust's
  * `F: FnOnce`, which may be called at most once.
  * @template T
  * @param {T} value the argument, already taken
@@ -3059,7 +3060,7 @@ const once = (value, id) => {
 };
 
 /**
- * `track` for a function marked `@once`: it may be called once.
+ * `track` for a function marked `Once<F>`: it may be called once.
  * @template T
  * @param {T} fn the freshly made function
  * @param {number} id its site
@@ -3326,7 +3327,7 @@ const violations = (baseline, stage) => {
 				binding: null,
 				loan: null,
 				misplaced: marker,
-				rule: "misplaced marker",
+				rule: marker.removed ? "removed marker" : "misplaced marker",
 				objects: 1
 			});
 		}
@@ -3832,7 +3833,7 @@ const formatAudit = (result) => {
 			total.objects,
 			rule === "strings held by static"
 				? "string"
-				: rule === "misplaced marker"
+				: rule === "misplaced marker" || rule === "removed marker"
 					? "marker"
 					: "object"
 		);
@@ -3890,7 +3891,7 @@ const formatAudit = (result) => {
 						loan.parameter,
 						loan.implicit
 							? "move (default)"
-							: [`@${loan.kind}`, loan.lifetime].filter(Boolean).join(" "),
+							: markerLabel(loan.kind, loan.lifetime),
 						String(loan.calls),
 						String(loan.lent),
 						String(loan.unchecked),
@@ -3948,9 +3949,7 @@ const formatAudit = (result) => {
 					return [
 						where(site),
 						site.kind,
-						[site.declared && `@${site.declared}`, site.lifetime]
-							.filter(Boolean)
-							.join(" ") || "-",
+						markerLabel(site.declared, site.lifetime) || "-",
 						String(site.allocated),
 						String(result.afterRun[id]),
 						result.afterDispose === null
@@ -4052,6 +4051,27 @@ const rustCodesOf = (result) => {
 	return [...codes].sort();
 };
 
+// The type each marker is written as, for the audit's tables.
+/** @type {Map<string, string>} */
+const MARKER_TYPES = new Map([
+	["borrow", "Borrowed"],
+	["borrowMut", "MutablyBorrowed"],
+	["cell", "RefCell"],
+	["move", "Owned"],
+	["once", "Once"],
+	["shared", "ReferenceCounted"]
+]);
+
+/**
+ * @param {string | null} kind a marker, as the tools spell it
+ * @param {string | null} lifetime the lifetime written with it
+ * @returns {string} the type it is written as and its lifetime, `Borrowed 'a`; a tag still written as one, `@drop`
+ */
+const markerLabel = (kind, lifetime) =>
+	[kind && (MARKER_TYPES.get(kind) || `@${kind}`), lifetime]
+		.filter(Boolean)
+		.join(" ");
+
 /**
  * @param {number} count how many
  * @param {string} noun what, singular
@@ -4089,7 +4109,9 @@ const describeViolation = ({
 	characters = 0
 }) => {
 	if (misplaced) {
-		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+		return misplaced.removed
+			? `\`${misplaced.marker}\` is gone: ${misplaced.hint}`
+			: `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
 	}
 	if (switchStatement) {
 		const missing = switchStatement.missing
@@ -4180,7 +4202,7 @@ const describeViolation = ({
 			return `${callee} returned a closure holding a parameter it only borrowed, ${plural(
 				objects,
 				"time"
-			)}; name that parameter's lifetime on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`) — Rust's \`impl Fn() + 'a\``;
+			)}; name that parameter's lifetime on \`@returns\` (\`@param {Borrowed<T, "a">} p\`, \`@returns {Borrowed<U, "a">}\`) — Rust's \`impl Fn() + 'a\``;
 		}
 		if (returnSite.hint !== null) {
 			return `${callee} handed back a borrowed parameter its \`@returns\` lifetime does not cover, ${plural(
@@ -4192,11 +4214,11 @@ const describeViolation = ({
 			? `${callee} handed back a parameter it only borrowed, ${plural(
 					objects,
 					"time"
-				)}, but a method's result borrows from \`this\`; name the parameter's lifetime on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`)`
+				)}, but a method's result borrows from \`this\`; name the parameter's lifetime on \`@returns\` (\`@param {Borrowed<T, "a">} p\`, \`@returns {Borrowed<U, "a">}\`)`
 			: `${callee} handed back one of its borrowed parameters, ${plural(
 					objects,
 					"time"
-				)}, but with several none is implied; name the one it borrows from on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`)`;
+				)}, but with several none is implied; name the one it borrows from on \`@returns\` (\`@param {Borrowed<T, "a">} p\`, \`@returns {Borrowed<U, "a">}\`)`;
 	}
 	if (borrow) {
 		const borrowed = borrow.result
@@ -4225,13 +4247,13 @@ const describeViolation = ({
 		}\` by value ${plural(
 			objects,
 			"time"
-		)}, but ${from}; borrow it instead — \`/** @b */ const ${
+		)}, but ${from}; borrow it instead — \`/** @type {Borrowed<T>} */ const ${
 			fieldMove.destination
 		}\` — as Rust's \`&${fieldMove.text.replace(/^this\./, "self.")}\``;
 	}
 	if (movable) {
 		const advice =
-			"a moved value cannot be used — use its new owner, or borrow with `/** @b */` instead of moving";
+			"a moved value cannot be used — use its new owner, or borrow with `/** @type {Borrowed<T>} */` instead of moving";
 		if (objects === 0 && movable.staticUse) {
 			const { line, column, destination } = movable.staticUse;
 			return `\`${movable.name}\` is used at ${line}:${column} after its value moved to \`${destination}\`, on a path no run reached; ${advice}`;
@@ -4407,7 +4429,7 @@ const describeBinding = (binding, rule, count) => {
 		return `${name} ${how} ${plural(
 			count,
 			"time"
-		)}, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
+		)}, but it holds a \`Shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
 	}
 	if (rule === "mutable call on immutable") {
 		const fix =

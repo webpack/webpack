@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "move-field-from-this/index.js
-  11:17  error[E0507]  \`graph\` takes \`this.graph\` by value 2 times, but \`this\` is only a reference (\`&self\`); borrow it instead — \`/** @b */ const graph\` — as Rust's \`&self.graph\`  move-out-of-reference
+  11:17  error[E0507]  \`graph\` takes \`this.graph\` by value 2 times, but \`this\` is only a reference (\`&self\`); borrow it instead — \`/** @type {Borrowed<T>} */ const graph\` — as Rust's \`&self.graph\`  move-out-of-reference
 
 ✖ 1 problem (1 error, 0 warnings)
 

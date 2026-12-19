@@ -1,7 +1,7 @@
 "use strict";
 
-// Ownership written as types, `Borrowed<T>` for `@borrow`: the same errors as
-// the tags give, at the write through a borrow and at the binding left immutable.
+// Ownership written as types, `Borrowed<T>` for Rust's `&T`: errors at the
+// write through a borrow and at the binding left immutable.
 
 class Box {
 	constructor() {

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "move-binding-used-after/index.js
-  7:9  error[E0382]  \`options\` was used 6 times after its value moved to \`normalized\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
+  7:9  error[E0382]  \`options\` was used 6 times after its value moved to \`normalized\`; a moved value cannot be used — use its new owner, or borrow with \`/** @type {Borrowed<T>} */\` instead of moving  use-after-move
 
 ✖ 1 problem (1 error, 0 warnings)
 

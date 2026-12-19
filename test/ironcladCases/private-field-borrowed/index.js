@@ -1,7 +1,7 @@
 "use strict";
 
 // A `#field` is read off the real object, as JavaScript's brand check demands,
-// so another instance lent as `@borrow` can still be compared; writing its
+// so another instance lent as `Borrowed<T>` can still be compared; writing its
 // `#field` through that shared borrow is E0594, as Rust's `other.x = …` through
 // `&Point` is.
 

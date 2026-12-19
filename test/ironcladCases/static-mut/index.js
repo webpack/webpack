@@ -1,7 +1,7 @@
 "use strict";
 
-// A module's own binding is Rust's `static`. `@mut` on it is `static mut`,
-// which Rust lets code change only in `unsafe` (E0133); `@cell` is a `static`
+// A module's own binding is Rust's `static`. `Mutable<T>` on it is `static
+// mut`, which Rust lets code change only in `unsafe` (E0133); `RefCell<T>` is a `static`
 // behind a `Mutex`, changed safely. Building it while the module loads is
 // its initializer.
 

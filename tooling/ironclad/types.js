@@ -27,7 +27,7 @@ const { compiledAsOf, withoutOwnership } = require("./markers");
  * @property {Map<string, string>} aliases each `@typedef {T} Name`, by name
  * @property {Map<string, Map<string, Property>>} properties each `@typedef {object}`'s `@property` tags, by name
  * @property {Map<string, { request: string, name: string }>} imports each name an `@import` brings in, by its local name
- * @property {Map<string, Set<string>>} cells each `@typedef`'s fields its comment marks `@cell`, by name
+ * @property {Map<string, Set<string>>} cells each `@typedef`'s fields its comment types `Cell<T>` or `RefCell<T>`, by name
  * @property {Map<string, string[]>} templates each generic `@typedef`'s `@template` names, in order, by name
  * @property {Map<string, string>} compiled each `@typedef` tagged `@ironclad C`, with the class `C` its values compile as, by name
  */
@@ -190,12 +190,8 @@ const fileTypes = (filename) => {
 			compiledAs === null ? found[0] : compiledAs.typescript
 		);
 		if (compiledAs !== null) types.compiled.set(name[1], compiledAs.compiled);
-		// `@cell field`, or a field typed `RefCell<T>`: Rust's `Cell`, a
-		// field written through a shared borrow.
+		// A field typed `Cell<T>` or `RefCell<T>`: written through a shared borrow.
 		const cells = [
-			...[...comment.matchAll(/@cell\s+([A-Za-z_$][\w$]*)/g)].map(
-				(cell) => cell[1]
-			),
 			...[
 				...found[0].matchAll(/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g)
 			].map((cell) => cell[1]),
@@ -534,7 +530,7 @@ const propertyType = (owner, key, filename) => {
 /**
  * @param {string} name a type name
  * @param {string} filename the file it is written in
- * @returns {Set<string>} the fields its `@typedef` marks `@cell`
+ * @returns {Set<string>} the fields its `@typedef` types `Cell<T>` or `RefCell<T>`
  */
 const cellFields = (name, filename) => {
 	const types = fileTypes(filename);

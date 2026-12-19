@@ -137,7 +137,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {string | null} global its global's name, `null` for a local
  * @property {boolean} owned whether it owns a typed array or instance, released when its scope ends
  * @property {"value" | "own" | "borrow" | "borrowMut"} mode a number or boolean, an owner, or a shared or mutable borrow
- * @property {boolean} mutable whether it is declared `@mut`, so what it owns can be written
+ * @property {boolean} mutable whether it is declared `Mutable<T>`, so what it owns can be written
  * @property {string} name its name, for messages
  * @property {number} start where it is declared, where a missed drop is reported
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
@@ -1869,11 +1869,11 @@ const compile = async (
 		// Each class's `@drop` method, by class name.
 		/** @type {Map<string, string>} */
 		const dropMethods = new Map();
-		// Each `@shared` class, whose instances count their holders as Rust's `Rc<T>`:
+		// Each `Shared` class, whose instances count their holders as Rust's `Rc<T>`:
 		// the count is the instance's first word, and the last release frees it.
 		/** @type {Set<string>} */
 		const programShared = new Set();
-		// Each `@shared` class only the program's loading makes: no holder is
+		// Each `Shared` class only the program's loading makes: no holder is
 		// counted, and none frees one, as Rust's `&'static` is never dropped.
 		/** @type {Set<string>} */
 		const programStatic = new Set();
@@ -1926,7 +1926,7 @@ const compile = async (
 					}
 				}
 			}
-			// A class extending a `@shared` one is counted too: a holder may see it as its parent.
+			// A class extending a `Shared` one is counted too: a holder may see it as its parent.
 			const marked = new Set(programShared);
 			for (const className of programClasses.keys()) {
 				let root = className;
@@ -1941,7 +1941,7 @@ const compile = async (
 					programShared.add(className);
 				} else if (marked.has(className)) {
 					throw new Error(
-						`the class \`${className}\` is \`@shared\` and extends \`${root}\`, which is not: a family is counted from its root`
+						`the class \`${className}\` implements \`Shared\` and extends \`${root}\`, which is not: a family is counted from its root`
 					);
 				}
 			}
@@ -1992,7 +1992,7 @@ const compile = async (
 				if (signature.drops) {
 					if (programShared.has(name.slice(0, dot))) {
 						throw new Error(
-							`the class \`${name.slice(0, dot)}\` is \`@shared\` and has a \`@drop\` method: its last holder frees it`
+							`the class \`${name.slice(0, dot)}\` implements \`Shared\` and has a \`@drop\` method: its last holder frees it`
 						);
 					}
 					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
@@ -2231,13 +2231,13 @@ const compile = async (
 
 			/**
 			 * @param {string | null} type a type
-			 * @returns {boolean} whether it is a `@shared` class, or `T | null` of one: counted holders
+			 * @returns {boolean} whether it is a `Shared` class, or `T | null` of one: counted holders
 			 */
 			const isShared = (type) =>
 				type !== null && programShared.has(optionalBase(type) || type);
 
 			/**
-			 * @param {string} type a `@shared` class, or `T | null` of one
+			 * @param {string} type a `Shared` class, or `T | null` of one
 			 * @returns {number} where its count of holders is: after the class id of a family
 			 */
 			const holdersAt = (type) =>
@@ -2588,7 +2588,7 @@ const compile = async (
 			// Each module `let` holding an object, a raw pointer no one frees.
 			/** @type {Set<string>} */
 			const rawGlobals = new Set();
-			// Each static declared `@mut`, Rust's `static mut`: lent mutably.
+			// Each static declared `Mutable<T>`, Rust's `static mut`: lent mutably.
 			/** @type {Set<string>} */
 			const mutableStatics = new Set();
 			// The top-level statements the start function runs, tables' declarations among them.
@@ -2677,7 +2677,7 @@ const compile = async (
 					}
 					const why = theirs.unreadable.get(origin.name);
 					if (why !== undefined) unreadable.set(local, why);
-					// A `@mut` static stays one under the name this file gives it.
+					// A `Mutable<T>` static stays one under the name this file gives it.
 					if (theirs.mutable.has(origin.name)) mutableStatics.add(local);
 					if (theirs.enums.has(origin.name)) enums.add(local);
 					// A regular expression another file declares, run as it runs there;
@@ -3271,7 +3271,7 @@ const compile = async (
 					module.block(null, code)
 				);
 				if (shared) {
-					// The glue of a `@shared` instance lets go of one holder; the last frees it.
+					// The glue of a `Shared` instance lets go of one holder; the last frees it.
 					const at = holdersAt(className);
 					const count = () => module.i32.load(at, 4, instance());
 					module.addFunction(
@@ -3827,7 +3827,7 @@ const compile = async (
 					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
 						const parameter = site.field(i, Field.params, fn);
 						if (site.type(parameter) !== NodeType.Identifier) continue;
-						// A `@borrowMut` parameter is lent back as Rust's `&'a mut T` is, unchecked.
+						// A `MutablyBorrowed<T>` parameter is lent back as Rust's `&'a mut T` is, unchecked.
 						if (returnsOwned && written.modes[i] === "borrowMut") {
 							aliases.add(site.name(parameter));
 						} else {
@@ -7509,7 +7509,7 @@ const compile = async (
 						site.type(right) === NodeType.Identifier && !isUndefined(right)
 							? lookup(site.name(right), right)
 							: null;
-					// A `@shared` instance: the module holds it, one holder more, letting go of the old.
+					// A `Shared` instance: the module holds it, one holder more, letting go of the old.
 					if (isShared(target.type)) {
 						const next = addLocal(binaryen.i32);
 						const get = () => module.local.get(next, binaryen.i32);
@@ -7915,7 +7915,7 @@ const compile = async (
 							type: "void"
 						};
 					}
-					// A borrow of a `@shared` instance borrows another: its holders keep both.
+					// A borrow of a `Shared` instance borrows another: its holders keep both.
 					if (
 						isShared(type) &&
 						operator === "=" &&
@@ -7929,7 +7929,7 @@ const compile = async (
 							type: "void"
 						};
 					}
-					// A `@shared` holder takes the new one and lets go of the old, as
+					// A `Shared` holder takes the new one and lets go of the old, as
 					// `Rc` assignment does.
 					if (
 						isShared(type) &&
@@ -10012,7 +10012,7 @@ const compile = async (
 					});
 					lowerStatement(insert);
 					flushTemps();
-					// A `@shared` value the insert copied, one holder more: this one lets go.
+					// A `Shared` value the insert copied, one holder more: this one lets go.
 					if (isShared(lent.type)) {
 						current.code.push(
 							releaseValue(lent.type, module.local.get(value, binaryen.i32))
@@ -10897,7 +10897,7 @@ const compile = async (
 								place.startsWith(`${loan.place}.`))
 					);
 
-				// `this` in a method: a borrow, mutable in a constructor or `@mut this` method.
+				// `this` in a method: a borrow, mutable in a constructor or `&mut self` method.
 				const mutatesThis =
 					closure === null ? signature.mutatesThis : closure.mutatesThis;
 				/** @type {Binding} */
@@ -11055,7 +11055,7 @@ const compile = async (
 				};
 
 				/**
-				 * A `@shared` instance read where it is held, one more holder counted.
+				 * A `Shared` instance read where it is held, one more holder counted.
 				 * @param {number} node a name or a field holding one, perhaps `null`
 				 * @returns {ExpressionRef} the instance, held once more
 				 */
@@ -11098,7 +11098,7 @@ const compile = async (
 				const moveValue = (node, lent) => {
 					const binding = bindingOf(node);
 					if (binding === null) return ownedValue(node, typeAt(node));
-					// A `@shared` instance is copied, one more holder, as Rust's `Rc::clone`.
+					// A `Shared` instance is copied, one more holder, as Rust's `Rc::clone`.
 					if (isShared(typeAt(node))) return sharedCopy(node);
 					const empty =
 						binding.global === null ? undefined : emptyArrays.get(binding.name);
@@ -11512,7 +11512,7 @@ const compile = async (
 				 */
 				const checkWritable = (target) => {
 					const object = site.field(0, Field.object, target);
-					// A `@cell` field is written through any borrow, as Rust's `Cell::set`.
+					// A `RefCell<T>` field is written through any borrow, as Rust's `Cell::set`.
 					if (
 						!site.flag(Flag.computed, target) &&
 						CELL_FIELDS.has(
@@ -11540,8 +11540,8 @@ const compile = async (
 						);
 					}
 					// `b.inner.size = 1` writes through every holder to the binding at
-					// its root, as Rust's `&` is deep; a field reached through a `@cell`,
-					// `@unsafe` or `@shared` one is interior mutable, and stops it.
+					// its root, as Rust's `&` is deep; a field reached through a `RefCell<T>`,
+					// `@unsafe` or `Shared` one is interior mutable, and stops it.
 					let root = object;
 					while (site.type(root) === NodeType.MemberExpression) {
 						const holder = site.field(0, Field.object, root);
@@ -12104,7 +12104,7 @@ const compile = async (
 						!mutableStatics.has(instance)
 					) {
 						throw new Refusal(
-							"`mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+							"`mem::swap` of fields needs two instances of one class, the module's one typed `Mutable<T>`",
 							site.start(node)
 						);
 					}
@@ -14105,7 +14105,7 @@ const compile = async (
 						}
 					}
 					const id = classIds.get(made);
-					// A class's id first, then a `@shared` instance's count of holders.
+					// A class's id first, then a `Shared` instance's count of holders.
 					if (programShared.has(made)) {
 						code.splice(
 							3,
@@ -14929,7 +14929,7 @@ const compile = async (
 						)
 					) {
 						throw new Refusal(
-							"a function value lends what it takes: mark an array or instance parameter `@borrow`",
+							"a function value lends what it takes: type an array or instance parameter `Borrowed<T>`",
 							site.start(node)
 						);
 					}
@@ -16378,7 +16378,7 @@ const compile = async (
 						!isUndefined(argument)
 							? lookup(site.name(argument), argument)
 							: null;
-					// A borrowed `@shared` value returned is one holder more, Rust's `Rc::clone`.
+					// A borrowed `Shared` value returned is one holder more, Rust's `Rc::clone`.
 					const cloned = named !== null && !named.owned && isShared(named.type);
 					const moved = cloned ? null : named;
 					if (moved !== null && !moved.owned) {
@@ -16586,7 +16586,7 @@ const compile = async (
 								const map = tableReceiver(init);
 								const field = isLentPlace(init);
 								// A field read into a binding is lent, as Rust's `&self.field`;
-								// one declared `@bm` mutably, as `&mut self.field`.
+								// one typed `MutablyBorrowed<T>`, as `&mut self.field`.
 								const lent = facts.lentMutably.has(rangeKey(site, id))
 									? "borrowMut"
 									: "borrow";
@@ -16638,7 +16638,7 @@ const compile = async (
 									});
 									continue;
 								}
-								// A `@shared` field or array item is taken as one holder more, below.
+								// A `Shared` field or array item is taken as one holder more, below.
 								const sharedField =
 									isShared(type) &&
 									site.type(init) === NodeType.MemberExpression &&
@@ -16728,7 +16728,7 @@ const compile = async (
 									});
 									continue;
 								}
-								// A `@shared` instance of module state, `let tree = spareTree`, of a
+								// A `Shared` instance of module state, `let tree = spareTree`, of a
 								// field, `const prevType = this.type`, or an item: one holder more,
 								// owned, as Rust's `Rc::clone`, so the field may be written meanwhile.
 								if (
@@ -17971,7 +17971,7 @@ const compile = async (
 							) {
 								refused.push(
 									new Refusal(
-										"an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+										"an exported function takes and returns numbers, strings and instances only, an instance taken as `Borrowed<T>`: an array or table is not shared with JavaScript yet",
 										start
 									)
 								);

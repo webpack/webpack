@@ -11,10 +11,8 @@ const syntax = require("../../lib/javascript/syntax");
 const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
-	MARKER_REGEXP,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
-	marker,
 	namedMarkers,
 	typeMarker
 } = require("./markers");
@@ -28,7 +26,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} MethodFacts
  * @property {string} name its qualified name, `Class.method`, or a function's own with `@this`
  * @property {string | null} owner the class its `this` is
- * @property {boolean} mutable whether it writes `this` itself, or says `@mut this`
+ * @property {boolean} mutable whether it writes `this` itself, or says `&mut self`
  * @property {Set<string>} calls the methods it calls through `this`, by bare name
  * @property {Set<string>} reached the methods it calls through a field of `this`, by bare name
  * @property {boolean} getter whether it is a getter, whose writes to `this` fill caches
@@ -99,13 +97,13 @@ const mutatingMethods = (sources) => {
 	const aliases = new Map();
 	/** @type {Set<string>} */
 	const sharedClasses = new Set();
-	// Fields a holder writes through `&self`: `@cell` and `@unsafe` ones.
+	// Fields a holder writes through `&self`: `RefCell<T>` and `@unsafe` ones.
 	/** @type {Set<string>} */
 	const interiorFields = new Set();
 	// `@unsafe` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`.
 	/** @type {Set<string>} */
 	const rawFields = new Set();
-	// Fields of a `@shared` class: `Rc<T>`, whose data no write reaches, but
+	// Fields of a `Shared` class: `Rc<T>`, whose data no write reaches, but
 	// whose `&mut self` methods still want the holder's `&mut`.
 	/** @type {Set<string>} */
 	const sharedFields = new Set();
@@ -167,9 +165,9 @@ const mutatingMethods = (sources) => {
 		for (const comment of comments) {
 			const text = code.slice(comment.start, comment.end);
 			for (const cell of text.matchAll(
-				/@cell[ \t]+([A-Za-z_$][\w$]*)|([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
+				/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
 			)) {
-				interiorFields.add(cell[1] || cell[2]);
+				interiorFields.add(cell[1]);
 			}
 		}
 		/**
@@ -382,13 +380,10 @@ const mutatingMethods = (sources) => {
 			) {
 				return;
 			}
-			// `/** @bm */ const stack = this.stack`: a field lent `&mut`.
+			// `/** @type {MutablyBorrowed<T>} */ const stack = this.stack`: a field lent `&mut`.
 			if (type === NodeType.VariableDeclaration) {
 				const doc = docAt(site.start(node));
-				const said = MARKER_REGEXP.exec(doc);
-				const declared =
-					(said !== null && marker(said[1]) === "borrowMut") ||
-					typeMarker(doc) === "borrowMut";
+				const declared = typeMarker(doc) === "borrowMut";
 				for (let i = 0; i < site.fieldCount(Field.declarations, node); i++) {
 					const init = site.field(
 						0,

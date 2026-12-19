@@ -1,7 +1,7 @@
 "use strict";
 
 // Reading a borrowed class instance through a getter, a private field and a
-// `&self` method writes nothing; a mutable borrow may call `@mut this` ones.
+// `&self` method writes nothing; a mutable borrow may call `&mut self` ones.
 class Counter {
 	#count = 0;
 

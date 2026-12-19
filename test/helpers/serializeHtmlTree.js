@@ -11,7 +11,7 @@ const {
 	namespaceOf
 } = require("../../lib/html/syntax-parser");
 
-/** @import { HtmlNodeRef } from "../../lib/html/syntax-parser.js" */
+/** @import { HtmlAttribute, HtmlNodeRef } from "../../lib/html/syntax-parser.js" */
 
 /**
  * Write a tree's html5lib lines one at a time, each as its depth and its text
@@ -24,9 +24,9 @@ const writeHtmlTree = (root, line) => {
 	// Depth first from a stack of its own, so a tree nested past the call
 	// stack serializes too; children go on in reverse to come off in order.
 	// Each entry is a node and its depth, kept in two columns.
-	/** @mut @type {HtmlNodeRef[]} */
+	/** @type {Mutable<HtmlNodeRef[]>} */
 	const nodes = [];
-	/** @mut @type {number[]} */
+	/** @type {Mutable<number[]>} */
 	const depths = [];
 	/**
 	 * @param {HtmlNodeRef} parent the node whose children are next
@@ -85,7 +85,7 @@ const writeHtmlTree = (root, line) => {
 					? "math "
 					: "";
 		line(depth, `<${prefix}${A.name(node)}>`);
-		/** @mut */
+		/** @type {Mutable<HtmlAttribute[]>} */
 		const attrs = attributeList(node);
 		attrs.sort((a, b) => {
 			const an = a.serializedName || a.name;

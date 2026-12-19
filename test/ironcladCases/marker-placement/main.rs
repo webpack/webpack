@@ -15,10 +15,12 @@ fn main() {
         on_value.size += 1;
         let mut on_declaration = Size { size: 0 };
         on_declaration.size += 1;
+        let mut on_cast = Size { size: 0 };
+        on_cast.size += 1;
         COUNTS
             .lock()
             .unwrap()
             .get_or_insert_with(HashMap::new)
-            .insert(format!("run-{i}"), on_declaration.size);
+            .insert(format!("run-{i}"), on_declaration.size + on_cast.size);
     }
 }

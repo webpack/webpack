@@ -1,6 +1,6 @@
 "use strict";
 
-// Rust's `RefCell`: a field declared `@cell` may be written through `&self`,
+// Rust's `RefCell`: a field typed `RefCell<T>` may be written through `&self`,
 // as `self.cache.borrow_mut().insert(…)` is; writing any other field makes the
 // method `&mut self`, which an immutable binding cannot call.
 class Resolver {

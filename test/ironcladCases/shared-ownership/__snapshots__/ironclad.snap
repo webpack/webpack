@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "shared-ownership/index.js
-  16:9  error[E0594]  \`node\` was written through 3 times, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field              mutated-immutable
-  25:9  error[E0382]  \`plain\` was used 3 times after its value moved into \`adopt\` as \`node\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
+  16:9  error[E0594]  \`node\` was written through 3 times, but it holds a \`Shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field                                mutated-immutable
+  25:9  error[E0382]  \`plain\` was used 3 times after its value moved into \`adopt\` as \`node\`; a moved value cannot be used — use its new owner, or borrow with \`/** @type {Borrowed<T>} */\` instead of moving  use-after-move
 
 ✖ 2 problems (2 errors, 0 warnings)
 
@@ -17,9 +17,9 @@ function     parameter  kind            calls  passed  unchecked  mutated  confl
 binding    kind   writes  reassigned  verdict
 16:9 node  const  3       0           mutated immutable
 
-site   kind              marker   allocated  alive after run  alive after dispose  verdict
-16:16  ObjectExpression  @shared  3          0                -                    freed
-22:17  ObjectExpression  @shared  3          0                -                    freed
-23:13  ObjectExpression  -        3          0                -                    freed
-25:17  ObjectExpression  -        3          0                -                    freed"
+site   kind              marker            allocated  alive after run  alive after dispose  verdict
+16:16  ObjectExpression  ReferenceCounted  3          0                -                    freed
+22:17  ObjectExpression  ReferenceCounted  3          0                -                    freed
+23:13  ObjectExpression  -                 3          0                -                    freed
+25:17  ObjectExpression  -                 3          0                -                    freed"
 `;

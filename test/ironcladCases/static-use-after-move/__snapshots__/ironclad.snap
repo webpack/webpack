@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "static-use-after-move/index.js
-  19:17  error[E0382]  \`result\` is used at 25:9 after its value moved to \`log.last\`, on a path no run reached; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving   use-after-move
-  82:8   error[E0382]  \`result\` is used at 86:12 after its value moved to \`log.last\`, on a path no run reached; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
+  19:17  error[E0382]  \`result\` is used at 25:9 after its value moved to \`log.last\`, on a path no run reached; a moved value cannot be used — use its new owner, or borrow with \`/** @type {Borrowed<T>} */\` instead of moving   use-after-move
+  82:8   error[E0382]  \`result\` is used at 86:12 after its value moved to \`log.last\`, on a path no run reached; a moved value cannot be used — use its new owner, or borrow with \`/** @type {Borrowed<T>} */\` instead of moving  use-after-move
 
 ✖ 2 problems (2 errors, 0 warnings)
 

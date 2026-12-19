@@ -1,7 +1,7 @@
 "use strict";
 
-// From lib/Compilation.js's shape: `/** @b */ const chunks = this.chunks` borrows
-// `self.chunks`, so a `@mut this` method called meanwhile is Rust's E0502; a
+// From lib/Compilation.js's shape: `const chunks = this.chunks` typed `Borrowed<T>`
+// borrows `self.chunks`, so a `&mut self` method called meanwhile is Rust's E0502; a
 // disjoint field may still be written.
 class ChunkGroup {
 	constructor() {

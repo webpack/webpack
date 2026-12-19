@@ -107,8 +107,8 @@ is any:
 
 ```text
 compiler.js
-  13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
-  24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow
+  13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `Borrowed<T>` is read-only; type it `MutablyBorrowed<T>` or stop writing  mutated-borrow
+  24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it as `Owned<T>` or let go of it   kept-borrow
   65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, declare what keeps them `/** 'static */`, …  leak
 
 ✖ 3 problems (2 errors, 1 warning)
@@ -152,50 +152,45 @@ how many objects it made and how many are alive after `run()` and `dispose()`.
 
 ## Rules
 
-Rust puts ownership on values and borrows in signatures, and so does ironclad.
+Rust puts ownership on values and borrows in signatures, and so does ironclad,
+as types `declarations.d.ts` declares; [`SUBSET.md`](./SUBSET.md#ownership)
+lists them. Only `@drop` and `@unsafe` are still tags; any other ownership tag,
+such as `@borrow` or `@mut`, is refused with the type to write instead.
 
 **Defaults**, when nothing is written, are Rust's:
 
 - a value is owned by whoever made it, so it must be freed by the end;
-- a parameter is taken by value — an implicit `@move`, reported as
+- a parameter is taken by value — an implicit `Owned<T>`, reported as
   `move (default)` — a callback's included, so one handed borrowed values says
-  so: `items.forEach(/** @b item */ (item) => …)`.
+  so: `items.forEach(/** @param {Borrowed<Item>} item */ (item) => …)`.
 
-Each marker also has a short spelling: `@m` (`@move`), `@b` (`@borrow`),
-`@bm` (`@borrowMut`), `@o` (`@once`).
-
-**Declarations.** As in Rust, a marker goes on the declaration — `mut` on the
-binding, `static` on the item — never on a value: `const config = /** @mut */
-{}` says nothing, and the report asks for `/** @mut */ const config`. Write it
-in its own comment before the declaration, or as a line of the JSDoc block that
-holds its `@type`; a comment between `@type` and the declaration hides the type
-from TypeScript, which reads only the closest block. A marker anywhere else —
-on a value, `@move` outside a signature, a parameter's name outside a
-function's JSDoc, or behind a `@type` block — is reported as a misplaced marker.
+**Declarations.** As in Rust, ownership goes on the declaration — `mut` on the
+binding, `static` on the item — as its `@type`, or as a cast of its
+initializer, `const err = /** @type {Mutable<E>} */ (new SyntaxError(m))`. A
+comment between `@type` and the declaration hides the type from TypeScript,
+which reads only the closest block, so a lifetime written there, `/** 'static
+*/`, is reported as a misplaced marker.
 
 ```js
-/**
- * @mut 'static
- * @type {Map<string, number>}
- */
+/** @type {RefCell<Map<string, number>, "static">} */
 const counts = new Map();
 ```
 
-| marker    | Rust      | broken when                                                     |
-| --------- | --------- | --------------------------------------------------------------- |
-| none      | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
-| `'static` | `static`  | freed; what it holds is never a leak                            |
-| `@mut`    | `let mut` | — without it, a binding written through or reassigned           |
-| `@once`   | `FnOnce`  | the function it declares is called more than once               |
+| type                   | Rust      | broken when                                                     |
+| ---------------------- | --------- | --------------------------------------------------------------- |
+| none                   | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
+| `T, "static"` argument | `static`  | freed; what it holds is never a leak                            |
+| `Mutable<T>`           | `let mut` | — without it, a binding written through or reassigned           |
+| `Once<F>`              | `FnOnce`  | the function it declares is called more than once               |
 
-A move is the callee's to declare, in its signature (`@move p` below). A
+A move is the callee's to declare, in its signature (`Owned<T>` below). A
 built-in's is known: an array's `push` and `splice`, `Map#set` and `Set#add` take
 their value by value, as `Vec::push(T)` does, so what a module-level container
 still holds after `dispose()` is an unreleased move.
 
-As in Rust, a binding is **immutable unless it says `@mut`** — whatever its
+As in Rust, a binding is **immutable unless typed `Mutable<T>`** — whatever its
 value, and whatever other bindings of that value may do. Scope analysis finds
-every `const`, `let` and `var`, and through one without `@mut`:
+every `const`, `let` and `var`, and through one without `Mutable<T>`:
 
 - an assignment, update or `delete` of anything reached from it is a write;
 - a method call is a write when the receiver says so — an array's mutators,
@@ -203,9 +198,9 @@ every `const`, `let` and `var`, and through one without `@mut`:
   which nothing lists, are not counted;
 - reassigning it is Rust's `cannot assign twice` — except a `for` loop stepping
   its own variable, which is Rust's `for i in 0..n`;
-- passing it to a `@borrowMut` parameter is Rust's "cannot borrow as mutable".
+- passing it to a `MutablyBorrowed<T>` parameter is Rust's "cannot borrow as mutable".
 
-So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
+So `/** @type {Mutable<T>} */ const b = a;` may write what `a` cannot, as `let mut b = a;`
 does. `const b = a;` and `b = a;` **move** `a`'s value, as
 Rust's `let b = a;` does: reading `a` afterwards is a use after move, until `a`
 is given a value of its own again; `x.f = a;` moves it into the field, and
@@ -219,13 +214,14 @@ rustc does: a use it reaches, in the same function, not on another side of a
 branch, before any `return` or `throw` ends its path and before `a` is given a
 new value, is E0382 whether that path ran or not — for a binding holding an
 object, from `{…}`, `[…]` or `new`, or by its JSDoc type; a `@template` one
-may be anything, and `@shared` clones.
+may be anything, and a `Shared` one clones.
 `const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
 `x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
-or a borrowed `x` nothing may move (Rust's E0507); `/** @b */ const b = x.f;`
-(or `@bm`) declares a reference instead, as `let b = &x.f;`. A `@b` one
-lives until the last use of `b`: meanwhile `x.f` may not be assigned or changed
-by a writing method — nor `x` by a `@mut this` one — but `x.g` may. So does `b = f(x)`
+or a borrowed `x` nothing may move (Rust's E0507); `/** @type {Borrowed<T>} */
+const b = x.f;` (or `MutablyBorrowed<T>`) declares a reference instead, as `let
+b = &x.f;`. A `Borrowed<T>` one lives until the last use of `b`: meanwhile `x.f`
+may not be assigned or changed by a writing method — nor `x` by a `&mut self`
+one — but `x.g` may. So does `b = f(x)`
 when `f` hands back a borrow of `x` — through the lifetime its `@returns` names,
 or the one elision gives it — and then `x` may not be moved either, nor end its
 scope while `b` is still used. What outlives a run is never an error, since safe
@@ -236,10 +232,11 @@ at the end against what it held before the run, literals excluded) — and
 `static CACHE` does. Numbers, strings
 and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
-`const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
-`/** 'static */ /** @mut */`. A parameter is a binding too — Rust's `fn f(p: T)` — so writing it
-needs `@mut p` (or `@borrowMut p`) in the function's JSDoc, or `/** @mut */`
-before its name; a `@borrow` one is left to its proxy. And a method's `this` is
+`/** @type {{ list: T[], cache: Mutable<C> }} */ const { list, cache } = …` is
+Rust's `let (list, mut cache)`. Wrappers combine, `Mutable<T[], "static">`. A
+parameter is a binding too — Rust's `fn f(p: T)` — so writing it needs
+`@param {Mutable<T>} p` (or `MutablyBorrowed<T>`) in the function's JSDoc; a
+`Borrowed<T>` one is left to its proxy. And a method's `this` is
 Rust's `&self`, or `&mut self` where it writes `this`, which `mutability.js`
 infers, over the whole program for a base method only an override elsewhere writes;
 a constructor or field initializer builds the value and may, and an arrow
@@ -249,7 +246,7 @@ through an immutable binding, or from a method that only has `&self`.
 **Declared without a value.** `let x;` is Rust's `let x;`: it holds no value
 until it is assigned, so a read before that is E0381, and the program still
 reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
-x = 1; else x = 2;` needs no `@mut`; a second one is E0384. A value that may
+x = 1; else x = 2;` needs no `Mutable<T>`; a second one is E0384. A value that may
 stay unset is Rust's `Option`: `let x = undefined;`, or `let x;` under a
 `@type` that allows `undefined`, followed through imports and optional
 properties (`Entry["trace"]` for a `@property {string=} trace`); either starts
@@ -257,8 +254,8 @@ as `None`, so setting it later is a reassignment.
 
 **Overrides.** A class's methods are Rust's `impl` of a trait its base class
 declares: an override takes `this` and each parameter as the method it
-overrides does — `@mut this` against a `&self` base method, or a parameter
-taken by value where the base says `@borrow`, is E0053, reported where the
+overrides does — `&mut self` against a `&self` base method, or a parameter
+taken by value where the base says `Borrowed<T>`, is E0053, reported where the
 override is written, whether it ran or not.
 
 **Exhaustive `switch`.** A `switch` on a name whose JSDoc declares a union of
@@ -268,11 +265,11 @@ string literals — `@param {"read" | "write"} mode`, `/** @type {…} */`, a
 is E0004, whether it ran or not. `types.js` follows each `@typedef`, `@import`,
 `import("…")` and indexed type to the union it stands for.
 
-**Unneeded `mut`.** A `@mut` binding nothing needed it for is a warning, as
-rustc's `unused_mut`: a reassignment, a write through it, passing it on, or a
-callback taking `@bm` (`iter_mut`) needs it, so does a method called through it
-that takes `&mut self`, which the run tells; with none of those, or calls that
-ran and took only `&self`, the `@mut` can go.
+**Unneeded `mut`.** A `Mutable<T>` binding nothing needed it for is a warning,
+as rustc's `unused_mut`: a reassignment, a write through it, passing it on, or a
+callback taking `MutablyBorrowed<T>` (`iter_mut`) needs it, so does a method
+called through it that takes `&mut self`, which the run tells; with none of
+those, or calls that ran and took only `&self`, the `Mutable<T>` can go.
 
 **Errors handed to a callback.** A callback's first parameter named `err` or
 `error` is the `Result` it is handed: never read, the error is dropped unseen,
@@ -287,23 +284,25 @@ the class's own.
 **Closures.** A closure that reads or writes a local of the function it is made
 in borrows it, as a Rust closure does: called after that function returned —
 handed back, given to a hook, a timer or a `map` that keeps it — it outlived
-what it borrows, Rust's E0373. `/** @move */` before it is Rust's `move ||`: it
+what it borrows, Rust's E0373. A cast `/** @type {Move<F>} */ (() => …)` is
+Rust's `move ||`: it
 owns what it captures, taken when it is made, so using a captured object in the
 function afterwards is a use after move (a number or string is `Copy`). One
 passed to a built-in callback method such as `map` or `forEach` ends with the
 call.
 
-**Shared ownership.** `/** @shared */` before a declaration is Rust's `Rc`: its
+**Shared ownership.** `ReferenceCounted<T>` on a declaration is Rust's `Rc`: its
 value has many owners, so `const b = a`, passing it by value or storing it
 clones it instead of moving it, and no owner may change its data — a write is
-E0594 and a writing method E0596, `@mut` or not, which only lets the binding be
+E0594 and a writing method E0596, `Mutable<T>` or not, which only lets the binding be
 given another value. The value itself carries this: it is handed out behind a
 proxy, so a write through any other owner — an alias, a parameter it was
 passed to, or something reached through it — is reported at the declaration.
-What must change goes in a `@cell` field, as `Rc<RefCell<T>>`.
+What must change goes in a `RefCell<T>` field, as `Rc<RefCell<T>>`. A class
+with `@implements {Shared}` is counted so wherever it is held.
 
 **Classes holding a borrow.** A lifetime on a constructor's borrowed parameter —
-`@borrow hooks 'a` — is Rust's `struct Parser<'a> { hooks: &'a Hooks }`: the
+`@param {Borrowed<Hooks, "a">} hooks` — is Rust's `struct Parser<'a> { hooks: &'a Hooks }`: the
 instance may keep it in a field, and `const parser = new Parser(hooks)` then
 borrows `hooks` until the last use of `parser`, as `b = f(x)` does: changed
 meanwhile is E0502 or E0506, moved E0505, out of scope first E0597.
@@ -315,54 +314,54 @@ go of — collected, or still alive after the entry's `dispose()`. A missed drop
 is reported where the instance was made; a method called after the drop, or the
 drop run again, is E0382, as Rust's `drop(x); x.f()` and `drop(x); drop(x)`
 are, reported where it was called: the stack frame of the call is mapped back
-through the inserted text. A `@move` parameter hands the duty to drop to its
+through the inserted text. An `Owned<T>` parameter hands the duty to drop to its
 new owner.
 
 **Module-level bindings.** A module's own binding is Rust's `static`: building it
 while the module loads is its initializer, and changing it afterwards needs
-`/** @cell */` on its declaration — a `static` behind a `Mutex`. `@mut` on it
-is `static mut`, which Rust lets code change only in `unsafe`: E0133.
+`RefCell<T>` on its declaration — a `static` behind a `Mutex`. `Mutable<T>` on
+it is `static mut`, which Rust lets code change only in `unsafe`: E0133.
 `/** @unsafe */` in a function's JSDoc is Rust's `fn f() { unsafe { … } }`:
 inside it, and in the closures it holds, a `static mut` may be changed. Every
 other rule still applies, and each `@unsafe` function that ran is listed as a
 warning, so code nothing checked is never silent.
 
-| marker on a module's binding | Rust                 | changed after load |
-| ---------------------------- | -------------------- | ------------------ |
-| none                         | `static X`           | E0594 or E0596     |
-| `@mut`                       | `static mut X`       | E0133              |
-| `@cell`                      | `static X: Mutex<…>` | allowed            |
+| type of a module's binding | Rust                 | changed after load |
+| -------------------------- | -------------------- | ------------------ |
+| none                       | `static X`           | E0594 or E0596     |
+| `Mutable<T>`               | `static mut X`       | E0133              |
+| `RefCell<T>`               | `static X: Mutex<…>` | allowed            |
 
-**Interior mutability.** `/** @cell */` before a field — `this.cache = new Map();`
+**Interior mutability.** `Cell<T>` or `RefCell<T>` as a field's type — `this.cache = new Map();`
 in the constructor, or a class field `cache = new Map();` — is Rust's
 `RefCell`: what is reached through that field may be written through `&self`
 and through an immutable binding (`this.cache.set(…)`, `resolver.cache.set(…)`),
-while every other field still needs `@mut this` or `@mut`. The cell is that
+while every other field still needs `&mut self` or `Mutable<T>`. The cell is that
 class's field, as `RefCell` is one struct's field type: another class's field
 of the same name is not lifted, which the run tells by the object's class.
 
-**Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
-when passing by value, so `@move` fits both places:
+**Parameters.** Typed in the function's JSDoc — Rust moves on `let b = a` and
+when passing by value, so `Owned<T>` fits both places:
 
 ```js
 /**
- * @borrow input
- * @borrowMut output
- * @move child
- * @borrow items 'a
- * @returns {Item} 'a
+ * @param {Borrowed<Input>} input read
+ * @param {MutablyBorrowed<Output>} output written
+ * @param {Owned<Child>} child kept
+ * @param {Borrowed<Item[], "a">} items handed back
+ * @returns {Borrowed<Item, "a">} one of them
  */
 ```
 
-| parameter         | Rust     | broken when                                                                     |
-| ----------------- | -------- | ------------------------------------------------------------------------------- |
-| `@borrow`         | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
-| `@borrowMut`      | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
-| `@move`           | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
-| `@once`           | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
-| `… 'static`       |          | may be kept                                                                     |
-| `… 'a`            |          | may be kept when `@returns` names `'a`: it was handed back                      |
-| `@outlives 'a 'b` | `'a: 'b` | — what lives for `'a` may also be handed back as `'b`                           |
+| parameter               | Rust     | broken when                                                                     |
+| ----------------------- | -------- | ------------------------------------------------------------------------------- |
+| `Borrowed<T>`           | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
+| `MutablyBorrowed<T>`    | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
+| `Owned<T>`              | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
+| `Once<F>`               | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
+| `Borrowed<T, "static">` |          | may be kept                                                                     |
+| `Borrowed<T, "a">`      |          | may be kept when `@returns` names `'a`: it was handed back                      |
+| `Borrowed<T, "a: b">`   | `'a: 'b` | — what lives for `'a` may also be handed back as `'b`                           |
 
 A borrow lasts until the call returns, throws or — for an async function —
 settles, so two overlapping `update(state)` calls conflict just as `merge(x, x)`
@@ -407,7 +406,7 @@ closure is passed straight to a built-in callback method (`map`, `forEach`,
 none; the call checks the method is the built-in, and if one is not, the scope
 keeps the binding, as a Rust `move` closure would own it. Function and class
 declarations (Rust's `fn` items) and the module's own bindings (`'static`) are
-kept. A borrow (`@b`, `@bm` or a result
+kept. A borrow (`Borrowed<T>`, `MutablyBorrowed<T>` or a result
 that borrows) is dropped right after its last use, as Rust's non-lexical
 lifetimes end it there, unless a loop reaches that use again or a closure
 captures it. Nothing outside a scope can reach what it dropped, so a run that

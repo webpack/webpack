@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "move-field-into/index.js
-  6:14  error[E0382]  \`options\` was used 1 time after its value moved to \`this.options\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
+  6:14  error[E0382]  \`options\` was used 1 time after its value moved to \`this.options\`; a moved value cannot be used — use its new owner, or borrow with \`/** @type {Borrowed<T>} */\` instead of moving  use-after-move
 
 ✖ 1 problem (1 error, 0 warnings)
 
