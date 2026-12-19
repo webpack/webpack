@@ -1798,7 +1798,7 @@ export interface FileCacheOptions {
 	 */
 	maxMemoryGenerations?: NonNegativeNumber;
 	/**
-	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not.
+	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module the same way for the whole watch session; set it to false when one does not. With maxMemoryGenerations 0 it defaults to false; an explicit true still keeps it.
 	 */
 	memoryCacheUnaffected?: boolean;
 	/**

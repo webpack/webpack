@@ -8,8 +8,6 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 module.exports = {
 	mode: "development",
 	devtool: false,
-	// WHY: cacheUnaffected assumes renderers never change within one watch session.
-	cache: { type: "memory", cacheUnaffected: false },
 	experiments: { css: true },
 	module: {
 		rules: [
