@@ -105,4 +105,37 @@ const truths = (text) => {
 	return out;
 };
 
-module.exports = { carried, kept, truths };
+/**
+ * The tree's release, clearing its values with `fill`, and a cut by
+ * `length`: each string they replace or cut is released.
+ * @param {string} text space-separated words, a number read as one
+ * @param {string} filler what to fill the first half with, `-` for nothing
+ * @returns {string} the strings left, written out
+ */
+const filled = (text, filler) => {
+	/** @type {Mutable<(string | number | undefined)[]>} */
+	const values = [];
+	for (const word of text.split(" ")) {
+		const code = word.charCodeAt(0);
+		if (code >= 48 && code <= 57) {
+			values.push(Number(word));
+		} else {
+			values.push(word.slice(0));
+		}
+	}
+	const half = values.length >> 1;
+	if (filler === "-") {
+		values.fill(undefined, 0, half);
+	} else {
+		values.fill(filler.slice(0), 0, half);
+	}
+	let out = "";
+	for (const value of values) {
+		if (typeof value === "string") out += `${value},`;
+	}
+	// cut back as a probe's writes are undone, the rest released by the drop
+	values.length = values.length > 1 ? 1 : 0;
+	return out;
+};
+
+module.exports = { carried, filled, kept, truths };

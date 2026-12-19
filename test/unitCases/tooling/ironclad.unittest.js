@@ -3498,6 +3498,14 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("kept", [
 					["w", 0],
 					["w", 3]
+				]),
+				...callsOf("filled", [
+					["a_long_name_of_letters 1 b_long_name_of_letters 2", "-"],
+					[
+						"a_long_name_of_letters 1 b_long_name_of_letters c",
+						"filler_longer_than_12"
+					],
+					["", "-"]
 				])
 			])
 		).toEqual([]);
@@ -3948,6 +3956,18 @@ describe("ironclad/compiled programs", () => {
 				["readMany", ["0x1_0n"]],
 				["readMany", ["1n"]],
 				["startsBoxed", ["a_bc"]]
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on slices from the heap's region, over several chunks, with nothing left live", async () => {
+		expect(
+			await differences("region-slices", [
+				["sliceNames", [4000, false, 5]],
+				["sliceNames", [3000, true, 3]],
+				["sliceNames", [1, false, 1]],
+				["grownSlice", ["parsed_identifier", 3]],
+				["grownSlice", ["parsed_name\u0101_identifier", 40]]
 			])
 		).toEqual([]);
 	});
@@ -5518,6 +5538,64 @@ describe("ironclad/heap", () => {
 			undefined,
 			0
 		]);
+	});
+
+	it("bump-allocates a region's blocks in chunks, giving a chunk back once none is live, compiled as on Node.js", async () => {
+		/**
+		 * @param {typeof import("../../../tooling/ironclad/heap")} heap a heap, fresh
+		 * @returns {(number | boolean | string)[]} what each step gave
+		 */
+		const exercise = (heap) => {
+			const first = heap.allocateInRegion(16);
+			const large = heap.allocateInRegion(2000);
+			/** @type {(number | boolean | string)[]} */
+			const log = [first, heap.blockSize(first), heap.blockSize(large)];
+			heap.release(first);
+			// The current chunk, emptied, bumps from its start again.
+			log.push(heap.allocateInRegion(10) === first);
+			// Past one chunk: the first is kept until its last block goes.
+			const blocks = Array.from({ length: 130 }, () =>
+				heap.allocateInRegion(1000)
+			);
+			log.push(heap.liveBlocks(), blocks[0] - first, blocks[129] - blocks[0]);
+			for (const block of blocks) heap.release(block);
+			heap.release(first);
+			heap.release(large);
+			log.push(heap.liveBlocks());
+			// The first chunk, given back, is the block the next one reuses.
+			log.push(heap.allocate(65536) === first - 16);
+			try {
+				heap.release(first);
+			} catch (err) {
+				log.push(/** @type {Error} */ (err).message);
+			}
+			return log;
+		};
+		const { loadFresh } = require("../../../tooling/ironclad/compare");
+		const compiled =
+			/** @type {typeof import("../../../tooling/ironclad/heap")} */ (
+				/** @type {unknown} */ (
+					instantiate(await compile(fs.readFileSync(HEAP, "utf8"), HEAP))
+				)
+			);
+		const expected = exercise(
+			/** @type {typeof import("../../../tooling/ironclad/heap")} */ (
+				/** @type {unknown} */ (loadFresh(HEAP))
+			)
+		);
+		expect(expected).toEqual([
+			376,
+			16,
+			2048,
+			true,
+			132,
+			24,
+			133120,
+			0,
+			true,
+			"unreachable"
+		]);
+		expect(exercise(compiled)).toEqual(expected);
 	});
 
 	it("runs memory.js on Node.js as the instructions it stands for", () => {
