@@ -2894,9 +2894,10 @@ const generateDeclarations = ({
 				if (method) {
 					if (
 						name === "[Symbol.iterator]" &&
-						parsed.type === "class" &&
-						parsed.baseType &&
-						hasIteratorInBaseType(parsed.baseType)
+						(parsed.type === "class"
+							? parsed.baseType && hasIteratorInBaseType(parsed.baseType)
+							: parsed.type === "interface" &&
+								parsed.baseTypes.some(hasIteratorInBaseType))
 					) {
 						continue;
 					}
