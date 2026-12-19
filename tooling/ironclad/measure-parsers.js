@@ -19,11 +19,15 @@ const { Worker } = require("worker_threads");
 const { compileCssParser, loadCssParser } = require("./css-parser");
 const { compileHtmlParser, loadHtmlParser } = require("./html-parser");
 const { compileJsParser, loadJsParser } = require("./js-parser");
+const {
+	compileMarkdownParser,
+	loadMarkdownParser
+} = require("./markdown-parser");
 const { makeHtml, makeSvg, median } = require("./measure-html");
 
 /** @import { CompiledModule } from "./compile.js" */
 
-/** @typedef {"html" | "css" | "javascript"} Language */
+/** @typedef {"html" | "css" | "javascript" | "markdown"} Language */
 /** @typedef {(input: string) => unknown} Parse */
 
 /**
@@ -107,13 +111,20 @@ const INPUTS = [
 		language: "javascript",
 		source: () => packageFile("lodash-es", "lodash.js"),
 		options: { sourceType: "module" }
+	},
+	{
+		name: "rxjs/CHANGELOG.md",
+		language: "markdown",
+		source: () => packageFile("rxjs", "CHANGELOG.md"),
+		options: {}
 	}
 ];
 
 const COMPILERS = {
 	html: compileHtmlParser,
 	css: compileCssParser,
-	javascript: compileJsParser
+	javascript: compileJsParser,
+	markdown: compileMarkdownParser
 };
 
 /**
@@ -132,6 +143,11 @@ const nodeParse = (language, options) => {
 			const { parseAStylesheet } = require("../../lib/css/syntax-parser");
 
 			return (input) => parseAStylesheet(input, 0, options);
+		}
+		case "markdown": {
+			const { parseMarkdown } = require("../../lib/markdown/syntax-parser");
+
+			return (input) => parseMarkdown(input, 0, options);
 		}
 		default: {
 			const { parseProgram } = require("../../lib/javascript/syntax-parser");
@@ -156,6 +172,10 @@ const compiledParse = async (language, compiled, options) => {
 		case "css": {
 			const { parseAStylesheet } = await loadCssParser(compiled);
 			return (input) => parseAStylesheet(input, 0, options);
+		}
+		case "markdown": {
+			const { parseMarkdown } = await loadMarkdownParser(compiled);
+			return (input) => parseMarkdown(input, 0, options);
 		}
 		default: {
 			const { parseProgram } = await loadJsParser(compiled);
