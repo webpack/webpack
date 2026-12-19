@@ -98,27 +98,27 @@ function mutate() {
 	{
 		log.push(\\"assign\\")
 	}
-	;((formats_default()()).loose).value = \\"assigned\\"
+	((formats_default()()).loose).value = \\"assigned\\"
 
 	{
 		log.push(\\"compound\\")
 	}
-	;((formats_default()()).loose).count += 2
+	((formats_default()()).loose).count += 2
 
 	{
 		log.push(\\"update\\")
 	}
-	;((formats_default()()).loose).count++
+	((formats_default()()).loose).count++
 
 	{
 		log.push(\\"computed\\")
 	}
-	;((formats_default()()).loose)[\\"flag\\"] = true
+	((formats_default()()).loose)[\\"flag\\"] = true
 
 	{
 		log.push(\\"deep\\")
 	}
-	;((formats_default()()).loose).deep.leaf = \\"reassigned\\"
+	((formats_default()()).loose).deep.leaf = \\"reassigned\\"
 
 	{
 		log.push(\\"delete\\")
@@ -138,7 +138,7 @@ function mutate() {
 	{
 		log.push(\\"call\\")
 	}
-	;(formats_default()().loose).run()
+	(formats_default()().loose).run()
 
 	{
 		log.push(\\"new\\")
@@ -148,22 +148,22 @@ function mutate() {
 	{
 		log.push(\\"named\\")
 	}
-	;(0,formats_namespaceFn().named)()
+	(0,formats_namespaceFn().named)()
 
 	{
 		log.push(\\"namespaceCall\\")
 	}
-	;(formats_namespaceFn().named)()
+	(formats_namespaceFn().named)()
 
 	{
 		log.push(\\"namespace\\")
 	}
-	;(formats_namespaceFn())
+	(formats_namespaceFn())
 
 	{
 		log.push(\\"default\\")
 	}
-	;(formats_default()())
+	(formats_default()())
 
 	return log
 }
@@ -184,32 +184,32 @@ function strict_mutate() {
 	{
 		log.push(\\"assign\\")
 	}
-	;(formats_namespaceFn().strict).value = \\"assigned\\"
+	(formats_namespaceFn().strict).value = \\"assigned\\"
 
 	{
 		log.push(\\"compound\\")
 	}
-	;(formats_namespaceFn().strict).count += 2
+	(formats_namespaceFn().strict).count += 2
 
 	{
 		log.push(\\"update\\")
 	}
-	;(formats_namespaceFn().strict).count++
+	(formats_namespaceFn().strict).count++
 
 	{
 		log.push(\\"computed\\")
 	}
-	;(formats_namespaceFn().strict)[\\"flag\\"] = true
+	(formats_namespaceFn().strict)[\\"flag\\"] = true
 
 	{
 		log.push(\\"deep\\")
 	}
-	;(formats_namespaceFn().strict).deep.leaf = \\"reassigned\\"
+	(formats_namespaceFn().strict).deep.leaf = \\"reassigned\\"
 
 	{
 		log.push(\\"namespaceAssign\\")
 	}
-	;(formats_namespaceFn().strict).deep.leaf = \\"namespaced\\"
+	(formats_namespaceFn().strict).deep.leaf = \\"namespaced\\"
 
 	return log
 }
