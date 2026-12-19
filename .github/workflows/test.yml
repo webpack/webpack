@@ -56,7 +56,18 @@ jobs:
 
       - run: yarn lint
 
-      - name: Validate types using old typescript version
+      # `types.d.ts` against the `es2017` and `esnext` libs; each step swaps the
+      # installed TypeScript, so the oldest one runs last
+      - name: Validate types using TypeScript 6
+        run: yarn validate:types
+
+      - name: Validate types using TypeScript 7
+        run: |
+          node tooling/retry.js yarn upgrade typescript@7.1
+          node tooling/retry.js yarn --frozen-lockfile
+          yarn validate:types
+
+      - name: Validate types using TypeScript 5
         run: |
           node tooling/retry.js yarn upgrade typescript@5.0 @types/node@20
           node tooling/retry.js yarn --frozen-lockfile
