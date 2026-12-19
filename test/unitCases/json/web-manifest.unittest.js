@@ -43,10 +43,10 @@ const parseManifest = (source, buildHttp = false) => {
 /**
  * @param {Buffer} buffer the raw manifest
  * @param {HtmlSourceDependency} dep a dependency the parse added
- * @returns {string} the bytes its range covers
+ * @returns {string} the text its range covers, in UTF-16 offsets into the decoded manifest
  */
 const covered = (buffer, dep) =>
-	buffer.subarray(dep.range[0], dep.range[1]).toString("utf8");
+	buffer.toString("utf8").slice(dep.range[0], dep.range[1]);
 
 describe("WebManifestParser", () => {
 	it("throws on a preparsed AST", () => {
