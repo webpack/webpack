@@ -1,6 +1,7 @@
 "use strict";
 
 const { Writable } = require("stream");
+const zlib = require("zlib");
 const FileMiddleware = require("../../lib/serialization/FileMiddleware");
 
 /** @import { IntermediateFileSystem, IStats, NoParamCallback, NumberCallback, BufferCallback, PathLike } from "../../lib/fs/fs" */
@@ -156,15 +157,19 @@ describe("FileMiddleware deserialize", () => {
 });
 
 describe("FileMiddleware serialize", () => {
+	const content = Buffer.from("content".repeat(64));
+
 	/**
 	 * @param {string} filename cache file name
 	 * @param {number} writeDelay ms each write takes to flush
-	 * @returns {Promise<{ finishedWhenReplaced: boolean, written: number }>} result
+	 * @returns {Promise<{ finishedWhenReplaced: boolean, written: number, maxBufferSize: number }>} result
 	 */
 	const serializeTo = async (filename, writeDelay) => {
+		let maxBufferSize = 0;
 		let written = 0;
 		const output = new Writable({
 			write(chunk, _encoding, callback) {
+				maxBufferSize = Math.max(maxBufferSize, chunk.buffer.byteLength);
 				written += chunk.length;
 				setTimeout(callback, writeDelay);
 			}
@@ -181,12 +186,9 @@ describe("FileMiddleware serialize", () => {
 			}
 		});
 
-		await new FileMiddleware(fs, "xxhash64").serialize(
-			[Buffer.from("content".repeat(64))],
-			{
-				filename
-			}
-		);
+		await new FileMiddleware(fs, "xxhash64").serialize([content], {
+			filename
+		});
 
 		if (!output.writableFinished) {
 			await /** @type {Promise<void>} */ (
@@ -195,8 +197,28 @@ describe("FileMiddleware serialize", () => {
 				})
 			);
 		}
-		return { finishedWhenReplaced, written };
+		return { finishedWhenReplaced, written, maxBufferSize };
 	};
+
+	const codecs = /** @type {[string, boolean][]} */ ([
+		["gz", true],
+		["br", true],
+		["zst", "createZstdCompress" in zlib]
+	]);
+	for (const [extension, supported] of codecs) {
+		(supported ? it : it.skip)(
+			`bounds the output buffer for a small .${extension} cache file`,
+			async () => {
+				const { maxBufferSize, written } = await serializeTo(
+					`/cache/index.pack.${extension}`,
+					0
+				);
+				expect(written).toBeLessThan(content.length);
+				expect(maxBufferSize).toBeGreaterThan(0);
+				expect(maxBufferSize).toBeLessThanOrEqual(32 * 1024 * 1024);
+			}
+		);
+	}
 
 	it("waits for gzip output before replacing the cache file", async () => {
 		const { finishedWhenReplaced, written } = await serializeTo(
@@ -245,8 +267,6 @@ describe("FileMiddleware serialize", () => {
 
 describe("FileMiddleware getReferencedFilenames", () => {
 	const { getReferencedFilenames } = FileMiddleware;
-
-	const zlib = require("zlib");
 
 	/**
 	 * @param {string} name referenced file name
