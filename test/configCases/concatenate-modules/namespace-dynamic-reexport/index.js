@@ -21,7 +21,9 @@ it("should copy runtime exports through a chain of export stars", () => {
 
 it("should keep the barrels hoisted", () => {
 	const source = fs.readFileSync(__filename, "utf8");
-	expect(source).toContain("NAMESPACE OBJECT: ./barrel.js");
-	expect(source).toContain("NAMESPACE OBJECT: ./barrel2.js");
-	expect(source).toContain("NAMESPACE OBJECT: ./strict-barrel.js");
+	// joined at runtime, so this file's own text can't satisfy the match
+	const marker = (name) => ["NAMESPACE", `OBJECT: ./${name}.js`].join(" ");
+	expect(source).toContain(marker("barrel"));
+	expect(source).toContain(marker("barrel2"));
+	expect(source).toContain(marker("strict-barrel"));
 });
