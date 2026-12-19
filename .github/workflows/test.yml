@@ -56,23 +56,6 @@ jobs:
 
       - run: yarn lint
 
-      # `types.d.ts` against the `es2017` and `esnext` libs; each step swaps the
-      # installed TypeScript, so the oldest one runs last
-      - name: Validate types using TypeScript 6
-        run: yarn validate:types
-
-      - name: Validate types using TypeScript 7
-        run: |
-          node tooling/retry.js yarn upgrade typescript@7.1
-          node tooling/retry.js yarn --frozen-lockfile
-          yarn validate:types
-
-      - name: Validate types using TypeScript 5
-        run: |
-          node tooling/retry.js yarn upgrade typescript@5.0 @types/node@20
-          node tooling/retry.js yarn --frozen-lockfile
-          yarn validate:types
-
       - name: Check the paths the ecosystem imports directly
         run: node tooling/find-deep-webpack-imports.js --check
 
@@ -202,6 +185,38 @@ jobs:
       - name: Markdown parser and printer invariants
         if: ${{ !cancelled() }}
         run: yarn test:invariants:markdown --require-corpus
+
+  # `types.d.ts` against the `es2017` and `esnext` libs, on the oldest minor
+  # of each supported TypeScript major and on the latest release
+  validate-types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - typescript: "5.0"
+            types-node: "@types/node@20"
+          - typescript: "6.0"
+          - typescript: "7.0"
+          - typescript: latest
+    name: validate-types (TypeScript ${{ matrix.typescript }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: node tooling/retry.js yarn upgrade typescript@${{ matrix.typescript }} ${{ matrix.types-node }}
+
+      - run: yarn tsc --version
+
+      - run: yarn validate:types
 
   validate-legacy-node:
     runs-on: ubuntu-latest
