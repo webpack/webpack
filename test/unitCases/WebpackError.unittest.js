@@ -58,3 +58,40 @@ describe("error codes", () => {
 		expect(new Set(codes).size).toBe(codes.length);
 	});
 });
+
+describe("wrapped error codes", () => {
+	const ModuleBuildError = require("../../lib/errors/ModuleBuildError");
+	const ModuleWarning = require("../../lib/errors/ModuleWarning");
+	const CssParseError = require("../../lib/errors/CssParseError");
+	const CssParseWarning = require("../../lib/errors/CssParseWarning");
+
+	/**
+	 * @param {string | undefined} code the code to give the error
+	 * @returns {Error & { code?: string }} an error with that code
+	 */
+	const errorWithCode = (code) =>
+		Object.assign(new Error("inner"), code === undefined ? {} : { code });
+
+	it.each([
+		["a webpack error code", new CssParseError("x"), "ERR_WEBPACK_CSS_PARSE"],
+		["a warning code", new CssParseWarning("x"), "ERR_WEBPACK_MODULE_BUILD"],
+		[
+			"a code from elsewhere",
+			errorWithCode("ENOENT"),
+			"ERR_WEBPACK_MODULE_BUILD"
+		],
+		["no code", errorWithCode(undefined), "ERR_WEBPACK_MODULE_BUILD"],
+		["a message", "inner", "ERR_WEBPACK_MODULE_BUILD"]
+	])("an error wrapping %s should report %s", (_, inner, code) => {
+		expect(new ModuleBuildError(inner).code).toBe(code);
+	});
+
+	it("should keep a warning's code inside a warning only", () => {
+		expect(new ModuleWarning(new CssParseWarning("x")).code).toBe(
+			"WARN_WEBPACK_CSS_PARSE"
+		);
+		expect(new ModuleWarning(new CssParseError("x")).code).toBe(
+			"WARN_WEBPACK_MODULE"
+		);
+	});
+});
