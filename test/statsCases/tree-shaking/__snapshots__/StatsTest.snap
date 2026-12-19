@@ -32,7 +32,7 @@ cacheable modules X bytes
   ./unknown2.js X bytes [built] [code generated]
     [used exports unknown]
 
-WARNING in ./index.js 9:0-36
+WARNING[WARN_WEBPACK_REQUIRE_INCLUDE_DEPRECATION] in ./index.js 9:0-36
 require.include() is deprecated and will be removed soon.
 
 webpack x.x.x compiled with 1 warning in X ms"

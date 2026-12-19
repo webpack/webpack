@@ -6,7 +6,7 @@ orphan modules X bytes [orphan] 1 module
 ./index.js + 1 modules X bytes [built] [code generated]
 ./b.js X bytes [built] [code generated] [1 error]
 
-ERROR in ./b.js 6:7
+ERROR[ERR_WEBPACK_MODULE_PARSE] in ./b.js 6:7
 Module parse failed: Unexpected token (6:7)
 File was parsed as module type 'javascript/auto'.
 You may need an appropriate loader to handle this file type, currently no loaders are configured to process this file. See https://webpack.js.org/concepts#loaders

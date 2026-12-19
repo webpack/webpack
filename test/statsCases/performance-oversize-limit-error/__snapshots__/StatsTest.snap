@@ -9,7 +9,7 @@ Entrypoint <CLR=BOLD>sec</CLR> <CLR=33,BOLD>[big]</CLR> X KiB = <CLR=32,BOLD>sec
 <CLR=BOLD>./index2.js</CLR> X bytes <CLR=33,BOLD>[built]</CLR> <CLR=33,BOLD>[code generated]</CLR>
 <CLR=BOLD>./a.js</CLR> X KiB <CLR=33,BOLD>[built]</CLR> <CLR=33,BOLD>[code generated]</CLR>
 
-<CLR=31,BOLD>ERROR</CLR> in <CLR=BOLD>asset size limit: The following asset(s) exceed the recommended size limit (X KiB).
+<CLR=31,BOLD>ERROR</CLR>[WARN_WEBPACK_ASSETS_OVER_SIZE_LIMIT] in <CLR=BOLD>asset size limit: The following asset(s) exceed the recommended size limit (X KiB).
 This can impact web performance.
 Assets: 
   main.js (X KiB)
@@ -17,7 +17,7 @@ Assets:
   sec.js (X KiB)
     Largest modules: ./a.js (X KiB), ./index2.js (X bytes)</CLR>
 
-<CLR=31,BOLD>ERROR</CLR> in <CLR=BOLD>entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (X KiB). This can impact web performance.
+<CLR=31,BOLD>ERROR</CLR>[WARN_WEBPACK_ENTRYPOINTS_OVER_SIZE_LIMIT] in <CLR=BOLD>entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (X KiB). This can impact web performance.
 Entrypoints:
   main (X KiB)
       main.js
@@ -25,7 +25,7 @@ Entrypoints:
       sec.js
 </CLR>
 
-<CLR=31,BOLD>ERROR</CLR> in <CLR=BOLD>webpack performance recommendations: 
+<CLR=31,BOLD>ERROR</CLR>[WARN_WEBPACK_NO_ASYNC_CHUNKS] in <CLR=BOLD>webpack performance recommendations: 
 You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
 For more info visit https://webpack.js.org/guides/code-splitting/</CLR>
 

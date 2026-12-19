@@ -41222,6 +41222,7 @@ declare class WebpackError extends Error {
 	hideStack?: boolean;
 	chunk?: Chunk;
 	file?: string;
+	code?: string;
 
 	/**
 	 * Serializes this instance into the provided serializer context.
@@ -43523,6 +43524,7 @@ declare namespace exports {
 	 */
 	export interface KnownStatsError {
 		message: string;
+		code?: string;
 		chunkName?: string;
 		chunkEntry?: boolean;
 		chunkInitial?: boolean;
