@@ -31,7 +31,7 @@ afterAll(() => {
  * The options of a MinimizerPlugin instance read here.
  * @typedef {{ minimizer: { implementation: JsMinify | JsMinify[] } }} MinimizerPluginOptions
  */
-/** @typedef {ReturnType<expect>} ExceptResult */
+/** @typedef {ReturnType<typeof expect>} ExceptResult */
 /** @typedef {Parameters<import("pretty-format").OldPlugin["print"]>[0]} SerializedValue */
 
 /**

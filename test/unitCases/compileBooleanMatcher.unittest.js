@@ -1,6 +1,6 @@
 "use strict";
 
-/** @typedef {ReturnType<expect>} ExceptResult */
+/** @typedef {ReturnType<typeof expect>} ExceptResult */
 /** @typedef {(chunkId: string) => boolean} Matcher */
 
 const compileBooleanMatcher = require("../../lib/util/compileBooleanMatcher");
