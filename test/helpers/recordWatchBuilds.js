@@ -77,6 +77,7 @@ const staleMissingFiles = (compiler) => {
 			try {
 				statSync(file);
 			} catch (_err) {
+				if (!fs.existsSync(file)) continue;
 				stale.push(path.relative(context, file));
 			}
 		}
