@@ -28369,7 +28369,7 @@ declare abstract class NormalModuleFactory extends ModuleFactory {
 	hooks: Readonly<{
 		resolve: AsyncSeriesBailHook<[ResolveData], false | void | Module>;
 		resolveForScheme: HookMap<
-			AsyncSeriesBailHook<[ResourceDataWithData, ResolveData], true | void>
+			AsyncSeriesBailHook<[ResourceDataWithData, ResolveData], boolean | void>
 		>;
 		/**
 		 * @since 5.49.0
