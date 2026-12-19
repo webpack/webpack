@@ -343,12 +343,12 @@ Users measure a build tool by build time and peak heap. Much of `lib/` sits on p
 
 ### Startup cost
 
-Every process starts cold, and loading code is most of that start, so pay only for what this input and these options use:
+Pay at startup only for what this input and these options use ([details](./docs/performance.md#startup-cost)):
 
-- **Load on first use**: reach a module some inputs or options never need through one lazy accessor, not a top-of-file import.
-- **Keep cheap things light**: constants and option helpers callers need live apart from the heavy code that uses them.
-- **Turned-off work costs nothing**: build tables, regexes and closures on first use, not at load or construction.
-- **Prove it by counting** which modules a fresh process loads, not by timing it: CI's Module Loading report compares the counts with the base for each way webpack is used, and `yarn lint:module-loading` prints them and fails when a `lib/` file another package loads reaches `lib/index.js` (hand the package a function, not a path) or when using one language's syntax or minifier loads `lib/Compiler.js`.
+- **Load on first use**: a lazy accessor, not a top-of-file import.
+- **Keep cheap things light**: constants and option helpers apart from the heavy code.
+- **Turned-off work costs nothing**: build tables, regexes and closures on first use.
+- **Prove it by counting** loaded modules, not by timing: `yarn lint:module-loading`.
 
 ### Keep instance shapes stable
 
