@@ -7664,6 +7664,28 @@ describe("OXC gap reductions", () => {
 		}
 	});
 
+	it("should distinguish indirect calls under with and immediately called methods across prints", () => {
+		const {
+			calls
+		} = require("../../fixtures/javascript/one-pass-object-method-calls/fixture");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const printed = calls.map((source) => {
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+			return code;
+		});
+		expect(printed[0]).toContain("console.log((0,target)())");
+		expect(printed[1]).toContain("console.log(target())");
+		expect(printed[2]).toContain("held.add(1,2),7");
+	});
+
 	it("should retain original methods in multi-member objects and expose a lone one as an arrow", () => {
 		const source = fixture("javascript", "one-pass-multi-member-methods");
 		for (const mangle of [false, true]) {
@@ -9115,6 +9137,30 @@ describe("identity-returned functions", () => {
 });
 
 describe("shared arrow argument facts", () => {
+	it("should skip the program walk when arrows only appear as callbacks or callees", () => {
+		const source = fixture(
+			"javascript",
+			"minify-passed-arrow-called-once-unread"
+		);
+		const findNode = SyntaxTree.prototype.findNode;
+		const find = jest.spyOn(SyntaxTree.prototype, "findNode");
+		let walks = 0;
+		find.mockImplementation(
+			/** @this {import("../../../lib/javascript/syntax-parser").SyntaxTree} */
+			function (node, test) {
+				if (this.type(node) === NodeType.Program) walks++;
+				return findNode.call(this, node, test);
+			}
+		);
+		try {
+			const { code } = minifyOnePass(source, { compress: {}, mangle: true });
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(walks).toBe(0);
+		} finally {
+			find.mockRestore();
+		}
+	});
+
 	it("should reuse the primitive passed at every direct call while retaining calls", () => {
 		const source = fixture(
 			"javascript",
