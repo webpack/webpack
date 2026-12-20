@@ -1627,7 +1627,7 @@
           "description": "Reuse the module graph between watch builds while rebuilding changed modules and their dependencies.",
           "type": "boolean",
           "experimental": true,
-          "added": "5.114.0"
+          "added": "5.115.0"
         },
         "css": {
           "description": "Enable css support. `\"auto\"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.",
@@ -1772,7 +1772,7 @@
           "description": "Reuse the module graph between watch builds while rebuilding changed modules and their dependencies.",
           "type": "boolean",
           "experimental": true,
-          "added": "5.114.0"
+          "added": "5.115.0"
         },
         "css": {
           "description": "Enable css support. `\"auto\"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.",

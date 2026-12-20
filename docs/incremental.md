@@ -50,3 +50,6 @@ LOG from webpack.Incremental
 
 Plugins must not cache compilation-specific results by `ModuleGraph` identity.
 The graph can outlive a compilation when this experiment is enabled.
+A watch build's `Stats` share that graph with the next build, so read them, for
+example with `stats.toJson()`, before the next build starts; a later read can
+show the next build's module connections and reasons.

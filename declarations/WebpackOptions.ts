@@ -1347,7 +1347,7 @@ export interface Experiments {
 	cacheUnaffected?: boolean;
 	/**
 	 * Reuse the module graph between watch builds while rebuilding changed modules and their dependencies.
-	 * @since 5.114.0
+	 * @since 5.115.0
 	 * @experimental
 	 */
 	incremental?: boolean;
@@ -1445,7 +1445,7 @@ export interface ExperimentsNormalized {
 	cacheUnaffected?: boolean;
 	/**
 	 * Reuse the module graph between watch builds while rebuilding changed modules and their dependencies.
-	 * @since 5.114.0
+	 * @since 5.115.0
 	 * @experimental
 	 */
 	incremental?: boolean;

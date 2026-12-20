@@ -11426,7 +11426,7 @@ declare interface Experiments {
 
 	/**
 	 * Reuse the module graph between watch builds while rebuilding changed modules and their dependencies.
-	 * @since 5.114.0
+	 * @since 5.115.0
 	 * @experimental
 	 */
 	incremental?: boolean;
@@ -11529,7 +11529,7 @@ declare interface ExperimentsNormalized {
 
 	/**
 	 * Reuse the module graph between watch builds while rebuilding changed modules and their dependencies.
-	 * @since 5.114.0
+	 * @since 5.115.0
 	 * @experimental
 	 */
 	incremental?: boolean;
