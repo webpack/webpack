@@ -33,6 +33,7 @@ util.deprecate = (fn, message, _code) => {
 
 		return original.apply(this, args);
 	}
+	// `deprecate` stands in for `fn`, whose generic type it cannot be declared as
 	return /** @type {typeof fn} */ (/** @type {unknown} */ (deprecate));
 };
 
