@@ -11,7 +11,14 @@ module.exports = {
 	mode: "development",
 	target: "web",
 	entry: {
-		page: { import: "./page.html", filename: () => "dist/boot.js" },
+		page: {
+			import: "./page.html",
+			filename: ({ chunk }) => {
+				// Called before chunk ids exist, it could not name the file it emits.
+				if (!chunk || chunk.id === null) throw new Error("no chunk id yet");
+				return "dist/boot.js";
+			}
+		},
 		main: { import: "./main.js", dependOn: "page" }
 	},
 	output: {
