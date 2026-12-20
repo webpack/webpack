@@ -16,6 +16,7 @@ module.exports = {
 			let previousGraph;
 			compiler.hooks.afterCompile.tap("CheckQueryRebuild", (compilation) => {
 				if (!compiler.watchMode) return;
+				/** @type {Set<string>} */
 				const resources = new Set();
 				for (const module of compilation.modules) {
 					const name = module.nameForCondition();
