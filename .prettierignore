@@ -21,6 +21,7 @@ test/**/*.*
 !test/**/*.basictest.js
 !test/**/*.longtest.js
 !test/helpers/*.*
+!test/helpers/syntaxInvariants/*.js
 !test/harness/**/*.*
 !test/specCases/**/*.*
 !test/benchmarkCases/**/*.mjs

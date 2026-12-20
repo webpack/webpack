@@ -1517,7 +1517,9 @@ const reportInvariants = async () => {
 const PRECOMPILE_HERE = `const Module = require("module");
 const resolve = Module._resolveFilename;
 Module._resolveFilename = function (request, ...rest) {
-	return resolve.call(this, request === "webpack" ? ${JSON.stringify(path.join(__dirname, ".."))} : request, ...rest);
+	return resolve.call(this, request === "webpack" ? ${JSON.stringify(
+		path.join(__dirname, "..")
+	)} : request, ...rest);
 };
 require(${JSON.stringify(path.join(__dirname, "precompile-schemas.js"))});`;
 
@@ -1570,9 +1572,13 @@ const reportInvariantsOnly = async () => {
 		return;
 	}
 	process.stdout.write(
-		`\n${stale.length} generated file${stale.length === 1 ? "" : "s"} the minifier writes ${
+		`\n${stale.length} generated file${
+			stale.length === 1 ? "" : "s"
+		} the minifier writes ${
 			stale.length === 1 ? "is" : "are"
-		} stale; run \`yarn fix:special\`:\n${stale.map((file) => `  ${file}\n`).join("")}`
+		} stale; run \`yarn fix:special\`:\n${stale
+			.map((file) => `  ${file}\n`)
+			.join("")}`
 	);
 	process.exitCode = 1;
 };
@@ -1696,6 +1702,7 @@ const roundTrip = (acorn, before, notices, printed, goal) => {
 		after = propertyNames(acorn, printed, goal, comments);
 	} catch (error) {
 		return `will not parse back: ${
+			// eslint-disable-next-line unicorn/no-useless-coercion -- a thrown value need not be an Error
 			String(/** @type {Error} */ (error).message).split("\n", 1)[0]
 		}`;
 	}

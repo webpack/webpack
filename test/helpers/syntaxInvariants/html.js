@@ -8,7 +8,6 @@
 const {
 	builtinEmbeddedRenderer
 } = require("../../../lib/html/builtinEmbeddedRenderer");
-const { isStackOverflow } = require("../fixture");
 const { SourceProcessor } = require("../../../lib/html/syntax");
 const {
 	Field,
@@ -16,12 +15,13 @@ const {
 	NodeType,
 	Part,
 	Quote,
-	namespaceOf,
 	decodeEntities,
+	namespaceOf,
 	pickTransforms,
 	tokenize
 } = require("../../../lib/html/syntax-parser");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
+const { isStackOverflow } = require("../fixture");
 const {
 	cutsAt,
 	hasher,
@@ -36,9 +36,8 @@ const {
 } = require("./relations");
 const { canonicalCss } = require("./xml");
 
-/** @typedef {import("../../../lib/html/syntax-printer").HtmlPrintOptions} HtmlPrintOptions */
-/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
-/** @typedef {import("../../../lib/html/syntax-printer").HtmlTransformOptions} HtmlTransformOptions */
+/** @import { HtmlPrintOptions, HtmlTransformOptions } from "../../../lib/html/syntax-printer.js" */
+/** @import { HtmlPath } from "../../../lib/html/syntax-parser.js" */
 
 /** @type {HtmlPrintOptions} */
 const DEFAULT_OPTIONS = {};
@@ -61,7 +60,7 @@ const EMBEDDED_OPTIONS = {
 	renderEmbeddedSource: builtinEmbeddedRenderer()
 };
 
-/** @typedef {import("../../../lib/html/builtinEmbeddedRenderer").BuiltinEmbeddedRendererOptions} CssOptions */
+/** @import { BuiltinEmbeddedRendererOptions as CssOptions } from "../../../lib/html/builtinEmbeddedRenderer.js" */
 
 // `embedded` minifies a `<style>` with no target named, so no lowering inside a
 // document ever runs. This names one they all run for.
@@ -78,11 +77,11 @@ const EMBEDDED_LEGACY_OPTIONS = {
 
 /** @typedef {HtmlPrintOptions & { mode?: "minify" | "beautify" | "copy" }} PresetOptions */
 
-// The option sets the invariants are held over: the two the comparison's own
-// webpack rows run, the two a build runs, where a `<style>` and `style=""`
-// reach the CSS minifier, and the readable print the `beautify` rows run.
-// Each names its CSS options, which `meaning` reads.
-/** @type {[string, PresetOptions, CssOptions][]} */
+/**
+ * The option sets the invariants are held over: the two the comparison's own webpack rows run, the two a build runs, where a `<style>` and `style=""` reach the CSS minifier, and the readable print the `beautify` rows run.
+ * Each names its CSS options, which `meaning` reads.
+ * @type {[string, PresetOptions, CssOptions][]}
+ */
 const PRESETS = [
 	["default", DEFAULT_OPTIONS, {}],
 	["aggressive", AGGRESSIVE_OPTIONS, {}],
@@ -99,7 +98,8 @@ const PRESETS = [
 const printerFor = (options) => {
 	const { mode = "minify", ...given } = options;
 	if (mode === "copy") {
-		return (html) => new SourceProcessor().process(html, { ...given, mode }).code;
+		return (html) =>
+			new SourceProcessor().process(html, { ...given, mode }).code;
 	}
 	const printOptions = {
 		transforms: pickTransforms(options),
@@ -914,9 +914,8 @@ const sweepRespellings = (minify, html, minified) => {
 	/** @type {import("./relations").Report[]} */
 	const reports = [];
 	const sites = attributeSites(html);
-	for (const respelling of RESPELLINGS.filter((one) =>
-		wantedRespelling(one.name)
-	)) {
+	for (const respelling of RESPELLINGS) {
+		if (!wantedRespelling(respelling.name)) continue;
 		if (respelling.skips !== undefined && respelling.skips(html)) continue;
 		/**
 		 * @param {Site[]} subset the sites to respell
@@ -943,8 +942,17 @@ const sweepRespellings = (minify, html, minified) => {
 					: `${blamed.kind}, ${signed(blamed.delta)}`,
 			repro:
 				repro === null
-					? `    ${oneLine(html.slice(carried[0].tagStart, carried[0].tagEnd), 80)}   (only in the page)`
-					: `    ${oneLine(repro.source, 76)}  ->  ${oneLine(repro.minified, 76)}\n    ${oneLine(repro.mutated, 76)}  ->  ${oneLine(repro.answer, 76)}`
+					? `    ${oneLine(
+							html.slice(carried[0].tagStart, carried[0].tagEnd),
+							80
+						)}   (only in the page)`
+					: `    ${oneLine(repro.source, 76)}  ->  ${oneLine(
+							repro.minified,
+							76
+						)}\n    ${oneLine(repro.mutated, 76)}  ->  ${oneLine(
+							repro.answer,
+							76
+						)}`
 		});
 	}
 	return reports;
@@ -1076,7 +1084,6 @@ const sameSheets = (source, output, cssOptions) => {
 	}
 	return at === source.length;
 };
-
 
 /**
  * Whether the printed document says what its source does (`meaning`): the

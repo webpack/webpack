@@ -5129,10 +5129,10 @@ eslint-config-prettier@^10.1.8:
   resolved "https://registry.yarnpkg.com/eslint-config-prettier/-/eslint-config-prettier-10.1.8.tgz#15734ce4af8c2778cc32f0b01b37b0b5cd1ecb97"
   integrity sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==
 
-eslint-config-webpack@^5.3.0:
-  version "5.3.0"
-  resolved "https://registry.yarnpkg.com/eslint-config-webpack/-/eslint-config-webpack-5.3.0.tgz#9b258b43f0a36842cf864bacf7997c9486702a92"
-  integrity sha512-DgghbddXQ8VcYLWPPdfGMapE+PDKFQM76JegjBYvGca5dRpz//gUUsM5CSg2rxHgUaDf0Hn+d9giBstDZxZxBg==
+eslint-config-webpack@^5.4.0:
+  version "5.4.0"
+  resolved "https://registry.yarnpkg.com/eslint-config-webpack/-/eslint-config-webpack-5.4.0.tgz#8fe3d5c56eec2ac271e27ad64770e191496832e6"
+  integrity sha512-g3jHO10HKGyGpJiC1sFULIqjD0ObleO/IHV2xVoLIxE4yccqd3vVWzTVU9oc7NbyS27JRam+ijKcwdfUsHD+3g==
   dependencies:
     "@eslint-community/eslint-utils" "^4.10.1"
     "@eslint-community/regexpp" "^4.12.2"

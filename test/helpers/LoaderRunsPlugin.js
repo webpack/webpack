@@ -36,13 +36,10 @@ module.exports = class LoaderRunsPlugin {
 		compiler.hooks.done.tap("LoaderRunsPlugin", ({ compilation, hash }) => {
 			const runs = runsByCompilation.get(compilation);
 			// A late watch event rebuilds the same output: the first build counts.
-			if (
-				runs === undefined ||
-				this.runsByHash.has(/** @type {string} */ (hash))
-			) {
+			if (runs === undefined || this.runsByHash.has(hash)) {
 				return;
 			}
-			this.runsByHash.set(/** @type {string} */ (hash), runs);
+			this.runsByHash.set(hash, runs);
 		});
 	}
 

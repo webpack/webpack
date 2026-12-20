@@ -740,6 +740,7 @@ const fingerprint = (parseXml, xml) => {
 	try {
 		document = parseXml(xml, { ignoreUndefinedEntities: true });
 	} catch (error) {
+		// eslint-disable-next-line unicorn/no-useless-coercion -- a thrown value need not be an Error
 		return String(/** @type {Error} */ (error).message).split("\n", 1)[0];
 	}
 	/** @type {Map<string, number>} */

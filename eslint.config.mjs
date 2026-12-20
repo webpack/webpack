@@ -6,6 +6,8 @@ import configs from "eslint-config-webpack/configs.js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
+const root = path.dirname(fileURLToPath(import.meta.url));
+
 /**
  * Reads one config out of `eslint-config-webpack`, failing with the reason when
  * it has none under that name. Otherwise `defineConfig` reports the `undefined`
@@ -25,6 +27,34 @@ function getSharedConfig(name) {
 	return sharedConfig;
 }
 
+/**
+ * Lints files with the types of a TypeScript project, for the rules that need them.
+ * @param {string} project the `tsconfig` file that types the files
+ * @param {string[]} files patterns of the files it types
+ * @returns {import("eslint").Linter.Config} the config for those files
+ */
+function typedConfig(project, files) {
+	return {
+		files,
+		languageOptions: {
+			parser: tseslint.parser,
+			parserOptions: {
+				project,
+				tsconfigRootDir: root,
+				// WHY: CommonJS top-level bindings live in the module wrapper's scope;
+				// without it they would shadow globals such as `Cache` and `crypto`
+				ecmaFeatures: { globalReturn: true }
+			}
+		},
+		rules: {
+			"webpack/no-unnecessary-type-assertion": "error",
+			// WORKAROUND(eslint-plugin-unicorn): it types a key as written before its
+			// JSDoc cast, so `[/** @type {number} */ (node)]` reads as an object key
+			"unicorn/no-unsafe-property-key": "off"
+		}
+	};
+}
+
 export default defineConfig([
 	globalIgnores([
 		// Ignore some test files
@@ -41,6 +71,7 @@ export default defineConfig([
 		"!test/**/deprecations.js",
 		"!test/**/infrastructure-log.js",
 		"!test/helpers/*.*",
+		"!test/helpers/syntaxInvariants/*.js",
 		"!test/templates/*.js",
 		"!test/specCases/*.js",
 		"!test/benchmarkCases/**/*.mjs",
@@ -129,6 +160,18 @@ export default defineConfig([
 	getSharedConfig("webpack/special"),
 	getSharedConfig("webpack/schemas"),
 	getSharedConfig("webpack/comments"),
+	typedConfig("./tsconfig.json", [
+		// The JavaScript it checks, so the cast rules see every file it types
+		"bin/*.js",
+		"lib/**/*.js",
+		"tooling/**/*.js",
+		"setup/**/*.js",
+		"examples/*.js",
+		"examples/**/webpack.config.{js,cjs,mjs}",
+		"examples/**/test.filter.js",
+		"examples/**/internals/*.{js,mjs}"
+	]),
+	typedConfig("./tsconfig.types.test.json", ["test/helpers/**/*.js"]),
 	{
 		files: [
 			"lib/css/data.js",
@@ -306,7 +349,10 @@ export default defineConfig([
 		languageOptions: { ecmaVersion: 2020 }
 	},
 	{
-		files: ["test/helpers/markdownFuzz.js"],
+		files: [
+			"test/helpers/markdownFuzz.js",
+			"test/helpers/syntaxInvariants/markdown.js"
+		],
 		settings: { "import-x/core-modules": ["webpack"] }
 	},
 	{
@@ -315,6 +361,7 @@ export default defineConfig([
 		// `page.evaluate`.
 		files: [
 			"test/helpers/syntaxEquivalence.js",
+			"test/helpers/syntaxInvariants/behavior.js",
 			"tooling/measure-color-agreement.js"
 		],
 		languageOptions: {
@@ -403,5 +450,5 @@ export default defineConfig([
 		}
 	},
 	// Last: `eslint --cache` lints a subclass again when a parent class changes
-	...monomorphicCache({ cwd: path.dirname(fileURLToPath(import.meta.url)) })
+	...monomorphicCache({ cwd: root })
 ]);

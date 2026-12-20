@@ -185,7 +185,8 @@ const testConfigOf = () => ({
 	 */
 	moduleScope(scope, options, target) {
 		const { part } = ownerOf(options);
-		const it = /** @type {ItFn} */ (scope.it);
+		/** @type {ItFn} */
+		const it = scope.it;
 		/** @type {ItFn} */
 		const prefixed = (title, ...rest) => it(`${part.name}: ${title}`, ...rest);
 		scope.it = prefixed;
