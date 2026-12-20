@@ -2,19 +2,24 @@
 
 const getSymbolDescription = require("../../lib/util/getSymbolDescription");
 
+const descriptor = Object.getOwnPropertyDescriptor(
+	Symbol.prototype,
+	"description"
+);
+
 describe("getSymbolDescription", () => {
 	it("reads the description", () => {
 		expect(getSymbolDescription(Symbol("name"))).toBe("name");
 		expect(getSymbolDescription(Symbol("a(b)"))).toBe("a(b)");
-		expect(getSymbolDescription(Symbol(""))).toBe("");
 		expect(getSymbolDescription(Symbol())).toBeUndefined();
 	});
 
-	describe("without Symbol#description", () => {
-		const descriptor = /** @type {PropertyDescriptor} */ (
-			Object.getOwnPropertyDescriptor(Symbol.prototype, "description")
-		);
+	// Without it, `Symbol("")` prints as `Symbol()` and reads `undefined` too
+	(descriptor ? it : it.skip)("tells an empty description from none", () => {
+		expect(getSymbolDescription(Symbol(""))).toBe("");
+	});
 
+	describe("without Symbol#description", () => {
 		// Node 10 has no `Symbol#description`: every symbol reads `undefined`
 		beforeAll(() => {
 			Object.defineProperty(Symbol.prototype, "description", {
@@ -24,7 +29,13 @@ describe("getSymbolDescription", () => {
 		});
 
 		afterAll(() => {
-			Object.defineProperty(Symbol.prototype, "description", descriptor);
+			if (descriptor) {
+				Object.defineProperty(Symbol.prototype, "description", descriptor);
+			} else {
+				delete (
+					/** @type {{ description?: string }} */ (Symbol.prototype).description
+				);
+			}
 		});
 
 		it("reads the description from the symbol's string", () => {
