@@ -276,4 +276,57 @@ describe("Compilation release", () => {
 			})
 		);
 	});
+
+	it("builds no module whose needBuild check ends after the make hook fails", async () => {
+		const webpack = require("../../lib/webpack");
+
+		const compiler = webpack({
+			mode: "production",
+			context: CONTEXT,
+			entry: "./a.js",
+			output: { path: "/" }
+		});
+		compiler.outputFileSystem = /** @type {MemoryOutputFileSystem} */ (
+			createFsFromVolume(new Volume())
+		);
+		/** @type {((err: Error) => void) | undefined} */
+		let failMake;
+		compiler.hooks.make.tapAsync("Test", (compilation, callback) => {
+			failMake = callback;
+		});
+		/** @type {string[]} */
+		const built = [];
+		compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+			compilation.hooks.buildModule.tap("Test", (module) => {
+				built.push(module.identifier());
+			});
+			compilation.buildQueue.hooks.beforeStart.tap("Test", (module) => {
+				const needBuild = module.needBuild.bind(module);
+				module.needBuild = (context, callback) => {
+					// the make hook fails while this check is still pending
+					/** @type {(err: Error) => void} */ (failMake)(
+						new Error("make failed")
+					);
+					setTimeout(() => needBuild(context, callback), 50);
+				};
+			});
+		});
+		const error = await /** @type {Promise<Error | null>} */ (
+			new Promise((resolve) => {
+				compiler.run((err) => resolve(err));
+			})
+		);
+		expect(error && error.message).toBe("make failed");
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 200);
+			})
+		);
+		expect(built).toEqual([]);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				compiler.close(() => resolve());
+			})
+		);
+	});
 });
