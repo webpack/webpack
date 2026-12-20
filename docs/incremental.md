@@ -53,5 +53,6 @@ The graph can outlive a compilation when this experiment is enabled.
 A watch build's `Stats` share that graph with the next build, so read them, for
 example with `stats.toJson()`, before the next build starts; a later read can
 show the next build's module connections and reasons.
-Iterating a watching (`for await (const stats of compiler.watch(options))`) needs no such care:
-a rebuild that starts before the loop reads the previous build's `Stats` uses a fresh graph.
+This holds when iterating a watching (`for await (const stats of compiler.watch(options))`) too:
+read each `Stats` in the loop body before the next build starts. A rebuild that
+starts before the loop receives the previous build's `Stats` uses a fresh graph.
