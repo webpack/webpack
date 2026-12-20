@@ -12232,15 +12232,60 @@ declare interface ExternalItemObjectKnown {
 	 * Specify externals depending on the layer.
 	 */
 	byLayer?:
-		| { [index: string]: ExternalItem }
-		| ((layer: null | string) => ExternalItem);
+		| { [index: string]: ExternalItemObject }
+		| ((
+				layer: null | string
+		  ) =>
+				| undefined
+				| string
+				| RegExp
+				| ExternalItemObject
+				| ((
+						data: ExternalItemFunctionData,
+						callback: (
+							err?: null | Error,
+							result?:
+								| string
+								| boolean
+								| string[]
+								| ExternalItemValueObject
+								| ExternalItemValueWithOptions
+						) => void
+				  ) => void)
+				| ((data: ExternalItemFunctionData) => Promise<ExternalItemValue>));
 }
 
 /**
  * If an dependency matches exactly a property of the object, the property value is used as dependency.
  */
 declare interface ExternalItemObjectUnknown {
-	[index: string]: ExternalItemValue;
+	[index: string]:
+		| string
+		| boolean
+		| string[]
+		| ExternalItemValueObject
+		| ExternalItemValueWithOptions
+		| { [index: string]: ExternalItemObject }
+		| ((
+				layer: null | string
+		  ) =>
+				| undefined
+				| string
+				| RegExp
+				| ExternalItemObject
+				| ((
+						data: ExternalItemFunctionData,
+						callback: (
+							err?: null | Error,
+							result?:
+								| string
+								| boolean
+								| string[]
+								| ExternalItemValueObject
+								| ExternalItemValueWithOptions
+						) => void
+				  ) => void)
+				| ((data: ExternalItemFunctionData) => Promise<ExternalItemValue>));
 }
 type ExternalItemValue =
 	| string
