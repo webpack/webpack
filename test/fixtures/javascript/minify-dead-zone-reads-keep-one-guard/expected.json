@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "\"Profit\",o=\"Loss\"",
+		"contains": "{title:\"Profit\",recordLabel:\"final\"}",
 		"presets": [
 			"default"
 		],
