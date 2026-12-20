@@ -30631,7 +30631,7 @@ declare interface Output {
 		string | ((context: ModuleFilenameTemplateContext) => string);
 
 	/**
-	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.library` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
+	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.uniqueName` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
 	 */
 	devtoolNamespace?: string;
 
@@ -31188,7 +31188,7 @@ declare interface OutputNormalized {
 		string | ((context: ModuleFilenameTemplateContext) => string);
 
 	/**
-	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.library` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
+	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.uniqueName` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
 	 */
 	devtoolNamespace?: string;
 
