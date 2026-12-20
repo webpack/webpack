@@ -925,7 +925,7 @@ export type DevtoolModuleFilenameTemplate =
 	| import("../lib/devtool/ModuleFilenameHelpers").ModuleFilenameTemplateFunction;
 
 /**
- * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.library` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
+ * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.uniqueName` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
  */
 export type DevtoolNamespace = string;
 
@@ -4292,7 +4292,7 @@ export interface Output {
 	 */
 	devtoolModuleFilenameTemplate?: DevtoolModuleFilenameTemplate;
 	/**
-	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.library` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
+	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.uniqueName` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
 	 */
 	devtoolNamespace?: DevtoolNamespace;
 	/**
@@ -4682,7 +4682,7 @@ export interface OutputNormalized {
 	 */
 	devtoolModuleFilenameTemplate?: DevtoolModuleFilenameTemplate;
 	/**
-	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.library` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
+	 * Module namespace to use when interpolating filename template string for the sources array in a generated SourceMap. Defaults to `output.uniqueName` if not set. It's useful for avoiding runtime collisions in sourcemaps from multiple webpack projects built as libraries.
 	 */
 	devtoolNamespace?: DevtoolNamespace;
 	/**
