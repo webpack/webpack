@@ -1,3 +1,5 @@
+import crypto from "crypto";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -28,6 +30,57 @@ function getSharedConfig(name) {
 }
 
 /**
+ * Hashes every source the typed projects can read a type from, and the lockfile for the dependencies' types.
+ * A typed rule's result in one file depends on types in others, which `eslint --cache` alone would not notice.
+ * @returns {string} the hash, which changes whenever any of those files does
+ */
+function hashTypedSources() {
+	const hash = crypto.createHash("sha256");
+	/**
+	 * @param {string} file a file, relative to the root
+	 * @returns {void}
+	 */
+	const add = (file) => {
+		hash.update(`${file}\0`);
+		hash.update(fs.readFileSync(path.join(root, file)));
+	};
+	for (const file of fs.readdirSync(root).sort()) {
+		if (/^(?:tsconfig.*\.json|.*\.d\.ts|yarn\.lock)$/.test(file)) add(file);
+	}
+	for (const directory of [
+		"bin",
+		"declarations",
+		"examples",
+		"lib",
+		"schemas",
+		"setup",
+		"test/helpers",
+		"tooling"
+	]) {
+		for (const file of fs
+			.readdirSync(path.join(root, directory), { recursive: true })
+			.map((name) => path.join(directory, String(name)))
+			.sort()) {
+			if (
+				/\.(?:[cm]?js|ts|json)$/.test(file) &&
+				!/(?:^|[/\\])node_modules[/\\]/.test(file) &&
+				// An example's other files are its sources and outputs, which no config types
+				(!file.startsWith("examples") ||
+					/(?:^examples[/\\][^/\\]+|[/\\]internals[/\\].+|[/\\](?:webpack\.config|test\.filter)\.[cm]?js)$/.test(
+						file
+					)) &&
+				fs.statSync(path.join(root, file)).isFile()
+			) {
+				add(file);
+			}
+		}
+	}
+	return hash.digest("hex");
+}
+
+const typedSourcesHash = hashTypedSources();
+
+/**
  * Lints files with the types of a TypeScript project, for the rules that need them.
  * @param {string} project the `tsconfig` file that types the files
  * @param {string[]} files patterns of the files it types
@@ -36,6 +89,8 @@ function getSharedConfig(name) {
 function typedConfig(project, files) {
 	return {
 		files,
+		// ESLint reuses a cached result only for an unchanged config
+		settings: { typedSourcesHash },
 		languageOptions: {
 			parser: tseslint.parser,
 			parserOptions: {
