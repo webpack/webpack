@@ -104,6 +104,82 @@ const decodeLine = (mappings) => {
 	return segments;
 };
 
+describe("folded binding delete aliases", () => {
+	it.each(["minify-name-aliases-one-list", "one-pass-this-alias"])(
+		"should drop aliases whose binding deletes already folded in %s",
+		(name) => {
+			const source = fixture("javascript", name);
+			const options = {
+				compress: {},
+				mangle: true,
+				module: false,
+				sourceType: /** @type {const} */ ("script")
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(
+				code
+			);
+		}
+	);
+
+	it("should retain delete effects and bindings reached by eval or with", () => {
+		for (const name of [
+			"one-pass-delete-binding",
+			"one-pass-delete-nothing",
+			"one-pass-folded-delete-reads"
+		]) {
+			const source = fixture("javascript", name);
+			for (const mangle of [false, true]) {
+				const { code } = minifyOnePass(source, {
+					compress: { toplevel: true },
+					mangle,
+					module: false,
+					sourceType: "script"
+				});
+				expect(runProgram(code)).toBe(runProgram(source));
+			}
+		}
+	});
+});
+
+describe("lexical aliases before initialization", () => {
+	it("should retain an early lexical read before substituting its alias", () => {
+		const source = fixture("javascript", "minify-lexical-alias-before-init");
+		expect(runProgram(source)).toBe("ReferenceError\n7");
+		for (const toplevel of [false, true]) {
+			for (const mangle of [false, true]) {
+				const { code } = minifyOnePass(source, {
+					compress: { toplevel },
+					mangle,
+					module: false,
+					sourceType: "script"
+				});
+				expect(runProgram(code)).toBe("ReferenceError\n7");
+			}
+		}
+	});
+
+	it("should preserve nested, this, arguments and eval alias timing", () => {
+		for (const name of [
+			"minify-lexical-alias-before-init-controls",
+			"minify-name-alias-reads",
+			"minify-readonly-copy-boundaries"
+		]) {
+			const source = fixture("javascript", name);
+			for (const mangle of [false, true]) {
+				const { code } = minifyOnePass(source, {
+					compress: { pure_getters: false, toplevel: true },
+					mangle,
+					module: false,
+					sourceType: "script"
+				});
+				expect(runProgram(code)).toBe(runProgram(source));
+			}
+		}
+	});
+});
+
 describe("syntax-printer", () => {
 	it("should ignore keyword text when a false loop's terminal jump disappears", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
@@ -220,6 +296,125 @@ describe("syntax-printer", () => {
 				expect(lines).toEqual(["9"]);
 			}
 		}
+	});
+
+	it("should fold implicit undefined paths without admitting newly printed expressions", () => {
+		const options = { compress: {}, mangle: true, module: true };
+		for (const { name, expected, retained } of [
+			{
+				name: "minify-negated-equality-swapped-branches",
+				expected:
+					"undefined B\nundefined B\nB undefined\nB undefined\nundefined B 1\n1",
+				retained: 'console.log(void 0,"B")'
+			},
+			{
+				name: "minify-guard-folded-string",
+				expected: "done\ntrue 1",
+				retained: "function "
+			},
+			{
+				name: "one-pass-straight-values-return",
+				expected: "1.5\n4\n3\n1.5 1.5 3 1 2\n6",
+				retained: "return 3/2"
+			}
+		]) {
+			const source = fixture("javascript", name);
+			const first = minifyOnePass(source, options).code;
+			const next = minifyOnePass(first, { ...options, mangle: false }).code;
+			expect(next).toBe(first);
+			expect(first).toContain(retained);
+			for (const program of [source, first, next]) {
+				expect(runProgram(program)).toBe(expected);
+			}
+		}
+	});
+
+	it("should retain typeof for values that may be host objects", () => {
+		const options = {
+			compress: { pure_getters: false },
+			mangle: false,
+			module: false
+		};
+		for (const { name, retained, expected } of [
+			{
+				name: "minify-typeof-late-unbound-and-primitive-values",
+				retained: [
+					"return[typeof value>",
+					",typeof value<",
+					"typeof R600_MISSING>"
+				],
+				expected: [
+					"true,false false,true",
+					"true false [[true,false],[false,true],[false,true],[false,true],[false,true],[false,true],[false,true]]"
+				].join("\n")
+			},
+			{
+				name: "minify-typeof-late-getter-order-valueOf-and-host-type",
+				retained: ["typeof holder.item>", "typeof document.all>"],
+				expected: "false true get,get"
+			},
+			{
+				name: "minify-typeof-late-typeof-tdz-still-throws",
+				retained: ["typeof value>"],
+				expected: "ReferenceError"
+			}
+		]) {
+			const source = fixture("javascript", name);
+			const { code } = minifyOnePass(source, options);
+			const next = minifyOnePass(code, options).code;
+			expect(next).toBe(code);
+			// Node cannot construct a host object whose typeof is "undefined".
+			for (const printed of [code, next]) {
+				for (const text of retained) expect(printed).toContain(text);
+			}
+			for (const program of [source, code, next]) {
+				expect(runProgram(program)).toBe(expected);
+				/** @type {string[]} */
+				const lines = [];
+				vm.runInNewContext(program, {
+					globalThis: undefined,
+					console: {
+						log: /** @type {<T>(...values: T[]) => number} */ (
+							(...values) => lines.push(values.map(String).join(" "))
+						)
+					}
+				});
+				expect(lines.join("\n")).toBe(expected);
+			}
+		}
+	});
+
+	it("should fold the length of an object's enumerated keys in one pass", () => {
+		const source = fixture(
+			"javascript",
+			"javascript-minifier-printing-a-syntax-tree-should-print-object-keys-values-and"
+		);
+		const options = { compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toBe('console.log("a",1);');
+		expect(minifyOnePass(code, options).code).toBe(code);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		for (const name of [
+			"javascript-minifier-printing-a-syntax-tree-should-print-object-keys-values-and-3",
+			"javascript-minifier-printing-a-syntax-tree-should-print-object-keys-values-and-4",
+			"one-pass-indexed-object-keys"
+		]) {
+			const guarded = fixture("javascript", name);
+			for (const compress of [{}, { pristineGlobals: false }]) {
+				const printed = minifyOnePass(guarded, {
+					compress,
+					mangle: false
+				}).code;
+				expect(runProgram(printed)).toBe(runProgram(guarded));
+			}
+		}
+		expect(
+			minifyOnePass(source, { ...options, format: { comments: "all" } }).code
+		).toContain("Object.keys({a:1}/*d*/).length");
 	});
 
 	it("should shorten typeof comparisons after a local alias prints its literal", () => {

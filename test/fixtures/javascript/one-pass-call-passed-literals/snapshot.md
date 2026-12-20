@@ -192,13 +192,13 @@ function compare(){const isUnder=accuracy=>75<=accuracy;return[isUnder(0),isUnde
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function compare(){return[!1,!0]}function add(){return[2,3,6,12,"hi!","1!"]}function declared(){return 5}function kept(unknown){return[unknown+1,"abc".length,[2,1]]}console.log(compare(),add(),declared(),kept(5));
+function compare(){return[!1,!0]}function add(){return[2,3,6,12,"hi!","1!"]}function declared(){return 5}function kept(unknown){return[unknown+1,3,[2,1]]}console.log(compare(),add(),declared(),kept(5));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log(function(){return[!1,!0]}(),function(){return[2,3,6,12,"hi!","1!"]}(),5,[6,"abc".length,[2,1]]);
+console.log(function(){return[!1,!0]}(),function(){return[2,3,6,12,"hi!","1!"]}(),5,[6,3,[2,1]]);
 ```
 
 ## prints {"mode":"copy"}: code

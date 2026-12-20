@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "typeof n,typeof o,e.join(\"|\"));",
+		"contains": "if(e.push(\"test\"),0)var n,o;console.log(typeof n,typeof o",
 		"presets": [
 			"default"
 		],
-		"why": "Known one-pass limitation: after the false branch is reduced to its two surviving hoisted var bindings, their typeof reads remain. A later pass recognizes both as uninitialized locals and prints two \"undefined\" string literals, growing six bytes while retaining the false test and var declarations."
+		"why": "known bug: dead destructuring bindings retain their typeof reads in the first pass; a later pass recognizes their undefined values and drops the now-unused hoisted declaration and false-test wrapper"
 	}
 ]

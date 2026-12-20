@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "unsafe": false, "pure_getters": false },
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "unsafe": false, "pure_getters": false },
+		"mangle": { "toplevel": true },
+		"behavior": true
+	}
+]

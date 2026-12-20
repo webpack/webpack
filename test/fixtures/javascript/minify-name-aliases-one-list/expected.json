@@ -4,11 +4,5 @@
 		"contains": "rename-only",
 		"presets": ["default"],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": "log.push(!1)",
-		"presets": ["default"],
-		"why": "known bug: `delete` of an alias keeps the alias, though the one pass folds that `delete` to `!1`, so a second pass drops it"
 	}
 ]

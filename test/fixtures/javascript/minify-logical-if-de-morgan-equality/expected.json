@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!(e(\"seq\"),n)&&e(\"sequenced\")})}),console.log(o.join());",
+		"contains": ";(e(\"seq\"),n)||e(\"sequenced\")",
 		"presets": [
 			"default"
 		],

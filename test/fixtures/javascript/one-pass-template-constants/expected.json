@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){let n=\"1\",o=\"de\".length;return`${n}${o}`}()),cons",
+		"contains": "function(){let n=\"1\",o=2;return`${n}${o}`}()),console.log(fu",
 		"presets": [
 			"default"
 		],

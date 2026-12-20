@@ -259,13 +259,13 @@ exports[`one-pass minify, family O round 7 should lift a test's or exit's operat
 
 exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 2`] = `"async function f(){await(a(),b)&&c()}"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 3`] = `"!(a(\`x\`),b)&&c();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 3`] = `"(a(\`x\`),b)||c();"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 4`] = `"function*g(){!(a(),yield)&&c()}"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 4`] = `"function*g(){(a(),yield)||c()}"`;
 
 exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 5`] = `"x||y();"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 6`] = `"!(a(),!(b+c))&&d();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 6`] = `"(a(),!(b+c))||d();"`;
 
 exports[`one-pass minify, family O round 7 should negate a chain of \`||\` or \`&&\` whose links each flip only equalities or drop \`!\`s 1`] = `"function chains(a,b,c){a!=1&&b!=2&&c!=3&&console.log(\\"none\\",a,b,c),a===1&&b===2&&c===3||console.log(\\"not all\\",a,b,c);var w=a!=1&&b!=2&&!c,u=!(a==1||b<2||c==3),t=a&&a!=1&&b!=2&&c!=3,s=a||a!=1||b!=2||c!=3,r=a&&!(a==1&&b==2&&c==3),q=c??!(a==1||b==2||c==3),p=1+!(a==1||b==2||c==3),o=c?!(a==1||b==2||c==3):0,n=a==1||b==2||c==3?2:1;a<1||b<2||!c||console.log(\\"unlinked\\",a,b,c),console.log(!(a===1||b===2||!c),w,u,t,s,r,q,p,o,n)}for(let a of[0,1])for(let b of[1,2])for(let c of[0,3])chains(a,b,c);"`;
 
@@ -512,4 +512,4 @@ exports[`one-pass minify, round 6 review should keep the parentheses of a \`!!\`
 
 exports[`one-pass minify, round 6 review should parenthesize an arrow's returned value that a fold opens with an object 1`] = `"g(()=>({value:1}.missing),()=>({value:1}));"`;
 
-exports[`one-pass minify, round 6 review should read a name a loop's head sets through its alias, which a cycle reads in its dead zone 1`] = `"function f(l){for(let x of l)g(()=>x)}function c(){let a=a;return a}h(f,c);"`;
+exports[`one-pass minify, round 6 review should read a name a loop's head sets through its alias, which a cycle reads in its dead zone 1`] = `"function f(l){for(let x of l)g(()=>x)}function c(){let a=b,b=a;return a}h(f,c);"`;

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";c.push(\"b1\");c.push(\"b\");c.push(\"cd\");c.push(\"c\"),o();o(),c.push(\"e\")",
+		"contains": ";c.push(\"b1\");c.push(\"b\");c.push(\"cd\");c.push(\"c\");o();o();c.push(\"e\")",
 		"presets": [
 			"default"
 		],
