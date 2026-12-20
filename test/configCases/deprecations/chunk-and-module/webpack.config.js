@@ -11,6 +11,14 @@ module.exports = {
 			compiler.hooks.done.tap("Test", ({ compilation }) => {
 				const { chunkGraph } = compilation;
 				for (const chunk of compilation.chunks) {
+					for (const group of chunk.groupsIterable) {
+						expect(group.getModuleIndex(chunk.entryModule)).toBe(
+							group.getModulePreOrderIndex(chunk.entryModule)
+						);
+						expect(group.getModuleIndex2(chunk.entryModule)).toBe(
+							group.getModulePostOrderIndex(chunk.entryModule)
+						);
+					}
 					expect(chunk.entryModule).toBe(
 						[...chunkGraph.getChunkEntryModulesIterable(chunk)][0]
 					);

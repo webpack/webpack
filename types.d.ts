@@ -2926,8 +2926,18 @@ declare abstract class ChunkGroup {
 	 */
 	getModulePostOrderIndex(module: Module): undefined | number;
 	checkConstraints(): void;
-	getModuleIndex: (module: Module) => undefined | number;
-	getModuleIndex2: (module: Module) => undefined | number;
+
+	/**
+	 * Returns the module's top-down traversal index within this group.
+	 * @deprecated Use `getModulePreOrderIndex` instead.
+	 */
+	getModuleIndex(module: Module): undefined | number;
+
+	/**
+	 * Returns the module's bottom-up traversal index within this group.
+	 * @deprecated Use `getModulePostOrderIndex` instead.
+	 */
+	getModuleIndex2(module: Module): undefined | number;
 }
 declare interface ChunkGroupInfoWithName {
 	name: string;
