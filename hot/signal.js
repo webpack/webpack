@@ -3,14 +3,14 @@
 	Author Tobias Koppers @sokra
 */
 /* globals __resourceQuery */
-if (module.hot) {
+if (/** @type {NodeJS.Module} */ (module).hot) {
 	var log = require("./log");
 
 	/**
 	 * @param {boolean=} fromUpdate true when called from update
 	 */
 	var checkForUpdate = function checkForUpdate(fromUpdate) {
-		module.hot
+		/** @type {NodeJS.Module} */ (module).hot
 			.check()
 			.then(function (updatedModules) {
 				if (!updatedModules) {
@@ -19,7 +19,7 @@ if (module.hot) {
 					return;
 				}
 
-				return module.hot
+				return /** @type {NodeJS.Module} */ (module).hot
 					.apply({
 						ignoreUnaccepted: true,
 						onUnaccepted: function (data) {
@@ -38,7 +38,7 @@ if (module.hot) {
 					});
 			})
 			.catch(function (/** @type {Error} */ err) {
-				var status = module.hot.status();
+				var status = /** @type {NodeJS.Module} */ (module).hot.status();
 				if (["abort", "fail"].indexOf(status) >= 0) {
 					log("warning", "[HMR] Cannot apply update.");
 					log("warning", "[HMR] " + log.formatError(err));
@@ -50,10 +50,12 @@ if (module.hot) {
 	};
 
 	process.on(__resourceQuery.slice(1) || "SIGUSR2", function () {
-		if (module.hot.status() !== "idle") {
+		if (/** @type {NodeJS.Module} */ (module).hot.status() !== "idle") {
 			log(
 				"warning",
-				"[HMR] Got signal but currently in " + module.hot.status() + " state."
+				"[HMR] Got signal but currently in " +
+					/** @type {NodeJS.Module} */ (module).hot.status() +
+					" state."
 			);
 			log("warning", "[HMR] Need to be in idle state to start hot update.");
 			return;

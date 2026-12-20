@@ -3,7 +3,7 @@
 
 /**
  * @param {boolean} isHTTPS true when need https module, otherwise false
- * @returns {Promise<http | https>}
+ * @returns {Promise<typeof http | typeof https>}
  */
 module.exports = function (isHTTPS) {
 	return isHTTPS ? import("https") : import("http");
