@@ -90,7 +90,7 @@ function shapes() {
 	const seen = []
 	seen.push(\\"start\\")
 	;(thing_namespaceFn())
-	;(thing_namespaceFn().named)()
+	;(0,thing_namespaceFn().named)()
 	;(thing_namespaceFn().named)()
 	seen.push(\\"end\\")
 	return seen

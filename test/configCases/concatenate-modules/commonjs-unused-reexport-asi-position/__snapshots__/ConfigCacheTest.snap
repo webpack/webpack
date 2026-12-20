@@ -146,7 +146,7 @@ lib_namespaceFn();
 
 
 it(\\"should keep an unused re-export from swallowing the next statement\\", () => {
-	expect((lib_namespaceFn().H)()).toBe(\\"loaded\\");
+	expect((0,lib_namespaceFn().H)()).toBe(\\"loaded\\");
 });
 
 it(\\"should still evaluate what an unused re-export required\\", () => {
@@ -303,7 +303,7 @@ lib_namespaceFn();
 
 
 it(\\"should keep an unused re-export from swallowing the next statement\\", () => {
-	expect((lib_namespaceFn().H)()).toBe(\\"loaded\\");
+	expect((0,lib_namespaceFn().H)()).toBe(\\"loaded\\");
 });
 
 it(\\"should still evaluate what an unused re-export required\\", () => {
@@ -460,7 +460,7 @@ lib_namespaceFn();
 
 
 it(\\"should keep an unused re-export from swallowing the next statement\\", () => {
-	expect((lib_namespaceFn().H)()).toBe(\\"loaded\\");
+	expect((0,lib_namespaceFn().H)()).toBe(\\"loaded\\");
 });
 
 it(\\"should still evaluate what an unused re-export required\\", () => {
@@ -617,7 +617,7 @@ lib_namespaceFn();
 
 
 it(\\"should keep an unused re-export from swallowing the next statement\\", () => {
-	expect((lib_namespaceFn().H)()).toBe(\\"loaded\\");
+	expect((0,lib_namespaceFn().H)()).toBe(\\"loaded\\");
 });
 
 it(\\"should still evaluate what an unused re-export required\\", () => {

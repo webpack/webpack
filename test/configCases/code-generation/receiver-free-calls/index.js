@@ -1,4 +1,4 @@
-import { calls, commonJsCalls, declarationCalls } from "./helper";
+import { calls, declarationCalls } from "./helper";
 
 const source = () => require("fs").readFileSync(__filename, "utf8");
 
@@ -27,17 +27,6 @@ it("should call a function declaration nothing writes without the wrapper", () =
 	expect(source()).not.toMatch(wrapped("declared"));
 	// one written later, or in a module calling eval(), keeps it
 	for (const name of ["rewritten", "evaluated"]) {
-		expect(source()).toMatch(wrapped(name));
-	}
-});
-
-it("should call a CommonJS export ignoring its receiver without the wrapper", () => {
-	expect(commonJsCalls()).toEqual([7, 8, "bare", "bare", 9, "bare"]);
-	for (const name of ["expression", "declared", "direct"]) {
-		expect(source()).not.toMatch(wrapped(name));
-	}
-	// one reading `this`, or set twice, keeps it
-	for (const name of ["self", "twice", "directSelf"]) {
 		expect(source()).toMatch(wrapped(name));
 	}
 });

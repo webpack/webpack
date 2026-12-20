@@ -131,7 +131,7 @@ body_namespaceFn();
 
 
 it(\\"should keep every semicolon-free require form a separate statement\\", () => {
-	expect((body_namespaceFn().z)()).toEqual([\\"body\\", \\"side\\", \\"ctor\\", \\"plain\\"]);
+	expect((0,body_namespaceFn().z)()).toEqual([\\"body\\", \\"side\\", \\"ctor\\", \\"plain\\"]);
 });
 
 /******/ })()

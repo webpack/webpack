@@ -104,7 +104,7 @@ body_namespaceFn();
 
 
 it(\\"should write through a required wrapped module at a statement start\\", () => {
-	expect((body_namespaceFn().z)()).toEqual([
+	expect((0,body_namespaceFn().z)()).toEqual([
 		\\"assign\\",
 		\\"compound\\",
 		\\"update\\",
@@ -114,7 +114,7 @@ it(\\"should write through a required wrapped module at a statement start\\", ()
 		\\"read\\"
 	]);
 
-	const nested = (body_namespaceFn().L)();
+	const nested = (0,body_namespaceFn().L)();
 
 	expect(nested.value).toBe(\\"assigned\\");
 	expect(nested.count).toBe(4);
@@ -231,7 +231,7 @@ body_namespaceFn();
 
 
 it(\\"should write through a required wrapped module at a statement start\\", () => {
-	expect((body_namespaceFn().z)()).toEqual([
+	expect((0,body_namespaceFn().z)()).toEqual([
 		\\"assign\\",
 		\\"compound\\",
 		\\"update\\",
@@ -241,7 +241,7 @@ it(\\"should write through a required wrapped module at a statement start\\", ()
 		\\"read\\"
 	]);
 
-	const nested = (body_namespaceFn().L)();
+	const nested = (0,body_namespaceFn().L)();
 
 	expect(nested.value).toBe(\\"assigned\\");
 	expect(nested.count).toBe(4);
@@ -358,7 +358,7 @@ body_namespaceFn();
 
 
 it(\\"should write through a required wrapped module at a statement start\\", () => {
-	expect((body_namespaceFn().z)()).toEqual([
+	expect((0,body_namespaceFn().z)()).toEqual([
 		\\"assign\\",
 		\\"compound\\",
 		\\"update\\",
@@ -368,7 +368,7 @@ it(\\"should write through a required wrapped module at a statement start\\", ()
 		\\"read\\"
 	]);
 
-	const nested = (body_namespaceFn().L)();
+	const nested = (0,body_namespaceFn().L)();
 
 	expect(nested.value).toBe(\\"assigned\\");
 	expect(nested.count).toBe(4);
@@ -485,7 +485,7 @@ body_namespaceFn();
 
 
 it(\\"should write through a required wrapped module at a statement start\\", () => {
-	expect((body_namespaceFn().z)()).toEqual([
+	expect((0,body_namespaceFn().z)()).toEqual([
 		\\"assign\\",
 		\\"compound\\",
 		\\"update\\",
@@ -495,7 +495,7 @@ it(\\"should write through a required wrapped module at a statement start\\", ()
 		\\"read\\"
 	]);
 
-	const nested = (body_namespaceFn().L)();
+	const nested = (0,body_namespaceFn().L)();
 
 	expect(nested.value).toBe(\\"assigned\\");
 	expect(nested.count).toBe(4);

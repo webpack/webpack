@@ -73,8 +73,8 @@ exports.l = function (a, b) {
 
 
 it(\\"should compute\\", () => {
-	expect(_pure__WEBPACK_IMPORTED_MODULE_0__/* .mul */ .l(6, 7)).toBe(42);
-	expect(_impure__WEBPACK_IMPORTED_MODULE_1__/* .div */ .y(84, 2)).toBe(42);
+	expect((0,_pure__WEBPACK_IMPORTED_MODULE_0__/* .mul */ .l)(6, 7)).toBe(42);
+	expect((0,_impure__WEBPACK_IMPORTED_MODULE_1__/* .div */ .y)(84, 2)).toBe(42);
 });
 
 "
