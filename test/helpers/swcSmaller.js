@@ -133,7 +133,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc inlines an object factory and writes undefined values for missing arguments",
-		["swc minifier: fixture/object-factory-inline-cost/single-use/input.js"]
+		[]
 	],
 	[
 		"swc writes the first early exit as a return of void, moves declarations into the loop header and sequences the script setup; webpack keeps the measured guarded if form",

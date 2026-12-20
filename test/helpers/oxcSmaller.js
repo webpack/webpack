@@ -91,7 +91,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"mangled-name choice: oxc reuses the same parameter names across three functions",
-		["terser compress: collapse_vars/collapse_vars_array"]
+		[]
 	],
 	[
 		"oxc's mangler picks shorter or better-compressing names",
