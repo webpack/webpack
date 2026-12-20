@@ -10,6 +10,15 @@ function kindOf(kind) {
 			return 0;
 	}
 }
+function trailing(kind) {
+	switch (kind) {
+		case "object":
+			return 1;
+		default:
+			return 0;
+		case "late":
+	}
+}
 function isObject(kind) {
 	switch (kind) {
 		case "object":
@@ -42,6 +51,6 @@ function laterMatch(kind) {
 	}
 }
 for (const kind of ["object", "string", "number", 3, "string2", "other"]) {
-	console.log(kindOf(kind), isObject(kind), laterMatch(kind));
+	console.log(kindOf(kind), trailing(kind), isObject(kind), laterMatch(kind));
 	leafOf(kind);
 }
