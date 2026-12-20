@@ -5,7 +5,7 @@
 /* globals __webpack_hash__ */
 // Universal regular-HMR client (web + Node): runs `module.hot.check` whenever a
 // `webpackHotUpdate` signal arrives on ./emitter (pushed by the dev-server).
-if (module.hot) {
+if (/** @type {NodeJS.Module} */ (module).hot) {
 	/** @type {undefined|string} */
 	var lastHash;
 	var upToDate = function upToDate() {
@@ -13,7 +13,7 @@ if (module.hot) {
 	};
 	var log = require("./log");
 	var check = function check() {
-		module.hot
+		/** @type {NodeJS.Module} */ (module).hot
 			.check(true)
 			.then(function (updatedModules) {
 				if (!updatedModules) {
@@ -45,7 +45,7 @@ if (module.hot) {
 				}
 			})
 			.catch(function (/** @type {Error} */ err) {
-				var status = module.hot.status();
+				var status = /** @type {NodeJS.Module} */ (module).hot.status();
 				if (["abort", "fail"].indexOf(status) >= 0) {
 					log(
 						"warning",
@@ -70,7 +70,10 @@ if (module.hot) {
 	 */
 	var handler = function (event) {
 		lastHash = typeof event === "string" ? event : event.detail.currentHash;
-		if (!upToDate() && module.hot.status() === "idle") {
+		if (
+			!upToDate() &&
+			/** @type {NodeJS.Module} */ (module).hot.status() === "idle"
+		) {
 			log("info", "[HMR] Checking for updates on the server...");
 			check();
 		}

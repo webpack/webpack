@@ -8,7 +8,7 @@
 var urlBase = decodeURIComponent(__resourceQuery.slice(1));
 
 /**
- * @param {{ data: string, onError: (err: Error) => void, active: boolean, module: typeof module }} options options
+ * @param {{ data: string, onError: (err: Error) => void, active: boolean, module: NodeJS.Module }} options options
  * @returns {() => void} function to destroy response
  */
 exports.keepAlive = function (options) {
@@ -23,7 +23,7 @@ exports.keepAlive = function (options) {
 		options.onError(err);
 	}
 
-	/** @type {Promise<http | https>} */
+	/** @type {Promise<typeof http | typeof https>} */
 	var mod = require("./load-http")(urlBase.startsWith("https"));
 
 	/** @type {ClientRequest} */

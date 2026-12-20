@@ -1069,4 +1069,16 @@ describe("Validation", () => {
 			(msg) => expect(msg).toContain("sourceTest")
 		);
 	}
+
+	createTestCaseOnlyValidate(
+		"externals byLayer map holding a string",
+		{ externals: { byLayer: { layer: "var 43" } } },
+		(msg) =>
+			expect(msg).toMatchInlineSnapshot(`
+			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
+			 - configuration.externals.byLayer.layer should be an object:
+			   object { byLayer?, <key>: [non-empty string, ...] | boolean | string | object { interop?, <key>: [non-empty string, ...] | string } | object { external, sideEffects?: boolean } }
+			   -> If an dependency matches exactly a property of the object, the property value is used as dependency."
+		`)
+	);
 });

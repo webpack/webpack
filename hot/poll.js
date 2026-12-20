@@ -3,7 +3,7 @@
 	Author Tobias Koppers @sokra
 */
 /* globals __resourceQuery */
-if (module.hot) {
+if (/** @type {NodeJS.Module} */ (module).hot) {
 	var hotPollInterval = Number(__resourceQuery.slice(1)) || 10 * 60 * 1000;
 	var log = require("./log");
 
@@ -11,8 +11,8 @@ if (module.hot) {
 	 * @param {boolean=} fromUpdate true when called from update
 	 */
 	var checkForUpdate = function checkForUpdate(fromUpdate) {
-		if (module.hot.status() === "idle") {
-			module.hot
+		if (/** @type {NodeJS.Module} */ (module).hot.status() === "idle") {
+			/** @type {NodeJS.Module} */ (module).hot
 				.check(true)
 				.then(function (updatedModules) {
 					if (!updatedModules) {
@@ -23,7 +23,7 @@ if (module.hot) {
 					checkForUpdate(true);
 				})
 				.catch(function (/** @type {Error} */ err) {
-					var status = module.hot.status();
+					var status = /** @type {NodeJS.Module} */ (module).hot.status();
 					if (["abort", "fail"].indexOf(status) >= 0) {
 						log("warning", "[HMR] Cannot apply update.");
 						log("warning", "[HMR] " + log.formatError(err));

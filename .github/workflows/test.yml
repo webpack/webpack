@@ -56,6 +56,19 @@ jobs:
 
       - run: yarn lint
 
+      # TypeScript 7 has no compiler API for `tooling/`, so its `tsc` comes from
+      # a separate install; this runs before the steps below swap TypeScript.
+      # TODO when TypeScript 7.1 is the repository's TypeScript: remove this step
+      - name: Lint types using TypeScript 7.1
+        run: |
+          mkdir -p "$RUNNER_TEMP/typescript-7"
+          node tooling/retry.js yarn --cwd "$RUNNER_TEMP/typescript-7" add typescript@7.1
+          tsc="$RUNNER_TEMP/typescript-7/node_modules/.bin/tsc"
+          "$tsc" --version
+          for project in tsconfig.json tsconfig.types.test.json tsconfig.types.benchmark.json tsconfig.module.test.json tsconfig.hot.json; do
+            "$tsc" -p "$project" --noEmit
+          done
+
       # `types.d.ts` against the `es2017` and `esnext` libs, on the oldest minor
       # of each supported TypeScript major and the latest release; each step
       # swaps the installed TypeScript, so 5.0 and its older `@types/node` go last

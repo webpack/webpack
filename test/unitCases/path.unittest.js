@@ -16,7 +16,7 @@ const ours = require("../../lib/util/path");
 const PLATFORMS = /** @type {const} */ (["posix", "win32"]);
 
 /**
- * @param {import("../../lib/util/path")} module our path module
+ * @param {typeof import("../../lib/util/path")} module our path module
  * @param {RecordedCase} recorded case to run
  * @returns {PathResult | { throws: string }} the result, the href of a URL, or the name of the error thrown
  */
@@ -65,7 +65,7 @@ const NONSTANDARD_URL_CASES = new Set(
 );
 
 /**
- * @param {import("../../lib/util/path")} module our path module
+ * @param {typeof import("../../lib/util/path")} module our path module
  * @param {RecordedCase[]} group cases to run
  * @returns {string[]} the cases where `module` returns something else
  */
@@ -83,7 +83,7 @@ const recordedDifferences = (module, group) =>
 describe("path", () => {
 	describe(`recorded from Node.js (${RECORDED.cases.length} cases)`, () => {
 		const browser = loadWithoutNodeApi(() => require("../../lib/util/path"));
-		/** @type {import("../../lib/util/path")} */
+		/** @type {typeof import("../../lib/util/path")} */
 		let windows;
 		beforeAll(() => {
 			const platform =
@@ -451,7 +451,7 @@ describe("path", () => {
 	});
 
 	describe("on Windows", () => {
-		/** @type {import("../../lib/util/path")} */
+		/** @type {typeof import("../../lib/util/path")} */
 		let windows;
 
 		beforeAll(() => {

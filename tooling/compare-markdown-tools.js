@@ -243,7 +243,7 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 					dialect,
 					tree: true
 				});
-				/** @type {import("../lib/markdown/syntax").SourceProcessor} */
+				/** @type {InstanceType<typeof import("../lib/markdown/syntax").SourceProcessor>} */
 				const copier = new CopyProcessor(
 					(_source, visitors, writer, options, path) =>
 						grammar(tree, visitors, writer, options, path),

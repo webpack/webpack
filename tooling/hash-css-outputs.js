@@ -29,7 +29,7 @@ const {
 
 /** @import CssMinify from "../lib/css/cssMinify.js" */
 /** @import syntax from "../lib/css/syntax.js" */
-/** @typedef {NonNullable<Parameters<CssMinify>[2]>} CssMinifyOptions */
+/** @typedef {NonNullable<Parameters<typeof CssMinify>[2]>} CssMinifyOptions */
 
 const ROOT = path.resolve(__dirname, "..");
 
@@ -126,7 +126,7 @@ const main = async (repo) => {
 				: resolve.call(this, request, ...rest);
 		};
 
-	/** @type {CssMinify} */
+	/** @type {typeof CssMinify} */
 	const cssMinify = require(path.join(repo, "lib/css/cssMinify.js"));
 
 	/** @type {typeof syntax} */

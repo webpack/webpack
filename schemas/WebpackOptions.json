@@ -1936,7 +1936,7 @@
             {
               "type": "object",
               "additionalProperties": {
-                "$ref": "#/definitions/ExternalItem"
+                "$ref": "#/definitions/ExternalItemObject"
               }
             },
             {

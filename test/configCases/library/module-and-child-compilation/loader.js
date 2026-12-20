@@ -1,9 +1,12 @@
-/** @import { Compiler, Compilation } from "../../../../" */
+/** @import { Compiler, Compilation, LoaderContext } from "../../../../" */
 
-/** @type {import("../../../../").LoaderDefinition} */
-module.exports = async function loader() {
-	const callback = this.async();
-	const loader = this;
+/**
+ * Builds the resource in a child compiler and hands its output to `callback`.
+ * @param {LoaderContext<{}>} loader the loader's context
+ * @param {ReturnType<LoaderContext<{}>["async"]>} callback the loader's async callback
+ * @returns {Promise<void>} settles once `callback` was called
+ */
+const build = async (loader, callback) => {
 	const compilerName = `extract:${loader.resourcePath}`;
 	const compiler = /** @type {Compiler} */ (loader._compiler);
 	const compilation = /** @type {Compilation} */ (loader._compilation);
@@ -93,4 +96,9 @@ module.exports = async function loader() {
 	}
 
 	callback(null, source);
-}
+};
+
+/** @type {import("../../../../").LoaderDefinition} */
+module.exports = function loader() {
+	build(this, this.async());
+};

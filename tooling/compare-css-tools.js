@@ -271,10 +271,16 @@ const MODULES = path.join(CACHE, "node_modules");
  */
 
 /**
+ * The part of postcss-selector-parser this script calls. Its own declaration
+ * file sends TypeScript 7 into an infinitely circular `Container` type.
+ * @typedef {(transform: (root: { walkClasses: (callback: (node: { value: string }) => void) => void }) => void) => { processSync: (selector: string) => string }} PostcssSelectorParser
+ */
+
+/**
  * What each comparison package this script loads exports.
  * @typedef {{
  * postcss: typeof import("postcss"),
- * "postcss-selector-parser": typeof import("postcss-selector-parser"),
+ * "postcss-selector-parser": PostcssSelectorParser,
  * prettier: typeof import("prettier"),
  * "css-tree": CssTree,
  * "@adobe/css-tools": AdobeCssTools,
@@ -616,7 +622,7 @@ const TOOLS = withPrintStages([
 			const { grammar, A } = require("../lib/css/syntax").parser;
 
 			const { tree } = new SourceProcessor().process(source, { tree: true });
-			/** @type {import("../lib/css/syntax").SourceProcessor} */
+			/** @type {InstanceType<typeof import("../lib/css/syntax").SourceProcessor>} */
 			const copier = new CopyProcessor(
 				(_source, visitors, writer, options, path) =>
 					grammar(tree, visitors, writer, options, path),

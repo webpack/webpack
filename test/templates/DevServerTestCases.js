@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import webpackDevServer, { Configuration as DevServerConfiguration } from "webpack-dev-server" */
+/** @import { default as webpackDevServer, Configuration as DevServerConfiguration, Middleware } from "webpack-dev-server" */
 /** @import { Page, Browser } from "playwright-core" */
 /** @import { RequestHandler } from "express" */
 /** @import { Configuration, Watching } from "../../" */
@@ -239,24 +239,21 @@ const copyCase = (caseDir) => {
  * @returns {Promise<void>} resolves once the server listens and the first build is done
  */
 const startServer = (caseDir, dir, port, testConfig, resources) => {
-	const Server = /** @type {typeof webpackDevServer} */ (
-		require("webpack-dev-server")
-	);
+	const Server = require("webpack-dev-server").default;
 
 	const { page } = testConfig;
 	// Serve the page ourselves: dev-server's `static` handler pulls in serve-index
 	// and chokidar, whose dynamic imports fail under jest-on-Bun.
-	/** @type {(middlewares: { name?: string, path?: string, middleware: RequestHandler }[]) => typeof middlewares} */
+	/** @type {(middlewares: Middleware[]) => typeof middlewares} */
 	const setupMiddlewares = (middlewares) => {
 		if (page === undefined) return middlewares;
-		middlewares.unshift({
-			name: "case-page",
-			middleware: (req, res, next) => {
-				if (req.url !== "/") return next();
-				res.setHeader("Content-Type", "text/html");
-				res.end(page);
-			}
-		});
+		/** @type {RequestHandler} */
+		const servePage = (req, res, next) => {
+			if (req.url !== "/") return next();
+			res.setHeader("Content-Type", "text/html");
+			res.end(page);
+		};
+		middlewares.unshift({ name: "case-page", middleware: servePage });
 		return middlewares;
 	};
 	/** @type {DevServerConfiguration} */
@@ -264,9 +261,9 @@ const startServer = (caseDir, dir, port, testConfig, resources) => {
 	const caseMiddlewares = devServer.setupMiddlewares;
 	/**
 	 * Runs the case's own `setupMiddlewares` first, then adds the page route.
-	 * @param {{ name?: string, path?: string, middleware: RequestHandler }[]} middlewares the stack
+	 * @param {Middleware[]} middlewares the stack
 	 * @param {webpackDevServer} devServerInstance the server
-	 * @returns {{ name?: string, path?: string, middleware: RequestHandler }[]} the stack
+	 * @returns {Middleware[]} the stack
 	 */
 	const composedMiddlewares = (middlewares, devServerInstance) =>
 		setupMiddlewares(

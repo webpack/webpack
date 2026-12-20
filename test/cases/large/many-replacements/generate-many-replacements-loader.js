@@ -1,4 +1,4 @@
-/** @type {import("../../../../").RawLoaderDefinition<{ count: string }>} */
+/** @type {import("../../../../").LoaderDefinition<{ count: string }>} */
 module.exports = function () {
 	const options = this.getOptions();
 	return `import thing from "./module";

@@ -6,7 +6,11 @@ const supportsAsync = require("../../../helpers/supportsAsync");
 
 /** @import { Configuration } from "../../../../" */
 
-/** @type {(env: Env, options: TestOptions) => Configuration[]} */
+/**
+ * @param {Env} env the environment
+ * @param {TestOptions} options the test options
+ * @returns {Configuration[]} the configurations
+ */
 module.exports = (env, { testPath }) => [
 	{
 		output: {

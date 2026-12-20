@@ -33,7 +33,7 @@ function logGroup(logFn) {
  * @param {LogLevel} level log level
  * @param {string|Error} msg message
  */
-module.exports = function (level, msg) {
+function log(level, msg) {
 	if (shouldLog(level)) {
 		if (level === "info") {
 			console.log(msg);
@@ -43,13 +43,13 @@ module.exports = function (level, msg) {
 			console.error(msg);
 		}
 	}
-};
+}
 
 /**
  * @param {Error} err error
  * @returns {string} formatted error
  */
-module.exports.formatError = function (err) {
+log.formatError = function (err) {
 	var message = err.message;
 	var stack = err.stack;
 	if (!stack) {
@@ -64,15 +64,17 @@ var group = console.group || dummy;
 var groupCollapsed = console.groupCollapsed || dummy;
 var groupEnd = console.groupEnd || dummy;
 
-module.exports.group = logGroup(group);
+log.group = logGroup(group);
 
-module.exports.groupCollapsed = logGroup(groupCollapsed);
+log.groupCollapsed = logGroup(groupCollapsed);
 
-module.exports.groupEnd = logGroup(groupEnd);
+log.groupEnd = logGroup(groupEnd);
 
 /**
  * @param {LogLevel} level log level
  */
-module.exports.setLogLevel = function (level) {
+log.setLogLevel = function (level) {
 	logLevel = level;
 };
+
+module.exports = log;
