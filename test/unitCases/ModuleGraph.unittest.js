@@ -231,6 +231,30 @@ describe("ModuleGraph", () => {
 			expect(parent.dependencies).toEqual([second, first]);
 		});
 
+		it("keeps the first pass when a reseal starts the journal again", () => {
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const replacement = createModule();
+			const dependency = new Dependency();
+			moduleGraph.setParents(dependency, origin, origin, 0);
+			moduleGraph.setResolvedModule(origin, dependency, target);
+			const connection =
+				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
+				(moduleGraph.getConnection(dependency));
+
+			moduleGraph._startMutationJournal();
+			moduleGraph.updateModule(dependency, replacement);
+			moduleGraph._startMutationJournal();
+
+			moduleGraph._restoreFromMutationJournal();
+
+			expect(moduleGraph.getConnection(dependency) === connection).toBe(true);
+			expect([...moduleGraph.getIncomingConnections(replacement)]).toHaveLength(
+				0
+			);
+		});
+
 		it("does nothing when no journal was started", () => {
 			const moduleGraph = new ModuleGraph();
 			const origin = createModule();
