@@ -14,6 +14,10 @@ const vm = require("vm");
 const acorn = require("acorn");
 const { estree } = require("../../helpers/javascriptParse");
 const { createUnicode } = require("../../../lib/javascript/syntax").printer;
+const {
+	behaviorOf,
+	runsModules
+} = require("../../helpers/syntaxInvariants/javascript");
 
 /** @typedef {import("../../../lib/javascript/syntax-parser").JavascriptProcessOptions} ProcessOptions */
 /** @typedef {import("../../../lib/javascript/syntax-parser").EstreeInput} EstreeInput */
@@ -103,6 +107,176 @@ const decodeLine = (mappings) => {
 	}
 	return segments;
 };
+
+describe("finalized empty statement plans", () => {
+	it("should join declarations across empty export lists and retain mappings", () => {
+		const source = fixture("javascript", "minify-finalized-empty-export-lists");
+		const options = {
+			compress: {},
+			mangle: false,
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			ecma: 2015
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("let b=2,c=3;");
+		expect(minifyOnePass(code, options).code).toBe(code);
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			minifyOnePass(source, {
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		expect(segments.get(code.indexOf("b=2"))).toEqual([2, 4]);
+		expect(segments.get(code.indexOf("c=3"))).toEqual([4, 4]);
+	});
+
+	it("should retain directive and notice guards around empty branches", () => {
+		const source = fixture(
+			"javascript",
+			"minify-finalized-empty-directive-notice-guards"
+		);
+		const options = {
+			compress: {
+				defaults: false,
+				dead_code: true,
+				evaluate: true,
+				side_effects: false,
+				directives: false,
+				sequences: true,
+				join_vars: true,
+				conditionals: true
+			},
+			mangle: false,
+			sourceType: /** @type {const} */ ("script"),
+			module: false
+		};
+		const given = {
+			...options,
+			format: { comments: /** @type {const} */ ("all") }
+		};
+		const { code } = minifyOnePass(source, given);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("@license retained-empty-branch");
+		expect(code).toContain("@license retained-empty-semicolon");
+		expect(
+			minifyOnePass(source, { ...given, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("placed variable naming", () => {
+	it.each([
+		[
+			"one-pass-moved-var-keeps-caller-param-name",
+			"true true\nA A\nA\ntrue true\nB B\nB"
+		],
+		[
+			"one-pass-moved-vars-keep-each-other-and-caller-param-name",
+			"true true\ntrue true\nA A\nA\ntrue true\ntrue true\nB B\nB"
+		],
+		[
+			"one-pass-moved-vars-of-two-functions-keep-clear-of-each-other",
+			"true true\ntrue true\nA A\nA\ntrue true\ntrue true\nB B\nB"
+		],
+		[
+			"one-pass-second-moved-var-keeps-first-name",
+			"true true\ntrue true\nA A\nA\ntrue true\ntrue true\nB B\nB"
+		],
+		[
+			"one-pass-two-moved-vars-share-caller",
+			"true true\nfalse false\nA A\nA\ntrue true\nfalse false\nB B\nB"
+		]
+	])(
+		"should name moved variables after retained caller bindings in %s",
+		(name, expected) => {
+			const source = fixture("javascript", name);
+			const options = { compress: {}, mangle: true, module: true };
+			const first = minifyOnePass(source, options).code;
+			const next = minifyOnePass(first, { ...options, compress: false }).code;
+			expect(next).toBe(first);
+			for (const program of [source, first, next]) {
+				expect(runProgram(program)).toBe(expected);
+			}
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(first);
+		}
+	);
+});
+
+for (const sourceType of /** @type {const} */ (["script", "module"])) {
+	describe(`committed native call sizes (${sourceType})`, () => {
+		const goalTest = sourceType === "module" && !runsModules() ? it.skip : it;
+		goalTest.each([
+			"one-pass-minify-of-statement-sequences-should-print-a-number-an-unread-assignment-sets",
+			"one-pass-minify-family-s-round-8-should-keep-a-moved-function-or-a-folded-value-12",
+			"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-664"
+		])("should size committed native calls in %s", (name) => {
+			const source = fixture("javascript", name);
+			for (const mangle of [false, true]) {
+				const options = {
+					compress: {},
+					mangle,
+					module: sourceType === "module",
+					sourceType
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(
+					code
+				);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		});
+
+		goalTest.each([
+			"one-pass-minify-of-statement-sequences-should-print-a-number-an-unread-assignment-sets",
+			"one-pass-minify-family-s-round-8-should-keep-a-moved-function-or-a-folded-value-12",
+			"minify-native-number-abrupt-controls",
+			"minify-native-number-abrupt-replacement",
+			"minify-native-number-negative-noninteger-excluded",
+			"minify-repeated-precision-string-guards",
+			"minify-committed-native-concat-replacement"
+		])("should keep native call effects and guards in %s", (name) => {
+			const source = fixture("javascript", name);
+			const expected = behaviorOf(source, sourceType === "module").transcript;
+			expect(expected).not.toBeUndefined();
+			for (const mangle of [false, true]) {
+				const options = {
+					compress: { toplevel: true, pure_getters: false },
+					mangle,
+					module: sourceType === "module",
+					sourceType
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(behaviorOf(code, sourceType === "module").transcript).toBe(
+					expected
+				);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		});
+	});
+}
 
 describe("folded binding delete aliases", () => {
 	it.each(["minify-name-aliases-one-list", "one-pass-this-alias"])(
@@ -295,6 +469,40 @@ describe("syntax-printer", () => {
 				vm.runInContext(code, context);
 				expect(lines).toEqual(["9"]);
 			}
+		}
+	});
+
+	it("should fold calls reading committed captured constants", () => {
+		const source = fixture("javascript", "minify-let-read-in-function");
+		const expected = '["ReferenceError","ReferenceError",12,12,12,12]';
+		expect(runProgram(source)).toBe(expected);
+		for (const mangle of [false, true]) {
+			const options = { compress: {}, mangle, module: true };
+			const first = minifyOnePass(source, options).code;
+			expect(minifyOnePass(first, { ...options, mangle: false }).code).toBe(
+				first
+			);
+			expect(runProgram(first)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(first);
+		}
+		for (const compress of [
+			{ evaluate: false },
+			{ reduce_vars: false },
+			{ defaults: false }
+		]) {
+			const code = minifyOnePass(source, {
+				compress,
+				mangle: false,
+				module: true
+			}).code;
+			expect(code).toContain("function read(){return 6}return read()+read()");
+			expect(runProgram(code)).toBe(expected);
 		}
 	});
 
@@ -2592,14 +2800,72 @@ describe("syntax-printer", () => {
 		expect(minifyOnePass(source, options).code).toBe(before);
 	});
 
-	it("should preserve joins in arrows with and without parameters", () => {
-		const source = fixture("javascript", "minify-join-arrow-parameters");
-		const { code } = minifyOnePass(source, {
-			compress: { inline: false },
-			mangle: false
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should preserve joins in arrows with and without parameters (${sourceType})`,
+			() => {
+				const source = fixture("javascript", "minify-join-arrow-parameters");
+				const expected = behaviorOf(source, moduleGoal).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true]) {
+					for (const compress of [
+						{ inline: false, toplevel: true },
+						{ toplevel: true }
+					]) {
+						const options = { compress, mangle: false, module, sourceType };
+						const { code } = minifyOnePass(source, options);
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+						if (compress.inline !== false) {
+							expect(code).toBe('console.log("a2bc2d");');
+							expect(minifyOnePass(code, options).code).toBe(code);
+						}
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+
+		goalTest.each([
+			"minify-returned-array-join-guards",
+			"one-pass-array-conversion-array-join",
+			"one-pass-minify-of-side-effects-and-dead-code-second-round-should-keep-a-join-of",
+			"one-pass-moved-function-dead-zone"
+		])(`should retain joined scalar guards in %s (${sourceType})`, (name) => {
+			const source = fixture("javascript", name);
+			const expected = behaviorOf(source, moduleGoal).transcript;
+			expect(typeof expected).toBe("string");
+			for (const module of [false, true]) {
+				for (const compress of [
+					{ toplevel: true, unsafe: false, pure_getters: false },
+					{ toplevel: true, pristineGlobals: false },
+					{ toplevel: true, evaluate: false },
+					{ defaults: false },
+					false
+				]) {
+					const options = { compress, mangle: false, module, sourceType };
+					const { code } = minifyOnePass(source, options);
+					expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+					const next = minifyOnePass(code, options).code;
+					expect(behaviorOf(next, moduleGoal).transcript).toBe(expected);
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "input.js",
+							content: source
+						}).code
+					).toBe(code);
+				}
+			}
 		});
-		expect(runProgram(code)).toBe(runProgram(source));
-	});
+	}
 
 	it("should keep child visits linear for aliases captured by a function", () => {
 		const {

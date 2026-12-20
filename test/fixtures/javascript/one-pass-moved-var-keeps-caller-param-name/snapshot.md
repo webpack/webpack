@@ -88,7 +88,7 @@ function f(){var q=String(Math.random()<2);console.log(q,q)}function g(a){f();co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function o(n){var o=String(Math.random()<2);console.log(o,o),console.log(n,n);return n}console.log(o("A")),console.log(o("B"));
+function o(o){var n=String(Math.random()<2);console.log(n,n),console.log(o,o);return o}console.log(o("A")),console.log(o("B"));
 ```
 
 ## prints {"mode":"copy"}: code
