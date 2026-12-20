@@ -1090,7 +1090,7 @@ const doctypeOf = (name, publicId, systemId) =>
  * drop it, as they are the tree webpack is held to.
  * @param {string} html a document
  * @param {boolean=} scripting whether to parse with scripting on, a `noscript` then holding text
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const parse5Tree = (html, scripting = false) => {
 	const parse5 = load("parse5");
@@ -1166,7 +1166,7 @@ const parse5Tree = (html, scripting = false) => {
  * the bogus comment the tokenizer reads `<?…>` as, which webpack tells apart.
  * @param {string} html a document
  * @param {boolean=} scripting whether to parse with scripting on, as the printer does
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const webpackTree = (html, scripting = false) => {
 	const events = new TreeEvents();

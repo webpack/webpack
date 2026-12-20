@@ -846,7 +846,7 @@ const startOf = (name, attributes) =>
 /**
  * Character data, CDATA sections folded in. What sits outside the root element
  * is markup's whitespace, not character data (XML §2.1), so it is left out.
- * @param {TreeEvents} events the tree so far
+ * @param {InstanceType<typeof TreeEvents>} events the tree so far
  * @param {string} value the text
  */
 const textOf = (events, value) => {
@@ -945,7 +945,7 @@ const DOCTYPE_DIRECTIVE_REGEXP =
  * `@rgrove/parse-xml`'s tree, as the agreement column and relation read it.
  * @param {ParseXml} parseXml its `parseXml`
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const parseXmlEvents = (parseXml, xml) => {
 	const events = new TreeEvents();
@@ -980,7 +980,7 @@ const parseXmlEvents = (parseXml, xml) => {
 
 /**
  * @param {string} xml a document
- * @returns {Promise<TreeEvents>} what `@rgrove/parse-xml` reads it to
+ * @returns {Promise<InstanceType<typeof TreeEvents>>} what `@rgrove/parse-xml` reads it to
  */
 const parseXmlTree = async (xml) =>
 	parseXmlEvents((await importPackage(REFERENCE_PARSER)).parseXml, xml);
@@ -988,7 +988,7 @@ const parseXmlTree = async (xml) =>
 /**
  * webpack's tree, as the agreement column reads it.
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const webpackTree = (xml) => {
 	const events = new TreeEvents();
@@ -1054,7 +1054,7 @@ const unquoted = (literal) =>
 /**
  * `@xmldom/xmldom`'s DOM, as the agreement column reads it.
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const xmldomTree = (xml) => {
 	const { DOMParser } = load("@xmldom/xmldom");
@@ -1101,7 +1101,7 @@ const xmldomTree = (xml) => {
 /**
  * htmlparser2's tree in `xmlMode`, as the agreement column reads it.
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const htmlparser2Tree = (xml) => {
 	const htmlparser2 = load("htmlparser2");
