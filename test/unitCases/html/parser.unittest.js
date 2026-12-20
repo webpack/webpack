@@ -573,7 +573,10 @@ describe("SourceProcessor — streamed walk recycling", () => {
 });
 
 describe("SourceProcessor — streamed walk offsets", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
+	const {
+		SourceProcessor,
+		compressionPlugin
+	} = require("../../../lib/html/syntax");
 
 	it("runs a walk a visitor starts on a tree of its own, and the outer walk goes on", () => {
 		/** @type {string[]} */
@@ -857,16 +860,18 @@ describe("SourceProcessor — streamed walk offsets", () => {
 										)
 									);
 								inner.push(
-									new SourceProcessor().process(
-										fixture(
-											"html",
-											"source-processor-a-run-inside-a-run-streamed-minify"
-										),
-										{
-											mode: "minify",
-											collapseWhitespace: true
-										}
-									).code
+									new SourceProcessor()
+										.use(compressionPlugin)
+										.process(
+											fixture(
+												"html",
+												"source-processor-a-run-inside-a-run-streamed-minify"
+											),
+											{
+												mode: "minify",
+												collapseWhitespace: true
+											}
+										).code
 								);
 							}
 						}
