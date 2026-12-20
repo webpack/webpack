@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const require = createRequire(import.meta.url);
 
 const JavascriptParser = require("../../../lib/javascript/JavascriptParser.js");
-const analyzeScope = require("../../../lib/javascript/ScopeAnalyzer.js");
+const { analyzeScope } = require("../../../lib/javascript/ScopeAnalyzer.js");
 const { ScopeLog, parseProgram, readParsedTree, takeParsedTree } =
 	require("../../../lib/javascript/syntax.js").parser;
 
