@@ -1,0 +1,1 @@
+globalThis.__attrs = true;
