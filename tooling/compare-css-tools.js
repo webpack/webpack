@@ -616,7 +616,7 @@ const TOOLS = withPrintStages([
 			const { grammar, A } = require("../lib/css/syntax").parser;
 
 			const { tree } = new SourceProcessor().process(source, { tree: true });
-			/** @type {import("../lib/css/syntax").SourceProcessor} */
+			/** @type {InstanceType<typeof import("../lib/css/syntax").SourceProcessor>} */
 			const copier = new CopyProcessor(
 				(_source, visitors, writer, options, path) =>
 					grammar(tree, visitors, writer, options, path),

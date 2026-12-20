@@ -8,7 +8,7 @@ const { collectMarkdownCases } = require("../../helpers/markdownCorpus");
 
 /** @import { JsonValue } from "../../helpers/fixture.js" */
 /** @import { MarkdownCorpusCase } from "../../helpers/markdownCorpus.js" */
-/** @typedef {Awaited<ReturnType<import("../../helpers/markdownReference").loadMarkdownReference>>} MarkdownReference */
+/** @typedef {Awaited<ReturnType<typeof import("../../helpers/markdownReference").loadMarkdownReference>>} MarkdownReference */
 /** @typedef {{ finding: string, body: string }} MarkdownFuzzReport */
 
 /**

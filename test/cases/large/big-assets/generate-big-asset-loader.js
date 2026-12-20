@@ -1,6 +1,9 @@
 /** @type {import("../../../../").RawLoaderDefinition<{ size: string }>} */
-module.exports = function () {
+const loader = function () {
 	const options = this.getOptions();
 	return Buffer.alloc(+options.size).fill(0xa5);
 };
-module.exports.raw = true;
+
+loader.raw = true;
+
+module.exports = loader;

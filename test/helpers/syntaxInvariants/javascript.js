@@ -67,7 +67,7 @@ const webpackParse = (source, options) =>
 const NOT_CHILD_KEYS = new Set(["type", "start", "end", "range", "loc"]);
 
 /**
- * @param {AstField | AstItem} value what a node's field or an item of it holds
+ * @param {AstField | AstItem | AstNode} value what a node's field or an item of it holds
  * @returns {value is AstNode} whether it is a node
  */
 const isNode = (value) =>

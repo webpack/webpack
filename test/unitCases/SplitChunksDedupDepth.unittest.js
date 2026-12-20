@@ -29,17 +29,14 @@ describe("optimization.splitChunks.dedupDepth", () => {
 
 	for (const dedupDepth of [-1, "2", null]) {
 		it(`should refuse ${String(dedupDepth)} by the schema`, () => {
+			const options = {
+				entry: "./entry",
+				optimization: { splitChunks: { dedupDepth } }
+			};
 			let error;
 			try {
 				// @ts-expect-error a string or null is no depth, which the schema refuses
-				webpack({
-					entry: "./entry",
-					optimization: {
-						splitChunks: {
-							dedupDepth
-						}
-					}
-				});
+				webpack(options);
 			} catch (err) {
 				error = err;
 			}

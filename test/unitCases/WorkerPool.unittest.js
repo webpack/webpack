@@ -251,12 +251,10 @@ describe("WorkerPool", () => {
 				// @ts-expect-error null instead of a task, on purpose
 				worker.run(null)
 			).rejects.toThrow(TypeError);
+			const notAnArray = { method: "add", args: "not an array" };
 			await expect(
 				// @ts-expect-error not an array, on purpose
-				worker.run({
-					method: "add",
-					args: "not an array"
-				})
+				worker.run(notAnArray)
 			).rejects.toThrow(TypeError);
 			await expect(
 				// @ts-expect-error a task without args, on purpose
@@ -375,7 +373,7 @@ describe("WorkerPool", () => {
 			const { threadId } = callerThread();
 			const compiler = webpack({ entry: "data:text/javascript,1" });
 			const worker =
-				/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number, info: () => { threadId: number }, echo: <T>(...args: T[]) => T[] }>} */ (
+				/** @type {Worker<{ add: (a: number, b: number) => number, info: () => { threadId: number }, echo: <T>(...args: T[]) => T[] }>} */ (
 					compiler.worker(TARGET)
 				);
 			const fn = () => {};
@@ -400,7 +398,7 @@ describe("WorkerPool", () => {
 			const webpack = require("../../lib/webpack");
 			const compiler = webpack({ entry: "data:text/javascript,1" });
 			const worker =
-				/** @type {import("../../lib/worker/Worker")<{ ownWebpack: () => typeof compiler.webpack }>} */ (
+				/** @type {Worker<{ ownWebpack: () => typeof compiler.webpack }>} */ (
 					compiler.worker(TARGET)
 				);
 
@@ -436,7 +434,7 @@ describe("WorkerPool", () => {
 
 			/**
 			 * @param {import("../../declarations/WebpackOptions").Experiments["threads"]} threads options
-			 * @returns {import("../../lib/worker/Worker")} the facade
+			 * @returns {Worker} the facade
 			 */
 			const workerFor = (threads) => {
 				const compiler = webpack({
@@ -492,14 +490,14 @@ describe("WorkerPool", () => {
 
 			// the facade can name the module's exports for checked calls
 			const typed =
-				/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+				/** @type {Worker<{ add: (a: number, b: number) => number }>} */ (
 					worker
 				);
 			expect(await typed.run("add", 1, 2)).toBe(3);
 			expect(await typed.run({ method: "add", args: [1, 2] })).toBe(3);
 
 			// exports may include constants; async methods unwrap their promise
-			const typedAsync = /** @type {import("../../lib/worker/Worker")<{
+			const typedAsync = /** @type {Worker<{
 					version: string,
 					addAsync: (a: number, b: number) => Promise<number>
 				}> & typeof worker} */ (worker);
@@ -673,7 +671,7 @@ describe("WorkerPool", () => {
 
 		it("keeps a worker created in a plugin's apply on the compiler's farm", async () => {
 			const webpack = require("../../lib/webpack");
-			/** @type {import("../../lib/worker/Worker") | undefined} */
+			/** @type {Worker | undefined} */
 			let early;
 			const compiler = webpack({
 				entry: "data:text/javascript,1",
@@ -692,10 +690,7 @@ describe("WorkerPool", () => {
 
 			expect(compiler.worker(TARGET)).toBe(early);
 			farm.setKeepAlive(true);
-			expect(
-				/** @type {import("../../lib/worker/Worker")} */ (early)._pool
-					._keepAlive
-			).toBe(true);
+			expect(/** @type {Worker} */ (early)._pool._keepAlive).toBe(true);
 			farm.setKeepAlive(false);
 			await /** @type {Promise<void>} */ (
 				new Promise((resolve, reject) => {
@@ -703,7 +698,7 @@ describe("WorkerPool", () => {
 				})
 			);
 			await expect(
-				/** @type {import("../../lib/worker/Worker")} */ (early).run({
+				/** @type {Worker} */ (early).run({
 					method: "add",
 					args: [1, 2]
 				})
@@ -754,7 +749,7 @@ describe("WorkerPool", () => {
 				const results = [];
 				compiler.hooks.make.tapPromise("Test", async () => {
 					const worker =
-						/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+						/** @type {Worker<{ add: (a: number, b: number) => number }>} */ (
 							compiler.worker(TARGET)
 						);
 					results.push(await worker.run({ method: "add", args: [1, 2] }));
@@ -799,7 +794,7 @@ describe("WorkerPool", () => {
 					experiments: { threads: true }
 				});
 				const worker =
-					/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+					/** @type {Worker<{ add: (a: number, b: number) => number }>} */ (
 						compiler.worker(TARGET)
 					);
 				expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
@@ -2874,7 +2869,7 @@ describe("WorkerPool", () => {
 	});
 
 	describeThreads("reuse", () => {
-		/** @typedef {import("../../lib/worker/Worker")<{ info: () => { threadId: number } }>} InfoWorker */
+		/** @typedef {Worker<{ info: () => { threadId: number } }>} InfoWorker */
 
 		/**
 		 * @param {number} ms milliseconds
@@ -3465,7 +3460,7 @@ describe("WorkerPool", () => {
 	});
 
 	describeThreads("numWorkers", () => {
-		/** @typedef {import("../../lib/worker/Worker")<{ info: () => { threadId: number, isMainThread: boolean } }>} InfoWorker */
+		/** @typedef {Worker<{ info: () => { threadId: number, isMainThread: boolean } }>} InfoWorker */
 
 		const os = require("os");
 

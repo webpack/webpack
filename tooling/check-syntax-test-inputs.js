@@ -757,7 +757,8 @@ const inlineInputs = (code) => {
 		changed = false;
 		found.clear();
 		for (const call of calls) {
-			const { callee, arguments: args } = /** @type {CallExpression} */ (call);
+			const { callee } = /** @type {CallExpression} */ (call);
+			const args = /** @type {CallExpression} */ (call).arguments;
 			for (const { index, values } of sourceArguments(call)) {
 				const argument = args[index];
 				// An object written where a source goes is a preparsed tree, not text.

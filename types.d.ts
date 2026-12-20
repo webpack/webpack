@@ -21043,7 +21043,7 @@ declare class JavascriptSourceProcessor<
 	PrintOptions,
 	AnyParts,
 	TState,
-	VisitorMap<JavascriptSyntaxPath & { readonly state: TState }>
+	JavascriptVisitorMap<TState>
 > {
 	constructor();
 	static EditContext: typeof EditContext;
@@ -21953,6 +21953,13 @@ declare abstract class JavascriptTokenizer {
 	readWord1(): string;
 	readWord(): void;
 	[Symbol.iterator](): Iterator<Token, Token>;
+}
+
+/**
+ * The JavaScript visitor map, each path carrying the run's `state`.
+ */
+declare interface JavascriptVisitorMap<S = undefined> {
+	[index: number]: VisitorBucket<JavascriptSyntaxPath & { readonly state: S }>;
 }
 declare interface JoinCacheEntry {
 	/**

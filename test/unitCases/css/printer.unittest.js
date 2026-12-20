@@ -17,7 +17,7 @@ const {
 	Part
 } = require("../../../lib/css/syntax-parser");
 
-/** @import { CssProcessOptions } from "../../../lib/css/syntax-parser" */
+/** @import { CssEnvironment, CssProcessOptions } from "../../../lib/css/syntax-parser" */
 /** @import { SourceMap } from "../../../lib/util/SourceProcessor" */
 
 // cspell:ignore OLOR abcdefghijklmnopqrstuvwxyzabcdefgh acontent arting auop conten displa imptant inear laye ment olor pmportant pxcustom suppo webk widt
@@ -1501,8 +1501,6 @@ describe("CssSyntax — print modes", () => {
 });
 
 describe("CssSyntax minify — the value transforms' rejection paths", () => {
-	/** @import { CssEnvironment } from "../../../lib/css/syntax-parser" */
-
 	/**
 	 * @param {string} css a stylesheet
 	 * @param {CssEnvironment=} environment the target's CSS abilities
@@ -5061,7 +5059,7 @@ describe("SourceProcessor — a run inside a run", () => {
 		);
 		/**
 		 * @param {"skip" | "stop"} halt how the outer run holds its visitors back
-		 * @returns {ReturnType<import("../../../lib/css/syntax").SourceProcessor["use"]>} a processor that nests a run on itself once halted
+		 * @returns {InstanceType<typeof import("../../../lib/css/syntax").SourceProcessor<undefined>>} a processor that nests a run on itself once halted
 		 */
 		const make = (halt) => {
 			const processor = new SourceProcessor().use(

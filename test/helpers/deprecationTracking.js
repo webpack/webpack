@@ -16,21 +16,24 @@ const originalDeprecate = util.deprecate;
 util.deprecate = (fn, message, _code) => {
 	const original = originalDeprecate(fn, message, _code);
 
-	// @ts-expect-error expected
-	return function deprecate(...args) {
+	/**
+	 * @this {unknown} whatever the deprecated function is called on
+	 * @param {unknown[]} args its arguments
+	 * @returns {unknown} what it returns
+	 */
+	function deprecate(...args) {
 		if (interception) {
 			interception.set(`${_code}: ${message}`, {
 				code: /** @type {string} */ (_code),
 				message,
 				stack: /** @type {string} */ (new Error(message).stack)
 			});
-			// @ts-expect-error expected
 			return fn.apply(this, args);
 		}
 
-		// @ts-expect-error expected
 		return original.apply(this, args);
-	};
+	}
+	return /** @type {typeof fn} */ (/** @type {unknown} */ (deprecate));
 };
 
 // util is shared by every test file in a jest worker: restore it, or each

@@ -8,8 +8,8 @@ const { Volume, createFsFromVolume } = require("memfs");
 
 /** @typedef {import("../../lib/Compilation")} Compilation */
 /** @typedef {import("../../lib/Compiler")} Compiler */
-/** @typedef {import("../../lib/module/Module")} Module */
-/** @typedef {import("../../lib/module/NormalModule")} NormalModule */
+/** @import Module from "../../lib/module/Module" */
+/** @import NormalModule from "../../lib/module/NormalModule" */
 /** @typedef {import("../../lib/stats/Stats")} Stats */
 /** @typedef {import("../../lib/fs/fs").OutputFileSystem & import("memfs").IFs} MemoryOutputFileSystem */
 /** @typedef {import("../../declarations/WebpackOptions").WebpackOptions} WebpackOptions */

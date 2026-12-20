@@ -433,8 +433,8 @@ describe("NormalModule", () => {
 			const originalGetModule = moduleGraph.getModule;
 			moduleGraph.getModule = /** @type {ModuleGraph["getModule"]} */ (
 				/**
-				 * @param {import("../../lib/graph/Dependency")} dep dependency
-				 * @returns {import("../../lib/module/Module") | null} module
+				 * @param {Dependency} dep dependency
+				 * @returns {Module | null} module
 				 */
 				(dep) => (dep === lastDep ? modules[0] : originalGetModule(dep))
 			);

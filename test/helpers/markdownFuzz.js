@@ -7,7 +7,7 @@ const { loadMarkdownCorpus } = require("./markdownCorpus");
 const { toMdast } = require("./markdownMdast");
 
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
-/** @typedef {Awaited<ReturnType<import("./markdownReference").loadMarkdownReference>>} MarkdownReference */
+/** @typedef {Awaited<ReturnType<typeof import("./markdownReference").loadMarkdownReference>>} MarkdownReference */
 /** @typedef {{ finding: string, body: string }} MarkdownFuzzReport */
 
 /**

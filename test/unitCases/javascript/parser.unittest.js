@@ -7658,7 +7658,7 @@ describe("JavaScript SourceProcessor", () => {
 		);
 		/** @type {Record<string, TreeValue | import("../../../lib/fs/fs").JsonValue | undefined>} */
 		const read = {};
-		/** @type {import("../../../lib/javascript/syntax").SourceProcessor<string>} */
+		/** @type {InstanceType<typeof import("../../../lib/javascript/syntax").SourceProcessor<string>>} */
 		const processor = new SourceProcessor();
 		processor
 			.use({
