@@ -128,4 +128,74 @@ describe("IdleFileCachePlugin", () => {
 		// its build dependencies are not in this attempt's capture
 		expect(calls[0]()).toBe(false);
 	});
+
+	it("keeps waiting for the initial store when queued stores are postponed", async () => {
+		const webpack = require("../../lib/webpack");
+		const IdleFileCachePlugin = require("../../lib/cache/IdleFileCachePlugin");
+
+		const compiler = webpack({
+			cache: false,
+			infrastructureLogging: { level: "none" }
+		});
+		let initialStoreLogs = 0;
+		compiler.hooks.infrastructureLog.tap("Test", (origin, type, args) => {
+			if (args && /^Initial cache was generated/.test(String(args[0]))) {
+				initialStoreLogs++;
+			}
+			return true;
+		});
+		/** @type {((stored: boolean) => void)[]} */
+		const calls = [];
+		/** @type {Pick<PackFileCacheStrategy, "afterAllStored">} */
+		const strategy = {
+			afterAllStored: () =>
+				new Promise((resolve) => {
+					calls.push(resolve);
+				})
+		};
+		new IdleFileCachePlugin(
+			/** @type {PackFileCacheStrategy} */ (strategy),
+			60000,
+			0,
+			0
+		).apply(compiler);
+		const timers = () =>
+			/** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					setTimeout(resolve, 10);
+				})
+			);
+		const endIdle = () =>
+			/** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.cache.endIdle((err) => (err ? reject(err) : resolve()));
+				})
+			);
+
+		compiler.cache.beginIdle();
+		await timers();
+		expect(calls).toHaveLength(1);
+		expect(initialStoreLogs).toBe(1);
+
+		// a second store queues behind the first one
+		await endIdle();
+		await compiler.hooks.done.promise(
+			/** @type {import("../../lib/stats/Stats")} */ ({
+				startTime: 0,
+				endTime: 100
+			})
+		);
+		compiler.cache.beginIdle();
+		await timers();
+		calls[0](false);
+		await timers();
+		expect(calls).toHaveLength(2);
+		calls[1](false);
+		await timers();
+
+		// neither stored the pack, so it is still the initial store
+		await endIdle();
+		compiler.cache.beginIdle();
+		expect(initialStoreLogs).toBe(2);
+	});
 });
