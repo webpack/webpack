@@ -165,7 +165,7 @@ function f(a,b){var MAX=0xffffffff,IDX=MAX-1,S="a"+"b",T=S+"c",B=!0,U=typeof x+"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f,n){var e=typeof a+"y";let a;var t=class{};g(f==null,n!=null,f==null,0xfffffffe,"abc","abc".length,!0,(!0).x,a,1,function(){},t,function f(){return f},e,"s"==typeof f)}
+function f(f,n){var e=typeof a+"y";let a;var t=class{};g(f==null,n!=null,f==null,0xfffffffe,"abc",3,!0,(!0).x,a,1,function(){},t,function f(){return f},e,"s"==typeof f)}
 ```
 
 ## prints {"mode":"copy"}: code

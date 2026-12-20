@@ -135,7 +135,7 @@ function f(v,s,o){return[(1|0)>>>s,(v-0|0)>>>s,(v++|0)>>>s,(~v|0)>>>s,v>>>(1|0),
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(v,s,o){return[1>>>s,+v>>>s,v++>>>s,~v>>>s,v>>>1,v>>>s,v>>>s,o.x>>>s,v>>>s,(v|0)>>s]}console.log(f(-1,0).join(),f(4.7,33).join(),f("8",1,{x:2}).join());
+function f(v,s,o){return[1>>>s,v-0>>>s,v++>>>s,~v>>>s,v>>>1,v>>>s,v>>>s,o.x>>>s,v>>>s,(v|0)>>s]}console.log(f(-1,0).join(),f(4.7,33).join(),f("8",1,{x:2}).join());
 ```
 
 ## prints {"mode":"copy"}: code

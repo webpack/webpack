@@ -240,7 +240,7 @@ function attempt(e){try{return e()}catch(e){return e.name}}function broken(e){sw
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){try{return e()}catch(e){return e.name}}function t(e){switch(e){case 0:let e={};break;case 1:return typeof e}}function n(e){switch(e){case 0:let e={};case 1:return typeof e}}function r(e){switch(e){case 0:let e={};return function(){return"object"};case 1:return function(){return typeof e}}}function u(e){switch(e){case 0:let e=[];return"object";case 1:return 1}}console.log(e(function(){return t(1)}),t(0),n(0),e(function(){return n(1)}),r(0)(),e(function(){return r(1)()}),u(0),1);
+function e(e){try{return e()}catch(e){return e.name}}function t(e){switch(e){case 0:let e={};break;case 1:return typeof e}}function n(e){switch(e){case 0:let e={};case 1:return typeof e}}function r(e){switch(e){case 0:let e={};return function(){return"object"};case 1:return function(){return typeof e}}}function u(e){switch(e){case 0:let e=[];return"object";case 1:return 1}}console.log(e(function(){return t(1)}),t(0),n(0),e(function(){return n(1)}),r(0)(),e(function(){return r(1)()}),u(0),u(1));
 ```
 
 ## prints {"mode":"copy"}: code

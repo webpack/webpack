@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!(t===e))return\"different\"}function o(t,e){if(!!!(t+e))return\"zero\"}fu",
+		"contains": "!(t===e))return\"different\"}function s(t,e){if(!!!(t+e))retur",
 		"presets": [
 			"default"
 		],

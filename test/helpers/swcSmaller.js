@@ -76,8 +76,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/46887/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/._app-b4bcb0e52cac90b0d2d8/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/prerender.93c6f601/input.js",
-			"swc minifier: fixture/issues/7568/1/input.js",
-			"swc minifier: fixture/issues/10041/input.js"
+			"swc minifier: fixture/issues/7568/1/input.js"
 		]
 	],
 	[

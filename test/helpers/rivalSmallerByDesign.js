@@ -11,6 +11,53 @@
 const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
+		'A value such as document.all has typeof "undefined" without being strictly undefined. Unknown arguments, call results, members and script globals can hold that value.',
+		[
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_typeof_guard_patterns:3742b50e",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_typeof_guard_patterns:6211b53e",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_typeof_guard_patterns:71b597ef",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:450bd79b",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:eaa7f3ac",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:e64256ab",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:701f52bc",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:f8765d10",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:2b4b89ac",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:20042079",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:9c3cf594",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:a7d0b0be",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:25a638c5",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:4158198f",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:eb31c303",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:2b8c385b",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:4f84b056",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:8e12edfd",
+			"swc minifier: fixture/projects/angular/1/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		'A value such as document.all has typeof "undefined" without being strictly undefined. Unknown arguments, call results, members and script globals can hold that value.',
+		["swc minifier: fixture/projects/angular/1/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"The method property can hold document.all. The source skips the call and returns the zero offset; the strict undefined guard calls the value and throws.",
+		["swc minifier: fixture/projects/jquery/.17/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"The method property can hold document.all. The source skips the call and returns the zero offset; the strict undefined guard calls the value and throws.",
+		["swc minifier: fixture/projects/jquery/.17/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"A callback or parser property can hold document.all. The source tests typeof against undefined; the strict undefined checks change those branches and skip the missing-callback error.",
+		[
+			"swc minifier: fixture/next/33265/static/chunks/pages/index-cb36c1bf7f830e3c/input.js"
+		]
+	],
+	[
+		"OXC_SMALLER",
 		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs.',
 		["swc minifier: fixture/issues/12187/input.js"]
 	],

@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";console.log(void 0,o.join()),o.push(",
+		"contains": "function(){return o.push(\"declarator\"),o.join()}()",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a second pass further joins expression statements exposed by undefined-result declaration removal."
+		"why": "known bug: the emitted return-only call still folds to its sequence on a later compressing pass."
 	}
 ]

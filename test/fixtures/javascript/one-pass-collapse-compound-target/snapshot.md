@@ -371,7 +371,7 @@ var count=0;var counted={valueOf:function(){count++;return 4}};function bits(c){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function bits(c){return log(c|=3/c-7)}function log(v){return console.log(v),v}function get(){return console.log("get"),1}bits(2),log(2+1);var b=get();log(b+=3/4);console.log(bits({valueOf:function(){return count++,4}}),count),console.log(function(c){return c=100,c+=3}(1),function(c){return c=5,c+=3}(1),function(c){return arguments[0]=9,c+=2}(1)),function(){try{var b=get();x+=b;let x=1}catch(e){console.log(e.name)}}(),console.log(function(list){for(var total=0,i=0;i<list.length;i++)total+=list[i]*2;return total}([1,2,3]));
+var count=0;function bits(c){return log(c|=3/c-7)}function log(v){return console.log(v),v}function get(){return console.log("get"),1}bits(2),log(2+1);var b=get();log(b+=3/4),console.log(bits({valueOf:function(){return count++,4}}),count),console.log(function(c){return c=100,c+=3}(1),function(c){return c=5,c+=3}(1),function(c){return arguments[0]=9,c+=2}(1)),function(){try{var b=get();x+=b;let x=1}catch(e){console.log(e.name)}}(),console.log(function(list){for(var total=0,i=0;i<list.length;i++)total+=list[i]*2;return total}([1,2,3]));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

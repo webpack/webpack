@@ -97,7 +97,7 @@ function t(g){return[(g(),{})?.b,[1]?.x,(void 0)?.x,null?.x,`a`?.length,(1+a)?.b
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function t(n){return[(n(),{}).b,[1].x,void 0,void 0,"a".length,(1+a).b,(-a).b,(void a)?.b,function(){}(),(n(),a)?.b]}
+function t(n){return[(n(),{}).b,[1].x,void 0,void 0,"a".length,(1+a).b,(-a).b,(void a)?.b,void 0,(n(),a)?.b]}
 ```
 
 ## prints {"mode":"copy"}: code

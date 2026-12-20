@@ -1,0 +1,11 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "topRetain": ["converted", "nested", "nestedCall"]
+    },
+    "mangle": false,
+    "behavior": true
+  }
+]

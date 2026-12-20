@@ -95,7 +95,7 @@ do {
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(void g()),x=+{}/2,+function(){},a(),b(),x||c();g();
+f(void g()),x=+{}/2,+function(){},a(),b(),x||c(),g();
 ```
 
 ## prints {"mode":"copy"}: code

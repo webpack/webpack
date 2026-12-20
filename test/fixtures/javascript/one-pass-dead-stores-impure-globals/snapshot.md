@@ -102,7 +102,7 @@ var hits=0;Object.defineProperty(Object.prototype,"polyfilled",{set(){hits++},co
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":{}}: code
 
 ```
-var hits=0;Object.defineProperty(Object.prototype,"polyfilled",{set(){hits++},configurable:!0});function store(){({}).polyfilled=1;({}).polyfilled=2;return hits}console.log(store()),delete Object.prototype.polyfilled;
+var hits=0;Object.defineProperty(Object.prototype,"polyfilled",{set(){hits++},configurable:!0});function store(){return{}.polyfilled=1,{}.polyfilled=2,hits}console.log(store()),delete Object.prototype.polyfilled;
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false,"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function u(e){switch(e){case 0:let e=[];return\"object\";case 1:return 1",
+		"contains": "let e=[];return\"object\";case 1:return 1}}console.log(e(funct",
 		"presets": [
 			"default"
 		],

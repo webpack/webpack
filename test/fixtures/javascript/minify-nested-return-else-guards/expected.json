@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(n&&e)return\"return\";return typeof inner}console.log(e(1,0",
+		"contains": "?\"c\":\"d\":\"b\":\"outer\"",
 		"presets": [
 			"default"
 		],

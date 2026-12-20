@@ -257,7 +257,7 @@ var first=0,second=0;console.log("logged")&&(first++,second++);let counter=0;cou
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("logged"),console.log("local");console.log("value");var object={valueOf:function(){return console.log("valueOf"),1}};object++,console.log(1);function early(){late++}try{early()}catch(error){console.log(error.name)}let late=0;early(),console.log("test")?console.log("yes"):console.log("no");for(var looped=0,index=0;index<3;index++)looped++;console.log(index);
+console.log("logged"),console.log("local"),console.log("value");var object={valueOf:function(){return console.log("valueOf"),1}};object++,console.log(1);function early(){late++}try{early()}catch(error){console.log(error.name)}let late=0;early(),console.log("test")?console.log("yes"):console.log("no");for(var looped=0,index=0;index<3;index++)looped++;console.log(index);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
