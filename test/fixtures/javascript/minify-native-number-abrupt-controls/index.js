@@ -18,3 +18,10 @@ try {
  trace.push("unreached-extra");
 } catch (error) { trace.push(error.name); }
 console.log(trace.join(","));
+try {
+ (1.5).unknownMethod(-1);
+ console.log("unreached-unknown");
+} catch (error) { console.log("unknown", error.name); }
+try {
+ console.log((15).toString(-2));
+} catch (error) { console.log("radix", error.name); }

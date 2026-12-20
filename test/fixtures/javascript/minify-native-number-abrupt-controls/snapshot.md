@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-name[0,7] .[7,8] name[8,11] ([11,12] string[12,22|13,21]="fraction" ,[22,23] ([24,25] num[25,29] )[29,30] .[30,31] name[31,38] ([38,39] +/-[39,40] num[40,43] )[43,44] )[44,45] ;[45,46] name[47,54] .[54,55] name[55,58] ([58,59] string[59,74|60,73]="negative-zero" ,[74,75] ([76,77] num[77,81] )[81,82] .[82,83] name[83,90] ([90,91] +/-[91,92] num[92,93] )[93,94] )[94,95] ;[95,96] name[97,104] .[104,105] name[105,108] ([108,109] string[109,121|110,120]="non-finite" ,[121,122] name[123,131] .[131,132] name[132,145] ([145,146] +/-[146,147] num[147,148] )[148,149] ,[149,150] name[151,154] .[154,155] name[155,166] ([166,167] +/-[167,168] num[168,169] )[169,170] )[170,171] ;[171,172] var[173,176] name[177,183] =[184,185] null[186,190] ;[190,191] name[192,198] ?.[198,200] name[200,203] ([203,204] ([204,205] num[205,209] )[209,210] .[210,211] name[211,218] ([218,219] +/-[219,220] num[220,221] )[221,222] )[222,223] ;[223,224] name[225,232] .[232,233] name[233,236] ([236,237] string[237,253|238,252]="after-optional" )[253,254] ;[254,255] false[256,261] &&[262,264] ([265,266] num[266,270] )[270,271] .[271,272] name[272,279] ([279,280] +/-[280,281] num[281,282] )[282,283] ;[283,284] name[285,292] .[292,293] name[293,296] ([296,297] string[297,312|298,311]="after-logical" )[312,313] ;[313,314] var[315,318] name[319,323] =[324,325] function[326,334] ([335,336] )[336,337] {[338,339] return[340,346] ([347,348] num[348,352] )[352,353] .[353,354] name[354,361] ([361,362] +/-[362,363] num[363,364] )[364,365] ;[365,366] }[367,368] ;[368,369] name[370,377] .[377,378] name[378,381] ([381,382] string[382,397|383,396]="after-delayed" ,[397,398] typeof[399,405] name[406,410] )[410,411] ;[411,412] var[413,416] name[417,423] =[424,425] {[426,427] name[428,435] :[435,436] function[437,445] ([446,447] )[447,448] {[449,450] return[451,457] string[458,466|459,465]="custom" ;[466,467] }[468,469] }[470,471] ;[471,472] name[473,480] .[480,481] name[481,484] ([484,485] string[485,495|486,494]="receiver" ,[495,496] name[497,503] .[503,504] name[504,511] ([511,512] +/-[512,513] num[513,514] )[514,515] )[515,516] ;[516,517] var[518,521] name[522,527] =[528,529] [[530,531] ][531,532] ;[532,533] var[534,537] name[538,544] =[545,546] {[547,548] name[549,556] :[556,557] function[558,566] ([567,568] )[568,569] {[570,571] name[572,577] .[577,578] name[578,582] ([582,583] string[583,591|584,590]="digits" )[591,592] ;[592,593] return[594,600] num[601,602] ;[602,603] }[604,605] }[606,607] ;[607,608] name[609,616] .[616,617] name[617,620] ([620,621] string[621,632|622,631]="converted" ,[632,633] ([634,635] num[635,639] )[639,640] .[640,641] name[641,648] ([648,649] name[649,655] )[655,656] )[656,657] ;[657,658] try[659,662] {[663,664] ([666,667] num[667,671] )[671,672] .[672,673] name[673,680] ([680,681] +/-[681,682] num[682,683] ,[683,684] name[685,690] .[690,691] name[691,695] ([695,696] string[696,703|697,702]="extra" )[703,704] )[704,705] ;[705,706] name[708,713] .[713,714] name[714,718] ([718,719] string[719,736|720,735]="unreached-extra" )[736,737] ;[737,738] }[739,740] catch[741,746] ([747,748] name[748,753] )[753,754] {[755,756] name[757,762] .[762,763] name[763,767] ([767,768] name[768,773] .[773,774] name[774,778] )[778,779] ;[779,780] }[781,782] name[783,790] .[790,791] name[791,794] ([794,795] name[795,800] .[800,801] name[801,805] ([805,806] string[806,809|807,808]="," )[809,810] )[810,811] ;[811,812] end=813
+name[0,7] .[7,8] name[8,11] ([11,12] string[12,22|13,21]="fraction" ,[22,23] ([24,25] num[25,29] )[29,30] .[30,31] name[31,38] ([38,39] +/-[39,40] num[40,43] )[43,44] )[44,45] ;[45,46] name[47,54] .[54,55] name[55,58] ([58,59] string[59,74|60,73]="negative-zero" ,[74,75] ([76,77] num[77,81] )[81,82] .[82,83] name[83,90] ([90,91] +/-[91,92] num[92,93] )[93,94] )[94,95] ;[95,96] name[97,104] .[104,105] name[105,108] ([108,109] string[109,121|110,120]="non-finite" ,[121,122] name[123,131] .[131,132] name[132,145] ([145,146] +/-[146,147] num[147,148] )[148,149] ,[149,150] name[151,154] .[154,155] name[155,166] ([166,167] +/-[167,168] num[168,169] )[169,170] )[170,171] ;[171,172] var[173,176] name[177,183] =[184,185] null[186,190] ;[190,191] name[192,198] ?.[198,200] name[200,203] ([203,204] ([204,205] num[205,209] )[209,210] .[210,211] name[211,218] ([218,219] +/-[219,220] num[220,221] )[221,222] )[222,223] ;[223,224] name[225,232] .[232,233] name[233,236] ([236,237] string[237,253|238,252]="after-optional" )[253,254] ;[254,255] false[256,261] &&[262,264] ([265,266] num[266,270] )[270,271] .[271,272] name[272,279] ([279,280] +/-[280,281] num[281,282] )[282,283] ;[283,284] name[285,292] .[292,293] name[293,296] ([296,297] string[297,312|298,311]="after-logical" )[312,313] ;[313,314] var[315,318] name[319,323] =[324,325] function[326,334] ([335,336] )[336,337] {[338,339] return[340,346] ([347,348] num[348,352] )[352,353] .[353,354] name[354,361] ([361,362] +/-[362,363] num[363,364] )[364,365] ;[365,366] }[367,368] ;[368,369] name[370,377] .[377,378] name[378,381] ([381,382] string[382,397|383,396]="after-delayed" ,[397,398] typeof[399,405] name[406,410] )[410,411] ;[411,412] var[413,416] name[417,423] =[424,425] {[426,427] name[428,435] :[435,436] function[437,445] ([446,447] )[447,448] {[449,450] return[451,457] string[458,466|459,465]="custom" ;[466,467] }[468,469] }[470,471] ;[471,472] name[473,480] .[480,481] name[481,484] ([484,485] string[485,495|486,494]="receiver" ,[495,496] name[497,503] .[503,504] name[504,511] ([511,512] +/-[512,513] num[513,514] )[514,515] )[515,516] ;[516,517] var[518,521] name[522,527] =[528,529] [[530,531] ][531,532] ;[532,533] var[534,537] name[538,544] =[545,546] {[547,548] name[549,556] :[556,557] function[558,566] ([567,568] )[568,569] {[570,571] name[572,577] .[577,578] name[578,582] ([582,583] string[583,591|584,590]="digits" )[591,592] ;[592,593] return[594,600] num[601,602] ;[602,603] }[604,605] }[606,607] ;[607,608] name[609,616] .[616,617] name[617,620] ([620,621] string[621,632|622,631]="converted" ,[632,633] ([634,635] num[635,639] )[639,640] .[640,641] name[641,648] ([648,649] name[649,655] )[655,656] )[656,657] ;[657,658] try[659,662] {[663,664] ([666,667] num[667,671] )[671,672] .[672,673] name[673,680] ([680,681] +/-[681,682] num[682,683] ,[683,684] name[685,690] .[690,691] name[691,695] ([695,696] string[696,703|697,702]="extra" )[703,704] )[704,705] ;[705,706] name[708,713] .[713,714] name[714,718] ([718,719] string[719,736|720,735]="unreached-extra" )[736,737] ;[737,738] }[739,740] catch[741,746] ([747,748] name[748,753] )[753,754] {[755,756] name[757,762] .[762,763] name[763,767] ([767,768] name[768,773] .[773,774] name[774,778] )[778,779] ;[779,780] }[781,782] name[783,790] .[790,791] name[791,794] ([794,795] name[795,800] .[800,801] name[801,805] ([805,806] string[806,809|807,808]="," )[809,810] )[810,811] ;[811,812] try[813,816] {[817,818] ([820,821] num[821,824] )[824,825] .[825,826] name[826,839] ([839,840] +/-[840,841] num[841,842] )[842,843] ;[843,844] name[846,853] .[853,854] name[854,857] ([857,858] string[858,877|859,876]="unreached-unknown" )[877,878] ;[878,879] }[880,881] catch[882,887] ([888,889] name[889,894] )[894,895] {[896,897] name[898,905] .[905,906] name[906,909] ([909,910] string[910,919|911,918]="unknown" ,[919,920] name[921,926] .[926,927] name[927,931] )[931,932] ;[932,933] }[934,935] try[936,939] {[940,941] name[943,950] .[950,951] name[951,954] ([954,955] ([955,956] num[956,958] )[958,959] .[959,960] name[960,968] ([968,969] +/-[969,970] num[970,971] )[971,972] )[972,973] ;[973,974] }[975,976] catch[977,982] ([983,984] name[984,989] )[989,990] {[991,992] name[993,1000] .[1000,1001] name[1001,1004] ([1004,1005] string[1005,1012|1006,1011]="radix" ,[1012,1013] name[1014,1019] .[1019,1020] name[1020,1024] )[1024,1025] ;[1025,1026] }[1027,1028] end=1029
 ```
 
 ## parses: tree
 
 ```
-Program[0,813] sourceType="module"
+Program[0,1029] sourceType="module"
   body[0]: ExpressionStatement[0,46]
     expression: CallExpression[0,45]
       callee: MemberExpression[0,11]
@@ -201,6 +201,58 @@ Program[0,813] sourceType="module"
           object: Identifier[795,800] name="trace"
           property: Identifier[801,805] name="join"
         arguments: Literal[806,809] value="," raw="\",\""
+  body[17]: TryStatement[813,935]
+    block: BlockStatement[817,881]
+      body[0]: ExpressionStatement[820,844]
+        expression: CallExpression[820,843]
+          callee: MemberExpression[820,839]
+            object: Literal[821,824] value=1.5 raw="1.5"
+            property: Identifier[826,839] name="unknownMethod"
+          arguments: UnaryExpression[840,842] prefix operator="-"
+            argument: Literal[841,842] value=1 raw="1"
+      body[1]: ExpressionStatement[846,879]
+        expression: CallExpression[846,878]
+          callee: MemberExpression[846,857]
+            object: Identifier[846,853] name="console"
+            property: Identifier[854,857] name="log"
+          arguments: Literal[858,877] value="unreached-unknown" raw="\"unreached-unknown\""
+    handler: CatchClause[882,935]
+      param: Identifier[889,894] name="error"
+      body: BlockStatement[896,935]
+        body: ExpressionStatement[898,933]
+          expression: CallExpression[898,932]
+            callee: MemberExpression[898,909]
+              object: Identifier[898,905] name="console"
+              property: Identifier[906,909] name="log"
+            arguments[0]: Literal[910,919] value="unknown" raw="\"unknown\""
+            arguments[1]: MemberExpression[921,931]
+              object: Identifier[921,926] name="error"
+              property: Identifier[927,931] name="name"
+  body[18]: TryStatement[936,1028]
+    block: BlockStatement[940,976]
+      body: ExpressionStatement[943,974]
+        expression: CallExpression[943,973]
+          callee: MemberExpression[943,954]
+            object: Identifier[943,950] name="console"
+            property: Identifier[951,954] name="log"
+          arguments: CallExpression[955,972]
+            callee: MemberExpression[955,968]
+              object: Literal[956,958] value=15 raw="15"
+              property: Identifier[960,968] name="toString"
+            arguments: UnaryExpression[969,971] prefix operator="-"
+              argument: Literal[970,971] value=2 raw="2"
+    handler: CatchClause[977,1028]
+      param: Identifier[984,989] name="error"
+      body: BlockStatement[991,1028]
+        body: ExpressionStatement[993,1026]
+          expression: CallExpression[993,1025]
+            callee: MemberExpression[993,1004]
+              object: Identifier[993,1000] name="console"
+              property: Identifier[1001,1004] name="log"
+            arguments[0]: Literal[1005,1012] value="radix" raw="\"radix\""
+            arguments[1]: MemberExpression[1014,1024]
+              object: Identifier[1014,1019] name="error"
+              property: Identifier[1020,1024] name="name"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -239,24 +291,35 @@ try {
   trace.push(error.name);
 }
 console.log(trace.join(","));
+try {
+  1.5.unknownMethod(-1);
+  console.log("unreached-unknown");
+} catch (error) {
+  console.log("unknown", error.name);
+}
+try {
+  console.log(15..toString(-2));
+} catch (error) {
+  console.log("radix", error.name);
+}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-console.log("fraction",1.23.toFixed(-.9));console.log("negative-zero",1.23.toFixed(-0));console.log("non-finite",Infinity.toExponential(-1),NaN.toPrecision(-1));var absent=null;absent?.log(1.23.toFixed(-1));console.log("after-optional");false&&1.23.toFixed(-1);console.log("after-logical");var lazy=function(){return 1.23.toFixed(-1)};console.log("after-delayed",typeof lazy);var object={toFixed:function(){return"custom"}};console.log("receiver",object.toFixed(-1));var trace=[];var digits={valueOf:function(){trace.push("digits");return 0}};console.log("converted",1.23.toFixed(digits));try{1.23.toFixed(-1,trace.push("extra"));trace.push("unreached-extra")}catch(error){trace.push(error.name)}console.log(trace.join(","));
+console.log("fraction",1.23.toFixed(-.9));console.log("negative-zero",1.23.toFixed(-0));console.log("non-finite",Infinity.toExponential(-1),NaN.toPrecision(-1));var absent=null;absent?.log(1.23.toFixed(-1));console.log("after-optional");false&&1.23.toFixed(-1);console.log("after-logical");var lazy=function(){return 1.23.toFixed(-1)};console.log("after-delayed",typeof lazy);var object={toFixed:function(){return"custom"}};console.log("receiver",object.toFixed(-1));var trace=[];var digits={valueOf:function(){trace.push("digits");return 0}};console.log("converted",1.23.toFixed(digits));try{1.23.toFixed(-1,trace.push("extra"));trace.push("unreached-extra")}catch(error){trace.push(error.name)}console.log(trace.join(","));try{1.5.unknownMethod(-1);console.log("unreached-unknown")}catch(error){console.log("unknown",error.name)}try{console.log(15..toString(-2))}catch(error){console.log("radix",error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"ecma":2020}: code
 
 ```
-console.log(`fraction`,`1`),console.log(`negative-zero`,`1`),console.log(`non-finite`,`Infinity`,`NaN`),console.log(`after-optional`),console.log(`after-logical`),console.log(`after-delayed`,`function`),console.log(`receiver`,function(){return`custom`}(-1));var trace=[];console.log(`converted`,1.23.toFixed({valueOf:function(){return trace.push(`digits`),0}}));try{1.23.toFixed(-1,trace.push(`extra`)),trace.push(`unreached-extra`)}catch(error){trace.push(error.name)}console.log(trace.join(`,`));
+console.log(`fraction`,`1`),console.log(`negative-zero`,`1`),console.log(`non-finite`,`Infinity`,`NaN`),console.log(`after-optional`),console.log(`after-logical`),console.log(`after-delayed`,`function`),console.log(`receiver`,function(){return`custom`}(-1));var trace=[];console.log(`converted`,1.23.toFixed({valueOf:function(){return trace.push(`digits`),0}}));try{1.23.toFixed(-1,trace.push(`extra`)),trace.push(`unreached-extra`)}catch(error){trace.push(error.name)}console.log(trace.join(`,`));try{1.5.unknownMethod(-1),console.log(`unreached-unknown`)}catch(error){console.log(`unknown`,error.name)}try{console.log(15..toString(-2))}catch(error){console.log(`radix`,error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"ecma":2020}: code
 
 ```
-console.log(`fraction`,`1`),console.log(`negative-zero`,`1`),console.log(`non-finite`,`Infinity`,`NaN`),console.log(`after-optional`),console.log(`after-logical`),console.log(`after-delayed`,`function`),console.log(`receiver`,function(){return`custom`}(-1));var trace=[];console.log(`converted`,1.23.toFixed({valueOf:function(){return trace.push(`digits`),0}}));try{1.23.toFixed(-1,trace.push(`extra`)),trace.push(`unreached-extra`)}catch(o){trace.push(o.name)}console.log(trace.join(`,`));
+console.log(`fraction`,`1`),console.log(`negative-zero`,`1`),console.log(`non-finite`,`Infinity`,`NaN`),console.log(`after-optional`),console.log(`after-logical`),console.log(`after-delayed`,`function`),console.log(`receiver`,function(){return`custom`}(-1));var trace=[];console.log(`converted`,1.23.toFixed({valueOf:function(){return trace.push(`digits`),0}}));try{1.23.toFixed(-1,trace.push(`extra`)),trace.push(`unreached-extra`)}catch(o){trace.push(o.name)}console.log(trace.join(`,`));try{1.5.unknownMethod(-1),console.log(`unreached-unknown`)}catch(o){console.log(`unknown`,o.name)}try{console.log(15..toString(-2))}catch(o){console.log(`radix`,o.name)}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -282,5 +345,12 @@ try {
  trace.push("unreached-extra");
 } catch (error) { trace.push(error.name); }
 console.log(trace.join(","));
+try {
+ (1.5).unknownMethod(-1);
+ console.log("unreached-unknown");
+} catch (error) { console.log("unknown", error.name); }
+try {
+ console.log((15).toString(-2));
+} catch (error) { console.log("radix", error.name); }
 
 ```

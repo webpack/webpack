@@ -23,3 +23,12 @@ console["log"](Number.MAX_VALUE);
 console["log"](Number.MIN_VALUE);
 console.log(Number.MAX_VALUE);
 console.log(/*! keep bound */ Number.MIN_VALUE);
+var sink = {
+	take: function (value) {
+		console.log("sink", value);
+	}
+};
+sink.take(Number.MAX_VALUE);
+sink.take(Number.MIN_VALUE);
+(sink.take || different)(Number.MAX_VALUE);
+(sink.take || different)(Number.MIN_VALUE);
