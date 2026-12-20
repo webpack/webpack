@@ -1,6 +1,7 @@
 "use strict";
 
 const Dependency = require("../../lib/graph/Dependency");
+const ModuleDependency = require("../../lib/dependencies/core/ModuleDependency");
 const Module = require("../../lib/module/Module");
 const ModuleGraph = require("../../lib/graph/ModuleGraph");
 
@@ -142,6 +143,116 @@ describe("ModuleGraph", () => {
 			);
 			expect([...moduleGraph.getIncomingConnections(target)]).toHaveLength(1);
 			expect([...moduleGraph.getOutgoingConnections(origin)]).toHaveLength(1);
+		});
+
+		it("reverses a dependency retargeted to another module", () => {
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const barrel = createModule();
+			const target = createModule();
+			const dependency = new Dependency();
+			const idsSymbol = Symbol("ids");
+			moduleGraph.setParents(dependency, origin, origin, 0);
+			moduleGraph.setResolvedModule(origin, dependency, barrel);
+			const connection =
+				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
+				(moduleGraph.getConnection(dependency));
+			moduleGraph.getMeta(dependency)[idsSymbol] = ["a"];
+
+			moduleGraph._startMutationJournal();
+			moduleGraph.updateModule(dependency, target);
+			moduleGraph.getMeta(dependency)[idsSymbol] = ["b"];
+			expect(connection.isActive(undefined)).toBe(false);
+
+			moduleGraph._restoreFromMutationJournal();
+
+			expect(moduleGraph.getConnection(dependency)).toBe(connection);
+			expect(connection.isActive(undefined)).toBe(true);
+			expect(connection.conditional).toBe(false);
+			expect([...moduleGraph.getOutgoingConnections(origin)]).toEqual([
+				connection
+			]);
+			expect([...moduleGraph.getIncomingConnections(target)]).toHaveLength(0);
+			expect(moduleGraph.getMeta(dependency)[idsSymbol]).toEqual(["a"]);
+		});
+
+		it("reverses metadata written for a dependency kept on its module", () => {
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const dependency = new Dependency();
+			const idsSymbol = Symbol("ids");
+			moduleGraph.setParents(dependency, origin, origin, 0);
+			moduleGraph.setResolvedModule(origin, dependency, target);
+
+			moduleGraph._startMutationJournal();
+			moduleGraph.updateModule(dependency, target);
+			moduleGraph.getMeta(dependency)[idsSymbol] = ["b"];
+
+			moduleGraph._restoreFromMutationJournal();
+
+			expect(moduleGraph.getMeta(dependency)[idsSymbol]).toBeUndefined();
+			expect([...moduleGraph.getIncomingConnections(target)]).toHaveLength(1);
+		});
+
+		it("reverses the order and source order set by updateParent", () => {
+			const moduleGraph = new ModuleGraph();
+			const parent = createModule();
+			const barrel = createModule();
+			const leaf = createModule();
+			const first = new ModuleDependency("./first", 0);
+			const second = new ModuleDependency("./second", 0);
+			const firstOrigin = new ModuleDependency("./leaf", 5);
+			const secondOrigin = new ModuleDependency("./leaf", 1);
+			parent.dependencies.push(first, second);
+			moduleGraph.setParents(first, parent, parent, 0);
+			moduleGraph.setParents(second, parent, parent, 1);
+			moduleGraph.setResolvedModule(barrel, firstOrigin, leaf);
+			moduleGraph.setResolvedModule(barrel, secondOrigin, leaf);
+			const [firstConnection, secondConnection] =
+				moduleGraph.getOutgoingConnections(barrel);
+			const reorder = () => {
+				moduleGraph.updateParent(first, firstConnection, parent);
+				moduleGraph.updateParent(second, secondConnection, parent);
+				moduleGraph.finishUpdateParent();
+			};
+
+			moduleGraph._startMutationJournal();
+			reorder();
+			expect(parent.dependencies).toEqual([second, first]);
+
+			moduleGraph._restoreFromMutationJournal();
+
+			expect(parent.dependencies).toEqual([first, second]);
+			expect(moduleGraph.getParentBlockIndex(first)).toBe(0);
+			expect(moduleGraph.getParentBlockIndex(second)).toBe(1);
+			// the next seal finds no source order left over and sorts again
+			reorder();
+			expect(parent.dependencies).toEqual([second, first]);
+		});
+
+		it("keeps the first pass when a reseal starts the journal again", () => {
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const replacement = createModule();
+			const dependency = new Dependency();
+			moduleGraph.setParents(dependency, origin, origin, 0);
+			moduleGraph.setResolvedModule(origin, dependency, target);
+			const connection =
+				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
+				(moduleGraph.getConnection(dependency));
+
+			moduleGraph._startMutationJournal();
+			moduleGraph.updateModule(dependency, replacement);
+			moduleGraph._startMutationJournal();
+
+			moduleGraph._restoreFromMutationJournal();
+
+			expect(moduleGraph.getConnection(dependency) === connection).toBe(true);
+			expect([...moduleGraph.getIncomingConnections(replacement)]).toHaveLength(
+				0
+			);
 		});
 
 		it("does nothing when no journal was started", () => {
