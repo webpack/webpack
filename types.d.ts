@@ -42277,11 +42277,6 @@ declare abstract class Worker<
 	M extends Record<string, unknown> = WorkerDefaultModule
 > {
 	/**
-	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
-	 * `@overload` takes no implementation rest parameter but an `any` one.
-	 */
-
-	/**
 	 * Calls one export of the module.
 	 */
 	run<K extends string>(
@@ -42292,11 +42287,6 @@ declare abstract class Worker<
 			Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>
 		>
 	>;
-
-	/**
-	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
-	 * `@overload` takes no implementation rest parameter but an `any` one.
-	 */
 
 	/**
 	 * Calls one export with an explicit task and per-call options.
