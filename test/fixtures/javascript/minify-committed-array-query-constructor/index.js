@@ -1,0 +1,1 @@
+var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){console.log("constructor");return Array},configurable:true});var list=[4,5];console.log([...list,2].slice(1)[0]);Object.defineProperty(Array.prototype,"constructor",saved);

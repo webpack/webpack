@@ -175,13 +175,13 @@ function emit(value){console.log("emit",value);return value}function nested(){le
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){return console.log("emit",e),e}console.log(function(){return(e(1),42)+1}(),-(e(2),42),typeof(e(3),"a"),(e(4),0)?1:2,function(){try{return(e(5),e(6),3)<<1}finally{e(7)}}());
+function e(e){return console.log("emit",e),e}console.log(function(){return(e(1),42)+1}(),-(e(2),42),typeof(e(3),"a"),(e(4),2),function(){try{return(e(5),e(6),3)<<1}finally{e(7)}}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function emit(value){return console.log("emit",value),value}function nested(){return(emit(1),42)+1}function negated(){return-(emit(2),42)}function compared(){return typeof(emit(3),"a")}function tested(){return(emit(4),0)?1:2}function finished(){try{return(emit(5),emit(6),3)<<1}finally{emit(7)}}console.log(nested(),negated(),compared(),tested(),finished());
+function emit(value){return console.log("emit",value),value}function nested(){return(emit(1),42)+1}function negated(){return-(emit(2),42)}function compared(){return typeof(emit(3),"a")}function tested(){return emit(4),2}function finished(){try{return(emit(5),emit(6),3)<<1}finally{emit(7)}}console.log(nested(),negated(),compared(),tested(),finished());
 ```
 
 ## prints {"mode":"copy"}: code

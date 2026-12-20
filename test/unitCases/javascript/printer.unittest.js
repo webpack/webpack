@@ -11849,3 +11849,1031 @@ for (const sourceType of /** @type {const} */ (["script", "module"])) {
 		);
 	});
 }
+
+for (const sourceType of /** @type {const} */ (["script", "module"])) {
+	const moduleGoal = sourceType === "module";
+	const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+	goalTest.each([
+		"one-pass-split-literal-limit",
+		"one-pass-join-of-split-literal"
+	])(`should publish initialized split joins in %s (${sourceType})`, (name) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: { toplevel: true },
+			mangle: true,
+			module: moduleGoal,
+			sourceType
+		};
+		const first = minifyOnePass(source, options).code;
+		const next = minifyOnePass(first, { ...options, mangle: false }).code;
+		expect(next).toBe(first);
+		const expected = behaviorOf(source, moduleGoal).transcript;
+		expect(typeof expected).toBe("string");
+		for (const code of [first, next])
+			expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(first);
+	});
+
+	goalTest.each([
+		"minify-literal-split-join-directives",
+		"minify-literal-split-join-effects",
+		"minify-literal-split-join-native-writes",
+		"minify-inlined-split-join-parameter-defaults"
+	])(
+		`should preserve raw split and join guards in %s (${sourceType})`,
+		(name) => {
+			if (
+				name === "minify-literal-split-join-effects" &&
+				!supportsOptionalChaining()
+			)
+				return;
+			const source = fixture("javascript", name);
+			const expected = behaviorOf(source, moduleGoal).transcript;
+			expect(typeof expected).toBe("string");
+			for (const compress of [
+				{ toplevel: true },
+				{ toplevel: true, side_effects: false, directives: false },
+				{ toplevel: true, evaluate: false },
+				{
+					toplevel: true,
+					pure_getters: false,
+					pure_conversions: false,
+					pristineGlobals: false
+				}
+			]) {
+				for (const mangle of [false, true]) {
+					const options = { compress, mangle, module: moduleGoal, sourceType };
+					const first = minifyOnePass(source, options).code;
+					const next = minifyOnePass(first, options).code;
+					for (const code of [first, next])
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "input.js",
+							content: source
+						}).code
+					).toBe(first);
+				}
+			}
+		}
+	);
+}
+
+describe("reduced sequence prefix plans", () => {
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should retain sequence wrapper ownership and mapping names (${sourceType})`,
+			async () => {
+				const { SourceProcessor } = require("../../../lib/javascript/syntax");
+				const {
+					TraceMap,
+					originalPositionFor
+				} = require("@jridgewell/trace-mapping");
+				const source = fixture(
+					"javascript",
+					"minify-owned-sequence-control-values"
+				);
+				const expected = (await behaviorOf(source, moduleGoal)).transcript;
+				expect(typeof expected).toBe("string");
+				expect(expected).toBe("zero\nunset\ntruthy\nkept\nor\nand\n7 false");
+				for (const module of [undefined, false, true]) {
+					const options = {
+						sourceType,
+						...(module === undefined ? {} : { module }),
+						compress: {},
+						mangle: false
+					};
+					const { code } = minifyOnePass(source, options);
+					expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+						expected
+					);
+					expect(minifyOnePass(code, options).code).toBe(code);
+					expect(
+						minifyOnePass(code, { ...options, compress: false }).code
+					).toBe(code);
+				}
+				const mapped =
+					/** @type {{ code: string, map: import("@jridgewell/trace-mapping").EncodedSourceMap }} */ (
+						new SourceProcessor().process(source, {
+							mode: "minify",
+							sourceType: "module",
+							module: true,
+							compress: {},
+							mangle: false,
+							source: "input.js",
+							content: source
+						})
+					);
+				const consumer = new TraceMap(mapped.map);
+				for (const [literal, caller, name] of /** @type {const} */ ([
+					['"zero"', "zero", null],
+					['"truthy"', "truthy", "truthy"],
+					['"or"', "keepOrValue", null],
+					['"and"', "keepAndValue", null]
+				])) {
+					const original = source.lastIndexOf(`${caller}()`);
+					const before = source.slice(0, original);
+					expect(
+						originalPositionFor(consumer, {
+							line: 1,
+							column: mapped.code.indexOf(`console.log(${literal})`)
+						})
+					).toEqual({
+						source: "input.js",
+						line: before.split("\n").length,
+						column: original - before.lastIndexOf("\n") - 1,
+						name
+					});
+				}
+			}
+		);
+		goalTest(
+			`should reset reduced-call prefix plans before reusing a processor (${sourceType})`,
+			async () => {
+				const { SourceProcessor } = require("../../../lib/javascript/syntax");
+				const known = fixture(
+					"javascript",
+					"minify-reduced-prefix-reuse-known"
+				);
+				const unknown = fixture(
+					"javascript",
+					"minify-reduced-prefix-reuse-unknown"
+				);
+				const expectedKnown = (await behaviorOf(known, moduleGoal)).transcript;
+				const expectedUnknown = (await behaviorOf(unknown, moduleGoal))
+					.transcript;
+				expect(typeof expectedKnown).toBe("string");
+				expect(typeof expectedUnknown).toBe("string");
+				expect(expectedKnown).toBe("prefix\nthen\nconvert\nobject");
+				expect(expectedUnknown).toBe("prefix\nconvert\nthen\nconvert\nobject");
+				for (const module of [undefined, false, true]) {
+					const options = {
+						mode: /** @type {const} */ ("minify"),
+						sourceType,
+						...(module === undefined ? {} : { module }),
+						compress: { pure_conversions: false },
+						mangle: false
+					};
+					const fresh = new SourceProcessor().process(unknown, options).code;
+					const processor = new SourceProcessor();
+					const first = processor.process(known, options).code;
+					const reused = processor.process(unknown, options).code;
+					expect((await behaviorOf(first, moduleGoal)).transcript).toBe(
+						expectedKnown
+					);
+					expect(reused).toBe(fresh);
+					expect((await behaviorOf(reused, moduleGoal)).transcript).toBe(
+						expectedUnknown
+					);
+				}
+			}
+		);
+	}
+});
+
+describe("parameter default read ownership", () => {
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const goalTest = sourceType === "module" && !runsModules() ? it.skip : it;
+		goalTest.each([
+			"minify-parameter-default-tdz-reads",
+			"minify-commented-default-conditional-reads"
+		])(
+			`should retain default errors and effects in %s (${sourceType})`,
+			(name) => {
+				const source = fixture("javascript", name);
+				const expected = behaviorOf(source, sourceType === "module").transcript;
+				expect(expected).not.toBeUndefined();
+				expect(expected).toContain("ReferenceError");
+				for (const module of [undefined, false, true])
+					for (const mangle of [false, true]) {
+						for (const compress of [
+							{},
+							{ side_effects: false },
+							{ evaluate: false },
+							{ reduce_vars: false },
+							{ collapse_vars: false },
+							{ defaults: false },
+							false
+						]) {
+							const options = {
+								sourceType,
+								...(module === undefined ? {} : { module }),
+								compress,
+								mangle
+							};
+							const { code } = minifyOnePass(source, options);
+							expect(behaviorOf(code, sourceType === "module").transcript).toBe(
+								expected
+							);
+							expect(
+								minifyOnePass(code, { ...options, mangle: false }).code
+							).toBe(code);
+							expect(
+								minifyOnePass(code, {
+									...options,
+									compress: false,
+									mangle: false
+								}).code
+							).toBe(code);
+							const renamed = minifyOnePass(code, {
+								...options,
+								compress: false
+							}).code;
+							expect(
+								behaviorOf(renamed, sourceType === "module").transcript
+							).toBe(expected);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+						}
+					}
+			}
+		);
+
+		goalTest(
+			`should retain conditional comment ownership (${sourceType})`,
+			() => {
+				const source = fixture(
+					"javascript",
+					"minify-commented-default-conditional-reads"
+				);
+				for (const module of [undefined, false, true])
+					for (const comments of ["all", () => true]) {
+						const options = {
+							sourceType,
+							...(module === undefined ? {} : { module }),
+							compress: {},
+							mangle: false,
+							format: { comments }
+						};
+						const { code } = minifyOnePass(source, options);
+						expect(code).toContain("keep-default-test");
+						expect(code).toContain("keep ordinary default");
+						expect(minifyOnePass(code, options).code).toBe(code);
+						expect(
+							minifyOnePass(code, { ...options, compress: false }).code
+						).toBe(code);
+					}
+			}
+		);
+
+		goalTest(
+			`should map a retained throwing default test (${sourceType})`,
+			() => {
+				const source = fixture(
+					"javascript",
+					"minify-commented-default-conditional-reads"
+				);
+				const before = source.slice(0, source.indexOf("next ?")).split("\n");
+				for (const module of [undefined, false, true]) {
+					const options = {
+						sourceType,
+						...(module === undefined ? {} : { module }),
+						compress: { inline: false, reduce_vars: false },
+						mangle: false,
+						format: { comments: "all" }
+					};
+					const mapped =
+						/** @type {{ code: string, map: { mappings: string } }} */ (
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							})
+						);
+					expect(mapped.code).toBe(minifyOnePass(source, options).code);
+					expect(
+						decodeLine(mapped.map.mappings).get(mapped.code.indexOf("next?"))
+					).toEqual([before.length - 1, before[before.length - 1].length]);
+				}
+			}
+		);
+
+		goalTest(
+			`should preserve opaque published default evaluation order (${sourceType})`,
+			() => {
+				const source = fixture(
+					"javascript",
+					"minify-published-default-prefix-order"
+				);
+				// The collector and invocations are added after minification, so the calls are opaque.
+				const runPublished = (/** @type {string} */ code) =>
+					behaviorOf(
+						`{
+				const __savedLog = console.log, __callbacks = [];
+				console.log = (...values) => typeof values[1] === "function" ? __callbacks.push(values) : __savedLog(...values);
+				${code}
+				console.log = __savedLog;
+				for (const [label, callback] of __callbacks) {
+					try { console.log(label, callback()); }
+					catch (error) { console.log(label, error.name); }
+				}
+			}`,
+						sourceType === "module"
+					).transcript;
+				const expected = runPublished(source);
+				expect(expected).toBe(
+					"later ReferenceError\nself ReferenceError\nnested ReferenceError\nstring prefix\nright ReferenceError\nnumber prefix\nearlier 3"
+				);
+				for (const module of [undefined, false, true])
+					for (const mangle of [false, true]) {
+						for (const compress of [
+							{},
+							{ side_effects: false },
+							{ evaluate: false },
+							{ defaults: false },
+							false
+						]) {
+							const options = {
+								sourceType,
+								...(module === undefined ? {} : { module }),
+								compress,
+								mangle
+							};
+							const { code } = minifyOnePass(source, options);
+							expect(runPublished(code)).toBe(expected);
+							expect(
+								runPublished(
+									minifyOnePass(code, { ...options, mangle: false }).code
+								)
+							).toBe(expected);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+						}
+					}
+			}
+		);
+	}
+});
+
+describe("committed aggregate argument plans", () => {
+	/**
+	 * @param {string} name a static input beside the fixture's main program
+	 * @returns {string} the source
+	 */
+	const input = (name) =>
+		require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/minify-committed-aggregate-calls",
+				name
+			),
+			"utf8"
+		);
+
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest.each([
+			"javascript-minifier-printing-a-syntax-tree-should-print-infinity-number-7",
+			"javascript-minifier-printing-a-syntax-tree-should-print-infinity-number-8",
+			"javascript-minifier-printing-a-syntax-tree-should-print-infinity-number-9",
+			"javascript-minifier-printing-a-syntax-tree-should-print-infinity-number-10",
+			"minify-committed-aggregate-calls"
+		])(
+			`should consume committed argument trims in %s (${sourceType})`,
+			async (name) => {
+				const source = fixture("javascript", name);
+				const expected = (await behaviorOf(source, moduleGoal)).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							module,
+							compress: { toplevel: true },
+							mangle
+						};
+						const { code } = minifyOnePass(source, options);
+						if (name === "minify-committed-aggregate-calls") {
+							expect(code).toContain("console.log(2,3)");
+						}
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(next).toBe(code);
+						expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+							expected
+						);
+						expect((await behaviorOf(next, moduleGoal)).transcript).toBe(
+							expected
+						);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+
+		goalTest(
+			`should retain partial helper calls and their properties (${sourceType})`,
+			async () => {
+				for (const name of ["partial.js", "properties.js"]) {
+					const source = input(name);
+					const expected = (await behaviorOf(source, moduleGoal)).transcript;
+					expect(typeof expected).toBe("string");
+					for (const module of [false, true]) {
+						const options = {
+							sourceType,
+							module,
+							compress: { toplevel: true, keep_fargs: true, keep_fnames: true },
+							mangle: false
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, options).code;
+						expect(next).toBe(code);
+						expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+							expected
+						);
+						expect((await behaviorOf(next, moduleGoal)).transcript).toBe(
+							expected
+						);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+
+		goalTest(
+			`should clear pending aggregate calls across process runs (${sourceType})`,
+			async () => {
+				const { SourceProcessor } = require("../../../lib/javascript/syntax");
+				const pending = input("pending.js");
+				const different = input("different.js");
+				const source = fixture(
+					"javascript",
+					"minify-committed-aggregate-calls"
+				);
+				const expected = (await behaviorOf(source, moduleGoal)).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true]) {
+					const options = {
+						mode: /** @type {const} */ ("minify"),
+						sourceType,
+						module,
+						compress: { toplevel: true },
+						mangle: false
+					};
+					const fresh = new SourceProcessor().process(source, options).code;
+					const reused = new SourceProcessor();
+					reused.process(pending, options);
+					reused.process(different, options);
+					const after = reused.process(source, options).code;
+					expect(after).toBe(fresh);
+					expect((await behaviorOf(after, moduleGoal)).transcript).toBe(
+						expected
+					);
+
+					const failed = new SourceProcessor();
+					expect(() =>
+						failed.process(pending, {
+							...options,
+							mangle: {
+								nthIdentifier: {
+									get() {
+										throw new Error("pending trim counter failure");
+									},
+									reset() {},
+									consider() {},
+									sort() {}
+								}
+							}
+						})
+					).toThrow("pending trim counter failure");
+					const recovered = failed.process(source, options).code;
+					expect(recovered).toBe(fresh);
+					expect((await behaviorOf(recovered, moduleGoal)).transcript).toBe(
+						expected
+					);
+				}
+			}
+		);
+
+		goalTest(
+			`should retain moved captures and disabled argument plans (${sourceType})`,
+			async () => {
+				for (const source of [
+					fixture("javascript", "minify-moved-argument-reading-outer-function"),
+					fixture("javascript", "minify-committed-aggregate-calls")
+				]) {
+					const expected = (await behaviorOf(source, moduleGoal)).transcript;
+					expect(typeof expected).toBe("string");
+					for (const module of [false, true]) {
+						for (const compress of [
+							{ toplevel: true, unused: false },
+							{ toplevel: true, inline: false },
+							{ toplevel: true, evaluate: false },
+							{ toplevel: true, reduce_vars: false },
+							{ toplevel: true, side_effects: false },
+							{ defaults: false },
+							false
+						]) {
+							const options = { sourceType, module, compress, mangle: false };
+							const { code } = minifyOnePass(source, options);
+							const next = minifyOnePass(code, options).code;
+							expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+								expected
+							);
+							expect((await behaviorOf(next, moduleGoal)).transcript).toBe(
+								expected
+							);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+						}
+					}
+				}
+			}
+		);
+	}
+});
+
+describe("committed array spread member queries", () => {
+	it.each([
+		"one-pass-minify-of-statement-sequences-should-read-the-length-and-constant",
+		"one-pass-slice-of-an-array-literal"
+	])("should settle the primitive query in %s", (name) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module")
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(code);
+	});
+
+	it.each([
+		["minify-committed-array-query-comments", "mapped 5\ncomment 5"],
+		["minify-committed-array-query-constructor", "constructor\n5"],
+		["minify-committed-array-query-species", "species\n5"],
+		["minify-committed-array-query-references", "2\ntrue\n6\ntrue"]
+	])("should preserve effects and references in %s", (name, expected) => {
+		const source = fixture("javascript", name);
+		for (const sourceType of /** @type {const} */ (["script", "module"])) {
+			for (const module of [false, true]) {
+				for (const mangle of [false, true]) {
+					/** @type {ProcessOptions} */
+					const options = {
+						compress: { toplevel: true },
+						mangle,
+						module,
+						sourceType
+					};
+					const { code } = minifyOnePass(source, options);
+					if (sourceType === "script" || runsModules()) {
+						expect(behaviorOf(source, sourceType === "module").transcript).toBe(
+							expected
+						);
+						expect(behaviorOf(code, sourceType === "module").transcript).toBe(
+							expected
+						);
+					}
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "input.js",
+							content: source
+						}).code
+					).toBe(code);
+				}
+			}
+		}
+	});
+
+	it("should retain initializer notices without changing comment callback counts", () => {
+		const source = fixture(
+			"javascript",
+			"minify-committed-array-query-comments"
+		);
+		for (const keep of [false, true]) {
+			/** @type {string[]} */
+			const asked = [];
+			/** @type {ProcessOptions} */
+			const options = {
+				compress: { toplevel: true },
+				mangle: false,
+				module: false,
+				sourceType: "module",
+				format: {
+					comments: (_node, comment) => {
+						asked.push(comment.value);
+						return keep;
+					}
+				}
+			};
+			const { code } = minifyOnePass(source, options);
+			const comment = "! KEEP initializer ";
+			expect(asked).toEqual(
+				keep ? [comment, comment, comment] : [comment, comment]
+			);
+			expect(code).toContain('console.log("mapped",5)');
+			expect(code.split("KEEP initializer")).toHaveLength(keep ? 2 : 1);
+			if (keep) expect(code).toContain("][1]");
+			else expect(code).toContain('console.log("comment",5)');
+			/** @type {string[]} */
+			const mappedAsked = [];
+			const mapped = minifyOnePass(source, {
+				...options,
+				format: {
+					comments: (_node, one) => {
+						mappedAsked.push(one.value);
+						return keep;
+					}
+				},
+				source: "input.js",
+				content: source
+			});
+			expect(mapped.code).toBe(code);
+			expect(mappedAsked).toEqual(asked);
+		}
+	});
+
+	it("should map the folded scalar to the original member read", () => {
+		const source = fixture(
+			"javascript",
+			"minify-committed-array-query-comments"
+		);
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			minifyOnePass(source, {
+				compress: { toplevel: true },
+				mangle: false,
+				module: false,
+				sourceType: "module",
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toContain('console.log("mapped",5)');
+		const before = source
+			.slice(0, source.indexOf("[...direct, 2][1]"))
+			.split("\n");
+		expect(
+			decodeLine(mapped.map.mappings).get(mapped.code.indexOf(",5") + 1)
+		).toEqual([before.length - 1, before[before.length - 1].length]);
+	});
+
+	it("should preserve query behavior with compression options disabled", () => {
+		const source = fixture(
+			"javascript",
+			"minify-committed-array-query-comments"
+		);
+		for (const [
+			compress,
+			keepsQuery
+		] of /** @type {[ProcessOptions["compress"], boolean][]} */ ([
+			[false, true],
+			[{ toplevel: true, pristineGlobals: false }, true],
+			[{ toplevel: true, unused: false }, true],
+			[{ toplevel: true, evaluate: false }, false],
+			[{ toplevel: true, properties: false }, false]
+		])) {
+			const { code } = minifyOnePass(source, {
+				compress,
+				mangle: false,
+				sourceType: "script",
+				module: false
+			});
+			expect(behaviorOf(code, false).transcript).toBe("mapped 5\ncomment 5");
+			if (keepsQuery) expect(code).not.toContain('console.log("mapped",5)');
+		}
+	});
+
+	it.each([
+		"one-pass-held-array-spread",
+		"one-pass-spread-of-a-held-literal",
+		"minify-assignment-targets-array"
+	])("should retain existing spread and assignment behavior in %s", (name) => {
+		const source = fixture("javascript", name);
+		for (const sourceType of /** @type {const} */ (["script", "module"])) {
+			const { code } = minifyOnePass(source, {
+				compress: { toplevel: true },
+				mangle: true,
+				sourceType,
+				module: sourceType === "module"
+			});
+			if (sourceType === "script" || runsModules()) {
+				const before = behaviorOf(source, sourceType === "module").transcript;
+				expect(before).toBeDefined();
+				expect(behaviorOf(code, sourceType === "module").transcript).toBe(
+					before
+				);
+			}
+		}
+	});
+});
+
+describe("committed array spread member query native guards", () => {
+	it("should commit a scalar under the actual script goal", () => {
+		const source = fixture(
+			"javascript",
+			"minify-committed-array-query-comments"
+		);
+		for (const module of [false, true]) {
+			for (const mangle of [false, true]) {
+				const { code } = minifyOnePass(source, {
+					compress: { toplevel: true },
+					mangle,
+					module,
+					sourceType: "script"
+				});
+				expect(code).toContain('console.log("mapped",5)');
+				expect(behaviorOf(code, false).transcript).toBe("mapped 5\ncomment 5");
+			}
+		}
+	});
+	it.each([
+		["minify-committed-array-query-effects", "5 left"],
+		["minify-committed-array-query-own-iterator", "own-iterator\n8"],
+		["minify-committed-array-query-iterator-throw", "next\nError"],
+		["minify-committed-array-query-prototype-getter", "get\n9"]
+	])("should preserve isolated native effects in %s", (name, expected) => {
+		const source = fixture("javascript", name);
+		for (const sourceType of /** @type {const} */ (["script", "module"])) {
+			for (const module of [false, true]) {
+				for (const mangle of [false, true]) {
+					/** @type {ProcessOptions} */
+					const options = {
+						compress: { toplevel: true },
+						sourceType,
+						module,
+						mangle
+					};
+					const { code } = minifyOnePass(source, options);
+					if (sourceType === "script" || runsModules()) {
+						expect(behaviorOf(source, sourceType === "module").transcript).toBe(
+							expected
+						);
+						expect(behaviorOf(code, sourceType === "module").transcript).toBe(
+							expected
+						);
+					}
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "input.js",
+							content: source
+						}).code
+					).toBe(code);
+				}
+			}
+		}
+	});
+});
+
+describe("returned object primitive reads", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const {
+		TraceMap,
+		originalPositionFor
+	} = require("@jridgewell/trace-mapping");
+	/**
+	 * @param {string} name a static fixture file
+	 * @returns {string} its source
+	 */
+	const read = (name) =>
+		fs.readFileSync(
+			path.join(
+				__dirname,
+				"../../fixtures/javascript/minify-returned-object-call-reads",
+				name
+			),
+			"utf8"
+		);
+	const expectedGuards = {
+		"guards.js":
+			"getter-callee\ncallee-get\n1\ngetter-selected\nvalue-get\n1\ngetter-unselected\n105\ncallee-effects\ncallee\n1\nproperty-initializer-effects\nother\n1\nreturned-effects\nreturned\n1\nprefix-effects\nprefix\n1\ndefault-effect\ndefault\n1\nargument-effect\nargument\n1\narguments-read\n0\narrow-arguments-read\n1\nasync\nundefined\ngenerator\nundefined\nmethod-this\n2\nstrict-directive\n106\nprototype-getter\nprototype-get\n1\nproxy-callee\ncallee-trap p\n1\nproxy-returned\nvalue-trap a\n1\ngetter-throw\ncallee-get\nError stop",
+		"references.js":
+			"callee-reference\nargument\nTypeError\nconstruct-reference\nargument\nTypeError\ntag-reference\nsubstitution\nTypeError\ndelete-reference\ntrue\nupdate-reference\n2\nassignment-reference\n3",
+		"exposed.js":
+			"external-change\nexternal-replacement\nexternal-callee-get\nexternal-call\nexternal-value-get\n219"
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should finish object method primitive reads (${sourceType})`,
+			() => {
+				const source = fixture("javascript", "one-pass-object-method-calls");
+				const expected = behaviorOf(source, moduleGoal).transcript;
+				expect(expected).toBe(
+					"42\n42\n42\n42\nstatement\n42\n1\nstatement,moved\n1\n1\n1\n3\n4\n2\nstatement,moved,value"
+				);
+				for (const module of [undefined, false, true]) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							...(module === undefined ? {} : { module }),
+							compress: { toplevel: true },
+							mangle
+						};
+						const { code } = minifyOnePass(source, options);
+						expect(
+							minifyOnePass(code, { ...options, mangle: false }).code
+						).toBe(code);
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+					}
+				}
+			}
+		);
+		goalTest(
+			`should map the published scalar to its call (${sourceType})`,
+			() => {
+				const source = fixture(
+					"javascript",
+					"minify-returned-object-call-reads"
+				);
+				expect(behaviorOf(source, moduleGoal).transcript).toBe("108");
+				for (const module of [undefined, false, true]) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							...(module === undefined ? {} : { module }),
+							compress: { toplevel: true },
+							mangle
+						};
+						const { code } = minifyOnePass(source, options);
+						expect(code).toBe("console.log(108);");
+						expect(
+							minifyOnePass(code, { ...options, mangle: false }).code
+						).toBe(code);
+						expect(behaviorOf(code, moduleGoal).transcript).toBe("108");
+						const mapped = new SourceProcessor().process(source, {
+							mode: "minify",
+							...options,
+							source: "returned.js",
+							content: source
+						});
+						expect(mapped.code).toBe(code);
+						const original = source.lastIndexOf("moved()");
+						const before = source.slice(0, original);
+						expect(
+							originalPositionFor(new TraceMap(mapped.map), {
+								line: 1,
+								column: code.indexOf("108")
+							})
+						).toEqual({
+							source: "returned.js",
+							line: before.split("\n").length,
+							column: original - before.lastIndexOf("\n") - 1,
+							name: "moved"
+						});
+					}
+				}
+			}
+		);
+		goalTest(
+			`should preserve call effects and receivers (${sourceType})`,
+			() => {
+				for (const [name, expected] of Object.entries(expectedGuards)) {
+					const source = read(name);
+					expect(behaviorOf(source, moduleGoal).transcript).toBe(expected);
+					for (const module of [undefined, false, true]) {
+						for (const mangle of [false, true]) {
+							for (const side_effects of [undefined, false]) {
+								const options = {
+									sourceType,
+									...(module === undefined ? {} : { module }),
+									compress: { toplevel: true, side_effects },
+									mangle
+								};
+								const { code } = minifyOnePass(source, options);
+								expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+								expect(
+									behaviorOf(
+										minifyOnePass(code, { ...options, mangle: false }).code,
+										moduleGoal
+									).transcript
+								).toBe(expected);
+								const mapped = new SourceProcessor().process(source, {
+									mode: "minify",
+									...options,
+									source: "returned.js",
+									content: source
+								});
+								expect(mapped.code).toBe(code);
+							}
+						}
+					}
+				}
+			}
+		);
+		goalTest(`should respect disabled call plans (${sourceType})`, () => {
+			const source = fixture("javascript", "minify-returned-object-call-reads");
+			for (const module of [undefined, false, true]) {
+				for (const mangle of [false, true]) {
+					for (const compress of [
+						false,
+						{ toplevel: true, inline: false },
+						{ toplevel: true, unused: false }
+					]) {
+						const options = {
+							sourceType,
+							...(module === undefined ? {} : { module }),
+							compress,
+							mangle
+						};
+						const { code } = minifyOnePass(source, options);
+						expect(code).toContain(".p()");
+						expect(code).not.toBe("console.log(108);");
+						expect(behaviorOf(code, moduleGoal).transcript).toBe("108");
+					}
+				}
+			}
+		});
+		goalTest(
+			`should retain notices and callback ownership (${sourceType})`,
+			() => {
+				for (const name of [
+					"header-comment",
+					"body-comment",
+					"return-comment",
+					"declaration-comment"
+				]) {
+					const source = read(`${name}.js`);
+					for (const module of [undefined, false, true]) {
+						for (const keep of [true, false]) {
+							/** @type {string[]} */
+							const calls = [];
+							/** @type {string[]} */
+							const mapCalls = [];
+							const options = {
+								sourceType,
+								...(module === undefined ? {} : { module }),
+								compress: { toplevel: true },
+								mangle: false
+							};
+							const { code } = minifyOnePass(source, {
+								...options,
+								format: {
+									comments: (_node, comment) => {
+										calls.push(comment.value);
+										return keep;
+									}
+								}
+							});
+							const mapped = new SourceProcessor().process(source, {
+								mode: "minify",
+								...options,
+								format: {
+									comments: (_node, comment) => {
+										mapCalls.push(comment.value);
+										return keep;
+									}
+								},
+								source: "returned.js",
+								content: source
+							});
+							expect(mapped.code).toBe(code);
+							expect(mapCalls).toEqual(calls);
+							expect(calls).toHaveLength(
+								keep && name !== "declaration-comment" ? 3 : 2
+							);
+							expect(behaviorOf(code, moduleGoal).transcript).toBe("1");
+							if (keep) {
+								expect(code.match(/keep-/g)).toHaveLength(1);
+								expect(code).not.toBe("console.log(1);");
+							} else {
+								expect(code).toBe("console.log(1);");
+							}
+						}
+					}
+				}
+			}
+		);
+	}
+});
