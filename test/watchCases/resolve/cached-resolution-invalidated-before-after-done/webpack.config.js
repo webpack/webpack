@@ -49,8 +49,11 @@ module.exports = {
 							state = "C";
 							/** @type {NonNullable<Compiler["watching"]>} */
 							(compiler.watching).invalidate();
-							// A's `afterDone` runs while B is still building
-							/** @type {() => void} */ (finishA)();
+							// A's `afterDone` runs while B is still building; holding its
+							// callback would keep A's compilation alive
+							const finish = /** @type {() => void} */ (finishA);
+							finishA = undefined;
+							finish();
 						} else if (state === "C") {
 							state = "checked";
 							reusedInC = resolves === 0;
