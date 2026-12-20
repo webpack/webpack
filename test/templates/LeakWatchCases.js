@@ -261,8 +261,20 @@ const watchSteps = async (
 				}
 			}
 		}
-		// the watching may keep each child's last build, and nothing before it
-		const previous = perChild.flatMap((builds) => builds.slice(0, -1).flat());
+		// the watching may keep each child's last build, and nothing before it;
+		// what the last build shares with them, like a reused module graph
+		// (`experiments.incremental`), belongs to the last build
+		const previous = perChild.flatMap((builds) => {
+			const last = new Set(
+				(builds.length > 0 ? builds[builds.length - 1] : []).map((ref) =>
+					ref.deref()
+				)
+			);
+			return builds
+				.slice(0, -1)
+				.flat()
+				.filter((ref) => !last.has(ref.deref()));
+		});
 		heldPrevious = await collect(previous);
 		if (heldPrevious > 0) snapshot(config.name, `${name}-rebuild`);
 	} finally {

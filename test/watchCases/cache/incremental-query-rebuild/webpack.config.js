@@ -12,8 +12,26 @@ module.exports = {
 	optimization: { sideEffects: false, concatenateModules: false },
 	plugins: [
 		(compiler) => {
-			/** @type {ModuleGraph | undefined} */
-			let previousGraph;
+			let nextId = 0;
+			// ids, not the values, so no earlier build outlives the next one
+			/** @type {WeakMap<ModuleGraph, number>} */
+			const graphIds = new WeakMap();
+			/**
+			 * @param {ModuleGraph} value value of a build
+			 * @returns {number} an id unique to the value
+			 */
+			const graphId = (value) => {
+				let id = graphIds.get(value);
+				if (id === undefined) {
+					id = nextId++;
+					graphIds.set(value, id);
+				}
+				return id;
+			};
+			/** @type {number | undefined} */
+			let previousGraphId;
+			/** @type {string | undefined} */
+			let previousStep;
 			compiler.hooks.afterCompile.tap("CheckQueryRebuild", (compilation) => {
 				if (!compiler.watchMode) return;
 				/** @type {Set<string>} */
@@ -25,12 +43,17 @@ module.exports = {
 				// both query variants of value.js rebuild; neither keeps old.js
 				expect(resources.has("old.js")).toBe(currentWatchStep.step === "0");
 				expect(resources.has("new.js")).toBe(currentWatchStep.step === "1");
-				if (previousGraph) {
-					expect(compilation.moduleGraph === previousGraph).toBe(
+				// a watcher may rebuild within a step; only a new step is the edit
+				if (
+					previousGraphId !== undefined &&
+					currentWatchStep.step !== previousStep
+				) {
+					expect(graphId(compilation.moduleGraph) === previousGraphId).toBe(
 						compiler.options.experiments.incremental === true
 					);
 				}
-				previousGraph = compilation.moduleGraph;
+				previousGraphId = graphId(compilation.moduleGraph);
+				previousStep = currentWatchStep.step;
 			});
 		}
 	]

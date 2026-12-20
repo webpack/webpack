@@ -14,8 +14,24 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			let warmed = false;
-			/** @type {ModuleGraph | undefined} */
-			let previousGraph;
+			let nextId = 0;
+			// ids, not the values, so no earlier build outlives the next one
+			/** @type {WeakMap<ModuleGraph, number>} */
+			const graphIds = new WeakMap();
+			/**
+			 * @param {ModuleGraph} value value of a build
+			 * @returns {number} an id unique to the value
+			 */
+			const graphId = (value) => {
+				let id = graphIds.get(value);
+				if (id === undefined) {
+					id = nextId++;
+					graphIds.set(value, id);
+				}
+				return id;
+			};
+			/** @type {number | undefined} */
+			let previousGraphId;
 			compiler.hooks.beforeCompile.tapAsync(
 				"WarmIncrementalCache",
 				(_params, done) => {
@@ -53,7 +69,7 @@ module.exports = {
 			compiler.hooks.finishMake.tap("CheckCachedSubtree", (compilation) => {
 				if (!compiler.watchMode) return;
 				if (currentWatchStep.step === "1") {
-					expect(compilation.moduleGraph === previousGraph).toBe(
+					expect(graphId(compilation.moduleGraph) === previousGraphId).toBe(
 						compiler.options.experiments.incremental === true
 					);
 					const cached = [...compilation.modules].find(
@@ -67,7 +83,7 @@ module.exports = {
 						...compilation.moduleGraph.getOutgoingConnections(cached)
 					]).toHaveLength(1);
 				}
-				previousGraph = compilation.moduleGraph;
+				previousGraphId = graphId(compilation.moduleGraph);
 			});
 		}
 	]
