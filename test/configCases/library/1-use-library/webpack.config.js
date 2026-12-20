@@ -6,7 +6,11 @@ const path = require("path");
 const webpack = require("../../../../");
 const supportsAsync = require("../../../helpers/supportsAsync");
 
-/** @type {(env: Env, options: TestOptions) => Configuration[]} */
+/**
+ * @param {Env} env the environment
+ * @param {TestOptions} options the test options
+ * @returns {Configuration[]} the configurations
+ */
 module.exports = (env, { testPath }) => [
 	{
 		entry: "./default-test-modern-module.js",
