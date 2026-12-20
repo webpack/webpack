@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Shrink one-pass minified repeated values, native calls and statement boundaries.
+Shrink one-pass minified output; call imported const arrows without `(0,…)`.

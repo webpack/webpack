@@ -42884,6 +42884,11 @@ declare namespace exports {
 		topLevelDeclarations?: Set<string>;
 
 		/**
+		 * the exports that are a `const` bound to an arrow function, which ignores the receiver it is called with
+		 */
+		receiverFreeExports?: Set<string>;
+
+		/**
 		 * true when the module is in a synchronous circular dependency chain
 		 */
 		isCircular?: boolean;
