@@ -42,7 +42,7 @@ type SameModuleState<Left, Right> =
 
 type NormalModuleBuildInfoMatches = AssertModuleState<
 	SameModuleState<
-		import("./lib/module/NormalModule")["buildInfo"],
+		InstanceType<typeof import("./lib/module/NormalModule")>["buildInfo"],
 		import("./lib/module/NormalModule").NormalModuleBuildInfo | undefined
 	>
 >;
@@ -119,11 +119,11 @@ type ExternalModuleBuildInfoMatches = AssertModuleState<
 	>
 >;
 
+// TypeScript 7 takes the constructor's `this.buildInfo = {...}` as the declaration, without `undefined`.
 type ConcatenatedModuleBuildInfoMatches = AssertModuleState<
 	SameModuleState<
-		import("./lib/optimize/ConcatenatedModule")["buildInfo"],
-		| import("./lib/optimize/ConcatenatedModule").ConcatenatedModuleBuildInfo
-		| undefined
+		NonNullable<import("./lib/optimize/ConcatenatedModule")["buildInfo"]>,
+		import("./lib/optimize/ConcatenatedModule").ConcatenatedModuleBuildInfo
 	>
 >;
 

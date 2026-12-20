@@ -188,7 +188,7 @@ function useSequentialFileSystems(compiler) {
 }
 
 /**
- * @param {Webpack} webpack webpack
+ * @param {typeof Webpack} webpack webpack
  * @param {Configuration} config configuration
  * @returns {Promise<void>} watching
  */
@@ -218,7 +218,7 @@ function runWebpack(webpack, config) {
 }
 
 /**
- * @param {Webpack} webpack webpack
+ * @param {typeof Webpack} webpack webpack
  * @param {Configuration} config configuration
  * @param {(err: Error | null, stats?: Stats) => void} callback callback
  * @returns {Promise<Watching>} watching
@@ -959,7 +959,7 @@ function buildConfiguration(test, baseline, realConfig, scenario, testDirectory)
  * @param {Bench} params.bench bench
  * @param {string} params.taskName task name
  * @param {string} params.collectBy collect-by key
- * @param {Webpack} params.webpack webpack
+ * @param {typeof Webpack} params.webpack webpack
  * @param {Configuration} params.config config
  * @param {((config: Configuration) => Promise<void> | void)=} params.beforeEachIteration per-iteration reset
  * @returns {void}
@@ -1046,7 +1046,7 @@ const mutateWatchEntryContent = (entryPath, originalContent) =>
  * @param {Bench} params.bench bench
  * @param {string} params.taskName task name
  * @param {string} params.collectBy collect-by key
- * @param {Webpack} params.webpack webpack
+ * @param {typeof Webpack} params.webpack webpack
  * @param {Configuration} params.config config
  * @returns {Promise<void>}
  */
@@ -1263,7 +1263,7 @@ function prepareRuntimeConfiguration(config) {
  * reused across iterations — calling it re-runs the bundle body without
  * re-parsing it, and each call gets a fresh `module`, so the bundle's module
  * registry starts out empty.
- * @param {Webpack} webpack webpack
+ * @param {typeof Webpack} webpack webpack
  * @param {Configuration} config configuration
  * @returns {Promise<() => RuntimeBundleExports>} bundle instantiation
  */
@@ -1308,7 +1308,7 @@ async function compileRuntimeBundle(webpack, config) {
  * @param {object} params params
  * @param {Bench} params.bench bench
  * @param {(measure: string) => TaskNames} params.createNames task names factory
- * @param {Webpack} params.webpack webpack
+ * @param {typeof Webpack} params.webpack webpack
  * @param {Configuration} params.config config
  * @returns {Promise<void>}
  */
