@@ -28,7 +28,13 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-char-
 ## prints {"mode":"beautify","fragmentContext":"svg desc"}: code
 
 ```
-X
+<frameset>X
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset>X
 ```
 
 ## parses {"options":{"fragmentContext":"svg desc","scripting":true}}: tree
@@ -57,10 +63,4 @@ Document[0,11]
 
 ```
 warning[0,10]:unexpected-start-tag
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<frameset>X
 ```

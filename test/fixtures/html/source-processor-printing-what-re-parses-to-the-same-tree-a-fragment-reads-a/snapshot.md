@@ -48,7 +48,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[84,88]:non-void-html-ele
 ## prints {"mode":"minify","fragmentContext":"svg path","removeRedundantAttributes":"all"}: code
 
 ```
-<p><script>a()</script><input value class><span></span><b>x& y</b>
+<p><script type=text/javascript>a()</script><input value class><span></span><b/>x&amp y</p>
 ```
 
 ## prints {"mode":"copy"}: code

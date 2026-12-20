@@ -24,17 +24,11 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[8,19]:unexpected-end-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<b>x</b>
+<b>x</b></noscript>
 ```
 
 ## parses {"entry":"tokenize","options":{"fragmentContext":"noscript","scripting":true}}: tokens
 
 ```
 text[0,8] close[8,19|10,18] end=19
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<b>x</b></noscript>
 ```

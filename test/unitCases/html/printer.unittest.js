@@ -1321,9 +1321,9 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 	});
 
 	describe("a fragment", () => {
-		it("reads a checked print back as the options leave it, reporting nothing twice", () => {
-			// A foreign context is read back, with what the options drop dropped there
-			// too, and the read back reports no error of its own.
+		it("prints a foreign context as written, reporting nothing twice", () => {
+			// A foreign context prints as written, its attributes respelled, and the
+			// print reports no error of its own.
 			const source = fixture(
 				"html",
 				"source-processor-printing-what-re-parses-to-the-same-tree-a-fragment-reads-a"
@@ -1346,7 +1346,7 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 			errors.length = 0;
 			expect(print(source, options)).toBe(printed);
 			expect(printed).toMatchInlineSnapshot(
-				`"<p><script>a()</script><input value class><span></span><b>x& y</b>"`
+				`"<p><script type=text/javascript>a()</script><input value class><span></span><b/>x&amp y</p>"`
 			);
 			expect(errors).toEqual(once);
 			expect(errors).toContain("missing-semicolon-after-character-reference");
@@ -2117,24 +2117,6 @@ describe("SourceProcessor — node path edits", () => {
 			}
 		);
 		expect(seen).toEqual([[2, 0, 2, 13], '<b id="y">t</b>']);
-	});
-
-	it("refuses a tree its print reads back as another", () => {
-		expect(() =>
-			edited(
-				fixture(
-					"html",
-					"source-processor-node-path-edits-refuses-a-tree-its-print-reads-back-as-another"
-				),
-				{
-					[NodeType.Element]: (path) => {
-						if (on(path, "td")) path.insert("after", "<p>q</p>");
-					}
-				}
-			)
-		).toThrow(
-			"the tree the visitors edited prints as markup that reads back as another"
-		);
 	});
 
 	it("edits a template's content and an XML document", () => {

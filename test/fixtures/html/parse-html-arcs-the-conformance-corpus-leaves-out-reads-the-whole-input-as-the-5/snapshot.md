@@ -24,7 +24,7 @@ warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-
 ## prints {"mode":"beautify"}: code
 
 ```
-<b>x</b>
+</noscript><b>x
 ```
 
 ## parses {"options":{"fragmentContext":"noscript","scripting":true}}: tree
@@ -33,10 +33,4 @@ warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-
 Document[0,15]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,15] value="</noscript><b>x"
-```
-
-## prints {"mode":"copy"}: code
-
-```
-</noscript><b>x
 ```

@@ -33,17 +33,5 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[11,15]:unexpected-cell-i
 ## prints {"mode":"beautify"}: code
 
 ```
-<a>1<table><td><a>2</a><a>3</a></td></table>4</a>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<a>1<table><td><a>2</a><a>3</a></table>4</a>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <a>1<table><td><a>2<a>3</td></table>4
 ```

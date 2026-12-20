@@ -27,6 +27,18 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,10]:unexpected-end-tag
 <g>X</g>
 ```
 
+## prints {"mode":"beautify","fragmentContext":"svg path"}: code
+
+```
+<g></path>X
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<g></path>X
+```
+
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```
@@ -55,10 +67,4 @@ Document[0,11]
 
 ```
 warning[3,10]:unexpected-end-tag warning[3,10]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<g></path>X
 ```

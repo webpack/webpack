@@ -192,8 +192,9 @@ Document[0,1916]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html lang="en"
-  ><head><meta charset="utf-8" /><title>Cold constructs</title>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Cold constructs</title>
 <style>.a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d{top:0}}@layer x{.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}</style>
 </head>
 <body>
@@ -248,9 +249,8 @@ Document[0,1916]
 <script type="speculationrules"
       >{ "prerender" : [ { "where" : { "href_matches" : "/x" } } ] }</script
     >
-
-</body></html
->
+</body>
+</html>
 ```
 
 ## prints {"mode":"minify"}: code
