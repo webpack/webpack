@@ -22,10 +22,10 @@ module.exports = {
 				vendor: {
 					/**
 					 * @param {Module} mod module
-					 * @returns {string | boolean | null} result
+					 * @returns {boolean} result
 					 */
 					test(mod) {
-						return mod.context && mod.context.includes("node_modules");
+						return Boolean(mod.context && mod.context.includes("node_modules"));
 					},
 					chunks: "all",
 					name: "vendor",

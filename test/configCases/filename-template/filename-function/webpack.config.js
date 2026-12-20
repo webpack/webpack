@@ -1,9 +1,13 @@
 "use strict";
 
-/** @import { Chunk as GenericChunk, PathData as GenericPathData, Configuration } from "../../../../" */
+/** @import { Configuration, PathDataChunk } from "../../../../" */
 
-/** @typedef {GenericChunk & { name: string }} Chunk */
-/** @typedef {GenericPathData & { chunk: Chunk }} PathData */
+/**
+ * Every chunk of this build has a name.
+ * @param {PathDataChunk} data data
+ * @returns {string} the chunk's name
+ */
+const nameOf = (data) => /** @type {string} */ (data.chunk.name);
 
 /** @type {Configuration} */
 module.exports = {
@@ -13,23 +17,22 @@ module.exports = {
 		b: {
 			import: "./b",
 			/**
-			 * @param {PathData} data data
+			 * @param {PathDataChunk} data data
 			 * @returns {string} filename
 			 */
-			filename: (data) =>
-				`${data.chunk.name + data.chunk.name + data.chunk.name}.js`
+			filename: (data) => `${nameOf(data) + nameOf(data) + nameOf(data)}.js`
 		}
 	},
 	output: {
 		/**
-		 * @param {PathData} data data
+		 * @param {PathDataChunk} data data
 		 * @returns {string} filename
 		 */
-		filename: (data) => `${data.chunk.name + data.chunk.name}.js`,
+		filename: (data) => `${nameOf(data) + nameOf(data)}.js`,
 		/**
-		 * @param {PathData} data data
+		 * @param {PathDataChunk} data data
 		 * @returns {string} filename
 		 */
-		chunkFilename: (data) => `${data.chunk.name + data.chunk.name}.js`
+		chunkFilename: (data) => `${nameOf(data) + nameOf(data)}.js`
 	}
 };
