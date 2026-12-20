@@ -55,6 +55,24 @@ describe("findGraphRoots", () => {
 		expect(findGraphRoots(...args(g))).toEqual(new Set(["A"]));
 	});
 
+	it("returns every item without an incoming edge in an acyclic graph", () => {
+		const g = { A: ["C", "C", "X"], B: ["C"], C: ["D"], D: [], E: ["D"] };
+
+		expect(findGraphRoots(...args(g))).toEqual(new Set(["A", "B", "E"]));
+	});
+
+	it("finds a root cycle that items without incoming edges don't reach", () => {
+		const g = { A: ["B"], B: [], C: ["D"], D: ["C"] };
+
+		expect(findGraphRoots(...args(g))).toEqual(new Set(["A", "C", "D"]));
+	});
+
+	it("counts an item listed twice once", () => {
+		expect(
+			findGraphRoots(["A", "A", "B"], (item) => (item === "A" ? ["B"] : ["A"]))
+		).toEqual(new Set(["A", "B"]));
+	});
+
 	it("handles multiple root SCCs in a complex multi-cycle graph", () => {
 		const g = {
 			A: ["B"],
