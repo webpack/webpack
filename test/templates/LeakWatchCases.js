@@ -199,11 +199,16 @@ const watchSteps = async (
 				build.push(ref);
 			});
 		});
+		let running = false;
 		const start = () => {
-			builds.started++;
+			// a build invalidated while it runs restarts without `done`, so its
+			// restart is the same build and only one end follows both starts
+			if (!running) builds.started++;
+			running = true;
 			builds.changed = Date.now();
 		};
 		const end = () => {
+			running = false;
 			builds.finished++;
 			builds.changed = Date.now();
 		};

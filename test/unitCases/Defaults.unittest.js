@@ -1517,7 +1517,7 @@ describe("snapshots", () => {
 		+         "exportsDepth": 1,
 		@@ ... @@
 		-     "unsafeCache": false,
-		+     "unsafeCache": [Function anonymous],
+		+     "unsafeCache": [Function defaultUnsafeCache],
 		@@ ... @@
 		-     "chunkIds": "natural",
 		+     "chunkIds": "named",
@@ -1779,7 +1779,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkIds": "natural",
 			+     "chunkIds": "named",
@@ -1933,7 +1933,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkIds": "natural",
 			+     "chunkIds": "named",
@@ -2095,7 +2095,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "__dirname": "mock",
 			-     "__filename": "mock",
@@ -4516,7 +4516,7 @@ describe("snapshots", () => {
 		+   },
 		@@ ... @@
 		-     "unsafeCache": false,
-		+     "unsafeCache": [Function anonymous],
+		+     "unsafeCache": [Function defaultUnsafeCache],
 		@@ ... @@
 		-     "cache": false,
 		+     "cache": true,
@@ -4562,7 +4562,7 @@ describe("snapshots", () => {
 		+   },
 		@@ ... @@
 		-     "unsafeCache": false,
-		+     "unsafeCache": [Function anonymous],
+		+     "unsafeCache": [Function defaultUnsafeCache],
 		@@ ... @@
 		-     "cache": false,
 		+     "cache": true,
@@ -4638,7 +4638,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkIds": "natural",
 			+     "chunkIds": "named",
@@ -4784,7 +4784,7 @@ describe("snapshots", () => {
 			+         "strictModeViolations": "error",
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "__dirname": "mock",
 			-     "__filename": "mock",
@@ -5199,7 +5199,7 @@ describe("snapshots", () => {
 			+   "context": "<cwd>/test/fixtures",
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkLoadingGlobal": "webpackChunkwebpack",
 			+     "chunkLoadingGlobal": "webpackChunk",

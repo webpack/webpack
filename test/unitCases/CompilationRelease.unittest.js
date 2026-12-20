@@ -210,6 +210,27 @@ describe("Compilation release", () => {
 		await close();
 	});
 
+	it("drops the last compilation's parsers once the compiler closes", async () => {
+		const { stats, close } = await build({
+			entry: "./a.js",
+			output: { path: "/" }
+		});
+		const module = /** @type {NormalModule} */ (
+			[...stats.compilation.modules][0]
+		);
+		expect(module.parser).toBeDefined();
+		await close();
+		// the cleanup runs in a microtask after the shutdown
+		await Promise.resolve();
+		// no next build cleans up after close(), and a module the unsafe cache
+		// keeps would keep the whole compilation alive through its parser
+		expect(module.parser).toBeUndefined();
+		// the stats a run callback was handed must still render, sizes included
+		expect(module.generator).toBeDefined();
+		const json = stats.toJson({ all: false, modules: true });
+		expect(json.modules && json.modules[0].size).toBeGreaterThan(0);
+	});
+
 	it("releases code generation results once a watch build goes idle", async () => {
 		const { compiler, stats, close } = await watchOnce({
 			entry: "./c.js",
