@@ -10,6 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const acorn = require("acorn");
+const { useTypeScript7 } = require("./typescript-api");
 
 /** @import { SupportStatement as BcdSupport, CompatStatement as BcdCompat, MetaBlock } from "@mdn/browser-compat-data" */
 /** @typedef {{ [name: string]: { __compat: BcdCompat } }} BcdMembers */
@@ -274,6 +275,182 @@ const EDITION_OVERRIDES = {
 	}
 };
 
+/**
+ * Called for each name a lib file declares.
+ * @callback DeclareName
+ * @param {string} name the declared name
+ * @param {string=} key the global, static (`Owner.name`) or prototype (`Owner.prototype.name`) member it dates, if any
+ * @returns {void}
+ */
+
+/** Static-only namespaces TypeScript types as an interface of their own name. */
+const STATIC_INTERFACES = new Set(["Atomics", "JSON", "Math"]);
+
+/**
+ * The member key an interface's member dates: TypeScript types a static-only
+ * namespace or a constructor's statics as an interface.
+ * @param {string} namespace the dotted namespace of the interface
+ * @param {string} name the interface's name
+ * @param {string} member the member's name
+ * @returns {string} the member's key
+ */
+const interfaceMemberKey = (namespace, name, member) => {
+	const isStatic = name.endsWith("Constructor") || STATIC_INTERFACES.has(name);
+	return `${namespace}${name.replace(/Constructor$/, "")}.${isStatic ? "" : "prototype."}${member}`;
+};
+
+/**
+ * Reads a lib file's declarations with TypeScript 6's compiler API.
+ * TODO when every tooling script runs on TypeScript 7.1: remove this and its caller's switch.
+ * @param {string} fileName the lib file's name
+ * @param {string} text its source
+ * @param {DeclareName} declare called for each declared name
+ * @returns {void}
+ */
+const readLibFile = (fileName, text, declare) => {
+	const ts = require("typescript");
+
+	/**
+	 * @param {import("typescript").Node} node a node of the file
+	 * @param {string} namespace the dotted namespace it is declared in
+	 * @returns {void}
+	 */
+	const visit = (node, namespace) => {
+		if (ts.isModuleDeclaration(node) && ts.isIdentifier(node.name)) {
+			const name = node.name.text;
+			declare(name, name === "global" ? undefined : namespace + name);
+			if (node.body && ts.isModuleBlock(node.body)) {
+				const inner = name === "global" ? namespace : `${namespace}${name}.`;
+				for (const statement of node.body.statements) {
+					visit(statement, inner);
+				}
+			}
+			return;
+		}
+		if (ts.isInterfaceDeclaration(node)) {
+			const name = node.name.text;
+			declare(name);
+			// Their keys are tag and event names, not properties.
+			if (/(?:TagNameMap|EventMap)$/.test(name)) return;
+			for (const member of node.members) {
+				if (
+					!member.name ||
+					!(ts.isIdentifier(member.name) || ts.isStringLiteral(member.name))
+				) {
+					continue;
+				}
+				const memberName = member.name.text;
+				declare(memberName, interfaceMemberKey(namespace, name, memberName));
+			}
+			return;
+		}
+		if (
+			(ts.isVariableDeclaration(node) ||
+				ts.isFunctionDeclaration(node) ||
+				ts.isClassDeclaration(node)) &&
+			node.name &&
+			ts.isIdentifier(node.name)
+		) {
+			declare(node.name.text, namespace + node.name.text);
+		}
+		if (
+			(ts.isPropertySignature(node) ||
+				ts.isPropertyDeclaration(node) ||
+				ts.isMethodSignature(node) ||
+				ts.isMethodDeclaration(node) ||
+				ts.isGetAccessorDeclaration(node) ||
+				ts.isSetAccessorDeclaration(node)) &&
+			(ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))
+		) {
+			declare(node.name.text);
+		}
+		ts.forEachChild(node, (child) => visit(child, namespace));
+	};
+	visit(ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest), "");
+};
+
+/**
+ * Reads a lib file's declarations with TypeScript 7.1's API, the same way
+ * `readLibFile` does with TypeScript 6's.
+ * @param {import("typescript7/sync").API} api a TypeScript 7.1 API client
+ * @param {string} fileName the lib file's name
+ * @param {string} text its source
+ * @param {DeclareName} declare called for each declared name
+ * @returns {void}
+ */
+const readLibFileWithTypeScript7 = (api, fileName, text, declare) => {
+	const is = require("typescript7/ast/is");
+	const { getNameOfDeclaration } = require("typescript7/ast/utils");
+
+	/**
+	 * @param {import("typescript7/ast").Node} node a node of the file
+	 * @param {string} namespace the dotted namespace it is declared in
+	 * @returns {void}
+	 */
+	const visit = (node, namespace) => {
+		if (is.isModuleDeclaration(node) && is.isIdentifier(node.name)) {
+			const name = node.name.text;
+			declare(name, name === "global" ? undefined : namespace + name);
+			if (node.body && is.isModuleBlock(node.body)) {
+				const inner = name === "global" ? namespace : `${namespace}${name}.`;
+				for (const statement of node.body.statements) {
+					visit(statement, inner);
+				}
+			}
+			return;
+		}
+		if (is.isInterfaceDeclaration(node)) {
+			const name = node.name.text;
+			declare(name);
+			// Their keys are tag and event names, not properties.
+			if (/(?:TagNameMap|EventMap)$/.test(name)) return;
+			for (const member of node.members) {
+				const memberName = getNameOfDeclaration(member);
+				if (
+					!memberName ||
+					!(is.isIdentifier(memberName) || is.isStringLiteral(memberName))
+				) {
+					continue;
+				}
+				declare(
+					memberName.text,
+					interfaceMemberKey(namespace, name, memberName.text)
+				);
+			}
+			return;
+		}
+		if (
+			(is.isVariableDeclaration(node) ||
+				is.isFunctionDeclaration(node) ||
+				is.isClassDeclaration(node)) &&
+			node.name &&
+			is.isIdentifier(node.name)
+		) {
+			declare(node.name.text, namespace + node.name.text);
+		}
+		if (
+			(is.isPropertySignatureDeclaration(node) ||
+				is.isPropertyDeclaration(node) ||
+				is.isMethodSignatureDeclaration(node) ||
+				is.isMethodDeclaration(node) ||
+				is.isGetAccessorDeclaration(node) ||
+				is.isSetAccessorDeclaration(node)) &&
+			(is.isIdentifier(node.name) || is.isStringLiteral(node.name))
+		) {
+			declare(node.name.text);
+		}
+		node.forEachChild((child) => {
+			visit(child, namespace);
+		});
+	};
+	const retained = api.createSourceFile(`/${fileName}`, text);
+	try {
+		visit(retained.sourceFile, "");
+	} finally {
+		retained.dispose();
+	}
+};
+
 /** @type {{ names: Set<string>, editions: Map<string, number> } | undefined} */
 let typeScriptLibs;
 
@@ -285,108 +462,45 @@ let typeScriptLibs;
 const collectTypeScriptLibs = () => {
 	if (typeScriptLibs) return typeScriptLibs;
 
-	const ts = require("typescript");
-
+	// Both parsers read the installed TypeScript's lib files, so the switch
+	// can't change what this generates.
 	const directory = path.dirname(require.resolve("typescript/lib/lib.d.ts"));
+	const api = useTypeScript7
+		? new (require("typescript7/sync").API)({ cwd: directory })
+		: undefined;
 	/** @type {Set<string>} */
 	const names = new Set();
 	/** @type {Map<string, number>} */
 	const editions = new Map();
-	// Static-only namespaces TypeScript types as an interface of their own name.
-	const staticInterfaces = new Set(["Atomics", "JSON", "Math"]);
-	for (const file of fs.readdirSync(directory).sort()) {
-		// WSH's globals and the bundles of other files are no page's names.
-		if (
-			!/^lib\..+\.d\.ts$/.test(file) ||
-			/^lib\.(?:decorators|scripthost)\b|\.full\./.test(file)
-		) {
-			continue;
+	try {
+		for (const file of fs.readdirSync(directory).sort()) {
+			// WSH's globals and the bundles of other files are no page's names.
+			if (
+				!/^lib\..+\.d\.ts$/.test(file) ||
+				/^lib\.(?:decorators|scripthost)\b|\.full\./.test(file)
+			) {
+				continue;
+			}
+			const match = /^lib\.es(5|\d{4}|next)\b/.exec(file);
+			const edition =
+				match === null
+					? undefined
+					: match[1] === "next"
+						? Infinity
+						: Number(match[1]);
+			/** @type {DeclareName} */
+			const declare = (name, key) => {
+				names.add(name);
+				if (key === undefined || edition === undefined) return;
+				const known = editions.get(key);
+				if (known === undefined || known > edition) editions.set(key, edition);
+			};
+			const text = fs.readFileSync(path.join(directory, file), "utf8");
+			if (api) readLibFileWithTypeScript7(api, file, text, declare);
+			else readLibFile(file, text, declare);
 		}
-		const match = /^lib\.es(5|\d{4}|next)\b/.exec(file);
-		const edition =
-			match === null
-				? undefined
-				: match[1] === "next"
-					? Infinity
-					: Number(match[1]);
-		/**
-		 * @param {string} key a global, static or prototype member
-		 * @returns {void}
-		 */
-		const note = (key) => {
-			if (edition === undefined) return;
-			const known = editions.get(key);
-			if (known === undefined || known > edition) editions.set(key, edition);
-		};
-		const source = ts.createSourceFile(
-			file,
-			fs.readFileSync(path.join(directory, file), "utf8"),
-			ts.ScriptTarget.Latest
-		);
-		/**
-		 * @param {import("typescript").Node} node a node of the file
-		 * @param {string} namespace the dotted namespace it is declared in
-		 * @returns {void}
-		 */
-		const visit = (node, namespace) => {
-			if (ts.isModuleDeclaration(node) && ts.isIdentifier(node.name)) {
-				const name = node.name.text;
-				names.add(name);
-				if (name !== "global") note(namespace + name);
-				if (node.body && ts.isModuleBlock(node.body)) {
-					const inner = name === "global" ? namespace : `${namespace}${name}.`;
-					for (const statement of node.body.statements) {
-						visit(statement, inner);
-					}
-				}
-				return;
-			}
-			if (ts.isInterfaceDeclaration(node)) {
-				const name = node.name.text;
-				names.add(name);
-				// Their keys are tag and event names, not properties.
-				if (/(?:TagNameMap|EventMap)$/.test(name)) return;
-				const isStatic =
-					name.endsWith("Constructor") || staticInterfaces.has(name);
-				const owner = name.replace(/Constructor$/, "");
-				for (const member of node.members) {
-					if (
-						!member.name ||
-						!(ts.isIdentifier(member.name) || ts.isStringLiteral(member.name))
-					) {
-						continue;
-					}
-					names.add(member.name.text);
-					note(
-						`${namespace}${owner}.${isStatic ? "" : "prototype."}${member.name.text}`
-					);
-				}
-				return;
-			}
-			if (
-				(ts.isVariableDeclaration(node) ||
-					ts.isFunctionDeclaration(node) ||
-					ts.isClassDeclaration(node)) &&
-				node.name &&
-				ts.isIdentifier(node.name)
-			) {
-				names.add(node.name.text);
-				note(namespace + node.name.text);
-			}
-			if (
-				(ts.isPropertySignature(node) ||
-					ts.isPropertyDeclaration(node) ||
-					ts.isMethodSignature(node) ||
-					ts.isMethodDeclaration(node) ||
-					ts.isGetAccessorDeclaration(node) ||
-					ts.isSetAccessorDeclaration(node)) &&
-				(ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))
-			) {
-				names.add(node.name.text);
-			}
-			ts.forEachChild(node, (child) => visit(child, namespace));
-		};
-		visit(source, "");
+	} finally {
+		if (api) api.close();
 	}
 	return (typeScriptLibs = { names, editions });
 };
