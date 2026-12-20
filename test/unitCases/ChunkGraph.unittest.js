@@ -3,7 +3,9 @@
 const Chunk = require("../../lib/graph/Chunk");
 const ChunkGraph = require("../../lib/graph/ChunkGraph");
 const Entrypoint = require("../../lib/graph/Entrypoint");
+const Dependency = require("../../lib/graph/Dependency");
 const ModuleGraph = require("../../lib/graph/ModuleGraph");
+const ModuleGraphConnection = require("../../lib/graph/ModuleGraphConnection");
 const RawModule = require("../../lib/module/RawModule");
 
 // The build-level behaviour lives in `configCases/runtime/depend-on-diamond-chain`.
@@ -56,7 +58,64 @@ const countVisits = (entrypoint) => {
 	};
 };
 
+class TransitiveOnlyDependency extends Dependency {
+	/**
+	 * @returns {() => typeof ModuleGraphConnection.TRANSITIVE_ONLY} condition of the connection
+	 */
+	getCondition() {
+		return () => ModuleGraphConnection.TRANSITIVE_ONLY;
+	}
+}
+
 describe("ChunkGraph", () => {
+	describe("getChunkRootModules", () => {
+		it("walks a module reached by converging transitive-only paths once", () => {
+			const moduleGraph = new ModuleGraph();
+			const root = new RawModule("", "root");
+			const leaf = new RawModule("", "leaf");
+			// root -> 2 modules per level -> both modules of the next level -> leaf,
+			// every connection but the last transitive-only: 2^18 paths reach leaf
+			const levels = 18;
+			/** @type {RawModule[]} */
+			let previous = [root];
+			const modules = [root, leaf];
+			for (let level = 0; level < levels; level++) {
+				const current = [
+					new RawModule("", `${level}-a`),
+					new RawModule("", `${level}-b`)
+				];
+				for (const from of previous) {
+					for (const to of current) {
+						moduleGraph.setResolvedModule(
+							from,
+							new TransitiveOnlyDependency(),
+							to
+						);
+					}
+				}
+				modules.push(...current);
+				previous = current;
+			}
+			for (const from of previous) {
+				moduleGraph.setResolvedModule(from, new Dependency(), leaf);
+			}
+			let reads = 0;
+			const getOutgoingConnections =
+				moduleGraph.getOutgoingConnections.bind(moduleGraph);
+			moduleGraph.getOutgoingConnections = (module) => {
+				reads++;
+				return getOutgoingConnections(module);
+			};
+			const chunkGraph = new ChunkGraph(moduleGraph, "xxhash64");
+			const chunk = new Chunk("main", false);
+			chunkGraph.connectChunkAndModule(chunk, root);
+			chunkGraph.connectChunkAndModule(chunk, leaf);
+
+			expect(chunkGraph.getChunkRootModules(chunk)).toEqual([root]);
+			expect(reads).toBeLessThanOrEqual(modules.length);
+		});
+	});
+
 	describe("getRuntimeChunkDependentChunksIterable", () => {
 		it("visits a shared dependent entrypoint only once", () => {
 			const chunkGraph = new ChunkGraph(new ModuleGraph(), "xxhash64");
