@@ -30,7 +30,7 @@ function expectExportNames() {
 		compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 			for (const [assetName, asset] of Object.entries(assets)) {
 				const entry =
-					/** @type {keyof EXPECTED_EXPORTS} */
+					/** @type {keyof typeof EXPECTED_EXPORTS} */
 					(assetName.replace(/(-no-concat)?\.mjs$/, ""));
 				const source = asset.source().toString();
 				for (const exportName of EXPECTED_EXPORTS[entry]) {

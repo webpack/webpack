@@ -1652,7 +1652,7 @@ describe("profileShares", () => {
 describe("parser agreement", () => {
 	/**
 	 * @param {string[]} texts what each `<p>` holds
-	 * @returns {TreeEvents} a body of paragraphs
+	 * @returns {InstanceType<typeof TreeEvents>} a body of paragraphs
 	 */
 	const paragraphs = (texts) => {
 		const events = new TreeEvents();
@@ -1704,13 +1704,13 @@ describe("parser agreement", () => {
 			treeDifferences(paragraphs(["a", "b"]), paragraphs(["a", "c"]), "ref")
 		).toEqual(['/body[1]/p[2]: ref text "b", tool text "c"']);
 		// A run of closes alone, as an unbalanced reader leaves, names its first.
-		const balanced = /** @type {TreeEvents} */ ({
+		const balanced = /** @type {InstanceType<typeof TreeEvents>} */ ({
 			list: [
 				["/a[1]", "open", "a"],
 				["/a[1]", "close", "}"]
 			]
 		});
-		const closedTwice = /** @type {TreeEvents} */ ({
+		const closedTwice = /** @type {InstanceType<typeof TreeEvents>} */ ({
 			list: [...balanced.list, ["/a[1]", "close", "}"]]
 		});
 		expect(treeDifferences(balanced, closedTwice, "ref")).toEqual([
@@ -1748,7 +1748,7 @@ describe("parser agreement", () => {
 		).toEqual([`/body[1]/p[1]: ref text "${"x".repeat(41)}…, tool text "y"`]);
 		/**
 		 * @param {string} said what the innermost node says
-		 * @returns {TreeEvents} it under twenty nested sections
+		 * @returns {InstanceType<typeof TreeEvents>} it under twenty nested sections
 		 */
 		const deep = (said) => {
 			const events = new TreeEvents();
@@ -1784,7 +1784,7 @@ describe("parser agreement", () => {
 	});
 
 	it("answers each parser's cell, reading the reference once", async () => {
-		/** @type {jest.Mock<TreeEvents, [string], void>} */
+		/** @type {jest.Mock<InstanceType<typeof TreeEvents>, [string], void>} */
 		const reference = jest.fn((/** @type {string} */ source) =>
 			paragraphs(source.split(" "))
 		);
@@ -1824,7 +1824,7 @@ describe("parser agreement", () => {
 describe("agreementInvariant", () => {
 	/**
 	 * @param {string} source words a paragraph holds
-	 * @returns {TreeEvents} the paragraph
+	 * @returns {InstanceType<typeof TreeEvents>} the paragraph
 	 */
 	const paragraph = (source) => {
 		const events = new TreeEvents();
@@ -1847,7 +1847,7 @@ describe("agreementInvariant", () => {
 
 	/**
 	 * @param {boolean} wanted whether the run asks for the relation
-	 * @param {() => (source: string) => TreeEvents} reference the reference's reader
+	 * @param {() => (source: string) => InstanceType<typeof TreeEvents>} reference the reference's reader
 	 * @returns {{ missing: string[], held: ReturnType<typeof agreementInvariant>, reports: [string, string, string][] }} what the sweep made of it
 	 */
 	const sweep = (wanted, reference) => {
@@ -1924,7 +1924,7 @@ describe("agreementInvariant", () => {
 	});
 
 	it("reads nothing where the run does not ask for the relation", () => {
-		/** @type {jest.Mock<(source: string) => TreeEvents, [], void>} */
+		/** @type {jest.Mock<(source: string) => InstanceType<typeof TreeEvents>, [], void>} */
 		const reference = jest.fn(() => paragraph);
 		const { missing, held, reports } = sweep(false, reference);
 		expect(reference).not.toHaveBeenCalled();

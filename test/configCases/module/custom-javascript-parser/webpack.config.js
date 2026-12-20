@@ -62,9 +62,8 @@ module.exports = {
 			apply(compiler) {
 				compiler.hooks.shutdown.tap("TestPlugin", () => {
 					// 5 - parse module
-					// 2 - concatenate module
-					// 4 - inline
-					expect(counter).toBe(11);
+					// 4 - inline; concatenation reads the scopes the build logged
+					expect(counter).toBe(9);
 				});
 			}
 		}
