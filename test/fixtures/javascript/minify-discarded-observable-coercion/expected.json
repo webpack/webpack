@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Known rename-only difference: source character frequencies are ranked before the one-pass reductions. Reparsing the emitted code changes that ranking and binding names while leaving the remaining syntax unchanged."
+	}
+]

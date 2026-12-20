@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+name[0,3] name[4,5] :[5,6] typeof[7,13] import[14,20] ([20,21] string[21,31|22,30]="foo.json" ,[31,32] )[33,34] end=35
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[5,6]:unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected token (1:5)
+```

@@ -1,0 +1,13 @@
+a {
+  content: 'hello';
+  font-family: 'Open Sans';
+  content: '';
+  content: '\A';
+  content: '🐶';
+  content: "\"'\"";
+  content: '""\'\'';
+  content: '\\';
+  content: '\Abc4 foo \n';
+  content: "\\\"'\\";
+  src: url('font.woff') format('woff');
+}

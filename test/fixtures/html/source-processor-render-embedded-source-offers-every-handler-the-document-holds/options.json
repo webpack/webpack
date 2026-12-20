@@ -1,7 +1,8 @@
 [
 	{
 		"mode": "minify",
-		"renderEmbeddedSource": "as-written"
+		"renderEmbeddedSource": "as-written",
+		"behavior": true
 	},
 	{
 		"mode": "minify",

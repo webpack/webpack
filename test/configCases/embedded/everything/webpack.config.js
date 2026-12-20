@@ -10,7 +10,7 @@ const svgMinify = require("../../../helpers/svgMinify");
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
 
 /**
- * @typedef {BasicMinimizerImplementation<EXPECTED_ANY> & MinimizeFunctionHelpers} Minifier
+ * @typedef {BasicMinimizerImplementation<Record<string, never>> & MinimizeFunctionHelpers} Minifier a minimizer run with no options
  */
 
 /**
@@ -38,7 +38,7 @@ const minimizer = (minify) => ({
 			parallel: false,
 			minify,
 			minimizerOptions: minify.map(() => ({}))
-		}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+		}).apply(compiler);
 	}
 });
 

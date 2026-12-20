@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`errors 1`] = `
+Array [
+  "Can't import the named export 'value' (imported as 'value') from default-exporting module (only default export is available)",
+]
+`;

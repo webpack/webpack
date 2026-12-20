@@ -19,22 +19,14 @@ describe("mimeTypes", () => {
 		});
 
 		it("should return undefined for non-strings", () => {
-			expect(
-				mimeTypes.extension(
-					/** @type {string} */ (/** @type {unknown} */ (null))
-				)
-			).toBeUndefined();
-			expect(
-				mimeTypes.extension(
-					/** @type {string} */ (/** @type {unknown} */ (undefined))
-				)
-			).toBeUndefined();
-			expect(
-				mimeTypes.extension(/** @type {string} */ (/** @type {unknown} */ (42)))
-			).toBeUndefined();
-			expect(
-				mimeTypes.extension(/** @type {string} */ (/** @type {unknown} */ ({})))
-			).toBeUndefined();
+			// @ts-expect-error null is no string, which it answers with undefined
+			expect(mimeTypes.extension(null)).toBeUndefined();
+			// @ts-expect-error undefined is no string, which it answers with undefined
+			expect(mimeTypes.extension(undefined)).toBeUndefined();
+			// @ts-expect-error a number is no string, which it answers with undefined
+			expect(mimeTypes.extension(42)).toBeUndefined();
+			// @ts-expect-error an object is no string, which it answers with undefined
+			expect(mimeTypes.extension({})).toBeUndefined();
 			expect(mimeTypes.extension("")).toBeUndefined();
 		});
 
@@ -92,20 +84,14 @@ describe("mimeTypes", () => {
 		});
 
 		it("should return undefined for non-strings", () => {
-			expect(
-				mimeTypes.lookup(/** @type {string} */ (/** @type {unknown} */ (null)))
-			).toBeUndefined();
-			expect(
-				mimeTypes.lookup(
-					/** @type {string} */ (/** @type {unknown} */ (undefined))
-				)
-			).toBeUndefined();
-			expect(
-				mimeTypes.lookup(/** @type {string} */ (/** @type {unknown} */ (42)))
-			).toBeUndefined();
-			expect(
-				mimeTypes.lookup(/** @type {string} */ (/** @type {unknown} */ ({})))
-			).toBeUndefined();
+			// @ts-expect-error null is no string, which it answers with undefined
+			expect(mimeTypes.lookup(null)).toBeUndefined();
+			// @ts-expect-error undefined is no string, which it answers with undefined
+			expect(mimeTypes.lookup(undefined)).toBeUndefined();
+			// @ts-expect-error a number is no string, which it answers with undefined
+			expect(mimeTypes.lookup(42)).toBeUndefined();
+			// @ts-expect-error an object is no string, which it answers with undefined
+			expect(mimeTypes.lookup({})).toBeUndefined();
 			expect(mimeTypes.lookup("")).toBeUndefined();
 		});
 

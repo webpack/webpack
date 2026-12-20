@@ -1,5 +1,28 @@
 import page from "./page.html";
 
+/**
+ * @returns {string[]} the document of each `srcdoc`, decoded, with its own unquoted attribute values quoted
+ */
+const srcdocs = () => {
+	const srcdocRegExp = /srcdoc=(?:"([^"]*)"|'([^']*)')/g;
+	const docs = [];
+	let match;
+	while ((match = srcdocRegExp.exec(page)) !== null) {
+		const value = match[1] !== undefined ? match[1] : match[2];
+		docs.push(
+			
+				value
+					.replace(/&quot;/g, '"')
+					.replace(/&#39;/g, "'")
+					.replace(/&lt;/g, "<")
+					.replace(/&gt;/g, ">")
+					.replace(/&amp;/g, "&")
+			
+		);
+	}
+	return docs;
+};
+
 it("iframe-srcdoc: should rewrite asset URLs inside <iframe srcdoc>", () => {
 	expect(typeof page).toBe("string");
 	expect(page).toMatchSnapshot();
@@ -7,6 +30,40 @@ it("iframe-srcdoc: should rewrite asset URLs inside <iframe srcdoc>", () => {
 	// No original (unresolved) asset URL survives.
 	expect(page).not.toContain("./pixel.png");
 	expect(page).not.toContain("./other.png");
+
+	// Each document decoded, so the checks hold however the minifier escapes it
+	const docs = srcdocs();
+	expect(docs).toContain(`<img src="handled-pixel.png" alt="a'b&c">`);
+	expect(docs.some((doc) => doc.startsWith("<p>hello <b>world</b>"))).toBe(true);
+	expect(
+		docs.some((doc) =>
+			doc.includes("Formatting only, no assets & nothing to rewrite.")
+		)
+	).toBe(true);
+	expect(docs).toContain('<img src="handled-pixel.png"><img src="handled-other.png">');
+	expect(docs).toContain('<img src="handled-pixel.png">');
+	expect(
+		docs.some((doc) =>
+			/^<div style="background:\s*url\(handled-pixel\.png\)">styled<\/div>$/.test(doc)
+		)
+	).toBe(true);
+	expect(docs).toContain('<link rel="icon" href="handled-pixel.png">');
+	expect(docs).toContain(
+		'<img src="handled-pixel.png"><img src="https://cdn.test/x.png"><img src="//cdn.test/y.png">'
+	);
+	expect(
+		docs.some((doc) =>
+			/^<iframe srcdoc="<img src=(?:&quot;)?handled-pixel\.png(?:&quot;)?>">(?:<\/iframe>)?$/.test(doc)
+		)
+	).toBe(true);
+	expect(
+		docs.some((doc) =>
+			/^<!DOCTYPE html>.*<link rel="icon" href="handled-pixel\.png">.*<img src="handled-other\.png">/i.test(
+				doc
+			)
+		)
+	).toBe(true);
+	expect(docs).toContain("no assets here");
 
 	// `src` is rewritten and the processed HTML re-escaped for the attribute,
 	// exercising all three escapes: `"` -> `&quot;`, `'` -> `&#39;`, `&` -> `&amp;`.

@@ -560,7 +560,7 @@ onconnect = function (e) {
 ```
 
 ```javascript
-var e,r,t,o={},s={};function a(e){var r=s[e];if(void 0!==r)return r.exports;var t=s[e]={exports:{}};return o[e](t,t.exports,a),t.exports}a.m=o,a.d=(e,r)=>{if(Array.isArray(r))for(var t=0;t<r.length;){var o=r[t++],s=r[t++],n={enumerable:!0,[s?"get":"value"]:s||r[t++]};a.o(e,o)||Object.defineProperty(e,o,n)}else for(var o in r)a.o(r,o)&&!a.o(e,o)&&Object.defineProperty(e,o,{enumerable:!0,get:r[o]})},a.f={},a.e=e=>{var r=[];return a.f.j(e,r),Promise.all(r)},a.o=(e,r)=>Object.hasOwn(e,r),e={936:()=>import("/dist/936.js")},r={377:0},t=e=>{let{__webpack_esm_ids__:t,__webpack_esm_modules__:o,__webpack_esm_runtime__:s}=e;var n,i=0;for(Object.assign(a.m,o),s&&s(a);i<t.length;i++)n=t[i],a.o(r,n)&&r[n]&&r[n][0](),r[n]=0},a.f.j=(o,s)=>{var n=a.o(r,o)?r[o]:void 0;if(0!==n)if(n)s.push(n[1]);else{var i=Promise.race([e[o]().then(t,e=>{throw 0!==r[o]&&(r[o]=void 0),e}),new Promise(e=>n=r[o]=[e])]);s.push(n[1]=i)}},onconnect=function(e){for(const r of e.ports)r.onmessage=async e=>{const t=e.data;switch(t.type){case"message":const{add:e}=await a.e(936).then(()=>a(936));e(t.content,t.from);case"history":const{history:o}=await a.e(936).then(()=>a(936));r.postMessage({type:"history",history:o})}}};
+var e={},r={};function t(s){var a=r[s];if(a!==void 0)return a.exports;var _=r[s]={exports:{}};return e[s](_,_.exports,t),_.exports}t.m=e,t.d=(e,r)=>{if(Array.isArray(r)){for(var s=0;s<r.length;){var a=r[s++],_=r[s++],n={enumerable:!0,[_?`get`:`value`]:_||r[s++]};if(!t.o(e,a))Object.defineProperty(e,a,n)}}else for(var a in r)if(t.o(r,a)&&!t.o(e,a))Object.defineProperty(e,a,{enumerable:!0,get:r[a]})},t.f={},t.e=e=>{var r=[];return t.f.j(e,r),Promise.all(r)},t.o=(e,r)=>Object.hasOwn(e,r);var s={936:()=>import("/dist/936.js")},a={377:0},_=e=>{let{__webpack_esm_ids__:r,__webpack_esm_modules__:s,__webpack_esm_runtime__:_}=e;var n,o=0;Object.assign(t.m,s);if(_)_(t);for(;o<r.length;o++){n=r[o];if(t.o(a,n)&&a[n])a[n][0]();a[n]=0}};t.f.j=(e,r)=>{var n=t.o(a,e)?a[e]:void 0;if(n!==0)if(n)r.push(n[1]);else{var o=Promise.race([s[e]().then(_,r=>{if(a[e]!==0)a[e]=void 0;throw r}),new Promise(r=>n=a[e]=[r])]);r.push(n[1]=o)}},onconnect=function(e){for(let r of e.ports)r.onmessage=async e=>{let s=e.data;switch(s.type){case`message`:let{add:e}=await t.e(936).then(()=>t(936));e(s.content,s.from);case`history`:let{history}=await t.e(936).then(()=>t(936));r.postMessage({type:`history`,history})}}};
 ```
 
 # dist/workers/fibonacci.js
@@ -713,7 +713,7 @@ onmessage = async event => {
 ```
 
 ```javascript
-var e,r,s,o={},a={};function t(e){var r=a[e];if(void 0!==r)return r.exports;var s=a[e]={exports:{}};return o[e](s,s.exports,t),s.exports}t.m=o,t.d=(e,r)=>{for(var s in r)t.o(r,s)&&!t.o(e,s)&&Object.defineProperty(e,s,{enumerable:!0,get:r[s]})},t.f={},t.e=e=>{var r=[];return t.f.j(e,r),Promise.all(r)},t.o=(e,r)=>Object.hasOwn(e,r),e={129:()=>import("/dist/129.js")},r={721:0},s=e=>{let{__webpack_esm_ids__:s,__webpack_esm_modules__:o,__webpack_esm_runtime__:a}=e;var i,n=0;for(Object.assign(t.m,o),a&&a(t);n<s.length;n++)i=s[n],t.o(r,i)&&r[i]&&r[i][0](),r[i]=0},t.f.j=(o,a)=>{var i=t.o(r,o)?r[o]:void 0;if(0!==i)if(i)a.push(i[1]);else{var n=Promise.race([e[o]().then(s,e=>{throw 0!==r[o]&&(r[o]=void 0),e}),new Promise(e=>i=r[o]=[e])]);a.push(i[1]=n)}},onmessage=async e=>{const{fibonacci:r}=await t.e(129).then(()=>t(129)),s=JSON.parse(e.data);postMessage(`fib(${s}) = ${r(s)}`)};
+var e={},_={};function r(s){var a=_[s];if(a!==void 0)return a.exports;var i=_[s]={exports:{}};return e[s](i,i.exports,r),i.exports}r.m=e,r.d=(e,_)=>{for(var s in _)r.o(_,s)&&!r.o(e,s)&&Object.defineProperty(e,s,{enumerable:!0,get:_[s]})},r.f={},r.e=e=>{var _=[];return r.f.j(e,_),Promise.all(_)},r.o=(e,_)=>Object.hasOwn(e,_);var s={129:()=>import("/dist/129.js")},a={721:0},i=e=>{let{__webpack_esm_ids__:_,__webpack_esm_modules__:s,__webpack_esm_runtime__:i}=e;var t,n=0;for(Object.assign(r.m,s),i&&i(r);n<_.length;n++)t=_[n],r.o(a,t)&&a[t]&&a[t][0](),a[t]=0};r.f.j=(e,_)=>{var t=r.o(a,e)?a[e]:void 0;if(t!==0)if(t)_.push(t[1]);else{var n=Promise.race([s[e]().then(i,_=>{if(a[e]!==0)a[e]=void 0;throw _}),new Promise(_=>t=a[e]=[_])]);_.push(t[1]=n)}},onmessage=async e=>{let{fibonacci:_}=await r.e(129).then(()=>r(129)),s=JSON.parse(e.data);postMessage(`fib(${s}) = ${_(s)}`)};
 ```
 
 # dist/129.js
@@ -796,11 +796,11 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset main.js 2.25 KiB [emitted] [javascript module] [minimized] (name: main)
+asset main.js 2.21 KiB [emitted] [javascript module] [minimized] (name: main)
 asset chat.js 1.17 KiB [emitted] [javascript module] [minimized] (name: chat)
-asset workers/fibonacci.js 882 bytes [emitted] [javascript module] [minimized] (name: fibonacci)
-asset 936.js 172 bytes [emitted] [javascript module] [minimized]
-asset 129.js 150 bytes [emitted] [javascript module] [minimized]
+asset workers/fibonacci.js 878 bytes [emitted] [javascript module] [minimized] (name: fibonacci)
+asset 936.js 170 bytes [emitted] [javascript module] [minimized]
+asset 129.js 151 bytes [emitted] [javascript module] [minimized]
 chunk (runtime: 9a81d90cfd0dfd13d748, main) 129.js 103 bytes [rendered]
   > ./fibonacci ./fib-worker.js 2:29-50
   > ./fibonacci ./example.js 70:30-51

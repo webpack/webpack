@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"collapseWhitespace": true
+		"collapseWhitespace": true,
+		"behavior": true
 	}
 ]

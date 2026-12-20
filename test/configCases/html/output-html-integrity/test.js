@@ -1,6 +1,10 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 const read = (name) => fs.readFileSync(path.resolve(__dirname, name));
 const readHtml = (name) => read(name).toString("utf-8");
@@ -27,7 +31,7 @@ const tagsWithIntegrity = (html) => {
 };
 
 it("integrity: true emits a correct sha384 on the script and the link", () => {
-	const tags = tagsWithIntegrity(readHtml("bool.html"));
+	const tags = tagsWithIntegrity(quoteAttributes(readHtml("bool.html")));
 	expect(tags).toHaveLength(2);
 	for (const tag of tags) {
 		expect(tag.integrity.startsWith("sha384-")).toBe(true);
@@ -36,7 +40,7 @@ it("integrity: true emits a correct sha384 on the script and the link", () => {
 });
 
 it("integrity reads a file's type from its path, not its query", () => {
-	const tags = tagsWithIntegrity(readHtml("query.html"));
+	const tags = tagsWithIntegrity(quoteAttributes(readHtml("query.html")));
 	expect(tags.map((tag) => tag.kind).sort()).toEqual(["link", "script"]);
 	for (const tag of tags) {
 		expect(sriMatches(tag.url.replace(/\?.*$/, ""), tag.integrity)).toBe(true);
@@ -44,7 +48,7 @@ it("integrity reads a file's type from its path, not its query", () => {
 });
 
 it("integrity: array emits every algorithm, each correct", () => {
-	const tags = tagsWithIntegrity(readHtml("array.html"));
+	const tags = tagsWithIntegrity(quoteAttributes(readHtml("array.html")));
 	expect(tags).toHaveLength(2);
 	for (const tag of tags) {
 		expect(tag.integrity).toMatch(/^sha256-\S+ sha512-\S+$/);
@@ -53,7 +57,7 @@ it("integrity: array emits every algorithm, each correct", () => {
 });
 
 it("integrity is emitted on cloned sibling tags (split runtime chunk)", () => {
-	const tags = tagsWithIntegrity(readHtml("split.html"));
+	const tags = tagsWithIntegrity(quoteAttributes(readHtml("split.html")));
 	// runtime `<script>` + entry `<script>` + the CSS `<link>`.
 	expect(tags.filter((t) => t.kind === "script").length).toBeGreaterThan(1);
 	for (const tag of tags) {
@@ -63,7 +67,7 @@ it("integrity is emitted on cloned sibling tags (split runtime chunk)", () => {
 });
 
 it("integrity is emitted on synthesized tags (custom element mapped to script)", () => {
-	const tags = tagsWithIntegrity(readHtml("custom.html"));
+	const tags = tagsWithIntegrity(quoteAttributes(readHtml("custom.html")));
 	// The runtime sibling is a freshly built `<script>` (the `<my-script>`
 	// entry tag can't be cloned), and it must carry a correct integrity.
 	expect(tags.some((t) => t.kind === "script")).toBe(true);
@@ -73,7 +77,7 @@ it("integrity is emitted on synthesized tags (custom element mapped to script)",
 });
 
 it("integrity: function decides per asset (false skips, array sets algorithms)", () => {
-	const html = readHtml("fn.html");
+	const html = quoteAttributes(readHtml("fn.html"));
 	const tags = tagsWithIntegrity(html);
 	// The function returns false for `.css` and ['sha384'] otherwise.
 	expect(tags).toHaveLength(1);
@@ -84,7 +88,7 @@ it("integrity: function decides per asset (false skips, array sets algorithms)",
 });
 
 it("integrity replaces an authored `integrity` attribute instead of duplicating it", () => {
-	const html = readHtml("authored.html");
+	const html = quoteAttributes(readHtml("authored.html"));
 	const tags = tagsWithIntegrity(html);
 	// The rewritten entry `<script>` plus the runtime sibling cloned from it.
 	expect(tags.length).toBeGreaterThan(1);
@@ -100,7 +104,7 @@ it("integrity replaces an authored `integrity` attribute instead of duplicating 
 });
 
 it("integrity covers preload links (with crossorigin) but not prefetch", () => {
-	const html = readHtml("preload.html");
+	const html = quoteAttributes(readHtml("preload.html"));
 	const tags = tagsWithIntegrity(html);
 	// Two `<link rel="preload" as="script">`, one `as="style"`, and the entry
 	// `<script>` — each carrying a correct SRI hash of its referenced file.

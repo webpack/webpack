@@ -145,6 +145,7 @@ import {
 	internString,
 	isDualStringBufferCachingEnabled
 } from "webpack-sources/types/helpers/stringBufferUtils";
+import { ResourceLimits } from "worker_threads";
 type Profile = import("inspector").Profiler.Profile;
 type SetSamplingIntervalParameterType =
 	import("inspector").Profiler.SetSamplingIntervalParameterType;
@@ -338,11 +339,27 @@ declare interface AggressiveSplittingPluginOptions {
 	 */
 	minSize?: number;
 }
+
+/**
+ * What the stand-ins one module's code generation wrote ask of the hashing, stored
+ * beside its result so a restored module answers without its code being read.
+ */
+declare interface AnalyzableDemand {
+	/**
+	 * whether one is spelled out of the compilation hash
+	 */
+	carriesFullHash: boolean;
+
+	/**
+	 * the ids of the chunks they name
+	 */
+	names: string[];
+}
 type AnalyzableForm =
 	"import" | "url" | "url-runtime" | "url-inline" | "wasm" | "wasm-relative";
-type AnyLoaderContext = NormalModuleLoaderContext<any> &
-	LoaderRunnerMutableContext<any> &
-	LoaderRunnerReadonlyContext<any, LoaderData> &
+type AnyLoaderContext = NormalModuleLoaderContext<never> &
+	LoaderRunnerMutableContext<never> &
+	LoaderRunnerReadonlyContext<never, LoaderData> &
 	LoaderPluginLoaderContext &
 	HotModuleReplacementPluginLoaderContext;
 
@@ -380,6 +397,11 @@ declare interface ArgumentConfig {
 	negatedDescription?: string;
 	path: string;
 	multiple: boolean;
+
+	/**
+	 * path of the tuple array this argument sets an item of
+	 */
+	tuple?: string;
 	type: "string" | "number" | "boolean" | "path" | "enum" | "RegExp" | "reset";
 	values?: EnumValue[];
 }
@@ -409,11 +431,11 @@ declare abstract class AssetBytesGenerator extends Generator<AssetNormalModule> 
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetBytesParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetBytesParser extends Parser<AssetNormalModule> {}
 declare interface AssetDependencyMeta {
 	sourceType: "asset-url" | "css-url";
 }
@@ -458,7 +480,7 @@ declare abstract class AssetGenerator extends Generator<AssetNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -524,7 +546,7 @@ declare interface AssetModulesPluginOptions {
 	sideEffectFree?: boolean;
 }
 type AssetNormalModule = NormalModule & { buildInfo?: AssetModuleBuildInfo };
-declare abstract class AssetParser extends Parser<BuiltAssetModule> {
+declare abstract class AssetParser extends Parser<AssetNormalModule> {
 	dataUrlCondition?:
 		| boolean
 		| AssetParserDataUrlOptions
@@ -594,11 +616,11 @@ declare abstract class AssetSourceGenerator extends Generator<AssetNormalModule>
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetSourceParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetSourceParser extends Parser<AssetNormalModule> {}
 
 /**
  * Where an asset which is a symbolic link points, as the link itself spells it.
@@ -713,6 +735,13 @@ declare abstract class AsyncQueue<T, K, R> {
 	isDone(item: T): boolean;
 	clear(): void;
 }
+
+/**
+ * Module class for `webassembly/async` modules. Wasm-specific properties should live here instead of `NormalModule`.
+ */
+declare abstract class AsyncWasmModule extends NormalModule {
+	phase?: "defer" | "source" | "evaluation";
+}
 declare class AsyncWebAssemblyModulesPlugin {
 	/**
 	 * Creates an instance of AsyncWebAssemblyModulesPlugin.
@@ -745,7 +774,12 @@ declare interface AsyncWebAssemblyModulesPluginOptions {
 	 */
 	mangleImports?: boolean;
 }
-declare abstract class AsyncWebAssemblyParser extends Parser<BuiltAsyncWasmModule> {}
+declare abstract class AsyncWebAssemblyParser extends Parser<AsyncWasmModule> {}
+type Attached<T extends RuntimeModule = RuntimeModule> = T & {
+	compilation: Compilation;
+	chunk: Chunk;
+	chunkGraph: ChunkGraph;
+};
 
 /**
  * Records modules from one compilation and adds them back as prefetch
@@ -957,12 +991,27 @@ declare abstract class BasicEvaluatedExpression {
 	prefix?: null | BasicEvaluatedExpression;
 	postfix?: null | BasicEvaluatedExpression;
 	wrappedInnerExpressions?: BasicEvaluatedExpression[];
+
+	/**
+	 * use `expressionNode` and `setNode` instead
+	 * @deprecated
+	 */
 	expression?:
 		| ImportDeclaration
 		| ExportNamedDeclaration
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -971,13 +1020,8 @@ declare abstract class BasicEvaluatedExpression {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -988,12 +1032,21 @@ declare abstract class BasicEvaluatedExpression {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -1013,25 +1066,11 @@ declare abstract class BasicEvaluatedExpression {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * The expression's node in the syntax tree, for a reader that walks or
@@ -1214,6 +1253,7 @@ declare abstract class BasicEvaluatedExpression {
 
 	/**
 	 * Set the expression node for the expression.
+	 * @deprecated use `setNode` instead
 	 */
 	setExpression(
 		expression?:
@@ -1222,6 +1262,16 @@ declare abstract class BasicEvaluatedExpression {
 			| ExportAllDeclaration
 			| ImportExpressionImport
 			| UnaryExpression
+			| AssignmentProperty
+			| Property
+			| CatchClause
+			| ClassDeclaration
+			| ClassExpression
+			| ClassBody
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -1230,13 +1280,8 @@ declare abstract class BasicEvaluatedExpression {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -1247,12 +1292,21 @@ declare abstract class BasicEvaluatedExpression {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| SpreadElement
-			| PrivateIdentifier
-			| Super
 			| FunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
+			| MethodDefinition
+			| ExportDefaultDeclaration
+			| ImportSpecifier
+			| ImportDefaultSpecifier
+			| ImportNamespaceSpecifier
+			| ExportSpecifier
+			| ObjectPattern
+			| ArrayPattern
+			| RestElement
+			| AssignmentPattern
+			| PrivateIdentifier
+			| Program
+			| PropertyDefinition
+			| SpreadElement
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -1272,32 +1326,23 @@ declare abstract class BasicEvaluatedExpression {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
-			| MethodDefinition
-			| PropertyDefinition
-			| VariableDeclarator
-			| Program
-			| AssignmentProperty
-			| Property
-			| CatchClause
-			| ClassBody
-			| ImportSpecifier
-			| ImportDefaultSpecifier
-			| ImportNamespaceSpecifier
-			| ExportSpecifier
-			| ObjectPattern
-			| ArrayPattern
-			| RestElement
-			| AssignmentPattern
+			| VariableDeclaration
+			| Super
 			| SwitchCase
 			| TemplateElement
+			| VariableDeclarator
 	): BasicEvaluatedExpression;
 
 	/**
-	 * Set's the expression to a node of a syntax tree, its object made only
-	 * when `expression` is first read.
+	 * Whether this expression's node was parsed from the same code as another's.
 	 */
-	setNode(tree: ColumnarSyntaxTree, node: number): BasicEvaluatedExpression;
+	isFromSourceOf(other: BasicEvaluatedExpression): boolean;
+
+	/**
+	 * Set's the expression to a node of a syntax tree, its object made only
+	 * when `expression` is first read; node `0` clears it.
+	 */
+	setNode(tree: JavascriptSyntaxTree, node: number): BasicEvaluatedExpression;
 }
 type BeforeContextResolveData = ContextResolveData & ContextOptions;
 
@@ -1321,6 +1366,9 @@ declare interface Bootstrap {
 	afterStartup: string[];
 	allowInlineStartup: boolean;
 	exportsAwaited: boolean;
+}
+declare interface BoundaryDoc {
+	type: "line-suffix-boundary";
 }
 
 /**
@@ -1451,33 +1499,9 @@ declare interface BuildDiagnostics {
 }
 type BuildInfo = exports.KnownBuildInfo & Record<string, any>;
 type BuildMeta = exports.KnownBuildMeta & Record<string, any>;
-type BuiltAssetModule = NormalModule & {
-	buildInfo: AssetModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltAsyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltCssModule = NormalModule & {
-	buildInfo: CssModuleBuildInfo;
-	buildMeta: CssModuleBuildMeta;
-};
-type BuiltHtmlModule = NormalModule & {
-	buildInfo: HtmlModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltJavascriptModule = NormalModule & {
-	buildInfo: JavascriptModuleBuildInfo;
-	buildMeta: JavascriptModuleBuildMeta;
-};
-type BuiltJsonModule = NormalModule & {
-	buildInfo: JsonModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltSyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: SyncWasmModuleBuildMeta;
+type Built<T extends Module = Module> = T & {
+	buildInfo: Exclude<T["buildInfo"], undefined>;
+	buildMeta: Exclude<T["buildMeta"], undefined>;
 };
 type BuiltinEmbeddedRendererOptions = Pick<
 	CssProcessOptions,
@@ -1498,7 +1522,7 @@ declare interface BuiltinSvgOptions {
 	svg?: boolean | OptimizationMinimizeXml;
 
 	/**
-	 * called with what the CSS minifier throws on a body, which is then left as written
+	 * called with what a language processor throws on a body, which is then left as written
 	 */
 	reportError?: (error: Error) => void;
 }
@@ -1516,9 +1540,9 @@ declare abstract class ByTypeGenerator<
 	map: { [index: string]: undefined | Generator };
 	generateError?: (
 		error: Error,
-		module: NormalModule,
+		module: Built<NormalModule>,
 		generateContext: GenerateContext
-	) => null | Source;
+	) => null | Source | Promise<null | Source>;
 }
 declare const CIRCULAR_CONNECTION: unique symbol;
 
@@ -1774,6 +1798,7 @@ declare interface CalculatedStringResult {
 type CallExpression = SimpleCallExpression | NewExpression;
 declare interface CallExpressionInfo {
 	type: "call";
+	callNode: number;
 	call: CallExpression;
 	calleeName: string;
 	rootInfo: string | VariableInfo;
@@ -1873,7 +1898,7 @@ declare class Chunk {
 	ids: null | ChunkId[];
 	debugId: number;
 	name?: null | string;
-	idNameHints: SortableSet<string, never>;
+	idNameHints: SortableSet<string>;
 	preventIntegration: boolean;
 	filenameTemplate?:
 		string | ((pathData: PathDataChunk, assetInfo?: AssetInfo) => string);
@@ -2060,7 +2085,7 @@ declare class Chunk {
 	/**
 	 * Gets groups iterable.
 	 */
-	get groupsIterable(): SortableSet<ChunkGroup, never>;
+	get groupsIterable(): SortableSet<ChunkGroup>;
 
 	/**
 	 * Disconnects from groups.
@@ -2260,7 +2285,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk modules iterable.
 	 */
-	getChunkModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk modules iterable by source type.
@@ -2268,7 +2293,7 @@ declare class ChunkGraph {
 	getChunkModulesIterableBySourceType(
 		chunk: Chunk,
 		sourceType: string
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Sets chunk module source types.
@@ -2295,7 +2320,7 @@ declare class ChunkGraph {
 	getOrderedChunkModulesIterable(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Iterable<Module>;
+	): Iterable<Built>;
 
 	/**
 	 * Gets ordered chunk modules iterable by source type.
@@ -2304,12 +2329,12 @@ declare class ChunkGraph {
 		chunk: Chunk,
 		sourceType: string,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Gets chunk modules.
 	 */
-	getChunkModules(chunk: Chunk): Module[];
+	getChunkModules(chunk: Chunk): Built[];
 
 	/**
 	 * Gets ordered chunk modules.
@@ -2317,7 +2342,7 @@ declare class ChunkGraph {
 	getOrderedChunkModules(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Module[];
+	): Built[];
 
 	/**
 	 * Gets chunk module id map.
@@ -2373,7 +2398,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk root modules.
 	 */
-	getChunkRootModules(chunk: Chunk): Module[];
+	getChunkRootModules(chunk: Chunk): Built[];
 
 	/**
 	 * Returns total size of the chunk.
@@ -2470,7 +2495,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk entry modules iterable.
 	 */
-	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk entry dependent chunks iterable.
@@ -2808,7 +2833,7 @@ declare abstract class ChunkGroup {
 	 * Registers an async entrypoint that is rooted in this chunk group.
 	 */
 	addAsyncEntrypoint(entrypoint: Entrypoint): boolean;
-	get asyncEntrypointsIterable(): SortableSet<ChunkGroup, never>;
+	get asyncEntrypointsIterable(): SortableSet<ChunkGroup>;
 
 	/**
 	 * Returns the async dependency blocks that create or reference this group.
@@ -3435,6 +3460,8 @@ type CodeGenerationResultData = Omit<
 	Map<
 		keyof exports.AllCodeGenerationSchemas,
 		| string
+		| number
+		| boolean
 		| AssetInfo
 		| string[]
 		| Record<string, string>
@@ -3442,9 +3469,10 @@ type CodeGenerationResultData = Omit<
 		| [{ shareScope: string; initStage: number; init: string }]
 		| InitFragment<ChunkRenderContextJavascriptModulesPlugin>[]
 		| { javascript?: string; "asset-url"?: string }
+		| { carriesFullHash: boolean; names: string[] }
 		| Map<string, string>
 	>,
-	"get" | "set" | "has" | "delete"
+	"set" | "get" | "has" | "delete"
 > &
 	CodeGenMapOverloads;
 
@@ -3552,47 +3580,47 @@ type CodeValuePrimitive =
 	| RegExp;
 type CollectedComment = CommentImport & { start: number; end: number };
 declare interface Colors {
-	reset: (value?: unknown) => string;
-	bold: (value?: unknown) => string;
-	dim: (value?: unknown) => string;
-	italic: (value?: unknown) => string;
-	underline: (value?: unknown) => string;
-	inverse: (value?: unknown) => string;
-	hidden: (value?: unknown) => string;
-	strikethrough: (value?: unknown) => string;
-	black: (value?: unknown) => string;
-	red: (value?: unknown) => string;
-	green: (value?: unknown) => string;
-	yellow: (value?: unknown) => string;
-	blue: (value?: unknown) => string;
-	magenta: (value?: unknown) => string;
-	cyan: (value?: unknown) => string;
-	white: (value?: unknown) => string;
-	gray: (value?: unknown) => string;
-	bgBlack: (value?: unknown) => string;
-	bgRed: (value?: unknown) => string;
-	bgGreen: (value?: unknown) => string;
-	bgYellow: (value?: unknown) => string;
-	bgBlue: (value?: unknown) => string;
-	bgMagenta: (value?: unknown) => string;
-	bgCyan: (value?: unknown) => string;
-	bgWhite: (value?: unknown) => string;
-	blackBright: (value?: unknown) => string;
-	redBright: (value?: unknown) => string;
-	greenBright: (value?: unknown) => string;
-	yellowBright: (value?: unknown) => string;
-	blueBright: (value?: unknown) => string;
-	magentaBright: (value?: unknown) => string;
-	cyanBright: (value?: unknown) => string;
-	whiteBright: (value?: unknown) => string;
-	bgBlackBright: (value?: unknown) => string;
-	bgRedBright: (value?: unknown) => string;
-	bgGreenBright: (value?: unknown) => string;
-	bgYellowBright: (value?: unknown) => string;
-	bgBlueBright: (value?: unknown) => string;
-	bgMagentaBright: (value?: unknown) => string;
-	bgCyanBright: (value?: unknown) => string;
-	bgWhiteBright: (value?: unknown) => string;
+	reset: <T>(value?: T) => string;
+	bold: <T>(value?: T) => string;
+	dim: <T>(value?: T) => string;
+	italic: <T>(value?: T) => string;
+	underline: <T>(value?: T) => string;
+	inverse: <T>(value?: T) => string;
+	hidden: <T>(value?: T) => string;
+	strikethrough: <T>(value?: T) => string;
+	black: <T>(value?: T) => string;
+	red: <T>(value?: T) => string;
+	green: <T>(value?: T) => string;
+	yellow: <T>(value?: T) => string;
+	blue: <T>(value?: T) => string;
+	magenta: <T>(value?: T) => string;
+	cyan: <T>(value?: T) => string;
+	white: <T>(value?: T) => string;
+	gray: <T>(value?: T) => string;
+	bgBlack: <T>(value?: T) => string;
+	bgRed: <T>(value?: T) => string;
+	bgGreen: <T>(value?: T) => string;
+	bgYellow: <T>(value?: T) => string;
+	bgBlue: <T>(value?: T) => string;
+	bgMagenta: <T>(value?: T) => string;
+	bgCyan: <T>(value?: T) => string;
+	bgWhite: <T>(value?: T) => string;
+	blackBright: <T>(value?: T) => string;
+	redBright: <T>(value?: T) => string;
+	greenBright: <T>(value?: T) => string;
+	yellowBright: <T>(value?: T) => string;
+	blueBright: <T>(value?: T) => string;
+	magentaBright: <T>(value?: T) => string;
+	cyanBright: <T>(value?: T) => string;
+	whiteBright: <T>(value?: T) => string;
+	bgBlackBright: <T>(value?: T) => string;
+	bgRedBright: <T>(value?: T) => string;
+	bgGreenBright: <T>(value?: T) => string;
+	bgYellowBright: <T>(value?: T) => string;
+	bgBlueBright: <T>(value?: T) => string;
+	bgMagentaBright: <T>(value?: T) => string;
+	bgCyanBright: <T>(value?: T) => string;
+	bgWhiteBright: <T>(value?: T) => string;
 }
 
 /**
@@ -3603,560 +3631,6 @@ declare interface ColorsOptions {
 	 * force use colors
 	 */
 	useColor?: boolean;
-}
-
-/**
- * A JavaScript syntax tree held as a struct of arrays: a node is an integer
- * id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
- */
-declare abstract class ColumnarSyntaxTree {
-	/**
-	 * Hands the columns back once nothing reads the tree: the next tree reuses
-	 * small ones, and a large one's ArrayBuffers are freed at once, where they
-	 * would otherwise outlast the parse into the work after it.
-	 */
-	release(): void;
-
-	/**
-	 * Forgets every node, keeping the columns for the next tree.
-	 */
-	reset(): void;
-	add(type: number, start: number, end: number): number;
-
-	/**
-	 * Sets one field of a node: a child node, an array of them for a list,
-	 * `0` or null where ESTree has null.
-	 */
-	set(
-		node: number,
-		name: string,
-		value?:
-			| null
-			| string
-			| number
-			| bigint
-			| boolean
-			| RegExp
-			| { cooked?: null | string; raw: string }
-			| (null | number)[]
-	): void;
-
-	/**
-	 * Writes a node from its record, each slot a child node, a list from
-	 * `addList` or a value from `addValue`, `0` or left out for none.
-	 */
-	addNode<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		flags: number,
-		slot0?: null | number,
-		slot1?: null | number,
-		slot2?: null | number,
-		slot3?: null | number
-	): TreeNode<T>;
-
-	/**
-	 * `addNode` for a node whose record holds no slot, as `this`.
-	 */
-	addNode0<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		flags: number
-	): TreeNode<T>;
-
-	/**
-	 * `addNode` for a node whose record holds two slots, as a member
-	 * expression or a call does, written without reading its slot count.
-	 */
-	addNode2<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		flags: number,
-		slot0: number,
-		slot1: number
-	): TreeNode<T>;
-
-	/**
-	 * `addNode` for a literal, its value and raw text written in place, as a
-	 * parse writes one for every string and number.
-	 */
-	addLiteralNode(
-		start: number,
-		end: number,
-		value: TreeValue,
-		raw: string
-	): TreeNode<"Literal">;
-
-	/**
-	 * `addNode` for a node whose record is one value, as an identifier's name.
-	 */
-	addValueNode<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		value: TreeValue
-	): TreeNode<T>;
-	addValue(
-		value?:
-			| null
-			| string
-			| number
-			| bigint
-			| boolean
-			| RegExp
-			| { cooked?: null | string; raw: string }
-	): number;
-	addList(items: number[], count: number): number;
-
-	/**
-	 * Retypes a node whose record the new type reads the same, as an
-	 * expression the parser then reads as a pattern.
-	 */
-	setType(node: number, type: number): void;
-
-	/**
-	 * Retypes a node whose record the new type lays out otherwise, as a `while`
-	 * turned into a `for`: it keeps its id and gets an empty record of the new type.
-	 * @experimental `javascript.syntax` tree; unstable API
-	 */
-	setTypeEmpty(node: number, type: number): void;
-
-	/**
-	 * Sets the slot a node's record holds a part in.
-	 */
-	setPart(part: number, node: number, text: string): void;
-
-	/**
-	 * Writes a parsed node and everything under it, children before their
-	 * parent in source order, as the parser writes; a child already written
-	 * stands as its id.
-	 */
-	addEstree(root: EstreeInput, input?: string, skipUnknown?: boolean): number;
-
-	/**
-	 * Writes a node a plugin built while this tree is read into it, keeping
-	 * the lazy objects already made reading the columns the write may grow.
-	 */
-	appendEstree(object: EstreeInput, input: string): number;
-
-	/**
-	 * Grows the columns once to hold this many more nodes, slots, lists and
-	 * list items, where writing a tree of a known size would double them,
-	 * copying each column every time.
-	 */
-	reserve(nodes: number, slots: number, lists: number, items: number): void;
-
-	/**
-	 * The ESTree object of a node of this tree, the same object each time:
-	 * the lazy one once `lazyEstree` was asked for, else as `toEstreeObject`
-	 * builds it without options.
-	 */
-	estree(
-		node: number
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ClassExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
-		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| SwitchCase
-		| TemplateElement;
-
-	/**
-	 * The ESTree object of a node of this tree as `toEstreeObject` builds it,
-	 * the same object for the same options. A long node reads each child from
-	 * the tree when its field is first read: a release copies what they read.
-	 */
-	estreeObject(
-		node: number,
-		options?: EstreeObjectOptions,
-		input?: string
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ClassExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
-		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| SwitchCase
-		| TemplateElement;
-
-	/**
-	 * A node's ESTree object, as `estree` makes it: a path's way to an object
-	 * for code that still reads one.
-	 */
-	object(
-		node: number
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ClassExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
-		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| SwitchCase
-		| TemplateElement;
-
-	/**
-	 * The lazy ESTree object of a node: it builds a child's object the first
-	 * time its field is read, so a node nothing reads gets none. From then on
-	 * `estree` serves these objects for every node of this tree.
-	 */
-	lazyEstree(
-		node: number
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ClassExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
-		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| SwitchCase
-		| TemplateElement;
-
-	/**
-	 * Records that the legacy `assert` keyword opens a declaration's attributes.
-	 */
-	markLegacyAssert(node: number): void;
-	legacyAssert(node: number): boolean;
-
-	/**
-	 * Where the text reads `<!--` as `<`, `!` and `--`, as only a module does;
-	 * a script, the source's text set in one, would read a comment from there.
-	 */
-	htmlOpensAsOperators(): ReadonlyArray<number>;
-
-	/**
-	 * The node a lazy object of this tree stands for, the way back from `lazyEstree`.
-	 */
-	nodeOf(object: NodeEstreeIndex): number;
-
-	/**
-	 * The columns a reader of this tree's nodes keeps reading after the tree is
-	 * released and reused: a release copies them for it, as for a lazy object.
-	 */
-	pinSource(): LazySource;
-
-	/**
-	 * Lets a release skip copying the columns for readers of nodes the text
-	 * parses back to: such a reader parses the text again if it reads later.
-	 */
-	setRebuild(rebuild: () => ColumnarSyntaxTree): void;
-
-	/**
-	 * The source an evaluation of a node reads: unpinned when a rebuild can
-	 * make the node again, so a release copies nothing for it.
-	 */
-	evaluationSource(node: number): LazySource;
-	type(node: number): number;
-	start(node: number): number;
-	end(node: number): number;
-	range(node: number): [number, number];
-	name(node: number): string;
-	value(
-		node: number
-	):
-		| undefined
-		| null
-		| string
-		| number
-		| bigint
-		| boolean
-		| RegExp
-		| { cooked?: null | string; raw: string };
-	fieldCount(field: number, node: number): number;
-
-	/**
-	 * Walks a node and what it holds, each before its children in field order.
-	 */
-	findNode(node: number, test: (node: number) => undefined | boolean): boolean;
-	field(i: number, field: number, node: number): number;
-	flag(flag: number, node: number): boolean;
-
-	/**
-	 * Pushes a node's children in its fields' order, holes left out, for a
-	 * walk that reaches every node without naming each type's fields.
-	 */
-	pushChildren(node: number, out: number[]): void;
-
-	/**
-	 * Writes a node's children as `pushChildren` pushes them, from `at` on, so
-	 * a walk can reuse one list as its stack without resizing it.
-	 */
-	writeChildren(node: number, out: number[], at: number): number;
-	textOf(part: number, node: number): null | string;
 }
 type CommentJavascriptParser = CommentImport & {
 	start: number;
@@ -4190,7 +3664,7 @@ declare interface CommentSyntax {
 }
 
 /**
- * A comment the minifier asks a condition about, in the shape terser hands one.
+ * A comment the minifier asks a condition about, in the shape a `comments` callback is handed one.
  */
 declare interface CommentToken {
 	value: string;
@@ -4208,6 +3682,23 @@ type CommentsOption =
 declare interface CommonJsImportSettings {
 	name?: string;
 	context: string;
+}
+declare abstract class CommonJsRequireDependency extends ModuleDependency {
+	referencedExports: null | (string[] | ReferencedCall)[];
+	valueRange?: [number, number];
+	branchGuards?: DependencyGuard[];
+	usedByExports?: boolean | Set<string>;
+	callNew: boolean;
+	asiSafe?: boolean;
+
+	/**
+	 * Whether this require only evaluates the module (no exports read).
+	 */
+	isEvaluationOnly(): boolean;
+	rendersAsConcatenatedReference(
+		connection: ModuleGraphConnection,
+		concatenationScope: ConcatenationScope
+	): boolean;
 }
 
 /**
@@ -4244,6 +3735,8 @@ declare class Compilation {
 	 * Creates an instance of Compilation.
 	 */
 	constructor(compiler: Compiler, params: CompilationParams);
+	fullHash?: string;
+	hash?: string;
 	hooks: Readonly<{
 		buildModule: SyncHook<[Module]>;
 		rebuildModule: SyncHook<[Module]>;
@@ -4267,7 +3760,7 @@ declare class Compilation {
 		prepareModuleExecution: AsyncParallelHook<
 			[ExecuteModuleArgument, ExecuteModuleContext]
 		>;
-		finishModules: AsyncSeriesHook<[Iterable<Module>]>;
+		finishModules: AsyncSeriesHook<[Iterable<Built>]>;
 		finishRebuildingModule: AsyncSeriesHook<[Module]>;
 		unseal: SyncHook<[]>;
 		seal: SyncHook<[]>;
@@ -4278,23 +3771,23 @@ declare class Compilation {
 		 * inspect, analyze, and/or modify the chunk graph.
 		 */
 		afterChunks: SyncHook<[Iterable<Chunk>]>;
-		optimizeDependencies: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeDependencies: SyncHook<[Iterable<Module>]>;
+		optimizeDependencies: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeDependencies: SyncHook<[Iterable<Built>]>;
 		optimize: SyncHook<[]>;
-		optimizeModules: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeModules: SyncHook<[Iterable<Module>]>;
+		optimizeModules: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeModules: SyncHook<[Iterable<Built>]>;
 		optimizeChunks: SyncBailHook<
 			[Iterable<Chunk>, ChunkGroup[]],
 			boolean | void
 		>;
 		afterOptimizeChunks: SyncHook<[Iterable<Chunk>, ChunkGroup[]]>;
-		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Module>]>;
-		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Built>]>;
+		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		optimizeChunkModules: AsyncSeriesBailHook<
-			[Iterable<Chunk>, Iterable<Module>],
+			[Iterable<Chunk>, Iterable<Built>],
 			void
 		>;
-		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		shouldRecord: SyncBailHook<[], boolean | void>;
 		additionalChunkRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -4303,31 +3796,34 @@ declare class Compilation {
 			SyncBailHook<[Chunk, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalModuleRuntimeRequirements: SyncHook<
-			[Module, Set<string>, RuntimeRequirementsContext]
+			[Built, Set<string>, RuntimeRequirementsContext]
 		>;
 		runtimeRequirementInModule: HookMap<
-			SyncBailHook<[Module, Set<string>, RuntimeRequirementsContext], void>
+			SyncBailHook<[Built, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalTreeRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
 		>;
 		runtimeRequirementInTree: HookMap<
-			SyncBailHook<[Chunk, Set<string>, RuntimeRequirementsContext], void>
+			SyncBailHook<
+				[Chunk, Set<string>, RuntimeRequirementsContext],
+				boolean | void
+			>
 		>;
 		runtimeModule: SyncHook<[RuntimeModule, Chunk]>;
-		reviveModules: SyncHook<[Iterable<Module>, Records]>;
-		beforeModuleIds: SyncHook<[Iterable<Module>]>;
-		moduleIds: SyncHook<[Iterable<Module>]>;
-		optimizeModuleIds: SyncHook<[Iterable<Module>]>;
-		afterOptimizeModuleIds: SyncHook<[Iterable<Module>]>;
+		reviveModules: SyncHook<[Iterable<Built>, Records]>;
+		beforeModuleIds: SyncHook<[Iterable<Built>]>;
+		moduleIds: SyncHook<[Iterable<Built>]>;
+		optimizeModuleIds: SyncHook<[Iterable<Built>]>;
+		afterOptimizeModuleIds: SyncHook<[Iterable<Built>]>;
 		reviveChunks: SyncHook<[Iterable<Chunk>, Records]>;
 		beforeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		chunkIds: SyncHook<[Iterable<Chunk>]>;
 		optimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		afterOptimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
-		recordModules: SyncHook<[Iterable<Module>, Records]>;
+		recordModules: SyncHook<[Iterable<Built>, Records]>;
 		recordChunks: SyncHook<[Iterable<Chunk>, Records]>;
-		optimizeCodeGeneration: SyncHook<[Iterable<Module>]>;
+		optimizeCodeGeneration: SyncHook<[Iterable<Built>]>;
 		beforeModuleHash: SyncHook<[]>;
 		afterModuleHash: SyncHook<[]>;
 		beforeCodeGeneration: SyncHook<[]>;
@@ -4348,14 +3844,14 @@ declare class Compilation {
 		additionalChunkAssets: FakeHook<
 			Pick<
 				AsyncSeriesHook<[Set<Chunk>]>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		/**
 		 * @deprecated
 		 */
 		additionalAssets: FakeHook<
-			Pick<AsyncSeriesHook<[]>, "name" | "tapAsync" | "tapPromise" | "tap">
+			Pick<AsyncSeriesHook<[]>, "name" | "tap" | "tapAsync" | "tapPromise">
 		>;
 		/**
 		 * @deprecated
@@ -4363,7 +3859,7 @@ declare class Compilation {
 		optimizeChunkAssets: FakeHook<
 			Pick<
 				AsyncSeriesHook<[Set<Chunk>]>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		/**
@@ -4372,7 +3868,7 @@ declare class Compilation {
 		afterOptimizeChunkAssets: FakeHook<
 			Pick<
 				AsyncSeriesHook<[Set<Chunk>]>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		/**
@@ -4431,7 +3927,7 @@ declare class Compilation {
 		 * @since 5.113.0
 		 */
 		chunkHashDependencies: SyncHook<[Chunk, Set<Chunk>]>;
-		moduleAsset: SyncHook<[Module, string]>;
+		moduleAsset: SyncHook<[Built, string]>;
 		chunkAsset: SyncHook<[Chunk, string]>;
 		assetPath: SyncWaterfallHook<
 			[string, PathData, undefined | AssetInfo],
@@ -4468,8 +3964,23 @@ declare class Compilation {
 	compilerPath: string;
 	logger: Logger;
 	options: WebpackOptionsNormalizedWithDefaults;
+
+	/**
+	 * use `compilation.options.output` instead
+	 * @deprecated
+	 */
 	outputOptions: OutputNormalizedWithDefaults;
+
+	/**
+	 * use `compilation.options.bail` instead
+	 * @deprecated
+	 */
 	bail: boolean;
+
+	/**
+	 * use `compilation.options.profile` instead
+	 * @deprecated
+	 */
 	profile: boolean;
 	params: CompilationParams;
 	mainTemplate: MainTemplate;
@@ -4844,8 +4355,6 @@ declare class Compilation {
 	 */
 	getChunkHashDependencies(chunk: Chunk): ReadonlySet<Chunk>;
 	createHash(): CodeGenerationJob[];
-	fullHash?: string;
-	hash?: string;
 
 	/**
 	 * Processes the provided file.
@@ -4944,14 +4453,16 @@ declare class Compilation {
 	): Compiler;
 
 	/**
-	 * Processes the provided module.
+	 * Processes the provided module. A caller names the type of its exports on
+	 * the callback, as in `(err, result?: ExecuteModuleResult<MyExports> | null) => {}`;
+	 * the method itself stays non-generic, so code replacing it keeps its types.
 	 */
 	executeModule(
 		module: Module,
 		options: ExecuteModuleOptions,
 		callback: (
 			err?: null | WebpackError,
-			result?: null | ExecuteModuleResult
+			result?: null | ExecuteModuleResult<any>
 		) => void
 	): void;
 	checkConstraints(): void;
@@ -5134,13 +4645,28 @@ declare class Compiler {
 	name?: string;
 	parentCompilation?: Compilation;
 	root: Compiler;
+
+	/**
+	 * use `compiler.root.options.output.path` instead
+	 * @deprecated
+	 */
 	outputPath: string;
 	watching?: Watching;
 	outputFileSystem: null | OutputFileSystem;
 	intermediateFileSystem: null | IntermediateFileSystem;
 	inputFileSystem: null | InputFileSystem;
 	watchFileSystem: null | WatchFileSystem;
+
+	/**
+	 * use `compiler.options.recordsInputPath` instead
+	 * @deprecated
+	 */
 	recordsInputPath: null | string;
+
+	/**
+	 * use `compiler.options.recordsOutputPath` instead
+	 * @deprecated
+	 */
 	recordsOutputPath: null | string;
 	records: Records;
 	managedPaths: Set<string | RegExp>;
@@ -5191,6 +4717,15 @@ declare class Compiler {
 	 * Gets infrastructure logger.
 	 */
 	getInfrastructureLogger(name: string | (() => string)): Logger;
+
+	/**
+	 * Returns a compiler watcher.
+	 */
+
+	/**
+	 * Returns a compiler watcher whose build results are read with `for await (const stats of watching)`.
+	 */
+	watch(watchOptions: WatchOptions): Watching;
 
 	/**
 	 * Returns a compiler watcher.
@@ -5277,11 +4812,18 @@ declare class Compiler {
 	compile(callback: CallbackWebpack<Compilation, void>): void;
 
 	/**
+	 * Returns the compiler's pool: threads with `experiments.threads`, otherwise calls run directly on the main thread, so callers keep one code path.
+	 * @since 5.114.0
+	 * @experimental
+	 */
+	getWorkerPool(): WorkerPool;
+
+	/**
 	 * Returns a worker bound to `workerPath`. The pool behind it is shared by the compiler and ended on close. Without `experiments.threads`, calls run directly on the main thread unless `options.numWorkers` asks for threads; without `worker_threads`, they always do.
 	 * @since 5.113.0
 	 * @experimental
 	 */
-	worker<M extends WorkerModule = WorkerDefaultModule>(
+	worker<M extends Record<string, unknown> = WorkerDefaultModule>(
 		workerPath: string | URL,
 		options?: WorkerOptions
 	): Worker<M>;
@@ -5312,12 +4854,12 @@ type ComplexSerializableType =
 	| number
 	| bigint
 	| boolean
-	| object
 	| Buffer
+	| SerializedObject
 	| (() => ComplexSerializableType[] | Promise<ComplexSerializableType[]>);
 
 /**
- * terser's compress options, defaulted, as the compressor reads them.
+ * The compress options, defaulted, as the compressor reads them.
  */
 declare interface CompressOptions {
 	/**
@@ -5454,6 +4996,16 @@ declare interface CompressOptions {
 	 * whether unsafe transforms run
 	 */
 	unsafe: boolean;
+
+	/**
+	 * whether a function reading none of its own `this` or `arguments` prints as an arrow, which `new` cannot call
+	 */
+	unsafeArrows: boolean;
+
+	/**
+	 * whether a constant holding a regular expression prints that expression at each read, a new object each time
+	 */
+	unsafeRegexp: boolean;
 
 	/**
 	 * whether `unsafe` drops the description a symbol is called with
@@ -5861,12 +5413,12 @@ declare interface Configuration {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url";
@@ -6026,8 +5578,49 @@ declare interface Configuration {
 	 */
 	watchOptions?: WatchOptions;
 }
+declare interface ConfigurationArgv {
+	[index: string]: ConfigurationArgvValue;
+	env: exports.ConfigurationEnv;
+}
+type ConfigurationArgvValue =
+	| undefined
+	| string
+	| number
+	| boolean
+	| RegExp
+	| exports.ConfigurationEnv
+	| Value[];
+type ConfigurationEnvValue =
+	undefined | string | boolean | { [index: string]: ConfigurationEnvValue };
+
+/**
+ * Function style configuration, called with the `--env` values and CLI arguments.
+ * A configuration may name narrower types for them, as the arguments it expects.
+ */
+declare interface ConfigurationFactoryDefineConfigObject_1<
+	E = exports.ConfigurationEnv,
+	A = ConfigurationArgv
+> {
+	(env: E, argv: A): MaybePromise<Configuration | MultiConfiguration>;
+}
+declare interface ConfigurationFactoryDefineConfigObject_2<
+	E = exports.ConfigurationEnv,
+	A = ConfigurationArgv
+> {
+	(env: E, argv: A): MaybePromise<Configuration | MultiConfiguration>;
+}
 type ConnectionState =
 	boolean | typeof CIRCULAR_CONNECTION | typeof TRANSITIVE_ONLY;
+
+/**
+ * The data a const binding is tagged with: its value, when inlined.
+ */
+declare interface ConstBindingData {
+	/**
+	 * the inlined value
+	 */
+	value?: InlinedValue;
+}
 declare class ConstDependency extends NullDependency {
 	/**
 	 * Creates an instance of ConstDependency.
@@ -6097,6 +5690,7 @@ declare class ConstDependency extends NullDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -6118,7 +5712,7 @@ declare class ConstDependencyTemplate extends NullDependencyTemplate {
 /**
  * A class a serializer can be registered for; it finds one by an object's.
  */
-type Constructor = abstract new (...params: never[]) => object;
+type Constructor = abstract new (...params: never[]) => SerializedObject;
 declare class ConsumeSharedPlugin {
 	/**
 	 * Creates an instance of ConsumeSharedPlugin.
@@ -6200,6 +5794,22 @@ declare interface ConsumesObject {
 	[index: string]: ConsumesObjectValue;
 }
 type ConsumesObjectValue = string | ConsumesConfig;
+declare interface ContainerDoc {
+	/**
+	 * the layout command
+	 */
+	type: "group" | "indent";
+
+	/**
+	 * the nested document
+	 */
+	contents: Doc;
+
+	/**
+	 * the named group's identity
+	 */
+	id?: symbol;
+}
 type ContainerOptionsFormat<T> = Item<T> | (string | Item<T>)[];
 declare class ContainerPlugin {
 	/**
@@ -6316,7 +5926,7 @@ declare interface ContextHash {
 	symlinks?: Set<string>;
 }
 type ContextMode =
-	"eager" | "weak" | "lazy" | "lazy-once" | "sync" | "async-weak";
+	"sync" | "eager" | "weak" | "lazy" | "lazy-once" | "async-weak";
 type ContextModuleBuildInfo = exports.KnownBuildInfo &
 	Record<string, any> &
 	exports.KnownContextModuleBuildInfo;
@@ -6337,7 +5947,7 @@ declare abstract class ContextModuleFactory extends ModuleFactory {
 					[ContextAlternativeRequest[]],
 					ContextAlternativeRequest[]
 				>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		alternativeRequests: AsyncSeriesWaterfallHook<
@@ -6466,6 +6076,11 @@ declare interface ContextResolveData {
 	missingDependencies: LazySet<string>;
 	contextDependencies: LazySet<string>;
 	dependencies: ContextDependency[];
+
+	/**
+	 * the module that requested the context
+	 */
+	issuer?: string;
 }
 type ContextResolver = KnownContext & Record<any, any>;
 type ContextTimestamp =
@@ -6661,7 +6276,7 @@ type CreateGeneratorHook<T extends string> =
 				[exports.ParsersAndGeneratorsByModuleType[T][3]],
 				exports.ParsersAndGeneratorsByModuleType[T][2]
 			>
-		: SyncBailHook<[GeneratorOptions], Generator>;
+		: SyncBailHook<[RuleSetGeneratorOptions], Generator>;
 
 /**
  * The `createGenerator` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -6672,7 +6287,7 @@ declare interface CreateGeneratorHookMap {
 	get<T extends string>(key: T): undefined | CreateGeneratorHook<T>;
 	intercept(
 		interceptor: HookMapInterceptor<
-			SyncBailHook<[GeneratorOptions], Generator>,
+			SyncBailHook<[RuleSetGeneratorOptions], Generator>,
 			string
 		>
 	): void;
@@ -6683,7 +6298,7 @@ type CreateParserHook<T extends string> =
 				[exports.ParsersAndGeneratorsByModuleType[T][1]],
 				exports.ParsersAndGeneratorsByModuleType[T][0]
 			>
-		: SyncBailHook<[ParserOptions], Parser>;
+		: SyncBailHook<[RuleSetParserOptions], Parser>;
 
 /**
  * The `createParser` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -6694,7 +6309,7 @@ declare interface CreateParserHookMap {
 	get<T extends string>(key: T): undefined | CreateParserHook<T>;
 	intercept(
 		interceptor: HookMapInterceptor<
-			SyncBailHook<[ParserOptions], Parser>,
+			SyncBailHook<[RuleSetParserOptions], Parser>,
 			string
 		>
 	): void;
@@ -6822,9 +6437,9 @@ declare interface CssAutoOrModuleParserOptions {
 }
 type CssComponentValueType =
 	| 1
-	| 2
-	| 3
 	| 4
+	| 3
+	| 2
 	| 5
 	| 6
 	| 7
@@ -6914,7 +6529,7 @@ declare abstract class CssGenerator extends Generator<CssNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: CssNormalModule,
+		module: Built<CssNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -6941,7 +6556,7 @@ declare interface CssImportDependencyMeta {
 	sheet?: boolean;
 }
 type CssLayer = undefined | string;
-type CssListField = 1 | 2 | 3 | 4;
+type CssListField = 1 | 4 | 3 | 2;
 declare class CssLoadingRuntimeModule extends RuntimeModule {
 	constructor(runtimeRequirements: ReadonlySet<string>);
 	static getCompilationHooks: (compilation: Compilation) => {
@@ -6990,8 +6605,8 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -7005,11 +6620,11 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 	 */
 	static getSourceBasicTypes(module: Module): ReadonlySet<string>;
 }
-declare abstract class CssModule extends NormalModule {
+declare abstract class CssModule extends NormalModule<CssModuleState> {
 	cssLayer: CssLayer;
 	supports: Supports;
 	media: Media;
-	inheritance?: [CssLayer, Supports, Media][];
+	inheritance?: [CssLayer, Supports, Media, undefined | string][];
 	exportType?: "link" | "text" | "css-style-sheet" | "style";
 }
 type CssModuleBuildInfo = exports.KnownBuildInfo &
@@ -7165,6 +6780,10 @@ declare interface CssModuleParserOptions {
 	 */
 	urlHints?: UrlHintRule[];
 }
+type CssModuleState = ModuleState & { buildInfo: NormalModuleBuildInfo } & {
+	buildInfo: CssModuleBuildInfo;
+	buildMeta: CssModuleBuildMeta;
+};
 declare class CssModulesPlugin {
 	constructor();
 
@@ -7338,8 +6957,8 @@ type CssNodePath<T = number, S = undefined> = Omit<
 					"21": never;
 					"22": 2;
 					"23": 2;
-					"24": 1 | 3 | 4;
-					"25": 1 | 3 | 4;
+					"24": 1 | 4 | 3;
+					"25": 1 | 4 | 3;
 					"26": 4;
 					"27": never;
 					"28": never;
@@ -7384,8 +7003,8 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"21": never;
 				"22": 2;
 				"23": 2;
-				"24": 1 | 3 | 4;
-				"25": 1 | 3 | 4;
+				"24": 1 | 4 | 3;
+				"25": 1 | 4 | 3;
 				"26": 4;
 				"27": never;
 				"28": never;
@@ -7425,8 +7044,8 @@ type CssNodePath<T = number, S = undefined> = Omit<
 					"21": never;
 					"22": 2;
 					"23": 2;
-					"24": 1 | 3 | 4;
-					"25": 1 | 3 | 4;
+					"24": 1 | 4 | 3;
+					"25": 1 | 4 | 3;
 					"26": 4;
 					"27": never;
 					"28": never;
@@ -7478,7 +7097,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 4
+			1 | 4 | 2
 		>,
 		n?: R
 	): boolean;
@@ -7488,16 +7107,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7515,7 +7134,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): null | [number, number];
@@ -7525,16 +7144,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7552,7 +7171,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -7562,16 +7181,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7589,7 +7208,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -7599,16 +7218,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7626,16 +7245,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): null | string;
 };
 type CssNodeType =
 	| 1
-	| 2
-	| 3
 	| 4
+	| 3
+	| 2
 	| 5
 	| 6
 	| 7
@@ -7681,7 +7300,7 @@ declare interface CssParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class CssParser extends Parser<BuiltCssModule> {
+declare abstract class CssParser extends Parser<CssNormalModule> {
 	defaultMode: "global" | "auto" | "local" | "pure";
 	selectorNames: boolean;
 	options: {
@@ -7837,9 +7456,9 @@ declare interface CssParserOptions {
 declare interface CssParts {
 	types: CssNodeType;
 	field: CssListField;
-	flag: 1 | 2 | 4;
-	part: 1 | 2 | 3;
-	text: 1 | 2 | 3;
+	flag: 1 | 4 | 2;
+	part: 1 | 3 | 2;
+	text: 1 | 3 | 2;
 	fields: {
 		"1": never;
 		"2": 2;
@@ -7864,8 +7483,8 @@ declare interface CssParts {
 		"21": never;
 		"22": 2;
 		"23": 2;
-		"24": 1 | 3 | 4;
-		"25": 1 | 3 | 4;
+		"24": 1 | 4 | 3;
+		"25": 1 | 4 | 3;
 		"26": 4;
 		"27": never;
 		"28": never;
@@ -7903,16 +7522,16 @@ declare interface CssParts {
 	parts: {
 		"1": never;
 		"2": 1;
-		"3": never;
-		"4": never;
-		"5": never;
-		"6": never;
+		"3": 1;
+		"4": 1;
+		"5": 2;
+		"6": 2;
 		"7": 2;
 		"8": never;
 		"9": never;
-		"10": never;
-		"11": never;
-		"12": 1;
+		"10": 2;
+		"11": 2;
+		"12": 1 | 2;
 		"13": never;
 		"14": never;
 		"15": never;
@@ -7933,16 +7552,16 @@ declare interface CssParts {
 	texts: {
 		"1": never;
 		"2": 1;
-		"3": never;
-		"4": never;
-		"5": never;
-		"6": never;
+		"3": 1;
+		"4": 1;
+		"5": 2;
+		"6": 2;
 		"7": 2;
 		"8": never;
 		"9": never;
-		"10": never;
-		"11": never;
-		"12": 1;
+		"10": 2;
+		"11": 2;
+		"12": 1 | 2;
 		"13": never;
 		"14": never;
 		"15": never;
@@ -7976,14 +7595,9 @@ declare interface CssParts {
  */
 declare interface CssPrintOptions {
 	/**
-	 * `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
+	 * `"always"` when it is read in UTF-16 unless told, so `@charset "UTF-8"` is written whatever it holds; `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
 	 */
-	charset?: false | "auto";
-
-	/**
-	 * what the target can read (the CSS entries of `output.environment`), so a spelling it would not understand is never reached for; only read while printing, and an absent entry means the modern spelling is available
-	 */
-	environment?: CssEnvironment;
+	charset?: false | "auto" | "always";
 
 	/**
 	 * renders source this stylesheet embeds: the payload of a `url()` `data:` URL whose media type names a language webpack knows (SVG, CSS, HTML, JSON, JavaScript). Absent, a data URL is emitted exactly as written
@@ -7992,6 +7606,11 @@ declare interface CssPrintOptions {
 		source: string,
 		info: { type: string; hostType: string }
 	) => undefined | string;
+
+	/**
+	 * what the target can read (the CSS entries of `output.environment`), so a spelling it would not understand is never reached for; only read while printing, and an absent entry means the modern spelling is available
+	 */
+	environment?: CssEnvironment;
 
 	/**
 	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
@@ -8062,6 +7681,16 @@ declare interface CssPrintOptions {
 }
 declare interface CssProcessOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * shared loc converter (default a fresh one over the input)
 	 */
 	locConverter?: LocConverter;
@@ -8083,9 +7712,14 @@ declare interface CssProcessOptions {
 	recurseBlocks?: boolean;
 
 	/**
-	 * which top-level production to consume the source as (see `TOP_LEVEL_CONSUMERS`): `"stylesheet"` (default) or `"block-contents"` (a block's contents, e.g. an HTML `style` attribute)
+	 * which top-level production to consume the source as: `"stylesheet"` (default) or `"block-contents"` (a block's contents, e.g. an HTML `style` attribute)
 	 */
 	as?: "stylesheet" | "block-contents";
+
+	/**
+	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as the print these options name would parse it, so print it with the same `mode` and `declareCharset`. The caller releases it
+	 */
+	tree?: boolean;
 
 	/**
 	 * what the grammar may leave un-materialized to go faster - safe only for parts nothing reads in the active parse; default skip nothing. Ignored while printing (`mode`), which needs every node
@@ -8113,9 +7747,9 @@ declare interface CssProcessOptions {
 	declareCharset?: boolean;
 
 	/**
-	 * `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
+	 * `"always"` when it is read in UTF-16 unless told, so `@charset "UTF-8"` is written whatever it holds; `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
 	 */
-	charset?: false | "auto";
+	charset?: false | "auto" | "always";
 
 	/**
 	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
@@ -8141,6 +7775,11 @@ declare interface CssProcessOptions {
 	 * shorten a custom property's value the way any other value is shortened (`--x:#ffffff` -> `#fff`); off by default because `getPropertyValue()` hands that text back, and only read while printing. What it may rewrite is what any other value's tokens may be, a color in a substitution's fallback included - that being the property's value rather than the function's own argument
 	 */
 	rewriteCustomProperties?: boolean;
+
+	/**
+	 * spaces before generated beautify lines when embedded (default 0)
+	 */
+	initialIndent?: number;
 
 	/**
 	 * renders source this stylesheet embeds: the payload of a `url()` `data:` URL whose media type names a language webpack knows (SVG, CSS, HTML, JSON, JavaScript). Absent, a data URL is emitted exactly as written
@@ -8210,7 +7849,9 @@ declare class CssSourceProcessor<TState = undefined> extends SourceProcessor<
 	CssVisitorMap<TState>
 > {
 	constructor();
+	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -8219,10 +7860,9 @@ declare class CssSourceProcessor<TState = undefined> extends SourceProcessor<
 }
 
 /**
- * One parsed stylesheet and the state of the walk and print reading it: the
- * node and list columns, the streaming frames, the per-run options and caches.
- * `S` is the tree being read; a run a visitor or renderer starts parks it in a
- * spare (see `swapTrees`), so the outer run finds it untouched.
+ * The state of the walk and print reading one stylesheet: the streaming frames,
+ * the per-run options and caches; the columns are its `SyntaxTree`. A run a
+ * visitor or renderer starts parks it in a spare (see `swapTrees`).
  * @experimental exposed as `webpack.css.syntax.parser.Parser`; unstable API
  */
 declare class CssSyntaxParser extends CssTokenizer {
@@ -8234,6 +7874,7 @@ declare class CssSyntaxParser extends CssTokenizer {
  * defaulting to the node the walk is at; outside a walk it is `A`, read by
  * passing the node a parse returned. Every field `CssParser` reads goes through
  * it, with `n` an integer node id into the columns, so the storage stays behind it.
+ * @experimental exposed through `webpack.css.syntax.SourceProcessor`; unstable API
  */
 declare abstract class CssSyntaxPath {
 	get node(): number;
@@ -8251,16 +7892,52 @@ declare abstract class CssSyntaxPath {
 	stop(): void;
 
 	/**
-	 * Print the current node as `text` in place of what the printer writes; on a
-	 * walk that prints nothing, or on a comment, it does nothing. What holds the
-	 * node then prints its children's text as they printed, without the rewrites.
+	 * Sets a declaration's, at-rule's or function's name, or a dimension's
+	 * unit, which later reads return and the print writes.
 	 */
-	replace(text: string): void;
+	setName(name: string, n?: number): void;
 
 	/**
-	 * Print nothing for the current node, as `replace("")`.
+	 * Sets a token's value, as `value` reads it: text for an ident, string,
+	 * hash, url or delim, a number for a number, percentage or dimension.
 	 */
-	remove(): void;
+	setValue(value: string | number, n?: number): void;
+
+	/**
+	 * Sets or clears a declaration's `important`; a token's type flags follow
+	 * from its text.
+	 */
+	setFlag(flag: number, on: boolean, n?: number): void;
+
+	/**
+	 * CSS nodes have no text beyond their name and value, so this throws.
+	 */
+	setText(part: number, text: string, n?: number): void;
+
+	/**
+	 * Puts nodes where the node is, text parsed as what the field holding it
+	 * takes; the walk visits them, and the node leaves the tree.
+	 */
+	replaceWith(
+		replacement: string | number | (string | number)[],
+		n?: number
+	): number[];
+
+	/**
+	 * Inserts nodes just before or after the node, or at the end of one of its
+	 * fields; the walk visits them.
+	 */
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		n?: number
+	): number[];
+
+	/**
+	 * Takes the node out of the tree; it reads as before until its top-level
+	 * node is printed.
+	 */
+	remove(n?: number): void;
 
 	/**
 	 * A top-level rule and a comment have none; a hash within a declaration is
@@ -8286,6 +7963,23 @@ declare abstract class CssSyntaxPath {
 	 */
 	value(n?: number): string | number;
 	name(n?: number): string;
+
+	/**
+	 * A walk reuses node ids, so a node outlives its run only as this number. A
+	 * kept tree numbers its comments after its other nodes.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 
 	/**
 	 * A rule's children are its prelude; its block is read with {@link field}.
@@ -8319,6 +8013,47 @@ declare abstract class CssSyntaxPath {
 	 * Escapes stay as written; `name` and `value` read them resolved.
 	 */
 	textOf(part: number, n?: number): null | string;
+}
+
+/**
+ * The node and list columns one parse writes: the stylesheet as typed-array
+ * columns indexed by node id. `T` is the tree being read; a nested run parks
+ * it in a spare beside the parser's (see `swapTrees`).
+ */
+declare abstract class CssSyntaxTree {
+	/**
+	 * Hand the columns back once nothing reads the tree: the next take refills
+	 * `T` with small ones, and large ones are let go.
+	 */
+	release(): void;
+}
+declare interface CssTokenCallbacks {
+	/**
+	 * each token but a comment, as `readToken` fills it; the object is reused, so read it before returning
+	 */
+	token?: (input: string, token: MutableToken) => void;
+
+	/**
+	 * each comment, with its text's range (to the end where it is not closed)
+	 */
+	comment?: (
+		input: string,
+		start: number,
+		end: number,
+		dataStart: number,
+		dataEnd: number
+	) => void;
+
+	/**
+	 * each parse error the tokenizer (CSS Syntax Level 3 §4) finds, as `CssParseOptions` has it
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
 }
 
 /**
@@ -8459,7 +8194,7 @@ declare interface CssTransformOptions {
 	rewriteEscapes?: boolean;
 
 	/**
-	 * which comments survive: `"some"` (the default) the ones that carry something, `true` / `"all"` every one, `false` none, or the ones a pattern matches / a predicate accepts, over the comment's own text
+	 * which comments survive: `"some"` (the minify default) the ones that carry something, `true` / `"all"` (the beautify default) every one, `false` none, or the ones a pattern matches / a predicate accepts, over the comment's own text
 	 */
 	comments?: string | boolean | RegExp | ((comment: string) => boolean);
 
@@ -8713,7 +8448,7 @@ declare interface CssVisitorMap<S = undefined> {
 				exit?: VisitorFn<CssNodePath<28, S>>;
 		  };
 }
-type Declaration = FunctionDeclaration | VariableDeclaration | ClassDeclaration;
+type Declaration = ClassDeclaration | FunctionDeclaration | VariableDeclaration;
 declare interface DecodedEntitiesWithMap {
 	text: string;
 	map?: number[];
@@ -8723,11 +8458,7 @@ declare interface DefaultHandlerOptions {
 	estimatedTime?: boolean;
 	phaseTimings?: boolean;
 }
-type DeferredEmbeddedSource = DeferredWrite & {
-	type: string;
-	hostType: string;
-	as?: string;
-};
+type DeferredEmbeddedSource = DeferredWrite & EmbeddedPrintInfo;
 
 /**
  * One write the print left a marker for, collected into the `deferEmbeddedSource`
@@ -8746,25 +8477,25 @@ declare interface DeferredWrite {
 type DefineConfigInput =
 	| Configuration
 	| MultiConfiguration
-	| ((
-			env: Record<string, any>,
-			argv: Record<string, any>
-	  ) => MaybePromise<Configuration | MultiConfiguration>)
-	| ((
-			env: Record<string, any>,
-			argv: Record<string, any>
-	  ) => MaybePromise<Configuration | MultiConfiguration>)[]
+	| ConfigurationFactoryDefineConfigObject_1<
+			exports.ConfigurationEnv,
+			ConfigurationArgv
+	  >
+	| ConfigurationFactoryDefineConfigObject_1<
+			exports.ConfigurationEnv,
+			ConfigurationArgv
+	  >[]
 	| Promise<
 			| Configuration
 			| MultiConfiguration
-			| ((
-					env: Record<string, any>,
-					argv: Record<string, any>
-			  ) => MaybePromise<Configuration | MultiConfiguration>)
-			| ((
-					env: Record<string, any>,
-					argv: Record<string, any>
-			  ) => MaybePromise<Configuration | MultiConfiguration>)[]
+			| ConfigurationFactoryDefineConfigObject_1<
+					exports.ConfigurationEnv,
+					ConfigurationArgv
+			  >
+			| ConfigurationFactoryDefineConfigObject_1<
+					exports.ConfigurationEnv,
+					ConfigurationArgv
+			  >[]
 	  >;
 declare class DefinePlugin {
 	/**
@@ -8889,12 +8620,12 @@ declare abstract class DependenciesBlock {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_3): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_2): void;
 }
 
 /**
@@ -8941,6 +8672,12 @@ declare class Dependency {
 	): void;
 
 	/**
+	 * Whether the dependency starts and ends where `loc` does, compared
+	 * without building its `loc` object.
+	 */
+	isLocatedAt(loc: RealDependencyLocation): boolean;
+
+	/**
 	 * Updates loc from a source location plus an explicit index, without
 	 * materializing the `loc` object (keeps `get loc` lazy). Replaces the
 	 * `dep.loc = Object.create(loc); dep.loc.index = i` pattern, which both
@@ -8978,6 +8715,7 @@ declare class Dependency {
 			| "esm-compatibility"
 			| "commonjs-require"
 			| "commonjs-export-require"
+			| "import-meta-resolve"
 			| "html-source"
 			| "html-entry"
 			| "html-inline-style"
@@ -9092,12 +8830,12 @@ declare class Dependency {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_3): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_2): void;
 	module: void;
 	get disconnect(): void;
 
@@ -9156,6 +8894,7 @@ declare class Dependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -9692,7 +9431,7 @@ declare interface DllReferencePluginOptionsContentValue {
 	/**
 	 * Meta information about the module.
 	 */
-	buildMeta?: { [index: string]: any };
+	buildMeta?: JsonObjectFs;
 
 	/**
 	 * Information about the provided exports of the module.
@@ -9731,6 +9470,20 @@ declare interface DllReferencePluginOptionsManifest {
 		| "jsonp"
 		| "system";
 }
+type Doc =
+	| string
+	| DocArray
+	| ContainerDoc
+	| LineDoc
+	| LabelDoc
+	| IfBreakDoc
+	| FillDoc
+	| LineSuffixDoc
+	| BoundaryDoc;
+declare interface DocArray {
+	[index: number]: Doc;
+	length: number;
+}
 declare class DotenvPlugin {
 	/**
 	 * Creates an instance of DotenvPlugin.
@@ -9765,7 +9518,7 @@ declare interface DotenvPluginOptions {
 }
 
 /**
- * terser's `mangle` options, as terser's `minify` defaults them.
+ * `mangle` options, as `minify` defaults them.
  */
 declare interface DriverMangleOptions {
 	/**
@@ -9848,6 +9601,24 @@ declare class DynamicEntryPlugin {
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
+}
+
+/**
+ * The tag data of a binding a dynamic `import()` resolves to.
+ */
+declare abstract class DynamicImportSettings {
+	references: (string[] | ReferencedCall)[];
+
+	/**
+	 * The `import()` expression's id in the parse.
+	 */
+	node: number;
+
+	/**
+	 * use `node`, the expression's id
+	 * @deprecated
+	 */
+	get expression(): ImportExpressionJavascriptParser;
 }
 
 /**
@@ -9998,6 +9769,7 @@ declare class ESMImportDependency extends ModuleDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -10175,6 +9947,277 @@ type EcmaVersion =
 	| 2025
 	| 2026
 	| "latest";
+
+/**
+ * The edits a language's `path` makes, alike in every language: nodes put in
+ * place of one, beside it or at the end of a field, or taken out, and the walk
+ * taking each edit up as Babel's does. The language gives the tree's reads and
+ * writes and its walk's steps as an {@link EditableTree}.
+ */
+declare class EditContext {
+	constructor(tree: EditableTree, parents: number[]);
+	tree: EditableTree;
+	parents: number[];
+	marks: null | Uint8Array;
+	holders: null | Int32Array;
+
+	/**
+	 * Forgets the walk's edits, at its start and end.
+	 */
+	reset(): void;
+	error(message: string): Error;
+	describe(node: number): string;
+
+	/**
+	 * Reads where the walk is with every node, on its first edit: the nodes it
+	 * left behind are done, the ones it is inside entered, and each node's
+	 * holder read off the tree.
+	 */
+	start(): void;
+	holderOf(node: number): number;
+	isPrinted(node: number): boolean;
+	isWalking(node: number): boolean;
+	isLeft(node: number): boolean;
+
+	/**
+	 * Reads the nodes a parse added, ids `first` to `last`: the columns grow
+	 * to hold them, and each one's children are its.
+	 */
+	added(first: number, last: number): void;
+	checkNode(node: number): void;
+
+	/**
+	 * Throws where the output holds the node, or some of it, already.
+	 */
+	checkWritable(node: number, own?: boolean): void;
+	locate(node: number): { container: number; field: number; index: number };
+	replaceWith(
+		replacement: string | number | (string | number)[],
+		node: number
+	): number[];
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		node: number
+	): number[];
+	remove(node: number): void;
+
+	/**
+	 * Walks the items an edit left in a field that the walk has not reached,
+	 * for a language whose own walk goes on once edits begin, reading the
+	 * marks: the items are read again where an edit adds to the node meanwhile.
+	 */
+	walkRest(
+		node: number,
+		field: number,
+		walk: (item: number, index: number) => void
+	): void;
+
+	/**
+	 * Marks a node the walk enters, or with `done` leaves, once edits begin.
+	 */
+	mark(node: number, done: boolean): void;
+
+	/**
+	 * Where the first edit leaves the walk, thrown to unwind it so that
+	 * {@link resume} takes it up again.
+	 */
+	unwind(
+		node: number,
+		exiting: boolean,
+		descends: boolean
+	): { node: number; exiting: boolean; descends: boolean };
+	isUnwind(thrown: unknown): boolean;
+
+	/**
+	 * Takes the walk up again from the root, after {@link unwind}: the nodes it
+	 * was inside are resumed past their `enter` visitors, as the marks read.
+	 */
+	resume(): void;
+}
+type EditPlace = "before" | "end" | "after" | "replace";
+
+/**
+ * What a language's tree and walk give the edits {@link EditContext} makes:
+ * where a node stands, its fields written, text parsed into nodes, and the
+ * walk's steps, which the context takes over once a visitor edits.
+ */
+declare interface EditableTree {
+	/**
+	 * the language, which opens every error
+	 */
+	language: string;
+
+	/**
+	 * whether the print writes children out as the walk reaches them, so nodes added just behind it are walked before it goes on
+	 */
+	ordered?: boolean;
+
+	/**
+	 * the node the walk started at
+	 */
+	root: () => number;
+
+	/**
+	 * the highest node id, nodes counting from `1`
+	 */
+	size: () => number;
+
+	/**
+	 * whether an id names a node of the tree
+	 */
+	isNode: (node: number) => boolean;
+
+	/**
+	 * the node's children in walk order, as edits left them
+	 */
+	childrenOf: (node: number) => number[];
+
+	/**
+	 * the node's type, for an error
+	 */
+	typeName: (node: number) => string;
+
+	/**
+	 * a `Field`'s name, for an error
+	 */
+	fieldName: (field: number) => string;
+
+	/**
+	 * whether the node's field holds a list, throwing where its type has no such field
+	 */
+	isList: (container: number, field: number) => boolean;
+
+	/**
+	 * whether the field may hold no node
+	 */
+	isOptional: (container: number, field: number) => boolean;
+
+	/**
+	 * where the node stands in the container: its field and index, `-1` in a single-node field
+	 */
+	locate: (
+		container: number,
+		node: number
+	) => undefined | { field: number; index: number };
+
+	/**
+	 * the field's items, `0` for a hole
+	 */
+	itemsOf: (container: number, field: number) => number[];
+
+	/**
+	 * writes nodes in place of `removeCount` items from `index`, `-1` for a single-node field
+	 */
+	write: (
+		container: number,
+		field: number,
+		index: number,
+		removeCount: number,
+		items: number[]
+	) => void;
+
+	/**
+	 * parses text into nodes added to the tree, as what the field takes
+	 */
+	parse: (
+		container: number,
+		field: number,
+		text: string,
+		offset: number
+	) => number[];
+
+	/**
+	 * throws where the field would not hold `after`, `added` being the nodes the edit brings in
+	 */
+	check: (
+		container: number,
+		field: number,
+		added: number[],
+		after: number[],
+		emptied: boolean
+	) => void;
+
+	/**
+	 * where nodes an edit puts in a field stand in the input, for a language that orders children by it
+	 */
+	offsetOf?: (
+		container: number,
+		field: number,
+		near: number,
+		place: EditPlace
+	) => number;
+
+	/**
+	 * the moved nodes now stand at `offset`
+	 */
+	moved?: (nodes: number[], offset: number) => void;
+
+	/**
+	 * the node holding one the walk never visits, such as an HTML attribute
+	 */
+	holderOf?: (node: number) => number;
+
+	/**
+	 * once the output holds the node, or with `own` some of its own text, until when it could be edited
+	 */
+	written?: (node: number, own: boolean) => null | string;
+
+	/**
+	 * the node whose visitors fire
+	 */
+	current: () => number;
+
+	/**
+	 * whether they are `exit` visitors
+	 */
+	exiting: () => boolean;
+
+	/**
+	 * whether the walk prints
+	 */
+	printing: () => boolean;
+
+	/**
+	 * whether the walk stopped and prints nothing
+	 */
+	halted: () => boolean;
+
+	/**
+	 * the first edit: the walk hands over to {@link EditContext.resume}
+	 */
+	began: () => void;
+
+	/**
+	 * fires the node's `enter` visitors where it `visits`, returning whether the walk descends
+	 */
+	enter: (node: number, index: number, visits: boolean) => boolean;
+
+	/**
+	 * the node's `enter` visitors are done and it is still in the tree
+	 */
+	entered?: (node: number, descends: boolean) => void;
+
+	/**
+	 * whether a print walks what the node holds where its visitors do not descend into it
+	 */
+	opens?: (node: number) => boolean;
+
+	/**
+	 * fires the node's `exit` visitors where it `visits`
+	 */
+	exit: (node: number, index: number, visits: boolean) => void;
+
+	/**
+	 * prints the node, once the walk is done with it
+	 */
+	print: (node: number, index: number) => void;
+
+	/**
+	 * keeps where the walk is for a nested walk of added nodes, returning what puts it back
+	 */
+	suspend: () => () => void;
+}
 type Effect = EffectUse | EffectBasic;
 
 /**
@@ -10187,7 +10230,22 @@ declare interface EffectBasic {
 	 * the rule's value of the setting the effect is named for
 	 */
 	value?:
-		string | boolean | ResolveOptionsWebpackOptions | { [index: string]: any };
+		| string
+		| boolean
+		| ResolveOptionsWebpackOptions
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 }
 
 /**
@@ -10245,12 +10303,12 @@ declare class ElectronTargetPlugin {
 			| "umd2"
 			| "jsonp"
 			| "system"
+			| "asset"
 			| "amd-async"
 			| "promise"
 			| "module-import"
 			| "script"
 			| "node-commonjs"
-			| "asset"
 			| "asset-url"
 			| "css-import"
 			| "css-url"
@@ -10261,6 +10319,47 @@ declare class ElectronTargetPlugin {
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
+}
+
+/**
+ * The language, grammar and layout of an embedded body. Older callers omit
+ * layout settings; their renderer continues to minify.
+ */
+declare interface EmbeddedPrintInfo {
+	/**
+	 * the embedded language
+	 */
+	type: string;
+
+	/**
+	 * the containing language
+	 */
+	hostType: string;
+
+	/**
+	 * the embedded grammar production
+	 */
+	as?: string;
+
+	/**
+	 * the containing print's mode
+	 */
+	mode?: "beautify" | "minify";
+
+	/**
+	 * preferred embedded line width
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per indentation level
+	 */
+	tabWidth?: number;
+
+	/**
+	 * spaces before generated lines inside the host
+	 */
+	initialIndent?: number;
 }
 
 /**
@@ -10283,7 +10382,7 @@ declare interface EmbeddedSourceInfo {
 	module: Module;
 
 	/**
-	 * which of that language's productions this is, where more than one can be embedded - a `style=""` holds `"block-contents"`, an inline `<style>` an `"embedded-stylesheet"`. Absent where the language has only one
+	 * which of that language's productions this is, where more than one can be embedded - a `style=""` holds `"block-contents"`, an inline `<style>` an `"embedded-stylesheet"`, and an HTML fragment names the element it is the inner HTML of (`parser.html.as`). Absent where the language has only one
 	 */
 	as?: string;
 }
@@ -10472,6 +10571,7 @@ declare class EntryDependency extends ModuleDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -10709,10 +10809,12 @@ declare interface EntryOptionPluginHooks {
 		undefined | string
 	>;
 }
-type EntryOptions = { name?: string; worklet?: boolean } & Omit<
-	EntryDescriptionNormalized,
-	"import"
->;
+type EntryOptions = {
+	name?: string;
+	worklet?: boolean;
+	classicWorker?: boolean;
+	classicWebWorker?: boolean;
+} & Omit<EntryDescriptionNormalized, "import">;
 declare class EntryPlugin {
 	/**
 	 * An entry plugin which will handle creation of the EntryDependency
@@ -10948,6 +11050,12 @@ declare interface Environment {
 	 * @since 5.111.0
 	 */
 	topLevelAwait?: boolean;
+
+	/**
+	 * The environment supports `Uint8Array.fromBase64()`.
+	 * @since 5.114.0
+	 */
+	uint8ArrayFromBase64?: boolean;
 }
 declare class EnvironmentPlugin {
 	/**
@@ -10963,12 +11071,23 @@ declare class EnvironmentPlugin {
 	apply(compiler: Compiler): void;
 }
 type ErrorWithDetail = Error & { details?: string };
+type ErrorWithHideStack = Error & { hideStack?: boolean };
 type EstreeInput =
 	| ImportDeclaration
 	| ExportNamedDeclaration
 	| ExportAllDeclaration
 	| ImportExpressionImport
 	| UnaryExpression
+	| AssignmentProperty
+	| Property
+	| CatchClause
+	| ClassDeclaration
+	| ClassExpression
+	| ClassBody
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
 	| ArrayExpression
 	| ArrowFunctionExpression
 	| AssignmentExpression
@@ -10977,13 +11096,8 @@ type EstreeInput =
 	| SimpleCallExpression
 	| NewExpression
 	| ChainExpression
-	| ClassExpression
 	| ConditionalExpression
 	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
 	| LogicalExpression
 	| MemberExpression
 	| MetaProperty
@@ -10994,12 +11108,21 @@ type EstreeInput =
 	| ThisExpression
 	| UpdateExpression
 	| YieldExpression
-	| SpreadElement
-	| PrivateIdentifier
-	| Super
 	| FunctionDeclaration
-	| VariableDeclaration
-	| ClassDeclaration
+	| MethodDefinition
+	| ExportDefaultDeclaration
+	| ImportSpecifier
+	| ImportDefaultSpecifier
+	| ImportNamespaceSpecifier
+	| ExportSpecifier
+	| ObjectPattern
+	| ArrayPattern
+	| RestElement
+	| AssignmentPattern
+	| PrivateIdentifier
+	| Program
+	| PropertyDefinition
+	| SpreadElement
 	| ExpressionStatement
 	| BlockStatement
 	| StaticBlock
@@ -11019,25 +11142,11 @@ type EstreeInput =
 	| ForStatement
 	| ForInStatement
 	| ForOfStatement
-	| ExportDefaultDeclaration
-	| MethodDefinition
-	| PropertyDefinition
-	| VariableDeclarator
-	| Program
-	| AssignmentProperty
-	| Property
-	| CatchClause
-	| ClassBody
-	| ImportSpecifier
-	| ImportDefaultSpecifier
-	| ImportNamespaceSpecifier
-	| ExportSpecifier
-	| ObjectPattern
-	| ArrayPattern
-	| RestElement
-	| AssignmentPattern
+	| VariableDeclaration
+	| Super
 	| SwitchCase
 	| TemplateElement
+	| VariableDeclarator
 	| EstreeSource;
 
 /**
@@ -11246,8 +11355,8 @@ declare interface ExecuteModuleOptions {
 /**
  * Defines the execute module result type used by this module.
  */
-declare interface ExecuteModuleResult {
-	exports: any;
+declare interface ExecuteModuleResult<E = any> {
+	exports: E;
 	cacheable: boolean;
 
 	/**
@@ -11697,7 +11806,7 @@ type ExportModeType =
 	| "reexport-undefined"
 	| "normal-reexport"
 	| "dynamic-reexport";
-type ExportPresenceMode = 0 | 1 | 2 | 3;
+type ExportPresenceMode = 0 | 1 | 3 | 2;
 
 /**
  * Defines the export spec type used by this module.
@@ -11873,9 +11982,7 @@ declare abstract class ExportsInfo {
 	/**
 	 * Returns set of used exports, or true (when namespace object is used), or false (when unused), or null (when unknown).
 	 */
-	getUsedExports(
-		runtime: RuntimeSpec
-	): null | boolean | SortableSet<string, never>;
+	getUsedExports(runtime: RuntimeSpec): null | boolean | SortableSet<string>;
 
 	/**
 	 * Gets provided exports.
@@ -12018,6 +12125,11 @@ type ExposesObjectValue = string | ExposesConfig | string[];
 type Expression =
 	| ImportExpressionImport
 	| UnaryExpression
+	| ClassExpression
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
 	| ArrayExpression
 	| ArrowFunctionExpression
 	| AssignmentExpression
@@ -12026,13 +12138,8 @@ type Expression =
 	| SimpleCallExpression
 	| NewExpression
 	| ChainExpression
-	| ClassExpression
 	| ConditionalExpression
 	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
 	| LogicalExpression
 	| MemberExpression
 	| MetaProperty
@@ -12194,7 +12301,7 @@ declare interface ExternalItemValueWithOptions {
 	 */
 	sideEffects?: boolean;
 }
-declare class ExternalModule extends Module {
+declare class ExternalModule extends Module<ExternalModuleState> {
 	/**
 	 * Creates an instance of ExternalModule.
 	 */
@@ -12242,8 +12349,8 @@ declare class ExternalModule extends Module {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -12318,6 +12425,16 @@ declare interface ExternalModuleInfo {
 	specNamespaceObjectUsed: boolean;
 
 	/**
+	 * a `require()` call reaches the wrapped accessor, which then skips its cache
+	 */
+	uncachedAccessUsed: boolean;
+
+	/**
+	 * any other reference reaches the wrapped accessor, which then caches the module's exports
+	 */
+	cachedAccessUsed: boolean;
+
+	/**
 	 * "default-with-named" namespace
 	 */
 	interopNamespaceObjectUsed: boolean;
@@ -12365,6 +12482,7 @@ declare interface ExternalModuleInfo {
 	linkedImports?: Map<string, string>;
 }
 type ExternalModuleRequest = string | string[] | RequestRecord;
+type ExternalModuleState = ModuleState & { buildInfo: ExternalModuleBuildInfo };
 type Externals =
 	| string
 	| RegExp
@@ -12407,17 +12525,18 @@ declare class ExternalsPlugin {
 			| "umd2"
 			| "jsonp"
 			| "system"
+			| "asset"
 			| "amd-async"
 			| "promise"
 			| "module-import"
 			| "script"
 			| "node-commonjs"
-			| "asset"
 			| "asset-url"
 			| "css-import"
 			| "css-url"
 			| ((dependency: Dependency) => ExternalsType),
-		externals: Externals
+		externals: Externals,
+		issuerSensitive?: boolean
 	);
 	type:
 		| "import"
@@ -12438,17 +12557,18 @@ declare class ExternalsPlugin {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url"
 		| ((dependency: Dependency) => ExternalsType);
 	externals: Externals;
+	issuerSensitive: boolean;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -12550,12 +12670,12 @@ type ExternalsType =
 	| "umd2"
 	| "jsonp"
 	| "system"
+	| "asset"
 	| "amd-async"
 	| "promise"
 	| "module-import"
 	| "script"
 	| "node-commonjs"
-	| "asset"
 	| "asset-url"
 	| "css-import"
 	| "css-url";
@@ -12936,9 +13056,18 @@ declare abstract class FileSystemInfo {
 declare interface FileSystemInfoEntry {
 	safeTime: number;
 	timestamp?: number;
+
+	/**
+	 * destination of the path when it is a symlink, as `readlink` returns it
+	 */
+	symlinkTarget?: string;
 }
 type FileTimestamp =
 	null | "ignore" | FileSystemInfoEntry | ExistenceOnlyTimeEntryFileSystemInfo;
+declare interface FillDoc {
+	type: "fill";
+	parts: DocArray;
+}
 type FilterItemTypes = string | RegExp | ((value: string) => boolean);
 declare interface Flags {
 	[index: string]: Argument;
@@ -13050,14 +13179,18 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 
 	/**
 	 * Generates generated code for this runtime module.
+	 * Returns the code, or a promise of it when generation is asynchronous.
 	 */
-	generate(module: TModule, __1: GenerateContext): null | Source;
+	generate(
+		module: Built<TModule>,
+		__1: GenerateContext
+	): null | Source | Promise<null | Source>;
 
 	/**
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
-		module: TModule,
+		module: Built<TModule>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -13100,7 +13233,7 @@ type GeneratorHook<T extends string> =
 					exports.ParsersAndGeneratorsByModuleType[T][3]
 				]
 			>
-		: SyncHook<[Generator, GeneratorOptions]>;
+		: SyncHook<[Generator, RuleSetGeneratorOptions]>;
 
 /**
  * The `generator` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -13111,17 +13244,10 @@ declare interface GeneratorHookMap {
 	get<T extends string>(key: T): undefined | GeneratorHook<T>;
 	intercept(
 		interceptor: HookMapInterceptor<
-			SyncHook<[Generator, GeneratorOptions]>,
+			SyncHook<[Generator, RuleSetGeneratorOptions]>,
 			string
 		>
 	): void;
-}
-
-/**
- * The options of a generator whose module type `ParsersAndGeneratorsByModuleType` does not name.
- */
-declare interface GeneratorOptions {
-	[index: string]: any;
 }
 type GeneratorOptionsByModuleType = GeneratorOptionsByModuleTypeKnown &
 	GeneratorOptionsByModuleTypeUnknown;
@@ -13263,8 +13389,8 @@ declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -13299,17 +13425,21 @@ declare interface GetOptionsMethod<OptionsType> {
 		check?: PrecompiledCheck<OptionsType>
 	): OptionsType;
 }
-type GivenCompressOptions = Omit<Partial<CompressOptions>, "globalDefs"> & {
-	globalDefs?: false | object;
-} & TerserCompressAliases &
+type GivenCompressOptions = Partial<CompressOptions> &
+	TerserCompressAliases &
 	TerserOnlyCompressOptions;
 
 /**
- * terser's `format` options as a caller gives them; `sourceMap` is left out,
+ * `format` options as a caller gives them; `sourceMap` is left out,
  * as the minify writes a map from the `SourceProcessor`'s `source` option.
  */
 declare interface GivenFormatOptions {
 	code?: boolean;
+
+	/**
+	 * whether a string the source writes quoted may print as a template literal, undefined until read from `ecma`
+	 */
+	templateLiteral?: boolean;
 	ast?: boolean;
 
 	/**
@@ -13512,6 +13642,23 @@ declare interface GlobCondition {
 	 */
 	glob: string | string[];
 }
+declare interface GlobOptions {
+	/**
+	 * false to match letters in any case, true by default
+	 */
+	caseSensitive?: boolean;
+}
+declare interface GlobScan {
+	/**
+	 * the literal directory in front of the first glob segment, unescaped, with `/` separators; `""` when the pattern opens with a glob
+	 */
+	base: string;
+
+	/**
+	 * the rest of the pattern, `""` when the pattern is a literal path
+	 */
+	glob: string;
+}
 
 /**
  * Creates a callback wrapper that waits for a fixed number of completions and
@@ -13613,14 +13760,23 @@ declare interface GuardFrame {
 }
 
 /**
- * Defines the hmr javascript parser hooks type used by this module.
+ * The hooks the HMR plugin adds to a JavaScript parser.
  */
-declare interface HMRJavascriptParserHooks {
+declare abstract class HMRJavascriptParserHooks {
+	/**
+	 * Called with a `module.hot.accept` callback's ESTree object and the requests.
+	 * @deprecated use `hotAcceptCallbackByPath`, which gets the callback's id
+	 */
 	hotAcceptCallback: SyncBailHook<
 		[
 			(
 				| ImportExpressionImport
 				| UnaryExpression
+				| ClassExpression
+				| Identifier
+				| SimpleLiteral
+				| RegExpLiteral
+				| BigIntLiteral
 				| ArrayExpression
 				| ArrowFunctionExpression
 				| AssignmentExpression
@@ -13629,13 +13785,8 @@ declare interface HMRJavascriptParserHooks {
 				| SimpleCallExpression
 				| NewExpression
 				| ChainExpression
-				| ClassExpression
 				| ConditionalExpression
 				| FunctionExpression
-				| Identifier
-				| SimpleLiteral
-				| RegExpLiteral
-				| BigIntLiteral
 				| LogicalExpression
 				| MemberExpression
 				| MetaProperty
@@ -13652,10 +13803,15 @@ declare interface HMRJavascriptParserHooks {
 		],
 		void
 	>;
+
+	/**
+	 * Called with a callback-less `module.hot.accept` call's ESTree object and the requests.
+	 * @deprecated use `hotAcceptWithoutCallbackByPath`, which gets the call's id
+	 */
 	hotAcceptWithoutCallback: SyncBailHook<[CallExpression, string[]], void>;
 
 	/**
-	 * `hotAcceptCallback` for a tap reading the callback by id
+	 * Called with the path, a `module.hot.accept` callback's id, the requests and their attributes.
 	 */
 	hotAcceptCallbackByPath: SyncBailHook<
 		[JavascriptNodeReader, number, string[], undefined | ImportAttributes],
@@ -13663,7 +13819,7 @@ declare interface HMRJavascriptParserHooks {
 	>;
 
 	/**
-	 * `hotAcceptWithoutCallback` for a tap reading the call by id
+	 * Called with the path, a callback-less `module.hot.accept` call's id, the requests and their attributes.
 	 */
 	hotAcceptWithoutCallbackByPath: SyncBailHook<
 		[JavascriptNodeReader, number, string[], undefined | ImportAttributes],
@@ -13849,21 +14005,7 @@ declare interface HotUpdateCssManifest {
 	l?: ChunkId[];
 	n?: Record<ChunkId, string>;
 }
-
-/**
- * The manifest a runtime downloads first in a hot update; every download handler gets it
- * whole, so a plugin adds a field here for its own handler. It is sent as JSON; the field stays open so a
- * plugin's interface-typed value, which carries no index signature, still fits.
- */
-declare interface HotUpdateManifest {
-	[index: string]: unknown;
-	c: ChunkId[];
-	r: ChunkId[];
-	m: ModuleId[];
-	f?: ChunkId[];
-	s?: ModuleId[];
-	css?: HotUpdateCssManifest;
-}
+type HotUpdateManifest = exports.KnownHotUpdateManifest & Record<string, any>;
 
 /**
  * What a plugin needs to fill its manifest field.
@@ -13905,6 +14047,36 @@ declare interface HtmlAstSkip {
 	 * drop the doctype node; quirks-mode detection is unaffected.
 	 */
 	doctype?: boolean;
+}
+
+/**
+ * A materialized attribute as returned by `A.attributes` (tests/tooling) -
+ * the parser-facing representation is an id into the attribute columns, read
+ * through the scalar `A.attr*` accessors.
+ */
+declare interface HtmlAttribute {
+	/**
+	 * lowercased (and, in foreign content, adjusted) attribute name
+	 */
+	name: string;
+	value: string;
+
+	/**
+	 * name used by the html5lib tree serializer (foreign-namespaced)
+	 */
+	serializedName?: string;
+
+	/**
+	 * source offset, or -1 on adoption-agency clones
+	 */
+	nameStart: number;
+	nameEnd: number;
+
+	/**
+	 * source offset, or -1 when valueless / on clones
+	 */
+	valueStart: number;
+	valueEnd: number;
 }
 declare interface HtmlChunkNameData {
 	/**
@@ -13952,7 +14124,6 @@ declare interface HtmlEntryInfo {
 		| "modulepreload";
 	css?: boolean;
 	chunkName?: string;
-	noscript?: boolean;
 }
 type HtmlFaviconIcon =
 	| string
@@ -14018,7 +14189,7 @@ declare abstract class HtmlGenerator extends Generator<HtmlNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: HtmlNormalModule,
+		module: Built<HtmlNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -14157,16 +14328,16 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			PartOf<
 				R,
 				{
-					"1": never;
-					"2": never;
-					"3": 1 | 2;
+					"1": 3;
+					"2": 3;
+					"3": 1 | 3 | 2;
 					"4": never;
 					"5": never;
 					"6": never;
 					"7": never;
 					"8": never;
 				},
-				1 | 2
+				1 | 3 | 2
 			>,
 		n?: R
 	): TypedNode<number, { [index: number]: number; "1": 8; "2": 2 }[F]>;
@@ -14174,16 +14345,16 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 		field: PartOf<
 			R,
 			{
-				"1": never;
-				"2": never;
-				"3": 1 | 2;
+				"1": 3;
+				"2": 3;
+				"3": 1 | 3 | 2;
 				"4": never;
 				"5": never;
 				"6": never;
 				"7": never;
 				"8": never;
 			},
-			1 | 2
+			1 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -14195,16 +14366,16 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			PartOf<
 				R,
 				{
-					"1": never;
-					"2": never;
-					"3": 1 | 2;
+					"1": 3;
+					"2": 3;
+					"3": 1 | 3 | 2;
 					"4": never;
 					"5": never;
 					"6": never;
 					"7": never;
 					"8": never;
 				},
-				1 | 2
+				1 | 3 | 2
 			>,
 		name: string,
 		n?: R
@@ -14215,14 +14386,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 2 | 4;
+				"3": 1 | 4 | 2;
 				"4": never;
 				"5": never;
 				"6": never;
 				"7": never;
 				"8": never;
 			},
-			1 | 2 | 4
+			1 | 4 | 2
 		>,
 		n?: R
 	): boolean;
@@ -14232,14 +14403,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 3 | 4 | 5;
+				"3": 1 | 4 | 3 | 5;
 				"4": never;
 				"5": never;
 				"6": 6 | 7;
 				"7": never;
 				"8": 1 | 2;
 			},
-			1 | 2 | 3 | 4 | 5 | 6 | 7
+			1 | 4 | 3 | 2 | 5 | 6 | 7
 		>,
 		n?: R
 	): null | [number, number];
@@ -14249,14 +14420,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 3 | 4 | 5;
+				"3": 1 | 4 | 3 | 5;
 				"4": never;
 				"5": never;
 				"6": 6 | 7;
 				"7": never;
 				"8": 1 | 2;
 			},
-			1 | 2 | 3 | 4 | 5 | 6 | 7
+			1 | 4 | 3 | 2 | 5 | 6 | 7
 		>,
 		n?: R
 	): number;
@@ -14266,14 +14437,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 3 | 4 | 5;
+				"3": 1 | 4 | 3 | 5;
 				"4": never;
 				"5": never;
 				"6": 6 | 7;
 				"7": never;
 				"8": 1 | 2;
 			},
-			1 | 2 | 3 | 4 | 5 | 6 | 7
+			1 | 4 | 3 | 2 | 5 | 6 | 7
 		>,
 		n?: R
 	): number;
@@ -14295,7 +14466,7 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 		n?: R
 	): null | string;
 };
-type HtmlNodeType = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type HtmlNodeType = 1 | 4 | 3 | 2 | 5 | 6 | 7 | 8;
 type HtmlNormalModule = NormalModule & { buildInfo?: HtmlModuleBuildInfo };
 declare interface HtmlParseOptions {
 	/**
@@ -14334,23 +14505,24 @@ declare interface HtmlParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class HtmlParser extends Parser<BuiltHtmlModule> {
+declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	magicCommentContext: ContextImport;
-	template?: (source: string, context: HtmlTemplateContext) => string;
+	template?: (
+		source: string,
+		context: HtmlTemplateContext
+	) => string | Promise<string>;
 	fragmentContext?: string;
 	sourcesByTag: SourceTable;
 
 	/**
 	 * Runs the `template` option over the source and returns the transformed
-	 * html. Called from HtmlModulesPlugin's `processResult`, where the return
-	 * value becomes the module's stored source so the parser (which records
-	 * dependency offsets against it) and the generator (which renders from
-	 * `module.originalSource()`) stay in agreement.
+	 * html. Called from `parse`, which stores the result as the module's source
+	 * so the dependency offsets and the generator's render base agree.
 	 */
 	applyTemplate(
 		source: string | Buffer,
 		module: HtmlNormalModule
-	): string | Buffer;
+	): string | Buffer | Promise<string>;
 }
 
 /**
@@ -14425,18 +14597,21 @@ declare interface HtmlParserOptions {
 							| "css-url"
 							| "stylesheet"
 							| "script-module"
-							| "srcdoc"
 							| "src"
 							| "srcset"
 							| "stylesheet-style"
-							| "stylesheet-style-attribute";
+							| "stylesheet-style-attribute"
+							| "srcdoc";
 				  }
 		  )[];
 
 	/**
-	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies. Runs synchronously.
+	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse, or a promise of it. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies.
 	 */
-	template?: (source: string, context: HtmlTemplateContext) => string;
+	template?: (
+		source: string,
+		context: HtmlTemplateContext
+	) => string | Promise<string>;
 
 	/**
 	 * URL-referenced-asset default hint rules for this parser (JavaScript `new URL(...)`, CSS `url(...)`, HTML `<img src>` / `<link href>` / `<script src>`).
@@ -14450,14 +14625,14 @@ declare interface HtmlParserOptions {
  */
 declare interface HtmlParts {
 	types: HtmlNodeType;
-	field: 1 | 2;
-	flag: 1 | 2 | 4;
-	part: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+	field: 1 | 3 | 2;
+	flag: 1 | 4 | 2;
+	part: 1 | 4 | 3 | 2 | 5 | 6 | 7;
 	text: 6 | 7;
 	fields: {
-		"1": never;
-		"2": never;
-		"3": 1 | 2;
+		"1": 3;
+		"2": 3;
+		"3": 1 | 3 | 2;
 		"4": never;
 		"5": never;
 		"6": never;
@@ -14467,7 +14642,7 @@ declare interface HtmlParts {
 	flags: {
 		"1": never;
 		"2": never;
-		"3": 1 | 2 | 4;
+		"3": 1 | 4 | 2;
 		"4": never;
 		"5": never;
 		"6": never;
@@ -14477,7 +14652,7 @@ declare interface HtmlParts {
 	parts: {
 		"1": never;
 		"2": never;
-		"3": 1 | 3 | 4 | 5;
+		"3": 1 | 4 | 3 | 5;
 		"4": never;
 		"5": never;
 		"6": 6 | 7;
@@ -14553,7 +14728,7 @@ declare interface HtmlPrintOptions {
 	removeImpliedTags?: boolean | "all" | "smart";
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string; as?: string }
+		info: EmbeddedPrintInfo
 	) => undefined | string;
 	deferEmbeddedSource?: DeferredEmbeddedSource[];
 	embeddedAnswers?: (
@@ -14564,6 +14739,16 @@ declare interface HtmlPrintOptions {
 }
 declare interface HtmlProcessOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * context element tag name for fragment parsing (see `parseHtml`); the HTML analog of the CSS parser's `as` parse-mode option
 	 */
 	fragmentContext?: string;
@@ -14572,6 +14757,11 @@ declare interface HtmlProcessOptions {
 	 * parse as XML instead of applying the HTML tree-construction rules
 	 */
 	xml?: boolean;
+
+	/**
+	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as a print parses (scripting on), and a print consumes it. The caller releases it
+	 */
+	tree?: boolean;
 
 	/**
 	 * omit SVG metadata elements and their contents when minifying XML (default false)
@@ -14857,11 +15047,11 @@ declare interface HtmlProcessOptions {
 	deferEmbeddedSource?: DeferredEmbeddedSource[];
 
 	/**
-	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The only way any of them is minified: webpack minifies nothing here itself, and `builtinEmbeddedRenderer` is its own CSS and JSON minifiers for a caller to pass; returning anything but text leaves a body as written
+	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The hook receives the containing mode and layout settings in both print modes. `builtinEmbeddedRenderer` handles CSS and JSON in both modes and JavaScript in beautify mode; returning anything but text leaves a body as written
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string; as?: string }
+		info: EmbeddedPrintInfo
 	) => undefined | string;
 }
 
@@ -14999,7 +15189,9 @@ declare class HtmlSourceProcessor<TState = undefined> extends SourceProcessor<
 	HtmlVisitorMap<TState>
 > {
 	constructor();
+	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -15008,11 +15200,9 @@ declare class HtmlSourceProcessor<TState = undefined> extends SourceProcessor<
 }
 
 /**
- * One parsed HTML document and the state of the parse, walk and print reading
- * it: the node and attribute columns, the tokenizer and tree builder, the
- * per-run options and cursors. `S` is the tree being read; a run a visitor
- * starts parks it in a spare (see `swapTrees`), so the outer run finds it
- * untouched.
+ * The state of the parse, walk and print reading one HTML document: the
+ * tokenizer and tree builder, the per-run options and cursors; the columns are
+ * its `SyntaxTree`. A run a visitor starts parks it in a spare (see `swapTrees`).
  * @experimental exposed as `webpack.html.syntax.parser.Parser`; unstable API
  */
 declare class HtmlSyntaxParser extends HtmlTokenizer {
@@ -15043,6 +15233,7 @@ declare class HtmlSyntaxParser extends HtmlTokenizer {
  * passing the node a parse returned. Every field a consumer reads goes through
  * it, so the node representation can change underneath; `n` is an `HtmlNodeRef`,
  * valid until the next `parseHtml`.
+ * @experimental exposed through `webpack.html.syntax.SourceProcessor`; unstable API
  */
 declare abstract class HtmlSyntaxPath {
 	get node(): number;
@@ -15062,18 +15253,6 @@ declare abstract class HtmlSyntaxPath {
 	 * Stop the walk: no visitor fires after the current one returns.
 	 */
 	stop(): void;
-
-	/**
-	 * Print the current node as `text` in place of what the printer writes; on a
-	 * walk that prints nothing it does nothing. Replaced from `exit`, an element
-	 * already printed in pieces keeps what it printed.
-	 */
-	replace(text: string): void;
-
-	/**
-	 * Print nothing for the current node, as `replace("")`.
-	 */
-	remove(): void;
 
 	/**
 	 * Walks the parent links, so a `<template>`'s content ends at its fragment.
@@ -15138,6 +15317,23 @@ declare abstract class HtmlSyntaxPath {
 	value(n?: number): string;
 
 	/**
+	 * A streamed walk reuses node ids, so a node outlives its run only as this
+	 * number; an attribute keeps its own id, which is never reused.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
+
+	/**
 	 * Counted along the sibling links once per node and visitor call.
 	 */
 	childCount(n?: number): number;
@@ -15152,6 +15348,66 @@ declare abstract class HtmlSyntaxPath {
 	 * Every child as a new array, for a reader that keeps or searches them.
 	 */
 	children(n?: number): number[];
+
+	/**
+	 * Sets an element's, attribute's, doctype's or processing instruction's
+	 * name, which later reads return and the print writes.
+	 */
+	setName(name: string, n?: number): void;
+
+	/**
+	 * Sets a text's, comment's, processing instruction's or attribute's value,
+	 * decoded, which later reads return and the print writes escaped.
+	 */
+	setValue(value: string, n?: number): void;
+
+	/**
+	 * An element's flags follow from its name and where it stands, so this
+	 * throws: rename or replace the element instead.
+	 */
+	setFlag(flag: number, on: boolean, n?: number): void;
+
+	/**
+	 * Sets a doctype's public or system identifier, `""` leaving it out.
+	 */
+	setText(part: number, text: string, n?: number): void;
+
+	/**
+	 * Puts nodes where the node is, markup parsed as the content of the node
+	 * holding it; the walk visits them, and the node leaves the tree.
+	 */
+	replaceWith(
+		replacement: string | number | (string | number)[],
+		n?: number
+	): number[];
+
+	/**
+	 * Inserts nodes just before or after the node, or at the end of its
+	 * `childNodes` or `attributes`; the walk visits them.
+	 */
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		n?: number
+	): number[];
+
+	/**
+	 * Takes the node out of the tree; it reads as before until the next parse.
+	 */
+	remove(n?: number): void;
+}
+
+/**
+ * The node and attribute columns one parse writes: the document as typed-array
+ * columns indexed by node and attribute id. `T` is the tree being read; a nested
+ * run parks it in a spare beside the parser's (see `swapTrees`).
+ */
+declare abstract class HtmlSyntaxTree {
+	/**
+	 * Hand the tree back once nothing reads it: the next take reuses a small
+	 * one, its source let go, and a large one is let go whole.
+	 */
+	release(): void;
 }
 
 /**
@@ -15612,6 +15868,12 @@ declare interface HttpUriOptions {
 	lockfileLocation?: string;
 
 	/**
+	 * Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).
+	 * @since 5.114.0
+	 */
+	maxSize?: number;
+
+	/**
 	 * Proxy configuration, which can be used to specify a proxy server to use for HTTP requests.
 	 */
 	proxy?: string;
@@ -15991,6 +16253,12 @@ declare interface IdentifierSource {
 	 */
 	sort?: () => void;
 }
+declare interface IfBreakDoc {
+	type: "if-break";
+	breakContents: Doc;
+	flatContents: Doc;
+	groupId?: symbol;
+}
 declare class IgnorePlugin {
 	/**
 	 * Creates an instance of IgnorePlugin.
@@ -16100,11 +16368,24 @@ declare interface ImportMetaParserOptionsUnknown {
 	[index: string]: boolean;
 }
 
+/**
+ * Defines the import module callback callback.
+ */
+declare interface ImportModuleCallback<E = any> {
+	(err?: null | Error, exports?: E): void;
+}
+
 declare interface ImportModuleMethod {
+	<E = any>(
+		request: string,
+		options: undefined | ImportModuleOptions,
+		callback: ImportModuleCallback<E>
+	): void;
+	<E = any>(request: string, options?: ImportModuleOptions): Promise<E>;
 	(
 		request: string,
 		options: undefined | ImportModuleOptions,
-		callback: (err?: null | Error, exports?: any) => void
+		callback: ImportModuleCallback<any>
 	): void;
 	(request: string, options?: ImportModuleOptions): Promise<any>;
 }
@@ -16129,10 +16410,6 @@ declare interface ImportModuleOptions {
 	baseUri?: string;
 }
 type ImportPhaseType = 0 | 1 | 2;
-declare interface ImportSettings {
-	references: (string[] | ReferencedCall)[];
-	expression: ImportExpressionJavascriptParser;
-}
 type ImportSource =
 	undefined | null | string | SimpleLiteral | RegExpLiteral | BigIntLiteral;
 type Imported = true | [string, string][];
@@ -16240,12 +16517,12 @@ declare class InitFragment<GenerateContext> {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_3): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_2): void;
 
 	/**
 	 * Adds the provided source to the init fragment.
@@ -16529,7 +16806,7 @@ declare abstract class JavascriptGenerator extends Generator<JavascriptNormalMod
 	 */
 	generateError(
 		error: Error,
-		module: JavascriptNormalModule,
+		module: Built<JavascriptNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -16541,8 +16818,11 @@ type JavascriptModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownJavascriptModuleBuildMeta;
 declare class JavascriptModulesPlugin {
-	constructor(options?: object);
-	options: object;
+	/**
+	 * Creates the plugin, which takes no options.
+	 */
+	constructor(options?: Record<string, never>);
+	options: Record<string, never>;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -17130,6 +17410,16 @@ declare interface JavascriptNodeReader {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -17138,13 +17428,8 @@ declare interface JavascriptNodeReader {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -17155,12 +17440,21 @@ declare interface JavascriptNodeReader {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -17180,25 +17474,11 @@ declare interface JavascriptNodeReader {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 	name: (node: number) => string;
 	flag: (flag: number, node: number) => boolean;
 	type: (node: number) => number;
@@ -17390,7 +17670,7 @@ declare interface JavascriptParseOptions {
 	 */
 	onTrailingComma?: (lastTokEnd: number) => void;
 }
-declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
+declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Creates an instance of JavascriptParser.
 	 */
@@ -17420,6 +17700,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					[
 						| ImportExpressionImport
 						| UnaryExpression
+						| ClassExpression
+						| Identifier
+						| SimpleLiteral
+						| RegExpLiteral
+						| BigIntLiteral
 						| ArrayExpression
 						| ArrowFunctionExpression
 						| AssignmentExpression
@@ -17428,13 +17713,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| SimpleCallExpression
 						| NewExpression
 						| ChainExpression
-						| ClassExpression
 						| ConditionalExpression
 						| FunctionExpression
-						| Identifier
-						| SimpleLiteral
-						| RegExpLiteral
-						| BigIntLiteral
 						| LogicalExpression
 						| MemberExpression
 						| MetaProperty
@@ -17445,8 +17725,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| ThisExpression
 						| UpdateExpression
 						| YieldExpression
-						| SpreadElement
 						| PrivateIdentifier
+						| SpreadElement
 						| Super
 					],
 					undefined | null | BasicEvaluatedExpression
@@ -17503,6 +17783,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						(
 							| ImportExpressionImport
 							| UnaryExpression
+							| ClassDeclaration
+							| MaybeNamedClassDeclaration
+							| ClassExpression
+							| Identifier
+							| SimpleLiteral
+							| RegExpLiteral
+							| BigIntLiteral
 							| ArrayExpression
 							| ArrowFunctionExpression
 							| AssignmentExpression
@@ -17511,13 +17798,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 							| SimpleCallExpression
 							| NewExpression
 							| ChainExpression
-							| ClassExpression
 							| ConditionalExpression
 							| FunctionExpression
-							| Identifier
-							| SimpleLiteral
-							| RegExpLiteral
-							| BigIntLiteral
 							| LogicalExpression
 							| MemberExpression
 							| MetaProperty
@@ -17528,12 +17810,10 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 							| ThisExpression
 							| UpdateExpression
 							| YieldExpression
-							| PrivateIdentifier
 							| FunctionDeclaration
 							| MaybeNamedFunctionDeclaration
+							| PrivateIdentifier
 							| VariableDeclaration
-							| ClassDeclaration
-							| MaybeNamedClassDeclaration
 						),
 						number
 					],
@@ -17551,11 +17831,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ImportDeclaration
 					| ExportNamedDeclaration
 					| ExportAllDeclaration
-					| FunctionDeclaration
-					| MaybeNamedFunctionDeclaration
-					| VariableDeclaration
 					| ClassDeclaration
 					| MaybeNamedClassDeclaration
+					| FunctionDeclaration
+					| MaybeNamedFunctionDeclaration
+					| ExportDefaultDeclaration
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -17575,7 +17855,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17597,11 +17877,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ImportDeclaration
 					| ExportNamedDeclaration
 					| ExportAllDeclaration
-					| FunctionDeclaration
-					| MaybeNamedFunctionDeclaration
-					| VariableDeclaration
 					| ClassDeclaration
 					| MaybeNamedClassDeclaration
+					| FunctionDeclaration
+					| MaybeNamedFunctionDeclaration
+					| ExportDefaultDeclaration
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -17621,7 +17901,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17638,11 +17918,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ImportDeclaration
 					| ExportNamedDeclaration
 					| ExportAllDeclaration
-					| FunctionDeclaration
-					| MaybeNamedFunctionDeclaration
-					| VariableDeclaration
 					| ClassDeclaration
 					| MaybeNamedClassDeclaration
+					| FunctionDeclaration
+					| MaybeNamedFunctionDeclaration
+					| ExportDefaultDeclaration
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -17662,7 +17942,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17677,15 +17957,15 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			SyncBailHook<
 				[
 					Expression,
-					ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+					ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 				],
 				boolean | void
 			>;
 		classBodyElement: PathTaps<[number, number], boolean | void> &
 			SyncBailHook<
 				[
-					StaticBlock | MethodDefinition | PropertyDefinition,
-					ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+					MethodDefinition | PropertyDefinition | StaticBlock,
+					ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 				],
 				boolean | void
 			>;
@@ -17697,7 +17977,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 				[
 					Expression,
 					MethodDefinition | PropertyDefinition,
-					ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+					ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 				],
 				boolean | void
 			>;
@@ -17744,6 +18024,12 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					(
 						| ImportExpressionImport
 						| UnaryExpression
+						| MaybeNamedClassDeclaration
+						| ClassExpression
+						| Identifier
+						| SimpleLiteral
+						| RegExpLiteral
+						| BigIntLiteral
 						| ArrayExpression
 						| ArrowFunctionExpression
 						| AssignmentExpression
@@ -17752,13 +18038,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| SimpleCallExpression
 						| NewExpression
 						| ChainExpression
-						| ClassExpression
 						| ConditionalExpression
 						| FunctionExpression
-						| Identifier
-						| SimpleLiteral
-						| RegExpLiteral
-						| BigIntLiteral
 						| LogicalExpression
 						| MemberExpression
 						| MetaProperty
@@ -17770,7 +18051,6 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| UpdateExpression
 						| YieldExpression
 						| MaybeNamedFunctionDeclaration
-						| MaybeNamedClassDeclaration
 					)
 				],
 				boolean | void
@@ -17886,6 +18166,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 				[
 					| ImportExpressionImport
 					| UnaryExpression
+					| ClassExpression
+					| Identifier
+					| SimpleLiteral
+					| RegExpLiteral
+					| BigIntLiteral
 					| ArrayExpression
 					| ArrowFunctionExpression
 					| AssignmentExpression
@@ -17894,13 +18179,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| SimpleCallExpression
 					| NewExpression
 					| ChainExpression
-					| ClassExpression
 					| ConditionalExpression
 					| FunctionExpression
-					| Identifier
-					| SimpleLiteral
-					| RegExpLiteral
-					| BigIntLiteral
 					| LogicalExpression
 					| MemberExpression
 					| MetaProperty
@@ -17911,8 +18191,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ThisExpression
 					| UpdateExpression
 					| YieldExpression
-					| VariableDeclaration
 					| ForOfStatement
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -18031,13 +18311,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		Expression,
 		Set<DestructuringAssignmentProperty>
 	>;
-	currentTagData?:
-		| object
-		| ESMSettings
-		| ImportSettings
-		| CommonJsImportSettings
-		| TopLevelSymbol
-		| CompatibilitySettings;
+	currentTagData?: exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes];
 	magicCommentContext: ContextImport;
 
 	/**
@@ -18048,6 +18322,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18056,13 +18335,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18078,10 +18352,20 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Gets rename identifier.
 	 */
+	getRenameIdentifier(expr: number): undefined | string | VariableInfo;
+
+	/**
+	 * Gets rename identifier.
+	 */
 	getRenameIdentifier(
 		expr:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18090,13 +18374,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18113,8 +18392,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Processes the provided classy.
 	 */
+	walkClass(classy: number): void;
+
+	/**
+	 * Processes the provided classy.
+	 */
 	walkClass(
-		classy: ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+		classy: ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 	): void;
 
 	/**
@@ -18127,9 +18411,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18149,7 +18433,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
 
@@ -18241,9 +18525,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18263,7 +18547,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
 
@@ -18277,9 +18561,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18299,9 +18583,14 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
+
+	/**
+	 * Walking iterates the statements and expressions and processes them
+	 */
+	walkStatements(statements: number[]): void;
 
 	/**
 	 * Walking iterates the statements and expressions and processes them
@@ -18311,9 +18600,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18333,9 +18622,14 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
+
+	/**
+	 * Walking iterates the statements and expressions and processes them
+	 */
+	preWalkStatement(statement: number): void;
 
 	/**
 	 * Walking iterates the statements and expressions and processes them
@@ -18345,11 +18639,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
 			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18369,8 +18663,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): void;
+
+	/**
+	 * Block pre walk statement.
+	 */
+	blockPreWalkStatement(statement: number): void;
 
 	/**
 	 * Block pre walk statement.
@@ -18380,11 +18679,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
 			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18404,22 +18703,23 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): void;
 
 	/**
 	 * Processes the provided statement.
 	 */
 	walkStatement(
-		statement:
+		node:
+			| number
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
 			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18439,8 +18739,15 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): void;
+
+	/**
+	 * Walks a statements that is nested within a parent statement
+	 * and can potentially be a non-block statement.
+	 * This enforces the nested statement to never be in ASI position.
+	 */
+	walkNestedStatement(statement: number): void;
 
 	/**
 	 * Walks a statements that is nested within a parent statement
@@ -18452,7 +18759,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk block statement.
 	 */
+	walkBlockStatement(statement: number): void;
+
+	/**
+	 * Walk block statement.
+	 */
 	walkBlockStatement(statement: BlockStatement | StaticBlock): void;
+
+	/**
+	 * Walk expression statement.
+	 */
+	walkExpressionStatement(statement: number): void;
 
 	/**
 	 * Walk expression statement.
@@ -18471,7 +18788,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Processes the provided statement.
 	 */
+	walkIfStatement(statement: number): void;
+
+	/**
+	 * Processes the provided statement.
+	 */
 	walkIfStatement(statement: IfStatement): void;
+
+	/**
+	 * Walk labeled statement.
+	 */
+	walkLabeledStatement(statement: number): void;
 
 	/**
 	 * Walk labeled statement.
@@ -18481,7 +18808,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk with statement.
 	 */
+	walkWithStatement(statement: number): void;
+
+	/**
+	 * Walk with statement.
+	 */
 	walkWithStatement(statement: WithStatement): void;
+
+	/**
+	 * Walk switch statement.
+	 */
+	walkSwitchStatement(statement: number): void;
 
 	/**
 	 * Walk switch statement.
@@ -18491,7 +18828,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk terminating statement.
 	 */
+	walkTerminatingStatement(statement: number): void;
+
+	/**
+	 * Walk terminating statement.
+	 */
 	walkTerminatingStatement(statement: ReturnStatement | ThrowStatement): void;
+
+	/**
+	 * Walk return statement.
+	 */
+	walkReturnStatement(statement: number): void;
 
 	/**
 	 * Walk return statement.
@@ -18501,7 +18848,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk throw statement.
 	 */
+	walkThrowStatement(statement: number): void;
+
+	/**
+	 * Walk throw statement.
+	 */
 	walkThrowStatement(statement: ThrowStatement): void;
+
+	/**
+	 * Walk try statement.
+	 */
+	walkTryStatement(statement: number): void;
 
 	/**
 	 * Walk try statement.
@@ -18511,7 +18868,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk while statement.
 	 */
+	walkWhileStatement(statement: number): void;
+
+	/**
+	 * Walk while statement.
+	 */
 	walkWhileStatement(statement: WhileStatement): void;
+
+	/**
+	 * Walk do while statement.
+	 */
+	walkDoWhileStatement(statement: number): void;
 
 	/**
 	 * Walk do while statement.
@@ -18521,7 +18888,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk for statement.
 	 */
+	walkForStatement(statement: number): void;
+
+	/**
+	 * Walk for statement.
+	 */
 	walkForStatement(statement: ForStatement): void;
+
+	/**
+	 * Walk for in statement.
+	 */
+	walkForInStatement(statement: number): void;
 
 	/**
 	 * Walk for in statement.
@@ -18531,7 +18908,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk for of statement.
 	 */
+	walkForOfStatement(statement: number): void;
+
+	/**
+	 * Walk for of statement.
+	 */
 	walkForOfStatement(statement: ForOfStatement): void;
+
+	/**
+	 * Pre walk function declaration.
+	 */
+	preWalkFunctionDeclaration(statement: number): void;
 
 	/**
 	 * Pre walk function declaration.
@@ -18544,9 +18931,20 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Bind a function declaration in the block holding it, when it does not
 	 * hoist to the enclosing scope.
 	 */
+	blockPreWalkFunctionDeclaration(statement: number): void;
+
+	/**
+	 * Bind a function declaration in the block holding it, when it does not
+	 * hoist to the enclosing scope.
+	 */
 	blockPreWalkFunctionDeclaration(
 		statement: FunctionDeclaration | MaybeNamedFunctionDeclaration
 	): void;
+
+	/**
+	 * Walk function declaration.
+	 */
+	walkFunctionDeclaration(statement: number): void;
 
 	/**
 	 * Walk function declaration.
@@ -18558,12 +18956,30 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Block pre walk expression statement.
 	 */
+	blockPreWalkExpressionStatement(statement: number): void;
+
+	/**
+	 * Block pre walk expression statement.
+	 */
 	blockPreWalkExpressionStatement(statement: ExpressionStatement): void;
 
 	/**
 	 * Pre walk assignment expression.
 	 */
+	preWalkAssignmentExpression(expression: number): void;
+
+	/**
+	 * Pre walk assignment expression.
+	 */
 	preWalkAssignmentExpression(expression: AssignmentExpression): void;
+
+	/**
+	 * Enter destructuring assignment.
+	 */
+	enterDestructuringAssignment(
+		pattern: number,
+		expression: number
+	): undefined | number;
 
 	/**
 	 * Enter destructuring assignment.
@@ -18575,6 +18991,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| undefined
 		| ImportExpressionImport
 		| UnaryExpression
+		| ClassExpression
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -18583,13 +19004,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -18604,7 +19020,20 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Module pre walk import declaration.
 	 */
+	modulePreWalkImportDeclaration(statement: number): void;
+
+	/**
+	 * Module pre walk import declaration.
+	 */
 	modulePreWalkImportDeclaration(statement: ImportDeclaration): void;
+
+	/**
+	 * Processes the provided declaration.
+	 */
+	enterDeclaration(
+		declaration: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
 
 	/**
 	 * Processes the provided declaration.
@@ -18617,7 +19046,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Module pre walk export named declaration.
 	 */
+	modulePreWalkExportNamedDeclaration(statement: number): void;
+
+	/**
+	 * Module pre walk export named declaration.
+	 */
 	modulePreWalkExportNamedDeclaration(statement: ExportNamedDeclaration): void;
+
+	/**
+	 * Block pre walk export named declaration.
+	 */
+	blockPreWalkExportNamedDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk export named declaration.
@@ -18627,7 +19066,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk export named declaration.
 	 */
+	walkExportNamedDeclaration(statement: number): void;
+
+	/**
+	 * Walk export named declaration.
+	 */
 	walkExportNamedDeclaration(statement: ExportNamedDeclaration): void;
+
+	/**
+	 * Block pre walk export default declaration.
+	 */
+	blockPreWalkExportDefaultDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk export default declaration.
@@ -18639,7 +19088,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk export default declaration.
 	 */
+	walkExportDefaultDeclaration(statement: number): void;
+
+	/**
+	 * Walk export default declaration.
+	 */
 	walkExportDefaultDeclaration(statement: ExportDefaultDeclaration): void;
+
+	/**
+	 * Module pre walk export all declaration.
+	 */
+	modulePreWalkExportAllDeclaration(statement: number): void;
 
 	/**
 	 * Module pre walk export all declaration.
@@ -18649,7 +19108,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Pre walk variable declaration.
 	 */
+	preWalkVariableDeclaration(statement: number): void;
+
+	/**
+	 * Pre walk variable declaration.
+	 */
 	preWalkVariableDeclaration(statement: VariableDeclaration): void;
+
+	/**
+	 * Block pre walk variable declaration.
+	 */
+	blockPreWalkVariableDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk variable declaration.
@@ -18659,12 +19128,27 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Pre walk variable declarator.
 	 */
+	preWalkVariableDeclarator(declarator: number): void;
+
+	/**
+	 * Pre walk variable declarator.
+	 */
 	preWalkVariableDeclarator(declarator: VariableDeclarator): void;
 
 	/**
 	 * Walk variable declaration.
 	 */
+	walkVariableDeclaration(statement: number): void;
+
+	/**
+	 * Walk variable declaration.
+	 */
 	walkVariableDeclaration(statement: VariableDeclaration): void;
+
+	/**
+	 * Block pre walk class declaration.
+	 */
+	blockPreWalkClassDeclaration(statement: number): void;
 
 	/**
 	 * Block pre walk class declaration.
@@ -18676,9 +19160,19 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk class declaration.
 	 */
+	walkClassDeclaration(statement: number): void;
+
+	/**
+	 * Walk class declaration.
+	 */
 	walkClassDeclaration(
 		statement: ClassDeclaration | MaybeNamedClassDeclaration
 	): void;
+
+	/**
+	 * Processes the provided switch case.
+	 */
+	walkSwitchCases(switchCases: number[]): void;
 
 	/**
 	 * Processes the provided switch case.
@@ -18688,7 +19182,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Processes the provided catch clause.
 	 */
+	walkCatchClause(catchClause: number): void;
+
+	/**
+	 * Processes the provided catch clause.
+	 */
 	walkCatchClause(catchClause: CatchClause): void;
+
+	/**
+	 * Processes the provided pattern.
+	 */
+	walkPattern(pattern: number): void;
 
 	/**
 	 * Processes the provided pattern.
@@ -18698,7 +19202,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk assignment pattern.
 	 */
+	walkAssignmentPattern(pattern: number): void;
+
+	/**
+	 * Walk assignment pattern.
+	 */
 	walkAssignmentPattern(pattern: AssignmentPattern): void;
+
+	/**
+	 * Walk object pattern.
+	 */
+	walkObjectPattern(pattern: number): void;
 
 	/**
 	 * Walk object pattern.
@@ -18708,7 +19222,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk array pattern.
 	 */
+	walkArrayPattern(pattern: number): void;
+
+	/**
+	 * Walk array pattern.
+	 */
 	walkArrayPattern(pattern: ArrayPattern): void;
+
+	/**
+	 * Processes the provided pattern.
+	 */
+	walkRestElement(pattern: number): void;
 
 	/**
 	 * Processes the provided pattern.
@@ -18718,11 +19242,21 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Processes the provided expression.
 	 */
+	walkExpressions(expressions: number[]): void;
+
+	/**
+	 * Processes the provided expression.
+	 */
 	walkExpressions(
 		expressions: (
 			| null
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18731,13 +19265,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18760,6 +19289,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18768,13 +19302,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18785,10 +19314,15 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| SpreadElement
 			| PrivateIdentifier
+			| SpreadElement
 			| Super
 	): void;
+
+	/**
+	 * Walk await expression.
+	 */
+	walkAwaitExpression(expression: number): void;
 
 	/**
 	 * Walk await expression.
@@ -18798,7 +19332,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk array expression.
 	 */
+	walkArrayExpression(expression: number): void;
+
+	/**
+	 * Walk array expression.
+	 */
 	walkArrayExpression(expression: ArrayExpression): void;
+
+	/**
+	 * Walk spread element.
+	 */
+	walkSpreadElement(expression: number): void;
 
 	/**
 	 * Walk spread element.
@@ -18808,12 +19352,27 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk object expression.
 	 */
+	walkObjectExpression(expression: number): void;
+
+	/**
+	 * Walk object expression.
+	 */
 	walkObjectExpression(expression: ObjectExpression): void;
 
 	/**
 	 * Processes the provided prop.
 	 */
-	walkProperty(prop: SpreadElement | Property): void;
+	walkProperty(prop: number): void;
+
+	/**
+	 * Processes the provided prop.
+	 */
+	walkProperty(prop: Property | SpreadElement): void;
+
+	/**
+	 * Walk function expression.
+	 */
+	walkFunctionExpression(expression: number): void;
 
 	/**
 	 * Walk function expression.
@@ -18823,7 +19382,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk arrow function expression.
 	 */
+	walkArrowFunctionExpression(expression: number): void;
+
+	/**
+	 * Walk arrow function expression.
+	 */
 	walkArrowFunctionExpression(expression: ArrowFunctionExpression): void;
+
+	/**
+	 * Walk sequence expression.
+	 */
+	walkSequenceExpression(expression: number): void;
 
 	/**
 	 * Walk sequence expression.
@@ -18833,12 +19402,27 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk update expression.
 	 */
+	walkUpdateExpression(expression: number): void;
+
+	/**
+	 * Walk update expression.
+	 */
 	walkUpdateExpression(expression: UpdateExpression): void;
 
 	/**
 	 * Walk unary expression.
 	 */
+	walkUnaryExpression(expression: number): void;
+
+	/**
+	 * Walk unary expression.
+	 */
 	walkUnaryExpression(expression: UnaryExpression): void;
+
+	/**
+	 * Walk left right expression.
+	 */
+	walkLeftRightExpression(expression: number): void;
 
 	/**
 	 * Walk left right expression.
@@ -18850,7 +19434,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk binary expression.
 	 */
+	walkBinaryExpression(expression: number): void;
+
+	/**
+	 * Walk binary expression.
+	 */
 	walkBinaryExpression(expression: BinaryExpression): void;
+
+	/**
+	 * Walk logical expression.
+	 */
+	walkLogicalExpression(expression: number): void;
 
 	/**
 	 * Walk logical expression.
@@ -18860,7 +19454,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk assignment expression.
 	 */
+	walkAssignmentExpression(expression: number): void;
+
+	/**
+	 * Walk assignment expression.
+	 */
 	walkAssignmentExpression(expression: AssignmentExpression): void;
+
+	/**
+	 * Walk conditional expression.
+	 */
+	walkConditionalExpression(expression: number): void;
 
 	/**
 	 * Walk conditional expression.
@@ -18870,7 +19474,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk new expression.
 	 */
+	walkNewExpression(expression: number): void;
+
+	/**
+	 * Walk new expression.
+	 */
 	walkNewExpression(expression: NewExpression): void;
+
+	/**
+	 * Walk yield expression.
+	 */
+	walkYieldExpression(expression: number): void;
 
 	/**
 	 * Walk yield expression.
@@ -18880,7 +19494,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk template literal.
 	 */
+	walkTemplateLiteral(expression: number): void;
+
+	/**
+	 * Walk template literal.
+	 */
 	walkTemplateLiteral(expression: TemplateLiteral): void;
+
+	/**
+	 * Walk tagged template expression.
+	 */
+	walkTaggedTemplateExpression(expression: number): void;
 
 	/**
 	 * Walk tagged template expression.
@@ -18890,7 +19514,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk class expression.
 	 */
+	walkClassExpression(expression: number): void;
+
+	/**
+	 * Walk class expression.
+	 */
 	walkClassExpression(expression: ClassExpression): void;
+
+	/**
+	 * Walk chain expression.
+	 */
+	walkChainExpression(expression: number): void;
 
 	/**
 	 * Walk chain expression.
@@ -18900,7 +19534,17 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk import expression.
 	 */
+	walkImportExpression(expression: number): void;
+
+	/**
+	 * Walk import expression.
+	 */
 	walkImportExpression(expression: ImportExpressionJavascriptParser): void;
+
+	/**
+	 * Walk call expression.
+	 */
+	walkCallExpression(expression: number): void;
 
 	/**
 	 * Walk call expression.
@@ -18910,7 +19554,23 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk member expression.
 	 */
+	walkMemberExpression(expression: number): void;
+
+	/**
+	 * Walk member expression.
+	 */
 	walkMemberExpression(expression: MemberExpression): void;
+
+	/**
+	 * Walk member expression with expression name.
+	 */
+	walkMemberExpressionWithExpressionName<R>(
+		expression: number,
+		name: string,
+		rootInfo: string | VariableInfo,
+		members: string[],
+		onUnhandled: () => undefined | R
+	): void;
 
 	/**
 	 * Walk member expression with expression name.
@@ -18926,12 +19586,27 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Walk this expression.
 	 */
+	walkThisExpression(expression: number): void;
+
+	/**
+	 * Walk this expression.
+	 */
 	walkThisExpression(expression: ThisExpression): void;
 
 	/**
 	 * Processes the provided expression.
 	 */
+	walkIdentifier(expression: number): void;
+
+	/**
+	 * Processes the provided expression.
+	 */
 	walkIdentifier(expression: Identifier): void;
+
+	/**
+	 * Walk meta property.
+	 */
+	walkMetaProperty(metaProperty: number): void;
 
 	/**
 	 * Walk meta property.
@@ -18944,8 +19619,14 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	callHooksForExpression<T, R>(
 		hookMap: HooksByName<T, R>,
 		expr:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18954,13 +19635,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18981,8 +19657,14 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	callHooksForExpressionWithFallback<T, R>(
 		hookMap: HooksByName<T, R>,
 		expr:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18991,13 +19673,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19067,9 +19744,10 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	inScope(
 		params: (
 			| string
+			| number
+			| Property
 			| Identifier
 			| MemberExpression
-			| Property
 			| ObjectPattern
 			| ArrayPattern
 			| RestElement
@@ -19077,6 +19755,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		)[],
 		fn: () => void
 	): void;
+
+	/**
+	 * Processes the provided has thi.
+	 */
+	inClassScope(hasThis: boolean, params: number[], fn: () => void): void;
 
 	/**
 	 * Processes the provided has thi.
@@ -19090,6 +19773,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		hasThis: boolean,
 		params: (
 			| string
+			| number
 			| Identifier
 			| MemberExpression
 			| ObjectPattern
@@ -19106,6 +19790,15 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	inBlockScope(fn: () => void, inExecutedPath?: boolean): void;
 
 	/**
+	 * The directive a statement spells, or `undefined` when it is not one.
+	 */
+	getDirective(statement: number): undefined | string;
+
+	/**
+	 * The directive a statement spells, or `undefined` when it is not one.
+	 */
+
+	/**
 	 * The directive a statement spells, or `undefined` when it is not one. An
 	 * AST webpack did not parse may leave the metadata off a directive, so the
 	 * spelling is recovered from the literal itself there.
@@ -19115,9 +19808,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -19137,9 +19830,14 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 			| Directive
 	): undefined | string;
+
+	/**
+	 * Processes the provided statement.
+	 */
+	detectMode(statements: number[]): void;
 
 	/**
 	 * Processes the provided statement.
@@ -19149,9 +19847,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -19171,7 +19869,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 			| Directive
 		)[]
 	): void;
@@ -19182,9 +19880,10 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	enterPatterns(
 		patterns: (
 			| string
+			| number
+			| Property
 			| Identifier
 			| MemberExpression
-			| Property
 			| ObjectPattern
 			| ArrayPattern
 			| RestElement
@@ -19210,14 +19909,22 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 */
 	enterPattern(
 		pattern:
+			| Property
 			| Identifier
 			| MemberExpression
-			| Property
 			| ObjectPattern
 			| ArrayPattern
 			| RestElement
 			| AssignmentPattern,
 		onIdent: (ident: string, identifier: Identifier) => void
+	): void;
+
+	/**
+	 * Processes the provided pattern.
+	 */
+	enterIdentifier(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
 	): void;
 
 	/**
@@ -19232,8 +19939,24 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Enter object pattern.
 	 */
 	enterObjectPattern(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
+
+	/**
+	 * Enter object pattern.
+	 */
+	enterObjectPattern(
 		pattern: ObjectPattern,
 		onIdent: (ident: string, identifier: Identifier) => void
+	): void;
+
+	/**
+	 * Enter array pattern.
+	 */
+	enterArrayPattern(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
 	): void;
 
 	/**
@@ -19248,8 +19971,24 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Enter rest element.
 	 */
 	enterRestElement(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
+	): void;
+
+	/**
+	 * Enter rest element.
+	 */
+	enterRestElement(
 		pattern: RestElement,
 		onIdent: (ident: string, identifier: Identifier) => void
+	): void;
+
+	/**
+	 * Enter assignment pattern.
+	 */
+	enterAssignmentPattern(
+		pattern: number,
+		onIdent: (name: string, ident: number) => void
 	): void;
 
 	/**
@@ -19268,6 +20007,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19276,13 +20020,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19293,15 +20032,25 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| SpreadElement
 			| PrivateIdentifier
+			| SpreadElement
 			| Super
 	): BasicEvaluatedExpression;
 
 	/**
 	 * Returns parsed string.
 	 */
+	parseString(expression: number): string;
+
+	/**
+	 * Returns parsed string.
+	 */
 	parseString(expression: Expression): string;
+
+	/**
+	 * Parses calculated string.
+	 */
+	parseCalculatedString(expression: number): CalculatedStringResult;
 
 	/**
 	 * Parses calculated string.
@@ -19323,6 +20072,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassDeclaration
+			| MaybeNamedClassDeclaration
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19331,13 +20087,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19348,24 +20099,18 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| PrivateIdentifier
 			| FunctionDeclaration
 			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
-			| MaybeNamedClassDeclaration,
+			| PrivateIdentifier
+			| VariableDeclaration,
 		commentsStartPos: number
 	): boolean;
 
 	/**
-	 * The node an id a `{ path: true }` tap got stands for, as the parser's
-	 * methods take it: every parse walks a tree, so it is the id itself.
-	 * @experimental the `{ path: true }` tap option; unstable API
+	 * Sets a dependency's location to the span between two offsets of the source
+	 * being parsed, making no location object on the way.
 	 */
-	nodeOfPath<T extends NodeEstreeIndex = Expression>(
-		path: JavascriptNodeReader,
-		node: number
-	): T;
+	setLocation(dependency: Dependency, start: number, end: number): void;
 
 	/**
 	 * Returns the location of a node or comment, computed from its offsets so
@@ -19402,6 +20147,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ExportAllDeclaration
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassDeclaration
+			| MaybeNamedClassDeclaration
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19410,13 +20162,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19429,9 +20176,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| YieldExpression
 			| FunctionDeclaration
 			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
-			| MaybeNamedClassDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -19451,7 +20196,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): number;
 
 	/**
@@ -19480,12 +20225,28 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	get statementDepth(): number;
 
 	/**
+	 * The statements the walk is in, innermost last, each as its node id:
+	 * none outside a walk.
+	 */
+	get statementPathNodes(): number[];
+
+	/**
 	 * The statements the walk is in, innermost last, each as its object.
+	 * @deprecated use `statementPathNodes`; TODO in the next major release: remove
+	 * @deprecated the walk keeps the statements; TODO in the next major release: remove
 	 */
 	statementPath?: StatementPathItem[];
 
 	/**
+	 * The statement walked last before the current one, as its node id: `0`,
+	 * the tree's "no node", when there is none.
+	 */
+	get prevStatementNode(): number;
+
+	/**
 	 * The statement walked last before the current one, as its object.
+	 * @deprecated use `prevStatementNode`; TODO in the next major release: remove
+	 * @deprecated the walk keeps the statement; TODO in the next major release: remove
 	 */
 	prevStatement?:
 		| ImportDeclaration
@@ -19493,6 +20254,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| ClassDeclaration
+		| MaybeNamedClassDeclaration
+		| ClassExpression
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -19501,13 +20269,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -19520,9 +20283,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| YieldExpression
 		| FunctionDeclaration
 		| MaybeNamedFunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
-		| MaybeNamedClassDeclaration
+		| ExportDefaultDeclaration
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -19542,7 +20303,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration;
+		| VariableDeclaration;
 
 	/**
 	 * Checks whether this javascript parser is asi position.
@@ -19567,6 +20328,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19575,13 +20341,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19597,20 +20358,18 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Returns tag data, typed by the tag it was stored under.
 	 */
-	getTagData<T extends TagData = TagData>(
-		name: string,
-		tag: symbol | Tag<T>
-	): undefined | T;
+	getTagData<
+		T extends exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes] =
+			exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
+	>(name: string, tag: symbol | Tag<T>): undefined | T;
 
 	/**
 	 * Processes the provided name.
 	 */
-	tagVariable<T extends TagData = TagData>(
-		name: string,
-		tag: symbol | Tag<T>,
-		data?: T,
-		flags?: 0 | 1 | 2 | 4
-	): void;
+	tagVariable<
+		T extends exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes] =
+			exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
+	>(name: string, tag: symbol | Tag<T>, data?: T, flags?: 0 | 1 | 4 | 2): void;
 
 	/**
 	 * Processes the provided name.
@@ -19651,15 +20410,29 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	};
 
 	/**
+	 * Finds the root object of a member expression chain.
+	 */
+
+	/**
 	 * Finds the root object of a member expression chain without allocating the
 	 * member arrays. The traversal/break logic must stay in sync with
 	 * `extractMemberExpressionChain`; it lets `getMemberExpressionInfo` reject
 	 * unrecognized roots (~77% of calls) before paying for the arrays.
 	 */
+	getMemberExpressionRoot(expression: number): number;
+
+	/**
+	 * Finds the root object of a member expression chain.
+	 */
 	getMemberExpressionRoot(
 		expression:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19668,13 +20441,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19689,6 +20457,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	):
 		| ImportExpressionImport
 		| UnaryExpression
+		| ClassExpression
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -19697,13 +20470,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -19719,10 +20487,25 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Extract member expression chain.
 	 */
+	extractMemberExpressionChain(expression: number): {
+		members: string[];
+		object: number;
+		membersOptionals: boolean[];
+		memberRanges: [number, number][];
+	};
+
+	/**
+	 * Extract member expression chain.
+	 */
 	extractMemberExpressionChain(
 		expression:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19731,13 +20514,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19754,6 +20532,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		object:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19762,13 +20545,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19803,8 +20581,14 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 */
 	getMemberExpressionInfo(
 		expression:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19813,13 +20597,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19838,7 +20617,35 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Gets name for expression.
 	 */
 	getNameForExpression(
-		expression: Expression
+		expression:
+			| number
+			| ImportExpressionImport
+			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
+			| ArrayExpression
+			| ArrowFunctionExpression
+			| AssignmentExpression
+			| AwaitExpression
+			| BinaryExpression
+			| SimpleCallExpression
+			| NewExpression
+			| ChainExpression
+			| ConditionalExpression
+			| FunctionExpression
+			| LogicalExpression
+			| MemberExpression
+			| MetaProperty
+			| ObjectExpression
+			| SequenceExpression
+			| TaggedTemplateExpression
+			| TemplateLiteral
+			| ThisExpression
+			| UpdateExpression
+			| YieldExpression
 	):
 		| undefined
 		| {
@@ -19851,6 +20658,24 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Whether a definition is a variable rather than a free name or a scope.
 	 */
 	static isVariableInfo(value?: string | VariableInfo | ScopeInfo): boolean;
+
+	/**
+	 * Parses a concatenated module's generated code for its scopes on a thread,
+	 * and returns the scope log the parse wrote: plain arrays, which the main
+	 * thread turns into the scope tree without parsing again.
+	 */
+	static parseScopesForThread(
+		code: string,
+		options: ScopeParseOptions
+	): null | ScopeLogData;
+
+	/**
+	 * Runs {@link JavascriptParser.parseScopesForThread} over a batch, in one
+	 * thread job: one job per module would cost more than the parse it saves.
+	 */
+	static parseScopesBatch(
+		items: [string, ScopeParseOptions][]
+	): (null | ScopeLogData)[];
 	static ALLOWED_MEMBER_TYPES_ALL: number;
 	static ALLOWED_MEMBER_TYPES_CALL_EXPRESSION: number;
 	static ALLOWED_MEMBER_TYPES_EXPRESSION: number;
@@ -19890,6 +20715,12 @@ declare interface JavascriptParserOptions {
 	 * Enable/disable special handling for browserify bundles.
 	 */
 	browserify?: boolean;
+
+	/**
+	 * How `output.module` builds a worker created with `type: "classic"`: "module" rewrites it to a module worker, "preserve" keeps it a classic script, which can call `importScripts()`.
+	 * @since 5.114.0
+	 */
+	classicWorker?: "module" | "preserve";
 
 	/**
 	 * Enable/disable parsing of CommonJs syntax.
@@ -20149,10 +20980,12 @@ declare interface JavascriptParserOptions {
 	wrappedContextRegExp?: RegExp;
 }
 type JavascriptParserState = exports.KnownParserState & {
-	module: BuiltJavascriptModule;
+	module: Built<JavascriptNormalModule>;
 } & Record<string, any> &
 	exports.KnownJavascriptParserState;
-type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
+type JavascriptParserTag<
+	T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
+> = symbol & { readonly __tagData?: T };
 type JavascriptProcessOptions = JavascriptReadOptions &
 	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
 
@@ -20161,12 +20994,27 @@ type JavascriptProcessOptions = JavascriptReadOptions &
  */
 declare interface JavascriptReadOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
+	 * spaces before generated beautify lines when embedded (default 0)
+	 */
+	initialIndent?: number;
+
+	/**
 	 * what the source is: a module (the default), a script, or a function's body, a CommonJS module's or an event handler's
 	 */
 	sourceType?: "module" | "commonjs" | "script" | "event-handler";
 
 	/**
-	 * terser's format options a print reads, as `minify` reads them under `format`
+	 * the format options a print reads, as `minify` reads them under `format`
 	 */
 	format?: GivenFormatOptions;
 
@@ -20174,6 +21022,11 @@ declare interface JavascriptReadOptions {
 	 * terser's older name for `format`, never given beside it
 	 */
 	output?: GivenFormatOptions;
+
+	/**
+	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; read as the print these options name reads it, and a minifying print consumes it. The caller releases it
+	 */
+	tree?: boolean;
 }
 
 /**
@@ -20207,7 +21060,9 @@ declare class JavascriptSourceProcessor<
 	VisitorMap<JavascriptSyntaxPath & { readonly state: TState }>
 > {
 	constructor();
+	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -20228,6 +21083,7 @@ declare class JavascriptSyntaxParser extends JavascriptTokenizer {
 		startPos?: number
 	);
 	potentialArrowAt: number;
+	statementStart: number;
 	awaitIdentPos: number;
 	awaitPos: number;
 	yieldPos: number;
@@ -20287,6 +21143,22 @@ declare abstract class JavascriptSyntaxPath {
 		| boolean
 		| RegExp
 		| { cooked?: null | string; raw: string };
+
+	/**
+	 * An id is never reused within a parse, so the node is its own number.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -20307,6 +21179,642 @@ declare abstract class JavascriptSyntaxPath {
 	startOf(part: number, n?: number): number;
 	endOf(part: number, n?: number): number;
 	textOf(part: number, n?: number): null | string;
+
+	/**
+	 * Sets an identifier's name, which later reads return.
+	 */
+	setName(name: string, n?: number): void;
+
+	/**
+	 * Sets a literal's or template element's value, which later reads return;
+	 * a literal's `raw` is written to match.
+	 */
+	setValue(value: TreeValue, n?: number): void;
+
+	/**
+	 * Sets or clears a `Flag` the node's type has.
+	 */
+	setFlag(flag: number, on: boolean, n?: number): void;
+
+	/**
+	 * Sets a `Part`'s text, as `textOf` reads it; `""` leaves an optional part out.
+	 */
+	setText(part: number, text: string, n?: number): void;
+
+	/**
+	 * Puts nodes where the node is, text parsed as what the field holding it
+	 * takes; the walk visits them, and the node leaves the tree.
+	 */
+	replaceWith(
+		replacement: string | number | (string | number)[],
+		n?: number
+	): number[];
+
+	/**
+	 * Inserts nodes just before or after the node, or at the end of one of its
+	 * fields; the walk visits them.
+	 */
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		n?: number
+	): number[];
+
+	/**
+	 * Takes the node out of the tree; it reads as before until the next parse.
+	 */
+	remove(n?: number): void;
+}
+
+/**
+ * A JavaScript syntax tree held as a struct of arrays: a node is an integer
+ * id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
+ * @experimental exposed as `webpack.javascript.syntax.parser.SyntaxTree`; unstable API
+ */
+declare class JavascriptSyntaxTree {
+	constructor();
+
+	/**
+	 * Hands the columns back once nothing reads the tree: the next tree reuses
+	 * small ones, and a large one's ArrayBuffers are freed at once, where they
+	 * would otherwise outlast the parse into the work after it.
+	 */
+	release(): void;
+
+	/**
+	 * Forgets every node, keeping the columns for the next tree.
+	 */
+	reset(): void;
+	add(type: number, start: number, end: number): number;
+
+	/**
+	 * Sets one field of a node: a child node, an array of them for a list,
+	 * `0` or null where ESTree has null.
+	 */
+	set(
+		node: number,
+		name: string,
+		value?:
+			| null
+			| string
+			| number
+			| bigint
+			| boolean
+			| RegExp
+			| { cooked?: null | string; raw: string }
+			| (null | number)[]
+	): void;
+
+	/**
+	 * Writes a node from its record, each slot a child node, a list from
+	 * `addList` or a value from `addValue`, `0` or left out for none.
+	 */
+	addNode<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		flags: number,
+		slot0?: null | number,
+		slot1?: null | number,
+		slot2?: null | number,
+		slot3?: null | number
+	): TreeNode<T>;
+
+	/**
+	 * `addNode` for a node whose record holds no slot, as `this`.
+	 */
+	addNode0<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		flags: number
+	): TreeNode<T>;
+
+	/**
+	 * `addNode` for a node whose record holds two slots, as a member
+	 * expression or a call does, written without reading its slot count.
+	 */
+	addNode2<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		flags: number,
+		slot0: number,
+		slot1: number
+	): TreeNode<T>;
+
+	/**
+	 * `addNode` for a literal, its value and raw text written in place, as a
+	 * parse writes one for every string and number.
+	 */
+	addLiteralNode(
+		start: number,
+		end: number,
+		value: TreeValue,
+		raw: string
+	): TreeNode<"Literal">;
+
+	/**
+	 * `addNode` for a node whose record is one value, as an identifier's name.
+	 */
+	addValueNode<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		value: TreeValue
+	): TreeNode<T>;
+	addValue(
+		value?:
+			| null
+			| string
+			| number
+			| bigint
+			| boolean
+			| RegExp
+			| { cooked?: null | string; raw: string }
+	): number;
+	addList(items: number[], count: number): number;
+
+	/**
+	 * Replaces `removeCount` items of a node's list field from `index` with
+	 * `items`, in place where the list shrinks or ends the item column.
+	 */
+	spliceList(
+		node: number,
+		field: number,
+		index: number,
+		removeCount: number,
+		items: number[]
+	): void;
+
+	/**
+	 * Places nodes the editor parsed at one offset of the input, so a node
+	 * written nowhere in it starts and ends where it was put.
+	 */
+	place(first: number, last: number, offset: number): void;
+	get size(): number;
+
+	/**
+	 * Retypes a node whose record the new type reads the same, as an
+	 * expression the parser then reads as a pattern.
+	 */
+	setType(node: number, type: number): void;
+
+	/**
+	 * Retypes a node whose record the new type lays out otherwise, as a `while`
+	 * turned into a `for`: it keeps its id and gets an empty record of the new type.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	setTypeEmpty(node: number, type: number): void;
+
+	/**
+	 * Sets the slot a node's record holds a part in.
+	 */
+	setPart(part: number, node: number, text: string): void;
+
+	/**
+	 * Writes a parsed node and everything under it, children before their
+	 * parent in source order, as the parser writes; a child already written
+	 * stands as its id.
+	 */
+	addEstree(root: EstreeInput, input?: string, skipUnknown?: boolean): number;
+
+	/**
+	 * Writes a node a plugin built while this tree is read into it, keeping
+	 * the lazy objects already made reading the columns the write may grow.
+	 */
+	appendEstree(object: EstreeInput, input: string): number;
+
+	/**
+	 * Writes a node from its record, as `addNode` does, while this tree is
+	 * read, keeping the lazy objects already made reading the grown columns.
+	 */
+	appendNode(
+		type: number,
+		start: number,
+		end: number,
+		flags: number,
+		slot0?: null | number,
+		slot1?: null | number,
+		slot2?: null | number,
+		slot3?: null | number
+	): number;
+
+	/**
+	 * Grows the columns once to hold this many more nodes, slots, lists and
+	 * list items, where writing a tree of a known size would double them,
+	 * copying each column every time.
+	 */
+	reserve(nodes: number, slots: number, lists: number, items: number): void;
+
+	/**
+	 * The ESTree object of a node of this tree, the same object each time:
+	 * the lazy one once `lazyEstree` was asked for, else as `toEstreeObject`
+	 * builds it without options.
+	 */
+	estree(
+		node: number
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * The ESTree object of a node of this tree as `toEstreeObject` builds it,
+	 * the same object for the same options. A long node reads each child from
+	 * the tree when its field is first read: a release copies what they read.
+	 */
+	estreeObject(
+		node: number,
+		options?: EstreeObjectOptions,
+		input?: string
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * A node's ESTree object, as `estree` makes it: a path's way to an object
+	 * for code that still reads one.
+	 */
+	object(
+		node: number
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * The lazy ESTree object of a node: it builds a child's object the first
+	 * time its field is read, so a node nothing reads gets none. From then on
+	 * `estree` serves these objects for every node of this tree.
+	 */
+	lazyEstree(
+		node: number
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * Records that the legacy `assert` keyword opens a declaration's attributes.
+	 */
+	markLegacyAssert(node: number): void;
+	legacyAssert(node: number): boolean;
+
+	/**
+	 * Where the text reads `<!--` as `<`, `!` and `--`, as only a module does;
+	 * a script, the source's text set in one, would read a comment from there.
+	 */
+	htmlOpensAsOperators(): ReadonlyArray<number>;
+
+	/**
+	 * The node a lazy object of this tree stands for, the way back from `lazyEstree`.
+	 */
+	nodeOf(object: NodeEstreeIndex): number;
+
+	/**
+	 * The columns a reader of this tree's nodes keeps reading after the tree is
+	 * released and reused: a release copies them for it, as for a lazy object.
+	 */
+	pinSource(): LazySource;
+
+	/**
+	 * Lets a release skip copying the columns for readers of nodes the text
+	 * parses back to: such a reader parses the text again if it reads later.
+	 */
+	setRebuild(rebuild: () => JavascriptSyntaxTree): void;
+
+	/**
+	 * The source an evaluation of a node reads: unpinned when a rebuild can
+	 * make the node again, so a release copies nothing for it.
+	 */
+	evaluationSource(node: number): LazySource;
+	type(node: number): number;
+	start(node: number): number;
+	end(node: number): number;
+	range(node: number): [number, number];
+	name(node: number): string;
+	value(
+		node: number
+	):
+		| undefined
+		| null
+		| string
+		| number
+		| bigint
+		| boolean
+		| RegExp
+		| { cooked?: null | string; raw: string };
+	fieldCount(field: number, node: number): number;
+
+	/**
+	 * Walks a node and what it holds, each before its children in field order.
+	 */
+	findNode(node: number, test: (node: number) => undefined | boolean): boolean;
+	field(i: number, field: number, node: number): number;
+	flag(flag: number, node: number): boolean;
+
+	/**
+	 * Pushes a node's children in its fields' order, holes left out, for a
+	 * walk that reaches every node without naming each type's fields.
+	 */
+	pushChildren(node: number, out: number[]): void;
+
+	/**
+	 * Writes a node's children as `pushChildren` pushes them, from `at` on, so
+	 * a walk can reuse one list as its stack without resizing it.
+	 */
+	writeChildren(node: number, out: number[], at: number): number;
+	textOf(part: number, node: number): null | string;
 }
 
 /**
@@ -20491,7 +21999,7 @@ declare abstract class JsonGenerator extends Generator<JsonNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: JsonNormalModule,
+		module: Built<JsonNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -20537,7 +22045,7 @@ declare interface JsonObjectResolver {
 		| JsonObjectResolver
 		| JsonValueResolver[];
 }
-declare abstract class JsonParser extends Parser<BuiltJsonModule> {
+declare abstract class JsonParser extends Parser<JsonNormalModule> {
 	options: JsonParserOptions;
 }
 
@@ -20599,8 +22107,8 @@ declare class JsonpChunkLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -20636,7 +22144,7 @@ declare class JsonpTemplatePlugin {
 }
 
 /**
- * a comment as a `comments` callback is handed it: terser's comment token, its offset, line from 1 and column from 0, whether a line break comes before it, and the file it was read from
+ * a comment as a `comments` callback is handed it: the comment token, its offset, line from 1 and column from 0, whether a line break comes before it, and the file it was read from
  */
 declare interface KeptComment {
 	type: "comment1" | "comment2" | "comment3" | "comment4";
@@ -20646,6 +22154,43 @@ declare interface KeptComment {
 	col: number;
 	nlb: boolean;
 	file?: string;
+}
+
+/**
+ * A minify's read of its source, which `tree: true` keeps for a later print.
+ */
+declare interface KeptRead {
+	/**
+	 * what the parse wrote
+	 */
+	parsed: {
+		tree: JavascriptSyntaxTree;
+		program: number;
+		tables: TokenTables;
+		read: null | TreeTokens;
+		module: boolean;
+	};
+
+	/**
+	 * where only comments before its first token print, that token
+	 */
+	leadingToken: number;
+
+	/**
+	 * the source it was read from, a wrapper included
+	 */
+	text: string;
+}
+
+/**
+ * A whole parsed tree `process` kept for `tree: true`, which a later `process`
+ * walks or prints in place of the source; its caller releases it.
+ */
+declare interface KeptTree {
+	/**
+	 * hand the tree's storage back
+	 */
+	release: () => void;
 }
 declare interface KnownContext {
 	/**
@@ -20958,6 +22503,22 @@ declare interface LStatSync {
 		options?: StatSyncOptions
 	): undefined | IStatsFs | IBigIntStatsFs;
 }
+declare interface LabelDoc {
+	/**
+	 * the layout command
+	 */
+	type: "label";
+
+	/**
+	 * the source-map label
+	 */
+	label: number;
+
+	/**
+	 * the labeled document
+	 */
+	contents: Doc;
+}
 
 /**
  * a label in scope, as any caller may hold one
@@ -21141,8 +22702,8 @@ declare interface LazyOptions {
  */
 declare class LazySet<T> {
 	/**
-	 * Seeds the set with an optional iterable while preparing internal queues for
-	 * deferred merges.
+	 * Seeds the set with an optional iterable while preparing the internal queue
+	 * for deferred merges.
 	 */
 	constructor(iterable?: Iterable<T>);
 
@@ -21158,12 +22719,13 @@ declare class LazySet<T> {
 
 	/**
 	 * Queues another iterable or lazy set for later merging so large bulk adds
-	 * can stay cheap until the set is read.
+	 * can stay cheap until the set is read. A lazy set is queued by what it holds
+	 * now, so later additions to it are not seen.
 	 */
 	addAll(iterable: LazySet<T> | Iterable<T>): LazySet<T>;
 
 	/**
-	 * Removes all items and clears every deferred merge queue.
+	 * Removes all items and clears the deferred merge queue.
 	 */
 	clear(): void;
 
@@ -21208,7 +22770,7 @@ declare class LazySet<T> {
 	 * serialization stream.
 	 */
 	serialize(
-		__0: ObjectSerializerContextObjectMiddlewareObject_4<(number | T)[]>
+		__0: ObjectSerializerContextObjectMiddlewareObject_3<(number | T)[]>
 	): void;
 
 	/**
@@ -21220,7 +22782,7 @@ declare class LazySet<T> {
 	 * Restores a `LazySet` from serialized item data.
 	 */
 	static deserialize<T>(
-		__0: ObjectDeserializerContextObjectMiddlewareObject_3<(number | T)[]>
+		__0: ObjectDeserializerContextObjectMiddlewareObject_2<(number | T)[]>
 	): LazySet<T>;
 }
 
@@ -21330,7 +22892,7 @@ declare interface LazySource {
 	/**
 	 * parses the same text into a new tree, for a reader after the release
 	 */
-	rebuild?: () => ColumnarSyntaxTree;
+	rebuild?: () => JavascriptSyntaxTree;
 
 	/**
 	 * the source of that tree, once a reader asked for it
@@ -21385,6 +22947,16 @@ declare interface LazySource {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -21393,13 +22965,8 @@ declare interface LazySource {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -21410,12 +22977,21 @@ declare interface LazySource {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -21435,25 +23011,11 @@ declare interface LazySource {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * for `toEstreeObject`'s objects, each list's array once read, by list
@@ -21682,6 +23244,21 @@ declare interface LimitChunkCountPluginOptions {
 	 */
 	maxChunks: number;
 }
+declare interface LineDoc {
+	/**
+	 * the layout command
+	 */
+	type: "line";
+
+	/**
+	 * its flat and broken behavior
+	 */
+	kind: "normal" | "soft" | "hard";
+}
+declare interface LineSuffixDoc {
+	type: "line-suffix";
+	contents: Doc;
+}
 
 /**
  * Where a module linked across chunks lives: the scope it is hoisted into and its position there.
@@ -21701,6 +23278,11 @@ declare interface LinkedBinding {
 	 * whether the scope runs the module in an init function each importer calls where its import stands
 	 */
 	init: boolean;
+
+	/**
+	 * whether the init function takes `__webpack_require__`, as a member of the scope reads the runtime
+	 */
+	runtime: boolean;
 }
 
 /**
@@ -21721,6 +23303,119 @@ declare interface LiveBinding {
 	 * the keys of the runtimes where a module mirrors it through the setters a module library registers, not by name
 	 */
 	registered: Set<string>;
+}
+
+/**
+ * A module-level declaration an export may name: a `let` or `var` statement, or a
+ * function or class, whose binding stays declared where it is. It is read by id,
+ * and compared by where it starts, which a preparsed AST's view keeps.
+ */
+declare interface LiveDeclaration {
+	/**
+	 * the declaration
+	 */
+	node: number;
+
+	/**
+	 * its `NodeType`
+	 */
+	type: number;
+
+	/**
+	 * a variable declaration's kind, `""` for others
+	 */
+	kind: string;
+
+	/**
+	 * where it starts
+	 */
+	start: number;
+
+	/**
+	 * where it ends
+	 */
+	end: number;
+}
+
+/**
+ * The occurrences of the names one claimed declaration binds, gathered while the
+ * module is walked.
+ */
+declare interface LiveExportGroup {
+	/**
+	 * the claimed declaration
+	 */
+	declaration: LiveDeclaration;
+
+	/**
+	 * one entry per name it binds
+	 */
+	names: LiveExportReferences[];
+
+	/**
+	 * flat triples of the occurrences renaming takes, of all its names
+	 */
+	occurrences: number[];
+
+	/**
+	 * where each of those starts
+	 */
+	starts: Set<number>;
+
+	/**
+	 * flat triples of where the module mirrors a write instead, of all its names
+	 */
+	mirrors: number[];
+
+	/**
+	 * where each of those starts, with its name and kind
+	 */
+	mirrorKeys: Set<string>;
+
+	/**
+	 * whether anything but its declaration assigns a name, the only way its copy can go stale
+	 */
+	written: boolean;
+
+	/**
+	 * whether the walk saw each `let` or `const` declarator, which a mirroring module needs
+	 */
+	declared: boolean;
+
+	/**
+	 * where a `let` or class declaration starts, before which a use throws; -1 for others
+	 */
+	lexicalStart: number;
+
+	/**
+	 * whether the module uses a `let` or class above its declaration, where it must throw
+	 */
+	earlyUse: boolean;
+}
+
+/**
+ * The occurrences of one name of a claimed declaration.
+ */
+declare interface LiveExportReferences {
+	/**
+	 * the declared name
+	 */
+	name: string;
+
+	/**
+	 * {@link ESMLiveExportDependency.KINDS_PER_NAME} times the name's index in its group
+	 */
+	kindBase: number;
+
+	/**
+	 * the group it belongs to
+	 */
+	group: LiveExportGroup;
+
+	/**
+	 * the `var` declarators of the name the walk saw
+	 */
+	varDeclarators: number;
 }
 declare interface LoadScriptCompilationHooks {
 	createScript: SyncWaterfallHook<[string, Chunk], string>;
@@ -21758,8 +23453,8 @@ declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -21810,14 +23505,7 @@ declare interface LoaderContextUtils {
 	 */
 	createHash: (algorithm?: string | typeof Hash) => Hash;
 }
-
-/**
- * What a loader keeps between its pitch and normal phase. Open by default: a
- * loader stores whatever it likes, and reads it back without narrowing.
- */
-declare interface LoaderData {
-	[index: string]: any;
-}
+type LoaderData = exports.KnownLoaderData & { [index: string]: unknown };
 type LoaderDefinition<
 	OptionsType = {},
 	ContextAdditions = {}
@@ -21842,7 +23530,7 @@ declare interface LoaderDefinitionFunction<
 	): string | void | Buffer | Promise<string | Buffer>;
 }
 declare interface LoaderEntry<
-	OptionsType = Record<string, any>,
+	OptionsType = { [index: string]: any },
 	DataType = LoaderData
 > {
 	request: string;
@@ -21862,9 +23550,18 @@ declare interface LoaderEntry<
 	sourceTest?: (value: string) => boolean;
 	type?: "module" | "commonjs";
 }
+type LoaderError = Error & {
+	fileDependencies?: string[];
+	contextDependencies?: string[];
+	missingDependencies?: string[];
+	buildDependencies?: string[];
+	notCacheableReasons?: string[];
+	cacheable?: boolean;
+	loaderIndex?: number;
+};
 declare interface LoaderItem {
 	loader: string;
-	options?: null | string | Record<string, any>;
+	options?: null | string | { [index: string]: any };
 	ident?: null | string;
 	type?: null | string;
 
@@ -21872,6 +23569,114 @@ declare interface LoaderItem {
 	 * compiled condition the loader's current input has to match for its normal function to run
 	 */
 	sourceTest?: (value: string) => boolean;
+}
+
+/**
+ * What `_doBuild` holds for one loader chain run.
+ */
+declare interface LoaderJobArgs {
+	/**
+	 * the compilation
+	 */
+	compilation: Compilation;
+
+	/**
+	 * webpack options
+	 */
+	options: WebpackOptionsNormalizedWithDefaults;
+
+	/**
+	 * the file system the build reads through
+	 */
+	fs: InputFileSystem;
+
+	/**
+	 * NormalModule's compilation hooks
+	 */
+	hooks: {
+		/**
+		 * Use the `readResource` hook instead.
+		 * @deprecated
+		 */
+		readResourceForScheme: HookMap<
+			FakeHook<
+				AsyncSeriesBailHook<[string, NormalModule], null | string | Buffer>
+			>
+		>;
+		/**
+		 * @since 5.58.0
+		 */
+		readResource: HookMap<
+			AsyncSeriesBailHook<[AnyLoaderContext], null | string | Buffer>
+		>;
+		loader: SyncHook<[AnyLoaderContext, NormalModule]>;
+		beforeLoaders: SyncHook<[LoaderItem[], NormalModule, AnyLoaderContext]>;
+		/**
+		 * Runs the module's loader chain somewhere other than the main thread.
+		 * A tap that takes the job returns `true` and finishes the build through
+		 * `args.finishLoaders`, or hands it back with `args.runLocal`; without
+		 * one, the chain runs on the main thread.
+		 * @since 5.113.0
+		 */
+		runLoaders: SyncBailHook<[NormalModule, LoaderJobArgs], undefined | true>;
+		/**
+		 * Async since 5.112.0, so a tap can resolve values a module needs
+		 * before it is parsed. `tap` keeps working.
+		 * @since 5.59.0
+		 */
+		beforeParse: AsyncSeriesHook<[NormalModule]>;
+		/**
+		 * @since 5.59.0
+		 */
+		beforeSnapshot: SyncHook<[NormalModule]>;
+		/**
+		 * Async since 5.111.0, so a tap can await work of its own - minifying an
+		 * asset, say, which before only a loader could do. `tap` keeps working.
+		 * @since 5.99.0
+		 */
+		processResult: AsyncSeriesWaterfallHook<
+			[
+				[
+					string | Buffer,
+					undefined | string | RawSourceMap,
+					undefined | AdditionalData
+				],
+				NormalModule
+			],
+			[
+				string | Buffer,
+				undefined | string | RawSourceMap,
+				undefined | AdditionalData
+			]
+		>;
+		/**
+		 * @since 5.49.0
+		 */
+		needBuild: AsyncSeriesBailHook<[NormalModule, NeedBuildContext], boolean>;
+	};
+
+	/**
+	 * the main-thread loader context
+	 */
+	loaderContext: AnyLoaderContext;
+
+	/**
+	 * the module's resolver, for resolves a thread asks for
+	 */
+	resolver: ResolverWithOptions;
+
+	/**
+	 * runs the chain on the main thread
+	 */
+	runLocal: (module: NormalModule, args: LoaderJobArgs) => boolean;
+
+	/**
+	 * finishes the build
+	 */
+	finishLoaders: (
+		err?: null | Error | LoaderError,
+		result?: null | LoaderResult
+	) => void;
 }
 
 /**
@@ -21889,16 +23694,17 @@ declare class LoaderOptionsPlugin {
 	/**
 	 * Creates an instance of LoaderOptionsPlugin.
 	 */
-	constructor(
-		options?: LoaderOptionsPluginOptions & MatchObject & Record<string, any>
-	);
-	options: LoaderOptionsPluginOptions & MatchObject & Record<string, any>;
+	constructor(options?: LoaderOptionsPluginArgument);
+	options: LoaderOptionsPluginArgument;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
 }
+type LoaderOptionsPluginArgument = LoaderOptionsPluginOptions &
+	MatchObject &
+	Record<string, any>;
 
 /**
  * A configuration object that can be used to configure older loaders.
@@ -21942,6 +23748,48 @@ declare interface LoaderPluginLoaderContext {
 		) => void
 	) => void;
 	importModule: ImportModuleMethod;
+}
+
+declare interface LoaderResult {
+	/**
+	 * the loader pipeline result
+	 */
+	result?: [
+		undefined | null | string | Buffer,
+		undefined | null | string | RawSourceMap,
+		undefined | AdditionalData
+	];
+
+	/**
+	 * the resource as read, a string when a `readResource` tap answered one
+	 */
+	resourceBuffer?: null | string | Buffer;
+
+	/**
+	 * whether the request is cacheable
+	 */
+	cacheable: boolean;
+
+	/**
+	 * reasons why the request is not cacheable (e.g. paths of loaders that marked it)
+	 */
+	notCacheableReasons: string[];
+
+	/**
+	 * file dependencies
+	 */
+	fileDependencies: string[];
+
+	/**
+	 * context (directory) dependencies
+	 */
+	contextDependencies: string[];
+
+	/**
+	 * missing dependencies
+	 */
+	missingDependencies: string[];
+	buildDependencies?: string[];
 }
 declare interface LoaderRunnerMutableContext<OptionsType> {
 	/**
@@ -22013,7 +23861,7 @@ declare interface LoaderRunnerMutableContext<OptionsType> {
 	 * An array of all the loaders. It is writeable in the pitch phase.
 	 * loaders = [{request: string, path: string, query: string, module: function}]
 	 */
-	loaders: LoaderEntry<Record<string, any>, LoaderData>[];
+	loaders: LoaderEntry<{ [index: string]: any }, LoaderData>[];
 
 	/**
 	 * The resource path.
@@ -22083,6 +23931,11 @@ declare abstract class LocConverter {
 	line: number;
 	column: number;
 	pos: number;
+
+	/**
+	 * The length of the text it reads positions in.
+	 */
+	get inputLength(): number;
 
 	/**
 	 * Sets `line` and `column` to those of a position: a `\n` is the last column
@@ -22438,24 +24291,9 @@ declare interface ManifestItem {
 	 */
 	src?: string;
 }
-type ManifestObject = ManifestObjectKnown & ManifestObjectUnknown;
-
-/**
- * The manifest object.
- */
-declare interface ManifestObjectKnown {
-	/**
-	 * Contains the names of assets.
-	 */
-	assets: Record<string, ManifestItem>;
-
-	/**
-	 * Contains the names of entrypoints.
-	 */
-	entrypoints: Record<string, ManifestEntrypoint>;
-}
+type ManifestObject = exports.ManifestObjectKnown & ManifestObjectUnknown;
 declare interface ManifestObjectUnknown {
-	[index: string]: any;
+	[index: string]: unknown;
 }
 declare class ManifestPlugin {
 	/**
@@ -22515,6 +24353,843 @@ declare interface MapOptions {
 	 * emit the `scopes` field from the bindings the sources declare
 	 */
 	scopes?: boolean;
+}
+type MarkdownChildType =
+	| 4
+	| 3
+	| 2
+	| 5
+	| 6
+	| 7
+	| 8
+	| 9
+	| 22
+	| 10
+	| 11
+	| 12
+	| 13
+	| 14
+	| 15
+	| 16
+	| 17
+	| 18
+	| 19
+	| 20
+	| 21
+	| 23
+	| 24
+	| 25
+	| 26;
+type MarkdownFrontmatterKind = "yaml" | "toml";
+type MarkdownNodePath<T = number, S = undefined> = Omit<
+	MarkdownSyntaxPath,
+	| "flag"
+	| "node"
+	| "fieldCount"
+	| "field"
+	| "textOf"
+	| "state"
+	| "within"
+	| "fieldNamed"
+	| "rangeOf"
+	| "startOf"
+	| "endOf"
+> & {
+	readonly node: TypedNode<number, T>;
+	readonly state: S;
+	within(type: MarkdownNodeType): boolean;
+	field<R extends number = TypedNode<number, T>, F extends number = number>(
+		i: number,
+		field: F &
+			PartOf<
+				R,
+				{
+					"1": 1;
+					"2": 1;
+					"3": 1;
+					"4": never;
+					"5": 1;
+					"6": 1;
+					"7": 1;
+					"8": never;
+					"9": never;
+					"10": 1;
+					"11": 1;
+					"12": never;
+					"13": 1;
+					"14": 1;
+					"15": never;
+					"16": never;
+					"17": never;
+					"18": 1;
+					"19": 1;
+					"20": never;
+					"21": 1;
+					"22": 1;
+					"23": 1;
+					"24": 1;
+					"25": 1;
+					"26": never;
+				},
+				1
+			>,
+		n?: R
+	): TypedNode<number, { [index: number]: number; "1": MarkdownChildType }[F]>;
+	fieldCount<R extends number = TypedNode<number, T>>(
+		field: PartOf<
+			R,
+			{
+				"1": 1;
+				"2": 1;
+				"3": 1;
+				"4": never;
+				"5": 1;
+				"6": 1;
+				"7": 1;
+				"8": never;
+				"9": never;
+				"10": 1;
+				"11": 1;
+				"12": never;
+				"13": 1;
+				"14": 1;
+				"15": never;
+				"16": never;
+				"17": never;
+				"18": 1;
+				"19": 1;
+				"20": never;
+				"21": 1;
+				"22": 1;
+				"23": 1;
+				"24": 1;
+				"25": 1;
+				"26": never;
+			},
+			1
+		>,
+		n?: R
+	): number;
+	fieldNamed<
+		R extends number = TypedNode<number, T>,
+		F extends number = number
+	>(
+		field: F &
+			PartOf<
+				R,
+				{
+					"1": 1;
+					"2": 1;
+					"3": 1;
+					"4": never;
+					"5": 1;
+					"6": 1;
+					"7": 1;
+					"8": never;
+					"9": never;
+					"10": 1;
+					"11": 1;
+					"12": never;
+					"13": 1;
+					"14": 1;
+					"15": never;
+					"16": never;
+					"17": never;
+					"18": 1;
+					"19": 1;
+					"20": never;
+					"21": 1;
+					"22": 1;
+					"23": 1;
+					"24": 1;
+					"25": 1;
+					"26": never;
+				},
+				1
+			>,
+		name: string,
+		n?: R
+	): TypedNode<number, { [index: number]: number; "1": MarkdownChildType }[F]>;
+	flag<R extends number = TypedNode<number, T>>(
+		flag: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": 2;
+				"4": never;
+				"5": never;
+				"6": 1 | 4;
+				"7": 4 | 128;
+				"8": 8;
+				"9": never;
+				"10": 64;
+				"11": 64;
+				"12": never;
+				"13": 16 | 32;
+				"14": never;
+				"15": never;
+				"16": never;
+				"17": never;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 2 | 8 | 16 | 128 | 32 | 64
+		>,
+		n?: R
+	): boolean;
+	rangeOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): null | [number, number];
+	startOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): number;
+	endOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): number;
+	textOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): null | string;
+};
+type MarkdownNodeType =
+	| 1
+	| 4
+	| 3
+	| 2
+	| 5
+	| 6
+	| 7
+	| 8
+	| 9
+	| 22
+	| 10
+	| 11
+	| 12
+	| 13
+	| 14
+	| 15
+	| 16
+	| 17
+	| 18
+	| 19
+	| 20
+	| 21
+	| 23
+	| 24
+	| 25
+	| 26;
+declare interface MarkdownParseOptions {
+	/**
+	 * `"commonmark"` (default) or `"gfm"`
+	 */
+	dialect?: "commonmark" | "gfm";
+
+	/**
+	 * recognize YAML/TOML at the document start
+	 */
+	frontmatter?: boolean | "yaml" | "toml" | MarkdownFrontmatterKind[];
+
+	/**
+	 * each parse problem
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
+}
+
+/**
+ * Markdown's parts by node type, which type each visitor's path.
+ */
+declare interface MarkdownParts {
+	types: MarkdownNodeType;
+	field: 1;
+	flag: 1 | 4 | 2 | 8 | 16 | 128 | 32 | 64;
+	part: 1 | 4 | 3 | 2;
+	text: 1 | 4 | 3 | 2;
+	fields: {
+		"1": 1;
+		"2": 1;
+		"3": 1;
+		"4": never;
+		"5": 1;
+		"6": 1;
+		"7": 1;
+		"8": never;
+		"9": never;
+		"10": 1;
+		"11": 1;
+		"12": never;
+		"13": 1;
+		"14": 1;
+		"15": never;
+		"16": never;
+		"17": never;
+		"18": 1;
+		"19": 1;
+		"20": never;
+		"21": 1;
+		"22": 1;
+		"23": 1;
+		"24": 1;
+		"25": 1;
+		"26": never;
+	};
+	flags: {
+		"1": never;
+		"2": never;
+		"3": 2;
+		"4": never;
+		"5": never;
+		"6": 1 | 4;
+		"7": 4 | 128;
+		"8": 8;
+		"9": never;
+		"10": 64;
+		"11": 64;
+		"12": never;
+		"13": 16 | 32;
+		"14": never;
+		"15": never;
+		"16": never;
+		"17": never;
+		"18": never;
+		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
+		"25": never;
+		"26": never;
+	};
+	parts: {
+		"1": never;
+		"2": never;
+		"3": never;
+		"4": never;
+		"5": never;
+		"6": never;
+		"7": never;
+		"8": 4 | 3;
+		"9": never;
+		"10": never;
+		"11": never;
+		"12": never;
+		"13": 1 | 2;
+		"14": 1 | 2;
+		"15": never;
+		"16": never;
+		"17": 1 | 2;
+		"18": never;
+		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
+		"25": never;
+		"26": never;
+	};
+	texts: {
+		"1": never;
+		"2": never;
+		"3": never;
+		"4": never;
+		"5": never;
+		"6": never;
+		"7": never;
+		"8": 4 | 3;
+		"9": never;
+		"10": never;
+		"11": never;
+		"12": never;
+		"13": 1 | 2;
+		"14": 1 | 2;
+		"15": never;
+		"16": never;
+		"17": 1 | 2;
+		"18": never;
+		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
+		"25": never;
+		"26": never;
+	};
+	items: { [index: number]: number; "1": MarkdownChildType };
+}
+declare interface MarkdownPrintOptions {
+	/**
+	 * print mode
+	 */
+	mode?: "beautify" | "minify";
+}
+declare interface MarkdownProcessOptions {
+	/**
+	 * keep the parsed tree
+	 */
+	tree?: boolean;
+
+	/**
+	 * `"commonmark"` (default) or `"gfm"`
+	 */
+	dialect?: "commonmark" | "gfm";
+
+	/**
+	 * recognize YAML/TOML at the document start
+	 */
+	frontmatter?: boolean | "yaml" | "toml" | MarkdownFrontmatterKind[];
+
+	/**
+	 * each parse problem
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
+}
+
+/**
+ * The generic visitor coordinator bound to the markdown grammar.
+ * @experimental exposed as `webpack.markdown.syntax.SourceProcessor`; unstable API
+ */
+declare class MarkdownSourceProcessor<
+	TState = undefined
+> extends SourceProcessor<
+	MarkdownSyntaxPath,
+	number,
+	string | number,
+	MarkdownProcessOptions,
+	MarkdownPrintOptions,
+	MarkdownParts,
+	TState,
+	MarkdownVisitorMap<TState>
+> {
+	constructor();
+	static EditContext: typeof EditContext;
+	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
+	static declineDeferredWrites: (
+		text: string,
+		writes: DeferredWrite[]
+	) => string;
+	static deferredWrite: (id: number) => string;
+}
+
+/**
+ * Parse and walk state the hot paths read as a constant.
+ */
+declare class MarkdownSyntaxParser {
+	constructor();
+}
+
+/**
+ * The path object visitors and printers receive.
+ */
+declare abstract class MarkdownSyntaxPath {
+	get node(): number;
+	get parent(): null | number;
+	get index(): number;
+
+	/**
+	 * Do not descend into this node's children.
+	 */
+	skipChildren(): void;
+
+	/**
+	 * Stop the walk.
+	 */
+	stop(): void;
+	within(type: number): boolean;
+	type(n?: number): number;
+	range(n?: number): [number, number];
+	start(n?: number): number;
+	end(n?: number): number;
+	loc(n?: number): [number, number, number, number];
+	source(n?: number, end?: number): string;
+	name(n?: number): string;
+	value(n?: number): string | number;
+
+	/**
+	 * An id is never reused within a parse, so the node is its own number.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
+	childCount(n?: number): number;
+	child(i: number, n?: number): number;
+	children(n?: number): number[];
+	fieldCount(field: number, n?: number): number;
+	field(i: number, field: number, n?: number): number;
+	fieldNamed(field: number, name: string, n?: number): number;
+	flag(flag: number, n?: number): boolean;
+	rangeOf(part: number, n?: number): null | [number, number];
+	startOf(part: number, n?: number): number;
+	endOf(part: number, n?: number): number;
+	textOf(part: number, n?: number): null | string;
+	replaceWith(
+		replacement: string | number | (string | number)[],
+		n?: number
+	): number[];
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		n?: number
+	): number[];
+	remove(n?: number): void;
+	setValue(value: string | number, n?: number): void;
+	setFlag(flag: number, on: boolean, n?: number): void;
+	setText(part: number, text: string, n?: number): void;
+	setName(name: string, n?: number): void;
+}
+
+/**
+ * Parallel columns of the last parse. One node is one integer id.
+ */
+declare class MarkdownSyntaxTree {
+	constructor();
+
+	/**
+	 * Hand this tree's storage back.
+	 */
+	release(): void;
+}
+
+/**
+ * Callbacks the public tokenizer fires, micromark enter/exit style.
+ */
+declare interface MarkdownTokenCallbacks {
+	/**
+	 * open a token spanning `[start, end)`
+	 */
+	enter?: (input: string, type: number, start: number, end: number) => void;
+
+	/**
+	 * close a token spanning `[start, end)`
+	 */
+	exit?: (input: string, type: number, start: number, end: number) => void;
+
+	/**
+	 * a recoverable parse problem
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: "error" | "warning"
+	) => void;
+}
+declare interface MarkdownVisitorMap<S = undefined> {
+	"1"?:
+		| VisitorFn<MarkdownNodePath<1, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<1, S>>;
+				exit?: VisitorFn<MarkdownNodePath<1, S>>;
+		  };
+	"2"?:
+		| VisitorFn<MarkdownNodePath<2, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<2, S>>;
+				exit?: VisitorFn<MarkdownNodePath<2, S>>;
+		  };
+	"3"?:
+		| VisitorFn<MarkdownNodePath<3, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<3, S>>;
+				exit?: VisitorFn<MarkdownNodePath<3, S>>;
+		  };
+	"4"?:
+		| VisitorFn<MarkdownNodePath<4, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<4, S>>;
+				exit?: VisitorFn<MarkdownNodePath<4, S>>;
+		  };
+	"5"?:
+		| VisitorFn<MarkdownNodePath<5, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<5, S>>;
+				exit?: VisitorFn<MarkdownNodePath<5, S>>;
+		  };
+	"6"?:
+		| VisitorFn<MarkdownNodePath<6, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<6, S>>;
+				exit?: VisitorFn<MarkdownNodePath<6, S>>;
+		  };
+	"7"?:
+		| VisitorFn<MarkdownNodePath<7, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<7, S>>;
+				exit?: VisitorFn<MarkdownNodePath<7, S>>;
+		  };
+	"8"?:
+		| VisitorFn<MarkdownNodePath<8, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<8, S>>;
+				exit?: VisitorFn<MarkdownNodePath<8, S>>;
+		  };
+	"9"?:
+		| VisitorFn<MarkdownNodePath<9, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<9, S>>;
+				exit?: VisitorFn<MarkdownNodePath<9, S>>;
+		  };
+	"10"?:
+		| VisitorFn<MarkdownNodePath<10, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<10, S>>;
+				exit?: VisitorFn<MarkdownNodePath<10, S>>;
+		  };
+	"11"?:
+		| VisitorFn<MarkdownNodePath<11, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<11, S>>;
+				exit?: VisitorFn<MarkdownNodePath<11, S>>;
+		  };
+	"12"?:
+		| VisitorFn<MarkdownNodePath<12, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<12, S>>;
+				exit?: VisitorFn<MarkdownNodePath<12, S>>;
+		  };
+	"13"?:
+		| VisitorFn<MarkdownNodePath<13, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<13, S>>;
+				exit?: VisitorFn<MarkdownNodePath<13, S>>;
+		  };
+	"14"?:
+		| VisitorFn<MarkdownNodePath<14, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<14, S>>;
+				exit?: VisitorFn<MarkdownNodePath<14, S>>;
+		  };
+	"15"?:
+		| VisitorFn<MarkdownNodePath<15, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<15, S>>;
+				exit?: VisitorFn<MarkdownNodePath<15, S>>;
+		  };
+	"16"?:
+		| VisitorFn<MarkdownNodePath<16, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<16, S>>;
+				exit?: VisitorFn<MarkdownNodePath<16, S>>;
+		  };
+	"17"?:
+		| VisitorFn<MarkdownNodePath<17, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<17, S>>;
+				exit?: VisitorFn<MarkdownNodePath<17, S>>;
+		  };
+	"18"?:
+		| VisitorFn<MarkdownNodePath<18, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<18, S>>;
+				exit?: VisitorFn<MarkdownNodePath<18, S>>;
+		  };
+	"19"?:
+		| VisitorFn<MarkdownNodePath<19, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<19, S>>;
+				exit?: VisitorFn<MarkdownNodePath<19, S>>;
+		  };
+	"20"?:
+		| VisitorFn<MarkdownNodePath<20, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<20, S>>;
+				exit?: VisitorFn<MarkdownNodePath<20, S>>;
+		  };
+	"21"?:
+		| VisitorFn<MarkdownNodePath<21, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<21, S>>;
+				exit?: VisitorFn<MarkdownNodePath<21, S>>;
+		  };
+	"22"?:
+		| VisitorFn<MarkdownNodePath<22, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<22, S>>;
+				exit?: VisitorFn<MarkdownNodePath<22, S>>;
+		  };
+	"23"?:
+		| VisitorFn<MarkdownNodePath<23, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<23, S>>;
+				exit?: VisitorFn<MarkdownNodePath<23, S>>;
+		  };
+	"24"?:
+		| VisitorFn<MarkdownNodePath<24, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<24, S>>;
+				exit?: VisitorFn<MarkdownNodePath<24, S>>;
+		  };
+	"25"?:
+		| VisitorFn<MarkdownNodePath<25, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<25, S>>;
+				exit?: VisitorFn<MarkdownNodePath<25, S>>;
+		  };
+	"26"?:
+		| VisitorFn<MarkdownNodePath<26, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<26, S>>;
+				exit?: VisitorFn<MarkdownNodePath<26, S>>;
+		  };
 }
 declare interface MatchObject {
 	test?:
@@ -22586,7 +25261,7 @@ type MemCache = {
 type MemCacheProvided<K, V> =
 	Required<K> extends { readonly __memCacheValue: [infer W] } ? W : V;
 type MemCacheValue<K> =
-	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : any;
+	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : unknown;
 
 /**
  * Options object for in-memory caching.
@@ -22672,6 +25347,7 @@ type MergedDefinitionNode =
 	  >[]
 	| Map<string, MergedDefinitionNode>;
 type Meta = exports.KnownMeta & Record<symbol, string[]> & Record<string, any>;
+type MetaKey = Module | Dependency;
 declare class MinChunkSizePlugin {
 	/**
 	 * Creates an instance of MinChunkSizePlugin.
@@ -22712,8 +25388,8 @@ declare abstract class MinifierLabel {
 }
 
 /**
- * One name declared in one scope, or a global: terser's `SymbolDef`, less
- * what only terser's compressor reads.
+ * One name declared in one scope, or a global: `SymbolDef`, less
+ * what only the printer's compressor reads.
  */
 declare abstract class MinifierVariable extends Variable {
 	kind: number;
@@ -22723,9 +25399,11 @@ declare abstract class MinifierVariable extends Variable {
 	export: number;
 	mangledName: null | string;
 	referenceCount: number;
+	referencedInClosure: boolean;
 	written: boolean;
 	writes: number;
 	unreachedWrites: number;
+	writtenInClosure: boolean;
 }
 
 /**
@@ -22889,7 +25567,9 @@ declare interface MkdirSync {
 		options?: null | string | number | MakeDirectoryOptions
 	): undefined | string;
 }
-declare class Module extends DependenciesBlock {
+declare class Module<
+	TState extends ModuleState = ModuleState
+> extends DependenciesBlock {
 	/**
 	 * Creates an instance of Module.
 	 */
@@ -22903,8 +25583,8 @@ declare class Module extends DependenciesBlock {
 	factoryMeta?: FactoryMeta;
 	useSourceMap: boolean;
 	useSimpleSourceMap: boolean;
-	buildMeta?: BuildMeta;
-	buildInfo?: BuildInfo;
+	buildMeta?: TState["buildMeta"];
+	buildInfo?: TState["buildInfo"];
 	presentationalDependencies?: Dependency[];
 	codeGenerationDependencies?: Dependency[];
 
@@ -22969,7 +25649,7 @@ declare class Module extends DependenciesBlock {
 	/**
 	 * @deprecated
 	 */
-	get usedExports(): null | boolean | SortableSet<string, never>;
+	get usedExports(): null | boolean | SortableSet<string>;
 
 	/**
 	 * Gets optimization bailout.
@@ -23185,8 +25865,8 @@ declare class Module extends DependenciesBlock {
 		K extends
 			| "html"
 			| "runtime"
-			| "normal"
 			| "css"
+			| "normal"
 			| "context"
 			| "remote"
 			| "consume-shared"
@@ -23242,6 +25922,7 @@ declare class Module extends DependenciesBlock {
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
+		this: Built<Module>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -23259,7 +25940,20 @@ declare class Module extends DependenciesBlock {
 	/**
 	 * Generates code and runtime requirements for this module.
 	 */
-	codeGeneration(context: CodeGenerationContext): CodeGenerationResult;
+	codeGeneration(
+		this: Built<Module>,
+		context: CodeGenerationContext
+	): CodeGenerationResult;
+
+	/**
+	 * Generates code like `codeGeneration`, or returns a promise of a function
+	 * that finishes the result, for work the module sends to threads.
+	 * `Compilation` calls this one.
+	 */
+	deferrableCodeGeneration(
+		this: Built<Module>,
+		context: CodeGenerationContext
+	): CodeGenerationResult | Promise<() => CodeGenerationResult>;
 
 	/**
 	 * Returns true if the module can be placed in the chunk.
@@ -23308,8 +26002,8 @@ declare class Module extends DependenciesBlock {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -23360,8 +26054,8 @@ declare class ModuleChunkLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -23417,6 +26111,7 @@ declare class ModuleDependency extends Dependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -23571,7 +26266,7 @@ declare interface ModuleFactoryCacheEntry {
 	/**
 	 * - The inheritance chain
 	 */
-	inheritance: [CssLayer, Supports, Media][];
+	inheritance: [CssLayer, Supports, Media, undefined | string][];
 
 	/**
 	 * - The cached source
@@ -23673,12 +26368,12 @@ declare interface ModuleFederationPluginOptions {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url";
@@ -23988,7 +26683,7 @@ declare class ModuleGraph {
 	getUsedExports(
 		module: Module,
 		runtime: RuntimeSpec
-	): null | boolean | SortableSet<string, never>;
+	): null | boolean | SortableSet<string>;
 
 	/**
 	 * Gets pre order index.
@@ -24053,12 +26748,12 @@ declare class ModuleGraph {
 	/**
 	 * Returns metadata.
 	 */
-	getMeta(thing: object): Meta;
+	getMeta(thing: MetaKey): Meta;
 
 	/**
 	 * Gets meta if existing.
 	 */
-	getMetaIfExisting(thing: object): undefined | Meta;
+	getMetaIfExisting(thing: MetaKey): undefined | Meta;
 
 	/**
 	 * Processes the provided cache stage.
@@ -24524,6 +27219,11 @@ declare interface ModuleReferenceOptions {
 	moduleExportsAccess: boolean;
 
 	/**
+	 * true, when the reference is a `require()` call, which runs a module that deleted its cache entry again
+	 */
+	requireCall: boolean;
+
+	/**
 	 * if the position is ASI safe or unknown
 	 */
 	asiSafe?: boolean;
@@ -24605,14 +27305,28 @@ declare interface ModuleSettings {
 	type?: string;
 
 	/**
-	 * Options for parsing.
-	 */
-	parser?: { [index: string]: any };
-
-	/**
 	 * The options for the module generator.
 	 */
-	generator?: { [index: string]: any };
+	generator?:
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| { [index: string]: any };
+
+	/**
+	 * Options for parsing.
+	 */
+	parser?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 
 	/**
 	 * Enable/Disable extracting source map.
@@ -24628,6 +27342,21 @@ declare interface ModuleSettings {
 	 * Flags a module as with or without side effects.
 	 */
 	sideEffects?: boolean;
+
+	/**
+	 * Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
+	 * @since 5.113.0
+	 * @experimental
+	 */
+	threads?: boolean;
+}
+
+/**
+ * The property types a module subclass can specialize.
+ */
+declare interface ModuleState {
+	buildInfo: BuildInfo;
+	buildMeta: BuildMeta;
 }
 declare abstract class ModuleTemplate {
 	type: string;
@@ -25058,6 +27787,16 @@ type NodeEstreeIndex =
 	| ExportAllDeclaration
 	| ImportExpressionImport
 	| UnaryExpression
+	| AssignmentProperty
+	| Property
+	| CatchClause
+	| ClassDeclaration
+	| ClassExpression
+	| ClassBody
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
 	| ArrayExpression
 	| ArrowFunctionExpression
 	| AssignmentExpression
@@ -25066,13 +27805,8 @@ type NodeEstreeIndex =
 	| SimpleCallExpression
 	| NewExpression
 	| ChainExpression
-	| ClassExpression
 	| ConditionalExpression
 	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
 	| LogicalExpression
 	| MemberExpression
 	| MetaProperty
@@ -25083,12 +27817,21 @@ type NodeEstreeIndex =
 	| ThisExpression
 	| UpdateExpression
 	| YieldExpression
-	| SpreadElement
-	| PrivateIdentifier
-	| Super
 	| FunctionDeclaration
-	| VariableDeclaration
-	| ClassDeclaration
+	| MethodDefinition
+	| ExportDefaultDeclaration
+	| ImportSpecifier
+	| ImportDefaultSpecifier
+	| ImportNamespaceSpecifier
+	| ExportSpecifier
+	| ObjectPattern
+	| ArrayPattern
+	| RestElement
+	| AssignmentPattern
+	| PrivateIdentifier
+	| Program
+	| PropertyDefinition
+	| SpreadElement
 	| ExpressionStatement
 	| BlockStatement
 	| StaticBlock
@@ -25108,25 +27851,11 @@ type NodeEstreeIndex =
 	| ForStatement
 	| ForInStatement
 	| ForOfStatement
-	| ExportDefaultDeclaration
-	| MethodDefinition
-	| PropertyDefinition
-	| VariableDeclarator
-	| Program
-	| AssignmentProperty
-	| Property
-	| CatchClause
-	| ClassBody
-	| ImportSpecifier
-	| ImportDefaultSpecifier
-	| ImportNamespaceSpecifier
-	| ExportSpecifier
-	| ObjectPattern
-	| ArrayPattern
-	| RestElement
-	| AssignmentPattern
+	| VariableDeclaration
+	| Super
 	| SwitchCase
-	| TemplateElement;
+	| TemplateElement
+	| VariableDeclarator;
 
 /**
  * a node as this parser builds one, whichever fields the options asked for
@@ -25264,6 +27993,11 @@ declare interface NodePathReads<TNode, TValue> {
 	type: (n?: TNode) => number;
 
 	/**
+	 * the node's place in parse order, the same in every parse of the same input with the same options, so a node read in one run is found again in the next
+	 */
+	ordinal: (n?: TNode) => number;
+
+	/**
 	 * start and end offsets in the input
 	 */
 	range: (n?: TNode) => [number, number];
@@ -25377,21 +28111,38 @@ declare interface NodeTemplatePluginOptions {
 }
 type NodeWebpackOptions = false | NodeOptions;
 type NonNullable<T> = T & {};
-declare class NormalModule extends Module {
+declare class NormalModule<
+	TState extends NormalModuleState = NormalModuleState
+> extends Module<TState> {
 	constructor(__0: NormalModuleCreateData<string>);
 	request: string;
 	userRequest: string;
 	rawRequest: string;
 	binary: boolean;
-	parser?: Parser;
-	parserOptions?: ParserOptions;
-	generator?: Generator;
-	generatorOptions?: GeneratorOptions;
+	parser?: Parser<NormalModule>;
+	parserOptions?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
+	generator?: Generator<NormalModule>;
+	generatorOptions?:
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| { [index: string]: any };
 	resource: string;
 	resourceResolveData?: ResourceSchemeData & Partial<ResolveRequest>;
 	matchResource?: string;
 	loaders: LoaderItem[];
 	extractSourceMap: boolean;
+	threads: boolean;
 	hot: boolean;
 	error: null | Error;
 	getResource(): null | string;
@@ -25444,6 +28195,15 @@ declare class NormalModule extends Module {
 			| ((content: string) => boolean),
 		request: string
 	): boolean;
+
+	/**
+	 * Replaces the original source with content a parser transformed before parsing
+	 * it, so the generator renders what the dependency ranges index.
+	 */
+	replaceOriginalSource(
+		content: string | Buffer,
+		compilation: Compilation
+	): void;
 	static getCompilationHooks(compilation: Compilation): {
 		/**
 		 * Use the `readResource` hook instead.
@@ -25462,6 +28222,14 @@ declare class NormalModule extends Module {
 		>;
 		loader: SyncHook<[AnyLoaderContext, NormalModule]>;
 		beforeLoaders: SyncHook<[LoaderItem[], NormalModule, AnyLoaderContext]>;
+		/**
+		 * Runs the module's loader chain somewhere other than the main thread.
+		 * A tap that takes the job returns `true` and finishes the build through
+		 * `args.finishLoaders`, or hands it back with `args.runLocal`; without
+		 * one, the chain runs on the main thread.
+		 * @since 5.113.0
+		 */
+		runLoaders: SyncBailHook<[NormalModule, LoaderJobArgs], undefined | true>;
 		/**
 		 * Async since 5.112.0, so a tap can resolve values a module needs
 		 * before it is parsed. `tap` keeps working.
@@ -25482,14 +28250,14 @@ declare class NormalModule extends Module {
 				[
 					string | Buffer,
 					undefined | string | RawSourceMap,
-					undefined | PreparsedAst
+					undefined | AdditionalData
 				],
 				NormalModule
 			],
 			[
 				string | Buffer,
 				undefined | string | RawSourceMap,
-				undefined | PreparsedAst
+				undefined | AdditionalData
 			]
 		>;
 		/**
@@ -25498,13 +28266,13 @@ declare class NormalModule extends Module {
 		needBuild: AsyncSeriesBailHook<[NormalModule, NeedBuildContext], boolean>;
 	};
 	static deserialize(
-		context: ObjectDeserializerContextObjectMiddlewareObject_3
+		context: ObjectDeserializerContextObjectMiddlewareObject_2
 	): NormalModule;
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -25601,12 +28369,17 @@ declare interface NormalModuleCreateData<T extends string = string> {
 	 * enable/disable extracting source map
 	 */
 	extractSourceMap: boolean;
+
+	/**
+	 * run this module's loader chain in a worker thread when `experiments.threads` is on (default: false)
+	 */
+	threads?: boolean;
 }
 declare abstract class NormalModuleFactory extends ModuleFactory {
 	hooks: Readonly<{
 		resolve: AsyncSeriesBailHook<[ResolveData], false | void | Module>;
 		resolveForScheme: HookMap<
-			AsyncSeriesBailHook<[ResourceDataWithData, ResolveData], true | void>
+			AsyncSeriesBailHook<[ResourceDataWithData, ResolveData], boolean | void>
 		>;
 		/**
 		 * @since 5.49.0
@@ -25638,8 +28411,18 @@ declare abstract class NormalModuleFactory extends ModuleFactory {
 	ruleSet: RuleSet;
 	context: string;
 	fs: InputFileSystem;
-	parserCache: Map<string, WeakMap<ParserOptions, Parser>>;
-	generatorCache: Map<string, WeakMap<GeneratorOptions, Generator>>;
+	parserCache: Map<string, WeakMap<RuleSetParserOptions, Parser>>;
+	generatorCache: Map<string, WeakMap<RuleSetGeneratorOptions, Generator>>;
+
+	/**
+	 * Turns off factorization reuse, for a plugin whose result may depend on the issuer.
+	 */
+	disableCreateResultCache(): void;
+
+	/**
+	 * Drops factorization results retained for the current make phase.
+	 */
+	clearCreateResultCache(): void;
 	cleanupForCache(): void;
 
 	/**
@@ -25802,6 +28585,7 @@ declare class NormalModuleReplacementPlugin {
 	 */
 	apply(compiler: Compiler): void;
 }
+type NormalModuleState = ModuleState & { buildInfo: NormalModuleBuildInfo };
 declare abstract class NormalReexportItem {
 	name: string;
 	ids: string[];
@@ -25815,6 +28599,11 @@ declare interface NormalizedModules {
 type NormalizedStatsOptions = exports.KnownNormalizedStatsOptions &
 	Omit<StatsOptions, keyof exports.KnownNormalizedStatsOptions> &
 	Record<string, any>;
+
+/**
+ * The marker a serializer throws, and the registry stores, for a class that cannot be serialized.
+ */
+declare abstract class NotSerializable {}
 declare class NullDependency extends Dependency {
 	constructor();
 	static Template: typeof NullDependencyTemplate;
@@ -25874,6 +28663,7 @@ declare class NullDependency extends Dependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -25894,9 +28684,6 @@ declare class NullDependencyTemplate extends DependencyTemplate {
 declare class NullFactory extends ModuleFactory {
 	constructor();
 }
-declare interface ObjectConfiguration {
-	[index: string]: any;
-}
 
 /**
  * Defines the object deserializer context type used by this module.
@@ -25905,15 +28692,8 @@ declare interface ObjectConfiguration {
  */
 declare interface ObjectDeserializerContextObjectMiddlewareObject_1 {
 	read: () => string;
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<[number, boolean]>;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_2<[number, boolean]>;
 	setCircularReference: (value: ReferenceableItem) => void;
-}
-declare namespace ObjectDeserializerContextObjectMiddlewareObject_2 {
-	export let read: () => any;
-	export let rest: ObjectDeserializerContextObjectMiddlewareObject_3<
-		ReadonlyArray<any>
-	>;
-	export let setCircularReference: (value: ReferenceableItem) => void;
 }
 
 /**
@@ -25921,11 +28701,24 @@ declare namespace ObjectDeserializerContextObjectMiddlewareObject_2 {
  * `T` is the tuple of values read in order: `read` returns the head, and `rest`
  * re-types the same context to `Tail<T>` so successive reads stay positional.
  */
-declare interface ObjectDeserializerContextObjectMiddlewareObject_3<
+declare interface ObjectDeserializerContextObjectMiddlewareObject_2<
 	T = ReadonlyArray<ComplexSerializableType>
 > {
 	read: () => Head<T>;
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<Tail<T>>;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_2<Tail<T>>;
+	setCircularReference: (value: ReferenceableItem) => void;
+}
+
+/**
+ * Defines the object deserializer context type used by this module.
+ * `T` is the tuple of values read in order: `read` returns the head, and `rest`
+ * re-types the same context to `Tail<T>` so successive reads stay positional.
+ */
+declare interface ObjectDeserializerContextObjectMiddlewareObject_3 {
+	read: () => Buffer;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_2<
+		[string[], undefined | (string | number)[]]
+	>;
 	setCircularReference: (value: ReferenceableItem) => void;
 }
 
@@ -25936,7 +28729,7 @@ declare interface ObjectDeserializerContextObjectMiddlewareObject_3<
  */
 declare interface ObjectDeserializerContextObjectMiddlewareObject_4 {
 	read: () => InlinedValueKind;
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<
+	rest: ObjectDeserializerContextObjectMiddlewareObject_2<
 		[undefined | null | string | number | boolean]
 	>;
 	setCircularReference: (value: ReferenceableItem) => void;
@@ -25985,15 +28778,15 @@ declare interface ObjectEncodingOptionsResolver {
  * Defines the object serializer type used by this module.
  * Methods, so a serializer may narrow `value` to the class it is registered for.
  */
-declare interface ObjectSerializer<T extends object = object> {
+declare interface ObjectSerializer<T extends object = SerializedObject> {
 	serialize(
 		value: T,
-		context: ObjectSerializerContextObjectMiddlewareObject_4<
+		context: ObjectSerializerContextObjectMiddlewareObject_3<
 			ReadonlyArray<ComplexSerializableType>
 		>
 	): void;
 	deserialize(
-		context: ObjectDeserializerContextObjectMiddlewareObject_3<
+		context: ObjectDeserializerContextObjectMiddlewareObject_2<
 			ReadonlyArray<ComplexSerializableType>
 		>
 	): T;
@@ -26006,7 +28799,7 @@ declare interface ObjectSerializer<T extends object = object> {
 declare interface ObjectSerializerContextObjectMiddlewareObject_1 {
 	write: (
 		value: InlinedValueKind
-	) => ObjectSerializerContextObjectMiddlewareObject_4<
+	) => ObjectSerializerContextObjectMiddlewareObject_3<
 		[undefined | null | string | number | boolean]
 	>;
 	setCircularReference: (value: ReferenceableItem) => void;
@@ -26031,7 +28824,7 @@ declare interface ObjectSerializerContextObjectMiddlewareObject_1 {
 declare interface ObjectSerializerContextObjectMiddlewareObject_2 {
 	write: (
 		value: string
-	) => ObjectSerializerContextObjectMiddlewareObject_4<[number, boolean]>;
+	) => ObjectSerializerContextObjectMiddlewareObject_3<[number, boolean]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
 	rollback: (snapshot: ObjectSerializerSnapshot) => void;
@@ -26046,37 +28839,42 @@ declare interface ObjectSerializerContextObjectMiddlewareObject_2 {
 		LazyOptions
 	>;
 }
-declare namespace ObjectSerializerContextObjectMiddlewareObject_3 {
-	export let write: (
-		value?: any
-	) => ObjectSerializerContextObjectMiddlewareObject_4<ReadonlyArray<any>>;
-	export let setCircularReference: (value: ReferenceableItem) => void;
-	export let snapshot: () => ObjectSerializerSnapshot;
-	export let rollback: (snapshot: ObjectSerializerSnapshot) => void;
-	export let writeLazy: undefined | ((item: ComplexSerializableType) => void);
-	export let writeSeparate:
-		| undefined
-		| (<T>(
-				item: T | (() => T | Promise<T>),
-				obj?: LazyOptions
-		  ) => LazyFunction<
-				T,
-				PrimitiveSerializableType[],
-				SerializerMiddleware,
-				LazyOptions
-		  >);
+
+/**
+ * Defines the object serializer context type used by this module.
+ * `T` is the tuple of values written in order; each `write` consumes the head.
+ */
+declare interface ObjectSerializerContextObjectMiddlewareObject_3<
+	T = ReadonlyArray<ComplexSerializableType>
+> {
+	write: (
+		value: Head<T>
+	) => ObjectSerializerContextObjectMiddlewareObject_3<Tail<T>>;
+	setCircularReference: (value: ReferenceableItem) => void;
+	snapshot: () => ObjectSerializerSnapshot;
+	rollback: (snapshot: ObjectSerializerSnapshot) => void;
+	writeLazy?: (item: ComplexSerializableType) => void;
+	writeSeparate?: <T>(
+		item: T | (() => T | Promise<T>),
+		obj?: LazyOptions
+	) => LazyFunction<
+		T,
+		PrimitiveSerializableType[],
+		SerializerMiddleware,
+		LazyOptions
+	>;
 }
 
 /**
  * Defines the object serializer context type used by this module.
  * `T` is the tuple of values written in order; each `write` consumes the head.
  */
-declare interface ObjectSerializerContextObjectMiddlewareObject_4<
-	T = ReadonlyArray<ComplexSerializableType>
-> {
+declare interface ObjectSerializerContextObjectMiddlewareObject_4 {
 	write: (
-		value: Head<T>
-	) => ObjectSerializerContextObjectMiddlewareObject_4<Tail<T>>;
+		value: Buffer
+	) => ObjectSerializerContextObjectMiddlewareObject_3<
+		[string[], undefined | (string | number)[]]
+	>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
 	rollback: (snapshot: ObjectSerializerSnapshot) => void;
@@ -26099,7 +28897,7 @@ declare interface ObjectSerializerContextObjectMiddlewareObject_4<
 declare interface ObjectSerializerContextObjectMiddlewareObject_5 {
 	write: (
 		value: RestoreProvidedDataExports[]
-	) => ObjectSerializerContextObjectMiddlewareObject_4<
+	) => ObjectSerializerContextObjectMiddlewareObject_3<
 		[undefined | null | boolean, undefined | boolean, boolean]
 	>;
 	setCircularReference: (value: ReferenceableItem) => void;
@@ -26326,7 +29124,7 @@ declare interface Optimization {
 				/**
 				 * The name or name factory for the runtime chunks.
 				 */
-				name?: string | ((entrypoint: { name: string }) => string);
+				name?: string | ((entrypoint: { name: string }) => undefined | string);
 		  };
 
 	/**
@@ -27097,7 +29895,7 @@ declare interface OptimizationNormalized {
 				/**
 				 * The name factory for the runtime chunks.
 				 */
-				name?: (entrypoint: { name: string }) => string;
+				name?: (entrypoint: { name: string }) => undefined | string;
 		  };
 
 	/**
@@ -27123,7 +29921,7 @@ type OptimizationNormalizedWithDefaults = OptimizationNormalized & {
 				/**
 				 * The name factory for the runtime chunks.
 				 */
-				name?: (entrypoint: { name: string }) => string;
+				name?: (entrypoint: { name: string }) => undefined | string;
 		  }
 	>;
 	splitChunks: NonNullable<undefined | false | OptimizationSplitChunksOptions>;
@@ -27189,8 +29987,8 @@ declare interface OptimizationSplitChunksCacheGroup {
 	chunks?:
 		| RegExp
 		| "all"
-		| "initial"
 		| "async"
+		| "initial"
 		| ((chunk: Chunk) => undefined | boolean);
 
 	/**
@@ -27333,8 +30131,8 @@ declare interface OptimizationSplitChunksOptions {
 	chunks?:
 		| RegExp
 		| "all"
-		| "initial"
 		| "async"
+		| "initial"
 		| ((chunk: Chunk) => undefined | boolean);
 
 	/**
@@ -27367,8 +30165,8 @@ declare interface OptimizationSplitChunksOptions {
 		chunks?:
 			| RegExp
 			| "all"
-			| "initial"
 			| "async"
+			| "initial"
 			| ((chunk: Chunk) => undefined | boolean);
 		/**
 		 * Maximal size hint for the on-demand chunks.
@@ -27655,7 +30453,7 @@ declare interface OriginRecord {
 }
 declare class OriginalSource extends Source {
 	constructor(
-		value: string | Buffer,
+		value: string | Uint8Array,
 		name: string,
 		scopeBindings?: Map<string, string>
 	);
@@ -28609,6 +31407,26 @@ type OutputNormalizedWithDefaults = OutputNormalized & {
 };
 
 /**
+ * The scope log a module's build parse wrote, packed to keep on the module, so
+ * concatenation reads its generated code's scopes without parsing it again.
+ */
+declare abstract class PackedScopeLog {
+	data: string;
+	kinds: string[];
+	names?: (string | number)[];
+
+	/**
+	 * Writes the data as a buffer: the cache reads a big string slowly.
+	 */
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_4): void;
+
+	/**
+	 * Restores the data as a string, which costs no native allocation.
+	 */
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+}
+
+/**
  * Defines the parameterized comparator type used by this module.
  */
 declare interface ParameterizedComparator<TArg extends object, T> {
@@ -28697,7 +31515,7 @@ declare interface ParsedTree {
 	/**
 	 * the tree
 	 */
-	tree: ColumnarSyntaxTree;
+	tree: JavascriptSyntaxTree;
 
 	/**
 	 * its program
@@ -28724,16 +31542,26 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 
 	/**
 	 * Parses the provided source and updates the parser state.
+	 * Returns the state, or a promise of it when parsing is asynchronous.
 	 */
 	parse(
-		source: string | Buffer | PreparsedAst,
-		state: ParserState<NormalModule>
-	): ParserState<NormalModule>;
+		source:
+			| string
+			| Buffer
+			| exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts],
+		state: ParserState<TModule>
+	): ParserState<TModule> | Promise<ParserState<TModule>>;
+
+	/**
+	 * Whether this parser reads its source as text, so a source fetched with a declared
+	 * charset (as a `data:` URI's) is decoded to UTF-8 for it rather than kept as bytes.
+	 */
+	readsText(): undefined | boolean;
 }
 type ParserAndGeneratorOf<T extends string> =
 	T extends keyof exports.ParsersAndGeneratorsByModuleType
 		? exports.ParsersAndGeneratorsByModuleType[T]
-		: [Parser, ParserOptions, Generator, GeneratorOptions];
+		: [Parser, RuleSetParserOptions, Generator, RuleSetGeneratorOptions];
 type ParserHook<T extends string> =
 	T extends keyof exports.ParsersAndGeneratorsByModuleType
 		? SyncHook<
@@ -28742,7 +31570,7 @@ type ParserHook<T extends string> =
 					exports.ParsersAndGeneratorsByModuleType[T][1]
 				]
 			>
-		: SyncHook<[Parser, ParserOptions]>;
+		: SyncHook<[Parser, RuleSetParserOptions]>;
 
 /**
  * The `parser` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -28752,15 +31580,11 @@ declare interface ParserHookMap {
 	for<T extends string>(key: T): ParserHook<T>;
 	get<T extends string>(key: T): undefined | ParserHook<T>;
 	intercept(
-		interceptor: HookMapInterceptor<SyncHook<[Parser, ParserOptions]>, string>
+		interceptor: HookMapInterceptor<
+			SyncHook<[Parser, RuleSetParserOptions]>,
+			string
+		>
 	): void;
-}
-
-/**
- * The options of a parser whose module type `ParsersAndGeneratorsByModuleType` does not name.
- */
-declare interface ParserOptions {
-	[index: string]: any;
 }
 type ParserOptionsByModuleType = ParserOptionsByModuleTypeKnown &
 	ParserOptionsByModuleTypeUnknown;
@@ -28891,7 +31715,7 @@ declare class ParserSourceLocation {
 	source?: string;
 }
 type ParserState<TModule extends NormalModule = NormalModule> =
-	exports.KnownParserState & { module: TModule } & Record<string, any>;
+	exports.KnownParserState & { module: Built<TModule> } & Record<string, any>;
 type PartOf<R, M extends Record<number, number>, D> = number extends (R & {
 	readonly __nodeType: number;
 })["__nodeType"]
@@ -29284,6 +32108,42 @@ declare interface PlatformTargetProperties {
 	 */
 	universal?: null | boolean;
 }
+declare interface PoolStats {
+	/**
+	 * live threads
+	 */
+	workers: number;
+
+	/**
+	 * threads with nothing in flight
+	 */
+	idle: number;
+
+	/**
+	 * calls waiting for a thread
+	 */
+	queued: number;
+
+	/**
+	 * calls in flight, remote and inline
+	 */
+	running: number;
+
+	/**
+	 * calls settled since the pool was created
+	 */
+	completed: number;
+
+	/**
+	 * threads started since the pool was created
+	 */
+	spawned: number;
+
+	/**
+	 * threads that exited with a call in flight
+	 */
+	crashed: number;
+}
 
 /**
  * A `{ line, column }` pair, as `options.locations` reports one.
@@ -29324,7 +32184,7 @@ declare class PrefetchPlugin {
 	apply(compiler: Compiler): void;
 }
 declare class PrefixSource extends Source {
-	constructor(prefix: string, source: string | Buffer | Source);
+	constructor(prefix: string, source: string | Source | Uint8Array);
 	getPrefix(): string;
 	original(): Source;
 	streamChunks(
@@ -29347,8 +32207,17 @@ declare class PrefixSource extends Source {
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
 }
-declare interface PreparsedAst {
-	[index: string]: any;
+
+/**
+ * the tree, its program, the text it was read from, the print options, the nodes printed inside their parents and what to run once it is printed
+ */
+declare interface PreparedMinify {
+	tree: JavascriptSyntaxTree;
+	program: number;
+	text: string;
+	options: NodePrintOptions;
+	inlined?: Uint8Array;
+	finish?: () => void;
 }
 type PreprocessedAsset = Asset & {
 	type: string;
@@ -29441,6 +32310,16 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	dropStore(): void;
 
 	/**
+	 * Keep a structured beautify document alongside a node's serialized text.
+	 */
+	printedDocument(node: TNode, text: string, document: Doc): void;
+
+	/**
+	 * Read a node's layout, preserving opaque text for nodes without one.
+	 */
+	getDocument(node: TNode): Doc;
+
+	/**
 	 * Drop trailing `charCode`s from the end of the output at or after `from` -
 	 * the separator the piece before a terminator no longer needs. Walks back over
 	 * pieces emptied by {@link retract}, so it sees what the output reads as.
@@ -29515,6 +32394,12 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	 * this must not be used on one (see {@link take}).
 	 */
 	retract(index: number): void;
+
+	/**
+	 * Follow a cut out of a retractable piece's text with its mappings: those
+	 * into what went are dropped, those past it move back by its length.
+	 */
+	cutMappings(index: number, from: number, length: number): void;
 
 	/**
 	 * Whether the output after a piece holds a character outside ASCII, the
@@ -29651,13 +32536,31 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 
 /**
  * What every language's print options carry, read by the node printer via
- * `writer.options`. Only `mode` is here: what else a printer may be told is the
- * language's own business, and a language names it by instantiating
+ * `writer.options`. Layout settings are shared; other options are the
+ * language's own business, named by instantiating
  * {@link PrintContext} with its own type - nothing CSS reads belongs in a
  * typedef HTML also depends on.
  */
 declare interface PrintOptions {
+	/**
+	 * the print mode
+	 */
 	mode: "beautify" | "minify";
+
+	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
+	 * spaces before generated lines when embedding a beautify print (default 0)
+	 */
+	initialIndent?: number;
 }
 
 /**
@@ -29763,7 +32666,7 @@ declare class ProgressPlugin {
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
-	apply(compiler: MultiCompiler | Compiler): void;
+	apply(compiler: Compiler | MultiCompiler): void;
 
 	/**
 	 * Returns a progress reporter, if any.
@@ -29861,7 +32764,7 @@ declare interface ProgressPluginOptionsProgressBarBranch3Object {
 }
 
 /**
- * terser's `mangle.properties` options, as `propertyNames` defaults them.
+ * `mangle.properties` options, as `propertyNames` defaults them.
  */
 declare interface PropertyMangleOptions {
 	/**
@@ -30056,7 +32959,7 @@ declare interface RawLoaderDefinitionFunction<
 	): string | void | Buffer | Promise<string | Buffer>;
 }
 declare class RawSource extends Source {
-	constructor(value: string | Buffer, convertToString?: boolean);
+	constructor(value: string | Uint8Array, convertToString?: boolean);
 	isBuffer(): boolean;
 	streamChunks(
 		options: OptionsStreamChunks,
@@ -30850,7 +33753,7 @@ declare class Reference {
 	from: Scope;
 	resolved?: Variable;
 }
-type ReferenceableItem = string | object;
+type ReferenceableItem = string | SerializedObject;
 declare interface ReferencedCall {
 	/**
 	 * member path of the called method
@@ -31185,6 +34088,28 @@ declare class RequestShortener {
 	 * when one is provided.
 	 */
 	shorten(request?: null | string): undefined | null | string;
+}
+
+/**
+ * Per-`const NAME = require(LITERAL)` binding state used to forward
+ * member-access references on `NAME` to the `CommonJsRequireDependency`
+ * created for the `require()` call.
+ */
+declare interface RequireBindingData {
+	/**
+	 * request passed to `require()`
+	 */
+	request: string;
+
+	/**
+	 * mutable list, pushed to as `NAME.x.y` accesses are walked; null means the whole namespace is used. Separate from `dep` so a deferred require (walked after accesses on `NAME`) still collects them; becomes the dep's shared list on creation.
+	 */
+	referencedExports: null | (string[] | ReferencedCall)[];
+
+	/**
+	 * dependency for the `require()` call, null until the `require()` is walked; kept so a later whole-namespace use can null its list directly
+	 */
+	dep: null | CommonJsRequireDependency;
 }
 
 /**
@@ -31978,6 +34903,14 @@ type RuleSetConditionOrConditions =
 	| ((value: string) => boolean)
 	| RuleSetLogicalConditions
 	| RuleSetCondition[];
+type RuleSetGeneratorOptions =
+	| AssetGeneratorOptions
+	| EmptyGeneratorOptions
+	| CssGeneratorOptions
+	| CssModuleGeneratorOptions
+	| HtmlGeneratorOptions
+	| JsonGeneratorOptions
+	| { [index: string]: any };
 type RuleSetLoaderOptions = string | { [index: string]: any };
 
 /**
@@ -32041,6 +34974,14 @@ declare interface RuleSetLogicalConditionsAbsolute {
 	 */
 	or?: RuleSetConditionAbsolute[];
 }
+type RuleSetParserOptions =
+	| AssetParserOptions
+	| EmptyParserOptions
+	| CssParserOptions
+	| CssModuleParserOptions
+	| JavascriptParserOptions
+	| JsonParserOptions
+	| { [index: string]: any };
 
 /**
  * A rule description with conditions and effects for modules.
@@ -32110,7 +35051,14 @@ declare interface RuleSetRule {
 	/**
 	 * The options for the module generator.
 	 */
-	generator?: { [index: string]: any };
+	generator?:
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| { [index: string]: any };
 
 	/**
 	 * Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
@@ -32181,7 +35129,14 @@ declare interface RuleSetRule {
 	/**
 	 * Options for parsing.
 	 */
-	parser?: { [index: string]: any };
+	parser?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 
 	/**
 	 * Match the import phase of the dependency.
@@ -32267,6 +35222,13 @@ declare interface RuleSetRule {
 		| ((value: string) => boolean)
 		| RuleSetLogicalConditionsAbsolute
 		| RuleSetConditionAbsolute[];
+
+	/**
+	 * Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
+	 * @since 5.113.0
+	 * @experimental
+	 */
+	threads?: boolean;
 
 	/**
 	 * Module type to use for the module.
@@ -32486,6 +35448,59 @@ type RuleSetUseItem =
 				| RuleSetLogicalConditions
 				| RuleSetCondition[];
 	  };
+declare interface RunJobOptions {
+	/**
+	 * the input buffers the caller surrenders
+	 */
+	transferList?: ReadonlyArray<ArrayBuffer>;
+
+	/**
+	 * handler for a loader job's main-thread calls
+	 */
+	rpc?: (
+		method: string,
+		args: CloneableValue[]
+	) =>
+		| undefined
+		| null
+		| string
+		| number
+		| bigint
+		| boolean
+		| RegExp
+		| ArrayBuffer
+		| Error
+		| Date
+		| ArrayBufferView
+		| CloneableValue[]
+		| CloneableObject
+		| Promise<CloneableValue>;
+
+	/**
+	 * calls allowed beside this job on one thread
+	 */
+	parallelJobs?: number;
+
+	/**
+	 * times the call is sent to another thread when its thread exits, before it runs inline; defaults to the pool's
+	 */
+	maxRetries?: number;
+
+	/**
+	 * told when the call runs inline after its retries; defaults to the pool's
+	 */
+	onFallback?: (error: Error) => void;
+
+	/**
+	 * modules the job loads on its thread (a loader chain): threads that already loaded them are preferred, so Babel or Sass load on fewer threads
+	 */
+	affinity?: string[];
+
+	/**
+	 * calls of the module with this key run on the thread that ran the first of them, while it lives, so state the module keeps (a TypeScript program) stays warm; they wait for it when it is busy
+	 */
+	key?: string;
+}
 
 /**
  * what a run hands its visitors as `path.state`
@@ -32501,9 +35516,11 @@ declare class RuntimeChunkPlugin {
 		/**
 		 * The name factory for the runtime chunks.
 		 */
-		name?: (entrypoint: { name: string }) => string;
+		name?: (entrypoint: { name: string }) => undefined | string;
 	});
-	options: { name: string | ((entrypoint: { name: string }) => string) };
+	options: {
+		name: string | ((entrypoint: { name: string }) => undefined | string);
+	};
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -32540,12 +35557,12 @@ declare class RuntimeModule extends Module {
 	/**
 	 * Generates runtime code for this runtime module.
 	 */
-	generate(): null | string;
+	generate(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Gets generated code.
 	 */
-	getGeneratedCode(): null | string;
+	getGeneratedCode(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Returns true, if the runtime module should get it's own scope.
@@ -32587,8 +35604,8 @@ declare class RuntimeModule extends Module {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -32689,6 +35706,11 @@ declare class RuntimeSpecSet {
 }
 declare abstract class RuntimeTemplate {
 	compilation: Compilation;
+
+	/**
+	 * use `runtimeTemplate.compilation.options.output` instead
+	 * @deprecated
+	 */
 	outputOptions: OutputNormalizedWithDefaults;
 	requestShortener: RequestShortener;
 	globalObject: string;
@@ -32741,6 +35763,7 @@ declare abstract class RuntimeTemplate {
 	supportsObjectHasOwn(): boolean;
 	supportsSymbol(): boolean;
 	supportsObjectAssign(): boolean;
+	supportsUint8ArrayFromBase64(): undefined | boolean;
 	supportsDomIterable(): boolean;
 	supportsDomAppendRemove(): boolean;
 	supportsForOf(): boolean;
@@ -32800,10 +35823,41 @@ declare abstract class RuntimeTemplate {
 	beginAnalyzableBailouts(module: Module): void;
 
 	/**
+	 * Starts collecting the stand-ins a code generation writes, for
+	 * `finishAnalyzableDemand` to hand back with what `earlier` already holds.
+	 */
+	beginAnalyzableDemand(earlier?: AnalyzableDemand): void;
+
+	/**
 	 * Ends the collection `beginAnalyzableBailouts` started, so the reasons can be
 	 * stored beside the result and reapplied when the cache restores it.
 	 */
 	finishAnalyzableBailouts(): undefined | string[];
+
+	/**
+	 * Hands back the stand-ins written since `beginAnalyzableDemand`, to be stored
+	 * beside the result; call it before `finishAnalyzableBailouts`, which drops them.
+	 */
+	finishAnalyzableDemand(): undefined | AnalyzableDemand;
+
+	/**
+	 * Asks a question the runtime module that writes the answer asks again when it is
+	 * generated, so the stand-ins it reserves here count only once they are written.
+	 * Its answer may only decide what to write, never be written itself.
+	 */
+	probeAnalyzable<T>(question: () => T): T;
+
+	/**
+	 * Notes that a cached code generation result was stored with stand-ins, so the fill
+	 * pass reads the assets it lands in although nothing generated it again.
+	 */
+	restoreAnalyzableDemand(): void;
+
+	/**
+	 * Records the stand-ins a generated source carries. A generator that answered with a
+	 * promise wrote them while no collection was open, so they are read back from its code.
+	 */
+	recordAnalyzableDemandOf(source: Source): void;
 
 	/**
 	 * Reapplies the bailouts a cached code generation result was stored with, so a
@@ -32857,6 +35911,18 @@ declare abstract class RuntimeTemplate {
 	 * entry that omits it disagrees with one that sets it.
 	 */
 	entryBaseUri(runtime: RuntimeSpec): undefined | null | string;
+
+	/**
+	 * Whether a `type: "classic"` worker runs code generated for this runtime. Its chunk
+	 * is a script, where `import.meta` does not parse, so no analyzable form may reach it.
+	 */
+	isClassicWorkerRuntime(runtime?: RuntimeSpec): boolean;
+
+	/**
+	 * Keeps the runtime form in code a classic worker runs, recording why on the module.
+	 * Asked beside `supportsAnalyzable`, whose other answers don't vary by runtime.
+	 */
+	classicWorkerBailout(module?: Module, runtime?: RuntimeSpec): boolean;
 
 	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
@@ -33436,7 +36502,8 @@ declare abstract class RuntimeTemplate {
 		overridePublicPath: undefined | string,
 		chunk: Chunk,
 		module: Module,
-		chunkGraph: ChunkGraph
+		chunkGraph: ChunkGraph,
+		runtime?: RuntimeSpec
 	): null | string;
 
 	/**
@@ -33750,6 +36817,11 @@ declare interface ScopeInfo {
 	topLevelScope: boolean | "arrow";
 	inShorthand: string | boolean;
 	inTaggedTemplateTag: boolean;
+
+	/**
+	 * the node `delete` is walking as its operand, or 0
+	 */
+	deleteOperand: number;
 	inTry: boolean;
 
 	/**
@@ -33806,6 +36878,17 @@ declare class ScopeLog {
 	read(start: number, end: number, name: string): void;
 
 	/**
+	 * Logs a name a `var`, `let` or `const` declares, as the parse logs one.
+	 */
+	declare(
+		start: number,
+		end: number,
+		name: string,
+		hoisted: boolean,
+		reads: number
+	): void;
+
+	/**
 	 * Counts one more read of each name declared from `from` to `to`, as an
 	 * initializer or a loop head writes them.
 	 */
@@ -33819,6 +36902,99 @@ declare class ScopeLog {
 		flags: number,
 		paramBoundary: number
 	): void;
+	static declares(info: number): boolean;
+}
+declare interface ScopeLogData {
+	/**
+	 * where the program starts
+	 */
+	programStart: number;
+
+	/**
+	 * events
+	 */
+	count: number;
+
+	/**
+	 * event kinds
+	 */
+	infos: number[];
+
+	/**
+	 * name starts
+	 */
+	starts: number[];
+
+	/**
+	 * name ends
+	 */
+	ends: number[];
+
+	/**
+	 * names
+	 */
+	names: string[];
+
+	/**
+	 * scopes
+	 */
+	scopeCount: number;
+
+	/**
+	 * scope types
+	 */
+	scopeTypes: string[];
+
+	/**
+	 * block types
+	 */
+	blockTypes: string[];
+
+	/**
+	 * block starts
+	 */
+	blockStarts: number[];
+
+	/**
+	 * scope starts
+	 */
+	scopeStarts: number[];
+
+	/**
+	 * scope ends
+	 */
+	scopeEnds: number[];
+
+	/**
+	 * scope flags
+	 */
+	scopeFlags: number[];
+
+	/**
+	 * parameter boundaries
+	 */
+	paramBoundaries: number[];
+
+	/**
+	 * shorthands
+	 */
+	shorthandCount: number;
+
+	/**
+	 * shorthand starts
+	 */
+	shorthands: number[];
+}
+declare interface ScopeParseOptions {
+	/**
+	 * how to parse
+	 */
+	sourceType: "module" | "auto";
+
+	/**
+	 * whether import phases parse
+	 */
+	importPhases: boolean;
 }
 type ScopeType =
 	| "function"
@@ -33867,7 +37043,7 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 			): T &
 				SerializingInstance & {
 					deserialize(
-						context: ObjectDeserializerContextObjectMiddlewareObject_3
+						context: ObjectDeserializerContextObjectMiddlewareObject_2
 					): void;
 				};
 			deserialize?: undefined;
@@ -33875,9 +37051,40 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 	| {
 			new (...params: never[]): T;
 			deserialize(
-				context: ObjectDeserializerContextObjectMiddlewareObject_3
+				context: ObjectDeserializerContextObjectMiddlewareObject_2
 			): T;
 	  };
+
+/**
+ * An array the serializer writes, by index: a type extending `Array` would print invalid in `types.d.ts`.
+ */
+declare interface SerializedArray {
+	[index: number]: ComplexSerializableType;
+	readonly length: number;
+}
+
+/**
+ * A map the serializer writes.
+ */
+declare interface SerializedMap extends Map<
+	ComplexSerializableType,
+	ComplexSerializableType
+> {}
+type SerializedObject =
+	| object
+	| exports.KnownSerializedObjectTypes[keyof exports.KnownSerializedObjectTypes];
+
+/**
+ * A plain object the serializer writes, by key.
+ */
+declare interface SerializedRecord {
+	[index: string]: ComplexSerializableType;
+}
+
+/**
+ * A set the serializer writes.
+ */
+declare interface SerializedSet extends Set<ComplexSerializableType> {}
 
 /**
  * Represents Serializer.
@@ -33934,7 +37141,7 @@ declare abstract class SerializerMiddleware<
  * to the values it writes.
  */
 declare interface SerializingInstance {
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_3): void;
 }
 type ServerLazyCompilationBackend = ServerImportHttp | ServerImportHttps;
 declare interface SetIterator<T> extends IteratorObject<T, undefined> {
@@ -34062,6 +37269,7 @@ declare class SideEffectsFlagPlugin {
 	): undefined | boolean;
 }
 type SideEffectsFlagValue = undefined | string | boolean | string[];
+type SimpleBlockToken = "{" | "(" | "[";
 type SimpleType = "string" | "number" | "boolean";
 declare class SizeOnlySource extends Source {
 	constructor(size: number);
@@ -34198,7 +37406,7 @@ declare abstract class Snapshot {
 	 * then each field the flags say is present.
 	 */
 	serialize(
-		__0: ObjectSerializerContextObjectMiddlewareObject_4<
+		__0: ObjectSerializerContextObjectMiddlewareObject_3<
 			ReadonlyArray<SnapshotStreamValue>
 		>
 	): void;
@@ -34207,7 +37415,7 @@ declare abstract class Snapshot {
 	 * Restores this instance from the provided deserializer context.
 	 */
 	deserialize(
-		__0: ObjectDeserializerContextObjectMiddlewareObject_3<
+		__0: ObjectDeserializerContextObjectMiddlewareObject_2<
 			ReadonlyArray<SnapshotStreamValue>
 		>
 	): void;
@@ -34226,6 +37434,12 @@ declare abstract class Snapshot {
 	 * Gets missing iterable.
 	 */
 	getMissingIterable(): Iterable<string>;
+
+	/**
+	 * Checks whether the snapshot tracks one of the paths as a file, context or missing item.
+	 * Gives the same answer as looking them up in the three iterables, without iterating the tracked items.
+	 */
+	hasAnyPath(paths: ReadonlySet<string>): boolean;
 }
 type SnapshotNormalizedWithDefaults = SnapshotOptionsWebpackOptions & {
 	managedPaths: (string | RegExp)[];
@@ -34400,7 +37614,7 @@ declare interface SortFunction<T> {
 /**
  * A subset of Set that offers sorting functionality
  */
-declare class SortableSet<T, C = unknown> extends Set<T> {
+declare class SortableSet<T, C = never> extends Set<T> {
 	/**
 	 * Create a new sortable set
 	 */
@@ -34430,8 +37644,33 @@ declare class SortableSet<T, C = unknown> extends Set<T> {
 declare class Source {
 	constructor();
 	source(): SourceValue;
+
+	/**
+	 * The represented code as utf8 bytes, as a Node.js `Buffer` (a plain
+	 * `Uint8Array` where `Buffer` does not exist, e.g. in browsers).
+	 * Prefer {@link Source#bytes } in new code.
+	 */
 	buffer(): Buffer;
 	buffers(): Buffer[];
+
+	/**
+	 * The represented code as utf8 bytes. Unlike {@link Source#buffer }, the
+	 * contract is a `Uint8Array`, so nothing may rely on `Buffer` methods. In
+	 * Node.js the result is the same `Buffer` object `buffer()` returns (a
+	 * `Buffer` is a `Uint8Array`), so it costs nothing extra.
+	 * The built-in sources use the very same function for `bytes` and
+	 * `buffer` (and for `bytesList` and `buffers`), so a subclass of one of
+	 * them that overrides `buffer()` / `buffers()` must override `bytes()` /
+	 * `bytesList()` too. This base implementation delegates, so direct
+	 * subclasses of `Source` get them for free.
+	 */
+	bytes(): Uint8Array;
+
+	/**
+	 * Like {@link Source#bytes }, but as a list of chunks, which avoids joining
+	 * the children of composite sources (see {@link Source#buffers }).
+	 */
+	bytesList(): Uint8Array[];
 	size(): number;
 	map(options?: MapOptions): null | RawSourceMap;
 	sourceAndMap(options?: MapOptions): SourceAndMap;
@@ -34467,7 +37706,7 @@ declare interface SourceBucket {
 declare interface SourceItem {
 	type: SourceTypeOrResolver;
 	filter?: (attributes: Map<string, string>, value: string) => boolean;
-	namespace?: 1 | 2;
+	namespace?: 0 | 1 | 2;
 }
 declare interface SourceLike {
 	/**
@@ -34484,6 +37723,16 @@ declare interface SourceLike {
 	 * buffers
 	 */
 	buffers?: () => Buffer[];
+
+	/**
+	 * bytes
+	 */
+	bytes?: () => Uint8Array;
+
+	/**
+	 * list of bytes
+	 */
+	bytesList?: () => Uint8Array[];
 
 	/**
 	 * size
@@ -34540,6 +37789,11 @@ declare class SourceMapDevToolPlugin {
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
+
+	/**
+	 * Stringifies the `sourcesContent` of a source map; webpack's threads run it for large maps.
+	 */
+	static stringifySourcesContent(sourcesContent: (null | string)[]): string;
 }
 declare interface SourceMapDevToolPluginOptions {
 	/**
@@ -34637,11 +37891,11 @@ declare interface SourceMapOptions {
 }
 declare class SourceMapSource extends Source {
 	constructor(
-		value: string | Buffer,
+		value: string | Uint8Array,
 		name: string,
-		sourceMap?: string | Buffer | RawSourceMap,
-		originalSource?: string | Buffer,
-		innerSourceMap?: null | string | Buffer | RawSourceMap,
+		sourceMap?: string | RawSourceMap | Uint8Array,
+		originalSource?: string | Uint8Array,
+		innerSourceMap?: null | string | RawSourceMap | Uint8Array,
 		removeOriginalSource?: boolean
 	);
 	getArgsAsBuffers(): [
@@ -34767,18 +38021,35 @@ declare abstract class SourceProcessor<
 	process(
 		input: string,
 		options: TProcessOptions &
-			RunState<TState> & { mode: "beautify" | "minify" } & {
+			RunState<TState> & { mode?: "beautify" | "minify"; tree: true }
+	): { tree: KeptTree };
+	process(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> & { mode: "copy"; tree?: false } & {
 				source: string;
 				content?: string;
 			}
 	): { code: string; map: SourceMap };
 	process(
 		input: string,
+		options: TProcessOptions & RunState<TState> & { mode: "copy"; tree?: false }
+	): { code: string; map: undefined };
+	process(
+		input: string | KeptTree,
+		options: TProcessOptions &
+			RunState<TState> & { mode: "beautify" | "minify" } & {
+				source: string;
+				content?: string;
+			}
+	): { code: string; map: SourceMap };
+	process(
+		input: string | KeptTree,
 		options: TProcessOptions &
 			RunState<TState> & { mode: "beautify" | "minify" }
 	): { code: string; map: undefined };
 	process(
-		input: string,
+		input: string | KeptTree,
 		options?: TProcessOptions & RunState<TState>
 	): undefined;
 
@@ -34817,11 +38088,11 @@ type SourceType =
 	| "preload"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
 	| "stylesheet-style-attribute"
+	| "srcdoc"
 	| "msapplication-task";
 type SourceTypeOrResolver =
 	| "html"
@@ -34832,11 +38103,11 @@ type SourceTypeOrResolver =
 	| "preload"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
 	| "stylesheet-style-attribute"
+	| "srcdoc"
 	| "msapplication-task"
 	| ((attrs: Map<string, string>, css: boolean) => SourceType);
 type SourceValue = string | Buffer;
@@ -34919,6 +38190,17 @@ declare abstract class StackEntry {
 	 * there is no extra work on the hot path.
 	 */
 	preSeeded?: Set<string>;
+	depth: number;
+
+	/**
+	 * First entry of the resolve, which keys its per-resolve state
+	 */
+	root: StackEntry;
+
+	/**
+	 * Bits of the hook names on the stack up to this entry
+	 */
+	hookBits: number;
 
 	/**
 	 * Walk the linked list looking for an entry with the same request shape.
@@ -35007,6 +38289,11 @@ declare abstract class StackedMap<K, V> {
 	asArray(): K[];
 
 	/**
+	 * Returns the visible keys after collapsing the stack, without copying them.
+	 */
+	keys(): IterableIterator<K>;
+
+	/**
 	 * Returns the visible keys as a `Set` after collapsing the stack.
 	 */
 	asSet(): Set<K>;
@@ -35040,7 +38327,7 @@ declare abstract class StackedMap<K, V> {
  */
 declare interface StarListDeserializerContext {
 	read: () => ESMExportImportedSpecifierDependency[];
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<[]>;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_2<[]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 }
 
@@ -35051,7 +38338,7 @@ declare interface StarListDeserializerContext {
 declare interface StarListSerializerContext {
 	write: (
 		value: ESMExportImportedSpecifierDependency[]
-	) => ObjectSerializerContextObjectMiddlewareObject_4<[]>;
+	) => ObjectSerializerContextObjectMiddlewareObject_3<[]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
 	rollback: (snapshot: ObjectSerializerSnapshot) => void;
@@ -35097,8 +38384,8 @@ declare class StartupEntrypointRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -35294,98 +38581,8 @@ declare interface StatSyncOptions {
 	throwIfNoEntry?: boolean;
 }
 type Statement =
-	| FunctionDeclaration
-	| VariableDeclaration
 	| ClassDeclaration
-	| ExpressionStatement
-	| BlockStatement
-	| StaticBlock
-	| EmptyStatement
-	| DebuggerStatement
-	| WithStatement
-	| ReturnStatement
-	| LabeledStatement
-	| BreakStatement
-	| ContinueStatement
-	| IfStatement
-	| SwitchStatement
-	| ThrowStatement
-	| TryStatement
-	| WhileStatement
-	| DoWhileStatement
-	| ForStatement
-	| ForInStatement
-	| ForOfStatement;
-type StatementHook = PathTaps<[number], boolean | void> &
-	SyncBailHook<
-		[
-			| ImportDeclaration
-			| ExportNamedDeclaration
-			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
-			| MaybeNamedClassDeclaration
-			| ExpressionStatement
-			| BlockStatement
-			| StaticBlock
-			| EmptyStatement
-			| DebuggerStatement
-			| WithStatement
-			| ReturnStatement
-			| LabeledStatement
-			| BreakStatement
-			| ContinueStatement
-			| IfStatement
-			| SwitchStatement
-			| ThrowStatement
-			| TryStatement
-			| WhileStatement
-			| DoWhileStatement
-			| ForStatement
-			| ForInStatement
-			| ForOfStatement
-			| ExportDefaultDeclaration
-		],
-		boolean | void
-	>;
-type StatementPathItem =
-	| ImportDeclaration
-	| ExportNamedDeclaration
-	| ExportAllDeclaration
-	| ImportExpressionImport
-	| UnaryExpression
-	| ArrayExpression
-	| ArrowFunctionExpression
-	| AssignmentExpression
-	| AwaitExpression
-	| BinaryExpression
-	| SimpleCallExpression
-	| NewExpression
-	| ChainExpression
-	| ClassExpression
-	| ConditionalExpression
-	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
-	| LogicalExpression
-	| MemberExpression
-	| MetaProperty
-	| ObjectExpression
-	| SequenceExpression
-	| TaggedTemplateExpression
-	| TemplateLiteral
-	| ThisExpression
-	| UpdateExpression
-	| YieldExpression
 	| FunctionDeclaration
-	| MaybeNamedFunctionDeclaration
-	| VariableDeclaration
-	| ClassDeclaration
-	| MaybeNamedClassDeclaration
 	| ExpressionStatement
 	| BlockStatement
 	| StaticBlock
@@ -35405,7 +38602,97 @@ type StatementPathItem =
 	| ForStatement
 	| ForInStatement
 	| ForOfStatement
-	| ExportDefaultDeclaration;
+	| VariableDeclaration;
+type StatementHook = PathTaps<[number], boolean | void> &
+	SyncBailHook<
+		[
+			| ImportDeclaration
+			| ExportNamedDeclaration
+			| ExportAllDeclaration
+			| ClassDeclaration
+			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
+			| ExpressionStatement
+			| BlockStatement
+			| StaticBlock
+			| EmptyStatement
+			| DebuggerStatement
+			| WithStatement
+			| ReturnStatement
+			| LabeledStatement
+			| BreakStatement
+			| ContinueStatement
+			| IfStatement
+			| SwitchStatement
+			| ThrowStatement
+			| TryStatement
+			| WhileStatement
+			| DoWhileStatement
+			| ForStatement
+			| ForInStatement
+			| ForOfStatement
+			| VariableDeclaration
+		],
+		boolean | void
+	>;
+type StatementPathItem =
+	| ImportDeclaration
+	| ExportNamedDeclaration
+	| ExportAllDeclaration
+	| ImportExpressionImport
+	| UnaryExpression
+	| ClassDeclaration
+	| MaybeNamedClassDeclaration
+	| ClassExpression
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
+	| ArrayExpression
+	| ArrowFunctionExpression
+	| AssignmentExpression
+	| AwaitExpression
+	| BinaryExpression
+	| SimpleCallExpression
+	| NewExpression
+	| ChainExpression
+	| ConditionalExpression
+	| FunctionExpression
+	| LogicalExpression
+	| MemberExpression
+	| MetaProperty
+	| ObjectExpression
+	| SequenceExpression
+	| TaggedTemplateExpression
+	| TemplateLiteral
+	| ThisExpression
+	| UpdateExpression
+	| YieldExpression
+	| FunctionDeclaration
+	| MaybeNamedFunctionDeclaration
+	| ExportDefaultDeclaration
+	| ExpressionStatement
+	| BlockStatement
+	| StaticBlock
+	| EmptyStatement
+	| DebuggerStatement
+	| WithStatement
+	| ReturnStatement
+	| LabeledStatement
+	| BreakStatement
+	| ContinueStatement
+	| IfStatement
+	| SwitchStatement
+	| ThrowStatement
+	| TryStatement
+	| WhileStatement
+	| DoWhileStatement
+	| ForStatement
+	| ForInStatement
+	| ForOfStatement
+	| VariableDeclaration;
 declare class StaticExportsDependency extends NullDependency {
 	/**
 	 * Creates an instance of StaticExportsDependency.
@@ -35434,6 +38721,7 @@ declare class StaticExportsDependency extends NullDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -35564,26 +38852,39 @@ declare abstract class StatsFactory {
 type StatsFactoryContext = exports.KnownStatsFactoryContext &
 	Record<string, any>;
 type StatsFactoryExtractHookMap = KnownStatsFactoryExtractHookMap & {
-	for(key: string): SyncBailHook<[any, any, StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[any, any, StatsFactoryContext], void>>;
+	for<O = never, D = never>(
+		key: string
+	): SyncBailHook<[O, D, StatsFactoryContext], void>;
+} & Omit<
+		HookMap<SyncBailHook<[never, never, StatsFactoryContext], void>>,
+		"for"
+	>;
 type StatsFactoryGetItemFactoryHookMap =
 	KnownStatsFactoryGetItemFactoryHookMap & {
-		for(
+		for<I = never>(
 			key: string
-		): SyncBailHook<[any, StatsFactoryContext], void | StatsFactory>;
-	} & HookMap<SyncBailHook<[any, StatsFactoryContext], void | StatsFactory>>;
+		): SyncBailHook<[I, StatsFactoryContext], void | StatsFactory>;
+	} & Omit<
+			HookMap<SyncBailHook<[never, StatsFactoryContext], void | StatsFactory>>,
+			"for"
+		>;
 type StatsFactoryGetItemNameHookMap = KnownStatsFactoryGetItemNameHookMap & {
-	for(key: string): SyncBailHook<[any, StatsFactoryContext], string | void>;
-} & HookMap<SyncBailHook<[any, StatsFactoryContext], string | void>>;
+	for<I = never>(
+		key: string
+	): SyncBailHook<[I, StatsFactoryContext], string | void>;
+} & Omit<
+		HookMap<SyncBailHook<[never, StatsFactoryContext], string | void>>,
+		"for"
+	>;
 type StatsFactoryGroup<K extends keyof exports.StatsFactoryItemKeys> =
 	K extends keyof exports.StatsFactoryGroupKeys
 		? exports.StatsFactoryGroupKeys[K]
 		: StatsGroup<exports.StatsFactoryItemKeys[K][1]>;
 type StatsFactoryGroupResultsHookMap = KnownStatsFactoryGroupResultsHookMap & {
-	for(
+	for<I = never, G = never>(
 		key: string
-	): SyncBailHook<[GroupConfig<any, any>[], StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[GroupConfig<any, any>[], StatsFactoryContext], void>>;
+	): SyncBailHook<[GroupConfig<I, G>[], StatsFactoryContext], void>;
+} & Omit<HookMap<SyncBailHook<[never[], StatsFactoryContext], void>>, "for">;
 
 /**
  * Defines the stats factory hooks type used by this module.
@@ -35602,30 +38903,38 @@ declare interface StatsFactoryHooks {
 	getItemFactory: StatsFactoryGetItemFactoryHookMap;
 }
 type StatsFactoryItemFilterHookMap = KnownStatsFactoryItemFilterHookMap & {
-	for(
+	for<I = never>(
 		key: string
-	): SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>;
-} & HookMap<
-		SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>
+	): SyncBailHook<[I, StatsFactoryContext, number, number], boolean | void>;
+} & Omit<
+		HookMap<
+			SyncBailHook<[never, StatsFactoryContext, number, number], boolean | void>
+		>,
+		"for"
 	>;
 type StatsFactoryItemSortHookMap = KnownStatsFactoryItemSortHookMap & {
-	for(
+	for<I = never>(
 		key: string
-	): SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>>;
+	): SyncBailHook<[Comparator<I>[], StatsFactoryContext], void>;
+} & Omit<HookMap<SyncBailHook<[never[], StatsFactoryContext], void>>, "for">;
 type StatsFactoryMergeHookMap = KnownStatsFactoryMergeHookMap & {
-	for(key: string): SyncBailHook<[any[], StatsFactoryContext], any>;
-} & HookMap<SyncBailHook<[any[], StatsFactoryContext], any>>;
+	for<I = never, M = never>(
+		key: string
+	): SyncBailHook<[I[], StatsFactoryContext], void | M>;
+} & Omit<HookMap<SyncBailHook<[never[], StatsFactoryContext], never>>, "for">;
 type StatsFactoryMergedItems<K extends keyof exports.StatsFactoryItemKeys> =
 	exports.StatsFactoryItemKeys[K] extends [infer _Object, infer _Item, infer M]
 		? M
 		: exports.StatsFactoryItemKeys[K][1][];
 type StatsFactoryResultFilterHookMap = KnownStatsFactoryResultFilterHookMap & {
-	for(
+	for<I = never>(
 		key: string
-	): SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>;
-} & HookMap<
-		SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>
+	): SyncBailHook<[I, StatsFactoryContext, number, number], boolean | void>;
+} & Omit<
+		HookMap<
+			SyncBailHook<[never, StatsFactoryContext, number, number], boolean | void>
+		>,
+		"for"
 	>;
 type StatsFactoryResultHookMap = {
 	for<K extends keyof exports.StatsFactoryExtractKeys>(
@@ -35640,13 +38949,13 @@ type StatsFactoryResultHookMap = {
 		[StatsFactoryMergedItems<K>, StatsFactoryContext],
 		StatsFactoryMergedItems<K>
 	>;
-	for(key: string): SyncBailHook<[any, StatsFactoryContext], any>;
-} & HookMap<SyncBailHook<[any, StatsFactoryContext], any>>;
+	for<R = never>(key: string): SyncBailHook<[R, StatsFactoryContext], R>;
+} & Omit<HookMap<SyncBailHook<[never, StatsFactoryContext], never>>, "for">;
 type StatsFactoryResultSortHookMap = KnownStatsFactoryResultSortHookMap & {
-	for(
+	for<I = never>(
 		key: string
-	): SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>>;
+	): SyncBailHook<[Comparator<I>[], StatsFactoryContext], void>;
+} & Omit<HookMap<SyncBailHook<[never[], StatsFactoryContext], void>>, "for">;
 type StatsGroup<Item> = exports.KnownStatsGroup & {
 	children?: Item[];
 } & Record<string, StatsJsonValue>;
@@ -36224,14 +39533,22 @@ type StatsPrinterContext = KnownStatsPrinterColorFunctions &
 	exports.KnownStatsPrinterContext &
 	Record<string, any>;
 type StatsPrinterGetItemNameHookMap = KnownStatsPrinterGetItemNameHookMap & {
-	for(key: string): SyncBailHook<[any, StatsPrinterContext], string | void>;
-} & HookMap<SyncBailHook<[any, StatsPrinterContext], string | void>>;
-type StatsPrinterPrintHookMap = KnownStatsPrinterPrintHookMap & {
-	for(
+	for<I = never>(
 		key: string
-	): SyncBailHook<[any, StatsPrinterContext], undefined | string | void>;
-} & HookMap<
-		SyncBailHook<[any, StatsPrinterContext], undefined | string | void>
+	): SyncBailHook<[I, StatsPrinterContext], string | void>;
+} & Omit<
+		HookMap<SyncBailHook<[never, StatsPrinterContext], string | void>>,
+		"for"
+	>;
+type StatsPrinterPrintHookMap = KnownStatsPrinterPrintHookMap & {
+	for<O = never>(
+		key: string
+	): SyncBailHook<[O, StatsPrinterContext], undefined | string | void>;
+} & Omit<
+		HookMap<
+			SyncBailHook<[never, StatsPrinterContext], undefined | string | void>
+		>,
+		"for"
 	>;
 type StatsPrinterSortItemsHookMap = {
 	for<K extends keyof exports.StatsPrinterItemKeys>(
@@ -36240,8 +39557,13 @@ type StatsPrinterSortItemsHookMap = {
 		[exports.StatsPrinterItemKeys[K][], StatsPrinterContext],
 		boolean | void
 	>;
-	for(key: string): SyncBailHook<[any[], StatsPrinterContext], boolean | void>;
-} & HookMap<SyncBailHook<[any[], StatsPrinterContext], boolean | void>>;
+	for<I = never>(
+		key: string
+	): SyncBailHook<[I[], StatsPrinterContext], boolean | void>;
+} & Omit<
+	HookMap<SyncBailHook<[never[], StatsPrinterContext], boolean | void>>,
+	"for"
+>;
 type StatsProfile = exports.KnownStatsProfile & Record<string, StatsJsonValue>;
 type StatsValue =
 	| boolean
@@ -36328,6 +39650,9 @@ declare interface SyncModuleIdsPluginOptions {
 type SyncWasmModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownSyncWasmModuleBuildMeta;
+type SyncWasmNormalModule = NormalModule & {
+	buildMeta?: SyncWasmModuleBuildMeta;
+};
 
 /**
  * Defines the synthetic dependency location type used by this module.
@@ -36338,27 +39663,15 @@ declare interface SyntheticDependencyLocation {
 }
 declare const TOMBSTONE: unique symbol;
 declare const TRANSITIVE_ONLY: unique symbol;
-type Tag<T = TagData> = symbol & { readonly __tagData?: T };
-type TagData =
-	| object
-	| ESMSettings
-	| ImportSettings
-	| CommonJsImportSettings
-	| TopLevelSymbol
-	| CompatibilitySettings;
+type Tag<T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]> =
+	symbol & { readonly __tagData?: T };
 
 /**
  * Defines the tag info type used by this module.
  */
 declare interface TagInfo {
-	tag: Tag<TagData>;
-	data?:
-		| object
-		| ESMSettings
-		| ImportSettings
-		| CommonJsImportSettings
-		| TopLevelSymbol
-		| CompatibilitySettings;
+	tag: Tag<exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]>;
+	data?: exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes];
 	next?: TagInfo;
 }
 type Tail<T> = T extends readonly [infer _First, ...infer R] ? R : T;
@@ -36505,7 +39818,7 @@ declare interface TerserCompressAliases {
 	/**
 	 * terser's name for `globalDefs`
 	 */
-	global_defs?: false | object;
+	global_defs?: false | { [index: string]: EvaluatedValue };
 
 	/**
 	 * terser's name for `joinVars`
@@ -36568,6 +39881,16 @@ declare interface TerserCompressAliases {
 		| ((definition: NamedDefinition) => boolean);
 
 	/**
+	 * terser's name for `unsafeArrows`
+	 */
+	unsafe_arrows?: boolean;
+
+	/**
+	 * terser's name for `unsafeRegexp`
+	 */
+	unsafe_regexp?: boolean;
+
+	/**
 	 * terser's name for `unsafeSymbols`
 	 */
 	unsafe_symbols?: boolean;
@@ -36595,8 +39918,8 @@ declare interface TerserMangleAliases {
 }
 
 /**
- * terser's `compress` options webpack's printer does not read: terser runs
- * them outside `futureDefaults`, and the printer passes them by.
+ * Additional Terser `compress` spellings, used outside `futureDefaults`.
+ * The printer implements some and accepts the rest for compatibility.
  */
 declare interface TerserOnlyCompressOptions {
 	/**
@@ -36725,11 +40048,6 @@ declare interface TerserOnlyCompressOptions {
 	typeofs?: boolean;
 
 	/**
-	 * write a function as an arrow even where `this` may differ
-	 */
-	unsafe_arrows?: boolean;
-
-	/**
 	 * reverse comparisons that may read differently for `NaN`
 	 */
 	unsafe_comps?: boolean;
@@ -36753,11 +40071,6 @@ declare interface TerserOnlyCompressOptions {
 	 * shorten built-in prototype reads
 	 */
 	unsafe_proto?: boolean;
-
-	/**
-	 * fold regular expressions held by a constant
-	 */
-	unsafe_regexp?: boolean;
 
 	/**
 	 * read `undefined` from a variable
@@ -36792,6 +40105,61 @@ declare interface TerserPropertyAliases {
 }
 
 /**
+ * The text edits a `mode: "copy"` run collects, each addressed by a node's
+ * range, and the input with them applied. The tree is never changed, so an
+ * edit works anywhere a walk reaches, a streamed CSS or HTML block included.
+ */
+declare class TextEdits {
+	constructor();
+	ranges: number[];
+	texts: string[];
+	pending: number[];
+
+	/**
+	 * Applies the edits to the input: unedited text is copied as written, and
+	 * the map points each copied line, and each edit, at where it came from.
+	 */
+	apply(
+		input: string,
+		name?: SourceMapOptions
+	): { code: string; map?: SourceMap };
+
+	/**
+	 * Records an edit for the copy run whose visitors are firing.
+	 */
+	static record(
+		language: string,
+		member: string,
+		start: number,
+		end: number,
+		text: string
+	): void;
+
+	/**
+	 * Refuses a tree edit in a copy run, which keeps the tree as parsed so each
+	 * node's range still names its text in the input.
+	 */
+	static refuseTreeEdit(language: string, member: string): void;
+
+	/**
+	 * Records an edit on a node a streamed walk has entered but not yet closed,
+	 * so its end is unknown until {@link TextEdits.settle} gives it.
+	 */
+	static recordOpen(
+		language: string,
+		member: string,
+		ordinal: number,
+		start: number,
+		text: string
+	): void;
+
+	/**
+	 * Gives a node that just closed its end, for the edits that waited on it.
+	 */
+	static settle(ordinal: number, end: number): void;
+}
+
+/**
  * Options for running CPU-heavy plugin work on the worker threads webpack keeps for a compiler.
  */
 declare interface ThreadsOptions {
@@ -36802,10 +40170,47 @@ declare interface ThreadsOptions {
 	max?: number;
 
 	/**
-	 * Times a call whose thread exits (out of memory, `process.exit`) is sent to another thread; after that it runs on the main thread and the error is logged, so the build does not fail. Defaults to `3`.
+	 * V8 resource limits passed to each worker thread. When unset, threads use an 8 MB young generation unless `--max-semi-space-size` is set; setting this option replaces that default.
 	 * @since 5.114.0
 	 */
-	maxRetries?: number;
+	resourceLimits?: ThreadsResourceLimits;
+
+	/**
+	 * After a call, retire a thread whose heap exceeds this limit; `0` retires after every call and values up to `1` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.
+	 * @since 5.114.0
+	 */
+	idleMemoryLimit?: number;
+}
+
+/**
+ * V8 resource limits for worker threads.
+ * @since 5.114.0
+ * @experimental
+ */
+declare interface ThreadsResourceLimits {
+	/**
+	 * Maximum V8 old-generation heap size in megabytes.
+	 * @since 5.114.0
+	 */
+	maxOldGenerationSizeMb?: number;
+
+	/**
+	 * Maximum V8 young-generation heap size in megabytes.
+	 * @since 5.114.0
+	 */
+	maxYoungGenerationSizeMb?: number;
+
+	/**
+	 * Maximum code range size in megabytes.
+	 * @since 5.114.0
+	 */
+	codeRangeSizeMb?: number;
+
+	/**
+	 * Maximum V8 stack size in megabytes.
+	 * @since 5.114.0
+	 */
+	stackSizeMb?: number;
 }
 
 /**
@@ -36814,6 +40219,11 @@ declare interface ThreadsOptions {
 declare interface TimestampAndHash {
 	safeTime: number;
 	timestamp?: number;
+
+	/**
+	 * destination of the path when it is a symlink, as `readlink` returns it
+	 */
+	symlinkTarget?: string;
 	hash: string;
 }
 
@@ -36929,6 +40339,11 @@ declare interface TokenTable {
 	 * where it ends
 	 */
 	commentEnd: (comment: number) => number;
+
+	/**
+	 * its first four source characters
+	 */
+	commentPrefix: (comment: number) => string;
 
 	/**
 	 * whether a line break comes before it
@@ -37055,6 +40470,15 @@ declare class TopLevelSymbol {
 	setPure(pure: PureCondition): void;
 	isPure(compilation: Compilation, module: Module): boolean;
 }
+
+/**
+ * A top-level worker result carrying an explicit ownership transfer request.
+ */
+declare abstract class TransferResult<T> {
+	readonly value: T;
+	readonly transferList: ReadonlyArray<ArrayBuffer>;
+	readonly "webpack.worker.transfer": 1;
+}
 type TreeDefinition = null | MinifierVariable | MinifierLabel;
 
 /**
@@ -37082,13 +40506,24 @@ declare interface TreeNames {
 	movedFunctions: null | number[];
 
 	/**
-	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints and how many reads of each go
+	 * for the one pass, the other read of a moved function, setting a name nothing reads, which prints `void 0`
+	 */
+	deadFunctionReads: null | number[];
+
+	/**
+	 * the moved declarations whose retained own binding keeps their name and frame
+	 */
+	selfMovedFunctions: null | number[];
+
+	/**
+	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints, how many reads of each go and which script globals keep their names
 	 */
 	nameDefinitions:
 		| null
 		| ((
 				unprinted: null | Set<MinifierVariable>,
-				readsGone: null | Map<TreeDefinition, number>
+				readsGone: null | Map<TreeDefinition, number>,
+				keptGlobals: null | Set<string>
 		  ) => void);
 
 	/**
@@ -37100,12 +40535,27 @@ declare interface TreeNames {
 	 * for the one pass, the string literals renamed as property names
 	 */
 	propertyStrings: null | Set<number>;
+
+	/**
+	 * the names mangling must not give, which an edit that sets a name adds to
+	 */
+	reserved: null | Set<string>;
+
+	/**
+	 * whether script bindings or a name cache need global property reads
+	 */
+	needsGlobalNames: boolean;
+
+	/**
+	 * whether mangling renames the definitions, false where every name prints as written
+	 */
+	renames?: boolean;
 }
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
 
 /**
  * Where each node of a `SyntaxTree` starts and ends among its parse's tokens,
- * and what terser's conversion makes of it, by node.
+ * and what the tree conversion makes of it, by node.
  */
 declare interface TreeTokens {
 	/**
@@ -37119,7 +40569,7 @@ declare interface TreeTokens {
 	ends: Int32Array;
 
 	/**
-	 * each node's `NodeType`, as terser's conversion types it
+	 * each node's `NodeType`, as the original's conversion types it
 	 */
 	types: Uint8Array;
 
@@ -37380,7 +40830,7 @@ declare interface UrlHintRule {
 	type?: string;
 }
 type Usage = string | true | TopLevelSymbol;
-type UsageStateType = 0 | 1 | 2 | 3 | 4;
+type UsageStateType = 0 | 1 | 4 | 3 | 2;
 type UsedName = string | false | string[] | InlinedUsedName;
 type Value = string | number | boolean | RegExp;
 type ValueCacheVersion = string | Set<string>;
@@ -37424,7 +40874,7 @@ declare class VariableInfo {
 	 */
 	isTagged(): boolean;
 }
-type VariableInfoFlagsType = 0 | 1 | 2 | 4;
+type VariableInfoFlagsType = 0 | 1 | 4 | 2;
 
 /**
  * A virtual module definition.
@@ -37439,7 +40889,7 @@ declare interface VirtualModule {
 	 * The source function that provides the virtual content.
 	 */
 	source: (
-		loaderContext: LoaderContextNormalModule<Record<string, any>>
+		loaderContext: LoaderContextNormalModule<{ [index: string]: any }>
 	) => string | Buffer | Promise<string | Buffer>;
 
 	/**
@@ -37455,7 +40905,7 @@ declare interface VirtualModule {
 type VirtualModuleContent =
 	| string
 	| ((
-			loaderContext: LoaderContextNormalModule<Record<string, any>>
+			loaderContext: LoaderContextNormalModule<{ [index: string]: any }>
 	  ) => string | Buffer | Promise<string | Buffer>)
 	| VirtualModule;
 declare interface VirtualModules {
@@ -37708,6 +41158,7 @@ declare interface WatcherInfo {
 }
 declare abstract class Watching {
 	startTime: null | number;
+	lastWatcherStartTime?: number;
 	invalid: boolean;
 	handler: CallbackWebpack<Stats, void>;
 	callbacks: ((err: null | Error, result?: void) => void)[];
@@ -37719,7 +41170,6 @@ declare abstract class Watching {
 	running: boolean;
 	watcher?: null | Watcher;
 	pausedWatcher?: null | Watcher;
-	lastWatcherStartTime?: number;
 
 	/**
 	 * Processes the provided file.
@@ -37741,6 +41191,12 @@ declare abstract class Watching {
 	 * Processes the provided error callback.
 	 */
 	close(callback: (err: null | Error, result?: void) => void): void;
+
+	/**
+	 * Yields the stats of every build; a build error is thrown and closes the watching.
+	 * Leaving the loop (`break`, `return`, a thrown error) closes the watching too.
+	 */
+	[Symbol.asyncIterator](): AsyncIterator<Stats, undefined>;
 }
 
 /**
@@ -37792,7 +41248,7 @@ declare abstract class WeakTupleMap<K extends TupleElement[], V> {
 	 */
 	clear(): void;
 }
-declare abstract class WebAssemblyParser extends Parser<BuiltSyncWasmModule> {}
+declare abstract class WebAssemblyParser extends Parser<SyncWasmNormalModule> {}
 
 /**
  * Defines the web assembly render context type used by this module.
@@ -37840,23 +41296,27 @@ declare class WebpackError extends Error {
 	/**
 	 * Creates an instance of WebpackError.
 	 */
-	constructor(message?: string, options?: { cause?: unknown });
+	constructor(
+		message?: string,
+		options?: { cause?: unknown; nestedError?: ErrorWithHideStack }
+	);
 	details?: string;
 	module?: null | Module;
 	loc?: SyntheticDependencyLocation | RealDependencyLocation;
 	hideStack?: boolean;
 	chunk?: Chunk;
 	file?: string;
+	code?: string;
 
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_3): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_2): void;
 
 	/**
 	 * Whether an error is a webpack error rather than any other thrown value.
@@ -38045,12 +41505,12 @@ declare interface WebpackOptionsNormalized {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url";
@@ -38219,12 +41679,12 @@ type WebpackOptionsNormalizedWithDefaults = WebpackOptionsNormalized & {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url"
@@ -38246,7 +41706,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 			lazyComments?: CollectedComment[];
 			importPhases?: boolean;
 			moduleFallback?: boolean;
-			syntaxTree?: ColumnarSyntaxTree;
+			syntaxTree?: JavascriptSyntaxTree;
 			typescript?: boolean;
 			typeRanges?: number[];
 		},
@@ -38331,17 +41791,100 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * Check a target that may only be an identifier or member expression, and
 	 * record the binding it introduces.
 	 */
-	checkLValSimple(expr?: any, bindingType?: number, checkClashes?: any): void;
-	checkLValPattern(expr?: any, bindingType?: number, checkClashes?: any): void;
+	checkLValSimple(
+		expr?: any,
+		bindingType?: number,
+		checkClashes?: null | false | Set<string>
+	): void;
+	checkLValPattern(
+		expr?: any,
+		bindingType?: number,
+		checkClashes?: null | false | Set<string>
+	): void;
 	checkLValInnerPattern(
 		expr?: any,
 		bindingType?: number,
-		checkClashes?: any
+		checkClashes?: null | false | Set<string>
 	): void;
 	canInsertSemicolon(): boolean;
 	startNode(): any;
 	startNodeAt(pos: number, loc?: null | PositionLike): any;
-	finishNode(node: any, type: string): any;
+	finishNode<
+		T extends
+			| "CatchClause"
+			| "ClassBody"
+			| "Identifier"
+			| "Literal"
+			| "MethodDefinition"
+			| "PrivateIdentifier"
+			| "Program"
+			| "Property"
+			| "PropertyDefinition"
+			| "SpreadElement"
+			| "Super"
+			| "SwitchCase"
+			| "TemplateElement"
+			| "VariableDeclarator"
+			| "ArrayExpression"
+			| "ArrowFunctionExpression"
+			| "AssignmentExpression"
+			| "AwaitExpression"
+			| "BinaryExpression"
+			| "CallExpression"
+			| "ChainExpression"
+			| "ClassExpression"
+			| "ConditionalExpression"
+			| "FunctionExpression"
+			| "ImportExpression"
+			| "LogicalExpression"
+			| "MemberExpression"
+			| "MetaProperty"
+			| "NewExpression"
+			| "ObjectExpression"
+			| "SequenceExpression"
+			| "TaggedTemplateExpression"
+			| "TemplateLiteral"
+			| "ThisExpression"
+			| "UnaryExpression"
+			| "UpdateExpression"
+			| "YieldExpression"
+			| "ClassDeclaration"
+			| "FunctionDeclaration"
+			| "VariableDeclaration"
+			| "ImportDeclaration"
+			| "ExportNamedDeclaration"
+			| "ExportAllDeclaration"
+			| "ExportDefaultDeclaration"
+			| "ExpressionStatement"
+			| "BlockStatement"
+			| "StaticBlock"
+			| "EmptyStatement"
+			| "DebuggerStatement"
+			| "WithStatement"
+			| "ReturnStatement"
+			| "LabeledStatement"
+			| "BreakStatement"
+			| "ContinueStatement"
+			| "IfStatement"
+			| "SwitchStatement"
+			| "ThrowStatement"
+			| "TryStatement"
+			| "WhileStatement"
+			| "DoWhileStatement"
+			| "ForStatement"
+			| "ForInStatement"
+			| "ForOfStatement"
+			| "ParenthesizedExpression"
+			| "ImportSpecifier"
+			| "ImportDefaultSpecifier"
+			| "ImportNamespaceSpecifier"
+			| "ExportSpecifier"
+			| "ObjectPattern"
+			| "ArrayPattern"
+			| "RestElement"
+			| "AssignmentPattern"
+			| "ImportAttribute"
+	>(node: any, type: T): any;
 
 	/**
 	 * Whether the token before the current one is a `.` or a `?.`, read from
@@ -38388,15 +41931,15 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		exitStrict?: boolean
 	): any;
 	parseLabeledStatement(
-		node?: any,
-		maybeName?: any,
+		node: any,
+		maybeName: string,
 		expr?: any,
 		context?: null | string
 	): any;
-	parseSpread(refDestructuringErrors?: any): any;
+	parseSpread(refDestructuringErrors?: null | DestructuringErrors): any;
 	parseMaybeConditional(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 	parseArrowExpression(
 		node: any,
@@ -38427,7 +41970,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	toAssignable(
 		node?: any,
 		isBinding?: boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 	toAssignableList(exprList: any[], isBinding?: boolean): any[];
 	parseMaybeDefault(
@@ -38438,7 +41981,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseRestBinding(): any;
 	parseBindingAtom(): any;
 	parseExprSubscripts(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		forInit?: string | boolean
 	): any;
 	parseBindingList(
@@ -38461,7 +42004,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		notNext?: boolean
 	): undefined | boolean;
 	checkExpressionErrors(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		andThrow?: boolean
 	): undefined | boolean;
 
@@ -38471,7 +42014,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	parseExpression(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 
 	/**
@@ -38482,17 +42025,20 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseTemplateElement(opts: { isTagged: boolean }): any;
 	parseTemplate(opts?: { isTagged?: boolean }): any;
 	parseMaybeUnary(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		sawUnary?: boolean,
 		incDec?: boolean,
 		forInit?: string | boolean
 	): any;
 	parseMaybeAssign(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		afterLeftParse?: any
 	): any;
-	parseExprOps(forInit?: string | boolean, refDestructuringErrors?: any): any;
+	parseExprOps(
+		forInit?: string | boolean,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
 
 	/**
 	 * Read binary operators by precedence climbing, stopping where an operator
@@ -38510,7 +42056,32 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		startLoc: undefined | null | PositionLike,
 		left: any,
 		right: any,
-		op: any,
+		op:
+			| "/"
+			| "*"
+			| "||"
+			| "&&"
+			| "|"
+			| "^"
+			| "&"
+			| "%"
+			| "**"
+			| "??"
+			| "in"
+			| "instanceof"
+			| "=="
+			| "!="
+			| "==="
+			| "!=="
+			| "<"
+			| "<="
+			| ">"
+			| ">="
+			| "<<"
+			| ">>"
+			| ">>>"
+			| "+"
+			| "-",
 		logical: boolean
 	): any;
 
@@ -38519,12 +42090,18 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * expression on its own, or one that punctuation encloses.
 	 */
 	parseExprAtom(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		forInit?: string | boolean,
 		forNew?: boolean
 	): any;
-	parseObj(isPattern: boolean, refDestructuringErrors?: any): any;
-	parseProperty(isPattern: boolean, refDestructuringErrors?: any): any;
+	parseObj<P extends boolean>(
+		isPattern: P,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
+	parseProperty(
+		isPattern: boolean,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
 	parseClass(node?: any, isStatement?: string | boolean): any;
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
@@ -38553,7 +42130,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		isAsync: undefined | boolean,
 		startPos: undefined | number,
 		startLoc: undefined | null | PositionLike,
-		refDestructuringErrors: any,
+		refDestructuringErrors: undefined | null | DestructuringErrors,
 		containsEsc: boolean
 	): void;
 	isAsyncProp(prop?: any): boolean;
@@ -38565,7 +42142,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	checkPropClash(
 		prop?: any,
 		propHash?: any,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): void;
 	parseLiteral(value?: any): any;
 	exitScope(): void;
@@ -38597,9 +42174,9 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	parsePrivateIdent(): any;
 	parseImportSpecifiers(): any[];
-	parseDynamicImport(node?: any): any;
+	parseDynamicImport(start: number, phase?: "defer" | "source"): any;
 	parseExprImport(forNew?: boolean): any;
-	parseImportMeta(node?: any): any;
+	parseImportMeta(start: number, meta: number): any;
 	[Symbol.iterator](): Iterator<Token, Token>;
 	static tokenizer(
 		input: string,
@@ -38644,18 +42221,72 @@ declare interface WithOptions {
 }
 
 /**
- * A module path bound to the compiler's worker pool. Calls run on a thread when available, inline otherwise.
+ * A module path bound to the compiler's worker pool. Calls run on a thread when available, inline otherwise, with `this.webpack` set to the webpack that owns the pool.
  * @since 5.113.0
  * @experimental
  */
-declare abstract class Worker<M extends WorkerModule = WorkerDefaultModule> {
+declare abstract class Worker<
+	M extends Record<string, unknown> = WorkerDefaultModule
+> {
+	/**
+	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
+	 * `@overload` takes no implementation rest parameter but an `any` one.
+	 */
+
 	/**
 	 * Calls one export of the module.
 	 */
 	run<K extends string>(
 		method: K,
 		...args: Parameters<Extract<M[K], (...args: never[]) => void>>
-	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
+	): Promise<
+		WorkerResultValue<
+			Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>
+		>
+	>;
+
+	/**
+	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
+	 * `@overload` takes no implementation rest parameter but an `any` one.
+	 */
+
+	/**
+	 * Calls one export with an explicit task and per-call options.
+	 */
+	run<K extends string>(
+		task: WorkerTask<M, K>,
+		options?: WorkerRunOptions
+	): Promise<
+		WorkerResultValue<
+			Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>
+		>
+	>;
+}
+declare class WorkerAndWorkletPlugin {
+	/**
+	 * Creates an instance of WorkerAndWorkletPlugin.
+	 */
+	constructor(
+		chunkLoading?: string | false,
+		wasmLoading?: string | false,
+		module?: boolean,
+		workerPublicPath?: string,
+		workletDefault?: boolean
+	);
+
+	/**
+	 * Applies the plugin by registering its hooks on the compiler.
+	 */
+	apply(compiler: Compiler): void;
+	static getCompilationHooks: (
+		compilation: Compilation
+	) => WorkerAndWorkletPluginHooks;
+}
+declare interface WorkerAndWorkletPluginHooks {
+	/**
+	 * requests every Web Worker entrypoint runs before its own module (e.g. a dev server client); called once per compilation, after the synchronous `make` taps, so entries a dynamic `entry` function adds are not there yet
+	 */
+	additionalEntries: SyncWaterfallHook<[string[]], string[]>;
 }
 
 /**
@@ -38682,14 +42313,6 @@ declare interface WorkerDefaultModule {
 }
 
 /**
- * Constraint for a worker module: any exports. Only the ones a caller runs
- * need to be functions.
- */
-declare interface WorkerModule {
-	[index: string]: unknown;
-}
-
-/**
  * Options for `compiler.worker()`. Fields reuse the jest-worker or thread-loader name when the purpose matches.
  */
 declare interface WorkerOptions {
@@ -38697,6 +42320,147 @@ declare interface WorkerOptions {
 	 * without `experiments.threads`, run on up to this many threads (at most one less than the CPUs) instead of inline; `0` runs inline. Ignored when `experiments.threads` is set, which configures the threads.
 	 */
 	numWorkers?: number;
+
+	/**
+	 * as in jest-worker: calls that return the same key run on the thread that ran the first of them, while it lives, so state the module keeps between calls (a TypeScript program, a warm cache) is reused; a call returning `null` or `undefined` goes to any thread
+	 */
+	computeWorkerKey?: (
+		method: string,
+		...args: CloneableValue[]
+	) => undefined | null | string;
+}
+
+/**
+ * A pool of threads that runs CommonJS module methods. A thread runs one plain call at a time and may run several loader jobs; without `worker_threads`, or with `max: 0`, every call runs inline.
+ */
+declare abstract class WorkerPool {
+	options: Required<WorkerPoolOptions>;
+
+	/**
+	 * Runs one method of one module, on a thread when possible.
+	 */
+	run(
+		module: string,
+		method: string,
+		args?: CloneableValue[]
+	): Promise<CloneableValue>;
+
+	/**
+	 * Runs one method of one module and, for loader jobs, routes the worker's main-thread calls through `options.rpc`.
+	 */
+	runJob(
+		module: string,
+		method: string,
+		args?: CloneableValue[],
+		options?: RunJobOptions
+	): Promise<CloneableValue>;
+
+	/**
+	 * Spawns up to `workers` threads and preloads the modules in each.
+	 */
+	warmup(modules: string[], workers?: number): Promise<void>;
+
+	/**
+	 * Whether `end()` was called; an ending pool takes no new work.
+	 */
+	get ending(): boolean;
+
+	/**
+	 * Keeps idle threads alive while on, so the next task of any module reuses them; turning it off restarts their idle timers.
+	 */
+	setKeepAlive(keepAlive: boolean): void;
+
+	/**
+	 * Starts a round for `releaseUnused()`: every thread counts as unused until it runs a call.
+	 */
+	markUnused(): void;
+
+	/**
+	 * Retires idle threads that ran no call since `markUnused()`, so the pool keeps only what the work needed. Without any used thread nothing was learned, and every thread stays.
+	 */
+	releaseUnused(): void;
+
+	/**
+	 * Releases idle threads. Calls in flight finish, then their threads retire; the pool stays usable.
+	 */
+	release(): Promise<void>;
+
+	/**
+	 * Ends the pool. Queued calls reject; in-flight calls finish until the deadline, then their threads are terminated.
+	 */
+	end(options?: { force?: boolean }): Promise<void>;
+	get stats(): PoolStats;
+}
+declare interface WorkerPoolOptions {
+	/**
+	 * upper bound of threads; `0` runs every call inline
+	 */
+	max: number;
+
+	/**
+	 * milliseconds an idle thread survives after a plain call
+	 */
+	idleTimeout: number;
+
+	/**
+	 * milliseconds an idle thread survives after a loader job
+	 */
+	loaderPoolTimeout: number;
+
+	/**
+	 * jobs a thread may run at once for loader work
+	 */
+	loaderParallelJobs: number;
+
+	/**
+	 * clone arguments and results on the inline path
+	 */
+	strictClone: boolean;
+
+	/**
+	 * default times a call whose thread exits is sent to another thread before it runs inline
+	 */
+	maxRetries: number;
+
+	/**
+	 * default for being told when a call runs inline after its retries
+	 */
+	onFallback: (error: Error) => void;
+
+	/**
+	 * V8 resource limits for each thread; undefined keeps the Node default
+	 */
+	resourceLimits?: ResourceLimits;
+
+	/**
+	 * bytes after a call above which an idle thread is retired; `0` retires after every call, undefined disables
+	 */
+	idleMemoryLimit?: number;
+}
+type WorkerResultValue<T> = T extends TransferResult<infer V> ? V : T;
+
+/**
+ * Per-call controls for the explicit task form of `run`.
+ */
+declare interface WorkerRunOptions {
+	/**
+	 * input buffers the caller surrenders; nonempty lists disable crash retries and fallback
+	 */
+	transferList?: ReadonlyArray<ArrayBuffer>;
+}
+declare interface WorkerTask<
+	M extends Record<string, unknown>,
+	K extends string
+> {
+	/**
+	 * name of the export to call
+	 */
+	method: K;
+
+	/**
+	 * arguments
+	 */
+	args: Parameters<Extract<M[K], (...args: never[]) => void>>;
 }
 
 /**
@@ -38740,23 +42504,15 @@ type WriteStreamOptions = StreamOptions & {
 	fs?: null | CreateWriteStreamFSImplementation;
 	flush?: boolean;
 };
-declare interface _functionSyntaxParserFunction_1 {
-	/**
-	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
-	 * `A`, its node ids valid until the next JavaScript parse.
-	 */
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions & { parseError?: undefined }
-	): number;
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions
-	): undefined | number;
+
+/**
+ * Defines the chunk module hash map type used by this module.
+ */
+declare interface chunkModuleHashMap {
+	[index: number]: string;
+	[index: string]: string;
 }
-declare interface _functionSyntaxParserFunction_2 {
+declare interface decodeEntities {
 	/**
 	 * Decode HTML character references in a string. Handles all numeric
 	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
@@ -38781,44 +42537,40 @@ declare interface _functionSyntaxParserFunction_2 {
 		withMap: true
 	): DecodedEntitiesWithMap;
 }
-
-/**
- * Returns compiler or MultiCompiler.
- */
-declare interface _functionWebpack {
+declare interface defineConfig {
 	/**
-	 * Returns the compiler object.
+	 * A type helper for a function style configuration, no-op at runtime: the
+	 * function's own `env` and `argv` types are kept, else they are webpack-cli's.
 	 */
-	(
-		options: Configuration,
-		callback: CallbackWebpack<Stats, void>
-	): null | Compiler;
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: ConfigurationFactoryDefineConfigObject_1<E, A>
+	): ConfigurationFactoryDefineConfigObject_1<E, A>;
 
 	/**
-	 * Returns the compiler object.
+	 * A type helper for a list of function style configurations, no-op at runtime.
 	 */
-	(options: Configuration): Compiler;
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: ConfigurationFactoryDefineConfigObject_1<E, A>[]
+	): ConfigurationFactoryDefineConfigObject_1<E, A>[];
 
 	/**
-	 * Returns the multi compiler object.
+	 * A type helper for a promise of a function style configuration, no-op at runtime.
 	 */
-	(
-		options: MultiConfiguration,
-		callback: CallbackWebpack<MultiStats, void>
-	): null | MultiCompiler;
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: Promise<ConfigurationFactoryDefineConfigObject_1<E, A>>
+	): Promise<ConfigurationFactoryDefineConfigObject_1<E, A>>;
 
 	/**
-	 * Returns the multi compiler object.
+	 * A type helper for a promise of a list of function style configurations, no-op at runtime.
 	 */
-	(options: MultiConfiguration): MultiCompiler;
-}
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: Promise<ConfigurationFactoryDefineConfigObject_1<E, A>[]>
+	): Promise<ConfigurationFactoryDefineConfigObject_1<E, A>[]>;
 
-/**
- * Defines the chunk module hash map type used by this module.
- */
-declare interface chunkModuleHashMap {
-	[index: number]: string;
-	[index: string]: string;
+	/**
+	 * A type helper for authoring configuration files, no-op at runtime.
+	 */
+	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
 }
 declare function exports(
 	options: Configuration,
@@ -38838,7 +42590,7 @@ declare namespace exports {
 		/**
 		 * the AST webpack should parse instead of the source
 		 */
-		webpackAST?: PreparsedAst;
+		webpackAST?: exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts];
 	}
 
 	/**
@@ -38865,6 +42617,16 @@ declare namespace exports {
 		 * native external reexport source and attributes
 		 */
 		externalReexport: string;
+
+		/**
+		 * what the export definitions left out on demand ask for, held apart only while their module generates
+		 */
+		exportsRuntimeRequirements: Set<string>;
+
+		/**
+		 * whether a javascript module's code without the export definitions left out on demand calls a `__webpack_require__.` helper
+		 */
+		bodyRuntimeHelpers: boolean;
 
 		/**
 		 * export definitions left out of a javascript module's source on demand (see `KnownMeta.onDemandExports`), to be placed before its body where it is wrapped
@@ -38912,14 +42674,39 @@ declare namespace exports {
 		analyzableBailouts: string[];
 
 		/**
+		 * what the stand-ins a module's code wrote ask of the hashing, kept beside a cached result so its code is never read for them
+		 */
+		analyzableDemand: { carriesFullHash: boolean; names: string[] };
+
+		/**
 		 * a content hash for asset modules
 		 */
 		contentHash: string;
 
 		/**
+		 * set when an asset module's url comes from its rule's own public path
+		 */
+		rulePublicPath: true;
+
+		/**
 		 * what each class or id name of a CSS module becomes, for an HTML page that names them
 		 */
 		cssLocals: Map<string, string>;
+
+		/**
+		 * whether a CSS module's generated CSS holds a public path placeholder, so rendering it reads the text only then
+		 */
+		cssPublicPathPlaceholders: boolean;
+
+		/**
+		 * whether a CSS module's generated CSS holds a url webpack wrote that resolves against the CSS file, so a page inlining it rebases the text only then
+		 */
+		cssRelativeUrls: boolean;
+
+		/**
+		 * the sentinel kinds an HTML module's generated code holds, as `HtmlGenerator.SENTINELS` bits, so passes that resolve one kind read the text only then
+		 */
+		htmlSentinels: number;
 
 		/**
 		 * the stand-in for marker text an HTML module spells itself, put back once its page resolves the markers
@@ -38930,6 +42717,21 @@ declare namespace exports {
 		 * the name each import binding prints as, for source map scopes
 		 */
 		importBindings: Map<string, string>;
+	}
+
+	/**
+	 * The first argument of a function style configuration: the values webpack-cli
+	 * sets by the command it runs (`WEBPACK_BUNDLE` and `WEBPACK_BUILD` for
+	 * `webpack bundle`/`build`, `WEBPACK_WATCH` for `watch` and `--watch`,
+	 * `WEBPACK_SERVE` for `serve`) and the `--env` ones.
+	 * A configuration types its own `--env` names by declaration merging: `declare module "webpack" { interface ConfigurationEnv { production?: boolean } }`.
+	 */
+	export interface ConfigurationEnv {
+		[index: string]: ConfigurationEnvValue;
+		WEBPACK_BUNDLE?: boolean;
+		WEBPACK_BUILD?: boolean;
+		WEBPACK_WATCH?: boolean;
+		WEBPACK_SERVE?: boolean;
 	}
 
 	/**
@@ -38971,6 +42773,11 @@ declare namespace exports {
 		 * maps a `[contenthash:<digest>]` value to its digest, so `RealContentHashPlugin` re-encodes the recomputed hash in it
 		 */
 		contenthashDigest?: Record<string, string>;
+
+		/**
+		 * interpolated Base64 hashes used in the asset filename
+		 */
+		filenameBase64Hashes?: string[];
 
 		/**
 		 * when asset was created from a source file (potentially transformed), the original filename relative to compilation context
@@ -39021,6 +42828,21 @@ declare namespace exports {
 		 * true, when file is a manifest
 		 */
 		manifest?: boolean;
+
+		/**
+		 * the charset the asset is read in, lowercase: what its page declares, for a file a page loads (a minimizer writes no `@charset` where `utf-8`)
+		 */
+		charset?: string;
+
+		/**
+		 * the element an HTML page is the inner HTML of, as `parser.html.as` names it, so a minimizer reads the page in that context; absent for a whole document
+		 */
+		fragmentContext?: string;
+
+		/**
+		 * the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
+		 */
+		htmlPageEmittedName?: string;
 
 		/**
 		 * object of pointers to other assets, keyed by type of relation (only points from parent to child)
@@ -39091,9 +42913,19 @@ declare namespace exports {
 		usesTopLevelAwaitForOf?: boolean;
 
 		/**
+		 * module keeps an `import.meta` access as written, which only parses in a module
+		 */
+		nativeImportMeta?: boolean;
+
+		/**
 		 * what the build recorded for stats and the performance hints to report
 		 */
 		diagnostics?: BuildDiagnostics;
+
+		/**
+		 * the charset the source declares, lowercase (`utf-8`, `iso-8859-1`): a byte order mark, `@charset`, `<meta charset>`
+		 */
+		charset?: string;
 	}
 
 	/**
@@ -39157,14 +42989,24 @@ declare namespace exports {
 		cssData?: CssData;
 
 		/**
-		 * charset at-rule
-		 */
-		charset?: string;
-
-		/**
 		 * the source ends inside a comment, string or block
 		 */
 		openAtEnd?: true;
+
+		/**
+		 * a `@layer` rule or a wrapping layer declares a cascade layer, so a layer statement can't move ahead of it
+		 */
+		declaresLayers?: true;
+
+		/**
+		 * every top-level rule is a `@layer` statement (or `@charset`) and nothing wraps them, so they may go ahead of an `@import`
+		 */
+		layerStatementsOnly?: true;
+
+		/**
+		 * a url the source leaves as written resolves against the CSS file, so a page inlining it rebases the text only then
+		 */
+		cssRelativeUrls?: boolean;
 	}
 
 	/**
@@ -39192,6 +43034,43 @@ declare namespace exports {
 	}
 
 	/**
+	 * The manifest a runtime downloads first in a hot update, sent as JSON; every download handler
+	 * gets it whole, so a plugin adds a field here for its own handler.
+	 * A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownHotUpdateManifest { myField?: MyType } }`.
+	 */
+	export interface KnownHotUpdateManifest {
+		/**
+		 * the chunks the update changes
+		 */
+		c: ChunkId[];
+
+		/**
+		 * the chunks the update removes
+		 */
+		r: ChunkId[];
+
+		/**
+		 * the modules the update removes
+		 */
+		m: ModuleId[];
+
+		/**
+		 * the chunks the client must load so a module whose only loaded chunk left a runtime keeps an installed owner
+		 */
+		f?: ChunkId[];
+
+		/**
+		 * the unchanged modules the update ships for clients that lack them
+		 */
+		s?: ModuleId[];
+
+		/**
+		 * the CSS chunks the update removes and loads
+		 */
+		css?: HotUpdateCssManifest;
+	}
+
+	/**
 	 * Defines the build info properties specific to html modules.
 	 * A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownHtmlModuleBuildInfo { myField?: MyType } }`.
 	 */
@@ -39202,14 +43081,19 @@ declare namespace exports {
 		htmlEntries?: Record<string, HtmlEntryInfo[]>;
 
 		/**
-		 * the page's encoding when not UTF-8, which its emitted file is written in (see `documentEncoding`)
+		 * true when the page's source starts with a UTF-8 byte order mark, which its emitted file keeps
 		 */
-		encoding?: string;
+		bom?: boolean;
 
 		/**
 		 * `../` per `<base href>` path segment, prepended to the auto-public-path undo path so a relative base doesn't misdirect bundled URLs
 		 */
 		baseUrlPrefix?: string;
+
+		/**
+		 * the element whose inner HTML the page is, as `parser.html.as` names it; absent for a whole document
+		 */
+		fragmentContext?: string;
 	}
 
 	/**
@@ -39238,6 +43122,11 @@ declare namespace exports {
 		usingPublicPathOverride?: boolean;
 
 		/**
+		 * module code reads `__webpack_require__` itself, so it may call any of its helpers, using in APIPlugin
+		 */
+		usingWebpackRequire?: boolean;
+
+		/**
 		 * names of locally declared functions known to be free of side effects
 		 */
 		pureFunctions?: Set<string>;
@@ -39248,9 +43137,24 @@ declare namespace exports {
 		inlineExports?: boolean;
 
 		/**
+		 * the module has a `return` at its top level, so it cannot be inlined unwrapped
+		 */
+		topLevelReturn?: boolean;
+
+		/**
 		 * what a TypeScript module's parse skipped, as the syntax parser's `typeRanges`, which its generated code blanks
 		 */
 		typeScriptRanges?: number[];
+
+		/**
+		 * whether the module's text spells a name ESM output reserves for its fill pass, read off the text when it is parsed for ESM output
+		 */
+		reservedNames?: boolean;
+
+		/**
+		 * the names and scopes an ES module's parse logged, which concatenation reads in place of parsing its generated code again
+		 */
+		scopeLog?: PackedScopeLog;
 	}
 
 	/**
@@ -39301,6 +43205,13 @@ declare namespace exports {
 	export interface KnownJsonModuleBuildInfo {
 		jsonData?: JsonData;
 	}
+
+	/**
+	 * What a loader keeps between its pitch and normal phase, by key. webpack keeps
+	 * none of its own, so it starts empty, which only an interface can be.
+	 * A loader types its own keys by declaration merging: `declare module "webpack" { interface KnownLoaderData { myKey?: MyType } }`.
+	 */
+	export interface KnownLoaderData {}
 
 	/**
 	 * Defines the known meta type used by this module.
@@ -39416,6 +43327,22 @@ declare namespace exports {
 	}
 
 	/**
+	 * The sources a loader can hand webpack already parsed, as `webpackAST`, by the parser that reads them.
+	 * A plugin adds its parser's by declaration merging: `declare module "webpack" { interface KnownPreparsedAsts { myParser: MyAst } }`.
+	 */
+	export interface KnownPreparsedAsts {
+		/**
+		 * the ESTree program `JavascriptParser` walks (acorn's included), with its comments
+		 */
+		javascript: { type: "Program"; comments?: CommentJavascriptParser[] };
+
+		/**
+		 * the data `JsonParser` reads
+		 */
+		json: JsonObjectFs | JsonValueFs[];
+	}
+
+	/**
 	 * Defines the known records type used by this module.
 	 * A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownRecords { myField?: MyType } }`.
 	 */
@@ -39434,6 +43361,63 @@ declare namespace exports {
 		chunkSiblingIds?: ChunkSiblingIds;
 		chunkInjectedModuleIds?: ChunkInjectedModuleIds;
 		chunkRetainedDependencyIds?: ChunkRetainedDependencyIds;
+	}
+
+	/**
+	 * The objects webpack's own serializers write, one property per kind of object.
+	 * Their containers are named interfaces: a recursive type can only be deferred through one.
+	 * A plugin types the classes it registers by declaration merging: `declare module "webpack" { interface KnownSerializedObjectTypes { myClass: MyClass } }`.
+	 */
+	export interface KnownSerializedObjectTypes {
+		/**
+		 * a plain object, with or without a prototype
+		 */
+		object: SerializedRecord;
+
+		/**
+		 * an array
+		 */
+		array: SerializedArray;
+
+		/**
+		 * a map
+		 */
+		map: SerializedMap;
+
+		/**
+		 * a set
+		 */
+		set: SerializedSet;
+
+		/**
+		 * a date
+		 */
+		date: Date;
+
+		/**
+		 * a regular expression
+		 */
+		regExp: RegExp;
+
+		/**
+		 * an error, of any built-in error class
+		 */
+		error: Error;
+
+		/**
+		 * a source of `webpack-sources`
+		 */
+		source: Source;
+
+		/**
+		 * a position of the JavaScript parser
+		 */
+		parserPosition: ParserPosition;
+
+		/**
+		 * an instance of a class passed to `makeSerializable`
+		 */
+		serializable: SerializingInstance;
 	}
 
 	/**
@@ -39570,6 +43554,7 @@ declare namespace exports {
 	 */
 	export interface KnownStatsError {
 		message: string;
+		code?: string;
 		chunkName?: string;
 		chunkEntry?: boolean;
 		chunkInitial?: boolean;
@@ -39601,6 +43586,14 @@ declare namespace exports {
 		runtime: RuntimeSpec;
 		cachedGetErrors: (compilation: Compilation) => Error[];
 		cachedGetWarnings: (compilation: Compilation) => Error[];
+
+		/**
+		 * maps a location in a module's source after its loaders back to its original file, reading each source map once per stats call
+		 */
+		cachedGetOriginalLocation: (
+			module: Module,
+			loc: DependencyLocation
+		) => DependencyLocation;
 	}
 
 	/**
@@ -39819,6 +43812,52 @@ declare namespace exports {
 	}
 
 	/**
+	 * The data webpack's own plugins tag variables with, one property per kind of tag.
+	 * A plugin types its own tag data by declaration merging: `declare module "webpack" { interface KnownTagDataTypes { myTag: MyData } }`.
+	 */
+	export interface KnownTagDataTypes {
+		/**
+		 * settings of an ESM import binding
+		 */
+		esm: ESMSettings;
+
+		/**
+		 * settings of a binding of a dynamic `import()`
+		 */
+		import: DynamicImportSettings;
+
+		/**
+		 * settings of a CommonJS `require` binding
+		 */
+		commonjsImport: CommonJsImportSettings;
+
+		/**
+		 * a top level declaration tracked by the inner graph
+		 */
+		topLevelSymbol: TopLevelSymbol;
+
+		/**
+		 * a declaration renamed to avoid a clash with webpack's runtime names
+		 */
+		compatibility: CompatibilitySettings;
+
+		/**
+		 * a binding of a `require()` call's result
+		 */
+		requireBinding: RequireBindingData;
+
+		/**
+		 * the references of a live ESM export
+		 */
+		liveExport: LiveExportReferences;
+
+		/**
+		 * a const binding, with its value when inlined
+		 */
+		constBinding: ConstBindingData;
+	}
+
+	/**
 	 * Defines the known unsafe cache data type used by this module.
 	 * A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownUnsafeCacheData { myField?: MyType } }`.
 	 */
@@ -39832,8 +43871,37 @@ declare namespace exports {
 		 * resolve options
 		 */
 		resolveOptions?: ResolveOptionsWebpackOptions;
-		parserOptions?: ParserOptions;
-		generatorOptions?: GeneratorOptions;
+		parserOptions?:
+			| AssetParserOptions
+			| EmptyParserOptions
+			| CssParserOptions
+			| CssModuleParserOptions
+			| JavascriptParserOptions
+			| JsonParserOptions
+			| { [index: string]: any };
+		generatorOptions?:
+			| AssetGeneratorOptions
+			| EmptyGeneratorOptions
+			| CssGeneratorOptions
+			| CssModuleGeneratorOptions
+			| HtmlGeneratorOptions
+			| JsonGeneratorOptions
+			| { [index: string]: any };
+	}
+
+	/**
+	 * The manifest object.
+	 */
+	export interface ManifestObjectKnown {
+		/**
+		 * Contains the names of assets.
+		 */
+		assets: Record<string, ManifestItem>;
+
+		/**
+		 * Contains the names of entrypoints.
+		 */
+		entrypoints: Record<string, ManifestEntrypoint>;
 	}
 
 	/**
@@ -40109,8 +44177,8 @@ declare namespace exports {
 		moduleTraceItem: StatsModuleTraceItem;
 		moduleTraceDependency: StatsModuleTraceDependency;
 	}
-	export const webpack: _functionWebpack;
-	export const defineConfig: <T extends DefineConfigInput>(config: T) => T;
+	export const webpack: webpack;
+	export const defineConfig: defineConfig;
 	export const validate: (
 		configuration: Configuration | MultiConfiguration
 	) => void;
@@ -40159,37 +44227,37 @@ declare namespace exports {
 		) => Flags;
 		export const processArguments: (
 			args: Flags,
-			config: ObjectConfiguration,
+			config: Configuration,
 			values: Values
 		) => null | Problem[];
 		export const createColors: (__0?: ColorsOptions) => Colors;
 		export const isColorSupported: () => boolean;
 	}
 	export namespace ModuleFilenameHelpers {
-		export let DEFAULT_MODULE_FILENAME_TEMPLATE: string;
-		export let DEFAULT_FALLBACK_MODULE_FILENAME_TEMPLATE: string;
-		export let ALL_LOADERS_RESOURCE: string;
-		export let REGEXP_ALL_LOADERS_RESOURCE: RegExp;
-		export let LOADERS_RESOURCE: string;
-		export let REGEXP_LOADERS_RESOURCE: RegExp;
-		export let RESOURCE: string;
-		export let REGEXP_RESOURCE: RegExp;
 		export let ABSOLUTE_RESOURCE_PATH: string;
-		export let REGEXP_ABSOLUTE_RESOURCE_PATH: RegExp;
-		export let RESOURCE_PATH: string;
-		export let REGEXP_RESOURCE_PATH: RegExp;
 		export let ALL_LOADERS: string;
-		export let REGEXP_ALL_LOADERS: RegExp;
-		export let LOADERS: string;
-		export let REGEXP_LOADERS: RegExp;
-		export let QUERY: string;
-		export let REGEXP_QUERY: RegExp;
-		export let ID: string;
-		export let REGEXP_ID: RegExp;
+		export let ALL_LOADERS_RESOURCE: string;
+		export let DEFAULT_FALLBACK_MODULE_FILENAME_TEMPLATE: string;
+		export let DEFAULT_MODULE_FILENAME_TEMPLATE: string;
 		export let HASH: string;
-		export let REGEXP_HASH: RegExp;
+		export let ID: string;
+		export let LOADERS: string;
+		export let LOADERS_RESOURCE: string;
 		export let NAMESPACE: string;
+		export let QUERY: string;
+		export let REGEXP_ABSOLUTE_RESOURCE_PATH: RegExp;
+		export let REGEXP_ALL_LOADERS: RegExp;
+		export let REGEXP_ALL_LOADERS_RESOURCE: RegExp;
+		export let REGEXP_HASH: RegExp;
+		export let REGEXP_ID: RegExp;
+		export let REGEXP_LOADERS: RegExp;
+		export let REGEXP_LOADERS_RESOURCE: RegExp;
 		export let REGEXP_NAMESPACE: RegExp;
+		export let REGEXP_QUERY: RegExp;
+		export let REGEXP_RESOURCE: RegExp;
+		export let REGEXP_RESOURCE_PATH: RegExp;
+		export let RESOURCE: string;
+		export let RESOURCE_PATH: string;
 		export let createFilename: (
 			module: string | Module,
 			options: {
@@ -40205,6 +44273,8 @@ declare namespace exports {
 				hashSalt?: string;
 			}
 		) => string;
+		export let matchObject: (obj: MatchObject, str: string) => boolean;
+		export let matchPart: (str: string, test: Matcher) => boolean;
 		export let replaceDuplicates: <T>(
 			array: T[],
 			fn: (
@@ -40214,8 +44284,6 @@ declare namespace exports {
 			) => T,
 			comparator?: (firstIndex: number, nextIndex: number) => number
 		) => T[];
-		export let matchPart: (str: string, test: Matcher) => boolean;
-		export let matchObject: (obj: MatchObject, str: string) => boolean;
 	}
 	/** The stage constants the optimization hooks are tapped at. @deprecated use `optimize.OptimizationStages` - TODO in the next major release: remove */ export namespace OptimizationStages {
 		export let STAGE_ADVANCED: 10;
@@ -40340,7 +44408,7 @@ declare namespace exports {
 		export { Cache, MemoryCachePlugin };
 	}
 	export namespace config {
-		export const defineConfig: <T extends DefineConfigInput>(config: T) => T;
+		export const defineConfig: defineConfig;
 		export const validateSchema: (
 			schema: Parameters<typeof validateFunction>[0],
 			options: Parameters<typeof validateFunction>[1],
@@ -40363,7 +44431,8 @@ declare namespace exports {
 			ConstDependency,
 			NullDependency,
 			EntryDependency,
-			StaticExportsDependency
+			StaticExportsDependency,
+			WorkerAndWorkletPlugin
 		};
 	}
 	export namespace ids {
@@ -40568,9 +44637,13 @@ declare namespace exports {
 				}>;
 				export let STATEMENT_TYPES_WITHOUT_BINDINGS: Set<string>;
 				export let codePointToString: (code: number) => string;
-				export let collectCjsRequireSpecifiers: (source: string) => Set<string>;
+				export let collectCjsRequireSpecifiers: (
+					source: string,
+					options?: { typescript?: boolean }
+				) => Set<string>;
 				export let collectEsmImportSpecifiers: (
-					source: string
+					source: string,
+					options?: { typescript?: boolean }
 				) => Map<string, boolean>;
 				export namespace defaultOptions {
 					export let ecmaVersion: null;
@@ -40602,12 +44675,12 @@ declare namespace exports {
 					opts?: null | Partial<OptionsSyntaxParser>
 				) => ResolvedOptionsSyntaxParser;
 				export let grammar: (
-					input: string,
+					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath
-				) => void;
+				) => undefined | { release: () => void };
 				export let hasOctalEscape: (raw: string) => boolean;
 				export let isIdentifierChar: (
 					code: number,
@@ -40630,6 +44703,16 @@ declare namespace exports {
 					| ExportAllDeclaration
 					| ImportExpressionImport
 					| UnaryExpression
+					| AssignmentProperty
+					| Property
+					| CatchClause
+					| ClassDeclaration
+					| ClassExpression
+					| ClassBody
+					| Identifier
+					| SimpleLiteral
+					| RegExpLiteral
+					| BigIntLiteral
 					| ArrayExpression
 					| ArrowFunctionExpression
 					| AssignmentExpression
@@ -40638,13 +44721,8 @@ declare namespace exports {
 					| SimpleCallExpression
 					| NewExpression
 					| ChainExpression
-					| ClassExpression
 					| ConditionalExpression
 					| FunctionExpression
-					| Identifier
-					| SimpleLiteral
-					| RegExpLiteral
-					| BigIntLiteral
 					| LogicalExpression
 					| MemberExpression
 					| MetaProperty
@@ -40655,12 +44733,21 @@ declare namespace exports {
 					| ThisExpression
 					| UpdateExpression
 					| YieldExpression
-					| SpreadElement
-					| PrivateIdentifier
-					| Super
 					| FunctionDeclaration
-					| VariableDeclaration
-					| ClassDeclaration
+					| MethodDefinition
+					| ExportDefaultDeclaration
+					| ImportSpecifier
+					| ImportDefaultSpecifier
+					| ImportNamespaceSpecifier
+					| ExportSpecifier
+					| ObjectPattern
+					| ArrayPattern
+					| RestElement
+					| AssignmentPattern
+					| PrivateIdentifier
+					| Program
+					| PropertyDefinition
+					| SpreadElement
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -40680,25 +44767,11 @@ declare namespace exports {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
-					| MethodDefinition
-					| PropertyDefinition
-					| VariableDeclarator
-					| Program
-					| AssignmentProperty
-					| Property
-					| CatchClause
-					| ClassBody
-					| ImportSpecifier
-					| ImportDefaultSpecifier
-					| ImportNamespaceSpecifier
-					| ExportSpecifier
-					| ObjectPattern
-					| ArrayPattern
-					| RestElement
-					| AssignmentPattern
+					| VariableDeclaration
+					| Super
 					| SwitchCase
-					| TemplateElement;
+					| TemplateElement
+					| VariableDeclarator;
 				export let lineBreak: RegExp;
 				export let nextLineBreak: (
 					code: string,
@@ -40706,19 +44779,25 @@ declare namespace exports {
 					end?: number
 				) => number;
 				export let nonASCIIwhitespace: RegExp;
-				export let parseProgram: _functionSyntaxParserFunction_1;
-				export let parsedTree: () => null | ColumnarSyntaxTree;
+				export let parseErrorCode: (
+					message: string,
+					input?: string,
+					pos?: number,
+					strict?: boolean
+				) => string;
+				export let parseProgram: parseProgram;
+				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
-					tree: ColumnarSyntaxTree,
+					tree: JavascriptSyntaxTree,
 					input: string
 				) => void;
 				export let releaseParserCaches: () => void;
 				export let syntaxTreeOfEstree: (
 					program: NodeEstreeIndex,
 					input: string
-				) => { tree: ColumnarSyntaxTree; program: number };
-				export let takeParsedTree: () => null | ColumnarSyntaxTree;
+				) => { tree: JavascriptSyntaxTree; program: number };
+				export let takeParsedTree: () => null | JavascriptSyntaxTree;
 				export let toEstreeObject: (
 					node: number,
 					options?: EstreeObjectOptions
@@ -40729,6 +44808,16 @@ declare namespace exports {
 					| ExportAllDeclaration
 					| ImportExpressionImport
 					| UnaryExpression
+					| AssignmentProperty
+					| Property
+					| CatchClause
+					| ClassDeclaration
+					| ClassExpression
+					| ClassBody
+					| Identifier
+					| SimpleLiteral
+					| RegExpLiteral
+					| BigIntLiteral
 					| ArrayExpression
 					| ArrowFunctionExpression
 					| AssignmentExpression
@@ -40737,13 +44826,8 @@ declare namespace exports {
 					| SimpleCallExpression
 					| NewExpression
 					| ChainExpression
-					| ClassExpression
 					| ConditionalExpression
 					| FunctionExpression
-					| Identifier
-					| SimpleLiteral
-					| RegExpLiteral
-					| BigIntLiteral
 					| LogicalExpression
 					| MemberExpression
 					| MetaProperty
@@ -40754,12 +44838,21 @@ declare namespace exports {
 					| ThisExpression
 					| UpdateExpression
 					| YieldExpression
-					| SpreadElement
-					| PrivateIdentifier
-					| Super
 					| FunctionDeclaration
-					| VariableDeclaration
-					| ClassDeclaration
+					| MethodDefinition
+					| ExportDefaultDeclaration
+					| ImportSpecifier
+					| ImportDefaultSpecifier
+					| ImportNamespaceSpecifier
+					| ExportSpecifier
+					| ObjectPattern
+					| ArrayPattern
+					| RestElement
+					| AssignmentPattern
+					| PrivateIdentifier
+					| Program
+					| PropertyDefinition
+					| SpreadElement
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -40779,25 +44872,11 @@ declare namespace exports {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
-					| MethodDefinition
-					| PropertyDefinition
-					| VariableDeclarator
-					| Program
-					| AssignmentProperty
-					| Property
-					| CatchClause
-					| ClassBody
-					| ImportSpecifier
-					| ImportDefaultSpecifier
-					| ImportNamespaceSpecifier
-					| ExportSpecifier
-					| ObjectPattern
-					| ArrayPattern
-					| RestElement
-					| AssignmentPattern
+					| VariableDeclaration
+					| Super
 					| SwitchCase
-					| TemplateElement;
+					| TemplateElement
+					| VariableDeclarator;
 				export namespace tokContexts {
 					export let bStat: TokContext;
 					export let bExpr: TokContext;
@@ -40855,7 +44934,7 @@ declare namespace exports {
 					export let coalesce: TokenType;
 				}
 				export let walkSyntaxTree: (
-					tree: ColumnarSyntaxTree,
+					tree: JavascriptSyntaxTree,
 					program: number,
 					input: string,
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
@@ -40871,6 +44950,7 @@ declare namespace exports {
 					ParserSourceLocation,
 					Position,
 					ScopeLog,
+					JavascriptSyntaxTree as SyntaxTree,
 					TokContext,
 					Token,
 					TokenType,
@@ -40897,17 +44977,10 @@ declare namespace exports {
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let prepareMinify: (
-					text: string,
+				export let minifyOptionsKey: (
 					options: JavascriptProcessOptions
-				) => {
-					tree: ColumnarSyntaxTree;
-					program: number;
-					text: string;
-					options: NodePrintOptions;
-					inlined?: Uint8Array;
-					finish?: () => void;
-				};
+				) => string;
+				export let prepareMinify: prepareMinify;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
@@ -40926,6 +44999,16 @@ declare namespace exports {
 				| ExportAllDeclaration
 				| ImportExpressionImport
 				| UnaryExpression
+				| AssignmentProperty
+				| Property
+				| CatchClause
+				| ClassDeclaration
+				| ClassExpression
+				| ClassBody
+				| Identifier
+				| SimpleLiteral
+				| RegExpLiteral
+				| BigIntLiteral
 				| ArrayExpression
 				| ArrowFunctionExpression
 				| AssignmentExpression
@@ -40934,13 +45017,8 @@ declare namespace exports {
 				| SimpleCallExpression
 				| NewExpression
 				| ChainExpression
-				| ClassExpression
 				| ConditionalExpression
 				| FunctionExpression
-				| Identifier
-				| SimpleLiteral
-				| RegExpLiteral
-				| BigIntLiteral
 				| LogicalExpression
 				| MemberExpression
 				| MetaProperty
@@ -40951,12 +45029,21 @@ declare namespace exports {
 				| ThisExpression
 				| UpdateExpression
 				| YieldExpression
-				| SpreadElement
-				| PrivateIdentifier
-				| Super
 				| FunctionDeclaration
-				| VariableDeclaration
-				| ClassDeclaration
+				| MethodDefinition
+				| ExportDefaultDeclaration
+				| ImportSpecifier
+				| ImportDefaultSpecifier
+				| ImportNamespaceSpecifier
+				| ExportSpecifier
+				| ObjectPattern
+				| ArrayPattern
+				| RestElement
+				| AssignmentPattern
+				| PrivateIdentifier
+				| Program
+				| PropertyDefinition
+				| SpreadElement
 				| ExpressionStatement
 				| BlockStatement
 				| StaticBlock
@@ -40976,25 +45063,11 @@ declare namespace exports {
 				| ForStatement
 				| ForInStatement
 				| ForOfStatement
-				| ExportDefaultDeclaration
-				| MethodDefinition
-				| PropertyDefinition
-				| VariableDeclarator
-				| Program
-				| AssignmentProperty
-				| Property
-				| CatchClause
-				| ClassBody
-				| ImportSpecifier
-				| ImportDefaultSpecifier
-				| ImportNamespaceSpecifier
-				| ExportSpecifier
-				| ObjectPattern
-				| ArrayPattern
-				| RestElement
-				| AssignmentPattern
+				| VariableDeclaration
+				| Super
 				| SwitchCase
-				| TemplateElement;
+				| TemplateElement
+				| VariableDeclarator;
 			/** Usage: `const { analyzeScope } = webpack.javascript.syntax.scopes; analyzeScope(parser.parseProgram(code, 0, { scopes: true }))`. @experimental exposed as `webpack.javascript.syntax.scopes`; unstable API */ export namespace scopes {
 				export let analyzeScope: (
 					program: number,
@@ -41189,6 +45262,12 @@ declare namespace exports {
 	export namespace esm {
 		export { ModuleChunkLoadingRuntimeModule };
 	}
+	export namespace worker {
+		export const transfer: <T>(
+			value: T,
+			transferList: ReadonlyArray<ArrayBuffer>
+		) => TransferResult<T>;
+	}
 	export namespace webworker {
 		export { WebWorkerTemplatePlugin };
 	}
@@ -41227,7 +45306,7 @@ declare namespace exports {
 			minimizerOptions?: {
 				as?: "stylesheet" | "block-contents" | "embedded-stylesheet";
 				environment?: CssEnvironment;
-				charset?: false | "auto";
+				charset?: false | "auto" | "always";
 				convertLengthUnits?: boolean;
 				convertApproximateColors?: boolean;
 				dropOverriddenDeclarations?: boolean;
@@ -41262,7 +45341,8 @@ declare namespace exports {
 				| {
 						condition?:
 							string | boolean | RegExp | ((...args: never[]) => boolean);
-				  }
+				  },
+			info?: AssetInfo
 		): Promise<{
 			code: string;
 			map?: SourceMap;
@@ -41363,7 +45443,10 @@ declare namespace exports {
 					lit: string
 				) => boolean;
 				export let asciiLowercaseName: (s: string) => string;
+				export let blockTokenOf: (n: number) => SimpleBlockToken;
 				export let buildSkipSet: (nodeTypes: number[]) => Uint8Array;
+				export let closeAtEof: (text: string) => string;
+				export let closePreludeAtEof: (text: string) => string;
 				export let consumeExtraNewline: (
 					cc: number,
 					input: string,
@@ -41375,13 +45458,14 @@ declare namespace exports {
 				};
 				export let escapeName: (name: string) => string;
 				export let grammar: (
-					input: string,
+					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<CssSyntaxPath>[],
 					writer:
 						undefined | PrintContext<CssSyntaxPath, number, CssPrintOptions>,
 					options: CssProcessOptions,
 					path?: CssSyntaxPath
-				) => void;
+				) => undefined | CssSyntaxTree;
+				export let hasSubstitutionInSpan: (from: number, to: number) => boolean;
 				export let isAsciiWhitespace: (cc: number) => boolean;
 				export let isDashedIdentifier: (identifier: string) => boolean;
 				export let isDigit: (cc: number) => boolean;
@@ -41446,24 +45530,60 @@ declare namespace exports {
 					end: number,
 					lit: string
 				) => boolean;
+				export let readParsedTree: (tree: CssSyntaxTree) => void;
 				export let readToken: (
 					input: string,
 					pos: number,
 					out: MutableToken
 				) => undefined | MutableToken;
+				export let rulesOf: (n: number) => null | number[];
 				export let skipEscape: (input: string, pos: number) => number;
+				export let takeParsedTree: () => null | CssSyntaxTree;
 				export let terminateIdentifier: (identifier: string) => string;
 				export let toLowerCaseIfNeeded: (s: string) => string;
+				export let tokenize: (
+					input: string,
+					pos?: number,
+					callbacks?: CssTokenCallbacks
+				) => number;
+				export let trimCssWhiteSpace: (text: string) => string;
 				export let unescapeIdentifier: MakeCacheableResult<string> & {
 					bindCache: BindCache<string>;
 				};
 				export { CssSyntaxParser as Parser, CssTokenizer as Tokenizer };
 			}
 			/** exposed as `webpack.css.syntax.printer`; unstable API @experimental */ export namespace printer {
+				export let foldFunctionName: (written: string, name: string) => string;
+				export let foldIdent: (
+					path: CssSyntaxPath,
+					raw: string,
+					minify: boolean
+				) => string;
+				export let foldIdentText: (
+					path: CssSyntaxPath,
+					raw: string,
+					minify: boolean,
+					unescaped: boolean
+				) => null | string;
+				export let foldUnit: (text: string, fallback: boolean) => string;
+				export let foldUrlName: (raw: string) => string;
+				export let foldsPropertyName: (meaning: string) => boolean;
+				export let minifiedFunctionArguments: (
+					path: CssSyntaxPath,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,
+					name: string
+				) => string;
 				export let printer: (
 					path: CssSyntaxPath,
 					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>
 				) => string;
+				export let styleQueryText: (
+					path: CssSyntaxPath,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,
+					written: string,
+					name: string,
+					shown: string
+				) => null | string;
 			}
 			export { CssSourceProcessor as SourceProcessor };
 		}
@@ -41472,10 +45592,7 @@ declare namespace exports {
 	export namespace html {
 		export const builtinEmbeddedRenderer: (
 			options?: BuiltinEmbeddedRendererOptions
-		) => (
-			source: string,
-			info: { type: string; hostType: string; as?: string }
-		) => undefined | string;
+		) => (source: string, info: EmbeddedPrintInfo) => undefined | string;
 		export function htmlMinify(
 			input: { [index: string]: string | Buffer },
 			sourceMap?: RawSourceMap,
@@ -41483,7 +45600,7 @@ declare namespace exports {
 				HtmlPrintOptions,
 				"renderEmbeddedSource" | "deferEmbeddedSource"
 			> & {
-				as?: "srcdoc";
+				as?: string;
 				environment?: CssEnvironment;
 				css?: {
 					convertLengthUnits?: boolean;
@@ -41505,7 +45622,7 @@ declare namespace exports {
 					  }) => boolean);
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string; as?: string }
+					info: EmbeddedPrintInfo
 				) =>
 					| undefined
 					| string
@@ -41521,7 +45638,8 @@ declare namespace exports {
 				| {
 						condition?:
 							string | boolean | RegExp | ((...args: never[]) => boolean);
-				  }
+				  },
+			info?: AssetInfo
 		): Promise<{
 			code: string;
 			extractedComments?: string[];
@@ -41545,6 +45663,7 @@ declare namespace exports {
 				export namespace Field {
 					export let attributes: 1;
 					export let content: 2;
+					export let childNodes: 3;
 				}
 				export namespace Flag {
 					export let mathml: 1;
@@ -41582,6 +45701,7 @@ declare namespace exports {
 					export let Single: 2;
 				}
 				export let asciiLowercase: (value: string) => string;
+				export let attributeList: (n: number) => HtmlAttribute[];
 				export let baseTag: (
 					base:
 						| string
@@ -41603,7 +45723,7 @@ declare namespace exports {
 					input: string
 				) => undefined | "utf8" | "other";
 				export let declaresUtf8: (input: string) => boolean;
-				export let decodeEntities: _functionSyntaxParserFunction_2;
+				export let decodeEntities: decodeEntities;
 				export let decodeXmlAttribute: (value: string) => string;
 				export let decodeXmlEntities: (value: string) => string;
 				export let escapeAttribute: (
@@ -41613,15 +45733,18 @@ declare namespace exports {
 				) => string;
 				export let escapeText: (s: string) => string;
 				export let escapeXmlAttribute: (value: string, quote: string) => string;
-				export let escapeXmlText: (data: string) => string;
+				export let escapeXmlText: (
+					data: string,
+					escapeGreaterThan?: boolean
+				) => string;
 				export let grammar: (
-					input: string,
+					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<HtmlSyntaxPath>[],
 					writer:
 						undefined | PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>,
 					options: HtmlProcessOptions,
 					path?: HtmlSyntaxPath
-				) => void;
+				) => undefined | HtmlSyntaxTree;
 				export let isAllAsciiWhitespace: (s: string) => boolean;
 				export let isAsciiAlphanumeric: (cc: number) => boolean;
 				export let isAsciiWhitespace: (cc: number) => boolean;
@@ -41633,6 +45756,7 @@ declare namespace exports {
 					dropsText?: boolean
 				) => string;
 				export let metaTag: (name: string, content: string) => string;
+				export let namespaceOf: (el: number) => number;
 				export let parseCssUrls: (input: string) => [string, number, number][];
 				export let parseHtml: (
 					input: string,
@@ -41647,8 +45771,14 @@ declare namespace exports {
 				export let pickTransforms: (
 					options: HtmlTransformOptions
 				) => undefined | HtmlTransformOptions;
+				export let readParsedTree: (tree: HtmlSyntaxTree) => void;
+				export let sheetClosing: (
+					css: string,
+					closesCustom?: boolean
+				) => null | string;
 				export let startsWithAsciiWhitespace: (s: string) => boolean;
 				export let stripAsciiWhitespace: (value: string) => string;
+				export let takeParsedTree: () => null | HtmlSyntaxTree;
 				export let tokenize: (
 					input: string,
 					pos?: number,
@@ -41659,6 +45789,7 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: HtmlTokenCallbacks
 				) => number;
+				export let xmlCharacterData: (text: string, cdata?: boolean) => string;
 				export { HtmlSyntaxParser as Parser };
 			}
 			/** exposed as `webpack.html.syntax.printer`; unstable API @experimental */ export namespace printer {
@@ -41669,8 +45800,8 @@ declare namespace exports {
 			}
 			export { HtmlSourceProcessor as SourceProcessor };
 		}
-		export function xmlMinify(
-			input: { [index: string]: string | Buffer },
+		export function xmlMinify<T extends string | Buffer>(
+			input: { [index: string]: T },
 			sourceMap?: RawSourceMap,
 			minimizerOptions?: OptimizationMinimizeXml & {
 				environment?: CssEnvironment;
@@ -41684,7 +45815,7 @@ declare namespace exports {
 				} & CssTransformOptions;
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string; as?: string }
+					info: EmbeddedPrintInfo
 				) =>
 					| undefined
 					| string
@@ -41692,17 +45823,164 @@ declare namespace exports {
 					| Promise<undefined | string | EmbeddedSourceResult>;
 			}
 		): Promise<{
-			code: string;
+			code: string | T;
 			warnings?: (string | Error)[];
 			errors?: (string | Error)[];
 		}>;
 		export namespace xmlMinify {
+			export let supportsWorker: () => boolean;
 			export let supportsWorkerThreads: () => boolean;
+			export let supportsBinary: () => boolean;
 			export let getTypes: () => string[];
 			export let getEmbeddedTypes: () => string[];
 			export let filter: (name: string) => boolean;
 		}
 		export { HtmlModulesPlugin };
+	}
+	export namespace markdown {
+		export namespace syntax {
+			/** exposed as `webpack.markdown.syntax.parser`; unstable API @experimental */ export namespace parser {
+				export let A: MarkdownSyntaxPath;
+				export namespace Field {
+					export let children: 1;
+				}
+				export namespace Flag {
+					export let ordered: 1;
+					export let setext: 2;
+					export let spread: 4;
+					export let indented: 8;
+					export let autolink: 16;
+					export let email: 32;
+					export let underscore: 64;
+					export let task: 128;
+				}
+				export namespace NodeType {
+					export let Root: 1;
+					export let Paragraph: 2;
+					export let Heading: 3;
+					export let ThematicBreak: 4;
+					export let Blockquote: 5;
+					export let List: 6;
+					export let ListItem: 7;
+					export let Code: 8;
+					export let Text: 9;
+					export let Emphasis: 10;
+					export let Strong: 11;
+					export let InlineCode: 12;
+					export let Link: 13;
+					export let Image: 14;
+					export let Break: 15;
+					export let Html: 16;
+					export let Definition: 17;
+					export let LinkReference: 18;
+					export let ImageReference: 19;
+					export let Frontmatter: 20;
+					export let Delete: 21;
+					export let Table: 22;
+					export let TableRow: 23;
+					export let TableCell: 24;
+					export let FootnoteDefinition: 25;
+					export let FootnoteReference: 26;
+				}
+				export namespace Part {
+					export let url: 1;
+					export let title: 2;
+					export let lang: 3;
+					export let meta: 4;
+				}
+				export namespace ReferenceType {
+					export let full: 0;
+					export let collapsed: 1;
+					export let shortcut: 2;
+				}
+				export let TOKEN_NAME: Map<number, string>;
+				export namespace TokenType {
+					export let lineEnding: 1;
+					export let lineEndingBlank: 2;
+					export let atxHeading: 3;
+					export let atxHeadingSequence: 4;
+					export let atxHeadingText: 5;
+					export let thematicBreak: 6;
+					export let codeFenced: 7;
+					export let codeFencedFence: 8;
+					export let codeFencedFenceSequence: 9;
+					export let codeFencedFenceInfo: 10;
+					export let codeFencedValue: 11;
+					export let blockQuote: 12;
+					export let blockQuotePrefix: 13;
+					export let listOrdered: 14;
+					export let listUnordered: 15;
+					export let listItem: 16;
+					export let listItemPrefix: 17;
+					export let listItemMarker: 18;
+					export let listItemValue: 19;
+					export let paragraph: 20;
+					export let chunkText: 21;
+					export let data: 22;
+					export let characterEscape: 23;
+					export let codeText: 24;
+					export let codeTextSequence: 25;
+					export let codeTextData: 26;
+					export let emphasis: 27;
+					export let strong: 28;
+					export let attentionSequence: 29;
+					export let link: 30;
+					export let labelImage: 31;
+					export let labelLink: 32;
+					export let labelMarker: 33;
+					export let labelText: 34;
+					export let resource: 35;
+					export let resourceDestination: 36;
+					export let resourceTitle: 37;
+					export let hardBreakEscape: 38;
+					export let hardBreakTrailing: 39;
+					export let setextHeading: 40;
+					export let setextHeadingLine: 41;
+					export let htmlFlow: 42;
+					export let htmlText: 43;
+					export let codeIndented: 44;
+					export let autolink: 45;
+					export let autolinkProtocol: 46;
+					export let autolinkEmail: 47;
+				}
+				export let checkedOf: (n: number) => null | boolean;
+				export let grammar: (
+					input: string | KeptTree,
+					visitors: CompiledVisitorBucket<MarkdownSyntaxPath>[],
+					writer:
+						| undefined
+						| PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>,
+					options: MarkdownProcessOptions,
+					path?: MarkdownSyntaxPath
+				) => undefined | MarkdownSyntaxTree;
+				export let parseMarkdown: (
+					input: string,
+					pos?: number,
+					options?: MarkdownParseOptions
+				) => number;
+				export let readParsedTree: (tree: MarkdownSyntaxTree) => void;
+				export let referenceTypeOf: (
+					n: number
+				) => "full" | "collapsed" | "shortcut";
+				export let takeParsedTree: () => MarkdownSyntaxTree;
+				export let tokenize: (
+					input: string,
+					pos?: number,
+					callbacks?: MarkdownTokenCallbacks
+				) => number;
+				export {
+					MarkdownSyntaxParser as Parser,
+					MarkdownSyntaxTree as SyntaxTree
+				};
+			}
+			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
+				export let printer: (
+					path: MarkdownSyntaxPath,
+					writer: PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>
+				) => string;
+			}
+			export { MarkdownSourceProcessor as SourceProcessor };
+		}
 	}
 	export namespace library {
 		export { AbstractLibraryPlugin, EnableLibraryPlugin };
@@ -41906,10 +46184,10 @@ declare namespace exports {
 			) => void;
 			export const registerLoader: (
 				regExp: RegExp,
-				loader: (request: string) => boolean
+				loader: (request: string) => boolean | Promise<boolean>
 			) => void;
 			export const registerNotSerializable: (Constructor: Constructor) => void;
-			export const NOT_SERIALIZABLE: object;
+			export const NOT_SERIALIZABLE: NotSerializable;
 			export const buffersSerializer: Serializer<
 				ComplexSerializableType,
 				BufferSerializableType[],
@@ -41957,6 +46235,14 @@ declare namespace exports {
 			) => (value: string) => string;
 			export let itemsToRegexp: (itemsArr: string[]) => string;
 		}
+		export namespace glob {
+			export let compile: (
+				patterns: string | string[],
+				options?: GlobOptions
+			) => (path: string) => boolean;
+			export let escape: (path: string) => string;
+			export let scan: (pattern: string) => GlobScan;
+		}
 		export namespace dataURL {
 			export let EMBEDDED_LANGUAGES: string[];
 			export let EMBEDDED_STYLESHEET: "embedded-stylesheet";
@@ -41966,13 +46252,13 @@ declare namespace exports {
 			export let askEmbeddedRenderer: (
 				render: (
 					source: string,
-					info: { type: string; hostType: string; as?: string }
+					info: EmbeddedPrintInfo
 				) =>
 					| undefined
 					| string
 					| EmbeddedSourceResult
 					| Promise<undefined | string | EmbeddedSourceResult>,
-				hole: { source: string; type: string; hostType: string; as?: string },
+				hole: EmbeddedPrintInfo & { source: string },
 				reported: EmbeddedSourceResult[]
 			) => Promise<undefined | string | EmbeddedSourceResult>;
 			export let buildDataURI: (parsed: ParsedDataURI, text: string) => string;
@@ -41982,7 +46268,10 @@ declare namespace exports {
 					errors?: (string | Error)[];
 				}[]
 			) => { warnings?: (string | Error)[]; errors?: (string | Error)[] };
-			export let decodeDataURI: (uri: string) => null | Buffer;
+			export let decodeDataURI: (
+				uri: string,
+				asText?: boolean
+			) => null | Buffer;
 			export let decodeDataURIPayload: (parsed: ParsedDataURI) => null | string;
 			export let embeddedText: (
 				answer?: string | { code?: string }
@@ -42036,6 +46325,13 @@ declare namespace exports {
 				comments: CommentsOption,
 				some: (comment: string) => boolean
 			) => (comment: string) => boolean;
+		}
+		export namespace pageEncoding {
+			export let decodePage: (
+				text: string
+			) => undefined | { encoding: string; text: string };
+			export let encodePage: (text: string, encoding: string) => string;
+			export let lacksCharacter: (text: string, encoding: string) => boolean;
 		}
 		export { LazySet, SortableSet, RequestShortener };
 	}
@@ -42196,14 +46492,6 @@ declare namespace exports {
 		this: MultiCompiler,
 		compiler: MultiCompiler
 	) => void;
-	export type ConfigurationFactory = (
-		env: Record<string, any>,
-		argv: Record<string, any>
-	) => MaybePromise<Configuration | MultiConfiguration>;
-	export type ObjectSerializerContext =
-		typeof ObjectSerializerContextObjectMiddlewareObject_3;
-	export type ObjectDeserializerContext =
-		typeof ObjectDeserializerContextObjectMiddlewareObject_2;
 	export {
 		/** Resolves every module of the last build eagerly. @deprecated use `prefetch.AutomaticPrefetchPlugin` - TODO in the next major release: remove */ AutomaticPrefetchPlugin,
 		AsyncDependenciesBlock,
@@ -42307,11 +46595,16 @@ declare namespace exports {
 		JsonModuleBuildInfo,
 		BuildInfo,
 		BuildMeta,
+		Built,
+		Attached,
+		ModuleState,
 		NormalModuleBuildInfo,
+		NormalModuleState,
 		ConcatenatedModuleBuildInfo,
 		SyncWasmModuleBuildMeta,
 		Asset,
 		AssetInfo,
+		ExecuteModuleResult,
 		EntryOptions,
 		PathData,
 		PathDataChunk,
@@ -42337,7 +46630,9 @@ declare namespace exports {
 		Problem,
 		Colors,
 		ColorsOptions,
+		ConfigurationFactoryDefineConfigObject_2 as ConfigurationFactory,
 		DefineConfigInput,
+		ConfigurationArgv,
 		StatsAsset,
 		StatsAssetGroup,
 		StatsChunk,
@@ -42355,6 +46650,8 @@ declare namespace exports {
 		StatsModuleTraceDependency,
 		StatsModuleTraceItem,
 		StatsProfile,
+		ObjectSerializerContextObjectMiddlewareObject_3 as ObjectSerializerContext,
+		ObjectDeserializerContextObjectMiddlewareObject_2 as ObjectDeserializerContext,
 		InputFileSystem,
 		OutputFileSystem,
 		LoaderModule,
@@ -42365,6 +46662,65 @@ declare namespace exports {
 		RawLoaderDefinitionFunction,
 		LoaderContextLibIndex as LoaderContext
 	};
+}
+declare interface parseProgram {
+	/**
+	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
+	 * `A`, its node ids valid until the next JavaScript parse.
+	 */
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions & { parseError?: undefined }
+	): number;
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions
+	): undefined | number;
+}
+declare interface prepareMinify {
+	/**
+	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
+	 * minifies, which the node printer then compresses as it prints.
+	 */
+	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
+	(
+		text: string,
+		options: JavascriptProcessOptions,
+		kept?: KeptRead
+	): PreparedMinify;
+}
+
+/**
+ * Returns compiler or MultiCompiler.
+ */
+declare interface webpack {
+	/**
+	 * Returns the compiler object.
+	 */
+	(
+		options: Configuration,
+		callback: CallbackWebpack<Stats, void>
+	): null | Compiler;
+
+	/**
+	 * Returns the compiler object.
+	 */
+	(options: Configuration): Compiler;
+
+	/**
+	 * Returns the multi compiler object.
+	 */
+	(
+		options: MultiConfiguration,
+		callback: CallbackWebpack<MultiStats, void>
+	): null | MultiCompiler;
+
+	/**
+	 * Returns the multi compiler object.
+	 */
+	(options: MultiConfiguration): MultiCompiler;
 }
 
 export = exports;

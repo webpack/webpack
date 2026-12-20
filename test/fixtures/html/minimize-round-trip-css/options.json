@@ -1,5 +1,7 @@
 [
 	{
-		"print": "htmlMinify"
+		"mode": "minify",
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
 	}
 ]

@@ -368,9 +368,8 @@ const getRootPackage = (program, sourceFile) => {
 	);
 	if (!match) return undefined;
 
-	const pkg = /** @type {PackageJson} */ (
-		require(`${ROOT_PATH}/${match[1]}/package.json`)
-	);
+	/** @type {PackageJson} */
+	const pkg = require(`${ROOT_PATH}/${match[1]}/package.json`);
 
 	const types = pkg.types || "index.d.ts";
 	return program.getSourceFile(`${ROOT_PATH}/${match[1]}/${types}`);
@@ -673,11 +672,49 @@ const isInternalAlias = (symbol) => {
  */
 const isAugmentable = (symbol) => {
 	const decl = getDeclaration(symbol);
-	const block = decl && ts.findAncestor(decl, ts.isJSDoc);
+	if (!decl) return false;
+	// a typedef's tag is in its JSDoc block, an interface's on the interface
+	const block = ts.findAncestor(decl, ts.isJSDoc);
+	const tags = block ? block.tags || [] : ts.getJSDocTags(decl);
+	return tags.some((tag) => tag.tagName.text === "augmentable");
+};
+
+/**
+ * @param {ts.Symbol | undefined} symbol a type's alias symbol
+ * @returns {ts.IndexedAccessTypeNode | undefined} the `T[keyof T]` its typedef names, `T` being augmentable
+ */
+const getAugmentableIndexedAccess = (symbol) => {
+	const decl = getDeclaration(symbol);
+	if (
+		!decl ||
+		!ts.isJSDocTypedefTag(decl) ||
+		!decl.typeExpression ||
+		!ts.isJSDocTypeExpression(decl.typeExpression)
+	) {
+		return;
+	}
+	const node = decl.typeExpression.type;
+	if (!ts.isIndexedAccessTypeNode(node)) return;
+	const { objectType, indexType } = node;
+	if (
+		!ts.isTypeReferenceNode(objectType) ||
+		!ts.isTypeOperatorNode(indexType) ||
+		indexType.operator !== ts.SyntaxKind.KeyOfKeyword
+	) {
+		return;
+	}
+	return node;
+};
+
+/**
+ * @param {ts.Type} type a member of a union as written
+ * @returns {boolean} whether it is, or is a union naming, an alias of `T[keyof T]` over an augmentable `T`
+ */
+const namesAugmentableIndex = (type) => {
+	if (getAugmentableIndexedAccess(type.aliasSymbol)) return true;
+	const { origin } = /** @type {ts.Type & { origin?: ts.UnionType }} */ (type);
 	return Boolean(
-		block &&
-		block.tags &&
-		block.tags.some((tag) => tag.tagName.text === "augmentable")
+		origin && origin.types && origin.types.some(namesAugmentableIndex)
 	);
 };
 
@@ -1049,9 +1086,8 @@ const collectTypes = ({ program, checker, options }) => {
 		}
 		// Expand references
 		for (const [symbol, name] of map) {
-			const decl = /** @type {DeclarationWithExpression | undefined} */ (
-				getDeclaration(symbol)
-			);
+			/** @type {DeclarationWithExpression | undefined} */
+			const decl = getDeclaration(symbol);
 			if (decl && decl.expression) {
 				const type = checker.getTypeAtLocation(decl.expression);
 				if (type && type.symbol && !map.has(type.symbol)) {
@@ -1649,9 +1685,27 @@ const collectTypes = ({ program, checker, options }) => {
 		if (type.isUnion()) {
 			let types = type.types;
 
+			// `T[keyof T]` over an augmentable `T` stays indexed, so it takes merged entries
+			const indexedAccess = getAugmentableIndexedAccess(type.aliasSymbol);
+			if (indexedAccess) {
+				const objectType = checker.getTypeAtLocation(indexedAccess.objectType);
+				if (isAugmentable(objectType.getSymbol())) {
+					return {
+						type: "index",
+						symbolName: parseName(type),
+						objectType,
+						indexType: checker.getTypeAtLocation(indexedAccess.indexType)
+					};
+				}
+			}
+
 			const origin =
 				/** @type {ts.UnionType & { origin?: ts.UnionType }} */
 				(type).origin;
+			// a union naming such an alias keeps naming it, which flattening would lose
+			if (origin && origin.types && origin.types.some(namesAugmentableIndex)) {
+				types = origin.types;
+			}
 			const nodeJSOriginTypes =
 				origin &&
 				origin.types &&
@@ -1678,7 +1732,8 @@ const collectTypes = ({ program, checker, options }) => {
 			}
 
 			// `keyof` an augmentable interface stays `keyof`, so it takes merged keys
-			const keyofOrigin = /** @type {ts.Type | undefined} */ (origin);
+			/** @type {ts.Type | undefined} */
+			const keyofOrigin = origin;
 			if (keyofOrigin && keyofOrigin.flags & ts.TypeFlags.Index) {
 				const target = /** @type {ts.IndexType} */ (keyofOrigin).type;
 				if (isAugmentable(target.getSymbol() || target.aliasSymbol)) {
@@ -1906,9 +1961,8 @@ const collectTypes = ({ program, checker, options }) => {
 					} else {
 						let from = match[2] + match[3];
 						try {
-							const pkg = /** @type {PackageJson} */ (
-								require(`${match[1] + match[2]}/package.json`)
-							);
+							/** @type {PackageJson} */
+							const pkg = require(`${match[1] + match[2]}/package.json`);
 
 							const regExp = new RegExp(
 								`^(\\.\\/)?${quoteMeta(match[3].slice(1))}(\\.d\\.ts)?$`
@@ -2840,9 +2894,10 @@ const generateDeclarations = ({
 				if (method) {
 					if (
 						name === "[Symbol.iterator]" &&
-						parsed.type === "class" &&
-						parsed.baseType &&
-						hasIteratorInBaseType(parsed.baseType)
+						(parsed.type === "class"
+							? parsed.baseType && hasIteratorInBaseType(parsed.baseType)
+							: parsed.type === "interface" &&
+								parsed.baseTypes.some(hasIteratorInBaseType))
 					) {
 						continue;
 					}
@@ -3134,6 +3189,12 @@ const generateDeclarations = ({
 						return `${readonly ? "readonly " : ""}(${getExtendsString(
 							elementType
 						)})[]`;
+					}
+
+					const reference = parsedCollectedTypes.get(t);
+					if (reference && reference.type === "reference") {
+						const args = reference.typeArgumentsWithoutDefaults;
+						return `${getCode(reference.target, typeArgs, "with type args")}${args.length === 0 ? "" : `<${args.map(getExtendsString).join(", ")}>`}`;
 					}
 
 					// An object literal is rendered property-wise too, so `infer` in a

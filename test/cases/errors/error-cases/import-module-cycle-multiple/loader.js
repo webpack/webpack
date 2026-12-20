@@ -1,3 +1,5 @@
+/** @typedef {[string, string | LoadedRef[]]} LoadedRef a reference and what it exports, or the error loading it */
+
 /** @type {import("../../../../../").LoaderDefinitionFunction} */
 exports.default = function (source) {
 	const content = JSON.parse(source);
@@ -5,6 +7,7 @@ exports.default = function (source) {
 	const refs = Array.isArray(content) ? content : [content];
 	const callback = this.async();
 	const importReferencedModules = async () => {
+		/** @type {LoadedRef[]} */
 		const loadedRefs = []
 		for(const ref of refs) {
 			try {

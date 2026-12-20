@@ -6,7 +6,7 @@ LOG from LogTestPlugin
 <e> Error
 + 14 hidden lines
 
-ERROR in ./index.js 1:0-25
+ERROR[ERR_WEBPACK_MODULE_NOT_FOUND] in ./index.js 1:0-25
 Module not found: Error: Can't resolve 'does-not-exist' in 'Xdir/preset-errors-only-error'
 
 webpack compiled with 1 error"

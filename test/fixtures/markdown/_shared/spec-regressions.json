@@ -1,0 +1,348 @@
+{
+  "corpus": "./markdown-corpus.json",
+  "license": "CC-BY-SA-4.0; see the pinned sources and license paths in the corpus.",
+  "fixtures": [
+    {
+      "fixture": "spec-indented-thematic-text",
+      "source": "commonmark",
+      "examples": [
+        49
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-thematic-list-boundary",
+      "source": "commonmark",
+      "examples": [
+        60
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-indented-heading-text",
+      "source": "commonmark",
+      "examples": [
+        70
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-empty-atx-heading",
+      "source": "commonmark",
+      "examples": [
+        79
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-lazy-setext",
+      "source": "commonmark",
+      "examples": [
+        93
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-unclosed-html-eof",
+      "source": "commonmark",
+      "examples": [
+        173
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-reference-label-escapes",
+      "source": "commonmark",
+      "examples": [
+        194
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-multiline-definition-title",
+      "source": "commonmark",
+      "examples": [
+        196
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-definition-destination-title-gap",
+      "source": "commonmark",
+      "examples": [
+        201
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-quoted-list-text",
+      "source": "commonmark",
+      "examples": [
+        238
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-empty-list-padding",
+      "source": "commonmark",
+      "examples": [
+        279
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-empty-list-blank-boundary",
+      "source": "commonmark",
+      "examples": [
+        280
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-list-continuation-marker",
+      "source": "commonmark",
+      "examples": [
+        312
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-adjacent-code-fences",
+      "source": "commonmark",
+      "examples": [
+        349
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-emphasis-full-reference",
+      "source": "commonmark",
+      "examples": [
+        534
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-nested-reference-labels",
+      "source": "commonmark",
+      "examples": [
+        547
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-nested-definition-labels",
+      "source": "commonmark",
+      "examples": [
+        548
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-reference-label-escaped-bracket",
+      "source": "commonmark",
+      "examples": [
+        549
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-definition-label-escaped-backslash",
+      "source": "commonmark",
+      "examples": [
+        550
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-emphasis-shortcut-reference",
+      "source": "commonmark",
+      "examples": [
+        564
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-nested-image-alt",
+      "source": "commonmark",
+      "examples": [
+        574
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-nested-image-reference-label",
+      "source": "commonmark",
+      "examples": [
+        590
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-angle-email-escaped-plus",
+      "source": "commonmark",
+      "examples": [
+        606
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-short-inline-comments",
+      "source": "commonmark",
+      "examples": [
+        626
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-inline-processing-instruction",
+      "source": "commonmark",
+      "examples": [
+        627
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-inline-declaration",
+      "source": "commonmark",
+      "examples": [
+        628
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-inline-cdata",
+      "source": "commonmark",
+      "examples": [
+        629
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-definition-title-next-line",
+      "source": "commonmark",
+      "examples": [
+        196
+      ],
+      "changes": "Moved the title opener onto the following line."
+    },
+    {
+      "fixture": "spec-gfm-autolink-trailing-entity",
+      "source": "gfm",
+      "examples": [
+        626
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-gfm-email-domain",
+      "source": "gfm",
+      "examples": [
+        631
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-gfm-table-extra-body-cells",
+      "source": "gfm",
+      "examples": [
+        204,
+        1
+      ],
+      "changes": "Concatenated the two inputs, as minimized by the seeded fuzzer."
+    },
+    {
+      "fixture": "spec-gfm-nested-list-check-state",
+      "source": "gfm",
+      "examples": [
+        1,
+        277
+      ],
+      "changes": "Concatenated the two inputs, as minimized by the seeded fuzzer."
+    },
+    {
+      "fixture": "spec-crlf-fence-body",
+      "source": "gfm",
+      "examples": [
+        93,
+        1
+      ],
+      "changes": "Concatenated the two inputs and changed line endings to CRLF, as minimized by the seeded fuzzer."
+    },
+    {
+      "fixture": "spec-paragraph-nested-list-interruption",
+      "source": "gfm",
+      "examples": [
+        342,
+        277
+      ],
+      "changes": "Concatenated the two inputs: the original, unshrunk seed-7 counterexample at path 49."
+    },
+    {
+      "fixture": "_shared/oracle-line-paragraph",
+      "source": "gfm",
+      "examples": [
+        342
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "_shared/oracle-line-nested-list",
+      "source": "gfm",
+      "examples": [
+        277
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-gfm-composed-nested-links",
+      "source": "gfm",
+      "examples": [
+        439,
+        527
+      ],
+      "changes": "Concatenated the two inputs: the original seed-7 counterexample at path 61."
+    },
+    {
+      "fixture": "spec-gfm-composed-nested-links-crlf",
+      "source": "gfm",
+      "examples": [
+        439,
+        527
+      ],
+      "changes": "Concatenated the two inputs and changed line endings to CRLF."
+    },
+    {
+      "fixture": "spec-nested-link-emphasis-scope",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Added earlier emphasis and an opener crossing a rejected outer link."
+    },
+    {
+      "fixture": "spec-nested-link-reference-delimiters",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Used full references, added earlier delimiters, and covered strikethrough."
+    },
+    {
+      "fixture": "spec-gfm-nested-link-deletion",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Used strikethrough delimiters with earlier and crossing openers."
+    },
+    {
+      "fixture": "spec-gfm-link-delimiter-shielding",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Added valid link and image controls with nested brackets and crossing delimiters."
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 const variants = ["name", "priority", "fallback", "multi-tap"];
 
 module.exports = {
+	// The case reads the rule order webpack generates.
+	unminified: true,
 	findBundle(i) {
 		const variant = variants[i];
 		return [

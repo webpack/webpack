@@ -6,7 +6,7 @@ const readFile = (name) =>
 
 it("should reference split CSS chunks with <link rel=stylesheet> and the JS chunk with <script>", () => {
 	const extracted = readFile("page.html");
-	expect(extracted).toMatchSnapshot();
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	// One `<script>` tag for the JS entry chunk.
 	const scriptSrcRe = /<script src="([^"]+)">/g;
@@ -35,6 +35,6 @@ it("should reference split CSS chunks with <link rel=stylesheet> and the JS chun
 	const lastLinkIdx = extracted.lastIndexOf("<link rel=\"stylesheet\"");
 	expect(lastLinkIdx).toBeLessThan(scriptIdx);
 
-	expect(readFile("style1.css")).toContain("color: red");
-	expect(readFile("style2.css")).toContain("color: green");
+	expect(readFile("style1.css")).toMatch(/color:\s*red/);
+	expect(readFile("style2.css")).toMatch(/color:\s*green/);
 });

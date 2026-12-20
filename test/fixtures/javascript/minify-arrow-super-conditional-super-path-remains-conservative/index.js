@@ -1,0 +1,1 @@
+(()=>{let events=[];class Base{constructor(){events.push("super")}set k(value){events.push("set:"+value)}}function test(){events.push("test");return false}class Outer extends Base{constructor(flag){(()=>{if(flag)super();test()?this.k=1:this.k=2})()}}for(const flag of [true,false])try{new Outer(flag)}catch(error){events.push(error.name)}console.log(events.join(","))})();

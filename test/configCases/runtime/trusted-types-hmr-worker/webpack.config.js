@@ -9,9 +9,10 @@ const webpack = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
-// Built here so the needles are not source literals the search would find.
-const CALL = "__webpack_require__.tu(";
-const DEFINE = "__webpack_require__.tu =";
+// Built here so the needles are not source literals the search would find; a
+// minimizer renames the runtime, so match its shape.
+const CALL = /[\w$]\.tu\(/;
+const DEFINE = /[\w$]\.tu\s*=/;
 
 /**
  * @param {number} index position of this config, so it finds its own bundle
@@ -30,14 +31,14 @@ const base = (index, target) => {
 			(compiler) => {
 				compiler.hooks.done.tap("Test", (stats) => {
 					const outputPath = /** @type {string} */ (
-						stats.compilation.outputOptions.path
+						stats.compilation.options.output.path
 					);
 					const source = fs.readFileSync(
 						path.join(outputPath, filename),
 						"utf8"
 					);
-					expect(source).toContain(CALL);
-					expect(source).toContain(DEFINE);
+					expect(source).toMatch(CALL);
+					expect(source).toMatch(DEFINE);
 				});
 			}
 		]

@@ -18,15 +18,13 @@ module.exports = {
 		expect(code).toContain("method(parameter=void 0)");
 		// `-1` and `1.5` name no index and no built-in, reading `undefined` too.
 		expect(code).toContain(
-			'expect(["undefined",3,void 0,void 0,void 0,void 0,[track("hole"),,2][1]'
+			'expect(["undefined",3,void 0,void 0,void 0,void 0,void track("hole")'
 		);
-		expect(code).toContain('[track("hole"),,2][1]');
+		expect(code).toContain('void track("hole")');
 		expect(code).toContain(
 			'var pattern=/a/,fn="function",object="object",runs=[track("made")]&&"runs",unset={size:1}.size'
 		);
-		expect(code).toContain(
-			"return[!0,!0,!0,delete(0,object.p),delete(flag?object.p:2)"
-		);
+		expect(code).toContain("return[!0,!0,!0,(object.p,!0),(flag&&object.p,!0)");
 		expect(code).toContain("var first,named,last,rest,key;return");
 		expect(code).not.toContain("unread");
 		expect(code).toContain(
@@ -44,7 +42,7 @@ module.exports = {
 			'function neverCalled(){for(;;);do{track("loop")}while(/*! kept */1)}'
 		);
 		expect(code).toContain(
-			'log.push("before"),log.push("one");if(!done)log.push("two");if(done){log.push("bare");if(log.length)log.push("again")}log.push("try");'
+			'log.push("before"),log.push("one"),done||log.push("two");if(done){log.push("bare");if(log.length)log.push("again")}log.push("try");'
 		);
 		const chunk = files.find(
 			(file) => file !== "bundle0.js" && file.endsWith(".js")

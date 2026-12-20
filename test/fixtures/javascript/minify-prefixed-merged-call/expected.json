@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass removes or rewrites source text before printing; a later mangling pass ranks characters from that shorter output and changes only local names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "let t=e=>e;return t=e=>",
+		"presets": [
+			"default"
+		],
+		"why": "Factoring the conditional calls exposes one live use of the reassigned wrapper. Reparsing can remove its overwritten initializer and inline the assigned arrow."
+	}
+]

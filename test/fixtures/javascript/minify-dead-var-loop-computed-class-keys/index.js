@@ -1,0 +1,1 @@
+var seen=[],key={toString(){seen.push("static");return "prototype"}};try{for(var se=[class{static[key](){}}];false;){var a=0}}catch(error){seen.push(error.name)}var other={toString(){seen.push("instance");return "method"}};for(var si=[class{[other](){}}];false;){var b=0}console.log(seen.join("|"));

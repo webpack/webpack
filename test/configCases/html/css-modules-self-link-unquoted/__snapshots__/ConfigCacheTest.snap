@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigCacheTestCases html css-modules-self-link-unquoted exported tests should not quote a self-link's fragment after a path's \`=\` 1`] = `
+"<!DOCTYPE html>
+<html>
+<head>
+<style module>/*!******************************************************************************************************!*\\\\
+  !*** css data:text/css;page=eq_3d_-index;base64,I2FcPmIgeyBjb2xvcjogbWFyb29uOyB9 (exportType: text) ***!
+  \\\\******************************************************************************************************/
+#eq_index_html-style-1-a\\\\>b { color: maroon; }</style>
+</head>
+<body>
+<a href=../eq=#eq_index_html-style-1-a&#62;b>one</a>
+</body>
+</html>
+"
+`;

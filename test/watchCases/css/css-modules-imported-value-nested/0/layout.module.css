@@ -1,0 +1,2 @@
+@value md from "./values.module.css";
+@value mdUp: (min-width: md);

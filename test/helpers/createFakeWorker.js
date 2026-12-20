@@ -1,13 +1,18 @@
 "use strict";
 
 const path = require("path");
-const { pathToFileURL } = require("url");
+const { fileURLToPath, pathToFileURL } = require("url");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 /** @typedef {{ terminate(): Promise<number> }} LiveWorker */
+/**
+ * A message the worker thread exchanges; `worker_threads` takes any value
+ * structured clone copies.
+ * @typedef {Parameters<import("worker_threads").Worker["postMessage"]>[0]} MessageData
+ */
 
 const LIVE = Symbol.for("webpack.test.fakeWorkers");
-/** @type {EXPECTED_ANY} */
+/** @type {typeof global & Record<symbol, Set<LiveWorker> | undefined>} */
 const testGlobal = global;
 
 // On the test file's global, so a copy of this module loaded after
@@ -27,11 +32,15 @@ const createFakeWorker = (
 			const isFileURL = /^file:/i.test(/** @type {string} */ (resource));
 			const isBlobURL = /^blob:/i.test(/** @type {string} */ (resource));
 
-			if (!isFileURL && !isBlobURL) {
-				expect(/** @type {URL} */ (resource).origin).toBe("https://test.cases");
-				expect(
-					/** @type {URL} */ (resource).pathname.startsWith("/path/")
-				).toBe(true);
+			const url = /** @type {URL} */ (resource);
+			if (
+				!isFileURL &&
+				!isBlobURL &&
+				(url.origin !== "https://test.cases" ||
+					!url.pathname.startsWith("/path/"))
+			) {
+				// a nested worker runs this in a worker thread, which has no `expect`
+				throw new Error(`Worker URL outside the test output: ${resource}`);
 			}
 
 			this.url = resource;
@@ -75,12 +84,22 @@ Object.defineProperty(self, "location", {
 			: resource.toString()
 	)})
 });
-const urlToPath = url => {
-  if (/^file:/i.test(url)) return fileURLToPath(url);
-	if (url.startsWith("https://test.cases/path/")) url = url.slice(24);
-	try { url = decodeURIComponent(url); } catch (_err) {}
-	return path.resolve(${JSON.stringify(outputDirectory)}, \`./\${url}\`);
-};
+const { urlToPath: urlToOutputPath } = require(${JSON.stringify(
+				path.join(__dirname, "../harness/runner/RunnerHelpers.js")
+			)});
+const urlToPath = url => /^file:/i.test(url)
+	? fileURLToPath(url)
+	: urlToOutputPath(String(url), ${JSON.stringify(outputDirectory)});
+// A worker can create workers of its own, of either type; Deno needs its
+// worker patch in this thread too.
+require(${JSON.stringify(
+				path.join(__dirname, "../harness/runtimes/deno-worker-setup.js")
+			)});
+// The type this worker started as, for a case to check what webpack emitted.
+self.__workerType__ = ${JSON.stringify(options.type || "classic")};
+self.Worker = require(${JSON.stringify(__filename)})({
+	outputDirectory: ${JSON.stringify(outputDirectory)}
+});
 self.importScripts = url => {
 	${
 		options.type === "module"
@@ -142,7 +161,10 @@ if (${options.type === "module"}) {
 		isFileURL ? file : pathToFileURL(/** @type {string} */ (file)).href
 	)});
 } else {
-	scopedRequire(${JSON.stringify(file)});
+	scopedRequire(${JSON.stringify(
+		// `require` takes a path, not a file URL
+		isFileURL ? fileURLToPath(/** @type {string | URL} */ (file)) : file
+	)});
 }
 `;
 			this.worker = new (require("worker_threads").Worker)(workerBootstrap, {
@@ -161,12 +183,12 @@ if (${options.type === "module"}) {
 			};
 			this.worker.on("error", this._onerror);
 
-			/** @type {((data: unknown) => void) | undefined} */
+			/** @type {((data: MessageData) => void) | undefined} */
 			this._onmessage = undefined;
 		}
 
 		// eslint-disable-next-line accessor-pairs
-		set onmessage(/** @type {(event: { data: unknown }) => void} */ value) {
+		set onmessage(/** @type {(event: { data: MessageData }) => void} */ value) {
 			if (this._onmessage) this.worker.off("message", this._onmessage);
 			this.worker.on(
 				"message",
@@ -178,7 +200,7 @@ if (${options.type === "module"}) {
 			);
 		}
 
-		postMessage(/** @type {unknown} */ data) {
+		postMessage(/** @type {MessageData} */ data) {
 			this.worker.postMessage(data);
 		}
 

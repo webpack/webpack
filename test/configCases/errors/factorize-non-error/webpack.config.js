@@ -1,7 +1,6 @@
 "use strict";
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // A tap that fails with something that is not an Error still has to say what
 // it failed with, so the value is wrapped rather than read as one.
@@ -19,7 +18,8 @@ class RejectWithString {
 						if (!/rejected/.test(resolveData.request)) return callback();
 
 						// The literal is the point: a tap may fail with anything.
-						callback(/** @type {EXPECTED_ANY} */ ("the tap gave up"));
+						// @ts-expect-error a string, not an `Error`, on purpose
+						callback("the tap gave up");
 					}
 				);
 			}

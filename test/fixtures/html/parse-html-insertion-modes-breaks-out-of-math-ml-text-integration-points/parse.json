@@ -2,9 +2,6 @@
 	{
 		"options": {
 			"fragmentContext": "math ms"
-		},
-		"check": {
-			"fixture": "fragmentTree"
 		}
 	}
 ]

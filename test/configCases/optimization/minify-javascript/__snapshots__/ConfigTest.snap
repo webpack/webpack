@@ -6,24 +6,141 @@ exports[`ConfigTestCases optimization minify-javascript exported tests minify-ob
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should keep repeated member reads before a later write 1`] = `"function read(object){var result=object.value+object.value+(object.value=5)+object.value;return object.value=9,result}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should keep repeated member reads before a later write 2`] = `"function e(e){var a=e.value+e.value+(e.value=5)+e.value;return e.value=9,a}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should keep repeated member reads before a later write 2`] = `"function e(e){var t=e.value+e.value+(e.value=5)+e.value;return e.value=9,t}"`;
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 1`] = `"function joined(flag,calls){if(flag)var extra=calls.push(1);calls.push(2);var result=calls.push(3);return[calls.push(4),extra,result]}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 2`] = `"function e(e,a){if(e)var r=a.push(1);a.push(2);var o=a.push(3);return[a.push(4),r,o]}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 2`] = `"function e(e,t){if(e)var r=t.push(1);t.push(2);var n=t.push(3);return[t.push(4),r,n]}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 1`] = `"function capture(make){var source=make();return[function(){var copy=source;return copy.value+copy.value},function(){var source=make();for(var index=0;index<source.value;index++)var copy=index;return copy},()=>make().value]}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 1`] = `"function capture(make){var source=make();return[function(){var copy=source;return copy.value+copy.value},function(){for(var source=make(),index=0;index<source.value;index++)var copy=index;return copy},()=>make().value]}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 2`] = `"function e(e){var a=e();return[function(){var e=a;return e.value+e.value},function(){var a=e();for(var t=0;t<a.value;t++)var r=t;return r},()=>e().value]}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 2`] = `"function e(e){var t=e();return[function(){var e=t;return e.value+e.value},function(){for(var t=e(),a=0;a<t.value;a++)var r=a;return r},()=>e().value]}"`;
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 1`] = `"function capture(values){let readers=[];for(var index=0;index<values.length;index++){var source=values[index];!function(){var copy=source;readers.push(()=>copy.value+copy.value)}()}return readers}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 2`] = `"function e(e){let a=[];for(var t=0;t<e.length;t++){var r=e[t];!function(){var e=r;a.push(()=>e.value+e.value)}()}return a}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 2`] = `"function e(e){let t=[];for(var a=0;a<e.length;a++){var r=e[a];!function(){var e=r;t.push(()=>e.value+e.value)}()}return t}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 1`] = `"function*capture(values){for(var source of values)yield function(){var copy=source;return()=>copy.value+copy.value}()}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 1`] = `"function*capture(values){for(var source of values)yield(copy=>()=>copy.value+copy.value)(source)}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 2`] = `"function*e(e){for(var a of e)yield function(){var e=a;return()=>e.value+e.value}()}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 2`] = `"function*e(e){for(var t of e)yield(e=>()=>e.value+e.value)(t)}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){return object.value+function(object){var value=object.value+object.value;return object.value=7,value+object.value}(other)+object.value}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){return object.value+(value=other.value+other.value,other.value=7,value+other.value)+object.value;var value}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 2`] = `"function e(e,a){return e.value+function(e){var a=e.value+e.value;return e.value=7,a+e.value}(a)+e.value}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 2`] = `"function e(e,t){return e.value+function(e){var t=e.value+e.value;return e.value=7,t+e.value}(t)+e.value}"`;
+
+exports[`ConfigTestCases optimization minify-javascript minify-javascript should compile: js-minify-emitted-assets 1`] = `
+Object {
+  "comments-regexp.js": Object {
+    "code": "/*! For license information please see comments-regexp.js.LICENSE.txt */
+/*! @license first */first();second();
+/*! @license last */last();",
+    "license": "/*! @license first */
+
+/*! @license last */
+",
+    "map": Object {
+      "mappings": ";AAAA,qBAAsBA,QACPC;oBACMC",
+      "names": Array [
+        "first",
+        "second",
+        "last",
+      ],
+      "sources": Array [
+        "webpack:///comments.js",
+      ],
+      "sourcesContent": Array [
+        "/*! @license first */ first();
+/* ordinary */ second();
+/*! @license last */ last();",
+      ],
+    },
+  },
+  "comments-string.js": Object {
+    "code": "/*! For license information please see comments-string.js.LICENSE.txt */
+/*! @license first */first();second();
+/*! @license last */last();",
+    "license": "/*! @license first */
+
+/*! @license last */
+",
+    "map": Object {
+      "mappings": ";AAAA,qBAAsBA,QACPC;oBACMC",
+      "names": Array [
+        "first",
+        "second",
+        "last",
+      ],
+      "sources": Array [
+        "webpack:///comments.js",
+      ],
+      "sourcesContent": Array [
+        "/*! @license first */ first();
+/* ordinary */ second();
+/*! @license last */ last();",
+      ],
+    },
+  },
+  "handler-mapped.js": Object {
+    "code": "__a(_b,___c)",
+    "license": undefined,
+    "map": Object {
+      "mappings": "AAAAA,IAAIC,GAAIC",
+      "names": Array [
+        "__a",
+        "_b",
+        "___c",
+      ],
+      "sources": Array [
+        "webpack:///handler.js",
+      ],
+      "sourcesContent": Array [
+        "__a(_b, ___c);",
+      ],
+    },
+  },
+  "handler.js": Object {
+    "code": "__a(_b,___c)",
+    "license": undefined,
+    "map": undefined,
+  },
+  "lines-mapped.js": Object {
+    "code": "/*! For license information please see lines-mapped.js.LICENSE.txt */
+a(),b(),c();",
+    "license": "/*! twice */
+
+//! line
+",
+    "map": Object {
+      "mappings": ";AAAaA,IAEbC,IACaC",
+      "names": Array [
+        "a",
+        "b",
+        "c",
+      ],
+      "sources": Array [
+        "webpack:///lines.js",
+      ],
+      "sourcesContent": Array [
+        "/*! twice */ a();
+//! line
+b();
+/*! twice */ c();",
+      ],
+    },
+  },
+  "lines.js": Object {
+    "code": "/*! For license information please see lines.js.LICENSE.txt */
+a(),b(),c();",
+    "license": "/*! twice */
+
+//! line
+",
+    "map": undefined,
+  },
+  "nothing.js": Object {
+    "code": "void 0;",
+    "license": undefined,
+    "map": undefined,
+  },
+}
+`;

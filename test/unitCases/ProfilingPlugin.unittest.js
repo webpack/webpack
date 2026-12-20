@@ -28,13 +28,12 @@ describe("Profiling Plugin", () => {
 	});
 
 	it("should handle when unable to start a profiling session", () => {
-		const profiler = new ProfilingPlugin.Profiler(
-			/** @type {EXPECTED_ANY} */ ({
-				Session() {
-					throw new Error("Sean Larkin was here.");
-				}
-			})
-		);
+		const profiler = new ProfilingPlugin.Profiler({
+			// @ts-expect-error a throwing function instead of the Session class, on purpose
+			Session() {
+				throw new Error("Sean Larkin was here.");
+			}
+		});
 
 		return profiler.startProfiling().then(() => {
 			expect(profiler.hasSession()).toBe(false);
@@ -45,9 +44,8 @@ describe("Profiling Plugin", () => {
 		const profiler = new ProfilingPlugin.Profiler();
 		return profiler.sendCommand(
 			"randy",
-			/** @type {import("inspector").Profiler.SetSamplingIntervalParameterType} */ (
-				/** @type {unknown} */ ("is awesome")
-			)
+			// @ts-expect-error a string instead of the params object, on purpose
+			"is awesome"
 		);
 	});
 
@@ -92,7 +90,7 @@ describe("ProfilingPlugin in real Chrome", () => {
 		rimraf(outputPath, () => {
 			const compiler = webpack({
 				context: path.resolve(__dirname, ".."),
-				entry: "./fixtures/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: { path: path.join(outputPath, "dist") },
 				plugins: [new webpack.debug.ProfilingPlugin({ outputPath: eventsPath })]
 			});

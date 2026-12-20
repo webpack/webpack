@@ -15,7 +15,7 @@ module.exports = {
 			{
 				from: "images/logo*.png",
 				to: "callback",
-				filename: ({ filename }) => filename
+				filename: ({ filename }) => /** @type {string} */ (filename)
 			},
 			{
 				from: "images/photo*.png",

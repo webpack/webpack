@@ -6,7 +6,7 @@ const webpack = require("../../../../");
 
 /** @import { Compiler, Configuration } from "../../../../" */
 /** @import { Source } from "webpack-sources" */
-/** @typedef {Source & { _value?: unknown, _valueAsString?: unknown, _valueAsBuffer?: unknown }} CachingSource */
+/** @typedef {Source & { _value?: string | Buffer, _valueAsString?: string, _valueAsBuffer?: Buffer }} CachingSource */
 
 const PLUGIN_NAME = "SourceReleaseTest";
 

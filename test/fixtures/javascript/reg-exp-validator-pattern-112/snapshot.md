@@ -1,0 +1,19 @@
+## tokenizes: tokens
+
+```
+regexp[0,6|1,4|5,6]=/a.b/s ;[6,7] end=7
+```
+
+## parses: tree
+
+```
+Program[0,7] sourceType="module"
+  body: ExpressionStatement[0,7]
+    expression: Literal[0,6] raw="/a.b/s"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+/a.b/s;
+```

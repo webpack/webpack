@@ -5,7 +5,7 @@ const path = require("path");
 const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../");
 
-/** @import { WebpackPluginInstance, Configuration } from "../../../../" */
+/** @import { WebpackPluginInstance, Configuration, ConfigurationEnv } from "../../../../" */
 
 /** @type {WebpackPluginInstance} */
 const copyTest = {
@@ -63,7 +63,7 @@ const config = (mode, testPath) => ({
 						test: /\.html$/i,
 						parallel: false,
 						minify: webpack.html.htmlMinify
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]
@@ -75,7 +75,7 @@ const config = (mode, testPath) => ({
 // Text from a stylesheet's comment lands in a resource hint's attributes; one
 // spelled like the page's own integrity or inline markers stays text, also
 // once the page is minified.
-/** @type {(env: unknown, options: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) => [
 	config("development", testPath),
 	config("production", testPath)

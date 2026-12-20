@@ -13,5 +13,5 @@ it("should bake the binary of a runtime that only fetches", () => {
 		"utf8"
 	);
 
-	expect(source).toContain(__BAKED__);
+	expect(source).toMatch(__BAKED__);
 });

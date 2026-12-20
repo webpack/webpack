@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{let e;e=()=>2,console.log(e(),typeof va",
+		"presets": [
+			"default"
+		],
+		"why": "A later pass consumes the block-local arrow assigned after the loop rewrite, evaluates its call to 2 and removes its now-unused lexical binding and block."
+	}
+]

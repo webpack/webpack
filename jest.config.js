@@ -34,8 +34,6 @@ const config = {
 		"<rootDir>/test/external/swc",
 		"<rootDir>/test/external/oxc",
 		"<rootDir>/test/js",
-		"<rootDir>/test/fixtures/temp-cache-fixture",
-		"<rootDir>/test/fixtures/temp-",
 		"<rootDir>/assembly",
 		"<rootDir>/tooling",
 		"<rootDir>/examples/*/dist",
@@ -49,8 +47,6 @@ const config = {
 		"<rootDir>/test/external/oxc",
 		"<rootDir>/node_modules/webpack/node_modules",
 		"<rootDir>/test/js",
-		"<rootDir>/test/fixtures/temp-cache-fixture",
-		"<rootDir>/test/fixtures/temp-",
 		"<rootDir>/examples/*/dist",
 		"<rootDir>/coverage",
 		"<rootDir>/.eslintcache"
@@ -78,11 +74,42 @@ const config = {
 
 // `--parts=<n>` runs every matched file in n parallel workers at once, each
 // told its part through `test/helpers/testParts.js`; setup runs once.
-// `--parts=auto` takes one part per core the machine has.
+// `--parts=auto` takes one part per core, but no more than the memory feeds.
 const partsArg = process.argv.find((arg) => arg.startsWith("--parts="));
 const partsValue = partsArg ? partsArg.slice("--parts=".length) : "1";
-const parts =
-	partsValue === "auto" ? require("os").cpus().length : Number(partsValue);
+
+// What one part of test262 takes at its peak with coverage on Node.js 26: about
+// 4.3 GB resident. More parts than this fits swap, then die.
+const PART_MEMORY = 4.5 * 1024 ** 3;
+
+/**
+ * Counts the parts `--parts=auto` runs on this machine: one per core, as long
+ * as the memory, a container's limit included, holds `PART_MEMORY` per part.
+ * @returns {number} how many parts to run at once
+ */
+const autoParts = () => {
+	const os = require("os");
+
+	const cores = os.cpus().length;
+	let memory = os.totalmem();
+	const limit =
+		// eslint-disable-next-line n/no-unsupported-features/node-builtins
+		typeof process.constrainedMemory === "function"
+			? // eslint-disable-next-line n/no-unsupported-features/node-builtins
+				process.constrainedMemory()
+			: 0;
+	if (limit > 0 && limit < memory) memory = limit;
+	const count = Math.max(1, Math.min(cores, Math.floor(memory / PART_MEMORY)));
+	process.stderr.write(
+		`--parts=auto: ${count} parts for ${cores} cores and ${(
+			memory /
+			1024 ** 3
+		).toFixed(1)} GiB\n`
+	);
+	return count;
+};
+
+const parts = partsValue === "auto" ? autoParts() : Number(partsValue);
 // Jest reads these only from the top level and warns when a project sets them.
 const { coverageReporters, ...projectConfig } = config;
 

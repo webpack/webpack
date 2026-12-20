@@ -5,7 +5,8 @@ it("foreign-style-body: should read a foreign style body as character data", () 
 
 	// An HTML-namespace `<style>` body is raw text, so `&amp;` is the five
 	// characters the author wrote and the declaration keeps them.
-	expect(page).toContain('.htmlns::after{content:"&amp;"}');
+	// The minifier may write `::after` the CSS 2 way, `:after`
+	expect(page).toMatch(/\.htmlns::?after\{content:"&amp;"\}/);
 
 	// `<svg><style>` holds character data, so `&#x2e;` names the `.` that
 	// starts the selector. Kept as its source the rule reads `&#x2e;foreign`,
@@ -16,5 +17,7 @@ it("foreign-style-body: should read a foreign style body as character data", () 
 	// Character data is decoded on the way in, so it has to be escaped on the
 	// way out — otherwise re-reading the document turns `&amp;` into `&`, and
 	// one more round trip would take `&amp;lt;` to `<`.
-	expect(page).toContain('.esc::after{content:"&amp;"}');
+	expect(page).toMatch(
+		/\.esc::after\{content:"&amp;"\}/
+	);
 });

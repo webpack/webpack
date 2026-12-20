@@ -1,0 +1,9 @@
+@supports not(transform-origin: 10em 10em 10em) {}
+@supports not((text-align-last:justify)or(-moz-text-align-last:justify)) {}
+@supports not(not(display:grid)) {}
+@supports (--foo:green) {}
+@supports (--foo:"a:b,c") {}
+@supports selector(.a,.b) {}
+@supports selector(.very-long-descendant-component .very-long-descendant-component,.other) {}
+@supports selector(:not(.a,.b),.c) {}
+@supports (--foo:/* value */var( --x , red ) /* tail */) {}

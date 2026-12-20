@@ -60,7 +60,7 @@ module.exports = [
 	{
 		output: { module: true },
 		...base(3, "defer"),
-		experiments: { deferImport: true, topLevelAwait: true }
+		experiments: { deferImport: true }
 	},
 	// A chunk carrying css is loaded by more than the javascript handler, so the baked
 	// import has to keep dispatching the rest of them. Neutral platform so it runs here.

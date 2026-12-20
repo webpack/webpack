@@ -9,7 +9,18 @@
 const acorn = require("acorn");
 const { getTargetProperties } = require("../../lib/config/target");
 
-/** @import { ecmaVersion as acornEcmaVersion } from "acorn" */
+/** @import { AnyNode as AstNode, Program, SourceLocation, ecmaVersion as acornEcmaVersion } from "acorn" */
+/** @import { Attached, Compilation, Compiler, Configuration } from "../../" */
+
+/**
+ * @template N
+ * @typedef {N extends AstNode ? N[keyof N] : never} FieldOf
+ */
+/**
+ * A node or what one of its fields holds: a child node, a list of them, or
+ * a leaf such as a name, a flag or a location.
+ * @typedef {AstNode | FieldOf<AstNode>} AstValue
+ */
 
 /** @typedef {Record<string, boolean | undefined>} Environment */
 /**
@@ -25,33 +36,18 @@ const { getTargetProperties } = require("../../lib/config/target");
 // same, so a higher number would only buy leniency acorn should not have.
 const CEILING = 2030;
 
-// Each version at which `esX` changes its answer, newest first. Anything
-// between two rungs is the lower one, which is what makes the search below a
-// plain descending scan.
-const ES_VERSIONS = (() => {
-	/** @type {number[]} */
-	const versions = [];
-	let previous;
-	for (let version = 2015; version <= CEILING; version++) {
-		const signature = JSON.stringify(getTargetProperties(`es${version}`, "/"));
-		if (signature !== previous) versions.push(version);
-		previous = signature;
-	}
-	return [5, ...versions].reverse();
-})();
-
 /**
  * Syntax `output.environment` states the availability of, by the shape the
  * parser gives it. A flag missing from here and from `NON_SYNTAX` below is a
  * flag nobody has classified, which `assertEveryFlagClassified` rejects.
- * @type {[string, (node: EXPECTED_ANY, inFunction: boolean) => boolean][]}
+ * @type {[string, (node: AstNode, inFunction: boolean) => boolean][]}
  */
 const SYNTAX = [
 	["arrowFunction", (node) => node.type === "ArrowFunctionExpression"],
 	[
 		"asyncFunction",
 		(node) =>
-			node.async === true ||
+			("async" in node && node.async === true) ||
 			node.type === "AwaitExpression" ||
 			(node.type === "ForOfStatement" && node.await === true)
 	],
@@ -75,7 +71,9 @@ const SYNTAX = [
 	["forOf", (node) => node.type === "ForOfStatement"],
 	[
 		"generator",
-		(node) => node.generator === true || node.type === "YieldExpression"
+		(node) =>
+			("generator" in node && node.generator === true) ||
+			node.type === "YieldExpression"
 	],
 	[
 		"logicalAssignment",
@@ -122,7 +120,8 @@ const NON_SYNTAX = new Set([
 	"globalThis",
 	"hasOwn",
 	"objectAssign",
-	"symbol"
+	"symbol",
+	"uint8ArrayFromBase64"
 ]);
 
 // Syntax a target can lack whatever its ECMAScript version — `electron10-main`
@@ -131,6 +130,24 @@ const NON_SYNTAX = new Set([
 const VERSION_INDEPENDENT = new Set(["dynamicImport", "module"]);
 
 const SYNTAX_FLAGS = new Set(SYNTAX.map(([flag]) => flag));
+
+// Library APIs and version-independent flags must not raise the grammar tier.
+// Each rung is the first version with that syntax, newest first.
+const ES_VERSIONS = (() => {
+	/** @type {number[]} */
+	const versions = [];
+	let previous;
+	for (let version = 2015; version <= CEILING; version++) {
+		const signature = JSON.stringify(
+			Object.entries(getTargetProperties(`es${version}`, "/")).filter(
+				([flag]) => !NON_SYNTAX.has(flag) && !VERSION_INDEPENDENT.has(flag)
+			)
+		);
+		if (signature !== previous) versions.push(version);
+		previous = signature;
+	}
+	return [5, ...versions].reverse();
+})();
 
 // A new `esX` flag is a decision — grammar or library — that only a person can
 // make, so make forgetting it loud rather than silent.
@@ -187,8 +204,8 @@ const FUNCTION_TYPES = new Set([
 ]);
 
 /**
- * @param {EXPECTED_ANY} node any AST node, array of them, or neither
- * @param {(node: EXPECTED_ANY, inFunction: boolean) => void} visit called once per node
+ * @param {AstValue} node any AST node, array of them, or neither
+ * @param {(node: AstNode, inFunction: boolean) => void} visit called once per node
  * @param {boolean=} inFunction the node sits inside a function
  */
 const walk = (node, visit, inFunction = false) => {
@@ -197,13 +214,20 @@ const walk = (node, visit, inFunction = false) => {
 		for (const child of node) walk(child, visit, inFunction);
 		return;
 	}
-	if (typeof node.type === "string") visit(node, inFunction);
+	// What is no node — a regex's `{ pattern, flags }`, a template's
+	// `{ raw, cooked }`, a RegExp — holds no node either.
+	if (!("type" in node) || typeof node.type !== "string") return;
+	visit(node, inFunction);
 	const nested = inFunction || FUNCTION_TYPES.has(node.type);
 	for (const key of Object.keys(node)) {
 		if (key === "type" || key === "loc" || key === "start" || key === "end") {
 			continue;
 		}
-		walk(node[key], visit, nested);
+		walk(
+			/** @type {AstValue} */ (node[/** @type {keyof AstNode} */ (key)]),
+			visit,
+			nested
+		);
 	}
 };
 
@@ -221,7 +245,7 @@ const FragmentParser = acorn.Parser.extend(
  * @param {string} code generated JavaScript
  * @param {"script" | "module"} sourceType how the target loads it
  * @param {number | "latest"} ecmaVersion version to hold it to
- * @returns {EXPECTED_ANY} the program
+ * @returns {Program} the program
  */
 const parse = (code, sourceType, ecmaVersion) =>
 	FragmentParser.parse(code, {
@@ -261,7 +285,7 @@ const checkEcmaConformance = ({ code, environment, sourceType = "script" }) => {
 		for (const [flag, matches] of SYNTAX) {
 			if (environment[flag] === false && matches(node, inFunction)) {
 				violations.push(
-					`${node.loc.start.line}:${node.loc.start.column} ${node.type} needs output.environment.${flag}`
+					`${/** @type {SourceLocation} */ (node.loc).start.line}:${/** @type {SourceLocation} */ (node.loc).start.column} ${node.type} needs output.environment.${flag}`
 				);
 			}
 		}
@@ -289,7 +313,7 @@ const JAVASCRIPT_ASSET = /\.[cm]?js$/;
  * finish, so no case has to opt in. Whole assets only when `assets` is set,
  * because an asset also carries the case's own sources, which are only held to
  * the target's environment where the case says they were written for it.
- * @param {EXPECTED_ANY[]} optionsArr the configs about to be compiled
+ * @param {Configuration[]} optionsArr the configs about to be compiled
  * @param {{ assets?: boolean }=} options what to collect
  * @returns {Map<string, Subject>} filled as each build renders
  */
@@ -302,14 +326,18 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 	for (const [index, config] of optionsArr.entries()) {
 		if (!config.plugins) config.plugins = [];
 		config.plugins.push({
-			apply(/** @type {EXPECTED_ANY} */ compiler) {
+			apply(/** @type {Compiler} */ compiler) {
 				compiler.hooks.compilation.tap(
 					"EcmaConformance",
-					(/** @type {EXPECTED_ANY} */ compilation) => {
+					(/** @type {Compilation} */ compilation) => {
 						// After processing: the hash is final, so a runtime module that
 						// embeds it has generated its real code by now.
 						compilation.hooks.afterProcessAssets.tap("EcmaConformance", () => {
-							const { environment, module } = compilation.outputOptions;
+							const { module } = compilation.options.output;
+							// Read by flag name, as `getTargetProperties` lists them.
+							const environment = /** @type {Environment} */ (
+								compilation.options.output.environment
+							);
 							const sourceType = module === true ? "module" : "script";
 							// Read here rather than from the stats: `name` is a property
 							// of the warning object and the stats factory drops it.
@@ -327,7 +355,9 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 								)) {
 									let code;
 									try {
-										code = runtimeModule.getGeneratedCode();
+										code = /** @type {Attached} */ (
+											runtimeModule
+										).getGeneratedCode();
 									} catch (_err) {
 										// A runtime module that cannot render is already one of
 										// the build's errors; there is no code to read.
@@ -375,6 +405,7 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 const reportEcmaConformance = (subjects, expected = []) => {
 	/** @type {string[]} */
 	const lines = [];
+	/** @type {Set<RegExp>} */
 	const matched = new Set();
 	for (const subject of subjects) {
 		for (const violation of checkEcmaConformance(subject)) {

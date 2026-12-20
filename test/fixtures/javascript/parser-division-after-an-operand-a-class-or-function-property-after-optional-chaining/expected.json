@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var o={class:4,function:6};o?.class/2,o?.function/2,o.class/2;",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: the first pass removes the trailing division identities. A second pass folds the literal-object reads and drops their unused divisions."
+	}
+]

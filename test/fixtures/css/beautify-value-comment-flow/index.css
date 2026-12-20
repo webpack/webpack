@@ -1,0 +1,10 @@
+.a { background:linear-gradient(blue,red), /* first */ /* second */ linear-gradient(white,black); }
+.shadow { box-shadow:2px 2px 4px gray,
+/* first long long long long long long long long comment */
+/* second long long long long long long long long comment */
+1000px /* middle */ 1000px 2px #aaa,100px -1px 2px lightgray; }
+.tokens { color/* name */:/* value */red/* before */!/* inside */important/* after */; transform:translate(/* lead */10px/* tail */); }
+@font-face { font-family:"Name"; src:local(/* name */"Name"/* tail */),/* between */url("font.woff")/* last */; }
+.opaque { --value:a/* KEEP TOKEN */b; width:var(--value,/* KEEP FALLBACK */1px); }
+.atomic { font-family:a/* KEEP FAMILY */b; }
+.escaped { animation-name:/* lead */ \72!important; font-family:a /* middle */ \72!important; }

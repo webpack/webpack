@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: l -> d",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+	},
+	{
+		"relation": "second pass",
+		"contains": ";a(),a(0,0,a()),a.b().c({d:d},()=>{});",
+		"presets": [
+			"default"
+		],
+		"why": "The Program spelling preference retains separate identical simple-call statements. Reparsing emitted comma sequences changes which adjacent statements qualify, so the second pass regroups comma and semicolon separators at the same byte length."
+	}
+]

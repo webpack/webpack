@@ -20,7 +20,9 @@ it("should emit the analyzable literal for a chunk carrying css", () => {
 		"utf8"
 	);
 
-	expect(bundle).toContain(`${"chunkImports"} = {`);
+	expect(bundle).toMatch(
+		/\bchunkImports = \{/
+	);
 	expect(bundle).toContain('import("./lazy_js.mjs")');
 });
 

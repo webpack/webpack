@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";var o=5;console.log(o);function n(o){return o}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass substitutes the constant binding and inlines the identity function left after default-parameter folding."
+	}
+]

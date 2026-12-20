@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Character frequencies differ after compression and mangling; another pass renames the nested object without changing the other tokens."
+	}
+]

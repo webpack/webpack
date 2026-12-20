@@ -11,7 +11,6 @@ module.exports = {
 		strictModuleErrorHandling: true
 	},
 	experiments: {
-		topLevelAwait: true,
 		deferImport: true
 	}
 };

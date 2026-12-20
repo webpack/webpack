@@ -126,7 +126,7 @@ require.ensure(["c"], function(require) {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -148,8 +148,8 @@ require.ensure(["c"], function(require) {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -311,7 +311,7 @@ __webpack_require__.e(/*! require.ensure */ "node_modules_c_js-node_modules_d_js
 Minimized
 
 ```javascript
-(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["node_modules_c_js-node_modules_d_js"],{605(){},576(){}}]);
+(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([[`node_modules_c_js-node_modules_d_js`],{605(){},576(){}}]);
 ```
 
 # Info
@@ -319,11 +319,11 @@ Minimized
 ## Unoptimized
 
 ```
-asset output.js 9.03 KiB [emitted] (name: main)
+asset output.js 9.1 KiB [emitted] (name: main)
 asset node_modules_c_js-node_modules_d_js.output.js 601 bytes [emitted]
-chunk (runtime: main) output.js (main) 161 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 161 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   dependent modules 22 bytes [dependent] 2 modules
   ./example.js 139 bytes [built] [code generated]
     [used exports unknown]
@@ -342,11 +342,11 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.69 KiB [emitted] [minimized] (name: main)
+asset output.js 1.77 KiB [emitted] [minimized] (name: main)
 asset node_modules_c_js-node_modules_d_js.output.js 140 bytes [emitted] [minimized]
-chunk (runtime: main) output.js (main) 161 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 161 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   dependent modules 22 bytes [dependent] 2 modules
   ./example.js 139 bytes [built] [code generated]
     [no exports used]

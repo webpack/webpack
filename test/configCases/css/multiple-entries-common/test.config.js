@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case reads the stylesheets webpack generates.
+	unminified: true,
 	setupDocument(document) {
 		const link1 = document.createElement("link");
 		link1.rel = "stylesheet";

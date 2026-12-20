@@ -1,7 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
 
 const read = (name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 

@@ -1570,6 +1570,11 @@
           "description": "The environment supports top-level await ('await x' at the top level of a module).",
           "type": "boolean",
           "added": "5.111.0"
+        },
+        "uint8ArrayFromBase64": {
+          "description": "The environment supports `Uint8Array.fromBase64()`.",
+          "type": "boolean",
+          "added": "5.114.0"
         }
       }
     },
@@ -2172,8 +2177,15 @@
       "cli": {
         "exclude": true
       },
-      "enum": [false, 0, "", null],
-      "undefinedAsNull": true,
+      "anyOf": [
+        {
+          "enum": [null],
+          "undefinedAsNull": true
+        },
+        {
+          "enum": [false, 0, ""]
+        }
+      ],
       "tsType": "false | 0 | '' | null | undefined"
     },
     "FileCacheOptions": {
@@ -2710,7 +2722,7 @@
           ]
         },
         "template": {
-          "description": "Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies. Runs synchronously.",
+          "description": "Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse, or a promise of it. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies.",
           "instanceof": "Function",
           "tsType": "import('../lib/html/HtmlParser').HtmlTemplateFunction"
         },
@@ -2822,6 +2834,12 @@
           "description": "Location of the lockfile.",
           "type": "string",
           "absolutePath": true
+        },
+        "maxSize": {
+          "description": "Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
         },
         "proxy": {
           "description": "Proxy configuration, which can be used to specify a proxy server to use for HTTP requests.",
@@ -3042,6 +3060,11 @@
         "browserify": {
           "description": "Enable/disable special handling for browserify bundles.",
           "type": "boolean"
+        },
+        "classicWorker": {
+          "description": "How `output.module` builds a worker created with `type: \"classic\"`: \"module\" rewrites it to a module worker, \"preserve\" keeps it a classic script, which can call `importScripts()`.",
+          "enum": ["module", "preserve"],
+          "added": "5.114.0"
         },
         "commonjs": {
           "description": "Enable/disable parsing of CommonJs syntax.",
@@ -7417,7 +7440,8 @@
         },
         "generator": {
           "description": "The options for the module generator.",
-          "type": "object"
+          "type": "object",
+          "tsType": "import('../lib/module/NormalModuleFactory').RuleSetGeneratorOptions"
         },
         "glob": {
           "description": "Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.",
@@ -7504,7 +7528,8 @@
         "parser": {
           "description": "Options for parsing.",
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "tsType": "import('../lib/module/NormalModuleFactory').RuleSetParserOptions"
         },
         "phase": {
           "description": "Match the import phase of the dependency.",
@@ -7589,6 +7614,12 @@
               "$ref": "#/definitions/RuleSetConditionOrConditionsAbsolute"
             }
           ]
+        },
+        "threads": {
+          "description": "Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.",
+          "type": "boolean",
+          "experimental": true,
+          "added": "5.113.0"
         },
         "type": {
           "description": "Module type to use for the module.",
@@ -8433,13 +8464,55 @@
           "minimum": 0,
           "added": "5.113.0"
         },
-        "maxRetries": {
-          "description": "Times a call whose thread exits (out of memory, `process.exit`) is sent to another thread; after that it runs on the main thread and the error is logged, so the build does not fail. Defaults to `3`.",
+        "resourceLimits": {
+          "description": "V8 resource limits passed to each worker thread. When unset, threads use an 8 MB young generation unless `--max-semi-space-size` is set; setting this option replaces that default.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/ThreadsResourceLimits"
+            }
+          ],
+          "added": "5.114.0"
+        },
+        "idleMemoryLimit": {
+          "description": "After a call, retire a thread whose heap exceeds this limit; `0` retires after every call and values up to `1` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.",
           "type": "number",
           "minimum": 0,
           "added": "5.114.0"
         }
       }
+    },
+    "ThreadsResourceLimits": {
+      "description": "V8 resource limits for worker threads.",
+      "type": "object",
+      "additionalProperties": false,
+      "experimental": true,
+      "properties": {
+        "maxOldGenerationSizeMb": {
+          "description": "Maximum V8 old-generation heap size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        },
+        "maxYoungGenerationSizeMb": {
+          "description": "Maximum V8 young-generation heap size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        },
+        "codeRangeSizeMb": {
+          "description": "Maximum code range size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        },
+        "stackSizeMb": {
+          "description": "Maximum V8 stack size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        }
+      },
+      "added": "5.114.0"
     },
     "TrustedTypes": {
       "description": "Use a Trusted Types policy to create urls for chunks.",

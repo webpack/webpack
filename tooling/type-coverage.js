@@ -72,10 +72,15 @@ const maskLiterals = (typeText) => {
 const mentionsAny = (typeText) =>
 	/\bany\b/.test(maskLiterals(typeText).replace(/\bany\??:/g, "_:"));
 
-// `hot/` is a project of its own, so its files reach only that program.
+// `hot/` is a project of its own, so its files reach only that program; the
+// tests are one too.
 /** @type {[ts.SourceFile, ts.TypeChecker, ts.Program][]} */
 const sourceFiles = [];
-for (const configName of ["tsconfig.json", "tsconfig.hot.json"]) {
+for (const configName of [
+	"tsconfig.json",
+	"tsconfig.hot.json",
+	"tsconfig.types.test.json"
+]) {
 	const program = createTypeScriptProgram(configName);
 	const checker = program.getTypeChecker();
 	for (const sourceFile of program.getSourceFiles()) {
@@ -104,7 +109,35 @@ for (const configName of ["tsconfig.json", "tsconfig.hot.json"]) {
 const coverageReport = Object.create(null);
 
 // Directories whose escape hatches, `any` and untyped identifiers the report counts.
-const ESCAPE_HATCH_DIRECTORIES = ["lib/", "hot/", "declarations/", "bin/"];
+const ESCAPE_HATCH_DIRECTORIES = [
+	"lib/",
+	"hot/",
+	"declarations/",
+	"bin/",
+	"tooling/",
+	"test/"
+];
+
+// Directories that also hold inputs, such as the sources the tests build or
+// parse, whose types are their own; only the files the type check compiles are
+// counted there.
+const CHECKED_ONLY_DIRECTORIES = ["tooling/", "test/"];
+
+// Every file a type check compiles, relative to the root.
+const checkedFiles = new Set(
+	sourceFiles.map(([sourceFile]) =>
+		path.relative(root, sourceFile.fileName).split(path.sep).join("/")
+	)
+);
+
+/**
+ * @param {string} file a file, relative to the root
+ * @returns {boolean} whether the report counts its escape hatches
+ */
+const isCounted = (file) =>
+	ESCAPE_HATCH_DIRECTORIES.some((directory) => file.startsWith(directory)) &&
+	(checkedFiles.has(file) ||
+		CHECKED_ONLY_DIRECTORIES.every((directory) => !file.startsWith(directory)));
 
 /**
  * @typedef {object} Spot
@@ -135,9 +168,7 @@ for (const [sourceFile, typeChecker, program] of sourceFiles) {
 		coverageReport[rep.path] = rep;
 		let statementIndex = 0;
 		const relativeFile = path.relative(root, file).split(path.sep).join("/");
-		const counted = ESCAPE_HATCH_DIRECTORIES.some((directory) =>
-			relativeFile.startsWith(directory)
-		);
+		const counted = isCounted(relativeFile);
 		/** @type {Spot[] | undefined} */
 		const untyped = counted ? (untypedByFile[relativeFile] = []) : undefined;
 
@@ -1012,7 +1043,7 @@ fs.writeFileSync(
 	"utf8"
 );
 
-// What the report counts in `lib/`, `hot/`, `declarations/` and `bin/`, each written
+// What the report counts in `lib/`, `hot/`, `declarations/`, `bin/`, `tooling/` and `test/`, each written
 // escape hatch under the type it stands for, and the identifiers left untyped.
 const KINDS = /** @type {const} */ (["any", "unknown", "object", "Function"]);
 /** @typedef {(typeof KINDS)[number]} Kind */
@@ -1058,6 +1089,30 @@ const isInBound = (node) => {
 };
 
 /**
+ * Returns whether a type node is the whole type of a `catch` clause's
+ * variable, as `catch (error: unknown)` or a JSDoc `@type` on it writes it:
+ * what a `throw` hands on, which any value may be, so `unknown` is its real
+ * type, as `ThrownValue` is.
+ * @param {ts.Node} node the type node
+ * @returns {boolean} whether it types a caught value
+ */
+const isCaughtType = (node) => {
+	let { parent } = node;
+	if (parent && ts.isJSDocTypeExpression(parent)) {
+		const tag = parent.parent;
+		if (!tag || !ts.isJSDocTypeTag(tag) || !tag.parent) return false;
+		// A JSDoc comment hangs off the declaration it documents.
+		parent = tag.parent.parent;
+	}
+	return Boolean(
+		parent &&
+		ts.isVariableDeclaration(parent) &&
+		parent.parent &&
+		ts.isCatchClause(parent.parent)
+	);
+};
+
+/**
  * Returns the escape hatch a type node writes, as the type it stands for and
  * its spelling. An `object` constraining or testing a type, as in
  * `@template {object} T`, says only that it is no primitive.
@@ -1073,7 +1128,7 @@ const escapeHatchOf = (node) => {
 		case ts.SyntaxKind.JSDocUnknownType:
 			return { kind: "any", spelling: "?" };
 		case ts.SyntaxKind.UnknownKeyword:
-			return isInBound(node)
+			return isInBound(node) || isCaughtType(node)
 				? undefined
 				: { kind: "unknown", spelling: "unknown" };
 		case ts.SyntaxKind.ObjectKeyword:
@@ -1158,7 +1213,10 @@ const findAllEscapeHatches = (revision) => {
 		...ESCAPE_HATCH_DIRECTORIES
 	)
 		.split("\n")
-		.filter((file) => file.endsWith(".js") || file.endsWith(".ts"));
+		.filter(
+			(file) =>
+				(file.endsWith(".js") || file.endsWith(".ts")) && isCounted(file)
+		);
 	/** @type {Record<string, WrittenSpot[]>} */
 	const result = {};
 	for (const file of files) {
@@ -1315,7 +1373,7 @@ for (const column of COLUMNS) {
 	}
 }
 report +=
-	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`; `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on, is left out. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
+	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`; `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on, is left out, as is an `unknown` typing a `catch` clause's variable. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
 if (base && !baseCountsFile) {
 	report +=
 		"\nThe base's untyped identifiers were not counted, as `--base-counts` was not given.\n";
@@ -1434,7 +1492,7 @@ const remaining = Object.keys(headCounts)
 			);
 		return total(b) - total(a) || (a < b ? -1 : 1);
 	});
-report += `\n<details><summary>${remaining.length} file(s) in <code>lib/</code>, <code>hot/</code>, <code>declarations/</code> and <code>bin/</code> still have an escape hatch, \`any\` or untyped identifiers</summary>\n\n${header}${remaining.map(fileRow).join("\n")}\n\n</details>\n`;
+report += `\n<details><summary>${remaining.length} file(s) in <code>lib/</code>, <code>hot/</code>, <code>declarations/</code>, <code>bin/</code>, <code>tooling/</code> and <code>test/</code> still have an escape hatch, \`any\` or untyped identifiers</summary>\n\n${header}${remaining.map(fileRow).join("\n")}\n\n</details>\n`;
 
 fs.writeFileSync(
 	path.resolve(outputDirectory, "types-coverage.md"),
@@ -1448,3 +1506,26 @@ fs.writeFileSync(
 	"utf8"
 );
 console.log(report);
+
+// Untyped identifiers and `Function` are never justified: write a type, a
+// signature for a function. A pull request that adds either fails the Types
+// Coverage job. Untyped needs `--base-counts`: `--base` alone has no untyped column.
+if (baseCounts) {
+	/** @type {[Column, string][]} */
+	const failing = [["Function", "Write the function's signature instead"]];
+	if (baseCountsFile) {
+		failing.push(["untyped", "Write a type for each"]);
+	}
+	for (const [column, remedy] of failing) {
+		const head = totalOf(headCounts, column);
+		const before = totalOf(baseCounts, column);
+		if (head > before) {
+			const label =
+				column === "untyped" ? "untyped identifier(s)" : `\`${column}\`(s)`;
+			console.error(
+				`This pull request adds ${head - before} ${label} (${before} → ${head}). ${remedy}; see coverage/types-coverage-spots.md.`
+			);
+			process.exitCode = 1;
+		}
+	}
+}

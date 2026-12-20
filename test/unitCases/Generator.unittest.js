@@ -7,6 +7,12 @@ const RequestShortener = require("../../lib/util/RequestShortener");
 const CssGenerator = require("../../lib/css/CssGenerator");
 const ModuleParseError = require("../../lib/errors/ModuleParseError");
 
+/** @import ModuleGraph from "../../lib/graph/ModuleGraph" */
+/** @import RuntimeTemplate from "../../lib/template/RuntimeTemplate" */
+/** @import { GenerateContext } from "../../lib/module/Generator" */
+/** @import { CssNormalModule } from "../../lib/css/CssModule" */
+/** @import { Built } from "../../lib/module/Module" */
+
 const requestShortener = new RequestShortener("/project");
 const repositoryShortener = new RequestShortener(path.join(__dirname, "../.."));
 
@@ -95,8 +101,9 @@ describe("Generator.buildErrorMessage", () => {
 describe("CssGenerator.generateError", () => {
 	it("should write the stack the failed module's css carries relative", () => {
 		const generator = new CssGenerator(
-			/** @type {EXPECTED_ANY} */ ({}),
-			/** @type {EXPECTED_ANY} */ ({})
+			{},
+			// generateError does not use the module graph
+			/** @type {ModuleGraph} */ ({})
 		);
 		const error = Object.assign(new Error("boom"), {
 			message:
@@ -105,10 +112,10 @@ describe("CssGenerator.generateError", () => {
 		const source = /** @type {import("webpack-sources").Source} */ (
 			generator.generateError(
 				error,
-				/** @type {EXPECTED_ANY} */ ({}),
-				/** @type {EXPECTED_ANY} */ ({
+				/** @type {Built<CssNormalModule>} */ ({}),
+				/** @type {GenerateContext} */ ({
 					type: CSS_TYPE,
-					runtimeTemplate: { requestShortener }
+					runtimeTemplate: /** @type {RuntimeTemplate} */ ({ requestShortener })
 				})
 			)
 		)

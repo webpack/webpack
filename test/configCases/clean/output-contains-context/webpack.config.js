@@ -3,11 +3,11 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler } from "../../../../" */
 
 const PLUGIN_NAME = "CleanOutputContainsContextPlugin";
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) => {
 	// the output path holds the project, so cleaning it would remove the project
 	const context = path.join(testPath, "project");

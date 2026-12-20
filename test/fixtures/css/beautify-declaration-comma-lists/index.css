@@ -1,0 +1,19 @@
+.example {
+  box-shadow: 0 1rem 6rem rgba(0, 0, 0, 0.18), 0 0.3rem 1rem rgba(0, 0, 0, 0.17);
+  box-shadow: 0 0 red, 1px 1px blue !important;
+  font-family: Arial, sans-serif;
+  font-family: "Lato", -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  animation: first-name 1s linear, second-name 2s ease-in;
+  background-image: url(data:image/svg+xml;base64,AAAA), url("/path/with,comma.svg");
+  content: "first, quoted", "second, quoted";
+  font-family: \61 b, \63 d, \65 f !important;
+  --opaque: 0 0 red, 1px 1px blue;
+}
+@media print {
+  .nested {
+    box-shadow: 0 1rem 6rem rgba(0, 0, 0, 0.18), 0 0.3rem 1rem rgba(0, 0, 0, 0.17);
+  }
+}
+@font-face {
+  src: url(/one.woff2)format("woff2"), url(/two.woff)format("woff");
+}

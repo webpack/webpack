@@ -1,6 +1,6 @@
 [
 	{
-		"print": "cssMinify",
+		"mode": "minify",
 		"environment": {
 			"browsers": [
 				"and_chr 156",
@@ -39,11 +39,8 @@
 				"safari 26.6",
 				"samsung 30",
 				"samsung 29"
-			],
-			"vendorPrefixes": true
+			]
 		},
-		"svg": false,
-		"extractComments": false,
 		"mergeDistantRules": true
 	}
 ]

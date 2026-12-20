@@ -2,18 +2,23 @@
 
 const path = require("path");
 
+/** @typedef {string | Uint8Array | { [name: string]: string }} ImportedExports what the modules export: a URL or text, bytes, or CSS names */
+/** @typedef {string | number[] | { [name: string]: string }} LoadedValue */
+
 /** @type {import("../../../../").LoaderDefinitionFunction} */
 module.exports = async function loader() {
 	/**
 	 * @param {string} request the request to execute at build time
-	 * @returns {Promise<unknown>} its exports, with bytes as a plain array
+	 * @returns {Promise<LoadedValue>} its exports, with bytes as a plain array
 	 */
 	const load = async (request) => {
-		const exports = await this.importModule(request);
+		const exports = /** @type {ImportedExports} */ (
+			await this.importModule(request)
+		);
 		return exports instanceof Uint8Array ? Array.from(exports) : exports;
 	};
 	const file = path.join(this.context, "file.txt");
-	/** @type {Record<string, unknown>} */
+	/** @type {Record<string, LoadedValue>} */
 	const values = {};
 	for (const type of [
 		"asset",

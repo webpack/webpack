@@ -1,9 +1,8 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // The sync hook runs inside the async one's callback, where a throw would be
 // an unhandled rejection rather than this module's build error.

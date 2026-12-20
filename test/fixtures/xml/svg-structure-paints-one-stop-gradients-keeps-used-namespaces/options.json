@@ -1,6 +1,5 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true,
 		"removeUnusedSvgNamespaces": true,
@@ -10,13 +9,11 @@
 		"cleanupSvgStructure": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"collapseWhitespace": false,
 		"cleanupSvgStructure": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true,
 		"removeUnusedSvgNamespaces": true,

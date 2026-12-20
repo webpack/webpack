@@ -7,13 +7,15 @@ it("should report only this build's time, step 0", () => {
 
 	expect(hint).toBeDefined();
 
-	const ms = Number(/BurnPlugin \((\d+) ms/.exec(hint.message)[1]);
+	const [, ms, runs] = /BurnPlugin \((\d+) ms over (\d+) runs?\)/.exec(
+		hint.message
+	);
 	const { burned } = COMPILER.options.plugins.find(
 		(plugin) => "burned" in plugin
 	);
 
-	// Measured against this build's own burn, so a slow machine cancels out; a
-	// carried-over build would add a whole earlier burn (130 ms or more).
-	expect(ms).toBeGreaterThanOrEqual(Math.floor(burned));
-	expect(ms - burned).toBeLessThan(100);
+	expect(Number(ms)).toBeGreaterThanOrEqual(Math.floor(burned));
+	// Its `compilation` and `afterSeal` taps run once per build; a carried-over
+	// build doubles the count, which a stalled runner can't fake as time can.
+	expect(Number(runs)).toBe(2);
 });

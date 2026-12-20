@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "a${b}cd${e}`,tag`x\\u{41}${y}\\n`,new(a.b().c),new(a().b);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

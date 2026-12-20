@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";var n={get x(){return console.log(\"get\"),1}};console.log((n",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree rule --foo:, tool nothing",
+    "why": "At stylesheet scope `--foo:` is a malformed qualified-rule selector, not a custom property; css-tree retains the rule while webpack rejects it.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

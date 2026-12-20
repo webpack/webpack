@@ -248,9 +248,11 @@ describe("BasicEvaluatedExpression", () => {
 		const e = new BasicEvaluatedExpression();
 		expect(e.range).toBeUndefined();
 		e.setExpression(
-			/** @type {import("estree").Node & { range: [number, number] }} */ (
-				/** @type {unknown} */ ({ type: "Identifier", range: [3, 7] })
-			)
+			// a partial identifier, only its range is read
+			/** @type {import("estree").Node & { range: [number, number] }} */ ({
+				type: "Identifier",
+				range: [3, 7]
+			})
 		);
 		expect(e.range).toEqual([3, 7]);
 		// an explicit range always wins over the expression's

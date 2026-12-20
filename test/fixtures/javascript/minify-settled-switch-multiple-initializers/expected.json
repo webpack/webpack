@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "let i=2;console.log(2,i);",
+		"presets": [
+			"default"
+		],
+		"why": "After switch folding settles the value, a later pass propagates the remaining local literal 2 into its last read and removes its declaration."
+	}
+]

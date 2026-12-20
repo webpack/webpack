@@ -18,7 +18,8 @@ module.exports = {
 		parser: {
 			html: {
 				template() {
-					return 42;
+					// a number, not a string, on purpose: the case tests that error
+					return /** @type {string} */ (/** @type {unknown} */ (42));
 				}
 			}
 		}

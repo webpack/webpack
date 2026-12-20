@@ -7,11 +7,23 @@ const fs = require("fs");
 const path = require("path");
 const acorn = require("acorn");
 const ConcatenatedModule = require("../../lib/optimize/ConcatenatedModule");
+const { getAssetFile } = require("../../lib/util/identifier");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 /** @import Chunk from "../../lib/graph/Chunk.js" */
 /** @import Compilation from "../../lib/Compilation.js" */
 /** @import Module from "../../lib/module/Module.js" */
+/** @import { AnyNode as AstNode } from "acorn" */
+
+/**
+ * @template N
+ * @typedef {N extends AstNode ? N[keyof N] : never} FieldOf
+ */
+/**
+ * A node or what one of its fields holds: a child node, a list of them, or
+ * a leaf such as a name, a flag or a location.
+ * @typedef {AstNode | FieldOf<AstNode>} AstValue
+ */
 
 const JS_ASSET = /\.[cm]?js$/;
 // A specifier naming a place rather than a package: what webpack emitted is
@@ -27,8 +39,8 @@ const HAS_SCHEME = /^(?:[a-z][a-z0-9+\-.]*:|\/\/)/i;
 
 /**
  * Visits every node of an AST, arrays and nested objects included.
- * @param {EXPECTED_ANY} node any AST node, array of them, or neither
- * @param {(node: EXPECTED_ANY) => void} visit called once per node
+ * @param {AstValue} node any AST node, array of them, or neither
+ * @param {(node: AstNode) => void} visit called once per node
  * @returns {void}
  */
 const walk = (node, visit) => {
@@ -37,12 +49,18 @@ const walk = (node, visit) => {
 		for (const child of node) walk(child, visit);
 		return;
 	}
-	if (typeof node.type === "string") visit(node);
+	// What is no node — a regex's `{ pattern, flags }`, a template's
+	// `{ raw, cooked }`, a RegExp — holds no node either.
+	if (!("type" in node) || typeof node.type !== "string") return;
+	visit(node);
 	for (const key of Object.keys(node)) {
 		if (key === "type" || key === "loc" || key === "start" || key === "end") {
 			continue;
 		}
-		walk(node[key], visit);
+		walk(
+			/** @type {AstValue} */ (node[/** @type {keyof AstNode} */ (key)]),
+			visit
+		);
 	}
 };
 
@@ -50,18 +68,20 @@ const walk = (node, visit) => {
  * The string a `new URL(…, import.meta.url)` names, or nothing where it is built
  * rather than written out. Only that base is read: against any other one the
  * name says nothing about where the file this output emitted sits.
- * @param {EXPECTED_ANY} node the node to read
+ * @param {AstNode} node the node to read
  * @returns {string | undefined} the specifier
  */
 const urlSpecifierOf = (node) => {
 	if (node.type !== "NewExpression") return;
-	if (!node.callee || node.callee.name !== "URL") return;
+	const { callee } = node;
+	if (!callee || !("name" in callee) || callee.name !== "URL") return;
 	const [specifier, base] = node.arguments;
 	if (node.arguments.length !== 2) return;
 	if (!specifier || specifier.type !== "Literal") return;
 	if (typeof specifier.value !== "string") return;
 	if (!base || base.type !== "MemberExpression") return;
-	if (base.property.name !== "url") return;
+	const { property } = base;
+	if (!("name" in property) || property.name !== "url") return;
 	// `new.target` is a meta property too, so the two names are what tells the
 	// base a module url apart from one that says nothing about this output.
 	const { object } = base;
@@ -72,7 +92,7 @@ const urlSpecifierOf = (node) => {
 
 /**
  * The specifier an import node names, where it is written out rather than built.
- * @param {EXPECTED_ANY} node the node to read
+ * @param {AstNode} node the node to read
  * @returns {string | undefined} the specifier
  */
 const importSpecifierOf = (node) => {
@@ -95,7 +115,7 @@ const importSpecifierOf = (node) => {
  * @returns {string[] | undefined} every literal specifier it holds
  */
 const literalSpecifiersOf = (code) => {
-	/** @type {EXPECTED_ANY} */
+	/** @type {AstNode} */
 	let ast;
 	try {
 		ast = acorn.parse(code, {
@@ -168,9 +188,19 @@ const placeOf = (specifier, fromDirectory) => {
 const assetNamed = (place, assets) => {
 	/** @type {string | undefined} */
 	let best;
+	let bestLength = -1;
 	for (const asset of assets) {
-		if (place !== asset && !place.endsWith(`/${asset}`)) continue;
-		if (best === undefined || asset.length > best.length) best = asset;
+		// the file the emit writes, which folds `//` and a leading `/` as a URL does
+		const file = getAssetFile(asset) || asset;
+		if (place !== file && !place.endsWith(`/${file}`)) continue;
+		// on a tie, the name the file is written under beats a query alias of it
+		if (
+			file.length > bestLength ||
+			(file.length === bestLength && asset === file)
+		) {
+			best = asset;
+			bestLength = file.length;
+		}
 	}
 	return best;
 };
@@ -274,7 +304,7 @@ const emittedCode = (compilation, root, name) => {
  * @returns {string[]} findings, each already readable on its own
  */
 const checkAnalyzableConformance = (compilation) => {
-	const { outputOptions } = compilation;
+	const outputOptions = compilation.options.output;
 	// Only ESM output claims to be analyzable, and a build that errored emits
 	// whatever it got to rather than what it would have written out.
 	if (!outputOptions.module || compilation.errors.length > 0) return [];
@@ -311,45 +341,62 @@ const checkAnalyzableConformance = (compilation) => {
 	// did not reach says nothing.
 	let readEverything = true;
 
-	while (queue.length > 0) {
-		const name = /** @type {string} */ (queue.pop());
-		const code = emittedCode(compilation, root, name);
-		if (code === undefined) {
-			readEverything = false;
-			continue;
-		}
-		const specifiers = literalSpecifiersOf(code);
-		if (specifiers === undefined) {
-			readEverything = false;
-			continue;
-		}
-		const from = path.posix.dirname(name.split(path.sep).join("/"));
-		for (const specifier of specifiers) {
-			const named = placeOf(specifier, from);
-			if (named === undefined) continue;
-			const asset = assetNamed(named.place, assets);
-			if (asset === undefined) {
-				// A sibling compilation writes into the same directory, so the disk
-				// answers for names this one did not emit but the case still ships.
-				if (
-					named.inside &&
-					!fs.existsSync(path.join(root, ...named.place.split("/")))
-				) {
-					findings.push(`${name} names ${specifier}, which was not emitted`);
-				}
+	/**
+	 * Follows every literal specifier from the queued files until none is left.
+	 * @returns {void}
+	 */
+	const drain = () => {
+		while (queue.length > 0) {
+			const name = /** @type {string} */ (queue.pop());
+			const code = emittedCode(compilation, root, name);
+			if (code === undefined) {
+				readEverything = false;
 				continue;
 			}
-			if (!JS_ASSET.test(asset) || reached.has(asset)) continue;
-			reached.add(asset);
-			queue.push(asset);
+			const specifiers = literalSpecifiersOf(code);
+			if (specifiers === undefined) {
+				readEverything = false;
+				continue;
+			}
+			const from = path.posix.dirname(name.split(path.sep).join("/"));
+			for (const specifier of specifiers) {
+				const named = placeOf(specifier, from);
+				if (named === undefined) continue;
+				const asset = assetNamed(named.place, assets);
+				if (asset === undefined) {
+					// A sibling compilation writes into the same directory, so the disk
+					// answers for names this one did not emit but the case still ships.
+					if (
+						named.inside &&
+						!fs.existsSync(path.join(root, ...named.place.split("/")))
+					) {
+						findings.push(`${name} names ${specifier}, which was not emitted`);
+					}
+					continue;
+				}
+				if (!JS_ASSET.test(asset) || reached.has(asset)) continue;
+				reached.add(asset);
+				queue.push(asset);
+			}
 		}
+	};
+	drain();
+	// A file the build explained is an entry to a foreign bundler, so what it
+	// names literally is reached from there.
+	for (;;) {
+		for (const name of javascript) {
+			if (reached.has(name) || !isExplained(compilation, name)) continue;
+			reached.add(name);
+			queue.push(name);
+		}
+		if (queue.length === 0) break;
+		drain();
 	}
 
 	if (!readEverything) return findings;
 
 	const unexplained = [...javascript]
 		.filter((name) => !reached.has(name))
-		.filter((name) => !isExplained(compilation, name))
 		.sort();
 	if (unexplained.length > 0) {
 		findings.push(
@@ -369,6 +416,7 @@ const checkAnalyzableConformance = (compilation) => {
 const reportAnalyzableConformance = (subjects, expected = []) => {
 	/** @type {string[]} */
 	const lines = [];
+	/** @type {Set<RegExp>} */
 	const matched = new Set();
 	for (const { compilation, name } of subjects) {
 		for (const finding of checkAnalyzableConformance(compilation)) {

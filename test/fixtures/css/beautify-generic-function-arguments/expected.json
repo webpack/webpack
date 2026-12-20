@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Dimension 20px\"],[\"Comma ,\"],[\"Delim +\"],\" \",[\"Dimension 20px\"]",
+    "why": "Beautify operator layout joins a separated unary + argument after a comma."
+  }
+]

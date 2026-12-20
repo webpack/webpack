@@ -6,16 +6,17 @@ const {
 	MultiItemCache
 } = require("../../lib/cache/CacheFacade");
 
+/** @typedef {{ name: string }} ItemData */
+
 describe("MultiItemCache", () => {
 	it("throws when getting items from an empty Cache", () => {
 		const multiItemCache = new MultiItemCache(generateItemCaches(0));
 		// Asserts the error type rather than its text: JSC (Bun) words the
 		// "not a function" TypeError differently than V8.
 		expect(() =>
-			multiItemCache.get(
-				/** @type {EXPECTED_ANY} */ (
-					(/** @type {unknown} */ _) => /** @type {() => unknown} */ (_)()
-				)
+			multiItemCache.get((err, /** @type {ItemData | undefined} */ _result) =>
+				// @ts-expect-error called on purpose: no item answers, so `err` is undefined and calling it throws
+				err()
 			)
 		).toThrow(TypeError);
 	});
@@ -39,7 +40,7 @@ describe("MultiItemCache", () => {
 		const multiItemCache = new MultiItemCache(itemCaches);
 		const callback = (
 			/** @type {Error | null | undefined} */ err,
-			/** @type {unknown} */ res
+			/** @type {ItemData | undefined} */ res
 		) => {
 			expect(err).toBeNull();
 			expect(res).toBeInstanceOf(Object);
@@ -55,7 +56,7 @@ describe("MultiItemCache", () => {
 		let callbacks = 0;
 		const callback = (
 			/** @type {Error | null | undefined} */ err,
-			/** @type {unknown} */ res
+			/** @type {ItemData | undefined} */ res
 		) => {
 			expect(err).toBeNull();
 			expect(res).toBeUndefined();
@@ -85,10 +86,11 @@ describe("MultiItemCache", () => {
 
 	/**
 	 * @param {number} howMany how many generation
-	 * @param {() => EXPECTED_ANY=} dataGenerator data generator fn
-	 * @returns {EXPECTED_ANY[]} cache facades
+	 * @param {(() => ItemData | undefined)=} dataGenerator data generator fn
+	 * @returns {InstanceType<typeof ItemCacheFacade>[]} cache facades
 	 */
 	function generateItemCaches(howMany, dataGenerator) {
+		/** @type {InstanceType<typeof ItemCacheFacade>[]} */
 		const ret = [];
 		for (let i = 0; i < howMany; ++i) {
 			const name = `ItemCache${i}`;

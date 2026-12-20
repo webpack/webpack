@@ -55,12 +55,27 @@ Pitfalls that produced wrong conclusions here:
 
 Read the "emitted nothing" note first: a case whose build now errors contributes no bytes, which otherwise looks like an improvement. When the numbers moved, say what it reported in the PR.
 
+## Startup cost
+
+Every process starts cold, and loading code is most of that start, so pay only for what this input and these options use:
+
+- **Load on first use**: reach a module some inputs or options never need through one lazy accessor, not a top-of-file import.
+- **Keep cheap things light**: constants and option helpers callers need live apart from the heavy code that uses them.
+- **Turned-off work costs nothing**: build tables, regexes and closures on first use, not at load or construction.
+- **Prove it by counting** which modules a fresh process loads, not by timing it: CI's Module Loading report compares the counts with the base for each way webpack is used, and `yarn lint:module-loading` prints them and fails when a `lib/` file another package loads reaches `lib/index.js` (hand the package a function, not a path) or when using one language's syntax or minifier loads `lib/Compiler.js`.
+
 ## Keep instance shapes stable
 
 Initialize **every** instance field in the constructor — `undefined`/`null` for those first assigned later. A first assignment outside the constructor forces a V8 hidden-class (Shape) transition, splitting instances across shapes: inline caches go polymorphic/megamorphic (a hot read can cost ~2× at two shapes, more when megamorphic), and code optimized for the first shape deopts with `wrong map`. Never `delete` a field (dictionary mode); set it to `undefined`. One trailing field gains little, but the rule is uniform so reviewers needn't judge case by case — it's why `Dependency` sets all its `_loc*` slots up front. Deliberate symbol-keyed sparse slots are the documented exception.
+
+Adding a public (non-`_`) field to a class compiled into `types.d.ts` needs `yarn fix:special`: constructor order sets member order in the generated declarations.
 
 ## Dependency graph allocations
 
 Read optional dependency metadata with `getMetaIfExisting`; reserve `getMeta` for writes. Import and reexport conditions share closures per module graph. A shared condition reads the dependency from its connection, which `ModuleGraph.setResolvedModule` pairs with that condition. Keep these caches weak so they do not retain finished compilations.
 
 Star reexports store a prefix length into the module's shared star list, not a copy of every preceding dependency. Reading `otherStarExports` materializes its array for compatibility; serialization preserves compact lengths and still accepts older arrays. A star-reexport check reuses its assignment calculation for both hidden and conflicting names without caching across graph changes.
+
+Keep graph-query fast paths outside closure-heavy walkers. A nested callback capturing local state can allocate a function context even when an earlier branch returns. Check bytecode and allocations in a real build before moving that callback.
+
+Concatenated modules share identical reference strings within a single concatenation. Each source replacement retains its reference, so caching only the encoded export path still leaves a string per use. Key by the rendered text, not the identity of a plugin's mutable export path.

@@ -27,7 +27,7 @@ module.exports = {
 						test: /\.(?:[cm]?js|css)(\?.*)?$/i,
 						minify: [jsMinify, cssMinify],
 						minimizerOptions: [{ compress: { passes: 2 } }, {}]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

@@ -102,12 +102,12 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a_namespaceFn = () => {
+const a_namespaceFn = () => {
 	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-var b_namespaceFn = () => {
+const b_namespaceFn = () => {
 	return __webpack_require__(\\"./b.js\\");
 };
 
@@ -119,8 +119,8 @@ var order_default = /*#__PURE__*/__webpack_require__.n(order);
 // the previous one
 
 
-(a_namespaceFn())
-;(b_namespaceFn())
+(a_namespaceFn(1))
+;(b_namespaceFn(1))
 
 ;
 
@@ -239,12 +239,12 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a_namespaceFn = () => {
+const a_namespaceFn = () => {
 	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-var b_namespaceFn = () => {
+const b_namespaceFn = () => {
 	return __webpack_require__(\\"./b.js\\");
 };
 
@@ -256,8 +256,8 @@ var order_default = /*#__PURE__*/__webpack_require__.n(order);
 // the previous one
 
 
-(a_namespaceFn())
-;(b_namespaceFn())
+(a_namespaceFn(1))
+;(b_namespaceFn(1))
 
 ;
 
@@ -376,12 +376,12 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a_namespaceFn = () => {
+const a_namespaceFn = () => {
 	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-var b_namespaceFn = () => {
+const b_namespaceFn = () => {
 	return __webpack_require__(\\"./b.js\\");
 };
 
@@ -393,8 +393,8 @@ var order_default = /*#__PURE__*/__webpack_require__.n(order);
 // the previous one
 
 
-(a_namespaceFn())
-;(b_namespaceFn())
+(a_namespaceFn(1))
+;(b_namespaceFn(1))
 
 ;
 
@@ -513,12 +513,12 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a_namespaceFn = () => {
+const a_namespaceFn = () => {
 	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-var b_namespaceFn = () => {
+const b_namespaceFn = () => {
 	return __webpack_require__(\\"./b.js\\");
 };
 
@@ -530,8 +530,8 @@ var order_default = /*#__PURE__*/__webpack_require__.n(order);
 // the previous one
 
 
-(a_namespaceFn())
-;(b_namespaceFn())
+(a_namespaceFn(1))
+;(b_namespaceFn(1))
 
 ;
 

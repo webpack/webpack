@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigTestCases lazy-barrel bare-import bare-import should compile: development 1`] = `
+"./index.js
+├─ ./lib [raw] [lazy]
+├─ ./lib/shared.js [raw] [lazy]
+├─ ./lib/unread.js
+├─ (a) ./lib/a.js [barrel]
+│  ├─ ./dep-a.js [raw] [lazy]
+│  └─ (shared) ./lib/shared.js
+└─ ./pure.js
+   └─ ./lib/dep-pure.js [raw] [lazy]"
+`;
+
+exports[`ConfigTestCases lazy-barrel bare-import bare-import should compile: production 1`] = `
+"./index.js
+├─ ./lib [raw] [lazy]
+├─ ./lib/shared.js [raw] [lazy]
+├─ ./lib/unread.js
+├─ (a) ./lib/a.js [barrel]
+│  ├─ ./dep-a.js [raw] [lazy]
+│  └─ (shared) ./lib/shared.js
+└─ ./pure.js
+   └─ ./lib/dep-pure.js [raw] [lazy]"
+`;

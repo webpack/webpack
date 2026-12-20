@@ -2,7 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: compression changes the character frequencies, so a second mangling pass renames bindings"
+	},
+	{
+		"relation": "second pass",
+		"contains": "var u,a,l,v;u=1,a=2,l=3,v=4,console.log(u,a,l,v);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

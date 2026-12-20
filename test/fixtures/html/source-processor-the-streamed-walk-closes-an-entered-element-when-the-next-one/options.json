@@ -1,0 +1,10 @@
+[
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "closed"
+		}
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\"))",
+		"presets": [
+			"default"
+		],
+		"why": "Retaining the array-returning singleton method leaves its call through the object property. Reanalysis removes the object wrapper and preserves argument evaluation."
+	}
+]

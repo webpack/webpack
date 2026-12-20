@@ -7,7 +7,8 @@
 				"firefox 130",
 				"safari 18"
 			]
-		}
+		},
+		"behavior": true
 	},
 	{
 		"mode": "minify",

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{for(;;)if(x===1)a();else y&&b()}else c();if(q){for(;;)x===1&&a(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

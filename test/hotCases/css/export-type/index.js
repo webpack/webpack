@@ -2,7 +2,7 @@ import textStyle from "./text.css";
 
 it("should handle HMR for exportType", async function (done) {
 	expect(typeof textStyle).toBe("string");
-	expect(textStyle).toContain("color: red");
+	expect(textStyle).toMatch(/color:\s*red/);
 	expect(textStyle).toContain("text-class");
 	expect(textStyle).toContain("imported-class");
 

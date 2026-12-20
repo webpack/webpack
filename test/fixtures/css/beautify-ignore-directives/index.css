@@ -1,0 +1,21 @@
+/* format-ignore */
+a   ,b {color:    RED; content: "a:b,c";}
+/* format-ignore */
+@media   (min-width:1px) {a {padding:0   1px;}}
+a {
+  /* format-ignore */
+  thing:     func( one,two );
+  normal:func( one,two );
+  /* format-ignore */
+  color:
+    RED;
+  content: "/* format-ignore */";
+  color:var(--x, /* format-ignore */ red);
+  /* format-ignore */
+  /* ordinary */
+  padding:0   1px;
+}
+a {
+  /* format-ignore */
+  bad:"bad
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only: o -> t",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  },
+  {
+    "relation": "second pass",
+    "contains": ";shouldUseRelativeAssetPaths&&{publicPath:Array(cssFilename.split(\"/\")",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: expression statements made adjacent by compression retain a semicolon that another pass joins into a comma sequence"
+  }
+]

@@ -1,7 +1,10 @@
 "use strict";
 
 const check = require("./check");
-const schema = /** @type {EXPECTED_ANY} */ (require("./loader.options.json"));
+
+/** @import { Schema } from "schema-utils" */
+
+const schema = /** @type {Schema} */ (require("./loader.options.json"));
 
 // Names itself in the errors rather than by the schema title
 /** @type {import("../../../../").LoaderDefinition<{ name: string }>} */

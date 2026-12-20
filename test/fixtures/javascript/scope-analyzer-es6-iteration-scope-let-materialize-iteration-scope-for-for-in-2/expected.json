@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": ",j:o,k:l}in i)console.lo",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so a second pass renames, and a pattern's property whose name then matches its key prints as a shorthand"
+	}
+]

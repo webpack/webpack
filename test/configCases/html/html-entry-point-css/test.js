@@ -6,7 +6,7 @@ const readFile = (name) =>
 
 it("should emit page.html with a <link> pointing to the bundled CSS chunk", () => {
 	const extracted = readFile("page.html");
-	expect(extracted).toMatchSnapshot();
+	expect(readFile("page.html")).toMatchSnapshot();
 	// Original `./style.css` was rewritten away.
 	expect(extracted).not.toContain('href="./style.css"');
 	// The `<link rel="stylesheet">` points at the emitted CSS chunk.

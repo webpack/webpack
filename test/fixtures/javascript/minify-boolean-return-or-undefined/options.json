@@ -1,0 +1,19 @@
+[
+	{
+		"compress": {
+			"defaults": false,
+			"booleans": true,
+			"comparisons": true,
+			"conditionals": true,
+			"dead_code": true,
+			"evaluate": true,
+			"if_return": true,
+			"sequences": true,
+			"side_effects": true,
+			"unused": true
+		},
+		"mangle": false,
+		"mode": "minify",
+		"behavior": true
+	}
+]

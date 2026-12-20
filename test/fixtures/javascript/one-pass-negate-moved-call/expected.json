@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";(function(){!function(o){o.x||console.log(o)}",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: helper movement leaves an outer zero-argument IIFE around the remaining call. A second pass removes that wrapper."
+	}
+]

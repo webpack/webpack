@@ -1,0 +1,21 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "Unexpected token",
+    "presets": [
+      "default",
+      "format",
+      "beautify"
+    ],
+    "why": "known bug: the ordinary property-name printer unquotes numeric-string import attribute keys, emitting illegal with{0:...} and with{33333:...} clauses"
+  },
+  {
+    "relation": "meaning",
+    "contains": "ImportDeclaration specifiers[(ImportDefaultSpecifier",
+    "presets": [
+      "format",
+      "beautify"
+    ],
+    "why": "known bug: the ordinary property-name printer unquotes numeric-string import attribute keys, emitting illegal with{0:...} and with{33333:...} clauses"
+  }
+]

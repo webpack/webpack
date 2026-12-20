@@ -817,6 +817,19 @@ Object {
     "multiple": false,
     "simpleType": "string",
   },
+  "experiments-build-http-max-size": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).",
+        "multiple": false,
+        "path": "experiments.buildHttp.maxSize",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).",
+    "multiple": false,
+    "simpleType": "number",
+  },
   "experiments-build-http-proxy": Object {
     "configs": Array [
       Object {
@@ -1131,6 +1144,19 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "experiments-threads-idle-memory-limit": Object {
+    "configs": Array [
+      Object {
+        "description": "After a call, retire a thread whose heap exceeds this limit; \`0\` retires after every call and values up to \`1\` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.",
+        "multiple": false,
+        "path": "experiments.threads.idleMemoryLimit",
+        "type": "number",
+      },
+    ],
+    "description": "After a call, retire a thread whose heap exceeds this limit; \`0\` retires after every call and values up to \`1\` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.",
+    "multiple": false,
+    "simpleType": "number",
+  },
   "experiments-threads-max": Object {
     "configs": Array [
       Object {
@@ -1144,16 +1170,55 @@ Object {
     "multiple": false,
     "simpleType": "number",
   },
-  "experiments-threads-max-retries": Object {
+  "experiments-threads-resource-limits-code-range-size-mb": Object {
     "configs": Array [
       Object {
-        "description": "Times a call whose thread exits (out of memory, \`process.exit\`) is sent to another thread; after that it runs on the main thread and the error is logged, so the build does not fail. Defaults to \`3\`.",
+        "description": "Maximum code range size in megabytes.",
         "multiple": false,
-        "path": "experiments.threads.maxRetries",
+        "path": "experiments.threads.resourceLimits.codeRangeSizeMb",
         "type": "number",
       },
     ],
-    "description": "Times a call whose thread exits (out of memory, \`process.exit\`) is sent to another thread; after that it runs on the main thread and the error is logged, so the build does not fail. Defaults to \`3\`.",
+    "description": "Maximum code range size in megabytes.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-max-old-generation-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum V8 old-generation heap size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.maxOldGenerationSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum V8 old-generation heap size in megabytes.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-max-young-generation-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum V8 young-generation heap size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.maxYoungGenerationSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum V8 young-generation heap size in megabytes.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-stack-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum V8 stack size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.stackSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum V8 stack size in megabytes.",
     "multiple": false,
     "simpleType": "number",
   },
@@ -4840,6 +4905,23 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "module-parser-javascript-auto-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript/auto.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
+  },
   "module-parser-javascript-auto-commonjs": Object {
     "configs": Array [
       Object {
@@ -6081,6 +6163,23 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "module-parser-javascript-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
+  },
   "module-parser-javascript-commonjs": Object {
     "configs": Array [
       Object {
@@ -6180,6 +6279,23 @@ Object {
     "description": "Enable/disable special handling for browserify bundles.",
     "multiple": false,
     "simpleType": "boolean",
+  },
+  "module-parser-javascript-dynamic-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript/dynamic.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
   },
   "module-parser-javascript-dynamic-commonjs": Object {
     "configs": Array [
@@ -7564,6 +7680,23 @@ Object {
     "description": "Enable/disable special handling for browserify bundles.",
     "multiple": false,
     "simpleType": "boolean",
+  },
+  "module-parser-javascript-esm-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript/esm.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
   },
   "module-parser-javascript-esm-commonjs": Object {
     "configs": Array [
@@ -10922,6 +11055,19 @@ Object {
     "description": "A glob pattern matched against a path, using \`/\` as path separator on every OS; a \`!\` prefix excludes what it matches.",
     "multiple": true,
     "simpleType": "string",
+  },
+  "module-rules-threads": Object {
+    "configs": Array [
+      Object {
+        "description": "Whether this rule's loader chain runs in a worker thread when \`experiments.threads\` is on (default: false). Set \`true\` to move the chain off the main thread; a later matching rule can set it back to \`false\`.",
+        "multiple": true,
+        "path": "module.rules[].threads",
+        "type": "boolean",
+      },
+    ],
+    "description": "Whether this rule's loader chain runs in a worker thread when \`experiments.threads\` is on (default: false). Set \`true\` to move the chain off the main thread; a later matching rule can set it back to \`false\`.",
+    "multiple": true,
+    "simpleType": "boolean",
   },
   "module-rules-type": Object {
     "configs": Array [
@@ -16077,6 +16223,19 @@ Object {
       },
     ],
     "description": "The environment supports top-level await ('await x' at the top level of a module).",
+    "multiple": false,
+    "simpleType": "boolean",
+  },
+  "output-environment-uint8-array-from-base64": Object {
+    "configs": Array [
+      Object {
+        "description": "The environment supports \`Uint8Array.fromBase64()\`.",
+        "multiple": false,
+        "path": "output.environment.uint8ArrayFromBase64",
+        "type": "boolean",
+      },
+    ],
+    "description": "The environment supports \`Uint8Array.fromBase64()\`.",
     "multiple": false,
     "simpleType": "boolean",
   },

@@ -1,0 +1,7 @@
+[
+  {
+    "mode": "beautify",
+    "dialect": "gfm",
+    "behavior": true
+  }
+]

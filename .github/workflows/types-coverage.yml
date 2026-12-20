@@ -2,7 +2,6 @@ name: Types Coverage
 
 on:
   pull_request:
-    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,9 +19,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -36,11 +36,19 @@ jobs:
       - name: Generate the declarations the type check reads
         run: yarn fix:special
 
-      # The escape-hatch counts compare with the pull request's base commit.
+      # The merge ref can advance while a run waits for a runner. Its first
+      # parent is the base actually tested; the event's base SHA can be older.
+      - name: Read the tested base commit
+        id: base
+        run: |
+          tested_base_sha="$(git rev-parse HEAD^1)"
+          echo "sha=$tested_base_sha" >> "$GITHUB_OUTPUT"
+
+      # The escape-hatch counts compare with the tested merge's base commit.
       - name: Fetch the base commit
         run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
 
       # The same script, run on the base commit's tree, counts its untyped identifiers.
       - name: Collect the base commit's untyped identifiers
@@ -49,17 +57,22 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/base/node_modules"
           node tooling/type-coverage.js --root "$RUNNER_TEMP/base" > /dev/null
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
 
       # Renders the report too: overall typed lines, the escape hatches, `any` and
       # untyped identifiers this pull request adds or removes, and the files that still have some.
+      # Fails when the pull request adds an untyped identifier or a `Function`.
       - name: Collect types coverage
         run: node tooling/type-coverage.js --base "$BASE_SHA" --base-counts "$RUNNER_TEMP/base/coverage/type-counts.json"
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
 
+      # Still publish when collection failed on an untyped increase: the script
+      # already wrote the reports, and the commenter needs them.
       - name: Mark the report for the commenter
+        if: success() || failure()
         run: |
+          test -f coverage/types-coverage.md || exit 0
           {
             echo "<!-- types-coverage-report -->"
             cat coverage/types-coverage.md
@@ -69,6 +82,7 @@ jobs:
       # `pr-reports.yml` puts this in the pull request's one report comment,
       # from the base repository's context: a fork's token is read-only.
       - name: Upload the report for the pull request comment
+        if: (success() || failure()) && hashFiles('types-coverage-report.md') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pr-report-types-coverage

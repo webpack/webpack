@@ -1,8 +1,11 @@
 [
 	{
-		"print": "xmlMinify",
-		"css": {
-			"convertLengthUnits": true
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"convertLengthUnits": true
+			}
 		}
 	}
 ]

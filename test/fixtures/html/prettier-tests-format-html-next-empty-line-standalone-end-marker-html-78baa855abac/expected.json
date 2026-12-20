@@ -1,0 +1,22 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "href=#1231231231231231312313123213123123123123",
+    "why": "Known optimizer gap: empty div separators survive beside span siblings removed in the same pass, then disappear after reparsing.",
+    "presets": [
+      "aggressive",
+      "embedded",
+      "embedded+legacy"
+    ]
+  },
+  {
+    "relation": "idempotence",
+    "contains": "<div>\n      -> ",
+    "why": "Known optimizer gap: cut variants retain empty div separators until their removed span siblings are absent on a second parse.",
+    "presets": [
+      "aggressive",
+      "embedded",
+      "embedded+legacy"
+    ]
+  }
+]

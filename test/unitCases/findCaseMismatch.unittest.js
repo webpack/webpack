@@ -8,16 +8,14 @@ const {
 	readdirFresh
 } = require("../../lib/module/findCaseMismatch");
 
-/** @import { InputFileSystem } from "../../lib/fs/fs" */
+/** @import { InputFileSystem, ReaddirStringCallback } from "../../lib/fs/fs" */
 
 /**
  * @param {Record<string, string>} files volume contents
  * @returns {InputFileSystem} a case-sensitive in-memory file system
  */
 const createFileSystem = (files) =>
-	/** @type {InputFileSystem} */ (
-		/** @type {unknown} */ (createFsFromVolume(Volume.fromJSON(files)))
-	);
+	/** @type {InputFileSystem} */ (createFsFromVolume(Volume.fromJSON(files)));
 
 describe("module/findCaseMismatch", () => {
 	describe("findCaseMismatch", () => {
@@ -96,18 +94,18 @@ describe("module/findCaseMismatch", () => {
 		it("gives up when the walk reaches the file system root", (done) => {
 			// memfs always has a readable '/', so only a file system that reads
 			// nothing at all lets the walk run out of parents
-			const fs = /** @type {InputFileSystem} */ (
-				/** @type {unknown} */ ({
+			const fs = /** @type {InputFileSystem} */ ({
+				readdir: /** @type {InputFileSystem["readdir"]} */ (
 					/**
 					 * @param {string} directory directory
-					 * @param {(err: Error) => void} callback callback
+					 * @param {ReaddirStringCallback} callback callback
 					 * @returns {void}
 					 */
-					readdir(directory, callback) {
+					(directory, callback) => {
 						callback(new Error(`ENOENT: ${directory}`));
 					}
-				})
-			);
+				)
+			});
 			findCaseMismatch(fs, "/app/src/filename.js", (mismatch) => {
 				expect(mismatch).toBeUndefined();
 				done();
@@ -188,11 +186,11 @@ describe("module/findCaseMismatch", () => {
 		it("lists an entry added after the cache read the directory", (done) => {
 			const volume = Volume.fromJSON({ "/lib/a.js": "" });
 			const fs = /** @type {InputFileSystem} */ (
-				/** @type {unknown} */ (
-					new CachedInputFileSystem(
-						/** @type {EXPECTED_ANY} */ (createFsFromVolume(volume)),
-						60000
-					)
+				new CachedInputFileSystem(
+					/** @type {ConstructorParameters<typeof CachedInputFileSystem>[0]} */ (
+						createFsFromVolume(volume)
+					),
+					60000
 				)
 			);
 			fs.readdir("/lib", () => {

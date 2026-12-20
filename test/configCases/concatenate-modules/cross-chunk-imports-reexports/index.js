@@ -26,4 +26,11 @@ it("should link re-exported modules and export only what other chunks read", () 
 	expect(exported).toBe(
 		"export { x as $0x, y as $0y, ns_namespaceObject as $1, n1 as $1n1, n2 as $1n2, p as $2p, q as $2q };"
 	);
+	// only page-a imports effect-barrel-a.js, so it stays in page-a's concatenation
+	const pageA = fs.readFileSync(
+		path.join(__dirname, "chunks", "page-a.chunk.mjs"),
+		"utf-8"
+	);
+	expect(pageA).not.toContain('from "./page-a.chunk.mjs"');
+	expect(pageA).toContain("./page-a.js + 1 modules");
 });

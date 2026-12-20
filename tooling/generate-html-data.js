@@ -111,7 +111,7 @@ const SOURCE_VERSIONS = [
 ].join(", ");
 
 /** @typedef {Record<string, string[] | null>} AttributeScopes attribute name -> the elements it applies to, `null` when global */
-/** @typedef {{ boolean: AttributeScopes, url: AttributeScopes, integer: AttributeScopes, signedInteger: string[], tokenList: AttributeScopes, eventHandler: AttributeScopes }} ReflectTables */
+/** @typedef {{ attributes: AttributeScopes, boolean: AttributeScopes, url: AttributeScopes, integer: AttributeScopes, signedInteger: string[], tokenList: AttributeScopes, eventHandler: AttributeScopes }} ReflectTables */
 
 /**
  * Distill webref's HTML IDL into the reflected-attribute facts this generator
@@ -188,6 +188,7 @@ const distill = (idl, elements) => {
 
 	/** @type {{ [group: string]: { [attribute: string]: string[] | null } }} */
 	const out = {
+		attributes: {},
 		boolean: {},
 		url: {},
 		integer: {},
@@ -214,6 +215,13 @@ const distill = (idl, elements) => {
 			const on = elementsFor(iface);
 			if (on.size === 0) continue;
 			const isGlobal = [...globalElements].every((e) => on.has(e));
+			if (isGlobal) {
+				out.attributes[attribute] = null;
+			} else if (out.attributes[attribute] !== null) {
+				out.attributes[attribute] = [
+					...new Set([...(out.attributes[attribute] || []), ...on])
+				].sort();
+			}
 			const group = isEventHandler
 				? "eventHandler"
 				: type === "boolean"
@@ -257,6 +265,7 @@ const distill = (idl, elements) => {
 		return sorted;
 	};
 	return {
+		attributes: byName(out.attributes),
 		boolean: byName(out.boolean),
 		url: byName(out.url),
 		integer: byName(out.integer),
@@ -462,6 +471,16 @@ const REFERRER_POLICY_KEYWORDS =
 // Everything the IDL cannot state, each with why. The generator asserts that no
 // entry here is also derivable, so one becoming so is a signal to delete it.
 const SUPPLEMENT = {
+	// These content attributes have no reflecting member in HTML's IDL.
+	// The global attributes belong to DOM, CSSOM and ARIA instead.
+	attributes: {
+		charset: ["meta", "script"],
+		id: null,
+		class: null,
+		slot: null,
+		role: null,
+		style: null
+	},
 	// `[CEReactions] attribute boolean async` carries no `Reflect`: the
 	// force-async flag makes it more than a reflection.
 	boolean: {
@@ -536,9 +555,11 @@ const merge = (derived, supplement, group) => {
 	return [...out].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 };
 
-const reflect = distill(
-	fs.readFileSync(IDL_PATH, "utf8"),
-	JSON.parse(fs.readFileSync(ELEMENTS_PATH, "utf8"))
+/** @type {{ elements: { name: string, interface?: string }[] }} */
+const htmlElements = JSON.parse(fs.readFileSync(ELEMENTS_PATH, "utf8"));
+const reflect = distill(fs.readFileSync(IDL_PATH, "utf8"), htmlElements);
+const attributes = new Map(
+	merge(reflect.attributes, SUPPLEMENT.attributes, "attributes")
 );
 const booleans = merge(reflect.boolean, SUPPLEMENT.boolean, "boolean");
 const urls = merge(reflect.url, SUPPLEMENT.url, "url");
@@ -560,6 +581,20 @@ const signed = [
 // No supplement: every event handler content attribute is an IDL member of an
 // event handler type, so the extraction states the whole table.
 const eventHandlers = Object.entries(reflect.eventHandler);
+
+// Every typed content-attribute table also states where its name is known.
+// Some attributes lack a reflecting IDL member but still have HTML syntax.
+for (const table of [booleans, urls, integers, tokenLists, eventHandlers]) {
+	for (const [name, on] of table) {
+		const current = attributes.get(name);
+		attributes.set(
+			name,
+			current === null || on === null
+				? null
+				: [...new Set([...(current || []), ...on])].sort()
+		);
+	}
+}
 
 // The heading names, shared by every table that names them rather than copied
 // into each — two lists of the same six drift apart.
@@ -2303,8 +2338,8 @@ const PARSER_TABLES = [
 	[
 		"JSON_SCRIPT_TYPES",
 		"set",
-		"`<script>` bodies that are JSON: the two dedicated types plus any `+json` subtype (`application/ld+json`).",
-		["application/json", "importmap", "speculationrules"]
+		"`<script>` bodies that are JSON, including current and legacy import maps, plus any `+json` subtype (`application/ld+json`).",
+		["application/json", "importmap", "systemjs-importmap", "speculationrules"]
 	],
 	[
 		"TEMPLATE_START_TAG_MODES",
@@ -2590,7 +2625,7 @@ const PARSER_TABLES = [
 	[
 		"REDUNDANT_TYPE_ATTRIBUTES",
 		"byElement",
-		'element -> attribute -> the value that states the element\'s own default, for `removeRedundantAttributes: "smart"` (the default). Grouped by element so the printer gates on one lookup for an element no entry names, which is nearly every attribute it prints. Only markers on elements that render nothing, so no rule that styles the page stops applying — unlike `input[type=text]`, which is why that tier is separate. A `querySelector` naming one of these can still tell it went. `media` defaults to `all`. `<script charset>` is not here: it decides how a classic script is decoded, so the printer drops a UTF-8 one only on a document that declares UTF-8 itself. Matched ASCII-case-insensitively, unlike `@swc/html`, which lowercases `type` but not `media`. `<script type>` is not here — its redundant values are `JAVASCRIPT_SCRIPT_TYPES` minus the empty and `module` spellings, which mean something.',
+		'element -> attribute -> the value that states the element\'s own default, for `removeRedundantAttributes: "smart"` (the default). Grouped by element so the printer gates on one lookup for an element no entry names, which is nearly every attribute it prints. Only markers on elements that render nothing, so no rule that styles the page stops applying — unlike `input[type=text]`, which is why that tier is separate. A `querySelector` naming one of these can still tell it went. `media` defaults to `all`. `<script charset>` is not here: it decides how a classic script is decoded, so the printer drops a UTF-8 one only on a document that declares UTF-8 itself. Matched ASCII-case-insensitively, unlike `@swc/html`, which lowercases `type` but not `media`. `<script type>` is not here — its redundant values are `JAVASCRIPT_SCRIPT_TYPES` minus the empty and `module` spellings, which mean something, and goes only where the `language` read in its place names JavaScript too.',
 		[
 			["style type", "text/css"],
 			["link type", "text/css"],
@@ -2799,10 +2834,8 @@ const byElementLiteral = (entries, asSet = false) => {
 		const space = key.indexOf(" ");
 		const element = key.slice(0, space);
 		const existing = grouped.get(element);
-		const attribute = /** @type {[string, string]} */ ([
-			key.slice(space + 1),
-			mapped
-		]);
+		/** @type {[string, string]} */
+		const attribute = [key.slice(space + 1), mapped];
 		if (existing === undefined) grouped.set(element, [attribute]);
 		else existing.push(attribute);
 	}
@@ -2881,10 +2914,14 @@ const parserTable = ([name, kind, doc, items]) => {
 // generated one so it passes `lint:spellcheck` too. The event handler names
 // join it there from the extraction, so a new one needs no edit here.
 // cspell:ignore advasoft altglyph altglyphdef altglyphitem animatecolor animatemotion animatetransform arcrole aswedit attributename attributetype basefrequency baseprofile bgsound calcmode clippathunits contenteditable diffuseconstant enterkeyhint fedropshadow filterunits formenctype formmethod formtarget glyphref gradienttransform gradientunits hotjava hotmetal inputmode jscript kernelmatrix kernelunitlength keypoints keysplines keytimes limitingconeangle livescript markerheight markerwidth maskcontentunits maskunits metrius mtext numoctaves pathlength patterncontentunits patterntransform patternunits pointsatx pointsaty pointsatz preservealpha primitiveunits refx refy repeatcount repeatdur requiredextensions requiredfeatures silmaril softquad specularconstant specularexponent startoffset stddeviation stitchtiles surfacescale systemlanguage tablevalues targetx targety textlength viewbox viewtarget webtechs writingsuggestions xchannelselector ychannelselector
+// cspell:ignore bgcolor charoff codetype customelementregistry multicol shadowrootcustomelementregistry
 const CSPELL_IGNORE =
+	"bgcolor charoff codetype customelementregistry multicol shadowrootcustomelementregistry " +
 	"advasoft altglyph altglyphdef altglyphitem animatecolor animatemotion animatetransform arcrole aswedit attributename attributetype basefrequency baseprofile bgsound calcmode clippathunits contenteditable diffuseconstant enterkeyhint fedropshadow filterunits formenctype formmethod formtarget glyphref gradienttransform gradientunits hotjava hotmetal inputmode jscript kernelmatrix kernelunitlength keypoints keysplines keytimes limitingconeangle livescript markerheight markerwidth maskcontentunits maskunits metrius mtext numoctaves pathlength patterncontentunits patterntransform patternunits pointsatx pointsaty pointsatz preservealpha primitiveunits refx refy repeatcount repeatdur requiredextensions requiredfeatures silmaril softquad specularconstant specularexponent startoffset stddeviation stitchtiles surfacescale systemlanguage tablevalues targetx targety textlength viewbox viewtarget webtechs writingsuggestions xchannelselector ychannelselector";
 
 const EXPORT_NAMES = [
+	"HTML_ATTRIBUTES",
+	"HTML_ELEMENTS",
 	"BOOLEAN_ATTRIBUTES",
 	"COMMA_LIST_ATTRIBUTES",
 	"DOM_TOKEN_LIST_ATTRIBUTES",
@@ -2910,7 +2947,6 @@ const source = `/*
 	MIT License https://www.opensource.org/licenses/mit-license.php
 	Author sheo13666q @sheo13666q
 */
-
 "use strict";
 
 // GENERATED by tooling/generate-html-data.js — do not edit.
@@ -2919,6 +2955,19 @@ const source = `/*
 	.join(" ")}
 // Reflected-attribute tables from ${REFLECT_SOURCE}; everything else is the
 // generator's SUPPLEMENT, which carries the spec facts no dataset states.
+
+/**
+ * Element names defined by the HTML specification, including obsolete ones.
+ * @type {Set<string>}
+ */
+const HTML_ELEMENTS = ${setLiteral(htmlElements.elements.map((element) => element.name))};
+
+/**
+ * Known HTML attribute names and their element scopes, from reflection and
+ * the content attributes without a reflecting member.
+ * @type {Map<string, Set<string> | null>}
+ */
+const HTML_ATTRIBUTES = ${mapLiteral([...attributes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))};
 
 /**
  * An "adjust … name" table: each name under the lowercase spelling the tokenizer
@@ -3140,11 +3189,12 @@ const renderEntities = (entities) => {
 // Null-prototype, so \`&toString;\` cannot reach an inherited \`Object.prototype\`
 // key and read back as a matched reference.
 
+/** @type {Readonly<Record<string, string>>} */
 // prettier-ignore
 // cspell:disable-next-line
-const HTML_ENTITIES = /** @type {Readonly<Record<string, string>>} */ (Object.freeze(Object.assign(Object.create(null), ${entityLiteral(
+const HTML_ENTITIES = Object.freeze(Object.assign(Object.create(null), ${entityLiteral(
 		map
-	)})));
+	)}));
 // #endregion
 `;
 };

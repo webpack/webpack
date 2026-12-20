@@ -1,0 +1,7 @@
+details[open] {}
+@media print {}
+@supports (display:grid) {}
+@layer empty {}
+@keyframes pulse { from {} 50% {} to {} }
+.parent { & > .child {} @media screen {} }
+.comment-only { /* note */ }

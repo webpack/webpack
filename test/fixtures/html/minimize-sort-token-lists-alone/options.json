@@ -1,7 +1,10 @@
 [
 	{
-		"print": "htmlMinify",
-		"normalizeListAttributes": false,
-		"sortTokenLists": true
+		"mode": "minify",
+		"transforms": {
+			"normalizeListAttributes": false
+		},
+		"sortTokenLists": true,
+		"behavior": true
 	}
 ]

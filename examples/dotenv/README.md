@@ -104,7 +104,9 @@ console.log("Config:", JSON.stringify(config, null, 2));
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	mode: "production",

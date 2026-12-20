@@ -6,7 +6,7 @@ it("should work", (done) => {
 
 	if (typeof document !== "undefined") {
 		const style = getComputedStyle(document.body);
-		expect(style.getPropertyValue("background")).toBe(" red");
+		expect(style.getPropertyValue("background")).toBe("red");
 	}
 
 	expect(styles.foo).toBe("style_modules_css-foo");
@@ -16,7 +16,7 @@ it("should work", (done) => {
 
 		if (typeof document !== "undefined") {
 			const style = getComputedStyle(document.body);
-			expect(style.getPropertyValue("color")).toBe(" blue");
+			expect(style.getPropertyValue("color")).toBe("blue");
 		}
 
 		import(/* webpackPrefetch: true */ "./style2.modules.css").then((x) => {

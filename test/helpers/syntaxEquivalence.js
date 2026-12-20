@@ -226,9 +226,18 @@ const benchmarkDocuments = (minify) => {
 /** @typedef {{ facets: Record<string, string[]>, styles: string[] }} Facets */
 
 /**
+ * What an IDL member an attribute reflects through reads back: a string, a
+ * number or a boolean, a token list, a style, an element it names, or an event
+ * handler.
+ * @typedef {string | number | boolean | null | undefined | DOMTokenList | CSSStyleDeclaration | Element | ((event: Event) => void)} ReflectedValue
+ */
+/** @typedef {Element & Record<string, ReflectedValue>} ReflectingElement */
+/** @typedef {typeof window & { __eq: PageHelpers }} HelpedWindow */
+
+/**
  * @typedef {object} PageHelpers
  * @property {(html: string, relax?: Relaxation[]) => Facets} htmlFacets everything a page's DOM is made of, with the rewrites `relax` names set aside
- * @property {(tagName: string, attribute: string, value: string | null) => [string | undefined, unknown]} probeReflection the IDL member an attribute reflects, and its value
+ * @property {(tagName: string, attribute: string, value: string | null) => [string | undefined, ReflectedValue]} probeReflection the IDL member an attribute reflects, and its value
  * @property {(value: string) => string} canonical a value under the one name the spec gives it
  * @property {(value: string) => string} paintedColors a value with every color it holds painted
  * @property {(list: string) => string} unquoteFamilies a font family list with every name the bare spelling also names left unquoted
@@ -624,9 +633,7 @@ const installHelpers = (generics) => {
 		// What it does is the render tier's to compare, in the page it styles.
 		if (name === "style") return "";
 		const property = reflectionOf(node, name);
-		const properties = /** @type {Record<string, unknown>} */ (
-			/** @type {unknown} */ (node)
-		);
+		const properties = /** @type {ReflectingElement} */ (node);
 		const reflected = property === undefined ? undefined : properties[property];
 		if (typeof reflected === "boolean") return "";
 		if (typeof reflected === "number") return String(reflected);
@@ -765,12 +772,10 @@ const installHelpers = (generics) => {
 		// of one value, `TRUE` and `true` or `"  "` and `""`, get one verdict.
 		const probe = document.createElement(local);
 		probe.setAttribute(name, raw);
-		const read = /** @type {Record<string, unknown>} */ (
-			/** @type {unknown} */ (probe)
+		const read = /** @type {ReflectingElement} */ (
+			/** @type {Element} */ (probe)
 		)[property];
-		const unset = /** @type {Record<string, unknown>} */ (
-			/** @type {unknown} */ (fresh)
-		)[property];
+		const unset = /** @type {ReflectingElement} */ (fresh)[property];
 		// A boolean's empty value is its presence, whatever list a reflection names.
 		if (
 			raw === "" &&
@@ -1073,7 +1078,7 @@ const installHelpers = (generics) => {
 	 * @param {string} tagName the element to probe on
 	 * @param {string} attribute the attribute name
 	 * @param {string | null} value the value to set, or null to leave it absent
-	 * @returns {[string | undefined, unknown]} the IDL member and its value
+	 * @returns {[string | undefined, ReflectedValue]} the IDL member and its value
 	 */
 	const probeReflection = (tagName, attribute, value) => {
 		const node = document.createElement(tagName);
@@ -1083,9 +1088,9 @@ const installHelpers = (generics) => {
 		const reflected =
 			property === undefined
 				? undefined
-				: /** @type {Record<string, unknown>} */ (
-						/** @type {unknown} */ (node)
-					)[property];
+				: /** @type {ReflectingElement} */ (/** @type {Element} */ (node))[
+						property
+					];
 		node.remove();
 		return [property, reflected];
 	};
@@ -1234,18 +1239,17 @@ const installHelpers = (generics) => {
 		return decodeDataUrls(whole === named ? paintedColors(named) : whole);
 	};
 
-	/** @type {{ __eq: PageHelpers }} */ (/** @type {unknown} */ (window)).__eq =
-		{
-			htmlFacets,
-			probeReflection,
-			canonical,
-			paintedColors,
-			unquoteFamilies,
-			cascadeValue,
-			spacedOnce,
-			spelledOnce,
-			whereIs
-		};
+	/** @type {HelpedWindow} */ (window).__eq = {
+		htmlFacets,
+		probeReflection,
+		canonical,
+		paintedColors,
+		unquoteFamilies,
+		cascadeValue,
+		spacedOnce,
+		spelledOnce,
+		whereIs
+	};
 };
 
 // One number wherever it stands in a value.
@@ -1360,7 +1364,8 @@ const compareRenders = async ({ pairs, width }) => {
 	let frame = document.createElement("iframe");
 
 	/**
-	 * @param {Promise<unknown>} pending what to wait for
+	 * @template T
+	 * @param {Promise<T>} pending what to wait for
 	 * @returns {Promise<boolean>} whether it settled within the patience
 	 */
 	const settled = (pending) =>
@@ -1377,7 +1382,7 @@ const compareRenders = async ({ pairs, width }) => {
 	 * page still parsing gets `PATIENCE` for its `load`, as any page does.
 	 * @param {HTMLIFrameElement} of the frame
 	 * @param {Document | null} initial the document it held when appended
-	 * @param {Promise<unknown>} load the frame's `load`
+	 * @param {Promise<void>} load the frame's `load`
 	 * @returns {Promise<void>} settles when the document is in or the wait ends
 	 */
 	const commit = (of, initial, load) =>
@@ -1409,6 +1414,7 @@ const compareRenders = async ({ pairs, width }) => {
 		frame = document.createElement("iframe");
 		frame.setAttribute("sandbox", "allow-same-origin");
 		frame.style.cssText = `width:${width}px;height:800px;border:0`;
+		/** @type {Promise<void>} */
 		const load = new Promise((resolve) => {
 			frame.addEventListener("load", () => resolve(undefined), {
 				once: true
@@ -1492,9 +1498,10 @@ const compareRenders = async ({ pairs, width }) => {
 			.map(
 				(name) =>
 					`${name}:${
-						/** @type {{ __eq: PageHelpers }} */ (
-							/** @type {unknown} */ (window)
-						).__eq.cascadeValue(name, style.getPropertyValue(name))
+						/** @type {HelpedWindow} */ (window).__eq.cascadeValue(
+							name,
+							style.getPropertyValue(name)
+						)
 					}`
 			)
 			.join(";");
@@ -1516,7 +1523,7 @@ const compareRenders = async ({ pairs, width }) => {
 		// dropped `alt=""` still shows.
 		/** @type {number[]} */
 		const withoutAlt = [];
-		/** @type {Promise<unknown>[]} */
+		/** @type {Promise<Event>[]} */
 		const breaking = [];
 		for (const [at, image] of [...doc.images].entries()) {
 			if (image.hasAttribute("alt")) continue;
@@ -1541,10 +1548,7 @@ const compareRenders = async ({ pairs, width }) => {
 		const elements = [...doc.querySelectorAll("*")];
 		return {
 			tags: elements.map((element) => element.localName),
-			where: elements.map(
-				/** @type {{ __eq: PageHelpers }} */ (/** @type {unknown} */ (window))
-					.__eq.whereIs
-			),
+			where: elements.map(/** @type {HelpedWindow} */ (window).__eq.whereIs),
 			// What a `<marquee>` holds moves as it scrolls, whenever it is read.
 			boxes: elements.map((element) =>
 				element.closest("marquee") === null ? boxesOf(element) : []
@@ -1676,20 +1680,20 @@ const compareStyles = async ({ pairs, types }) => {
 	// neither frame, so a printer's defect there would compare equal. Both sheets
 	// read each as an attribute instead — rewritten in what the engine serialized,
 	// so the two spellings of one selector are rewritten alike.
+	// The prefix stays zero-width so adjacent states are all rewritten.
 	const STATES =
-		/(^|[^:\\]):(hover|active|focus|focus-visible|focus-within|visited|link|any-link|local-link|target|target-within|checked|indeterminate|default|disabled|enabled|required|optional|valid|invalid|user-valid|user-invalid|in-range|out-of-range|placeholder-shown|autofill|-webkit-autofill|read-only|read-write|open|closed|popover-open|modal|fullscreen|picture-in-picture|playing|paused|seeking|buffering|stalled|muted|volume-locked|current|past|future|blank|defined)(?![\w-])/gi;
+		/(?<![:\\]):(hover|active|focus|focus-visible|focus-within|visited|link|any-link|local-link|target|target-within|checked|indeterminate|default|disabled|enabled|required|optional|valid|invalid|user-valid|user-invalid|in-range|out-of-range|placeholder-shown|autofill|-webkit-autofill|read-only|read-write|open|closed|popover-open|modal|fullscreen|picture-in-picture|playing|paused|seeking|buffering|stalled|muted|volume-locked|current|past|future|blank|defined)(?![\w-])/gi;
 	/**
 	 * A `STATES` match's replacement: the attribute built for its pseudo.
 	 * Selectors 4 names `:-webkit-autofill` a legacy alias of `:autofill`.
 	 * @param {string} match the whole match
-	 * @param {string} before what `STATES` captured before the pseudo
 	 * @param {string} name the pseudo's name
 	 * @returns {string} the attribute selector naming it
 	 */
-	const stateAttribute = (match, before, name) =>
+	const stateAttribute = (match, name) =>
 		/^-webkit-autofill$/i.test(name)
-			? `${before}[data-eq-autofill]`
-			: `${before}[data-eq-${name}]`;
+			? "[data-eq-autofill]"
+			: `[data-eq-${name}]`;
 	// WHY: a theme is a class on `html` or `body`, and a document has one of
 	// each — so both sheets also let a built `div` stand for one, at the same
 	// specificity, which is what reaches `body.dark` beside `body.light`.
@@ -1700,7 +1704,7 @@ const compareStyles = async ({ pairs, types }) => {
 	// What `content` computes to on a pseudo-element that renders nothing.
 	const NO_CONTENT = /^(?:none|normal)$/;
 	const { cascadeValue, spacedOnce, spelledOnce, whereIs } =
-		/** @type {{ __eq: PageHelpers }} */ (/** @type {unknown} */ (window)).__eq;
+		/** @type {HelpedWindow} */ (window).__eq;
 
 	/**
 	 * @param {string} text an identifier as the CSSOM serializes it
@@ -2187,13 +2191,17 @@ const compareStyles = async ({ pairs, types }) => {
 		const walk = (rules, context, parents, scope, lengths) => {
 			for (const rule of rules) {
 				const kind = rule.constructor.name;
-				const any = /** @type {EXPECTED_ANY} */ (rule);
 				if (kind === "CSSStyleRule" || kind === "CSSNestedDeclarations") {
+					// A nested declarations rule is a style rule's body without a selector.
+					const styled = /** @type {CSSStyleRule | CSSNestedDeclarations} */ (
+						rule
+					);
 					let own = parents || [""];
 					// A list's order is no part of what it matches, and the printer sorts it.
 					let listed = "&";
 					if (kind === "CSSStyleRule") {
-						const mapped = any.selectorText
+						const styleRule = /** @type {CSSStyleRule} */ (rule);
+						const mapped = styleRule.selectorText
 							.replace(STATES, stateAttribute)
 							.replace(
 								/:(dir|lang)\(\s*["']?([\w-]+)["']?\s*\)/gi,
@@ -2201,13 +2209,15 @@ const compareStyles = async ({ pairs, types }) => {
 							)
 							.replace(DOCUMENT_TYPES, "$1:is(div, $2):where([data-eq-$2])")
 							.replace(/:root(?![\w-])/gi, ":is([data-eq-root], :root)");
-						if (mapped !== any.selectorText) any.selectorText = mapped;
+						if (mapped !== styleRule.selectorText) {
+							styleRule.selectorText = mapped;
+						}
 						own = [];
-						const selectors = splitList(any.selectorText);
+						const selectors = splitList(styleRule.selectorText);
 						listed =
 							selectors.length > 1
 								? [...selectors].sort().join(", ")
-								: any.selectorText;
+								: styleRule.selectorText;
 						for (const one of selectors) {
 							for (const parent of parents || [scope]) {
 								if (parent === "") {
@@ -2221,7 +2231,8 @@ const compareStyles = async ({ pairs, types }) => {
 						}
 					}
 					for (const key of lengths) addAll(out.atLength, key, own);
-					const style = /** @type {CSSStyleDeclaration} */ (any.style);
+					/** @type {CSSStyleDeclaration} */
+					const style = styled.style;
 					const where = `${context}\u0001${listed}`;
 					// A shorthand holding a `var()` leaves each longhand empty until it is
 					// substituted, so what the rule says there is its whole text.
@@ -2249,24 +2260,31 @@ const compareStyles = async ({ pairs, types }) => {
 						if (lengths.length > 0 || darkened) out.conditioned.add(property);
 						for (const name of substitutes) addAll(out.reads, name, [property]);
 					}
-					if (any.cssRules !== undefined) {
-						walk(any.cssRules, where, own, scope, lengths);
+					// An engine without nesting gives a style rule no `cssRules`.
+					if ("cssRules" in styled && styled.cssRules !== undefined) {
+						walk(styled.cssRules, where, own, scope, lengths);
 					}
 				} else if (kind === "CSSMediaRule" || kind === "CSSContainerRule") {
+					const media = /** @type {CSSMediaRule} */ (rule);
+					const container = /** @type {CSSContainerRule} */ (rule);
 					const condition =
-						kind === "CSSMediaRule" ? any.media.mediaText : any.containerQuery;
+						kind === "CSSMediaRule"
+							? media.media.mediaText
+							: container.containerQuery;
 					if (kind === "CSSContainerRule") {
 						out.queried = true;
-						if (any.containerName) out.containerNames.add(any.containerName);
+						if (container.containerName) {
+							out.containerNames.add(container.containerName);
+						}
 					}
 					const named = lengthsIn(condition);
 					const prefix = kind === "CSSMediaRule" ? "" : "box";
 					walk(
-						any.cssRules,
+						media.cssRules,
 						`${context}@${
 							kind === "CSSMediaRule"
 								? "media"
-								: `container ${any.containerName}`
+								: `container ${container.containerName}`
 						} ${
 							// An engine echoes a media query part it cannot read as written, and
 							// reads it false however it is spelled, so it is read for what it spells.
@@ -2290,46 +2308,54 @@ const compareStyles = async ({ pairs, types }) => {
 					// Gecko's `@-moz-document`, a condition over its rules as `@supports` is.
 					kind === "CSSMozDocumentRule"
 				) {
+					// `@-moz-document` is a condition rule as `@supports` is.
+					const conditional = /** @type {CSSConditionRule} */ (rule);
 					walk(
-						any.cssRules,
+						conditional.cssRules,
 						// A condition holds or not in every frame alike, and an engine echoes it as
 						// written, so a test is read for its answer, not its spelling.
 						`${context}@${
 							kind === "CSSSupportsRule"
-								? `supports ${CSS.supports(any.conditionText)}`
-								: `-moz-document ${spacedOnce(any.conditionText)}`
+								? `supports ${CSS.supports(conditional.conditionText)}`
+								: `-moz-document ${spacedOnce(conditional.conditionText)}`
 						}`,
 						parents,
 						scope,
 						lengths
 					);
 				} else if (kind === "CSSLayerBlockRule") {
-					const name = `${context}@layer ${any.name}`;
+					const layer = /** @type {CSSLayerBlockRule} */ (rule);
+					const name = `${context}@layer ${layer.name}`;
 					if (!out.layers.includes(name)) out.layers.push(name);
-					walk(any.cssRules, name, parents, scope, lengths);
+					walk(layer.cssRules, name, parents, scope, lengths);
 				} else if (kind === "CSSLayerStatementRule") {
-					for (const one of any.nameList) {
+					for (const one of /** @type {CSSLayerStatementRule} */ (rule)
+						.nameList) {
 						const name = `${context}@layer ${one}`;
 						if (!out.layers.includes(name)) out.layers.push(name);
 					}
 				} else if (kind === "CSSScopeRule") {
+					const scoped = /** @type {CSSScopeRule} */ (rule);
 					walk(
-						any.cssRules,
-						`${context}@scope ${any.start}`,
+						scoped.cssRules,
+						`${context}@scope ${scoped.start}`,
 						parents,
-						any.start || "",
+						scoped.start || "",
 						lengths
 					);
 				} else if (kind === "CSSKeyframesRule") {
 					// Read per offset and property, the one that wins there, since a
 					// printer may join or split the keyframes declaring it.
-					for (const frame of any.cssRules) {
-						const style = /** @type {CSSStyleDeclaration} */ (frame.style);
-						for (const offset of frame.keyText.split(",")) {
+					const keyframes = /** @type {CSSKeyframesRule} */ (rule);
+					for (const frame of keyframes.cssRules) {
+						const keyframe = /** @type {CSSKeyframeRule} */ (frame);
+						/** @type {CSSStyleDeclaration} */
+						const style = keyframe.style;
+						for (const offset of keyframe.keyText.split(",")) {
 							for (let i = 0; i < style.length; i++) {
 								const name = style.item(i);
 								out.unobserved.set(
-									`${context}@keyframes ${any.name} ${offset.trim()} ${name}`,
+									`${context}@keyframes ${keyframes.name} ${offset.trim()} ${name}`,
 									computedAs(name, style.getPropertyValue(name))
 								);
 							}
@@ -2343,14 +2369,15 @@ const compareStyles = async ({ pairs, types }) => {
 						/** @type {string} */ where
 					) => {
 						for (const inner of list) {
-							const held = /** @type {EXPECTED_ANY} */ (inner);
+							/** @type {Partial<CSSStyleRule>} */
+							const held = inner;
 							if (held.selectorText === undefined) {
 								if (held.cssRules !== undefined) {
 									flat(
 										held.cssRules,
-										`${where}${held.cssText.slice(
+										`${where}${inner.cssText.slice(
 											0,
-											held.cssText.indexOf("{")
+											inner.cssText.indexOf("{")
 										)}`
 									);
 								}
@@ -2379,18 +2406,27 @@ const compareStyles = async ({ pairs, types }) => {
 							}
 						}
 					};
-					flat(any.cssRules, `${context}@starting-style `);
+					flat(
+						/** @type {CSSStartingStyleRule} */ (rule).cssRules,
+						`${context}@starting-style `
+					);
 				} else if (kind !== "CSSImportRule") {
-					if (kind === "CSSPropertyRule") out.registered.add(any.name);
+					if (kind === "CSSPropertyRule") {
+						out.registered.add(/** @type {CSSPropertyRule} */ (rule).name);
+					}
+					// A font face or a page has a `style`, a counter style or a
+					// registered property none.
+					/** @type {Partial<CSSFontFaceRule>} */
+					const declared = rule;
 					// A font face, a counter style, a page or a registered property. An
 					// adopted sheet holds no import.
 					const text = rule.cssText;
 					out.described.push(
 						`${context}${
-							any.style === undefined
+							declared.style === undefined
 								? spacedOnce(text)
 								: `${text.slice(0, text.indexOf("{")).trim()}${described(
-										any.style
+										declared.style
 									)}`
 						}`
 					);
@@ -2459,7 +2495,8 @@ const compareStyles = async ({ pairs, types }) => {
 	};
 
 	// What an absolute length unit is in CSS pixels (CSS Values 4 §6.2).
-	const PX_PER_UNIT = /** @type {Record<string, number>} */ ({
+	/** @type {Record<string, number>} */
+	const PX_PER_UNIT = {
 		px: 1,
 		pt: 4 / 3,
 		pc: 16,
@@ -2467,7 +2504,7 @@ const compareStyles = async ({ pairs, types }) => {
 		cm: 96 / 2.54,
 		mm: 96 / 25.4,
 		q: 96 / 101.6
-	});
+	};
 	const ABSOLUTE_LENGTH =
 		/(-?\d*\.?\d+(?:e[+-]?\d+)?)(px|pt|pc|in|cm|mm|q)\b/gi;
 	const COLOR_LITERAL =
@@ -3053,7 +3090,8 @@ const compareStyles = async ({ pairs, types }) => {
 						)
 					) {
 						for (const doc of docs) {
-							const root = /** @type {HTMLElement} */ (doc.documentElement);
+							/** @type {HTMLElement} */
+							const root = doc.documentElement;
 							const original = root.getAttribute("style");
 							root.style.setProperty("display", "none", "important");
 							root.getBoundingClientRect();
@@ -3248,6 +3286,166 @@ const cascadeLines = (report) => {
 	return out;
 };
 
+/**
+ * Compare the XML DOMs in the browser. Comments may be removed by the
+ * minifier, and adjacent text and CDATA nodes carry the same characters.
+ * @param {{ name: string, before: string, after: string }[]} pairs documents and their prints
+ * @returns {{ name: string, difference: string | null }[]} a difference, or null when the source is not well-formed XML
+ */
+const compareXml = (pairs) => {
+	const parser = new DOMParser();
+	const errorElement = parser
+		.parseFromString("<", "application/xml")
+		.getElementsByTagName("parsererror")[0];
+	const otherError = parser
+		.parseFromString("<a>", "application/xml")
+		.getElementsByTagName("parsererror")[0];
+	if (
+		errorElement === undefined ||
+		otherError === undefined ||
+		errorElement.namespaceURI !== otherError.namespaceURI
+	) {
+		throw new Error("Cannot identify this browser's XML parser errors");
+	}
+	const markerAttributes = [...errorElement.attributes].filter(
+		(attribute) =>
+			otherError.getAttributeNS(attribute.namespaceURI, attribute.localName) ===
+			attribute.value
+	);
+	const first = errorElement.firstElementChild;
+	const otherFirst = otherError.firstElementChild;
+	const markerHeading =
+		first &&
+		otherFirst &&
+		first.localName === otherFirst.localName &&
+		first.textContent === otherFirst.textContent
+			? [first.localName, first.textContent]
+			: null;
+
+	/**
+	 * @param {Document} document a parsed document
+	 * @returns {boolean} whether the browser reported a parse error
+	 */
+	const invalid = (document) =>
+		[
+			...document.getElementsByTagNameNS(
+				errorElement.namespaceURI,
+				"parsererror"
+			)
+		].some(
+			(element) =>
+				markerAttributes.every(
+					(attribute) =>
+						element.getAttributeNS(
+							attribute.namespaceURI,
+							attribute.localName
+						) === attribute.value
+				) &&
+				(markerHeading === null ||
+					(element.firstElementChild !== null &&
+						element.firstElementChild.localName === markerHeading[0] &&
+						element.firstElementChild.textContent === markerHeading[1]))
+		);
+
+	/**
+	 * @param {Document} document a parsed document
+	 * @returns {string[]} its DOM, with attributes sorted and adjacent text joined
+	 */
+	const shape = (document) => {
+		/** @type {string[]} */
+		const result = [];
+		/** @type {{ node: Node, exit: boolean }[]} */
+		const pending = [{ node: document, exit: false }];
+		let text = "";
+		/** @returns {void} */
+		const flush = () => {
+			if (text !== "") result.push(JSON.stringify(["text", text]));
+			text = "";
+		};
+		while (pending.length > 0) {
+			const { node, exit } = /** @type {{ node: Node, exit: boolean }} */ (
+				pending.pop()
+			);
+			if (exit) {
+				flush();
+				result.push(JSON.stringify(["end"]));
+				continue;
+			}
+			if (node.nodeType === Node.COMMENT_NODE) continue;
+			if (
+				node.nodeType === Node.TEXT_NODE ||
+				node.nodeType === Node.CDATA_SECTION_NODE
+			) {
+				text += node.nodeValue;
+				continue;
+			}
+			flush();
+			if (node.nodeType === Node.ELEMENT_NODE) {
+				const element = /** @type {Element} */ (node);
+				const attributes = Array.from(element.attributes, (attribute) =>
+					JSON.stringify([
+						attribute.namespaceURI,
+						attribute.name,
+						attribute.value
+					])
+				).sort();
+				result.push(
+					JSON.stringify([
+						"element",
+						element.namespaceURI,
+						element.nodeName,
+						attributes
+					])
+				);
+				pending.push({ node, exit: true });
+			} else if (node.nodeType === Node.DOCUMENT_TYPE_NODE) {
+				const doctype = /** @type {DocumentType} */ (node);
+				result.push(
+					JSON.stringify([
+						"doctype",
+						doctype.name,
+						doctype.publicId,
+						doctype.systemId
+					])
+				);
+			} else if (node.nodeType !== Node.DOCUMENT_NODE) {
+				result.push(
+					JSON.stringify([node.nodeType, node.nodeName, node.nodeValue])
+				);
+			}
+			for (let child = node.lastChild; child; child = child.previousSibling) {
+				pending.push({ node: child, exit: false });
+			}
+		}
+		flush();
+		return result;
+	};
+
+	return pairs.map(({ name, before, after }) => {
+		const source = parser.parseFromString(before, "application/xml");
+		if (invalid(source)) return { name, difference: null };
+		if (before === after) return { name, difference: "" };
+		const printed = parser.parseFromString(after, "application/xml");
+		if (invalid(printed)) {
+			return { name, difference: "the print is not well-formed XML" };
+		}
+		const left = shape(source);
+		const right = shape(printed);
+		for (let index = 0; index < Math.max(left.length, right.length); index++) {
+			if (left[index] !== right[index]) {
+				return {
+					name,
+					difference: `node ${index}: ${(left[index] || "<missing>").slice(
+						0,
+						240
+					)} vs ${(right[index] || "<missing>").slice(0, 240)}`
+				};
+			}
+		}
+		return { name, difference: "" };
+	});
+};
+
 module.exports = {
 	CSS_OPT_INS,
 	CSS_OPT_IN_RELAX,
@@ -3262,6 +3460,7 @@ module.exports = {
 	collectFixtures,
 	compareRenders,
 	compareStyles,
+	compareXml,
 	facetDifference,
 	installHelpers,
 	numericallyEqual

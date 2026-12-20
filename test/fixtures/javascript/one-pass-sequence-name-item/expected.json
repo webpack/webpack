@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var e=a;log(e,e)}declared(3),declared(4);function written(a){log",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

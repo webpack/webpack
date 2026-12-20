@@ -19,7 +19,8 @@ module.exports = {
 					expect(typeof outputPath).toBe("string");
 					expect(typeof targetPath).toBe("string");
 					expect(compilation).toBeInstanceOf(Compilation);
-					files[file] = true;
+					// a minimizer extracts comments into `*.LICENSE.txt` beside a bundle
+					if (!file.endsWith(".LICENSE.txt")) files[file] = true;
 				}
 			);
 			compiler.hooks.afterEmit.tap("Test", () => {

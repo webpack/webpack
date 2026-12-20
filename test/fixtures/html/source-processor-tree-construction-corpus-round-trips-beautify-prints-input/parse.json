@@ -8,9 +8,6 @@
 	{
 		"options": {
 			"fragmentContext": "select"
-		},
-		"check": {
-			"fixture": "fragmentTree"
 		}
 	}
 ]

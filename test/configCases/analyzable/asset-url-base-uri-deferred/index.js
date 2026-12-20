@@ -15,8 +15,8 @@ it("should settle the whole url rather than read the base from the runtime", () 
 		path.join(__STATS__.outputPath, "main.mjs"),
 		"utf8"
 	);
+	// The stand-in must not survive into the bundle.
+	expect(source).not.toMatch(/webpackAnalyzable[C]hunk/);
 	expect(source).toContain(`${baked}${expected}"`);
 	expect(source).not.toContain(`${"__webpack_require__"}.b`);
-	// The stand-in must not survive into the bundle.
-	expect(source).not.toContain(`${"webpackAnalyzable"}Chunk`);
 });

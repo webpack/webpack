@@ -31,11 +31,12 @@ describe("optimization.splitChunks.dedupDepth", () => {
 		it(`should refuse ${String(dedupDepth)} by the schema`, () => {
 			let error;
 			try {
+				// @ts-expect-error a string or null is no depth, which the schema refuses
 				webpack({
 					entry: "./entry",
 					optimization: {
 						splitChunks: {
-							dedupDepth: /** @type {EXPECTED_ANY} */ (dedupDepth)
+							dedupDepth
 						}
 					}
 				});
@@ -57,5 +58,11 @@ describe("optimization.splitChunks.dedupDepth", () => {
 
 	it("should state the range it takes", () => {
 		expect(() => new SplitChunksPlugin({ dedupDepth: -1 })).toThrow(MESSAGE);
+	});
+
+	it("should refuse with a coded error", () => {
+		expect(() => new SplitChunksPlugin({ dedupDepth: 1.5 })).toThrow(
+			expect.objectContaining({ code: "ERR_WEBPACK_INVALID_DEDUP_DEPTH" })
+		);
 	});
 });

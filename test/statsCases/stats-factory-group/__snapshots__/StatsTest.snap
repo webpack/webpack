@@ -1,0 +1,6 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`StatsTestCases stats-factory-group should print correct stats for stats-factory-group 1`] = `
+"initial chunks: 1
+async chunks: 1"
+`;

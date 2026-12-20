@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.validation.json",
+  "compilerOptions": {
+    "lib": ["esnext", "dom"]
+  }
+}

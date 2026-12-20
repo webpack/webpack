@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "Math.max(1,void 0,2)",
+		"presets": [
+			"default"
+		],
+		"why": "Printing spread holes exposes undefined arguments after built-in evaluation has settled."
+	}
+]

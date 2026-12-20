@@ -7,7 +7,9 @@ const ProvideSharedModule = require("../../../lib/sharing/ProvideSharedModule");
 
 const { ModuleFederationPlugin } = webpack.container;
 
+/** @type {Map<string | number, string>} */
 const chunkIdChunkNameMap = new Map();
+/** @type {Set<string>} */
 const usedSharedModuleNames = new Set();
 
 /** @type {Configuration} */

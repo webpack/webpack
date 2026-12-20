@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "respelling escape",
+    "contains": "-> \\6b",
+    "why": "SCSS `$k` is not a CSS declaration; its opaque text is kept as authored, including the escape.",
+    "presets": [
+      "default"
+    ]
+  },
+  {
+    "relation": "respelling leading-zero",
+    "contains": "-> 0.15625",
+    "why": "SCSS `$k` is not a CSS declaration; its opaque text is kept as authored, including its numeric spelling.",
+    "presets": [
+      "default"
+    ]
+  }
+]

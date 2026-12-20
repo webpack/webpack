@@ -60,7 +60,7 @@ it("does not override a page that already declares a CSP", () => {
 	expect(cspMeta(html)).toEqual(["default-src 'none'"]);
 	// byte-identical to `src/has-csp.html`
 	expect(html).toBe(
-		"<!doctype html><html><head><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'\"><title>Has</title></head><body></body></html>"
+		`<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'"><title>Has</title></head><body></body></html>`
 	);
 });
 
@@ -148,7 +148,9 @@ it("places the CSP meta after the doctype when <head> is implied", () => {
 it("leaves the body of a <noscript> as written", () => {
 	const html = readHtml("noscript.html");
 	expect(html).toContain("<noscript><style>");
-	expect(html).toContain('<noscript><script src="noscript.js">');
+	expect(html).toContain(
+		"<noscript><script>window.flag = 1;</script></noscript>"
+	);
 	const [policy] = cspMeta(html);
 	expect(policy).toContain("'nonce-__NONCE__'");
 	// the stylesheet a reader with scripting off applies is allowed by its hash

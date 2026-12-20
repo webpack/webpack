@@ -13,7 +13,7 @@ const css = () =>
  */
 const cellsOf = (rule) => {
 	const declared = new RegExp(
-		`\\.${rule}\\s*\\{[^}]*grid-template(?:-areas)?:\\s*([^;}]+)`
+		`\\.${rule}(?:,[^{}]*)?\\s*\\{[^}]*grid-template(?:-areas)?:\\s*([^;}]+)`
 	).exec(css());
 	const cells = [];
 	// No `flatMap` — this bundle also runs on the Node 10 CI job.
@@ -26,13 +26,15 @@ const cellsOf = (rule) => {
 };
 
 /**
+ * The minifier drops the spaces around `/`; put them back to match either way.
  * @param {string} rule scoped class of the rule
  * @returns {string} its emitted `grid-area` value
  */
 const gridAreaOf = (rule) =>
-	new RegExp(`\\.${rule}\\s*\\{[^}]*grid-area:\\s*([^;}]+)`)
+	new RegExp(`\\.${rule}(?:,[^{}]*)?\\s*\\{[^}]*grid-area:\\s*([^;}]+)`)
 		.exec(css())[1]
-		.trim();
+		.trim()
+		.replace(/\s*\/\s*/g, " / ");
 
 it("should bind a hyphenated area name to its grid-area", () => {
 	expect(cellsOf(styles["hyphen-grid"])).toEqual([
@@ -93,8 +95,10 @@ it("should keep implicit -start / -end line names paired with their area", () =>
 	expect(cellsOf(styles["implicit-grid"])).toEqual([styles.side, styles.main]);
 	expect(styles["main-start"]).toBe(`${styles.main}-start`);
 	expect(styles["main-end"]).toBe(`${styles.main}-end`);
-	expect(css()).toContain(
-		`grid-column: ${styles["main-start"]} / ${styles["main-end"]}`
+	expect(css()).toMatch(
+		new RegExp(
+			`grid-column:\\s*${styles["main-start"]}\\s*/\\s*${styles["main-end"]}`
+		)
 	);
 	expect(styles["y-start"]).toBe(`${styles.y}-start`);
 	expect(styles["y-end"]).toBe(`${styles.y}-end`);

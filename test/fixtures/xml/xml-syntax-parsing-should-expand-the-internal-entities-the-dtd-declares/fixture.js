@@ -3,30 +3,20 @@
 const { decodeXmlAttribute } = require("../../../../").html.syntax.parser;
 
 /**
- * @typedef {{ attributes?: { name: string, value: string }[], children?: MaterializedNode[] }} MaterializedNode
- */
-
-/**
  * Decodes right after the parse, as the entities it declared still apply.
- * @param {string[]} values the parse's tree, as JSON, and its errors
- * @returns {[string, string][]} each attribute value as parsed and as decoded
+ * @param {string[]} values the parse's tree lines, and its errors
+ * @param {{ source: string }} context the parsed source
+ * @returns {[string, string][]} each attribute value as written and as decoded
  */
-const decodedAttributes = (values) => {
+const decodedAttributes = (values, { source }) => {
 	/** @type {[string, string][]} */
 	const pairs = [];
-	/**
-	 * @param {MaterializedNode[]} nodes nodes of the tree
-	 * @returns {void}
-	 */
-	const walk = (nodes) => {
-		for (const node of nodes) {
-			for (const { value } of node.attributes || []) {
-				pairs.push([value, decodeXmlAttribute(value)]);
-			}
-			walk(node.children || []);
-		}
-	};
-	walk(JSON.parse(values[0]));
+	for (const line of values[0].split("\n")) {
+		const match = /^ *attributes(?:\[\d+\])?: .* value\[(\d+),(\d+)\]$/.exec(line);
+		if (match === null) continue;
+		const value = source.slice(Number(match[1]), Number(match[2]));
+		pairs.push([value, decodeXmlAttribute(value)]);
+	}
 	return pairs;
 };
 

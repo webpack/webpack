@@ -19,7 +19,10 @@ module.exports = {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				compilation.hooks.processAssets.tap("Test", () => {
 					if (once) {
-						const outputPath = compilation.getPath(compiler.outputPath, {});
+						const outputPath = compilation.getPath(
+							compilation.options.output.path,
+							{}
+						);
 						const keptDir = path.join(outputPath, "kept/dir");
 						const removedDir = path.join(outputPath, "removed/dir");
 						fs.mkdirSync(keptDir, { recursive: true });
@@ -32,7 +35,10 @@ module.exports = {
 				});
 			});
 			compiler.hooks.afterEmit.tap("Test", (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				expect(readDir(outputPath)).toMatchInlineSnapshot(`
 			Object {
 			  "directories": Array [

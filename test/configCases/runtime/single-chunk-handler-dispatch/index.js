@@ -12,10 +12,11 @@ it("should call the one chunk handler directly next to a hash-dependent sibling"
 		"utf8"
 	);
 
-	// Built at runtime so the needles are not source string literals here.
-	const handlers = `${"__webpack_require__"}.f`;
-	expect(source).toContain(`${handlers}.require(chunkId, promises)`);
-	expect(source).not.toContain(`Object.keys(${handlers})`);
+	// a minimizer renames the runtime and its parameters, so match shapes
+	const generalDispatch = /Object\.keys\(\s*[\w$]+\.f\s*\)/;
+	const directCall = /[\w$]\.f\.require\(\s*[\w$]+\s*,\s*[\w$]+\s*\)/;
+	expect(source).toMatch(directCall);
+	expect(source).not.toMatch(generalDispatch);
 	// The sibling that made this hash-dependent still emits a real hash, not the
 	// pre-hash placeholder the early read sees.
 	expect(source).not.toMatch(/\.xxxxxxxx\.js/);

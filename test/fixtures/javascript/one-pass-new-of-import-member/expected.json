@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!function(e){if(e)new(import(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass inlines the wrapper after its guarded import-member constructions have been printed."
+	}
+]

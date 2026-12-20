@@ -28,14 +28,15 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.done.tap("Test", (stats) => {
 				const outputPath = /** @type {string} */ (
-					stats.compilation.outputOptions.path
+					stats.compilation.options.output.path
 				);
 				const source = fs.readFileSync(
 					path.join(outputPath, "bundle0.mjs"),
 					"utf8"
 				);
-				expect(source).toContain(
-					'.LA(new URL("./a.txt", import.meta.url).href, "fetch"'
+				// The minimizer may requote and drops the spaces.
+				expect(source).toMatch(
+					/\.LA\(new URL\(["'`]\.\/a\.txt["'`],\s*import\.meta\.url\)\.href,\s*["'`]fetch["'`]/
 				);
 				expect(source).not.toContain(publicPath);
 				expect(source).not.toContain(chunkFilename);

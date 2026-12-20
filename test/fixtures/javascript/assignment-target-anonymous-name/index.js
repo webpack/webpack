@@ -1,0 +1,16 @@
+var fn;
+(fn) = function () {};
+console.log(fn.name);
+(fn) = () => {};
+console.log(fn.name);
+(fn) = class {};
+console.log(fn.name);
+fn = null;
+(fn) ||= function () {};
+console.log(fn.name);
+fn = true;
+(fn) &&= function () {};
+console.log(fn.name);
+fn = null;
+(fn) ??= function () {};
+console.log(fn.name);

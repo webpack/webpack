@@ -1,0 +1,4 @@
+{
+  "http://localhost:9990/resolve.js?changed": { "integrity": "sha512-sqhF9JAEi5h3ziP48SBnzQnaeei8cf/pfYJBdKL4F7xdu3v5yr71eQ0kCL11/jWRFjLG4TKOudUnS/u6WLMqYw==", "contentType": "text/javascript" },
+  "version": 1
+}

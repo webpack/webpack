@@ -1,0 +1,1595 @@
+{
+  "repository": "https://github.com/prettier/prettier",
+  "version": "3.10.2",
+  "commit": "8a71c996df67a1d16d0471c5c0c94f70fb55fdc6",
+  "fixtures": [
+    {
+      "path": "tests/format/html/_errors_/start-tag-comments/block-comment.html",
+      "fixture": "prettier-tests-format-html-errors-start-tag-comments-block-comment-html-1698c9466913",
+      "bytes": 32,
+      "sha256": "2b81b1a70a7a7bff045d69381517930f8bf289668c699a9f05be3e89f6d49424",
+      "inputSha256": "2b81b1a70a7a7bff045d69381517930f8bf289668c699a9f05be3e89f6d49424",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/_errors_/start-tag-comments/line-comment.html",
+      "fixture": "prettier-tests-format-html-errors-start-tag-comments-line-comment-html-79fec83dc377",
+      "bytes": 29,
+      "sha256": "8db93ffc2fbe9c057cef9a59e503a4ad86e9889e26d64b399c55bf6f16552baa",
+      "inputSha256": "8db93ffc2fbe9c057cef9a59e503a4ad86e9889e26d64b399c55bf6f16552baa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/attributes.html",
+      "fixture": "prettier-tests-format-html-attributes-attributes-html-2d99b2dbafc4",
+      "bytes": 1694,
+      "sha256": "4b5884f7dec01eaad08b87881b1ce4939dfd020c34b3c07d14b114940e86f494",
+      "inputSha256": "4b5884f7dec01eaad08b87881b1ce4939dfd020c34b3c07d14b114940e86f494",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/boolean.html",
+      "fixture": "prettier-tests-format-html-attributes-boolean-html-c865de5214a9",
+      "bytes": 1201,
+      "sha256": "b633e283944e2b18aace4ad5d00f0082b9186509f07638344f24d7a1cb83b716",
+      "inputSha256": "b633e283944e2b18aace4ad5d00f0082b9186509f07638344f24d7a1cb83b716",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/case-sensitive.html",
+      "fixture": "prettier-tests-format-html-attributes-case-sensitive-html-17849c1995f2",
+      "bytes": 26,
+      "sha256": "919439eb2c9101a14d948c5076f54aa88c674ba01fcf2b7af8b4a44d0abc7e99",
+      "inputSha256": "919439eb2c9101a14d948c5076f54aa88c674ba01fcf2b7af8b4a44d0abc7e99",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-bem1.html",
+      "fixture": "prettier-tests-format-html-attributes-class-bem1-html-d5a0a4949fc3",
+      "bytes": 455,
+      "sha256": "94083f6245ff88dbe7acef6c6d91fc0f3cb99c263704832884e79351473d394a",
+      "inputSha256": "94083f6245ff88dbe7acef6c6d91fc0f3cb99c263704832884e79351473d394a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-bem2.html",
+      "fixture": "prettier-tests-format-html-attributes-class-bem2-html-4688f2f1337f",
+      "bytes": 701,
+      "sha256": "d95d3a199726526b8857e038ea8d527c6ffe49c9e7ff0acd554847d73c838fa7",
+      "inputSha256": "d95d3a199726526b8857e038ea8d527c6ffe49c9e7ff0acd554847d73c838fa7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-colon.html",
+      "fixture": "prettier-tests-format-html-attributes-class-colon-html-304d036b05e6",
+      "bytes": 159,
+      "sha256": "150d434c27c0bdc87e6c8f50e9b920ff59c54bb110c2dfefd2c29bbe76c5be64",
+      "inputSha256": "150d434c27c0bdc87e6c8f50e9b920ff59c54bb110c2dfefd2c29bbe76c5be64",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-leading-dashes.html",
+      "fixture": "prettier-tests-format-html-attributes-class-leading-dashes-html-55f20b8c50f3",
+      "bytes": 249,
+      "sha256": "e9d3effa954ededcacbb6c90dfe4ab381ac158d3223d284d870bb36ba78f5f3a",
+      "inputSha256": "e9d3effa954ededcacbb6c90dfe4ab381ac158d3223d284d870bb36ba78f5f3a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-many-short-names.html",
+      "fixture": "prettier-tests-format-html-attributes-class-many-short-names-html-7414a5d96cde",
+      "bytes": 222,
+      "sha256": "ea77455af14957b42b22d37e83a1fe5c08e9c2b8a0bf6e6de33d2c97b7380503",
+      "inputSha256": "ea77455af14957b42b22d37e83a1fe5c08e9c2b8a0bf6e6de33d2c97b7380503",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-names.html",
+      "fixture": "prettier-tests-format-html-attributes-class-names-html-940e9b973c9c",
+      "bytes": 1448,
+      "sha256": "2f0a97256434086c2e6ea6472f992efb0c71fd61ae66d6fd92b6421c6424177a",
+      "inputSha256": "2f0a97256434086c2e6ea6472f992efb0c71fd61ae66d6fd92b6421c6424177a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/class-print-width-edge.html",
+      "fixture": "prettier-tests-format-html-attributes-class-print-width-edge-html-9581d2daadb7",
+      "bytes": 112,
+      "sha256": "aa020f1a9b50cf48c0f2f8950f7bf4c4344f6206199cfa64df64c82ab210a14e",
+      "inputSha256": "aa020f1a9b50cf48c0f2f8950f7bf4c4344f6206199cfa64df64c82ab210a14e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/dobule-quotes.html",
+      "fixture": "prettier-tests-format-html-attributes-dobule-quotes-html-879da1216607",
+      "bytes": 49,
+      "sha256": "d1c3e36c29153c38090e62f31b15c34f86ac47a931b4a765e6c4c60fbf13b0ea",
+      "inputSha256": "d1c3e36c29153c38090e62f31b15c34f86ac47a931b4a765e6c4c60fbf13b0ea",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/duplicate.html",
+      "fixture": "prettier-tests-format-html-attributes-duplicate-html-bf9d3ab99ce3",
+      "bytes": 29,
+      "sha256": "1a3f616dbfad5c628844b390f538b14af93ec4dd412a4dce3ba5b84ec8481832",
+      "inputSha256": "1a3f616dbfad5c628844b390f538b14af93ec4dd412a4dce3ba5b84ec8481832",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/event-attributes.html",
+      "fixture": "prettier-tests-format-html-attributes-event-attributes-html-81caa64767d1",
+      "bytes": 1047,
+      "sha256": "6f48f32369efac1fa7f534a6dd23f5e4f8365ef6dfe2dd8739dfae76882ceab9",
+      "inputSha256": "6f48f32369efac1fa7f534a6dd23f5e4f8365ef6dfe2dd8739dfae76882ceab9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/iframe-allow-attribute/allow-attribute.html",
+      "fixture": "prettier-tests-format-html-attributes-iframe-allow-attribute-allow-attribute-html-4926386418b2",
+      "bytes": 1577,
+      "sha256": "7151ce24b18f8b199d4bb5b6596592d8bf485cc26062ca2d3df0428e71b31b28",
+      "inputSha256": "7151ce24b18f8b199d4bb5b6596592d8bf485cc26062ca2d3df0428e71b31b28",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/iframe-allow-attribute/small-print-width/allow-attribute.html",
+      "fixture": "prettier-tests-format-html-attributes-iframe-allow-attribute-small-print-width-al-517248020dff",
+      "bytes": 160,
+      "sha256": "6c151a628b1c9f2383b230a657814b39cb92a1934961a0c8f892abf1f9bee5c5",
+      "inputSha256": "6c151a628b1c9f2383b230a657814b39cb92a1934961a0c8f892abf1f9bee5c5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/no-semi/event-attributes.html",
+      "fixture": "prettier-tests-format-html-attributes-no-semi-event-attributes-html-94e475b592ef",
+      "bytes": 148,
+      "sha256": "764af90b9d579a0753065acc98aea18f84a1aef3ae6581b136f2c4ae7a766356",
+      "inputSha256": "764af90b9d579a0753065acc98aea18f84a1aef3ae6581b136f2c4ae7a766356",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/single-quotes.html",
+      "fixture": "prettier-tests-format-html-attributes-single-quotes-html-d80465881894",
+      "bytes": 49,
+      "sha256": "52e0a13ee19020fb613dbed3679efaff46ad6d462655c115e7929b1043d660f3",
+      "inputSha256": "52e0a13ee19020fb613dbed3679efaff46ad6d462655c115e7929b1043d660f3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/smart-quotes.html",
+      "fixture": "prettier-tests-format-html-attributes-smart-quotes-html-50d29c259795",
+      "bytes": 112,
+      "sha256": "401c3fae1078e1b9d24e6ff84e889c66523a6f857eddb1806469d090d98cc3d8",
+      "inputSha256": "401c3fae1078e1b9d24e6ff84e889c66523a6f857eddb1806469d090d98cc3d8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/srcset.html",
+      "fixture": "prettier-tests-format-html-attributes-srcset-html-fc4f9a55d934",
+      "bytes": 1499,
+      "sha256": "e0d730ab07585fd15be103244bfbf6c0ddbc2fdf1fc47534e5380f7d68a36a23",
+      "inputSha256": "e0d730ab07585fd15be103244bfbf6c0ddbc2fdf1fc47534e5380f7d68a36a23",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/style.html",
+      "fixture": "prettier-tests-format-html-attributes-style-html-57731318044f",
+      "bytes": 1052,
+      "sha256": "d9fa45b20eec1fa41c8fdc8e6b478fcda27ab7fdbc5fa28d5926ae2e2fff7ae7",
+      "inputSha256": "d9fa45b20eec1fa41c8fdc8e6b478fcda27ab7fdbc5fa28d5926ae2e2fff7ae7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/attributes/without-quotes.html",
+      "fixture": "prettier-tests-format-html-attributes-without-quotes-html-bfb149683ca2",
+      "bytes": 26,
+      "sha256": "4b88d2d4a13500222dc91f86fc135b56cbad95014fd1b0df850db07bdb521d26",
+      "inputSha256": "4b88d2d4a13500222dc91f86fc135b56cbad95014fd1b0df850db07bdb521d26",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/aurelia/basic.html",
+      "fixture": "prettier-tests-format-html-aurelia-basic-html-0cd7861762ad",
+      "bytes": 51,
+      "sha256": "f07fe265da0778e5c993fc5fe050f9ce89d0c1739694305fb02ac59c3852213b",
+      "inputSha256": "f07fe265da0778e5c993fc5fe050f9ce89d0c1739694305fb02ac59c3852213b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/broken-html.html",
+      "fixture": "prettier-tests-format-html-basics-broken-html-html-ee66c749a6dd",
+      "bytes": 144,
+      "sha256": "dee110c5a07fe6508cd904fd253fea775d0523e94a79dbccfd6e64ab7c8f1fb4",
+      "inputSha256": "dee110c5a07fe6508cd904fd253fea775d0523e94a79dbccfd6e64ab7c8f1fb4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/comment.html",
+      "fixture": "prettier-tests-format-html-basics-comment-html-bdbf0c122ab9",
+      "bytes": 19,
+      "sha256": "30b9cd2d7cf47e644da98087a0c127728b5e8543bff00759c8eb6243b1506874",
+      "inputSha256": "30b9cd2d7cf47e644da98087a0c127728b5e8543bff00759c8eb6243b1506874",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/empty-doc.html",
+      "fixture": "prettier-tests-format-html-basics-empty-doc-html-05d1f5de6339",
+      "bytes": 59,
+      "sha256": "a7c4a93dcfbd0fed5ff46a7f716b1027bfe4877deb084b352fb7cf3cc82aa46e",
+      "inputSha256": "a7c4a93dcfbd0fed5ff46a7f716b1027bfe4877deb084b352fb7cf3cc82aa46e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/empty.html",
+      "fixture": "prettier-tests-format-html-basics-empty-html-0935b80eaeba",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/form.html",
+      "fixture": "prettier-tests-format-html-basics-form-html-80f45db4c164",
+      "bytes": 2800,
+      "sha256": "cb18c92ee269721df830708a2a55e4749cbac54348a0a61212e909358fc90f48",
+      "inputSha256": "cb18c92ee269721df830708a2a55e4749cbac54348a0a61212e909358fc90f48",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/hello-world.html",
+      "fixture": "prettier-tests-format-html-basics-hello-world-html-b115d0a68c21",
+      "bytes": 308,
+      "sha256": "1412a9bfff69fa38aa3aaac9f6991aef558563ca990e708289856a927ad2b34b",
+      "inputSha256": "1412a9bfff69fa38aa3aaac9f6991aef558563ca990e708289856a927ad2b34b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/html-comments.html",
+      "fixture": "prettier-tests-format-html-basics-html-comments-html-c426a2c98e3b",
+      "bytes": 143,
+      "sha256": "bdf4ea94100d74c411719fa8bcccae61bb89e9adc52e794a2a901a3a08660eda",
+      "inputSha256": "bdf4ea94100d74c411719fa8bcccae61bb89e9adc52e794a2a901a3a08660eda",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/html5-boilerplate.html",
+      "fixture": "prettier-tests-format-html-basics-html5-boilerplate-html-ab0f72c2103c",
+      "bytes": 1676,
+      "sha256": "f8aaebbba3ca6bd69db74dccae877c522cf4be334cd8356c41910c8fa6711604",
+      "inputSha256": "f8aaebbba3ca6bd69db74dccae877c522cf4be334cd8356c41910c8fa6711604",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/issue-9368-2.html",
+      "fixture": "prettier-tests-format-html-basics-issue-9368-2-html-55c8fdd0ad2b",
+      "bytes": 39,
+      "sha256": "29779039d237e31fb2844ef5c9ca51c97f0064cd72201d7d9519eee07138388f",
+      "inputSha256": "29779039d237e31fb2844ef5c9ca51c97f0064cd72201d7d9519eee07138388f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/issue-9368-3.html",
+      "fixture": "prettier-tests-format-html-basics-issue-9368-3-html-dec9796d1d64",
+      "bytes": 62,
+      "sha256": "64c9dff4eb6fe72fb5dd4469f0dff7bf8a47fb474f1b6c9bc5ce8b9980e6cc44",
+      "inputSha256": "64c9dff4eb6fe72fb5dd4469f0dff7bf8a47fb474f1b6c9bc5ce8b9980e6cc44",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/issue-9368.html",
+      "fixture": "prettier-tests-format-html-basics-issue-9368-html-11ba4bfcc6a7",
+      "bytes": 47,
+      "sha256": "8b79f3af790fa00a3fd7951546c8072b9d7283968555aceb1b8d6f859ca30c51",
+      "inputSha256": "8b79f3af790fa00a3fd7951546c8072b9d7283968555aceb1b8d6f859ca30c51",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/more-html.html",
+      "fixture": "prettier-tests-format-html-basics-more-html-html-a04155f65e26",
+      "bytes": 113,
+      "sha256": "cea87fc9924769993023887ec0bec2412b3e9317993ee5446d11e87c5d5aa42d",
+      "inputSha256": "cea87fc9924769993023887ec0bec2412b3e9317993ee5446d11e87c5d5aa42d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/void-elements-2.html",
+      "fixture": "prettier-tests-format-html-basics-void-elements-2-html-44e64ded7626",
+      "bytes": 379,
+      "sha256": "b025b0b65f37f980ed473816579e1f9fbe3621df03b7a1fb1a140d664098ff6b",
+      "inputSha256": "b025b0b65f37f980ed473816579e1f9fbe3621df03b7a1fb1a140d664098ff6b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/void-elements.html",
+      "fixture": "prettier-tests-format-html-basics-void-elements-html-e29c65ca70ce",
+      "bytes": 117,
+      "sha256": "753e93b44adef85911474035a3a4be44dc55ec9390822c7ce63500cb3211dbb6",
+      "inputSha256": "753e93b44adef85911474035a3a4be44dc55ec9390822c7ce63500cb3211dbb6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/basics/with-colon.html",
+      "fixture": "prettier-tests-format-html-basics-with-colon-html-39db6d369931",
+      "bytes": 5877,
+      "sha256": "7e464e998eda65ec6b2b71cce9a67ae56f2eea356b22cd86a2fe39adaf5bffe7",
+      "inputSha256": "7e464e998eda65ec6b2b71cce9a67ae56f2eea356b22cd86a2fe39adaf5bffe7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/bracket-same-line/block.html",
+      "fixture": "prettier-tests-format-html-bracket-same-line-block-html-91126a3bdaa7",
+      "bytes": 250,
+      "sha256": "421d5296af2909010cbbe569e494258772ed514c093fbd5c5c436f1e0f560df1",
+      "inputSha256": "421d5296af2909010cbbe569e494258772ed514c093fbd5c5c436f1e0f560df1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/bracket-same-line/embed.html",
+      "fixture": "prettier-tests-format-html-bracket-same-line-embed-html-6955f762333c",
+      "bytes": 284,
+      "sha256": "de8298c6fbe6b9f115b0bd2992cdbbb2386c92bd18c4db4d23fcce9df3301e26",
+      "inputSha256": "de8298c6fbe6b9f115b0bd2992cdbbb2386c92bd18c4db4d23fcce9df3301e26",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/bracket-same-line/inline.html",
+      "fixture": "prettier-tests-format-html-bracket-same-line-inline-html-148949be6e79",
+      "bytes": 605,
+      "sha256": "026621207f4fe7e60eca72b45c7097d2a043348e3064469b90ff252bf288b27d",
+      "inputSha256": "026621207f4fe7e60eca72b45c7097d2a043348e3064469b90ff252bf288b27d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/bracket-same-line/void-elements.html",
+      "fixture": "prettier-tests-format-html-bracket-same-line-void-elements-html-989f19c84329",
+      "bytes": 205,
+      "sha256": "52d3c50e01c2ad3ed232cd304276d7d4b0e2cf5bf612adabdfb372e9cdf9cc1c",
+      "inputSha256": "52d3c50e01c2ad3ed232cd304276d7d4b0e2cf5bf612adabdfb372e9cdf9cc1c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/case/case.html",
+      "fixture": "prettier-tests-format-html-case-case-html-dbe4bd0f367d",
+      "bytes": 516,
+      "sha256": "f5e60ce4892c92af46f8e3ce75d75b67a142fe4fe22e51074cdbd986683fb55b",
+      "inputSha256": "f5e60ce4892c92af46f8e3ce75d75b67a142fe4fe22e51074cdbd986683fb55b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/cdata/adjacent.html",
+      "fixture": "prettier-tests-format-html-cdata-adjacent-html-69c179c48653",
+      "bytes": 1543,
+      "sha256": "0875bd6d37b101bf5441829d5adf397af340e1691d6ec78a6f69674c1dc002ea",
+      "inputSha256": "0875bd6d37b101bf5441829d5adf397af340e1691d6ec78a6f69674c1dc002ea",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/cdata/example.html",
+      "fixture": "prettier-tests-format-html-cdata-example-html-17114a0555eb",
+      "bytes": 836,
+      "sha256": "d12803f0c06852d0b4c4ac0555e5d4c2ba2006ad4760353f0acf9eb7b885ff2e",
+      "inputSha256": "d12803f0c06852d0b4c4ac0555e5d4c2ba2006ad4760353f0acf9eb7b885ff2e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/cdata/multiline.html",
+      "fixture": "prettier-tests-format-html-cdata-multiline-html-6a8ff1830068",
+      "bytes": 163,
+      "sha256": "6ddfcbfb3ec402fee7978a4302b8a35e672727252d5faa18bfb32fa79bc83324",
+      "inputSha256": "6ddfcbfb3ec402fee7978a4302b8a35e672727252d5faa18bfb32fa79bc83324",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/cdata/nested.html",
+      "fixture": "prettier-tests-format-html-cdata-nested-html-f8d4e2162b00",
+      "bytes": 253,
+      "sha256": "787d50bd06ed92ece05e85998e522bc91f7edda4645375b9e03e7d0167e883d8",
+      "inputSha256": "787d50bd06ed92ece05e85998e522bc91f7edda4645375b9e03e7d0167e883d8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/before-text.html",
+      "fixture": "prettier-tests-format-html-comments-before-text-html-d9a66b3d3dc6",
+      "bytes": 20,
+      "sha256": "a66ceac7ae12ddc04665358e358a56f2406c1c59476d26c39cfeb62ce338f553",
+      "inputSha256": "a66ceac7ae12ddc04665358e358a56f2406c1c59476d26c39cfeb62ce338f553",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/bogus.html",
+      "fixture": "prettier-tests-format-html-comments-bogus-html-cc737dc2ae9e",
+      "bytes": 25,
+      "sha256": "a4c9fac5a6574e86e620634b8a46ba1cf79433e3fa19b61bbf1a79527df37259",
+      "inputSha256": "a4c9fac5a6574e86e620634b8a46ba1cf79433e3fa19b61bbf1a79527df37259",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/comment-after-element.html",
+      "fixture": "prettier-tests-format-html-comments-comment-after-element-html-c662840f61ae",
+      "bytes": 229,
+      "sha256": "ade478263bd992a008af9106a2abdb6aca36cab6956164165a35d715ee3e8f9f",
+      "inputSha256": "ade478263bd992a008af9106a2abdb6aca36cab6956164165a35d715ee3e8f9f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/conditional.html",
+      "fixture": "prettier-tests-format-html-comments-conditional-html-d650d3557678",
+      "bytes": 1640,
+      "sha256": "ed65a4da3339d99a6af276093865371e024b1f4223a6288e8ab851faeedb584d",
+      "inputSha256": "ed65a4da3339d99a6af276093865371e024b1f4223a6288e8ab851faeedb584d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/for_debugging.html",
+      "fixture": "prettier-tests-format-html-comments-for-debugging-html-461019e432b8",
+      "bytes": 354,
+      "sha256": "139e6c85ebe5bdb6242a6bc6183e8e59a04dce0a4e07bd7b9be19c5f6bcd0e17",
+      "inputSha256": "139e6c85ebe5bdb6242a6bc6183e8e59a04dce0a4e07bd7b9be19c5f6bcd0e17",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/hidden.html",
+      "fixture": "prettier-tests-format-html-comments-hidden-html-3f982e4387b0",
+      "bytes": 301,
+      "sha256": "fcdd5596f9ee2fea9e220454e4946e960bd4279802e353844c55300de232f568",
+      "inputSha256": "fcdd5596f9ee2fea9e220454e4946e960bd4279802e353844c55300de232f568",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/comments/surrounding-empty-line.html",
+      "fixture": "prettier-tests-format-html-comments-surrounding-empty-line-html-522035431d5d",
+      "bytes": 711,
+      "sha256": "e4ee26a63e55a767a416d0fb7562aaafaf9c1e2e84f91e2a01397716c186bd23",
+      "inputSha256": "e4ee26a63e55a767a416d0fb7562aaafaf9c1e2e84f91e2a01397716c186bd23",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/empty.html",
+      "fixture": "prettier-tests-format-html-css-empty-html-0c07af7718a5",
+      "bytes": 16,
+      "sha256": "23b59eda8dc1ccdab83c137bd9438a02d5c7919d576fe7983fc3786c5deb9b5c",
+      "inputSha256": "23b59eda8dc1ccdab83c137bd9438a02d5c7919d576fe7983fc3786c5deb9b5c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/less.html",
+      "fixture": "prettier-tests-format-html-css-less-html-1c8051eeeec6",
+      "bytes": 260,
+      "sha256": "3878534b98c12267351c3a12db361c59bc59626fe5bf18400248190c9ff191b6",
+      "inputSha256": "3878534b98c12267351c3a12db361c59bc59626fe5bf18400248190c9ff191b6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/mj-style.html",
+      "fixture": "prettier-tests-format-html-css-mj-style-html-7f8cc32864cd",
+      "bytes": 73,
+      "sha256": "018d861aeb9efd0f3e547e6e1a58871add3ad6f276d814ff430ac1daba8d5b51",
+      "inputSha256": "018d861aeb9efd0f3e547e6e1a58871add3ad6f276d814ff430ac1daba8d5b51",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/postcss.html",
+      "fixture": "prettier-tests-format-html-css-postcss-html-99a7059428b2",
+      "bytes": 154,
+      "sha256": "fd8929c5a68977d20a62b123dedb24c35dbea6ec5e264376d76c83edd41f0b29",
+      "inputSha256": "fd8929c5a68977d20a62b123dedb24c35dbea6ec5e264376d76c83edd41f0b29",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/scss.html",
+      "fixture": "prettier-tests-format-html-css-scss-html-f50ba0f40884",
+      "bytes": 519,
+      "sha256": "372ef7aeb5d4ff29db77e278ee0e5e35c56f8eabfe3742db8d379cc32ef9b8fe",
+      "inputSha256": "372ef7aeb5d4ff29db77e278ee0e5e35c56f8eabfe3742db8d379cc32ef9b8fe",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/simple.html",
+      "fixture": "prettier-tests-format-html-css-simple-html-07d6d8e8ae1d",
+      "bytes": 286,
+      "sha256": "dc3fc5a826e4a4ce7c1e3a6e9c63f039e613918333f017dc4343f525315b2b31",
+      "inputSha256": "dc3fc5a826e4a4ce7c1e3a6e9c63f039e613918333f017dc4343f525315b2b31",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/css/single-style.html",
+      "fixture": "prettier-tests-format-html-css-single-style-html-19f079685145",
+      "bytes": 158,
+      "sha256": "939646f14ac21d482588bf9ab50b5349084099de24a25c7b03ec1c78b36f514b",
+      "inputSha256": "939646f14ac21d482588bf9ab50b5349084099de24a25c7b03ec1c78b36f514b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-0.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-0-html-1b02cd65d47f",
+      "bytes": 364,
+      "sha256": "2da0c6dfb34e2db60da6bda128ae2eb6b20ceb26e1c5ce83523dcecc382b6dee",
+      "inputSha256": "7d2e463a864dc880be5e542e9920d1861f5191e66cb7b7e7cc238040e940d1b3",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-1.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-1-html-863eb9af0e91",
+      "bytes": 484,
+      "sha256": "3e905ae46e9aa1e8c2374cfd24cd01d7850af19547eb2b84ae8b81b2e0d93b7b",
+      "inputSha256": "0e73fb0bd77e69bc80e8dc8ccd781a68f8478919301f8172de7664e37a079cf6",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-2.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-2-html-f28112143586",
+      "bytes": 145,
+      "sha256": "cd299a03519d59c8c6ce4954a44e109093d6f70925f937fb9125ab72094cfdd5",
+      "inputSha256": "e72c098a15f2f684f52c593e330715a3fa0c25911e4e457bd49b06836ab5ee91",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-3.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-3-html-f1cab2a409d7",
+      "bytes": 145,
+      "sha256": "600855d1c8b8d2a49460159788729a4d5c0bc6e46a3e0c0e613ff074635e3bc4",
+      "inputSha256": "e72c098a15f2f684f52c593e330715a3fa0c25911e4e457bd49b06836ab5ee91",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-4.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-4-html-507105b3ba1c",
+      "bytes": 500,
+      "sha256": "7e7e8ffbcd6b743d2847d62a78fcfaae691e134023f3dfe12aabbf8827b9c66d",
+      "inputSha256": "3a36b8f139cd19d81ec2d57dc029ba875e0fd0e1f69219c2f9f5ab7a557b6a82",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-5.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-5-html-fb0ed8d9775e",
+      "bytes": 145,
+      "sha256": "851f358b4e85d1e501352045a6d73b09337c2e3f9536477de24ed3c2103b014a",
+      "inputSha256": "e72c098a15f2f684f52c593e330715a3fa0c25911e4e457bd49b06836ab5ee91",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-6.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-6-html-8fe305bd4014",
+      "bytes": 676,
+      "sha256": "cc02c0cfde72b924fb30f7f3d0d0dc502aacdd40e3f6370ad7159722c75b2f30",
+      "inputSha256": "2224bc43c3ca22097f5f082bd62a9d49fb6c8bc92a567ec34ff9e2baa8a010c0",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-7.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-7-html-7cae92d76091",
+      "bytes": 485,
+      "sha256": "341b26df6711f56d49f7876cfce8ffb883cf2c64a8c93b96427e577712a73ad7",
+      "inputSha256": "1c2ea8eb1438f84636196cd6e3237a9a94d03b652b47f6a605f02de84dcf6f06",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/cursor/cursor-8.html",
+      "fixture": "prettier-tests-format-html-cursor-cursor-8-html-fd599401b5a4",
+      "bytes": 145,
+      "sha256": "5502b185df2b3ab094002eb04d56140d5e29f685f8be44eff07e825a34180064",
+      "inputSha256": "e72c098a15f2f684f52c593e330715a3fa0c25911e4e457bd49b06836ab5ee91",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/html4.01_frameset.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-html4-01-frameset-html-347b9be4b83d",
+      "bytes": 274,
+      "sha256": "01076e2d650097d3713bbd36c0d9d1476fac02b745c3f1271be6b8f476cd10ce",
+      "inputSha256": "01076e2d650097d3713bbd36c0d9d1476fac02b745c3f1271be6b8f476cd10ce",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/html4.01_strict.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-html4-01-strict-html-ec62c0271484",
+      "bytes": 262,
+      "sha256": "75d5f23d4c493326071ef586fd82ed98a80fadf9be520efbe3d4d618b017d02f",
+      "inputSha256": "75d5f23d4c493326071ef586fd82ed98a80fadf9be520efbe3d4d618b017d02f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/html4.01_transitional.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-html4-01-transitional-html-81190fcb2aee",
+      "bytes": 274,
+      "sha256": "dab94814c61417624635bbf982bc0a293704400e5d00bf4a70bcd9c07c3587b2",
+      "inputSha256": "dab94814c61417624635bbf982bc0a293704400e5d00bf4a70bcd9c07c3587b2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/html5.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-html5-html-7055af0d0aef",
+      "bytes": 185,
+      "sha256": "00474d3cd9691a960b78c18d548ad9eb84455c57f254e0cb34615f725ce40626",
+      "inputSha256": "00474d3cd9691a960b78c18d548ad9eb84455c57f254e0cb34615f725ce40626",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/ibm_system.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-ibm-system-html-87697849b300",
+      "bytes": 125,
+      "sha256": "96bcae4bf29b1341ac7ff5cc2e51acf159c89adc4abe71d6ce928ec5ba54c2b6",
+      "inputSha256": "96bcae4bf29b1341ac7ff5cc2e51acf159c89adc4abe71d6ce928ec5ba54c2b6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/legacy_string.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-legacy-string-html-8b0b196806c8",
+      "bytes": 45,
+      "sha256": "65d1a91762b6331743a44fbf6ca3b863c4dd398b9d3a75000b39c3866e5d6414",
+      "inputSha256": "65d1a91762b6331743a44fbf6ca3b863c4dd398b9d3a75000b39c3866e5d6414",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/xhtml1.0_frameset.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-xhtml1-0-frameset-html-d965c1f3382b",
+      "bytes": 116,
+      "sha256": "05bababeced7c750c1161c8291a76766c5f270be962cdbc8df06c600833c7fe9",
+      "inputSha256": "05bababeced7c750c1161c8291a76766c5f270be962cdbc8df06c600833c7fe9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/xhtml1.0_strict.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-xhtml1-0-strict-html-9e20cc93fc1a",
+      "bytes": 111,
+      "sha256": "3267653631516fa2687ce610f1c6beea543e69ff2a244626178d537040456c03",
+      "inputSha256": "3267653631516fa2687ce610f1c6beea543e69ff2a244626178d537040456c03",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/xhtml1.0_transitional.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-xhtml1-0-transitional-html-4daef1649955",
+      "bytes": 124,
+      "sha256": "e9cb4c8160c7c4b189a9c306df2457fa0dfa13b5906a34ec21404a6a894ee4a7",
+      "inputSha256": "e9cb4c8160c7c4b189a9c306df2457fa0dfa13b5906a34ec21404a6a894ee4a7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/doctype_declarations/xhtml1.1.html",
+      "fixture": "prettier-tests-format-html-doctype-declarations-xhtml1-1-html-dc373d801af6",
+      "bytes": 711,
+      "sha256": "c9347f801f71edf6e68941775bdd574b8b0e63e3635aaf8a3fb37d7f59faa6ff",
+      "inputSha256": "c9347f801f71edf6e68941775bdd574b8b0e63e3635aaf8a3fb37d7f59faa6ff",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/front-matter/custom-parser.html",
+      "fixture": "prettier-tests-format-html-front-matter-custom-parser-html-b9cb7bdea891",
+      "bytes": 76,
+      "sha256": "416bc8302ba76407acafd5cdd20c5f307092480deb9c4e251d258b81c525266c",
+      "inputSha256": "416bc8302ba76407acafd5cdd20c5f307092480deb9c4e251d258b81c525266c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/front-matter/empty.html",
+      "fixture": "prettier-tests-format-html-front-matter-empty-html-dfb2a399776e",
+      "bytes": 34,
+      "sha256": "87a461d8d9f4d054e92bd2d430cf2b844d5ee8f8638d5529267914c8212e0337",
+      "inputSha256": "87a461d8d9f4d054e92bd2d430cf2b844d5ee8f8638d5529267914c8212e0337",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/front-matter/empty2.html",
+      "fixture": "prettier-tests-format-html-front-matter-empty2-html-98ce1bbe9ef5",
+      "bytes": 26,
+      "sha256": "aeb964748b0e9c36806d3dab121fceabb37d4a204b229ee52e9d35552ac52317",
+      "inputSha256": "aeb964748b0e9c36806d3dab121fceabb37d4a204b229ee52e9d35552ac52317",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/front-matter/issue-9042-no-empty-line.html",
+      "fixture": "prettier-tests-format-html-front-matter-issue-9042-no-empty-line-html-5697bc38f77a",
+      "bytes": 64,
+      "sha256": "31f544f60740f495a1e83d0a3e4743db8153652c8d557ec41782f55827951d03",
+      "inputSha256": "31f544f60740f495a1e83d0a3e4743db8153652c8d557ec41782f55827951d03",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/front-matter/issue-9042.html",
+      "fixture": "prettier-tests-format-html-front-matter-issue-9042-html-4e67d281ce05",
+      "bytes": 65,
+      "sha256": "2243582bdfda3726c0eae1a06b75e04e6476aa737cc31839e5c407491939f6d9",
+      "inputSha256": "2243582bdfda3726c0eae1a06b75e04e6476aa737cc31839e5c407491939f6d9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/front-matter/unicode.html",
+      "fixture": "prettier-tests-format-html-front-matter-unicode-html-ff04b11c910b",
+      "bytes": 65,
+      "sha256": "c017f471fdf384bce46eb585a52ab53b1e4e45046e92b8cfe38a3654c47cd7da",
+      "inputSha256": "c017f471fdf384bce46eb585a52ab53b1e4e45046e92b8cfe38a3654c47cd7da",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/handlebars-venerable/template.html",
+      "fixture": "prettier-tests-format-html-handlebars-venerable-template-html-9f8380f3c563",
+      "bytes": 297,
+      "sha256": "b4109b78b819ee61c14c4808540ddc31c6aa50b7c1aa7404cb59159ccbf8afb7",
+      "inputSha256": "b4109b78b819ee61c14c4808540ddc31c6aa50b7c1aa7404cb59159ccbf8afb7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/interpolation/example.html",
+      "fixture": "prettier-tests-format-html-interpolation-example-html-48d81fddfd57",
+      "bytes": 550,
+      "sha256": "f9fae43699efdae58de2ba63e550f5faa8f9aed4656f23c70aaa1515e55cfd27",
+      "inputSha256": "f9fae43699efdae58de2ba63e550f5faa8f9aed4656f23c70aaa1515e55cfd27",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/empty.html",
+      "fixture": "prettier-tests-format-html-js-empty-html-a1d4d38010cc",
+      "bytes": 18,
+      "sha256": "0ed12d2b829aa657afa08d8437789c1f094f8f58d5dffe0ca9114e3d37a11397",
+      "inputSha256": "0ed12d2b829aa657afa08d8437789c1f094f8f58d5dffe0ca9114e3d37a11397",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/js.html",
+      "fixture": "prettier-tests-format-html-js-js-html-467ef58d4390",
+      "bytes": 562,
+      "sha256": "07fcafb1f134d33d38b7e1606245292f4434d2d9a651b44ed62ffd250d82e72a",
+      "inputSha256": "07fcafb1f134d33d38b7e1606245292f4434d2d9a651b44ed62ffd250d82e72a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/simple.html",
+      "fixture": "prettier-tests-format-html-js-simple-html-a65007a2fcfe",
+      "bytes": 292,
+      "sha256": "663baa00e23baf342342f9b846d3fad22281060ed1ef30f4315f38f92f436d5d",
+      "inputSha256": "663baa00e23baf342342f9b846d3fad22281060ed1ef30f4315f38f92f436d5d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/single-script.html",
+      "fixture": "prettier-tests-format-html-js-single-script-html-a013dc285342",
+      "bytes": 118,
+      "sha256": "3f40c89ed796e63b1363e8aa5eb76d1e5870f521da61a03d2356a1cdaf7a330b",
+      "inputSha256": "3f40c89ed796e63b1363e8aa5eb76d1e5870f521da61a03d2356a1cdaf7a330b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/something-else.html",
+      "fixture": "prettier-tests-format-html-js-something-else-html-b93e436458c1",
+      "bytes": 58,
+      "sha256": "247dc8e669b16d57810fa20832976943725ba30fd847c426b245f1ead0b76ef4",
+      "inputSha256": "247dc8e669b16d57810fa20832976943725ba30fd847c426b245f1ead0b76ef4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/template-literal.html",
+      "fixture": "prettier-tests-format-html-js-template-literal-html-496f31ef6cb4",
+      "bytes": 298,
+      "sha256": "b5d3ef78cdc16da2afcb8a33f6b1ab97039edb597fd55a03fe694722d84c7221",
+      "inputSha256": "b5d3ef78cdc16da2afcb8a33f6b1ab97039edb597fd55a03fe694722d84c7221",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/js/typescript.html",
+      "fixture": "prettier-tests-format-html-js-typescript-html-1afe3548107c",
+      "bytes": 2136,
+      "sha256": "55f5878d1b1b67994a23ce65ee36fd1537604b2fb6d70ac6e81f8814ebff8626",
+      "inputSha256": "55f5878d1b1b67994a23ce65ee36fd1537604b2fb6d70ac6e81f8814ebff8626",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/magic_comments/display.html",
+      "fixture": "prettier-tests-format-html-magic-comments-display-html-ce469323e5ed",
+      "bytes": 143,
+      "sha256": "b199f56f641d9bff39eb5a4ff6d14ff9d0c657f550c4edea458834ab077a1688",
+      "inputSha256": "b199f56f641d9bff39eb5a4ff6d14ff9d0c657f550c4edea458834ab077a1688",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/multiparser/css/html-with-css-style.html",
+      "fixture": "prettier-tests-format-html-multiparser-css-html-with-css-style-html-4aef93c29e7c",
+      "bytes": 134,
+      "sha256": "97dee30d734e6f59a6d37a1bfbdb775fb22dbfcee42d701a37bbd58178b37bfb",
+      "inputSha256": "97dee30d734e6f59a6d37a1bfbdb775fb22dbfcee42d701a37bbd58178b37bfb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/multiparser/js/html-with-js-script.html",
+      "fixture": "prettier-tests-format-html-multiparser-js-html-with-js-script-html-cc90cd152b22",
+      "bytes": 146,
+      "sha256": "43110a05efcfd6d6689fc52c1efb795f34731b480bc281e016b259055ac5c40c",
+      "inputSha256": "43110a05efcfd6d6689fc52c1efb795f34731b480bc281e016b259055ac5c40c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/multiparser/js/script-tag-escaping.html",
+      "fixture": "prettier-tests-format-html-multiparser-js-script-tag-escaping-html-da59cac99a27",
+      "bytes": 288,
+      "sha256": "fbb0e76b019b420843731edcb0f166aa58a2a36188b6b94b81f3ace01b20d92b",
+      "inputSha256": "fbb0e76b019b420843731edcb0f166aa58a2a36188b6b94b81f3ace01b20d92b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/multiparser/markdown/html-with-markdown-script.html",
+      "fixture": "prettier-tests-format-html-multiparser-markdown-html-with-markdown-script-html-a514837889ab",
+      "bytes": 171,
+      "sha256": "b4b6d53e8deea7318a5888c535a5dc186550fbb10d7daea79ac8df7feb4c9700",
+      "inputSha256": "b4b6d53e8deea7318a5888c535a5dc186550fbb10d7daea79ac8df7feb4c9700",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/multiparser/ts/html-with-ts-script.html",
+      "fixture": "prettier-tests-format-html-multiparser-ts-html-with-ts-script-html-42e457789926",
+      "bytes": 264,
+      "sha256": "aca19acb7a57dc57db97f6b7fabc98d5bbfe1d82ad9262ccb191755b6520fb2e",
+      "inputSha256": "aca19acb7a57dc57db97f6b7fabc98d5bbfe1d82ad9262ccb191755b6520fb2e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/multiparser/unknown/unknown-lang.html",
+      "fixture": "prettier-tests-format-html-multiparser-unknown-unknown-lang-html-645bb1d7d5da",
+      "bytes": 518,
+      "sha256": "6eb58778a4dcc3d5aae7fca3cfa90893955560656e7a8c3a18b337ffa40231d3",
+      "inputSha256": "6eb58778a4dcc3d5aae7fca3cfa90893955560656e7a8c3a18b337ffa40231d3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/next_empty_line/standalone-end-marker.html",
+      "fixture": "prettier-tests-format-html-next-empty-line-standalone-end-marker-html-78baa855abac",
+      "bytes": 235,
+      "sha256": "42f8a9c7f6beb40bba9e40c91f2a4cb82371d7868f914b201a97e7d5e0683854",
+      "inputSha256": "42f8a9c7f6beb40bba9e40c91f2a4cb82371d7868f914b201a97e7d5e0683854",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pragma/no-pragma.html",
+      "fixture": "prettier-tests-format-html-pragma-no-pragma-html-9638ee5645a1",
+      "bytes": 68,
+      "sha256": "80f3c177aba11459746b3b41910f5266b74fc9dd90df2e6a74dad16b21ba440a",
+      "inputSha256": "80f3c177aba11459746b3b41910f5266b74fc9dd90df2e6a74dad16b21ba440a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pragma/with-pragma-2.html",
+      "fixture": "prettier-tests-format-html-pragma-with-pragma-2-html-61b8bb3cc26c",
+      "bytes": 64,
+      "sha256": "e5c096c727e178543bd4aea6d8cce7ed101c596d086da26b64d339969a898076",
+      "inputSha256": "e5c096c727e178543bd4aea6d8cce7ed101c596d086da26b64d339969a898076",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pragma/with-pragma.html",
+      "fixture": "prettier-tests-format-html-pragma-with-pragma-html-d773de7cf1d1",
+      "bytes": 62,
+      "sha256": "a723058fe3c60173207dc8827bff67977281070e2eb65cb7f4a123ae9099b04e",
+      "inputSha256": "a723058fe3c60173207dc8827bff67977281070e2eb65cb7f4a123ae9099b04e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pre-with-elements/after-element.html",
+      "fixture": "prettier-tests-format-html-pre-with-elements-after-element-html-e9bccbd7e46d",
+      "bytes": 32,
+      "sha256": "c204085f435983de96737ba8d34a4ad57a5f07aee5b2ed4cc99621d1297d080d",
+      "inputSha256": "c204085f435983de96737ba8d34a4ad57a5f07aee5b2ed4cc99621d1297d080d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pre-with-elements/before-element.html",
+      "fixture": "prettier-tests-format-html-pre-with-elements-before-element-html-3b1207727dce",
+      "bytes": 39,
+      "sha256": "48c98e68fa5bdc407a66c523a20a34f51274854fa0a54523835a3c3634239660",
+      "inputSha256": "48c98e68fa5bdc407a66c523a20a34f51274854fa0a54523835a3c3634239660",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pre-with-elements/before-text.html",
+      "fixture": "prettier-tests-format-html-pre-with-elements-before-text-html-e0ce2cc7ce87",
+      "bytes": 30,
+      "sha256": "8fa1894fb8f09f78f4227ce2f4b16b46ef4e277589234958d66af01344c4b0f6",
+      "inputSha256": "8fa1894fb8f09f78f4227ce2f4b16b46ef4e277589234958d66af01344c4b0f6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pre-with-elements/between-elements.html",
+      "fixture": "prettier-tests-format-html-pre-with-elements-between-elements-html-909eccde9209",
+      "bytes": 46,
+      "sha256": "46b7075cd3c03b600fb2011fb92ded6e41db36f709b5ada22a9b8cf7f3f970d1",
+      "inputSha256": "46b7075cd3c03b600fb2011fb92ded6e41db36f709b5ada22a9b8cf7f3f970d1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/pre-with-elements/inside-element.html",
+      "fixture": "prettier-tests-format-html-pre-with-elements-inside-element-html-98fd81a0a4ae",
+      "bytes": 37,
+      "sha256": "890fb0621cb5291db0fc98e1ece19d3ec989781a93d90d3d9f137f6ffe77ee76",
+      "inputSha256": "890fb0621cb5291db0fc98e1ece19d3ec989781a93d90d3d9f137f6ffe77ee76",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/prettier_ignore/cases.html",
+      "fixture": "prettier-tests-format-html-prettier-ignore-cases-html-51e97e7a0a06",
+      "bytes": 79,
+      "sha256": "ca6942011d217e91690c330b66b6e06c352ad0e0b5c8b7088f313bdd003e6587",
+      "inputSha256": "ca6942011d217e91690c330b66b6e06c352ad0e0b5c8b7088f313bdd003e6587",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/prettier_ignore/document.html",
+      "fixture": "prettier-tests-format-html-prettier-ignore-document-html-4161f26cfec5",
+      "bytes": 719,
+      "sha256": "a9d05166ac95a3411e586a03f37932f75f851d7533e77f2584dbadef10db05d5",
+      "inputSha256": "a9d05166ac95a3411e586a03f37932f75f851d7533e77f2584dbadef10db05d5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/prettier_ignore/issue-15738.html",
+      "fixture": "prettier-tests-format-html-prettier-ignore-issue-15738-html-87ed727a432f",
+      "bytes": 598,
+      "sha256": "9985c317d55740d038a974ff33c575609a1232a009938f7a8c5c0098dcc4c2b8",
+      "inputSha256": "9985c317d55740d038a974ff33c575609a1232a009938f7a8c5c0098dcc4c2b8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/prettier_ignore/long_lines.html",
+      "fixture": "prettier-tests-format-html-prettier-ignore-long-lines-html-0d54d41efca4",
+      "bytes": 680,
+      "sha256": "0c2bd9b150018a8493d7015e67ba27865f39374de31b7108a83701cd990708a5",
+      "inputSha256": "0c2bd9b150018a8493d7015e67ba27865f39374de31b7108a83701cd990708a5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/prettier_ignore/unclosed.html",
+      "fixture": "prettier-tests-format-html-prettier-ignore-unclosed-html-9d2b3d94d7cb",
+      "bytes": 53,
+      "sha256": "9ba140805686b04e66dc69cc2cdc09a9026ee1029fd943a0fe59c0a92dc08e2c",
+      "inputSha256": "9ba140805686b04e66dc69cc2cdc09a9026ee1029fd943a0fe59c0a92dc08e2c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/prettier_ignore/unclosed2.html",
+      "fixture": "prettier-tests-format-html-prettier-ignore-unclosed2-html-396eda2c6591",
+      "bytes": 50,
+      "sha256": "8f1d41eb014da5c629fdcde871512989bb316bff1c5dec0f374e865a070ca3c1",
+      "inputSha256": "8f1d41eb014da5c629fdcde871512989bb316bff1c5dec0f374e865a070ca3c1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/script/babel.html",
+      "fixture": "prettier-tests-format-html-script-babel-html-17fe05bc10e2",
+      "bytes": 465,
+      "sha256": "2ac25bcedf355406bc6cbe2c8c470c132aaad1bc3d96228bd195cc92f5a60157",
+      "inputSha256": "2ac25bcedf355406bc6cbe2c8c470c132aaad1bc3d96228bd195cc92f5a60157",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/script/legacy.html",
+      "fixture": "prettier-tests-format-html-script-legacy-html-2c905f0afdd1",
+      "bytes": 78,
+      "sha256": "09fccfaa7fd8dddf95c0765d14c0a968ff7b0df40926d813d1cb22654ffc3b17",
+      "inputSha256": "09fccfaa7fd8dddf95c0765d14c0a968ff7b0df40926d813d1cb22654ffc3b17",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/script/module-attributes.html",
+      "fixture": "prettier-tests-format-html-script-module-attributes-html-a11690eabaf4",
+      "bytes": 70,
+      "sha256": "da534d518127d60ca21026285def88a1c38051095e3ade0460b97f148bb44e62",
+      "inputSha256": "da534d518127d60ca21026285def88a1c38051095e3ade0460b97f148bb44e62",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/script/module.html",
+      "fixture": "prettier-tests-format-html-script-module-html-acf229492f9a",
+      "bytes": 356,
+      "sha256": "df17f4422dcf5fbf255ee1e4c8732fb9d7160e9754ff1261251a1f9e0f39719c",
+      "inputSha256": "df17f4422dcf5fbf255ee1e4c8732fb9d7160e9754ff1261251a1f9e0f39719c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/script/script.html",
+      "fixture": "prettier-tests-format-html-script-script-html-2ffffdac79e0",
+      "bytes": 741,
+      "sha256": "34d081386e1499d6d63e53228acbce603b07e3bd84494a34775c8568d5d8b976",
+      "inputSha256": "34d081386e1499d6d63e53228acbce603b07e3bd84494a34775c8568d5d8b976",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/single-attribute-per-line/single-attribute-per-line.html",
+      "fixture": "prettier-tests-format-html-single-attribute-per-line-single-attribute-per-line-ht-452b6d522067",
+      "bytes": 687,
+      "sha256": "7c30110571a406a1941e43f409ef24285fa83e75c96457b5a76ae27b4bcaa285",
+      "inputSha256": "7c30110571a406a1941e43f409ef24285fa83e75c96457b5a76ae27b4bcaa285",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/srcset/invalid.html",
+      "fixture": "prettier-tests-format-html-srcset-invalid-html-526a00b83160",
+      "bytes": 240,
+      "sha256": "f97f3df872e8940a5922b6cb6158dbad640c59451f65cd6dfde395fa35731f7f",
+      "inputSha256": "f97f3df872e8940a5922b6cb6158dbad640c59451f65cd6dfde395fa35731f7f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/svg/embeded/svg.html",
+      "fixture": "prettier-tests-format-html-svg-embeded-svg-html-a77862a30d6b",
+      "bytes": 490,
+      "sha256": "1080d1e0173d41d2a46eda6995dc21a7ab0bb9c34d8f8e39f80b799044ac85ba",
+      "inputSha256": "1080d1e0173d41d2a46eda6995dc21a7ab0bb9c34d8f8e39f80b799044ac85ba",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/svg/svg.html",
+      "fixture": "prettier-tests-format-html-svg-svg-html-d34a9303546c",
+      "bytes": 812,
+      "sha256": "c2e15de9997c1388f971937fa032d97c6052cfc9d848a7ccdc39e8e67ac69f84",
+      "inputSha256": "c2e15de9997c1388f971937fa032d97c6052cfc9d848a7ccdc39e8e67ac69f84",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/symbol_entities/symbol_entitites.html",
+      "fixture": "prettier-tests-format-html-symbol-entities-symbol-entitites-html-891f78cfa3af",
+      "bytes": 119,
+      "sha256": "0edd7fe23f3f41b660e0e78a6d11bea03b25fb66a2d8dc855a4944b2e5417e14",
+      "inputSha256": "0edd7fe23f3f41b660e0e78a6d11bea03b25fb66a2d8dc855a4944b2e5417e14",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/case-sensitive.html",
+      "fixture": "prettier-tests-format-html-tags-case-sensitive-html-a79bab814f48",
+      "bytes": 64,
+      "sha256": "fba0203c8cc947d885fd4ff763ff17c582fcca4a80fda8e672920fe330c569ed",
+      "inputSha256": "fba0203c8cc947d885fd4ff763ff17c582fcca4a80fda8e672920fe330c569ed",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/closing-at-start.html",
+      "fixture": "prettier-tests-format-html-tags-closing-at-start-html-7cf92f3ae093",
+      "bytes": 329,
+      "sha256": "6f351f466e89ab52eb6ca7d4467b55aaee7b117101e4a621bf3db1a402e33c6e",
+      "inputSha256": "6f351f466e89ab52eb6ca7d4467b55aaee7b117101e4a621bf3db1a402e33c6e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/custom-element.html",
+      "fixture": "prettier-tests-format-html-tags-custom-element-html-dc2a6f401a0f",
+      "bytes": 40,
+      "sha256": "4a037df9fa8a087157c2549ff90c12ee1279957073d71b6f0bb29ea9925cf0c7",
+      "inputSha256": "4a037df9fa8a087157c2549ff90c12ee1279957073d71b6f0bb29ea9925cf0c7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/marquee.html",
+      "fixture": "prettier-tests-format-html-tags-marquee-html-87fc51e8ffd2",
+      "bytes": 318,
+      "sha256": "b7b443009f883c02c5acd4d76641b7c37b80f7d6edbb9c39694edc9650ae960a",
+      "inputSha256": "b7b443009f883c02c5acd4d76641b7c37b80f7d6edbb9c39694edc9650ae960a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/menu.html",
+      "fixture": "prettier-tests-format-html-tags-menu-html-9f784d5136ff",
+      "bytes": 165,
+      "sha256": "6200f0a0a22e8dc877cfcccb97db3add0b53640768d491e431de4863afe6da8c",
+      "inputSha256": "6200f0a0a22e8dc877cfcccb97db3add0b53640768d491e431de4863afe6da8c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/object-prototype-properties/object-prototype-properties.html",
+      "fixture": "prettier-tests-format-html-tags-object-prototype-properties-object-prototype-prop-984d44c9c932",
+      "bytes": 597,
+      "sha256": "1c01be76381b3048f2352cd94404403d849c04785265508a2e86f432abe1ea6e",
+      "inputSha256": "1c01be76381b3048f2352cd94404403d849c04785265508a2e86f432abe1ea6e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/openging-at-end.html",
+      "fixture": "prettier-tests-format-html-tags-openging-at-end-html-f20b63d3a8b3",
+      "bytes": 549,
+      "sha256": "ef811087b107227e8b9cda2fad95a1c50eb28a13b2dcdcab50c9d997b3abff48",
+      "inputSha256": "ef811087b107227e8b9cda2fad95a1c50eb28a13b2dcdcab50c9d997b3abff48",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/option.html",
+      "fixture": "prettier-tests-format-html-tags-option-html-b2f898cb2d5c",
+      "bytes": 245,
+      "sha256": "5feb15fcf2c568c65e14a27a6bccb34071e149bce819adcbed7018ed7578aff2",
+      "inputSha256": "5feb15fcf2c568c65e14a27a6bccb34071e149bce819adcbed7018ed7578aff2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/pre.html",
+      "fixture": "prettier-tests-format-html-tags-pre-html-8403c23a5417",
+      "bytes": 2814,
+      "sha256": "3552964df2a0823bb1969597ee7c9cef37754e092c895fd32e5a4fe9282984a1",
+      "inputSha256": "3552964df2a0823bb1969597ee7c9cef37754e092c895fd32e5a4fe9282984a1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/seach.html",
+      "fixture": "prettier-tests-format-html-tags-seach-html-63cbe23996ca",
+      "bytes": 542,
+      "sha256": "edc9da576103253d0d873f4357a74e4f5b87e4e47f296759bdb2e1dec6b6b2d9",
+      "inputSha256": "edc9da576103253d0d873f4357a74e4f5b87e4e47f296759bdb2e1dec6b6b2d9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/tags.html",
+      "fixture": "prettier-tests-format-html-tags-tags-html-8de7fce22d96",
+      "bytes": 4297,
+      "sha256": "adc247da4e1964823cfd9997a6ba05acfc5b27ac09d6393f819317f931bbe7bc",
+      "inputSha256": "adc247da4e1964823cfd9997a6ba05acfc5b27ac09d6393f819317f931bbe7bc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/tags2.html",
+      "fixture": "prettier-tests-format-html-tags-tags2-html-da9bcda6c87a",
+      "bytes": 577,
+      "sha256": "a31a78ff2ac84d368e4dac1ee9e8276ac07983103361d657b02b8f4fc92a2678",
+      "inputSha256": "a31a78ff2ac84d368e4dac1ee9e8276ac07983103361d657b02b8f4fc92a2678",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/textarea.html",
+      "fixture": "prettier-tests-format-html-tags-textarea-html-0823b52fcf61",
+      "bytes": 621,
+      "sha256": "a399658188495499ffc2d3db70743c57c603084154f7093996f6cfe860cf69db",
+      "inputSha256": "a399658188495499ffc2d3db70743c57c603084154f7093996f6cfe860cf69db",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/tags/unsupported.html",
+      "fixture": "prettier-tests-format-html-tags-unsupported-html-7506866a50be",
+      "bytes": 18,
+      "sha256": "2f943b935b3b3b5b82ead21e2c12a52152a0dc46fff9abab7276efd72228bf85",
+      "inputSha256": "2f943b935b3b3b5b82ead21e2c12a52152a0dc46fff9abab7276efd72228bf85",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/text/tag-should-in-fill.html",
+      "fixture": "prettier-tests-format-html-text-tag-should-in-fill-html-8444aa51022f",
+      "bytes": 180,
+      "sha256": "f5123788f770954743f17a99afb1a35e367b99cef66c18770f9c12fb32d9a0ef",
+      "inputSha256": "f5123788f770954743f17a99afb1a35e367b99cef66c18770f9c12fb32d9a0ef",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/break-tags.html",
+      "fixture": "prettier-tests-format-html-whitespace-break-tags-html-0665e60b10b9",
+      "bytes": 192,
+      "sha256": "679d41e427376dba231634ee186ed917db3fe8d12ba60d21391c3c48c0add794",
+      "inputSha256": "679d41e427376dba231634ee186ed917db3fe8d12ba60d21391c3c48c0add794",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/display-inline-block.html",
+      "fixture": "prettier-tests-format-html-whitespace-display-inline-block-html-574ddffa916d",
+      "bytes": 726,
+      "sha256": "3c5c745d991851e1db8cd2963515c1a82b0ca9d646e98a4d8e669ccf4598c6dc",
+      "inputSha256": "3c5c745d991851e1db8cd2963515c1a82b0ca9d646e98a4d8e669ccf4598c6dc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/display-none.html",
+      "fixture": "prettier-tests-format-html-whitespace-display-none-html-d93f2b3e0e91",
+      "bytes": 156,
+      "sha256": "85387e7adcdec8ae7a859f4c0426e6552a7f24b432de59ad6654e6285e88104c",
+      "inputSha256": "85387e7adcdec8ae7a859f4c0426e6552a7f24b432de59ad6654e6285e88104c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/fill.html",
+      "fixture": "prettier-tests-format-html-whitespace-fill-html-e70d04402234",
+      "bytes": 499,
+      "sha256": "054fc15a8c3db58c3c3cb8f0150fd784fe50f9ba5f04cf89e6b7e91449a69f65",
+      "inputSha256": "054fc15a8c3db58c3c3cb8f0150fd784fe50f9ba5f04cf89e6b7e91449a69f65",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/inline-leading-trailing-spaces.html",
+      "fixture": "prettier-tests-format-html-whitespace-inline-leading-trailing-spaces-html-a5643a32c279",
+      "bytes": 46,
+      "sha256": "096332fbc85566285bf891eac219397332b585a12b9b3bb99215a1ad07c1c302",
+      "inputSha256": "096332fbc85566285bf891eac219397332b585a12b9b3bb99215a1ad07c1c302",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/inline-nodes.html",
+      "fixture": "prettier-tests-format-html-whitespace-inline-nodes-html-3e9c3f6cdc90",
+      "bytes": 1261,
+      "sha256": "7a7f524140188d4e0509006bebdfb206cf2352ad40b9306b96bc8ccd74bc8db6",
+      "inputSha256": "7a7f524140188d4e0509006bebdfb206cf2352ad40b9306b96bc8ccd74bc8db6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/nested-inline-without-whitespace.html",
+      "fixture": "prettier-tests-format-html-whitespace-nested-inline-without-whitespace-html-62c3246918ae",
+      "bytes": 792,
+      "sha256": "3d93f78cdb51451e1effcdda70b9c08a13c0e258afd8abb7a3ee64c69c81e7ec",
+      "inputSha256": "3d93f78cdb51451e1effcdda70b9c08a13c0e258afd8abb7a3ee64c69c81e7ec",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/non-breaking-whitespace.html",
+      "fixture": "prettier-tests-format-html-whitespace-non-breaking-whitespace-html-749b874812e6",
+      "bytes": 407,
+      "sha256": "d2d913c560a872a741086a3677f36d7233040f70d7bbc46a61c5ebfa55998653",
+      "inputSha256": "d2d913c560a872a741086a3677f36d7233040f70d7bbc46a61c5ebfa55998653",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/surrounding-linebreak.html",
+      "fixture": "prettier-tests-format-html-whitespace-surrounding-linebreak-html-7811408129ec",
+      "bytes": 137,
+      "sha256": "bb13ef11483841477e18e1c0b2c14b05c21cf0cd8ac60e7f8e14e628546103c5",
+      "inputSha256": "bb13ef11483841477e18e1c0b2c14b05c21cf0cd8ac60e7f8e14e628546103c5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/table.html",
+      "fixture": "prettier-tests-format-html-whitespace-table-html-14ee85a007ed",
+      "bytes": 322,
+      "sha256": "56e62b9e8b2eb99e86ae4877e8063354187465e97fc525a530f84bc367c98064",
+      "inputSha256": "56e62b9e8b2eb99e86ae4877e8063354187465e97fc525a530f84bc367c98064",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/whitespace/template.html",
+      "fixture": "prettier-tests-format-html-whitespace-template-html-195595a22471",
+      "bytes": 165,
+      "sha256": "d2ca71bc75650f4afcd66e5ec189f4473e75a98d6ad31d0b9a6509939d00f49c",
+      "inputSha256": "d2ca71bc75650f4afcd66e5ec189f4473e75a98d6ad31d0b9a6509939d00f49c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/yaml/invalid.html",
+      "fixture": "prettier-tests-format-html-yaml-invalid-html-85a97f9030db",
+      "bytes": 108,
+      "sha256": "bed390466fd6ffb5cce506aa503e9f078a9f2a9ad5973e427cc9b560747bd615",
+      "inputSha256": "bed390466fd6ffb5cce506aa503e9f078a9f2a9ad5973e427cc9b560747bd615",
+      "markers": []
+    },
+    {
+      "path": "tests/format/html/yaml/yaml.html",
+      "fixture": "prettier-tests-format-html-yaml-yaml-html-1b9bdfd1a7c3",
+      "bytes": 71,
+      "sha256": "301c95eebf2e9df2a178e382f7b398bd07e209af90410f2587ecfed453ffae12",
+      "inputSha256": "301c95eebf2e9df2a178e382f7b398bd07e209af90410f2587ecfed453ffae12",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/html/with-noformat-pragma.html",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-html-with-noformat-pragma-7eaed3ef42b9",
+      "bytes": 63,
+      "sha256": "f4d7729e94a19498311ef7766d688299144a547eadeba5c6420e9bd711c3f20e",
+      "inputSha256": "f4d7729e94a19498311ef7766d688299144a547eadeba5c6420e9bd711c3f20e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/html/with-noprettier-pragma.html",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-html-with-noprettier-prag-acaca57d87ae",
+      "bytes": 65,
+      "sha256": "3661ae5de9454f6a3cba9c61ed6ab7b4b46bfe8e1436afc8298b04c30ea77f9b",
+      "inputSha256": "3661ae5de9454f6a3cba9c61ed6ab7b4b46bfe8e1436afc8298b04c30ea77f9b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/html/with-noformat-pragma.html",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-html-with-noformat-pragma-html-e77b83b7e1c5",
+      "bytes": 63,
+      "sha256": "f4d7729e94a19498311ef7766d688299144a547eadeba5c6420e9bd711c3f20e",
+      "inputSha256": "f4d7729e94a19498311ef7766d688299144a547eadeba5c6420e9bd711c3f20e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/html/with-noprettier-pragma.html",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-html-with-noprettier-pragma-html-ff597af84531",
+      "bytes": 65,
+      "sha256": "3661ae5de9454f6a3cba9c61ed6ab7b4b46bfe8e1436afc8298b04c30ea77f9b",
+      "inputSha256": "3661ae5de9454f6a3cba9c61ed6ab7b4b46bfe8e1436afc8298b04c30ea77f9b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/html/without-pragma.html",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-html-without-pragma-html-ca61d5cad47b",
+      "bytes": 43,
+      "sha256": "94caaf37f46b46516a52761d0a890871aa426e5fa855206ed539103c3ef6223d",
+      "inputSha256": "94caaf37f46b46516a52761d0a890871aa426e5fa855206ed539103c3ef6223d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-html/front-matter-toml.html",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-html-front-matter-toml-d0467a40cabd",
+      "bytes": 62,
+      "sha256": "c6cc5281a7579b0c20d77b756ff0924b2152035b0667946a6798a0a918efbd51",
+      "inputSha256": "c6cc5281a7579b0c20d77b756ff0924b2152035b0667946a6798a0a918efbd51",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-html/front-matter-yaml.html",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-html-front-matter-yaml-5b824e2ec1c1",
+      "bytes": 66,
+      "sha256": "e11adbef3521939e8c4ca440fe342902cc43e644ecf27078cf0c833c652d4617",
+      "inputSha256": "e11adbef3521939e8c4ca440fe342902cc43e644ecf27078cf0c833c652d4617",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-html/test.html",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-html-test-html-601d0fe7561d",
+      "bytes": 79,
+      "sha256": "664d99d119f026d42012339d4dff0c1a67af1e89fb8d8cf4f1d2631f0a01eca6",
+      "inputSha256": "664d99d119f026d42012339d4dff0c1a67af1e89fb8d8cf4f1d2631f0a01eca6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/filename-matters/html-doctype/xhtml-doctype.xhtml",
+      "fixture": "prettier-tests-format-misc-filename-matters-html-doctype-xhtml-doctype-xhtml-9e32807f5e04",
+      "bytes": 75,
+      "sha256": "b675e142df5d11c2892a4781f0ff6593c2389c8a3bd43d02a72a7c86e6fe2085",
+      "inputSha256": "b675e142df5d11c2892a4781f0ff6593c2389c8a3bd43d02a72a7c86e6fe2085",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/html/with-pragma.html",
+      "fixture": "prettier-tests-format-misc-insert-pragma-html-with-pragma-html-7c785b23de6c",
+      "bytes": 39,
+      "sha256": "8b4da123ccfd5b21963b5f08100eade1830d69fc11758c8e0eb68bfb2bd5691a",
+      "inputSha256": "8b4da123ccfd5b21963b5f08100eade1830d69fc11758c8e0eb68bfb2bd5691a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/html/without-pragma.html",
+      "fixture": "prettier-tests-format-misc-insert-pragma-html-without-pragma-html-abeed0b83c73",
+      "bytes": 19,
+      "sha256": "f52e64f7ab365163378322b3c65a0df1f2bed339536b120d0284b56f7acbd51d",
+      "inputSha256": "f52e64f7ab365163378322b3c65a0df1f2bed339536b120d0284b56f7acbd51d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.html",
+      "fixture": "prettier-tests-format-misc-parser-inference-test-html-d5f7dde46a40",
+      "bytes": 37,
+      "sha256": "b2afe7e52715007039121ed255792735a3f42c6659a36825403e4b7df9f254ef",
+      "inputSha256": "b2afe7e52715007039121ed255792735a3f42c6659a36825403e4b7df9f254ef",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/html/with-pragma.html",
+      "fixture": "prettier-tests-format-misc-require-pragma-html-with-pragma-html-bf215d17f929",
+      "bytes": 63,
+      "sha256": "98e5cfef18a1d1208c367384262c21914219925da40546ab13d0409dd98258d9",
+      "inputSha256": "98e5cfef18a1d1208c367384262c21914219925da40546ab13d0409dd98258d9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/html/without-pragma.html",
+      "fixture": "prettier-tests-format-misc-require-pragma-html-without-pragma-html-cb47ffa91a40",
+      "bytes": 43,
+      "sha256": "125193a5d32d67eb19952731c4ff148d0c348e4db9a531d9647284bae4b18096",
+      "inputSha256": "125193a5d32d67eb19952731c4ff148d0c348e4db9a531d9647284bae4b18096",
+      "markers": []
+    }
+  ],
+  "excluded": [
+    {
+      "path": "tests/format/misc/babel-redirect-to-babel-flow/filename.js.flow",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/without-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-vue/in.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/import-export.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/jsx.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json/does-nothing.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/json-unknown-extension/trailingComma.notjson",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.importmap",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.ts",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/plugins/async-printer/async-printer.txt",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/with-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    }
+  ]
+}

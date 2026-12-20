@@ -1,11 +1,6 @@
 [
 	{
-		"print": "cssMinify",
-		"environment": {
-			"vendorPrefixes": true
-		},
-		"svg": false,
-		"extractComments": false,
+		"mode": "minify",
 		"dropOverriddenDeclarations": true
 	},
 	{

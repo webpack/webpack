@@ -6,7 +6,7 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			compiler.hooks.compilation.tap("Test", (compilation) => {
-				expect(compilation.outputOptions.environment).toMatchInlineSnapshot(`
+				expect(compilation.options.output.environment).toMatchInlineSnapshot(`
 			Object {
 			  "arrowFunction": false,
 			  "asyncFunction": false,
@@ -38,6 +38,7 @@ module.exports = {
 			  "symbol": false,
 			  "templateLiteral": false,
 			  "topLevelAwait": false,
+			  "uint8ArrayFromBase64": false,
 			}
 		`);
 				expect(compilation.options.externalsPresets).toMatchInlineSnapshot(`

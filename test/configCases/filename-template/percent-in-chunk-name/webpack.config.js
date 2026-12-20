@@ -28,5 +28,13 @@ module.exports = [
 	withDefaults({ target: "web" }, true),
 	withDefaults({ target: "webworker" }),
 	withDefaults({ target: "node" }),
+	withDefaults({
+		target: "node",
+		output: { chunkFilename: "[name].js?v=[contenthash:8]" }
+	}),
+	withDefaults({
+		target: "async-node",
+		output: { chunkFilename: () => "[name].js#fragment" }
+	}),
 	withDefaults({ target: "node", output: { module: true } })
 ];

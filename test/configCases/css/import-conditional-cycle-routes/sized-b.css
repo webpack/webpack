@@ -1,0 +1,3 @@
+@import "./sized-a.css" layer(foo);
+@import "./sized-x.css";
+.b { color: blue; }

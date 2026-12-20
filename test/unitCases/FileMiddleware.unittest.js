@@ -3,6 +3,28 @@
 const { Writable } = require("stream");
 const FileMiddleware = require("../../lib/serialization/FileMiddleware");
 
+/** @import { IntermediateFileSystem, IStats, NoParamCallback, NumberCallback, BufferCallback, PathLike } from "../../lib/fs/fs" */
+
+/**
+ * The methods a fake file system implements, each in the one call form
+ * FileMiddleware uses.
+ * @typedef {object} FakeFsMethods
+ * @property {(file: string, callback: BufferCallback) => void=} readFile
+ * @property {(file: string, callback: (err: NodeJS.ErrnoException | null, stats?: IStats) => void) => void=} stat
+ * @property {(file: string, flags: string, callback: NumberCallback) => void=} open
+ * @property {(fd: number, buffer: Buffer, offset: number, length: number, position: number, callback: (err: NodeJS.ErrnoException | null, bytesRead?: number) => void) => void=} read
+ * @property {(fd: number, callback: NoParamCallback) => void=} close
+ * @property {(path: PathLike, callback: NoParamCallback) => void=} mkdir
+ * @property {(path: PathLike) => NodeJS.WritableStream=} createWriteStream
+ * @property {(from: string, to: string, callback: NoParamCallback) => void=} rename
+ */
+
+/**
+ * @param {FakeFsMethods} methods the methods a test needs
+ * @returns {IntermediateFileSystem} the fake file system
+ */
+const fakeFs = (methods) => /** @type {IntermediateFileSystem} */ (methods);
+
 // Internal `deserialize(middleware, name, readFile)` exposed for this test.
 const deserialize = FileMiddleware._deserialize;
 
@@ -33,9 +55,7 @@ describe("FileMiddleware deserialize", () => {
 		const readFile = () => Promise.resolve([header, content]);
 
 		const result = await deserialize(
-			/** @type {InstanceType<typeof FileMiddleware>} */ (
-				/** @type {unknown} */ (null)
-			),
+			new FileMiddleware(fakeFs({}), "xxhash64"),
 			"test",
 			readFile
 		);
@@ -54,21 +74,25 @@ describe("FileMiddleware deserialize", () => {
 	 * @param {Buffer} content bytes the file actually holds
 	 * @param {number} size size reported by `stat`
 	 * @param {Error=} closeError error `close` reports, if any
-	 * @returns {EXPECTED_ANY} fake fs plus the read counter
+	 * @returns {{ state: { reads: number }, fs: IntermediateFileSystem }} fake fs plus the read counter
 	 */
 	const truncatedFs = (content, size, closeError) => {
 		let position = 0;
 		const state = { reads: 0 };
+		/** @type {jest.Mock<void, [number, NoParamCallback], void>} */
+		const close = jest.fn((_fd, callback) =>
+			process.nextTick(() => callback(closeError || null))
+		);
 		return {
 			state,
-			fs: /** @type {EXPECTED_ANY} */ ({
-				stat: jest.fn((_file, callback) =>
-					process.nextTick(() => callback(null, { size }))
-				),
-				open: jest.fn((_file, _flags, callback) =>
-					process.nextTick(() => callback(null, 1))
-				),
-				read: jest.fn((_fd, buffer, offset, length, _position, callback) => {
+			fs: fakeFs({
+				stat: (_file, callback) =>
+					process.nextTick(() =>
+						callback(null, /** @type {IStats} */ ({ size }))
+					),
+				open: (_file, _flags, callback) =>
+					process.nextTick(() => callback(null, 1)),
+				read: (_fd, buffer, offset, length, _position, callback) => {
 					state.reads++;
 					if (state.reads > 32) {
 						process.nextTick(() =>
@@ -80,10 +104,8 @@ describe("FileMiddleware deserialize", () => {
 					slice.copy(buffer, offset);
 					position += slice.length;
 					process.nextTick(() => callback(null, slice.length));
-				}),
-				close: jest.fn((_fd, callback) =>
-					process.nextTick(() => callback(closeError || null))
-				)
+				},
+				close
 			})
 		};
 	};
@@ -148,15 +170,15 @@ describe("FileMiddleware serialize", () => {
 			}
 		});
 		let finishedWhenReplaced = false;
-		const fs = /** @type {EXPECTED_ANY} */ ({
-			mkdir: jest.fn((_path, callback) => callback()),
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
 			createWriteStream: () => output,
-			rename: jest.fn((from, _to, callback) => {
+			rename: (from, _to, callback) => {
 				if (from.endsWith("_")) {
 					finishedWhenReplaced = output.writableFinished;
 				}
-				callback();
-			})
+				callback(null);
+			}
 		});
 
 		await new FileMiddleware(fs, "xxhash64").serialize(
@@ -167,9 +189,11 @@ describe("FileMiddleware serialize", () => {
 		);
 
 		if (!output.writableFinished) {
-			await new Promise((resolve) => {
-				output.once("finish", () => resolve(undefined));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					output.once("finish", () => resolve(undefined));
+				})
+			);
 		}
 		return { finishedWhenReplaced, written };
 	};
@@ -202,10 +226,12 @@ describe("FileMiddleware serialize", () => {
 				callback(new Error("disk full"));
 			}
 		});
-		const fs = /** @type {EXPECTED_ANY} */ ({
-			mkdir: jest.fn((_path, callback) => callback()),
+		/** @type {jest.Mock<void, [string, string, NoParamCallback], void>} */
+		const rename = jest.fn((_from, _to, callback) => callback(null));
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
 			createWriteStream: () => output,
-			rename: jest.fn((_from, _to, callback) => callback())
+			rename
 		});
 
 		await expect(
@@ -213,7 +239,7 @@ describe("FileMiddleware serialize", () => {
 				filename: "/cache/index.pack.gz"
 			})
 		).rejects.toThrow(/disk full/);
-		expect(fs.rename).not.toHaveBeenCalled();
+		expect(rename).not.toHaveBeenCalled();
 	});
 });
 
@@ -252,45 +278,29 @@ describe("FileMiddleware getReferencedFilenames", () => {
 	/**
 	 * @param {Buffer} content file content returned for any file
 	 * @param {number=} maxBytesPerRead cap for a single positional read
-	 * @returns {import("../../lib/fs/fs").IntermediateFileSystem} fake fs
+	 * @returns {FakeFsMethods} fake fs methods
 	 */
 	// callbacks fire asynchronously like a real fs, so a `throw` inside them
 	// is not swallowed by a surrounding Promise executor
-	const fsWithFile = (content, maxBytesPerRead = Infinity) =>
-		/** @type {EXPECTED_ANY} */ ({
-			readFile: (
-				/** @type {string} */ _file,
-				/** @type {(err: Error | null, content?: Buffer) => void} */ callback
-			) => process.nextTick(() => callback(null, content)),
-			open: (
-				/** @type {string} */ _file,
-				/** @type {string} */ _flags,
-				/** @type {(err: Error | null, fd?: number) => void} */ callback
-			) => process.nextTick(() => callback(null, 1)),
-			read: (
-				/** @type {number} */ _fd,
-				/** @type {Buffer} */ buffer,
-				/** @type {number} */ offset,
-				/** @type {number} */ length,
-				/** @type {number} */ position,
-				/** @type {(err: Error | null, bytesRead: number) => void} */ callback
-			) => {
-				const slice = content.subarray(
-					position,
-					position + Math.min(length, maxBytesPerRead)
-				);
-				slice.copy(buffer, offset);
-				process.nextTick(() => callback(null, slice.length));
-			},
-			close: (
-				/** @type {number} */ _fd,
-				/** @type {(err: Error | null) => void} */ callback
-			) => process.nextTick(() => callback(null)),
-			stat: (
-				/** @type {string} */ _file,
-				/** @type {EXPECTED_ANY} */ callback
-			) => process.nextTick(() => callback(null, { size: content.length }))
-		});
+	const fsWithFile = (content, maxBytesPerRead = Infinity) => ({
+		readFile: (_file, callback) =>
+			process.nextTick(() => callback(null, content)),
+		open: (_file, _flags, callback) =>
+			process.nextTick(() => callback(null, 1)),
+		read: (_fd, buffer, offset, length, position, callback) => {
+			const slice = content.subarray(
+				position,
+				position + Math.min(length, maxBytesPerRead)
+			);
+			slice.copy(buffer, offset);
+			process.nextTick(() => callback(null, slice.length));
+		},
+		close: (_fd, callback) => process.nextTick(() => callback(null)),
+		stat: (_file, callback) =>
+			process.nextTick(() =>
+				callback(null, /** @type {IStats} */ ({ size: content.length }))
+			)
+	});
 
 	it("extracts pointer names between content sections", async () => {
 		const content = buildFile([
@@ -300,28 +310,28 @@ describe("FileMiddleware getReferencedFilenames", () => {
 			"file-b"
 		]);
 		await expect(
-			getReferencedFilenames(fsWithFile(content), "index.pack")
+			getReferencedFilenames(fakeFs(fsWithFile(content)), "index.pack")
 		).resolves.toEqual(["file-a", "file-b"]);
 	});
 
 	it("returns no names for files without pointers", async () => {
 		const content = buildFile([Buffer.from([1, 2, 3])]);
 		await expect(
-			getReferencedFilenames(fsWithFile(content), "index.pack")
+			getReferencedFilenames(fakeFs(fsWithFile(content)), "index.pack")
 		).resolves.toEqual([]);
 	});
 
 	it("handles partial positional reads", async () => {
 		const content = buildFile([Buffer.from([1, 2, 3]), "file-a"]);
 		await expect(
-			getReferencedFilenames(fsWithFile(content, 3), "index.pack")
+			getReferencedFilenames(fakeFs(fsWithFile(content, 3)), "index.pack")
 		).resolves.toEqual(["file-a"]);
 	});
 
 	it("rejects on a truncated file", async () => {
 		const content = buildFile(["file-a"]).subarray(0, 10);
 		await expect(
-			getReferencedFilenames(fsWithFile(content), "index.pack")
+			getReferencedFilenames(fakeFs(fsWithFile(content)), "index.pack")
 		).rejects.toThrow(/Unexpected end of file/);
 	});
 
@@ -331,7 +341,7 @@ describe("FileMiddleware getReferencedFilenames", () => {
 		content.writeUInt32LE(VERSION, 0);
 		content.writeUInt32LE(0xffffffff, 4);
 		await expect(
-			getReferencedFilenames(fsWithFile(content), "index.pack")
+			getReferencedFilenames(fakeFs(fsWithFile(content)), "index.pack")
 		).rejects.toThrow(/Invalid section size/);
 	});
 
@@ -339,13 +349,13 @@ describe("FileMiddleware getReferencedFilenames", () => {
 		const content = buildFile(["file-a"]);
 		await expect(
 			getReferencedFilenames(
-				fsWithFile(zlib.gzipSync(content)),
+				fakeFs(fsWithFile(zlib.gzipSync(content))),
 				"index.pack.gz"
 			)
 		).resolves.toEqual(["file-a"]);
 		await expect(
 			getReferencedFilenames(
-				fsWithFile(zlib.brotliCompressSync(content)),
+				fakeFs(fsWithFile(zlib.brotliCompressSync(content))),
 				"index.pack.br"
 			)
 		).resolves.toEqual(["file-a"]);
@@ -358,7 +368,7 @@ describe("FileMiddleware getReferencedFilenames", () => {
 			const content = buildFile(["file-a"]);
 			await expect(
 				getReferencedFilenames(
-					fsWithFile(zlib.zstdCompressSync(content)),
+					fakeFs(fsWithFile(zlib.zstdCompressSync(content))),
 					"index.pack.zst"
 				)
 			).resolves.toEqual(["file-a"]);
@@ -369,21 +379,14 @@ describe("FileMiddleware getReferencedFilenames", () => {
 		const content = buildFile(["file-a"]);
 		content.writeUInt32LE(0, 0);
 		await expect(
-			getReferencedFilenames(fsWithFile(content), "index.pack")
+			getReferencedFilenames(fakeFs(fsWithFile(content)), "index.pack")
 		).rejects.toThrow(/Invalid file version/);
 	});
 
 	it("rejects on read errors", async () => {
-		const fs = /** @type {EXPECTED_ANY} */ ({
-			readFile: (
-				/** @type {string} */ _file,
-				/** @type {(err: Error | null) => void} */ callback
-			) => callback(new Error("read failed")),
-			open: (
-				/** @type {string} */ _file,
-				/** @type {string} */ _flags,
-				/** @type {(err: Error | null) => void} */ callback
-			) => callback(new Error("open failed"))
+		const fs = fakeFs({
+			readFile: (_file, callback) => callback(new Error("read failed")),
+			open: (_file, _flags, callback) => callback(new Error("open failed"))
 		});
 		await expect(getReferencedFilenames(fs, "index.pack")).rejects.toThrow(
 			/open failed/
@@ -395,26 +398,24 @@ describe("FileMiddleware getReferencedFilenames", () => {
 
 	it("rejects when the section table does not match the file size", async () => {
 		const content = buildFile([Buffer.from([1, 2, 3]), "file-a"]);
-		const fs = /** @type {EXPECTED_ANY} */ (fsWithFile(content));
+		const fs = fsWithFile(content);
 		// the table sums to fewer bytes than the file actually has
-		fs.stat = (
-			/** @type {string} */ _file,
-			/** @type {EXPECTED_ANY} */ callback
-		) => process.nextTick(() => callback(null, { size: content.length + 10 }));
-		await expect(getReferencedFilenames(fs, "index.pack")).rejects.toThrow(
-			/Section table does not match size/
-		);
+		fs.stat = (_file, callback) =>
+			process.nextTick(() =>
+				callback(null, /** @type {IStats} */ ({ size: content.length + 10 }))
+			);
+		await expect(
+			getReferencedFilenames(fakeFs(fs), "index.pack")
+		).rejects.toThrow(/Section table does not match size/);
 	});
 
 	it("rejects when stat errors", async () => {
 		const content = buildFile([Buffer.from([1, 2, 3]), "file-a"]);
-		const fs = /** @type {EXPECTED_ANY} */ (fsWithFile(content));
-		fs.stat = (
-			/** @type {string} */ _file,
-			/** @type {EXPECTED_ANY} */ callback
-		) => process.nextTick(() => callback(new Error("stat failed")));
-		await expect(getReferencedFilenames(fs, "index.pack")).rejects.toThrow(
-			/stat failed/
-		);
+		const fs = fsWithFile(content);
+		fs.stat = (_file, callback) =>
+			process.nextTick(() => callback(new Error("stat failed")));
+		await expect(
+			getReferencedFilenames(fakeFs(fs), "index.pack")
+		).rejects.toThrow(/stat failed/);
 	});
 });

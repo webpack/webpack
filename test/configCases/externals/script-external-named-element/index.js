@@ -84,3 +84,40 @@ it("should take a script external declared with a top-level let as loaded", asyn
 	const external = await promise;
 	expect(external.loaded).toBe(true);
 });
+
+it("should load a deeply namespaced script external when a named element has its root name", async () => {
+	if (!defineInherited("myDeep", document.createElement("div"))) return;
+
+	const promise = import("myDeepExternal");
+	await tick();
+
+	const script = document.head._children.find(
+		child => child.nodeName === "SCRIPT" && child.src.endsWith("deep.js")
+	);
+	expect(script).toBeDefined();
+
+	global.myDeep = { maps: { places: { loaded: true } } };
+	script.onload({ type: "load", target: script });
+
+	const external = await promise;
+	expect(external.loaded).toBe(true);
+});
+
+it("should load a window-prefixed script external even when a named element has its name", async () => {
+	Object.setPrototypeOf(window, { myWin: document.createElement("div") });
+	expect(typeof window.myWin).toBe("object");
+
+	const promise = import("myWindowExternal");
+	await tick();
+
+	const script = document.head._children.find(
+		child => child.nodeName === "SCRIPT" && child.src.endsWith("win.js")
+	);
+	expect(script).toBeDefined();
+
+	window.myWin = { loaded: true };
+	script.onload({ type: "load", target: script });
+
+	const external = await promise;
+	expect(external.loaded).toBe(true);
+});

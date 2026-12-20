@@ -1,0 +1,9 @@
+@value md from "./values.module.css";
+@value mdUp from "./layout.module.css";
+@value half: calc(md / 2);
+
+@media mdUp {
+	.wideRule {
+		width: half;
+	}
+}

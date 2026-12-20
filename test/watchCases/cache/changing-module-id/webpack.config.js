@@ -21,7 +21,6 @@ module.exports = {
 		]
 	},
 	experiments: {
-		cacheUnaffected: true,
-		layers: true
+		cacheUnaffected: true
 	}
 };

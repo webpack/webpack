@@ -2,7 +2,26 @@
 
 /** @import { Circus } from "@jest/types" */
 
-/** @typedef {(...args: unknown[]) => unknown} AnyFn */
+/** @typedef {jest.ProvidesHookCallback} TestFn */
+/**
+ * What a test or hook taking `done` is called with here: a plain callback
+ * that forwards to jest's `done`.
+ * @typedef {(...args: Parameters<jest.DoneCallback>) => void} DoneFn
+ */
+
+/**
+ * @param {string=} stack rendered registration stack
+ * @returns {{ message: string, readonly stack: string }} error without the original context
+ */
+const createAsyncError = (stack = "") => ({
+	message: "",
+	get stack() {
+		// Legacy Jest adds timeout and non-Error rejection messages after the run.
+		return this.message
+			? `Error: ${this.message}${stack.replace(/^[^\n]*/, "")}`
+			: stack;
+	}
+});
 
 module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 	const state = global.JEST_STATE_SYMBOL;
@@ -17,25 +36,24 @@ module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 	// this function allows to release memory in fn context
 	// manually, usually after the suite has been run.
 	/**
-	 * @param {AnyFn | undefined} fn test or hook function
+	 * @param {TestFn} fn test or hook function
 	 * @param {boolean=} isTest whether this wraps a test (vs a hook)
-	 * @returns {((done: AnyFn) => void) | (() => unknown) | null} wrapped function
+	 * @returns {TestFn} wrapped function
 	 */
 	const createDisposableFn = (fn, isTest) => {
-		if (!fn) return null;
-		/** @type {AnyFn | null} */
+		/** @type {TestFn | null} */
 		let f = fn;
 		const rfn =
 			f.length >= 1
-				? (/** @type {AnyFn} */ done) => {
-						/** @type {AnyFn} */
-						(f)((/** @type {unknown[]} */ ...args) => {
+				? (/** @type {jest.DoneCallback} */ done) => {
+						/** @type {(done: DoneFn) => void} */
+						(f)((...args) => {
 							if (isTest) runTests++;
 							done(...args);
 						});
 					}
 				: () => {
-						const r = /** @type {AnyFn} */ (f)();
+						const r = /** @type {() => ReturnType<TestFn>} */ (f)();
 						if (isTest) runTests++;
 						return r;
 					};
@@ -98,9 +116,15 @@ module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 		// By default jest leaks memory as it stores asyncError
 		// for each "it" call to track the origin test suite
 		// We want to evaluate this early here to avoid leaking memory
-		block.asyncError = {
-			stack: block.asyncError.stack
-		};
+		/** @type {string | undefined} */
+		const stack = block.asyncError.stack;
+		// Bun can return only an error header for Jest's registration.
+		// Capture this caller before the registration scope exits.
+		block.asyncError = createAsyncError(
+			/\n\s+at /.test(stack || "")
+				? stack
+				: new Error("Test registration").stack
+		);
 	};
 	return {
 		/**
@@ -112,43 +136,52 @@ module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 		getNumberOfTests() {
 			return numberOfTests;
 		},
-		it(/** @type {unknown[]} */ ...args) {
+		/**
+		 * @param {string} name test name
+		 * @param {jest.ProvidesCallback=} fn test function
+		 * @param {number=} timeout timeout
+		 * @returns {void}
+		 */
+		it(name, fn, timeout) {
 			numberOfTests++;
 			if (runTests >= numberOfTests) throw new Error("it called too late");
-			args[1] = createDisposableFn(
-				/** @type {AnyFn | undefined} */ (args[1]),
-				true
-			);
-			args[2] = args[2] || globalTimeout;
+			const wrapped = fn && createDisposableFn(fn, true);
 			inSuite(() => {
-				// @ts-expect-error expected
-				it(...args);
+				it(name, wrapped, timeout || globalTimeout);
 				fixAsyncError(
 					currentDescribeBlock.tests[currentDescribeBlock.tests.length - 1]
 				);
 			});
 		},
-		beforeEach(/** @type {unknown[]} */ ...args) {
+		/**
+		 * @param {TestFn} fn hook function
+		 * @param {number=} timeout timeout
+		 * @returns {void}
+		 */
+		beforeEach(fn, timeout) {
 			if (runTests >= numberOfTests) {
 				throw new Error("beforeEach called too late");
 			}
-			args[0] = createDisposableFn(/** @type {AnyFn | undefined} */ (args[0]));
+			const wrapped = createDisposableFn(fn);
 			inSuite(() => {
-				// @ts-expect-error expected
-				beforeEach(...args);
+				beforeEach(wrapped, timeout);
 				fixAsyncError(
 					currentDescribeBlock.hooks[currentDescribeBlock.hooks.length - 1]
 				);
 			});
 		},
-		afterEach(/** @type {unknown[]} */ ...args) {
+		/**
+		 * @param {TestFn} fn hook function
+		 * @param {number=} timeout timeout
+		 * @returns {void}
+		 */
+		afterEach(fn, timeout) {
 			if (runTests >= numberOfTests) {
 				throw new Error("afterEach called too late");
 			}
-			args[0] = createDisposableFn(/** @type {AnyFn | undefined} */ (args[0]));
+			const wrapped = createDisposableFn(fn);
 			inSuite(() => {
-				// @ts-expect-error expected
-				afterEach(...args);
+				afterEach(wrapped, timeout);
 				fixAsyncError(
 					currentDescribeBlock.hooks[currentDescribeBlock.hooks.length - 1]
 				);

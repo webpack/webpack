@@ -3,7 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 const webpack = require("../../../../");
-const HtmlModulesPlugin = require("../../../../lib/html/HtmlModulesPlugin");
+
+const { HtmlModulesPlugin } = webpack.html;
 
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
 
@@ -14,13 +15,14 @@ const HtmlModulesPlugin = require("../../../../lib/html/HtmlModulesPlugin");
 const dropRedStyle = {
 	apply(compiler) {
 		compiler.hooks.compilation.tap("DropRedStyle", (compilation) => {
-			HtmlModulesPlugin.getCompilationHooks(
-				/** @type {EXPECTED_ANY} */ (compilation)
-			).transformTags.tap("DropRedStyle", (tags) => {
-				const styles = tags.filter((t) => t.tag === "style");
-				if (styles[0]) styles[0].attrs["data-x"] = "1";
-				if (styles[1]) styles[1].remove = true;
-			});
+			HtmlModulesPlugin.getCompilationHooks(compilation).transformTags.tap(
+				"DropRedStyle",
+				(tags) => {
+					const styles = tags.filter((t) => t.tag === "style");
+					if (styles[0]) styles[0].attrs["data-x"] = "1";
+					if (styles[1]) styles[1].remove = true;
+				}
+			);
 		});
 	}
 };

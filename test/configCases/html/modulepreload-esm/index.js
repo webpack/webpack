@@ -40,6 +40,7 @@ it("should emit module-format chunks (no IIFE wrapper) when output.module is ena
 	// No IIFE wrapper because output.module is on.
 	expect(preloadChunk).not.toContain("// webpackBootstrap");
 	expect(preloadChunk).not.toMatch(/^\/\*+\/ \(\(\) => \{/);
+	expect(preloadChunk).toMatch(/globalThis\.__preloadLoaded\s*=/);
 	expect(preloadChunk).toContain('"preload module"');
 
 	const entryChunkName = chunkFor(

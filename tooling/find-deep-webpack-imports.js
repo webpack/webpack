@@ -108,11 +108,46 @@ const fetchBuffer = (url) =>
 	});
 
 /**
+ * One package as npm's search endpoint lists it.
+ * @typedef {object} SearchObject
+ * @property {{ name: string }} package the package
+ * @property {{ weekly: number }=} downloads its downloads, when listed
+ */
+
+/**
+ * npm's search endpoint's answer.
+ * @typedef {object} SearchResult
+ * @property {SearchObject[]=} objects the packages found
+ */
+
+/**
+ * npm's metadata of a package, the fields read here: its tags and versions.
+ * @typedef {{ "dist-tags"?: { latest?: string }, versions: Record<string, { dist: { tarball: string } }> }} Packument
+ */
+
+/**
+ * A deep import the scan found.
+ * @typedef {object} RecordedRequest
+ * @property {number} weekly the weekly downloads of the packages using it
+ * @property {string[]} packages the packages using it
+ */
+
+/**
+ * The recorded scan, `deep-webpack-imports.json`.
+ * @typedef {object} ScanRecord
+ * @property {string | null} sampledAt when it was sampled
+ * @property {number} perKeyword how many packages per keyword it read
+ * @property {Record<string, string>} removed paths no webpack 5 build reaches, with why
+ * @property {Record<string, RecordedRequest>} requests the deep imports found
+ */
+
+/**
+ * @template T
  * @param {string} url url returning JSON
- * @returns {Promise<EXPECTED_ANY>} the parsed body
+ * @returns {Promise<T>} the parsed body, as the endpoint's documented shape
  */
 const fetchJson = async (url) =>
-	JSON.parse((await fetchBuffer(url)).toString());
+	/** @type {T} */ (JSON.parse((await fetchBuffer(url)).toString()));
 
 /**
  * Returns the most downloaded packages carrying a keyword, best first.
@@ -128,6 +163,7 @@ const searchByKeyword = async (keyword, count) => {
 		const url = `${REGISTRY}/-/v1/search?text=${encodeURIComponent(
 			`keywords:${keyword}`
 		)}&size=${SEARCH_PAGE_SIZE}&from=${from}`;
+		/** @type {SearchResult} */
 		const { objects } = await fetchJson(url);
 
 		if (!objects || objects.length === 0) break;
@@ -155,12 +191,11 @@ const searchByKeyword = async (keyword, count) => {
  * @returns {Promise<{ name: string, weekly: number }>} the package
  */
 const searchByName = async (name) => {
+	/** @type {SearchResult} */
 	const { objects } = await fetchJson(
 		`${REGISTRY}/-/v1/search?text=${encodeURIComponent(name)}&size=20`
 	);
-	const found = (objects || []).find(
-		(/** @type {EXPECTED_ANY} */ object) => object.package.name === name
-	);
+	const found = (objects || []).find((object) => object.package.name === name);
 
 	return {
 		name,
@@ -193,6 +228,7 @@ const extractPackage = async (name) => {
 	let tarball;
 
 	try {
+		/** @type {Packument} */
 		const packument = await fetchJson(
 			`${REGISTRY}/${name.replace(/\//g, "%2f")}`
 		);
@@ -307,19 +343,21 @@ const scanPackage = (dir) => {
 const formatCount = (value) => value.toLocaleString("en-US");
 
 /**
- * @returns {EXPECTED_ANY} the recorded scan, or an empty one
+ * @returns {ScanRecord} the recorded scan, or an empty one
  */
 const readRecord = () => {
 	if (!fs.existsSync(RECORD_PATH)) {
 		return { sampledAt: null, perKeyword: 0, removed: {}, requests: {} };
 	}
 
-	return JSON.parse(fs.readFileSync(RECORD_PATH, "utf8"));
+	return /** @type {ScanRecord} */ (
+		JSON.parse(fs.readFileSync(RECORD_PATH, "utf8"))
+	);
 };
 
 /**
  * Renders the check as the markdown a pull request comment carries.
- * @param {EXPECTED_ANY} record the recorded scan
+ * @param {ScanRecord} record the recorded scan
  * @param {string[]} requests every recorded request
  * @param {string[]} broken the requests this checkout cannot resolve
  * @returns {string} markdown
@@ -441,7 +479,7 @@ const check = (summaryPath) => {
  */
 const writeRecord = async (rows, perKeyword) => {
 	const previous = readRecord();
-	/** @type {EXPECTED_ANY} */
+	/** @type {Record<string, RecordedRequest>} */
 	const requests = {};
 
 	// A path `removed` names is one no webpack 5 build can reach, so recording

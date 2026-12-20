@@ -4,9 +4,9 @@ const fs = require("fs");
 const path = require("path");
 const webpack = require("../../../../");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv } from "../../../../" */
 
-/** @type {(env: unknown, options: { testPath: string, srcPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string, srcPath: string }) => Configuration[]} */
 module.exports = (env, { testPath, srcPath }) => {
 	const entries = path.join(srcPath, "entries.json");
 	return [

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only: r -> t",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  },
+  {
+    "relation": "second pass",
+    "contains": ";data[a][e]={...data[a][e],...d.data}})}),baseDataProvider.updateMany(",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: expression statements made adjacent by compression retain a semicolon that another pass joins into a comma sequence"
+  }
+]

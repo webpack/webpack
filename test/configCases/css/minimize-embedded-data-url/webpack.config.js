@@ -35,7 +35,7 @@ module.exports = {
 							svgMinify
 						],
 						minimizerOptions: [{ compress: { passes: 2 } }, {}, {}, {}, {}]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

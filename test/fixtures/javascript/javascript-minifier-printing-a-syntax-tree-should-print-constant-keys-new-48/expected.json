@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "let n;n=t}export function d(t){let n;t.forEach(t=>{n=t});ret",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

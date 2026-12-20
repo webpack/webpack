@@ -6,12 +6,13 @@ let counter = 0;
 
 /** @import { SourceLocation, Program as GenericProgram, Comment as GenericComment } from "estree" */
 /** @import { Configuration } from "../../../../types.d.ts" */
+/** @import { ParseOptions } from "../../../../lib/javascript/JavascriptParser.js" */
 /** @typedef {GenericProgram & { start: number, end: number, loc: SourceLocation }} Program */
 /** @typedef {GenericComment & { start: number, end: number, loc: SourceLocation }} Comment */
 
 /**
  * @param {string} sourceCode source code
- * @param {{ sourceType: "module", comments: boolean, locations: boolean }} options options
+ * @param {ParseOptions} options options
  * @returns {{ ast: Program, comments: Comment[] }} parsed source code
  */
 const parse = (sourceCode, options) => {
@@ -62,9 +63,8 @@ module.exports = {
 			apply(compiler) {
 				compiler.hooks.shutdown.tap("TestPlugin", () => {
 					// 5 - parse module
-					// 2 - concatenate module
-					// 4 - inline
-					expect(counter).toBe(11);
+					// 4 - inline; concatenation reads the scopes the build logged
+					expect(counter).toBe(9);
 				});
 			}
 		}

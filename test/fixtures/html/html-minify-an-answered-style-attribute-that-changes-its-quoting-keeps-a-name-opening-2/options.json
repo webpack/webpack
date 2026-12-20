@@ -1,10 +1,7 @@
 [
 	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "empty"
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
+		"mode": "minify",
+		"renderEmbeddedSource": "empty",
+		"print": "processAsync"
 	}
 ]

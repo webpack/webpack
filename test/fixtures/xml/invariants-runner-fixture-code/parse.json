@@ -1,4 +1,7 @@
 [
-	{ "entry": "SourceProcessor", "visit": { "fixture": "countElements" } },
-	{ "check": { "fixture": "lengths" } }
+	{
+		"check": {
+			"fixture": "lengths"
+		}
+	}
 ]

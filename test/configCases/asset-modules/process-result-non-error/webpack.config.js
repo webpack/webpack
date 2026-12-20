@@ -1,9 +1,8 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // A tap that rejects with something that is not an Error still has to name the
 // module it failed, so the value is wrapped rather than reported bare.

@@ -5,11 +5,11 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { RawSource } = require("webpack-sources");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler } from "../../../../" */
 
 const PLUGIN_NAME = "AllowOutsideTruePlugin";
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) => {
 	const parent = path.join(testPath, "parent");
 	return {

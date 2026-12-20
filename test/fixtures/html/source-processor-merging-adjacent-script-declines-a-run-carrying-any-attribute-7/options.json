@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"mergeScripts": true
+		"mergeScripts": true,
+		"behavior": true
 	}
 ]

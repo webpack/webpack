@@ -1,12 +1,23 @@
 [
-	{ "mode": "beautify" },
+	{
+		"mode": "beautify"
+	},
 	{
 		"mode": "beautify",
 		"visit": {
-			"types": ["Declaration"],
-			"fields": ["name"],
+			"types": [
+				"Declaration"
+			],
+			"fields": [
+				"name"
+			],
 			"at": [
-				{ "type": "Declaration", "name": "color", "do": "replace", "with": "color:blue" }
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "replace",
+					"with": "color:blue"
+				}
 			]
 		}
 	}

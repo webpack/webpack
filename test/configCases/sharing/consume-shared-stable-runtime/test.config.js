@@ -7,6 +7,8 @@ const findOutputFiles = require("../../../helpers/findOutputFiles");
 const regex = /^[^\n]*?\b(\d+):\s*\(\)/gm;
 
 module.exports = {
+	// The case reads the code webpack generates.
+	unminified: true,
 	findBundle(i, options) {
 		const runtime = findOutputFiles(options, /^runtime\.js$/)[0];
 		const src = fs.readFileSync(

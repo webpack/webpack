@@ -33,7 +33,8 @@ it("should keep text that looks like a reserved name in an asset/source module a
 });
 
 it("should keep text that looks like a reserved name in CSS exported as text", () => {
-	expect(css).toContain(`content: "${FULL_HASH}@@";`);
+	// The minimizer drops the space and the last semicolon.
+	expect(css).toMatch(new RegExp(`content:\\s*"${FULL_HASH}@@"\\s*(?:;|\\})`));
 });
 
 it("should keep text that looks like a reserved name in a CSS module export as data", () => {
@@ -59,6 +60,16 @@ it("should keep text that only spells a reserved name in source as written", () 
 	expect(strings.inString).toBe(`see ${CHUNK} here`);
 	expect(strings.noHash).toBe(`${FULL_HASH}-0@@`);
 	expect(strings.leadingZero).toBe(`${FULL_HASH}-08@@`);
+});
+
+it("should keep text in source that spells a stand-in as written", () => {
+	expect(strings.fullHash).toBe(`${FULL_HASH}@@`);
+	expect(strings.shortHash).toBe(`x${FULL_HASH}-8@@y`);
+	expect(strings.inTemplate).toBe(`${FULL_HASH}@@`);
+	expect(strings.inRegExp.test(`${FULL_HASH}@@`)).toBe(true);
+	expect(strings.chained).toBe(`${FULL_HASH}${FULL_HASH}@@`);
+	expect(strings.chunk).toBe(CHUNK);
+	expect(strings.rawOther).toBe(`${AT}webpackOther`);
 });
 
 it("should still fill the stand-ins webpack writes", async () => {

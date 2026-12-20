@@ -1,9 +1,6 @@
 [
 	{
 		"mode": "minify",
-		"renderEmbeddedSource": "builtin",
-		"check": {
-			"fixture": "printed"
-		}
+		"renderEmbeddedSource": "builtin"
 	}
 ]

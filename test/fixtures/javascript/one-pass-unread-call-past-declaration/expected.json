@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(){}(),console.log",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the local declaration and known return leaves an empty IIFE. A later pass removes its unused call."
+	}
+]

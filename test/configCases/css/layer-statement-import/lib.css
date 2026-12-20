@@ -1,0 +1,3 @@
+@layer a, b;
+@import url("https://example.com/lib.css");
+@import "./in-lib.css" layer(b);

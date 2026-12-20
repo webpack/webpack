@@ -1,0 +1,4 @@
+@import "./sized-a.css";
+@import "./sized-d.css";
+@import "./sized-a.css" layer(foo);
+@import "./sized-b.css";

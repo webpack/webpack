@@ -3,7 +3,19 @@
 /** @import Compiler from "../../../../lib/Compiler.js" */
 /** @import JavascriptParser from "../../../../lib/javascript/JavascriptParser.js" */
 /** @import { Identifier, Literal } from "estree" */
+/** @import BasicEvaluatedExpression from "../../../../lib/javascript/BasicEvaluatedExpression.js" */
 /** @import { Configuration } from "../../../../" */
+
+/**
+ * What the parser answered, written into the bundle.
+ * @typedef {{
+ * walked: string[],
+ * entered: string[],
+ * evaluated?: ReturnType<BasicEvaluatedExpression["asCompileTimeValue"]>,
+ * pure?: boolean,
+ * outsideEvaluated?: string,
+ * }} Seen
+ */
 
 const PLUGIN_NAME = "synthetic-nodes";
 
@@ -39,7 +51,7 @@ const syntheticNodes = (compiler) => {
 	compiler.hooks.compilation.tap(
 		PLUGIN_NAME,
 		(compilation, { normalModuleFactory }) => {
-			/** @type {Record<string, unknown>} */
+			/** @type {Seen} */
 			const seen = { walked: [], entered: [] };
 			let parsed = 0;
 			normalModuleFactory.hooks.parser
@@ -49,9 +61,7 @@ const syntheticNodes = (compiler) => {
 					parser.hooks.expression
 						.for("syntheticName")
 						.tap(PLUGIN_NAME, (expression) => {
-							/** @type {string[]} */ (seen.walked).push(
-								/** @type {Identifier} */ (expression).name
-							);
+							seen.walked.push(/** @type {Identifier} */ (expression).name);
 							return true;
 						});
 					parser.hooks.call.for("probe").tap(PLUGIN_NAME, (expression) => {
@@ -75,7 +85,7 @@ const syntheticNodes = (compiler) => {
 							},
 							(name, ident) => {
 								expect(ident.type).toBe("Identifier");
-								/** @type {string[]} */ (seen.entered).push(name);
+								seen.entered.push(name);
 							}
 						);
 						return false;

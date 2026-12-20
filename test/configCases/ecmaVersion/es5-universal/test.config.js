@@ -4,6 +4,8 @@ const fs = require("fs");
 const path = require("path");
 
 module.exports = {
+	// The case reads the code webpack generates.
+	unminified: true,
 	ecmaConformance: true,
 	findBundle() {
 		return ["./lazy.js", "./bundle0.js"];

@@ -22,7 +22,7 @@ Array [
   !*** css ./reexport.modules.css ***!
   \\\\**********************************/
 
-.reexport_modules_css_5b81-className {
+.reexport_modules_css-className {
 	color: red;
 	display: block;
 }

@@ -1,11 +1,12 @@
 "use strict";
 
 const path = require("path");
+const InternalDependency = require("../../../../lib/graph/Dependency");
+const InternalModuleGraph = require("../../../../lib/graph/ModuleGraph");
 const LazyMake = require("../../../../lib/optimize/LazyMake");
+const checkBuildOrder = require("./checkBuildOrder");
 
 /** @import { AsyncDependenciesBlock, Compilation, Compiler, Configuration, Dependency, Module, NormalModule } from "../../../../types" */
-/** @import LibDependency from "../../../../lib/graph/Dependency" */
-/** @import LibModuleGraph from "../../../../lib/graph/ModuleGraph" */
 
 /**
  * Returns whether lazy barrel left the dependency unbuilt in the compilation.
@@ -13,13 +14,17 @@ const LazyMake = require("../../../../lib/optimize/LazyMake");
  * @param {Dependency} dependency the dependency
  * @returns {boolean} true while deferred
  */
-const isLazy = (compilation, dependency) =>
-	LazyMake.isLazy(
-		/** @type {LibModuleGraph} */ (
-			/** @type {unknown} */ (compilation.moduleGraph)
-		),
-		/** @type {LibDependency} */ (/** @type {unknown} */ (dependency))
-	);
+const isLazy = (compilation, dependency) => {
+	const { moduleGraph } = compilation;
+	// `types.d.ts` leaves out the members `LazyMake` reads of webpack's own classes
+	if (
+		!(moduleGraph instanceof InternalModuleGraph) ||
+		!(dependency instanceof InternalDependency)
+	) {
+		throw new Error("the compilation holds objects webpack did not make");
+	}
+	return LazyMake.isLazy(moduleGraph, dependency);
+};
 
 /**
  * Collects the dependencies of a block and its nested blocks.
@@ -182,19 +187,17 @@ const createPlugin = (lazyModules, hint) => (compiler) => {
 };
 
 /**
- * Applies the lazy barrel test plugin to a configuration.
+ * Applies the lazy barrel test plugin and the build order check to a configuration.
  * @param {Configuration} options the configuration
  * @param {string[]} lazyModules files, relative to the case, that must never be built
  * @param {string=} hint snapshot hint
  * @returns {Configuration} the configuration with the plugin applied
  */
-const applyPlugin = (options, lazyModules, hint) => ({
-	...options,
-	plugins: [
-		...(options.plugins || []),
-		createPlugin(lazyModules, hint)
-	]
-});
+const applyPlugin = (options, lazyModules, hint) =>
+	checkBuildOrder({
+		...options,
+		plugins: [...(options.plugins || []), createPlugin(lazyModules, hint)]
+	});
 
 /**
  * Creates the lazy barrel test configuration; an array builds each configuration, its snapshot named by `name` or index.

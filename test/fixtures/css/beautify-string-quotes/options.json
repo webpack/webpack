@@ -1,0 +1,4 @@
+[
+  { "mode": "beautify", "source": "input.css" },
+  { "mode": "minify", "source": "input.css" }
+]

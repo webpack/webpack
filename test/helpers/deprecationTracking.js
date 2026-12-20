@@ -12,13 +12,7 @@ let interception;
 
 const originalDeprecate = util.deprecate;
 
-/**
- * @template {EXPECTED_FUNCTION} T
- * @param {T} fn fn
- * @param {string} message message
- * @param {string=} _code code
- * @returns {T} result
- */
+/** @type {typeof util.deprecate} */
 util.deprecate = (fn, message, _code) => {
 	const original = originalDeprecate(fn, message, _code);
 

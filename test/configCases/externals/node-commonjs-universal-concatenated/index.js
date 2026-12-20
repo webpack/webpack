@@ -11,6 +11,6 @@ it("should load a concatenated node-commonjs external in a universal bundle", ()
 	);
 	// even when the external is concatenated (no `compilation` in the inner code-gen
 	// context), it must not fall back to a hoisted static import that crashes a browser
-	const staticImport = "createRequire as __WEBPACK_EXTERNAL_" + "createRequire";
-	expect(source).not.toContain(staticImport);
+	// a pattern: a minimizer folds a split string and renames the binding
+	expect(source).not.toMatch(/import\s*\{\s*createRequire\b/);
 });

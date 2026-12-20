@@ -51,6 +51,8 @@ export function greet(user: User): string {
 
 const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
 
+/** @import { Configuration } from "webpack" */
+
 // `experiments.typescript: true` enables webpack's built-in TypeScript
 // support. Internally it wires up `module.stripTypeScriptTypes` (Node.js
 // >= 22.7) to strip type annotations from `.ts`, `.cts`, `.mts` files at
@@ -71,7 +73,7 @@ const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
 // `ts-loader` or `swc-loader` (see the `typescript-non-erasable`
 // example).
 
-/** @type {(env: "development" | "production") => import("webpack").Configuration} */
+/** @type {(env: "development" | "production") => Configuration} */
 const config = (env = "development") => ({
 	mode: env,
 	experiments: {
@@ -227,7 +229,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 303 bytes [emitted] [minimized] (name: main)
+asset output.js 304 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 375 bytes [entry] [rendered]
   > ./example.js main
   dependent modules 342 bytes [dependent] 1 module

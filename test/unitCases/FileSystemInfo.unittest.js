@@ -1,13 +1,44 @@
 "use strict";
 
-/** @import { Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
+/** @import { FileSystemInfoEntry, ResolveBuildDependenciesResult, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
+/** @typedef {InstanceType<typeof import("../../lib/fs/FileSystemInfo").Snapshot>} Snapshot */
 /** @import WebpackError from "../../lib/errors/WebpackError" */
 /** @import { IFs } from "memfs" */
+/** @import { InputFileSystem } from "../../lib/fs/fs" */
+/** @import { Logger } from "../../lib/logging/Logger" */
+/** @import { ComplexSerializableType } from "../../lib/serialization/types" */
 
+const nodeFs = require("fs");
+const os = require("os");
+const path = require("path");
 const util = require("util");
 const { Volume, createFsFromVolume } = require("memfs");
 const FileSystemInfo = require("../../lib/fs/FileSystemInfo");
+const { fixture } = require("../helpers/fixture");
 const { buffersSerializer } = require("../../lib/util/serialization");
+
+/** @typedef {"warn" | "info" | "log" | "debug"} LogMethod */
+/** @typedef {FileSystemInfo & { logs: string[] } & Record<LogMethod, string[]>} TestFsInfo */
+/** @typedef {Snapshot & { name?: string }} NamedSnapshot */
+/** @typedef {NonNullable<Snapshot["contextTimestamps"]>} ContextTimestamps */
+/** @typedef {Parameters<IFs["readlink"]>[2]} ReadlinkCallback */
+/** @typedef {Parameters<IFs["lstat"]>[2]} LstatCallback */
+
+/** @type {LogMethod[]} */
+const logMethods = ["warn", "info", "log", "debug"];
+
+/**
+ * @returns {Logger} a logger that throws on errors, tests set its other methods
+ */
+const createThrowingLogger = () => {
+	/** @type {Pick<Logger, "error">} */
+	const logger = {
+		error: (...args) => {
+			throw new Error(util.format(...args));
+		}
+	};
+	return /** @type {Logger} */ (logger);
+};
 
 describe("FileSystemInfo", () => {
 	afterEach(() => {
@@ -137,35 +168,20 @@ describe("FileSystemInfo", () => {
 	};
 
 	const createFsInfo = (/** @type {IFs} */ fs) => {
-		/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */
-		const logger =
-			/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */ (
-				/** @type {unknown} */ ({
-					error: (/** @type {unknown[]} */ ...args) => {
-						throw new Error(util.format(...args));
-					}
-				})
-			);
-		/** @type {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} */
-		const fsInfo =
-			/** @type {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} */ (
-				new FileSystemInfo(
-					/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-						/** @type {unknown} */ (fs)
-					),
-					{
-						logger,
-						unmanagedPaths,
-						managedPaths,
-						immutablePaths,
-						hashFunction: "sha256"
-					}
-				)
-			);
-		for (const method of ["warn", "info", "log", "debug"]) {
+		const logger = createThrowingLogger();
+		const fsInfo = /** @type {TestFsInfo} */ (
+			new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+				logger,
+				unmanagedPaths,
+				managedPaths,
+				immutablePaths,
+				hashFunction: "sha256"
+			})
+		);
+		for (const method of logMethods) {
 			fsInfo.logs = [];
 			fsInfo[method] = [];
-			logger[method] = (/** @type {unknown[]} */ ...args) => {
+			logger[method] = (...args) => {
 				const msg = util.format(...args);
 				/** @type {string[]} */ (fsInfo[method]).push(msg);
 				/** @type {string[]} */ (fsInfo.logs).push(`[${method}] ${msg}`);
@@ -178,7 +194,7 @@ describe("FileSystemInfo", () => {
 	const createSnapshot = (
 		/** @type {IFs} */ fs,
 		/** @type {SnapshotOptions} */ options,
-		/** @type {(err?: Error | null, snapshot?: InstanceType<Snapshot> | null, snapshot2?: InstanceType<Snapshot> | null) => void} */ callback
+		/** @type {(err?: Error | null, snapshot?: Snapshot | null, snapshot2?: Snapshot | null) => void} */ callback
 	) => {
 		const fsInfo = createFsInfo(fs);
 		fsInfo.createSnapshot(
@@ -189,9 +205,7 @@ describe("FileSystemInfo", () => {
 			options,
 			(err, snapshot) => {
 				if (err) return callback(err);
-				/** @type {InstanceType<Snapshot> & Record<string, unknown>} */ (
-					snapshot
-				).name = "initial snapshot";
+				/** @type {NamedSnapshot} */ (snapshot).name = "initial snapshot";
 				// create another one to test the caching
 				fsInfo.createSnapshot(
 					Date.now() + 10000,
@@ -201,9 +215,7 @@ describe("FileSystemInfo", () => {
 					options,
 					(err, snapshot2) => {
 						if (err) return callback(err);
-						/** @type {InstanceType<Snapshot> & Record<string, unknown>} */ (
-							snapshot2
-						).name = "cached snapshot";
+						/** @type {NamedSnapshot} */ (snapshot2).name = "cached snapshot";
 						callback(null, snapshot, snapshot2);
 					}
 				);
@@ -211,15 +223,22 @@ describe("FileSystemInfo", () => {
 		);
 	};
 
-	const clone = (/** @type {Record<string, unknown>} */ object) => {
+	/**
+	 * @param {ComplexSerializableType} object what to copy
+	 * @returns {ComplexSerializableType} the copy, as the buffers serializer reads it back
+	 */
+	const clone = (object) => {
 		const serialized = buffersSerializer.serialize(object, {});
-		return buffersSerializer.deserialize(serialized, {});
+		// typed async, but its middlewares all run synchronously
+		return /** @type {ComplexSerializableType} */ (
+			buffersSerializer.deserialize(serialized, {})
+		);
 	};
 
 	const expectSnapshotsState = (
 		/** @type {IFs} */ fs,
-		/** @type {InstanceType<Snapshot> | null | undefined} */ snapshot,
-		/** @type {InstanceType<Snapshot> | null | undefined} */ snapshot2,
+		/** @type {Snapshot | null | undefined} */ snapshot,
+		/** @type {Snapshot | null | undefined} */ snapshot2,
 		/** @type {boolean} */ expected,
 		/** @type {(err?: Error | null) => void} */ callback
 	) => {
@@ -232,19 +251,17 @@ describe("FileSystemInfo", () => {
 
 	const expectSnapshotState = (
 		/** @type {IFs} */ fs,
-		/** @type {InstanceType<Snapshot> | null | undefined} */ snapshot,
+		/** @type {Snapshot | null | undefined} */ snapshot,
 		/** @type {boolean} */ expected,
 		/** @type {(err?: Error | null) => void} */ callback
 	) => {
 		const fsInfo = createFsInfo(fs);
-		const details = (/** @type {unknown} */ snapshot) => `${
-			/** @type {string[]} */ (
-				/** @type {Record<string, unknown>} */ (fsInfo).logs
-			).join("\n")
-		}
+		const details = (
+			/** @type {Snapshot | null | undefined} */ snapshot
+		) => `${fsInfo.logs.join("\n")}
 ${util.inspect(snapshot, false, Infinity, true)}`;
 		fsInfo.checkSnapshotValid(
-			/** @type {InstanceType<Snapshot>} */ (snapshot),
+			/** @type {Snapshot} */ (snapshot),
 			(err, valid) => {
 				if (err) return callback(err);
 				if (valid !== expected) {
@@ -257,7 +274,7 @@ ${details(snapshot)}`)
 				}
 				// Another try to check if direct caching works
 				fsInfo.checkSnapshotValid(
-					/** @type {InstanceType<Snapshot>} */ (snapshot),
+					/** @type {Snapshot} */ (snapshot),
 					(err, valid) => {
 						if (err) return callback(err);
 						if (valid !== expected) {
@@ -268,15 +285,7 @@ ${details(snapshot)}`)
 						}
 						// Another try to check if indirect caching works
 						fsInfo.checkSnapshotValid(
-							/** @type {InstanceType<Snapshot>} */ (
-								/** @type {unknown} */ (
-									clone(
-										/** @type {Record<string, unknown>} */ (
-											/** @type {unknown} */ (snapshot)
-										)
-									)
-								)
-							),
+							/** @type {Snapshot} */ (clone(snapshot)),
 							(err, valid) => {
 								if (err) return callback(err);
 								if (valid !== expected) {
@@ -299,7 +308,7 @@ ${details(snapshot)}`)
 		/** @type {string} */ filename
 	) => {
 		const oldContent = /** @type {string} */ (
-			/** @type {unknown} */ (fs.readFileSync(filename, "utf8"))
+			fs.readFileSync(filename, "utf8")
 		);
 		const before = fs.statSync(filename);
 		if (filename.endsWith(".json")) {
@@ -461,7 +470,7 @@ ${details(snapshot)}`)
 		const options = { timestamp: true };
 
 		/**
-		 * @param {(err?: WebpackError | null, snapshot?: InstanceType<Snapshot> | null) => void} callback callback function
+		 * @param {(err?: WebpackError | null, snapshot?: Snapshot | null) => void} callback callback function
 		 */
 		function getSnapshot(callback) {
 			const fs = createFs();
@@ -479,10 +488,8 @@ ${details(snapshot)}`)
 		it("should return same iterable for getFileIterable()", (done) => {
 			getSnapshot((err, snapshot) => {
 				if (err) done(err);
-				expect(
-					/** @type {InstanceType<Snapshot>} */ (snapshot).getFileIterable()
-				).toEqual(
-					/** @type {InstanceType<Snapshot>} */ (snapshot).getFileIterable()
+				expect(/** @type {Snapshot} */ (snapshot).getFileIterable()).toEqual(
+					/** @type {Snapshot} */ (snapshot).getFileIterable()
 				);
 				done();
 			});
@@ -491,10 +498,8 @@ ${details(snapshot)}`)
 		it("should return same iterable for getContextIterable()", (done) => {
 			getSnapshot((err, snapshot) => {
 				if (err) done(err);
-				expect(
-					/** @type {InstanceType<Snapshot>} */ (snapshot).getContextIterable()
-				).toEqual(
-					/** @type {InstanceType<Snapshot>} */ (snapshot).getContextIterable()
+				expect(/** @type {Snapshot} */ (snapshot).getContextIterable()).toEqual(
+					/** @type {Snapshot} */ (snapshot).getContextIterable()
 				);
 				done();
 			});
@@ -503,50 +508,179 @@ ${details(snapshot)}`)
 		it("should return same iterable for getMissingIterable()", (done) => {
 			getSnapshot((err, snapshot) => {
 				if (err) done(err);
-				expect(
-					/** @type {InstanceType<Snapshot>} */ (snapshot).getFileIterable()
-				).toEqual(
-					/** @type {InstanceType<Snapshot>} */ (snapshot).getFileIterable()
+				expect(/** @type {Snapshot} */ (snapshot).getFileIterable()).toEqual(
+					/** @type {Snapshot} */ (snapshot).getFileIterable()
 				);
 				done();
 			});
 		});
 	});
 
+	describe("hasAnyPath", () => {
+		const tracked = "/path/tracked";
+		const alsoTracked = "/path/also-tracked";
+		const unrelated = Array.from({ length: 10 }, (_, i) => `/path/other-${i}`);
+
+		/** @type {[string, (snapshot: Snapshot) => void][]} */
+		const kinds = [
+			[
+				"file timestamps",
+				(s) =>
+					s.setFileTimestamps(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"file hashes",
+				(s) =>
+					s.setFileHashes(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"file tshs",
+				(s) =>
+					s.setFileTshs(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"managed files",
+				(s) => s.setManagedFiles(new Set([tracked, alsoTracked]))
+			],
+			[
+				"context timestamps",
+				(s) =>
+					s.setContextTimestamps(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"context hashes",
+				(s) =>
+					s.setContextHashes(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"context tshs",
+				(s) =>
+					s.setContextTshs(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"managed contexts",
+				(s) => s.setManagedContexts(new Set([tracked, alsoTracked]))
+			],
+			[
+				"missing existence",
+				(s) =>
+					s.setMissingExistence(
+						new Map([
+							[tracked, false],
+							[alsoTracked, false]
+						])
+					)
+			],
+			[
+				"managed missing",
+				(s) => s.setManagedMissing(new Set([tracked, alsoTracked]))
+			]
+		];
+
+		for (const [kind, track] of kinds) {
+			it(`should find a path tracked as ${kind}`, () => {
+				const snapshot = new FileSystemInfo.Snapshot();
+				track(snapshot);
+				// fewer paths than tracked items are looked up one by one
+				expect(snapshot.hasAnyPath(new Set([tracked]))).toBe(true);
+				expect(snapshot.hasAnyPath(new Set(["/path/other"]))).toBe(false);
+				// more paths than tracked items walk the tracked items instead
+				expect(snapshot.hasAnyPath(new Set([...unrelated, tracked]))).toBe(
+					true
+				);
+				expect(snapshot.hasAnyPath(new Set(unrelated))).toBe(false);
+			});
+		}
+
+		it("should ignore the managed item info, like the iterables do", () => {
+			const snapshot = new FileSystemInfo.Snapshot();
+			snapshot.setManagedItemInfo(new Map([[tracked, "info"]]));
+			expect(snapshot.hasAnyPath(new Set([tracked]))).toBe(false);
+			expect(new FileSystemInfo.Snapshot().hasAnyPath(new Set([tracked]))).toBe(
+				false
+			);
+		});
+
+		it("should look through the children", () => {
+			const leaf = new FileSystemInfo.Snapshot();
+			leaf.setFileHashes(
+				new Map([
+					[tracked, null],
+					[alsoTracked, null]
+				])
+			);
+			const chain = new FileSystemInfo.Snapshot();
+			chain.setChildren(new Set([leaf]));
+			const root = new FileSystemInfo.Snapshot();
+			root.setChildren(new Set([chain]));
+			expect(root.hasAnyPath(new Set([tracked]))).toBe(true);
+			expect(root.hasAnyPath(new Set(["/path/other"]))).toBe(false);
+
+			const siblings = new FileSystemInfo.Snapshot();
+			siblings.setChildren(
+				new Set([new FileSystemInfo.Snapshot(), chain, leaf])
+			);
+			expect(siblings.hasAnyPath(new Set([tracked]))).toBe(true);
+			expect(siblings.hasAnyPath(new Set(["/path/other"]))).toBe(false);
+		});
+	});
+
 	describe("path classification cache", () => {
 		const options = { timestamp: true };
 
-		const noopLogger =
-			/** @type {import("../../lib/logging/Logger").Logger} */ (
-				/** @type {unknown} */ ({
-					error: () => {},
-					warn: () => {},
-					info: () => {},
-					log: () => {},
-					debug: () => {}
-				})
-			);
+		/** @type {Pick<Logger, "error" | LogMethod>} */
+		const noopLoggerMethods = {
+			error: () => {},
+			warn: () => {},
+			info: () => {},
+			log: () => {},
+			debug: () => {}
+		};
+		const noopLogger = /** @type {Logger} */ (noopLoggerMethods);
 
 		const createRegExpFsInfo = (/** @type {IFs} */ fs) =>
-			/** @type {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} */ (
-				/** @type {unknown} */ (
-					new FileSystemInfo(
-						/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-							/** @type {unknown} */ (fs)
-						),
-						{
-							logger: noopLogger,
-							unmanagedPaths: [
-								/^\/path\/node_modules\/@foo\/package1\//,
-								/^\/path\/node_modules\/@foo\/package2\//,
-								/^\/path\/node_modules\/bar-package3\//
-							],
-							managedPaths: [/^(\/path\/node_modules\/)/],
-							immutablePaths: [/^\/path\/cache\//],
-							hashFunction: "sha256"
-						}
-					)
-				)
+			/** @type {TestFsInfo} */ (
+				new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+					logger: noopLogger,
+					unmanagedPaths: [
+						/^\/path\/node_modules\/@foo\/package1\//,
+						/^\/path\/node_modules\/@foo\/package2\//,
+						/^\/path\/node_modules\/bar-package3\//
+					],
+					managedPaths: [/^(\/path\/node_modules\/)/],
+					immutablePaths: [/^\/path\/cache\//],
+					hashFunction: "sha256"
+				})
 			);
 
 		it("should memoize RegExp path classification across snapshots", (done) => {
@@ -560,7 +694,7 @@ ${details(snapshot)}`)
 				options,
 				(err, snapshot) => {
 					if (err) return done(err);
-					const s1 = /** @type {InstanceType<Snapshot>} */ (snapshot);
+					const s1 = /** @type {Snapshot} */ (snapshot);
 					const cache = /** @type {Map<string, 0 | 1 | string>} */ (
 						fsInfo._pathClassificationCache
 					);
@@ -586,7 +720,7 @@ ${details(snapshot)}`)
 						options,
 						(err, snapshot2) => {
 							if (err) return done(err);
-							const s2 = /** @type {InstanceType<Snapshot>} */ (snapshot2);
+							const s2 = /** @type {Snapshot} */ (snapshot2);
 							// cached classification must capture the same input paths
 							const fileSet = new Set(s2.getFileIterable());
 							for (const path of files) expect(fileSet).toContain(path);
@@ -604,6 +738,149 @@ ${details(snapshot)}`)
 				}
 			);
 		});
+	});
+
+	describe("global and sticky path regexps", () => {
+		const noopLogger = /** @type {Logger} */ (
+			/** @type {Pick<Logger, "error" | LogMethod>} */ ({
+				error: () => {},
+				warn: () => {},
+				info: () => {},
+				log: () => {},
+				debug: () => {}
+			})
+		);
+
+		it("should classify a path with a frozen managed regexp", (done) => {
+			const fs = createFs();
+			const fsInfo = /** @type {TestFsInfo} */ (
+				new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+					logger: noopLogger,
+					managedPaths: [Object.freeze(/^(\/path\/node_modules\/)/)],
+					hashFunction: "sha256"
+				})
+			);
+			const path = "/path/node_modules/package/file.txt";
+			fsInfo.createSnapshot(
+				Date.now() + 10000,
+				[path],
+				[],
+				[],
+				{ timestamp: true },
+				(err) => {
+					if (err) return done(err);
+					expect(fsInfo._pathClassificationCache.get(path)).toBe(
+						"/path/node_modules/package"
+					);
+					done();
+				}
+			);
+		});
+
+		/** @type {[string, { managedPaths?: (string | RegExp)[], immutablePaths?: (string | RegExp)[] }][]} */
+		const trustedPathOptions = [
+			["managed regexp", { managedPaths: [/^(\/path\/node_modules\/)/] }],
+			[
+				"managed global regexp",
+				{ managedPaths: [/^(\/path\/node_modules\/)/g] }
+			],
+			["managed string", { managedPaths: ["/path/node_modules"] }],
+			["immutable regexp", { immutablePaths: [/^\/path\/node_modules\//] }],
+			["immutable string", { immutablePaths: ["/path/node_modules"] }]
+		];
+		for (const [kind, trustedOptions] of trustedPathOptions) {
+			for (const context of [
+				"/path/node_modules/package/sub/dir",
+				"/path/node_modules/package/sub",
+				"/path/node_modules/package"
+			]) {
+				it(`should read an unmanaged directory in ${context} under a ${kind} path by its files`, (done) => {
+					const fs = createFs();
+					fs.mkdirSync("/path/node_modules/package/sub/dir", {
+						recursive: true
+					});
+					fs.writeFileSync("/path/node_modules/package/sub/dir/a.js", "a");
+					fs.writeFileSync("/path/node_modules/package/sub/dir/b.js", "b");
+					const createInfo = () =>
+						/** @type {TestFsInfo} */ (
+							new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+								logger: noopLogger,
+								unmanagedPaths: ["/path/node_modules/package/sub"],
+								...trustedOptions,
+								hashFunction: "sha256"
+							})
+						);
+					createInfo().createSnapshot(
+						Date.now() + 10000,
+						[],
+						[context],
+						[],
+						{ hash: true },
+						(err, snapshot) => {
+							if (err) return done(err);
+							// the package's name and version stay the same
+							fs.writeFileSync(
+								"/path/node_modules/package/sub/dir/b.js",
+								"changed"
+							);
+							createInfo().checkSnapshotValid(
+								/** @type {Snapshot} */ (snapshot),
+								(err, valid) => {
+									if (err) return done(err);
+									expect(valid).toBe(false);
+									done();
+								}
+							);
+						}
+					);
+				});
+			}
+		}
+
+		for (const flags of ["g", "y"]) {
+			it(`should classify every path a regexp with the ${flags} flag matches`, (done) => {
+				const fs = createFs();
+				const fsInfo = /** @type {TestFsInfo} */ (
+					new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+						logger: noopLogger,
+						unmanagedPaths: [new RegExp("^/path/node_modules/@foo/", flags)],
+						managedPaths: [new RegExp("^(/path/node_modules/)", flags)],
+						immutablePaths: [new RegExp("^/path/cache/", flags)],
+						hashFunction: "sha256"
+					})
+				);
+				const paths = [
+					"/path/node_modules/@foo/package1/index.js",
+					"/path/node_modules/@foo/package2/index.js",
+					"/path/cache/package-1234/file.txt",
+					"/path/cache/package-1234/ignored.txt",
+					"/path/node_modules/package/file.txt",
+					"/path/node_modules/package/ignored.txt"
+				];
+				fsInfo.createSnapshot(
+					Date.now() + 10000,
+					paths,
+					[],
+					[],
+					{ timestamp: true },
+					(err) => {
+						if (err) return done(err);
+						const cache = /** @type {Map<string, 0 | 1 | string>} */ (
+							fsInfo._pathClassificationCache
+						);
+						expect(paths.map((path) => cache.get(path))).toEqual([
+							0,
+							0,
+							1,
+							1,
+							"/path/node_modules/package",
+							"/path/node_modules/package"
+						]);
+						done();
+					}
+				);
+			});
+		}
 	});
 
 	describe("per-path cache reuse", () => {
@@ -634,7 +911,7 @@ ${details(snapshot)}`)
 							options,
 							(err, snapshot2) => {
 								if (err) return done(err);
-								const s2 = /** @type {InstanceType<Snapshot>} */ (snapshot2);
+								const s2 = /** @type {Snapshot} */ (snapshot2);
 								expect(new Set(s2.getFileIterable())).toEqual(
 									new Set(twoFiles)
 								);
@@ -664,26 +941,17 @@ ${details(snapshot)}`)
 			jest.spyOn(fs, "readlink").mockImplementation((path, callback) => {
 				if (path === "/path/context/sub/symlink-error" && i < 2) {
 					i += 1;
-					/** @type {(err: Error) => void} */ (callback)(new Error("test"));
+					/** @type {ReadlinkCallback} */ (callback)(new Error("test"));
 					return;
 				}
 
-				/** @type {(path: string, cb: unknown) => void} */ (originalReadlink)(
-					/** @type {string} */ (path),
-					callback
-				);
+				originalReadlink(path, /** @type {ReadlinkCallback} */ (callback));
 			});
 
-			createSnapshot(
-				fs,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
-				(err, snapshot, snapshot2) => {
-					if (err) return done(err);
-					expectSnapshotsState(fs, snapshot, snapshot2, true, done);
-				}
-			);
+			createSnapshot(fs, { timestamp: true }, (err, snapshot, snapshot2) => {
+				if (err) return done(err);
+				expectSnapshotsState(fs, snapshot, snapshot2, true, done);
+			});
 		});
 
 		it("should work with symlinks with errors #1", (done) => {
@@ -705,9 +973,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					expect(snapshot).toBeNull();
 					done();
@@ -819,7 +1085,7 @@ ${details(snapshot)}`)
 						stats.isFile = () => false;
 						stats.isDirectory = () => false;
 					}
-					/** @type {EXPECTED_ANY} */ (callback)(err, stats);
+					/** @type {LstatCallback} */ (callback)(err, stats);
 				});
 			});
 			return fs;
@@ -845,7 +1111,7 @@ ${details(snapshot)}`)
 	// snapshots holding a `timestamp`. A lookup now treats those as a miss.
 	describe("existence-only watchpack entries", () => {
 		const buildFsInfoWithSnapshot = (
-			/** @type {(err?: Error | null, fs?: IFs, snapshot?: InstanceType<Snapshot> | null) => void} */ callback
+			/** @type {(err?: Error | null, fs?: IFs, snapshot?: Snapshot | null) => void} */ callback
 		) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
@@ -854,9 +1120,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return callback(err);
 					callback(null, fs, snapshot);
@@ -874,7 +1138,7 @@ ${details(snapshot)}`)
 				const map = new Map(directories.map((d) => [d, {}]));
 				fsInfo.addContextTimestamps(map, true);
 				fsInfo.checkSnapshotValid(
-					/** @type {InstanceType<Snapshot>} */ (snapshot),
+					/** @type {Snapshot} */ (snapshot),
 					(err, valid) => {
 						if (err) return done(err);
 						expect(valid).toBe(true);
@@ -891,7 +1155,7 @@ ${details(snapshot)}`)
 				const map = new Map(onlyNonIgnored(files).map((f) => [f, {}]));
 				fsInfo.addFileTimestamps(map, true);
 				fsInfo.checkSnapshotValid(
-					/** @type {InstanceType<Snapshot>} */ (snapshot),
+					/** @type {Snapshot} */ (snapshot),
 					(err, valid) => {
 						if (err) return done(err);
 						expect(valid).toBe(true);
@@ -912,7 +1176,7 @@ ${details(snapshot)}`)
 					true
 				);
 				fsInfo.checkSnapshotValid(
-					/** @type {InstanceType<Snapshot>} */ (snapshot),
+					/** @type {Snapshot} */ (snapshot),
 					(err, valid) => {
 						if (err) return done(err);
 						expect(valid).toBe(true);
@@ -931,9 +1195,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
 					const fsInfo2 = createFsInfo(fs);
@@ -942,7 +1204,7 @@ ${details(snapshot)}`)
 						true
 					);
 					fsInfo2.checkSnapshotValid(
-						/** @type {InstanceType<Snapshot>} */ (snapshot),
+						/** @type {Snapshot} */ (snapshot),
 						(err, valid) => {
 							if (err) return done(err);
 							expect(valid).toBe(false);
@@ -989,9 +1251,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
 					const fsInfo2 = createFsInfo(fs);
@@ -1003,7 +1263,7 @@ ${details(snapshot)}`)
 						true
 					);
 					fsInfo2.checkSnapshotValid(
-						/** @type {InstanceType<Snapshot>} */ (snapshot),
+						/** @type {Snapshot} */ (snapshot),
 						(err, valid) => {
 							if (err) return done(err);
 							expect(valid).toBe(true);
@@ -1022,16 +1282,14 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
 					// Create the missing file and re-check.
 					fs.writeFileSync("/path/package.json", "{}");
 					const fsInfo2 = createFsInfo(fs);
 					fsInfo2.checkSnapshotValid(
-						/** @type {InstanceType<Snapshot>} */ (snapshot),
+						/** @type {Snapshot} */ (snapshot),
 						(err, valid) => {
 							if (err) return done(err);
 							expect(valid).toBe(false);
@@ -1069,13 +1327,11 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
-					const stored = /** @type {Map<string, EXPECTED_ANY>} */ (
-						/** @type {InstanceType<Snapshot>} */ (snapshot).contextTimestamps
+					const stored = /** @type {ContextTimestamps} */ (
+						/** @type {Snapshot} */ (snapshot).contextTimestamps
 					).get("/path/context+files");
 					expect(stored).toBeTruthy();
 					expect(stored).toHaveProperty("timestampHash");
@@ -1104,14 +1360,15 @@ ${details(snapshot)}`)
 				[],
 				contextDirs,
 				[],
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
-					const ctxSnap = /** @type {Map<string, EXPECTED_ANY>} */ (
-						/** @type {InstanceType<Snapshot>} */ (snapshot).contextTimestamps
-					).get(ctxDir);
+					const ctxSnap =
+						/** @type {NonNullable<ReturnType<ContextTimestamps["get"]>>} */ (
+							/** @type {ContextTimestamps} */ (
+								/** @type {Snapshot} */ (snapshot).contextTimestamps
+							).get(ctxDir)
+						);
 					const fsInfo2 = createFsInfo(fs);
 					// Rebuild: watchpack supplies `{ safeTime, timestamp }` for
 					// context dirs but never `timestampHash`.
@@ -1130,7 +1387,7 @@ ${details(snapshot)}`)
 						true
 					);
 					fsInfo2.checkSnapshotValid(
-						/** @type {InstanceType<Snapshot>} */ (snapshot),
+						/** @type {Snapshot} */ (snapshot),
 						(err, valid) => {
 							if (err) return done(err);
 							expect(valid).toBe(true);
@@ -1170,7 +1427,7 @@ ${details(snapshot)}`)
 						// Sanity: without ignoring, the change invalidates the snapshot.
 						const control = createFsInfo(fs);
 						control.checkSnapshotValid(
-							/** @type {InstanceType<Snapshot>} */ (snapshot),
+							/** @type {Snapshot} */ (snapshot),
 							(err, valid) => {
 								if (err) return done(err);
 								expect(valid).toBe(false);
@@ -1181,7 +1438,7 @@ ${details(snapshot)}`)
 									true
 								);
 								fsInfo2.checkSnapshotValid(
-									/** @type {InstanceType<Snapshot>} */ (snapshot),
+									/** @type {Snapshot} */ (snapshot),
 									(err, valid) => {
 										if (err) return done(err);
 										expect(valid).toBe(true);
@@ -1207,9 +1464,7 @@ ${details(snapshot)}`)
 				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
-					const ts = /** @type {Map<string, EXPECTED_ANY> | undefined} */ (
-						/** @type {InstanceType<Snapshot>} */ (snapshot).contextTimestamps
-					);
+					const ts = /** @type {Snapshot} */ (snapshot).contextTimestamps;
 					expect(ts === undefined || !ts.has(ignoredDir)).toBe(true);
 					done();
 				}
@@ -1219,7 +1474,7 @@ ${details(snapshot)}`)
 
 	describe("cache maintenance", () => {
 		/**
-		 * @typedef {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} FsInfoExt
+		 * @typedef {TestFsInfo} FsInfoExt
 		 * @param {(err: Error | null | undefined, fsInfo?: FsInfoExt) => void} callback result callback
 		 */
 		const buildWithStats = (
@@ -1339,17 +1594,15 @@ ${details(snapshot)}`)
 						(err, s2) => {
 							if (err) return done(err);
 							const merged = fsInfo.mergeSnapshots(
-								/** @type {InstanceType<Snapshot>} */ (s1),
-								/** @type {InstanceType<Snapshot>} */ (s2)
+								/** @type {Snapshot} */ (s1),
+								/** @type {Snapshot} */ (s2)
 							);
 							expect(merged.startTime).toBe(
 								Math.min(
 									/** @type {number} */ (
-										/** @type {InstanceType<Snapshot>} */ (s1).startTime
+										/** @type {Snapshot} */ (s1).startTime
 									),
-									/** @type {number} */ (
-										/** @type {InstanceType<Snapshot>} */ (s2).startTime
-									)
+									/** @type {number} */ (/** @type {Snapshot} */ (s2).startTime)
 								)
 							);
 							// both inputs are cached as valid → so is the merge
@@ -1384,30 +1637,26 @@ ${details(snapshot)}`)
 						{ timestamp: true },
 						(err, withStart) => {
 							if (err) return done(err);
-							expect(
-								/** @type {InstanceType<Snapshot>} */ (noStart).hasStartTime()
-							).toBe(false);
-							expect(
-								fsInfo.mergeSnapshots(
-									/** @type {InstanceType<Snapshot>} */ (noStart),
-									/** @type {InstanceType<Snapshot>} */ (withStart)
-								).startTime
-							).toBe(
-								/** @type {InstanceType<Snapshot>} */ (withStart).startTime
+							expect(/** @type {Snapshot} */ (noStart).hasStartTime()).toBe(
+								false
 							);
 							expect(
 								fsInfo.mergeSnapshots(
-									/** @type {InstanceType<Snapshot>} */ (withStart),
-									/** @type {InstanceType<Snapshot>} */ (noStart)
+									/** @type {Snapshot} */ (noStart),
+									/** @type {Snapshot} */ (withStart)
 								).startTime
-							).toBe(
-								/** @type {InstanceType<Snapshot>} */ (withStart).startTime
-							);
+							).toBe(/** @type {Snapshot} */ (withStart).startTime);
+							expect(
+								fsInfo.mergeSnapshots(
+									/** @type {Snapshot} */ (withStart),
+									/** @type {Snapshot} */ (noStart)
+								).startTime
+							).toBe(/** @type {Snapshot} */ (withStart).startTime);
 							expect(
 								fsInfo
 									.mergeSnapshots(
-										/** @type {InstanceType<Snapshot>} */ (noStart),
-										/** @type {InstanceType<Snapshot>} */ (noStart)
+										/** @type {Snapshot} */ (noStart),
+										/** @type {Snapshot} */ (noStart)
 									)
 									.hasStartTime()
 							).toBe(false);
@@ -1427,7 +1676,7 @@ ${details(snapshot)}`)
 			const startTime = Date.now() + 10000;
 			const make = (
 				/** @type {string[]} */ fileList,
-				/** @type {(err?: Error | null, snapshot?: InstanceType<Snapshot> | null) => void} */ cb
+				/** @type {(err?: Error | null, snapshot?: Snapshot | null) => void} */ cb
 			) =>
 				fsInfo.createSnapshot(
 					startTime,
@@ -1491,25 +1740,242 @@ ${details(snapshot)}`)
 		};
 
 		const createProjectFsInfo = (/** @type {IFs} */ fs) => {
-			/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */
-			const logger =
-				/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */ (
-					/** @type {unknown} */ ({
-						error: (/** @type {unknown[]} */ ...args) => {
-							throw new Error(util.format(...args));
-						}
-					})
-				);
-			for (const method of ["warn", "info", "log", "debug"]) {
+			const logger = createThrowingLogger();
+			for (const method of logMethods) {
 				logger[method] = () => {};
 			}
-			return new FileSystemInfo(
-				/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-					/** @type {unknown} */ (fs)
-				),
-				{ logger, hashFunction: "sha256" }
-			);
+			return new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+				logger,
+				hashFunction: "sha256"
+			});
 		};
+
+		it("scans TypeScript files missing from the require cache as ES modules", (done) => {
+			const fs = createProjectFs();
+			fs.writeFileSync(
+				"/proj/config.mts",
+				'import type { T } from "./types";\nimport { a } from "./lib.ts";\n'
+			);
+			// no types, then a parse error: both scanned as they are
+			fs.writeFileSync(
+				"/proj/lib.ts",
+				'import "./enum.ts";\nexport const a = 1;\n'
+			);
+			fs.writeFileSync("/proj/enum.ts", 'import "./after.ts";\nenum E { A }\n');
+			fs.writeFileSync("/proj/after.ts", "export {};\n");
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				"/proj",
+				["/proj/config.mts"],
+				undefined,
+				(err, result_) => {
+					if (err) return done(err);
+					const result =
+						/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+							result_
+						);
+					try {
+						expect(result.files).toContain("/proj/config.mts");
+						expect(result.files).toContain("/proj/lib.ts");
+						expect(result.files).toContain("/proj/enum.ts");
+						expect(result.files).toContain("/proj/after.ts");
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		it("scans a required .mts file as an ES module", (done) => {
+			// `require()` of an ES module caches it with no children
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const required = path.join(project, "required.mts");
+			nodeFs.writeFileSync(required, "module.exports = {};\n");
+			require(required);
+			nodeFs.unlinkSync(required);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
+			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				project,
+				[required],
+				undefined,
+				(err, result_) => {
+					if (err) return done(err);
+					try {
+						expect(
+							/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+								result_
+							).files
+						).toContain(path.join(project, "lib.ts"));
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		it("scans a required ES module .ts file as an ES module", async () => {
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const esm = path.join(project, "esm.mjs");
+			const required = path.join(project, "required.ts");
+			nodeFs.writeFileSync(esm, "export const a = 1;\n");
+			// `require()` of an ES module caches its namespace as the exports
+			Reflect.set(globalThis, "namespace", await import(esm));
+			nodeFs.writeFileSync(
+				required,
+				"module.exports = globalThis.namespace;\n"
+			);
+			require(required);
+			nodeFs.unlinkSync(esm);
+			nodeFs.unlinkSync(required);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
+			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			/** @type {ResolveBuildDependenciesResult} */
+			const result = await new Promise((resolve, reject) => {
+				fsInfo.resolveBuildDependencies(
+					project,
+					[required],
+					undefined,
+					(err, result) =>
+						err
+							? reject(err)
+							: // without an error the resolve hands its result
+								resolve(/** @type {ResolveBuildDependenciesResult} */ (result))
+				);
+			});
+			expect(result.files).toContain(path.join(project, "lib.ts"));
+		});
+
+		it("walks the children of a CommonJS module exporting a namespace", async () => {
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const esm = path.join(project, "esm.mjs");
+			const bridge = path.join(project, "bridge.cjs");
+			const child = path.join(project, "child.cjs");
+			nodeFs.writeFileSync(esm, "export const a = 1;\n");
+			Reflect.set(globalThis, "namespace", await import(esm));
+			nodeFs.writeFileSync(child, "module.exports = 1;\n");
+			nodeFs.writeFileSync(
+				bridge,
+				'require("./child.cjs");\nmodule.exports = globalThis.namespace;\n'
+			);
+			require(bridge);
+			for (const file of [esm, bridge, child]) nodeFs.unlinkSync(file);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(bridge, 'require("./child.cjs");\n');
+			fs.writeFileSync(child, "module.exports = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			/** @type {ResolveBuildDependenciesResult} */
+			const result = await new Promise((resolve, reject) => {
+				fsInfo.resolveBuildDependencies(
+					project,
+					[bridge],
+					undefined,
+					(err, result) =>
+						err
+							? reject(err)
+							: // without an error the resolve hands its result
+								resolve(/** @type {ResolveBuildDependenciesResult} */ (result))
+				);
+			});
+			expect(result.files).toContain(child);
+		});
+
+		it("reports a scan that throws through the callback", (done) => {
+			const fs = createProjectFs();
+			// nested template literal types recurse once per level
+			fs.writeFileSync("/proj/deep.mts", `type T = ${"`${".repeat(100000)}`);
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				"/proj",
+				["/proj/deep.mts"],
+				undefined,
+				(err) => {
+					try {
+						expect(err).toBeInstanceOf(RangeError);
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		// what Node.js's type stripping loads of each fixture, every file it names written
+		for (const [name, loaded] of /** @type {[string, string[]][]} */ ([
+			["build-dependency-type-only-imports", ["type-default", "inline-type"]],
+			["build-dependency-optional-methods", ["v1", "v2", "v3"]],
+			[
+				"build-dependency-expression-edges",
+				Array.from({ length: 14 }, (_, index) => `v${index + 1}`)
+			],
+			[
+				"build-dependency-import-types",
+				[
+					"v1",
+					"v2",
+					"v3",
+					"v4",
+					"v5",
+					"v6",
+					"v7",
+					"v8",
+					"v9",
+					"v10",
+					"v11",
+					"v12",
+					"v13",
+					"v14",
+					"v15",
+					"v16",
+					"v17"
+				]
+			]
+		])) {
+			it(`tracks what Node.js loads of ${name}`, (done) => {
+				const fs = createProjectFs();
+				const source = fixture("typescript", name);
+				/** @type {string[]} */
+				const named = [];
+				for (const [, file] of source.matchAll(/"\.\/([\w-]+)\.ts"/g)) {
+					named.push(file);
+					fs.writeFileSync(`/proj/${file}.ts`, "export {};\n");
+				}
+				fs.writeFileSync("/proj/entry.mts", source);
+				const fsInfo = createProjectFsInfo(fs);
+				fsInfo.resolveBuildDependencies(
+					"/proj",
+					["/proj/entry.mts"],
+					undefined,
+					(err, result_) => {
+						if (err) return done(err);
+						const { files } =
+							/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+								result_
+							);
+						try {
+							expect(
+								named.filter((file) => files.has(`/proj/${file}.ts`))
+							).toEqual(loaded);
+						} catch (error) {
+							return done(error);
+						}
+						done();
+					}
+				);
+			});
+		}
 
 		it("collects files, directories and resolve results across cjs/esm", (done) => {
 			const fs = createProjectFs();
@@ -1735,27 +2201,17 @@ ${details(snapshot)}`)
 				"/root/node_modules/normal/package.json",
 				JSON.stringify({ name: "normal", version: "1.0.0" })
 			);
-			extra(/** @type {IFs} */ (/** @type {unknown} */ (fs)));
-			/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */
-			const logger =
-				/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */ (
-					/** @type {unknown} */ ({
-						error: (/** @type {unknown[]} */ ...args) => {
-							throw new Error(util.format(...args));
-						}
-					})
-				);
+			extra(fs);
+			const logger = createThrowingLogger();
 			/** @type {string[]} */
 			const warnings = [];
-			for (const method of ["warn", "info", "log", "debug"]) {
-				logger[method] = (/** @type {unknown[]} */ ...args) => {
+			for (const method of logMethods) {
+				logger[method] = (...args) => {
 					if (method === "warn") warnings.push(util.format(...args));
 				};
 			}
 			const fsInfo = new FileSystemInfo(
-				/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-					/** @type {unknown} */ (fs)
-				),
+				/** @type {InputFileSystem & IFs} */ (fs),
 				{
 					logger,
 					managedPaths: ["/root/node_modules"],
@@ -1768,7 +2224,7 @@ ${details(snapshot)}`)
 		const snapshotFiles = (
 			/** @type {import("../../lib/fs/FileSystemInfo")} */ fsInfo,
 			/** @type {string[]} */ fileList,
-			/** @type {(err?: Error | null, snapshot?: InstanceType<Snapshot> | null) => void} */ callback
+			/** @type {(err?: Error | null, snapshot?: Snapshot | null) => void} */ callback
 		) => {
 			fsInfo.createSnapshot(
 				Date.now() + 10000,
@@ -1796,7 +2252,7 @@ ${details(snapshot)}`)
 				(err, snapshot) => {
 					if (err) return done(err);
 					const info = /** @type {Map<string, string>} */ (
-						/** @type {InstanceType<Snapshot>} */ (snapshot).managedItemInfo
+						/** @type {Snapshot} */ (snapshot).managedItemInfo
 					);
 					expect(info.get("/root/node_modules/normal")).toBe("normal@1.0.0");
 					expect(info.get("/root/node_modules/group")).toBe("*nested");
@@ -1818,7 +2274,7 @@ ${details(snapshot)}`)
 					if (err) return done(err);
 					expect(
 						/** @type {Map<string, string>} */ (
-							/** @type {InstanceType<Snapshot>} */ (snapshot).managedItemInfo
+							/** @type {Snapshot} */ (snapshot).managedItemInfo
 						).get("/root/node_modules/sub/node_modules")
 					).toBe("*node_modules");
 					done();
@@ -1971,9 +2427,9 @@ ${details(snapshot)}`)
 								{ timestamp: true, hash: true },
 								(err, base_) => {
 									if (err) return done(err);
-									const base = /** @type {InstanceType<Snapshot>} */ (base_);
-									const cA = /** @type {InstanceType<Snapshot>} */ (childA);
-									const cB = /** @type {InstanceType<Snapshot>} */ (childB);
+									const base = /** @type {Snapshot} */ (base_);
+									const cA = /** @type {Snapshot} */ (childA);
+									const cB = /** @type {Snapshot} */ (childB);
 									// Populate every remaining map/set so all serialization
 									// flags and `has*` getters are exercised.
 									base.setFileTimestamps(new Map([["/f", null]]));
@@ -1986,17 +2442,8 @@ ${details(snapshot)}`)
 									base.setManagedMissing(new Set(["/mm"]));
 									// Two children → the iterator's multi-child queue path.
 									base.setChildren(new Set([cA, cB]));
-									const restored =
-										/** @type {InstanceType<Snapshot> & Record<string, (...args: unknown[]) => unknown>} */ (
-											/** @type {unknown} */ (
-												clone(
-													/** @type {Record<string, unknown>} */ (
-														/** @type {unknown} */ (base)
-													)
-												)
-											)
-										);
-									for (const has of [
+									const restored = /** @type {Snapshot} */ (clone(base));
+									for (const has of /** @type {const} */ ([
 										"hasStartTime",
 										"hasFileTimestamps",
 										"hasFileHashes",
@@ -2010,7 +2457,7 @@ ${details(snapshot)}`)
 										"hasManagedContexts",
 										"hasManagedMissing",
 										"hasChildren"
-									]) {
+									])) {
 										expect(restored[has]()).toBe(true);
 									}
 									const fileEntries = [...restored.getFileIterable()];
@@ -2038,6 +2485,26 @@ ${details(snapshot)}`)
 	});
 
 	describe("read errors abort snapshot creation", () => {
+		it("hash mode: stores `too large` for a file too large to read", (done) => {
+			const fs = createFs();
+			const fsInfo = createFsInfo(fs);
+			jest.spyOn(fs, "readFile").mockImplementation((p, cb) => {
+				const err = /** @type {Error & { code: string }} */ (
+					new Error("too large")
+				);
+				err.code = "ERR_FS_FILE_TOO_LARGE";
+				/** @type {(err: Error & { code: string }) => void} */ (cb)(err);
+			});
+			fsInfo.getFileHash("/path/file.txt", (err, hash) => {
+				if (err) return done(err);
+				expect(hash).toBe("too large");
+				expect(fsInfo.warn).toEqual([
+					"Ignoring /path/file.txt for hashing as it's very large"
+				]);
+				done();
+			});
+		});
+
 		it("hash mode: stores `directory` for a directory and aborts on read error", (done) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
@@ -2066,10 +2533,35 @@ ${details(snapshot)}`)
 			});
 		});
 
-		it("timestamp mode: aborts when stat fails with a non-ENOENT error", (done) => {
+		it("hash mode: keeps the content hash when lstat fails after reading", (done) => {
+			const fs = createFs();
+			createFsInfo(fs).getFileHash("/path/file.txt", (err, expected) => {
+				if (err) return done(err);
+				const fsInfo = createFsInfo(fs);
+				jest.spyOn(fs, "lstat").mockImplementation((p, cb) => {
+					const err = /** @type {Error & { code: string }} */ (
+						new Error("denied")
+					);
+					err.code = "EACCES";
+					/** @type {(err: Error & { code: string }) => void} */ (cb)(err);
+				});
+				fsInfo.getFileHash("/path/file.txt", (err, hash) => {
+					if (err) return done(err);
+					expect(hash).toBe(expected);
+					fsInfo.getFileHash("/path/file.txt", (err, cached) => {
+						if (err) return done(err);
+						expect(cached).toBe(expected);
+						expect(fs.lstat).toHaveBeenCalledTimes(1);
+						done();
+					});
+				});
+			});
+		});
+
+		it("timestamp mode: aborts when lstat fails with a non-ENOENT error", (done) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
-			jest.spyOn(fs, "stat").mockImplementation((p, cb) => {
+			jest.spyOn(fs, "lstat").mockImplementation((p, cb) => {
 				const err = /** @type {Error & { code: string }} */ (
 					new Error("denied")
 				);
@@ -2088,5 +2580,148 @@ ${details(snapshot)}`)
 				}
 			);
 		});
+	});
+
+	describe("symlink targets", () => {
+		/**
+		 * Creates a file system with `/path/link.txt` pointing to `/path/a/file.txt`.
+		 * @returns {IFs} file system with two targets of equal content and mtime
+		 */
+		const createLinkFs = () => {
+			const fs = createFs();
+			for (const directory of ["/path/a", "/path/b"]) {
+				fs.mkdirSync(directory);
+				fs.writeFileSync(`${directory}/file.txt`, "Same");
+				fs.utimesSync(`${directory}/file.txt`, 1000, 1000);
+			}
+			fs.symlinkSync("a/file.txt", "/path/link.txt");
+			return fs;
+		};
+
+		for (const [mode, options] of /** @type {const} */ ([
+			["timestamp", { timestamp: true }],
+			["timestamp and hash", { timestamp: true, hash: true }],
+			["hash", { hash: true }]
+		])) {
+			it(`${mode} mode: invalidates the snapshot when a symlink is retargeted`, (done) => {
+				const fs = createLinkFs();
+				createFsInfo(fs).createSnapshot(
+					Date.now() + 10000,
+					["/path/link.txt"],
+					[],
+					[],
+					options,
+					(err, snapshot) => {
+						if (err) return done(err);
+						const snap = /** @type {Snapshot} */ (snapshot);
+						createFsInfo(fs).checkSnapshotValid(snap, (err, valid) => {
+							if (err) return done(err);
+							expect(valid).toBe(true);
+							fs.unlinkSync("/path/link.txt");
+							fs.symlinkSync("b/file.txt", "/path/link.txt");
+							createFsInfo(fs).checkSnapshotValid(snap, (err, valid) => {
+								if (err) return done(err);
+								expect(valid).toBe(false);
+								done();
+							});
+						});
+					}
+				);
+			});
+		}
+
+		it("keeps the link target of a symlinked directory", (done) => {
+			const fs = createFs();
+			createFsInfo(fs).getFileTimestamp("/path/circular", (err, entry) => {
+				if (err) return done(err);
+				expect(entry).toEqual({
+					safeTime: 0,
+					timestamp: undefined,
+					symlinkTarget: "/path"
+				});
+				done();
+			});
+		});
+
+		it("ignores the target when the other entry comes from a watcher", (done) => {
+			const fs = createLinkFs();
+			const fsInfo = createFsInfo(fs);
+			fsInfo.createSnapshot(
+				Date.now() + 10000,
+				["/path/link.txt"],
+				[],
+				[],
+				{ timestamp: true },
+				(err, snapshot) => {
+					if (err) return done(err);
+					const snap = /** @type {Snapshot} */ (snapshot);
+					const entry = /** @type {FileSystemInfoEntry} */ (
+						[
+							.../** @type {Map<string, FileSystemInfoEntry>} */ (
+								snap.fileTimestamps
+							).values()
+						][0]
+					);
+					expect(entry.symlinkTarget).toBe("a/file.txt");
+					const watcher = createFsInfo(fs);
+					watcher.addFileTimestamps(
+						new Map([
+							[
+								"/path/link.txt",
+								{ safeTime: entry.safeTime, timestamp: entry.timestamp }
+							]
+						]),
+						false
+					);
+					watcher.checkSnapshotValid(snap, (err, valid) => {
+						if (err) return done(err);
+						expect(valid).toBe(true);
+						done();
+					});
+				}
+			);
+		});
+
+		for (const method of /** @type {const} */ ([
+			"getFileTimestamp",
+			"getFileHash"
+		])) {
+			it(`${method}: reads a link like a file without lstat`, (done) => {
+				const fs = createLinkFs();
+				const withLstat = createFsInfo(fs);
+				const withoutLstat = new FileSystemInfo(
+					{ .../** @type {InputFileSystem & IFs} */ (fs), lstat: undefined },
+					{ logger: createThrowingLogger(), hashFunction: "sha256" }
+				);
+				withLstat[method]("/path/a/file.txt", (err, expected) => {
+					if (err) return done(err);
+					withoutLstat[method]("/path/link.txt", (err, actual) => {
+						if (err) return done(err);
+						expect(actual).toEqual(expected);
+						done();
+					});
+				});
+			});
+
+			it(`${method}: reads a link like a file when readlink fails`, (done) => {
+				const fs = createLinkFs();
+				const fsInfo = createFsInfo(fs);
+				fsInfo[method]("/path/a/file.txt", (err, expected) => {
+					if (err) return done(err);
+					jest.spyOn(fs, "readlink").mockImplementation((p, cb) => {
+						const err = /** @type {Error & { code: string }} */ (
+							new Error("not a link")
+						);
+						err.code = "EINVAL";
+						/** @type {(err: Error & { code: string }) => void} */ (cb)(err);
+					});
+					createFsInfo(fs)[method]("/path/link.txt", (err, actual) => {
+						if (err) return done(err);
+						expect(actual).toEqual(expected);
+						done();
+					});
+				});
+			});
+		}
 	});
 });

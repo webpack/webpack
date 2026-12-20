@@ -1,15 +1,17 @@
 "use strict";
 
-const schema = /** @type {EXPECTED_ANY} */ (require("./loader.options.json"));
+/** @import { Schema } from "schema-utils" */
+
+const schema = /** @type {Schema} */ (require("./loader.options.json"));
 
 /**
- * @param {(options: EXPECTED_ANY) => boolean} check precompiled check of the schema
+ * @param {(options: { name: string }) => boolean} check precompiled check of the schema
  * @param {boolean=} lazy pass a function returning the schema rather than the schema
  * @returns {import("../../../../").LoaderDefinition<{ name: string }>} loader
  */
 module.exports = (check, lazy) =>
 	function loader() {
-		/** @type {EXPECTED_ANY[]} */
+		/** @type {{ name: string }[]} */
 		const checked = [];
 		// Validating reads the schema, so no read means `schema-utils` never ran
 		let schemaRead = false;

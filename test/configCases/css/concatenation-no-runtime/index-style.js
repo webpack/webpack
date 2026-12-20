@@ -18,8 +18,7 @@ it("should not include the require runtime in the style bundle", () => {
 	);
 
 	// The webpack require runtime template defines a private cache variable, so that
-	// name detects whether the runtime was pulled in. Assembled at runtime so this
-	// file's own source does not match itself once inlined.
-	const marker = `__webpack_${"module"}_cache__`;
-	expect(source).not.toContain(marker);
+	// name detects whether the runtime was pulled in. The class keeps the pattern from
+	// matching this file's own source once inlined.
+	expect(source).not.toMatch(/__webpack_module_[c]ache__/);
 });

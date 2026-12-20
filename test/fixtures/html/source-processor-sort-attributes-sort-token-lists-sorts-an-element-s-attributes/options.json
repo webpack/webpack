@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"sortAttributes": true
+		"sortAttributes": true,
+		"behavior": true
 	}
 ]

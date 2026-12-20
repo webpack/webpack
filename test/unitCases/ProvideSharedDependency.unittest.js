@@ -2,6 +2,14 @@
 
 const ProvideSharedDependency = require("../../lib/sharing/ProvideSharedDependency");
 
+/**
+ * @import {
+ * 	ObjectDeserializerContext,
+ * 	ObjectSerializerContext
+ * } from "../../lib/serialization/ObjectMiddleware"
+ */
+/** @import { ComplexSerializableType } from "../../lib/serialization/types" */
+
 describe("ProvideSharedDependency", () => {
 	it("round-trips through serialization, keeping version and request distinct", () => {
 		const dep = new ProvideSharedDependency(
@@ -12,32 +20,35 @@ describe("ProvideSharedDependency", () => {
 			true
 		);
 
-		/** @type {unknown[]} */
+		/** @type {ComplexSerializableType[]} */
 		const buffer = [];
-		const writeCtx =
-			/** @type {import("../../lib/serialization/ObjectMiddleware").ObjectSerializerContext} */ (
-				/** @type {unknown} */ ({
-					write(/** @type {unknown} */ v) {
-						buffer.push(v);
-						return writeCtx;
-					},
-					setCircularReference() {}
-				})
-			);
+		/** @type {Pick<ObjectSerializerContext, "write" | "setCircularReference">} */
+		const writer = {
+			write(v) {
+				buffer.push(v);
+				return writeCtx;
+			},
+			setCircularReference() {}
+		};
+		// serialize only writes, so no snapshot/rollback
+		const writeCtx = /** @type {ObjectSerializerContext} */ (writer);
 		dep.serialize(writeCtx);
 
 		let i = 0;
-		const readCtx =
+		/** @type {ObjectDeserializerContext} */
+		const readCtx = {
+			read: () => buffer[i++],
+			get rest() {
+				return readCtx;
+			},
+			setCircularReference() {}
+		};
+		const restored = ProvideSharedDependency.deserialize(
+			// the buffer holds the values serialize wrote, in order
 			/** @type {Parameters<typeof ProvideSharedDependency.deserialize>[0]} */ (
-				/** @type {unknown} */ ({
-					read: () => buffer[i++],
-					get rest() {
-						return readCtx;
-					},
-					setCircularReference() {}
-				})
-			);
-		const restored = ProvideSharedDependency.deserialize(readCtx);
+				readCtx
+			)
+		);
 
 		expect(restored.shareScope).toBe("scope");
 		expect(restored.name).toBe("my-name");

@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	}
+]

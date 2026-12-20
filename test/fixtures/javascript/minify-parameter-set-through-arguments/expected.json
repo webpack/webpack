@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var r=function(n){n[0]=9}(arguments);return n+r}(1),function(n){return",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -1,5 +1,8 @@
 import "./page.html";
 
+// The page updates as any module it reads does, through this accept.
+import.meta.webpackHot.accept("./page.html");
+
 it("should report the HTML module + the removed inline data-URI modules when inline <style> / <script> change", (done) => {
 	NEXT((err) => {
 		if (err) return done(err);

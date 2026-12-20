@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+open[0,7|1,6] text[7,8] close[8,16|10,15] end=16
+```
+
+## parses: tree
+
+```
+Document[0,16]
+  childNodes: Element[0,16] name="style" name[1,6] content[7,8] startTag[0,7] endTag[8,16]
+    childNodes: Text[7,8] value="x"
+```
+
+## parses {"options":{"skip":{"text":true}}}: tree
+
+```
+Document[0,16]
+  childNodes: Element[0,16] name="style" name[1,6] content[7,8] startTag[0,7] endTag[8,16]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<style>x</style>
+```

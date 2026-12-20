@@ -31,8 +31,8 @@ it("should inject styles into DOM when exportType is style", () => {
 	const allCSS = Array.from(styles).map(s => s.textContent);
 
 	// Original test: style.css and its @import style-imported.css
-	expect(allCSS.some(c => c.includes("color: red"))).toBe(true);
-	expect(allCSS.some(c => c.includes("margin: 10px"))).toBe(true);
+	expect(allCSS.some(c => /color:\s*red/.test(c))).toBe(true);
+	expect(allCSS.some(c => /margin:\s*10px/.test(c))).toBe(true);
 });
 
 it("should create style tags for single-level @import (a -> a-dep)", () => {
@@ -43,9 +43,9 @@ it("should create style tags for single-level @import (a -> a-dep)", () => {
 	const allCSS = Array.from(window.document.getElementsByTagName("style")).map(s => s.textContent);
 
 	// a.css own content
-	expect(allCSS.some(c => c.includes("font-weight: bold"))).toBe(true);
+	expect(allCSS.some(c => /font-weight:\s*(?:bold|700)/.test(c))).toBe(true);
 	// a-dep.css imported by a.css
-	expect(allCSS.some(c => c.includes("letter-spacing: 1px"))).toBe(true);
+	expect(allCSS.some(c => /letter-spacing:\s*1px/.test(c))).toBe(true);
 });
 
 it("should create style tags for two-level nested @import (b -> b-dep -> b-dep-dep)", () => {
@@ -56,11 +56,11 @@ it("should create style tags for two-level nested @import (b -> b-dep -> b-dep-d
 	const allCSS = Array.from(window.document.getElementsByTagName("style")).map(s => s.textContent);
 
 	// b.css own content
-	expect(allCSS.some(c => c.includes("line-height: 1.6"))).toBe(true);
+	expect(allCSS.some(c => /line-height:\s*1\.6/.test(c))).toBe(true);
 	// b-dep.css (depth 1)
-	expect(allCSS.some(c => c.includes("text-indent: 4px"))).toBe(true);
+	expect(allCSS.some(c => /text-indent:\s*4px/.test(c))).toBe(true);
 	// b-dep-dep.css (depth 2)
-	expect(allCSS.some(c => c.includes("word-spacing: 2px"))).toBe(true);
+	expect(allCSS.some(c => /word-spacing:\s*2px/.test(c))).toBe(true);
 });
 
 it("should create style tags for three-level nested @import (c -> c-dep -> c-dep-dep -> c-dep-dep-dep)", () => {
@@ -71,13 +71,13 @@ it("should create style tags for three-level nested @import (c -> c-dep -> c-dep
 	const allCSS = Array.from(window.document.getElementsByTagName("style")).map(s => s.textContent);
 
 	// c.css own content
-	expect(allCSS.some(c => c.includes("cursor: pointer"))).toBe(true);
+	expect(allCSS.some(c => /cursor:\s*pointer/.test(c))).toBe(true);
 	// c-dep.css (depth 1)
-	expect(allCSS.some(c => c.includes("visibility: hidden"))).toBe(true);
+	expect(allCSS.some(c => /visibility:\s*hidden/.test(c))).toBe(true);
 	// c-dep-dep.css (depth 2)
-	expect(allCSS.some(c => c.includes("z-index: 10"))).toBe(true);
+	expect(allCSS.some(c => /z-index:\s*10/.test(c))).toBe(true);
 	// c-dep-dep-dep.css (depth 3)
-	expect(allCSS.some(c => c.includes("opacity: 0.8"))).toBe(true);
+	expect(allCSS.some(c => /opacity:\s*0?\.8/.test(c))).toBe(true);
 });
 
 it("should handle shared @import (d and e both import shared.css) with a single style tag", () => {
@@ -88,11 +88,11 @@ it("should handle shared @import (d and e both import shared.css) with a single 
 	const allCSS = Array.from(window.document.getElementsByTagName("style")).map(s => s.textContent);
 
 	// d.css own content
-	expect(allCSS.some(c => c.includes("overflow: hidden"))).toBe(true);
+	expect(allCSS.some(c => /overflow:\s*hidden/.test(c))).toBe(true);
 	// e.css own content
-	expect(allCSS.some(c => c.includes("position: relative"))).toBe(true);
+	expect(allCSS.some(c => /position:\s*relative/.test(c))).toBe(true);
 	// shared.css should appear exactly once (module cache prevents duplicate execution)
-	const sharedCount = allCSS.filter(c => c.includes("box-sizing: border-box")).length;
+	const sharedCount = allCSS.filter(c => /box-sizing:\s*border-box/.test(c)).length;
 	expect(sharedCount).toBe(1);
 });
 
@@ -104,11 +104,11 @@ it("should create style tags for nested @import with layer/supports/media condit
 	const allCSS = Array.from(window.document.getElementsByTagName("style")).map(s => s.textContent);
 
 	// f.css own content
-	expect(allCSS.some(c => c.includes("animation: none"))).toBe(true);
+	expect(allCSS.some(c => /animation:\s*none/.test(c))).toBe(true);
 	// f-dep.css (imported with layer(components))
-	expect(allCSS.some(c => c.includes("transition: all 0.3s"))).toBe(true);
+	expect(allCSS.some(c => /transition:\s*(?:all )?0?\.3s/.test(c))).toBe(true);
 	// f-dep-dep.css (imported with supports(display: grid) + media)
-	expect(allCSS.some(c => c.includes("transform: scale(1)"))).toBe(true);
+	expect(allCSS.some(c => /transform:\s*scale\(1\)/.test(c))).toBe(true);
 });
 
 it("should create style tag for leaf when middle file is empty (@import only)", () => {
@@ -120,7 +120,7 @@ it("should create style tag for leaf when middle file is empty (@import only)", 
 
 	// empty-middle.css has no own rules, only @import
 	// empty-middle-dep.css should still get its own style tag
-	expect(allCSS.some(c => c.includes("text-transform: uppercase"))).toBe(true);
+	expect(allCSS.some(c => /text-transform:\s*uppercase/.test(c))).toBe(true);
 });
 
 it("should create style tag for leaf through chain of empty @import-only files (top -> empty-a -> empty-b -> leaf)", () => {
@@ -132,10 +132,10 @@ it("should create style tag for leaf through chain of empty @import-only files (
 
 	expect(emptyChainTopClass).toBe("empty-chain-top_css-empty-chain-top-class");
 	// top has own content
-	expect(allCSS.some(c => c.includes("white-space: nowrap"))).toBe(true);
+	expect(allCSS.some(c => /white-space:\s*nowrap/.test(c))).toBe(true);
 	// empty-chain-a.css and empty-chain-b.css are empty (only @import)
 	// but the leaf should still be reachable and injected
-	expect(allCSS.some(c => c.includes("text-decoration: underline"))).toBe(true);
+	expect(allCSS.some(c => /text-decoration:\s*underline/.test(c))).toBe(true);
 });
 
 it("should have the correct total number of style tags", () => {

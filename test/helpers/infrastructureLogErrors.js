@@ -1,6 +1,7 @@
 "use strict";
 
-/** @typedef {{ run: number, options?: unknown }} Config */
+/** @import { Configuration } from "../../" */
+/** @typedef {{ run: number, options?: Configuration }} Config */
 
 /**
  * @param {string} log log line

@@ -1,0 +1,2 @@
+@value cycleA from "./cycle-a.module.css";
+@value cycleB: calc(cycleA + 1px);

@@ -14,7 +14,10 @@ it("should write a run's chunk into the tag a `webpackInline` comment marks", ()
 	expect(html).not.toContain("__WEBPACK_HTML_INLINE__");
 	// Nothing is fetched for it, and the chunk it would have fetched is gone.
 	expect(html).not.toMatch(/<script[^>]*\bsrc=/);
-	expect(fs.existsSync(path.resolve(__dirname, "page.mjs"))).toBe(false);
+	// Minified, this file is an asset naming the chunk by url, which would keep it
+	expect(fs.readdirSync(__dirname).filter((file) => /^page\.mjs$/.test(file))).toEqual(
+		[]
+	);
 });
 
 it("should leave an unmarked page fetching its chunk", () => {
@@ -33,5 +36,5 @@ it("should keep a chunk another entry takes its runtime from in a file", () => {
 	expect(html).toContain('src="leader.mjs"');
 	expect(html).toContain('src="follower.mjs"');
 	expect(html).not.toContain("leader-body");
-	expect(read("follower.mjs")).toContain('from "./leader.mjs"');
+	expect(read("follower.mjs")).toMatch(/from\s*"\.\/leader\.mjs"/);
 });

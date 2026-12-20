@@ -1,0 +1,5 @@
+@value right from "./right.module.css";
+
+.cycle-consumer {
+	height: right;
+}

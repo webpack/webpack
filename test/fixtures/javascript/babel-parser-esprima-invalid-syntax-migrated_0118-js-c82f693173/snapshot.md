@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+continue[0,8] end=9
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[0,8]:illegal-break-continue
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unsyntactic continue (1:0)
+```

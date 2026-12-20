@@ -1,0 +1,10 @@
+a {
+  border: 1px dashed currentColor;
+  color: currentcolor;
+  background: linear-gradient(currentColor, CURRENTCOLOR);
+  color: rgb(from currentColor r g b);
+  custom: func(currentColor, CURRENTCOLOR);
+  content: "currentColor" "CURRENTCOLOR";
+  --keyword: CURRENTCOLOR;
+}
+@supports (color: currentColor) { a { color: CURRENTCOLOR; } }

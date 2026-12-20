@@ -5,5 +5,8 @@ it("should pass an empty dependency array to define", function() {
 	var source = fs.readFileSync(__filename, "utf-8");
 
 	// Without it, loaders such as Dojo scan the factory text for require("...")
-	expect(source).toMatch(/define\(\[\], (function)?\(/);
+	// a minimizer drops the quotes and spaces it can
+	expect(source).toMatch(
+		/define\(\s*\[\]\s*,\s*(?:function\s*)?\(/
+	);
 });

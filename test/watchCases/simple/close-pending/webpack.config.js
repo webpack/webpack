@@ -5,10 +5,10 @@ const fs = require("fs");
 const path = require("path");
 const createWatchLoaderBarrier = require("../../../helpers/createWatchLoaderBarrier");
 
-/** @import { Configuration, Compiler } from "../../../.." */
+/** @import { Configuration, ConfigurationEnv, Compiler } from "../../../.." */
 
 /**
- * @param {Record<string, unknown> | undefined} _env environment
+ * @param {ConfigurationEnv | undefined} _env environment
  * @param {{ srcPath: string }} paths fixture paths
  * @returns {Configuration[]} watch configurations
  */

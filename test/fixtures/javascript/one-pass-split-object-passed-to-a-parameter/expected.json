@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{n:7,r:/x/};return n(o.r),o.n}()),console.log(function(){var",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

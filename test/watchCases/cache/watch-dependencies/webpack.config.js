@@ -45,7 +45,10 @@ module.exports = () => {
 					compilation[kind].add(dependency);
 				}
 				compilation.missingDependencies.add(
-					path.join(compiler.outputPath, "watched-output.txt")
+					path.join(
+						/** @type {string} */ (compiler.options.output.path),
+						"watched-output.txt"
+					)
 				);
 				const step = currentWatchStep.step;
 				if (!compiler.watchMode || step === "0" || detected.has(step)) return;

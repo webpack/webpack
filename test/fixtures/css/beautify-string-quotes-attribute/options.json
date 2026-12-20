@@ -1,0 +1,4 @@
+[
+  { "mode": "beautify", "as": "block-contents", "source": "input.css" },
+  { "mode": "minify", "as": "block-contents", "source": "input.css" }
+]

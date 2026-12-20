@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Compression changes character frequencies; another mangling pass chooses different names while preserving the other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "-> do{do{o.push(l)}while(--l)}while(l);else",
+		"presets": ["default"],
+		"why": "The first pass braces a nested do body before else for gzip. The second parse sees generated blocks instead of the original expression body, so the narrow spelling choice no longer applies."
+	}
+]

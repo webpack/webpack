@@ -1,10 +1,9 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
+/** @import { Compiler, Configuration } from "../../../../" */
 /** @import { AssetModuleBuildInfo } from "../../../../lib/asset/AssetModule.js" */
-/** @import { Configuration } from "../../../../" */
 
 // The inline half: there is no file name to change, but the media type makes
 // the same claim about the bytes, so it has to follow too.

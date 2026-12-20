@@ -25,7 +25,9 @@ console.log(myModule.exports.hello());
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	target: "node",
@@ -68,7 +70,7 @@ webpack X.X.X compiled successfully
 
 ```
 asset 2bb0e77b6cb516f91391.node 16.5 KiB [emitted] [immutable] [from: file.node] (auxiliary name: main)
-asset output.js 453 bytes [emitted] [minimized] (name: main)
+asset output.js 451 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 457 bytes (javascript) 16.5 KiB (asset) 264 bytes (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 264 bytes 2 modules

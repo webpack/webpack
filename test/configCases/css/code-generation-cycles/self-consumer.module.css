@@ -1,0 +1,5 @@
+@value measure from "./self.module.css";
+
+.self-consumer {
+	margin: measure;
+}

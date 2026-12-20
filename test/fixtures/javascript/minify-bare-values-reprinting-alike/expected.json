@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!==void 0&&n?{plugins:r}:{overrides:r}}function n(e,n){var r=e.k",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: character-frequency ranking changes after compression, so remangling selects different names."
+	}
+]

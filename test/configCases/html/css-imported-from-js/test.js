@@ -6,7 +6,7 @@ const readFile = (name) =>
 
 it("should emit a <link rel=stylesheet> for the entry chunk's CSS file, copying CSP/fetch attributes from the originating <script>", () => {
 	const extracted = readFile("page.html");
-	expect(extracted).toMatchSnapshot();
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	// The entry chunk emits both the JS chunk and a sibling `.css` —
 	// both must be referenced from the extracted HTML.
@@ -50,5 +50,5 @@ it("should emit a <link rel=stylesheet> for the entry chunk's CSS file, copying 
 	// The referenced files actually exist on disk.
 	expect(() => readFile(scriptMatch[1])).not.toThrow();
 	const css = readFile(hrefMatch[1]);
-	expect(css).toContain("color: green");
+	expect(css).toMatch(/color:\s*green/);
 });

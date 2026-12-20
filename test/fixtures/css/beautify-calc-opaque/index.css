@@ -1,0 +1,11 @@
+.opaque { --size:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name)); width:var(--size,calc(var(--very-long-first-size-name) + var(--very-long-second-size-name))); }
+.tight { width:calc(var(--x)+var(--y)); height:calc(var(--x) +var(--y)); top:calc(var(--x)+ var(--y)); }
+.tokens { width:calc(1px*2); height:calc(100px/2); margin:calc(1px + + 2px); }
+.comments { width:calc(var(--very-long-first-size-name) /* keep */ + var(--very-long-second-size-name)); }
+.retained-comment { width:calc(var(--very-long-first-size-name) /*! keep */ + var(--very-long-second-size-name)); }
+.comment-seams { width:calc(var(--very-long-first-size-name)/**/+/**/var(--very-long-second-size-name)); }
+.invalid-operand { width:calc("var(--very-long-first-size-name)" + var(--very-long-second-size-name)); height:calc([var(--very-long-first-size-name)] + var(--very-long-second-size-name)); }
+.missing-operator { width:calc(1px 2px); }
+.other { width:future(calc(var(--very-long-first-size-name) + var(--very-long-second-size-name))); }
+@property --size { syntax:"<length>"; inherits:false; initial-value:calc(100px + 20px); }
+@supports (width:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name))) {}

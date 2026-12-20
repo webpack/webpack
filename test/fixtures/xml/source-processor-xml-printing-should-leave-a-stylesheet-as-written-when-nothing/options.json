@@ -1,15 +1,9 @@
 [
 	{
-		"xml": true,
-		"mode": "minify"
-	},
-	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "decline"
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"print": "processAsync",
 		"renderEmbeddedSource": {
@@ -18,7 +12,6 @@
 		}
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "offers"
 	}

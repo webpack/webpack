@@ -5,10 +5,10 @@ import path from "path";
 // emitted, and loading it here would use node's `fs`, which a worker lacks
 export const loadStyled = () => import("./styled.js");
 
-// split, because this file is part of the bundle it reads back and the needles
-// would otherwise match themselves
-const diskRead = ["read", "File("].join("");
-const domLink = ["load", "Stylesheet("].join("");
+// The bracketed `(` keeps the needles from matching this file in the bundle,
+// even once the minifier folds string expressions.
+const diskRead = /\breadFile[(]/;
+const domLink = /\.rel\s*=\s*["'`]stylesheet["'`]/;
 
 it("keeps the node-only disk read out of a webworker build", () => {
 	const source = fs.readFileSync(
@@ -17,6 +17,6 @@ it("keeps the node-only disk read out of a webworker build", () => {
 	);
 
 	expect(typeof loadStyled).toBe("function");
-	expect(source).not.toContain(diskRead);
-	expect(source).toContain(domLink);
+	expect(source).not.toMatch(diskRead);
+	expect(source).toMatch(domLink);
 });

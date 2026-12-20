@@ -64,6 +64,7 @@ describe("LazyBucketSortedSet", () => {
 		const set = numberSet();
 		for (const n of [23, 5, 21, 8, 12]) set.add(n);
 		expect(set.size).toBe(5);
+		/** @type {number[]} */
 		const popped = [];
 		let item;
 		while ((item = set.popFirst()) !== undefined) popped.push(item);
@@ -188,6 +189,7 @@ describe("LazyBucketSortedSet", () => {
 		it("should pop across nested bucket layers in order", () => {
 			const set = numberTwoLayer();
 			for (const n of [105, 101, 203, 5]) set.add(n);
+			/** @type {number[]} */
 			const popped = [];
 			let item;
 			while ((item = set.popFirst()) !== undefined) popped.push(item);

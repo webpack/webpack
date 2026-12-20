@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+function[0,8] *[8,9] name[10,12] ([12,13] name[13,18] )[18,19] {[20,21] }[21,22] end=22
+```
+
+## parses: tree
+
+```
+Program[0,22] sourceType="module"
+  body: FunctionDeclaration[0,22] generator
+    id: Identifier[10,12] name="fn"
+    params: Identifier[13,18] name="yield"
+    body: BlockStatement[20,22]
+```
+
+## parses: errors
+
+```
+warning[13,18]:yield-binding-identifier warning[13,18]:unexpected-reserved-word warning[13,18]:strict-eval-arguments-binding
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Cannot use 'yield' as identifier inside a generator (1:13)
+```

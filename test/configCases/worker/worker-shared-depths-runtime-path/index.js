@@ -20,7 +20,7 @@ it("should bake the specifier each depth needs", () => {
 	const read = (name) =>
 		fs.readFileSync(path.join(__STATS__.outputPath, name), "utf8");
 
-	expect(read("flat.mjs")).toContain('"./worker_js.mjs"');
-	expect(read("nested/deep.mjs")).toContain('"../worker_js.mjs"');
-	expect(read("flat.mjs")).not.toContain(`${"__webpack_require__"}.p + "worker`);
+	expect(read("flat.mjs")).toMatch(/["']\.\/worker_js\.mjs["']/);
+	expect(read("nested/deep.mjs")).toMatch(/["']\.\.\/worker_js\.mjs["']/);
+	expect(read("flat.mjs")).not.toMatch(/[\w$]\.p\s*\+\s*["'`]worker/);
 });

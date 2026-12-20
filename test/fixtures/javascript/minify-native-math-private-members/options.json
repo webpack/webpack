@@ -1,0 +1,3 @@
+[
+	{ "mode": "minify", "ecma": 2022, "compress": { "inline": false }, "mangle": false, "behavior": true }
+]

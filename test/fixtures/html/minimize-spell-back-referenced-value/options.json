@@ -1,6 +1,9 @@
 [
 	{
-		"print": "htmlMinify",
-		"normalizeAttributeQuotes": false
+		"mode": "minify",
+		"transforms": {
+			"normalizeAttributeQuotes": false
+		},
+		"behavior": true
 	}
 ]

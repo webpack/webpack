@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree unparsed $colours:",
+    "why": "The top-level SCSS map assignment is not a CSS rule with a block; webpack drops it while css-tree retains raw text.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

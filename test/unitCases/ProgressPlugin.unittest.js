@@ -10,28 +10,39 @@ const webpack = require("../..");
 const captureStdio = require("../helpers/captureStdio");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 
+/** @import { Compiler, Configuration, MultiCompiler, MultiCompilerOptions } from "../../" */
+/** @import { IFs } from "memfs" */
+
+/** @typedef {ConstructorParameters<typeof webpack.ProgressPlugin>[0]} ProgressPluginArgument */
+/** @typedef {{ infrastructureLogging?: Configuration["infrastructureLogging"], experiments?: Configuration["experiments"] }} ExtraOptions */
+/** @typedef {import("../../").InputFileSystem & import("../../").OutputFileSystem & IFs} MemoryFileSystem */
+
+/**
+ * @returns {MemoryFileSystem} an empty in-memory file system
+ */
+const createMemoryFs = () =>
+	/** @type {MemoryFileSystem} */ (createFsFromVolume(new Volume()));
+
 const createMultiCompiler = (
-	/** @type {Record<string, unknown> | undefined} */ progressOptions = undefined,
-	/** @type {Record<string, unknown> | undefined} */ configOptions = undefined
+	/** @type {ProgressPluginArgument} */ progressOptions = undefined,
+	/** @type {MultiCompilerOptions | undefined} */ configOptions = undefined
 ) => {
 	const compiler = webpack(
 		Object.assign(
 			[
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js"
 				},
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./b.js"
 				}
 			],
 			configOptions
 		)
 	);
-	compiler.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-		/** @type {unknown} */ (createFsFromVolume(new Volume()))
-	);
+	compiler.outputFileSystem = createMemoryFs();
 
 	new webpack.ProgressPlugin(progressOptions).apply(compiler);
 
@@ -39,10 +50,10 @@ const createMultiCompiler = (
 };
 
 const createSimpleCompiler = (
-	/** @type {Record<string, unknown> | undefined} */ progressOptions = undefined
+	/** @type {ProgressPluginArgument} */ progressOptions = undefined
 ) => {
 	const compiler = webpack({
-		context: path.join(testDirectory, "fixtures"),
+		context: path.join(testDirectory, "helpers/compiler"),
 		entry: "./a.js",
 		infrastructureLogging: {
 			debug: /Progress/
@@ -55,19 +66,17 @@ const createSimpleCompiler = (
 		]
 	});
 
-	compiler.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-		/** @type {unknown} */ (createFsFromVolume(new Volume()))
-	);
+	compiler.outputFileSystem = createMemoryFs();
 
 	return compiler;
 };
 
 const createAutoCompiler = (
-	/** @type {Record<string, unknown> | undefined} */ progressOptions,
-	/** @type {{ infrastructureLogging?: Record<string, unknown>, experiments?: Record<string, unknown> }} */ extra = {}
+	/** @type {ProgressPluginArgument} */ progressOptions,
+	/** @type {ExtraOptions} */ extra = {}
 ) => {
 	const compiler = webpack({
-		context: path.join(testDirectory, "fixtures"),
+		context: path.join(testDirectory, "helpers/compiler"),
 		entry: "./a.js",
 		experiments: extra.experiments,
 		infrastructureLogging: {
@@ -78,18 +87,16 @@ const createAutoCompiler = (
 		plugins: [new webpack.ProgressPlugin(progressOptions)]
 	});
 
-	compiler.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-		/** @type {unknown} */ (createFsFromVolume(new Volume()))
-	);
+	compiler.outputFileSystem = createMemoryFs();
 
 	return compiler;
 };
 
 const createCoreCompiler = (
-	/** @type {{ infrastructureLogging?: Record<string, unknown>, experiments?: Record<string, unknown>, plugins?: import("../../").Configuration["plugins"] }} */ extra = {}
+	/** @type {ExtraOptions & { plugins?: Configuration["plugins"] }} */ extra = {}
 ) => {
 	const compiler = webpack({
-		context: path.join(testDirectory, "fixtures"),
+		context: path.join(testDirectory, "helpers/compiler"),
 		entry: "./a.js",
 		experiments: extra.experiments,
 		infrastructureLogging: {
@@ -100,9 +107,7 @@ const createCoreCompiler = (
 		plugins: extra.plugins
 	});
 
-	compiler.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-		/** @type {unknown} */ (createFsFromVolume(new Volume()))
-	);
+	compiler.outputFileSystem = createMemoryFs();
 
 	return compiler;
 };
@@ -110,9 +115,11 @@ const createCoreCompiler = (
 const getLogs = (/** @type {string} */ logsStr) =>
 	logsStr.split(/\r/).filter((/** @type {string} */ v) => v !== " ");
 
-const runCompilerAsync = (
-	/** @type {import("../../").Compiler | import("../../").MultiCompiler} */ compiler
-) =>
+/**
+ * @param {Compiler | MultiCompiler} compiler compiler
+ * @returns {Promise<void>} settles once the run finished
+ */
+const runCompilerAsync = (compiler) =>
 	new Promise((resolve, reject) => {
 		compiler.run((/** @type {Error | null} */ err) => {
 			if (err) {
@@ -146,7 +153,9 @@ describe("ProgressPlugin", () => {
 	});
 
 	const nanTest =
-		(/** @type {(...args: EXPECTED_ANY[]) => EXPECTED_ANY} */ createCompiler) =>
+		(
+			/** @type {(progressOptions?: ProgressPluginArgument) => Compiler | MultiCompiler} */ createCompiler
+		) =>
 		() => {
 			const compiler = createCompiler();
 
@@ -208,7 +217,9 @@ describe("ProgressPlugin", () => {
 	});
 
 	const monotonicTest =
-		(/** @type {(...args: EXPECTED_ANY[]) => EXPECTED_ANY} */ createCompiler) =>
+		(
+			/** @type {(progressOptions?: ProgressPluginArgument) => Compiler | MultiCompiler} */ createCompiler
+		) =>
 		() => {
 			/** @type {{ value: number, text: string }[]} */
 			const handlerCalls = [];
@@ -238,9 +249,7 @@ describe("ProgressPlugin", () => {
 
 	it(
 		"should have monotonic increasing progress (multi compiler, parallelism)",
-		monotonicTest((/** @type {Record<string, unknown>} */ o) =>
-			createMultiCompiler(o, { parallelism: 1 })
-		)
+		monotonicTest((o) => createMultiCompiler(o, { parallelism: 1 }))
 	);
 
 	it("should not print lines longer than stderr.columns", () => {
@@ -255,10 +264,8 @@ describe("ProgressPlugin", () => {
 				expect(log.length).toBeLessThanOrEqual(35);
 			}
 			// cspell:ignore mization nsPlugin
-			/** @type {EXPECTED_ANY} */ (expect(logs)).toContain(
-				"75% sealing ...mization ...nsPlugin",
-				"trims each detail string equally"
-			);
+			// trims each detail string equally
+			expect(logs).toContain("75% sealing ...mization ...nsPlugin");
 			expect(logs).toContain("92% sealing asset processing");
 			expect(logs).toContain("100%");
 		});
@@ -267,7 +274,8 @@ describe("ProgressPlugin", () => {
 	it("should handle when stderr.columns is undefined", () => {
 		const compiler = createSimpleCompiler();
 
-		/** @type {EXPECTED_ANY} */ (process.stderr).columns = undefined;
+		// @ts-expect-error typed as a number, undefined on purpose (stderr is no terminal)
+		process.stderr.columns = undefined;
 		return runCompilerAsync(compiler).then(() => {
 			const logs = getLogs(stderr.toString());
 
@@ -527,22 +535,20 @@ describe("ProgressPlugin", () => {
 		it("should auto-apply one aggregated bar for a MultiCompiler", () => {
 			const compiler = webpack([
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js",
 					experiments: { futureDefaults: true },
 					infrastructureLogging: { appendOnly: false, colors: false }
 				},
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./b.js",
 					experiments: { futureDefaults: true },
 					infrastructureLogging: { appendOnly: false, colors: false }
 				}
 			]);
 			for (const c of compiler.compilers) {
-				c.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ (createFsFromVolume(new Volume()))
-				);
+				c.outputFileSystem = createMemoryFs();
 			}
 
 			process.stderr.columns = 200;
@@ -559,7 +565,7 @@ describe("ProgressPlugin", () => {
 					Object.assign(
 						[
 							{
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "helpers/compiler"),
 								entry: "./a.js",
 								infrastructureLogging: {
 									progress: true,
@@ -568,7 +574,7 @@ describe("ProgressPlugin", () => {
 								}
 							},
 							{
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "helpers/compiler"),
 								entry: "./b.js"
 							}
 						],
@@ -577,9 +583,7 @@ describe("ProgressPlugin", () => {
 				)
 			);
 			for (const c of compiler.compilers) {
-				c.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ (createFsFromVolume(new Volume()))
-				);
+				c.outputFileSystem = createMemoryFs();
 			}
 
 			process.stderr.columns = 200;
@@ -628,5 +632,134 @@ describe("ProgressPlugin", () => {
 			expect(logs).toContain("%");
 			expect(logs).not.toContain("NaN");
 		});
+	});
+
+	it("should use dependenciesCount for percentBy: 'dependencies'", () => {
+		const fs = /** @type {MemoryFileSystem} */ (
+			createFsFromVolume(
+				Volume.fromJSON(
+					{
+						"/project/src/index.js":
+							'import "./a";\nimport "./b";\nconsole.log("hi");\n',
+						"/project/src/a.js": 'import "./c";\nexport default 1;\n',
+						"/project/src/b.js": "export default 2;\n",
+						"/project/src/c.js": "export default 3;\n"
+					},
+					"/project"
+				)
+			)
+		);
+		/** @type {{ p: number, text: string }[]} */
+		const buildingCalls = [];
+		const compiler = webpack({
+			context: "/project",
+			mode: "development",
+			entry: "./src/index.js",
+			output: { path: "/project/dist" },
+			plugins: [
+				new webpack.ProgressPlugin({
+					percentBy: "dependencies",
+					dependenciesCount: 10000,
+					entries: true,
+					dependencies: true,
+					modules: true,
+					activeModules: true,
+					handler: (p, msg, ...args) => {
+						if (msg === "building" && args.length > 0) {
+							buildingCalls.push({ p, text: args.join(" ") });
+						}
+					}
+				})
+			]
+		});
+		compiler.inputFileSystem = fs;
+		compiler.outputFileSystem = fs;
+
+		return runCompilerAsync(compiler)
+			.then(
+				() =>
+					/** @type {Promise<void>} */ (
+						new Promise((resolve) => {
+							compiler.close(() => resolve());
+						})
+					)
+			)
+			.then(() => {
+				expect(buildingCalls.length).toBeGreaterThan(2);
+				for (let i = 1; i < buildingCalls.length; i++) {
+					expect(buildingCalls[i].p).toBeGreaterThanOrEqual(
+						buildingCalls[i - 1].p
+					);
+				}
+				const midBuildCalls = buildingCalls.filter((c) =>
+					c.text.includes("dependencies")
+				);
+				expect(midBuildCalls.length).toBeGreaterThan(2);
+				for (const call of midBuildCalls) {
+					expect(call.p).toBeLessThan(0.2);
+				}
+			});
+	});
+
+	it("should not use dependenciesCount for percentBy: 'entries'", () => {
+		const fs = /** @type {MemoryFileSystem} */ (
+			createFsFromVolume(
+				Volume.fromJSON(
+					{
+						"/project/src/index.js": 'console.log("hi");\n'
+					},
+					"/project"
+				)
+			)
+		);
+		/** @type {{ p: number, text: string }[]} */
+		const buildingCalls = [];
+		let record = false;
+		const compiler = webpack({
+			context: "/project",
+			mode: "development",
+			entry: {},
+			output: { path: "/project/dist" },
+			plugins: [
+				new webpack.ProgressPlugin({
+					percentBy: "entries",
+					dependenciesCount: 10000,
+					entries: true,
+					handler: (p, msg, ...args) => {
+						if (record && msg === "building" && args.length > 0) {
+							buildingCalls.push({ p, text: args.join(" ") });
+						}
+					}
+				})
+			]
+		});
+		compiler.inputFileSystem = fs;
+		compiler.outputFileSystem = fs;
+
+		return runCompilerAsync(compiler)
+			.then(() => {
+				new webpack.EntryPlugin("/project", "./src/index.js", "main").apply(
+					compiler
+				);
+				record = true;
+				return runCompilerAsync(compiler);
+			})
+			.then(
+				() =>
+					/** @type {Promise<void>} */ (
+						new Promise((resolve) => {
+							compiler.close(() => resolve());
+						})
+					)
+			)
+			.then(() => {
+				const doneEntryCall = buildingCalls.find((c) =>
+					c.text.startsWith("1/1 entries")
+				);
+				expect(doneEntryCall).toBeDefined();
+				expect(
+					/** @type {{ p: number, text: string }} */ (doneEntryCall).p
+				).toBeCloseTo(0.65);
+			});
 	});
 });

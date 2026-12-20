@@ -1,0 +1,19 @@
+[
+	{
+		"visit": true
+	},
+	{
+		"as": "block-contents",
+		"visit": {
+			"types": [
+				"Declaration",
+				"Url"
+			],
+			"fields": [
+				"name",
+				"value"
+			],
+			"exit": false
+		}
+	}
+]

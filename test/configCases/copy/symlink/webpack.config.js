@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 /** @import { Stats } from "fs" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv } from "../../../../" */
 
 const PLUGIN_NAME = "BuildSymlinkedTreePlugin";
 
@@ -62,12 +62,61 @@ const buildTree = (source) => {
 };
 
 /**
+ * Builds `a/x.txt` and `b/y.txt`, each beside a `link` to the same `shared`.
+ * @param {string} source where the tree is built
+ * @returns {void}
+ */
+const buildAliasTree = (source) => {
+	removeTree(source);
+	for (const [name, file] of [
+		["a", "x.txt"],
+		["b", "y.txt"],
+		["shared", "s.md"]
+	]) {
+		fs.mkdirSync(path.join(source, name), { recursive: true });
+		fs.writeFileSync(path.join(source, name, file), name);
+	}
+	for (const name of ["a", "b"]) {
+		fs.symlinkSync(
+			path.join(source, "shared"),
+			path.join(source, name, "link"),
+			"junction"
+		);
+	}
+};
+
+/**
+ * Builds `assets/file.txt`, a `link` beside it to `target` and a `back` in
+ * `target` leading to `assets` again.
+ * @param {string} source where the tree is built
+ * @returns {void}
+ */
+const buildCycleTree = (source) => {
+	removeTree(source);
+	fs.mkdirSync(path.join(source, "assets"), { recursive: true });
+	fs.mkdirSync(path.join(source, "target"), { recursive: true });
+	fs.writeFileSync(path.join(source, "assets/file.txt"), "file");
+	fs.symlinkSync(
+		path.join(source, "target"),
+		path.join(source, "assets/link"),
+		"junction"
+	);
+	fs.symlinkSync(
+		path.join(source, "assets"),
+		path.join(source, "target/back"),
+		"junction"
+	);
+};
+
+/**
  * The tree carries symlinks, so it is built outside the repository, next to the
  * suite's own output: two suites rebuild it while the other may be copying it.
- * @type {(env: unknown, argv: { testPath: string }) => Configuration}
+ * @type {(env: ConfigurationEnv | undefined, argv: { testPath: string }) => Configuration}
  */
 module.exports = (env, { testPath }) => {
 	const source = `${testPath}-source`;
+	const aliasSource = `${testPath}-alias`;
+	const cycleSource = `${testPath}-cycle`;
 	return {
 		output: {
 			copy: [
@@ -85,6 +134,19 @@ module.exports = (env, { testPath }) => {
 					to: "named-link"
 				},
 				{ from: path.join(source, "relative.txt"), to: "named-followed" },
+				// `**` enters `link` but not `loop`, which leads back to `source`
+				{ from: `${source}/**/../real/*.txt`, to: "parent-link" },
+				// two links to one directory are two branches, not a cycle
+				{ from: `${aliasSource}/*/**/../*.txt`, to: "alias-parent" },
+				// as `fs.globSync`, each path to a file is a match of its own
+				{ from: aliasSource, to: "alias-all" },
+				// the walk from `aliasSource` covers `a` and `b`, both links included
+				{ from: `${aliasSource}/*/**/../**/*.md`, to: "alias-overlap" },
+				// as `fs.globSync`, `link/back` leads back to `assets`, which the
+				// path to it already entered
+				{ from: `${cycleSource}/assets/**/../**`, to: "cycle-parent" },
+				// `**` does not enter `loop`, but `..` still leaves it
+				{ from: `${source}/real/**/../*.txt`, to: "loop-parent" },
 				{
 					// `ignore` is resolved from the context, which the tree is outside of
 					context: source,
@@ -96,7 +158,11 @@ module.exports = (env, { testPath }) => {
 		},
 		plugins: [
 			(compiler) => {
-				compiler.hooks.environment.tap(PLUGIN_NAME, () => buildTree(source));
+				compiler.hooks.environment.tap(PLUGIN_NAME, () => {
+					buildTree(source);
+					buildAliasTree(aliasSource);
+					buildCycleTree(cycleSource);
+				});
 			}
 		]
 	};

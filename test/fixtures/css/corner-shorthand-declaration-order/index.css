@@ -1,0 +1,9 @@
+:root { --a: 10px; --b: 20px }
+.a { border-radius: var(--a); corner: var(--b) }
+.b { -webkit-border-top-left-radius: var(--a); corner-top-left: var(--b) }
+.c { border-top-left-radius: var(--a); corner-block-start: var(--b) }
+.d { border-start-start-radius: var(--a); corner-top: var(--b) }
+.e { corner: var(--a); border-radius: var(--b) }
+.f { writing-mode: vertical-rl; corner-block-start: var(--a); border-bottom-right-radius: var(--b) }
+.g { border-top-left-radius: 10px; corner-top: 20px; border-top-right-radius: 10px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px }
+.h { corner-shape: bevel; corner: round 20px }

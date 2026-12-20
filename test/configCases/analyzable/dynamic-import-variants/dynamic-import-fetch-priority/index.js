@@ -14,7 +14,9 @@ it("dynamic-import-fetch-priority: should still emit the analyzable form when a 
 	);
 	// A native `import()` cannot carry the hint, but `ensureChunk` hands it to every
 	// handler, one of which puts it on a `modulepreload` link.
-	expect(bundle).toContain(`${"chunkImports"} = {`);
+	expect(bundle).toMatch(
+		/\bchunkImports = \{/
+	);
 	expect(bundle).toContain(`${"__webpack_require__"}.e(`);
 	expect(bundle).toContain(`${'"hi'}${'gh"'}`);
 });

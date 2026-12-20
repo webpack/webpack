@@ -1,1 +1,11 @@
-[{"mode":"minify","compress":{"global_defs":{"NaN":7}},"mangle":false}]
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"global_defs": {
+				"NaN": 7
+			}
+		},
+		"mangle": false
+	}
+]

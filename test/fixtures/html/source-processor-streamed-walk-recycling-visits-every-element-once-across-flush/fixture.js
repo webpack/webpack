@@ -5,10 +5,10 @@
 const BIG = 40000;
 
 /**
- * @param {string[]} values a `SourceProcessor` run's answer, its visit log
+ * @param {string} visits a print's visit log
  * @returns {string[]} the log's lines
  */
-const linesOf = (values) => (values[0] === "" ? [] : values[0].split("\n"));
+const linesOf = (visits) => (visits === "" ? [] : visits.split("\n"));
 
 /**
  * @param {string[]} log a walk's log
@@ -57,38 +57,31 @@ const skipRoot = (log, enums) => ({
 });
 
 /**
- * @param {string[]} values the run's answer
+ * @param {import("../../../helpers/fixture").ProcessResult} result the print's result
+ * @param {import("../../../helpers/fixture").CheckContext} context the print, its visit log read
  * @returns {{ asserted: unknown[] }} the entered `p`s, `b`s, and every enter
  */
-const visitsEachOnce = (values) => {
-	const log = linesOf(values);
+const visitsEachOnce = (result, { visits }) => {
+	const log = linesOf(visits);
 	return { asserted: [only(log, "+p"), only(log, "+b"), log.filter((l) => l.startsWith("+"))] };
 };
 
 /**
- * @param {string[]} values the run's answer
+ * @param {import("../../../helpers/fixture").ProcessResult} result the print's result
+ * @param {import("../../../helpers/fixture").CheckContext} context the print, its visit log read
  * @returns {{ asserted: unknown[] }} the body's visits, four at a time
  */
-const keepsParents = (values) => {
-	const log = linesOf(values);
+const keepsParents = (result, { visits }) => {
+	const log = linesOf(visits);
 	const body = log.slice(log.indexOf("+body") + 1, log.lastIndexOf("-body"));
 	const asserted = [];
 	for (let i = 0; i < body.length; i += 4) asserted.push(body.slice(i, i + 4));
 	return { asserted };
 };
 
-/**
- * @param {string[]} values the run's answer
- * @returns {{ asserted: unknown[] }} the whole log
- */
-const logged = (values) => {
-	const log = linesOf(values);
-	return { asserted: [log] };
-};
 
 module.exports = {
 	keepsParents,
-	logged,
 	skipRoot,
 	source,
 	visitsEachOnce,

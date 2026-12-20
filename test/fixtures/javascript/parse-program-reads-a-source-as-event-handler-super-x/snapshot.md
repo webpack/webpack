@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+super[0,5] .[5,6] name[6,7] end=7
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[0,5]:unexpected-super
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'super' keyword outside a method (1:0)
+```

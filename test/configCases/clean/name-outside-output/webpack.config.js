@@ -5,11 +5,11 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { RawSource } = require("webpack-sources");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler } from "../../../../" */
 
 const PLUGIN_NAME = "CleanNameOutsideOutputPlugin";
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) => {
 	const parent = path.join(testPath, "parent");
 	const outputPath = path.join(parent, "dist");
@@ -48,12 +48,13 @@ module.exports = (env, { testPath }) => {
 					expect(
 						fs.existsSync(path.join(parent, "neighbour", "file.txt"))
 					).toBe(true);
-					expect(fs.readdirSync(outputPath).sort()).toEqual([
-						"a",
-						"bundle0.js",
-						"inside.txt",
-						"picture.txt"
-					]);
+					expect(
+						fs
+							.readdirSync(outputPath)
+							// a minimizer extracts comments into `*.LICENSE.txt`
+							.filter((file) => !file.endsWith(".LICENSE.txt"))
+							.sort()
+					).toEqual(["a", "bundle0.js", "inside.txt", "picture.txt"]);
 					expect(fs.readdirSync(path.join(outputPath, "a"))).toEqual(["c.txt"]);
 				});
 			}

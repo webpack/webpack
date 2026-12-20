@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+comment[0,7|2,5|0,2]/* error[8,8]:invalid-or-unexpected-token end=8
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[8,8]:invalid-or-unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected character '@' (1:8)
+```

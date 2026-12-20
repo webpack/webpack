@@ -10,6 +10,8 @@ import "./a5.css";
 import "./f.css";
 import "./a6.css";
 import "./g.css";
+import "./a7.css";
+import "./h.css";
 
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
@@ -52,7 +54,9 @@ it("should close what a module left open before the next module", () => {
 	const css = fs.readFileSync(path.join(__dirname, `bundle${__STATS_I__}.css`), "utf-8");
 	// A rule with no block ends where its module does; minimized, it is dropped.
 	expect(
-		topLevelSelectors(css).filter((selector) => selector !== ".dangling")
+		topLevelSelectors(css).filter(
+			(selector) => selector !== ".dangling" && selector !== ""
+		)
 	).toEqual([
 		".a1",
 		".b",
@@ -65,6 +69,10 @@ it("should close what a module left open before the next module", () => {
 		".a5",
 		".f",
 		".a6",
-		".g"
+		".g",
+		".a7",
+		".h"
 	]);
+	// A `;` starts a top-level rule's prelude, which must not take the next module's selector.
+	expect(css).toMatch(/\.a7\s*\{[^}]*\}\s*;\s*\{\s*\}/);
 });

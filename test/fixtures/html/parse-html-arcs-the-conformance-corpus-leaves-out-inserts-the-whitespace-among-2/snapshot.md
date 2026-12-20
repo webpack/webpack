@@ -1,0 +1,41 @@
+## tokenizes: tokens
+
+```
+text[0,5] end=5
+```
+
+## parses: tree
+
+```
+Document[0,5]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Text[0,5] value="a b\tc"
+```
+
+## parses: errors
+
+```
+warning[0,5]:expected-doctype-but-got-chars
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a b	c
+```
+
+## parses {"options":{"fragmentContext":"colgroup"}}: tree
+
+```
+Document[0,5]
+  childNodes: Element[0,0] name="html"
+    childNodes: Text[0,5] value=" \t"
+```
+
+## parses {"options":{"fragmentContext":"colgroup"}}: errors
+
+```
+warning[0,1]:unexpected-char-in-column-group warning[2,3]:unexpected-char-in-column-group warning[4,5]:unexpected-char-in-column-group
+```

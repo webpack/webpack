@@ -1,9 +1,7 @@
 [
 	{
-		"print": "htmlMinify",
-		"css": {
-			"extractComments": false
-		},
-		"removeRedundantAttributes": "all"
+		"mode": "minify",
+		"removeRedundantAttributes": "all",
+		"behavior": true
 	}
 ]

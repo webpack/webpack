@@ -6,7 +6,7 @@
 
 const { fixture } = require("../helpers/fixture");
 
-const analyzeScope = require("../../lib/javascript/ScopeAnalyzer");
+const { analyzeScope } = require("../../lib/javascript/ScopeAnalyzer");
 const { parseProgram } = require("../../lib/javascript/syntax").parser;
 const {
 	getAllReferences,
@@ -39,8 +39,7 @@ const binding = (scope, name) =>
  */
 const at = (references) =>
 	references.map(
-		(reference) =>
-			`${reference.identifier.name}@${/** @type {EXPECTED_ANY} */ (reference.identifier).start}`
+		(reference) => `${reference.identifier.name}@${reference.identifier.start}`
 	);
 
 describe("getAllReferences", () => {

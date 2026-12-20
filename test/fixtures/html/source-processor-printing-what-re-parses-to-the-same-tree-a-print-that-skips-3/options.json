@@ -4,9 +4,10 @@
 		"mode": "minify",
 		"visit": {
 			"fixture": "skipRoot"
-		},
-		"check": {
-			"fixture": "printedAndLog"
 		}
+	},
+	{
+		"xml": true,
+		"visit": true
 	}
 ]

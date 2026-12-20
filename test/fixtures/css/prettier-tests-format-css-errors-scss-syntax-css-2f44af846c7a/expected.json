@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "respelling escape",
+    "contains": "-> \\66 oo",
+    "why": "SCSS interpolation is not a CSS declaration; the malformed text retains its authored identifier spelling.",
+    "presets": [
+      "default"
+    ]
+  },
+  {
+    "relation": "agreement",
+    "contains": "css-tree content: #{$foo}, tool rule content: #",
+    "why": "SCSS interpolation places a non-custom-property brace block beside other value tokens; webpack reads a nested rule while css-tree retains a declaration.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

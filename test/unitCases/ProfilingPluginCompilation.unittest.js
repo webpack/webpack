@@ -7,6 +7,9 @@ const testDirectory = path.resolve(__dirname, "..");
 const fs = require("graceful-fs");
 const rimraf = require("rimraf");
 
+/** @import { Profiler as InspectorProfiler } from "inspector" */
+/** @import { TraceEventFields } from "../../lib/debug/ProfilingPlugin" */
+
 // Bun's Node `inspector` CPU profiler never resolves, hanging this test until timeout.
 const itSkipBun = process.versions.bun ? it.skip : it;
 
@@ -25,7 +28,7 @@ describe("Profiling Plugin", () => {
 			const startTime = process.hrtime();
 			const compiler = webpack({
 				context: testDirectory,
-				entry: "./fixtures/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: {
 					path: path.join(testDirectory, "js/profilingOut")
 				},
@@ -66,23 +69,22 @@ describe("Profiling Plugin", () => {
 					return done(new Error("Folder should be created."));
 				}
 
-				const data = require(finalPath);
+				const data = /** @type {TraceEventFields[]} */ (require(finalPath));
 
 				const maxTs = data.reduce(
-					(/** @type {number} */ max, /** @type {EXPECTED_ANY} */ entry) =>
-						Math.max(max, entry.ts),
+					(max, entry) => Math.max(max, /** @type {number} */ (entry.ts)),
 					0
 				);
-				const minTs = data[0].ts;
+				const minTs = /** @type {number} */ (data[0].ts);
 				const duration = maxTs - minTs;
 				expect(duration).toBeLessThan(
 					testDuration[0] * 1000000 + testDuration[1] / 1000
 				);
-				const cpuProfile = data.find(
-					(/** @type {EXPECTED_ANY} */ entry) => entry.name === "CpuProfile"
-				);
+				const cpuProfile = data.find((entry) => entry.name === "CpuProfile");
 				expect(cpuProfile).toBeTypeOf("object");
-				const profile = cpuProfile.args.data.cpuProfile;
+				const profile = /** @type {InspectorProfiler.Profile} */ (
+					cpuProfile?.args?.data?.cpuProfile
+				);
 				expect(profile.startTime).toBeGreaterThanOrEqual(minTs);
 				expect(profile.endTime).toBeLessThanOrEqual(maxTs);
 				done();
@@ -97,7 +99,7 @@ describe("Profiling Plugin", () => {
 		let runs = 0;
 		const compiler = webpack({
 			context: testDirectory,
-			entry: "./fixtures/a.js",
+			entry: "./helpers/compiler/a.js",
 			output: {
 				path: path.join(testDirectory, "js/profilingRunTwiceOut")
 			},
@@ -118,15 +120,82 @@ describe("Profiling Plugin", () => {
 			compiler.run((err) => {
 				if (err) return done(err);
 				// the trace is the first run's, written once
-				const data = JSON.parse(fs.readFileSync(finalPath, "utf8"));
+				const data = /** @type {TraceEventFields[]} */ (
+					JSON.parse(fs.readFileSync(finalPath, "utf8"))
+				);
 				expect(
-					data.filter(
-						(/** @type {EXPECTED_ANY} */ entry) => entry.name === "CpuProfile"
-					)
+					data.filter((entry) => entry.name === "CpuProfile")
 				).toHaveLength(1);
 				expect(runs).toBe(2);
 				compiler.close(done);
 			});
+		});
+	});
+
+	itSkipBun(
+		"should write the trace when a watching compiler closes",
+		(done) => {
+			const webpack = require("../../");
+
+			const finalPath = path.join(testDirectory, "js/profilingWatch.json");
+			rimraf.sync(finalPath);
+			const compiler = webpack({
+				context: testDirectory,
+				entry: "./helpers/compiler/a.js",
+				output: {
+					path: path.join(testDirectory, "js/profilingWatchOut")
+				},
+				plugins: [new webpack.debug.ProfilingPlugin({ outputPath: finalPath })]
+			});
+			compiler.watch({}, (err) => {
+				if (err) return done(err);
+				// closing the compiler closes its watching, which leaves watch mode
+				compiler.close((closeErr) => {
+					if (closeErr) return done(closeErr);
+					try {
+						const data = /** @type {TraceEventFields[]} */ (
+							JSON.parse(fs.readFileSync(finalPath, "utf8"))
+						);
+						expect(
+							data.filter((entry) => entry.name === "CpuProfile")
+						).toHaveLength(1);
+						done();
+					} catch (error) {
+						done(error);
+					}
+				});
+			});
+		}
+	);
+
+	itSkipBun("should end the trace when no CPU profile was taken", (done) => {
+		const webpack = require("../../");
+
+		// what a profiler that could not open an inspector session resolves
+		const stopProfiling = jest
+			.spyOn(webpack.debug.ProfilingPlugin.Profiler.prototype, "stopProfiling")
+			.mockResolvedValue(undefined);
+		const finalPath = path.join(testDirectory, "js/profilingNoProfile.json");
+		const compiler = webpack({
+			context: testDirectory,
+			entry: "./helpers/compiler/a.js",
+			output: {
+				path: path.join(testDirectory, "js/profilingNoProfileOut")
+			},
+			plugins: [new webpack.debug.ProfilingPlugin({ outputPath: finalPath })]
+		});
+		compiler.run((err) => {
+			stopProfiling.mockRestore();
+			if (err) return done(err);
+			try {
+				const data = /** @type {TraceEventFields[]} */ (
+					JSON.parse(fs.readFileSync(finalPath, "utf8"))
+				);
+				expect(data.some((entry) => entry.name === "CpuProfile")).toBe(false);
+				compiler.close(done);
+			} catch (error) {
+				done(error);
+			}
 		});
 	});
 
@@ -160,7 +229,7 @@ describe("Profiling Plugin", () => {
 			};
 			const compiler = webpack({
 				context: testDirectory,
-				entry: "./fixtures/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: {
 					path: path.join(testDirectory, "js/profilingHookMapsOut")
 				},

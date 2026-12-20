@@ -75,7 +75,8 @@ describe("conventions", () => {
 				/returned an empty array/
 			);
 			expect(() =>
-				cssExportConvention("foo", () => /** @type {EXPECTED_ANY} */ ([123]))
+				// @ts-expect-error a non-string name, on purpose
+				cssExportConvention("foo", () => [123])
 			).toThrow(/must return a non-empty string/);
 		});
 
@@ -84,16 +85,20 @@ describe("conventions", () => {
 			expect(() =>
 				cssExportConvention(
 					"foo",
-					() => /** @type {EXPECTED_ANY} */ (BigInt(1))
+					// @ts-expect-error a BigInt instead of a name, on purpose
+					() => BigInt(1)
 				)
 			).toThrow(/got 1/);
 			// a circular object whose toString throws exercises the final fallback
-			const circular = /** @type {EXPECTED_ANY} */ ({
+			/** @typedef {{ toString: () => string, self?: Circular }} Circular */
+			/** @type {Circular} */
+			const circular = {
 				toString() {
 					throw new Error("no");
 				}
-			});
+			};
 			circular.self = circular;
+			// @ts-expect-error an object instead of a name, on purpose
 			expect(() => cssExportConvention("foo", () => circular)).toThrow(
 				/value cannot be converted to string/
 			);
@@ -101,7 +106,8 @@ describe("conventions", () => {
 			expect(() =>
 				cssExportConvention(
 					"foo",
-					() => /** @type {EXPECTED_ANY} */ (undefined)
+					// @ts-expect-error no name, on purpose
+					() => undefined
 				)
 			).toThrow(/got undefined/);
 		});

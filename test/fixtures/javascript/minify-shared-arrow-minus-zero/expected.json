@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "-0),l(-0)],console.log(JSON.stringify(gl",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after specializing the reciprocal result for the common -0 input, the arrow parameter is unused. A later pass removes the redundant -0 arguments while retaining the already-specialized reciprocal result."
+	}
+]

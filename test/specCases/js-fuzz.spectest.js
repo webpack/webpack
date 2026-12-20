@@ -86,6 +86,7 @@ const OPTION_SETS = [
 		}
 	},
 	{ safari10: true },
+	{ ecma: 2026 },
 	{ compress: { reduce_funcs: false } },
 	{ compress: { passes: 2 }, mangle: true },
 	STRONGEST
@@ -132,7 +133,7 @@ const FORMAT_CHOICES = [
 	["braces", [true, false]],
 	["comments", [false, "all", "some"]],
 	["indent_level", [0, 2, 4]],
-	["ecma", [5, 2015, 2020]],
+	["ecma", [5, 2015, 2020, 2021, 2024, 2026]],
 	["keep_numbers", [true, false]],
 	["keep_quoted_props", [true, false]],
 	["max_line_len", [false, 60]],
@@ -163,7 +164,7 @@ const randomOptions = (random) => {
 	}
 	if (random() < 0.3) compress.passes = pick([1, 2, 3]);
 	if (random() < 0.3) compress.inline = pick([0, 1, 2, 3]);
-	if (random() < 0.3) compress.ecma = pick([5, 2015, 2020]);
+	if (random() < 0.3) compress.ecma = pick([5, 2015, 2020, 2021, 2024, 2026]);
 	if (random() < 0.2) compress.pure_conversions = false;
 	if (random() < 0.2) compress.sequences = pick([true, false, 3]);
 	if (random() < 0.2) compress.drop_debugger = pick([true, false]);
@@ -192,7 +193,7 @@ const randomOptions = (random) => {
 
 // V8 reads every argument before an unparenthesized array destructuring
 // assignment as a pattern, refusing `f(a += 1, [b] = c)` and `f([...a, b], [c]
-// = d)` though the spec allows both and terser writes them alike.
+// = d)` though the spec allows both and the printer writes them alike.
 const V8_ARGUMENTS_AS_PATTERN = "V8 reads the arguments as a pattern";
 
 // Outputs the spec allows that the engine refuses, by the message it refuses
@@ -295,7 +296,7 @@ const identifierAt = (code, offset) => {
  * @param {string} code the output
  * @param {string} source the source
  * @param {string} map the source map
- * @param {boolean=} named whether names are checked: terser maps a method's
+ * @param {boolean=} named whether names are checked: the printer maps a method's
  * name at the key's end, so a map read in names the token before it
  * @returns {string | undefined} the misfit
  */
@@ -321,7 +322,7 @@ const sourceMapMisfit = (code, source, map, named = true) => {
 			}
 			if (name === undefined || !named) continue;
 			const at = /** @type {number} */ (originalColumn);
-			// terser maps a computed key's `[` under the key's name too.
+			// The printer maps a computed key's `[` under the key's name too.
 			if (text[at] === "[") continue;
 			// A quoted key is mapped by its text, a private name without its `#`.
 			const quoted = /^(["'])(.*?)\1/.exec(text.slice(at));
@@ -564,7 +565,7 @@ const normalize = (node, tagged) => {
 		);
 		delete out.shorthand;
 	}
-	// An anonymous function or class exported as a value, printed bare as terser
+	// An anonymous function or class exported as a value, printed bare as the printer
 	// prints it, reads back as the declaration it can only differ from in hoisting.
 	if (
 		source.type === "ExportDefaultDeclaration" &&

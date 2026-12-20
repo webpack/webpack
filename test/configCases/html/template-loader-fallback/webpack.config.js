@@ -85,8 +85,11 @@ class MiniHtmlWebpackPlugin {
 						if (!source) {
 							return callback(new Error("No result from child compiler"));
 						}
+						// the evaluated template fills `module.exports` in
 						/** @type {{ exports: { default?: Render } & Render }} */
-						const module = { exports: /** @type {EXPECTED_ANY} */ ({}) };
+						const module = {
+							exports: /** @type {{ default?: Render } & Render} */ ({})
+						};
 						// eslint-disable-next-line no-new-func
 						new Function("module", "exports", "require", source)(
 							module,

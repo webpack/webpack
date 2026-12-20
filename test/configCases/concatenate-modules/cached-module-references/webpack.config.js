@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Module, Configuration } from "../../../../" */
+/** @import { Built, Module, Configuration } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -45,7 +45,10 @@ module.exports = {
 									return match;
 								};
 								try {
-									const result = codeGeneration.call(module, context);
+									const result = codeGeneration.call(
+										/** @type {Built} */ (module),
+										context
+									);
 									expect(parsedNames.size).toBeGreaterThan(0);
 									return result;
 								} finally {

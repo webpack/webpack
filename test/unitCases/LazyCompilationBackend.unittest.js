@@ -6,12 +6,16 @@ const createBackend = require("../../lib/hmr/lazyCompilationBackend");
 /** @import { BackendApi } from "../../lib/hmr/LazyCompilationPlugin" */
 /** @import { Server } from "http" */
 /** @import { Socket } from "net" */
+/** @import Compiler from "../../lib/Compiler" */
+/** @import Module from "../../lib/module/Module" */
+/** @import { Logger } from "../../lib/logging/Logger" */
+/** @import Watching from "../../lib/watch/Watching" */
 
 const PREFIX = "/lazy-compilation-using-";
 
 // Runtime-agnostic timer control: patch global setTimeout/clearTimeout instead of
 // jest's fake timers, which need `@sinonjs/fake-timers` (uninstallable on Bun).
-/** @typedef {{ callback: () => void, delay: number, unref: () => EXPECTED_ANY }} FakeTimer */
+/** @typedef {NodeJS.Timeout & { callback: () => void, delay: number }} FakeTimer */
 /** @type {Set<FakeTimer>} */
 let pendingTimers;
 /** @type {typeof setTimeout} */
@@ -23,19 +27,29 @@ const installTimers = () => {
 	pendingTimers = new Set();
 	realSetTimeout = global.setTimeout;
 	realClearTimeout = global.clearTimeout;
-	global.setTimeout = /** @type {EXPECTED_ANY} */ (
-		(/** @type {() => void} */ callback, /** @type {number} */ delay) => {
-			/** @type {FakeTimer} */
-			const timer = { callback, delay, unref: () => timer };
+	// the backend only passes a callback and a delay, and only calls unref
+	global.setTimeout = /** @type {typeof setTimeout} */ (
+		/**
+		 * @param {() => void} callback callback
+		 * @param {number} delay delay
+		 * @returns {NodeJS.Timeout} the fake timer
+		 */
+		(callback, delay) => {
+			const timer = /** @type {FakeTimer} */ ({
+				callback,
+				delay,
+				unref: () => timer
+			});
 			pendingTimers.add(timer);
 			return timer;
 		}
 	);
-	global.clearTimeout = /** @type {EXPECTED_ANY} */ (
-		(/** @type {FakeTimer} */ timer) => {
-			if (timer) pendingTimers.delete(timer);
-		}
-	);
+	/**
+	 * @param {NodeJS.Timeout | string | number | undefined} timer a timer from the fake setTimeout
+	 */
+	global.clearTimeout = (timer) => {
+		if (timer) pendingTimers.delete(/** @type {FakeTimer} */ (timer));
+	};
 };
 
 const restoreTimers = () => {
@@ -58,33 +72,51 @@ const advanceTimersByTime = (/** @type {number} */ ms) => {
 
 /** @returns {Server} a fake http.Server */
 const makeServer = () => {
-	const server = new EventEmitter();
+	// an emitter with only what the backend calls
+	const server = /** @type {Server} */ (new EventEmitter());
 	Object.assign(server, {
 		address: () => ({ address: "127.0.0.1", family: "IPv4", port: 1234 }),
 		close: (/** @type {() => void} */ cb) => cb && cb()
 	});
-	return /** @type {Server} */ (/** @type {unknown} */ (server));
+	return server;
 };
 
 /** @returns {Socket} a fake socket */
 const makeSocket = () => {
-	const socket = new EventEmitter();
+	// an emitter with only what the backend calls
+	const socket = /** @type {Socket} */ (new EventEmitter());
 	Object.assign(socket, {
 		setNoDelay: () => {},
 		// mirror http socket teardown: destroy triggers a close event
 		destroy: () => socket.emit("close")
 	});
-	return /** @type {Socket} */ (/** @type {unknown} */ (socket));
+	return socket;
 };
 
 /**
  * @param {string} id module identifier
- * @returns {import("../../lib/module/Module")} a fake module
+ * @returns {Module} a fake module
  */
-const makeModule = (id) =>
-	/** @type {import("../../lib/module/Module")} */ (
-		/** @type {unknown} */ ({ identifier: () => id })
-	);
+const makeModule = (id) => /** @type {Module} */ ({ identifier: () => id });
+
+/** @returns {Logger} a logger that drops everything */
+const makeLogger = () => /** @type {Logger} */ ({ log() {}, warn() {} });
+
+/**
+ * @param {() => void} invalidate called when the backend invalidates
+ * @returns {Watching} a fake watching
+ */
+const makeWatching = (invalidate) => {
+	/** @type {Pick<Watching, "invalidate">} */
+	const watching = { invalidate };
+	return /** @type {Watching} */ (watching);
+};
+
+/**
+ * @param {Partial<Pick<Compiler, "getInfrastructureLogger" | "watching">>} compiler the parts of a compiler the backend uses
+ * @returns {Compiler} the fake compiler
+ */
+const asCompiler = (compiler) => /** @type {Compiler} */ (compiler);
 
 /**
  * @param {BackendApi} api backend api
@@ -95,7 +127,7 @@ const makeModule = (id) =>
  */
 const connect = (api, server, url, writeHead = jest.fn()) => {
 	const socket = makeSocket();
-	const req = { url, socket };
+	const req = { method: "GET", url, socket };
 	const res = { writeHead, write() {}, end() {} };
 	server.emit("connection", socket);
 	server.emit("request", req, res);
@@ -113,12 +145,10 @@ describe("lazyCompilationBackend", () => {
 	const setup = () => {
 		const server = makeServer();
 		const invalidate = jest.fn();
-		const compiler = /** @type {import("../../lib/Compiler")} */ (
-			/** @type {unknown} */ ({
-				getInfrastructureLogger: () => ({ log() {}, warn() {} }),
-				watching: { invalidate }
-			})
-		);
+		const compiler = asCompiler({
+			getInfrastructureLogger: makeLogger,
+			watching: makeWatching(invalidate)
+		});
 		/** @type {BackendApi | undefined} */
 		let api;
 		createBackend({
@@ -229,9 +259,9 @@ describe("lazyCompilationBackend", () => {
 		const server = makeServer();
 		const listenSpy = jest.fn();
 		Object.assign(server, { listen: listenSpy });
-		const compiler = /** @type {import("../../lib/Compiler")} */ (
-			/** @type {unknown} */ ({ getInfrastructureLogger: () => ({}) })
-		);
+		const compiler = asCompiler({
+			getInfrastructureLogger: () => /** @type {Logger} */ ({})
+		});
 		createBackend({ client: "client", server: () => server, listen })(
 			compiler,
 			() => {}
@@ -322,12 +352,10 @@ describe("lazyCompilationBackend on a shared server", () => {
 		/** @type {Error | null | undefined} */
 		let error;
 		createBackend({ client: "client", server, urlBase })(
-			/** @type {import("../../lib/Compiler")} */ (
-				/** @type {unknown} */ ({
-					getInfrastructureLogger: () => ({ log() {}, warn() {} }),
-					watching: { invalidate: invalidate || (() => {}) }
-				})
-			),
+			asCompiler({
+				getInfrastructureLogger: makeLogger,
+				watching: makeWatching(invalidate || (() => {}))
+			}),
 			(err, result) => {
 				error = err;
 				api = result;
@@ -356,16 +384,20 @@ describe("lazyCompilationBackend on a shared server", () => {
 			calls++;
 			res.end("app");
 		});
-		await new Promise((resolve) => {
-			server.listen(0, "127.0.0.1", () => resolve(undefined));
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				server.listen(0, "127.0.0.1", () => resolve(undefined));
+			})
+		);
 		try {
 			await fn(server, () => calls);
 		} finally {
 			if (server.closeAllConnections) server.closeAllConnections();
-			await new Promise((resolve) => {
-				server.close(() => resolve(undefined));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					server.close(() => resolve(undefined));
+				})
+			);
 		}
 	};
 
@@ -455,11 +487,8 @@ describe("lazyCompilationBackend on a shared server", () => {
 
 	it("keeps a compiler's urls when its backend restarts", () =>
 		withServer(async (server) => {
-			const compiler = /** @type {import("../../lib/Compiler")} */ (
-				/** @type {unknown} */ ({
-					getInfrastructureLogger: () => ({ log() {}, warn() {} })
-				})
-			);
+			const compiler = asCompiler({ getInfrastructureLogger: makeLogger });
+			/** @returns {Promise<BackendApi | undefined>} the started backend */
 			const start = () =>
 				new Promise((resolve, reject) => {
 					createBackend({ client: "client", server, urlBase: urlOf(server) })(
@@ -483,5 +512,108 @@ describe("lazyCompilationBackend on a shared server", () => {
 				await get(server, prefixOf(client, urlOf(server)) + restarted.data)
 			).toEqual(expect.objectContaining({ type: "text/event-stream" }));
 			await dispose(second);
+		}));
+});
+
+describe("lazyCompilationBackend on its own server", () => {
+	const http = require("http");
+	const net = require("net");
+
+	/**
+	 * @param {(port: number) => Promise<void>} fn the test body
+	 * @returns {Promise<void>} settles once the backend is disposed
+	 */
+	const withBackend = async (fn) => {
+		/** @type {Server | undefined} */
+		let server;
+		const api = await /** @type {Promise<BackendApi | undefined>} */ (
+			new Promise((resolve, reject) => {
+				createBackend({
+					client: "client",
+					server: () => (server = http.createServer()),
+					listen: { port: 0, host: "127.0.0.1" }
+				})(
+					asCompiler({ getInfrastructureLogger: makeLogger }),
+					(err, result) => (err ? reject(err) : resolve(result))
+				);
+			})
+		);
+		try {
+			await fn(
+				/** @type {import("net").AddressInfo} */ (
+					/** @type {Server} */ (server).address()
+				).port
+			);
+		} finally {
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					/** @type {import("../../lib/hmr/LazyCompilationPlugin").BackendApi} */ (
+						api
+					).dispose(() => resolve(undefined));
+				})
+			);
+		}
+	};
+
+	/**
+	 * @param {number} port the backend's port
+	 * @param {string} data what the client sends
+	 * @param {(socket: Socket, received: () => string) => boolean} done whether the exchange is over
+	 * @returns {Promise<string>} what the client received, or "timeout"
+	 */
+	const exchange = (port, data, done) =>
+		new Promise((resolve) => {
+			let received = "";
+			const socket = net.connect(port, "127.0.0.1", () => {
+				socket.write(data);
+				if (done(socket, () => received)) finish();
+			});
+			const timer = setTimeout(() => {
+				socket.destroy();
+				resolve("timeout");
+			}, 2000);
+			const finish = () => {
+				clearTimeout(timer);
+				socket.destroy();
+				resolve(received);
+			};
+			socket.on("data", (chunk) => {
+				received += chunk;
+				if (done(socket, () => received)) finish();
+			});
+			socket.on("close", finish);
+			socket.on("error", () => {});
+		});
+
+	it("closes a connection whose request is cut off", () =>
+		withBackend(async (port) => {
+			const received = await exchange(port, "GET / HT", (socket) => {
+				// half-close, as a client that disconnects mid-request does
+				socket.end();
+				return false;
+			});
+			// every runtime closes the connection; Node's http also lets the
+			// listener answer it, while Deno's compatibility layer does not
+			expect(received).not.toBe("timeout");
+			if (!process.versions.bun && !process.versions.deno) {
+				expect(received).toMatch(/^HTTP\/1\.1 400 /);
+			}
+		}));
+
+	it("answers and ends requests that do not open the event stream", () =>
+		withBackend(async (port) => {
+			const request = (/** @type {string} */ method) =>
+				`${method} ${PREFIX}x HTTP/1.1\r\nHost: a\r\n\r\n`;
+			// pipelined on one connection: each answer must end for the next one
+			const received = await exchange(
+				port,
+				request("HEAD") + request("OPTIONS") + request("POST"),
+				(socket, received) => received().includes("405")
+			);
+			expect(received.match(/HTTP\/1\.1 \d+/g)).toEqual([
+				"HTTP/1.1 200",
+				"HTTP/1.1 200",
+				"HTTP/1.1 405"
+			]);
 		}));
 });

@@ -14,5 +14,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": ";o(11),o(\"call\"),o(2),o(11),\"a\"in{a:1},o(\"ab\"),console.log(e);",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: local folding leaves scaled's statement-only IIFE and an unused literal property test. A second pass removes both."
 	}
 ]

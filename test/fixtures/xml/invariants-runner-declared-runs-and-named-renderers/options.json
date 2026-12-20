@@ -1,11 +1,9 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "offers"
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"transforms": {
 			"comments": {
@@ -14,7 +12,6 @@
 		}
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"print": "processAsync",
 		"renderEmbeddedSource": {
@@ -23,9 +20,23 @@
 		}
 	},
 	{
-		"print": "xmlMinify",
-		"minimizer": {
-			"asset": "index.svg"
+		"skip": {
+			"comments": true
+		},
+		"visit": true
+	},
+	{
+		"visit": {
+			"fields": [
+				"name"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"name": "style",
+					"do": "skipChildren"
+				}
+			]
 		}
 	}
 ]

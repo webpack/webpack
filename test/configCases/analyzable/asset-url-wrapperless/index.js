@@ -6,8 +6,9 @@ const load = () => ({
 	deep: import(/* webpackChunkName: "nested/deep" */ "./deep")
 });
 
-// Needle built at runtime so it is not a source string literal here.
-const wrapper = `${"module"}.exports = ${"__webpack_require__"}.p + `;
+// A pattern rather than a needle: the minimizer renames the module parameters and
+// would fold a needle into a literal that matches itself.
+const wrapper = /[\w$]\.exports\s*=\s*[\w$]+\.p\s*\+/;
 
 it("should resolve the asset whichever form the reference takes", async () => {
 	const { flat, deep } = load();
@@ -23,20 +24,29 @@ it("should emit no wrapper for an asset every consumer names itself", () => {
 	const dir = __STATS__.outputPath;
 	const read = (prefix) =>
 		fs.readFileSync(
-			path.join(dir, fs.readdirSync(dir).find((f) => f.startsWith(prefix))),
+			path.join(
+				dir,
+				fs
+					.readdirSync(dir)
+					.find((f) => f.startsWith(prefix) && f.endsWith(".mjs"))
+			),
 			"utf8"
 		);
 
 	// Both depths, since only their own chunk can carry a wrapper for them.
 	const deep = fs.readFileSync(
-		path.join(dir, "nested", fs.readdirSync(path.join(dir, "nested"))[0]),
+		path.join(
+			dir,
+			"nested",
+			fs.readdirSync(path.join(dir, "nested")).find((f) => f.endsWith(".mjs"))
+		),
 		"utf8"
 	);
 
 	for (const source of [read("bundle0"), read("flat."), deep]) {
-		expect(source).not.toContain(wrapper);
+		expect(source).not.toMatch(wrapper);
 	}
 	// Each depth bakes its own literal, so nothing reads the public path either.
-	expect(read("flat.")).toContain('"./asset.txt", import.meta.url');
-	expect(deep).toContain('"../asset.txt", import.meta.url');
+	expect(read("flat.")).toMatch(/["'`]\.\/asset\.txt["'`],\s*import\.meta\.url/);
+	expect(deep).toMatch(/["'`]\.\.\/asset\.txt["'`],\s*import\.meta\.url/);
 });

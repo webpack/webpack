@@ -4,12 +4,21 @@ const v8 = require("v8");
 const BinaryMiddleware = require("../../lib/serialization/BinaryMiddleware");
 const SerializerMiddleware = require("../../lib/serialization/SerializerMiddleware");
 
+/** @typedef {import("../../lib/serialization/BinaryMiddleware").PrimitiveSerializableType} PrimitiveSerializableType */
+/** @typedef {import("../../lib/serialization/types").BufferSerializableType} BufferSerializableType */
+/** @typedef {import("../../lib/serialization/SerializerMiddleware").LazyTarget} LazyTarget */
 /**
- * @param {import("../../lib/serialization/BinaryMiddleware").PrimitiveSerializableType[]} base base
+ * @typedef {import("../../lib/serialization/SerializerMiddleware").LazyFunction<PrimitiveSerializableType[], BufferSerializableType[], LazyTarget, undefined>} PrimitiveLazy
+ */
+/** @typedef {PrimitiveSerializableType | { resolvesTo: ResolvedItem | ResolvedItem[] }} ResolvedItem */
+
+/**
+ * @param {PrimitiveSerializableType[]} base base
  * @param {number} count count
- * @returns {import("../../lib/serialization/BinaryMiddleware").PrimitiveSerializableType[]} result
+ * @returns {PrimitiveSerializableType[]} result
  */
 const cont = (base, count) => {
+	/** @type {PrimitiveSerializableType[]} */
 	const result = [];
 	for (let i = 0; i < count; i++) {
 		result.push(base[i % base.length]);
@@ -18,12 +27,21 @@ const cont = (base, count) => {
 };
 
 const mw = new BinaryMiddleware();
-/** @type {import("../../lib/serialization/SerializerMiddleware").LazyTarget} */
-const other = /** @type {EXPECTED_ANY} */ ({ other: true });
+// a middleware other than `mw`, whose lazies `mw` passes through
+/** @type {LazyTarget} */
+const other = new SerializerMiddleware();
 
 /**
- * @param {import("../../lib/serialization/types").PrimitiveSerializableType} item item
- * @returns {unknown} resolved item
+ * @param {PrimitiveSerializableType[]} value value of the lazy
+ * @param {LazyTarget} target middleware the lazy belongs to
+ * @returns {PrimitiveLazy} lazy function
+ */
+const createLazy = (value, target) =>
+	SerializerMiddleware.createLazy(value, target);
+
+/**
+ * @param {PrimitiveSerializableType} item item
+ * @returns {ResolvedItem} resolved item
  */
 const resolveLazy = (item) => {
 	if (SerializerMiddleware.isLazy(item)) {
@@ -37,6 +55,7 @@ const resolveLazy = (item) => {
 };
 
 describe("BinaryMiddleware", () => {
+	/** @type {PrimitiveSerializableType[]} */
 	const items = [
 		true,
 		false,
@@ -54,32 +73,19 @@ describe("BinaryMiddleware", () => {
 		-11,
 		-0x100,
 		-1.25,
-		SerializerMiddleware.createLazy([5], other)
+		createLazy([5], other)
 	];
 
-	/** @type {import("../../lib/serialization/types").PrimitiveSerializableType[]} */
-	const itemsWithLazy = /** @type {EXPECTED_ANY} */ ([
+	/** @type {PrimitiveSerializableType[]} */
+	const itemsWithLazy = [
 		...items,
-		SerializerMiddleware.createLazy(
-			[SerializerMiddleware.createLazy([5], other)],
-			mw
-		),
-		SerializerMiddleware.createLazy(
-			[
-				1,
-				SerializerMiddleware.createLazy([2], mw),
-				SerializerMiddleware.createLazy([5], other),
-				4
-			],
-			mw
-		)
-	]);
-	itemsWithLazy.push(SerializerMiddleware.createLazy([...itemsWithLazy], mw));
-	itemsWithLazy.push(
-		SerializerMiddleware.createLazy([...itemsWithLazy], other)
-	);
+		createLazy([createLazy([5], other)], mw),
+		createLazy([1, createLazy([2], mw), createLazy([5], other), 4], mw)
+	];
+	itemsWithLazy.push(createLazy([...itemsWithLazy], mw));
+	itemsWithLazy.push(createLazy([...itemsWithLazy], other));
 
-	items.push(/** @type {EXPECTED_ANY} */ (undefined));
+	items.push(undefined);
 
 	const cases = [
 		...itemsWithLazy.map((item) => [item]),
@@ -186,6 +192,7 @@ describe("BinaryMiddleware", () => {
 					/** @type {Buffer[]} */
 					(mw.serialize(data, {}));
 				const whole = Buffer.concat(serialized);
+				/** @type {Buffer[]} */
 				const chunks = [];
 				for (let i = 0; i < whole.length; i += chunkSize) {
 					chunks.push(whole.subarray(i, i + chunkSize));
@@ -196,11 +203,12 @@ describe("BinaryMiddleware", () => {
 
 		for (const chunkSize of [1, 3, 7]) {
 			it(`should deserialize inlined lazy sections split into ${chunkSize}-byte chunks`, () => {
-				const data = [1, SerializerMiddleware.createLazy([2, "x"], mw), true];
+				const data = [1, createLazy([2, "x"], mw), true];
 				const serialized =
 					/** @type {Buffer[]} */
 					(mw.serialize(data, {}));
 				const whole = Buffer.concat(serialized);
+				/** @type {Buffer[]} */
 				const chunks = [];
 				for (let i = 0; i < whole.length; i += chunkSize) {
 					chunks.push(whole.subarray(i, i + chunkSize));
@@ -214,9 +222,59 @@ describe("BinaryMiddleware", () => {
 		}
 	});
 
+	describe("lazies", () => {
+		it("should let a lazy read the values it is serialized with", () => {
+			/** @type {PrimitiveSerializableType[]} */
+			const data = [Buffer.from("x")];
+			// the lazy is called while its section is written
+			data.push(SerializerMiddleware.createLazy(() => [data[0]], mw));
+			const result =
+				/** @type {import("../../lib/serialization/BinaryMiddleware").DeserializedType} */ (
+					mw.deserialize(
+						/** @type {Buffer[]} */
+						(mw.serialize(data, {})),
+						{}
+					)
+				);
+			expect(resolveLazy(result[1])).toEqual({
+				resolvesTo: [Buffer.from("x")]
+			});
+		});
+	});
+
+	describe("measured regions", () => {
+		it("keeps a lazy of a section a measure operation closes", () => {
+			// the measure symbols are handled, though the input type leaves them out
+			const data = /** @type {PrimitiveSerializableType[]} */ ([
+				1,
+				createLazy([2, "two"], mw),
+				BinaryMiddleware.MEASURE_START_OPERATION,
+				"ab",
+				BinaryMiddleware.MEASURE_END_OPERATION,
+				3
+			]);
+			const result = mw.deserialize(
+				/** @type {import("../../lib/serialization/BinaryMiddleware").SerializedType} */
+				(mw.serialize(data, {})),
+				{}
+			);
+			const [one, lazy, ab, size, three] =
+				/** @type {PrimitiveSerializableType[]} */ (result);
+			expect([one, resolveLazy(lazy), ab, three]).toEqual([
+				1,
+				{ resolvesTo: [2, "two"] },
+				"ab",
+				3
+			]);
+			// the bytes of the section holding "ab"
+			expect(size).toBeGreaterThan(0);
+		});
+	});
+
 	describe("large streams", () => {
 		it("should split values exceeding the section size into several sections", () => {
 			// 20 MiB of strings, above the 16 MiB at which a section is closed
+			/** @type {PrimitiveSerializableType[]} */
 			const data = [];
 			for (let i = 0; i < 20; i++) data.push(`${i}`.repeat(1024 * 1024));
 			data.push(Buffer.from("tail"), 42);
@@ -225,7 +283,7 @@ describe("BinaryMiddleware", () => {
 				(mw.serialize(data, {}));
 			// two values sections, each with its own header and payload
 			expect(
-				serialized.filter((item) => Buffer.isBuffer(item) && item[0] === 0xf1)
+				serialized.filter((item) => Buffer.isBuffer(item) && item[0] === 0xf3)
 			).toHaveLength(2);
 			expect(mw.deserialize(serialized, {})).toEqual(data);
 		});
@@ -234,13 +292,15 @@ describe("BinaryMiddleware", () => {
 	describe("invalid data", () => {
 		it("should throw on a non-buffer object", () => {
 			expect(() =>
-				mw.serialize(/** @type {EXPECTED_ANY} */ ([{ a: 1 }]), {})
+				// @ts-expect-error an object is no primitive serializable type
+				mw.serialize([{ a: 1 }], {})
 			).toThrow(/Unexpected object/);
 		});
 
 		it("should throw on a non-lazy function", () => {
 			expect(() =>
-				mw.serialize(/** @type {EXPECTED_ANY} */ ([() => 1]), {})
+				// @ts-expect-error a function that is no lazy is no primitive serializable type
+				mw.serialize([() => 1], {})
 			).toThrow(/Unexpected function/);
 		});
 	});
@@ -252,10 +312,11 @@ describe("BinaryMiddleware", () => {
 			const supportedVersion = v8.serialize(null)[1];
 			const futureVersion = Math.min(supportedVersion + 1, 0xff);
 			const payload = Buffer.from([0xff, futureVersion]);
-			const header = Buffer.alloc(9);
-			header[0] = 0xf1; // VALUES_HEADER
+			const header = Buffer.alloc(13);
+			header[0] = 0xf3; // VALUES_HEADER
 			header.writeUInt32LE(payload.length, 1); // payload size
 			header.writeUInt32LE(0, 5); // no retained buffers
+			header.writeUInt32LE(0, 9); // no lazies
 			expect(() => mw.deserialize([header, payload], {})).toThrow(
 				new RegExp(`V8 serialization format version ${futureVersion}`)
 			);
@@ -271,33 +332,63 @@ describe("BinaryMiddleware", () => {
 			// values section claiming a 10 byte payload with only 2 bytes present
 			expect(() =>
 				mw.deserialize(
-					[Buffer.from([0xf1, 10, 0, 0, 0, 0, 0, 0, 0, 0x61, 0x62])],
+					[
+						Buffer.from([0xf3, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x61, 0x62])
+					],
 					{}
 				)
 			).toThrow(/Unexpected end of stream/);
 		});
 
 		it("should throw on a lazy element where bytes are expected", () => {
-			const lazy = SerializerMiddleware.createLazy([5], other);
+			const lazy = createLazy([5], other);
 			expect(() =>
 				mw.deserialize(
 					[
-						Buffer.from([0xf1, 10, 0, 0, 0, 0, 0, 0, 0, 0x61, 0x62]),
-						/** @type {EXPECTED_ANY} */ (lazy)
+						Buffer.from([
+							0xf3, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x61, 0x62
+						]),
+						// @ts-expect-error a lazy of numbers is no serialized buffer data
+						lazy
 					],
 					{}
 				)
 			).toThrow(/Unexpected lazy element in stream/);
 		});
 
+		/**
+		 * Builds a values section holding one value, a lazy placeholder.
+		 * @returns {Buffer[]} header and payload of the section
+		 */
+		const sectionWithOneLazy = () => {
+			const payload = v8.serialize([null]);
+			const header = Buffer.alloc(17);
+			header[0] = 0xf3; // VALUES_HEADER
+			header.writeUInt32LE(payload.length, 1); // payload size
+			header.writeUInt32LE(0, 5); // no retained buffers
+			header.writeUInt32LE(1, 9); // one lazy
+			header.writeUInt32LE(0, 13); // at value 0
+			return [header, payload];
+		};
+
 		it("should throw on a non-lazy element in a lazy section", () => {
 			// lazy section with one zero-length entry must be followed by a lazy fn
 			expect(() =>
 				mw.deserialize(
-					[Buffer.from([0xf2, 1, 0, 0, 0, 0, 0, 0, 0]), Buffer.from([0xf1])],
+					[
+						...sectionWithOneLazy(),
+						Buffer.from([0xf2, 1, 0, 0, 0, 0, 0, 0, 0]),
+						Buffer.from([0xf3])
+					],
 					{}
 				)
 			).toThrow(/Unexpected non-lazy element in stream/);
+		});
+
+		it("should throw when a lazy placeholder is followed by no lazy", () => {
+			expect(() =>
+				mw.deserialize([...sectionWithOneLazy(), Buffer.from([0xf3])], {})
+			).toThrow(/Unexpected header byte 0xf3/);
 		});
 	});
 

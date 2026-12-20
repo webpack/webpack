@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "/@atrule[1]: css-tree unparsed a: 1, tool a: 1",
+		"why": "the end of input closes the block it is in (§5.4.4), so `a: 1` is a declaration; css-tree keeps it as raw text"
+	}
+]

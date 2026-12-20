@@ -237,7 +237,7 @@ export const add = (content, from) => {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -259,8 +259,8 @@ export const add = (content, from) => {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -275,7 +275,7 @@ export const add = (content, from) => {
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
 /******/ 	(() => {
-/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && document.baseURI) || location.href;
+/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && typeof document.baseURI === 'string' && document.baseURI) || self.location.href;
 /******/ 		
 /******/ 		// object to store loaded and loading chunks
 /******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
@@ -523,7 +523,7 @@ onconnect = function (e) {
 ```
 
 ```javascript
-(()=>{"use strict";const s=[];onconnect=function(t){for(const o of t.ports)o.onmessage=t=>{const e=t.data;switch(e.type){case"message":n=e.content,c=e.from,s.length>10&&s.shift(),s.push(`${c}: ${n}`);case"history":o.postMessage({type:"history",history:s})}var n,c}}})();
+(()=>{"use strict";let t=[],o=(o,s)=>{t.length>10&&t.shift(),t.push(`${s}: ${o}`)};onconnect=function(s){for(let e of s.ports)e.onmessage=s=>{let c=s.data;switch(c.type){case"message":o(c.content,c.from);case"history":e.postMessage({type:"history",history:t})}}}})();
 ```
 
 # dist/workers/fibonacci.js
@@ -661,7 +661,7 @@ onmessage = async event => {
 ```
 
 ```javascript
-(()=>{var e={},r={};function o(t){var a=r[t];if(void 0!==a)return a.exports;var s=r[t]={exports:{}};return e[t](s,s.exports,o),s.exports}o.m=e,o.d=(e,r)=>{for(var t in r)o.o(r,t)&&!o.o(e,t)&&Object.defineProperty(e,t,{enumerable:!0,get:r[t]})},o.f={},o.e=e=>{var r=[];return o.f.i(e,r),Promise.all(r)},o.u=e=>e+".js",o.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),o.p="/dist/",(()=>{var e={721:1},r=r=>{let[t,s,p]=r;for(var n in s)o.o(s,n)&&(o.m[n]=s[n]);for(p&&p(o);t.length;)e[t.pop()]=1;a(r)};o.f.i=r=>{e[r]||importScripts(o.p+o.u(r))};var t=self.webpackChunk=self.webpackChunk||[],a=t.push.bind(t);t.forEach(r),t.push=r})(),onmessage=async e=>{const{fibonacci:r}=await o.e(129).then(()=>o(129)),t=JSON.parse(e.data);postMessage(`fib(${t}) = ${r(t)}`)}})();
+(()=>{var e={},r={};function t(a){var i=r[a];if(i!==void 0)return i.exports;var o=r[a]={exports:{}};return e[a](o,o.exports,t),o.exports}t.m=e,t.d=(e,r)=>{for(var a in r)t.o(r,a)&&!t.o(e,a)&&Object.defineProperty(e,a,{enumerable:!0,get:r[a]})},t.f={},t.e=e=>{var r=[];return t.f.i(e,r),Promise.all(r)},t.u=e=>e+`.js`,t.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),t.p=`/dist/`;var a={721:1},i=e=>{let[r,i,o]=e;for(var s in i)if(t.o(i,s))t.m[s]=i[s];for(o&&o(t);r.length;)a[r.pop()]=1;n(e)};t.f.i=e=>{if(!a[e])importScripts(t.p+t.u(e))};var o=self.webpackChunk=self.webpackChunk||[],n=o.push.bind(o);o.forEach(i),o.push=i,onmessage=async e=>{let{fibonacci:r}=await t.e(129).then(()=>t(129)),a=JSON.parse(e.data);postMessage(`fib(${a}) = ${r(a)}`)}})();
 ```
 
 # dist/129.js
@@ -697,7 +697,7 @@ function fibonacci(n) {
 ## Unoptimized
 
 ```
-asset main.js 11.5 KiB [emitted] (name: main)
+asset main.js 11.6 KiB [emitted] (name: main)
 asset workers/fibonacci.js 4.66 KiB [emitted] (name: fibonacci)
 asset chat.js 839 bytes [emitted] (name: chat)
 asset 129.js 768 bytes [emitted]
@@ -721,9 +721,9 @@ chunk (runtime: 9a81d90cfd0dfd13d748) workers/fibonacci.js (fibonacci) 176 bytes
   ./fib-worker.js 176 bytes [built] [code generated]
     [no exports used]
     new Worker() ./fib-worker.js ./example.js 80:18-84:2
-chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.28 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.4 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.28 KiB 7 modules
+  runtime modules 5.4 KiB 7 modules
   ./example.js 2.25 KiB [built] [code generated]
     [no exports used]
     entry ./example.js main
@@ -733,10 +733,10 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset main.js 3.23 KiB [emitted] [minimized] (name: main)
-asset workers/fibonacci.js 766 bytes [emitted] [minimized] (name: fibonacci)
-asset chat.js 270 bytes [emitted] [minimized] (name: chat)
-asset 129.js 188 bytes [emitted] [minimized]
+asset main.js 3.31 KiB [emitted] [minimized] (name: main)
+asset workers/fibonacci.js 757 bytes [emitted] [minimized] (name: fibonacci)
+asset chat.js 267 bytes [emitted] [minimized] (name: chat)
+asset 129.js 189 bytes [emitted] [minimized]
 chunk (runtime: 9a81d90cfd0dfd13d748, main) 129.js 103 bytes [rendered]
   > ./fibonacci ./fib-worker.js 2:29-50
   > ./fibonacci ./example.js 70:30-51
@@ -757,9 +757,9 @@ chunk (runtime: 9a81d90cfd0dfd13d748) workers/fibonacci.js (fibonacci) 176 bytes
   ./fib-worker.js 176 bytes [built] [code generated]
     [no exports used]
     new Worker() ./fib-worker.js ./example.js 80:18-84:2
-chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.28 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.4 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.28 KiB 7 modules
+  runtime modules 5.4 KiB 7 modules
   ./example.js 2.25 KiB [built] [code generated]
     [no exports used]
     entry ./example.js main

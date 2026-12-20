@@ -1,0 +1,15 @@
+[
+	{
+		"skip": {
+			"types": [
+				"Number"
+			]
+		},
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false
+		}
+	}
+]

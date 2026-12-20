@@ -1,0 +1,13 @@
+[
+	{
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"SimpleBlock"
+			]
+		},
+		"visit": {
+			"exit": false
+		}
+	}
+]

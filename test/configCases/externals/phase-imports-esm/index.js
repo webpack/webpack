@@ -9,10 +9,10 @@ it("should emit native `import defer` / `import source` for `module` externals",
 	const content = fs.readFileSync(bundle, "utf-8");
 
 	expect(content).toMatch(
-		/import defer \* as __WEBPACK_EXTERNAL_MODULE_ext_mod_defer\w* from "ext-mod-defer";/
+		/import defer\s*\*\s*as [\w$]+\s*from\s*["'`]ext-mod-defer["'`]/
 	);
 	expect(content).toMatch(
-		/import source __WEBPACK_EXTERNAL_MODULE_ext_mod_source\w* from "ext-mod-source";/
+		/import source [\w$]+\s*from\s*["'`]ext-mod-source["'`]/
 	);
 });
 
@@ -27,10 +27,10 @@ it("should emit native `import defer` / `import source` for `module-import` exte
 	const content = fs.readFileSync(bundle, "utf-8");
 
 	expect(content).toMatch(
-		/import defer \* as __WEBPACK_EXTERNAL_MODULE_ext_mi_defer_static\w* from "ext-mi-defer-static";/
+		/import defer\s*\*\s*as [\w$]+\s*from\s*["'`]ext-mi-defer-static["'`]/
 	);
 	expect(content).toMatch(
-		/import source __WEBPACK_EXTERNAL_MODULE_ext_mi_source_static\w* from "ext-mi-source-static";/
+		/import source [\w$]+\s*from\s*["'`]ext-mi-source-static["'`]/
 	);
 });
 
@@ -48,9 +48,9 @@ it("should not collapse the same external imported with two different phases", (
 	// phase) means both `import defer * as …` and `import source … from …`
 	// statements are emitted for the same request.
 	expect(content).toMatch(
-		/import defer \* as __WEBPACK_EXTERNAL_MODULE_ext_both_phases\w* from "ext-both-phases";/
+		/import defer\s*\*\s*as [\w$]+\s*from\s*["'`]ext-both-phases["'`]/
 	);
 	expect(content).toMatch(
-		/import source __WEBPACK_EXTERNAL_MODULE_ext_both_phases\w* from "ext-both-phases";/
+		/import source [\w$]+\s*from\s*["'`]ext-both-phases["'`]/
 	);
 });

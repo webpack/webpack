@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].value: \"😀\" !== \"😀*.x*\"",
+    "why": "CommonMark delimiter flanking classifies complete Unicode punctuation and symbol code points; micromark classifies UTF-16 units.",
+    "presets": [
+      "reference"
+    ]
+  }
+]

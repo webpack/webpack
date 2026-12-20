@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{(class{[console.log(\"kept\")](){}});try{class s extends function*(){}{",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

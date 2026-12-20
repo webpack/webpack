@@ -2,9 +2,9 @@ import fs from "fs";
 import path from "path";
 
 // Referenced so the worker chunk exists, never started — the harness cannot fetch an
-// absolute CDN url.
-const spawn = () =>
-	new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+// absolute CDN url. Kept on a global, or a minimizer drops it as never called.
+const spawn = (globalThis.spawnWorker = () =>
+	new Worker(new URL("./worker.js", import.meta.url), { type: "module" }));
 
 it("should bake a worker's own templated public path", () => {
 	expect(typeof spawn).toBe("function");

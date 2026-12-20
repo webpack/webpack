@@ -16,7 +16,7 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 /**
- * @param {EXPECTED_ANY} error what a tool threw, which can be any value
+ * @param {ThrownValue} error what a tool threw, which can be any value
  * @returns {string} the first line of what it says
  */
 const thrownText = (error) => {
@@ -30,8 +30,9 @@ const thrownText = (error) => {
 
 /**
  * A finding: which relation broke, what it did, and the smallest input found
- * that shows it.
- * @typedef {{ relation: string, what: string, repro: string }} Report
+ * that shows it; `again` names the pass a relation ran over the whole output
+ * and what it printed, where that pass is no plain reprint.
+ * @typedef {{ relation: string, what: string, repro: string, again?: { pass: string, text: string } }} Report
  */
 
 /**

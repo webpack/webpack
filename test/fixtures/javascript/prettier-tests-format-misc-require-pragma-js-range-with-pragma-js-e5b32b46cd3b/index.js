@@ -1,0 +1,4 @@
+/**
+ * @prettier
+ */
+var test = true

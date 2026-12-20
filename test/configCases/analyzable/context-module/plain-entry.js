@@ -15,11 +15,11 @@ it("should write a static import next to each request", () => {
 	);
 
 	// One entry per candidate, all of them in the loader's map.
-	const importMap = `${"chunkImports"} = {`;
-	const start = bundle.indexOf(importMap);
+	const importMap = /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	expect(region.split("import(")).toHaveLength(3);
 	expect(bundle).toContain(`import("./${__NAME__}-locales_de_js.mjs")`);

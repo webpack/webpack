@@ -111,6 +111,58 @@ describe("nodeConsole", () => {
 		expect(written().slice(before)).toBe(CLEAR_LINE);
 	});
 
+	it("keeps nothing per compiler once its status is cleared", () => {
+		const stream = Object.assign(
+			new Writable({
+				write(_chunk, _encoding, callback) {
+					callback();
+				}
+			}),
+			{ columns: 80 }
+		);
+		// Size of each set before the console first added to it. Counting entries
+		// instead of measuring the heap keeps the check exact on every runtime.
+		/** @type {Map<{ size: number }, number>} */
+		const sizeBefore = new Map();
+		const { add } = Set.prototype;
+		const addSpy = jest.spyOn(Set.prototype, "add").mockImplementation(
+			/**
+			 * Records the set's size before its first addition, then adds.
+			 * @template T
+			 * @this {Set<T>}
+			 * @param {T} value value to add
+			 * @returns {Set<T>} the set
+			 */
+			function recordSizeAndAdd(value) {
+				if (!sizeBefore.has(this)) sizeBefore.set(this, this.size);
+				return add.call(this, value);
+			}
+		);
+		try {
+			for (let i = 0; i < 3; i++) {
+				const status = /** @type {NonNullable<LoggerConsole["status"]>} */ (
+					nodeConsole({
+						colors: false,
+						appendOnly: false,
+						stream,
+						// Only a key for the status state, as a closed compiler is.
+						compiler: /** @type {Compiler} */ (
+							Object.create(Compiler.prototype)
+						)
+					}).status
+				);
+				status("[MyPlugin] working");
+				status();
+			}
+		} finally {
+			addSpy.mockRestore();
+		}
+		expect(sizeBefore.size).toBeGreaterThan(0);
+		for (const [collection, size] of sizeBefore) {
+			expect(collection.size).toBe(size);
+		}
+	});
+
 	it("appends a status as a marked line when append-only", () => {
 		const { console, written } = open(true);
 		/** @type {NonNullable<LoggerConsole["status"]>} */ (console.status)(

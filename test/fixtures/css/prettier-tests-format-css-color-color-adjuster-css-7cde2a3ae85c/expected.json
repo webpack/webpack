@@ -1,0 +1,12 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "-> var(--",
+    "why": "Known optimizer gap: target-dependent pruning of repeated legacy color-adjuster declarations changes again after reparsing the first output.",
+    "presets": [
+      "target",
+      "target+vars",
+      "legacy"
+    ]
+  }
+]

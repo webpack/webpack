@@ -66,10 +66,15 @@ const createConfig = (snapshot, expected) => ({
 						"fileTimestamps",
 						"fileHashes",
 						"fileTshs"
-					]).filter((file) =>
-						file.startsWith(path.resolve(__dirname, "node_modules"))
-					)
-				).toEqual(expected.files.map((item) => path.resolve(__dirname, item)));
+					])
+						.filter((file) =>
+							file.startsWith(path.resolve(__dirname, "node_modules"))
+						)
+						// Files join the snapshot as their reads finish, in no set order.
+						.sort()
+				).toEqual(
+					expected.files.map((item) => path.resolve(__dirname, item)).sort()
+				);
 			});
 		}
 	],

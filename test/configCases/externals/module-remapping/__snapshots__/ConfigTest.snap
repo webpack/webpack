@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigTestCases externals module-remapping exported tests should remap external exports only when names change 1`] = `"module.exports = __WEBPACK_EXTERNAL_MODULE_external__;"`;
+
+exports[`ConfigTestCases externals module-remapping exported tests should remap external exports only when names change 2`] = `
+"const x = (y) => {
+	const x = {}; __webpack_require__.d(x, y); return x
+} 
+const y = (x) => (() => (x))
+module.exports = x({ [\\"a\\"]: () => (__WEBPACK_EXTERNAL_MODULE_external__.a), [\\"b\\"]: () => (__WEBPACK_EXTERNAL_MODULE_external__.longName) });"
+`;

@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+var[0,3] name[4,5] =[6,7] error[8,12]:strict-octal-literal end=8
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[8,12]:strict-octal-literal
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Invalid number (1:8)
+```

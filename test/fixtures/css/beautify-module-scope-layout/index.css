@@ -1,0 +1,10 @@
+ .application /* scope */ :global(/* before */.button/* after */) /* after scope */ .icon {}
+.application /* scope */ :local(/* before */.button/* after */) /* after scope */ .icon {}
+:global(/* before */.button[data-x="a,b:c"]/* after */) {}
+:local(/* before */.button .icon/* after */) {}
+:global(/* before */.button, .icon/* after */) {}
+:global(/* first
+second */.button) {}
+a /* one */
+/* two */ b {}
+a/* c */>>>b {}

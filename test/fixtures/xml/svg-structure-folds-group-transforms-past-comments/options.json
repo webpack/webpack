@@ -1,8 +1,9 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"cleanupSvgStructure": true,
-		"transforms": { "comments": "all" }
+		"transforms": {
+			"comments": "all"
+		}
 	}
 ]

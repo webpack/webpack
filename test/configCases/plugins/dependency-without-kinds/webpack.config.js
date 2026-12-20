@@ -38,7 +38,9 @@ const getForeign = (webpack) => {
 		}
 	}
 
-	/** @type {EXPECTED_ANY} */ (ForeignDependency.prototype).is = undefined;
+	/** @type {Partial<Pick<WebpackDependency, "is">>} */ (
+		ForeignDependency.prototype
+	).is = undefined;
 
 	util.makeSerializable(
 		ForeignDependency,

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "0&&console.log(\"denied\"),console.log(\"checked\")",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

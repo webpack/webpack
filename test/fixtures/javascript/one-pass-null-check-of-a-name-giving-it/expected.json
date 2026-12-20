@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "?e:!1}),e.map(function(e){return e!=null&&e})",
+		"presets": ["default"],
+		"why": "The strict null checks become one loose check during printing. A later pass shortens the conditional using that check."
+	}
+]

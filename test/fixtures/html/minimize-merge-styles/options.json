@@ -1,9 +1,7 @@
 [
 	{
-		"print": "htmlMinify",
-		"css": {
-			"extractComments": false
-		},
-		"mergeStyles": true
+		"mode": "minify",
+		"mergeStyles": true,
+		"renderEmbeddedSource": "builtin"
 	}
 ]

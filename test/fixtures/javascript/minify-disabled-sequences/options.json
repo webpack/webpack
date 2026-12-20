@@ -1,0 +1,43 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": 0
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"sequences": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": true
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

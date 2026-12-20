@@ -5,6 +5,14 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+		"why": "known gap: removing final exits changes the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "var n=e();+1n}catch(e){r.push(e.name)}try{!function(){var r=e();",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

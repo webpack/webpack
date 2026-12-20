@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: known rename-only difference: compression changes the remaining character frequencies, so reparsing chooses another function binding name."
+	},
+	{
+		"relation": "second pass",
+		"contains": "switch(e){case 1:console.log(\"inner\");break;default:",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the first pass removes the unused block-local binding after preparation. Reparsing then exposes a scope-free case block to the existing switch conditional fold."
+	}
+]

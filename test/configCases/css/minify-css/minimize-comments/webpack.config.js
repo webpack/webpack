@@ -15,7 +15,7 @@ module.exports = {
 				extractComments: false,
 				// One option says which comments survive: this pattern stands in for
 				// the banner rule, so a `/*!` banner it does not name goes with the
-				// rest — which is what terser's `format.comments` does.
+				// rest — as the JavaScript minifier's `format.comments` does.
 				comments: /keep:/
 			}
 		},

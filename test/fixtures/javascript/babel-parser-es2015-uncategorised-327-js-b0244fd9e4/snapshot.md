@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+var[0,3] error[4,4]:invalid-or-unexpected-token end=4
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[4,4]:invalid-or-unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected character '𯿾' (1:4)
+```

@@ -7,6 +7,13 @@ const {
 	collectCjsRequireSpecifiers
 } = require("../../lib/javascript/syntax-parser");
 
+/** @import { AnyNode } from "acorn" */
+
+/**
+ * A property value of an acorn node.
+ * @typedef {AnyNode | (AnyNode | null)[] | string | number | boolean | bigint | RegExp | null | undefined | { pattern: string, flags: string }} NodeValue
+ */
+
 /**
  * The AST-based reference the scanner replaces.
  * @param {string} source source code
@@ -20,7 +27,7 @@ const withAcorn = (source) => {
 		sourceType: "script",
 		allowReturnOutsideFunction: true
 	});
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {AnyNode[]} */
 	const stack = [ast];
 	while (stack.length > 0) {
 		const node = stack.pop();
@@ -35,13 +42,17 @@ const withAcorn = (source) => {
 		) {
 			requires.add(node.arguments[0].value);
 		}
-		for (const key of Object.keys(node)) {
-			const value = node[key];
+		for (const value of /** @type {NodeValue[]} */ (Object.values(node))) {
 			if (Array.isArray(value)) {
 				for (const item of value) {
 					if (item && typeof item.type === "string") stack.push(item);
 				}
-			} else if (value && typeof value.type === "string") {
+			} else if (
+				value &&
+				typeof value === "object" &&
+				"type" in value &&
+				typeof value.type === "string"
+			) {
 				stack.push(value);
 			}
 		}
@@ -362,6 +373,20 @@ describe("collectCjsRequireSpecifiers", () => {
 			);
 		});
 	}
+
+	it("should skip TypeScript's type-only import equals", () => {
+		const source = fixture("typescript", "build-dependency-import-equals");
+		expect([...collectCjsRequireSpecifiers(source)]).toEqual([
+			"./r1.cjs",
+			"./r2.cjs",
+			"./r3.cjs",
+			"./r4.cjs"
+		]);
+		// Node.js's type stripping erases `import type A = require()` whole
+		expect([
+			...collectCjsRequireSpecifiers(source, { typescript: true })
+		]).toEqual(["./r2.cjs", "./r3.cjs", "./r4.cjs"]);
+	});
 
 	// The scanner reads whatever is on disk, so it must terminate on source the
 	// ast reference cannot parse at all — asserted directly, not differentially.

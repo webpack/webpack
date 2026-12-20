@@ -13,5 +13,19 @@
 				}
 			]
 		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Comment"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Comment",
+					"do": "stop"
+				}
+			]
+		}
 	}
 ]

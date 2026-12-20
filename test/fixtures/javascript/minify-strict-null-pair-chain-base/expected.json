@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Collapsing the strict pair changes character frequencies and the names selected for retained bindings."
+	}
+]

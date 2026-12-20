@@ -1,0 +1,1 @@
+(()=>{let events=[],pick=0;class Base{constructor(){events.push("super")}set k(value){events.push("set:"+value)}}function test(){events.push("test");return pick++===0}function use(fn){events.push("use");fn()}class Outer extends Base{constructor(){use(()=>{super();test()?this.k=1:this.k=2})}}new Outer;new Outer;console.log(events.join(","))})();

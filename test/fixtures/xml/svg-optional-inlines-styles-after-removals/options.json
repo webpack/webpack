@@ -1,9 +1,12 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"collapseWhitespace": true,
 		"inlineSvgStyles": true,
-		"removeSvgElements": { "class": ["drop"] }
+		"removeSvgElements": {
+			"class": [
+				"drop"
+			]
+		}
 	}
 ]

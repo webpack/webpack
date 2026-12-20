@@ -1,0 +1,12 @@
+[
+	{
+		"print": "jsMinify",
+		"compress": {},
+		"ecma": 5
+	},
+	{
+		"print": "jsMinify",
+		"compress": {},
+		"ecma": 2015
+	}
+]

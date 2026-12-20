@@ -35,71 +35,71 @@ module.exports = ["node14", "web", ["web", "node14"]].flatMap(
 		["./async.js", "./barrel.js", ["./store.js", "./own.js"]].flatMap(
 			(library) =>
 				[false, true].flatMap((concatenateModules) =>
-					(Array.isArray(library) ? [false] : [false, "single"]).map(
-						(runtimeChunk) => {
-							const index = nextIndex++;
-							return {
-								mode: targetIndex === 1 ? "development" : "production",
-								devtool: false,
-								plugins: [renderPlugin],
-								module:
-									index === 1
-										? {
-												rules: [
-													{
-														test: /store\.js$/,
-														loader: require.resolve("./return-loader"),
-														parser: {
-															// A custom parser permits a return that is valid inside the module factory.
-															/**
-															 * @param {string} code source
-															 * @param {ParseOptions} options parser options
-															 * @returns {{ ast: Program, comments: [] }} parsed source
-															 */
-															parse: (code, options) => ({
-																ast: acorn.parse(code, {
-																	...options,
-																	ecmaVersion: "latest",
-																	ranges: true,
-																	allowReturnOutsideFunction: true
-																}),
-																comments: []
-															})
-														}
+					/** @satisfies {(false | "single")[]} */ (
+						Array.isArray(library) ? [false] : [false, "single"]
+					).map((runtimeChunk) => {
+						const index = nextIndex++;
+						return {
+							mode: targetIndex === 1 ? "development" : "production",
+							devtool: false,
+							plugins: [renderPlugin],
+							module:
+								index === 1
+									? {
+											rules: [
+												{
+													test: /store\.js$/,
+													loader: require.resolve("./return-loader"),
+													parser: {
+														// A custom parser permits a return that is valid inside the module factory.
+														/**
+														 * @param {string} code source
+														 * @param {ParseOptions} options parser options
+														 * @returns {{ ast: Program, comments: [] }} parsed source
+														 */
+														parse: (code, options) => ({
+															ast: acorn.parse(code, {
+																...options,
+																ecmaVersion: "latest",
+																ranges: true,
+																allowReturnOutsideFunction: true
+															}),
+															comments: []
+														})
 													}
-												]
-											}
-										: undefined,
-								target,
-								entry: {
-									main: "./index.js",
-									library: {
-										import: library,
-										library: { type: "module", entryExports: "all" }
-									},
-									...(index === 0 && {
-										legacy: {
-											import: "./store.js",
-											library: { type: "modern-module" }
+												}
+											]
 										}
-									})
+									: undefined,
+							target,
+							entry: {
+								main: "./index.js",
+								library: {
+									import: library,
+									library: { type: "module", entryExports: "all" }
 								},
-								output: { module: true, filename: `[name]-${index}.mjs` },
-								externalsType: "module",
-								externals: { "./library.mjs": `./library-${index}.mjs` },
-								optimization: {
-									concatenateModules,
-									runtimeChunk,
-									minimize: targetIndex === 2,
-									minimizer: ["..."],
-									// Keep the inferred names that the runtime assertions observe.
-									minimizeOptions: {
-										javascript: { compress: false, mangle: false }
+								...(index === 0 && {
+									legacy: {
+										import: "./store.js",
+										library: { type: "modern-module" }
 									}
+								})
+							},
+							output: { module: true, filename: `[name]-${index}.mjs` },
+							externalsType: "module",
+							externals: { "./library.mjs": `./library-${index}.mjs` },
+							optimization: {
+								concatenateModules,
+								runtimeChunk,
+								minimize: targetIndex === 2,
+								minimizer: ["..."],
+								// Keep the inferred names that the runtime assertions observe.
+								minimizeOptions: {
+									javascript: { compress: false, mangle: false }
 								}
-							};
-						}
-					)
+							}
+						};
+					})
 				)
 		)
 );

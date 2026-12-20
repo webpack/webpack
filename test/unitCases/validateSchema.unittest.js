@@ -3,7 +3,9 @@
 const deprecationTracking = require("../helpers/deprecationTracking");
 const validateSchema = require("../../lib/util/validateSchema");
 
-/** @type {import("schema-utils").Schema} */
+/** @typedef {import("schema-utils").Schema} Schema */
+
+/** @type {Schema} */
 const schema = {
 	title: "My Plugin options",
 	type: "object",
@@ -20,6 +22,7 @@ const untitledSchema = {
 
 describe("validateSchema", () => {
 	it("should skip the schema when the check passes", () => {
+		/** @type {jest.Mock<Schema, [], void>} */
 		const getSchema = jest.fn(() => schema);
 
 		validateSchema(getSchema, { name: 42 }, undefined, () => true);
@@ -127,6 +130,7 @@ describe("validateSchema", () => {
 	});
 
 	it("should take the check in the configuration's place", () => {
+		/** @type {jest.Mock<Schema, [], void>} */
 		const getSchema = jest.fn(() => schema);
 
 		validateSchema(getSchema, { name: 42 }, () => true);

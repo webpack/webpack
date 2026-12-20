@@ -19,6 +19,7 @@ const config = (concatenateModules) => ({
 		(compiler) => {
 			// module set, not buildModule: cache-restored modules skip building
 			compiler.hooks.done.tap("Test", (stats) => {
+				/** @type {Set<string>} */
 				const resources = new Set();
 				for (const module of stats.compilation.modules) {
 					resources.add(/** @type {NormalModule} */ (module).resource);

@@ -12,36 +12,41 @@ const {
 	versionLtRuntimeCode
 } = require("../../lib/sharing/semver");
 
+/** @import RuntimeTemplate from "../../lib/template/RuntimeTemplate" */
+
 describe("SemVer", () => {
-	const createRuntimeFunction = (
-		/** @type {(helpers: unknown) => string} */ runtimeCodeFunction
-	) => {
-		const runtimeFunction = runtimeCodeFunction({
+	/**
+	 * @template {(...args: never[]) => void} F
+	 * @param {(runtimeTemplate: RuntimeTemplate) => string} runtimeCodeFunction generates the runtime code
+	 * @returns {F} the evaluated runtime code, typed like the function it mirrors
+	 */
+	const createRuntimeFunction = (runtimeCodeFunction) => {
+		/** @type {Pick<RuntimeTemplate, "basicFunction" | "supportsArrowFunction">} */
+		const runtimeTemplate = {
 			basicFunction: (
 				/** @type {string} */ args,
 				/** @type {string[]} */ body
 			) => `(${args}) => {\n${body.join("\n")}\n}`,
 			supportsArrowFunction: () => true
-		});
+		};
+		// the runtime code only uses these helpers
+		const runtimeFunction = runtimeCodeFunction(
+			/** @type {RuntimeTemplate} */ (runtimeTemplate)
+		);
 		const functionName = /** @type {RegExpMatchArray} */ (
 			runtimeFunction.match(/^var (\w+)/)
 		)[1];
-		return eval(
-			`(function (...args) { ${runtimeFunction}; return ${functionName}(...args); })`
+		return /** @type {F} */ (
+			eval(
+				`(function (...args) { ${runtimeFunction}; return ${functionName}(...args); })`
+			)
 		);
 	};
 
-	for (const [name, fn] of [
+	for (const [name, fn] of /** @type {[string, typeof parseVersion][]} */ ([
 		["normal", parseVersion],
-		[
-			"runtime",
-			createRuntimeFunction(
-				/** @type {(helpers: unknown) => string} */ (
-					/** @type {unknown} */ (parseVersionRuntimeCode)
-				)
-			)
-		]
-	]) {
+		["runtime", createRuntimeFunction(parseVersionRuntimeCode)]
+	])) {
 		it(`should parseVersion correctly (${name})`, () => {
 			expect(fn("1")).toEqual([1]);
 			expect(fn("1.2.3")).toEqual([1, 2, 3]);
@@ -127,17 +132,10 @@ describe("SemVer", () => {
 			const a = parts[0];
 			const b = parts[1];
 
-			for (const [name, fn] of [
+			for (const [name, fn] of /** @type {[string, typeof versionLt][]} */ ([
 				["normal", versionLt],
-				[
-					"runtime",
-					createRuntimeFunction(
-						/** @type {(helpers: unknown) => string} */ (
-							/** @type {unknown} */ (versionLtRuntimeCode)
-						)
-					)
-				]
-			]) {
+				["runtime", createRuntimeFunction(versionLtRuntimeCode)]
+			])) {
 				it(`${c} (${name})`, () => {
 					expect(fn(a, a)).toBe(false);
 					expect(fn(b, b)).toBe(false);
@@ -152,7 +150,7 @@ describe("SemVer", () => {
 		/** @type {Record<string, string[]>} */
 		const cases = {
 			"5 || 6 || 7.x.x": ["5.x.x || 6.x || 7"],
-			"1 - 2": ["1   -   2"],
+			"1 - 2": ["1   -   2", "v1 - v2"],
 			"=3": [
 				"3",
 				"v3",
@@ -163,18 +161,26 @@ describe("SemVer", () => {
 				"3.*.*",
 				"^3",
 				"^3.x",
-				"= 3"
+				"= 3",
+				"=v3",
+				"^v3"
 			],
 			"=3.0": ["3.0", "v3.0", "3.0.x", "3.0.X", "3.0.*", "~3.0", "= 3.0"],
-			"^3.4": ["^3.4.*", "^ 3.4"],
+			"^3.4": ["^3.4.*", "^ 3.4", "^v3.4", "^ v3.4"],
+			"~3.4.5": ["~v3.4.5"],
+			">=3.4": [">=v3.4"],
+			"<3.4": ["<v3.4"],
 			"^0": ["^0.x", "^0.x.x"],
 			"^0.0": ["^0.0.x"],
 			"*": ["^x", "^x.x", "~x", "~x.x.x"],
 			"3.4 - 6.5": [">=3.4 <=6.5", ">= 3.4 <= 6.5"],
-			"<=3.4": ["<3.4 || =3.4", "<= 3.4"],
-			">3.4": [">=3.4 !3.4", "> 3.4"],
+			"<=3.4": ["<3.4 || =3.4", "<= 3.4", "<=v3.4"],
+			">3.4": [">=3.4 !3.4", "> 3.4", ">v3.4"],
 			"1.2.3-alpha.x.x": ["1.2.3-alpha", "1.2.3-alpha+build.25"],
-			"1.2.3-NaN": ["1.2.3-NaN"]
+			"1.2.3-NaN": ["1.2.3-NaN"],
+			"^1 <2.0.0": ["1.x <2.0.0", "1.* <2.0.0", "1.*  <2.0.0"],
+			"^1 >=1.0.0": ["1.* >=1.0.0", "^1.* >=1.0.0"],
+			"~1.2 ~1.2": ["1.2.* 1.2", "1.2.* 1.2.x"]
 		};
 		for (const key of Object.keys(cases)) {
 			describe(key, () => {
@@ -185,6 +191,21 @@ describe("SemVer", () => {
 				}
 			});
 		}
+
+		it("stays linear on long runs of whitespace", () => {
+			const blanks = " ".repeat(40000);
+			for (const range of [`1${blanks}x`, `1${blanks}|`, `1${blanks}-`]) {
+				try {
+					parseRange(range);
+				} catch (_err) {
+					// only that it returns matters here
+				}
+			}
+			expect(parseRange(`5${blanks}||${blanks}6`)).toEqual(
+				parseRange("5 || 6")
+			);
+			expect(parseRange(`1${blanks}-${blanks}2`)).toEqual(parseRange("1 - 2"));
+		});
 	});
 
 	describe("rangeToString", () => {
@@ -221,17 +242,13 @@ describe("SemVer", () => {
 		for (const key of Object.keys(cases)) {
 			const expected = cases[key];
 
-			for (const [name, fn] of [
+			for (const [
+				name,
+				fn
+			] of /** @type {[string, typeof rangeToString][]} */ ([
 				["normal", rangeToString],
-				[
-					"runtime",
-					createRuntimeFunction(
-						/** @type {(helpers: unknown) => string} */ (
-							/** @type {unknown} */ (rangeToStringRuntimeCode)
-						)
-					)
-				]
-			]) {
+				["runtime", createRuntimeFunction(rangeToStringRuntimeCode)]
+			])) {
 				it(`should ${key} stringify to ${expected} (${name})`, () => {
 					expect(fn(parseRange(key))).toEqual(expected);
 				});
@@ -590,6 +607,10 @@ describe("SemVer", () => {
 				"0.5.0",
 				"1.0.1-beta"
 			],
+			"1.* <1.5.0": ["1.0.0", "1.4.9", "!1.5.0", "!2.0.0", "!0.9.0"],
+			"1.* 1.2.*": ["1.2.0", "1.2.9", "!1.3.0", "!2.2.0"],
+			">=v1.2.3": ["1.2.3", "1.5.0", "2.0.0", "10.0.0", "!1.2.2"],
+			"<v2.0.0": ["1.9.9", "!2.0.0", "!10.0.0"],
 			"*": [
 				"0.0.0",
 				"0.0.1",
@@ -608,17 +629,10 @@ describe("SemVer", () => {
 				});
 
 				for (const item of cases[range]) {
-					for (const [name, fn] of [
+					for (const [name, fn] of /** @type {[string, typeof satisfy][]} */ ([
 						["normal", satisfy],
-						[
-							"runtime",
-							createRuntimeFunction(
-								/** @type {(helpers: unknown) => string} */ (
-									/** @type {unknown} */ (satisfyRuntimeCode)
-								)
-							)
-						]
-					]) {
+						["runtime", createRuntimeFunction(satisfyRuntimeCode)]
+					])) {
 						if (item.startsWith("!")) {
 							it(`should not be satisfied by ${item.slice(
 								1

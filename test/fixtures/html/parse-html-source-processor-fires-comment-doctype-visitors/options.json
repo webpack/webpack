@@ -1,0 +1,14 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Comment",
+				"Doctype"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false
+		}
+	}
+]

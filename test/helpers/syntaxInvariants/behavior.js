@@ -92,12 +92,23 @@ const compareSvgRenders = async ({ before, after, size, tolerance }) => {
 		let moved = 0;
 		let first = -1;
 		for (let at = 0; at < mine.length; at += 4) {
-			for (let channel = 0; channel < 4; channel++) {
-				if (Math.abs(mine[at + channel] - theirs[at + channel]) > tolerance) {
-					if (first === -1) first = at;
-					moved++;
-					break;
-				}
+			const alpha = mine[at + 3];
+			const printedAlpha = theirs[at + 3];
+			let different = Math.abs(alpha - printedAlpha) > tolerance;
+			// Compare on black and white: canvas returns colors before alpha blending,
+			// which exaggerate a nearly transparent pixel's visible difference.
+			for (let channel = 0; channel < 3 && !different; channel++) {
+				const sourceColor = (mine[at + channel] * alpha) / 255;
+				const printedColor = (theirs[at + channel] * printedAlpha) / 255;
+				different =
+					Math.abs(sourceColor - printedColor) > tolerance ||
+					Math.abs(
+						sourceColor + 255 - alpha - (printedColor + 255 - printedAlpha)
+					) > tolerance;
+			}
+			if (different) {
+				if (first === -1) first = at;
+				moved++;
 			}
 		}
 		if (moved > 0) {

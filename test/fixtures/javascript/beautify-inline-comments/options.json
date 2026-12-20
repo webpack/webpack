@@ -1,0 +1,5 @@
+[
+	{ "mode": "beautify", "format": { "comments": "some" }, "printWidth": 40 },
+	{ "mode": "beautify", "format": { "comments": "some" }, "printWidth": 80 },
+	{ "mode": "beautify", "format": { "comments": "some" }, "printWidth": 120 }
+]

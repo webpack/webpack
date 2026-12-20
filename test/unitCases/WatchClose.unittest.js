@@ -10,8 +10,31 @@ const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 expectNoDeprecations();
 
 describe("WatchClose", () => {
+	it("does not start the initial build after closing", async () => {
+		const webpack = require("../../");
+		const compiler = webpack({ mode: "none", cache: false, entry: {} });
+		let builds = 0;
+		compiler.hooks.watchRun.tap("WatchClose", () => {
+			builds++;
+		});
+		const watching = /** @type {import("../../").Watching} */ (
+			compiler.watch({}, () => {})
+		);
+
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				watching.close((err) => (err ? reject(err) : resolve(undefined)));
+			})
+		);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => setImmediate(resolve))
+		);
+
+		expect(builds).toBe(0);
+	});
+
 	describe("multiple calls watcher", () => {
-		const fixturePath = path.join(testDirectory, "fixtures");
+		const fixturePath = path.join(testDirectory, "helpers/compiler");
 		const outputPath = path.join(testDirectory, "js/WatchClose");
 		const filePath = path.join(fixturePath, "a.js");
 
@@ -40,9 +63,7 @@ describe("WatchClose", () => {
 		});
 
 		afterEach(() => {
-			/** @type {{ close: () => void }} */ (
-				/** @type {unknown} */ (watcher)
-			).close();
+			watcher.close(() => {});
 			compiler = null;
 		});
 
@@ -80,7 +101,7 @@ describe("WatchClose", () => {
 	describe("watching again after close", () => {
 		const fixturePath = path.join(
 			testDirectory,
-			"fixtures",
+			"js",
 			`temp-watch-close-${Date.now()}`
 		);
 		const filePath = path.join(fixturePath, "file.js");

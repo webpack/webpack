@@ -34,7 +34,11 @@ module.exports = function (source) {
 
 		const result = `export const assets = ${JSON.stringify(
 			/** @type {Compilation} */
-			(compilation).getAssets().map(a => a.name)
+			(compilation)
+				.getAssets()
+				.map(a => a.name)
+				// a minimized build extracts the header comments beside the bundle
+				.filter(name => !name.endsWith(".LICENSE.txt"))
 		)};\n${source}`;
 
 		callback(null, result);

@@ -15,18 +15,5 @@
 				"javascript/event-handler": "return!1"
 			}
 		}
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": {
-			"name": "answers",
-			"options": {
-				"javascript/event-handler": "return!1"
-			}
-		}
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
 	}
 ]

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "respelling escape",
+    "contains": "-> \\7a oom",
+    "why": "The legacy `*zoom` hack is not a CSS declaration and retains its opaque authored escape, matching the existing CSS invariant exception.",
+    "presets": [
+      "default"
+    ]
+  },
+  {
+    "relation": "agreement",
+    "contains": "css-tree unparsed *+color:red;, tool nothing",
+    "why": "The invalid `*+color` hack starts with no declaration identifier; webpack drops the statement while css-tree retains raw text.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

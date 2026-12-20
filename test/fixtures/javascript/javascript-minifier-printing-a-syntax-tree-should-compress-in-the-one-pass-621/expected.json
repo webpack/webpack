@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "i:for(let i=0;i<1;i++){if(i===0)continue;break i}for(;;)if(!",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

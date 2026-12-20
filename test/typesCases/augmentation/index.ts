@@ -16,14 +16,22 @@ import type {
 	KnownJavascriptModuleBuildMeta,
 	KnownJavascriptParserState,
 	KnownJsonModuleBuildInfo,
+	KnownLoaderData,
 	KnownNormalModuleBuildInfo,
 	KnownParserState,
 	KnownStatsGroup,
 	KnownSyncWasmModuleBuildMeta,
+	KnownTagDataTypes,
 	KnownUnsafeCacheData,
 	ParserState
 } from "webpack";
-import type { Compiler, Generator, Parser, ParsersAndGeneratorsByModuleType } from "webpack";
+import type {
+	Compiler,
+	Generator,
+	LoaderContext,
+	Parser,
+	ParsersAndGeneratorsByModuleType
+} from "webpack";
 
 declare module "webpack" {
 	interface ParsersAndGeneratorsByModuleType {
@@ -80,7 +88,33 @@ declare module "webpack" {
 	interface KnownUnsafeCacheData {
 		myField?: number;
 	}
+	interface KnownTagDataTypes {
+		myTag: MyTagData;
+	}
+	interface KnownPreparsedAsts {
+		myParser: MyAst;
+	}
+	interface KnownLoaderData {
+		myField?: number;
+	}
 }
+
+type MyTagData = { myTag: true };
+// A method keeps it from passing as JSON data, which the `json` entry takes.
+type MyAst = { kind: "my-ast"; visit(): void };
+
+// A loader's data takes the merged key and stays open for others.
+declare const loaderContext: LoaderContext<{}>;
+const fromLoaderData: MyField = loaderContext.data.myField;
+const otherLoaderData: unknown = loaderContext.data.otherField;
+
+// A union over a registry takes its merged entries and keeps webpack's own.
+const tagData: KnownTagDataTypes[keyof KnownTagDataTypes] = { myTag: true };
+const ownTagData = ({} as KnownTagDataTypes).esm;
+declare const myAst: MyAst;
+declare const parserState: ParserState;
+declare const anyParser: Parser;
+anyParser.parse(myAst, parserState);
 
 declare class MyParser extends Parser {
 	constructor(strict: boolean);
@@ -104,6 +138,7 @@ const fields: MyField[] = [
 	({} as KnownJavascriptModuleBuildMeta).myField,
 	({} as KnownJavascriptParserState).myField,
 	({} as KnownJsonModuleBuildInfo).myField,
+	({} as KnownLoaderData).myField,
 	({} as KnownNormalModuleBuildInfo).myField,
 	({} as KnownParserState).myField,
 	({} as KnownStatsGroup).myField,
@@ -163,4 +198,4 @@ compiler.hooks.normalModuleFactory.tap("MyPlugin", (factory) => {
 	factory.getParser("other-type", { anything: 1 });
 });
 
-export { ownJavascript, fields, own, wrong, fromState, parsed };
+export { fromLoaderData, otherLoaderData, tagData, ownTagData, ownJavascript, fields, own, wrong, fromState, parsed };

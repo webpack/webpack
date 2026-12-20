@@ -3,7 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 const webpack = require("../../../../");
-const HtmlModulesPlugin = require("../../../../lib/html/HtmlModulesPlugin");
+
+const { HtmlModulesPlugin } = webpack.html;
 
 /**
  * @import {
@@ -45,12 +46,13 @@ const tagPlugin = (groups) => ({
 		compiler.hooks.compilation.tap("TagPlugin", (compilation) => {
 			const taps = Array.isArray(groups[0]) ? groups : [groups];
 			for (const [i, tags] of taps.entries()) {
-				HtmlModulesPlugin.getCompilationHooks(
-					/** @type {EXPECTED_ANY} */ (compilation)
-				).injectTags.tap(`TagPlugin${i}`, (list) => {
-					list.push(.../** @type {HtmlTagDescriptor[]} */ (tags));
-					return list;
-				});
+				HtmlModulesPlugin.getCompilationHooks(compilation).injectTags.tap(
+					`TagPlugin${i}`,
+					(list) => {
+						list.push(.../** @type {HtmlTagDescriptor[]} */ (tags));
+						return list;
+					}
+				);
 			}
 		});
 	}

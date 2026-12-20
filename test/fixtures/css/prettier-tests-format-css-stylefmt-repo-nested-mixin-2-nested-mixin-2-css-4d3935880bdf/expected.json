@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "respelling escape",
+    "contains": "-> \\76 alues",
+    "why": "The SCSS `$values` statement is not a CSS declaration and retains its opaque authored spelling.",
+    "presets": [
+      "default"
+    ]
+  },
+  {
+    "relation": "agreement",
+    "contains": "css-tree rule $values: blue red; @each $val in $values, tool @each $val in $values {",
+    "why": "The unknown `@mixin` body contains SCSS `$values` plus `@each`; css-tree folds both into a rule selector while webpack drops the malformed statement before the at-rule.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

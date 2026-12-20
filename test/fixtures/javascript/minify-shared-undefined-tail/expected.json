@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Removing unread branches changes identifier frequencies; another mangling pass chooses different names while preserving the other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "?console.log(\"left\"):console.log(\"right\")",
+		"presets": ["default"],
+		"why": "Removing void from the branches exposes matching calls; call merging consumes those new branch forms on another pass."
+	}
+]

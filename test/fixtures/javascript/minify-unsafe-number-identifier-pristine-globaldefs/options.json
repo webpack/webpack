@@ -1,0 +1,30 @@
+[
+	{
+		"compress": {
+			"defaults": false,
+			"unsafe": true,
+			"unsafe_math": true,
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"compress": {
+			"defaults": false,
+			"unsafe": true,
+			"unsafe_math": true,
+			"global_defs": {
+				"other": 1
+			}
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	}
+]

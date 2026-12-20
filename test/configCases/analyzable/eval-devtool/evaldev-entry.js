@@ -30,10 +30,17 @@ it("should write the runtime module urls out but not a module's own", () => {
 	expect(bundle).toContain(`import("./${__NAME__}-lazy.mjs")`);
 	// Module code is wrapped, where `import.meta` is a syntax error, so it keeps the
 	// runtime form.
-	expect(bundle).not.toContain(`"./${__NAME__}-thing.txt", import.meta.url)`);
+	expect(bundle).not.toMatch(
+		new RegExp(`["'\`]\\./${__NAME__}-thing\\.txt["'\`],\\s*import\\.meta\\.url\\)`)
+	);
 	// Quotes inside the wrapper are escaped, so this asserts on the unquoted tail:
 	// the module builds its url against the runtime baseURI instead.
 	expect(bundle).toContain(`${"__webpack_require__"}.b)`);
 	// The startup hint is written by a runtime module, so its href is written out.
-	expect(bundle).toContain(`"./${__NAME__}-hint.png", import.meta.url).href`);
+	// The minimizer may requote it and drops the space.
+	expect(bundle).toMatch(
+		new RegExp(
+			`["'\`]\\./${__NAME__}-hint\\.png["'\`],\\s*import\\.meta\\.url\\)\\.href`
+		)
+	);
 });

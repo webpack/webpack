@@ -14,8 +14,8 @@ function expectScriptOutput() {
 	 * @param {Compilation} compilation compilation
 	 */
 	const handler = (compilation) => {
-		expect(compilation.outputOptions.module).toBe(false);
-		expect(compilation.outputOptions.iife).toBe(true);
+		expect(compilation.options.output.module).toBe(false);
+		expect(compilation.options.output.iife).toBe(true);
 	};
 	this.hooks.compilation.tap("testcase", handler);
 }

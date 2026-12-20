@@ -14,7 +14,9 @@
 // 3. where swc records its own output, webpack's must be no bigger (gzip, then
 //    raw), unless SWC_SMALLER lists why, nor than oxc's unless OXC_SMALLER does
 //    (`rivalSmallerByDesign.js` adds to both what no minifier change closes);
-//    JS_MINIFY_REPORT names a file to tally where it is worse, the same and better.
+//    JS_MINIFY_REPORT names a file to tally where it is worse, the same and better;
+//    JS_PASSES=<n> minifies webpack's output again n-1 times, measuring what more
+//    passes would close, which the one pass is still to.
 
 const { spawnSync } = require("child_process");
 const { createHash } = require("crypto");
@@ -1019,6 +1021,10 @@ const CORPORA = [
 const INHERITED = {
 	"swc exec: terser_pure_getters_impure_getter_2 (its own options)":
 		"the case's own `pure_getters: true` takes a getter as running nothing, so its `console.log` goes, as terser's own test expects",
+	"swc exec: terser_pure_funcs_issue_3065_3 (its own options)":
+		"the case's own `pure_funcs: [\"debug\"]` takes the call as running nothing, so `debug`'s `console.log` goes, as terser's own test expects",
+	"swc exec: terser_pure_funcs_issue_3065_4 (its own options)":
+		"the case's own `pure_funcs: [\"debug\"]` takes the call as running nothing, so `debug`'s `console.log` goes, as terser's own test expects",
 	"swc minifier: fixture/issues/12606/runtime/input.js (the default minimizer's options)":
 		"the case keeps class names through its mangle options alone, which this set does not read, so `.name` reads the mangled name"
 };
@@ -1128,8 +1134,6 @@ const AUTO_ACCESSOR =
 	"`accessor` fields are a proposal; the spec reads `accessor` as a field name, which a name may not follow";
 const INVALID_PATTERN =
 	"a regular expression literal must hold a valid pattern";
-const ARGUMENTS_LABEL =
-	"a label named `arguments` is no reference to it, which acorn refuses in a class field or static block, as webpack's parser does";
 const FOR_OF_SEQUENCE =
 	"the right of `for…of` is an AssignmentExpression, never a comma sequence";
 
@@ -1247,9 +1251,7 @@ const REFUSED_BY_WEBPACK = {
 	"terser compress: yield/yield_as_identifier_outside_strict_mode": REDECLARED,
 	"test262: grammar-field-accessor.js": AUTO_ACCESSOR,
 	"test262: private-auto-accessor.js": AUTO_ACCESSOR,
-	"test262: public-auto-accessor.js": AUTO_ACCESSOR,
-	"test262: arrow-body-arguments-label.js": ARGUMENTS_LABEL,
-	"test262: static-init-arguments-label.js": ARGUMENTS_LABEL
+	"test262: public-auto-accessor.js": AUTO_ACCESSOR
 };
 /* cspell:enable */
 
@@ -1305,6 +1307,33 @@ const outcome = async (minifier, code, options) => {
 	} catch (err) {
 		return { error: String(/** @type {Error} */ (err).message) };
 	}
+};
+
+/**
+ * `outcome` of webpack's minifier, its output minified again as many times as
+ * `JS_PASSES` asks past the first.
+ * @param {Minify} minifier the minifier
+ * @param {string} code the source
+ * @param {MinifyOptions} options its options
+ * @returns {Promise<Outcome>} the last output, or the first pass's error; a later pass's error throws
+ */
+const outcomeOfPasses = async (minifier, code, options) => {
+	const result = await outcome(minifier, code, options);
+	const passes = Number(process.env.JS_PASSES || 1);
+	if (!Number.isSafeInteger(passes) || passes < 1) {
+		throw new Error(
+			`JS_PASSES must be a positive integer, not "${process.env.JS_PASSES}"`
+		);
+	}
+	for (let pass = 1; pass < passes && result.code !== undefined; pass++) {
+		const again = await outcome(minifier, result.code, options);
+		// webpack refusing its own output is a bug, never a source refusal.
+		if (again.code === undefined) {
+			throw new Error(`pass ${pass + 1} of ${passes}: ${again.error}`);
+		}
+		result.code = again.code;
+	}
+	return result;
 };
 
 /** @typedef {{ filename: string, input: string, options: EXPECTED_OBJECT }} OxcJob */
@@ -1894,7 +1923,7 @@ describe("JavaScript minifier", () => {
 										source.input,
 										withoutLayout(options)
 									);
-									const ours = await outcome(
+									const ours = await outcomeOfPasses(
 										minify,
 										source.input,
 										optionsFor(source)
@@ -2065,7 +2094,7 @@ describe("JavaScript minifier", () => {
 											optionsFor(source)
 										);
 										// As webpack's minimizer passes it, to the compressor too.
-										const modern = await outcome(minify, source.input, {
+										const modern = await outcomeOfPasses(minify, source.input, {
 											...plain,
 											ecma: oxcEcma,
 											compress: plain.compress && {

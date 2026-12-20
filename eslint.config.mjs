@@ -1,5 +1,7 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import { defineConfig, globalIgnores } from "eslint/config";
-import config from "eslint-config-webpack";
+import config, { monomorphicCache } from "eslint-config-webpack";
 import configs from "eslint-config-webpack/configs.js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -178,6 +180,21 @@ export default defineConfig([
 		}
 	},
 	{
+		// Loads a cached class's request with `import()`; Node.js 10 parses it
+		files: ["lib/serialization/ObjectMiddleware.js"],
+		languageOptions: {
+			ecmaVersion: 2020
+		},
+		rules: {
+			"n/no-unsupported-features/es-syntax": [
+				"error",
+				{
+					ignores: ["dynamic-import"]
+				}
+			]
+		}
+	},
+	{
 		files: ["lib/**/*.runtime.js", "hot/*.js"],
 		extends: [getSharedConfig("javascript/es5")],
 		languageOptions: {
@@ -284,6 +301,15 @@ export default defineConfig([
 		}
 	},
 	{
+		files: ["test/helpers/markdownReference.js"],
+		// The reference packages are ESM and only run on modern Node.js.
+		languageOptions: { ecmaVersion: 2020 }
+	},
+	{
+		files: ["test/helpers/markdownFuzz.js"],
+		settings: { "import-x/core-modules": ["webpack"] }
+	},
+	{
 		// The equivalence helpers are installed into the page, so they run in the
 		// browser rather than in Node. So does what the color measurement hands to
 		// `page.evaluate`.
@@ -312,6 +338,7 @@ export default defineConfig([
 	{
 		files: [
 			".changeset/**/*.mjs",
+			"eslint.config.mjs",
 			".github/scripts/**/*.mjs",
 			"examples/**/*.js",
 			"setup/**/*.js",
@@ -366,5 +393,15 @@ export default defineConfig([
 			// The spellings are the ones the option takes, not ones to choose from
 			"unicorn/text-encoding-identifier-case": "off"
 		}
-	}
+	},
+	{
+		// Instances of one class share a hidden class, so property reads stay monomorphic
+		files: ["lib/**/*.js"],
+		ignores: ["lib/**/*.runtime.js"],
+		rules: {
+			"performance/monomorphic-class-shape": "error"
+		}
+	},
+	// Last: `eslint --cache` lints a subclass again when a parent class changes
+	...monomorphicCache({ cwd: path.dirname(fileURLToPath(import.meta.url)) })
 ]);

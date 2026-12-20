@@ -19,9 +19,11 @@ const WORKER = path.resolve(__dirname, "worker.js");
 const waitForWorkers = async (pool, count) => {
 	for (let i = 0; i < 200; i++) {
 		if (pool.stats.workers === count) return true;
-		await new Promise((resolve) => {
-			setTimeout(resolve, 10);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 10);
+			})
+		);
 	}
 	return false;
 };
@@ -55,7 +57,7 @@ module.exports = {
 							// the first build warmed two threads but used one
 							trimmed = warmed && (await waitForWorkers(pool, 1));
 						}
-						threadIds.push(await worker.run("threadId"));
+						threadIds.push(await worker.run({ method: "threadId", args: [] }));
 						// from here only watch mode can keep a thread between steps
 						pool.options.idleTimeout = 1;
 					}

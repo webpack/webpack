@@ -2,6 +2,7 @@
 	{
 		"mode": "minify",
 		"mergeStyles": true,
-		"renderEmbeddedSource": "builtin"
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
 	}
 ]

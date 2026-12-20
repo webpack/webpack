@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "if(o)return;return 2;var o}",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an if testing a var known undefined after folding remains until another pass removes the dead return and declaration"
+  }
+]

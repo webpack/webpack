@@ -3,6 +3,8 @@
 const nonNumericOnlyHash = require("../../lib/util/nonNumericOnlyHash");
 const { digestNonNumericOnly } = require("../../lib/util/nonNumericOnlyHash");
 
+/** @import Hash from "../../lib/util/Hash" */
+
 describe("nonNumericOnlyHash", () => {
 	it("hashLength=0", () => {
 		expect(nonNumericOnlyHash("111", 0)).toBe("");
@@ -34,8 +36,12 @@ describe("nonNumericOnlyHash", () => {
 });
 
 describe("nonNumericOnlyHash.digestNonNumericOnly", () => {
-	const fakeHash = (/** @type {string} */ value) =>
-		/** @type {EXPECTED_ANY} */ ({
+	/**
+	 * @param {string} value the value the digest starts with
+	 * @returns {Hash} a hash that only digests (all digestNonNumericOnly calls)
+	 */
+	const fakeHash = (value) =>
+		/** @type {Hash} */ ({
 			digest: (/** @type {string} */ encoding) => `${value}:${encoding}`
 		});
 

@@ -40,6 +40,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -85,6 +86,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": null,
   "webworker": false,
 }
@@ -130,6 +132,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -175,6 +178,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -220,6 +224,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -265,6 +270,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -310,6 +316,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -355,6 +362,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -400,6 +408,7 @@ Object {
   "symbol": false,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -445,6 +454,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -490,6 +500,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": null,
   "webworker": false,
 }
@@ -535,6 +546,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": null,
   "webworker": false,
 }
@@ -580,6 +592,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -625,6 +638,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -670,6 +684,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -715,6 +730,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -760,6 +776,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -805,6 +822,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -850,6 +868,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -895,6 +914,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -940,6 +960,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -985,6 +1006,7 @@ Object {
   "symbol": true,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -1030,6 +1052,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -1075,6 +1098,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -1120,6 +1144,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -1165,6 +1190,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -1210,6 +1236,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": true,
+  "uint8ArrayFromBase64": false,
   "web": false,
   "webworker": false,
 }
@@ -1255,6 +1282,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1300,6 +1328,7 @@ Object {
   "symbol": true,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1345,6 +1374,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1390,6 +1420,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1435,6 +1466,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1480,6 +1512,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1525,6 +1558,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1570,6 +1604,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1615,6 +1650,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": true,
+  "uint8ArrayFromBase64": true,
   "web": true,
   "webworker": false,
 }
@@ -1660,6 +1696,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1705,6 +1742,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1750,6 +1788,7 @@ Object {
   "symbol": true,
   "templateLiteral": true,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }
@@ -1795,6 +1834,7 @@ Object {
   "symbol": false,
   "templateLiteral": false,
   "topLevelAwait": false,
+  "uint8ArrayFromBase64": false,
   "web": true,
   "webworker": false,
 }

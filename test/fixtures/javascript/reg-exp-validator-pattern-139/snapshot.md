@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+error[1,6]:unterminated-reg-exp end=1
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[1,6]:unterminated-reg-exp
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unterminated regular expression (1:1)
+```

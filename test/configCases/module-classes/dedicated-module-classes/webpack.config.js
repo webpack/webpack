@@ -5,8 +5,9 @@ const JavascriptModule = require("../../../../lib/javascript/JavascriptModule");
 const JsonModule = require("../../../../lib/json/JsonModule");
 
 /** @import { Configuration } from "../../../../" */
+/** @import NormalModule from "../../../../lib/module/NormalModule.js" */
 
-/** @type {Map<string, { new (...args: EXPECTED_ANY[]): EXPECTED_ANY }>} */
+/** @type {Map<string, abstract new (...args: never[]) => NormalModule>} */
 const expectedClasses = new Map([
 	["javascript/auto", JavascriptModule],
 	["javascript/dynamic", JavascriptModule],

@@ -1,0 +1,1 @@
+decodeURI(10n);

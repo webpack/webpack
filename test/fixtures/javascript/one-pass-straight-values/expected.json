@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(){console.log(0)}(),function(o){for(;o;)o--",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: straight-value folding removes dead's local updates during the first pass. A second pass removes its remaining statement-only IIFE."
 	}
 ]

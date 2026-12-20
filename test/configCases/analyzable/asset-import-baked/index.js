@@ -8,6 +8,8 @@ it("should bake the wrapper's url and shed the public-path runtime", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	expect(source).toContain(`${"module"}.exports = new URL("./asset.txt"`);
+	expect(source).toMatch(
+		/\.exports\s*=\s*new URL\(["'`]\.\/asset\.txt["'`],\s*import\.meta\.url\)/
+	);
 	expect(source).not.toContain(`${"__webpack_require__"}.p`);
 });

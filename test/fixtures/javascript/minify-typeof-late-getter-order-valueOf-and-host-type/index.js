@@ -1,0 +1,1 @@
+(function(){var UNDEFINED="undefined",seen=[],value={valueOf(){seen.push("bad valueOf");return 0}},holder={get item(){seen.push("get");return value}};console.log(typeof holder.item===UNDEFINED,typeof holder.item!==UNDEFINED,seen.join(","));if(typeof document!=="undefined"&&"all"in document)console.log(typeof document.all===UNDEFINED,typeof document.all!==UNDEFINED)})();

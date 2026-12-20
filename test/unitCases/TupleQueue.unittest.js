@@ -23,6 +23,7 @@ describe("TupleQueue", () => {
 	});
 
 	it("should enqueue only new tuples", () => {
+		/** @type {TupleQueue<[string], number>} */
 		const queue = new TupleQueue();
 		queue.enqueue("x", 1);
 		queue.enqueue("x", 1);

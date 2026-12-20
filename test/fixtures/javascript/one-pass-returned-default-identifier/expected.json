@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known gap: removing default bindings changes the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "inner",
+		"presets": ["default"],
+		"why": "known gap: a captured default initializer keeps its helper through the first move analysis, so another pass moves the simplified helper into its caller"
+	}
+]

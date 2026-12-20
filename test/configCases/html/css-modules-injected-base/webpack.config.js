@@ -11,11 +11,11 @@ const webpack = require("../../../../");
  * elsewhere, so its fragment keeps its authored name.
  * @type {Configuration}
  */
-module.exports = {
+const config = {
 	mode: "development",
 	devtool: false,
 	target: "web",
-	entry: { page: "./page.html" },
+	entry: { page: "./page.html", authored: "./authored.html" },
 	output: {
 		filename: "[name].js",
 		cssFilename: "[name].css",
@@ -53,3 +53,14 @@ module.exports = {
 		}
 	]
 };
+
+module.exports = [
+	config,
+	{
+		...config,
+		output: {
+			...config.output,
+			html: { base: { href: "https://example.com/other/" } }
+		}
+	}
+];

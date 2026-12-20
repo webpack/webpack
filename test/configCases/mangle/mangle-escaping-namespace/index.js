@@ -1,5 +1,4 @@
-import { getEnums } from "./provider";
-import { enumsNs } from "./reexport";
+import { getEnums, getReexportedEnums } from "./provider";
 import { getCjs } from "./cjs-provider";
 import { direct } from "./consumer";
 import { read } from "./destr";
@@ -18,8 +17,8 @@ it("should keep escaped namespace access working while mangling the exports", ()
 });
 
 it("should keep an escaped re-exported (export * as) namespace working", () => {
-	const get = () => enumsNs;
-	const ns = get();
+	const ns = getReexportedEnums();
+	expect(ns).toBe(getEnums());
 	expect(ns.ENUM_A).toBe("a-value");
 	expect(ns.default).toBe("default-value");
 });
@@ -60,11 +59,12 @@ it("should expose the original names when enumerating an escaped namespace", () 
 
 it("should mangle the escaping module's exports", () => {
 	const bundle = fs.readFileSync(__filename, "utf-8");
-	// Build needles dynamically so this test's own source doesn't appear
-	// verbatim in the inspected bundle.
-	const a = `ENUM${"_"}A`;
+	// Build needles at runtime so this test's own source doesn't appear
+	// verbatim in the inspected bundle; a minimizer folds a template literal.
+	const join = (...parts) => parts.join("");
+	const a = join("ENUM", "_", "A");
 	// The raw export of enums.js must not be defined under its original name.
-	expect(bundle.includes(`"${a}", 0`)).toBe(false);
+	expect(bundle).not.toMatch(new RegExp(`["'\`]${a}["'\`],\\s*0`));
 	// The materialized namespace object must expose the original name.
-	expect(bundle.includes(`${a}: () =>`)).toBe(true);
+	expect(bundle).toMatch(new RegExp(`\\b${a}\\s*:\\s*\\(\\)\\s*=>`));
 });

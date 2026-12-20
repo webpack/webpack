@@ -6,7 +6,7 @@ const readFile = (name) =>
 
 it("should preserve runtime -> vendor -> entry script order while still emitting CSS <link>s before the scripts", () => {
 	const extracted = readFile("page.html");
-	expect(extracted).toMatchSnapshot();
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	const scriptSrcRe = /<script src="([^"]+)">/g;
 	const scriptSrcs = [];

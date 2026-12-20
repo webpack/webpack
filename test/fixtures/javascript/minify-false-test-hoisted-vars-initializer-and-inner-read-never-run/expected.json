@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(e.push(\"test\"),0)var n",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass now folds typeof of the hoisted uninitialized binding to \"undefined\", leaving the false branch only to declare a binding whose reads have disappeared. A second pass removes that unread declaration and the false-test wrapper while retaining the test effects and throws."
+	}
+]

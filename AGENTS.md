@@ -2,7 +2,7 @@
 
 ## Conventions in this guide
 
-A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**: follow it exactly, never paraphrase, skip it or swap in a similar convention from other tooling. A skipped or partly filled REQUIRED section (above all the [Pull request body](./docs/pull-requests.md#pull-request-body)) blocks the PR, so re-read each one in full whenever it applies, not from memory or an earlier task's output. Sections without the callout are guidance: use judgement.
+A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**: follow it exactly, never paraphrase, skip it or swap in a similar convention from other tooling. A skipped or partly filled REQUIRED section (above all the [Pull request body](./docs/pull-requests.md#pull-request-body)) blocks the PR. Read applicable instructions in full once per conversation; record their paths, content hashes and applicable constraints in the scratch ledger below. Re-read changed or missing sections; compaction alone is not a reason to reload whole documents. Sections without the callout are guidance: use judgement.
 
 **Editing this guide.** Every session loads this file whole, so each line costs every task. Keep changes short and simple:
 
@@ -26,6 +26,10 @@ These habits counter the usual coding-agent failures: assuming silently, overbui
 - **Steps**, each with its check: `1. [step] → verify: [check]`.
 - **Assumptions and open questions**: never pick silently between readings that lead to different work. When missing information could waste the work, ask one specific question and wait; otherwise state the assumption, go on and flag it in the report.
 - **Model and effort fit** ([below](#model-and-effort)).
+- **Critique of the solution**, the requester's with the same rigor as yours:
+  - **Attack it**: name its weakest points: a missed input or edge case, a hot-path or memory cost, a broken invariant, duplicated code, a rule in this guide it breaks.
+  - **Look for a better route**: at least one real alternative (simpler, more general, cheaper, or fixing the root cause instead of a symptom); compare them on evidence (code read, a quick run), not taste.
+  - **Report the verdict** in the plan: the chosen route, each rejected one with a one-line reason. When the requester's approach loses, say so and why before building it; build theirs only once they confirm.
 
 Share the plan in the reply, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
 
@@ -35,7 +39,19 @@ Share the plan in the reply, then continue unless a question in it blocks the wo
 - **Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
 
-**A regression with a known cause in history is reverted first.** When `git log` shows the commit that introduced it, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
+**Keep the context lean**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Give each task minimal context and one bounded deliverable; never duplicate an investigation across agents. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
+
+### Execution limits
+
+> [!REQUIRED]
+
+- **CI repair first.** A failing check freezes unrelated work until its repair is pushed. Follow the [retry and reporting exception](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green) for infrastructure failures before any test runs. Follow [the named failure](#read-ci-rather-than-re-running-it); do not expand the repair into optimization research.
+- **Revert known regressions first.** When `git log` shows the commit that introduced one, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
+- **Two candidates per cause.** Try at most two candidate fixes before reassessing the evidence and scope. Do not keep generating variants without a new finding.
+- **Push after targeted checks.** Once required fast checks pass, push the reviewable repair. Leave long checks to CI, including broad local suites the requester stopped.
+- **Reuse measurements.** Keep baseline outputs with their commit, inputs, options and dependency versions. Invalidate them when those change; measure again after the final edit, not after every intermediate variant.
+- **Count net progress.** Report closures and new regressions separately, with their net reduction. Exclude upstream fixes and catalog-only retirements from your own gains.
+- **Keep a scratch ledger.** Record HEAD, the failing case, commands and results, the next action, and instruction paths and hashes. Resume from this evidence after compaction instead of repeating reads and checks.
 
 ### Write plainly
 
@@ -56,14 +72,6 @@ Applies to everything you write: replies, docs, code comments, commit messages a
 - **Heavier pays** for work where one wrong step wastes the rest: cross-cutting design, a bug of unknown cause, parser, minifier or codegen correctness, cache and serialization, performance or memory investigation. Suggest a stronger model or higher effort.
 
 It is only a recommendation: keep working unless the requester switches.
-
-### Fresh sessions
-
-**Recommend a fresh session when it pays.** Every call re-reads the whole session, so a call at 500k tokens of context costs several times one in a fresh session. Recommend one when the task is done and the next needs little of this context, when the context is large or compacted and mostly no longer bears on the work, or when it is stale (the task changed direction, the base moved, earlier findings were superseded). Staying is right when the context saves explaining everything again.
-
-**Hand over with a brief** the requester can paste into the new session: the goal; what is done (branch, commits, PR, what is verified and what isn't); decisions and why, with dead ends ruled out; next steps in order; the files, docs and commands to start from. Link logs instead of pasting them.
-
-**Keep the context lean meanwhile**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
 
 ## Commands
 
@@ -116,7 +124,7 @@ Rules from the map that apply everywhere:
 
 > [!REQUIRED]
 
-**Error and warning classes live in `lib/errors/`**, whatever raises them; the raising plugin stays where it belongs.
+**Error and warning classes live in `lib/errors/`**, whatever raises them; the raising plugin stays where it belongs. Each but `WebpackError` sets a unique `ERR_WEBPACK_*` or `WARN_WEBPACK_*` `code` ([rules](./docs/code-style.md#error-codes)).
 
 A hint reuses existing reporting: `SizeLimitsPlugin` and `DuplicatePackagesPlugin` both end in `hints === "error" ? compilation.errors : compilation.warnings`; hardcoding one list makes a hint impossible to escalate. Prefer an option saying _whether_ to run the check and leave severity to `performance.hints`.
 
@@ -131,6 +139,10 @@ A hint reuses existing reporting: `SizeLimitsPlugin` and `DuplicatePackagesPlugi
 ### Type annotations
 
 Use the most specific real type, in `test/` too. `EXPECTED_ANY`, `EXPECTED_OBJECT`, `EXPECTED_FUNCTION` (aliases for `any`, `object`, `Function`) are **only** for a value that genuinely can be any value/object/function. `unknown` is for a type you can't yet name (then narrow); prefer a real one such as `import("…").Foo`. When a function's output type depends on its input, use a generic (`@template`) rather than widening.
+
+> [!REQUIRED] > **Add no new `any`, `unknown`, `object`, `Function` or untyped identifier without a real reason**, written in a comment beside it and in the PR body. Real reasons: the value truly is any value (a thrown one is `ThrownValue`), or a compatibility fallback marked `TODO in the next major release`. Not reasons: silencing an error, skipping a cast, a stand-in or mock in a test, or a type that is merely long. Don't dodge the count with an alias of the same type (`{}`, `WeakKey`, a renamed `object`): that hides it, and doesn't remove it.
+
+Never write `@ts-ignore`, and don't silence a type error with `@ts-expect-error` either: fix the type, or the code, so it type-checks. `@ts-expect-error` belongs only in a type test, to prove a wrong use is refused (a guard that fails once that use type-checks), and one per behavior is enough.
 
 ### Naming
 
@@ -167,7 +179,11 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 ### Reach each language's syntax through its facade
 
-Outside a language's syntax layer (`lib/{css,html,javascript}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax` or `javascript.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
+Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
+
+**Plugins change the AST; the printer only lays it out** ([policy](./docs/syntax.md#print-modes-and-plugins)).
+
+**Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
 
 **Every language's `syntax` facade and the JavaScript parser's `{ path: true }` taps are experimental**: tag each new public name they expose with `@experimental <where it is exposed>; unstable API` ([convention](./docs/options.md)).
 
@@ -197,6 +213,8 @@ Work waiting for the next breaking release is marked `// TODO in the next major 
 
 When the root cause is in a dependency (`watchpack`, `enhanced-resolve`, `webpack-sources`, …), **fix it there**: a PR to that repository with its own test, never a workaround here, which hides the bug from the package's other users. This repository's PR then only bumps the dependency to the release with the fix, plus a regression test showing the symptom gone. Only if the requester asks for a stopgap, open its comment with `// WORKAROUND(<package>):` naming the gap, so `grep -rn "WORKAROUND(" lib` lists what to remove after the bump.
 
+**Security stopgaps expire with the update that fixes them**: delete each `osv-scanner.toml` and `resolutions` entry it fixed ([how](./docs/code-style.md#security-stopgaps-expire-with-the-update-that-fixes-them)).
+
 ## Testing
 
 Directory structure, naming and running one case: [TESTING_DOCS.md](./TESTING_DOCS.md).
@@ -219,13 +237,13 @@ A local failure is yours only if it doesn't reproduce on `main` (check in a work
 
 **Cover every line you add or change**: a commit must not lower coverage (CI enforces patch coverage, target 90%+). Every new branch, fast path and fallback needs a test: `configCases/` when a real build reaches it, a focused `*.unittest.js` only when a config case can't reasonably drive it or adds nothing (e.g. tokenizer cold-path fallbacks, where fast and delegated branches each still need exercising). Check with `yarn cover:unit` or the PR's "patch" report until no changed line is missing.
 
-**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
+**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. **The Types Coverage job fails when a pull request adds an untyped identifier or a `Function`.** Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
 
 ### Read CI rather than re-running it
 
 > [!REQUIRED]
 
-**When CI is red, read the failing job's log first, before any local run**: it names the failing case and why (an assertion diff, a size over a reference, a crashed worker). Then reproduce **only the named case**; never run a long suite locally (a spec corpus, the integration matrix, the full unit run) to find a failure CI already names. Save logs and large reports to a file and grep them, never inline; re-fetch check runs only when a push, re-run or CI event changed them. Commands and traps (a step is not a job; `yarn lint` stops at its first failing stage): [docs/verifying.md](./docs/verifying.md#read-ci-rather-than-re-running-it).
+**When CI is red, fetch the failing job's log once per attempt (widen an incomplete fetch if needed) and read its failure before any local run**: it names the failing case and why (an assertion diff, a size over a reference, a crashed worker). Then reproduce **only the named case**; never run a long suite locally (a spec corpus, the integration matrix, the full unit run) to find a failure CI already names. Save logs and large reports to a file and grep them, never inline; re-fetch check runs only when a push, re-run or CI event changed them. Commands and traps (a step is not a job; `yarn lint` stops early only when `lint:agents` fails): [docs/verifying.md](./docs/verifying.md#read-ci-rather-than-re-running-it).
 
 **A red check on the PR's head is the PR's until a base run of the same job shows it too**: never assume a flake and wait for a re-run.
 
@@ -241,13 +259,13 @@ Read [docs/performance.md](./docs/performance.md) before claiming or measuring a
 
 > [!REQUIRED]
 
-**Read [docs/pull-requests.md](./docs/pull-requests.md) in full once per session, before branching, committing or opening a PR** (PR events don't need a re-read): changeset format, branch and commit conventions, the PR body template and driving the PR to green. It enforces:
+**Read [docs/pull-requests.md](./docs/pull-requests.md) in full once per conversation, before branching, committing or opening a PR** (reuse the scratch ledger's record while unchanged): changeset format, branch and commit conventions, the PR body template and driving the PR to green. It enforces:
 
 - **Changeset**: every user-facing change needs one in `.changeset/`: one sentence, one per PR.
 - **Branch** `<type>/<short-description>`, the type picked from the diff and matching the PR's "What kind of change…" answer; never a `claude/`, `bot/`, `ai/` or other tool prefix. Rename before the first push; a task leaves one branch on `origin` and ends with a `Branches on origin:` line.
-- **Commit author** is the requester's GitHub account, never a bot; no `Co-authored-by` trailers; ask when the identity is unknown.
+- **Commit author** is the requester's GitHub account, never a bot; no `Co-authored-by` trailers; **look it up, don't ask**: `gh api user` gives login and id, so the email is `<id>+<login>@users.noreply.github.com`. Ask only when that fails or the token isn't the requester's; never guess.
 - **Open from a branch not behind `main`**: rebase, never merge `main` in. Before opening, rebase onto the PR's base (`origin/main`, or the branch a stacked PR depends on), resolve conflicts, re-run the checks, then `git push --force-with-lease -u origin <branch>` and open the PR. Force-pushing your own branch before its PR exists needs no asking.
-- **Stack a PR on the open PR it depends on** (needs it or changes the same code): branch from that PR's branch and use it as the base; branch from `main` only when the two are unrelated and merge cleanly in either order. Two PRs each green against `main` can still turn `main` red together ([details](./docs/pull-requests.md#stacked-prs)).
+- **Stack a PR on the open PR it depends on** (needs it, changes the same code, or changes output the other one snapshots): branch from that PR's branch and use it as the base; branch from `main` only when the two are unrelated and merge cleanly in either order. A fresh checkout sees no other session's work, so **run the [overlap check](./docs/pull-requests.md#stacked-prs) before the first commit and again before opening**; when unsure, stack. Two PRs each green against `main` can still turn `main` red together.
 - **PR body**: paste the org template yourself with every section, bold labels spelled exactly and `n/a` where one doesn't apply, including **Use of AI** and a **What kind of change…** answer matching the branch prefix. Keep it brief; for a fix or improvement, show a real before/after (code, output, size, memory or CPU) under **Summary**.
 - **Subscribe to every PR you open**; unsubscribe once CI is green and every automated review is handled, or the requester says stop. A PR waiting only on human review needs no live session.
 - **Never post to GitHub on your own initiative**: comments, review replies, PR body edits after opening (except installing the template over an auto-created body), replies to bots other than CodeRabbit. Bring the finding and your draft reply into the session.
@@ -266,7 +284,7 @@ Produced by `yarn fix:special`; never edit by hand:
 - `types.d.ts`, from JSDoc + schemas.
 - `schemas/**/*.check.{js,d.ts}`, precompiled schema validators.
 - Generated runtime code under `lib/` (`tooling/generate-runtime-code.js`).
-- `lib/css/data.js`, `lib/html/data.js`, `lib/javascript/data.js`, `lib/javascript/syntax-printer-data.js`, `lib/javascript/parse-error-codes.js`: every lookup table the CSS minifier, HTML parser/minifier and JS parser and printer read, by `tooling/generate-css-data.js`, `generate-html-data.js` and `generate-js-data.js`; `generate-html-data.js` also writes the `// #region html entities` block in `lib/html/syntax-tokenizer.js`. Sources, contents and how a generator derives its tables and per-construct descriptors: [docs/syntax.md](./docs/syntax.md#generated-tables).
+- `lib/css/data.js`, `lib/html/data.js`, `lib/javascript/data.js`, `lib/javascript/syntax-printer-data.js`, `lib/javascript/parse-error-codes.js`, `lib/javascript/field-goals.js`: every lookup table the CSS minifier, HTML parser/minifier and JS parser, printer and editor read, by `tooling/generate-css-data.js`, `generate-html-data.js` and `generate-js-data.js`; `generate-html-data.js` also writes the `// #region html entities` block in `lib/html/syntax-tokenizer.js`. Sources, contents and how a generator derives its tables and per-construct descriptors: [docs/syntax.md](./docs/syntax.md#generated-tables).
 
 A `syntax-tokenizer.js`, `syntax-parser.js` or `syntax-printer.js` is algorithm only: a new lookup table belongs in the matching generator. Generator-written regions such as `// #region html entities` are the exception; `syntax.js` is a facade, neither.
 
@@ -276,7 +294,7 @@ Re-run `yarn fix:special` **before the next commit** after touching:
 
 - An option type in `lib/**/*.js` or `declarations/**/*.ts` (rewrites that schema, its validator and `types.d.ts`).
 - JSDoc in `lib/**/*.js` reachable from a public export (`types.d.ts`).
-- `tooling/generate-runtime-code.js`, `generate-wasm-code.js`, `generate-css-data.js`, `generate-html-data.js`, `generate-js-data.js`, or anything they consume (incl. the `acorn` / `mdn-data` / `color-name` / `@webref/*` versions in `package.json` and `tooling/html-entities.json`).
+- `tooling/generate-runtime-code.js`, `generate-wasm-code.js`, `generate-css-data.js`, `generate-html-data.js`, `generate-js-data.js`, or anything they consume (incl. the `acorn` / `mdn-data` / `color-name` / `@webref/*` / `@types/estree` versions in `package.json` and `tooling/html-entities.json`).
 
 CI's `lint` job verifies these are current; `yarn fix` is the preferred final step.
 
@@ -325,15 +343,13 @@ Users measure a build tool by build time and peak heap. Much of `lib/` sits on p
 
 ### Startup cost
 
-Every process starts cold, and loading code is most of that start, so pay only for what this input and these options use:
+Pay at startup only for what this input and these options use ([details](./docs/performance.md#startup-cost)):
 
-- **Load on first use**: reach a module some inputs or options never need through one lazy accessor, not a top-of-file import.
-- **Keep cheap things light**: constants and option helpers callers need live apart from the heavy code that uses them.
-- **Turned-off work costs nothing**: build tables, regexes and closures on first use, not at load or construction.
-- **Prove it by counting** which modules a fresh process loads, not by timing it: CI's Module Loading report compares the counts with the base for each way webpack is used, and `yarn lint:module-loading` prints them and fails when a `lib/` file another package loads reaches `lib/index.js` (hand the package a function, not a path) or when using one language's syntax or minifier loads `lib/Compiler.js`.
+- **Load on first use**: a lazy accessor, not a top-of-file import.
+- **Keep cheap things light**: constants and option helpers apart from the heavy code.
+- **Turned-off work costs nothing**: build tables, regexes and closures on first use.
+- **Prove it by counting** loaded modules, not by timing: `yarn lint:module-loading`.
 
 ### Keep instance shapes stable
 
 Initialize **every** instance field in the constructor (`undefined`/`null` for those first assigned later) and never `delete` one: set it to `undefined`; symbol-keyed sparse slots are the documented exception. Why (V8 shapes, inline caches, `wrong map` deopts): [docs/performance.md](./docs/performance.md#keep-instance-shapes-stable).
-
-Adding a public (non-`_`) field to a class compiled into `types.d.ts` needs `yarn fix:special`: constructor order sets member order in the generated declarations.

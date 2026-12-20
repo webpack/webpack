@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { fileURLToPath } = require("url");
 const vm = require("vm");
-const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
+const { toServedPath } = require("../harness/runner/RunnerHelpers");
 
 /** @import { Blob as BufferBlob } from "buffer" */
 
@@ -21,11 +21,17 @@ module.exports = (
 		} else if (/^file:/i.test(url)) {
 			return fileURLToPath(url);
 		}
-		return path.resolve(outputDirectory, `./${decodeUrlPath(url)}`);
+		return path.resolve(outputDirectory, `./${toServedPath(url)}`);
 	};
 
+	/**
+	 * What a test worklet registers under a name: a function of the string
+	 * the test calls it with, answering a string or its promise.
+	 * @typedef {(input: string) => string | Promise<string>} Registration
+	 */
+
 	const createWorklet = () => {
-		/** @type {Map<string, EXPECTED_ANY>} */
+		/** @type {Map<string, Registration>} */
 		const registrations = new Map();
 		const sandbox = {
 			URL,
@@ -34,13 +40,13 @@ module.exports = (
 			console,
 			registerProcessor: (
 				/** @type {string} */ name,
-				/** @type {EXPECTED_ANY} */ ctor
+				/** @type {Registration} */ ctor
 			) => {
 				registrations.set(name, ctor);
 			},
 			registerPaint: (
 				/** @type {string} */ name,
-				/** @type {EXPECTED_ANY} */ ctor
+				/** @type {Registration} */ ctor
 			) => {
 				registrations.set(name, ctor);
 			}

@@ -1,0 +1,17 @@
+.texture { background:linear-gradient(blue,red 100%),/* texture */ repeating-linear-gradient(90deg,pink,yellow 20px,green 20px,pink 40px),linear-gradient(white,black); }
+.first, /* after comma */ .second,.third { color:red; }
+.tokens { padding /* name */ : /* value */ 10px /* middle */ 10px /* before flag */!/* flag */important/* end */; }
+@import /* url */ url("fineprint.css") /* media */ print /* end */;
+.opaque { --value:a/* token */b; width:var(--value,/* fallback */1px); }
+
+.layers { background-image:linear-gradient(blue,red),
+/* KEEP TEXTURE */
+repeating-linear-gradient(90deg,pink,yellow 20px,green 20px,pink 40px),linear-gradient(white,black); }
+@MEDIA /* KEEP HEADER */ SCREEN and ( width : 1px ) { .a:/* KEEP PSEUDO */hover {} }
+@supports /* test */ (display:grid) and /* next */ (transform-origin:5% 5%) {}
+
+.first,
+/* FIRST */
+/* SECOND */
+.second {}
+/* EOF COMMENT

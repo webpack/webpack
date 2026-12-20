@@ -1,7 +1,11 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
-const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+const page = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
 
 it("should modulepreload the entry's initial dependency chunks under output.module", () => {
 	// The runtime chunk is an initial sibling — fetched in parallel from <head>.

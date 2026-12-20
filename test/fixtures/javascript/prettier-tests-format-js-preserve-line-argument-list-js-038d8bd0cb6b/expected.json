@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only: d -> m, i -> a, m -> d",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  },
+  {
+    "relation": "second pass",
+    "contains": "o.apply(null,[1,2]),bar.on(\"readable\",()=>{doStuff()}),doSomething.app",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a reference left after folding an empty named function call into its value is inlined into apply only on the next pass"
+  }
+]

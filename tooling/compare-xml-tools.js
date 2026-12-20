@@ -6,15 +6,15 @@
 "use strict";
 
 // Compare webpack's own XML parser and printer (`parseHtml(…, { xml: true })`)
-// against the ecosystem's, over real documents, in the three stages a tool can
-// be asked for.
+// against the ecosystem's, over real documents, in the operations its public API supports.
 //
 //   node tooling/compare-xml-tools.js
 //
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 //
-// The two printing tables add what the output weighs, whether a strict XML
+// Printing tables add what the output weighs, whether a strict XML
 // parser still accepts it, and whether the tree it reads back to still says
 // what the input's did.
 //
@@ -61,13 +61,13 @@ const {
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -79,16 +79,90 @@ const {
 	purityRelation,
 	sweepExitCode,
 	sweepMode,
-	wantedExpectations
+	wantedExpectations,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 /** @import { HtmlPath } from "../lib/html/syntax-parser.js" */
-/** @import { Tool, TreeReader, Expected } from "./compare-tools-harness.js" */
+/** @import { Tool, TreeReader, Expected, PackageLoader, ToolOutput } from "./compare-tools-harness.js" */
+
+// What this file reads of each comparison package: none but `sax` and
+// `prettier` is installed outside the cache, and `sax` ships no types, so each
+// is described by the members called here and the result fields read.
+
+/**
+ * A `sax` parser, as the parse stage drives it.
+ * @typedef {{ onopentag: () => void, ontext: () => void, onerror: () => void, resume: () => SaxParser, write: (chunk: string) => SaxParser, close: () => SaxParser }} SaxParser
+ */
+
+/** @typedef {{ parser: (strict: boolean, options: { xmlns: boolean, position: boolean }) => SaxParser }} Sax */
+
+/**
+ * A `saxes` parser, as the parse stage drives it.
+ * @typedef {{ on: (event: "opentag" | "text", handler: () => void) => void, write: (chunk: string) => SaxesParser, close: () => SaxesParser }} SaxesParser
+ */
+
+/** @typedef {{ SaxesParser: new () => SaxesParser }} Saxes */
+
+/**
+ * An `@xmldom/xmldom` node, with what the agreement column reads of each kind.
+ * @typedef {{ nodeType: number, nodeName: string, firstChild: XmlDomNode | null, nextSibling: XmlDomNode | null, attributes: ArrayLike<{ name: string, value: string }>, data: string, target: string, name: string, publicId?: string, systemId?: string }} XmlDomNode
+ */
+
+/** @typedef {{ DOMParser: new () => { parseFromString: (source: string, mimeType: string) => XmlDomNode }, XMLSerializer: new () => { serializeToString: (node: XmlDomNode) => string } }} XmlDom */
+
+/**
+ * An `@rgrove/parse-xml` node, with what the walks read of each kind: a text
+ * node's parent is the element or document holding it.
+ * @typedef {{ type: string, name: string, text: string, content: string, attributes: Record<string, string>, children: ParseXmlNode[], parent: { name?: string }, publicId?: string, systemId?: string, internalSubset?: string }} ParseXmlNode
+ */
+
+/** @typedef {{ ignoreUndefinedEntities?: boolean, preserveComments?: boolean, preserveDocumentType?: boolean, resolveUndefinedEntity?: (reference: string) => string | undefined }} ParseXmlOptions */
+
+/** @typedef {(xml: string, options?: ParseXmlOptions) => ParseXmlNode} ParseXml */
+
+/** @typedef {{ XMLParser: new (options: { ignoreAttributes: boolean, preserveOrder: boolean }) => { parse: (xml: string) => ToolOutput } }} FastXmlParser */
+
+/**
+ * An htmlparser2 node: `attribs` only on an element.
+ * @typedef {{ type: string, name: string, data: string, attribs?: Record<string, string>, children: Htmlparser2Node[] }} Htmlparser2Node
+ */
+
+/** @typedef {{ parseDocument: (xml: string, options: { xmlMode: boolean }) => Htmlparser2Node }} Htmlparser2 */
+
+/** @typedef {{ default: (node: Htmlparser2Node, options: { xmlMode: boolean }) => string }} DomSerializer */
+
+/** @typedef {{ parse: (xml: string, options: { keepComments: boolean }) => ToolOutput }} Txml */
+
+/** @typedef {{ collapseContent: boolean }} XmlFormatterOptions */
+
+/** @typedef {{ (xml: string, options: XmlFormatterOptions): string, minify: (xml: string, options: XmlFormatterOptions) => string }} XmlFormatter */
+
+/** @typedef {{ multipass: boolean, plugins?: { name: string, params?: { overrides: Record<string, boolean> } }[] }} SvgoConfig */
+
+/** @typedef {{ optimize: (xml: string, config: SvgoConfig) => { data: string } }} Svgo */
+
+/**
+ * What `importPackage` reads of a manifest to find the ES-module entry.
+ * @typedef {{ exports?: string | Record<string, { import?: string, default?: string }>, module?: string, main?: string }} PackageManifest
+ */
+
+/**
+ * The packages `load` reads from the cache, and the manifests `importPackage`
+ * reads through it.
+ * @typedef {{ sax: Sax, saxes: Saxes, "@xmldom/xmldom": XmlDom, "fast-xml-parser": FastXmlParser, htmlparser2: Htmlparser2, txml: Txml, "xml-formatter": XmlFormatter, prettier: typeof import("prettier"), svgo: Svgo, "dom-serializer": DomSerializer, [manifest: `${string}/package.json`]: PackageManifest }} XmlPackages
+ */
+
+/**
+ * The ES-module-only packages `importPackage` reads, by their namespaces.
+ * @typedef {{ "@rgrove/parse-xml": { parseXml: ParseXml }, "@prettier/plugin-xml": { default: import("prettier").Plugin }, "minify-xml": { minify: (xml: string) => string } }} XmlModules
+ */
 
 const ROOT = path.resolve(__dirname, "..");
 const CACHE_NAME = "xml-tool-comparison";
 const CACHE = path.join(ROOT, "node_modules/.cache", CACHE_NAME);
 const MODULES = path.join(CACHE, "node_modules");
+/** @type {PackageLoader<XmlPackages>} */
 const load = loaderFor(CACHE);
 
 /**
@@ -100,8 +174,9 @@ const setup = () => installPackages(CACHE_NAME);
 /**
  * Import an ES-module-only package from the cache by the entry its own manifest
  * names: a bare specifier would resolve against this file, not the cache.
- * @param {string} name package name
- * @returns {Promise<EXPECTED_ANY>} its namespace
+ * @template {keyof XmlModules} K
+ * @param {K} name package name
+ * @returns {Promise<XmlModules[K]>} its namespace
  */
 const importPackage = (name) => {
 	const manifest = load(`${name}/package.json`);
@@ -289,7 +364,33 @@ const fixtures = async () => {
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack printer",
+		stage: "minify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				xml: true,
+				renderEmbeddedSource: builtinEmbeddedRenderer()
+			};
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				xml: true,
+				renderEmbeddedSource: builtinEmbeddedRenderer()
+			};
+			return (source) => processor.process(source, options).code;
+		}
+	},
 	{
 		name: "webpack",
 		stage: "parse",
@@ -372,13 +473,60 @@ const TOOLS = [
 	},
 	{
 		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const {
+				SourceProcessor: CopyProcessor
+			} = require("../lib/util/SourceProcessor");
+			const { grammar, A } = require("../lib/html/syntax").parser;
+
+			const { tree } = new SourceProcessor().process(source, {
+				tree: true,
+				xml: true
+			});
+			/** @type {import("../lib/html/syntax").SourceProcessor} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () => copier.process(source, { mode: "copy", xml: true }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { mode: "copy", xml: true }).code;
+		}
+	},
+	{
+		name: "webpack",
 		stage: "beautify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("beautify"), xml: true };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
 		create: () => (xml) => printXml(xml, "beautify")
 	},
 	{
 		// A round trip that reformats nothing: the floor the others are read against.
 		name: "@xmldom/xmldom (serialize)",
 		stage: "beautify",
+		prepare: (source) => {
+			const { DOMParser, XMLSerializer } = load("@xmldom/xmldom");
+			const tree = new DOMParser().parseFromString(source, "text/xml");
+			const serializer = new XMLSerializer();
+			return { run: () => serializer.serializeToString(tree) };
+		},
 		create: () => {
 			const { DOMParser, XMLSerializer } = load("@xmldom/xmldom");
 			return (xml) =>
@@ -496,20 +644,17 @@ const TOOLS = [
 				}).code;
 		}
 	},
-	...PRESETS.slice(6).map(([name, options]) => ({
-		name: `webpack (SVG ${name.slice(4)} cleanup)`,
-		stage: /** @type {const} */ ("minify"),
-		create: () => {
-			const renderEmbeddedSource = builtinEmbeddedRenderer();
-			return (/** @type {string} */ xml) =>
-				new SourceProcessor().process(xml, {
-					xml: true,
-					mode: "minify",
+	...PRESETS.slice(6)
+		.filter(([name]) => name !== "copy")
+		.map(([name, options]) => ({
+			name: `webpack (SVG ${name.slice(4)} cleanup)`,
+			stage: /** @type {const} */ ("minify"),
+			create: () =>
+				printerFor({
 					...options,
-					renderEmbeddedSource
-				}).code;
-		}
-	})),
+					renderEmbeddedSource: builtinEmbeddedRenderer()
+				})
+		})),
 	{
 		// SVG's own optimizer: it rewrites path data and drops what it deems
 		// editor noise, so it differs by design rather than by mistake.
@@ -575,7 +720,7 @@ const TOOLS = [
 				});
 		}
 	}
-];
+]);
 
 // A tool built for one vocabulary, whose output for any other document says
 // nothing about how it reads XML: svgo drops what an SVG renderer ignores.
@@ -585,12 +730,12 @@ const SVG_ONLY = new Set(["svgo", "svgo (multipass)", "svgo (preserve IDs)"]);
  * What a document says, read by a strict XML parser that shares nothing with
  * webpack's: every element and attribute, and the text with whitespace runs
  * collapsed — a minifier is allowed to reflow what sits between elements.
- * @param {EXPECTED_ANY} parseXml `@rgrove/parse-xml`'s `parseXml`
+ * @param {ParseXml} parseXml `@rgrove/parse-xml`'s `parseXml`
  * @param {string} xml a document
  * @returns {{ elements: Map<string, number>, attributes: Map<string, number>, text: string } | string} its fingerprint, or why the parser rejected it
  */
 const fingerprint = (parseXml, xml) => {
-	/** @type {EXPECTED_ANY} */
+	/** @type {ParseXmlNode} */
 	let document;
 	try {
 		document = parseXml(xml, { ignoreUndefinedEntities: true });
@@ -604,7 +749,7 @@ const fingerprint = (parseXml, xml) => {
 	/** @type {string[]} */
 	const text = [];
 	/**
-	 * @param {EXPECTED_ANY} node a parse-xml node
+	 * @param {ParseXmlNode} node a parse-xml node
 	 * @returns {void}
 	 */
 	const walk = (node) => {
@@ -638,6 +783,7 @@ const fingerprint = (parseXml, xml) => {
  * @returns {string[]} the entries the output has fewer of
  */
 const missing = (before, after) => {
+	/** @type {string[]} */
 	const out = [];
 	for (const [key, count] of before) {
 		const left = after.get(key) || 0;
@@ -702,7 +848,7 @@ const startOf = (name, attributes) =>
 /**
  * Character data, CDATA sections folded in. What sits outside the root element
  * is markup's whitespace, not character data (XML §2.1), so it is left out.
- * @param {TreeEvents} events the tree so far
+ * @param {InstanceType<typeof TreeEvents>} events the tree so far
  * @param {string} value the text
  */
 const textOf = (events, value) => {
@@ -751,9 +897,9 @@ const declaredEntities = (subset) => {
 /**
  * `@rgrove/parse-xml`'s document. It reads no DTD, so where it rejects a source
  * the source is read again with what the internal subset declares.
- * @param {EXPECTED_ANY} parseXml its `parseXml`
+ * @param {ParseXml} parseXml its `parseXml`
  * @param {string} xml a document
- * @returns {EXPECTED_ANY} the document
+ * @returns {ParseXmlNode} the document
  */
 const parseXmlDocument = (parseXml, xml) => {
 	try {
@@ -762,15 +908,13 @@ const parseXmlDocument = (parseXml, xml) => {
 			preserveDocumentType: true
 		});
 	} catch (error) {
-		/** @type {EXPECTED_ANY} */
+		/** @type {ParseXmlNode | undefined} */
 		let doctype;
 		try {
 			doctype = parseXml(xml, {
 				preserveDocumentType: true,
 				ignoreUndefinedEntities: true
-			}).children.find(
-				(/** @type {EXPECTED_ANY} */ node) => node.type === "doctype"
-			);
+			}).children.find((node) => node.type === "doctype");
 		} catch (_error) {
 			throw error;
 		}
@@ -801,14 +945,14 @@ const DOCTYPE_DIRECTIVE_REGEXP =
 
 /**
  * `@rgrove/parse-xml`'s tree, as the agreement column and relation read it.
- * @param {EXPECTED_ANY} parseXml its `parseXml`
+ * @param {ParseXml} parseXml its `parseXml`
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const parseXmlEvents = (parseXml, xml) => {
 	const events = new TreeEvents();
 	/**
-	 * @param {EXPECTED_ANY} node a parse-xml node
+	 * @param {ParseXmlNode} node a parse-xml node
 	 */
 	const walk = (node) => {
 		for (const child of node.children) {
@@ -838,7 +982,7 @@ const parseXmlEvents = (parseXml, xml) => {
 
 /**
  * @param {string} xml a document
- * @returns {Promise<TreeEvents>} what `@rgrove/parse-xml` reads it to
+ * @returns {Promise<InstanceType<typeof TreeEvents>>} what `@rgrove/parse-xml` reads it to
  */
 const parseXmlTree = async (xml) =>
 	parseXmlEvents((await importPackage(REFERENCE_PARSER)).parseXml, xml);
@@ -846,7 +990,7 @@ const parseXmlTree = async (xml) =>
 /**
  * webpack's tree, as the agreement column reads it.
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const webpackTree = (xml) => {
 	const events = new TreeEvents();
@@ -912,13 +1056,13 @@ const unquoted = (literal) =>
 /**
  * `@xmldom/xmldom`'s DOM, as the agreement column reads it.
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const xmldomTree = (xml) => {
 	const { DOMParser } = load("@xmldom/xmldom");
 	const events = new TreeEvents();
 	/**
-	 * @param {EXPECTED_ANY} node a DOM node
+	 * @param {XmlDomNode} node a DOM node
 	 */
 	const walk = (node) => {
 		for (let child = node.firstChild; child; child = child.nextSibling) {
@@ -959,13 +1103,13 @@ const xmldomTree = (xml) => {
 /**
  * htmlparser2's tree in `xmlMode`, as the agreement column reads it.
  * @param {string} xml a document
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const htmlparser2Tree = (xml) => {
 	const htmlparser2 = load("htmlparser2");
 	const events = new TreeEvents();
 	/**
-	 * @param {EXPECTED_ANY} node an htmlparser2 node
+	 * @param {Htmlparser2Node} node an htmlparser2 node
 	 */
 	const walk = (node) => {
 		for (const child of node.children) {
@@ -1069,7 +1213,7 @@ const EXPECTED = [];
  * what they break. Nothing is installed; `agreement` reads against the
  * reference where the corpus brought it.
  * @param {(text: string) => void} write receives the report
- * @param {EXPECTED_ANY=} parseXml the reference's `parseXml`, when installed
+ * @param {ParseXml=} parseXml the reference's `parseXml`, when installed
  * @returns {Promise<number>} how many distinct findings it named
  */
 const invariants = async (write, parseXml) => {
@@ -1218,7 +1362,7 @@ const reportInvariants = async () => {
 	process.stdout.write(
 		"\ninvariants — what the parser and printer owe their own output\n"
 	);
-	/** @type {EXPECTED_ANY} */
+	/** @type {ParseXml | undefined} */
 	let parseXml;
 	try {
 		({ parseXml } = await importPackage(REFERENCE_PARSER));
@@ -1260,84 +1404,48 @@ const main = async () => {
 						)} elements`
 			}\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) {
+		const tools = comparisonTools(
+			STAGES.filter(wantedStage).flatMap((stage) => toolsFor(stage, xml))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader(REFERENCE_PARSER));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, xml);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
 				continue;
 			}
-
-			const tools = toolsFor(stage, xml);
-			if (tools.length === 0) continue;
-			process.stdout.write(
-				stage === "parse"
-					? `  ${"parse".padEnd(40)}${"ms".padStart(8)}${"cpu".padStart(
-							7
-						)}${"peak".padStart(9)}   agrees with ${REFERENCE_PARSER}\n`
-					: `  ${stage.padEnd(40)}${"out".padStart(10)}${"gzip".padStart(
-							9
-						)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-							9
-						)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-							8
-						)}${"2nd".padStart(7)}   differs\n`
-			);
-			for (const tool of tools) {
-				const result = await measureInWorker(__filename, stage, tool.name, xml);
-				if ("error" in result) {
-					// A tool rejecting the document outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(40)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(40) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agrees(tool.name)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const code = /** @type {string} */ (result.code);
-				const after = fingerprint(parseXml, code);
-				/** @type {string[]} */
-				const notes = [];
-				if (typeof after === "string") {
-					if (typeof before !== "string") {
-						notes.push(`not well-formed: ${after}`);
-					}
-				} else if (typeof before !== "string") {
-					notes.push(
-						...missing(before.elements, after.elements).map(
-							(entry) => `<${entry}`
-						),
-						...missing(before.attributes, after.attributes)
-					);
-					if (before.text !== after.text) notes.push("text");
-				}
-				const out = await compress(Buffer.from(code));
+			if (stage === "parse") {
 				process.stdout.write(
-					`  ${
-						tool.name.padEnd(40) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")}\n`
+					await comparisonRow(tool, result, await agrees(tool.name))
 				);
-				process.stdout.write(formatProfile(result));
+				continue;
 			}
+			const code = /** @type {string} */ (result.code);
+			const after = fingerprint(parseXml, code);
+			/** @type {string[]} */
+			const notes = [];
+			if (typeof after === "string") {
+				if (typeof before !== "string") {
+					notes.push(`not well-formed: ${after}`);
+				}
+			} else if (typeof before !== "string") {
+				notes.push(
+					...missing(before.elements, after.elements).map(
+						(entry) => `<${entry}`
+					),
+					...missing(before.attributes, after.attributes)
+				);
+				if (before.text !== after.text) notes.push("text");
+			}
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")
+				)
+			);
 		}
 	}
 };
@@ -1358,7 +1466,7 @@ const reportInvariantsOnly = async () => {
 // it is named, so reading the dispatch is reading the whole table. `--setup`
 // installs the fixtures and stops, without paying for the comparison.
 const RUNNERS = new Map(
-	/** @type {[string, () => Promise<unknown>][]} */ ([
+	/** @type {[string, () => Promise<string | void>][]} */ ([
 		["--measure", measure.bind(null, TOOLS)],
 		["--setup", setup],
 		["--invariants", reportInvariantsOnly]
@@ -1368,7 +1476,7 @@ const RUNNERS = new Map(
 /**
  * Runs the entry point the mode names, defaulting to the whole comparison.
  * @param {string=} mode which entry point to run
- * @returns {Promise<unknown>} what that entry point resolves to
+ * @returns {Promise<string | void>} what that entry point resolves to: the cache directory for `--setup`, nothing otherwise
  */
 const runMode = (mode = "") => (RUNNERS.get(mode) || main)();
 

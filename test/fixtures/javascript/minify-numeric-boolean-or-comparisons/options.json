@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"ecma": 2020,
+		"module": false,
+		"behavior": true
+	}
+]

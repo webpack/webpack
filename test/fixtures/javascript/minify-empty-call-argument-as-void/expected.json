@@ -1,10 +1,18 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "u=console.log,e={b:1},s=2;function n(){return[3]}u(void e.b),u(v",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+		"why": "known gap: a call of a function written in place, printed as the value it returns, keeps the parentheses a call's place may need"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(){`${e}`}()",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: the no-return function containing a template conversion stays called in the first output; a second pass replaces that call with void while preserving the conversion"
 	}
 ]

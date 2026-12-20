@@ -1,0 +1,1 @@
+(()=>{let events=[];class Base{}function test(){events.push("test");return true}class Outer extends Base{constructor(){(()=>{test()?this.k=1:this.k=2;super()})()}}try{new Outer}catch(error){events.push(error.name)}console.log(events.join(","))})();

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "=17;",
+		"presets": [
+			"default"
+		],
+		"why": "Discarding the unused object keeps its computed key's relation already printed as a used value. Reanalysis shortens the unread relation while preserving operand conversion."
+	}
+]

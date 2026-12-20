@@ -18,6 +18,6 @@ it("loads a dynamically imported CSS chunk on both web and node", async () => {
 		// node: the emitted CSS file is read and collected for SSR retrieval
 		const registry = collectedCss();
 		expect(registry).toBeTruthy();
-		expect(Object.values(registry).join("\n")).toContain("color: red");
+		expect(Object.values(registry).join("\n")).toMatch(/color:\s*red/);
 	}
 });

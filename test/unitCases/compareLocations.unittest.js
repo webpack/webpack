@@ -109,13 +109,15 @@ describe("compareLocations", () => {
 			expect(
 				compareLocations(
 					createLocation(),
-					/** @type {DependencyLocation} */ (/** @type {unknown} */ (123))
+					// @ts-expect-error not a location, on purpose
+					123
 				)
 			).toBe(1);
 			expect(
 				compareLocations(
 					createLocation(),
-					/** @type {DependencyLocation} */ (/** @type {unknown} */ ("alpha"))
+					// @ts-expect-error not a location, on purpose
+					"alpha"
 				)
 			).toBe(1);
 		});
@@ -123,13 +125,15 @@ describe("compareLocations", () => {
 		it("returns -1 when the first parameter is not an object and the second parameter is", () => {
 			expect(
 				compareLocations(
-					/** @type {DependencyLocation} */ (/** @type {unknown} */ (123)),
+					// @ts-expect-error not a location, on purpose
+					123,
 					createLocation()
 				)
 			).toBe(-1);
 			expect(
 				compareLocations(
-					/** @type {DependencyLocation} */ (/** @type {unknown} */ ("alpha")),
+					// @ts-expect-error not a location, on purpose
+					"alpha",
 					createLocation()
 				)
 			).toBe(-1);
@@ -138,8 +142,9 @@ describe("compareLocations", () => {
 		it("returns 0 when both the first parameter and the second parameter are not objects", () => {
 			expect(
 				compareLocations(
-					/** @type {DependencyLocation} */ (/** @type {unknown} */ (123)),
-					/** @type {DependencyLocation} */ (/** @type {unknown} */ (456))
+					// @ts-expect-error not a location, on purpose
+					123,
+					456
 				)
 			).toBe(0);
 		});

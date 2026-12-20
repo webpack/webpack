@@ -22,7 +22,10 @@ module.exports = {
 		fragment: "./fragment.html",
 		index: "./index.html",
 		base: "./base.html",
-		"ignored-base": "./ignored-base.html"
+		"ignored-base": "./ignored-base.html",
+		// A page whose request has a query can't be told apart by its path.
+		query: "./query.html?v=1",
+		"only-self": "./only-self.html"
 	},
 	output: {
 		filename: "[name].js",

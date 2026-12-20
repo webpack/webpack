@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"sourceType": "script"
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"format": {
+			"comments": false
+		},
+		"sourceType": "script"
+	}
+]

@@ -1,0 +1,1 @@
+var n=function named(){return named===n},g=function*(){yield 3},d=function(a,a){return a},a=function(await){return await},b=function(yield){return yield};console.log(n(),g().next().value,d(1,2),a(3),b(4))

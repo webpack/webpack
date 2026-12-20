@@ -1077,17 +1077,40 @@ const fromTypeNode = (node, known, spoken = 0) => {
 			named.every(
 				(branch) => Array.isArray(branch.enum) && !branch.description
 			);
-		const union = plain
-			? {
-					// Every branch of a `plain` union states an `enum`.
-					enum: named.flatMap(
-						(branch) => /** @type {JSONSchema7Type[]} */ (branch.enum)
-					)
-				}
-			: { anyOf: named };
-		return absent
-			? { ...union, undefinedAsNull: true, tsType: toTsType(node, known) }
-			: union;
+		if (!absent) {
+			return plain
+				? {
+						// Every branch of a `plain` union states an `enum`.
+						enum: named.flatMap(
+							(branch) => /** @type {JSONSchema7Type[]} */ (branch.enum)
+						)
+					}
+				: { anyOf: named };
+		}
+		// WHY: schema-utils writes `null` for `undefined` only when the schema
+		// that carries `undefinedAsNull` is an `enum` with `null` and annotation
+		// keys alone. A definition also states `cli` / `tsType` / a description,
+		// so the keyword sits on a nested `{ enum: [null] }` and the other
+		// literals stay a sibling `enum` the parent `anyOf` still names.
+		const literals = plain
+			? named.flatMap(
+					(branch) => /** @type {JSONSchema7Type[]} */ (branch.enum)
+				)
+			: undefined;
+		const withoutNull = literals
+			? literals.filter((value) => value !== null)
+			: undefined;
+		return {
+			anyOf: plain
+				? [
+						{ enum: [null], undefinedAsNull: true },
+						...(withoutNull && withoutNull.length > 0
+							? [{ enum: withoutNull }]
+							: [])
+					]
+				: named,
+			tsType: toTsType(node, known)
+		};
 	}
 	if (ts.isArrayTypeNode(node)) {
 		// WHY: an array and its item share one comment position, so what the array
@@ -1226,7 +1249,8 @@ const fromMembers = (members, known, head) => {
 		head.additionalProperties === true ? undefined : false;
 	for (const member of members) {
 		if (ts.isIndexSignatureDeclaration(member)) {
-			const valueType = /** @type {ts.TypeNode} */ (member.type);
+			/** @type {ts.TypeNode} */
+			const valueType = member.type;
 			if (
 				valueType.kind === ts.SyntaxKind.AnyKeyword ||
 				valueType.kind === ts.SyntaxKind.UnknownKeyword ||
@@ -1848,9 +1872,8 @@ const main = async () => {
 	 * @returns {Promise<void>} once it has been reported, and written when asked
 	 */
 	const hold = async (schemaFile, generated) => {
-		const committed = /** @type {Schema} */ (
-			JSON.parse(fs.readFileSync(schemaFile, "utf8"))
-		);
+		/** @type {Schema} */
+		const committed = JSON.parse(fs.readFileSync(schemaFile, "utf8"));
 		const name = path.relative(SCHEMAS_DIRECTORY, schemaFile);
 		if (!write && !deepEqual(committed, generated)) {
 			const differences = findDifferences(committed, generated);

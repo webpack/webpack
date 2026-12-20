@@ -1,0 +1,4 @@
+@value order: base;
+@layer order;
+@import "./plain.css";
+.value { color: red; }

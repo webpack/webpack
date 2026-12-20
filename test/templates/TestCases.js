@@ -1,6 +1,9 @@
 "use strict";
 
-/** @import { Configuration, Compiler, Stats } from "../../" */
+/** @import { Configuration, Compiler, FileCacheOptions, Stats } from "../../" */
+/** @import { Args } from "../../lib/logging/Logger.js" */
+/** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
+/** @import { ModuleScope } from "../harness/runner/index.js" */
 
 require("../helpers/warmup-webpack");
 
@@ -13,27 +16,28 @@ require("../helpers/warmup-webpack");
  * @property {boolean=} module module
  * @property {boolean=} minimize minimize
  * @property {string | false=} devtool devtool
- * @property {EXPECTED_ANY=} cache cache
- * @property {EXPECTED_ANY=} snapshot snapshot
- * @property {EXPECTED_ANY=} optimization optimization
+ * @property {FileCacheOptions=} cache cache
+ * @property {Configuration["snapshot"]=} snapshot snapshot
+ * @property {Configuration["optimization"]=} optimization optimization
  * @property {string[]=} deprecations expected deprecations
- * @property {EXPECTED_ANY[]=} plugins plugins
+ * @property {Configuration["plugins"]=} plugins plugins
  */
 /**
  * @typedef {object} TestConfig
- * @property {((i: EXPECTED_ANY, options: EXPECTED_ANY) => string)=} findBundle
+ * @property {((i: number, options: Configuration) => string)=} findBundle
  * @property {number=} timeout
  * @property {number=} cachedTimeout
  * @property {boolean=} noTests
- * @property {((scope: EXPECTED_ANY, options: EXPECTED_ANY) => void)=} moduleScope
+ * @property {((scope: ModuleScope, options: Configuration) => void)=} moduleScope
  */
 
 const path = require("path");
 const fs = require("graceful-fs");
-/** @type {{ sync: (p: string) => void, (p: string, cb: (err: EXPECTED_ANY) => void): void }} */
+/** @type {{ sync: (p: string) => void, (p: string, cb: (err: Error | null | undefined) => void): void }} */
 const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const captureStdio = require("../helpers/captureStdio");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -57,7 +61,7 @@ const categories = fs.readdirSync(casesPath).map((cat) => ({
 /**
  * @param {string[]} appendTarget log collector
  * @param {string[]} appendErrors warn/error collector
- * @returns {EXPECTED_ANY} logger object
+ * @returns {LoggerConsole} logger object
  */
 const createLogger = (appendTarget, appendErrors) => ({
 	log: (/** @type {string} */ l) => {
@@ -66,8 +70,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	debug: (/** @type {string} */ l) => {
 		appendTarget.push(l)
 	},
-	trace: (/** @type {string} */ l) => {
-		appendTarget.push(l)
+	/**
+	 * @param {string=} l message, which the logger's `trace()` leaves out
+	 */
+	trace: (l) => {
+		appendTarget.push(/** @type {string} */ (l))
 	},
 	info: (/** @type {string} */ l) => {
 		appendTarget.push(l)
@@ -75,11 +82,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	// Collect warn/error separately: every infrastructure warning/error must be
 	// declared in the case's infrastructure-log.js or the test fails, so a cache
 	// store/restore failure can't slip through unnoticed.
-	warn: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	warn: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.warn(l, ...args);
 	},
-	error: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	error: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.error(l, ...args);
 	},
@@ -92,6 +99,182 @@ const createLogger = (appendTarget, appendErrors) => ({
 	clear: () => {},
 	status: () => {}
 });
+
+/**
+ * The options a `cases/` case builds with under one suite.
+ * @param {SuiteConfig} config the suite
+ * @param {string} categoryName the case's category
+ * @param {string} testName the case
+ * @param {string} outputDirectory where it emits
+ * @param {string} cacheDirectory where a suite with a filesystem cache keeps it
+ * @param {Console=} cacheLogger where that cache logs, when the suite has one
+ * @returns {Configuration} the options
+ */
+const createOptions = (
+	config,
+	categoryName,
+	testName,
+	outputDirectory,
+	cacheDirectory,
+	cacheLogger
+) => {
+	const MinimizerPlugin = require("minimizer-webpack-plugin");
+
+	// cases read `Function#name`, which only a production build may change
+	// cspell:ignore fnames, classnames
+	/** @type {{ compress: { keep_fnames: boolean, keep_classnames: boolean }, mangle: { keep_fnames: boolean, keep_classnames: boolean }, ecma?: number } | undefined} */
+	const minimizerOptions = process.env.WEBPACK_TEST_MINIMIZE
+		? {
+				compress: { keep_fnames: true, keep_classnames: true },
+				mangle: { keep_fnames: true, keep_classnames: true }
+			}
+		: undefined;
+	const minimizerForTesting = new MinimizerPlugin({
+		minify: require("../../lib/javascript/jsMinify"),
+		...(minimizerOptions && { minimizerOptions }),
+		parallel: false
+	});
+	const options = /** @type {Configuration} */ ({
+		context: casesPath,
+		entry: `./${categoryName}/${testName}/`,
+		target: config.target || "async-node",
+		devtool: config.devtool,
+		mode: config.mode || "none",
+		optimization: config.mode
+			? {
+					emitOnErrors: true,
+					minimizer: [minimizerForTesting],
+					...config.optimization,
+					...(process.env.WEBPACK_TEST_MINIMIZE && { minimize: true })
+				}
+			: {
+					removeAvailableModules: true,
+					removeEmptyChunks: true,
+					mergeDuplicateChunks: true,
+					flagIncludedChunks: true,
+					sideEffects: true,
+					providedExports: true,
+					usedExports: true,
+					mangleExports: true,
+					emitOnErrors: true,
+					concatenateModules: false,
+					moduleIds: "size",
+					chunkIds: "size",
+					minimizer: [minimizerForTesting],
+					...config.optimization,
+					...(process.env.WEBPACK_TEST_MINIMIZE && { minimize: true })
+				},
+		performance: {
+			hints: false
+		},
+		node: {
+			__dirname: "mock",
+			__filename: "mock"
+		},
+		cache: config.cache && {
+			cacheDirectory,
+			...config.cache
+		},
+		output: {
+			pathinfo: "verbose",
+			path: outputDirectory,
+			module: Boolean(config.module),
+			filename: config.module ? "bundle.mjs" : "bundle.js",
+			// generated runtime runs in this Node.js process; avoid `?.` on
+			// Node < 14 and `Object.hasOwn` on Node < 16.9
+			...(!(supportsOptionalChaining() && supportsObjectHasOwn()) && {
+						environment: {
+							...(!supportsOptionalChaining() && { optionalChaining: false }),
+							...(!supportsObjectHasOwn() && { hasOwn: false })
+						}
+					})
+		},
+		resolve: {
+			modules: ["web_modules", "node_modules"],
+			mainFields: [
+				"webpack",
+				"browser",
+				"web",
+				"browserify",
+				["jam", "main"],
+				"main"
+			],
+			aliasFields: ["browser"],
+			extensions: [".webpack.js", ".web.js", ".js", ".json"]
+		},
+		resolveLoader: {
+			modules: [
+				"web_loaders",
+				"web_modules",
+				"node_loaders",
+				"node_modules"
+			],
+			mainFields: ["webpackLoader", "webLoader", "loader", "main"],
+			extensions: [
+				".webpack-loader.js",
+				".web-loader.js",
+				".loader.js",
+				".js"
+			]
+		},
+		module: {
+			rules: [
+				{
+					test: /\.coffee$/,
+					loader: "coffee-loader"
+				},
+				{
+					test: /\.pug/,
+					loader: "@webdiscus/pug-loader"
+				},
+				{
+					test: /\.wat$/i,
+					loader: "wast-loader",
+					type: "webassembly/async"
+				}
+			]
+		},
+		plugins: [
+			...(config.plugins || []),
+			/** @this {Compiler} */
+			function testCasesTest() {
+				this.hooks.compilation.tap(
+					"TestCasesTest", (compilation) => {
+						for (const hook of /** @type {const} */ ([
+							"optimize",
+							"optimizeModules",
+							"optimizeChunks",
+							"afterOptimizeTree",
+							"afterOptimizeAssets"
+						])) {
+							compilation.hooks[hook].tap("TestCasesTest", () =>
+								compilation.checkConstraints()
+							);
+						}
+					}
+				);
+			}
+		],
+		experiments: {
+			asyncWebAssembly: true,
+			topLevelAwait: true,
+			backCompat: false,
+			// These cases use inline `!css-loader!`/loaders, not the built-in
+			// css/html types; pin them off so the "auto" defaults don't apply.
+			css: false,
+			html: false,
+			// Keep the default resolver behavior these cases assert (no `.ts`
+			// extensionAlias) by pinning the "auto" typescript default off too.
+			typescript: false
+		},
+		infrastructureLogging: config.cache && {
+			debug: true,
+			console: /** @type {Console} */ (cacheLogger)
+		}
+	});
+	if (minimizerOptions) capMinimizeEcma(options, minimizerOptions);
+	return options;
+};
 
 /**
  * @param {SuiteConfig} config suite config
@@ -117,7 +300,14 @@ const describeCases = (config) => {
 				const tests = category.tests.filter((test) => {
 					const testDirectory = path.join(casesPath, category.name, test);
 					const filterPath = path.join(testDirectory, "test.filter.js");
-					if (fs.existsSync(filterPath) && !require(filterPath)(config)) {
+					if (
+						fs.existsSync(filterPath) &&
+						!require(filterPath)(
+							process.env.WEBPACK_TEST_MINIMIZE
+								? { ...config, minimize: true }
+								: config
+						)
+					) {
 						// eslint-disable-next-line jest/no-disabled-tests
 						describe.skip(test, () => {
 							it("filtered", () => {});
@@ -155,7 +345,13 @@ const describeCases = (config) => {
 						let testConfig = {
 							findBundle(_, options) {
 								const ext = path.extname(
-									parseResource(options.output.filename).path
+									parseResource(
+										/** @type {string} */ (
+											/** @type {NonNullable<Configuration["output"]>} */ (
+												options.output
+											).filename
+										)
+									).path
 								);
 								return `./bundle${ext}`;
 							}
@@ -166,150 +362,19 @@ const describeCases = (config) => {
 							testConfig = { ...testConfig, ...require(testConfigPath) };
 						}
 
-						const MinimizerPlugin = require("minimizer-webpack-plugin");
-
-						const minimizerForTesting = new MinimizerPlugin({
-							minify: require("../../lib/javascript/jsMinify"),
-							parallel: false
-						});
 						/** @type {Configuration} */
-						let options = /** @type {Configuration} */ ({
-							context: casesPath,
-							entry: `./${category.name}/${testName}/`,
-							target: config.target || "async-node",
-							devtool: config.devtool,
-							mode: config.mode || "none",
-							optimization: config.mode
-								? {
-										emitOnErrors: true,
-										minimizer: [minimizerForTesting],
-										...config.optimization
-									}
-								: {
-										removeAvailableModules: true,
-										removeEmptyChunks: true,
-										mergeDuplicateChunks: true,
-										flagIncludedChunks: true,
-										sideEffects: true,
-										providedExports: true,
-										usedExports: true,
-										mangleExports: true,
-										emitOnErrors: true,
-										concatenateModules: false,
-										moduleIds: "size",
-										chunkIds: "size",
-										minimizer: [minimizerForTesting],
-										...config.optimization
-									},
-							performance: {
-								hints: false
-							},
-							node: {
-								__dirname: "mock",
-								__filename: "mock"
-							},
-							cache: config.cache && {
-								cacheDirectory,
-								...config.cache
-							},
-							output: {
-								pathinfo: "verbose",
-								path: outputDirectory,
-								module: Boolean(config.module),
-								filename: config.module ? "bundle.mjs" : "bundle.js",
-								// generated runtime runs in this Node.js process; avoid `?.` on
-								// Node < 14 and `Object.hasOwn` on Node < 16.9
-								...(!(supportsOptionalChaining() && supportsObjectHasOwn()) && {
-											environment: {
-												...(!supportsOptionalChaining() && { optionalChaining: false }),
-												...(!supportsObjectHasOwn() && { hasOwn: false })
-											}
-										})
-							},
-							resolve: {
-								modules: ["web_modules", "node_modules"],
-								mainFields: [
-									"webpack",
-									"browser",
-									"web",
-									"browserify",
-									["jam", "main"],
-									"main"
-								],
-								aliasFields: ["browser"],
-								extensions: [".webpack.js", ".web.js", ".js", ".json"]
-							},
-							resolveLoader: {
-								modules: [
-									"web_loaders",
-									"web_modules",
-									"node_loaders",
-									"node_modules"
-								],
-								mainFields: ["webpackLoader", "webLoader", "loader", "main"],
-								extensions: [
-									".webpack-loader.js",
-									".web-loader.js",
-									".loader.js",
-									".js"
-								]
-							},
-							module: {
-								rules: [
-									{
-										test: /\.coffee$/,
-										loader: "coffee-loader"
-									},
-									{
-										test: /\.pug/,
-										loader: "@webdiscus/pug-loader"
-									},
-									{
-										test: /\.wat$/i,
-										loader: "wast-loader",
-										type: "webassembly/async"
-									}
-								]
-							},
-							plugins: [
-								...(config.plugins || []),
-								/** @this {Compiler} */
-								function testCasesTest() {
-									this.hooks.compilation.tap(
-										"TestCasesTest",
-										(/** @type {EXPECTED_ANY} */ compilation) => {
-											for (const hook of [
-												"optimize",
-												"optimizeModules",
-												"optimizeChunks",
-												"afterOptimizeTree",
-												"afterOptimizeAssets"
-											]) {
-												compilation.hooks[hook].tap("TestCasesTest", () =>
-													compilation.checkConstraints()
-												);
-											}
-										}
-									);
-								}
-							],
-							experiments: {
-								asyncWebAssembly: true,
-								topLevelAwait: true,
-								backCompat: false,
-								// These cases use inline `!css-loader!`/loaders, not the built-in
-								// css/html types; pin them off so the "auto" defaults don't apply.
-								css: false,
-								html: false,
-								// Keep the default resolver behavior these cases assert (no `.ts`
-								// extensionAlias) by pinning the "auto" typescript default off too.
-								typescript: false
-							},
-							infrastructureLogging: config.cache && {
-								debug: true,
-								console: createLogger(infraStructureLog, infraStructureErrors)
-							}
-						});
+						let options = createOptions(
+							config,
+							category.name,
+							testName,
+							outputDirectory,
+							cacheDirectory,
+							config.cache
+								? /** @type {Console} */ (
+										createLogger(infraStructureLog, infraStructureErrors)
+									)
+								: undefined
+						);
 
 						beforeAll((done) => {
 							rimraf(cacheDirectory, done);
@@ -319,8 +384,13 @@ const describeCases = (config) => {
 						const cleanups = [];
 
 						afterAll(() => {
-							options = /** @type {EXPECTED_ANY} */ (undefined);
-							testConfig = /** @type {EXPECTED_ANY} */ (undefined);
+							// the suite is over: release what the case held
+							options = /** @type {Configuration} */ (
+								/** @type {Configuration | undefined} */ (undefined)
+							);
+							testConfig = /** @type {TestConfig} */ (
+								/** @type {TestConfig | undefined} */ (undefined)
+							);
 							for (const fn of cleanups) fn();
 						});
 
@@ -328,7 +398,9 @@ const describeCases = (config) => {
 							it(
 								`${testName} should pre-compile to fill disk cache (1st)`,
 								(done) => {
-									const output = /** @type {EXPECTED_ANY} */ (options.output);
+									const output = /** @type {NonNullable<Configuration["output"]>} */ (
+										options.output
+									);
 									const oldPath = output.path;
 									output.path = path.join(
 										/** @type {string} */ (output.path),
@@ -374,7 +446,9 @@ const describeCases = (config) => {
 							it(
 								`${testName} should pre-compile to fill disk cache (2nd)`,
 								(done) => {
-									const output2 = /** @type {EXPECTED_ANY} */ (options.output);
+									const output2 = /** @type {NonNullable<Configuration["output"]>} */ (
+										options.output
+									);
 									const oldPath = output2.path;
 									output2.path = path.join(
 										/** @type {string} */ (output2.path),
@@ -554,9 +628,10 @@ const describeCases = (config) => {
 									if (testConfig.moduleScope) {
 										testConfig.moduleScope(runner._moduleScope, options);
 									}
-									const runnerRequire = /** @type {EXPECTED_ANY} */ (
-										runner.require
-									);
+									const runnerRequire =
+										/** @type {TestRunner["require"] & { webpackTestSuiteRequire?: boolean }} */ (
+											runner.require
+										);
 									runnerRequire.webpackTestSuiteRequire = true;
 								},
 								getBundlePaths: (i, options) =>
@@ -582,6 +657,8 @@ const describeCases = (config) => {
 	});
 };
 
+// eslint-disable-next-line jest/no-export
+module.exports.createOptions = createOptions;
 // eslint-disable-next-line jest/no-export
 module.exports.describeCases = describeCases;
 // eslint-disable-next-line jest/no-export

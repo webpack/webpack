@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes the emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "var c=4;(l=c)!=null||e(),(l=c=null)!=nul",
+		"presets": [
+			"default"
+		],
+		"why": "A later pass propagates the remaining local literal binding through assignments into the observable global binding and removes the local declaration."
+	}
+]

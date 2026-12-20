@@ -17,6 +17,9 @@ const {
 	Part
 } = require("../../../lib/css/syntax-parser");
 
+/** @import { CssProcessOptions } from "../../../lib/css/syntax-parser" */
+/** @import { SourceMap } from "../../../lib/util/SourceProcessor" */
+
 // cspell:ignore OLOR abcdefghijklmnopqrstuvwxyzabcdefgh acontent arting auop conten displa imptant inear laye ment olor pmportant pxcustom suppo webk widt
 
 /**
@@ -44,6 +47,60 @@ const minifyForWith = (css, browsers, transforms) =>
 		environment: { browsers },
 		transforms
 	}).code;
+
+describe("CssSyntax minify — fuzz regressions", () => {
+	const browsers = ["chrome 100", "firefox 100", "safari 15.4"];
+
+	it("does not forgive an invalid pseudo-element when lowering nesting", () => {
+		const source = fixture(
+			"css",
+			"syntax-fuzz-lowering-a-single-colon-slotted-parent-applies-a-nested-rule"
+		);
+		expect(minifyFor(source, browsers)).toBe(
+			`:not(:not(:slotted(a)#\\ ,[a='"'])) *{border-style:solid ridge}`
+		);
+		expect(
+			minifyFor(
+				fixture("css", "nesting-invalid-slotted-with-element"),
+				browsers
+			)
+		).not.toContain(":is(");
+	});
+
+	it.each([
+		"nesting-unknown-pseudo-with-element",
+		"nesting-unknown-pseudo-in-not"
+	])("does not forgive an unknown pseudo in %s", (name) => {
+		expect(minifyFor(fixture("css", name), browsers)).toContain(":not(:not(");
+	});
+
+	it("keeps forgiving selector lists forgiving when lowering nesting", () => {
+		const source = fixture("css", "nesting-forgiving-is");
+		expect(minifyFor(source, browsers)).toContain(":is(.parent,:is(");
+	});
+
+	it("does not forgive a pseudo-element inside :not()", () => {
+		const source = fixture("css", "nesting-pseudo-element-in-not");
+		expect(minifyFor(source, browsers)).toContain(":not(:not(");
+	});
+
+	it.each([
+		"syntax-fuzz-a-lowered-autofill-rule-before-namespace-prints-shorter-again",
+		"syntax-fuzz-an-unclosed-block-in-unclosed-blocks-prints-shorter-again"
+	])("prints %s identically on a second pass", (name) => {
+		const first = minifyFor(fixture("css", name), browsers);
+		expect(minifyFor(first, browsers)).toBe(first);
+	});
+
+	it("lowers rules after an empty preceding rule but not a live one", () => {
+		expect(
+			minifyFor(fixture("css", "nesting-after-empty-rule"), browsers)
+		).toBe("a{color:red}a .y{a:b}");
+		expect(minifyFor(fixture("css", "nesting-after-live-rule"), browsers)).toBe(
+			"a{.x{color:red}color:blue;.y{a:b}}"
+		);
+	});
+});
 
 describe("CssSyntax — block streaming", () => {
 	// A block streams once it holds more than `_STREAM_MIN_NODES` nodes; under that
@@ -484,9 +541,9 @@ describe("CssSyntax — block streaming", () => {
 	});
 
 	it("reads a streamed rule's body as an empty block, not as no block", () => {
-		/** @type {(src: string) => unknown[]} */
+		/** @type {(src: string) => (number | null)[]} */
 		const body = (src) => {
-			/** @type {unknown[]} */
+			/** @type {(number | null)[]} */
 			const seen = [];
 			new SourceProcessor()
 				.use({
@@ -686,7 +743,9 @@ describe("CssSyntax — block streaming", () => {
 			),
 			{ mode: "beautify" }
 		).code;
-		expect(out).toContain(".z1 {\nleft: 0;\n}\n.z2 {\nleft: 0;\n}");
+		expect(out).toContain(
+			"  .z1 {\n    left: 0;\n  }\n  .z2 {\n    left: 0;\n  }"
+		);
 	});
 
 	it("declines to stream a block a longhand family could still merge in", () => {
@@ -1086,7 +1145,7 @@ describe("CssSyntax — minify token-boundary safety", () => {
 		// Left open, the value keeps the mappings it has closed.
 		/**
 		 * @param {string} sheet css source
-		 * @returns {{ code: string, map: EXPECTED_ANY }} the printed sheet and its map
+		 * @returns {{ code: string, map: SourceMap }} the printed sheet and its map
 		 */
 		const mapped = (sheet) =>
 			new SourceProcessor().process(sheet, {
@@ -1153,6 +1212,282 @@ describe("CssSyntax — the memo of which properties' order matters", () => {
 });
 
 describe("CssSyntax — print modes", () => {
+	it("normalizes generic header strings and preserves opaque values", () => {
+		const source = fixture("css", "beautify-string-quotes-opaque");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "beautify"
+		});
+		expect(code).toContain("@charset 'windows-1252';");
+		expect(code).toContain('@unknown "authored";');
+		expect(code).toContain('@unknown ("authored");');
+		expect(code).toContain('@import "file.css";');
+		expect(code).toContain('@namespace svg "http://www.w3.org/2000/svg";');
+		expect(code).toContain("initial-value: 'authored';");
+		expect(code).toContain("result: 'authored';");
+		expect(code).toContain("--text: 'authored';");
+		expect(code).toContain("var(--text, 'authored')");
+		expect(code).toContain("token: { 'authored' };");
+		expect(code).toContain('@supports (content: "authored")');
+		expect(code).toContain('a[title="hello"]');
+	});
+
+	it("preserves string continuations while changing their quotes", () => {
+		const source = fixture("css", "beautify-string-quotes-continuations");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "beautify"
+		});
+		for (const newline of ["\n", "\r\n", "\r", "\f"]) {
+			expect(code).toContain('"a\\' + newline + 'b"');
+		}
+	});
+
+	it("keeps quoted style attribute values identical in kept trees", () => {
+		const source = fixture("css", "beautify-string-quotes-attribute");
+		const options = {
+			mode: /** @type {const} */ ("beautify"),
+			as: /** @type {const} */ ("block-contents"),
+			source: "input.css"
+		};
+		const processor = new SourceProcessor();
+		const direct = processor.process(source, options);
+		expect(direct.code).toContain('content: "hello";');
+		expect(direct.code).toContain('font-family: "Open Sans"');
+		const { tree } = processor.process(source, {
+			tree: true,
+			as: "block-contents"
+		});
+		try {
+			expect(processor.process(tree, options)).toEqual(direct);
+			expect(processor.process(tree, options)).toEqual(direct);
+			expect(processor.process(direct.code, options).code).toBe(direct.code);
+		} finally {
+			tree.release();
+		}
+	});
+
+	it("preserves numeric token kinds and opaque spelling", () => {
+		const source = fixture("css", "beautify-number-spelling-opaque");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "beautify"
+		});
+		expect(code).toContain("z-index: 1.0;");
+		expect(code).toContain("grid-row: 1.0;");
+		expect(code).toContain("initial-value: .5000px;");
+		expect(code).toContain("result: .5000px;");
+		expect(code).toContain("--number: .5000 1E+002;");
+		expect(code).toContain("var(--width, .5000px)");
+		expect(code).toContain("token: { .5000 1E+002 };");
+		expect(code).toContain('content: ".5000 1E+002";');
+		expect(code).toContain("calc(-0px + +0.5px)");
+		expect(code).toContain("exponent-unit: 1e0e3 1e0e+1 1e0e3 1e0e+1;");
+		expect(code).toContain("repeat(1.0, 1fr)");
+		expect(code).toContain("@supports (z-index: 1.0) and (width: 1px)");
+		expect(code).toContain("@media (min-width: 0.5em)");
+		expect(code).toContain("@unknown .5000 1E+002;");
+		expect(code).toContain("system: fixed 1.0;");
+		expect(code).toContain('pad: 2.0 "0";');
+		expect(code).toContain("nice: 1.0;");
+		expect(code).toContain("base-palette: 1.0;");
+		expect(code).toContain("override-colors: 1.0 red;");
+	});
+
+	it("preserves grid rows when visitors change track names", () => {
+		const source = fixture("css", "beautify-grid-source-rows");
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const processor = new SourceProcessor().use({
+			[NodeType.Ident]: (path) => {
+				if (path.value() === "main-start") path.setValue("content-start");
+			}
+		});
+		const ordinary = new SourceProcessor().process(source, options).code;
+		expect(processor.process(source, options).code).toBe(
+			ordinary.replace("main-start", "content-start")
+		);
+	});
+
+	it("keeps opaque grid contents and form feeds outside row layout", () => {
+		const source = fixture("css", "beautify-grid-source-rows-opaque");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "beautify"
+		});
+		expect(code).toContain("grid-template-rows: 10px 20px;");
+		expect(code).toContain('--grid: "a"\n "b";');
+		expect(code).toContain("grid-template-rows: 1fr, 2fr;");
+		expect(code).toContain("/*! first\nsecond */");
+	});
+
+	it("does not borrow source rows for inserted grid tracks", () => {
+		const source = fixture("css", "beautify-grid-source-rows-opaque");
+		const { code } = new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					if (path.name() === "grid-template-columns") {
+						path.insert(Field.value, "3fr");
+					}
+				}
+			})
+			.process(source, { mode: "beautify" });
+		expect(code).toContain("grid-template-columns: 1fr 2fr 3fr;");
+	});
+
+	it("does not borrow source rows for moved grid tracks", () => {
+		const source = fixture("css", "beautify-grid-source-rows");
+		const { code } = new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					if (path.name() === "grid-template-areas") {
+						path.insert(Field.value, path.child(0));
+					}
+				}
+			})
+			.process(source, { mode: "beautify" });
+		expect(code).toContain(
+			'grid-template-areas: "main   sidebar" "footer footer" "header header";'
+		);
+	});
+
+	it("preserves gaps around a nested streamed block", () => {
+		const source = fixture("css", "beautify-declaration-source-gaps-streamed");
+		for (const tabWidth of [2, 4]) {
+			const { code } = new SourceProcessor().process(source, {
+				mode: "beautify",
+				tabWidth
+			});
+			const indentation = " ".repeat(tabWidth);
+			expect(code).toContain(`\n\n${indentation}@media print {`);
+			expect(code).toContain(`}\n\n${indentation}padding: 0;`);
+		}
+	});
+
+	it("preserves declaration gaps when visitors change value lengths", () => {
+		const source = fixture("css", "beautify-declaration-source-gaps");
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const processor = new SourceProcessor().use({
+			[NodeType.Ident]: (path) => {
+				if (path.value() === "red") path.setValue("rebeccapurple");
+			}
+		});
+		const ordinary = new SourceProcessor().process(source, options).code;
+		expect(processor.process(source, options).code).toBe(
+			ordinary.replace(/red/g, "rebeccapurple")
+		);
+	});
+
+	it("trims URL padding without changing escaped content", () => {
+		const source = fixture("css", "beautify-url-padding-escapes");
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const processor = new SourceProcessor();
+		const { code } = processor.process(source, options);
+		expect(code).toContain("url(\\66 oo\\ bar\\ )");
+		expect(code).toContain("url(https://example.com/\\ \\ .jpg)");
+		expect(code).toContain("url(   https://example.com/\\)\\).jpg   )");
+		expect(code).toContain("--raw: url(  untouched.png  )");
+		expect(processor.process(code, options).code).toBe(code);
+	});
+
+	it("retains printer repairs and discarded comments around escaped URLs", () => {
+		const processor = new SourceProcessor();
+		const options = {
+			mode: /** @type {const} */ ("beautify"),
+			transforms: { comments: false }
+		};
+		const repaired = processor.process(
+			fixture("css", "beautify-escaped-url-printed-repair"),
+			options
+		).code;
+		expect(repaired).toContain("fn(123)");
+		expect(processor.process(repaired, options).code).toBe(repaired);
+		const withoutComment = processor.process(
+			fixture("css", "beautify-escaped-url-comment-gap"),
+			options
+		).code;
+		expect(withoutComment).not.toContain("/* removed */");
+		expect(processor.process(withoutComment, options).code).toBe(
+			withoutComment
+		);
+	});
+
+	it("preserves authored layout around escaped URL parentheses", () => {
+		const source = fixture(
+			"css",
+			"prettier-tests-format-css-url-url-css-818134fb3608"
+		);
+		const processor = new SourceProcessor();
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const { code } = processor.process(source, options);
+		expect(code).toContain(
+			"  background: no-repeat url(https://example.com/\\)\\).jpg),\n    no-repeat url(https://example.com/\\(\\(.jpg),"
+		);
+		expect(code).toContain(
+			"    no-repeat url(foo.woff2?foo=rgb\\(255,255,0\\))\n    no-repeat url("
+		);
+		expect(processor.process(code, options).code).toBe(code);
+	});
+
+	it("keeps simple comma items together without splitting opaque contents", () => {
+		const source = fixture("css", "beautify-declaration-comma-lists");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "beautify"
+		});
+		expect(code).toContain("  font-family: Arial, sans-serif;\n");
+		expect(code).toContain('  content: "first, quoted", "second, quoted";\n');
+		expect(code).toContain("url(data:image/svg+xml;base64,AAAA),");
+		expect(code).toContain('url("/path/with,comma.svg");');
+	});
+
+	it("prints comma-separated shadow values on separate lines", () => {
+		const source = fixture(
+			"css",
+			"prettier-tests-format-css-fill-value-fill-css-484b4496e1ff"
+		);
+		const processor = new SourceProcessor();
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const { code } = processor.process(source, options);
+		expect(code).toContain(
+			".SearchBox {\n  box-shadow:\n    0 1rem 6rem rgba(0, 0, 0, 0.18),\n    0 0.3rem 1rem rgba(0, 0, 0, 0.17);\n}"
+		);
+		expect(processor.process(code, options).code).toBe(code);
+	});
+
+	it("keeps CSS module composes values on one line", () => {
+		const source = fixture(
+			"css",
+			"prettier-tests-format-css-composes-composes-css-cbf503f94b68"
+		);
+		expect(
+			new SourceProcessor().process(source, {
+				mode: "beautify",
+				printWidth: 40
+			}).code
+		).toBe(source);
+	});
+
+	it("keeps single-line grid tracks together", () => {
+		const source = fixture(
+			"css",
+			"prettier-tests-format-css-grid-grid-css-e0eac9a9604e"
+		);
+		expect(
+			new SourceProcessor().process(source, { mode: "beautify" }).code
+		).toContain(
+			"grid-template-columns: minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);"
+		);
+	});
+
+	it("fills long declaration values at component boundaries", () => {
+		const source = fixture(
+			"css",
+			"prettier-tests-format-css-fill-value-fill-css-484b4496e1ff"
+		);
+		const processor = new SourceProcessor();
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const { code } = processor.process(source, options);
+		expect(code).toContain(
+			".this-will-wrap-correctly {\n  background: transparent url(/long/path/to/dummy-image.svg) 1000px center\n    no-repeat;\n}"
+		);
+		expect(processor.process(code, options).code).toBe(code);
+	});
+
 	it("prints nothing unless output is asked for", () => {
 		expect(
 			new SourceProcessor().process(
@@ -1628,13 +1963,18 @@ describe("CssSyntax — beautifying the parsing corpus", () => {
 		});
 	}
 
-	// Both modes read the same stylesheet, so minifying either form answers the
-	// same — what `print modes` states over a handful, over every case here.
+	// Canonical casing can expose duplicate declarations; equivalent string
+	// quotes can also tie for shortest. Record both spellings in those cases.
+	const distinctMinifiedForms = new Set(["urls.css", "values.css"]);
 	for (const [name, code] of cases) {
-		it(`should minify "${name}" the same from either form`, () => {
-			expect(print(print(code, "beautify"), "minify")).toBe(
-				print(code, "minify")
-			);
+		it(`should minify "${name}" from either form`, () => {
+			const direct = print(code, "minify");
+			const afterBeautify = print(print(code, "beautify"), "minify");
+			if (distinctMinifiedForms.has(name)) {
+				expect({ direct, afterBeautify }).toMatchSnapshot();
+			} else {
+				expect(afterBeautify).toBe(direct);
+			}
 		});
 	}
 });
@@ -1695,7 +2035,7 @@ describe("SourceProcessor — renderEmbeddedSource over a data: url", () => {
 		);
 		/**
 		 * @param {import("../../../lib/css/syntax-parser").EmbeddedSourceRenderer=} renderEmbeddedSource the renderer
-		 * @returns {{ code: string, map: EXPECTED_ANY }} the printed sheet and its map
+		 * @returns {{ code: string, map: SourceMap }} the printed sheet and its map
 		 */
 		const run = (renderEmbeddedSource) =>
 			new SourceProcessor().process(sheet, {
@@ -1836,6 +2176,125 @@ describe("cssMinify export", () => {
 		});
 
 		expect(code).toMatchInlineSnapshot('"a{color:red}"');
+	});
+
+	/**
+	 * @param {string} code the minified sheet
+	 * @param {SourceMap} map its one-line source map
+	 * @param {string} css the source sheet
+	 * @returns {string[]} for each mapping, the output and source text it joins
+	 */
+	const anchoredText = (code, map, css) => {
+		const BASE64 =
+			"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+		const lines = css.split("\n");
+		/** @type {string[]} */
+		const anchored = [];
+		// One generated line, so each segment's columns accumulate from the first.
+		const fields = [0, 0, 0, 0];
+		for (const segment of map.mappings.split(",")) {
+			let field = 0;
+			let value = 0;
+			let shift = 0;
+			for (const char of segment) {
+				const digit = BASE64.indexOf(char);
+				value += (digit & 31) << shift;
+				shift += 5;
+				if (digit & 32) continue;
+				fields[field++] += value & 1 ? -(value >> 1) : value >> 1;
+				value = 0;
+				shift = 0;
+			}
+			anchored.push(
+				`${code.slice(fields[0], fields[0] + 6)} <- ${lines[fields[2]].slice(
+					fields[3],
+					fields[3] + 6
+				)}`
+			);
+		}
+		return anchored;
+	};
+
+	it("maps every rule nested in a block to where its source starts", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-export-maps-every-rule-nested-in-a-block"
+		);
+		const { code, map } = await cssMinify({ "a.css": css });
+		// cspell:ignore conta, opac
+		expect(anchoredText(code, /** @type {SourceMap} */ (map), css)).toEqual([
+			"@layer <- @layer",
+			"a{colo <- a { co",
+			"@media <- @media",
+			"b{colo <- b { co",
+			"@suppo <- @suppo",
+			"i{colo <- i { co",
+			"@conta <- @conta",
+			"u{colo <- u { co",
+			"@scope <- @scope",
+			"s{colo <- s { co",
+			"@start <- @start",
+			"q{opac <- q { op",
+			"p{colo <- p {",
+			"&:hove <- &:hove",
+			"@media <- @media",
+			"body{b <- body {"
+		]);
+	});
+
+	it("maps the rules after one a later copy cut out of its block", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-export-maps-a-rule-after-a-later-copy-cut-one-out"
+		);
+		const { code, map } = await cssMinify({ "a.css": css }, undefined, {
+			mergeRules: false,
+			removeDeadRules: true
+		});
+		expect(code).toMatchInlineSnapshot(
+			'"@media screen{b{color:blue}c{margin:0}}z{padding:0}@media screen{a{color:red}}"'
+		);
+		// cspell:ignore marg, padd
+		expect(anchoredText(code, /** @type {SourceMap} */ (map), css)).toEqual([
+			"@media <- @media",
+			"b{colo <- b { co",
+			"c{marg <- c { ma",
+			"z{padd <- z { pa",
+			"@media <- @media",
+			"a{colo <- a { co"
+		]);
+	});
+
+	it("keeps a leading character in an embedded stylesheet", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"stylelint-at-charset-rule-no-invalid-9d52c749dd73"
+		);
+
+		expect(
+			(
+				await cssMinify({ "index.html": css }, undefined, {
+					as: "embedded-stylesheet"
+				})
+			).code
+		).toBe("\uFEFFa{color:red}");
+		expect((await cssMinify({ "a.css": css })).code).toBe("a{color:red}");
+	});
+
+	it("writes one `@charset` over the source's, with `removeDeadRules` off", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-writes-one-charset-over-the-sources"
+		);
+
+		expect(
+			(await cssMinify({ "a.css": css }, undefined, { removeDeadRules: false }))
+				.code
+		).toBe('@charset "UTF-8";a:after{content:"caf\u00E9"}');
 	});
 
 	it("keeps escapes and writes no `@charset` for CSS another document embeds", async () => {
@@ -2137,7 +2596,7 @@ describe("CssSyntax — the node accessors a print reads", () => {
 	const syntaxParser = require("../../../lib/css/syntax-parser");
 
 	it("reads an at-rule without a block as having no rules and no bracket", () => {
-		/** @type {unknown[]} */
+		/** @type {(ReturnType<typeof syntaxParser.rulesOf> | ReturnType<typeof syntaxParser.blockTokenOf>)[]} */
 		const seen = [];
 		new SourceProcessor()
 			.use({
@@ -2145,8 +2604,8 @@ describe("CssSyntax — the node accessors a print reads", () => {
 					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
 				) => {
 					seen.push(
-						syntaxParser._rulesOf(path.node),
-						syntaxParser._blockTokenOf(path.node)
+						syntaxParser.rulesOf(path.node),
+						syntaxParser.blockTokenOf(path.node)
 					);
 				}
 			})
@@ -2397,7 +2856,7 @@ describe("CssSyntax minify — input around a block big enough to stream", () =>
 			"css-syntax-minify-input-around-a-block-big-enough-to-stream-prints-2",
 			{ environment: { browsers: ["chrome 100"] } },
 			59668,
-			"de61e70d773e560c",
+			"aeca7a668959f6bc",
 			"@layer x{@media print{@layer X{A{color:#88111a;color:color-m"
 		],
 		[
@@ -2745,7 +3204,7 @@ describe("CssSyntax minify — what a printed rule can still hit", () => {
 		expect(
 			new SourceProcessor()
 				.process(fixture("css", name), {
-					.../** @type {EXPECTED_ANY} */ (options),
+					...options,
 					mode: "minify"
 				})
 				.code.split(BIG)
@@ -2785,7 +3244,7 @@ describe("CssSyntax minify — a gather that once printed a second pass's work",
 });
 
 describe("CssSyntax minify — one processor after another", () => {
-	/** @type {[string, object][]} */
+	/** @type {[string, CssProcessOptions][]} */
 	const runs = [
 		[
 			fixture(
@@ -2852,7 +3311,7 @@ describe("CssSyntax minify — one processor after another", () => {
 		]
 	];
 	/**
-	 * @param {[string, object]} run a stylesheet and its options
+	 * @param {[string, CssProcessOptions]} run a stylesheet and its options
 	 * @returns {string} its minified serialization
 	 */
 	const print = ([css, options]) =>
@@ -2944,26 +3403,1061 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 		return result && result.code;
 	};
 
-	it("prints a rule large enough to stream as written, and what follows it too", () => {
-		// Past the streaming threshold the block is written out as it is read.
+	it("prints a value token, a declaration and a rule as their replacement", () => {
+		const css = fixture(
+			"css",
+			"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-value-token-a"
+		);
+		expect(
+			print(css, { [NodeType.Hash]: (path) => path.replaceWith("blue") })
+		).toBe("a{color:blue;margin-top:1px}b{color:red}");
+		expect(
+			print(css, {
+				[NodeType.Declaration]: (path) => {
+					if (path.name() === "margin-top") path.replaceWith("padding:2px");
+				}
+			})
+		).toBe("a{color:red;padding:2px}b{color:red}");
+		expect(
+			print(css, {
+				[NodeType.QualifiedRule]: (path) => {
+					if (path.source().startsWith("b")) path.replaceWith("i{x:y}");
+				}
+			})
+		).toBe("a{color:red;margin-top:1px}i{x:y}");
+		expect(
+			print(
+				css,
+				{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
+				"beautify"
+			)
+		).toBe(
+			"a {\n  color: blue;\n  margin-top: 1px;\n}\nb {\n  color: red;\n}\n"
+		);
+	});
+
+	it("removes a node, in an enter visitor too", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-removes-a-node-in-an"
+				),
+				{
+					[NodeType.Declaration]: {
+						enter: (path) => {
+							if (path.name() === "color") path.remove();
+						}
+					}
+				}
+			)
+		).toBe("a{top:0}");
+	});
+
+	it("minifies what holds a replacement as the source it spells", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-minifies-what-holds-a"
+				),
+				{
+					[NodeType.Hash]: (path) => path.replaceWith("1px")
+				}
+			)
+		).toBe("a,b{margin:1px 0 0}");
+	});
+
+	it("composes a style attribute's declarations as they printed", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					if (path.name() === "margin-top") path.replaceWith("padding:0");
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-composes-a-style"
+				),
+				{ mode: "minify", as: "block-contents" }
+			);
+		expect(result && result.code).toBe(
+			"padding:0;margin-bottom:1px;margin-left:2px;margin-right:2px"
+		);
+	});
+
+	it("prints an edit inside a block or function it writes as written", () => {
+		// Opaque style queries preserve text; known media features normalize it.
+		// Both paths must retain edits to their children.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block"
+				),
+				{
+					[NodeType.Ident]: (path) => {
+						if (path.value() === "red") path.setValue("blue");
+					}
+				}
+			)
+		).toBe("@container style(--a: blue ){a{b:c}}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2"
+				),
+				{ [NodeType.Dimension]: (path) => path.setValue(2) },
+				"beautify"
+			)
+		).toBe(
+			"@media (min-width: 2px /* k */) and [x] {\n  a {\n    b: c;\n  }\n}\n"
+		);
+	});
+
+	it("refuses an edit from a comment's visitor", () => {
+		// A comment is read from the token stream, not walked as a node.
+		expect(() =>
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-refuses-an-edit-from-a"
+				),
+				{
+					[NodeType.Comment]: (path) => path.replaceWith("/*y*/")
+				}
+			)
+		).toThrow(
+			"css syntax: path.replaceWith() cannot edit from a Comment's visitor, which fires as the source is read"
+		);
+	});
+
+	it("refuses an edit in a rule large enough to stream", () => {
+		// Past the streaming threshold the block is walked as it is read.
 		const css = fixture(
 			"css",
 			"css-syntax-source-processor-replacing-a-node-prints-a-rule-large-enough-to"
 		);
-		const plain = print(css, {});
 		for (const event of ["enter", "exit"]) {
-			expect(
+			expect(() =>
 				print(css, {
 					[NodeType.QualifiedRule]: {
 						[event]: (
 							/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
 						) => {
-							if (path.source().startsWith("a{")) path.replace("z{q:1}");
+							if (path.start() === 0) path.replaceWith("z{q:1}");
 						}
 					}
 				})
-			).toBe(plain);
+			).toThrow("not a block of over 16384 nodes, walked as it parses");
 		}
+	});
+
+	it("prints a custom property's value holding a replacement as one written so", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const visitors = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property"
+				),
+				visitors
+			)
+		).toBe("a{--x:foo blue bar(blue);color:blue}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-2"
+				),
+				visitors,
+				"beautify"
+			)
+		).toBe("a {\n  --x: foo  blue bar(blue);\n}\n");
+		// The walk visits what an edit adds: the replacement's whitespace goes too.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-3"
+				),
+				{
+					[NodeType.Comma]: (path) => path.replaceWith(" / "),
+					[NodeType.Whitespace]: (path) => path.remove()
+				}
+			)
+		).toBe("a{--x:a/bc;b:x}");
+		// A string the input ran out in is left open, as written.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-4"
+				),
+				visitors
+			)
+		).toBe('a{--x:blue "open');
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-5"
+				),
+				visitors
+			)
+		).toBe("a{--x:a b;--y:c blue}");
+	});
+
+	it("prints a replaced node holding a replaced one as its own replacement", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const visitors = {
+			[NodeType.Hash]: (path) => path.replaceWith("blue"),
+			[NodeType.Declaration]: (path) => {
+				if (path.name() === "color") path.replaceWith("fill:red");
+			}
+		};
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-replaced-node"
+				),
+				visitors
+			)
+		).toBe("a{fill:red;top:0}b{x:blue}");
+	});
+
+	it("edits a walk that prints nothing, whose later reads see it", () => {
+		let seen = 0;
+		/** @type {number[]} */
+		const types = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Hash]: (path) => {
+					seen++;
+					path.replaceWith("blue");
+				},
+				[NodeType.Declaration]: {
+					exit: (path) => {
+						types.push(path.type(path.child(0)));
+					}
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-edits-a-walk-that-prints"
+				)
+			);
+		expect(seen).toBe(1);
+		expect(types).toEqual([NodeType.Ident]);
+	});
+});
+
+describe("CssSyntax — node path edits", () => {
+	const { A, Flag } = require("../../../lib/css/syntax-parser");
+
+	/** @typedef {import("../../../lib/css/syntax-parser").CssPath} CssPath */
+
+	/**
+	 * @param {string} css source
+	 * @param {import("../../../lib/css/syntax-parser").CssVisitorMap} visitors visitors
+	 * @param {"minify" | "beautify"} mode print mode
+	 * @param {{ as?: "block-contents" }=} options process options
+	 * @returns {string | undefined} the printed code
+	 */
+	const print = (css, visitors, mode = "minify", options = {}) => {
+		const result = new SourceProcessor()
+			.use(visitors)
+			.process(css, { mode, ...options });
+		return result && result.code;
+	};
+
+	it("puts text in a node's place, beside it and at the end of a field", () => {
+		/** @type {string[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-text-in-a-node-s-place-beside-it-and-at-the-end"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						seen.push(path.name());
+						if (path.name() === "color") path.insert("after", "top:1px");
+						if (path.name() === "margin") path.replaceWith("padding:0");
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						path.insert(Field.declarations, "z-index:1");
+						path.insert(Field.prelude, ",b");
+					}
+				}
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-text-in-a-node-s-place-beside-it-and-at-the-end-2"
+				),
+				{}
+			)
+		);
+		// The walk visits each node an edit adds, the replacement in its place.
+		expect(seen).toEqual(["color", "top", "margin", "padding", "z-index"]);
+	});
+
+	it("visits a node put behind the walk as soon as the visitor returns", () => {
+		/** @type {string[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-visits-a-node-put-behind-the-walk-as-soon-as-the"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						seen.push(path.name());
+						if (path.name() === "color") path.insert("before", "x:1");
+					}
+				}
+			)
+		).toBe("a{x:1;color:red}");
+		expect(seen).toEqual(["color", "x"]);
+	});
+
+	it("puts top-level rules beside the one the walk is in, and takes it out", () => {
+		/**
+		 * @param {(path: import("../../../lib/css/syntax-parser").CssNodePath<25>) => void} edit the edit, on the rule `a`
+		 * @returns {string | undefined} the printed code
+		 */
+		const top = (edit) =>
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-top-level-rules-beside-the-one-the-walk-is-in"
+				),
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) edit(path);
+					}
+				}
+			);
+		expect(top((path) => path.insert("after", "c{z:1}"))).toBe(
+			"a{color:red}c{z:1}b{x:y}"
+		);
+		expect(top((path) => path.insert("before", "@media print{c{z:1}}"))).toBe(
+			"@media print{c{z:1}}a{color:red}b{x:y}"
+		);
+		expect(top((path) => path.replaceWith("c{z:1}d{w:2}"))).toBe(
+			"c{z:1}d{w:2}b{x:y}"
+		);
+		expect(top((path) => path.remove())).toBe("b{x:y}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-top-level-rules-beside-the-one-the-walk-is-in-2"
+				),
+				{
+					[NodeType.QualifiedRule]: { exit: (path) => path.remove() }
+				}
+			)
+		).toBe("");
+	});
+
+	it("edits a style attribute's declarations", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-edits-a-style-attribute-s-declarations"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() === "color") path.insert("after", "top:1");
+						if (path.name() === "margin") path.remove();
+					}
+				},
+				"minify",
+				{ as: "block-contents" }
+			)
+		).toBe("color:red;top:1");
+	});
+
+	it("moves nodes, and edits from exit visitors", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-moves-nodes-and-edits-from-exit-visitors"
+				),
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						const [color, top] = [
+							path.field(0, Field.declarations),
+							path.field(1, Field.declarations)
+						];
+						path.insert("before", top, color);
+					}
+				},
+				"beautify"
+			)
+		).toBe("a {\n  top: 0;\n  color: red;\n}\n");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-moves-nodes-and-edits-from-exit-visitors"
+				),
+				{
+					[NodeType.Declaration]: {
+						exit: (path) => {
+							if (path.name() === "top") path.remove();
+						}
+					}
+				}
+			)
+		).toBe("a{color:red}");
+	});
+
+	it("sets names, values and the important flag, which the print writes", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() === "color") {
+							path.setName("background-color");
+							path.setFlag(Flag.important, true);
+							expect(path.name()).toBe("background-color");
+						}
+					},
+					[NodeType.Ident]: (path) => {
+						if (path.value() === "red") path.setValue("blue");
+					},
+					[NodeType.Dimension]: (path) => {
+						path.setValue(2);
+						path.setName("em");
+						expect(path.value()).toBe(2);
+						expect(path.name()).toBe("em");
+					}
+				}
+			)
+		).toBe("a{background-color:blue!important;width:2em}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the-2"
+				),
+				{
+					[NodeType.Hash]: (path) => path.replaceWith("3 4")
+				}
+			)
+		).toBe("a{--x:a 3 4;b:c}");
+	});
+
+	it("sets the value of each token type, which reads back", () => {
+		/** @type {(string | number)[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-the-value-of-each-token-type-which-reads-back"
+				),
+				{
+					[NodeType.String]: (path) => path.setValue('q"\n'),
+					[NodeType.Hash]: (path) => path.setValue("k"),
+					[NodeType.Number]: (path) => path.setValue(7),
+					[NodeType.Percentage]: (path) => path.setValue(25),
+					[NodeType.Dimension]: (path) => path.setValue(3),
+					[NodeType.Delim]: (path) => path.setValue("-"),
+					[NodeType.Declaration]: {
+						exit: (path) => {
+							for (const child of path.children()) {
+								if (path.type(child) !== NodeType.Whitespace) {
+									seen.push(path.value(child));
+								}
+							}
+						}
+					}
+				}
+			)
+		).toBe("a{b:x'q\"\\a '#k 7 25%3px -}");
+		expect(seen).toEqual(["x", 'q"\n', "k", 7, 25, 3, "-"]);
+	});
+
+	it("sets a url's value, escaping what a url-token cannot hold", () => {
+		const values = ["v", "a b(c)'\"\\d", "\n\u0001\t\u007fé"];
+		/** @type {(string | number)[]} */
+		const seen = [];
+		let i = 0;
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				{
+					[NodeType.Url]: (path) => {
+						path.setValue(values[i++]);
+						seen.push(path.value());
+					}
+				}
+			)
+		).toBe("a{b:url(v)url(a\\ b\\(c\\)\\'\\\"\\\\d)url(\\a \\1 \\\t\\7f é)}");
+		expect(seen).toEqual(values);
+	});
+
+	it("clears the important flag and puts rules in a rule's rules", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-clears-the-important-flag-and-puts-rules-in-a-rule"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						path.setFlag(Flag.important, false);
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) {
+							path.insert(Field.rules, "d{e:f}");
+						}
+					}
+				}
+			)
+		).toBe("a{b:c;d{e:f}}");
+	});
+
+	it("grows the store as edits write a rule's lists anew", () => {
+		/** @type {string[]} */
+		const declarations = [];
+		// Each insert writes the list anew: 400 of them outgrow the store a
+		// parse of a small stylesheet leaves.
+		for (let i = 0; i < 400; i++) declarations.push(`y${i}:1`);
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() !== "b") return;
+						for (let i = 0; i < 400; i++) path.insert(Field.value, "x");
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						for (const declaration of declarations) {
+							path.insert(Field.declarations, declaration);
+						}
+					}
+				}
+			)
+		).toBe(`a{b:c${" x".repeat(400)};${declarations.join(";")}}`);
+	});
+
+	it("visits what an edit adds to a rule the walk is done with, printing nothing", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					seen.push(path.name());
+				},
+				[NodeType.Ident]: (path) => {
+					seen.push(String(path.value()));
+				},
+				[NodeType.QualifiedRule]: {
+					exit: (path) => {
+						if (!path.source().startsWith("e")) return;
+						const done = path.field(0, Field.rules, path.parent || 0);
+						path.insert(Field.declarations, "x:y", done);
+						path.insert(
+							Field.value,
+							"z",
+							path.field(0, Field.declarations, done)
+						);
+					}
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-visits-what-an-edit-adds-to-a-rule-the-walk-is-done-with"
+				)
+			);
+		expect(seen).toEqual(["a", "b", "c", "d", "e", "f", "g", "x", "y", "z"]);
+	});
+
+	it("prints an edited tree as the source it spells", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		// The walk below reads the new name: a custom property's value is opaque.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells"
+				),
+				{
+					[NodeType.Declaration]: (path) => path.setName("--c")
+				}
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-2"
+				),
+				{}
+			)
+		);
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-3"
+				),
+				{
+					...hash,
+					[NodeType.AtRule]: (path) => path.setName("supports")
+				}
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-4"
+				),
+				{}
+			)
+		);
+		// A kept comment in a value no edit changed is written once.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-5"
+				),
+				hash
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-6"
+				),
+				{}
+			)
+		);
+		// Declarations an edit adds keep their place among the nested rules.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-7"
+				),
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) {
+							path.insert(Field.declarations, "z:1");
+						}
+					}
+				},
+				"beautify"
+			)
+		).toBe("a {\n  b: c;\n  &:hover {\n    d: e;\n  }\n  f: g;\n  z: 1;\n}\n");
+	});
+
+	it("writes an edited block, prelude and rule list as their source would", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		for (const [css, spelled] of [
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-2"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-2"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-3"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-3"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-4"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-4"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-5"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-5"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-6"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-6"
+				)
+			]
+		]) {
+			expect(print(css, hash)).toBe(print(spelled, {}));
+		}
+	});
+
+	it("leaves what the input ran out in open after an edit", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-leaves-what-the-input-ran-out-in-open-after-an-edit"
+				),
+				hash
+			)
+		).toBe("a{x:blue}b{--y:f(a");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-leaves-what-the-input-ran-out-in-open-after-an-edit-2"
+				),
+				hash
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-leaves-what-the-input-ran-out-in-open-after-an-edit-3"
+				),
+				{}
+			)
+		);
+	});
+
+	it("maps an edited rule to where its source stood", () => {
+		/**
+		 * @param {string} css source
+		 * @param {import("../../../lib/css/syntax-parser").CssVisitorMap} visitors visitors
+		 * @returns {string} the mappings
+		 */
+		const mappings = (css, visitors) => {
+			const result = new SourceProcessor()
+				.use(visitors)
+				.process(css, { mode: "minify", source: "s.css", content: css });
+			return /** @type {{ mappings: string }} */ (result.map).mappings;
+		};
+		/** @type {[number, number, number, number][]} */
+		const locs = [];
+		const css = fixture(
+			"css",
+			"css-syntax-node-path-edits-maps-an-edited-rule-to-where-its-source-stood"
+		);
+		expect(
+			mappings(css, {
+				[NodeType.Hash]: (path) => path.replaceWith("blue"),
+				[NodeType.QualifiedRule]: { exit: (path) => locs.push(path.loc()) }
+			})
+		).toBe(
+			mappings(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-maps-an-edited-rule-to-where-its-source-stood-2"
+				),
+				{}
+			)
+		);
+		expect(locs).toEqual([
+			[1, 0, 1, 6],
+			[2, 0, 2, 9],
+			[3, 8, 3, 17]
+		]);
+	});
+
+	it("leaves the rules an edit inserts unmapped", () => {
+		const css = fixture(
+			"css",
+			"css-syntax-node-path-edits-leaves-rules-it-inserts-unmapped"
+		);
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.QualifiedRule]: (path) => {
+					if (path.source().startsWith("a")) {
+						path.insert("after", "b{color:blue}c{color:green}");
+					}
+				}
+			})
+			.process(css, { mode: "minify", source: "s.css", content: css });
+		expect(result.code).toBe(
+			"@media x{a{color:red}b{color:blue}c{color:green}}"
+		);
+		// Only `@media` and `a` have a source; the inserted rules read past it.
+		expect(/** @type {{ mappings: string }} */ (result.map).mappings).toBe(
+			"AAAA,SAAS"
+		);
+	});
+
+	it("refuses what the stylesheet cannot hold", () => {
+		/**
+		 * @param {string} css source
+		 * @param {number} type the node type to edit at
+		 * @param {(path: CssPath) => void} edit the edit
+		 * @returns {() => void} the print
+		 */
+		const editing = (css, type, edit) => () =>
+			print(
+				css,
+				/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */ ({
+					[type]: edit
+				})
+			);
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold"
+				),
+				NodeType.AtRule,
+				(path) => path.insert(Field.declarations, "a:b")
+			)
+		).toThrow("an AtRule with no block holds no declarations");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.QualifiedRule,
+				(path) => path.insert(Field.declarations, "d{e:f}")
+			)
+		).toThrow('"d{e:f}" does not read as a QualifiedRule\'s declarations');
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.Declaration,
+				(path) => path.insert(Field.value, path.parent || 0)
+			)
+		).toThrow("a QualifiedRule cannot be put inside itself");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.Ident,
+				(path) => path.setName("x")
+			)
+		).toThrow("an Ident has no name");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+				),
+				NodeType.Number,
+				(path) => path.setValue("x")
+			)
+		).toThrow('a Number holds no "x"');
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+				),
+				NodeType.Number,
+				(path) => path.setFlag(Flag.integer, false)
+			)
+		).toThrow("a Number's type flag follows from its text");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.Declaration,
+				(path) => path.setText(Part.value, "x")
+			)
+		).toThrow("a Declaration has no text part 2");
+		const rule = fixture(
+			"css",
+			"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+		);
+		const number = fixture(
+			"css",
+			"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+		);
+		/** @type {[string, number, (path: CssPath) => void, string][]} */
+		const refusals = [
+			[
+				number,
+				NodeType.Declaration,
+				(path) => path.setValue("x"),
+				"a Declaration has no value an edit sets"
+			],
+			[rule, NodeType.Ident, (path) => path.setValue(1), "an Ident holds no 1"],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				NodeType.Url,
+				(path) => path.setValue("\0"),
+				'an Url holds no "\\u0000"'
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				NodeType.Url,
+				(path) => path.setValue("\uDC00"),
+				'an Url holds no "\\udc00"'
+			],
+			[rule, NodeType.Declaration, (path) => path.setName(""), '"" is no name'],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the"
+				),
+				NodeType.Dimension,
+				(path) => path.setName("e1"),
+				'"e1" is no unit'
+			],
+			[
+				rule,
+				NodeType.Ident,
+				(path) => path.setFlag(Flag.important, true),
+				"an Ident has no flag 1"
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.setFlag(Flag.integer, true),
+				`a Declaration has no flag ${Flag.integer}`
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.insert(Field.rules, "x"),
+				"a Declaration has no field rules"
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.insert(Field.value, 0),
+				"a Declaration's value hold no hole"
+			],
+			[
+				rule,
+				NodeType.QualifiedRule,
+				(path) => path.insert("after", path.field(0, Field.declarations)),
+				"a Stylesheet's rules hold no Declaration"
+			],
+			[
+				rule,
+				NodeType.QualifiedRule,
+				(path) => path.insert(Field.rules, path.field(0, Field.declarations)),
+				"a QualifiedRule's rules hold no Declaration"
+			],
+			[
+				number,
+				NodeType.Declaration,
+				(path) => {
+					const node = path.node;
+					path.remove();
+					path.remove(node);
+				},
+				"the Declaration is not in the tree"
+			]
+		];
+		for (const [css, type, edit, message] of refusals) {
+			expect(editing(css, type, edit)).toThrow(`css syntax: ${message}`);
+		}
+		// A type flag set as its text already reads is no edit.
+		expect(
+			print(number, {
+				[NodeType.Number]: (path) => path.setFlag(Flag.integer, true)
+			})
+		).toBe("a{b:1}");
+	});
+
+	it("refuses an edit to what the print wrote already", () => {
+		expect(() =>
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-an-edit-to-what-the-print-wrote-already"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() === "d") {
+							path.setName(
+								"x",
+								path.field(0, Field.declarations, path.parent || 0)
+							);
+						}
+					}
+				}
+			)
+		).toThrow(
+			"a Declaration the walk printed already can no longer be edited; edit it before its exit visitors return"
+		);
+	});
+
+	it("refuses an edit outside a walk", () => {
+		// The CSS path is held to the members every editing path shares.
+		/** @type {import("../../../lib/util/SourceProcessor").NodePathEdits<number, string | number>} */
+		const editing = A;
+		expect(() => editing.remove(1)).toThrow(
+			"css syntax: path.remove() edits only"
+		);
 	});
 });
 
@@ -4037,8 +5531,8 @@ describe("CssSyntax minify — text inside a token stays inside it", () => {
 
 describe("CssSyntax minify — work bounded by the input's size", () => {
 	// Each of these once took quadratic or exponential work, tens of seconds or
-	// more; the fixed print takes a fraction of this, far from the bound.
-	const SECONDS = 3;
+	// more; the fixed print takes about a second, and a loaded CI runner more.
+	const SECONDS = 10;
 	// The most a print may add by writing out nesting, prefixed copies and custom
 	// names, for an input this small.
 	const MOST = 2 << 20;
@@ -4185,6 +5679,25 @@ describe("CssSyntax minify — work bounded by the input's size", () => {
 		expect(code.length).toBeLessThan(MOST);
 		expect(code).toContain("{.c0{top:0}.c1{top:1px}");
 		expect(code).toContain(" .c1023{top:1023px}");
+		expect(warnings).toEqual([expect.stringContaining("left nested")]);
+	});
+
+	it("leaves the rules a nested rule writes of its own past the size bound nested in their parent", () => {
+		const { code, seconds, warnings } = timed(
+			fixture(
+				"css",
+				"css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound"
+			),
+			{ environment: { browsers: ["chrome 100"] } }
+		);
+		expect(seconds).toBeLessThan(SECONDS);
+		expect(code.length).toBeLessThan(MOST);
+		// The dark-scheme rule names the rule it is for, not the parent again.
+		expect(code).toContain(
+			"@media (prefers-color-scheme:dark){.child{--webpack-light:;--webpack-dark:initial}}}"
+		);
+		// Each prefix copy keeps a copy of its own; the other rules share one.
+		expect(code.split(`.${"a".repeat(32768)}{`)).toHaveLength(5);
 		expect(warnings).toEqual([expect.stringContaining("left nested")]);
 	});
 

@@ -5,7 +5,8 @@
 			"browsers": [
 				"chrome 130"
 			]
-		}
+		},
+		"behavior": true
 	},
 	{
 		"mode": "minify",

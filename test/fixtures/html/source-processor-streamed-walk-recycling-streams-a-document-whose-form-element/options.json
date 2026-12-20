@@ -1,0 +1,18 @@
+[
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "forms"
+		}
+	},
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "formsBalanced"
+		}
+	}
+]

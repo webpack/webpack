@@ -20,6 +20,18 @@ const child = (exitCode, stdout) => {
 	return cp;
 };
 
+/**
+ * @param {() => boolean} isLinked whether `node_modules/webpack` exists yet
+ * @returns {typeof effects.lstatSync} an lstat that only answers `isSymbolicLink`
+ */
+const fakeLstat = (isLinked) =>
+	/** @type {typeof effects.lstatSync} */ (
+		(/** @type {import("fs").PathLike} */ _path) => {
+			if (!isLinked()) throw new Error("ENOENT");
+			return { isSymbolicLink: () => true };
+		}
+	);
+
 describe("Setup", () => {
 	const stdin = process.stdin.isTTY;
 	const stdout = process.stdout.isTTY;
@@ -104,10 +116,7 @@ describe("Setup paths", () => {
 	 */
 	const link = (linked) => {
 		effects.existsSync = () => true;
-		effects.lstatSync = () => {
-			if (!linked) throw new Error("ENOENT");
-			return /** @type {EXPECTED_ANY} */ ({ isSymbolicLink: () => true });
-		};
+		effects.lstatSync = fakeLstat(() => linked);
 	};
 
 	/**
@@ -173,10 +182,7 @@ describe("Setup paths", () => {
 		process.env.WEBPACK_SETUP = "interactive";
 		let linked = false;
 		effects.existsSync = () => true;
-		effects.lstatSync = () => {
-			if (!linked) throw new Error("ENOENT");
-			return /** @type {EXPECTED_ANY} */ ({ isSymbolicLink: () => true });
-		};
+		effects.lstatSync = fakeLstat(() => linked);
 		/** @type {jest.Mock} */ (effects.spawn).mockImplementation(
 			(command, args) => {
 				if (args[0] === "link" && args[1] === "webpack") linked = true;
@@ -197,10 +203,7 @@ describe("Setup paths", () => {
 		process.env.WEBPACK_SETUP = "interactive";
 		let linked = false;
 		effects.existsSync = () => true;
-		effects.lstatSync = () => {
-			if (!linked) throw new Error("ENOENT");
-			return /** @type {EXPECTED_ANY} */ ({ isSymbolicLink: () => true });
-		};
+		effects.lstatSync = fakeLstat(() => linked);
 		/** @type {jest.Mock} */ (effects.spawn).mockImplementation(
 			(command, args) => {
 				if (args[0] === "link" && args[1] === "webpack") linked = true;

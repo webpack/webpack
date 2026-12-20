@@ -4,9 +4,9 @@ exports[`ConfigCacheTestCases html css-modules-loader exported tests should gene
 "<!DOCTYPE html>
 <html>
 <head>
-<style module>/*!****************************************************************************************************************************************************************!*\\\\
-  !*** css data:text/css;base64,Ci5jYXJkIHsgY29sb3I6IF9fTU9EVUxFX187IGJhY2tncm91bmQ6IF9fQU5ZX187IH0KX19HRU5FUkFURURfXyB7IGNvbG9yOiByZWQ7IH0K (exportType: text) ***!
-  \\\\****************************************************************************************************************************************************************/
+<style module>/*!**************************************************************************************************************************************************************************!*\\\\
+  !*** css data:text/css;page=page;base64,Ci5jYXJkIHsgY29sb3I6IF9fTU9EVUxFX187IGJhY2tncm91bmQ6IF9fQU5ZX187IH0KX19HRU5FUkFURURfXyB7IGNvbG9yOiByZWQ7IH0K (exportType: text) ***!
+  \\\\**************************************************************************************************************************************************************************/
 /* MODULE */
 /* GENERATED */
 /* ANY */
@@ -14,9 +14,9 @@ exports[`ConfigCacheTestCases html css-modules-loader exported tests should gene
 .m_card { color: teal; background: inherit; }
 .m_generated { color: red; }
 </style>
-<style module lang=\\"scss\\">/*!*******************************************************************************************************************************************************************************!*\\\\
-  !*** css data:text/x-scss;base64,CiRzaXplOiA0cHg7IC5iYWRnZSB7IG1hcmdpbjogJHNpemU7IGNvbG9yOiBfX01PRFVMRV9fOyBib3JkZXItY29sb3I6IF9fU0NTU19NT0RVTEVfXzsgfQo= (exportType: text) ***!
-  \\\\*******************************************************************************************************************************************************************************/
+<style module lang=\\"scss\\">/*!*****************************************************************************************************************************************************************************************!*\\\\
+  !*** css data:text/x-scss;page=page;base64,CiRzaXplOiA0cHg7IC5iYWRnZSB7IG1hcmdpbjogJHNpemU7IGNvbG9yOiBfX01PRFVMRV9fOyBib3JkZXItY29sb3I6IF9fU0NTU19NT0RVTEVfXzsgfQo= (exportType: text) ***!
+  \\\\*****************************************************************************************************************************************************************************************/
 /* MODULE */
 /* GENERATED */
 /* SCSS_MODULE */

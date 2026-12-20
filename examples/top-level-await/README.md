@@ -260,7 +260,7 @@ const AlternativeCreateUserAction = async name => {
 /******/ 					return d[webpackExports];
 /******/ 				}))
 /******/ 				var promise = new Promise((resolve) => {
-/******/ 					fn = () => (resolve(getResult));
+/******/ 					fn = () => (queue || ((queue = []).d = 0), resolve(getResult));
 /******/ 					fn.r = 0;
 /******/ 					var fnQueue = (q) => (q !== queue && !depQueues.has(q) && (depQueues.add(q), q && !q.d && (fn.r++, q.push(fn))));
 /******/ 					currentDeps.forEach((dep) => (dep[webpackQueues](fnQueue)));
@@ -313,7 +313,7 @@ const AlternativeCreateUserAction = async name => {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -335,8 +335,8 @@ const AlternativeCreateUserAction = async name => {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -553,7 +553,7 @@ __webpack_async_result__();
 ## in production mode:
 
 ```javascript
-"use strict";(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["UserApi_js"],{560(a,e,s){s.a(a,async(a,c)=>{try{s.r(e);var t=s(312),n=a([t]),r=n.then?(await n)():n;t=r[0];const m=async a=>{command=`CREATE USER ${a}`,await(0,t.D)({command})};s.d(e,["createUser",0,m]),c()}catch(a){c(a)}})},312(a,e,s){s.a(a,async(a,c)=>{try{const a=async a=>{await new Promise(a=>setTimeout(a,1e3))};await a("my-sql://example.com");const t=async a=>(await new Promise(a=>setTimeout(a,100)),"fake data");s.d(e,["D",0,t]),c()}catch(a){c(a)}},1)}}]);
+"use strict";(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["UserApi_js"],{560(a,e,s){s.a(a,async(a,c)=>{try{s.r(e);var t=s(312),n=a([t]);t=(n.then?(await n)():n)[0],s.d(e,["createUser",0,async a=>{command=`CREATE USER ${a}`,await(0,t.D)({command})}]),c()}catch(a){c(a)}})},312(a,e,s){s.a(a,async(a,c)=>{try{await(async()=>{await new Promise(a=>setTimeout(a,1e3))})(),s.d(e,["D",0,async a=>(await new Promise(a=>setTimeout(a,100)),"fake data")]),c()}catch(a){c(a)}},1)}}]);
 ```
 
 # Info
@@ -561,7 +561,7 @@ __webpack_async_result__();
 ## Unoptimized
 
 ```
-asset output.js 14.2 KiB [emitted] (name: main)
+asset output.js 14.3 KiB [emitted] (name: main)
 asset UserApi_js.output.js 3.09 KiB [emitted]
 chunk (runtime: main) UserApi_js.output.js 617 bytes [rendered]
   > ./UserApi.js ./Actions.js 22:30-52
@@ -572,9 +572,9 @@ chunk (runtime: main) UserApi_js.output.js 617 bytes [rendered]
     [used exports unknown]
     import() ./UserApi.js ./Actions.js 2:16-38
     import() ./UserApi.js ./Actions.js 22:30-52
-chunk (runtime: main) output.js (main) 1.19 KiB (javascript) 7.09 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1.19 KiB (javascript) 7.19 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 7.09 KiB 9 modules
+  runtime modules 7.19 KiB 9 modules
   dependent modules 1.09 KiB [dependent] 1 module
   ./example.js 103 bytes [built] [code generated]
     [no exports]
@@ -586,8 +586,8 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.79 KiB [emitted] [minimized] (name: main)
-asset UserApi_js.output.js 560 bytes [emitted] [minimized]
+asset output.js 2.88 KiB [emitted] [minimized] (name: main)
+asset UserApi_js.output.js 507 bytes [emitted] [minimized]
 chunk (runtime: main) UserApi_js.output.js 617 bytes [rendered]
   > ./UserApi.js ./Actions.js 22:30-52
   > ./UserApi.js ./Actions.js 2:16-38
@@ -596,9 +596,9 @@ chunk (runtime: main) UserApi_js.output.js 617 bytes [rendered]
     [exports: createUser]
     import() ./UserApi.js ./example.js + 1 modules ./Actions.js 2:16-38
     import() ./UserApi.js ./example.js + 1 modules ./Actions.js 22:30-52
-chunk (runtime: main) output.js (main) 1.19 KiB (javascript) 7.44 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1.19 KiB (javascript) 7.54 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 7.44 KiB 9 modules
+  runtime modules 7.54 KiB 9 modules
   ./example.js + 1 modules 1.19 KiB [built] [code generated]
     [no exports]
     [no exports used]

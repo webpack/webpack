@@ -1,0 +1,18 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"format": {
+			"comments": true
+		},
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"dead_code": true,
+			"unused": true
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

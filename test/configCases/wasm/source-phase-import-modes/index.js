@@ -31,3 +31,8 @@ it("should reject a weak source import when the module is unavailable", async ()
 		import.source(/* webpackMode: "weak" */ "./wasm.wat?unavailable")
 	).rejects.toMatchObject({ code: "MODULE_NOT_FOUND" });
 });
+
+it("should read a source object property without using module exports", () =>
+	import.source(/* webpackMode: "eager" */ "./wasm.wat?property").then(({ constructor }) => {
+		expect(constructor).toBe(WebAssembly.Module);
+	}));

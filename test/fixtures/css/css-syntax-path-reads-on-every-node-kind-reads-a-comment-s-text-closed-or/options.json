@@ -1,0 +1,14 @@
+[
+	{
+		"visit": {
+			"types": [
+				"QualifiedRule",
+				"Comment"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false
+		}
+	}
+]

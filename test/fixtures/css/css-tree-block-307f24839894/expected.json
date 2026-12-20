@@ -1,0 +1,12 @@
+[
+	{
+		"relation": "respelling escape",
+		"contains": "-> \\66 oo",
+		"why": "a statement opening no `{}` block is dropped by an engine, and the printer writes it back as authored, escape included"
+	},
+	{
+		"relation": "agreement",
+		"contains": "/a[1]: css-tree unparsed !foo: value, tool nothing",
+		"why": "a statement opening no `{}` block is a parse error the spec drops, whether the input ends in it or a block's `;` or `}` ends it (§5.4.3); css-tree keeps it as raw text"
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ",s={get value(){return e.push(\"get\"),2},",
+		"presets": [
+			"default"
+		],
+		"why": "Re-reading the compressed conditional lets a later pass consume the now-single-read accessor object directly in its conditional; the setter/getter behavior is checked separately."
+	}
+]

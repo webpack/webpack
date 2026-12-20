@@ -5,7 +5,7 @@ it("style-attribute: should resolve url() references inside `style` attributes",
 	expect(page).toMatchSnapshot();
 
 	// The CSS declarations themselves pass through unchanged.
-	expect(page).toContain("color: red");
+	expect(page).toMatch(/color:\s*red/);
 
 	// `url(./pixel.png)` (quoted and unquoted) is rewritten to an asset URL.
 	expect(page).not.toContain("url(./pixel.png)");
@@ -17,6 +17,7 @@ it("style-attribute: should resolve url() references inside `style` attributes",
 	expect(page).toMatch(/image-set\(url\(handled-pixel\.png\) 1x\)/);
 
 	// A `style` attribute with no URL-bearing function is left untouched.
+	expect(page).toMatch(/style="color:\s*blue;?"/);
 	expect(page).toContain('style="color: blue;"');
 });
 
@@ -27,7 +28,9 @@ it("style-attribute: should decode character references and re-escape on write-b
 	// A decoded `"` (from `&quot;`) is re-escaped when the processed CSS is
 	// written back into the attribute (quotes are escaped for any quoting
 	// context), keeping the HTML valid.
-	expect(page).toMatch(/style="--quote: &#39;&quot;&#39;;[^"]*"/);
+	expect(page).toMatch(
+		/style="--quote: &#39;&quot;&#39;;[^"]*"/
+	);
 
 	// The url() pre-filter runs on the decoded value, so `&#117;rl(` is
 	// recognized and resolved.

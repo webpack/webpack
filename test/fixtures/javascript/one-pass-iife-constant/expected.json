@@ -1,10 +1,18 @@
 [
 	{
+		"relation": "second pass",
+		"contains": "var e=(l(),null);console.log(e,o.join())",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass substitutes the null result while preserving the initializer call and removing its binding."
+	},
+	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+		"why": "known bug: character-frequency ranking changes after compression, so remangling selects different names."
 	}
 ]

@@ -1,13 +1,14 @@
 "use strict";
 
-/** @import { StatsOptions, WebpackPluginFunction, Configuration } from "../../../" */
+/** @import { StatsOptions, StatsCompilation, WebpackPluginFunction, Configuration } from "../../../" */
 
-/** @typedef {StatsOptions & { _env?: unknown }} StatsOptionsWithEnv */
+/** @typedef {StatsCompilation["env"]} StatsEnv the `--env` value the stats print */
+/** @typedef {StatsOptions & { _env?: StatsEnv }} StatsOptionsWithEnv */
 
 /**
  * Sets `_env`, the CLI's `--env` value, once the options are validated, as the
  * schema rejects it.
- * @param {unknown} env value of `--env`
+ * @param {StatsEnv} env value of `--env`
  * @returns {WebpackPluginFunction} plugin
  */
 const setEnv = (env) => (compiler) => {

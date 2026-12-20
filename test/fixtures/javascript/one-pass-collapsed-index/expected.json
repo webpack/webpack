@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "[console.log(\"side\"),2][5],delete\"abc\"[5]);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

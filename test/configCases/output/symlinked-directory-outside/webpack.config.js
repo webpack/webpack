@@ -5,7 +5,8 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { RawSource } = require("webpack-sources");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler, OutputFileSystem } from "../../../../" */
+/** @typedef {NonNullable<OutputFileSystem["symlink"]>} Symlink */
 
 const PLUGIN_NAME = "SymlinkedDirectoryOutsidePlugin";
 
@@ -24,7 +25,7 @@ const MODES = [
 	"nested-link"
 ];
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) =>
 	MODES.map((mode) => {
 		const outputPath = path.join(testPath, mode, "dist");
@@ -74,21 +75,24 @@ module.exports = (env, { testPath }) =>
 						}
 					});
 					if (mode === "emitted-link" || mode === "nested-link") {
-						// a slow link: a file below it must still wait for it
-						compiler.hooks.emit.tap(PLUGIN_NAME, () => {
-							const fs = /** @type {EXPECTED_ANY} */ (
-								compiler.outputFileSystem
-							);
-							if (fs.slowSymlink) return;
-							const { symlink } = fs;
-							fs.slowSymlink = true;
-							/**
-							 * @param {...EXPECTED_ANY} args arguments of fs.symlink
-							 */
-							fs.symlink = (...args) => {
-								setTimeout(() => symlink.apply(fs, args), 50);
-							};
-						});
+						// a slow link: a file below it must still wait for it; a wrapper,
+						// since patching the shared `fs` keeps this compiler alive
+						const outputFileSystem = /** @type {OutputFileSystem} */ (
+							compiler.outputFileSystem
+						);
+						const symlink = /** @type {Symlink} */ (outputFileSystem.symlink);
+						compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
+							Object.create(outputFileSystem, {
+								symlink: {
+									/**
+									 * @param {Parameters<Symlink>} args arguments of fs.symlink
+									 */
+									value: (...args) => {
+										setTimeout(() => symlink.apply(outputFileSystem, args), 50);
+									}
+								}
+							})
+						);
 					}
 					compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
 						compilation.hooks.processAssets.tap(PLUGIN_NAME, () => {

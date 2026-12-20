@@ -1,0 +1,5 @@
+[
+	{ "mode": "beautify", "printWidth": 40, "tabWidth": 4, "source": "input.css" },
+	{ "mode": "beautify", "as": "block-contents" },
+	{ "mode": "minify", "printWidth": 10, "tabWidth": 8 }
+]

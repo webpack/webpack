@@ -14,7 +14,7 @@ const testPlugin = (compiler) => {
 		NormalModule.getCompilationHooks(compilation).loader.tap(
 			"TestPlugin",
 			(loaderContext) => {
-				/** @type {EXPECTED_ANY} */
+				/** @type {typeof loaderContext & { shouldReplace?: boolean }} */
 				(loaderContext).shouldReplace = shouldReplace;
 			}
 		);

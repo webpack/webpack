@@ -1,6 +1,7 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { SourceProcessor, parser } = require("../../../lib/css/syntax");
 const {
@@ -15,26 +16,24 @@ const {
 	parseAStylesheetsContents
 } = require("../../../lib/css/syntax-parser");
 const {
+	checkReadme,
+	commentText,
 	declaresPrint,
 	enumValue,
 	fixtures,
+	isStackOverflow,
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
+	snapshotEntries,
 	snapshotOf,
 	snapshotText,
-	treeLines,
+	syntaxTreeText,
+	tokenText,
 	unexplained,
-	unlessOverflow,
-	walkLine
+	unlessOverflow
 } = require("../../helpers/fixture");
-const {
-	serializeComponentValue,
-	serializeComponentValues,
-	serializeDeclaration,
-	serializeRules,
-	serializeStylesheet
-} = require("../../helpers/serializeCssTree");
 const {
 	invariantFindings,
 	unexplainedScaling
@@ -43,26 +42,13 @@ const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/css");
 
-/** @typedef {import("../../../lib/css/syntax-tokenizer").MutableToken} MutableToken */
 /** @typedef {import("../../../lib/css/syntax-parser").CssParseOptions} CssParseOptions */
+/** @typedef {import("../../../lib/css/syntax-parser").CssProcessOptions} CssProcessOptions */
+/** @typedef {import("../../../lib/css/syntax-parser").SkipOptions} SkipOptions */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
+/** @typedef {import("../../helpers/fixture").FixtureOptions} RunOptions */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
-
-/**
- * @param {string} kind the token kind, or the severity of a parse error
- * @param {number[]} ranges offset pairs
- * @param {string=} suffix what follows the ranges
- * @returns {string} the token as the token line holds it
- */
-const tokenText = (kind, ranges, suffix = "") => {
-	/** @type {string[]} */
-	const pairs = [];
-	for (let i = 0; i < ranges.length; i += 2) {
-		pairs.push(`${ranges[i]},${ranges[i + 1]}`);
-	}
-	return `${kind}[${pairs.join("|")}]${suffix}`;
-};
 
 /** @type {Map<number, string>} */
 const KIND_TEXT = new Map(
@@ -73,50 +59,169 @@ const KIND_TEXT = new Map(
 );
 
 /**
- * Every token the public CSS tokenizer (`readToken`) reads from the start, as
+ * A comment the parser's `comment` hook hands over, which gives no text range,
+ * as `tokenize` reports it.
+ * @param {string} input what it was read from
+ * @param {number} start where the comment starts
+ * @param {number} end where it ends
+ * @returns {string} the entry
+ */
+const cssCommentText = (input, start, end) => {
+	/** @type {string[]} */
+	const out = [];
+	parser.tokenize(input.slice(0, end), start, {
+		comment: (text, ...ranges) => {
+			out.push(commentText(text, ...ranges));
+		}
+	});
+	return out.join(" ");
+};
+
+/** @type {Map<number, number>} */
+const NODE_TYPE_OF_TOKEN = new Map(
+	Object.entries(parser.TokenType)
+		.filter(([name]) => name in parser.NodeType)
+		.map(([name, type]) => [
+			type,
+			parser.NodeType[/** @type {keyof typeof parser.NodeType} */ (name)]
+		])
+);
+
+/**
+ * What the tree reader says of a node a token became: the ranges of its parts,
+ * value then name, where they are not the whole token, and its flag.
+ * @param {number} node the node
+ * @param {number} shift what to add to its offsets
+ * @returns {{ ranges: number[], flag: string }} its parts and flag
+ */
+const nodeFacts = (node, shift) => {
+	const { A, Flag, NodeType, Part } = parser;
+	/** @type {number[]} */
+	const ranges = [];
+	const [start, end] = A.range(node);
+	for (const part of [Part.value, Part.name]) {
+		const range = A.rangeOf(part, node);
+		if (range !== null && (range[0] !== start || range[1] !== end)) {
+			ranges.push(range[0] + shift, range[1] + shift);
+		}
+	}
+	const type = A.type(node);
+	let flag = "";
+	if (
+		type === NodeType.Number ||
+		type === NodeType.Percentage ||
+		type === NodeType.Dimension
+	) {
+		flag = A.flag(Flag.integer, node) ? "integer" : "number";
+	} else if (A.flag(Flag.id, node)) {
+		flag = "#";
+	}
+	return { ranges, flag };
+};
+
+/**
+ * What the tree reader says of every node a list-of-component-values parse of
+ * the source builds, keyed `start:type`; read at once, as the next parse
+ * reuses the nodes. A source deeper than the parser's stack gives none.
+ * @param {string} source a stylesheet
+ * @returns {Map<string, { ranges: number[], flag: string }>} each node's parts and flag
+ */
+const factsByStart = (source) => {
+	const { A, Field } = parser;
+	const fieldIds = Object.values(Field);
+	/** @type {Map<string, { ranges: number[], flag: string }>} */
+	const facts = new Map();
+	/** @type {number[]} */
+	let work;
+	try {
+		work = [...parseAListOfComponentValues(source, 0, {})];
+	} catch (err) {
+		if (!isStackOverflow(err)) throw err;
+		return facts;
+	}
+	/** @type {Set<number>} */
+	const seen = new Set();
+	while (work.length > 0) {
+		const node = /** @type {number} */ (work.pop());
+		// A function's arguments are both its children and its field's items.
+		if (seen.has(node)) continue;
+		seen.add(node);
+		facts.set(`${A.start(node)}:${A.type(node)}`, nodeFacts(node, 0));
+		for (const child of A.children(node)) work.push(child);
+		for (const id of fieldIds) {
+			for (let i = 0, count = A.fieldCount(id, node); i < count; i++) {
+				work.push(A.field(i, id, node));
+			}
+		}
+	}
+	return facts;
+};
+
+/**
+ * Every callback the public CSS tokenizer (`tokenize`) makes, in call order, as
  * one line: each token's kind and offset ranges, then where reading stopped.
- * A url adds its content's range, a dimension its unit's and an id hash `#`.
+ * A token adds what the tree reader says of its node (`nodeFacts`), from the
+ * whole source's parse or, where that has no such node (a NUL the parse reads
+ * as U+FFFD joins tokens), its own; a comment adds its text's range and opener.
+ * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
  * @param {string} source a stylesheet
  * @returns {string} the token line
  */
 const tokenLine = (source) => {
-	/** @type {string[]} */
+	const facts = factsByStart(source);
+	/** @type {(string | { type: number, start: number, end: number })[]} */
 	const out = [];
-	const token = /** @type {MutableToken} */ ({});
-	let pos = 0;
-	for (;;) {
-		const read = parser.readToken(source, pos, token);
-		if (read === undefined) break;
-		/** @type {number[]} */
-		const ranges = [read.start, read.end];
-		if (read.type === parser.TokenType.Url) {
-			ranges.push(read.contentStart, read.contentEnd);
-		} else if (read.type === parser.TokenType.Dimension) {
-			ranges.push(read.unitStart, read.end);
+	const end = parser.tokenize(source, 0, {
+		token: (input, { type, start, end }) => {
+			out.push({ type, start, end });
+		},
+		comment: (input, start, end, dataStart, dataEnd) => {
+			out.push(commentText(input, start, end, dataStart, dataEnd));
+		},
+		parseError: (input, code, start, end, severity) => {
+			out.push(tokenText(severity, [start, end], `:${code}`));
 		}
-		out.push(
-			tokenText(
-				/** @type {string} */ (KIND_TEXT.get(read.type)),
-				ranges,
-				read.type === parser.TokenType.Hash && read.isId ? "#" : ""
-			)
+	});
+	// A parse inside a `tokenize` callback would drop its later errors.
+	const texts = out.map((entry) => {
+		if (typeof entry === "string") return entry;
+		const { type, start, end } = entry;
+		const nodeType = NODE_TYPE_OF_TOKEN.get(type);
+		let fact =
+			nodeType === undefined ? undefined : facts.get(`${start}:${nodeType}`);
+		if (fact === undefined && nodeType !== undefined) {
+			const alone = parseAComponentValue(source.slice(start, end), 0, {});
+			if (alone !== undefined && parser.A.type(alone) === nodeType) {
+				fact = nodeFacts(alone, start);
+			}
+		}
+		return tokenText(
+			/** @type {string} */ (KIND_TEXT.get(type)),
+			fact === undefined ? [start, end] : [start, end, ...fact.ranges],
+			fact === undefined ? "" : fact.flag
 		);
-		pos = read.end;
-	}
-	out.push(`end=${pos}`);
-	return out.join(" ");
+	});
+	texts.push(`end=${end}`);
+	return texts.join(" ");
 };
+
+/**
+ * Process options as a fixture writes them, `skip.types` as `NodeType` names.
+ * @typedef {Omit<CssProcessOptions, "skip"> & { skip?: Omit<SkipOptions, "types"> & { types?: string[] } }} FixtureOptions
+ */
 
 /**
  * Process or parse options with `skip.types` written as `NodeType` names, as
  * the skip set `buildSkipSet` builds from them.
- * @param {Record<string, EXPECTED_ANY>} options the run's options
- * @returns {Record<string, EXPECTED_ANY>} them with the set in place
+ * @param {FixtureOptions} options the run's options
+ * @returns {CssProcessOptions} them with the set in place
  */
 const skipOptions = (options) => {
-	const { skip } = options;
-	if (skip === undefined || skip.types === undefined) return options;
-	const types = /** @type {string[]} */ (skip.types).map((name) =>
+	const { skip, ...rest } = options;
+	if (skip === undefined) return rest;
+	const { types: names, ...other } = skip;
+	if (names === undefined) return { ...rest, skip: other };
+	const types = names.map((name) =>
 		enumValue(parser.NodeType, name, "NodeType")
 	);
 	return { ...options, skip: { ...skip, types: buildSkipSet(types) } };
@@ -126,23 +231,21 @@ const skipOptions = (options) => {
  * @template T
  * @typedef {object} CssEntryParts
  * @property {(source: string, pos: number, options: CssParseOptions) => T} parse the call
- * @property {(result: T, source: string) => unknown} serialize its result in css-parsing-tests' JSON form
- * @property {(result: T) => number[]} roots the nodes it returned, which `fields` reads from
+ * @property {(result: T) => number[]} roots the nodes it returned, which the tree reads from
+ * @property {(result: T) => string=} tree its tree, when the roots alone don't tell its shape
  */
 
 /**
- * A `parseA*` entry point's read: its result in css-parsing-tests' JSON form,
- * then its parse errors; under `visit`, each comment token it reads is logged,
- * and under `fields`, each node it returned, before the JSON form reads again.
+ * A `parseA*` entry point's read: the tree of what it returned, then its parse
+ * errors; under `visit`, each comment token it reads is logged.
  * @template T
  * @param {CssEntryParts<T>} parts how to call it and read what it returns
  * @returns {ParseEntry} the entry
  */
-const parseEntry = ({ parse, serialize, roots }) => ({
+const parseEntry = ({ parse, roots, tree: treeOf }) => ({
 	records: true,
 	positions: true,
-	trees: true,
-	read: (source, options, log, { pos, fields }) => {
+	read: (source, options, log, { pos }) => {
 		/** @type {string[]} */
 		const errors = [];
 		/** @type {CssParseOptions} */
@@ -154,23 +257,22 @@ const parseEntry = ({ parse, serialize, roots }) => ({
 		};
 		if (log !== undefined) {
 			given.comment = (input, start, end) => {
-				log.push(tokenText("comment", [start, end]));
+				log.push(cssCommentText(input, start, end));
 				return end;
 			};
 		}
 		const result = parse(source, pos, given);
-		const tree =
-			fields === undefined || result === undefined
-				? undefined
-				: treeLines(parser, roots(result), fields);
-		const values = [
-			result === undefined
-				? "undefined"
-				: JSON.stringify(serialize(result, source)),
-			errors.join(" ")
+		return [
+			[
+				"tree",
+				result === undefined
+					? "undefined"
+					: treeOf === undefined
+						? syntaxTreeText(parser, roots(result))
+						: treeOf(result)
+			],
+			["errors", errors.join(" ")]
 		];
-		if (fields !== undefined) values.push(tree === undefined ? "" : tree);
-		return values;
 	}
 });
 
@@ -187,71 +289,58 @@ const asRoots = (nodes) => nodes;
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
- * parse first; `SourceProcessor` logs the visitors its walk fires.
+ * parse first.
  * @type {Record<string, ParseEntry>}
  */
 const ENTRIES = {
 	parseAStylesheet: parseEntry({
 		parse: (source, pos, options) => parseAStylesheet(source, pos, options),
-		serialize: serializeStylesheet,
 		roots: asRoot
 	}),
 	parseAStylesheetsContents: parseEntry({
 		parse: (source, pos, options) =>
 			parseAStylesheetsContents(source, pos, options),
-		serialize: serializeRules,
 		roots: asRoots
 	}),
 	parseABlocksContents: parseEntry({
 		parse: (source, pos, options) => parseABlocksContents(source, pos, options),
-		serialize: ({ decls, rules }, source) => {
-			// Declarations first: reading the rules parses their blocks again.
-			const declarations = decls.map(serializeDeclaration);
-			return { decls: declarations, rules: serializeRules(rules, source) };
-		},
 		roots: ({ decls, rules }) => [...decls, ...rules]
 	}),
 	parseARule: parseEntry({
 		parse: (source, pos, options) => parseARule(source, pos, options),
-		serialize: (rule, source) =>
-			rule === undefined ? undefined : serializeRules([rule], source)[0],
 		roots: (rule) => (rule === undefined ? [] : [rule])
 	}),
 	parseADeclaration: parseEntry({
 		parse: (source, pos, options) => parseADeclaration(source, pos, options),
-		serialize: (declaration) =>
-			declaration === undefined ? undefined : serializeDeclaration(declaration),
 		roots: (declaration) => (declaration === undefined ? [] : [declaration])
 	}),
 	parseAComponentValue: parseEntry({
 		parse: (source, pos, options) => parseAComponentValue(source, pos, options),
-		serialize: (value) =>
-			value === undefined ? undefined : serializeComponentValue(value),
 		roots: (value) => (value === undefined ? [] : [value])
 	}),
 	parseAListOfComponentValues: parseEntry({
 		parse: (source, pos, options) =>
 			parseAListOfComponentValues(source, pos, options),
-		serialize: serializeComponentValues,
 		roots: asRoots
 	}),
 	parseACommaSeparatedListOfComponentValues: parseEntry({
 		parse: (source, pos, options) =>
 			parseACommaSeparatedListOfComponentValues(source, pos, options),
-		serialize: (groups) => groups.map(serializeComponentValues),
 		roots: (groups) => {
 			/** @type {number[]} */
 			const roots = [];
 			for (const group of groups) roots.push(...group);
 			return roots;
-		}
-	}),
-	SourceProcessor: {
-		walks: true,
-		read: (source, options, log, { visit }) => [
-			walkLine(SourceProcessor, parser, source, skipOptions(options), visit)
-		]
-	}
+		},
+		tree: (groups) =>
+			groups
+				.map((group, i) =>
+					group.length === 0
+						? `[${i}]`
+						: `[${i}]\n${syntaxTreeText(parser, group).replace(/^/gm, "  ")}`
+				)
+				.join("\n")
+	})
 };
 
 /**
@@ -263,12 +352,17 @@ const PRINTERS = {
 	enums: parser,
 	minimizer: "cssMinify",
 	load: () => require("../../../lib/css/cssMinify"),
-	asset: "index.css"
+	asset: "index.css",
+	prepare: (options) =>
+		/** @type {RunOptions} */ (
+			skipOptions(/** @type {FixtureOptions} */ (options))
+		)
 };
 
 // Every input the CSS tests read is a fixture, and each one is read, printed and
 // held to the parser's and printer's own relations; a new fixture needs no code.
 describe("CSS syntax — invariants", () => {
+	afterAll(saveFixtureSnapshots);
 	const all = fixtures("css");
 	// Launched by the first marked set only, so a run marking none opens none.
 	const renders = renderBehavior("css");
@@ -302,12 +396,15 @@ describe("CSS syntax — invariants", () => {
 			}
 
 			it("tokenizes", () => {
-				expect(
-					snapshotOf(
-						source,
-						unlessOverflow(() => tokenLine(source))
-					)
-				).toMatchSnapshot();
+				snapshotEntries(dir, [
+					[
+						"tokens",
+						snapshotOf(
+							source,
+							unlessOverflow(() => tokenLine(source))
+						)
+					]
+				]);
 			});
 
 			it("parses", () => {
@@ -319,20 +416,19 @@ describe("CSS syntax — invariants", () => {
 							errors.push(tokenText(severity, [start, end], `:${code}`));
 						}
 					});
-					return JSON.stringify(serializeStylesheet(stylesheet, source));
+					return syntaxTreeText(parser, [stylesheet]);
 				});
-				expect(snapshotOf(source, tree)).toMatchSnapshot();
-				// The second entry, so the tree's stays as it was.
-				expect(snapshotOf(source, errors.join(" "))).toMatchSnapshot();
+				snapshotEntries(dir, [
+					["tree", snapshotOf(source, tree)],
+					["errors", snapshotOf(source, errors.join(" "))]
+				]);
 			});
 
 			it.each(options.map((one) => [JSON.stringify(one), one]))(
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						for (const value of await readPrint(PRINTERS, dir, source, one)) {
-							expect(value).toMatchSnapshot();
-						}
+						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
@@ -342,18 +438,28 @@ describe("CSS syntax — invariants", () => {
 								new SourceProcessor().process(source, given)
 							).code
 					);
-					expect(snapshotOf(source, snapshotText(code))).toMatchSnapshot();
-					if (log !== undefined) {
-						expect(snapshotOf(source, log.join(" "))).toMatchSnapshot();
-					}
+					snapshotEntries(dir, [
+						["code", snapshotOf(source, snapshotText(code))],
+						[
+							"offers",
+							log === undefined ? "" : snapshotOf(source, log.join(" "))
+						]
+					]);
 				}
 			);
 
+			it('prints {"mode":"copy"}', () => {
+				const code = unlessOverflow(
+					() => new SourceProcessor().process(source, { mode: "copy" }).code
+				);
+				snapshotEntries(dir, [
+					["code", snapshotOf(source, snapshotText(code))]
+				]);
+			});
+
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					for (const value of readRun(ENTRIES, source, run)) {
-						expect(value).toMatchSnapshot();
-					}
+					snapshotEntries(dir, readRun(ENTRIES, source, run));
 				});
 			}
 
@@ -428,5 +534,31 @@ describe("CSS syntax — invariants", () => {
 		}, all);
 		// A runtime without V8's inspector has nothing to count with.
 		if (left !== null) expect(left).toEqual([]);
+	});
+});
+
+describe("CSS fixture checks", () => {
+	const name = "css-minify-export-extract-comments-takes-out-what-true-names";
+
+	it("accepts a README naming a configCases/ path that exists", () => {
+		expect(() =>
+			checkReadme(path.join(__dirname, "../../fixtures/css", name))
+		).not.toThrow();
+	});
+
+	it("rejects a README naming a configCases/ path that does not exist", () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-readme-"));
+		try {
+			fs.writeFileSync(
+				path.join(dir, "README.md"),
+				"The build in `test/configCases/css/minify-css/missing/` tests this.\n"
+			);
+			expect(() => checkReadme(dir)).toThrow(
+				"`test/configCases/css/minify-css/missing/`, which does not exist"
+			);
+		} finally {
+			fs.unlinkSync(path.join(dir, "README.md"));
+			fs.rmdirSync(dir);
+		}
 	});
 });

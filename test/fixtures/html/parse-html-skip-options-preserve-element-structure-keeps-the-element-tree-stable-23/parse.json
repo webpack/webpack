@@ -1,62 +1,24 @@
 [
 	{
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
-	},
-	{
 		"options": {
 			"skip": {
 				"text": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	},
 	{
 		"options": {
 			"skip": {
 				"comments": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	},
 	{
 		"options": {
 			"skip": {
 				"doctype": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	},
 	{
 		"options": {
@@ -64,16 +26,7 @@
 				"text": true,
 				"comments": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	},
 	{
 		"options": {
@@ -81,16 +34,7 @@
 				"text": true,
 				"doctype": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	},
 	{
 		"options": {
@@ -98,16 +42,7 @@
 				"comments": true,
 				"doctype": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	},
 	{
 		"options": {
@@ -116,15 +51,6 @@
 				"comments": true,
 				"doctype": true
 			}
-		},
-		"fields": [
-			"range",
-			"startOf:content",
-			"endOf:name",
-			"endOf:content",
-			"flag:selfClosing",
-			"rangeOf:name",
-			"rangeOf:value"
-		]
+		}
 	}
 ]

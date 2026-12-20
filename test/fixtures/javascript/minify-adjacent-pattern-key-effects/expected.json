@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The folds change character frequencies used to choose the remaining binding names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "e=4,{3:t}={3:42};e=2",
+		"presets": [
+			"default"
+		],
+		"why": "Inlining the intervening call exposes assignments that a second pass propagates into later destructuring keys."
+	}
+]

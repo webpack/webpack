@@ -1,7 +1,6 @@
 "use strict";
 
-/** @import { Resolver } from "enhanced-resolve" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, Resolver } from "../../../../" */
 
 class RedirectResolverPlugin {
 	/**

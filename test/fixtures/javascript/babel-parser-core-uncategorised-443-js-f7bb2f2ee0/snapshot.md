@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+comment[0,5|2,3|0,2]/* ][5,6] end=6
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[5,6]:unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected token (2:2)
+```

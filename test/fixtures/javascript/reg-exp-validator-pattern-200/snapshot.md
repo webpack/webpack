@@ -1,0 +1,19 @@
+## tokenizes: tokens
+
+```
+regexp[0,13|1,11|12,13]=/[[a-z]--b]/v ;[13,14] end=14
+```
+
+## parses: tree
+
+```
+Program[0,14] sourceType="module"
+  body: ExpressionStatement[0,14]
+    expression: Literal[0,13] raw="/[[a-z]--b]/v"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+/[[a-z]--b]/v;
+```

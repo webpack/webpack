@@ -8,6 +8,7 @@
 		"removeRedundantAttributes": "all",
 		"sortAttributes": true,
 		"sortTokenLists": true,
-		"renderEmbeddedSource": "builtin"
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
 	}
 ]

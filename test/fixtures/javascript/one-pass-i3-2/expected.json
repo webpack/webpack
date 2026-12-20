@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function n(n){return n+1}console.log(function(){return[[3]",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: a second pass evaluates constant helper calls inside retained array-returning wrappers, then removes those wrappers."
 	}
 ]

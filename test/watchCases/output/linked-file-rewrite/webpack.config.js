@@ -23,7 +23,11 @@ module.exports = {
 			let target;
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
-				const outside = path.join(compiler.outputPath, "..", "rewrite-outside");
+				const outside = path.join(
+					/** @type {string} */ (compiler.options.output.path),
+					"..",
+					"rewrite-outside"
+				);
 				target = path.join(outside, "target.txt");
 				rimraf.sync(outside);
 				fs.mkdirSync(outside, { recursive: true });

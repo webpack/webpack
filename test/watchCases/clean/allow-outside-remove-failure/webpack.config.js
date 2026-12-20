@@ -42,7 +42,11 @@ module.exports = {
 			});
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
 				rimraf.sync(
-					path.join(compiler.outputPath, "..", "outside-remove-failure")
+					path.join(
+						/** @type {string} */ (compiler.options.output.path),
+						"..",
+						"outside-remove-failure"
+					)
 				);
 			});
 			compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {

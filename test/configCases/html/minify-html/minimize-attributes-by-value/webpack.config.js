@@ -33,7 +33,7 @@ module.exports = {
 						parallel: false,
 						minify: [jsMinify, htmlMinify],
 						minimizerOptions: [{}, { removeRedundantAttributes: false }]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

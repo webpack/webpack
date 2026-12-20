@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "beautify",
+    "dialect": "gfm",
+    "frontmatter": true
+  },
+  {
+    "mode": "minify",
+    "dialect": "gfm",
+    "frontmatter": true
+  }
+]

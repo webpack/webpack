@@ -28,7 +28,8 @@ const files = ["lib/sharing/semver.js"];
 		const content = fs.readFileSync(filePath, "utf8");
 
 		// `require` of a computed path is untyped, the files only export functions
-		const exports = /** @type {RuntimeCodeExports} */ (require(`../${file}`));
+		/** @type {RuntimeCodeExports} */
+		const exports = require(`../${file}`);
 
 		const regexp =
 			/\n\/\/#region runtime code: (.+)\n[\s\S]+?\/\/#endregion\n/g;

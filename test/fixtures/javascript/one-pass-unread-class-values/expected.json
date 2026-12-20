@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}let l=0;(()=>{l++}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: dropping a class keeps its static field's immediately called arrow, and only a second pass inlines that body and folds the `state` string"
 	}
 ]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";a;try{t()}catch({message:a}){m()}var{x:s}=y;({x:s}=y),a+b,a",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

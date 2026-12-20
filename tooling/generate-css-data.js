@@ -539,10 +539,31 @@ const BOX_CORNERS = ["top-left", "top-right", "bottom-right", "bottom-left"];
 const collectShorthandLonghands = () => {
 	/** @type {Map<string, string[]>} */
 	const direct = new Map();
+	const overrides = new Map(SUPPLEMENT.pairLonghandOverrides);
 	for (const [name, property] of Object.entries(properties)) {
 		if (Array.isArray(property.computed)) {
-			direct.set(name, property.computed);
+			direct.set(name, overrides.get(name) || property.computed);
 		}
+	}
+	// CSS Borders 4 pairs each corner's shape and radius; mdn-data only lists
+	// the shape properties. Derive their matching radii from those longhands.
+	for (const shape of Object.keys(properties)) {
+		const name = shape.slice(0, -"-shape".length);
+		if (
+			!shape.startsWith("corner-") ||
+			!shape.endsWith("-shape") ||
+			direct.has(name)
+		) {
+			continue;
+		}
+		const shapes = direct.get(shape) || [shape];
+		direct.set(name, [
+			...shapes,
+			...shapes.map(
+				(longhand) =>
+					`border${longhand.slice("corner".length, -"-shape".length)}-radius`
+			)
+		]);
 	}
 	/** @type {Map<string, Set<string>>} */
 	const closed = new Map();
@@ -933,10 +954,11 @@ const VALUE_CLASSES = new Set([
  * value classes it reaches. Expands `<'property'>` and `<syntax>` references
  * but stops at a class, and skips a function's arguments — `hsl(… none …)`
  * makes `none` no keyword of `<color>`.
- * @param {string} syntax the value-definition syntax
+ * @param {string | SyntaxNode} syntax the value-definition syntax or parsed body
+ * @param {boolean=} strict whether unresolved grammar must prevent classification
  * @returns {{ keywords: Set<string>, classes: Set<string> }} what it accepts
  */
-const acceptedValues = (syntax) => {
+const acceptedValues = (syntax, strict = false) => {
 	/** @type {Set<string>} */
 	const keywords = new Set();
 	/** @type {Set<string>} */
@@ -944,17 +966,23 @@ const acceptedValues = (syntax) => {
 	/** @type {Set<string>} */
 	const seen = new Set();
 	/**
-	 * @param {string} source a value-definition syntax to expand
+	 * @param {string | SyntaxNode} source a value-definition syntax to expand
 	 * @returns {void}
 	 */
 	const expand = (source) => {
-		if (seen.has(source)) return;
-		seen.add(source);
+		/** @type {SyntaxNode} */
 		let tree;
-		try {
-			tree = parseValueSyntax(source);
-		} catch (_err) {
-			return;
+		if (typeof source === "string") {
+			if (seen.has(source)) return;
+			seen.add(source);
+			try {
+				tree = parseValueSyntax(source);
+			} catch (_err) {
+				if (strict) classes.add("unparsed");
+				return;
+			}
+		} else {
+			tree = source;
 		}
 		/**
 		 * @param {SyntaxNode} node the node to walk
@@ -978,6 +1006,8 @@ const acceptedValues = (syntax) => {
 			if (node.type === "property") {
 				if (!inFunction && properties[node.name]) {
 					expand(/** @type {string} */ (properties[node.name].syntax));
+				} else if (!inFunction && strict) {
+					classes.add("unresolved-property");
 				}
 				return;
 			}
@@ -3000,6 +3030,100 @@ const collectKeywordOnlyProperties = () => {
 };
 
 /**
+ * Whether a grammar's bare identifiers can only be case-insensitive keywords.
+ * Nested calls have their own grammars; dashed names are guarded by the printer.
+ * @param {string | SyntaxNode} syntax a property grammar or function body
+ * @returns {boolean} whether no bare author-defined name is accepted
+ */
+const isCaseInsensitiveSyntax = (syntax) => {
+	const safe = new Set([
+		"angle",
+		"color",
+		"dashed-ident",
+		"dimension",
+		"flex",
+		"frequency",
+		"image",
+		"integer",
+		"length",
+		"number",
+		"percentage",
+		"resolution",
+		"string",
+		"time",
+		"url",
+		"zero"
+	]);
+	return [...acceptedValues(syntax, true).classes].every((name) =>
+		safe.has(name)
+	);
+};
+
+/**
+ * Property values and function arguments that cannot contain bare author names.
+ * @returns {{ properties: string[], functions: string[] }} sorted context names
+ */
+const collectCaseInsensitiveContexts = () => {
+	const propertyNames = new Set(
+		Object.entries(properties)
+			.filter(
+				([, entry]) =>
+					typeof entry.syntax === "string" &&
+					isCaseInsensitiveSyntax(entry.syntax)
+			)
+			.map(([name]) => name)
+			.sort()
+	);
+	for (const rule of Object.values(atRules)) {
+		for (const [name, descriptor] of Object.entries(rule.descriptors || {})) {
+			if (
+				typeof descriptor.syntax === "string" &&
+				isCaseInsensitiveSyntax(descriptor.syntax) &&
+				(properties[name] === undefined || propertyNames.has(name))
+			) {
+				propertyNames.add(name);
+			}
+		}
+	}
+	/** @type {string[]} */
+	const functionNames = [];
+	for (const [name, entry] of Object.entries(functions)) {
+		const bare = name.slice(0, -2);
+		let safe = true;
+		/**
+		 * @param {SyntaxNode} node an outer function grammar branch
+		 * @returns {void}
+		 */
+		const visit = (node) => {
+			if (node.type === "function") {
+				if (
+					node.name !== bare ||
+					(node.body !== null && !isCaseInsensitiveSyntax(node.body))
+				) {
+					safe = false;
+				}
+			} else if (node.type === "oneOf") {
+				for (const item of node.items) visit(item);
+			} else if (node.type === "group") {
+				visit(node.body);
+			} else {
+				safe = false;
+			}
+		};
+		try {
+			visit(parseValueSyntax(entry.syntax));
+		} catch (_err) {
+			safe = false;
+		}
+		if (safe) functionNames.push(bare.toLowerCase());
+	}
+	return {
+		properties: [...propertyNames].sort(),
+		functions: functionNames.sort()
+	};
+};
+
+/**
  * The properties whose grammar takes a color and never a bare identifier of the
  * author's own, so a named color written in one is unambiguously that color and
  * may be rewritten to whichever spelling is shortest. Under-approximate on
@@ -3312,9 +3436,9 @@ const collectCssModulesKeywords = () => {
 	/** @type {[string, string, [string, number][]][]} */
 	const out = [];
 	for (const [name, option, kind] of CSS_MODULES_SCOPED_PROPERTIES) {
+		/** @type {{ syntax?: string } | undefined} */
 		const entry =
-			/** @type {{ syntax?: string } | undefined} */
-			(kind === "property" ? properties[name] : counterStyleDescriptors[name]);
+			kind === "property" ? properties[name] : counterStyleDescriptors[name];
 		/** @type {Map<string, number>} */
 		const table =
 			entry === undefined || typeof entry.syntax !== "string"
@@ -4011,9 +4135,26 @@ const eighthTurnEntries = (values) => {
 // Spec prose no dataset states: an equivalence between two spellings, or a
 // judgement about what a construct still does. Each carries the reason it has to
 // be written out rather than derived.
-/** @type {{ cssWideKeywords: string[], declarationFamilies: string[][], legacyShorthandAliases: [string, string][], cubicBezierKeywords: [string, string][], flexKeywords: [string, string][], fontWeightNumbers: [string, string][], fontStretchPercentages: [string, string][], filterFunctionOmitted: [string, string][], positionKeywordPercentages: [string, string][], legacyPseudoElements: string[], compoundContinuations: string[], featurelessPseudoClasses: string[], initialValueKeywords: [string, string][], initialKeywordsAnEngineReadsApart: string[], unmergeableSlotKeywords: [string, string][], zeroUnitKeepingProperties: string[], calcRejectingProperties: string[], numberOnlyOutsideCalcProperties: string[], clampedValueRanges: [string, string, number, number][], stepPositionMinimumCounts: [string, number][], autoSecondValueProperties: string[], defaultGradientDirections: string[], defaultGradientPositions: string[], reversedGradientDirections: string[], gradientSideAngles: [string, string][], xAxisTransforms: [string, string][], negativeAcceptingProperties: string[], placeShorthands: string[], svgUserUnitProperties: string[], legacyBoxProperties: string[], legacyBoxDisplays: string[], oneValuePairShorthands: string[], familyShorthands: string[], orderedShorthands: string[], omittableInitialKeywords: string[], pairLonghandOverrides: [string, string[]][], droppableWhenEmptyAtRules: string[], replacedByNameAtRules: string[], classSpellings: [string, string[]][], absoluteUnitScale: [string, string, number][], unitConversionTargets: string[], angleUnits: string[], colorSpacePrimitives: [string, string][], oklabMatrices: number[][], systemUiStack: string[], colorTransfers: [string, string][], predefinedColorSpaces: [string, string, string, string][], colorPrimaries: [string, number[]][], colorWhitePoints: [string, number[]][], enginesDisagreeOnTransfer: string[], calcConstantValues: [string, string][], quarterTurnAngle: [string, number][], eighthTurnSine: (number | null)[], eighthTurnTangent: (number | null)[], mathFunctionFold: [string, string, string, string, string | null, boolean][], mathPrimitives: [string, string][], predefinedCounterStyles: string[], predefinedCounterNames: string[], cssModulesKeywordSupplement: [string, string, number][] }} */
+/** @type {{ mediaRangeFeatures: string[], cssWideKeywords: string[], declarationFamilies: string[][], legacyShorthandAliases: [string, string][], cubicBezierKeywords: [string, string][], flexKeywords: [string, string][], fontWeightNumbers: [string, string][], fontStretchPercentages: [string, string][], filterFunctionOmitted: [string, string][], positionKeywordPercentages: [string, string][], legacyPseudoElements: string[], compoundContinuations: string[], featurelessPseudoClasses: string[], initialValueKeywords: [string, string][], initialKeywordsAnEngineReadsApart: string[], unmergeableSlotKeywords: [string, string][], zeroUnitKeepingProperties: string[], calcRejectingProperties: string[], numberOnlyOutsideCalcProperties: string[], clampedValueRanges: [string, string, number, number][], stepPositionMinimumCounts: [string, number][], autoSecondValueProperties: string[], defaultGradientDirections: string[], defaultGradientPositions: string[], reversedGradientDirections: string[], gradientSideAngles: [string, string][], xAxisTransforms: [string, string][], negativeAcceptingProperties: string[], placeShorthands: string[], svgUserUnitProperties: string[], legacyBoxProperties: string[], legacyBoxDisplays: string[], oneValuePairShorthands: string[], familyShorthands: string[], orderedShorthands: string[], omittableInitialKeywords: string[], pairLonghandOverrides: [string, string[]][], droppableWhenEmptyAtRules: string[], replacedByNameAtRules: string[], classSpellings: [string, string[]][], absoluteUnitScale: [string, string, number][], unitConversionTargets: string[], angleUnits: string[], colorSpacePrimitives: [string, string][], oklabMatrices: number[][], systemUiStack: string[], colorTransfers: [string, string][], predefinedColorSpaces: [string, string, string, string][], colorPrimaries: [string, number[]][], colorWhitePoints: [string, number[]][], enginesDisagreeOnTransfer: string[], calcConstantValues: [string, string][], quarterTurnAngle: [string, number][], eighthTurnSine: (number | null)[], eighthTurnTangent: (number | null)[], mathFunctionFold: [string, string, string, string, string | null, boolean][], mathPrimitives: [string, string][], predefinedCounterStyles: string[], predefinedCounterNames: string[], cssModulesKeywordSupplement: [string, string, number][] }} */
 
 const SUPPLEMENT = {
+	// Media Queries 4 range features accept the legacy min-/max- prefixes.
+	mediaRangeFeatures: [
+		"width",
+		"height",
+		"aspect-ratio",
+		"color",
+		"color-index",
+		"monochrome",
+		"resolution",
+		"device-width",
+		"device-height",
+		"device-aspect-ratio",
+		"device-pixel-ratio",
+		"-moz-device-pixel-ratio",
+		"horizontal-viewport-segments",
+		"vertical-viewport-segments"
+	],
 	// CSS Values 4's list. `mdn-data` has no `css-wide-keyword` production.
 	cssWideKeywords: ["inherit", "initial", "revert", "revert-layer", "unset"],
 	// WHY: the order a block's declarations print in, by family, everything no
@@ -4716,11 +4857,9 @@ const prophotoEncode = (c) => {
  * @returns {number} the Rec. 2020 component
  */
 const rec2020Encode = (c) => {
-	const alpha = 1.09929682680944;
-	const beta = 0.018053968510807;
 	const abs = Math.abs(c);
 	const sign = c < 0 ? -1 : 1;
-	return abs > beta ? sign * (alpha * abs ** 0.45 - (alpha - 1)) : 4.5 * c;
+	return sign * abs ** (1 / 2.4);
 };`
 		],
 		[
@@ -4992,18 +5131,14 @@ const prophotoTransfer = (c) => {
 		[
 			"rec2020Transfer",
 			`/**
- * Rec. 2020's transfer function, with the constants ITU-R BT.2020 states.
+ * CSS Color 4's Rec. 2020 transfer uses BT.1886's gamma of 2.4.
  * @param {number} c the stored component
  * @returns {number} the linear-light component
  */
 const rec2020Transfer = (c) => {
-	const alpha = 1.09929682680944;
-	const beta = 0.018053968510807;
 	const abs = Math.abs(c);
 	const sign = c < 0 ? -1 : 1;
-	return abs < beta * 4.5
-		? c / 4.5
-		: sign * ((abs + alpha - 1) / alpha) ** (1 / 0.45);
+	return sign * abs ** 2.4;
 };`
 		]
 	],
@@ -5059,8 +5194,10 @@ const rec2020Transfer = (c) => {
 	// bottom of the range) and ProPhoto's as a pure 1.8 with none of the linear
 	// segment below 16/512 (4x out there). `yarn measure:color-agreement` sweeps
 	// each space's own range and names them, so this list is re-derivable rather
-	// than remembered; a color written in either is left as it stands.
-	enginesDisagreeOnTransfer: ["a98-rgb", "prophoto-rgb"],
+	// than remembered. WebKit 27.2 uses Rec. 2020's updated BT.1886 gamma of 2.4,
+	// while Blink and Gecko still use the older BT.2020 curve; a color written
+	// in any of these spaces is left as it stands.
+	enginesDisagreeOnTransfer: ["a98-rgb", "prophoto-rgb", "rec2020"],
 	// What the two calculation constants are worth. The grammar names them, and
 	// no dataset states a value for either.
 	calcConstantValues: [
@@ -6019,12 +6156,13 @@ const collectSelectorSupport = () => {
  * When each browser first read each length and angle unit, keyed `"unit <name>"`.
  * A row grouping several units names them in its description; an absolute
  * length has no row of its own, so the `<length>` type's row answers for it.
+ * @param {string[]=} types the unit types to include
  * @returns {[string, [string, number][]][]} the versions, by unit
  */
-const collectUnitSupport = () => {
+const collectUnitSupport = (types = ["length", "angle"]) => {
 	/** @type {Map<string, [string, number][]>} */
 	const out = new Map();
-	for (const type of ["length", "angle"]) {
+	for (const type of types) {
 		const node = bcd.css.types[type];
 		for (const name of Object.keys(node)) {
 			if (name.startsWith("__")) continue;
@@ -7488,6 +7626,18 @@ const collectData = async () => {
 	]);
 	const colorFunctions = collectColorArgumentFunctions();
 	const colorValueFunctions = collectColorFunctions();
+	const mediaFeatures = Object.entries(bcd.css["at-rules"].media)
+		.filter(
+			([, entry]) =>
+				"__compat" in entry &&
+				entry.__compat !== undefined &&
+				String(entry.__compat.mdn_url || "").includes("/@media/")
+		)
+		.map(([name]) => name);
+	for (const name of SUPPLEMENT.mediaRangeFeatures) {
+		mediaFeatures.push(name, `min-${name}`, `max-${name}`);
+	}
+
 	const colorNames = collectColorNames(colorName);
 	const colorNameValues = collectColorNameValues(colorName);
 	const laterColorNames = collectLaterColorNames();
@@ -7502,6 +7652,35 @@ const collectData = async () => {
 	const canonicalNames = collectCanonicalNames();
 	const colorOnlyProperties = collectColorOnlyProperties();
 	const keywordOnlyProperties = collectKeywordOnlyProperties();
+	const caseInsensitive = collectCaseInsensitiveContexts();
+	const repeat = parseValueSyntax(syntaxes["auto-repeat"].syntax);
+	if (
+		repeat.type !== "function" ||
+		repeat.body === null ||
+		repeat.body.type !== "sequence"
+	) {
+		throw new Error("auto-repeat must define a repeat() argument sequence");
+	}
+	const repeatCountKeywords = [
+		...acceptedValues(repeat.body.items[0]).keywords
+	].sort();
+	const counterDescriptors = atRules["@counter-style"].descriptors;
+	if (
+		counterDescriptors === undefined ||
+		counterDescriptors.system.syntax === undefined
+	) {
+		throw new Error("counter-style must define system keywords");
+	}
+	const systemKeywords = [
+		...acceptedValues(counterDescriptors.system.syntax).keywords
+	].sort();
+	const unitSupport = collectUnitSupport();
+	const knownUnits = [
+		...new Set([
+			...Object.keys(units).map((name) => name.toLowerCase()),
+			...unitSupport.map(([name]) => name.slice(5).toLowerCase())
+		])
+	].sort();
 	const initialValueKeywords = collectInitialValueKeywords();
 	const repeatStyleProperties = collectRepeatStyleProperties();
 	const repeatStyleKeywords = collectRepeatStyleKeywords();
@@ -7652,7 +7831,7 @@ const collectData = async () => {
 	const valueSupport = [
 		...collectValueSupport(colorValueFunctions),
 		...collectGradientSupport(),
-		...collectUnitSupport(),
+		...unitSupport,
 		// Where a substitution function is read, any declaration holding it parses.
 		// `attr()` is left out: its row is the `content` reading, not this one.
 		...[...substitutionFunctions]
@@ -7924,6 +8103,22 @@ const COLOR_ONLY_PROPERTIES = ${setLiteral(colorOnlyProperties)};
 const getKeywordOnlyProperties = memoize(() => ${setLiteral(
 		keywordOnlyProperties
 	)});
+
+// Contexts whose bare identifiers are keywords, never author-defined names.
+const CASE_INSENSITIVE_PROPERTIES = ${setLiteral(caseInsensitive.properties)};
+const CASE_INSENSITIVE_FUNCTIONS = ${setLiteral(caseInsensitive.functions)};
+
+// Keywords in the first component; subsequent components can be authored names.
+const REPEAT_COUNT_KEYWORDS = ${setLiteral(repeatCountKeywords)};
+const COUNTER_SYSTEM_KEYWORDS = ${setLiteral(systemKeywords)};
+
+// Standard units, including newer viewport, container and font-relative lengths.
+const KNOWN_UNITS = ${setLiteral(knownUnits)};
+
+// Documented media features and their range-prefix spellings.
+const MEDIA_FEATURES = ${setLiteral([...new Set(mediaFeatures)].sort())};
+const LENGTH_UNITS = ${setLiteral(collectUnitSupport(["length"]).map(([name]) => name.slice(5)))};
+const FONT_KEYWORDS = ${setLiteral([...acceptedValues(/** @type {string} */ (properties.font.syntax)).keywords].sort())};
 
 // Each two-keyword \`display\` -> the single keyword naming the same box.
 const DISPLAY_SHORT_FORMS = new Map([
@@ -8574,7 +8769,7 @@ module.exports.AUTO_SECOND_VALUE_PROPERTIES = AUTO_SECOND_VALUE_PROPERTIES;
 module.exports.BOX_FAMILY_PREFIX = BOX_FAMILY_PREFIX;
 module.exports.BOX_LONGHANDS = BOX_LONGHANDS;
 module.exports.BOX_SHORTHANDS = BOX_SHORTHANDS;
-module.exports.CALC_CONSTANTS = CALC_CONSTANTS;\nmodule.exports.CALC_REJECTING_PROPERTIES = CALC_REJECTING_PROPERTIES;\nmodule.exports.CANONICAL_NAMES = CANONICAL_NAMES;\nmodule.exports.getDeclarationRanks = getDeclarationRanks;\nmodule.exports.getPropertyAliases = getPropertyAliases;\nmodule.exports.CLAMPED_VALUE_RANGES = CLAMPED_VALUE_RANGES;\nmodule.exports.COLOR_ARGUMENT_FUNCTIONS = COLOR_ARGUMENT_FUNCTIONS;\nmodule.exports.COLOR_FUNCTIONS = COLOR_FUNCTIONS;
+module.exports.CASE_INSENSITIVE_PROPERTIES = CASE_INSENSITIVE_PROPERTIES;\nmodule.exports.CASE_INSENSITIVE_FUNCTIONS = CASE_INSENSITIVE_FUNCTIONS;\nmodule.exports.KNOWN_UNITS = KNOWN_UNITS;\nmodule.exports.MEDIA_FEATURES = MEDIA_FEATURES;\nmodule.exports.REPEAT_COUNT_KEYWORDS = REPEAT_COUNT_KEYWORDS;\nmodule.exports.COUNTER_SYSTEM_KEYWORDS = COUNTER_SYSTEM_KEYWORDS;\nmodule.exports.LENGTH_UNITS = LENGTH_UNITS;\nmodule.exports.FONT_KEYWORDS = FONT_KEYWORDS;\nmodule.exports.CALC_CONSTANTS = CALC_CONSTANTS;\nmodule.exports.CALC_REJECTING_PROPERTIES = CALC_REJECTING_PROPERTIES;\nmodule.exports.CANONICAL_NAMES = CANONICAL_NAMES;\nmodule.exports.getDeclarationRanks = getDeclarationRanks;\nmodule.exports.getPropertyAliases = getPropertyAliases;\nmodule.exports.CLAMPED_VALUE_RANGES = CLAMPED_VALUE_RANGES;\nmodule.exports.COLOR_ARGUMENT_FUNCTIONS = COLOR_ARGUMENT_FUNCTIONS;\nmodule.exports.COLOR_FUNCTIONS = COLOR_FUNCTIONS;
 module.exports.COLOR_KEYWORDS = COLOR_KEYWORDS;\nmodule.exports.getColorNameToRgb = getColorNameToRgb;\nmodule.exports.getColorNameToShortest = getColorNameToShortest;\nmodule.exports.COLOR_ONLY_PROPERTIES = COLOR_ONLY_PROPERTIES;\nmodule.exports.getColorSpaceModel = getColorSpaceModel;
 module.exports.COMPOUND_CONTINUATIONS = COMPOUND_CONTINUATIONS;
 module.exports.getCssModulesKeywords = getCssModulesKeywords;

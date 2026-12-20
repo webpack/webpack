@@ -13,8 +13,5 @@ module.exports = {
 	},
 	module: {
 		rules: [{ test: /[\\/]pure-cjs\.js$/, sideEffects: false }]
-	},
-	experiments: {
-		outputModule: true
 	}
 };

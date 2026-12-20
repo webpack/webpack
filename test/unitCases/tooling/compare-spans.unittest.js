@@ -2,14 +2,17 @@
 
 const { spans } = require("../../../tooling/compare-tools-harness");
 
+/** @import { SpanNode } from "../../helpers/syntaxInvariants/relations.js" */
+/** @typedef {{ what: string, start: number, end: number, inner?: [string, number, number][], structural?: boolean, children?: TreeNode[] }} TreeNode */
+
 /**
  * A walk over a literal tree, as the relation reads one: each node against the
  * one holding it and against how far the ones before it reached.
- * @param {EXPECTED_ANY} root the tree, `{ what, start, end, inner?, structural?, children? }`
- * @returns {(visit: (node: EXPECTED_ANY) => void) => void} the walk
+ * @param {TreeNode} root the tree
+ * @returns {(visit: (node: SpanNode) => void) => void} the walk
  */
 const walkOf = (root) => (visit) => {
-	const descend = (/** @type {EXPECTED_ANY} */ node) => {
+	const descend = (/** @type {TreeNode} */ node) => {
 		let reached = -1;
 		for (const child of node.children || []) {
 			visit({
@@ -29,7 +32,7 @@ const walkOf = (root) => (visit) => {
 };
 
 /**
- * @param {EXPECTED_ANY} root the tree to hold
+ * @param {TreeNode} root the tree to hold
  * @param {{ contains?: boolean, siblings?: boolean, length?: number }=} options which parts are owed
  * @returns {string[]} what it broke, as the reported summaries
  */
@@ -147,6 +150,7 @@ describe("the spans relation", () => {
 	});
 
 	it("should hold a node the walk never placed to its own offsets only", () => {
+		/** @type {TreeNode} */
 		const comment = {
 			what: "Comment",
 			start: 1,

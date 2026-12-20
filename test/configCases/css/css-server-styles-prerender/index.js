@@ -20,8 +20,8 @@ it("inlines the styles of every imported stylesheet into the markup", () => {
 
 	expect(html).toContain('<div class="page">');
 	expect(html).toContain('<button class="button">Buy</button>');
-	expect(html).toContain("background: rebeccapurple");
-	expect(html).toContain("max-width: 40rem");
+	expect(html).toMatch(/background:\s*(?:rebeccapurple|#639)/);
+	expect(html).toMatch(/max-width:\s*40rem/);
 });
 
 it("keeps the styles out of the markup when a DOM applied them", () => {

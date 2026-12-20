@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ",o={get U(){e.push(\"get U\");return\"undef",
+		"presets": [
+			"default"
+		],
+		"why": "A later pass consumes the now-single-read object binding directly at its getter access. The getter body and its effect remain on the object literal; the reference is not dropped."
+	}
+]

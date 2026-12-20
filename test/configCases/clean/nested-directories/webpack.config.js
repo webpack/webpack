@@ -36,7 +36,10 @@ module.exports = {
 			let planted = false;
 			compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
 				compilation.hooks.processAssets.tap(PLUGIN_NAME, () => {
-					const outputPath = compilation.getPath(compiler.outputPath, {});
+					const outputPath = compilation.getPath(
+						compilation.options.output.path,
+						{}
+					);
 					if (!planted) {
 						planted = true;
 						for (const file of STALE) {
@@ -51,7 +54,10 @@ module.exports = {
 				});
 			});
 			compiler.hooks.afterEmit.tap(PLUGIN_NAME, (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				expect(readDir(outputPath)).toMatchInlineSnapshot(`
 			Object {
 			  "directories": Array [

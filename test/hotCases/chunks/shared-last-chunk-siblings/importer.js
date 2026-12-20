@@ -6,4 +6,4 @@ export function loadB() {
 	return import("./b");
 }
 
-module.hot.accept();
+module.hot.accept("./b");

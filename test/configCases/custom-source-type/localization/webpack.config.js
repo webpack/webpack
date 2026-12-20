@@ -1,10 +1,12 @@
 "use strict";
 
 const { RawSource } = require("webpack-sources");
-const Generator = require("../../../../").Generator;
-const RuntimeModule = require("../../../../").RuntimeModule;
-const RuntimeGlobals = require("../../../../").RuntimeGlobals;
-const Parser = require("../../../../").Parser;
+const {
+	Generator,
+	Parser,
+	RuntimeGlobals,
+	RuntimeModule
+} = require("../../../../");
 const webpack = require("../../../../");
 
 /** @import { Compiler, ParserState, Module } from "../../../../" */

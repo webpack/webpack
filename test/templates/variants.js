@@ -83,7 +83,7 @@ const testCases = {
 			concatenateModules: true
 		}
 	},
-	"all-combined": /** @type {EXPECTED_ANY} */ ({
+	"all-combined": {
 		name: "all-combined",
 		mode: "production",
 		devtool: "source-map",
@@ -95,7 +95,7 @@ const testCases = {
 				new webpack.HotModuleReplacementPlugin().apply(compiler);
 			}
 		]
-	})
+	}
 };
 
 // The targets `hotCases/` is run against — see lib/config/defaults.js for how

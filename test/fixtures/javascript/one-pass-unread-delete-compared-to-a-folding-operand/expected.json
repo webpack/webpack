@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "console.log(e);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: case folding leaves a binding initialized to matched; a second pass substitutes the constant and removes its declaration."
+	}
+]

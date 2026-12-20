@@ -38,7 +38,7 @@ const config = (convertLengthUnits) => ({
 							{ compress: { passes: 2 } },
 							{ convertLengthUnits }
 						]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

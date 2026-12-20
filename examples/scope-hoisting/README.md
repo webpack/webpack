@@ -101,7 +101,9 @@ export var y = "y";
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	optimization: {
@@ -223,7 +225,7 @@ var x = "x";
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -245,8 +247,8 @@ var x = "x";
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -477,7 +479,7 @@ exports.c = "e";
 Minimized
 
 ```javascript
-(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["lazy_js"],{207(r,a,e){"use strict";e.d(a,{c:()=>k,d:()=>c,x:()=>d.x,y:()=>h.y});var c={};e.r(c),e.d(c,{a:()=>C});var s=e(330),d=e(331),h=e(453),k=String.fromCharCode(s.c.charCodeAt(0)-2),C="d"},330(r,a){a.c="e"}}]);
+(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["lazy_js"],{207(r,a,e){"use strict";e.d(a,{c:()=>k,d:()=>c,x:()=>d.x,y:()=>h.y});var c={};e.r(c),e.d(c,{a:()=>v});var s=e(330),d=e(331),h=e(453),k=String.fromCharCode(s.c.charCodeAt(0)-2),v="d"},330(r,a){a.c="e"}}]);
 ```
 
 # Info
@@ -485,7 +487,7 @@ Minimized
 ## Unoptimized
 
 ```
-asset output.js 10.4 KiB [emitted] (name: main)
+asset output.js 10.5 KiB [emitted] (name: main)
 asset lazy_js.output.js 2.38 KiB [emitted]
 chunk (runtime: main) lazy_js.output.js 263 bytes [rendered]
   > ./lazy ./example.js 4:0-16
@@ -494,9 +496,9 @@ chunk (runtime: main) lazy_js.output.js 263 bytes [rendered]
     [exports: c, d, x, y]
     [all exports used]
     import() ./lazy ./example.js + 2 modules ./example.js 4:0-16
-chunk (runtime: main) output.js (main) 367 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 367 bytes (javascript) 5.28 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.2 KiB 8 modules
+  runtime modules 5.28 KiB 8 modules
   dependent modules 100 bytes [dependent] 1 module
   ./example.js + 2 modules 267 bytes [built] [code generated]
     [no exports]
@@ -508,7 +510,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.96 KiB [emitted] [minimized] (name: main)
+asset output.js 2.04 KiB [emitted] [minimized] (name: main)
 asset lazy_js.output.js 297 bytes [emitted] [minimized]
 chunk (runtime: main) lazy_js.output.js 263 bytes [rendered]
   > ./lazy ./example.js 4:0-16
@@ -517,9 +519,9 @@ chunk (runtime: main) lazy_js.output.js 263 bytes [rendered]
     [exports: c, d, x, y]
     [all exports used]
     import() ./lazy ./example.js + 2 modules ./example.js 4:0-16
-chunk (runtime: main) output.js (main) 367 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 367 bytes (javascript) 5.28 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.2 KiB 8 modules
+  runtime modules 5.28 KiB 8 modules
   dependent modules 100 bytes [dependent] 2 modules
   ./example.js + 2 modules 267 bytes [built] [code generated]
     [no exports]

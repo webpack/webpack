@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "var e=5;return arguments[0]=3,e+r},e.fin",
+		"presets": [
+			"default"
+		],
+		"why": "After the returned assignment settles, a later pass substitutes the unchanged local value 5 and removes its temporary declaration in the arguments helper; the separate finally-observed temporary remains."
+	}
+]

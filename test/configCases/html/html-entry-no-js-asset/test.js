@@ -1,5 +1,9 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 it("should not emit a JS copy of the page for an HTML entry", () => {
 	const files = fs.readdirSync(__dirname);
@@ -13,6 +17,6 @@ it("should not emit a JS copy of the page for an HTML entry", () => {
 	expect(js).toContain("html-entry-script");
 	expect(js).not.toContain("<!DOCTYPE html>");
 
-	const html = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+	const html = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
 	expect(html).toMatch(/<script src="script\.js">/);
 });

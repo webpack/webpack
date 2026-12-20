@@ -16,6 +16,5 @@ module.exports = {
 		// inlinable, which is the case that needs no report.
 		concatenateModules: false
 	},
-	stats: { optimizationBailout: true },
-	experiments: { outputModule: true }
+	stats: { optimizationBailout: true }
 };

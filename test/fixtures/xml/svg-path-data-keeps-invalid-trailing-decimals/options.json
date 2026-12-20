@@ -1,0 +1,25 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"svgPrecision": 2,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"cleanupSvgStructure": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"removeOffCanvasSvgPaths": true,
+		"behavior": true
+	}
+]

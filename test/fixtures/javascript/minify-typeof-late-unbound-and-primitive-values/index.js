@@ -1,0 +1,1 @@
+(function(){var UNDEFINED="undefined";function check(value){return [typeof value===UNDEFINED,typeof value!==UNDEFINED]}console.log(check(undefined),check({}));console.log(typeof R600_MISSING===UNDEFINED,typeof R600_MISSING!==UNDEFINED,JSON.stringify([undefined,null,0,"",Symbol("s"),function(){},{}].map(check)))})();

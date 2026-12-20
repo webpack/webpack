@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "!1,(s.push(\"arg1\"),9)),u=l(!1,(s.push(\"a",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the shared arrow body settles, later unused-argument and boolean simplification discards the extra literal values 9 and 8 but retains both seen.push argument effects and prints the shorter falsy argument 0."
+	}
+]

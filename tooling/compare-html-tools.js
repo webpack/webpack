@@ -6,14 +6,15 @@
 "use strict";
 
 // Compare webpack's own HTML parser and printer against the ecosystem's, over
-// real documents, in the three stages a tool can be asked for.
+// real documents, in the operations its public API supports.
 
 //   node tooling/compare-html-tools.js
 
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 
-// The two printing tables add what the output weighs and whether the DOM it
+// Printing tables add what the output weighs and whether the DOM it
 // parses back to still says what the input's did.
 
 // The run opens with the invariants webpack's own printer owes its output,
@@ -31,7 +32,7 @@ const { pathToFileURL } = require("url");
 
 const htmlMinify = require("../lib/html/htmlMinify");
 const { SourceProcessor } = require("../lib/html/syntax");
-const { Field, NodeType, Part, _namespaceOf } =
+const { Field, NodeType, Part, namespaceOf } =
 	require("../lib/html/syntax").parser;
 const {
 	AGGRESSIVE_OPTIONS,
@@ -53,19 +54,18 @@ const {
 	tokenStream
 } = require("../test/helpers/syntaxInvariants/html");
 const {
-	STAGES,
 	TreeEvents,
 	agreement,
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -77,19 +77,21 @@ const {
 	purityRelation,
 	sweepExitCode,
 	sweepMode,
-	wantedExpectations
+	wantedExpectations,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 const ROOT = path.resolve(__dirname, "..");
 const CACHE_NAME = "html-tool-comparison";
 const CACHE = path.join(ROOT, "node_modules/.cache", CACHE_NAME);
 const MODULES = path.join(CACHE, "node_modules");
-const load = loaderFor(CACHE);
 
 const setup = () => installPackages(CACHE_NAME);
 /**
- * The parse5 node shape this walk reads. parse5 ships its own types, but it is
- * installed outside the repo (see `setup`), so tsc cannot resolve them.
+ * The parse5 node shape this walk reads. parse5 ships its own types, but the
+ * version compared is installed outside the repo (see `setup`), so tsc cannot
+ * resolve them; the copy hoisted into the repo is another major, pulled in
+ * only as a loader's dependency.
  * @typedef {object} Parse5Node
  * @property {string} nodeName
  * @property {string=} tagName
@@ -104,8 +106,53 @@ const setup = () => installPackages(CACHE_NAME);
  * @property {Parse5Node=} content a `<template>`'s document fragment
  * @property {{ startOffset: number, endOffset: number }=} sourceCodeLocation where it was written, when asked for
  */
-/** @typedef {{ parse: (html: string, options?: { sourceCodeLocationInfo: boolean, scriptingEnabled: boolean }) => Parse5Node }} Parse5 */
+/** @typedef {{ parse: (html: string, options?: { sourceCodeLocationInfo: boolean, scriptingEnabled: boolean }) => Parse5Node, serialize: (node: Parse5Node) => string }} Parse5 */
 /** @import { HtmlPath, HtmlParseOptions } from "../lib/html/syntax-parser.js" */
+
+// Of the packages the comparison loads, only prettier has types in the repo;
+// the rest install into the cache alone, so each is described by only what
+// this file calls and reads.
+
+/** @typedef {{ toString(): string }} Printable a tree whose own `toString` prints it */
+/** @typedef {{ parse: (markdown: string) => string }} Marked `marked`'s synchronous renderer */
+/** @typedef {{ type: string }} DomNode a DOM handler node, handed from htmlparser2 to dom-serializer unread */
+/** @typedef {{ parseDocument: (html: string) => DomNode }} Htmlparser2 */
+/** @typedef {(node: DomNode) => string} DomRender dom-serializer's `render` */
+/** @typedef {DomRender & { default?: DomRender }} DomSerializer the CommonJS export, `default` as well where it has one */
+/** @typedef {{ parse: (html: string) => Printable }} NodeHtmlParser its root element is only printed */
+/** @typedef {{ parseHTML: (html: string) => { document: Printable } }} Linkedom */
+/** @typedef {{ parse: (html: string) => { rootNodes: Printable[] } }} AngularHtmlParser */
+/** @typedef {{ html: (source: string) => string }} JsBeautify */
+/** @typedef {{ exports: { ".": { import: string } } }} HtmlMinifierNextManifest the `exports` entry this file imports by URL */
+/** @typedef {Record<string, boolean>} MinifierFlags a minifier's options, every one a switch */
+/** @typedef {{ minify: (html: string, options: MinifierFlags) => Promise<string> }} HtmlMinifier html-minifier-terser, and html-minifier-next its fork */
+/** @typedef {{ minify: (source: Buffer, options: MinifierFlags) => Buffer }} MinifyHtml */
+/** @typedef {Record<string, boolean | number | string | Record<string, boolean | number | string>>} HtmlnanoPreset */
+/** @typedef {{ process: (html: string, options: HtmlnanoPreset, preset: HtmlnanoPreset) => Promise<{ html: string }>, presets: { safe: HtmlnanoPreset, max: HtmlnanoPreset } }} Htmlnano */
+/** @typedef {{ minify: (source: Buffer, options: Record<string, boolean | string>) => Promise<{ code: string }> }} SwcHtml */
+
+/**
+ * What each package this file loads from the cache exports.
+ * @typedef {{
+ * "@minify-html/node": MinifyHtml,
+ * "@swc/html": SwcHtml,
+ * "angular-html-parser": AngularHtmlParser,
+ * "dom-serializer": DomSerializer,
+ * "html-minifier-next/package.json": HtmlMinifierNextManifest,
+ * "html-minifier-terser": HtmlMinifier,
+ * htmlnano: Htmlnano,
+ * htmlparser2: Htmlparser2,
+ * "js-beautify": JsBeautify,
+ * linkedom: Linkedom,
+ * marked: { marked: Marked },
+ * "node-html-parser": NodeHtmlParser,
+ * parse5: Parse5,
+ * prettier: typeof import("prettier"),
+ * }} HtmlPackages
+ */
+
+/** @type {PackageLoader<HtmlPackages>} */
+const load = loaderFor(CACHE);
 
 // An app shell, whose weight is inline critical CSS and form markup: without
 // it no fixture carries a `<style>`, a `srcset` or a boolean attribute.
@@ -497,13 +544,31 @@ const fixtures = async () => {
 /** @import { HtmlPrintOptions, HtmlProcessOptions } from "../lib/html/syntax-printer.js" */
 
 /** @import { BuiltinEmbeddedRendererOptions as CssOptions } from "../lib/html/builtinEmbeddedRenderer.js" */
-/** @import { Tool, TreeReader, Expected } from "./compare-tools-harness.js" */
+/** @import { Tool, TreeReader, Expected, PackageLoader } from "./compare-tools-harness.js" */
 /** @import { Report } from "../test/helpers/syntaxInvariants/relations.js" */
 
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack printer",
+		stage: "minify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			return (source) => processor.process(source, options).code;
+		}
+	},
 	{
 		// `process` with no mode walks the whole document and prints nothing,
 		// which is exactly the parse stage.
@@ -554,7 +619,49 @@ const TOOLS = [
 	},
 	{
 		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const {
+				SourceProcessor: CopyProcessor
+			} = require("../lib/util/SourceProcessor");
+			const { grammar, A } = require("../lib/html/syntax").parser;
+
+			const { tree } = new SourceProcessor().process(source, {
+				tree: true,
+				scripting: true
+			});
+			/** @type {import("../lib/html/syntax").SourceProcessor} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () =>
+					copier.process(source, { mode: "copy", scripting: true }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { mode: "copy", scripting: true }).code;
+		}
+	},
+	{
+		name: "webpack",
 		stage: "beautify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("beautify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
 		create: () => (html) =>
 			new SourceProcessor().process(html, { mode: "beautify" }).code
 	},
@@ -563,6 +670,11 @@ const TOOLS = [
 		// round-trip floor the other printers are read against.
 		name: "parse5",
 		stage: "beautify",
+		prepare: (source) => {
+			const parse5 = load("parse5");
+			const tree = parse5.parse(source);
+			return { run: () => parse5.serialize(tree) };
+		},
 		create: () => {
 			const parse5 = load("parse5");
 			return (html) => parse5.serialize(parse5.parse(html));
@@ -571,6 +683,12 @@ const TOOLS = [
 	{
 		name: "htmlparser2",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("htmlparser2").parseDocument(source);
+			const serializer = load("dom-serializer");
+			const render = serializer.default || serializer;
+			return { run: () => render(tree) };
+		},
 		create: () => {
 			const htmlparser2 = load("htmlparser2");
 			const serializer = load("dom-serializer");
@@ -581,6 +699,10 @@ const TOOLS = [
 	{
 		name: "node-html-parser",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("node-html-parser").parse(source);
+			return { run: () => tree.toString() };
+		},
 		create: () => {
 			const nodeHtmlParser = load("node-html-parser");
 			return (html) => nodeHtmlParser.parse(html).toString();
@@ -589,6 +711,10 @@ const TOOLS = [
 	{
 		name: "linkedom",
 		stage: "beautify",
+		prepare: (source) => {
+			const { document } = load("linkedom").parseHTML(source);
+			return { run: () => document.toString() };
+		},
 		create: () => {
 			const { parseHTML } = load("linkedom");
 			return (html) => parseHTML(html).document.toString();
@@ -637,6 +763,7 @@ const TOOLS = [
 			// ESM only, so the entry its own manifest names is imported by URL —
 			// a bare specifier would resolve against this file, not the cache.
 			const manifest = load("html-minifier-next/package.json");
+			/** @type {Promise<HtmlMinifier>} */
 			const loading = import(
 				pathToFileURL(
 					path.join(MODULES, "html-minifier-next", manifest.exports["."].import)
@@ -650,6 +777,7 @@ const TOOLS = [
 		stage: "minify",
 		create: () => {
 			const manifest = load("html-minifier-next/package.json");
+			/** @type {Promise<HtmlMinifier>} */
 			const loading = import(
 				pathToFileURL(
 					path.join(MODULES, "html-minifier-next", manifest.exports["."].import)
@@ -786,7 +914,7 @@ const TOOLS = [
 				).code;
 		}
 	}
-];
+]);
 
 // Text these elements hold is data, not markup whitespace, so a minifier that
 // reflows it changes the rendered page.
@@ -919,7 +1047,7 @@ const PARSE5_NAMESPACES = {
 	"http://www.w3.org/2000/svg": "svg"
 };
 
-// webpack's namespace bits, in the order `_namespaceOf` numbers them.
+// webpack's namespace bits, in the order `namespaceOf` numbers them.
 const NAMESPACE_NAMES = ["html", "math", "svg", "xml"];
 
 /**
@@ -964,10 +1092,10 @@ const doctypeOf = (name, publicId, systemId) =>
  * drop it, as they are the tree webpack is held to.
  * @param {string} html a document
  * @param {boolean=} scripting whether to parse with scripting on, a `noscript` then holding text
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const parse5Tree = (html, scripting = false) => {
-	const parse5 = /** @type {Parse5} */ (load("parse5"));
+	const parse5 = load("parse5");
 	const events = new TreeEvents();
 	// Decoding strips a byte order mark before tree construction sees the text;
 	// parse5 is handed text, so it would otherwise read one as content.
@@ -1040,7 +1168,7 @@ const parse5Tree = (html, scripting = false) => {
  * the bogus comment the tokenizer reads `<?…>` as, which webpack tells apart.
  * @param {string} html a document
  * @param {boolean=} scripting whether to parse with scripting on, as the printer does
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const webpackTree = (html, scripting = false) => {
 	const events = new TreeEvents();
@@ -1061,7 +1189,7 @@ const webpackTree = (html, scripting = false) => {
 				events.open(
 					nodePath.name(),
 					startOf(
-						NAMESPACE_NAMES[_namespaceOf(nodePath.node)],
+						NAMESPACE_NAMES[namespaceOf(nodePath.node)],
 						nodePath.name(),
 						attributes
 					)
@@ -1135,6 +1263,7 @@ const TREE_READERS = new Map([
  * @returns {string[]} the entries the output has fewer of
  */
 const missing = (before, after, empty) => {
+	/** @type {string[]} */
 	const out = [];
 	for (const [key, count] of before) {
 		const left = after.get(key) || 0;
@@ -1256,6 +1385,10 @@ const invariantFixtures = () => {
 	return { corpus: out, missing };
 };
 
+// What a UTF-16 page meets in a sweep reading every file as UTF-8.
+const UTF16_MISREAD =
+	"the sweep reads every file as UTF-8, so a UTF-16 page arrives as its bytes misread, NUL characters among them; what a browser makes of those stray bytes is no print of the page a build decodes first";
+
 const TEMPLATE_DELIMITER_REFERENCES =
 	"a template delimiter (`<?`, `<%`, `{{`) the source spells with character references stays one, as a template engine that reads the page next would run it; spelled literally it is the engine's and stays live";
 
@@ -1329,7 +1462,13 @@ const EXPECTED = [
 		relation: "behavior",
 		contains: "px ",
 		source: "test/configCases/html/page-encoding/utf-16.html",
-		why: "the sweep reads every file as UTF-8, so a UTF-16 page arrives as its bytes misread, NUL characters among them; what a browser makes of those stray bytes is no print of the page a build decodes first"
+		why: UTF16_MISREAD
+	},
+	{
+		relation: "behavior",
+		contains: "px ",
+		source: "test/configCases/html/page-encoding-subresources/utf16.html",
+		why: UTF16_MISREAD
 	},
 	{
 		relation: "respelling references",
@@ -1357,8 +1496,11 @@ const EXPECTED = [
 	},
 	{
 		relation: "agreement",
-		contains: 'text "\\n\\t\\t\\n\\t\\t", tool text "\\n\\t\\t"',
-		source: "html/minimize/page.html",
+		contains: "/body[1]/select[1]",
+		source: [
+			"html/minimize/page.html",
+			"html/minify-html/html-minify-no-renderer/conditional-in-select.html"
+		],
 		why: "a customizable `<select>` keeps its `<button>`; parse5 8 predates customizable selects, so it drops the button and joins the text around it"
 	},
 	{
@@ -1551,7 +1693,7 @@ const main = async () => {
 	// seconds whether or not there is anything to compare against yet.
 	await reportInvariants();
 	await setup();
-	const parse5 = /** @type {Parse5} */ (load("parse5"));
+	const parse5 = load("parse5");
 	for (const [label, html] of await fixtures()) {
 		if (!wantedFixture(label)) {
 			continue;
@@ -1565,82 +1707,40 @@ const main = async () => {
 				input.brotli
 			)} brotli, ${kb(input.zstd)} zstd), ${before.elements.size} tags\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) continue;
-
-			const tools = TOOLS.filter(
-				(tool) => tool.stage === stage && wantedTool(tool.name)
-			);
-			if (tools.length === 0) continue;
-			// `saved` reads off gzip — what a user downloads — with raw the tiebreak.
-			process.stdout.write(
-				stage === "parse"
-					? `  ${"parse".padEnd(34)}${"ms".padStart(8)}${"cpu".padStart(
-							7
-						)}${"peak".padStart(9)}   agrees with ${REFERENCE_PARSER}\n`
-					: `  ${stage.padEnd(34)}${"out".padStart(10)}${"gzip".padStart(
-							9
-						)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-							9
-						)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-							8
-						)}${"2nd".padStart(7)}   differs\n`
-			);
-			for (const tool of tools) {
-				const result = await measureInWorker(
-					__filename,
-					stage,
-					tool.name,
-					html
-				);
-				if ("error" in result) {
-					// A tool rejecting the document outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(34)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(34) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agrees(tool.name)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const code = /** @type {string} */ (result.code);
-				const after = fingerprint(parse5, code);
-				const notes = [
-					...missing(before.elements, after.elements, before.empty).map(
-						(entry) => `<${entry}`
-					),
-					...missing(before.attributes, after.attributes, before.empty)
-				];
-				if (before.text !== after.text) notes.push("text");
-				const out = await compress(Buffer.from(code));
-				process.stdout.write(
-					`  ${
-						tool.name.padEnd(34) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")}\n`
-				);
-				process.stdout.write(formatProfile(result));
+		const tools = comparisonTools(
+			TOOLS.filter((tool) => wantedStage(tool.stage) && wantedTool(tool.name))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader(REFERENCE_PARSER));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, html);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
+				continue;
 			}
+			if (stage === "parse") {
+				process.stdout.write(
+					await comparisonRow(tool, result, await agrees(tool.name))
+				);
+				continue;
+			}
+			const code = /** @type {string} */ (result.code);
+			const after = fingerprint(parse5, code);
+			const notes = [
+				...missing(before.elements, after.elements, before.empty).map(
+					(entry) => `<${entry}`
+				),
+				...missing(before.attributes, after.attributes, before.empty)
+			];
+			if (before.text !== after.text) notes.push("text");
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")
+				)
+			);
 		}
 	}
 };
@@ -1661,7 +1761,7 @@ const reportInvariantsOnly = async () => {
 // it is named, so reading the dispatch is reading the whole table. `--setup`
 // installs the fixtures and stops, without paying for the comparison.
 const RUNNERS = new Map(
-	/** @type {[string, () => Promise<unknown>][]} */ ([
+	/** @type {[string, () => Promise<string | void>][]} */ ([
 		["--measure", measure.bind(null, TOOLS)],
 		["--setup", setup],
 		["--invariants", reportInvariantsOnly]
@@ -1671,7 +1771,7 @@ const RUNNERS = new Map(
 /**
  * Runs the entry point the mode names, defaulting to the whole comparison.
  * @param {string=} mode which entry point to run
- * @returns {Promise<unknown>} what that entry point resolves to
+ * @returns {Promise<string | void>} what that entry point resolves to: the cache directory for `--setup`, nothing for the rest
  */
 const runMode = (mode = "") => (RUNNERS.get(mode) || main)();
 

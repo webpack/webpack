@@ -1,6 +1,0 @@
-[
-	{
-		"print": "htmlMinify",
-		"removeOptionalTags": true
-	}
-]

@@ -1,7 +1,24 @@
 "use strict";
 
 const { createHash, randomBytes } = require("crypto");
+const { MAX_SHORT_STRING } = require("../../lib/util/hash/wasm-hash");
 
+/** @typedef {import("../../lib/util/Hash")} Hash */
+
+/**
+ * @typedef {object} ReferenceHash
+ * @property {(data: string | Buffer) => void} update adds data
+ * @property {(encoding: "hex") => string} digest returns the hex digest
+ */
+
+/**
+ * @typedef {object} HashFactories
+ * @property {() => Hash} createHash creates the hash under test
+ * @property {() => ReferenceHash | Promise<ReferenceHash>} createReferenceHash creates the reference hash
+ * @property {RegExp} regExp format of the hex digest
+ */
+
+/** @type {Record<string, () => HashFactories>} */
 const wasmHashes = {
 	xxhash64: () => {
 		const createHash = require("../../lib/util/hash/xxhash64");
@@ -49,12 +66,23 @@ const wasmHashes = {
 };
 
 for (const name of Object.keys(wasmHashes)) {
-	const { createHash, createReferenceHash, regExp } =
-		/** @type {Record<string, () => { createHash: EXPECTED_ANY, createReferenceHash: EXPECTED_ANY, regExp: RegExp }>} */ (
-			wasmHashes
-		)[name]();
+	const { createHash, createReferenceHash, regExp } = wasmHashes[name]();
 
 	describe(name, () => {
+		it("should keep a surrogate pair whole across the internal string chunks", () => {
+			const prefix = "x".repeat(MAX_SHORT_STRING - 1);
+			for (const point of [0x1f600, 0x1f601]) {
+				const input = `${prefix}${String.fromCodePoint(point)}y`;
+				const expected = createHash().update(Buffer.from(input)).digest("hex");
+				expect(createHash().update(input).digest("hex")).toBe(expected);
+				expect(createHash().update(input, "utf8").digest("hex")).toBe(expected);
+				// latin1 writes one byte per code unit, so the cut must stay put
+				expect(createHash().update(input, "latin1").digest("hex")).toBe(
+					createHash().update(Buffer.from(input, "latin1")).digest("hex")
+				);
+			}
+		});
+
 		const sizes = [
 			1,
 			2,
@@ -158,6 +186,7 @@ for (const name of Object.keys(wasmHashes)) {
 		 * @param {number} end end
 		 */
 		const unicodeRangeTest = (name, start, end) => {
+			/** @type {number[]} */
 			const codePoints = [];
 			for (let i = start; i <= end; i++) {
 				codePoints.push(i);

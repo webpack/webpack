@@ -39,17 +39,83 @@ const {
 
 const ROOT = path.resolve(__dirname, "..");
 
-// What a comparison measures, in the order the tables are printed. `parse`
-// builds the tree and stops; the other two print it back out.
-const STAGES = ["parse", "beautify", "minify"];
+// Keep the existing combined-stage names for command-line filters.
+const STAGES = [
+	"parse",
+	"print:copy",
+	"print:beautify",
+	"print:minify",
+	"copy",
+	"beautify",
+	"minify"
+];
+
+/**
+ * What a tool hands back: a tree, printed code or a promise of either. The
+ * harness only holds it and prints it with `String`, so any value that prints
+ * is one.
+ * @typedef {{ toString(): string } | undefined} ToolOutput
+ */
+
+/** @typedef {{ run: () => ToolOutput, dispose?: () => void }} PreparedCall */
 
 /**
  * @typedef {object} Tool
  * @property {string} name how the row is labelled
  * @property {string} stage which table it belongs to
- * @property {() => ((source: string) => EXPECTED_ANY)} create builds the callable, loading only what it needs
+ * @property {() => ((source: string) => ToolOutput)} create builds the callable, loading only what it needs
+ * @property {((source: string) => PreparedCall | Promise<PreparedCall>)=} prepare builds a fresh AST outside each printer-only sample; ignored by combined rows
  * @property {boolean=} external whether it works in a service process of its own
  */
+
+/**
+ * Add printer-only rows only for tools exposing a separate AST printer.
+ * @param {Tool[]} tools parser and combined adapters
+ * @returns {Tool[]} adapters for all supported stages
+ */
+const withPrintStages = (tools) => [
+	...tools,
+	...tools
+		.filter((tool) => tool.prepare !== undefined)
+		.map((tool) => ({ ...tool, stage: `print:${tool.stage}` }))
+];
+
+/**
+ * Group a tool's supported operations in the order shown by every comparison.
+ * @param {Tool[]} tools selected adapters
+ * @returns {Tool[]} one row per tool and operation
+ */
+const comparisonTools = (tools) => {
+	/** @type {Map<string, Map<string, Tool>>} */
+	const groups = new Map();
+	for (const tool of tools) {
+		let operations = groups.get(tool.name);
+		if (operations === undefined) {
+			operations = new Map();
+			groups.set(tool.name, operations);
+		}
+		// The worker dispatches to the first adapter with this name and stage.
+		if (!operations.has(tool.stage)) operations.set(tool.stage, tool);
+	}
+	/** @type {Tool[]} */
+	const ordered = [];
+	const toolGroups = [...groups];
+	toolGroups.sort(([first], [second]) => {
+		if (first === "webpack" || second === "webpack") {
+			return Number(second === "webpack") - Number(first === "webpack");
+		}
+		return (
+			Number(second.startsWith("webpack")) - Number(first.startsWith("webpack"))
+		);
+	});
+	for (const [, operations] of toolGroups) {
+		for (const stage of STAGES) {
+			const tool = operations.get(stage);
+			if (tool !== undefined) ordered.push(tool);
+		}
+	}
+	return ordered;
+};
 
 /**
  * @param {string} message progress line
@@ -71,7 +137,7 @@ const exists = (file) =>
 /**
  * @param {string} command executable
  * @param {string[]} args its arguments
- * @param {object=} options spawn options
+ * @param {import("child_process").SpawnOptions=} options spawn options
  * @returns {Promise<void>} resolves when it exits cleanly
  */
 const run = (command, args, options) =>
@@ -148,11 +214,20 @@ const installPackages = async (name) => {
 };
 
 /**
+ * Loads a comparison package by name, typed by `P`, what each package a
+ * comparison names exports.
+ * @template P
+ * @typedef {<K extends keyof P & string>(name: K) => P[K]} PackageLoader
+ */
+
+/**
  * Load one comparison package by name, resolved from the cache as a bare
  * specifier: `require` of a joined path skips the `exports` map, so a package
  * that ships one and no `main` would read as missing.
+ * The caller names the packages it loads and what each exports, as `P`.
+ * @template P
  * @param {string} cache the comparison cache directory
- * @returns {(name: string) => EXPECTED_ANY} loads one comparison package
+ * @returns {PackageLoader<P>} loads one comparison package
  */
 const loaderFor = (cache) => (name) => {
 	try {
@@ -354,21 +429,28 @@ const profiled = async (run) => {
 	const session = new Session();
 	session.connect();
 	/**
-	 * @param {string} method an inspector method
-	 * @returns {Promise<EXPECTED_ANY>} what it answered
+	 * @param {"Profiler.enable" | "Profiler.start"} method an inspector method that answers nothing
+	 * @returns {Promise<void>} once it ran
 	 */
 	const post = (method) =>
 		new Promise((resolve, reject) => {
-			session.post(method, (error, result) =>
+			session.post(method, (error) => (error ? reject(error) : resolve()));
+		});
+	/**
+	 * @returns {Promise<import("inspector").Profiler.StopReturnType>} the profile sampled
+	 */
+	const stopProfiler = () =>
+		new Promise((resolve, reject) => {
+			session.post("Profiler.stop", (error, result) =>
 				error ? reject(error) : resolve(result)
 			);
 		});
 	await post("Profiler.enable");
 	await post("Profiler.start");
-	/** @type {CpuProfile | undefined} */
+	/** @type {import("inspector").Profiler.Profile | undefined} */
 	let profile;
 	let failed = false;
-	/** @type {unknown} */
+	/** @type {ThrownValue} */
 	let runError;
 	try {
 		await run();
@@ -377,7 +459,7 @@ const profiled = async (run) => {
 		runError = error;
 	}
 	try {
-		({ profile } = await post("Profiler.stop"));
+		({ profile } = await stopProfiler());
 	} catch (error) {
 		// A failing run's own error is the one worth reporting.
 		if (!failed) throw error;
@@ -389,7 +471,7 @@ const profiled = async (run) => {
 };
 
 /**
- * The lines `PROFILE` prints under a row: where its timed runs spent the CPU.
+ * The lines `PROFILE` prints under a row: where its warmed sample spent CPU.
  * @param {Measurement} result one measurement
  * @returns {string} the lines, empty when nothing was sampled
  */
@@ -405,7 +487,7 @@ const formatProfile = (result) =>
 
 // Held across the timing loop so a parse whose tree is never read cannot be
 // taken for dead code.
-/** @type {EXPECTED_ANY} */
+/** @type {ToolOutput} */
 let sink;
 
 /**
@@ -428,7 +510,7 @@ const peakResidentKilobytes = () => {
 /**
  * What a printer makes of its own output. A printer that is done printing
  * writes it back unchanged, so anything else is work a build repeats forever.
- * @param {(source: string) => EXPECTED_ANY} call the tool
+ * @param {(source: string) => ToolOutput} call the tool
  * @param {string} code what it printed
  * @returns {Promise<SecondPass>} what the second pass made of it
  */
@@ -454,6 +536,7 @@ const measure = async (tools) => {
 		(entry) => entry.name === name && entry.stage === stage
 	);
 	if (tool === undefined) throw new Error(`unknown ${stage} tool ${name}`);
+	/** @type {Buffer[]} */
 	const chunks = [];
 	for await (const chunk of process.stdin) chunks.push(chunk);
 	const source = Buffer.concat(chunks).toString("utf8");
@@ -461,6 +544,13 @@ const measure = async (tools) => {
 	let report;
 	try {
 		const call = tool.create();
+		/**
+		 * @returns {Promise<PreparedCall>} one fresh input, outside the timer
+		 */
+		const prepare = async () =>
+			stage.startsWith("print:") && tool.prepare !== undefined
+				? tool.prepare(source)
+				: { run: () => call(source) };
 		// Timing from cold reports a JavaScript tool's warm-up rather than its
 		// throughput, and a build processes many assets in one process.
 
@@ -468,22 +558,42 @@ const measure = async (tools) => {
 		// not multiplied while a fast one still reaches its steady state.
 		const warmStarted = process.hrtime.bigint();
 		for (let i = 0; i < 8; i++) {
-			sink = await call(source);
+			const prepared = await prepare();
+			try {
+				sink = await prepared.run();
+			} finally {
+				if (prepared.dispose) prepared.dispose();
+			}
 			if (Number(process.hrtime.bigint() - warmStarted) / 1e6 > 500) break;
 		}
 		let wall = Infinity;
 		let cpu = Infinity;
-		const profile = await profiled(async () => {
-			for (let i = 0; i < 3; i++) {
+		for (let i = 0; i < 3; i++) {
+			const prepared = await prepare();
+			try {
 				const cpuStarted = process.cpuUsage();
 				const started = process.hrtime.bigint();
-				sink = await call(source);
+				sink = await prepared.run();
 				wall = Math.min(wall, Number(process.hrtime.bigint() - started) / 1e6);
 				const used = process.cpuUsage(cpuStarted);
 				cpu = Math.min(cpu, (used.user + used.system) / 1e3);
+			} finally {
+				if (prepared.dispose) prepared.dispose();
 			}
-		});
-		// A parse hands back a tree, which is measured but never reported; the two
+		}
+		/** @type {ProfileShares | undefined} */
+		let profile;
+		if (process.env.PROFILE) {
+			const prepared = await prepare();
+			try {
+				profile = await profiled(async () => {
+					sink = await prepared.run();
+				});
+			} finally {
+				if (prepared.dispose) prepared.dispose();
+			}
+		}
+		// A parse hands back a tree, which is measured but never reported;
 		// printing stages must hand back the text they wrote.
 		const code = stage === "parse" ? undefined : String(sink);
 		report = {
@@ -501,6 +611,16 @@ const measure = async (tools) => {
 };
 
 /**
+ * @param {number} value measured milliseconds
+ * @returns {string} a duration without rounding a small measurement to zero
+ */
+const formatMilliseconds = (value) => {
+	if (value === 0) return "<res";
+	if (value < 0.001) return "<0.001";
+	return value.toFixed(value < 1 ? 3 : value < 100 ? 2 : 0);
+};
+
+/**
  * The three cost cells, as text. A tool that works in a service process of its
  * own spends its cpu and its memory there, where nothing here can see them.
  * @param {{ wall: number, cpu: number, peak: number }} result one measurement
@@ -508,10 +628,54 @@ const measure = async (tools) => {
  * @returns {{ wall: string, cpu: string, peak: string }} the cells
  */
 const formatCost = (result, external) => ({
-	wall: result.wall.toFixed(0),
-	cpu: external ? "-" : result.cpu.toFixed(0),
+	wall: formatMilliseconds(result.wall),
+	cpu: external ? "-" : formatMilliseconds(result.cpu),
 	peak: external ? "-" : `${(result.peak / 1024).toFixed(0)} MB`
 });
+
+/**
+ * @param {string} reference parser used for agreement
+ * @returns {string} the common table header
+ */
+const comparisonHeader = (reference) =>
+	`  Parser reference: ${reference}\n  ${"Tool".padEnd(40)} ${"Operation".padEnd(27)}${"Wall ms".padStart(8)}${"CPU ms".padStart(8)}${"Peak MB".padStart(9)}  ${"Raw / gzip / brotli / zstd".padEnd(48)}${"2nd".padStart(8)}  Checks\n`;
+
+/**
+ * @param {string} stage worker stage
+ * @returns {string} the operation's table label
+ */
+const comparisonOperation = (stage) => {
+	if (stage === "parse") return "Parse";
+	if (stage.startsWith("print:")) return `Print ${stage.slice(6)}`;
+	return `Parse + print ${stage}`;
+};
+
+/**
+ * Keep columns identical across languages; each language supplies its checks.
+ * @param {Tool} tool measured adapter
+ * @param {Measurement} result worker result
+ * @param {string=} details agreement or output checks
+ * @returns {Promise<string>} the row and optional profile
+ */
+const comparisonRow = async (tool, result, details = "-") => {
+	const prefix = `  ${tool.name.padEnd(40)} ${comparisonOperation(tool.stage).padEnd(27)}`;
+	if ("error" in result) {
+		return `${prefix}${"-".padStart(8)}${"-".padStart(8)}${"-".padStart(9)}  ${"-".padEnd(48)}${"-".padStart(8)}  ${result.timedOut ? "" : "rejects it: "}${result.error}\n`;
+	}
+	const cost = formatCost(result, tool.external);
+	const output =
+		result.code === undefined
+			? undefined
+			: await compress(Buffer.from(result.code));
+	const sizes =
+		output === undefined
+			? "-"
+			: [output.raw, output.gzip, output.brotli, output.zstd]
+					.map(kb)
+					.join(" / ");
+	const peak = tool.external ? "-" : (result.peak / 1024).toFixed(0);
+	return `${prefix}${cost.wall.padStart(8)}${cost.cpu.padStart(8)}${peak.padStart(9)}  ${sizes.padEnd(48)}${formatSecond(result.second).padStart(8)}  ${details}\n${formatProfile(result)}`;
+};
 
 // A worker's whole run (load, warm-up, the timed runs and the second pass):
 // one slow tool on one large input, such as `@adobe/css-tools` on Bulma, would
@@ -587,7 +751,16 @@ const filterFrom = (variable) => {
 	const wanted = process.env[variable];
 	if (!wanted) return () => true;
 	const lowered = wanted.toLowerCase();
-	return (value) => value.toLowerCase().includes(lowered);
+	return (value) => {
+		if (variable === "STAGE") {
+			if (lowered === "parse") return value === "parse";
+			if (lowered === "print") return value.startsWith("print:");
+			if (lowered === "parse+print") {
+				return value === "copy" || value === "beautify" || value === "minify";
+			}
+		}
+		return value.toLowerCase().includes(lowered);
+	};
 };
 
 /**
@@ -983,8 +1156,9 @@ const agreementInvariant = ({
  * A finding the printer owes nothing for, with the reason it is owed nothing.
  * `relation` and `contains` together name it; `source` narrows it to the
  * fixtures where the same repro is a defect elsewhere, and `presets` to the
- * option sets it shows under, so a run narrowed past them does not ask for it.
- * @typedef {{ relation: string, contains: string, source?: string | string[], presets?: string[], why: string }} Expected
+ * option sets it shows under, so a run narrowed past them does not ask for it;
+ * `what`, when set, must equal the finding's outcome, such as `bytes, 0 B`.
+ * @typedef {{ relation: string, contains: string, what?: string, source?: string | string[], presets?: string[], why: string }} Expected
  */
 
 /**
@@ -1009,6 +1183,9 @@ const _names = ({ source }, label) =>
 const _covers = (expected, report, sources) => {
 	if (expected.relation !== report.relation) return false;
 	if (!report.repro.includes(expected.contains)) return false;
+	if (expected.what !== undefined && expected.what !== report.what) {
+		return false;
+	}
 	// Every fixture the group reaches, not any one of them: the same repro found
 	// somewhere the entry does not name is a divergence it says nothing about.
 	for (const source of sources) {
@@ -1286,6 +1463,9 @@ module.exports = {
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	exists,
@@ -1321,5 +1501,6 @@ module.exports = {
 	thrownText,
 	treeDifferences,
 	wantedExpectations,
-	wantedRespelling
+	wantedRespelling,
+	withPrintStages
 };

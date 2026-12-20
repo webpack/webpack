@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "if(n)return r(12),function(){r(13)}.call(this),r(14);return r(15)",
+		"presets": ["default"],
+		"why": "a statement opening as a function after another keeps its block, as `joinsBody` joins none; the `return` it joins prints the sequence a second pass reads as one value"
+	}
+]

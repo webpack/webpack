@@ -10,7 +10,8 @@
         "properties": {
           "buildMeta": {
             "description": "Meta information about the module.",
-            "type": "object"
+            "type": "object",
+            "tsType": "import('../../../lib/fs/fs').JsonObject"
           },
           "exports": {
             "description": "Information about the provided exports of the module.",

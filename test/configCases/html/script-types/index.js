@@ -25,7 +25,7 @@ it("should bundle every executable JavaScript script type", () => {
 		.map((name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8"))
 		.join("\n");
 	for (let i = 0; i < 21; i++) {
-		expect(bundled).toContain(`window.__t${i} = true`);
+		expect(bundled).toMatch(new RegExp(`window\\.__t${i}\\s*=\\s*(?:true|!0)`));
 	}
 });
 

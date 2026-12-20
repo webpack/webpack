@@ -1,8 +1,10 @@
 "use strict";
 
 const path = require("path");
-const { EntryPlugin } = require("../../../../");
-const EntryDependency = require("../../../../lib/entry/EntryDependency");
+const {
+	EntryPlugin,
+	dependencies: { EntryDependency }
+} = require("../../../../");
 
 /** @import { Compiler, Configuration } from "../../../../" */
 
@@ -19,11 +21,7 @@ const addEntryWithOwnContext = (compiler) => {
 	compiler.hooks.compilation.tap(
 		PLUGIN_NAME,
 		(compilation, { normalModuleFactory }) => {
-			compilation.dependencyFactories.set(
-				/** @type {Parameters<typeof compilation.dependencyFactories.set>[0]} */
-				(/** @type {unknown} */ (EntryDependency)),
-				normalModuleFactory
-			);
+			compilation.dependencyFactories.set(EntryDependency, normalModuleFactory);
 		}
 	);
 	compiler.hooks.make.tapAsync(PLUGIN_NAME, (compilation, callback) => {

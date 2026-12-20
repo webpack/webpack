@@ -1,0 +1,5 @@
+input[ type = "radio" I ],a[href ^= "#"],span[lang |= "zh"] {}
+svg|a[ xlink|href = "target" ][data-value=word s] {}
+[| attribute="invalid"],[ns |attribute="invalid"] {}
+:is([data-value = "a,b"],[data-value = 'a"b']) {}
+@supports selector(input[type = "radio" i]) {}

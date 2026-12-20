@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "sourceType": "event-handler", "compress": {}, "mangle": false },
+	{ "mode": "minify", "sourceType": "event-handler", "compress": {}, "mangle": true }
+]

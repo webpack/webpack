@@ -1,4 +1,4 @@
-it("should evaluate with the object-form helpers", () => {
+it("should evaluate with the helpers", () => {
 	expect(typeof HELPER_FLAG).toBe("string");
 	expect(HELPER_ON).toBe(true);
 	expect(HELPER_COUNT).toBe(3);
@@ -40,4 +40,12 @@ it("should follow an approved rename of a free name", () => {
 	global.HELPER_TRUTHY = "runtime";
 	const truthy = HELPER_TRUTHY;
 	expect(truthy).toBe(true);
+});
+
+it("should prune a branch using the ESTree form of evaluateToString", () => {
+	expect(
+		typeof HELPER_LEGACY_FLAG === "function"
+			? 1
+			: require("./branch-should-be-pruned")
+	).toBe(1);
 });

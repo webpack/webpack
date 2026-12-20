@@ -7,14 +7,20 @@ const css = () =>
 	fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
 
 /**
+ * The minifier drops the spaces around `,` and `/`; put them back to match
+ * either way.
  * @param {string} rule scoped class of the rule
  * @param {string} property declaration to read
  * @returns {string} its emitted value
  */
 const valueOf = (rule, property) =>
-	new RegExp(`\\.${rule}\\s*\\{[^}]*(?:^|[;{\\s])${property}:\\s*([^;}]+)`, "m")
+	new RegExp(
+		`\\.${rule}(?:,[^{}]*)?\\s*\\{(?:[^}]*[;\\s])?${property}:\\s*([^;}]+)`
+	)
 		.exec(css())[1]
-		.trim();
+		.trim()
+		.replace(/\s*,\s*/g, ", ")
+		.replace(/\s*\/\s*/g, " / ");
 
 // Every keyword a scoped build must leave alone. `_` is the localIdentName
 // prefix, so a scoped one reads as `_none` and fails the check.
@@ -54,7 +60,7 @@ it("should still scope a local name in the same position", () => {
 });
 
 it("should keep a predefined counter style global", () => {
-	expect(css()).toContain("system: extends decimal");
+	expect(css()).toMatch(/system:\s*extends decimal/);
 });
 
 it("should emit the stylesheet", () => {

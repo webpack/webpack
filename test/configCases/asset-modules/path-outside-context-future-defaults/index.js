@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import png from "../_images/file.png";
-import svg from "../../../fixtures/file.svg";
+import svg from "../_images/file.svg";
 
 /**
  * @param {string} url public url of the emitted asset
@@ -16,7 +16,7 @@ it("should contain [path] of a module outside of the context", () => {
 });
 
 it("should contain [file] of a module outside of the context", () => {
-	expect(svg).toBe("/public/_/_/_/fixtures/file.svg");
+	expect(svg).toBe("/public/_/_images/file.svg");
 	expect(emitted(svg)).toBe(true);
 });
 

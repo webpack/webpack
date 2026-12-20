@@ -1,7 +1,12 @@
 "use strict";
 
-/** @typedef {(...args: unknown[]) => unknown} Handler */
-/** @typedef {{ tap: (options: unknown, handler: Handler) => void, tapAsync: (options: unknown, handler: Handler) => void, tapPromise: (options: unknown, handler: Handler) => void }} FakeHook */
+/**
+ * A handler a plugin taps; it is only recorded, never called here.
+ * @typedef {(...args: never[]) => void} Handler
+ */
+/** @typedef {string | { name: string }} TapOptions */
+/** @typedef {{ tap: (options: TapOptions, handler: Handler) => void, tapAsync: (options: TapOptions, handler: Handler) => void, tapPromise: (options: TapOptions, handler: Handler) => void }} FakeHook */
+/** @typedef {{ plugin: (name: string, handler: Handler) => void, hooks: Record<string, FakeHook> }} EnvironmentStub */
 
 module.exports = function PluginEnvironment() {
 	/**
@@ -30,37 +35,39 @@ module.exports = function PluginEnvironment() {
 		return hookName.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 	}
 
+	/**
+	 * @returns {EnvironmentStub} a compiler-like stub whose hooks record taps
+	 */
 	this.getEnvironmentStub = function getEnvironmentStub() {
-		/** @type {Map<string | symbol, FakeHook>} */
+		/** @type {Map<string, FakeHook>} */
 		const hooks = new Map();
 		return {
 			plugin: addEvent,
 			// TODO: find a better way. Meanwhile `hooks` is a `Proxy` creating fake hooks on
 			// demand; a custom `Hook` class could replace the dummy object.
-			hooks: new Proxy(
-				{},
-				{
-					get(target, hookName) {
-						let hook = hooks.get(hookName);
-						if (hook === undefined) {
-							const eventName = getEventName(/** @type {string} */ (hookName));
-							hook = {
-								tap(options, handler) {
-									addEvent(eventName, handler);
-								},
-								tapAsync(options, handler) {
-									addEvent(eventName, handler);
-								},
-								tapPromise(options, handler) {
-									addEvent(eventName, handler);
-								}
-							};
-							hooks.set(hookName, hook);
-						}
-						return hook;
+			hooks: new Proxy(/** @type {Record<string, FakeHook>} */ ({}), {
+				get(target, hookName) {
+					// Hooks are only read by string names.
+					const name = String(hookName);
+					let hook = hooks.get(name);
+					if (hook === undefined) {
+						const eventName = getEventName(name);
+						hook = {
+							tap(options, handler) {
+								addEvent(eventName, handler);
+							},
+							tapAsync(options, handler) {
+								addEvent(eventName, handler);
+							},
+							tapPromise(options, handler) {
+								addEvent(eventName, handler);
+							}
+						};
+						hooks.set(name, hook);
 					}
+					return hook;
 				}
-			)
+			})
 		};
 	};
 

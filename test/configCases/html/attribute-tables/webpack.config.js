@@ -41,7 +41,7 @@ module.exports = {
 								sortTokenLists: true
 							}
 						]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

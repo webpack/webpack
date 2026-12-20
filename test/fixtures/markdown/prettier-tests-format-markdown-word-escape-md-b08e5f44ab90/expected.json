@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[3].children[0].value: \"asd & asd  123\" !== \"asd & asd � 123\"",
+    "why": "CommonMark preserves the Unicode value of C1 numeric references; micromark replaces it with U+FFFD.",
+    "presets": [
+      "reference"
+    ]
+  }
+]

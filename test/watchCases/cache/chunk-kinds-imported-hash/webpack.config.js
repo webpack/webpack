@@ -2,16 +2,16 @@
 
 const { DefinePlugin } = require("../../../../");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, EntryObject } from "../../../../" */
 
 // An HTML page, a CSS chunk and a worker each name hashed files of other
 // chunks; changing those chunks must reach every asset naming them.
 /** @type {Configuration[]} */
-module.exports = [
+module.exports = /** @type {EntryObject[]} */ ([
 	{ page: "./page.html" },
 	{ main: "./main.js" },
 	{ spawn: "./spawn.js" }
-].map((entry, index) => ({
+]).map((entry, index) => ({
 	name: `compiler-${index}`,
 	mode: "production",
 	target: "web",

@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the tests and unused branches changes the character frequencies used by the next mangling pass."
+	},
+	{
+		"relation": "second pass",
+		"contains": ",t={value:{valueOf:",
+		"presets": [
+			"default"
+		],
+		"why": "Selecting one conditional arm leaves one read of the local object. A later pass moves its literal into that read while retaining the arithmetic conversion and its valueOf call."
+	}
+]

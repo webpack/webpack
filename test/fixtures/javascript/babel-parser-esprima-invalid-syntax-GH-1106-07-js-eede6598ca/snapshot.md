@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+error[3,6]:invalid-escape-sequence end=3
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[3,6]:invalid-escape-sequence
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Bad character escape sequence (1:3)
+```

@@ -258,3 +258,21 @@ it("should not instantiate multiple singletons even if a higher version exists",
 		expect(result.default).toBe("shared singleton v1.0.0");
 	}
 });
+
+it("should prefer the loaded singleton when a higher version is listed first", async () => {
+	__webpack_share_scopes__["default"] = {
+		singletonLoadedLast: {
+			"2.0.0": {
+				get: () => () => "shared singleton v2.0.0"
+			},
+			"1.0.0": {
+				get: () => () => "shared singleton v1.0.0",
+				loaded: true
+			}
+		}
+	};
+	{
+		const result = await import("singletonLoadedLast");
+		expect(result.default).toBe("shared singleton v1.0.0");
+	}
+});

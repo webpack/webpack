@@ -5,9 +5,9 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 <html>
 <head>
 <base href=\\"https://example.com/other/\\">
-<style module>/*!********************************************************************************!*\\\\
-  !*** css data:text/css;base64,I2hlbHAgeyBtYXJnaW46IDA7IH0= (exportType: text) ***!
-  \\\\********************************************************************************/
+<style module>/*!******************************************************************************************!*\\\\
+  !*** css data:text/css;page=base;base64,I2hlbHAgeyBtYXJnaW46IDA7IH0= (exportType: text) ***!
+  \\\\******************************************************************************************/
 #base_html-style-1-help { margin: 0; }</style>
 </head>
 <body>
@@ -46,10 +46,11 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 <html>
 <head>
 <link rel=\\"stylesheet\\" href=\\"theme.module.css\\" module=\\"theme\\">
-<style module>/*!****************************************************************************************************************************************************************************************************************************************************************!*\\\\
-  !*** css data:text/css;base64,Ci5idG4geyBjb2xvcjogcmVkOyB9Ci5iYXNlIHsgbWFyZ2luOiAwOyB9Ci5wcmltYXJ5IHsgY29tcG9zZXM6IGJhc2U7IGNvbG9yOiBibHVlOyB9CiNoZWxwIHsgcGFkZGluZzogMDsgfQojZ3JhZCB7IGNvbG9yOiByZWQ7IH0KI2NsaXAgeyBjb2xvcjogcmVkOyB9Cg== (exportType: text) ***!
-  \\\\****************************************************************************************************************************************************************************************************************************************************************/
+<style module>/*!**********************************************************************************************************************************************************************************************************************************************************************************************************!*\\\\
+  !*** css data:text/css;page=page;base64,CiNhXD5iIHsgY29sb3I6IG9saXZlOyB9Ci5idG4geyBjb2xvcjogcmVkOyB9Ci5iYXNlIHsgbWFyZ2luOiAwOyB9Ci5wcmltYXJ5IHsgY29tcG9zZXM6IGJhc2U7IGNvbG9yOiBibHVlOyB9CiNoZWxwIHsgcGFkZGluZzogMDsgfQojZ3JhZCB7IGNvbG9yOiByZWQ7IH0KI2NsaXAgeyBjb2xvcjogcmVkOyB9Cg== (exportType: text) ***!
+  \\\\**********************************************************************************************************************************************************************************************************************************************************************************************************/
 
+#page_html-style-1-a\\\\>b { color: olive; }
 .page_html-style-1-btn { color: red; }
 .page_html-style-1-base { margin: 0; }
 .page_html-style-1-primary { color: blue; }
@@ -57,9 +58,9 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 #page_html-style-1-grad { color: red; }
 #page_html-style-1-clip { color: red; }
 </style>
-<style module=\\"card\\">/*!********************************************************************************************************************!*\\\\
-  !*** css data:text/css;base64,Ci5idG4geyBjb2xvcjogd2hpdGU7IH0KI2ZpZWxkIHsgY29sb3I6IGdyYXk7IH0K (exportType: text) ***!
-  \\\\********************************************************************************************************************/
+<style module=\\"card\\">/*!******************************************************************************************************************************!*\\\\
+  !*** css data:text/css;page=page;base64,Ci5idG4geyBjb2xvcjogd2hpdGU7IH0KI2ZpZWxkIHsgY29sb3I6IGdyYXk7IH0K (exportType: text) ***!
+  \\\\******************************************************************************************************************************/
 
 .page_html-style-2-btn { color: white; }
 #page_html-style-2-field { color: gray; }
@@ -84,12 +85,16 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 <a href=\\"./page.html#page_html-style-2-field\\">self-2</a>
 <a href=\\"page.html#page_html-style-1-help\\">self-3</a>
 <a href='page.html#page_html-style-1-help'>self-4</a>
-<a href=page.html#help>self-5</a>
+<a href=page.html#page_html-style-1-help>self-5</a>
 <a href=\\"page.html?x=1#help\\">self-6</a>
 <a href=\\"other.html#help\\">self-7</a>
 <a href=\\"https://example.com/page.html#help\\">self-8</a>
 <a href=\\"/page.html#help\\">self-9</a>
 <a href=\\" page.html#page_html-style-1-help\\">self-10</a>
+<a href>self-11</a>
+<a href=\\"page%ZZ.html#help\\">self-12</a>
+<a data-asset href=\\"9f29078b3e58859edf7a.html#help\\">self-13</a>
+<a href=page.html#page_html-style-1-a&#62;b>self-14</a>
 <div data-target=\\"page_html-style-1-help\\" data-classes=\\"page_html-style-1-btn page_html-style-1-primary page_html-style-1-base\\" data-link=\\"#page_html-style-1-help\\" data-refs=\\"page_html-style-1-help page_html-style-2-field\\" data-paint=\\"url(#page_html-style-1-grad)\\" data-other=\\"help\\">six</div>
 </body>
 </html>

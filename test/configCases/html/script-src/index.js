@@ -54,6 +54,7 @@ it("should bundle classic <script src> through CommonJS resolution", () => {
 	// First script in document order is `./entry.js` (classic, `module.exports = …`).
 	const classicChunk = readChunk(scriptChunkUrls[0]);
 	expect(classicChunk).toMatchSnapshot();
+	expect(classicChunk).toMatch(/\bexports\s*=\s*["'`]first entry["'`]/);
 	expect(classicChunk).toContain('module.exports = "first entry";');
 	expect(classicChunk).toMatch(
 		/(?:var|let|const) __webpack_exports__ = __webpack_require__/
@@ -65,9 +66,9 @@ it("should bundle classic <script src> through CommonJS resolution", () => {
 
 it("should bundle <script type=module src> through ESM resolution alongside classic scripts", () => {
 	// Find the chunk whose source is module-entry.js (ESM-resolved).
-	const moduleChunk = scriptChunkUrls
-		.map(readChunk)
-		.find((c) => c.includes('"module entry"'));
+	// By name: the minifier drops the unused export holding its text
+	const moduleChunkUrl = scriptChunkUrls.find((url) => /^module-entry\./.test(url));
+	const moduleChunk = moduleChunkUrl && readChunk(moduleChunkUrl);
 	expect(moduleChunk).toBeDefined();
 	expect(moduleChunk).toMatchSnapshot();
 	// ESM-parsed: harmony hints, no CommonJS-style module.exports.
@@ -81,14 +82,15 @@ it("should bundle <script type=module src> through ESM resolution alongside clas
 it("should chain classic <script src> entries via dependOn so they share a runtime", () => {
 	expect(scriptChunkUrls.length).toBeGreaterThanOrEqual(3);
 	const first = readChunk(scriptChunkUrls[0]);
-	expect(first).toContain("function __webpack_require__(moduleId)");
+	// The runtime's require function is the one that throws this error
+	expect(first).toContain("Cannot find module");
 	// Other classic chunks reuse the first chunk's runtime via dependOn.
 	// (module-entry.js is in a separate `esm-script` group and has its own
 	// runtime, so just check the ones that came from CommonJS source.)
 	for (const url of scriptChunkUrls.slice(1)) {
 		const chunk = readChunk(url);
-		if (chunk.includes("module.exports =") || chunk.includes("console.log(1)")) {
-			expect(chunk).not.toContain("function __webpack_require__(moduleId)");
+		if (/\bexports\s*=/.test(chunk) || chunk.includes("console.log(1)")) {
+			expect(chunk).not.toContain("Cannot find module");
 		}
 	}
 });

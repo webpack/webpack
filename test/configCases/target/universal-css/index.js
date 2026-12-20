@@ -8,7 +8,7 @@ it("should load initial CSS", () => {
 
 	if (typeof document !== "undefined") {
 		const style = getComputedStyle(document.body);
-		expect(style.getPropertyValue("background")).toBe(" red");
+		expect(style.getPropertyValue("background")).toBe("red");
 	}
 });
 

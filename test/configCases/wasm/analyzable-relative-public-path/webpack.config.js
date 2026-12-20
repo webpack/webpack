@@ -4,6 +4,7 @@
 // name against the chunk it is read from, exactly as a baked literal does.
 
 const webpack = require("../../../../");
+const { needle } = require("../_helpers/minifiedNeedle");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -50,7 +51,7 @@ const base = (
 		new webpack.DefinePlugin({
 			__INDEX__: JSON.stringify(index),
 			__CHUNK__: JSON.stringify(`${chunkDir}${name}-lazy.mjs`),
-			__WASM_REF__: JSON.stringify(INSTANTIATE + wasmRef),
+			__WASM_REF__: needle(INSTANTIATE + wasmRef),
 			__RUNS__: JSON.stringify(runs)
 		})
 	]

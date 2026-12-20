@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree unparsed .bordered();, tool nothing",
+    "why": "The fixture intentionally supplies a Less mixin call as invalid CSS; webpack drops that block statement while css-tree retains raw text.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

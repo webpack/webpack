@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling references",
+    "contains": "<div style=\"&#123;{ ...styles }}\">",
+    "why": "A template delimiter written escaped stays escaped so a later template engine never runs a placeholder the source kept inert.",
+    "presets": [
+      "default"
+    ]
+  }
+]

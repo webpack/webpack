@@ -23,5 +23,23 @@ module.exports = [
 	],
 	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-gzip/],
 	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-br/],
-	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-deflate/]
+	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-deflate/],
+	[
+		/http:\/\/localhost:9990\/resolve\.js doesn't match the allowedUris policy after redirect/
+	],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?not-modified request status code = 304/
+	],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?not-modified-location request status code = 304/
+	],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?changed has changed compared to its lockfile entry/
+	],
+	[
+		/http:\/\/localhost:9990\/repeat\.js\?max-size is larger than the maximum size of 1000 bytes/
+	],
+	[
+		/http:\/\/localhost:9990\/repeat\.js\?gzip is larger than the maximum size of 1000 bytes/
+	]
 ];

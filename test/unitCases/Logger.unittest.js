@@ -2,11 +2,14 @@
 
 const { Logger, LogType } = require("../../lib/logging/Logger");
 
+/** @typedef {import("../../lib/logging/Logger").LogTypeEnum} LogTypeEnum */
+/** @typedef {[LogTypeEnum, (string | number)[]]} Entry a log type with its args, here a label and a time */
+
 /**
- * @returns {{ logger: Logger, entries: [string, EXPECTED_ANY[]][] }} a logger recording what it logged
+ * @returns {{ logger: Logger, entries: Entry[] }} a logger recording what it logged
  */
 const createLogger = () => {
-	/** @type {[string, EXPECTED_ANY[]][]} */
+	/** @type {Entry[]} */
 	const entries = [];
 	const logger = new Logger(
 		(type, args) => entries.push([type, args || []]),

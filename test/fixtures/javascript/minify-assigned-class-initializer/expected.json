@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Joining the class assignment to its declaration changes the character frequencies used on a later mangling pass; only the constructor parameter is renamed."
+	}
+]

@@ -1,0 +1,1637 @@
+{
+  "repository": "https://github.com/prettier/prettier",
+  "version": "3.10.2",
+  "commit": "8a71c996df67a1d16d0471c5c0c94f70fb55fdc6",
+  "fixtures": [
+    {
+      "path": "tests/format/css/_errors_/less-syntax.css",
+      "fixture": "prettier-tests-format-css-errors-less-syntax-css-ad42767d552f",
+      "bytes": 17,
+      "sha256": "16d2cb0c41f3a1536cbd5c80a2a943e5199436330bc88f31c67c1965c6f68859",
+      "inputSha256": "16d2cb0c41f3a1536cbd5c80a2a943e5199436330bc88f31c67c1965c6f68859",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/_errors_/scss-syntax.css",
+      "fixture": "prettier-tests-format-css-errors-scss-syntax-css-2f44af846c7a",
+      "bytes": 21,
+      "sha256": "2f17788858e9be92037af1604aa3932b5cc0635b8d23359e7bc5d9298f8c33fa",
+      "inputSha256": "2f17788858e9be92037af1604aa3932b5cc0635b8d23359e7bc5d9298f8c33fa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/at-root.css",
+      "fixture": "prettier-tests-format-css-atrule-at-root-css-62cbb61131ea",
+      "bytes": 2112,
+      "sha256": "866ae9648ecf3f20d2c3bbb97b41b7bfde88d42649453405fe99c1581efbbcf7",
+      "inputSha256": "866ae9648ecf3f20d2c3bbb97b41b7bfde88d42649453405fe99c1581efbbcf7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/charset.css",
+      "fixture": "prettier-tests-format-css-atrule-charset-css-d8d66592237b",
+      "bytes": 324,
+      "sha256": "2cfbab3f72ca97ea92910bb9cdc25c57141617eccbc6eda37f8551a71b7a4947",
+      "inputSha256": "2cfbab3f72ca97ea92910bb9cdc25c57141617eccbc6eda37f8551a71b7a4947",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/counter-style.css",
+      "fixture": "prettier-tests-format-css-atrule-counter-style-css-1a61fdb0b61a",
+      "bytes": 534,
+      "sha256": "5d8186475f0101a99510d425af447de80d8c85c8de9b4160752f74c035e8c467",
+      "inputSha256": "5d8186475f0101a99510d425af447de80d8c85c8de9b4160752f74c035e8c467",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/custom-media.css",
+      "fixture": "prettier-tests-format-css-atrule-custom-media-css-f650954fa066",
+      "bytes": 1136,
+      "sha256": "c0a3df9057d0f863361b78b07ab67d8ef6d99d09f260a51bc6c902dfc26ec613",
+      "inputSha256": "c0a3df9057d0f863361b78b07ab67d8ef6d99d09f260a51bc6c902dfc26ec613",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/custom-selector.css",
+      "fixture": "prettier-tests-format-css-atrule-custom-selector-css-8026a15e9a22",
+      "bytes": 1515,
+      "sha256": "3a7b467ada47604509ec2b7d7e4d73bff47d214031807b34b820d43fafe86b32",
+      "inputSha256": "3a7b467ada47604509ec2b7d7e4d73bff47d214031807b34b820d43fafe86b32",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/debug.css",
+      "fixture": "prettier-tests-format-css-atrule-debug-css-3c83b6a3846b",
+      "bytes": 322,
+      "sha256": "e00448e33a60ed5c911c1b343e6dff4cebaa83f888ebb4c16b9ea0a99ea597c7",
+      "inputSha256": "e00448e33a60ed5c911c1b343e6dff4cebaa83f888ebb4c16b9ea0a99ea597c7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/each.css",
+      "fixture": "prettier-tests-format-css-atrule-each-css-291c84b1b150",
+      "bytes": 2554,
+      "sha256": "7a6633bb6fdd2a64bd70c343b3de92cc4627aea381d9fed223617b44387ba072",
+      "inputSha256": "7a6633bb6fdd2a64bd70c343b3de92cc4627aea381d9fed223617b44387ba072",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/extend.css",
+      "fixture": "prettier-tests-format-css-atrule-extend-css-93c87dcb257b",
+      "bytes": 1612,
+      "sha256": "65cb70b8514e5ad818b619761c2c6d9befc2451d3744bae59db2c8157f793b22",
+      "inputSha256": "65cb70b8514e5ad818b619761c2c6d9befc2451d3744bae59db2c8157f793b22",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/font-face.css",
+      "fixture": "prettier-tests-format-css-atrule-font-face-css-bf4cac5d9938",
+      "bytes": 1105,
+      "sha256": "468a2591fe09f9888ee482337223ac42174da6e23030885ce152c69c03673aea",
+      "inputSha256": "468a2591fe09f9888ee482337223ac42174da6e23030885ce152c69c03673aea",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/font-feature-values.css",
+      "fixture": "prettier-tests-format-css-atrule-font-feature-values-css-472da415bd92",
+      "bytes": 447,
+      "sha256": "0b810c94fc277cf3ba96e211037ca2884531941d92e57bb9060f17afd1720408",
+      "inputSha256": "0b810c94fc277cf3ba96e211037ca2884531941d92e57bb9060f17afd1720408",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/for.css",
+      "fixture": "prettier-tests-format-css-atrule-for-css-faab687ebf05",
+      "bytes": 1697,
+      "sha256": "416ba22b4832a17af2a87060393a67bb60209926a910fa8498b3260c5c4797ad",
+      "inputSha256": "416ba22b4832a17af2a87060393a67bb60209926a910fa8498b3260c5c4797ad",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/function.css",
+      "fixture": "prettier-tests-format-css-atrule-function-css-f463e86b5fc1",
+      "bytes": 1072,
+      "sha256": "ce88ce49a102399f8f3fc3a804fc1c3e4d41961fabeb2e05f8b1758d2ce40609",
+      "inputSha256": "ce88ce49a102399f8f3fc3a804fc1c3e4d41961fabeb2e05f8b1758d2ce40609",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/if-else.css",
+      "fixture": "prettier-tests-format-css-atrule-if-else-css-0aab26beff91",
+      "bytes": 3038,
+      "sha256": "b93c0a7944b09742787e3d565a683428f96c9648b58075f914f8541a7d326009",
+      "inputSha256": "b93c0a7944b09742787e3d565a683428f96c9648b58075f914f8541a7d326009",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/import.css",
+      "fixture": "prettier-tests-format-css-atrule-import-css-08b0fffcf5dc",
+      "bytes": 2087,
+      "sha256": "905525cb4268b2dca365af0ee962133edb7c85715ed7a7a5ba48eb27c55089d8",
+      "inputSha256": "905525cb4268b2dca365af0ee962133edb7c85715ed7a7a5ba48eb27c55089d8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/include.css",
+      "fixture": "prettier-tests-format-css-atrule-include-css-cb2b8aa7c568",
+      "bytes": 2119,
+      "sha256": "e4e1884bbb9f5811f99f5358577a03d688c65445452e31c0f56f15fed12cb03e",
+      "inputSha256": "e4e1884bbb9f5811f99f5358577a03d688c65445452e31c0f56f15fed12cb03e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/keyframes.css",
+      "fixture": "prettier-tests-format-css-atrule-keyframes-css-5bec24d736ce",
+      "bytes": 1374,
+      "sha256": "5e627bff8f851fe64d4cea4cbe8608deeff1ddd371e64dfb8fa19c1139a3109b",
+      "inputSha256": "5e627bff8f851fe64d4cea4cbe8608deeff1ddd371e64dfb8fa19c1139a3109b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/media.css",
+      "fixture": "prettier-tests-format-css-atrule-media-css-a401b3647cdd",
+      "bytes": 2309,
+      "sha256": "b9563480ea9f4a147e71bf9f1f74bf77a57444a2a3585dba60bd4ebfe00c5985",
+      "inputSha256": "b9563480ea9f4a147e71bf9f1f74bf77a57444a2a3585dba60bd4ebfe00c5985",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/mixin.css",
+      "fixture": "prettier-tests-format-css-atrule-mixin-css-dd3e381f300e",
+      "bytes": 1624,
+      "sha256": "65083c72608f59d585be93667a1d5dfab5eec4e4961962fa16fcdf930eca0291",
+      "inputSha256": "65083c72608f59d585be93667a1d5dfab5eec4e4961962fa16fcdf930eca0291",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/namespaces.css",
+      "fixture": "prettier-tests-format-css-atrule-namespaces-css-29594978ff2d",
+      "bytes": 1246,
+      "sha256": "55981eec5c9b994d98eb02df350484e1e6f32de02e1b5559f98c7714b0e53fe8",
+      "inputSha256": "55981eec5c9b994d98eb02df350484e1e6f32de02e1b5559f98c7714b0e53fe8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/page.css",
+      "fixture": "prettier-tests-format-css-atrule-page-css-b7ae54039ac7",
+      "bytes": 443,
+      "sha256": "674a9edf033a508522e16e125510ed751a89840eab0783ca53275f64dca1a900",
+      "inputSha256": "674a9edf033a508522e16e125510ed751a89840eab0783ca53275f64dca1a900",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/return.css",
+      "fixture": "prettier-tests-format-css-atrule-return-css-397ed06653be",
+      "bytes": 1639,
+      "sha256": "6af3e45d98bf9f6447bde90e0654514998bf68c7c003fc80479cbfcfa3ff6f56",
+      "inputSha256": "6af3e45d98bf9f6447bde90e0654514998bf68c7c003fc80479cbfcfa3ff6f56",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/supports.css",
+      "fixture": "prettier-tests-format-css-atrule-supports-css-48e68b41d06b",
+      "bytes": 8023,
+      "sha256": "5e9411a266f67e95e66443ca0e84bbae1ad5a426349cdb03fac294ec79d52496",
+      "inputSha256": "5e9411a266f67e95e66443ca0e84bbae1ad5a426349cdb03fac294ec79d52496",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/viewport.css",
+      "fixture": "prettier-tests-format-css-atrule-viewport-css-a75851227bf1",
+      "bytes": 335,
+      "sha256": "bd9b2869964e8d10f7c09aa3cf9ab4ac227810e1d8855ebef212ffe48462d437",
+      "inputSha256": "bd9b2869964e8d10f7c09aa3cf9ab4ac227810e1d8855ebef212ffe48462d437",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atrule/while.css",
+      "fixture": "prettier-tests-format-css-atrule-while-css-d1866b777eab",
+      "bytes": 1416,
+      "sha256": "25a6eeb0f0d06c5befe0cd4728ef6e3a4c0ff12a89ed929a04200c8375c4fe1e",
+      "inputSha256": "25a6eeb0f0d06c5befe0cd4728ef6e3a4c0ff12a89ed929a04200c8375c4fe1e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/attribute/custom-selector.css",
+      "fixture": "prettier-tests-format-css-attribute-custom-selector-css-c7ad49e03e0a",
+      "bytes": 210,
+      "sha256": "ecede39ee4b45738eb3395ca4eb602bdd5cc00c9a3d628ea2a808ffe97309e16",
+      "inputSha256": "ecede39ee4b45738eb3395ca4eb602bdd5cc00c9a3d628ea2a808ffe97309e16",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/attribute/insensitive.css",
+      "fixture": "prettier-tests-format-css-attribute-insensitive-css-cfba180b1954",
+      "bytes": 286,
+      "sha256": "1897591619ce7e20c8dee3128258a3b388f143d4f0951c846a8c0835dbda61d2",
+      "inputSha256": "1897591619ce7e20c8dee3128258a3b388f143d4f0951c846a8c0835dbda61d2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/attribute/namespaces.css",
+      "fixture": "prettier-tests-format-css-attribute-namespaces-css-4d2acaad907b",
+      "bytes": 88,
+      "sha256": "9d12ba12eaf9e77fb3d42632607232202b06cffe84215da921818da0ed7e3e86",
+      "inputSha256": "9d12ba12eaf9e77fb3d42632607232202b06cffe84215da921818da0ed7e3e86",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/attribute/quotes.css",
+      "fixture": "prettier-tests-format-css-attribute-quotes-css-f031f0e0e3d7",
+      "bytes": 333,
+      "sha256": "72a2593456a128db674c58f65f623cb07b513fd528e83a943597a3cb3a3900b5",
+      "inputSha256": "72a2593456a128db674c58f65f623cb07b513fd528e83a943597a3cb3a3900b5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/attribute/sensitive.css",
+      "fixture": "prettier-tests-format-css-attribute-sensitive-css-91ec5604c64c",
+      "bytes": 153,
+      "sha256": "e0660ee601597aa6ca32ad3bace9004e0614ce5a2d94d11f2d1be9aa2829d3c8",
+      "inputSha256": "e0660ee601597aa6ca32ad3bace9004e0614ce5a2d94d11f2d1be9aa2829d3c8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/attribute/spaces.css",
+      "fixture": "prettier-tests-format-css-attribute-spaces-css-742b12976e68",
+      "bytes": 1637,
+      "sha256": "19dc1b84f40402d3680c95002532656432293c9828b6eead87bef2479bb68913",
+      "inputSha256": "19dc1b84f40402d3680c95002532656432293c9828b6eead87bef2479bb68913",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/atword/atword.css",
+      "fixture": "prettier-tests-format-css-atword-atword-css-26109efa07c5",
+      "bytes": 38,
+      "sha256": "5c01b09de59e0bc2851cf9a4265a84e777e21be57ac4d9fbbcf394caebe6ebee",
+      "inputSha256": "5c01b09de59e0bc2851cf9a4265a84e777e21be57ac4d9fbbcf394caebe6ebee",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/bom/bom.css",
+      "fixture": "prettier-tests-format-css-bom-bom-css-5ed62d6e825b",
+      "bytes": 55,
+      "sha256": "57c09dda604d0f29cffb0cc86d3ec1dcaf35d0dd4fdae289949b32181bbbce50",
+      "inputSha256": "57c09dda604d0f29cffb0cc86d3ec1dcaf35d0dd4fdae289949b32181bbbce50",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/case/case.css",
+      "fixture": "prettier-tests-format-css-case-case-css-5ba98eb1eb3b",
+      "bytes": 1027,
+      "sha256": "bb0b45a0abd1d3e2f0bfc0a8790e857db6d49c9c1204dd4404c6e4e85dc4ff17",
+      "inputSha256": "bb0b45a0abd1d3e2f0bfc0a8790e857db6d49c9c1204dd4404c6e4e85dc4ff17",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/case/custom-selectors.css",
+      "fixture": "prettier-tests-format-css-case-custom-selectors-css-221f838beaa9",
+      "bytes": 82,
+      "sha256": "bdf2a45dbcb675bc88dae7124b96d8ac1a38a327eaddcc3592833fc5e7b90994",
+      "inputSha256": "bdf2a45dbcb675bc88dae7124b96d8ac1a38a327eaddcc3592833fc5e7b90994",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/character-escaping/character_escaping.css",
+      "fixture": "prettier-tests-format-css-character-escaping-character-escaping-css-d9a9ccec646c",
+      "bytes": 1016,
+      "sha256": "e19eb8710a4239bf1795ecbac1ca98743f1957d3942c1b907d1e8ac32cee4ece",
+      "inputSha256": "e19eb8710a4239bf1795ecbac1ca98743f1957d3942c1b907d1e8ac32cee4ece",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/color/color-adjuster.css",
+      "fixture": "prettier-tests-format-css-color-color-adjuster-css-7cde2a3ae85c",
+      "bytes": 4546,
+      "sha256": "20c868d3e3b8554c78af3f7a93239433eb6528a06f1f0619f693b815ec566110",
+      "inputSha256": "20c868d3e3b8554c78af3f7a93239433eb6528a06f1f0619f693b815ec566110",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/color/color-level-4.css",
+      "fixture": "prettier-tests-format-css-color-color-level-4-css-71a7d9cde1b1",
+      "bytes": 506,
+      "sha256": "54e572cdb85be03b41be1f00ec3fe1231a8e9d8ad19b35b13cc2c2b173589cb9",
+      "inputSha256": "54e572cdb85be03b41be1f00ec3fe1231a8e9d8ad19b35b13cc2c2b173589cb9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/color/current-color.css",
+      "fixture": "prettier-tests-format-css-color-current-color-css-ac61c2ddd615",
+      "bytes": 83,
+      "sha256": "6abd759324b0fa61c19651770f6dbd90f208a6be1b0d181036a4d96683d41133",
+      "inputSha256": "6abd759324b0fa61c19651770f6dbd90f208a6be1b0d181036a4d96683d41133",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/color/functional-syntax.css",
+      "fixture": "prettier-tests-format-css-color-functional-syntax-css-2cdd6d586736",
+      "bytes": 211,
+      "sha256": "b783fca675c6e4dc8f98433016e20d287dec908ef9daefdfc62ea44a4a7930fe",
+      "inputSha256": "b783fca675c6e4dc8f98433016e20d287dec908ef9daefdfc62ea44a4a7930fe",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/color/hexcolor.css",
+      "fixture": "prettier-tests-format-css-color-hexcolor-css-a8ca6271b93c",
+      "bytes": 163,
+      "sha256": "026a19926a7f20e11283eb42527e356f685845c7370eaf35904024dcf5a70b2a",
+      "inputSha256": "026a19926a7f20e11283eb42527e356f685845c7370eaf35904024dcf5a70b2a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/color/whitespace-syntax.css",
+      "fixture": "prettier-tests-format-css-color-whitespace-syntax-css-a3c42bec7e17",
+      "bytes": 185,
+      "sha256": "a6a27ede3dd21438ece232bee052c0790a99066249009849fab99026d63e0d45",
+      "inputSha256": "a6a27ede3dd21438ece232bee052c0790a99066249009849fab99026d63e0d45",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/combinator/an-plus-b.css",
+      "fixture": "prettier-tests-format-css-combinator-an-plus-b-css-02af038e10b1",
+      "bytes": 390,
+      "sha256": "62c462275048fe44c5b0845692a3d27fabe8a8fb5b22d78bdf7c2788af38fd42",
+      "inputSha256": "62c462275048fe44c5b0845692a3d27fabe8a8fb5b22d78bdf7c2788af38fd42",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/combinator/combinator.css",
+      "fixture": "prettier-tests-format-css-combinator-combinator-css-e31cb56dc16a",
+      "bytes": 135,
+      "sha256": "490cb4b3b38523553e80d2247775d4846bcdcbb10c7a68cf5ddb50f8082df945",
+      "inputSha256": "490cb4b3b38523553e80d2247775d4846bcdcbb10c7a68cf5ddb50f8082df945",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/combinator/leading.css",
+      "fixture": "prettier-tests-format-css-combinator-leading-css-babed7bc7672",
+      "bytes": 45,
+      "sha256": "2f4896fd0f0cf18c770adde1e972e06995d07ce60f8cd901cc89a161df9e9178",
+      "inputSha256": "2f4896fd0f0cf18c770adde1e972e06995d07ce60f8cd901cc89a161df9e9178",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/15948.css",
+      "fixture": "prettier-tests-format-css-comments-15948-css-1a8e9c845aee",
+      "bytes": 252,
+      "sha256": "fb226cd6c21a63dbab947860abe62ec3172d581f42a3e28a39d1dbd7e1c3e55f",
+      "inputSha256": "fb226cd6c21a63dbab947860abe62ec3172d581f42a3e28a39d1dbd7e1c3e55f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/17479.css",
+      "fixture": "prettier-tests-format-css-comments-17479-css-36ca20fa0409",
+      "bytes": 675,
+      "sha256": "4e4ea098f9788be228508eb4e3d47cc1483705f52281eb41acd87a76e1edee4a",
+      "inputSha256": "4e4ea098f9788be228508eb4e3d47cc1483705f52281eb41acd87a76e1edee4a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/CRLF.css",
+      "fixture": "prettier-tests-format-css-comments-crlf-css-3a1284085b0d",
+      "bytes": 265,
+      "sha256": "250ac7bc25db93a0813a160bf9910159b183f8e36e63e508ca7be5b9b6023e07",
+      "inputSha256": "250ac7bc25db93a0813a160bf9910159b183f8e36e63e508ca7be5b9b6023e07",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/at-rules.css",
+      "fixture": "prettier-tests-format-css-comments-at-rules-css-6ee955b7e3a4",
+      "bytes": 4949,
+      "sha256": "213da497956932c52144ca73b54dead3bca9fc3ca07845f63cd3675fcf198557",
+      "inputSha256": "213da497956932c52144ca73b54dead3bca9fc3ca07845f63cd3675fcf198557",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/block.css",
+      "fixture": "prettier-tests-format-css-comments-block-css-bd90dfb4f5e4",
+      "bytes": 29,
+      "sha256": "5da7bcbcb04ceb359c6e6c25be93e55630ff7945fbba70df4ced52111d1d9bea",
+      "inputSha256": "5da7bcbcb04ceb359c6e6c25be93e55630ff7945fbba70df4ced52111d1d9bea",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/bug.css",
+      "fixture": "prettier-tests-format-css-comments-bug-css-dd730c10813e",
+      "bytes": 40,
+      "sha256": "947100547558e918dfaac8226a3fdcf864a3f038e6d05d14c72a622db651434c",
+      "inputSha256": "947100547558e918dfaac8226a3fdcf864a3f038e6d05d14c72a622db651434c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/custom-properties.css",
+      "fixture": "prettier-tests-format-css-comments-custom-properties-css-d2526c75f0b4",
+      "bytes": 257,
+      "sha256": "e6be077bb1f6a221629da4a21ef005731c210b161cfacb7e2d4257c088805bb5",
+      "inputSha256": "e6be077bb1f6a221629da4a21ef005731c210b161cfacb7e2d4257c088805bb5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/declaration.css",
+      "fixture": "prettier-tests-format-css-comments-declaration-css-11ed05c2bb7f",
+      "bytes": 2079,
+      "sha256": "062c99c860d6f925547b2121e4e8bb2266b67f9aad8e6d76841eff4d79c191c8",
+      "inputSha256": "062c99c860d6f925547b2121e4e8bb2266b67f9aad8e6d76841eff4d79c191c8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/nestled.css",
+      "fixture": "prettier-tests-format-css-comments-nestled-css-07fc7bae667a",
+      "bytes": 122,
+      "sha256": "92c0fdf76ea2cef4fc4f403694a6a5e728da107debda62c34500e76c04e9b5c2",
+      "inputSha256": "92c0fdf76ea2cef4fc4f403694a6a5e728da107debda62c34500e76c04e9b5c2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/prettier-ignore.css",
+      "fixture": "prettier-tests-format-css-comments-prettier-ignore-css-524d356fe42e",
+      "bytes": 68,
+      "sha256": "88b0caa1db6f5750f178e601cafde0ebbc169e3e791d993cab590aea8001218f",
+      "inputSha256": "88b0caa1db6f5750f178e601cafde0ebbc169e3e791d993cab590aea8001218f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/selectors.css",
+      "fixture": "prettier-tests-format-css-comments-selectors-css-4ddc0e5b250f",
+      "bytes": 4900,
+      "sha256": "60ad5909163f37e231df49b01bc2672486a2583c464fcdc93582087e6120edff",
+      "inputSha256": "60ad5909163f37e231df49b01bc2672486a2583c464fcdc93582087e6120edff",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/source-map.css",
+      "fixture": "prettier-tests-format-css-comments-source-map-css-e01765f0d924",
+      "bytes": 63,
+      "sha256": "45c3a92924393587069ee1b1aa2354a1202354179a8a8b96e9016592a9eaeb52",
+      "inputSha256": "45c3a92924393587069ee1b1aa2354a1202354179a8a8b96e9016592a9eaeb52",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/comments/types.css",
+      "fixture": "prettier-tests-format-css-comments-types-css-ef851ed19cdf",
+      "bytes": 1155,
+      "sha256": "ea91ca28c73b86535348637f0e14109dc6f4f36961c9717101c5ce672d84eccb",
+      "inputSha256": "ea91ca28c73b86535348637f0e14109dc6f4f36961c9717101c5ce672d84eccb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/composes/composes.css",
+      "fixture": "prettier-tests-format-css-composes-composes-css-cbf503f94b68",
+      "bytes": 119,
+      "sha256": "b8b82e856b274283f21c4224f21622a8070825ee741f2e9d0edeca27aea62a33",
+      "inputSha256": "b8b82e856b274283f21c4224f21622a8070825ee741f2e9d0edeca27aea62a33",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/cursor/test.css",
+      "fixture": "prettier-tests-format-css-cursor-test-css-26924f148780",
+      "bytes": 55,
+      "sha256": "eb69b31fbfdd70e3ca5f06957a120fde2d99bd761554cb79888e9d5a1a6c2fbd",
+      "inputSha256": "176d4d82dfa22f296d6a871fac36dab3e02cc450694d79e7c87dfd22b121c217",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/css/custom-properties/17806.css",
+      "fixture": "prettier-tests-format-css-custom-properties-17806-css-37c9b95d7336",
+      "bytes": 25,
+      "sha256": "f843ab940e4d8198764515d9b14211c05637271932cff9b678d64de0853c9124",
+      "inputSha256": "f843ab940e4d8198764515d9b14211c05637271932cff9b678d64de0853c9124",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/custom-properties/emoji.css",
+      "fixture": "prettier-tests-format-css-custom-properties-emoji-css-246dad524638",
+      "bytes": 194,
+      "sha256": "201630de90a76d8cf47e31b2ca13c3abe4492439d468c190dfbcefdf5dee0402",
+      "inputSha256": "201630de90a76d8cf47e31b2ca13c3abe4492439d468c190dfbcefdf5dee0402",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/empty/empty.css",
+      "fixture": "prettier-tests-format-css-empty-empty-css-016ac36558be",
+      "bytes": 69,
+      "sha256": "1b2193cf9ad998f15a80f8a1d055956daf1f0bb7e9d201b8cd633ddde8ef6822",
+      "inputSha256": "1b2193cf9ad998f15a80f8a1d055956daf1f0bb7e9d201b8cd633ddde8ef6822",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/escaped-attribute/test.css",
+      "fixture": "prettier-tests-format-css-escaped-attribute-test-css-afa15c1be9fe",
+      "bytes": 495,
+      "sha256": "69eeb7cc5a34f391479c719d6ef99df7b666ee41022d3bc4c4c4c8e4e23500ca",
+      "inputSha256": "69eeb7cc5a34f391479c719d6ef99df7b666ee41022d3bc4c4c4c8e4e23500ca",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/fill-value/fill.css",
+      "fixture": "prettier-tests-format-css-fill-value-fill-css-484b4496e1ff",
+      "bytes": 1012,
+      "sha256": "7aa684ba265d3f98f2ae121b7be52ed6795492da23f744ef9e0ee3e47d53f107",
+      "inputSha256": "7aa684ba265d3f98f2ae121b7be52ed6795492da23f744ef9e0ee3e47d53f107",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/font/2595.css",
+      "fixture": "prettier-tests-format-css-font-2595-css-35af1df9b0a3",
+      "bytes": 440,
+      "sha256": "b507e2f8cb72873a6cc5d7770e9db279a8b390ea36dc3e3fed83b9fe6003f982",
+      "inputSha256": "b507e2f8cb72873a6cc5d7770e9db279a8b390ea36dc3e3fed83b9fe6003f982",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/font/font.css",
+      "fixture": "prettier-tests-format-css-font-font-css-8b29ea475921",
+      "bytes": 835,
+      "sha256": "89c49f1d9c69666719a2d24fdde95ff93b816ac88c6d893aaf5af2db16100313",
+      "inputSha256": "89c49f1d9c69666719a2d24fdde95ff93b816ac88c6d893aaf5af2db16100313",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/front-matter/custom-parser.css",
+      "fixture": "prettier-tests-format-css-front-matter-custom-parser-css-7cdd6ca6f990",
+      "bytes": 89,
+      "sha256": "2ed58f5d0ffb771b4d39e2bd2d4ddf8c92ca9ed36910f3432960954a8ffc1b4b",
+      "inputSha256": "2ed58f5d0ffb771b4d39e2bd2d4ddf8c92ca9ed36910f3432960954a8ffc1b4b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/front-matter/embedded-language-formatting/yaml.css",
+      "fixture": "prettier-tests-format-css-front-matter-embedded-language-formatting-yaml-css-46ebca62c99e",
+      "bytes": 44,
+      "sha256": "887084dd6d285e718a15a9578f0c024d3df116f268b4c78fe2d210d711689325",
+      "inputSha256": "887084dd6d285e718a15a9578f0c024d3df116f268b4c78fe2d210d711689325",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/front-matter/empty.css",
+      "fixture": "prettier-tests-format-css-front-matter-empty-css-1ebaef56ba66",
+      "bytes": 36,
+      "sha256": "ee6d7ed2fa6faa570b35c96799304110eee3db4916b31e18b2aa6c8eac43b598",
+      "inputSha256": "ee6d7ed2fa6faa570b35c96799304110eee3db4916b31e18b2aa6c8eac43b598",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/grid/grid.css",
+      "fixture": "prettier-tests-format-css-grid-grid-css-e0eac9a9604e",
+      "bytes": 2745,
+      "sha256": "c06c53df6859c71f6aa23a18328a2a0fd83063cc75cfaaa07f694a2eed1b5fb2",
+      "inputSha256": "c06c53df6859c71f6aa23a18328a2a0fd83063cc75cfaaa07f694a2eed1b5fb2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/ie-filters/ie-filters.css",
+      "fixture": "prettier-tests-format-css-ie-filters-ie-filters-css-373a5b19f026",
+      "bytes": 487,
+      "sha256": "79abae206bb0ee216fc9b1940d247152551277d89f02704dc896d3931cdbce58",
+      "inputSha256": "79abae206bb0ee216fc9b1940d247152551277d89f02704dc896d3931cdbce58",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/important/important.css",
+      "fixture": "prettier-tests-format-css-important-important-css-29b129ae6f93",
+      "bytes": 232,
+      "sha256": "d711986c600a12adbbae46540f8c84fefbfb3523b3a0b2ca6bb4f5731b3a6832",
+      "inputSha256": "d711986c600a12adbbae46540f8c84fefbfb3523b3a0b2ca6bb4f5731b3a6832",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/indent/indent.css",
+      "fixture": "prettier-tests-format-css-indent-indent-css-9c936f6cde6d",
+      "bytes": 294,
+      "sha256": "315297e237aeeffb8da010cdd851610e5e9be2edb06f709f019920ca8ca3bee5",
+      "inputSha256": "315297e237aeeffb8da010cdd851610e5e9be2edb06f709f019920ca8ca3bee5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/indent/selectors.css",
+      "fixture": "prettier-tests-format-css-indent-selectors-css-0a50209ebffc",
+      "bytes": 189,
+      "sha256": "fbbf98b216beabc785b36664f9ee150d1a353a199798a8bf68865b546b4b4205",
+      "inputSha256": "fbbf98b216beabc785b36664f9ee150d1a353a199798a8bf68865b546b4b4205",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/inline-url/empty.css",
+      "fixture": "prettier-tests-format-css-inline-url-empty-css-adce06f0c9c0",
+      "bytes": 29,
+      "sha256": "8abe6c1256c07e9dd9d8313000d582c8868721f2fd517e00adb8b62719d5039a",
+      "inputSha256": "8abe6c1256c07e9dd9d8313000d582c8868721f2fd517e00adb8b62719d5039a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/inline-url/inline_url.css",
+      "fixture": "prettier-tests-format-css-inline-url-inline-url-css-aba5976e65c5",
+      "bytes": 2018,
+      "sha256": "4487949567e4abec814e14c7ad81bb182206825a9d4756aab371da60d58621f2",
+      "inputSha256": "4487949567e4abec814e14c7ad81bb182206825a9d4756aab371da60d58621f2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/long-rule/long_rule.css",
+      "fixture": "prettier-tests-format-css-long-rule-long-rule-css-d673279b7835",
+      "bytes": 135,
+      "sha256": "5c5b2413fa50bea0600bc7fe0472945012587f160ca4ee6b94e7718f6cba6775",
+      "inputSha256": "5c5b2413fa50bea0600bc7fe0472945012587f160ca4ee6b94e7718f6cba6775",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/loose/loose.css",
+      "fixture": "prettier-tests-format-css-loose-loose-css-41b50d7dd084",
+      "bytes": 288,
+      "sha256": "2e59118f41bb93970a696bb8a0699614ab0922a4fbc121af1493b43f5a6b5c56",
+      "inputSha256": "2e59118f41bb93970a696bb8a0699614ab0922a4fbc121af1493b43f5a6b5c56",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/modules/modules.css",
+      "fixture": "prettier-tests-format-css-modules-modules-css-ba0a63a53c0b",
+      "bytes": 828,
+      "sha256": "0e3c0a7e919f68ab3106c4f3221478cdda0e3f3611cf696fdf3dd24adb7d222b",
+      "inputSha256": "0e3c0a7e919f68ab3106c4f3221478cdda0e3f3611cf696fdf3dd24adb7d222b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/no-semicolon/url.css",
+      "fixture": "prettier-tests-format-css-no-semicolon-url-css-a02ed2fe8b99",
+      "bytes": 75,
+      "sha256": "b4b2b401fb9eacb1bade2854c36f9fc62cdd4a0a8aa83538ff8779ebaa42a471",
+      "inputSha256": "b4b2b401fb9eacb1bade2854c36f9fc62cdd4a0a8aa83538ff8779ebaa42a471",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/numbers/numbers.css",
+      "fixture": "prettier-tests-format-css-numbers-numbers-css-bf0bfee0aed1",
+      "bytes": 1097,
+      "sha256": "b206bf7dec57e023237c333935cd6d6bc6ae6328fc8422c0ea93946920ac5d98",
+      "inputSha256": "b206bf7dec57e023237c333935cd6d6bc6ae6328fc8422c0ea93946920ac5d98",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/params/params.css",
+      "fixture": "prettier-tests-format-css-params-params-css-8cebf49a61c2",
+      "bytes": 97,
+      "sha256": "c1b233f6c264fd3571c3bcf6fe4aac45f858344e92bb26acb25249ae4cf0121b",
+      "inputSha256": "c1b233f6c264fd3571c3bcf6fe4aac45f858344e92bb26acb25249ae4cf0121b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/parens/empty-line-after-function.css",
+      "fixture": "prettier-tests-format-css-parens-empty-line-after-function-css-4d0e6f6e4a27",
+      "bytes": 182,
+      "sha256": "e44616b72ddef3076ca1614e08957d213b4033f7469124941d8e127147875009",
+      "inputSha256": "e44616b72ddef3076ca1614e08957d213b4033f7469124941d8e127147875009",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/parens/empty-lines.css",
+      "fixture": "prettier-tests-format-css-parens-empty-lines-css-b0216bc46191",
+      "bytes": 158,
+      "sha256": "9427e09214f72f272cc905e542acacbefb272aac02a98e2feee7644f4d4d7948",
+      "inputSha256": "9427e09214f72f272cc905e542acacbefb272aac02a98e2feee7644f4d4d7948",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/parens/parens.css",
+      "fixture": "prettier-tests-format-css-parens-parens-css-522b613b7e23",
+      "bytes": 6402,
+      "sha256": "9dce1d01f6693cafd1104920821a75e07344627fbfb0127515be4d696f1de9da",
+      "inputSha256": "9dce1d01f6693cafd1104920821a75e07344627fbfb0127515be4d696f1de9da",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-8-improment/empty-props.css",
+      "fixture": "prettier-tests-format-css-postcss-8-improment-empty-props-css-cdb7760dd0bd",
+      "bytes": 82,
+      "sha256": "24978171a6f0b8a6b27665e0fa96f0bf37922768b09fe52e2a755d94130257d1",
+      "inputSha256": "24978171a6f0b8a6b27665e0fa96f0bf37922768b09fe52e2a755d94130257d1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-8-improment/test.css",
+      "fixture": "prettier-tests-format-css-postcss-8-improment-test-css-19d60a926113",
+      "bytes": 341,
+      "sha256": "38fe2604556d4dd4730a33ea2903710ccc1ec50efbf9c8409b71787b2f712d67",
+      "inputSha256": "38fe2604556d4dd4730a33ea2903710ccc1ec50efbf9c8409b71787b2f712d67",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-plugins/postcss-mixins.css",
+      "fixture": "prettier-tests-format-css-postcss-plugins-postcss-mixins-css-d3077a6d9b97",
+      "bytes": 473,
+      "sha256": "c6bea391519207d5e7ff4929100010dd31a3ea03c55aa32781c6669165f30be6",
+      "inputSha256": "c6bea391519207d5e7ff4929100010dd31a3ea03c55aa32781c6669165f30be6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-plugins/postcss-nested-props.css",
+      "fixture": "prettier-tests-format-css-postcss-plugins-postcss-nested-props-css-ca855cd7efa8",
+      "bytes": 166,
+      "sha256": "f5a6bb68b0be8d628f057377e5df79f75f8eb7ac09349fc20a9762e3856826d6",
+      "inputSha256": "f5a6bb68b0be8d628f057377e5df79f75f8eb7ac09349fc20a9762e3856826d6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-plugins/postcss-nested.css",
+      "fixture": "prettier-tests-format-css-postcss-plugins-postcss-nested-css-4f0920613c9c",
+      "bytes": 225,
+      "sha256": "2a7bdfa23934b25a40257699f7fad9777d5e7297759627d3b8e1d05f77d501a4",
+      "inputSha256": "2a7bdfa23934b25a40257699f7fad9777d5e7297759627d3b8e1d05f77d501a4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-plugins/postcss-nesting.css",
+      "fixture": "prettier-tests-format-css-postcss-plugins-postcss-nesting-css-2588a613d798",
+      "bytes": 2562,
+      "sha256": "45a999470676f341d4632b5853407c2475aea00b5ce22bea52ad543551b9c418",
+      "inputSha256": "45a999470676f341d4632b5853407c2475aea00b5ce22bea52ad543551b9c418",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/postcss-plugins/postcss-simple-vars.css",
+      "fixture": "prettier-tests-format-css-postcss-plugins-postcss-simple-vars-css-6489c34b4719",
+      "bytes": 275,
+      "sha256": "43e11398b884e92cfbf81d6b892b51d8222002d9397a9c214a4939ab7b1d90d3",
+      "inputSha256": "43e11398b884e92cfbf81d6b892b51d8222002d9397a9c214a4939ab7b1d90d3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/prefix/prefix.css",
+      "fixture": "prettier-tests-format-css-prefix-prefix-css-3799538a64d2",
+      "bytes": 72,
+      "sha256": "1f0cd4161c6859f3ec63dc3beb007c0335fd76ffb8ba8660d68e47340aca4736",
+      "inputSha256": "1f0cd4161c6859f3ec63dc3beb007c0335fd76ffb8ba8660d68e47340aca4736",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/pseudo-call/has.css",
+      "fixture": "prettier-tests-format-css-pseudo-call-has-css-4d96bf6f74e4",
+      "bytes": 787,
+      "sha256": "cfbf34d7742d48ff9c453d08463fdae74221a4079f2207b7c6cd268a8d862151",
+      "inputSha256": "cfbf34d7742d48ff9c453d08463fdae74221a4079f2207b7c6cd268a8d862151",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/pseudo-call/indent.css",
+      "fixture": "prettier-tests-format-css-pseudo-call-indent-css-a0b5744106d1",
+      "bytes": 718,
+      "sha256": "46584c2ff8a85172cf650ae1b5fd5cdc4a7ebd5cddb4dd4786ee8bfa99d419f7",
+      "inputSha256": "46584c2ff8a85172cf650ae1b5fd5cdc4a7ebd5cddb4dd4786ee8bfa99d419f7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/pseudo-call/is.css",
+      "fixture": "prettier-tests-format-css-pseudo-call-is-css-0b83896b7293",
+      "bytes": 675,
+      "sha256": "d69b03c9e031bc60aca66ff7b1ce7947c54af34dc68291e526986381fd001af0",
+      "inputSha256": "d69b03c9e031bc60aca66ff7b1ce7947c54af34dc68291e526986381fd001af0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/pseudo-call/pseudo_call.css",
+      "fixture": "prettier-tests-format-css-pseudo-call-pseudo-call-css-c4b6bb0f4956",
+      "bytes": 25,
+      "sha256": "b7f4b6cae7a3b071c07cb43e3c72360142991b2fb85d2ad2ed29cec222e93d31",
+      "inputSha256": "b7f4b6cae7a3b071c07cb43e3c72360142991b2fb85d2ad2ed29cec222e93d31",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/pseudo-call/where.css",
+      "fixture": "prettier-tests-format-css-pseudo-call-where-css-c7279e0359d9",
+      "bytes": 515,
+      "sha256": "0f5c29692553a72f194cda7c72698bbf71df123e901ff39829a480e2af6ac462",
+      "inputSha256": "0f5c29692553a72f194cda7c72698bbf71df123e901ff39829a480e2af6ac462",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/quotes/quotes.css",
+      "fixture": "prettier-tests-format-css-quotes-quotes-css-9d5bc2c051b0",
+      "bytes": 2221,
+      "sha256": "8deae49f69cac596d7df6dc3a35dc7897699b673741e8e4e5d2d8f74927ba0c5",
+      "inputSha256": "8deae49f69cac596d7df6dc3a35dc7897699b673741e8e4e5d2d8f74927ba0c5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/range/issue2267.css",
+      "fixture": "prettier-tests-format-css-range-issue2267-css-67c6134d0207",
+      "bytes": 30,
+      "sha256": "9a40c027c87d7d405b32af02b664a4cd32fb1b59785fdf45557b3b3d20507d51",
+      "inputSha256": "571c85d314dad717dbcabfba06ef277a7a075de670c9c7637207d87dd5c7227c",
+      "markers": [
+        "<<<PRETTIER_RANGE_END>>>"
+      ]
+    },
+    {
+      "path": "tests/format/css/selector-call/call.css",
+      "fixture": "prettier-tests-format-css-selector-call-call-css-ad0e6daaffe4",
+      "bytes": 21,
+      "sha256": "e0ffc575327a5dd21af58a15c5055179cc381445c51e59c763532070e0526fdb",
+      "inputSha256": "e0ffc575327a5dd21af58a15c5055179cc381445c51e59c763532070e0526fdb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/selector-list/selectors.css",
+      "fixture": "prettier-tests-format-css-selector-list-selectors-css-5e47bb6b6ed7",
+      "bytes": 3701,
+      "sha256": "bcda59b1812dad2f3b880e1b70da57d225436f9264ed56b1db4aa04b7017363a",
+      "inputSha256": "bcda59b1812dad2f3b880e1b70da57d225436f9264ed56b1db4aa04b7017363a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/selector-string/string.css",
+      "fixture": "prettier-tests-format-css-selector-string-string-css-bd63a148112b",
+      "bytes": 39,
+      "sha256": "f6acf823968d8b9f2f821c7754e1da4403f0e5c521c813875942c783a1f801f6",
+      "inputSha256": "f6acf823968d8b9f2f821c7754e1da4403f0e5c521c813875942c783a1f801f6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/at-apply/at-apply.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-at-apply-at-apply-css-3c0deb2702e6",
+      "bytes": 40,
+      "sha256": "c7346ca2c60b0b330592151886bdf3a4e5926390040480fcf2401a853cf7ef33",
+      "inputSha256": "c7346ca2c60b0b330592151886bdf3a4e5926390040480fcf2401a853cf7ef33",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/at-media/at-media.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-at-media-at-media-css-2f2a5468eade",
+      "bytes": 679,
+      "sha256": "624e9a0c46aface5e5c13e5e9711cac797802658bbe3566cf0062ce3b8dcf127",
+      "inputSha256": "624e9a0c46aface5e5c13e5e9711cac797802658bbe3566cf0062ce3b8dcf127",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/attr-selector/attr-selector.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-attr-selector-attr-selector-css-7d5df02fdb5c",
+      "bytes": 81,
+      "sha256": "a42234a588dcab59fddf80094e8f44e92b1a5520bdd71093700f63e0b2b01ec8",
+      "inputSha256": "a42234a588dcab59fddf80094e8f44e92b1a5520bdd71093700f63e0b2b01ec8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/charset-2/charset-2.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-charset-2-charset-2-css-2bfc2549e252",
+      "bytes": 19,
+      "sha256": "17d5756debdec818c37b0e91a0b604807d0fefe1bd4697593f0a7540bc26497e",
+      "inputSha256": "17d5756debdec818c37b0e91a0b604807d0fefe1bd4697593f0a7540bc26497e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/charset/charset.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-charset-charset-css-6c9cf8fade52",
+      "bytes": 18,
+      "sha256": "1adeb028e615a654ebf218f188ad6bc841ad3851da01b28dc4af82ea77179108",
+      "inputSha256": "1adeb028e615a654ebf218f188ad6bc841ad3851da01b28dc4af82ea77179108",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/color-hex-lowercase/color-hex-lowercase.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-color-hex-lowercase-color-hex-lowercase-c-775581465c30",
+      "bytes": 20,
+      "sha256": "ba9e6ec4b56a2e94ed85e784f77ff45dfe2ea44ea2c8195734c974158569b2a6",
+      "inputSha256": "ba9e6ec4b56a2e94ed85e784f77ff45dfe2ea44ea2c8195734c974158569b2a6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/comment-in-rules/comment-in-rules.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-comment-in-rules-comment-in-rules-css-8c045eb1c3c8",
+      "bytes": 139,
+      "sha256": "1c1ba87bc0bab81c3e6d617ea31175e9f9ec2b6950ed3300bba3ab9d882d853d",
+      "inputSha256": "1c1ba87bc0bab81c3e6d617ea31175e9f9ec2b6950ed3300bba3ab9d882d853d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/comment/comment.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-comment-comment-css-10b4c21254ce",
+      "bytes": 255,
+      "sha256": "1bd9a2276328ee090dd276dd010ef127741bc1df09f0ad023981a5e4f269cac9",
+      "inputSha256": "1bd9a2276328ee090dd276dd010ef127741bc1df09f0ad023981a5e4f269cac9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/content/content.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-content-content-css-650aa43c6f44",
+      "bytes": 60,
+      "sha256": "96c6f10506c50d223450fc6c7ec1658b7264d46f42a947f44b20eaad1c2bfc18",
+      "inputSha256": "96c6f10506c50d223450fc6c7ec1658b7264d46f42a947f44b20eaad1c2bfc18",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/cssnext-example/cssnext-example.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-cssnext-example-cssnext-example-css-714316c55fcc",
+      "bytes": 954,
+      "sha256": "77da319a51a82abb4c75b00632e61cac140080f94eda9e490e63f30c2e2be9f5",
+      "inputSha256": "77da319a51a82abb4c75b00632e61cac140080f94eda9e490e63f30c2e2be9f5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/custom-media-queries/custom-media-queries.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-custom-media-queries-custom-media-queries-94d26b0bb016",
+      "bytes": 119,
+      "sha256": "951e4ede54d504c5386e59e81a566b8be50e4f4a5a544c653c4d0deecf0e9509",
+      "inputSha256": "951e4ede54d504c5386e59e81a566b8be50e4f4a5a544c653c4d0deecf0e9509",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/custom-properties/custom-properties.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-custom-properties-custom-properties-css-085c9c24aa15",
+      "bytes": 73,
+      "sha256": "676c95cac234a55a74d6d5bc1cdd92fdc7756972264dba144f1351b72cff40ed",
+      "inputSha256": "676c95cac234a55a74d6d5bc1cdd92fdc7756972264dba144f1351b72cff40ed",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/custom-selectors/custom-selectors.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-custom-selectors-custom-selectors-css-0d8dbf165f39",
+      "bytes": 191,
+      "sha256": "14cccc391024362f5c15200d9154ea80c4d29b8cc71a29f63ab53f7d0837f902",
+      "inputSha256": "14cccc391024362f5c15200d9154ea80c4d29b8cc71a29f63ab53f7d0837f902",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/data-url/data-url.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-data-url-data-url-css-68a25157bc65",
+      "bytes": 67,
+      "sha256": "c88d23708bc150a4efef3004c6bdc5809a0bbab585cd278840388fe30f17d597",
+      "inputSha256": "c88d23708bc150a4efef3004c6bdc5809a0bbab585cd278840388fe30f17d597",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/font-face/font-face.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-font-face-font-face-css-bcacb6b4b232",
+      "bytes": 301,
+      "sha256": "baef37315855f2d90e96d6ebb7b6fa8bcd6311f587822eeff4ce3da3d55ff84b",
+      "inputSha256": "baef37315855f2d90e96d6ebb7b6fa8bcd6311f587822eeff4ce3da3d55ff84b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/font-shorthand/font-shorthand.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-font-shorthand-font-shorthand-css-0e09fd802d45",
+      "bytes": 147,
+      "sha256": "4d473b13eb5ad200a336fe4cdf30d7d2c62613ebdee50f7b9e2624a34a78396e",
+      "inputSha256": "4d473b13eb5ad200a336fe4cdf30d7d2c62613ebdee50f7b9e2624a34a78396e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/ie-hacks/ie-hacks.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-ie-hacks-ie-hacks-css-4131fbcf0802",
+      "bytes": 129,
+      "sha256": "297c392bc603b1994063ae4cc5d5192c5f0e349a55b4731ac6105f3b06d4e024",
+      "inputSha256": "297c392bc603b1994063ae4cc5d5192c5f0e349a55b4731ac6105f3b06d4e024",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/import/import.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-import-import-css-443e6b223671",
+      "bytes": 115,
+      "sha256": "2b16e31f3fd24ccd9a1944f8fc448bc1dd4df470563940a7d22f9a027e6932e8",
+      "inputSha256": "2b16e31f3fd24ccd9a1944f8fc448bc1dd4df470563940a7d22f9a027e6932e8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/important/important.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-important-important-css-fbb523d01d36",
+      "bytes": 41,
+      "sha256": "bcc8c7850c042e7ed58326fdb7b22b085e7c2da92278ae83de8a49dbc7ae4ffb",
+      "inputSha256": "bcc8c7850c042e7ed58326fdb7b22b085e7c2da92278ae83de8a49dbc7ae4ffb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/lowercase/lowercase.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-lowercase-lowercase-css-e860e46791ea",
+      "bytes": 1302,
+      "sha256": "ddcd1182d97e33908f506333ecac02fcc85cea27b2beff84b69413e63e25934c",
+      "inputSha256": "ddcd1182d97e33908f506333ecac02fcc85cea27b2beff84b69413e63e25934c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/media-indent-with-import/media-indent-with-import.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-media-indent-with-import-media-indent-wit-f90f65519d1d",
+      "bytes": 91,
+      "sha256": "2ce513957c51eb540d04bed90b90675231df387350fb6d75bfc4057389d5407b",
+      "inputSha256": "2ce513957c51eb540d04bed90b90675231df387350fb6d75bfc4057389d5407b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/media-indent/media-indent.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-media-indent-media-indent-css-a8ad6599c527",
+      "bytes": 87,
+      "sha256": "456d0c491a7c7ab420d5848aaf7e8cb66e09d4874708ef996ee643dd59eb0418",
+      "inputSha256": "456d0c491a7c7ab420d5848aaf7e8cb66e09d4874708ef996ee643dd59eb0418",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/media-queries-ranges/media-queries-ranges.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-media-queries-ranges-media-queries-ranges-9932701cc3db",
+      "bytes": 225,
+      "sha256": "3369f1b7b9d66a3e66ca50d25a8c6a2aa817afd4390b06c4fd787e67eb2ac58a",
+      "inputSha256": "3369f1b7b9d66a3e66ca50d25a8c6a2aa817afd4390b06c4fd787e67eb2ac58a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested-2/nested-2.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-2-nested-2-css-8ad1d7616a27",
+      "bytes": 227,
+      "sha256": "7b116fa73eebc9f44cadd9242b004c8fbdf845721e35d2c1b86963dac2e18947",
+      "inputSha256": "7b116fa73eebc9f44cadd9242b004c8fbdf845721e35d2c1b86963dac2e18947",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested-atrule/nested-atrule.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-atrule-nested-atrule-css-c622cfc8ddb8",
+      "bytes": 96,
+      "sha256": "d946baa29633b1f8d582f5489fcc6447054bf715c7c324eec5fd2972ac1daafb",
+      "inputSha256": "d946baa29633b1f8d582f5489fcc6447054bf715c7c324eec5fd2972ac1daafb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested-indention-2/nested-indention-2.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-indention-2-nested-indention-2-css-25d82d530b73",
+      "bytes": 396,
+      "sha256": "88cd45b54ce6603c0f6dd57dfcc99bf89775477a29e4ee1d2797522b73361498",
+      "inputSha256": "88cd45b54ce6603c0f6dd57dfcc99bf89775477a29e4ee1d2797522b73361498",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested-indention/nested-indention.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-indention-nested-indention-css-c432b8bb7c48",
+      "bytes": 700,
+      "sha256": "c49db927cd64efdd51120ac727fc9c31beba483f2a3aeb2b5d94b91c62795cee",
+      "inputSha256": "c49db927cd64efdd51120ac727fc9c31beba483f2a3aeb2b5d94b91c62795cee",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested-mixin-2/nested-mixin-2.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-mixin-2-nested-mixin-2-css-4d3935880bdf",
+      "bytes": 227,
+      "sha256": "0edc9dbba24f91a38fa8ff034df7e596c2d6abed9f65f8bde62a2bca4cf3c8b3",
+      "inputSha256": "0edc9dbba24f91a38fa8ff034df7e596c2d6abed9f65f8bde62a2bca4cf3c8b3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested-mixin/nested-mixin.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-mixin-nested-mixin-css-29f4cc972dbd",
+      "bytes": 194,
+      "sha256": "3d3a45d9f3aa44628c22c5ed41b37baf2dd52cf918463548d317bb0492e1727e",
+      "inputSha256": "3d3a45d9f3aa44628c22c5ed41b37baf2dd52cf918463548d317bb0492e1727e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/nested/nested.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-nested-nested-css-ac828d6eab92",
+      "bytes": 188,
+      "sha256": "376a0250192c74c1b4953c96836781f047016a5fa7a94ccb1e420b5f78942c85",
+      "inputSha256": "376a0250192c74c1b4953c96836781f047016a5fa7a94ccb1e420b5f78942c85",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/non-nested-combinator/non-nested-combinator.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-non-nested-combinator-non-nested-combinat-8a7ea2ba0bef",
+      "bytes": 207,
+      "sha256": "fd532e96e1652e31c8bacfe34200d94f9919864556acb75caec11d2e6b6d5721",
+      "inputSha256": "fd532e96e1652e31c8bacfe34200d94f9919864556acb75caec11d2e6b6d5721",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/pseudo-element/pseudo-element.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-pseudo-element-pseudo-element-css-37a570f614d8",
+      "bytes": 51,
+      "sha256": "091c30a10e1b997f8ecee8b52ec787675632888dbe8dd411c63b39e936b44607",
+      "inputSha256": "091c30a10e1b997f8ecee8b52ec787675632888dbe8dd411c63b39e936b44607",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/shorthand-with-sass-variables/shorthand-with-sass-variables.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-shorthand-with-sass-variables-shorthand-w-97b8a555041c",
+      "bytes": 41,
+      "sha256": "e2de8eeb9fa49e281ad9a6ae164ef06666b9f63a89ad5ed7f563d77ec5b8ddb8",
+      "inputSha256": "e2de8eeb9fa49e281ad9a6ae164ef06666b9f63a89ad5ed7f563d77ec5b8ddb8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/values/values.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-values-values-css-e30b89c5474a",
+      "bytes": 282,
+      "sha256": "ca21798e479867b7f6d93b8f9aa5794a3b141f4b898763bd57bfd2fa4e03ae08",
+      "inputSha256": "ca21798e479867b7f6d93b8f9aa5794a3b141f4b898763bd57bfd2fa4e03ae08",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/var-notation/var-notation.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-var-notation-var-notation-css-fbde0a015398",
+      "bytes": 87,
+      "sha256": "209184c0c35a6e420d20fac533dc24121935622915d3f5391c5677bc32cd8799",
+      "inputSha256": "209184c0c35a6e420d20fac533dc24121935622915d3f5391c5677bc32cd8799",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/stylefmt-repo/vendor-prefix/vendor-prefix.css",
+      "fixture": "prettier-tests-format-css-stylefmt-repo-vendor-prefix-vendor-prefix-css-d11885bbe98e",
+      "bytes": 64,
+      "sha256": "b229ca437e59f31e8204e2c7f65b34f56bb481bbf1bf6d2cb4a4be0b1aa639ac",
+      "inputSha256": "b229ca437e59f31e8204e2c7f65b34f56bb481bbf1bf6d2cb4a4be0b1aa639ac",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/tailwind/utility-directive.css",
+      "fixture": "prettier-tests-format-css-tailwind-utility-directive-css-4bef53970321",
+      "bytes": 935,
+      "sha256": "054ea5b412ddc2ebdea30264d58eeadf686001a5abfea32d58a489584c8b7142",
+      "inputSha256": "054ea5b412ddc2ebdea30264d58eeadf686001a5abfea32d58a489584c8b7142",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/trailing-comma/var-func.css",
+      "fixture": "prettier-tests-format-css-trailing-comma-var-func-css-8d0bb52a56e5",
+      "bytes": 148,
+      "sha256": "29ce35ce5f0d3a580a01040fd5938f77e337781121e6d23e4d4e168a0ce50d41",
+      "inputSha256": "29ce35ce5f0d3a580a01040fd5938f77e337781121e6d23e4d4e168a0ce50d41",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/type-function/type.css",
+      "fixture": "prettier-tests-format-css-type-function-type-css-5d5ed6abec40",
+      "bytes": 347,
+      "sha256": "c102ecfce26c25c8ff72d30fe619061d4fd1e13d5e28a961712ddd472f12f968",
+      "inputSha256": "c102ecfce26c25c8ff72d30fe619061d4fd1e13d5e28a961712ddd472f12f968",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/unicode-ranges/unicode-ranges.css",
+      "fixture": "prettier-tests-format-css-unicode-ranges-unicode-ranges-css-c6607bd03745",
+      "bytes": 418,
+      "sha256": "88c8e7edfd8d270e4ac56714b20886b526a866a567abe89b6496fdefa7dc2e13",
+      "inputSha256": "88c8e7edfd8d270e4ac56714b20886b526a866a567abe89b6496fdefa7dc2e13",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/units/values.css",
+      "fixture": "prettier-tests-format-css-units-values-css-4a107325e076",
+      "bytes": 516,
+      "sha256": "b087ee9adfe9d37b640563084dbfeb1463b3f453af1e58a93becbe844c90ad4b",
+      "inputSha256": "b087ee9adfe9d37b640563084dbfeb1463b3f453af1e58a93becbe844c90ad4b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/url/url.css",
+      "fixture": "prettier-tests-format-css-url-url-css-818134fb3608",
+      "bytes": 1112,
+      "sha256": "77e2a5deb15cb2b0b5208eb263f170920b294835388598c276fbde25b2dd7385",
+      "inputSha256": "77e2a5deb15cb2b0b5208eb263f170920b294835388598c276fbde25b2dd7385",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/variables/apply-rule.css",
+      "fixture": "prettier-tests-format-css-variables-apply-rule-css-7f9ea530aade",
+      "bytes": 523,
+      "sha256": "b9ef4a9b173bc38e9898309942c5f93070870531710e6d1fbd6767ff7181d149",
+      "inputSha256": "b9ef4a9b173bc38e9898309942c5f93070870531710e6d1fbd6767ff7181d149",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/variables/variables.css",
+      "fixture": "prettier-tests-format-css-variables-variables-css-90d049c33063",
+      "bytes": 214,
+      "sha256": "e185bc67206577aa55e78e376a616215e63cbb8edac7b3071d17192d269032aa",
+      "inputSha256": "e185bc67206577aa55e78e376a616215e63cbb8edac7b3071d17192d269032aa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/comment_after.css",
+      "fixture": "prettier-tests-format-css-yaml-comment-after-css-cf4b3b3b3574",
+      "bytes": 75,
+      "sha256": "7292bb7161d18e22a1a6cf9a51657de25372e53534a955883852207ff3bcb5be",
+      "inputSha256": "7292bb7161d18e22a1a6cf9a51657de25372e53534a955883852207ff3bcb5be",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/dirty.css",
+      "fixture": "prettier-tests-format-css-yaml-dirty-css-fd8d2b61efd9",
+      "bytes": 86,
+      "sha256": "8b1e9b320ba091c35300b920a4ebfa36a0b4ebc0cbf647e9ed06c0b3ab39e009",
+      "inputSha256": "8b1e9b320ba091c35300b920a4ebfa36a0b4ebc0cbf647e9ed06c0b3ab39e009",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/empty.css",
+      "fixture": "prettier-tests-format-css-yaml-empty-css-812399a7d50c",
+      "bytes": 31,
+      "sha256": "557d5b0607bff010ba1195bf0336204190c25a74dc842c4a481d0e52b74f553c",
+      "inputSha256": "557d5b0607bff010ba1195bf0336204190c25a74dc842c4a481d0e52b74f553c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/empty_newlines.css",
+      "fixture": "prettier-tests-format-css-yaml-empty-newlines-css-1ffcc24d750a",
+      "bytes": 36,
+      "sha256": "88925742e062ff51f7ca83cf4c9144f38c7ab779510321c985e2eb00c9f313ce",
+      "inputSha256": "88925742e062ff51f7ca83cf4c9144f38c7ab779510321c985e2eb00c9f313ce",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/ignore.css",
+      "fixture": "prettier-tests-format-css-yaml-ignore-css-c3392f1659f3",
+      "bytes": 52,
+      "sha256": "c58f4a5112c0defa821d613a4767c327a22dd86be8f739d4af934558c46d4bcd",
+      "inputSha256": "c58f4a5112c0defa821d613a4767c327a22dd86be8f739d4af934558c46d4bcd",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/malformed-2.css",
+      "fixture": "prettier-tests-format-css-yaml-malformed-2-css-ecfbbf9a3dc6",
+      "bytes": 57,
+      "sha256": "54c12a751e45b7ab4f80b0be94d10b387db54c794e1adf130e32db0dd0876d07",
+      "inputSha256": "54c12a751e45b7ab4f80b0be94d10b387db54c794e1adf130e32db0dd0876d07",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/malformed.css",
+      "fixture": "prettier-tests-format-css-yaml-malformed-css-e25ea8861b8f",
+      "bytes": 35,
+      "sha256": "9c6be58986552bfa4fca2418c4f0268e50adf3a8fd2c14c5c31c9f366f927f28",
+      "inputSha256": "9c6be58986552bfa4fca2418c4f0268e50adf3a8fd2c14c5c31c9f366f927f28",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/only_comments.css",
+      "fixture": "prettier-tests-format-css-yaml-only-comments-css-b95e75d20b95",
+      "bytes": 67,
+      "sha256": "90e1b54b515e3c0e51eb493ae5b7c41d5033e49b6a410e4beb2e76b44c8ddf3f",
+      "inputSha256": "90e1b54b515e3c0e51eb493ae5b7c41d5033e49b6a410e4beb2e76b44c8ddf3f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/with_comments.css",
+      "fixture": "prettier-tests-format-css-yaml-with-comments-css-16a474f6d10b",
+      "bytes": 88,
+      "sha256": "5550dbefcb8ef6fcffd1113a4870ea67f929ba85adfab03eb4449443fa56645c",
+      "inputSha256": "5550dbefcb8ef6fcffd1113a4870ea67f929ba85adfab03eb4449443fa56645c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/without-newline-after.css",
+      "fixture": "prettier-tests-format-css-yaml-without-newline-after-css-4e9a0ee0cce4",
+      "bytes": 68,
+      "sha256": "ad3c09b4d675c73c860c6acb606b261daacd019a7c4c9071f8ca641166675af8",
+      "inputSha256": "ad3c09b4d675c73c860c6acb606b261daacd019a7c4c9071f8ca641166675af8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/css/yaml/yaml.css",
+      "fixture": "prettier-tests-format-css-yaml-yaml-css-4377c406fe30",
+      "bytes": 69,
+      "sha256": "5fe4ccfcf11f4c94e7ebed1910e797a62846168e84e925e244ba42edd247fbfd",
+      "inputSha256": "5fe4ccfcf11f4c94e7ebed1910e797a62846168e84e925e244ba42edd247fbfd",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/css/with-noformat-pragma.css",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-css-with-noformat-pragma-css-689eb9b8d2ca",
+      "bytes": 50,
+      "sha256": "4896d2b2d4be7681c1c6c6685a65593c2f0e8b0b59ee7e895eee5a0663480058",
+      "inputSha256": "4896d2b2d4be7681c1c6c6685a65593c2f0e8b0b59ee7e895eee5a0663480058",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/css/with-noprettier-pragma-comments.css",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-css-with-noprettier-pragma-comment-3c2cd925bb2e",
+      "bytes": 76,
+      "sha256": "b2e16cfa96d47404892e59bdef552aea021a9fac14d27c9f9ba01ffbfbf1bc50",
+      "inputSha256": "b2e16cfa96d47404892e59bdef552aea021a9fac14d27c9f9ba01ffbfbf1bc50",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/css/with-noprettier-pragma.css",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-css-with-noprettier-pragma-css-ba7af1765497",
+      "bytes": 52,
+      "sha256": "fdb2c385cdb1747ea8bfbf30a6eac50e6f66010f4e3cb812838cbf0086d35731",
+      "inputSha256": "fdb2c385cdb1747ea8bfbf30a6eac50e6f66010f4e3cb812838cbf0086d35731",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/css/without-pragma.css",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-css-without-pragma-css-a0ae14df94fe",
+      "bytes": 32,
+      "sha256": "36f07329ccf56cda76a6727c70d8bb74cd9196c8b6f0294e860e3cd89cd88be0",
+      "inputSha256": "36f07329ccf56cda76a6727c70d8bb74cd9196c8b6f0294e860e3cd89cd88be0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/css/with-noformat-pragma.css",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-css-with-noformat-pragma--1622b02302d2",
+      "bytes": 50,
+      "sha256": "4896d2b2d4be7681c1c6c6685a65593c2f0e8b0b59ee7e895eee5a0663480058",
+      "inputSha256": "4896d2b2d4be7681c1c6c6685a65593c2f0e8b0b59ee7e895eee5a0663480058",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/css/with-noprettier-pragma.css",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-css-with-noprettier-pragm-eda0b38eb798",
+      "bytes": 52,
+      "sha256": "fdb2c385cdb1747ea8bfbf30a6eac50e6f66010f4e3cb812838cbf0086d35731",
+      "inputSha256": "fdb2c385cdb1747ea8bfbf30a6eac50e6f66010f4e3cb812838cbf0086d35731",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/css/front-matter.css",
+      "fixture": "prettier-tests-format-misc-insert-pragma-css-front-matter-css-350882083db6",
+      "bytes": 51,
+      "sha256": "1763c4a3665267f7a15ad11f835f1f28f96c76dd649574222479af5926505fa1",
+      "inputSha256": "1763c4a3665267f7a15ad11f835f1f28f96c76dd649574222479af5926505fa1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/css/simple.css",
+      "fixture": "prettier-tests-format-misc-insert-pragma-css-simple-css-2cf1540a2cba",
+      "bytes": 32,
+      "sha256": "36f07329ccf56cda76a6727c70d8bb74cd9196c8b6f0294e860e3cd89cd88be0",
+      "inputSha256": "36f07329ccf56cda76a6727c70d8bb74cd9196c8b6f0294e860e3cd89cd88be0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/css/start-with-comment.css",
+      "fixture": "prettier-tests-format-misc-insert-pragma-css-start-with-comment-css-d13d9f044912",
+      "bytes": 56,
+      "sha256": "6570967c10e7520c3e133fbe73dfb2ed87d43fd4268a6926eff1e0a0c986e898",
+      "inputSha256": "6570967c10e7520c3e133fbe73dfb2ed87d43fd4268a6926eff1e0a0c986e898",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.wxss",
+      "fixture": "prettier-tests-format-misc-parser-inference-test-wxss-a1da2265ec13",
+      "bytes": 30,
+      "sha256": "a1f2a1c65fd2c14a5eb2b8c6b3f17f5702213ad0ebcf86584a87113e404c46de",
+      "inputSha256": "a1f2a1c65fd2c14a5eb2b8c6b3f17f5702213ad0ebcf86584a87113e404c46de",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/empty-front-matter-with-pragma.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-empty-front-matter-with-pragma-css-fc600b930ac6",
+      "bytes": 59,
+      "sha256": "1e1b01c81b17e629ac8ded0717d37e5b638a09e942a3870f06016ff68eb9925d",
+      "inputSha256": "1e1b01c81b17e629ac8ded0717d37e5b638a09e942a3870f06016ff68eb9925d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/empty-front-matter-without-pragma.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-empty-front-matter-without-pragma-c-6ba314ff6ce6",
+      "bytes": 41,
+      "sha256": "6de1969ce63cc596b74f56a27f335617b3ac6b3e602b474a82801f867d4eb676",
+      "inputSha256": "6de1969ce63cc596b74f56a27f335617b3ac6b3e602b474a82801f867d4eb676",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/front-matter-with-pragma.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-front-matter-with-pragma-css-0bbcb942f4a0",
+      "bytes": 69,
+      "sha256": "fcde8862ad9f4304c355ff755882e5a4ac76432e4d69d2fda2007f3a79f3779e",
+      "inputSha256": "fcde8862ad9f4304c355ff755882e5a4ac76432e4d69d2fda2007f3a79f3779e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/front-matter-without-pragma.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-front-matter-without-pragma-css-ebea2760fd68",
+      "bytes": 51,
+      "sha256": "1763c4a3665267f7a15ad11f835f1f28f96c76dd649574222479af5926505fa1",
+      "inputSha256": "1763c4a3665267f7a15ad11f835f1f28f96c76dd649574222479af5926505fa1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/with-pragma-in-multiline.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-with-pragma-in-multiline-css-b00f024deb0e",
+      "bytes": 89,
+      "sha256": "c4d25b9931d79045b029dd7efbb3ea89cf3798c53122da201f0df59a1aece795",
+      "inputSha256": "c4d25b9931d79045b029dd7efbb3ea89cf3798c53122da201f0df59a1aece795",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/with-pragma.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-with-pragma-css-c7cef49cd064",
+      "bytes": 50,
+      "sha256": "ab5c7a6f5c88fa74366aa4f3a7e8f554963109ceea5c9cba2ca36825301d9403",
+      "inputSha256": "ab5c7a6f5c88fa74366aa4f3a7e8f554963109ceea5c9cba2ca36825301d9403",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/css/without-pragma.css",
+      "fixture": "prettier-tests-format-misc-require-pragma-css-without-pragma-css-50d71a84d8f8",
+      "bytes": 32,
+      "sha256": "36f07329ccf56cda76a6727c70d8bb74cd9196c8b6f0294e860e3cd89cd88be0",
+      "inputSha256": "36f07329ccf56cda76a6727c70d8bb74cd9196c8b6f0294e860e3cd89cd88be0",
+      "markers": []
+    }
+  ],
+  "excluded": [
+    {
+      "path": "tests/format/misc/babel-redirect-to-babel-flow/filename.js.flow",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/without-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-vue/in.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/import-export.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/jsx.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json/does-nothing.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/json-unknown-extension/trailingComma.notjson",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.importmap",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.ts",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/plugins/async-printer/async-printer.txt",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/with-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    }
+  ]
+}

@@ -2,13 +2,13 @@
 
 const path = require("path");
 
-/** @import { LoaderContext, Configuration, Compiler } from "../../../.." */
+/** @import { LoaderContext, Configuration, ConfigurationEnv, Compiler } from "../../../.." */
 
 /** @typedef {{ builds: number, completed: number, callbacks: number, interrupted: Set<string> }} Events */
 /** @typedef {LoaderContext<Record<string, never>> & { watchEvents?: Events }} WatchLoaderContext */
 
 /**
- * @param {Record<string, unknown> | undefined} _env environment
+ * @param {ConfigurationEnv | undefined} _env environment
  * @param {{ srcPath: string }} paths fixture paths
  * @returns {Configuration[]} watch configurations
  */

@@ -9,8 +9,5 @@ module.exports = {
 	target: ["node", "es2016"],
 	optimization: {
 		concatenateModules: false
-	},
-	experiments: {
-		topLevelAwait: true
 	}
 };

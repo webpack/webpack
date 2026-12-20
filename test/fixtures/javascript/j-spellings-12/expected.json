@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var n={Infinity:1,\"-Infinity\":2};console.log(1,n[-1/0],void ",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -23,7 +23,11 @@ module.exports = {
 			let outside;
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
-				outside = path.join(compiler.outputPath, "..", "outside-link-kept");
+				outside = path.join(
+					/** @type {string} */ (compiler.options.output.path),
+					"..",
+					"outside-link-kept"
+				);
 				compiler.options.output.allowOutside = [outside];
 				rimraf.sync(outside);
 				fs.mkdirSync(outside, { recursive: true });

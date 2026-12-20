@@ -1,3 +1,7 @@
 [
-	{ "entry": "parseProgram", "options": { "scopes": true }, "fields": ["childCount"] }
+	{
+		"options": {
+			"scopes": true
+		}
+	}
 ]

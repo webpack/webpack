@@ -1,0 +1,77 @@
+{
+  "source": "gfm",
+  "revision": "7fe8904ee31fa24b772ae565c4908b1394850de6",
+  "reference": "micromark 4.0.2 / micromark-extension-gfm 3.0.0",
+  "cases": [
+    {
+      "example": 398,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo, bar, baz</strong></p>\n",
+      "referenceHtml": "<p><strong>foo, <strong>bar</strong>, baz</strong></p>"
+    },
+    {
+      "example": 426,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p>foo<strong>bar</strong>***baz</p>\n",
+      "referenceHtml": "<p>foo<strong><strong><strong>bar</strong></strong></strong>***baz</p>"
+    },
+    {
+      "example": 434,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo bar baz</strong></p>\n",
+      "referenceHtml": "<p><strong>foo <strong>bar</strong> baz</strong></p>"
+    },
+    {
+      "example": 435,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo bar</strong></p>\n",
+      "referenceHtml": "<p><strong><strong>foo</strong> bar</strong></p>"
+    },
+    {
+      "example": 436,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo bar</strong></p>\n",
+      "referenceHtml": "<p><strong>foo <strong>bar</strong></strong></p>"
+    },
+    {
+      "example": 473,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo</strong></p>\n",
+      "referenceHtml": "<p><strong><strong>foo</strong></strong></p>"
+    },
+    {
+      "example": 474,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo</strong></p>\n",
+      "referenceHtml": "<p><strong><strong>foo</strong></strong></p>"
+    },
+    {
+      "example": 475,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><strong>foo</strong></p>\n",
+      "referenceHtml": "<p><strong><strong><strong>foo</strong></strong></strong></p>"
+    },
+    {
+      "example": 477,
+      "reason": "The released cmark-gfm HTML renderer omits a strong element whose immediate parent is also strong; current micromark retains every strong node.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/src/html.c#L365",
+      "publishedHtml": "<p><em><strong>foo</strong></em></p>\n",
+      "referenceHtml": "<p><em><strong><strong>foo</strong></strong></em></p>"
+    },
+    {
+      "example": 628,
+      "reason": "The released cmark-gfm autolink extension recognizes ftp://; the current micromark extension recognizes HTTP(S), www and email literals.",
+      "provenance": "https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/extensions/autolink.c#L23",
+      "publishedHtml": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>\n<p>Anonymous FTP is available at <a href=\"ftp://foo.bar.baz\">ftp://foo.bar.baz</a>.</p>\n",
+      "referenceHtml": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>\n<p>Anonymous FTP is available at ftp://foo.bar.baz.</p>"
+    }
+  ]
+}

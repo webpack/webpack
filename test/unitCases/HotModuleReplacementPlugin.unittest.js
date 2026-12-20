@@ -22,25 +22,21 @@ describe("HotModuleReplacementPlugin.getParserHooks", () => {
 		Object.defineProperty(JavascriptParserOtherCopy, "name", {
 			value: "JavascriptParser"
 		});
-		const parser = new JavascriptParserOtherCopy();
+		// stands in for the JavascriptParser class of another webpack copy
+		const parser = /** @type {JavascriptParser} */ (
+			new JavascriptParserOtherCopy()
+		);
 
 		expect(parser instanceof JavascriptParser).toBe(false);
-		const hooks = HotModuleReplacementPlugin.getParserHooks(
-			/** @type {EXPECTED_ANY} */ (parser)
-		);
+		const hooks = HotModuleReplacementPlugin.getParserHooks(parser);
 		expect(typeof hooks.hotAcceptCallback.tap).toBe("function");
-		expect(
-			HotModuleReplacementPlugin.getParserHooks(
-				/** @type {EXPECTED_ANY} */ (parser)
-			)
-		).toBe(hooks);
+		expect(HotModuleReplacementPlugin.getParserHooks(parser)).toBe(hooks);
 	});
 
 	it("rejects anything that is not a JavascriptParser", () => {
 		expect(() =>
-			HotModuleReplacementPlugin.getParserHooks(
-				/** @type {EXPECTED_ANY} */ ({})
-			)
+			// @ts-expect-error not a parser, on purpose
+			HotModuleReplacementPlugin.getParserHooks({})
 		).toThrow(TypeError);
 	});
 });

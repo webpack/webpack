@@ -81,7 +81,6 @@
 @value exportName19: exportName18;
 .exportName20 { color: exportName19; }
 
-/* TODO bug */
 /* should allow transitive values within calc */
 @value exportName22: 10px;
 @value exportName23: calc(exportName22 * 2);

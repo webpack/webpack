@@ -1,0 +1,10 @@
+@media (future-feature : TokenStream(RED, BLUE)) and (future syntax) { a { color:red; } }
+@media (--MyQuery) and (min-width /* keep */ : 30em) { b { color:blue; } }
+@media screen and/**/(min-width:30em), print /* keep */ and (color) { c { display:block; } }
+@container Card (  width  :  30em  ) and style( --Theme : RED  1PX ) { d { color:red; } }
+@supports ( color : RED ) and (--Theme: RED  1PX) { e { color:blue; } }
+@media (min-width: future(1PX)), (min-width: "literal"), (min-width:), (min-width:1px 2px) { f { color:red; } }
+@media (/* keep */), (--MyQuery /* keep */) { g { color:red; } }
+@media;
+@media , print;
+@custom-media --Empty;

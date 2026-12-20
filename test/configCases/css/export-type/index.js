@@ -21,7 +21,7 @@ it("should export CSS text as default when exportType is text (css/module)", () 
 it("should export CSS text as default when exportType is text (css/auto)", () => {
 	expect(typeof autoText).toBe("string");
 	expect(autoText).toContain(".auto-text-class");
-	expect(autoText).toContain("color: green");
+	expect(autoText).toMatch(/color:\s*green/);
 });
 
 
@@ -36,7 +36,7 @@ it("should export CSS text when exportType is text and esModule is false (css/mo
 it("should export CSS text when exportType is text and esModule is false (css/auto)", () => {
 	expect(typeof autoTextNoEsm).toBe("string");
 	expect(autoTextNoEsm).toContain(".auto-no-esm-text");
-	expect(autoTextNoEsm).toContain("color: brown");
+	expect(autoTextNoEsm).toMatch(/color:\s*brown/);
 });
 
 it("should handle @import with layer, supports, and media queries", () => {
@@ -48,9 +48,9 @@ it("should handle @import with layer, supports, and media queries", () => {
 it("should handle ICSS :import with exportType text", () => {
 	expect(typeof icssText).toBe("string");
 	expect(typeof icssTextButton).toBe("string");
-	expect(icssText).toContain("background-color: #007bff");
-	expect(icssText).toContain("border-color: #6c757d");
-	expect(icssText).toContain("padding: 16px");
+	expect(icssText).toMatch(/background-color:\s*#007bff/);
+	expect(icssText).toMatch(/border-color:\s*#6c757d/);
+	expect(icssText).toMatch(/padding:\s*16px/);
 });
 
 it("should handle ICSS :import with exportType css-style-sheet", () => {

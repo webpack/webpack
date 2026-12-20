@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "function(){}(),void 0,void 0,void 0,void 0,void 0,(function(){})``,(fu",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an empty function call left by the first reduction is replaced with void 0 only on the next pass"
+  }
+]

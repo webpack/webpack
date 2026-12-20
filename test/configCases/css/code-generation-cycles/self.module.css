@@ -1,0 +1,2 @@
+@value measure as ownMeasure from "./self.module.css";
+@value measure: 3px;

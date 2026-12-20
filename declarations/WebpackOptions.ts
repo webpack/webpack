@@ -1307,6 +1307,11 @@ export interface Environment {
 	 * @since 5.111.0
 	 */
 	topLevelAwait?: boolean;
+	/**
+	 * The environment supports `Uint8Array.fromBase64()`.
+	 * @since 5.114.0
+	 */
+	uint8ArrayFromBase64?: boolean;
 }
 
 /**
@@ -1744,7 +1749,6 @@ export type ExternalsType =
 
 /**
  * These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
- * @undefinedAsNull
  * @cliExclude
  */
 export type Falsy = false | 0 | "" | null | undefined;
@@ -2158,7 +2162,7 @@ export interface HtmlParserOptions {
 		  >
 		| boolean;
 	/**
-	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies. Runs synchronously.
+	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse, or a promise of it. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies.
 	 */
 	template?: import("../lib/html/HtmlParser").HtmlTemplateFunction;
 	/**
@@ -2241,6 +2245,12 @@ export interface HttpUriOptions {
 	 * Location of the lockfile.
 	 */
 	lockfileLocation?: AbsolutePath;
+	/**
+	 * Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).
+	 * @minimum 0
+	 * @since 5.114.0
+	 */
+	maxSize?: number;
 	/**
 	 * Proxy configuration, which can be used to specify a proxy server to use for HTTP requests.
 	 */
@@ -2449,6 +2459,11 @@ export interface JavascriptParserOptions {
 	 * Enable/disable special handling for browserify bundles.
 	 */
 	browserify?: boolean;
+	/**
+	 * How `output.module` builds a worker created with `type: "classic"`: "module" rewrites it to a module worker, "preserve" keeps it a classic script, which can call `importScripts()`.
+	 * @since 5.114.0
+	 */
+	classicWorker?: "module" | "preserve";
 	/**
 	 * Enable/disable parsing of CommonJs syntax.
 	 */
@@ -5610,7 +5625,7 @@ export interface RuleSetRule {
 	/**
 	 * The options for the module generator.
 	 */
-	generator?: { [key: string]: any };
+	generator?: import("../lib/module/NormalModuleFactory").RuleSetGeneratorOptions;
 	/**
 	 * Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
 	 * @since 5.110.0
@@ -5653,7 +5668,7 @@ export interface RuleSetRule {
 	 * Options for parsing.
 	 * @additionalProperties
 	 */
-	parser?: { [key: string]: any };
+	parser?: import("../lib/module/NormalModuleFactory").RuleSetParserOptions;
 	/**
 	 * Match the import phase of the dependency.
 	 */
@@ -5695,6 +5710,12 @@ export interface RuleSetRule {
 	 * Shortcut for resource.test.
 	 */
 	test?: RuleSetConditionOrConditionsAbsolute;
+	/**
+	 * Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
+	 * @since 5.113.0
+	 * @experimental
+	 */
+	threads?: boolean;
 	/**
 	 * Module type to use for the module.
 	 */
@@ -6291,10 +6312,43 @@ export interface ThreadsOptions {
 	 */
 	max?: NonNegativeNumber;
 	/**
-	 * Times a call whose thread exits (out of memory, `process.exit`) is sent to another thread; after that it runs on the main thread and the error is logged, so the build does not fail. Defaults to `3`.
+	 * V8 resource limits passed to each worker thread. When unset, threads use an 8 MB young generation unless `--max-semi-space-size` is set; setting this option replaces that default.
 	 * @since 5.114.0
 	 */
-	maxRetries?: NonNegativeNumber;
+	resourceLimits?: ThreadsResourceLimits;
+	/**
+	 * After a call, retire a thread whose heap exceeds this limit; `0` retires after every call and values up to `1` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.
+	 * @since 5.114.0
+	 */
+	idleMemoryLimit?: NonNegativeNumber;
+}
+
+/**
+ * V8 resource limits for worker threads.
+ * @since 5.114.0
+ * @experimental
+ */
+export interface ThreadsResourceLimits {
+	/**
+	 * Maximum V8 old-generation heap size in megabytes.
+	 * @since 5.114.0
+	 */
+	maxOldGenerationSizeMb?: NonNegativeNumber;
+	/**
+	 * Maximum V8 young-generation heap size in megabytes.
+	 * @since 5.114.0
+	 */
+	maxYoungGenerationSizeMb?: NonNegativeNumber;
+	/**
+	 * Maximum code range size in megabytes.
+	 * @since 5.114.0
+	 */
+	codeRangeSizeMb?: NonNegativeNumber;
+	/**
+	 * Maximum V8 stack size in megabytes.
+	 * @since 5.114.0
+	 */
+	stackSizeMb?: NonNegativeNumber;
 }
 
 /**

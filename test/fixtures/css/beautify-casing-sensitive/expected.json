@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Ident MIN-WIDTH\"],[\"Colon :\"]",
+    "why": "Pre-existing finding: CSS keyword normalization already lowercases MIN-WIDTH in the backup; this mixed custom and ICSS fixture prevents the independent grammar from validating its casing."
+  }
+]

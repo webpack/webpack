@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the second pass ranks mangled names from the transformed guarded expressions and function bodies, changing local names."
+  }
+]

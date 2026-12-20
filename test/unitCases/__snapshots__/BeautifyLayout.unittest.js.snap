@@ -1,0 +1,173 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`beautify document layout formats visitor edits through the same document layout 1`] = `
+"export function render(
+  firstArgument,
+  secondArgument,
+  thirdArgument
+) {
+  if (firstArgument) {
+    return {
+      items: [
+        firstArgument,
+        secondArgument,
+        thirdArgument
+      ],
+      text: tag\`first line
+  raw line \${firstArgument + secondArgument}
+last line\`,
+    };
+  }
+  return paint(
+    firstArgument,
+    secondArgument,
+    thirdArgument
+  );
+}
+export const inlineTemplate =
+  \`<\\\\/script>\\\\x3c!----\\\\x3e\`;
+export const escapedTemplate = \`\\\\é\`;
+export const rawTemplate =
+  String.raw\`</script>\`;"
+`;
+
+exports[`beautify document layout preserves css meaning across widths and kept trees 1`] = `
+"@media (min-width: 600px) {
+    .card,
+    .panel {
+        color: red;
+        --tokens: first
+  second;
+        content: \\"first\\\\
+second\\";
+        &:hover {
+            margin: 0;
+        }
+    }
+}
+"
+`;
+
+exports[`beautify document layout preserves html meaning across widths and kept trees 1`] = `
+"<!doctype html><p
+    class=\\"first second third\\"
+    title=\\"a quoted > value\\"
+    data-lines=\\"first
+  second\\"
+    >Hello <b>world</b>!</p
+><pre
+    class=\\"first second third\\"
+    title=\\"a long attribute\\"
+    >first
+  second</pre><script
+    data-name=\\"first second third\\"
+    >const text = \`first
+  second\`;</script
+><input
+    disabled
+    data-name=\\"first-second-third\\"
+/><a href=\\"x/\\">text</a>
+<div
+    class=\\"mY-ClAsS\\"
+    title='a \\"quote\\" &euro;'
+    >A<br /></div
+>
+<div><p>A</p><p>B</p></div>
+<div style=\\"display:inline\\">A</div><div
+    style=\\"display:inline\\"
+    >B</div
+>
+<div style=\\"white-space:pre-line\\">A
+B</div><div style=\\"white-space:pre-wrap\\"
+    >A   B
+ C</div
+>
+<p>A   B
+ C<span>joined</span><span>together</span> <span>separated</span><!-- note -->end</p>
+<p
+    >€ € €     &amp; &lt; &amp;#x; &amp;am</p
+>
+<pre>
+&euro;  &#x20AC;
+  &nbsp;</pre><pre>
+&#10;&euro;</pre><textarea
+    >&euro;</textarea>
+<svg viewBox=\\"0 0 10 10\\"
+    ><linearGradient
+        id=\\"MyGradient\\"
+    ></linearGradient></svg
+>
+<span
+    ><![CDATA[<sender>John Smith</sender>]]></span
+>
+<math><mtext><mglyph class=\\"A  B\\"> A  
+ B</mglyph><malignmark class=\\"C  D\\" /></mtext></math>
+<textarea
+    rows=\\"10\\"
+    cols=\\"45\\"
+    name=\\"text\\"
+>
+  keep this value
+</textarea>
+<span class=\\"word\\"
+    ><span class=\\"syllable\\"
+        ><span class=\\"letter vowel\\"
+            >i</span
+        ><span class=\\"letter consonant\\"
+            >p</span
+        ></span
+    ><span class=\\"syllable\\"
+        ><span
+            class=\\"letter consonant onset\\"
+            >s</span
+        ><span class=\\"letter vowel\\"
+            >u</span
+        ></span
+    ></span
+>
+"
+`;
+
+exports[`beautify document layout preserves javascript meaning across widths and kept trees 1`] = `
+"export function render(
+    firstArgument,
+    secondArgument,
+    thirdArgument
+) {
+    if (firstArgument) {
+        return {
+            items: [
+                firstArgument,
+                secondArgument,
+                thirdArgument
+            ],
+            text: tag\`first line
+  raw line \${firstArgument + secondArgument}
+last line\`,
+        };
+    }
+    return draw(
+        firstArgument,
+        secondArgument,
+        thirdArgument
+    );
+}
+export const inlineTemplate =
+    \`<\\\\/script>\\\\x3c!----\\\\x3e\`;
+export const escapedTemplate = \`\\\\é\`;
+export const rawTemplate =
+    String.raw\`</script>\`;"
+`;
+
+exports[`beautify document layout preserves xml meaning across widths and kept trees 1`] = `
+"<root
+    first=\\"first second third\\"
+    second=\\"a quoted > value\\"
+    lines=\\"first
+  second\\"
+>Hello <b>world</b>!<![CDATA[first
+  second]]><child
+    first=\\"first second third\\"
+    second=\\"another long attribute\\"
+/></root>"
+`;

@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the unread calls changes the character counts used to name the remaining object binding."
+	},
+	{
+		"relation": "second pass",
+		"contains": "let l={method:a=>a};return[...a],l.method(...a)};let a={*[Symbol.itera",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the unread pure call exposes the one real call. A second pass moves the object method to that call."
+	}
+]

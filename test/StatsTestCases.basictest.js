@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Configuration, Stats, Compiler, Compilation } from "../" */
+/** @import { Configuration, Stats, Compiler, Compilation, MultiCompiler, MultiStats, StatsOptions } from "../" */
 
 require("./helpers/warmup-webpack");
 
@@ -115,10 +115,9 @@ describe("StatsTestCases", () => {
 					}
 				}
 				const c = webpack(options);
-				const cAny = /** @type {EXPECTED_ANY} */ (c);
-				const compilers = /** @type {Compiler[]} */ (
-					cAny.compilers ? cAny.compilers : [c]
-				);
+				// a config exporting an array builds a multi compiler
+				const cMulti = /** @type {Compiler | MultiCompiler} */ (c);
+				const compilers = "compilers" in cMulti ? cMulti.compilers : [c];
 				for (const c of compilers) {
 					const ifs = /** @type {NonNullable<typeof c.inputFileSystem>} */ (
 						c.inputFileSystem
@@ -130,10 +129,8 @@ describe("StatsTestCases", () => {
 						// eslint-disable-next-line prefer-rest-params
 						const args = Array.prototype.slice.call(arguments);
 						const callback = args.pop();
-						// eslint-disable-next-line no-useless-call
-						/** @type {EXPECTED_ANY} */ (
-							/** @type {NonNullable<typeof ifs>} */ (ifs).readFile
-						).apply(ifs, [
+						// forwards whichever arguments the caller passed
+						Reflect.apply(ifs.readFile, ifs, [
 							...args,
 							(
 								/** @type {Error | null} */ err,
@@ -155,17 +152,17 @@ describe("StatsTestCases", () => {
 					c.hooks.compilation.tap(
 						"StatsTestCasesTest",
 						(/** @type {Compilation} */ compilation) => {
-							for (const hook of [
+							for (const hook of /** @type {const} */ ([
 								"optimize",
 								"optimizeModules",
 								"optimizeChunks",
 								"afterOptimizeTree",
 								"afterOptimizeAssets",
 								"beforeHash"
-							]) {
-								/** @type {Record<string, EXPECTED_ANY>} */ (compilation.hooks)[
-									hook
-								].tap("TestCasesTest", () => compilation.checkConstraints());
+							])) {
+								compilation.hooks[hook].tap("TestCasesTest", () =>
+									compilation.checkConstraints()
+								);
 							}
 						}
 					);
@@ -173,11 +170,11 @@ describe("StatsTestCases", () => {
 				c.run((err, _stats) => {
 					if (err) return done(err);
 					const stats = /** @type {Stats} */ (_stats);
-					const statsAny = /** @type {EXPECTED_ANY} */ (stats);
+					const statsMulti = /** @type {Stats | MultiStats} */ (stats);
 					/** @type {Compilation[]} */
 					const compilations = [
-						...(statsAny.stats ? statsAny.stats : [stats])
-					].map((/** @type {EXPECTED_ANY} */ s) => s.compilation);
+						...("stats" in statsMulti ? statsMulti.stats : [stats])
+					].map((s) => s.compilation);
 					for (const compilation of compilations) {
 						compilation.logging.delete("webpack.Compilation.ModuleProfile");
 					}
@@ -204,44 +201,39 @@ describe("StatsTestCases", () => {
 						"utf8"
 					);
 
-					/** @type {EXPECTED_ANY} */
+					/** @type {StatsOptions} */
 					let toStringOptions = {
 						context: testDirectory,
 						colors: false
 					};
 					let hasColorSetting = false;
-					const cOptions = /** @type {EXPECTED_ANY} */ (c.options);
-					if (typeof cOptions.stats !== "undefined") {
-						toStringOptions = cOptions.stats;
-						if (
-							toStringOptions === null ||
-							typeof toStringOptions !== "object"
-						) {
-							toStringOptions = { preset: toStringOptions };
-						}
+					const cOptions = cMulti.options;
+					// an array of options has no `stats` of its own
+					if (
+						!Array.isArray(cOptions) &&
+						typeof cOptions.stats !== "undefined"
+					) {
+						const statsOption = cOptions.stats;
+						toStringOptions =
+							statsOption === null || typeof statsOption !== "object"
+								? { preset: statsOption }
+								: statsOption;
 						if (!toStringOptions.context) {
 							toStringOptions.context = testDirectory;
 						}
 						hasColorSetting = typeof toStringOptions.colors !== "undefined";
 					}
 					if (Array.isArray(cOptions) && !toStringOptions.children) {
-						toStringOptions.children = cOptions.map(
-							(/** @type {EXPECTED_ANY} */ o) => o.stats
-						);
+						toStringOptions.children = cOptions.map((o) => o.stats);
 					}
 					// mock timestamps
-					for (const { compilation: s } of statsAny.stats
-						? statsAny.stats
+					for (const { compilation: s } of "stats" in statsMulti
+						? statsMulti.stats
 						: [stats]) {
-						expect(/** @type {EXPECTED_ANY} */ (s).startTime).toBeGreaterThan(
-							0
-						);
-						expect(/** @type {EXPECTED_ANY} */ (s).endTime).toBeGreaterThan(0);
-						/** @type {EXPECTED_ANY} */ (s).endTime = new Date(
-							"04/20/1970, 12:42:42 PM"
-						).getTime();
-						/** @type {EXPECTED_ANY} */ (s).startTime =
-							/** @type {EXPECTED_ANY} */ (s).endTime - 1234;
+						expect(s.startTime).toBeGreaterThan(0);
+						expect(s.endTime).toBeGreaterThan(0);
+						s.endTime = new Date("04/20/1970, 12:42:42 PM").getTime();
+						s.startTime = s.endTime - 1234;
 					}
 					let actual = stats.toString(toStringOptions);
 					expect(typeof actual).toBe("string");

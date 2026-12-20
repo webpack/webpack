@@ -49,7 +49,8 @@ it("should not inline into foreign content and keep `</noscript>` escaped", () =
 	const html = read("noscript");
 	expect(html).toContain('<style>.closing{content:"<\\/noscript><b>bold</b>"}');
 	expect(html.match(/<\/noscript/gi)).toHaveLength(2);
-	expect(html).toContain("<math><script src=plain.js></script></math>");
+	// A MathML `<script>` is no script, so its `src` stays as written.
+	expect(html).toContain("<math><script src=./plain.js></script></math>");
 });
 
 // the banner page is built everywhere but Windows, where its chunk name is no path

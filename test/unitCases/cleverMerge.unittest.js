@@ -8,7 +8,20 @@ const {
 	resolveByProperty
 } = require("../../lib/util/cleverMerge");
 
-/** @typedef {Record<string, EXPECTED_ANY[]>} CasesMap */
+/** @typedef {{ [key: string]: MergeValue }} MergeObject */
+/** @typedef {(...args: number[]) => MergeObject} MergeFunction */
+/** @typedef {MergeValue[]} MergeArray */
+/** @typedef {undefined | null | boolean | number | string | symbol | MergeFunction | MergeObject | MergeArray} MergeValue */
+/** @typedef {Record<string, MergeValue[]>} CasesMap */
+
+/**
+ * @param {MergeValue} value merged value
+ * @returns {MergeValue} value with `byArguments` resolved (only plain objects can have it)
+ */
+const resolveByArguments = (value) =>
+	typeof value === "object" && value !== null && !Array.isArray(value)
+		? resolveByProperty(value, "byArguments", 1, 2, 3, 4, 5)
+		: value;
 
 describe("cleverMerge", () => {
 	const base = {
@@ -690,13 +703,16 @@ describe("cleverMerge", () => {
 		const testCase = /** @type {CasesMap} */ (cases)[key];
 
 		it(`should merge ${key} correctly`, () => {
+			/** @type {MergeValue} */
 			let merged = cleverMerge(testCase[0], testCase[1]);
+			/** @type {MergeValue} */
 			let merged1 = cachedCleverMerge(testCase[0], testCase[1]);
+			/** @type {MergeValue} */
 			let merged2 = cachedCleverMerge(testCase[0], testCase[1]);
 			expect(merged2).toBe(merged1);
-			merged = resolveByProperty(merged, "byArguments", 1, 2, 3, 4, 5);
-			merged1 = resolveByProperty(merged1, "byArguments", 1, 2, 3, 4, 5);
-			merged2 = resolveByProperty(merged2, "byArguments", 1, 2, 3, 4, 5);
+			merged = resolveByArguments(merged);
+			merged1 = resolveByArguments(merged1);
+			merged2 = resolveByArguments(merged2);
 			expect(merged).toEqual(testCase[2]);
 			expect(merged1).toEqual(testCase[2]);
 			expect(merged2).toEqual(testCase[2]);

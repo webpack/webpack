@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(r){r.error;return!r.pastDelay,null}",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: alike returned branches print an unread negation, and the moved loading function still keeps its getter reads in a call; a second pass drops the negation and inlines those effects"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "o={get error(){r.push(\"error\")},get pastDelay(){",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a function moved into the sequence an unread `!` negates keeps the parentheses the `!` gave it, as the `if` testing it may still print as a statement"
+	}
+]

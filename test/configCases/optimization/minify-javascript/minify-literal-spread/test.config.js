@@ -15,7 +15,7 @@ module.exports = {
 		expect(code).not.toContain("...null");
 		expect(code).toContain("...[2,,3]");
 		expect(code).toContain("...{get value()");
-		expect(code).toContain("...{__proto__:null}");
+		expect(code).not.toContain("__proto__");
 		expect(code).toMatch(/\.\.\.["`]ab["`]/);
 	}
 };

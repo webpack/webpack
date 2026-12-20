@@ -9,7 +9,7 @@ it("should update CSS module locals in a universal target", (done) => {
 	let original;
 	if (typeof document !== "undefined") {
 		original = document.getElementsByTagName("link")[0];
-		expect(original.sheet.css).toContain("color: red;");
+		expect(original.sheet.css).toMatch(/color:\s*red\b/);
 		original.setAttribute("media", "(prefers-color-scheme: dark)");
 		original.setAttribute("data-theme", "dark");
 		original.sheet.disabled = true;
@@ -20,7 +20,7 @@ it("should update CSS module locals in a universal target", (done) => {
 			if (typeof document !== "undefined") {
 				const replacement = document.getElementsByTagName("link")[0];
 				expect(replacement).not.toBe(original);
-				expect(replacement.sheet.css).toContain("color: green;");
+				expect(replacement.sheet.css).toMatch(/color:\s*green\b/);
 				expect(replacement.getAttribute("media")).toBe(
 					"(prefers-color-scheme: dark)"
 				);

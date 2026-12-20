@@ -20,6 +20,7 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.compilation.tap("Test", (compilation) => {
 				compilation.hooks.afterModuleHash.tap("Test", () => {
+					/** @type {string[]} */
 					const hashes = [];
 					expect(() => {
 						for (const module of compilation.chunkGraph.getChunkModulesIterable(

@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "t.method",
+		"presets": ["default"],
+		"why": "known gap: identical branches become visible after sequence heads or unused assignments are removed"
+	}
+]

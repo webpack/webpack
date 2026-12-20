@@ -13,6 +13,7 @@ const MODERN_BROWSERS = require("browserslist")(
 const { isStackOverflow } = require("../fixture");
 const { SUBSTITUTION_FUNCTIONS } = require("../../../lib/css/data");
 const { SourceProcessor } = require("../../../lib/css/syntax");
+const { canonicalMeaning } = require("./cssMeaning");
 const {
 	Flag,
 	NodeType,
@@ -21,7 +22,7 @@ const {
 	TokenType,
 	pickTransforms,
 	unescapeIdentifier
-} = require("../../../lib/css/syntax-parser");
+} = require("../../../lib/css/syntax").parser;
 const {
 	loaderFor,
 	treeDifferences,
@@ -41,6 +42,9 @@ const {
 } = require("./relations");
 
 /** @typedef {import("../../../lib/css/syntax-parser").CssPrintOptions} CssPrintOptions */
+/** @typedef {import("../../../lib/css/syntax-parser").CssPath} CssPath */
+/** @typedef {import("../../../lib/css/syntax-tokenizer").MutableToken} MutableToken */
+/** @typedef {import("../../../tooling/compare-tools-harness").PackageLoader<import("../../../tooling/compare-css-tools").CssPackages>} CssPackageLoader */
 /** @typedef {import("../../../lib/css/syntax-parser").CssTransformOptions} CssTransformOptions */
 
 /** @type {CssPrintOptions} */
@@ -66,24 +70,29 @@ const LEGACY_TARGET_OPTIONS = {
 // The option sets the invariants are held over: the ones the comparison's own
 // webpack rows are measured with, the legacy target for the lowerings, and the
 // readable print the `beautify` rows run.
-/** @type {[string, CssPrintOptions & { mode?: "minify" | "beautify" }][]} */
+/** @type {[string, CssPrintOptions & { mode?: "minify" | "beautify" | "copy" }][]} */
 const PRESETS = [
 	["default", DEFAULT_OPTIONS],
 	["target", TARGET_OPTIONS],
 	["target+vars", TARGET_VARS_OPTIONS],
 	["legacy", LEGACY_TARGET_OPTIONS],
-	["beautify", { mode: "beautify" }]
+	["beautify", { mode: "beautify" }],
+	["copy", { mode: "copy" }]
 ];
 
 /**
- * @param {CssPrintOptions & CssTransformOptions & { mode?: "minify" | "beautify" }} options one preset's minimizer options
+ * @param {CssPrintOptions & CssTransformOptions & { mode?: "minify" | "beautify" | "copy" }} options one preset's minimizer options
  * @returns {(css: string) => string} the printer those options name
  */
 const printerFor = (options) => {
+	const { mode = "minify", ...given } = options;
+	if (mode === "copy") {
+		return (css) => new SourceProcessor().process(css, { ...given, mode }).code;
+	}
 	const printOptions = {
-		mode: /** @type {"minify"} */ ("minify"),
 		transforms: pickTransforms(options),
-		...options
+		...given,
+		mode
 	};
 	return (css) =>
 		/** @type {{ code: string }} */ (
@@ -212,17 +221,9 @@ for (const [name, type] of Object.entries(NodeType)) {
 	NODE_TYPE_NAMES[type] = name;
 }
 
-// Which types state a sub-range of their own. One accessor view answers every
-// property for every node, so reading `nameStart` off a token reports whatever
-// that column holds for it — the type decides, never what came back.
-/** @type {Set<number>} */
-const NAMED = new Set([
-	NodeType.Declaration,
-	NodeType.AtRule,
-	NodeType.Function
-]);
-/** @type {Set<number>} */
-const BLOCKED = new Set([NodeType.AtRule, NodeType.QualifiedRule]);
+// Every part the tree reader gives a position, by name; it answers null for a
+// part a node's type does not have.
+const PARTS = Object.entries(Part);
 
 /**
  * The sub-ranges a node names, as the span relation reads them.
@@ -230,18 +231,11 @@ const BLOCKED = new Set([NodeType.AtRule, NodeType.QualifiedRule]);
  * @returns {readonly [string, number, number][] | undefined} each `[name, start, end]`
  */
 const cssInnerRanges = (nodePath) => {
-	const type = nodePath.type();
 	/** @type {[string, number, number][]} */
 	const inner = [];
-	const name = NAMED.has(type) ? nodePath.rangeOf(Part.name) : null;
-	if (name !== null) inner.push(["name", name[0], name[1]]);
-	if (BLOCKED.has(type)) {
-		const block = nodePath.rangeOf(Part.block);
-		inner.push([
-			"block",
-			block === null ? -1 : block[0],
-			block === null ? -1 : block[1]
-		]);
+	for (const [name, part] of PARTS) {
+		const range = nodePath.rangeOf(part);
+		if (range !== null) inner.push([name, range[0], range[1]]);
 	}
 	return inner.length === 0 ? undefined : inner;
 };
@@ -288,7 +282,8 @@ const CSS_SLICE_CONTEXT = {
 	[NodeType.Declaration]: ["a{", "}"]
 };
 
-const CSS_VALUE_CONTEXT = /** @type {[string, string]} */ (["a{b:", "}"]);
+/** @type {[string, string]} */
+const CSS_VALUE_CONTEXT = ["a{b:", "}"];
 
 // Reparsing every node costs a parse of its own, so a stylesheet would cost its
 // size times its depth. Each one is capped at this many times its own bytes,
@@ -314,7 +309,7 @@ const cssNodeRuns = (css) => {
 	// than a second descent.
 	/** @type {number[]} */
 	const held = [0];
-	/** @type {Record<number, { enter: () => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: () => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
@@ -440,19 +435,19 @@ const cssSlices = (css) => {
  */
 const cssPurityDigest = (css, print) => {
 	const digest = hasher();
-	/** @type {Record<number, { enter: () => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: () => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {};
 	const read = (
 		/** @type {import("../../../lib/css/syntax-parser").CssPath} */ nodePath
 	) => {
 		const type = nodePath.type();
 		digest.update(`${NODE_TYPE_NAMES[type]}[${nodePath.range().join(",")})`);
-		if (NAMED.has(type)) {
-			const written = nodePath.source(
-				.../** @type {[number, number]} */ (nodePath.rangeOf(Part.name))
-			);
-			digest.update(`|${written}|${nodePath.name()}`);
+		for (const [name, part] of PARTS) {
+			const range = nodePath.rangeOf(part);
+			if (range !== null)
+				digest.update(`|${name}:${nodePath.source(...range)}`);
 		}
+		digest.update(`|${nodePath.name()}`);
 		digest.update("\n");
 	};
 	for (const type of Object.values(NodeType)) {
@@ -519,7 +514,7 @@ const preprocess = (text) =>
  * One token's value as the parser resolves it.
  * @param {number} type which token it is
  * @param {string} written the token as the source spelled it
- * @param {EXPECTED_ANY} token the token, for a dimension's unit
+ * @param {MutableToken} token the token, for a dimension's unit
  * @returns {string} its value
  */
 const canonicalToken = (type, written, token) => {
@@ -596,7 +591,7 @@ const opaqueDeclarationRanges = (css) => {
 	// condition nested in it.
 	/** @type {string[]} */
 	const atRules = [];
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: (nodePath: CssPath) => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {
 		[NodeType.AtRule]: {
 			enter: (nodePath) => {
@@ -804,7 +799,7 @@ const EXPECTED = [
 	{
 		relation: "respelling escape",
 		contains: "-> \\7a ",
-		source: ["test/configCases/css/minify-css/minimize","Tachyons 4"],
+		source: ["test/configCases/css/minify-css/minimize", "Tachyons 4"],
 		why: "`*zoom: 1` is no declaration but the star hack an engine drops, which the printer writes back as authored, escape included"
 	},
 	{
@@ -833,6 +828,13 @@ const EXPECTED = [
 		contains: "css-tree unparsed .dangling, tool nothing",
 		source: "css/unclosed-at-module-end/a5.css",
 		why: "a selector the input ends in opens no `{}` block, so the spec drops it as a rule without one; css-tree keeps it as raw text"
+	},
+	{
+		relation: "agreement",
+		contains: "css-tree unparsed <<<PRETTIER_RANGE_END>>>, tool nothing",
+		source:
+			"prettier-tests-format-css-range-issue2267-css-67c6134d0207/original.css",
+		why: "Prettier's range marker after the last rule opens no `{}` block, so the spec drops it as a rule without one; css-tree keeps it as raw text"
 	},
 	{
 		relation: "agreement",
@@ -894,7 +896,7 @@ const EXPECTED = [
 		contains: "css-tree @0media \\;, tool @0media\uFFFD;",
 		source: "css/escape-at-end-of-input.css",
 		why: "a `\\` the input ends after is a valid escape (§4.3.8) of EOF, U+FFFD in the at-rule's name (§4.3.7); css-tree reads it as its prelude"
-	},
+	}
 ];
 
 /**
@@ -1023,7 +1025,7 @@ const sweepRespellings = (minify, css, minified) => {
 /**
  * The legal notices a stylesheet carries, read off webpack's own tokenizer, so
  * a quote in an unquoted `url()` opens no string that hides the next one: a
- * `/*!` comment, or one naming `@license` or `@preserve`, as terser keeps.
+ * `/*!` comment, or one naming `@license` or `@preserve`, as the JavaScript minifier keeps.
  * @param {string} css a stylesheet
  * @returns {number} how many it holds
  */
@@ -1071,9 +1073,14 @@ let agreementReaders;
 const agreementReports = (css) => {
 	if (agreementReaders === undefined) {
 		// Lazily: the comparison script reads this file as it loads.
-		const { CACHE, TREE_READERS } = require("../../../tooling/compare-css-tools");
+		const {
+			CACHE,
+			TREE_READERS
+		} = require("../../../tooling/compare-css-tools");
 		try {
-			loaderFor(CACHE)("css-tree");
+			/** @type {CssPackageLoader} */
+			const load = loaderFor(CACHE);
+			load("css-tree");
 			agreementReaders = {
 				reference: /** @type {(css: string) => TreeEvents} */ (
 					TREE_READERS.get("css-tree")
@@ -1111,11 +1118,15 @@ const agreementReports = (css) => {
 
 // What separates two selectors' parts without being one: whitespace beside
 // these, or An+B's sign, is layout; between two compounds it is a combinator.
-const LAYOUT_SPACE = /^(?:Comma|Colon|Semicolon|Declaration|QualifiedRule|AtRule)\b|^Delim [>+~-]$/;
+const LAYOUT_SPACE =
+	/^(?:Comma|Colon|Semicolon|Declaration|QualifiedRule|AtRule)\b|^Delim [>+~-]$/;
 // Whitespace before a pseudo-class is a combinator still: `.a :hover` is not `.a:hover`.
-const LAYOUT_SPACE_BEFORE = /^(?:Comma|Semicolon|Declaration|QualifiedRule|AtRule)\b|^Delim [>+~-]$/;
+const LAYOUT_SPACE_BEFORE =
+	/^(?:Comma|Semicolon|Declaration|QualifiedRule|AtRule)\b|^Delim [>+~-]$/;
 // Outside a selector, whitespace beside these is what a math function needs.
 const SIGN = /^Delim [+-]$/;
+// An at-rule's block items follow its prelude: whitespace before one ends it.
+const BLOCK_ITEM = /^(?:Declaration|QualifiedRule|AtRule)\b/;
 
 /**
  * Whether whitespace beside a part says something outside a selector: a sign
@@ -1135,6 +1146,99 @@ const readsSpace = (part) => {
 /** @typedef {" " | MeaningNode} MeaningPart a node, or a whitespace run */
 
 /**
+ * Read a valid An+B prefix independently of its signed-number token boundaries.
+ * @param {CssPath} nodePath the selector function
+ * @param {MeaningPart[]} children its component-value facts
+ * @returns {MeaningPart[] | undefined} the formula and unchanged selector tail, or no answer for invalid syntax
+ */
+const nthMeaning = (nodePath, children) => {
+	if (!/^nth-(?:last-)?(?:child|of-type)$/i.test(nodePath.name())) return;
+	let prefix = "";
+	let hasOf = false;
+	let end = -1;
+	for (let i = 0; i < nodePath.childCount(); i++) {
+		const child = nodePath.child(i);
+		const type = nodePath.type(child);
+		if (type === NodeType.Comment) continue;
+		if (
+			end !== -1 &&
+			nodePath.source(end, nodePath.start(child)).includes("/*")
+		) {
+			prefix += " ";
+		}
+		const source = nodePath.source(...nodePath.range(child));
+		end = nodePath.end(child);
+		if (type === NodeType.Ident && /^of$/i.test(source)) {
+			hasOf = true;
+			break;
+		}
+		prefix += source;
+	}
+	if (hasOf && !/[ \t\r\n\f]$/.test(prefix)) return;
+	const formula = prefix.replace(/^[ \t\r\n\f]+|[ \t\r\n\f]+$/g, "");
+	if (
+		!/^(?:odd|even|[+-]?\d+|[+-]?\d*n(?:[ \t\r\n\f]*[+-][ \t\r\n\f]*\d+)?)$/i.test(
+			formula
+		)
+	) {
+		return;
+	}
+	/** @type {MeaningPart[]} */
+	const parts = [[`An+B ${formula.replace(/[ \t\r\n\f]/g, "").toLowerCase()}`]];
+	if (hasOf) {
+		const at = children.findIndex(
+			(child) => child !== " " && /^Ident of$/i.test(child[0])
+		);
+		if (at === -1) return;
+		parts.push(" ", ...withLayout(children.slice(at), true));
+	}
+	return parts;
+};
+
+/**
+ * Read an attribute matcher's decoded value independently of its quote spelling.
+ * @param {MeaningPart[]} parts the bracket's children without whitespace
+ * @returns {MeaningPart[]} the validated value role, or the unchanged parts
+ */
+const attributeMeaning = (parts) => {
+	const equals = parts.findIndex(
+		(part) => part !== " " && part[0] === "Delim ="
+	);
+	if (equals < 1 || equals + 1 >= parts.length || parts.length > equals + 3)
+		return parts;
+	const head = parts.slice(0, equals);
+	const operator = head[head.length - 1];
+	if (operator !== " " && /^Delim [~|^$*]$/.test(operator[0])) head.pop();
+	const validName =
+		head.length === 1 && head[0] !== " " && /^Ident /.test(head[0][0]);
+	const namespaced =
+		(head.length === 2 || head.length === 3) &&
+		head[head.length - 2] !== " " &&
+		head[head.length - 2][0] === "Delim |" &&
+		head[head.length - 1] !== " " &&
+		/^Ident /.test(head[head.length - 1][0]) &&
+		(head.length === 2 ||
+			(head[0] !== " " && /^(?:Ident |Delim \*$)/.test(head[0][0])));
+	if (!validName && !namespaced) return parts;
+	const value = parts[equals + 1];
+	if (
+		value === " " ||
+		value.length !== 1 ||
+		!/^(?:Ident|String) /.test(value[0])
+	)
+		return parts;
+	if (parts.length === equals + 3) {
+		const flag = parts[equals + 2];
+		if (flag === " " || !/^Ident [iIsS]$/.test(flag[0])) return parts;
+	}
+	const normalized = parts.slice();
+	normalized[equals + 1] = [
+		`AttributeValue ${value[0].slice(value[0].indexOf(" ") + 1)}`
+	];
+	return normalized;
+};
+
+/**
  * What a stylesheet means, as webpack's parser reads it: every rule, at-rule,
  * declaration and component value, each token's value as the parser resolves
  * it and comments left out.
@@ -1144,7 +1248,8 @@ const readsSpace = (part) => {
  * mean the same apart or juxtaposed, as a comment between them prints as a
  * space, but for a `+` or `-`: `calc(1px+ 2px)` is invalid, and a custom
  * property keeps the space for the `calc()` it is substituted into. A `var()`
- * may stand for a sign, so the space beside one is kept as well.
+ * may stand for a sign, so the space beside one is kept as well. A space
+ * before a block's first item ends a prelude: `@a+ {}` is `@a+{}`.
  * @param {string} css a stylesheet
  * @returns {string} its meaning, as the JSON of each node's head and parts
  */
@@ -1154,16 +1259,118 @@ const cssMeaning = (css) => {
 	// Whether each open node reads its whitespace, which a selector does.
 	/** @type {boolean[]} */
 	const spaced = [false];
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	const sensitive = [false];
+	const supports = [false];
+	const testedValues = [false];
+	const selectorPayloads = [true];
+	const mathPayloads = [false];
+	/** @type {Record<number, { enter: (nodePath: CssPath) => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
 			enter: (nodePath) => {
 				const kind = nodePath.type();
+				mathPayloads.push(
+					kind === NodeType.Function
+						? /^calc$/i.test(nodePath.name())
+						: kind === NodeType.SimpleBlock &&
+								nodePath.value() === "(" &&
+								mathPayloads[mathPayloads.length - 1]
+				);
+				selectorPayloads.push(
+					selectorPayloads[selectorPayloads.length - 1] &&
+						(kind !== NodeType.Function ||
+							/^(?:is|where|has|not|nth-(?:last-)?(?:child|of-type)|global|local|host(?:-context)?|slotted|selector|cue|element)$/i.test(
+								nodePath.name()
+							))
+				);
+				const condition = supports[supports.length - 1];
+				const owner =
+					kind === NodeType.Function &&
+					nodePath.parent !== null &&
+					nodePath.type(nodePath.parent) === NodeType.AtRule
+						? nodePath.name(nodePath.parent).toLowerCase()
+						: "";
+				const importedSupports =
+					owner === "import" && /^supports$/i.test(nodePath.name());
+				const styleTest =
+					owner === "container" && /^style$/i.test(nodePath.name());
+				let declarationTest = false;
+				if (
+					(condition &&
+						kind === NodeType.SimpleBlock &&
+						nodePath.value() === "(") ||
+					importedSupports ||
+					styleTest
+				) {
+					const tokens = nodePath
+						.children()
+						.filter(
+							(child) =>
+								nodePath.type(child) !== NodeType.Whitespace &&
+								nodePath.type(child) !== NodeType.Comment
+						);
+					declarationTest =
+						tokens.length >= 3 &&
+						nodePath.type(tokens[0]) === NodeType.Ident &&
+						nodePath.type(tokens[1]) === NodeType.Colon &&
+						!unescapeIdentifier(
+							nodePath.source(...nodePath.range(tokens[0]))
+						).startsWith("--");
+				}
+				testedValues.push(declarationTest);
+				supports.push(
+					kind === NodeType.AtRule
+						? /^supports$/i.test(nodePath.name())
+						: (importedSupports ||
+								(condition && kind === NodeType.SimpleBlock)) &&
+								!declarationTest
+				);
+				let authoredNames = sensitive[sensitive.length - 1];
+				if (
+					kind === NodeType.AtRule &&
+					nodePath.name().toLowerCase() === "font-feature-values"
+				)
+					authoredNames = true;
+				if (kind === NodeType.QualifiedRule) {
+					const parts = nodePath.children();
+					if (
+						parts.length !== 0 &&
+						nodePath.type(parts[0]) === NodeType.Whitespace
+					)
+						parts.shift();
+					if (
+						parts.length !== 0 &&
+						nodePath.type(parts[parts.length - 1]) === NodeType.Whitespace
+					)
+						parts.pop();
+					if (
+						parts.length === 2 &&
+						nodePath.type(parts[0]) === NodeType.Colon &&
+						((nodePath.type(parts[1]) === NodeType.Function &&
+							/^import$/i.test(nodePath.name(parts[1]))) ||
+							(nodePath.type(parts[1]) === NodeType.Ident &&
+								/^export$/i.test(
+									unescapeIdentifier(
+										nodePath.source(...nodePath.range(parts[1]))
+									)
+								)))
+					)
+						authoredNames = true;
+				}
+				sensitive.push(authoredNames);
 				lists.push([]);
 				// An attribute selector's `[]` reads none: `[ a = b ]` is `[a=b]`.
 				spaced.push(
 					kind === NodeType.QualifiedRule ||
+						(kind === NodeType.SimpleBlock &&
+							nodePath.value() === "(" &&
+							nodePath.parent !== null &&
+							nodePath.type(nodePath.parent) === NodeType.AtRule &&
+							/^scope$/i.test(nodePath.name(nodePath.parent))) ||
+						(condition &&
+							kind === NodeType.Function &&
+							/^selector$/i.test(nodePath.name())) ||
 						(kind !== NodeType.Declaration &&
 							kind !== NodeType.AtRule &&
 							spaced[spaced.length - 1] &&
@@ -1172,7 +1379,12 @@ const cssMeaning = (css) => {
 			},
 			exit: (nodePath) => {
 				const children = /** @type {MeaningPart[]} */ (lists.pop());
+				const selectorPayload = selectorPayloads.pop();
+				const mathPayload = mathPayloads.pop();
 				const selector = /** @type {boolean} */ (spaced.pop());
+				const authoredNames = /** @type {boolean} */ (sensitive.pop());
+				const declarationTest = testedValues.pop();
+				supports.pop();
 				const kind = nodePath.type();
 				const siblings = lists[lists.length - 1];
 				if (kind === NodeType.Comment) return;
@@ -1180,8 +1392,58 @@ const cssMeaning = (css) => {
 					siblings.push(" ");
 					return;
 				}
-				const parts = withLayout(children, selector);
-				siblings.push([meaningHead(nodePath, kind, parts.length), ...parts]);
+				const property =
+					kind === NodeType.Declaration ? nodePath.name().toLowerCase() : "";
+				const owner =
+					nodePath.parent === null
+						? ""
+						: nodePath.name(nodePath.parent).toLowerCase();
+				const components =
+					kind === NodeType.Declaration &&
+					!authoredNames &&
+					!property.startsWith("--") &&
+					property !== "composes" &&
+					property !== "compose-with" &&
+					!(owner === "property" && property === "initial-value") &&
+					!(owner === "function" && property === "result");
+				let parts = withLayout(children, selector, mathPayload, components);
+				if (
+					selectorPayload &&
+					kind === NodeType.SimpleBlock &&
+					nodePath.value() === "[" &&
+					spaced[spaced.length - 1] &&
+					!nodePath.within(NodeType.Declaration)
+				) {
+					parts = attributeMeaning(parts);
+				}
+				if (kind === NodeType.Function && selector) {
+					parts = nthMeaning(nodePath, children) || parts;
+				}
+				if (declarationTest) {
+					const colon = children.findIndex(
+						(child) => child !== " " && child[0] === "Colon :"
+					);
+					parts = [
+						...withLayout(children.slice(0, colon + 1), false),
+						...withLayout(children.slice(colon + 1), false, false, true)
+					];
+				}
+				let head = meaningHead(nodePath, kind, parts.length, authoredNames);
+				const previous = siblings[siblings.length - 1];
+				const ident = head.slice("Ident ".length);
+				if (
+					kind === NodeType.Ident &&
+					selector &&
+					selectorPayload &&
+					previous !== undefined &&
+					previous !== " " &&
+					previous[0] === "Colon :" &&
+					!ident.startsWith("--") &&
+					!/^(?:import|export)$/i.test(ident)
+				) {
+					head = `Ident ${ident.replace(/[A-Z]/g, (char) => char.toLowerCase())}`;
+				}
+				siblings.push([head, ...parts]);
 			}
 		};
 	}
@@ -1190,21 +1452,32 @@ const cssMeaning = (css) => {
 };
 
 /**
- * @param {EXPECTED_ANY} nodePath the node leaving the walk
+ * @param {CssPath} nodePath the node leaving the walk
  * @param {number} kind its type
  * @param {number} children how many parts it holds
+ * @param {boolean} authoredNames whether declarations carry case-sensitive mapping names
  * @returns {string} what it says, its parts aside
  */
-const meaningHead = (nodePath, kind, children) => {
+const meaningHead = (nodePath, kind, children, authoredNames) => {
 	const name = NODE_TYPE_NAMES[kind];
 	if (kind === NodeType.Declaration) {
 		const written = nodePath.name();
 		// A custom property's name is case-sensitive, every other one is not.
-		const said = written.startsWith("--") ? written : written.toLowerCase();
+		const said =
+			written.startsWith("--") || authoredNames
+				? written
+				: written.toLowerCase();
 		return `${name} ${said}${nodePath.flag(Flag.important) ? " !important" : ""}`;
 	}
 	if (kind === NodeType.AtRule || kind === NodeType.Function) {
-		return `${name} ${nodePath.name().toLowerCase()}`;
+		const written = nodePath.name();
+		const protectedName =
+			written.startsWith("--") ||
+			(kind === NodeType.AtRule && written.toLowerCase() === "charset") ||
+			(kind === NodeType.Function &&
+				!nodePath.within(NodeType.Declaration) &&
+				written.toLowerCase() === "import");
+		return `${name} ${protectedName ? unescapeIdentifier(written) : written.toLowerCase()}`;
 	}
 	if (kind === NodeType.SimpleBlock) return `${name} ${nodePath.value()}`;
 	if (children !== 0 || kind === NodeType.QualifiedRule) return name;
@@ -1219,9 +1492,11 @@ const meaningHead = (nodePath, kind, children) => {
  * beside a sign or a substitution alone.
  * @param {MeaningPart[]} children a node's parts, a space for each whitespace run
  * @param {boolean} selector whether the node reads its whitespace as a selector does
+ * @param {boolean=} math whether multiplication and division delimiters separate math operands
+ * @param {boolean=} components whether this list holds ordinary outer value components
  * @returns {MeaningPart[]} them, with only the spaces that say something
  */
-const withLayout = (children, selector) => {
+const withLayout = (children, selector, math = false, components = false) => {
 	/** @type {MeaningPart[]} */
 	const out = [];
 	for (let index = 0; index < children.length; index++) {
@@ -1231,13 +1506,35 @@ const withLayout = (children, selector) => {
 			let after = index + 1;
 			while (after < children.length && children[after] === " ") after++;
 			const next = /** @type {MeaningNode} */ (children[after]);
+			const componentSpace =
+				components &&
+				before !== undefined &&
+				before !== " " &&
+				next !== undefined &&
+				/^(?:String|Ident|Hash|Number|Dimension|Percentage|Function|Url|SimpleBlock)\b/.test(
+					before[0]
+				) &&
+				/^(?:String|Ident|Hash|Number|Dimension|Percentage|Function|Url|SimpleBlock)\b/.test(
+					next[0]
+				) &&
+				(/^String\b/.test(before[0]) ||
+					/^String\b/.test(next[0]) ||
+					(/^(?:Function|Url)\b/.test(before[0]) &&
+						/^(?:Function|Url)\b/.test(next[0])));
 			if (
 				before === undefined ||
 				before === " " ||
 				after === children.length ||
 				(selector
 					? LAYOUT_SPACE.test(before[0]) || LAYOUT_SPACE_BEFORE.test(next[0])
-					: !readsSpace(before) && !readsSpace(next))
+					: /^Comma\b|^Delim \/$/.test(before[0]) ||
+						/^Comma\b|^Delim \/$/.test(next[0]) ||
+						BLOCK_ITEM.test(next[0]) ||
+						componentSpace ||
+						(math &&
+							(/^Delim [*/]$/.test(before[0]) ||
+								/^Delim [*/]$/.test(next[0]))) ||
+						(!readsSpace(before) && !readsSpace(next)))
 			) {
 				continue;
 			}
@@ -1253,13 +1550,48 @@ const withLayout = (children, selector) => {
  * what its output computes needs an engine to tell.
  * @param {string} css the stylesheet
  * @param {string} printed what the preset printed of it
- * @param {{ mode?: "minify" | "beautify" }} options the preset's options
+ * @param {CssPrintOptions & { mode?: "minify" | "beautify" | "copy" }} options the preset's options
  * @returns {import("./relations").Report[]} what it says otherwise
  */
-const meaningReports = (css, printed, options) =>
-	options.mode === "beautify"
-		? meaningRelation(cssMeaning(css), cssMeaning(printed))
-		: [];
+const meaningReports = (css, printed, options) => {
+	if (options.mode !== "beautify") return [];
+	const before = cssMeaning(css);
+	const after = cssMeaning(printed);
+	if (
+		before !== after &&
+		before.replace(/[A-Z]/g, (char) => char.toLowerCase()) ===
+			after.replace(/[A-Z]/g, (char) => char.toLowerCase())
+	) {
+		/** @type {import("../../../tooling/compare-tools-harness").PackageLoader<{ "css-tree": import("./cssMeaning").Reference }>} */
+		const load = loaderFor(__dirname);
+		try {
+			const reference = load("css-tree");
+			if (
+				canonicalMeaning(reference, css) ===
+				canonicalMeaning(reference, printed)
+			)
+				return [];
+			// Validate formatting separately before asking the independent grammar
+			// about casing; unsupported raw syntax can otherwise obscure that change.
+			const control = /** @type {{ code: string }} */ (
+				new SourceProcessor().process(css, {
+					...options,
+					mode: "beautify",
+					transforms: { ...options.transforms, foldCase: false }
+				})
+			).code;
+			if (
+				cssMeaning(control) === before &&
+				canonicalMeaning(reference, control) ===
+					canonicalMeaning(reference, printed)
+			)
+				return [];
+		} catch (_error) {
+			// An unsupported reference grammar leaves the original finding intact.
+		}
+	}
+	return meaningRelation(before, after);
+};
 
 /** @type {import("./index").SyntaxInvariants} */
 const invariants = {

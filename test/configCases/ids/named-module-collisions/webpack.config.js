@@ -22,7 +22,7 @@ module.exports = [false, true].map((reverse) => ({
 						"shared",
 						/** @type {Module & WebpackModule} */ (first),
 						compiler.context,
-						compilation.outputOptions.hashFunction,
+						compilation.options.output.hashFunction,
 						compiler.root
 					);
 					first.libIdent = second.libIdent = () => "shared";

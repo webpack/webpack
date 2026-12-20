@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"module": false,
+		"compress": { "unsafe_arrows": true, "ecma": 2015, "keep_fargs": true },
+		"mangle": false,
+		"behavior": true
+	}
+]

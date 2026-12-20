@@ -80,10 +80,27 @@ const {
 	toEstreeObject
 } = syntax.parser;
 
-/** @import { Program } from "estree" */
+/**
+ * @import {
+ * 	ArrayPattern,
+ * 	AssignmentExpression,
+ * 	AssignmentPattern,
+ * 	ClassDeclaration,
+ * 	Expression,
+ * 	ExpressionStatement,
+ * 	FunctionDeclaration,
+ * 	Pattern,
+ * 	Program,
+ * 	ReturnStatement,
+ * 	VariableDeclaration
+ * } from "estree"
+ */
 
 /** @typedef {InstanceType<typeof syntax.scopes.Scope>} Scope */
 /** @typedef {InstanceType<typeof syntax.scopes.Reference>} Reference */
+/** @typedef {NonNullable<Reference["resolved"]>} Variable */
+/** @typedef {{ start: number, end: number }} Located the offsets each node of the tree's ESTree objects carries */
+/** @typedef {{ options: { properties: { value: { properties: { value: { type: string } }[] } }[] } }} ImportOptions an `import()` whose options nest one object in another */
 
 /**
  * The source each program the suite parsed was read from, which the tree the
@@ -131,7 +148,7 @@ const scopeReferences = new WeakMap();
  * @param {{ type: string } | { start: number }} node any node, or an occurrence the analyser recorded
  * @returns {number} its start offset
  */
-const startOf = (node) => /** @type {EXPECTED_ANY} */ (node).start;
+const startOf = (node) => /** @type {{ start: number }} */ (node).start;
 
 /**
  * @param {string} code source code
@@ -2463,12 +2480,12 @@ describe("ScopeAnalyzer", () => {
 			expect(staticBlockScope.upper).toBe(classScope);
 			expect(staticBlockScope.variableScope).toBe(staticBlockScope);
 
-			const staticBlockNode = /** @type {EXPECTED_ANY} */ (ast.body[0]).body
+			const staticBlockNode = /** @type {ClassDeclaration} */ (ast.body[0]).body
 				.body[0];
 
 			expect(staticBlockNode.type).toBe("StaticBlock");
 			expect(staticBlockScope.blockType).toBe("StaticBlock");
-			expect(staticBlockScope.blockStart).toBe(staticBlockNode.start);
+			expect(staticBlockScope.blockStart).toBe(startOf(staticBlockNode));
 
 			const expectedVariableNames = ["a", "b", "c", "d", "e"];
 
@@ -2792,7 +2809,9 @@ describe("ScopeAnalyzer", () => {
 
 			expect(typeVariable.references).toHaveLength(1);
 			expect(typeVariable.references[0].identifier.start).toBe(
-				startOf(/** @type {EXPECTED_ANY} */ (ast.body[0]).declarations[0].id)
+				startOf(
+					/** @type {VariableDeclaration} */ (ast.body[0]).declarations[0].id
+				)
 			);
 		});
 
@@ -2837,12 +2856,15 @@ describe("ScopeAnalyzer", () => {
 
 			expect(typeVariable.references).toHaveLength(2);
 			expect(typeVariable.references[0].identifier.start).toBe(
-				startOf(/** @type {EXPECTED_ANY} */ (ast.body[0]).declarations[0].id)
+				startOf(
+					/** @type {VariableDeclaration} */ (ast.body[0]).declarations[0].id
+				)
 			);
 			expect(typeVariable.references[1].identifier.start).toBe(
 				startOf(
-					/** @type {EXPECTED_ANY} */ (ast.body[1]).expression.options
-						.properties[0].value.properties[0].value
+					/** @type {ImportOptions} */ (
+						/** @type {ExpressionStatement} */ (ast.body[1]).expression
+					).options.properties[0].value.properties[0].value
 				)
 			);
 		});
@@ -3315,9 +3337,7 @@ describe("ScopeAnalyzer", () => {
 				for (const reference of refs(scope)) {
 					expect(reference.identifier.name).toBe("a");
 					expect(reference.resolved).toBeDefined();
-					expect(/** @type {EXPECTED_ANY} */ (reference.resolved).name).toBe(
-						"a"
-					);
+					expect(/** @type {Variable} */ (reference.resolved).name).toBe("a");
 				}
 			});
 		}
@@ -3491,8 +3511,9 @@ describe("ScopeAnalyzer", () => {
 	/**
 	 * Wraps a node in parentheses, as a parser keeping them reports it: the one
 	 * node type the walker has no case or key table entry for.
-	 * @param {EXPECTED_ANY} node the node
-	 * @returns {EXPECTED_ANY} the parenthesized node
+	 * @template {Located} N
+	 * @param {N} node the node
+	 * @returns {{ type: "ParenthesizedExpression", start: number, end: number, expression: N }} the parenthesized node
 	 */
 	const parenthesize = (node) => ({
 		type: "ParenthesizedExpression",
@@ -3500,6 +3521,15 @@ describe("ScopeAnalyzer", () => {
 		end: node.end,
 		expression: node
 	});
+
+	/**
+	 * @param {Program} ast a program whose first statement is an assignment
+	 * @returns {AssignmentExpression} that assignment
+	 */
+	const assignmentOf = (ast) =>
+		/** @type {AssignmentExpression} */ (
+			/** @type {ExpressionStatement} */ (ast.body[0]).expression
+		);
 
 	// ported from tests/fallback.test.js, whose `fallback: "iteration"` option
 	// is the analyser's only behaviour for a node type it does not know
@@ -3511,10 +3541,13 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-unknown-node-types-keeps-walking-a-node-type-it-does-not-know"
 				)
 			);
-			const declarator = /** @type {EXPECTED_ANY} */ (ast.body[0])
+			const declarator = /** @type {VariableDeclaration} */ (ast.body[0])
 				.declarations[0];
 
-			declarator.init = parenthesize(declarator.init);
+			// @ts-expect-error a node type on purpose that the walker does not know
+			declarator.init = parenthesize(
+				/** @type {Expression & Located} */ (declarator.init)
+			);
 
 			const analysis = analyzeAst(ast);
 
@@ -3530,9 +3563,14 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-unknown-node-types-resolves-references-found-under-an-unknown"
 				)
 			);
-			const statement = /** @type {EXPECTED_ANY} */ (ast.body[1]).body.body[0];
+			const statement = /** @type {ReturnStatement} */ (
+				/** @type {FunctionDeclaration} */ (ast.body[1]).body.body[0]
+			);
 
-			statement.argument = parenthesize(statement.argument);
+			// @ts-expect-error a node type on purpose that the walker does not know
+			statement.argument = parenthesize(
+				/** @type {Expression & Located} */ (statement.argument)
+			);
 
 			const analysis = analyzeAst(ast);
 			const functionScope = analysis.scopes[2];
@@ -3799,8 +3837,9 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-assignment-targets-a-parser-may-report-as-expressions-binds"
 				)
 			);
-			const outer = /** @type {EXPECTED_ANY} */ (ast.body[0]).expression.left;
+			const outer = /** @type {ArrayPattern} */ (assignmentOf(ast).left);
 
+			// @ts-expect-error an expression on purpose, as a parser may report the pattern
 			outer.elements[0].type = "ArrayExpression";
 
 			const analysis = analyzeAst(ast);
@@ -3815,8 +3854,9 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-assignment-targets-a-parser-may-report-as-expressions-binds-2"
 				)
 			);
-			const outer = /** @type {EXPECTED_ANY} */ (ast.body[0]).expression.left;
+			const outer = /** @type {ArrayPattern} */ (assignmentOf(ast).left);
 
+			// @ts-expect-error an expression on purpose, as a parser may report the pattern
 			outer.elements[0].type = "ObjectExpression";
 
 			const analysis = analyzeAst(ast);
@@ -3831,10 +3871,13 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-assignment-targets-a-parser-may-report-as-expressions-binds-3"
 				)
 			);
-			const outer = /** @type {EXPECTED_ANY} */ (ast.body[0]).expression.left;
+			const outer = /** @type {ArrayPattern} */ (assignmentOf(ast).left);
+			const element = /** @type {AssignmentPattern} */ (outer.elements[0]);
 
-			outer.elements[0].type = "AssignmentExpression";
-			outer.elements[0].operator = "=";
+			// @ts-expect-error an expression on purpose, as a parser may report the pattern
+			element.type = "AssignmentExpression";
+			// @ts-expect-error an expression's field on purpose, as a parser may report the pattern
+			element.operator = "=";
 
 			const analysis = analyzeAst(ast);
 
@@ -3849,9 +3892,12 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-assignment-targets-a-parser-may-report-as-expressions-visits-a"
 				)
 			);
-			const outer = /** @type {EXPECTED_ANY} */ (ast.body[0]).expression.left;
+			const outer = /** @type {ArrayPattern} */ (assignmentOf(ast).left);
 
-			outer.elements[0] = parenthesize(outer.elements[0]);
+			// @ts-expect-error a node type on purpose that the walker does not know
+			outer.elements[0] = parenthesize(
+				/** @type {Pattern & Located} */ (outer.elements[0])
+			);
 
 			const analysis = analyzeAst(ast);
 
@@ -3915,7 +3961,7 @@ describe("ScopeAnalyzer", () => {
 					"scope-analyzer-assignment-targets-a-parser-may-report-as-expressions-visits-a"
 				)
 			);
-			const assignment = /** @type {EXPECTED_ANY} */ (ast.body[0]).expression;
+			const assignment = assignmentOf(ast);
 
 			// no parser emits this, but the walker must not drop the target
 			assignment.operator = "+=";
@@ -4078,11 +4124,25 @@ const bindsNothing = (scope) =>
 	scope.variables.length === 0;
 
 /**
+ * @typedef {object} NormalizedScope
+ * @property {string} type what opened the scope
+ * @property {string} block the node that opened it, as `blockOf` names it
+ * @property {{ name: string, identifiers: number[], references: number[] }[]} variables its bindings, each with where it is declared and read
+ * @property {NormalizedScope[]} children the scopes nested in it, those binding nothing pruned
+ */
+
+/**
+ * @typedef {object} NormalizedAnalysis
+ * @property {NormalizedScope} tree the scope tree
+ * @property {Record<number, string[]>} resolutions what each identifier read resolved to
+ */
+
+/**
  * @param {AnyScope} scope scope to normalize
- * @returns {EXPECTED_ANY} a plain, comparable view of it
+ * @returns {NormalizedScope} a plain, comparable view of it
  */
 const normalizeScope = (scope) => {
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {NormalizedScope[]} */
 	const children = [];
 	for (const child of scope.childScopes) {
 		const normalized = normalizeScope(child);
@@ -4151,7 +4211,7 @@ const resolutions = (root, free) => {
 /**
  * @param {string} code source code
  * @param {"module" | "script"} sourceType how to parse it
- * @returns {EXPECTED_ANY} the two analyses, normalized
+ * @returns {{ ours: NormalizedAnalysis, theirs: NormalizedAnalysis }} the two analyses, normalized
  */
 const analyzeBoth = (code, sourceType) => {
 	// lazy: on a node the suite skips, loading the reference is what throws
@@ -4816,12 +4876,13 @@ describeIfSupported("ScopeAnalyzer matches eslint-scope", () => {
 	});
 
 	describe("the scope log a parse records", () => {
+		/** @typedef {InstanceType<typeof ScopeLog>} Log */
 		const fs = require("fs");
 		const path = require("path");
 
 		/**
-		 * @param {EXPECTED_ANY} analysis an analysis
-		 * @returns {EXPECTED_ANY} its scope tree and resolutions, normalized
+		 * @param {ReturnType<typeof analyzeTree>} analysis an analysis
+		 * @returns {NormalizedAnalysis & { shorthands: number[] }} its scope tree and resolutions, normalized
 		 */
 		const view = (analysis) => ({
 			tree: normalizeScope(/** @type {AnyScope} */ (analysis.globalScope)),
@@ -4836,7 +4897,7 @@ describeIfSupported("ScopeAnalyzer matches eslint-scope", () => {
 		 * @param {string} code source code
 		 * @param {boolean | InstanceType<typeof ScopeLog>} scopes what the parse records into, `false` for nothing
 		 * @param {"module" | "script"=} sourceType what to read it as
-		 * @returns {EXPECTED_ANY} the analysis of its parse, normalized
+		 * @returns {NormalizedAnalysis & { shorthands: number[] }} the analysis of its parse, normalized
 		 */
 		const analyzeParse = (code, scopes, sourceType = "module") =>
 			view(
@@ -4848,7 +4909,7 @@ describeIfSupported("ScopeAnalyzer matches eslint-scope", () => {
 
 		/**
 		 * @param {InstanceType<typeof ScopeLog>} log a log a parse filled
-		 * @returns {EXPECTED_ANY} its events, scopes and shorthands as plain arrays
+		 * @returns {{ events: [Log["infos"][number], Log["starts"][number], Log["ends"][number], Log["names"][number]][], scopes: [Log["scopeTypes"][number], Log["blockTypes"][number], Log["blockStarts"][number], Log["scopeStarts"][number], Log["scopeEnds"][number], Log["scopeFlags"][number], Log["paramBoundaries"][number]][], shorthands: Log["shorthands"] }} its events, scopes and shorthands as plain arrays
 		 */
 		const logged = (log) => ({
 			events: log.infos
@@ -5013,7 +5074,7 @@ describeIfSupported("ScopeAnalyzer matches eslint-scope", () => {
 				expect(analyzeParse(code, true, sourceType)).toEqual(walked);
 			}
 			// A program's objects come from the tree a parse with scopes wrote.
-			const program = /** @type {EXPECTED_ANY} */ (
+			const program = /** @type {Program} */ (
 				toEstreeObject(
 					/** @type {number} */ (
 						parseTree(

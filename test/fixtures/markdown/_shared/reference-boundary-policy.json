@@ -1,0 +1,16 @@
+{
+  "revision": "7fe8904ee31fa24b772ae565c4908b1394850de6",
+  "verification": "Exact inputs rendered with the pinned cmark-gfm C API; CommonMark list items restrict interruption only for paragraphs.",
+  "cases": [
+    {
+      "fixture": "spec-paragraph-nested-list-interruption",
+      "cmarkHtml": "<p><code> a</code></p>\n<ol>\n<li>\n<ul>\n<li>\n<ol start=\"2\">\n<li>foo</li>\n</ol>\n</li>\n</ul>\n</li>\n</ol>",
+      "micromarkHtml": "<p><code> a</code></p>\n<ol>\n<li>\n<ul>\n<li>2. foo</li>\n</ul>\n</li>\n</ol>"
+    },
+    {
+      "fixture": "spec-gfm-nested-list-check-state",
+      "cmarkHtml": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n<ol>\n<li>\n<ul>\n<li>\n<ol start=\"2\">\n<li>foo</li>\n</ol>\n</li>\n</ul>\n</li>\n</ol>",
+      "micromarkHtml": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n<ol>\n<li>\n<ul>\n<li>2. foo</li>\n</ul>\n</li>\n</ol>"
+    }
+  ]
+}

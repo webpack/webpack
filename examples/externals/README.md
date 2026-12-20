@@ -29,7 +29,9 @@ exports.exampleValue = subtract(add(42, 2), 2);
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	output: {
@@ -173,7 +175,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 665 bytes [emitted] [minimized] (name: main)
+asset output.js 648 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 194 bytes [entry] [rendered]
   > ./example.js main
   dependent modules 84 bytes [dependent] 2 modules

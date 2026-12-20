@@ -23,7 +23,11 @@ module.exports = {
 			let outside;
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
-				outside = path.join(compiler.outputPath, "..", "outside-unset-dir");
+				outside = path.join(
+					/** @type {string} */ (compiler.options.output.path),
+					"..",
+					"outside-unset-dir"
+				);
 				rimraf.sync(outside);
 				fs.mkdirSync(outside, { recursive: true });
 				// written by someone else, never by this build

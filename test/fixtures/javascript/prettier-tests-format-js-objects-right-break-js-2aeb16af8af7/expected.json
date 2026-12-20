@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "===AwesomizerCardEnum.SEEFIRST;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread comparison made adjacent to another expression is reduced to its effects and joined into the sequence only on the next pass"
+  }
+]

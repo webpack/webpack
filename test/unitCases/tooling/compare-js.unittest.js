@@ -1,7 +1,13 @@
 "use strict";
 
+const { execFileSync } = require("child_process");
+const { fixture } = require("../../helpers/fixture");
+
 const CACHE_NAME = "js-tool-comparison";
 
+/** @typedef {typeof import("../../../tooling/compare-js-tools")} CompareJsTools */
+
+/** @type {jest.Mock<Promise<string>, [], void>} */
 const installed = jest.fn(() => Promise.resolve(CACHE_NAME));
 
 // The corpus install is the one thing the dispatch must reach without the
@@ -30,7 +36,31 @@ const {
 // being required, and a `beforeEach` would erase exactly that evidence.
 const callsWhileRequiring = installed.mock.calls.length;
 
+it("keeps the visitor coordinator out of parser-only workers", () => {
+	expect(() =>
+		execFileSync(
+			"node",
+			[
+				"-e",
+				`const [entry, coordinator] = process.argv.slice(1);
+const comparison = require(entry);
+process.argv = [process.execPath, entry, "--measure", "parse", "acorn"];
+comparison.runMode("--measure").then(() => {
+	if (require.cache[coordinator]) throw new Error("loaded visitor coordinator");
+});`,
+				require.resolve("../../../tooling/compare-js-tools"),
+				require.resolve("../../../lib/util/SourceProcessor")
+			],
+			{
+				input: fixture("javascript", "one-pass-dead-zone-moved-read"),
+				stdio: "pipe"
+			}
+		)
+	).not.toThrow();
+});
+
 describe("the JavaScript tool comparison — a program cut short", () => {
+	/** @type {{ sourceType: "module", ecmaVersion: "latest", ranges: boolean, allowHashBang: boolean }} */
 	const options = {
 		sourceType: "module",
 		ecmaVersion: "latest",
@@ -56,11 +86,11 @@ describe("the JavaScript tool comparison — a program cut short", () => {
 
 	describe("with a parser reading a cut program differently", () => {
 		/**
-		 * @param {(source: string) => EXPECTED_ANY} parse the stand-in parser
+		 * @param {(source: string) => Pick<import("estree").Program, "type" | "body">} parse the stand-in parser
 		 * @returns {typeof cutDifference} the relation reading with it
 		 */
 		const withParser = (parse) => {
-			/** @type {EXPECTED_ANY} */
+			/** @type {CompareJsTools | undefined} */
 			let isolated;
 			jest.isolateModules(() => {
 				jest.doMock("../../helpers/javascriptParse", () => ({
@@ -70,7 +100,7 @@ describe("the JavaScript tool comparison — a program cut short", () => {
 				isolated = require("../../../tooling/compare-js-tools");
 			});
 			jest.unmock("../../helpers/javascriptParse");
-			return isolated.cutDifference;
+			return /** @type {CompareJsTools} */ (isolated).cutDifference;
 		};
 
 		it("should report a tree where acorn refuses the program", () => {
@@ -198,7 +228,10 @@ describe("the printing table's last column", () => {
 
 describe("the meaning relation", () => {
 	it("should read a named class exported as the default otherwise than one in parentheses", () => {
-		const module = { sourceType: "module", ecmaVersion: "latest" };
+		const module = /** @type {const} */ ({
+			sourceType: "module",
+			ecmaVersion: "latest"
+		});
 		expect(
 			meaningReports(
 				"export default class C {}",

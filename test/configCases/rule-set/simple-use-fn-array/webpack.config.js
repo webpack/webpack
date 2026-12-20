@@ -3,8 +3,9 @@
 /** @import { Configuration } from "../../../../" */
 
 /**
- * @param {EXPECTED_ANY[]} useArray use array
- * @returns {EXPECTED_FUNCTION[]} functions
+ * @template T
+ * @param {T[]} useArray use array
+ * @returns {(() => T)[]} functions
  */
 function createFunctionArrayFromUseArray(useArray) {
 	return useArray.map(

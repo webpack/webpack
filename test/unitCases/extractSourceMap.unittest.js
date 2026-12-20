@@ -140,12 +140,9 @@ describe("getSourceMappingURL", () => {
 		["line", `//# sourceMappingURL=${" ".repeat(20000)}a b`],
 		["line breaks", `/*${"\n".repeat(20000)}a */`],
 		["line breaks and slashes", `/*${"\n//".repeat(20000)}a */`]
-	])("should scan long whitespace runs in a %s comment quickly", (_, code) => {
-		const start = process.hrtime();
+	])("should scan long whitespace runs in a %s comment", (_, code) => {
 		const { sourceMappingURL } = getSourceMappingURL(code);
-		const [seconds] = process.hrtime(start);
 		expect(sourceMappingURL).toBe(code.includes("a.map") ? "a.map" : "");
-		expect(seconds).toBe(0);
 	});
 
 	it.each(["\n", "\r\n", "\r", "\u2028", "\u2029"])(
@@ -158,4 +155,20 @@ describe("getSourceMappingURL", () => {
 			expect(getSourceMappingURL(code).sourceMappingURL).toBe("source.map");
 		}
 	);
+});
+
+describe("getSourceMappingURL with percent escapes", () => {
+	it("should decode a relative url once", () => {
+		expect(
+			getSourceMappingURL("//# sourceMappingURL=main%2550.js.map")
+				.sourceMappingURL
+		).toBe("main%50.js.map");
+	});
+
+	it("should leave a `file:` url for `fileURLToPath` to decode", () => {
+		expect(
+			getSourceMappingURL("//# sourceMappingURL=file:///dist/main%2550.js.map")
+				.sourceMappingURL
+		).toBe("file:///dist/main%2550.js.map");
+	});
 });

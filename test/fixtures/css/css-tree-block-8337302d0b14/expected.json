@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "/a[1]: css-tree unparsed bada: boom!, tool bada: boom!",
+		"why": "a `!` not followed by `important` is part of the declaration's value (§5.4.5); css-tree keeps it as raw text"
+	}
+]

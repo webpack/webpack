@@ -269,7 +269,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 658 bytes [emitted] [minimized] (name: main)
+asset output.js 656 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 858 bytes (javascript) 583 bytes (runtime) [entry] [rendered]
   > ./example.js main
   dependent modules 484 bytes [dependent] 3 modules

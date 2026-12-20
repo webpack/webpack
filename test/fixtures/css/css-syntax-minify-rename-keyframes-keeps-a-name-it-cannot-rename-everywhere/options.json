@@ -7,7 +7,10 @@
 	},
 	{
 		"mode": "minify",
-		"unusedSymbols": ["unusedName", "a"],
+		"unusedSymbols": [
+			"unusedName",
+			"a"
+		],
 		"transforms": {
 			"renameKeyframes": true,
 			"foldCase": false

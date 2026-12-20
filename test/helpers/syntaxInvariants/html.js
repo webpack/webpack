@@ -16,7 +16,7 @@ const {
 	NodeType,
 	Part,
 	Quote,
-	_namespaceOf,
+	namespaceOf,
 	decodeEntities,
 	pickTransforms,
 	tokenize
@@ -37,6 +37,7 @@ const {
 const { canonicalCss } = require("./xml");
 
 /** @typedef {import("../../../lib/html/syntax-printer").HtmlPrintOptions} HtmlPrintOptions */
+/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
 /** @typedef {import("../../../lib/html/syntax-printer").HtmlTransformOptions} HtmlTransformOptions */
 
 /** @type {HtmlPrintOptions} */
@@ -75,7 +76,7 @@ const EMBEDDED_LEGACY_OPTIONS = {
 	renderEmbeddedSource: builtinEmbeddedRenderer(LEGACY_CSS_OPTIONS)
 };
 
-/** @typedef {HtmlPrintOptions & { mode?: "minify" | "beautify" }} PresetOptions */
+/** @typedef {HtmlPrintOptions & { mode?: "minify" | "beautify" | "copy" }} PresetOptions */
 
 // The option sets the invariants are held over: the two the comparison's own
 // webpack rows run, the two a build runs, where a `<style>` and `style=""`
@@ -87,7 +88,8 @@ const PRESETS = [
 	["aggressive", AGGRESSIVE_OPTIONS, {}],
 	["embedded", EMBEDDED_OPTIONS, {}],
 	["embedded+legacy", EMBEDDED_LEGACY_OPTIONS, LEGACY_CSS_OPTIONS],
-	["beautify", { mode: "beautify" }, {}]
+	["beautify", { mode: "beautify" }, {}],
+	["copy", { mode: "copy" }, {}]
 ];
 
 /**
@@ -95,10 +97,14 @@ const PRESETS = [
  * @returns {(html: string) => string} the printer those options name
  */
 const printerFor = (options) => {
+	const { mode = "minify", ...given } = options;
+	if (mode === "copy") {
+		return (html) => new SourceProcessor().process(html, { ...given, mode }).code;
+	}
 	const printOptions = {
-		mode: /** @type {"minify"} */ ("minify"),
 		transforms: pickTransforms(options),
-		...options
+		...given,
+		mode
 	};
 	return (html) =>
 		/** @type {{ code: string }} */ (
@@ -555,18 +561,24 @@ const htmlSpans = (html) =>
 	});
 
 /**
- * @typedef {{ what: string, type: number, tag: string, start: number, end: number, size: number, lo: number, hi: number, context: string }} NodeRun
+ * @typedef {{ what: string, type: number, tag: string, start: number, end: number, size: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }} NodeRun
  */
+
+// §13.2.4.3's formatting elements: the ones the parser rebuilds, with no tag of
+// their own, from the list of active formatting elements.
+const FORMATTING_ELEMENTS = new Set(
+	"a b big code em font i nobr s small strike strong tt u".split(" ")
+);
 
 /**
  * The fragment context a node's children are read back in: its tag, prefixed
  * with the namespace a foreign one lives in.
- * @param {EXPECTED_ANY} nodePath the node
+ * @param {HtmlPath} nodePath the node
  * @returns {string} the context, or `""` for a node that is not an element
  */
 const fragmentContextOf = (nodePath) => {
 	if (nodePath.type() !== NodeType.Element) return "";
-	const namespace = _namespaceOf(nodePath.node);
+	const namespace = namespaceOf(nodePath.node);
 	if (namespace === Namespace.SVG) return `svg ${nodePath.name()}`;
 	if (namespace === Namespace.MathML) return `math ${nodePath.name()}`;
 	return nodePath.name();
@@ -579,8 +591,10 @@ const SLICE_BUDGET_FACTOR = 4;
 /**
  * Every node in one document, in post-order with the size of its subtree —
  * which is what lets a subtree be read as a run rather than walked again. `lo`
- * and `hi` are how far that subtree reaches, and `context` the tag the node sat
- * in, which is what the fragment parsing algorithm needs to read it back.
+ * and `hi` are how far that subtree reaches, `context` the tag the node sat in,
+ * which is what the fragment parsing algorithm needs to read it back,
+ * `rebuilt` whether it sits inside a formatting element the parser rebuilt, and
+ * `cloned` whether it is one: a clone wrote no start tag and starts at 0.
  * @param {string} html a document
  * @param {string=} fragmentContext the element to parse it as the contents of
  * @returns {NodeRun[]} each node, children before parents
@@ -588,22 +602,41 @@ const SLICE_BUDGET_FACTOR = 4;
 const htmlNodeRuns = (html, fragmentContext) => {
 	/** @type {NodeRun[]} */
 	const runs = [];
-	/** @type {{ held: number, lo: number, hi: number, context: string }[]} */
-	const stack = [{ held: 0, lo: html.length, hi: 0, context: "" }];
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @typedef {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }} Frame */
+	/** @type {Frame[]} */
+	const stack = [
+		{
+			held: 0,
+			lo: html.length,
+			hi: 0,
+			context: "",
+			rebuilt: false,
+			cloned: false
+		}
+	];
+	/** @type {Record<number, { enter: (nodePath: HtmlPath) => void, exit: (nodePath: HtmlPath) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
 			enter: (nodePath) => {
+				// A rebuilt or adoption-agency clone has no start tag of its own,
+				// though an end tag closing it later gives it a range.
+				const cloned =
+					nodePath.type() === NodeType.Element &&
+					nodePath.rangeOf(Part.startTag) === null &&
+					namespaceOf(nodePath.node) === Namespace.HTML &&
+					FORMATTING_ELEMENTS.has(nodePath.name());
 				stack.push({
 					held: 0,
 					lo: html.length,
 					hi: 0,
-					context: fragmentContextOf(nodePath)
+					context: fragmentContextOf(nodePath),
+					rebuilt: stack[stack.length - 1].rebuilt || cloned,
+					cloned
 				});
 			},
 			exit: (nodePath) => {
-				const frame = /** @type {EXPECTED_ANY} */ (stack.pop());
+				const frame = /** @type {Frame} */ (stack.pop());
 				const type = nodePath.type();
 				const tag = type === NodeType.Element ? nodePath.name() : "";
 				const start = nodePath.range()[0];
@@ -624,7 +657,9 @@ const htmlNodeRuns = (html, fragmentContext) => {
 					size,
 					lo,
 					hi,
-					context: parent.context
+					context: parent.context,
+					rebuilt: frame.rebuilt,
+					cloned: frame.cloned
 				});
 			}
 		};
@@ -654,16 +689,78 @@ const runDigest = (runs, at) => {
 	return out.join(" ");
 };
 
+// §13.2.4.2's button scope: the elements a `p` above them is out of scope behind,
+// as fragment contexts name them.
+const BUTTON_SCOPE = new Set([
+	"applet",
+	"button",
+	"caption",
+	"html",
+	"marquee",
+	"object",
+	"table",
+	"td",
+	"template",
+	"th",
+	"math annotation-xml",
+	"math mi",
+	"math mn",
+	"math mo",
+	"math ms",
+	"math mtext",
+	"svg desc",
+	"svg foreignObject",
+	"svg title"
+]);
+
 /**
- * Whether a node's subtree has a `table` directly inside a `p`, which only quirks
- * mode builds; a fragment parse is never in quirks mode, so it can't read it back.
+ * Whether a node's subtree has a `table` inside a `p` in button scope, which only
+ * quirks mode builds; a fragment parse is never in quirks mode, so it can't read
+ * it back.
  * @param {readonly NodeRun[]} runs every node in post-order
  * @param {number} at the node
  * @returns {boolean} whether the subtree depends on the document's mode
  */
 const holdsQuirksTable = (runs, at) => {
 	for (let index = at - runs[at].size + 1; index <= at; index++) {
-		if (runs[index].tag === "table" && runs[index].context === "p") return true;
+		if (runs[index].tag !== "table") continue;
+		if (runs[index].context === "p") return true;
+		// Post-order lists the ancestors inside the subtree nearest first, and
+		// each one's `context` names the next one up.
+		let name = runs[index].context;
+		for (let ancestor = index + 1; ancestor <= at; ancestor++) {
+			if (ancestor - runs[ancestor].size + 1 > index) continue;
+			if (name === "p") return true;
+			if (BUTTON_SCOPE.has(name)) break;
+			name = runs[ancestor].context;
+		}
+	}
+	return false;
+};
+
+/**
+ * Whether a node's range holds the source of a node outside its subtree that a
+ * rebuilt formatting element took in: the list of active formatting elements
+ * decided where that one went, and no fragment context carries that list.
+ * @param {readonly NodeRun[]} runs every node in post-order
+ * @param {readonly number[]} rebuilt every node inside a rebuilt element, by start
+ * @param {number} at the node
+ * @returns {boolean} whether a node in its range went where the list put it
+ */
+const holdsRebuiltContent = (runs, rebuilt, at) => {
+	const node = runs[at];
+	const first = at - node.size + 1;
+	let lo = 0;
+	let hi = rebuilt.length;
+	while (lo < hi) {
+		const mid = (lo + hi) >>> 1;
+		if (runs[rebuilt[mid]].start < node.start) lo = mid + 1;
+		else hi = mid;
+	}
+	for (let i = lo; i < rebuilt.length; i++) {
+		const index = rebuilt[i];
+		if (runs[index].start >= node.end) break;
+		if (index < first || index > at) return true;
 	}
 	return false;
 };
@@ -679,15 +776,23 @@ const holdsQuirksTable = (runs, at) => {
  * to the fragment parsing algorithm is the spec's own answer to that, and it is
  * what the browser does for `innerHTML`.
  *
- * Two shapes are left out rather than normalized: an element the parser
- * inserted or cloned wrote no tag to slice, and an element whose end is its
+ * Three shapes are left out rather than normalized: an element the parser
+ * inserted or cloned wrote no tag to slice, an element whose end is its
  * start tag's — §13.2 leaves it there until an end tag is read — has a range
- * that does not hold its own children, so there is no slice to reparse.
+ * that does not hold its own children, so there is no slice to reparse, and a
+ * range holding what a rebuilt formatting element took in depends on a list
+ * no fragment context hands over.
  * @param {string} html a document
  * @returns {{ reports: import("./relations").Report[], read: number, skipped: number, capped: number, repeats: number }} what broke, how many answered, and what was left out
  */
 const htmlSlices = (html) => {
 	const runs = htmlNodeRuns(html);
+	/** @type {number[]} */
+	const rebuilt = [];
+	for (let at = 0; at < runs.length; at++) {
+		if (runs[at].rebuilt && runs[at].end > runs[at].start) rebuilt.push(at);
+	}
+	rebuilt.sort((a, b) => runs[a].start - runs[b].start);
 	/** @type {import("./relations").SliceCandidate[]} */
 	const candidates = [];
 	let budget = html.length * SLICE_BUDGET_FACTOR;
@@ -702,10 +807,12 @@ const htmlSlices = (html) => {
 		// contents of: each is the document saying where the node came from.
 		if (
 			node.end <= node.start ||
+			node.cloned ||
 			node.start > node.lo ||
 			node.end < node.hi ||
 			node.context === "" ||
-			holdsQuirksTable(runs, at)
+			holdsQuirksTable(runs, at) ||
+			holdsRebuiltContent(runs, rebuilt, at)
 		) {
 			skipped++;
 			continue;
@@ -733,9 +840,13 @@ const htmlSlices = (html) => {
 				} catch (_error) {
 					return null;
 				}
+				// A clone starts at 0, so it can span the whole slice as well.
 				const want = again.findIndex(
 					(one) =>
-						one.what === node.what && one.start === 0 && one.end === text.length
+						!one.cloned &&
+						one.what === node.what &&
+						one.start === 0 &&
+						one.end === text.length
 				);
 				return want === -1 ? null : runDigest(again, want);
 			}
@@ -761,13 +872,13 @@ const htmlSlices = (html) => {
  */
 const htmlPurityDigest = (html, print) => {
 	const digest = hasher();
-	/** @type {Record<number, { enter: () => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: () => void, exit: (nodePath: HtmlPath) => void }>} */
 	const visitors = {};
-	const read = (/** @type {EXPECTED_ANY} */ nodePath) => {
+	const read = (/** @type {HtmlPath} */ nodePath) => {
 		const type = nodePath.type();
 		digest.update(`${NODE_TYPE_NAMES[type]}[${nodePath.range().join(",")})`);
 		if (type === NodeType.Element) {
-			digest.update(`|<${nodePath.name()}>|${_namespaceOf(nodePath.node)}`);
+			digest.update(`|<${nodePath.name()}>|${namespaceOf(nodePath.node)}`);
 			const count = nodePath.fieldCount(Field.attributes);
 			for (let index = 0; index < count; index++) {
 				const attribute = nodePath.field(index, Field.attributes);
@@ -839,10 +950,11 @@ const sweepRespellings = (minify, html, minified) => {
 	return reports;
 };
 
-// Inline elements an empty, attribute-less one of which renders nothing, so it
-// splits no word; one with attributes is kept, and its edges are edges.
+// Elements an empty, attribute-less one of which renders nothing, so it splits
+// no word: inline ones, and `script` and `style`, which are `display: none`. One
+// with attributes is kept, and its edges are edges.
 const EMPTY_INLINE_ELEMENTS = new Set(
-	"a abbr b bdi bdo cite code data del dfn em i ins kbd label mark s samp small span strong sub sup time u var".split(
+	"a abbr b bdi bdo cite code data del dfn em i ins kbd label mark s samp script small span strong style sub sup time u var".split(
 		" "
 	)
 );
@@ -857,9 +969,10 @@ const EMPTY_INLINE_ELEMENTS = new Set(
  * @param {boolean} tree whether the element tree is read too
  * @param {CssOptions} cssOptions the options the sheets are minified with
  * @param {boolean=} edgesDrop whether whitespace at every element's edge may go, as `collapseWhitespace: "all"` drops it
+ * @param {boolean=} sheetsDrop whether a `<style>` whose sheet minifies to nothing may go, as a renderer under `removeEmptyElements` drops it
  * @returns {{ said: string[], sheets: string[] }} what it says, and each non-empty sheet
  */
-const htmlMeaning = (html, tree, cssOptions, edgesDrop) => {
+const htmlMeaning = (html, tree, cssOptions, edgesDrop, sheetsDrop) => {
 	/** @type {string[]} */
 	const said = [];
 	/** @type {string[]} */
@@ -882,7 +995,7 @@ const htmlMeaning = (html, tree, cssOptions, edgesDrop) => {
 		if (pending) flush();
 		pending = false;
 	};
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: (nodePath: HtmlPath) => void, exit: (nodePath: HtmlPath) => void }>} */
 	const visitors = {
 		[NodeType.Element]: {
 			enter: (nodePath) => {
@@ -905,7 +1018,7 @@ const htmlMeaning = (html, tree, cssOptions, edgesDrop) => {
 					names.push(nodePath.name(nodePath.field(index, Field.attributes)));
 				}
 				said.push(
-					`<${_namespaceOf(nodePath.node)}:${nodePath.name()} ${names
+					`<${namespaceOf(nodePath.node)}:${nodePath.name()} ${names
 						.sort()
 						.join(" ")}>`
 				);
@@ -921,15 +1034,18 @@ const htmlMeaning = (html, tree, cssOptions, edgesDrop) => {
 			enter: (nodePath) => {
 				// Whitespace an empty inline element holds sits at both its edges.
 				if (pending && edgesDrop && /^\s*$/.test(nodePath.value())) return;
-				settle();
 				const parent = open[open.length - 1];
-				if (parent === "script") return;
 				const text = nodePath.value();
 				if (parent === "style") {
 					const css = canonicalCss(text, cssOptions);
+					// A sheet that says nothing leaves a dropped `<style>` as empty as none.
+					if (css === "" && sheetsDrop) return;
+					settle();
 					if (css !== "") sheets.push(css);
 					return;
 				}
+				settle();
+				if (parent === "script") return;
 				run += text;
 			},
 			exit: () => {}
@@ -981,8 +1097,11 @@ const meaningReports = (html, printed, options, cssOptions) => {
 		!options.removeRedundantAttributes &&
 		!options.mergeStyles;
 	const edgesDrop = options.collapseWhitespace === "all";
-	const before = htmlMeaning(html, tree, cssOptions, edgesDrop);
-	const after = htmlMeaning(printed, tree, cssOptions, edgesDrop);
+	const sheetsDrop =
+		options.removeEmptyElements === true &&
+		options.renderEmbeddedSource !== undefined;
+	const before = htmlMeaning(html, tree, cssOptions, edgesDrop, sheetsDrop);
+	const after = htmlMeaning(printed, tree, cssOptions, edgesDrop, sheetsDrop);
 	let at = 0;
 	while (at < before.said.length && before.said[at] === after.said[at]) at++;
 	if (at < before.said.length || at < after.said.length) {

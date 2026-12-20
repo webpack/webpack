@@ -1,0 +1,163 @@
+name: Fuzz
+
+# The unit suite replays one fixed seed; this searches new seeds at length, so
+# a red run here is a new syntax bug, reproducible from the seed it prints.
+on:
+  schedule:
+    # Days 1, 4, …, 31 of each month: a month's end shortens one gap.
+    - cron: "23 3 */3 * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Seed to replay (random when empty)
+        required: false
+      runs:
+        description: Generated sources per syntax
+        required: false
+        default: "20000"
+      findings:
+        description: Distinct findings to search for per syntax
+        required: false
+        default: "5"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    if: github.repository == 'webpack/webpack'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        syntax: [css, html, javascript, markdown, xml]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - name: Pick the seed
+        id: seed
+        run: |
+          seed="${INPUT_SEED:-$((RANDOM * 32768 + RANDOM))}"
+          echo "Seed: $seed (replay with FUZZ_SEED=$seed)" >> "$GITHUB_STEP_SUMMARY"
+          echo "seed=$seed" >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_SEED: ${{ inputs.seed }}
+
+      - name: Fuzz ${{ matrix.syntax }}
+        id: fuzz
+        run: yarn test:base --testPathPatterns="unitCases/${{ matrix.syntax }}/fuzz" --testTimeout=3000000
+        env:
+          FUZZ_SEED: ${{ steps.seed.outputs.seed }}
+          FUZZ_RUNS: ${{ inputs.runs || '20000' }}
+          FUZZ_FINDINGS: ${{ inputs.findings || '5' }}
+          FUZZ_REPORT: ${{ runner.temp }}/fuzz-report.json
+
+      # The `report` job files every syntax's findings in one issue.
+      - name: Keep the report
+        if: failure() && steps.fuzz.outcome == 'failure' && github.event_name == 'schedule'
+        shell: bash
+        run: |
+          if [ ! -f "$REPORT" ]; then
+            echo '[{"finding":"no report","body":"The run wrote no report: it timed out or crashed outside a generated source."}]' > "$REPORT"
+          fi
+          jq --arg syntax "$SYNTAX" --arg seed "$SEED" \
+            '{syntax: $syntax, seed: $seed, findings: .}' "$REPORT" > "${RUNNER_TEMP}/fuzz-${SYNTAX}.json"
+        env:
+          SYNTAX: ${{ matrix.syntax }}
+          REPORT: ${{ runner.temp }}/fuzz-report.json
+          SEED: ${{ steps.seed.outputs.seed }}
+
+      - name: Upload the report
+        if: failure() && steps.fuzz.outcome == 'failure' && github.event_name == 'schedule'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-${{ matrix.syntax }}
+          path: ${{ runner.temp }}/fuzz-${{ matrix.syntax }}.json
+          retention-days: 7
+
+  # A scheduled failure is a new bug nobody watches for. Every finding of the
+  # run goes in one issue: a comment on the open `Fuzz` issue, or a new one.
+  # A manual replay reports to whoever started it.
+  report:
+    needs: fuzz
+    if: always() && needs.fuzz.result == 'failure' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: fuzz-*
+          path: reports
+          merge-multiple: true
+
+      - name: File the findings
+        shell: bash
+        run: |
+          # A job that failed before fuzzing, as on a failed install, uploads
+          # nothing: that is no finding, and its own red run reports it.
+          reports=(reports/fuzz-*.json)
+          if [ ! -f "${reports[0]}" ]; then
+            echo "No fuzz report was uploaded: no finding to file."
+            exit 0
+          fi
+          {
+            echo "The scheduled \`Fuzz\` run found sources that break the invariants: ${RUN_URL}"
+            for report in reports/fuzz-*.json; do
+              syntax="$(jq -r .syntax "$report")"
+              seed="$(jq -r .seed "$report")"
+              echo
+              echo "## ${syntax}"
+              echo
+              echo "Replay: \`FUZZ_SEED=${seed} FUZZ_RUNS=${RUNS} FUZZ_FINDINGS=${FINDINGS} yarn test:base --testPathPatterns=\"unitCases/${syntax}/fuzz\" --testTimeout=3000000\`"
+              count="$(jq '.findings | length' "$report")"
+              for index in $(seq 0 $((count - 1))); do
+                echo
+                echo "### ${syntax} $(jq -r ".findings[$index].finding" "$report")"
+                echo
+                jq -r ".findings[$index].body" "$report"
+              done
+            done
+            echo
+            echo "Fix: add each shrunk source as a fixture, or a \`known\` entry if it is no bug (TESTING_DOCS.md, Fuzzing)."
+          } > issue.md
+          # GitHub takes at most 65536 characters in a body or a comment.
+          if [ "$(wc -c < issue.md)" -gt 65000 ]; then
+            head -c 64000 issue.md > cut.md
+            printf '\n\n…cut short: the run log holds every finding: %s\n' "$RUN_URL" >> cut.md
+            mv cut.md issue.md
+          fi
+          # The oldest open issue the workflow filed takes the run; a failed
+          # lookup files nothing rather than a duplicate.
+          numbers="$(gh api --paginate -X GET "repos/${GH_REPO}/issues" -f state=open -f creator="github-actions[bot]" -f sort=created -f direction=asc -f per_page=100 --jq '.[] | select(.pull_request == null and (.title | test("^Fuzz"))) | .number')"
+          number="${numbers%%$'\n'*}"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file issue.md
+          else
+            gh issue create --title "Fuzz: syntax invariants" --body-file issue.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUNS: ${{ inputs.runs || '20000' }}
+          FINDINGS: ${{ inputs.findings || '5' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

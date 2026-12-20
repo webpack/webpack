@@ -1,0 +1,20 @@
+@charset 'windows-1252';
+@unknown 'authored';
+@unknown ('authored');
+@import 'file.css';
+@namespace svg 'http://www.w3.org/2000/svg';
+@property --text {
+  syntax: '<string>';
+  initial-value: 'authored';
+}
+@function --text() {
+  result: 'authored';
+}
+a[title='hello'] {
+  --text: 'authored';
+  content: var(--text, 'authored');
+  token: { 'authored' };
+}
+@supports (content: 'authored') {
+  a { content: 'hello'; }
+}

@@ -43,12 +43,10 @@ describe("parseJson", () => {
 		const data = Buffer.from(str);
 		const bom = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), data]);
 
-		expect(JSON.stringify(parseJson(/** @type {EXPECTED_ANY} */ (data)))).toBe(
-			str
-		);
-		expect(JSON.stringify(parseJson(/** @type {EXPECTED_ANY} */ (bom)))).toBe(
-			str
-		);
+		// @ts-expect-error typed for strings, a Buffer on purpose (loaders may return one)
+		expect(JSON.stringify(parseJson(data))).toBe(str);
+		// @ts-expect-error typed for strings, a Buffer on purpose (loaders may return one)
+		expect(JSON.stringify(parseJson(bom))).toBe(str);
 	});
 
 	const str = JSON.stringify({ foo: 1, bar: { baz: [1, 2, 3, "four"] } });
@@ -84,6 +82,7 @@ describe("parseJson", () => {
 		expect(err.message).toMatch(/ while parsing empty string$/);
 	});
 
+	/** @type {[undefined | Map<string, string> | string[], string][]} */
 	const nonStringCases = [
 		[undefined, "Cannot parse undefined"],
 		[new Map(), "Cannot parse [object Map]"],
@@ -93,7 +92,8 @@ describe("parseJson", () => {
 	for (const [input, message] of nonStringCases) {
 		it(`reports a helpful message for ${String(message)}`, () => {
 			const err = catchError(() =>
-				parseJson(/** @type {EXPECTED_ANY} */ (input))
+				// @ts-expect-error not a string, on purpose
+				parseJson(input)
 			);
 
 			expect(err.name).toBe("JSONParseError");

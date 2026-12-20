@@ -1,14 +1,28 @@
 [
-	{ "options": { "ecmaVersion": 3, "sourceType": "auto" } },
 	{
+		"entry": "parse",
+		"options": {
+			"ecmaVersion": 3,
+			"sourceType": "auto"
+		}
+	},
+	{
+		"entry": "parse",
 		"options": {
 			"ecmaVersion": 3,
 			"sourceType": "auto",
 			"allowReserved": false
 		}
 	},
-	{ "options": { "ecmaVersion": 5, "sourceType": "auto" } },
 	{
+		"entry": "parse",
+		"options": {
+			"ecmaVersion": 5,
+			"sourceType": "auto"
+		}
+	},
+	{
+		"entry": "parse",
 		"options": {
 			"ecmaVersion": 6,
 			"sourceType": "auto",

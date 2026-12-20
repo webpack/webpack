@@ -15,7 +15,6 @@ module.exports = {
 		page: "./page.html"
 	},
 	experiments: {
-		outputModule: true,
 		css: true,
 		html: true
 	},

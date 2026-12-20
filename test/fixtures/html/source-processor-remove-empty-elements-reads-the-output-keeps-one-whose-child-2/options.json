@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"removeEmptyElements": true
+		"removeEmptyElements": true,
+		"behavior": true
 	}
 ]

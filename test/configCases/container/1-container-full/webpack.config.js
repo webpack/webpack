@@ -4,6 +4,7 @@ const { ModuleFederationPlugin } = require("../../../../").container;
 
 /** @import { Configuration } from "../../../../" */
 
+/** @type {Configuration} */
 const common = {
 	entry: {
 		main: "./index.js"

@@ -5,10 +5,10 @@
 const BIG = 40000;
 
 /**
- * @param {string[]} values a `SourceProcessor` run's answer, its visit log
+ * @param {string} visits a print's visit log
  * @returns {string[]} the log's lines
  */
-const linesOf = (values) => (values[0] === "" ? [] : values[0].split("\n"));
+const linesOf = (visits) => (visits === "" ? [] : visits.split("\n"));
 
 /**
  * @returns {string} 40000 paragraphs, then a form whose end tag leaves a `<div>` open
@@ -31,11 +31,12 @@ const walk = (log, enums) => ({
 });
 
 /**
- * @param {string[]} values the run's answer
+ * @param {import("../../../helpers/fixture").ProcessResult} result the print's result
+ * @param {import("../../../helpers/fixture").CheckContext} context the print, its visit log read
  * @returns {{ asserted: unknown[] }} the log from the form on
  */
-const fromForm = (values) => {
-	const log = linesOf(values);
+const fromForm = (result, { visits }) => {
+	const log = linesOf(visits);
 	return { asserted: [log.slice(log.indexOf("+form"))] };
 };
 

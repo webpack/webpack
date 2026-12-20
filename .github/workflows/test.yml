@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 concurrency:
   # Only pull request runs share a group. A group holds one pending run, so
@@ -29,40 +28,25 @@ jobs:
           fetch-depth: 0
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
 
       - run: node tooling/retry.js yarn --frozen-lockfile
 
-      - name: Cache prettier result
+      - name: Cache lint results
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ./node_modules/.cache/prettier/.prettier-cache
-          key: lint-prettier-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js') }}
-          restore-keys: lint-prettier-
-
-      - name: Cache eslint result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .eslintcache
-          key: lint-eslint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/eslint.config.mjs') }}
-          restore-keys: lint-eslint-
-
-      - name: Cache cspell result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .cspellcache
-          key: lint-cspell-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/cspell.json') }}
-          restore-keys: lint-cspell-
-
-      - name: Cache tsc result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ./node_modules/.cache/tsc
-          key: lint-tsc-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/tsconfig*.json') }}
-          restore-keys: lint-tsc-
+          path: |
+            ./node_modules/.cache/prettier/.prettier-cache
+            .eslintcache
+            .cspellcache
+            ./node_modules/.cache/tsc
+          key: lint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js', '**/eslint.config.mjs', '**/cspell.json', '**/tsconfig*.json') }}-${{ github.sha }}
+          restore-keys: |
+            lint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js', '**/eslint.config.mjs', '**/cspell.json', '**/tsconfig*.json') }}-
+            lint-${{ runner.os }}-node-
 
       # The schema checks are minified with webpack's own minifier, which
       # `schema-utils precompile` loads as `webpack`
@@ -72,10 +56,31 @@ jobs:
 
       - run: yarn lint
 
-      - name: Validate types using old typescript version
+      # `types.d.ts` against the `es2017` and `esnext` libs, on the oldest minor
+      # of each supported TypeScript major and the latest release; each step
+      # swaps the installed TypeScript, so 5.0 and its older `@types/node` go last
+      - name: Validate types using TypeScript 6.0
+        run: |
+          node tooling/retry.js yarn upgrade typescript@6.0
+          yarn tsc --version
+          yarn validate:types
+
+      - name: Validate types using TypeScript 7.0
+        run: |
+          node tooling/retry.js yarn upgrade typescript@7.0
+          yarn tsc --version
+          yarn validate:types
+
+      - name: Validate types using TypeScript latest
+        run: |
+          node tooling/retry.js yarn upgrade typescript@latest
+          yarn tsc --version
+          yarn validate:types
+
+      - name: Validate types using TypeScript 5.0
         run: |
           node tooling/retry.js yarn upgrade typescript@5.0 @types/node@20
-          node tooling/retry.js yarn --frozen-lockfile
+          yarn tsc --version
           yarn validate:types
 
       - name: Check the paths the ecosystem imports directly
@@ -86,9 +91,8 @@ jobs:
         run: |
           yarn validate:changeset
 
-  # What the CSS and HTML printers owe whatever they printed, which no
-  # comparison against another tool can see: being a few bytes off its own best
-  # is not being worse than a rival.
+  # Hold every syntax parser and printer to the relations its own output owes,
+  # independently of comparisons with other tools.
   invariants:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -96,7 +100,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -154,6 +158,12 @@ jobs:
           path: node_modules/.cache/xml-tool-comparison
           key: comparison-corpus-xml-${{ runner.os }}-${{ hashFiles('tooling/comparison/xml-tool-comparison/package.json', 'tooling/comparison/xml-tool-comparison/package-lock.json') }}
 
+      - name: Cache the Markdown comparison corpus
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/markdown-tool-comparison
+          key: comparison-corpus-markdown-${{ runner.os }}-${{ hashFiles('tooling/comparison/markdown-tool-comparison/package.json', 'tooling/comparison/markdown-tool-comparison/package-lock.json') }}
+
       # Fatal here, unlike the equivalence job: that one reads whichever
       # fixtures are there, and this one is the check that the whole corpus
       # stays clean. Retried rather than tolerated, a registry blip being the
@@ -174,6 +184,9 @@ jobs:
       - name: Install the XML comparison corpus
         run: node tooling/retry.js yarn benchmark:xml-tools:setup
 
+      - name: Install the Markdown comparison corpus
+        run: node tooling/retry.js yarn benchmark:markdown-tools:setup
+
       # `--require-corpus`: without it a sweep that lost a fixture reports the
       # findings of the ones it kept and passes, which is coverage lost with
       # nothing to read it off.
@@ -181,7 +194,7 @@ jobs:
         run: yarn test:invariants:css --require-corpus
 
       # One language's finding must not hide another's: each names a repro of
-      # its own and all four are read in the same sitting. `!cancelled()`
+      # its own and all five are read in the same sitting. `!cancelled()`
       # rather than `always()`, so a cancelled run stops here instead of
       # sweeping again.
       - name: HTML printer invariants
@@ -196,6 +209,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: yarn test:invariants:xml --require-corpus
 
+      - name: Markdown parser and printer invariants
+        if: ${{ !cancelled() }}
+        run: yarn test:invariants:markdown --require-corpus
+
   validate-legacy-node:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -203,7 +220,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js 10.x
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 10.x
           cache: yarn
@@ -222,7 +239,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -244,7 +261,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -259,14 +276,81 @@ jobs:
         env:
           TEST_CROSS_CHUNK_IMPORTS: 1
 
-  unit:
+  # every case suite again, its output minimized by webpack's own printer
+  minimize:
+    name: Minimized builds (Ubuntu, Node ${{ matrix.node-version }})
+    needs: [lint, basic, unit]
+    strategy:
+      matrix:
+        node-version: [24.x]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - run: yarn test:base --testMatch "<rootDir>/test/*TestCases*.{basictest,longtest,test}.js" --ci
+        env:
+          WEBPACK_TEST_MINIMIZE: 1
+
+  # every case built twice and closed, checking nothing outlives it
+  leak:
+    name: Memory leaks (Ubuntu, Node ${{ matrix.node-version }})
+    needs: [lint, basic, unit]
+    strategy:
+      matrix:
+        node-version: [24.x]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - run: yarn test:leak --ci
+        env:
+          LEAK_SNAPSHOTS: ${{ runner.temp }}/leak-snapshots
+
+      # A leak that shows only on CI can be traced from its snapshots with
+      # `node tooling/heap-retainers.js`; a green run writes none.
+      - name: Upload the heap snapshots of leaking cases
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leak-snapshots
+          path: ${{ runner.temp }}/leak-snapshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -301,6 +385,11 @@ jobs:
             jest-unit-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
             jest-unit-${{ runner.os }}-
 
+      # Compare path and file URL helpers with Node.js; the recorded cases in
+      # the unit suite cover those lines, so this run needs no coverage.
+      - name: Run Node.js reference tests
+        run: yarn test:node --ci --cacheDirectory .jest-cache
+
       - run: yarn cover:unit --ci --cacheDirectory .jest-cache
 
       - name: Codecov
@@ -310,12 +399,7 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-  # Every suite from here down is held behind the three cheap ones, which are
-  # also the three a merge needs: each costs tens of runner-minutes, and a tree
-  # that fails `lint`, `basic` or `unit` is not going to land on what they say.
-
   test262:
-    needs: [lint, basic, unit]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -324,11 +408,21 @@ jobs:
       - name: Check out the test262 corpus
         run: node tooling/retry.js git submodule update --init --depth 1 test/external/test262-cases
 
-      - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # Dependabot updates the runtime versions in this manifest.
+      - name: Read the pinned Node.js version
+        id: node-version
+        run: |
+          version="$(sed -n 's/^FROM [^:]*:\([^@ ]*\)[^ ]* AS node$/\1/p' .github/runtimes/Dockerfile)"
+          if [ -z "$version" ]; then
+            echo "No node stage in .github/runtimes/Dockerfile" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Use Node.js ${{ steps.node-version.outputs.version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Pinned; revert to "latest" once https://github.com/nodejs/node/issues/63715 is resolved
-          node-version: "26.2.0"
+          node-version: ${{ steps.node-version.outputs.version }}
           cache: yarn
 
       - run: node tooling/retry.js yarn --frozen-lockfile
@@ -346,8 +440,9 @@ jobs:
             jest-test262-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
             jest-test262-${{ runner.os }}-
 
-      # One file, one part per core of the runner at once (`--parts=auto`,
-      # TESTING_DOCS.md), where it took two runners one core each.
+      # One file, one part per core of the runner at once, as its memory allows
+      # (`--parts=auto`, TESTING_DOCS.md), where it took two runners one core each.
+      # Workers inherit the 2560 MB heap of `cover:test262`: 4096 MB each filled the 16 GB runner.
       - run: yarn cover:test262 --parts=auto --maxWorkers=100% --ci --cacheDirectory .jest-cache
 
       - name: Codecov
@@ -364,7 +459,6 @@ jobs:
   # into one part per core (`--parts=auto`, TESTING_DOCS.md), using every core;
   # one runner per suite left all but one core idle.
   spec:
-    needs: [lint, basic, unit]
     runs-on: ubuntu-latest
     # Bounded: a stall would otherwise hold the runner for the 6h default.
     timeout-minutes: 90
@@ -379,7 +473,7 @@ jobs:
         run: node tooling/retry.js git submodule update --init --depth 1 test/external/css-parsing-tests test/external/html5lib-tests test/external/wpt test/external/xml-conformance-suite test/external/test262-cases test/external/terser test/external/swc test/external/oxc
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -408,12 +502,20 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
+  # Every suite from here down is held behind the three cheap ones, which are
+  # also the three a merge needs: each costs tens of runner-minutes, and a tree
+  # that fails `lint`, `basic` or `unit` is not going to land on what they say.
+
   # One job per engine, the way `runtimes` is one per runtime: a rewrite only
   # one engine reads differently is invisible to a suite that asks one, and
   # several of the defects filed today are ones only Gecko sees.
   syntax-equivalence:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
     # Bounded: a hung browser would otherwise hold a runner for the 6h default.
     # The suite takes 25-35 minutes, and a slow runner has passed the hour.
     timeout-minutes: 90
@@ -429,7 +531,7 @@ jobs:
         run: node tooling/retry.js git submodule update --init --depth 1 test/external/wpt
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -482,7 +584,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}
+          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}-${{ matrix.browser }}
 
       # WHY: `--with-deps` downloads the system packages from Ubuntu's mirror on
       # every run, which a slow mirror stretched from a minute to 37. apt keeps
@@ -511,7 +613,7 @@ jobs:
         # Bounded: a stalled mirror otherwise holds the runner for the job's hour.
         # Room for a cold cache's slow install; what it fetched is saved anyway.
         timeout-minutes: 40
-        run: node tooling/retry.js yarn setup:browsers chrome firefox webkit --with-deps
+        run: node tooling/retry.js yarn setup:browsers ${{ matrix.browser }} --with-deps
 
       # Keyed on the packages held, and saved even when the install timed out:
       # what it fetched is kept, so the next run resumes rather than restarts.
@@ -542,14 +644,12 @@ jobs:
             jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
             jest-syntax-equivalence-${{ runner.os }}-
 
-      # One engine per part (`--parts`, TESTING_DOCS.md), all three at once on
-      # the runner's cores, where each took a runner and one core of its own.
       # WHY: a job that runs out of time is cancelled and keeps no log, so the
       # step stops first, failing the job with a log of where it stood.
-      - run: yarn cover:syntax-equivalence --parts=3 --ci --cacheDirectory .jest-cache
+      - run: yarn cover:syntax-equivalence --ci --cacheDirectory .jest-cache
         timeout-minutes: 80
         env:
-          EQUIVALENCE_BROWSER: chrome,firefox,webkit
+          EQUIVALENCE_BROWSER: ${{ matrix.browser }}
 
       - name: Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -559,6 +659,8 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   # Run webpack's test suite under Deno and Bun (spec validation suites excluded).
+  # Deno also leaves out the syntax invariant suites, which `unit` and Bun run:
+  # in CI they take it over 45 minutes and starve the watch tests beside them.
   runtimes:
     needs: [lint, basic, unit]
     strategy:
@@ -566,13 +668,12 @@ jobs:
       matrix:
         runtime: [deno, bun]
     runs-on: ubuntu-latest
-    # The expanded JavaScript fixture corpus can exceed the old Deno budget.
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -630,9 +731,11 @@ jobs:
       # jest-worker patch also has a Bun worker end itself rather than be
       # terminated from the parent, which segfaults Bun on an idle-memory restart
       # — and exit once it has, since ending only drops its message listener and
-      # a worker still holding a handle would never be replaced. That buys Bun a
-      # restart it would not otherwise survive, but not a run full of them, so the
-      # limit has to sit above what the suite actually uses (see test:base:bun).
+      # a worker still holding a handle would never be replaced. The replacement
+      # thread spawns while the ended one's heap is still being reclaimed, so the
+      # idle limit has to sit well below Bun's --smol ceiling: set near it, the
+      # replacement has no headroom and dies, which jest reports only as "Call
+      # retries were exceeded" with no stack (see test:base:bun).
       - if: matrix.runtime == 'bun'
         run: |
           git apply test/patches/jest-worker+30.4.1.patch
@@ -691,7 +794,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: yarn
@@ -763,8 +866,7 @@ jobs:
             jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
             jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-
 
-      # Jest's default leaves one of the macOS runner's 3 cores idle.
-      - run: yarn cover:integration${{ matrix.part && ':a' || '' }} ${{ matrix.os == 'macos-latest' && '--maxWorkers=100%' || '' }} --ci --cacheDirectory .jest-cache
+      - run: yarn cover:integration${{ matrix.part && ':a' || '' }} --ci --cacheDirectory .jest-cache
         env:
           MAIN_BRANCHES: ${{ matrix.use_main_branches }}
         if: matrix.coverage || matrix.use_main_branches

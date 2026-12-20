@@ -21,8 +21,5 @@ module.exports = {
 		chunkIds: "named",
 		minimize: false
 	},
-	experiments: {
-		layers: true
-	},
 	plugins: [new SSRManifestPlugin()]
 };

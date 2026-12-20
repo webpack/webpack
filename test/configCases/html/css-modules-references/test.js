@@ -7,8 +7,9 @@ const page = read("page.html");
 const body = page.slice(page.indexOf("<body"));
 
 it("should name an inline module after its page in development", () => {
-	expect(page).toMatch(/\.page_html-style-1-btn \{\s*color: red;/);
-	expect(page).toMatch(/\.page_html-style-2-btn \{\s*color: white;/);
+	expect(page).toMatch(/\.page_html-style-1-btn\s*\{\s*color:\s*red[;}]/);
+	// The minifier writes `white` as `#fff`
+	expect(page).toMatch(/\.page_html-style-2-btn\s*\{\s*color:\s*(?:white|#fff)[;}]/);
 	expect(page).not.toMatch(/data_text_css/);
 });
 
@@ -56,20 +57,33 @@ it("should rewrite the fragment of a link to the page's own file", () => {
 		'<a href="./page.html#page_html-style-2-field">self-2</a>'
 	);
 	expect(body).toContain('<a href="page.html#page_html-style-1-help">self-3</a>');
-	expect(body).toContain("<a href='page.html#page_html-style-1-help'>self-4</a>");
-	// An unquoted value, a query, another page, another origin and a
-	// root-relative path stay as written.
-	expect(body).toContain("<a href=page.html#help>self-5</a>");
+	expect(body).toContain(
+		"<a href='page.html#page_html-style-1-help'>self-4</a>"
+	);
+	// An unquoted value is scoped in place, writing a character reference for
+	// what it cannot hold.
+	expect(page).toContain("<a href=page.html#page_html-style-1-help>self-5</a>");
+	expect(page).toContain(
+		"<a href=page.html#page_html-style-1-a&#62;b>self-14</a>"
+	);
+	// A query, another page, another origin and a root-relative path stay as
+	// written.
 	expect(body).toContain('<a href="page.html?x=1#help">self-6</a>');
 	expect(body).toContain('<a href="other.html#help">self-7</a>');
 	expect(body).toContain(
 		'<a href="https://example.com/page.html#help">self-8</a>'
 	);
 	expect(body).toContain('<a href="/page.html#help">self-9</a>');
-	// A URL's leading whitespace is no part of it.
-	expect(body).toContain(
-		'<a href=" page.html#page_html-style-1-help">self-10</a>'
+	// A URL's leading whitespace is no part of it, so the minifier drops it.
+	expect(body).toMatch(
+		/<a href=" ?page\.html#page_html-style-1-help">self-10<\/a>/
 	);
+	// No value, or one that doesn't decode: nothing to scope.
+	expect(body).toContain("<a href>self-11</a>");
+	expect(body).toContain('<a href="page%ZZ.html#help">self-12</a>');
+	// A link a source rule extracts points at the emitted copy instead.
+	expect(body).toMatch(/<a data-asset href="[\da-f]+\.html#help">self-13<\/a>/);
+
 });
 
 it("should read ./ as a link to an index.html, on a page that finds its names again", () => {
@@ -78,6 +92,18 @@ it("should read ./ as a link to an index.html, on a page that finds its names ag
 	expect(index).toContain('<a href="index.html#by-rule_css-target">three</a>');
 	expect(index).toContain('<a href="./index.html#by-rule_css-target">four</a>');
 	expect(index).toContain('<a href="#by-rule_css-target">five</a>');
+});
+
+it("should leave a self-link of a page requested with a query as written", () => {
+	const query = read("query.html");
+	expect(query).toMatch(/#query_html_v_1-style-1-help\s*\{\s*color:\s*teal;?\s*\}/);
+	expect(query).toContain('<a href="query.html#help">one</a>');
+});
+
+it("should scope a page whose only reference is a self-link", () => {
+	expect(read("only-self.html")).toContain(
+		'<a href="only-self.html#only-self_html-style-1-help">one</a>'
+	);
 });
 
 it("should leave a link to the page's file under a <base> as written", () => {

@@ -4,6 +4,7 @@ import "./circular-external/index.js";
 import "./circular-namespace-object/index.js";
 import "./circular-root-export/index.js";
 import "./delete-issue-10831/index.js";
+import "./delete-namespace-member/index.js";
 import "./esModule/index.js";
 import "./export-namespace/index.js";
 import "./external-root/index.js";

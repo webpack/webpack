@@ -13,9 +13,9 @@ it("should scope a <style module> body", () => {
 });
 
 it("should run a <style module lang> body through its language's loader", () => {
-	expect(page).toContain("css data:text/less;base64,");
+	expect(page).toContain("css data:text/less;page=page;base64,");
 	expect(page).toMatch(/\.m_less-scoped \{\s*color: green;\s*\}/);
-	expect(page).toContain("css data:text/x-scss;base64,");
+	expect(page).toContain("css data:text/x-scss;page=page;base64,");
 	expect(page).toMatch(/\.m_scss-scoped \{\s*color: purple;\s*\}/);
 });
 

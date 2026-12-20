@@ -1,14 +1,16 @@
 [
 	{
-		"print": "htmlMinify",
-		"environment": {
-			"browsers": [
-				"chrome 50"
-			],
-			"vendorPrefixes": true
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"environment": {
+					"browsers": [
+						"chrome 50"
+					]
+				}
+			}
 		},
-		"css": {
-			"extractComments": false
-		}
+		"behavior": true
 	}
 ]

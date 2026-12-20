@@ -1,0 +1,10 @@
+[
+	{
+		"visit": {
+			"fixture": "ends"
+		},
+		"check": {
+			"fixture": "endAtEnter"
+		}
+	}
+]

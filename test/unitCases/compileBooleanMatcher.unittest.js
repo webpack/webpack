@@ -1,6 +1,7 @@
 "use strict";
 
-/** @typedef {ReturnType<expect>} ExceptResult */
+/** @typedef {ReturnType<typeof expect>} ExceptResult */
+/** @typedef {(chunkId: string) => boolean} Matcher */
 
 const compileBooleanMatcher = require("../../lib/util/compileBooleanMatcher");
 const { itemsToRegexp } = compileBooleanMatcher;
@@ -28,11 +29,11 @@ describe("itemsToRegexp", () => {
 			return true;
 		},
 		/**
-		 * @param {unknown} received received
+		 * @param {Parameters<import("pretty-format").OldPlugin["print"]>[0]} received the compiled regexp source
 		 * @returns {string} result
 		 */
 		print(received) {
-			return /** @type {string} */ (received);
+			return String(received);
 		}
 	});
 
@@ -146,13 +147,34 @@ describe("itemsToRegexp", () => {
 });
 
 describe("compileBooleanMatcher", () => {
+	it("should distinguish numeric chunk ids from names with leading zeros", () => {
+		for (const positive of [["1"], ["1", "other"], ["01"], ["01", "other"]]) {
+			const negative = ["1", "01", "other"].filter(
+				(id) => !positive.includes(id)
+			);
+			const code = compileBooleanMatcher.fromLists(
+				positive,
+				negative
+			)("chunkId");
+			const matches = /** @type {(id: string | number) => boolean} */ (
+				new Function("chunkId", `return ${code}`)
+			);
+			expect(matches(1)).toBe(positive.includes("1"));
+			expect(matches("1")).toBe(positive.includes("1"));
+			expect(matches("01")).toBe(positive.includes("01"));
+			expect(matches("other")).toBe(positive.includes("other"));
+		}
+	});
+
 	it("should quote non-finite numeric strings like NaN and Infinity", () => {
 		const positive = compileBooleanMatcher({ NaN: true, other: false });
 		expect(typeof positive).toBe("function");
 		if (typeof positive !== "function") return;
 		expect(positive("chunkId")).toBe('"NaN" == chunkId');
 		expect(
-			new Function("chunkId", `return ${positive("chunkId")}`)("NaN")
+			/** @type {Matcher} */ (
+				new Function("chunkId", `return ${positive("chunkId")}`)
+			)("NaN")
 		).toBe(true);
 
 		const negative = compileBooleanMatcher.fromLists(
@@ -161,7 +183,9 @@ describe("compileBooleanMatcher", () => {
 		);
 		expect(negative("chunkId")).toBe('"NaN" != chunkId');
 		expect(
-			new Function("chunkId", `return ${negative("chunkId")}`)("NaN")
+			/** @type {Matcher} */ (
+				new Function("chunkId", `return ${negative("chunkId")}`)
+			)("NaN")
 		).toBe(false);
 
 		const inf = compileBooleanMatcher({ Infinity: true, other: false });
@@ -194,7 +218,9 @@ describe("compileBooleanMatcher", () => {
 		if (typeof positive !== "function") return;
 		const code = positive("chunkId");
 		expect(code).toBe("/^a\\n[b-d]$/.test(chunkId)");
-		const fn = new Function("chunkId", `return ${code}`);
+		const fn = /** @type {Matcher} */ (
+			new Function("chunkId", `return ${code}`)
+		);
 		expect(fn("a\nb")).toBe(true);
 		expect(fn("a\nc")).toBe(true);
 		expect(fn("a\nd")).toBe(true);
@@ -207,7 +233,9 @@ describe("compileBooleanMatcher", () => {
 		);
 		const charClassCode = lineTerminatorsInCharClass("chunkId");
 		expect(charClassCode).toBe("/^[\\n\\r\\u2028\\u2029]$/.test(chunkId)");
-		const charClassFn = new Function("chunkId", `return ${charClassCode}`);
+		const charClassFn = /** @type {Matcher} */ (
+			new Function("chunkId", `return ${charClassCode}`)
+		);
 		expect(charClassFn("\n")).toBe(true);
 		expect(charClassFn("\r")).toBe(true);
 		expect(charClassFn("\u2028")).toBe(true);
@@ -220,7 +248,9 @@ describe("compileBooleanMatcher", () => {
 		);
 		const negCode = negativeWithLineTerminators("chunkId");
 		expect(negCode).toBe("!/^[\\n\\r\\u2028\\u2029]$/.test(chunkId)");
-		const negFn = new Function("chunkId", `return ${negCode}`);
+		const negFn = /** @type {Matcher} */ (
+			new Function("chunkId", `return ${negCode}`)
+		);
 		expect(negFn("\n")).toBe(false);
 		expect(negFn("\r")).toBe(false);
 		expect(negFn("\u2028")).toBe(false);

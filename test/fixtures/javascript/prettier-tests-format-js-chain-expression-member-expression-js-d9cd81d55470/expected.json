@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "?.c,(a?.b).c?.d;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a chain expression left unread after surrounding folding is dropped only on the next pass"
+  }
+]

@@ -1,0 +1,6 @@
+a {
+  background-image: url(  \66 oo\ bar\   );
+  content: url(   https://example.com/\ \ .jpg   );
+  content: url(   https://example.com/\)\).jpg   );
+  --raw: url(  untouched.png  );
+}

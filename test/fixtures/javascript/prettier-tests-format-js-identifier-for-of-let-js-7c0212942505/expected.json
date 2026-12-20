@@ -1,0 +1,9 @@
+[
+  {
+    "relation": "behavior",
+    "contains": "refused <SyntaxError> Unexpected token '.'",
+    "presets": ["format", "beautify"],
+    "runtimes": ["bun"],
+    "why": "known bug: Bun 1.4.3 refuses for(let.a in foo), although the for-in grammar excludes only a leading let [ token sequence. The unchanged base printer has the same finding; Node accepts the output."
+  }
+]

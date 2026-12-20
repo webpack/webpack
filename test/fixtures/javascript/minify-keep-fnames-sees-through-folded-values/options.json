@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"ecma": 2020,
+		"mangle": false,
+		"keep_fnames": true,
+		"keep_classnames": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "passes": 2 },
+		"ecma": 2020,
+		"mangle": true,
+		"keep_fnames": true,
+		"keep_classnames": true,
+		"behavior": true
+	}
+]

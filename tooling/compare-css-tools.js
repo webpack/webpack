@@ -6,14 +6,15 @@
 "use strict";
 
 // Compare webpack's own CSS parser and printer against the ecosystem's, over
-// real framework stylesheets, in the three stages a tool can be asked for.
+// real framework stylesheets, in the operations its public API supports.
 
 //   node tooling/compare-css-tools.js
 
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 
-// The two printing tables add what the output weighs — raw and under the
+// Printing tables add what the output weighs — raw and under the
 // encodings a CDN serves — and whether it still matches every class it did.
 
 // The run opens with the invariants webpack's own printer owes its output,
@@ -57,19 +58,18 @@ const {
 	tokenStream
 } = require("../test/helpers/syntaxInvariants/css");
 const {
-	STAGES,
 	TreeEvents,
 	agreement,
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	exists,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -85,13 +85,213 @@ const {
 	sweepExitCode,
 	sweepMode,
 	wantedExpectations,
-	wantedRespelling
+	wantedRespelling,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 const ROOT = path.resolve(__dirname, "..");
 const CACHE_NAME = "css-tool-comparison";
 const CACHE = path.join(ROOT, "node_modules/.cache", CACHE_NAME);
 const MODULES = path.join(CACHE, "node_modules");
+/**
+ * Where a css-tree node sits in the source it was parsed from.
+ * @typedef {{ start: { offset: number }, end: { offset: number } }} CssTreeLocation
+ */
+
+/**
+ * Any css-tree node, as far as its source range is read.
+ * @typedef {{ loc: CssTreeLocation }} CssTreeLocated
+ */
+
+/**
+ * A css-tree block: where it sits and what it holds.
+ * @typedef {object} CssTreeBlock
+ * @property {CssTreeLocation} loc where it sits
+ * @property {Iterable<CssTreeNode>} children what it holds
+ */
+
+/**
+ * @typedef {object} CssTreeRule
+ * @property {"Rule"} type its kind
+ * @property {CssTreeLocation} loc where it sits
+ * @property {CssTreeLocated} prelude its selector
+ * @property {CssTreeBlock} block its block
+ */
+
+/**
+ * @typedef {object} CssTreeAtrule
+ * @property {"Atrule"} type its kind
+ * @property {CssTreeLocation} loc where it sits
+ * @property {string} name its name, as written
+ * @property {CssTreeLocated | null} prelude its prelude, if any
+ * @property {CssTreeBlock | null} block its block, if any
+ */
+
+/**
+ * @typedef {object} CssTreeDeclaration
+ * @property {"Declaration"} type its kind
+ * @property {CssTreeLocation} loc where it sits
+ * @property {string} property its name, as written
+ * @property {boolean | string} important `true` for `!important`, else another `!`-ident or false
+ * @property {CssTreeLocated} value its value
+ */
+
+/**
+ * A css-tree node with nothing read off it beyond its range.
+ * @typedef {object} CssTreeOther
+ * @property {"Raw" | "Comment"} type its kind
+ * @property {CssTreeLocation} loc where it sits
+ */
+
+/**
+ * The css-tree nodes a stylesheet, block or declaration list holds.
+ * @typedef {CssTreeRule | CssTreeAtrule | CssTreeDeclaration | CssTreeOther} CssTreeNode
+ */
+
+/**
+ * @typedef {object} CssTreeParseOptions
+ * @property {string=} context what to parse the source as
+ * @property {boolean=} positions whether to record each node's range
+ * @property {number=} offset where the source starts in the whole stylesheet
+ * @property {boolean=} parseValue whether to parse declaration values
+ * @property {boolean=} parseAtrulePrelude whether to parse at-rule preludes
+ * @property {boolean=} parseCustomProperty whether to parse custom property values
+ */
+
+/**
+ * A css-tree tree's root, as parsed.
+ * @typedef {{ children: Iterable<CssTreeNode> }} CssTreeRoot
+ */
+
+/**
+ * The css-tree members this script calls.
+ * @typedef {object} CssTree
+ * @property {(source: string, options?: CssTreeParseOptions) => CssTreeRoot} parse parses a stylesheet
+ * @property {(ast: CssTreeRoot) => string} generate prints a tree
+ * @property {{ decode: (name: string) => string }} ident identifier escapes
+ */
+
+/**
+ * `@adobe/css-tools`' tree, which is only handed back to its own printer.
+ * @typedef {{ type: "stylesheet" }} AdobeStyleSheet
+ */
+
+/**
+ * The `@adobe/css-tools` members this script calls.
+ * @typedef {object} AdobeCssTools
+ * @property {(css: string) => AdobeStyleSheet} parse parses a stylesheet
+ * @property {(ast: AdobeStyleSheet, options?: { compress?: boolean }) => string} stringify prints a tree
+ */
+
+/**
+ * One node of stylis' tree, which is only handed back to its own printer.
+ * @typedef {{ type: string, value: string }} StylisElement
+ */
+
+/**
+ * @typedef {(element: StylisElement, index: number, children: StylisElement[], callback: StylisMiddleware) => string} StylisMiddleware
+ */
+
+/**
+ * The stylis members this script calls.
+ * @typedef {object} Stylis
+ * @property {(css: string) => StylisElement[]} compile parses a stylesheet
+ * @property {(elements: StylisElement[], callback: StylisMiddleware) => string} serialize prints a tree
+ * @property {StylisMiddleware} stringify the printing middleware
+ */
+
+/**
+ * crass' tree, which prints itself.
+ * @typedef {object} CrassStyleSheet
+ * @property {() => string} pretty prints it indented
+ * @property {(options: { o1?: boolean }) => CrassStyleSheet} optimize its minified form
+ * @property {() => string} toString prints it
+ */
+
+/**
+ * The crass members this script calls.
+ * @typedef {{ parse: (css: string) => CrassStyleSheet }} Crass
+ */
+
+/**
+ * The esbuild members this script calls.
+ * @typedef {{ transform: (source: string, options: { loader: "css", minify?: boolean, target?: string[] }) => Promise<{ code: string }> }} Esbuild
+ */
+
+/**
+ * lightningcss' browser versions, as it encodes them.
+ * @typedef {Record<string, number>} LightningTargets
+ */
+
+/**
+ * @typedef {object} LightningTransformOptions
+ * @property {string} filename the stylesheet's name
+ * @property {Uint8Array} code the stylesheet
+ * @property {boolean} minify whether to minify
+ * @property {LightningTargets=} targets the browsers to target
+ */
+
+/**
+ * The lightningcss members this script calls.
+ * @typedef {object} Lightningcss
+ * @property {(options: LightningTransformOptions) => { code: Buffer }} transform prints a stylesheet
+ * @property {(query: string[]) => LightningTargets} browserslistToTargets reads a browserslist query
+ */
+
+/**
+ * @typedef {object} CleanCssOptions
+ * @property {number} level the optimization level
+ * @property {string=} format the output format
+ * @property {true} returnPromise whether `minify` returns a promise
+ */
+
+/**
+ * clean-css, constructed per run, with `returnPromise` set.
+ * @typedef {new (options: CleanCssOptions) => { minify: (css: string) => Promise<{ styles: string }> }} CleanCss
+ */
+
+/**
+ * The csso members this script calls.
+ * @typedef {{ minify: (css: string) => { css: string } }} Csso
+ */
+
+/**
+ * A cssnano preset, as a preset function builds it.
+ * @typedef {{ plugins: [import("postcss").AcceptedPlugin, boolean | Record<string, string | number | boolean>][] }} CssnanoPreset
+ */
+
+/**
+ * The `@tdewolff/minify` members this script calls.
+ * @typedef {{ minify: (mediaType: string, source: string) => string }} TdewolffMinify
+ */
+
+/**
+ * The `@swc/css` members this script calls.
+ * @typedef {{ minifySync: (code: Buffer, options: Record<string, never>) => { code: string } }} SwcCss
+ */
+
+/**
+ * What each comparison package this script loads exports.
+ * @typedef {{
+ * postcss: typeof import("postcss"),
+ * "postcss-selector-parser": typeof import("postcss-selector-parser"),
+ * prettier: typeof import("prettier"),
+ * "css-tree": CssTree,
+ * "@adobe/css-tools": AdobeCssTools,
+ * stylis: Stylis,
+ * crass: Crass,
+ * esbuild: Esbuild,
+ * lightningcss: Lightningcss,
+ * "clean-css": CleanCss,
+ * csso: Csso,
+ * cssnano: import("postcss").PluginCreator<{ preset?: CssnanoPreset }>,
+ * "cssnano-preset-advanced": () => CssnanoPreset,
+ * "@tdewolff/minify": TdewolffMinify,
+ * "@swc/css": SwcCss,
+ * }} CssPackages
+ */
+
+/** @type {PackageLoader<CssPackages>} */
 const load = loaderFor(CACHE);
 
 /**
@@ -335,12 +535,30 @@ const fixtures = () => [
 ];
 
 /** @import { CssPath } from "../lib/css/syntax-parser.js" */
-/** @import { Tool, TreeReader } from "./compare-tools-harness.js" */
+/** @import { PackageLoader, Tool, TreeReader } from "./compare-tools-harness.js" */
 
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack printer",
+		stage: "minify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			return (source) => processor.process(source, options).code;
+		}
+	},
 	{
 		// `process` with no mode walks the whole stylesheet and prints nothing,
 		// which is exactly the parse stage.
@@ -390,15 +608,55 @@ const TOOLS = [
 	},
 	{
 		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const {
+				SourceProcessor: CopyProcessor
+			} = require("../lib/util/SourceProcessor");
+			const { grammar, A } = require("../lib/css/syntax").parser;
+
+			const { tree } = new SourceProcessor().process(source, { tree: true });
+			/** @type {import("../lib/css/syntax").SourceProcessor} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () => copier.process(source, { mode: "copy" }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			return (source) => processor.process(source, { mode: "copy" }).code;
+		}
+	},
+	{
+		name: "webpack",
 		stage: "beautify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("beautify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
 		create: () => (css) =>
 			new SourceProcessor().process(css, { mode: "beautify" }).code
 	},
 	{
-		// postcss keeps every raw it parsed, so its print reproduces the input —
-		// the round-trip floor the other printers are read against.
+		// PostCSS preserves authored spelling and layout in its AST's raw fields.
 		name: "postcss",
-		stage: "beautify",
+		stage: "copy",
+		prepare: (source) => {
+			const tree = load("postcss").parse(source);
+			return { run: () => tree.toString() };
+		},
 		create: () => {
 			const postcss = load("postcss");
 			return (css) => postcss.parse(css).toString();
@@ -457,6 +715,11 @@ const TOOLS = [
 	{
 		name: "@adobe/css-tools",
 		stage: "beautify",
+		prepare: (source) => {
+			const adobe = load("@adobe/css-tools");
+			const tree = adobe.parse(source);
+			return { run: () => adobe.stringify(tree) };
+		},
 		create: () => {
 			const adobe = load("@adobe/css-tools");
 			return (css) => adobe.stringify(adobe.parse(css));
@@ -465,6 +728,10 @@ const TOOLS = [
 	{
 		name: "crass",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("crass").parse(source);
+			return { run: () => tree.pretty() };
+		},
 		create: () => {
 			const crass = load("crass");
 			return (css) => crass.parse(css).pretty();
@@ -475,6 +742,11 @@ const TOOLS = [
 		// weigh a bare round-trip: parse and print, no transform.
 		name: "css-tree",
 		stage: "beautify",
+		prepare: (source) => {
+			const cssTree = load("css-tree");
+			const tree = cssTree.parse(source);
+			return { run: () => cssTree.generate(tree) };
+		},
 		create: () => {
 			const cssTree = load("css-tree");
 			return (css) => cssTree.generate(cssTree.parse(css));
@@ -483,6 +755,11 @@ const TOOLS = [
 	{
 		name: "stylis",
 		stage: "beautify",
+		prepare: (source) => {
+			const stylis = load("stylis");
+			const tree = stylis.compile(source);
+			return { run: () => stylis.serialize(tree, stylis.stringify) };
+		},
 		create: () => {
 			const stylis = load("stylis");
 			return (css) => stylis.serialize(stylis.compile(css), stylis.stringify);
@@ -658,7 +935,7 @@ const TOOLS = [
 			return (css) => crass.parse(css).optimize({ o1: true }).toString();
 		}
 	}
-];
+]);
 
 /**
  * Every class a stylesheet's selectors mention. Both layers are real parsers —
@@ -667,17 +944,20 @@ const TOOLS = [
  * the count wrong: a hex escape may swallow its terminating whitespace, so
  * `.\32 xl` and `.\32xl` are one class, and a `.` inside `[href=".foo"]` is not
  * one at all. The parser resolves both, so equivalent re-spellings compare equal.
- * @param {EXPECTED_ANY} postcss the postcss export
- * @param {EXPECTED_ANY} selectorParser the postcss-selector-parser export
+ * @param {CssPackages["postcss"]} postcss the postcss export
+ * @param {CssPackages["postcss-selector-parser"]} selectorParser the postcss-selector-parser export
  * @param {string} css a stylesheet
  * @returns {Set<string>} the classes it matches on
  */
 const classSelectors = (postcss, selectorParser, css) => {
+	/** @type {Set<string>} */
 	const set = new Set();
-	const collect = selectorParser((/** @type {EXPECTED_ANY} */ root) => {
-		root.walkClasses((/** @type {EXPECTED_ANY} */ node) => set.add(node.value));
+	const collect = selectorParser((root) => {
+		root.walkClasses((node) => {
+			set.add(node.value);
+		});
 	});
-	postcss.parse(css).walkRules((/** @type {EXPECTED_ANY} */ rule) => {
+	postcss.parse(css).walkRules((rule) => {
 		// A selector the parser rejects is not a class source worth guessing at.
 		try {
 			collect.processSync(rule.selector);
@@ -722,7 +1002,7 @@ const startsIdentifier = (name) => {
 };
 
 /**
- * @param {TreeEvents} events the tree so far
+ * @param {InstanceType<typeof TreeEvents>} events the tree so far
  * @param {string} property a declaration's name
  * @param {string} value its value
  * @param {boolean} important whether it carries `!important`
@@ -757,13 +1037,13 @@ const atRuleOf = (name, prelude, block, decode) => {
  * mixing declarations and rules, and reads an at-rule's block as rules alone, so
  * both are read again below.
  * @param {string} css a stylesheet
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const cssTreeTree = (css) => {
 	const cssTree = load("css-tree");
 	const events = new TreeEvents();
 	/**
-	 * @param {EXPECTED_ANY} node a css-tree node
+	 * @param {CssTreeLocated | null} node a css-tree node
 	 * @returns {string} its source
 	 */
 	const source = (node) =>
@@ -774,7 +1054,7 @@ const cssTreeTree = (css) => {
 	 * @param {number} start where to parse from
 	 * @param {number} end where to stop
 	 * @param {string} context what to parse it as
-	 * @returns {EXPECTED_ANY[]} the nodes it holds
+	 * @returns {CssTreeNode[]} the nodes it holds
 	 */
 	const parse = (start, end, context) => [
 		...cssTree.parse(css.slice(start, end), {
@@ -810,7 +1090,7 @@ const cssTreeTree = (css) => {
 				if (
 					i > 0 &&
 					nodes[i].type === "Rule" &&
-					source(nodes[i].prelude).includes(";")
+					source(/** @type {CssTreeRule} */ (nodes[i]).prelude).includes(";")
 				) {
 					at = nodes[i].loc.start.offset;
 					break;
@@ -820,7 +1100,7 @@ const cssTreeTree = (css) => {
 		}
 	};
 	/**
-	 * @param {Iterable<EXPECTED_ANY>} list a css-tree list
+	 * @param {Iterable<CssTreeNode>} list a css-tree list
 	 * @param {boolean} nested whether it is inside a style rule
 	 */
 	const walk = (list, nested) => {
@@ -854,11 +1134,19 @@ const cssTreeTree = (css) => {
 				}
 				events.close(block ? "}" : "");
 			} else if (node.type === "Declaration") {
+				// css-tree stores other `!`-ident suffixes in important as strings,
+				// but only `!important` is a flag; the rest belongs to the value.
+				const important =
+					node.important === true ||
+					(typeof node.important === "string" &&
+						cssTree.ident.decode(node.important).toLowerCase() === "important");
 				declaration(
 					events,
 					node.property,
-					source(node.value),
-					node.important,
+					node.important === false || important
+						? source(node.value)
+						: css.slice(node.value.loc.start.offset, node.loc.end.offset),
+					important,
 					cssTree.ident.decode
 				);
 			} else if (node.type === "Raw") {
@@ -891,7 +1179,7 @@ const cssTreeTree = (css) => {
  * declarations before its nested rules (the parse-css.js model, §5.4.5), so a
  * block's contents are put back in source order, the order a printer keeps.
  * @param {string} css a stylesheet
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const webpackTree = (css) => {
 	/** @type {HeldNode} */
@@ -1003,7 +1291,7 @@ const webpackTree = (css) => {
  * the source wrote it, which postcss keeps in `raws` where a comment cleaned it,
  * and each declaration's name with the IE hack (`_`, `*`) it moves into `raws`.
  * @param {string} css a stylesheet
- * @returns {TreeEvents} what it says
+ * @returns {InstanceType<typeof TreeEvents>} what it says
  */
 const postcssTree = (css) => {
 	const postcss = load("postcss");
@@ -1011,10 +1299,14 @@ const postcssTree = (css) => {
 	const { decode } = load("css-tree").ident;
 	const events = new TreeEvents();
 	/**
-	 * @param {EXPECTED_ANY} parent a postcss container
+	 * @param {import("postcss").Container} parent a postcss container: the root,
+	 * a rule, or an at-rule with a block
 	 */
 	const walk = (parent) => {
-		for (const node of parent.nodes) {
+		// Only the root, rules, and at-rules seen to have `nodes` are walked.
+		for (const node of /** @type {import("postcss").ChildNode[]} */ (
+			parent.nodes
+		)) {
 			if (node.type === "rule") {
 				const prelude = comparedText(
 					node.raws.selector ? node.raws.selector.raw : node.selector
@@ -1033,7 +1325,7 @@ const postcssTree = (css) => {
 				declaration(
 					events,
 					/** @type {RegExpExecArray} */ (
-						/[^\s;]*$/.exec(node.raws.before)
+						/[^\s;]*$/.exec(/** @type {string} */ (node.raws.before))
 					)[0] + node.prop,
 					node.raws.value ? node.raws.value.raw : node.value,
 					Boolean(node.important),
@@ -1388,71 +1680,35 @@ const main = async () => {
 				input.brotli
 			)} brotli, ${kb(input.zstd)} zstd), ${before.size} classes\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) continue;
-
-			const tools = TOOLS.filter(
-				(tool) => tool.stage === stage && wantedTool(tool.name)
-			);
-			if (tools.length === 0) continue;
-			process.stdout.write(
-				stage === "parse"
-					? `  ${"parse".padEnd(26)}${"ms".padStart(8)}${"cpu".padStart(
-							7
-						)}${"peak".padStart(9)}   agrees with ${REFERENCE_PARSER}\n`
-					: `  ${stage.padEnd(26)}${"out".padStart(10)}${"gzip".padStart(
-							9
-						)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-							9
-						)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-							8
-						)}${"2nd".padStart(7)}   lost\n`
-			);
-			for (const tool of tools) {
-				const result = await measureInWorker(__filename, stage, tool.name, css);
-				if ("error" in result) {
-					// A tool rejecting the stylesheet outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(26)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(26) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agrees(tool.name)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const code = /** @type {string} */ (result.code);
-				const after = classSelectors(postcss, selectorParser, code);
-				const lost = [...before].filter((name) => !after.has(name));
-				const notices = noticesBefore - legalNotices(code);
-				const out = await compress(Buffer.from(code));
-				process.stdout.write(
-					`  ${
-						tool.name.padEnd(26) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${lossColumn(lost.length, lost.slice(0, 3), notices)}\n`
-				);
-				process.stdout.write(formatProfile(result));
+		const tools = comparisonTools(
+			TOOLS.filter((tool) => wantedStage(tool.stage) && wantedTool(tool.name))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader(REFERENCE_PARSER));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, css);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
+				continue;
 			}
+			if (stage === "parse") {
+				process.stdout.write(
+					await comparisonRow(tool, result, await agrees(tool.name))
+				);
+				continue;
+			}
+			const code = /** @type {string} */ (result.code);
+			const after = classSelectors(postcss, selectorParser, code);
+			const lost = [...before].filter((name) => !after.has(name));
+			const notices = noticesBefore - legalNotices(code);
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					lossColumn(lost.length, lost.slice(0, 3), notices)
+				)
+			);
 		}
 	}
 };
@@ -1473,7 +1729,7 @@ const reportInvariantsOnly = async () => {
 // it is named, so reading the dispatch is reading the whole table. `--setup`
 // installs the fixtures and stops, without paying for the comparison.
 const RUNNERS = new Map(
-	/** @type {[string, () => Promise<unknown>][]} */ ([
+	/** @type {[string, () => Promise<void>][]} */ ([
 		["--measure", measure.bind(null, TOOLS)],
 		["--setup", setup],
 		["--invariants", reportInvariantsOnly]
@@ -1483,7 +1739,7 @@ const RUNNERS = new Map(
 /**
  * Runs the entry point the mode names, defaulting to the whole comparison.
  * @param {string=} mode which entry point to run
- * @returns {Promise<unknown>} what that entry point resolves to
+ * @returns {Promise<void>} what that entry point resolves to
  */
 const runMode = (mode = "") => (RUNNERS.get(mode) || main)();
 

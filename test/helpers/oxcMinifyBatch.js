@@ -5,14 +5,16 @@
 
 const fs = require("fs");
 
-/** @type {{ filename: string, input: string, options: Record<string, unknown> }[]} */
+/** @import { MinifyOptions } from "oxc-minify" */
+
+/** @type {{ filename: string, input: string, options: MinifyOptions }[]} */
 const jobs = JSON.parse(fs.readFileSync(0, "utf8"));
 // oxc-minify is an ES module, which `require` cannot load on every Node.
 // eslint-disable-next-line no-new-func
 const importModule = new Function("specifier", "return import(specifier)");
 importModule("oxc-minify").then(
 	/**
-	 * @param {{ minifySync: (filename: string, code: string, options: Record<string, unknown>) => { code: string, errors: unknown[] } }} oxc oxc-minify
+	 * @param {typeof import("oxc-minify")} oxc oxc-minify
 	 */
 	({ minifySync }) => {
 		process.stdout.write(

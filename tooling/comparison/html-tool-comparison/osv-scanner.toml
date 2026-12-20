@@ -1,0 +1,5 @@
+# Advisories with no fix reachable from package-lock.json; review when a dependency updates.
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch 10 has no patched release, and glob 13 still requires it. Comparison tooling only; only js-beautify's command line globs, and tooling/compare-html-tools.js calls its library API."

@@ -1,14 +1,19 @@
 "use strict";
 
-/** @import { EmbeddedSourceRenderer } from "../../lib/html/syntax-parser.js" */
 /** @import { BuiltinEmbeddedRendererOptions } from "../../lib/html/builtinEmbeddedRenderer.js" */
 
-/** @import { AsyncEmbeddedSourceRenderer } from "../../lib/html/htmlMinify.js" */
+/** @import { AsyncEmbeddedSourceRenderer, EmbeddedSourceResult } from "../../lib/html/htmlMinify.js" */
+
+/**
+ * The JSON options a renderer's name comes with: `builtin` reads the CSS
+ * minifier's options, `answers` an answer by `type/as` or `type`.
+ * @typedef {BuiltinEmbeddedRendererOptions & Record<string, string | EmbeddedSourceResult>} RendererOptions
+ */
 
 /**
  * A renderer a fixture's `options.json` names, since JSON holds no function.
  * @typedef {object} NamedRenderer
- * @property {(options: EXPECTED_ANY, log: string[]) => EmbeddedSourceRenderer} make builds it from the JSON options the name came with, writing what it is offered to `log` where it records
+ * @property {(options: RendererOptions, log: string[]) => AsyncEmbeddedSourceRenderer} make builds it from the JSON options the name came with, writing what it is offered to `log` where it records
  * @property {boolean=} records whether the print's snapshot also holds `log`
  */
 
@@ -63,7 +68,7 @@ const RENDERERS = {
 const SPEC_KEYS = new Set(["name", "options", "async"]);
 
 /**
- * @param {string | { name: string, options?: BuiltinEmbeddedRendererOptions, async?: boolean }} given a renderer's name, or its name with its options and, under `async`, its answer wrapped in a Promise
+ * @param {string | { name: string, options?: RendererOptions, async?: boolean }} given a renderer's name, or its name with its options and, under `async`, its answer wrapped in a Promise
  * @param {string[]} log where a recording renderer writes its offers
  * @returns {{ render: AsyncEmbeddedSourceRenderer, records: boolean }} the renderer, and whether its log is snapshotted
  */

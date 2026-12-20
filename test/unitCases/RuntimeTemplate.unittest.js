@@ -9,50 +9,48 @@ const testDirectory = path.resolve(__dirname, "..");
  * @import {
  * 	OutputNormalizedWithDefaults as OutputOptions
  * } from "../../lib/config/defaults"
+ * @import Compilation from "../../lib/Compilation"
  */
+
+/**
+ * @param {{ environment: Partial<OutputOptions["environment"]>, globalObject?: string }} outputOptions the output options the tested methods read
+ * @returns {RuntimeTemplate} a runtime template over a compilation that holds only these options
+ */
+const createRuntimeTemplate = (outputOptions) => {
+	const compilation = /** @type {Compilation} */ ({
+		options: { output: outputOptions, optimization: {} }
+	});
+	return new RuntimeTemplate(
+		compilation,
+		compilation.options.output,
+		new RequestShortener(testDirectory)
+	);
+};
 
 describe("RuntimeTemplate.concatenation", () => {
 	it("no args", () => {
-		const runtimeTemplate = new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { templateLiteral: false } })
-			),
-			new RequestShortener(testDirectory)
-		);
+		const runtimeTemplate = createRuntimeTemplate({
+			environment: { templateLiteral: false }
+		});
 		expect(runtimeTemplate.concatenation()).toBe('""');
 	});
 
 	it("1 arg", () => {
-		const runtimeTemplate = new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { templateLiteral: false } })
-			),
-			new RequestShortener(testDirectory)
-		);
+		const runtimeTemplate = createRuntimeTemplate({
+			environment: { templateLiteral: false }
+		});
 		expect(
 			runtimeTemplate.concatenation({
-				expr: /** @type {string} */ (/** @type {unknown} */ (1))
+				expr: "1"
 			})
 		).toBe('"" + 1');
 		expect(runtimeTemplate.concatenation("str")).toBe('"str"');
 	});
 
 	it("es5", () => {
-		const runtimeTemplate = new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { templateLiteral: false } })
-			),
-			new RequestShortener(testDirectory)
-		);
+		const runtimeTemplate = createRuntimeTemplate({
+			environment: { templateLiteral: false }
+		});
 
 		expect(
 			runtimeTemplate.concatenation({ expr: "__webpack__.p" }, "str/a")
@@ -66,61 +64,74 @@ describe("RuntimeTemplate.concatenation", () => {
 		).toBe('"" + __webpack__.p + str.a + "str"');
 		expect(
 			runtimeTemplate.concatenation("a", "b", {
-				expr: /** @type {string} */ (/** @type {unknown} */ (1))
+				expr: "1"
 			})
 		).toBe('"a" + "b" + 1');
-		expect(
-			runtimeTemplate.concatenation(
-				"a",
-				{ expr: /** @type {string} */ (/** @type {unknown} */ (1)) },
-				"b"
-			)
-		).toBe('"a" + 1 + "b"');
+		expect(runtimeTemplate.concatenation("a", { expr: "1" }, "b")).toBe(
+			'"a" + 1 + "b"'
+		);
 	});
 
 	describe("es6", () => {
-		const runtimeTemplate = new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { templateLiteral: true } })
-			),
-			new RequestShortener(testDirectory)
-		);
+		const runtimeTemplate = createRuntimeTemplate({
+			environment: { templateLiteral: true }
+		});
 
 		it("should prefer shorten variant #1", () => {
 			expect(
-				runtimeTemplate.concatenation(
-					{ expr: /** @type {string} */ (/** @type {unknown} */ (1)) },
-					"a",
-					{ expr: /** @type {string} */ (/** @type {unknown} */ (2)) }
-				)
+				runtimeTemplate.concatenation({ expr: "1" }, "a", { expr: "2" })
 			).toBe('1 + "a" + 2');
 		});
 
 		it("should prefer shorten variant #2", () => {
 			expect(
-				runtimeTemplate.concatenation(
-					{ expr: /** @type {string} */ (/** @type {unknown} */ (1)) },
-					"a",
-					{ expr: /** @type {string} */ (/** @type {unknown} */ (2)) },
-					"b"
-				)
+				runtimeTemplate.concatenation({ expr: "1" }, "a", { expr: "2" }, "b")
 			).toBe('1 + "a" + 2 + "b"');
 		});
 
 		it("should prefer shorten variant #3", () => {
 			/* eslint-disable no-template-curly-in-string */
-			expect(
-				runtimeTemplate.concatenation(
-					"a",
-					{ expr: /** @type {string} */ (/** @type {unknown} */ (1)) },
-					"b"
-				)
-			).toBe("`a${1}b`");
+			expect(runtimeTemplate.concatenation("a", { expr: "1" }, "b")).toBe(
+				"`a${1}b`"
+			);
 			/* eslint-enable */
 		});
+
+		it("should escape what ends or interpolates a template literal", () => {
+			/* eslint-disable no-template-curly-in-string */
+			const code = runtimeTemplate.concatenation(
+				"a`\\${x}",
+				{ expr: "1" },
+				"b"
+			);
+			expect(code).toBe("`a\\`\\\\\\${x}${1}b`");
+			expect(/** @type {string} */ (eval(code))).toBe("a`\\${x}1b");
+			/* eslint-enable */
+		});
+
+		it("should not open a substitution across adjacent strings", () => {
+			/* eslint-disable no-template-curly-in-string */
+			const code = runtimeTemplate.concatenation(
+				"a",
+				{ expr: "1" },
+				"$",
+				"{x}",
+				{ expr: "2" },
+				"b"
+			);
+			expect(/** @type {string} */ (eval(code))).toBe("a1${x}2b");
+			/* eslint-enable */
+		});
+	});
+
+	it("should escape U+2028 and U+2029 in string literals", () => {
+		const runtimeTemplate = createRuntimeTemplate({
+			environment: { templateLiteral: false }
+		});
+		expect(runtimeTemplate.concatenation("a\u2028")).toBe('"a\\u2028"');
+		expect(runtimeTemplate.concatenation({ expr: "p" }, "b\u2029")).toBe(
+			'p + "b\\u2029"'
+		);
 	});
 });
 
@@ -130,15 +141,7 @@ describe("RuntimeTemplate.optionalChaining", () => {
 	 * @returns {RuntimeTemplate} runtime template
 	 */
 	const create = (optionalChaining) =>
-		new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { optionalChaining } })
-			),
-			new RequestShortener(testDirectory)
-		);
+		createRuntimeTemplate({ environment: { optionalChaining } });
 
 	it("uses optional chaining when supported", () => {
 		const runtimeTemplate = create(true);
@@ -172,17 +175,9 @@ describe("RuntimeTemplate.method", () => {
 	 * @returns {RuntimeTemplate} runtime template
 	 */
 	const create = (methodShorthand, arrowFunction) =>
-		new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({
-					environment: { methodShorthand, arrowFunction }
-				})
-			),
-			new RequestShortener(testDirectory)
-		);
+		createRuntimeTemplate({
+			environment: { methodShorthand, arrowFunction }
+		});
 
 	it("uses method shorthand when supported", () => {
 		const runtimeTemplate = create(true, true);
@@ -211,16 +206,7 @@ describe("RuntimeTemplate.objectHasOwn", () => {
 	 * @param {boolean} hasOwn whether the environment supports `Object.hasOwn`
 	 * @returns {RuntimeTemplate} runtime template
 	 */
-	const create = (hasOwn) =>
-		new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { hasOwn } })
-			),
-			new RequestShortener(testDirectory)
-		);
+	const create = (hasOwn) => createRuntimeTemplate({ environment: { hasOwn } });
 
 	it("uses Object.hasOwn when supported", () => {
 		expect(create(true).objectHasOwn("obj", "prop")).toBe(
@@ -241,15 +227,7 @@ describe("RuntimeTemplate.assignOr", () => {
 	 * @returns {RuntimeTemplate} runtime template
 	 */
 	const create = (logicalAssignment) =>
-		new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ environment: { logicalAssignment } })
-			),
-			new RequestShortener(testDirectory)
-		);
+		createRuntimeTemplate({ environment: { logicalAssignment } });
 
 	it("uses ||= when supported", () => {
 		expect(create(true).assignOr("scope[name]", "{}")).toBe(
@@ -270,15 +248,7 @@ describe("RuntimeTemplate.globalObject", () => {
 	 * @returns {string} what the runtime reads the global object as
 	 */
 	const globalObjectOf = (globalObject) =>
-		new RuntimeTemplate(
-			/** @type {import("../../lib/Compilation")} */ (
-				/** @type {unknown} */ (undefined)
-			),
-			/** @type {OutputOptions} */ (
-				/** @type {unknown} */ ({ globalObject, environment: {} })
-			),
-			new RequestShortener(testDirectory)
-		).globalObject;
+		createRuntimeTemplate({ globalObject, environment: {} }).globalObject;
 
 	it("keeps an identifier or a call in any letter case", () => {
 		expect(globalObjectOf("Self")).toBe("Self");

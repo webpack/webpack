@@ -54,9 +54,7 @@ describe("Error.captureStackTrace in a test file", () => {
 					title: "failure"
 				})
 			],
-			/** @type {import("@jest/types").Config.ProjectConfig} */ (
-				/** @type {unknown} */ ({ rootDir: __dirname, testMatch: [] })
-			),
+			{ rootDir: __dirname, testMatch: [] },
 			{ noStackTrace: false }
 		);
 		const text = String(rendered).replace(

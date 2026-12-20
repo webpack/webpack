@@ -17,5 +17,6 @@ module.exports = {
 		// page out of quirks mode.
 		expect(html.startsWith("\u{FEFF}<!doctype html>")).toBe(true);
 		expect(html).toContain("<title>byte order mark</title>");
+		expect(html).toContain("<style>\uFEFFa{color:red}</style>");
 	}
 };

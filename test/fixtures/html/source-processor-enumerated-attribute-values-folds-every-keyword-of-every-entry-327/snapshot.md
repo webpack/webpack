@@ -1,0 +1,40 @@
+## tokenizes: tokens
+
+```
+attr[7,11|13,23|12,13|23,24]" open[0,25|1,6] end=25
+```
+
+## parses: tree
+
+```
+Document[0,25]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Element[0,25] name="track" selfClosing name[1,6] content[25,25] startTag[0,25]
+        attributes: Attribute[7,24] name="kind" value="ZzCustomZz" name[7,11] value[13,23]
+```
+
+## parses: errors
+
+```
+warning[0,25]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<track kind="ZzCustomZz" />
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<track kind=ZzCustomZz>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<track kind="ZzCustomZz">
+```

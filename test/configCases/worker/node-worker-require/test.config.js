@@ -13,7 +13,9 @@ module.exports = {
 			"utf8"
 		);
 
-		if (!/require\(\) chunk loading for javascript/.test(workerCode)) {
+		// a minimizer drops the runtime module's banner comment, so match its code
+		const loader = /\.f\.require\s*=[\s\S]*?require\(["'`]\.\/["'`]\s*\+/;
+		if (!loader.test(workerCode)) {
 			throw new Error(
 				"require was not found in the worker code for loading async chunks"
 			);

@@ -79,6 +79,6 @@ it("should percent-encode the query of an asset url in a resource hint", () => {
 
 it("should percent-encode a chunk name in a url of html exported to js", () => {
 	const app = read("app.mjs");
-	expect(app).toContain("src='fragment%27%20data-x=%274.mjs'");
+	expect(app).toMatch(/src=(['"]?)fragment%27%20data-x=%274\.mjs\1[\s>]/);
 	expect(app).not.toContain("data-x='4");
 });

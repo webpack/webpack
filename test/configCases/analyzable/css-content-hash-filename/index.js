@@ -18,12 +18,11 @@ it("should bake a specifier that is a file on disk", () => {
 		path.join(__STATS__.outputPath, "main.mjs"),
 		"utf8"
 	);
-	// Needle built at runtime so it is not a source string literal here.
-	const importMap = `${"chunkImports"} = {`;
+	const importMap = /\bchunkImports = \{/;
 
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	const specifier = /import\((?:\/\*[^*]*\*\/\s*)?"([^"]+)"\)/.exec(
-		bundle.slice(bundle.indexOf(importMap))
+		bundle.slice(bundle.search(importMap))
 	);
 
 	expect(specifier).not.toBe(null);
@@ -34,5 +33,9 @@ it("should bake a specifier that is a file on disk", () => {
 		true
 	);
 
-	for (const decoy of DECOYS) expect(bundle).toContain(decoy);
+	for (const decoy of DECOYS) {
+		expect(bundle).toContain(
+			decoy.replace("@@webpack", "@\\u0040webpack")
+		);
+	}
 });

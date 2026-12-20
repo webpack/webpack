@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"removeImpliedTags": "all"
+		"removeImpliedTags": "all",
+		"behavior": true
 	}
 ]

@@ -5,7 +5,8 @@
 	{
 		"mode": "minify",
 		"removeImpliedTags": "all",
-		"collapseWhitespace": "all"
+		"collapseWhitespace": "all",
+		"behavior": true
 	},
 	{
 		"mode": "minify"

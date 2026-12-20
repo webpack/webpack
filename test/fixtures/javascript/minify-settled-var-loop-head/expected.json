@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The folds change character frequencies used to choose the remaining binding names."
+	},
+	{
+		"relation": "second pass",
+		"contains": ";for(o=1;o<3;o++)console.log(o)}}());",
+		"presets": [
+			"default"
+		],
+		"why": "Collapsing the shadowed loop declaration exposes its lexical initializer after declaration joining has finished."
+	}
+]

@@ -2,10 +2,10 @@
 
 const path = require("path");
 
-/** @import { Configuration, Compiler, Watching } from "../../../.." */
+/** @import { Configuration, ConfigurationEnv, Compiler, Watching } from "../../../.." */
 
 /**
- * @param {Record<string, unknown> | undefined} _env environment
+ * @param {ConfigurationEnv | undefined} _env environment
  * @param {{ srcPath: string }} paths fixture paths
  * @returns {Configuration[]} watch configurations
  */
@@ -28,15 +28,17 @@ module.exports = (_env, { srcPath }) =>
 						const watching = compiler.watching;
 						expect(watching).toBeDefined();
 						expect(closed).toBe(0);
-						await new Promise((resolve, reject) => {
-							/** @type {Watching} */
-							(watching).close((error) => {
-								// The hook has run by the time the callback does.
-								expect(closed).toBe(1);
-								if (error) reject(error);
-								else resolve(undefined);
-							});
-						});
+						await /** @type {Promise<void>} */ (
+							new Promise((resolve, reject) => {
+								/** @type {Watching} */
+								(watching).close((error) => {
+									// The hook has run by the time the callback does.
+									expect(closed).toBe(1);
+									if (error) reject(error);
+									else resolve(undefined);
+								});
+							})
+						);
 						expect(compiler.watchMode).toBe(false);
 						expect(compiler.watching).toBeUndefined();
 					};

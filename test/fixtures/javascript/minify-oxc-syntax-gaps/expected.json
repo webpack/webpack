@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "u=10;return[7,n,t[0],r.built,u]",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one-pass value analysis does not publish a constant assigned after its declaration, so another pass folds the later reads"
 	}
 ]

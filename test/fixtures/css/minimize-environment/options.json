@@ -1,13 +1,12 @@
 [
 	{
-		"print": "cssMinify",
+		"mode": "minify",
 		"environment": {
 			"browsers": [
 				"chrome 50"
-			],
-			"vendorPrefixes": true
+			]
 		},
-		"svg": false,
-		"extractComments": false
+		"declareCharset": true,
+		"behavior": true
 	}
 ]

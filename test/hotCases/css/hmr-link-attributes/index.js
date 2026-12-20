@@ -33,14 +33,14 @@ it("should preserve stylesheet attributes and disabled state across hot updates"
 	original.setAttribute("data-hook", "old");
 	original.setAttribute("disabled", "");
 	original.sheet.disabled = true;
-	expect(original.sheet.css).toContain("color: red;");
+	expect(original.sheet.css).toMatch(/color:\s*red\b/);
 
 	await rebuild();
 	await module.hot.check(false);
 	const replacement = [...document.getElementsByTagName("link")].find(link => link !== original);
 	expect(replacement).toBeDefined();
 	expect(replacement.href).toContain("?hmr=");
-	expect(replacement.sheet.css).toContain("color: blue;");
+	expect(replacement.sheet.css).toMatch(/color:\s*blue\b/);
 	for (const [name, value] of Object.entries(attributes)) {
 		expect(replacement.getAttribute(name)).toBe(value);
 	}
@@ -66,7 +66,7 @@ it("should preserve stylesheet attributes and disabled state across hot updates"
 	await module.hot.check(true);
 	const disabledSheet = document.getElementsByTagName("link")[0];
 	expect(disabledSheet).not.toBe(replacement);
-	expect(disabledSheet.sheet.css).toContain("color: green;");
+	expect(disabledSheet.sheet.css).toMatch(/color:\s*green\b/);
 	expect(disabledSheet.getAttribute("media")).toBeUndefined();
 	expect(disabledSheet.getAttribute("disabled")).toBeUndefined();
 	expect(disabledSheet.getAttribute("nonce")).toBe("updated-nonce");
@@ -81,7 +81,7 @@ it("should preserve stylesheet attributes and disabled state across hot updates"
 	await module.hot.apply();
 	const enabled = document.getElementsByTagName("link")[0];
 	expect(enabled).not.toBe(disabledSheet);
-	expect(enabled.sheet.css).toContain("color: yellow;");
+	expect(enabled.sheet.css).toMatch(/color:\s*(?:yellow|#ff0)\b/);
 	expect(enabled.getAttribute("media")).toBe("");
 	expect(enabled.getAttribute("disabled")).toBe("disabled");
 	expect(enabled.getAttribute("nonce")).toBe("updated-nonce");

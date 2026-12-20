@@ -61,7 +61,7 @@ this natively today; the map webpack already computes makes it a few lines.
 
 const fs = require("fs");
 
-/** @import { Compiler } from "webpack" */
+/** @import { Compiler, NormalModule, Configuration } from "webpack" */
 
 /**
  * Renders a CSS module's export map into a `.d.ts`, using the object form that
@@ -112,14 +112,12 @@ class CssModuleTypesPlugin {
 					},
 					() => {
 						for (const module of compilation.modules) {
-							const cssData =
-								/** @type {{ exports?: Map<string, string> }=} */
-								(module.buildInfo && module.buildInfo.cssData);
+							/** @type {{ exports?: Map<string, string> }=} */
+							const cssData = module.buildInfo && module.buildInfo.cssData;
 							if (!cssData || !cssData.exports || cssData.exports.size === 0) {
 								continue;
 							}
-							const { resource } =
-								/** @type {import("webpack").NormalModule} */ (module);
+							const { resource } = /** @type {NormalModule} */ (module);
 							fs.writeFileSync(`${resource}.d.ts`, toDts(cssData.exports));
 						}
 					}
@@ -129,7 +127,7 @@ class CssModuleTypesPlugin {
 	}
 }
 
-/** @type {import("webpack").Configuration} */
+/** @type {Configuration} */
 const config = {
 	output: {
 		uniqueName: "app"
@@ -170,7 +168,7 @@ module.exports = config;
 /*! export large [provided] [no usage info] [missing usage info prevents renaming] */
 /*! export main [provided] [no usage info] [missing usage info prevents renaming] */
 /*! other exports [not provided] [no usage info] */
-/*! runtime requirements: __webpack_require__.r, module, has css modules, __webpack_require__.* */
+/*! runtime requirements: module, __webpack_require__.r, has css modules, __webpack_require__.* */
 (module, __unused_webpack_exports, __webpack_require__) {
 
 __webpack_require__.r(module.exports = {
@@ -250,7 +248,7 @@ __webpack_require__.r(module.exports = {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -272,8 +270,8 @@ __webpack_require__.r(module.exports = {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -303,7 +301,6 @@ __webpack_require__.r(module.exports = {
 /******/ 		var loadingAttribute = "data-webpack-loading";
 /******/ 		var loadStylesheet = (chunkId, url, done) => {
 /******/ 			var link, needAttach, key = "chunk-" + chunkId;
-/******/ 		
 /******/ 			var links = document.getElementsByTagName("link");
 /******/ 			for(var i = 0; i < links.length; i++) {
 /******/ 				var l = links[i];
@@ -574,7 +571,7 @@ body {
 ## production
 
 ```javascript
-@import url(https://fonts.googleapis.com/css?family=Open+Sans);.img{background:url(dist/89a353e9c515885abd8e.png);width:150px;height:150px}body{background:red;font-family:Open Sans}:root{--QRIlVD:72px}.zI6JBT{color:#00008b;font-size:var(--QRIlVD)}@media (min-width:1024px){.zI6JBT{color:green}}@supports (display:grid){.zI6JBT{display:grid}}
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);.img{background:url(dist/89a353e9c515885abd8e.png);width:150px;height:150px}body{background:red;font-family:Open Sans}:root{--QRIlVD:72px}.zI6JBT{color:#00008b;font-size:var(--QRIlVD)}@media (min-width:1024px){.zI6JBT{color:green}}@supports(display:grid){.zI6JBT{display:grid}}
 ```
 
 # dist/1.output.css
@@ -652,17 +649,17 @@ app, so scoping would break them): `@layer` and `@page` names,
 ## Unoptimized
 
 ```
-assets by path *.js 14.9 KiB
-  asset output.js 14.5 KiB [emitted] (name: main)
+assets by path *.js 15 KiB
+  asset output.js 14.6 KiB [emitted] (name: main)
   asset 1.output.js 374 bytes [emitted]
 assets by path *.css 1.16 KiB
   asset output.css 1.04 KiB [emitted] (name: main)
   asset 1.output.css 125 bytes [emitted]
 asset 89a353e9c515885abd8e.png 14.6 KiB [emitted] [immutable] [from: images/file.png] (auxiliary name: main)
-Entrypoint main 15.6 KiB (14.6 KiB) = output.js 14.5 KiB output.css 1.04 KiB 1 auxiliary asset
-chunk (runtime: main) output.js, output.css (main) 259 bytes (javascript) 14.6 KiB (asset) 42 bytes (asset-url) 454 bytes (css) 42 bytes (css-import) 8.47 KiB (runtime) [entry] [rendered]
+Entrypoint main 15.6 KiB (14.6 KiB) = output.js 14.6 KiB output.css 1.04 KiB 1 auxiliary asset
+chunk (runtime: main) output.js, output.css (main) 259 bytes (javascript) 14.6 KiB (asset) 42 bytes (asset-url) 454 bytes (css) 42 bytes (css-import) 8.54 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 8.47 KiB 9 modules
+  runtime modules 8.54 KiB 9 modules
   dependent modules 14.6 KiB (asset) 42 bytes (asset-url) 454 bytes (css) 78 bytes (javascript) 42 bytes (css-import) [dependent] 6 modules
   ./example.js 181 bytes [built] [code generated]
     [no exports]
@@ -680,17 +677,17 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-assets by path *.js 3.07 KiB
-  asset output.js 2.95 KiB [emitted] [minimized] (name: main)
+assets by path *.js 3.21 KiB
+  asset output.js 3.1 KiB [emitted] [minimized] (name: main)
   asset 822.output.js 120 bytes [emitted] [minimized]
-assets by path *.css 357 bytes
-  asset output.css 341 bytes [emitted] [minimized] (name: main)
+assets by path *.css 356 bytes
+  asset output.css 340 bytes [emitted] [minimized] (name: main)
   asset 822.output.css 16 bytes [emitted] [minimized]
 asset 89a353e9c515885abd8e.png 14.6 KiB [emitted] [immutable] [from: images/file.png] (auxiliary name: main)
-Entrypoint main 3.28 KiB (14.6 KiB) = output.js 2.95 KiB output.css 341 bytes 1 auxiliary asset
-chunk (runtime: main) output.js, output.css (main) 425 bytes (javascript) 14.6 KiB (asset) 42 bytes (asset-url) 454 bytes (css) 42 bytes (css-import) 8.29 KiB (runtime) [entry] [rendered]
+Entrypoint main 3.43 KiB (14.6 KiB) = output.js 3.1 KiB output.css 340 bytes 1 auxiliary asset
+chunk (runtime: main) output.js, output.css (main) 425 bytes (javascript) 14.6 KiB (asset) 42 bytes (asset-url) 454 bytes (css) 42 bytes (css-import) 8.37 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 8.29 KiB 8 modules
+  runtime modules 8.37 KiB 8 modules
   dependent modules 14.6 KiB (asset) 42 bytes (asset-url) 79 bytes (css) 42 bytes (css-import) [dependent] 3 modules
   cacheable modules 425 bytes (javascript) 375 bytes (css)
     ./example.js + 4 modules 366 bytes [built] [code generated]

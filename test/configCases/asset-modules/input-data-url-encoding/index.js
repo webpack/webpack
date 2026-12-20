@@ -41,3 +41,11 @@ it("should keep the original encoding next to a bare %", () => {
 		"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%25'/%3e"
 	);
 });
+
+it("should preserve each byte when emitting a non-base64 data URL", () => {
+	const url = new URL(
+		"data:application/octet-stream;base64,Qf9CAColw6l+",
+		import.meta.url
+	);
+	expect(url.href).toBe("data:application/octet-stream,A%FFB%00%2a%25%C3%A9~");
+});

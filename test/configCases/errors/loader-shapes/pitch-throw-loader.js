@@ -1,11 +1,13 @@
 "use strict";
 
 /** @type {import("../../../../").LoaderDefinition} */
-module.exports = function loader(source) {
+const loader = function loader(source) {
 	return source;
 };
 
 /** @type {import("../../../../").PitchLoaderDefinitionFunction} */
-module.exports.pitch = function pitch() {
+loader.pitch = function pitch() {
 	throw new Error("thrown from pitch");
 };
+
+module.exports = loader;

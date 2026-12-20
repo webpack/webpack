@@ -1,0 +1,6 @@
+.a,.b { color:red; }
+.module :global(.value),.module :local(.other) { color:blue; }
+.parent { &,> * { color:red; } }
+:has(+ img),:has(+ img) {}
+@keyframes fade { from,50%,to { opacity:1; } }
+.escaped\,name,[data-value="a,b"],:is(.a,.b) { color:red; }

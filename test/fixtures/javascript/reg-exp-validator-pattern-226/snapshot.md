@@ -1,0 +1,25 @@
+## tokenizes: tokens
+
+```
+error[1,11]:invalid-regular-expression end=1
+```
+
+## parses: tree
+
+```
+Program[0,12] sourceType="module"
+  body: ExpressionStatement[0,12]
+    expression: Literal[0,11] raw="/[[a-z]]]/v"
+```
+
+## parses: errors
+
+```
+warning[1,11]:invalid-regular-expression
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Invalid regular expression: /[[a-z]]]/: Lone quantifier brackets (1:1)
+```

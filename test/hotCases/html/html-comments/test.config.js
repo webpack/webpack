@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case reads the comments webpack keeps in the page.
+	unminified: true,
 	env: "jsdom",
 	moduleScope(scope) {
 		scope.window.location.reload = () => {

@@ -1,0 +1,5 @@
+@value bridge from "./bridge.module.css";
+
+.bridge-consumer {
+	width: bridge;
+}

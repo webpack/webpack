@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "!==\"TSExternalModuleReference\";node.type!==\"ImportExpression\"&&node.ty",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread negated condition retains comparison results until another pass keeps only required evaluations"
+  }
+]

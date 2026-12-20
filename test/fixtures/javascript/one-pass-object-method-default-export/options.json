@@ -1,7 +1,9 @@
 [
 	{
 		"mode": "minify",
-		"compress": { "toplevel": true },
+		"compress": {
+			"toplevel": true
+		},
 		"mangle": false,
 		"module": true
 	}

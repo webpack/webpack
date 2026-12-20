@@ -1,0 +1,7 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "pure_funcs": ["debug"], "toplevel": true },
+		"mangle": false
+	}
+]

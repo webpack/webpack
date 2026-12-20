@@ -1,13 +1,14 @@
 "use strict";
 
-/** @import { FileCacheOptions, Configuration, Compiler, Stats, StatsModule } from "../../" */
-/** @import { TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
+/** @import { FileCacheOptions, Configuration, Compilation, Compiler, Stats, StatsCompilation, StatsError, StatsModule } from "../../" */
+/** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
+/** @import { ModuleExports, ModuleScope, Target, TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
 /** @import { Subject } from "../helpers/ecmaConformance.js" */
 /** @import { Subject as AnalyzableConformanceSubject } from "../helpers/analyzableConformance.js" */
 
 require("../helpers/warmup-webpack");
 
-/** @typedef {Record<string, EXPECTED_ANY>} Env */
+
 /** @typedef {{ testPath: string }} TestOptions */
 /**
  * @typedef {object} SuiteConfig
@@ -20,13 +21,14 @@ require("../helpers/warmup-webpack");
  * @property {number=} timeout
  * @property {number=} compileTimeout the least time each compile of the case gets, for a case a slow runtime takes past the defaults
  * @property {boolean=} noTests
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  * @property {boolean=} ecmaConformance hold every emitted asset to `output.environment`, not only webpack's runtime modules — the case's own sources must then stay within it too
  * @property {RegExp[]=} ecmaConformanceExpected findings the case declares deliberate, each with the reason next to it; an entry that stops matching fails the case
  * @property {RegExp[]=} analyzableConformanceExpected ESM output a foreign bundler cannot follow that the case declares deliberate, each with the reason next to it; an entry that stops matching fails the case
  * @property {boolean=} restrictEnvironment run the bundle in a realm that really lacks what `output.environment` says the target lacks
  * @property {(() => void)=} beforeExecute
  * @property {((options: Configuration) => void)=} afterExecute
- * @property {((scope: EXPECTED_ANY, options: Configuration, target: EXPECTED_ANY) => void)=} moduleScope
+ * @property {((scope: ModuleScope, options: Configuration, target: Target) => void)=} moduleScope
  * @property {RunnerTestConfig["setupDocument"]=} setupDocument prepare the page once per run, before any bundle executes
  */
 
@@ -40,6 +42,7 @@ const { registerPerCaseSnapshotHooks } = require("../harness/snapshot");
 const {
 	reportAnalyzableConformance
 } = require("../helpers/analyzableConformance");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const captureStdio = require("../helpers/captureStdio");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -49,6 +52,8 @@ const {
 	reportEcmaConformance
 } = require("../helpers/ecmaConformance");
 const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors");
+const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
@@ -68,7 +73,7 @@ const categories = fs.readdirSync(casesPath).map((cat) => ({
 /**
  * @param {string[]} appendTarget log collector
  * @param {string[]} appendErrors warn/error collector
- * @returns {EXPECTED_ANY} logger object
+ * @returns {LoggerConsole} logger object
  */
 const createLogger = (appendTarget, appendErrors) => ({
 	log: (/** @type {string} */ l) => {
@@ -77,8 +82,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	debug: (/** @type {string} */ l) => {
 		appendTarget.push(l)
 	},
-	trace: (/** @type {string} */ l) => {
-		appendTarget.push(l)
+	/**
+	 * @param {string=} l message, which the logger's `trace()` leaves out
+	 */
+	trace: (l) => {
+		appendTarget.push(/** @type {string} */ (l))
 	},
 	info: (/** @type {string} */ l) => {
 		appendTarget.push(l)
@@ -86,13 +94,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	// Collect warn/error separately: every infrastructure warning/error must be
 	// declared in the case's infrastructure-log.js or the test fails, so a cache
 	// store/restore failure can't slip through unnoticed.
-	warn: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	warn: (/** @type {string} */ l) => {
 		appendErrors.push(l);
-		console.warn(l, ...args);
 	},
-	error: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	error: (/** @type {string} */ l) => {
 		appendErrors.push(l);
-		console.error(l, ...args);
 	},
 	logTime: () => {},
 	group: () => {},
@@ -168,7 +174,7 @@ const describeCases = (config) => {
 						let optionsArr;
 						/** @type {TestConfig} */
 						let testConfig;
-						/** @type {Map<string, Subject>} */
+						/** @type {Map<string, Subject> | undefined} */
 						let generatedCode;
 
 						registerPerCaseSnapshotHooks(testDirectory, config.name);
@@ -185,15 +191,24 @@ const describeCases = (config) => {
 								if (!options.context) options.context = testDirectory;
 								if (!options.mode) options.mode = "production";
 								if (!options.optimization) options.optimization = {};
-								if (options.optimization.minimize === undefined) {
-									options.optimization.minimize = false;
-								}
-								if (options.optimization.minimizer === undefined) {
-									options.optimization.minimizer = [
-										new (require("minimizer-webpack-plugin"))({
-											parallel: false
-										})
-									];
+								if (minimizesCase(testDirectory)) {
+									// webpack's default minimizer prints with its own JavaScript printer
+									if (!options.optimization.minimize) {
+										options.optimization.minimize = true;
+									}
+									capMinimizeEcma(options);
+									minimizeInline(options);
+								} else {
+									if (options.optimization.minimize === undefined) {
+										options.optimization.minimize = false;
+									}
+									if (options.optimization.minimizer === undefined) {
+										options.optimization.minimizer = [
+											new (require("minimizer-webpack-plugin"))({
+												parallel: false
+											})
+										];
+									}
 								}
 								if (!options.entry) options.entry = "./index.js";
 								if (!options.target) options.target = "async-node";
@@ -211,9 +226,10 @@ const describeCases = (config) => {
 										typeof options.optimization.concatenateModules === "object"
 											? options.optimization.concatenateModules
 											: {};
-									// keep a case's own setting, e.g. "always" skipping the size check
+									// "always" links whatever is correct to link, so the run checks that, not
+									// the size check; a case that sets the option keeps its own value
 									options.optimization.concatenateModules = {
-										crossChunkImports: true,
+										crossChunkImports: "always",
 										...concatenateModules
 									};
 								}
@@ -274,9 +290,8 @@ const describeCases = (config) => {
 								if (config.cache) {
 									options.infrastructureLogging = {
 										debug: true,
-										console: createLogger(
-											infraStructureLog,
-											infraStructureErrors
+										console: /** @type {Console} */ (
+											createLogger(infraStructureLog, infraStructureErrors)
 										)
 									};
 								}
@@ -295,7 +310,9 @@ const describeCases = (config) => {
 							}
 							testConfig = {
 								findBundle(i, options) {
-									const output = /** @type {EXPECTED_ANY} */ (options.output);
+									const output = /** @type {NonNullable<Configuration["output"]>} */ (
+										options.output
+									);
 									const ext = path.extname(
 										parseResource(/** @type {string} */ (output.filename)).path
 									);
@@ -334,12 +351,20 @@ const describeCases = (config) => {
 							rimraf.sync(cacheDirectory);
 						});
 
-						afterAll(() => {
+						afterAll(async () => {
+							await require("../helpers/createFakeWorker").terminateAll();
 							// cleanup
-							options = /** @type {EXPECTED_ANY} */ (undefined);
-							optionsArr = /** @type {EXPECTED_ANY} */ (undefined);
-							testConfig = /** @type {EXPECTED_ANY} */ (undefined);
-							generatedCode = /** @type {EXPECTED_ANY} */ (undefined);
+							// the suite is over: release what the case held
+							options = /** @type {Configuration} */ (
+								/** @type {Configuration | undefined} */ (undefined)
+							);
+							optionsArr = /** @type {Configuration[]} */ (
+								/** @type {Configuration[] | undefined} */ (undefined)
+							);
+							testConfig = /** @type {TestConfig} */ (
+								/** @type {TestConfig | undefined} */ (undefined)
+							);
+							generatedCode = undefined;
 						});
 
 						/**
@@ -442,7 +467,7 @@ const describeCases = (config) => {
 											infrastructureLogErrors.length &&
 											checkArrayExpectation(
 												testDirectory,
-												{ infrastructureLogs: infrastructureLogErrors },
+												{ infrastructureLogs: infrastructureLogErrors, run: 1 },
 												"infrastructureLog",
 												"infrastructure-log",
 												"InfrastructureLog",
@@ -481,15 +506,20 @@ const describeCases = (config) => {
 											modules: true,
 											errorsCount: true
 										});
-									if (errorsCount === 0) {
+									// A configuration with errors is exempt; its error-free siblings are not.
+									const multi = Array.isArray(options);
+									if (multi || errorsCount === 0) {
 										const allModules = children
 											? children.reduce(
-													(all, { modules }) => [
-														...all,
-														.../** @type {StatsModule[]} */ (
-															modules || []
-														)
-													],
+													(all, child) =>
+														multi && child.errorsCount
+															? all
+															: [
+																	...all,
+																	.../** @type {StatsModule[]} */ (
+																		child.modules || []
+																	)
+																],
 													/** @type {StatsModule[]} */ (
 														modules || []
 													)
@@ -500,19 +530,17 @@ const describeCases = (config) => {
 												allModules
 											).some((m) => m.type !== "cached modules" && !m.cached)
 										) {
-											return done(
-												new Error(
-													`Some modules were not cached:\n${
-														/** @type {Stats} */ (stats).toString(
-															{
-																all: false,
-																modules: true,
-																modulesSpace: 100
-															}
-														)
-													}`
-												)
+											const uncached = new Error(
+												`Some modules were not cached:\n${
+													/** @type {Stats} */ (stats).toString({
+														all: false,
+														modules: true,
+														modulesSpace: 100
+													})
+												}`
 											);
+											// Closed first, as `closeAfterFatalError` explains.
+											return compiler.close(() => done(uncached));
 										}
 									}
 									// Check after close: the disk cache is stored during close,
@@ -540,7 +568,7 @@ const describeCases = (config) => {
 											infrastructureLogErrors.length &&
 											checkArrayExpectation(
 												testDirectory,
-												{ infrastructureLogs: infrastructureLogErrors },
+												{ infrastructureLogs: infrastructureLogErrors, run: 2 },
 												"infrastructureLog",
 												"infrastructure-log",
 												"InfrastructureLog",
@@ -645,7 +673,7 @@ const describeCases = (config) => {
 									infrastructureLogErrors.length &&
 									checkArrayExpectation(
 										testDirectory,
-										{ infrastructureLogs: infrastructureLogErrors },
+										{ infrastructureLogs: infrastructureLogErrors, run: 3 },
 										"infrastructureLog",
 										"infrastructure-log",
 										"InfrastructureLog",
@@ -672,11 +700,19 @@ const describeCases = (config) => {
 								/**
 								 * A child compiler emits its own assets, so the walk has to
 								 * reach every compilation below the one the stats name.
-								 * @param {EXPECTED_ANY} compilation a sealed compilation
+								 * @param {Compilation} compilation a sealed compilation
 								 * @param {string=} name what to call it in a report
 								 * @returns {void}
 								 */
 								const addCompilation = (compilation, name) => {
+									// Loaded here: `Compilation` wraps hooks with `util.deprecate` on load,
+									// which must happen after `deprecationTracking` patches it.
+									const InternalCompilation = require("../../lib/Compilation");
+
+									// `types.d.ts` leaves out what the check reads of webpack's own class
+									if (!(compilation instanceof InternalCompilation)) {
+										throw new Error("the stats hold a compilation webpack did not make");
+									}
 									subjects.push({ compilation, name });
 									for (const [i, child] of compilation.children.entries()) {
 										addCompilation(
@@ -701,6 +737,8 @@ const describeCases = (config) => {
 
 								if (testConfig.noTests) return process.nextTick(done);
 								if (testConfig.beforeExecute) testConfig.beforeExecute();
+								/** @type {Set<number>} */
+								const bundled = new Set();
 								const { filesCount, results } = TestRunner.runBundles({
 									optionsArr,
 									outputDirectory,
@@ -723,15 +761,24 @@ const describeCases = (config) => {
 											);
 										}
 									},
-									getBundlePaths: (i, options) =>
-										/** @type {NonNullable<TestConfig["findBundle"]>} */ (
+									getBundlePaths: (i, options) => {
+										const paths = /** @type {NonNullable<TestConfig["findBundle"]>} */ (
 											testConfig.findBundle
-										)(i, options)
+										)(i, options);
+										if (paths) bundled.add(i);
+										return paths;
+									}
 								});
-								// give a free pass to compilation that generated an error
+								// A configuration that reported an error may emit no bundle.
+								const compilers = Array.isArray(options)
+									? /** @type {StatsCompilation[]} */ (jsonStats.children)
+									: [jsonStats];
 								if (
-									!(/** @type {EXPECTED_ANY[]} */ (jsonStats.errors).length) &&
-									filesCount !== optionsArr.length
+									optionsArr.some(
+										(_, i) =>
+											!bundled.has(i) &&
+											!(/** @type {StatsError[]} */ (compilers[i].errors).length)
+									)
 								) {
 									return done(
 										new Error(
@@ -739,20 +786,21 @@ const describeCases = (config) => {
 										)
 									);
 								}
-								Promise.all(results)
+								/** @type {Promise<ModuleExports[]>} */
+								const executed = Promise.all(results);
+								executed
 									.then(() => {
 										if (testConfig.afterExecute) {
 											testConfig.afterExecute(options);
 										}
 										for (const key of Object.keys(global)) {
 											if (key.includes("webpack")) {
-												delete (
-													/** @type {Record<string, unknown>} */ (global)[key]
-												);
+												delete (/** @type {ModuleScope} */ (global))[key];
 											}
 										}
 										if (getNumberOfTests() < filesCount) {
-											return done(new Error("No tests exported by test case"));
+											done(new Error("No tests exported by test case"));
+											return;
 										}
 										done();
 									})
@@ -789,9 +837,8 @@ const describeCases = (config) => {
 									handleFatalError(/** @type {Error} */ (err), done);
 								}
 							} else {
-								require("../..")(
-									options,
-									/** @type {EXPECTED_ANY} */ (onCompiled)
+								require("../..")(options, (err, stats) =>
+									onCompiled(err, /** @type {Stats} */ (stats))
 								);
 							}
 						}, compileTime(30000));

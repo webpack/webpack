@@ -1,5 +1,6 @@
 "use strict";
 
+const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const identifierUtil = require("../../lib/util/identifier");
@@ -252,7 +253,16 @@ describe("util/identifier", () => {
 						"c:\\some\\\\dir\\to\\\\somewhere|some/other/dir!../more/dir",
 						"./to/somewhere|some/other/dir!../more/dir"
 					],
-					["/dir", "/dir/to/somewhere??ref-123", "./to/somewhere??ref-123"]
+					["/dir", "/dir/to/somewhere??ref-123", "./to/somewhere??ref-123"],
+					["/dir", "/dir/page.html#x/../q", "./page.html#x/../q"],
+					["/dir", "/dir/a.js#http://x", "./a.js#http://x"],
+					["/dir", "/dir/a.js#x?y/../z", "./a.js#x?y/../z"],
+					["/dir#1", "/dir#1/a.js", "./a.js"],
+					["/dir/a", "/dir/a#b/c.js", "../a#b/c.js"],
+					["/dir", "/dir/#b/c.js", "./#b/c.js"],
+					["/long/context", "/a.js#x/../q", "../../a.js#x/../q"],
+					["/dir#1/deep", "/a.js#x/../q", "../../a.js#x/../q"],
+					["/dir#1", "/dir#1-other/../q", "../dir#1-other/../q"]
 				]) {
 					expect(identifierUtil.makePathsRelative(context, pathConstruct)).toBe(
 						expected
@@ -500,24 +510,34 @@ describe("util/identifier", () => {
 		}
 	});
 
-	describe("escapeFilenameForUrl", () => {
+	describe("toFileUrl", () => {
 		it("keeps a filename without a percent sign", () => {
 			const filename = "a b.js?v=1#x";
-			expect(identifierUtil.escapeFilenameForUrl(filename)).toBe(filename);
+			expect(identifierUtil.toFileUrl(filename)).toBe(filename);
 		});
 
 		it("escapes each percent sign of the path", () => {
-			expect(identifierUtil.escapeFilenameForUrl("dir%41/a%2F.js")).toBe(
+			expect(identifierUtil.toFileUrl("dir%41/a%2F.js")).toBe(
 				"dir%2541/a%252F.js"
 			);
 		});
 
 		it("keeps the query and fragment as written", () => {
-			expect(identifierUtil.escapeFilenameForUrl("a%41.js?v=%2F#%41")).toBe(
+			expect(identifierUtil.toFileUrl("a%41.js?v=%2F#%41")).toBe(
 				"a%2541.js?v=%2F#%41"
 			);
-			expect(identifierUtil.escapeFilenameForUrl("a%41.js#%41")).toBe(
-				"a%2541.js#%41"
+			expect(identifierUtil.toFileUrl("a%41.js#%41")).toBe("a%2541.js#%41");
+		});
+
+		it("puts the base before the file without escaping it", () => {
+			expect(identifierUtil.toFileUrl("a%41.js", "/a%20b/")).toBe(
+				"/a%20b/a%2541.js"
+			);
+			expect(identifierUtil.toFileUrl("a.js?v=%41", "/a%20b/")).toBe(
+				"/a%20b/a.js?v=%41"
+			);
+			expect(identifierUtil.toFileUrl("a%41.js?v", "/a%20b/")).toBe(
+				"/a%20b/a%2541.js?v"
 			);
 		});
 	});
@@ -538,6 +558,10 @@ describe("util/identifier", () => {
 			["..x/../../main.js", undefined],
 			["../main.js", undefined],
 			["a/..", undefined],
+			["media/uploads/", undefined],
+			["media/uploads/.", "media/uploads"],
+			["media/uploads/./?v=1", undefined],
+			["a\0b.js", undefined],
 			["/main.js", "main.js"],
 			["/js/main.js", "js/main.js"],
 			["/../main.js", undefined],
@@ -549,5 +573,83 @@ describe("util/identifier", () => {
 				expect(identifierUtil.getAssetFile(asset)).toBe(expected);
 			});
 		}
+	});
+
+	describe("toFileReference", () => {
+		/** @type {[string | number, "url" | "path" | undefined, string | number][]} */
+		const cases = [
+			["a%41 b.js?v=%41#f", "url", "a%2541 b.js?v=%41#f"],
+			["a%41 b.js?v=%41#f", "path", "a%41 b.js"],
+			["dir/a.js#f", "path", "dir/a.js"],
+			["a%41.js?v=1", undefined, "a%41.js?v=1"],
+			[42, "url", 42]
+		];
+		for (const [filename, reference, expected] of cases) {
+			it(`should spell ${filename} for a ${reference} loader as ${expected}`, () => {
+				expect(identifierUtil.toFileReference(filename, reference)).toBe(
+					expected
+				);
+			});
+		}
+	});
+
+	describe("toFileReference contract", () => {
+		const { toServedPath } = require("../harness/runner/RunnerHelpers");
+
+		// A URL loader and a disk loader must reach the same emitted file, so the file a
+		// server serves for the URL spelling is the path spelling, for every shape.
+		for (const filename of [
+			"plain.js",
+			"a b%41.js",
+			"%25 literal.js",
+			"100%.js",
+			"%zz.js",
+			"ü/it's:x.js",
+			"l\u2028s.js",
+			"dir%41/a.js?v=%41&x#frag%41",
+			"a.js#only-fragment",
+			"a.js?",
+			"s//t.js"
+		]) {
+			it(`should reach the same file for ${JSON.stringify(filename)}`, () => {
+				expect(
+					toServedPath(identifierUtil.toFileReference(filename, "url"))
+				).toBe(identifierUtil.toFileReference(filename, "path"));
+			});
+		}
+	});
+
+	describe("getFileReference", () => {
+		// Each built-in loading type is a `case` of its enabling plugin's switch, so
+		// adding a loader there without saying how it reaches a file fails here.
+		for (const plugin of [
+			"javascript/EnableChunkLoadingPlugin.js",
+			"wasm/EnableWasmLoadingPlugin.js"
+		]) {
+			const source = fs.readFileSync(
+				path.resolve(__dirname, "../../lib", plugin),
+				"utf8"
+			);
+			const types = Array.from(
+				source.matchAll(/^\s*case "([^"]+)":/gm),
+				(match) => match[1]
+			);
+			it(`should find the loading types of ${plugin}`, () => {
+				expect(types.length).toBeGreaterThan(1);
+			});
+			for (const type of types) {
+				it(`should know how ${type} from ${plugin} reaches a file`, () => {
+					expect(["url", "path"]).toContain(
+						identifierUtil.getFileReference(type)
+					);
+				});
+			}
+		}
+
+		it("should leave a custom loading type's filenames as written", () => {
+			expect(identifierUtil.getFileReference("custom")).toBeUndefined();
+			expect(identifierUtil.getFileReference("constructor")).toBeUndefined();
+			expect(identifierUtil.getFileReference(false)).toBeUndefined();
+		});
 	});
 });

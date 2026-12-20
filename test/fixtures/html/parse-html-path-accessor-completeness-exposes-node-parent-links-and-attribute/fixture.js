@@ -31,13 +31,7 @@ const links = (log, enums) => {
 	};
 };
 
-/**
- * @param {string[]} values the run's answer
- * @returns {{ asserted: unknown[] }} the whole log
- */
-const logged = (values) => ({ asserted: [values[0] === "" ? [] : values[0].split("\n")] });
 
 module.exports = {
 	links,
-	logged
 };

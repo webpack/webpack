@@ -1,7 +1,12 @@
 "use strict";
 
 module.exports = [
-	[{ message: /Unknown value for property "regExp", expected type RegExp/ }],
+	[
+		{
+			message: /Unknown value for property "regExp", expected type RegExp/,
+			code: /^ERR_WEBPACK_IMPORT_META_CONTEXT$/
+		}
+	],
 	[{ message: /Unknown value for property "include", expected type RegExp/ }],
 	[{ message: /Unknown value for property "exclude", expected type RegExp/ }],
 	[{ message: /Unknown value for property "mode", expected type string/ }],
@@ -36,7 +41,12 @@ module.exports = [
 		}
 	],
 	[{ message: /Unknown property "unknownOption"/ }],
-	[{ message: /Parsing import\.meta\.webpackContext options failed\./ }],
+	[
+		{
+			message: /Parsing import\.meta\.webpackContext options failed\./,
+			code: /^ERR_WEBPACK_IMPORT_META_CONTEXT$/
+		}
+	],
 	[
 		{
 			message:

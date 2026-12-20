@@ -4,9 +4,5 @@
 		"transforms": {
 			"renameKeyframes": true
 		}
-	},
-	{
-		"print": "cssMinify",
-		"renameKeyframes": true
 	}
 ]

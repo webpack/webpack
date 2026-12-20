@@ -23,13 +23,14 @@ it("should load a chunk the lazy compilation proxy creates after the build", (do
 				.then((lazy) => {
 					expect(lazy.value).toBe("lazy");
 
-					// Needles are built at runtime so they are not source string literals here.
-					const require_ = "__webpack_require__";
 					// The loader's map is fixed when the build runs, so a chunk the proxy
 					// creates after it is loaded by id through the runtime form instead.
+					// A minimized build renames `__webpack_require__`.
 					const chunks = proxyChunks();
 					expect(
-						chunks.filter((chunk) => chunk.includes(`${require_}.e(`))
+						chunks.filter((chunk) =>
+							/[\w$]+\.e\((?:\/\*.*?\*\/\s*)?["'`]lazy-module_js["'`]\)/.test(chunk)
+						)
 					).not.toHaveLength(0);
 					done();
 				})

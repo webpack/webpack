@@ -1,6 +1,7 @@
 [
 	{
-		"print": "htmlMinify",
-		"removeRedundantAttributes": "all"
+		"mode": "minify",
+		"removeRedundantAttributes": "all",
+		"behavior": true
 	}
 ]

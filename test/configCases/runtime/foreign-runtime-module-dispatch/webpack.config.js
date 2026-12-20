@@ -37,7 +37,7 @@ module.exports = {
 							const foreign = new ForeignChunkHandlerRuntimeModule();
 							// A module built against an older webpack extends a base class
 							// predating this, so looking it up on the instance finds nothing.
-							/** @type {Partial<RuntimeModule>} */
+							/** @type {Partial<InstanceType<typeof RuntimeModule>>} */
 							(foreign).getInstalledChunkHandlers = undefined;
 							compilation.addRuntimeModule(chunk, foreign);
 						}

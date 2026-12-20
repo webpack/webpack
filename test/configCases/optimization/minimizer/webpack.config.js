@@ -11,15 +11,15 @@ module.exports = {
 		minimizer: [
 			{
 				/**
-				 * @param {Compiler} compiler the compiler
+				 * @param {InstanceType<typeof Compiler>} compiler the compiler
 				 */
 				apply(compiler) {
 					expect(compiler).toBeInstanceOf(Compiler);
 				}
 			},
 			/**
-			 * @this {Compiler} the compiler
-			 * @param {Compiler} compiler the compiler
+			 * @this {InstanceType<typeof Compiler>} the compiler
+			 * @param {InstanceType<typeof Compiler>} compiler the compiler
 			 */
 			function apply(compiler) {
 				expect(compiler).toBe(this);

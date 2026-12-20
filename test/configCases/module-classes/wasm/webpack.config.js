@@ -4,12 +4,14 @@ const AsyncWasmModule = require("../../../../lib/wasm/AsyncWasmModule");
 const SyncWasmModule = require("../../../../lib/wasm-sync/SyncWasmModule");
 
 /** @import { Configuration } from "../../../../" */
+/** @import NormalModule from "../../../../lib/module/NormalModule.js" */
 
-/** @type {Map<string, { new (...args: EXPECTED_ANY[]): EXPECTED_ANY }>} */
-const expectedClasses = new Map([
+/** @type {[string, abstract new (...args: never[]) => NormalModule][]} */
+const expectedClassEntries = [
 	["webassembly/async", AsyncWasmModule],
 	["webassembly/sync", SyncWasmModule]
-]);
+];
+const expectedClasses = new Map(expectedClassEntries);
 
 /** @type {Configuration} */
 module.exports = {

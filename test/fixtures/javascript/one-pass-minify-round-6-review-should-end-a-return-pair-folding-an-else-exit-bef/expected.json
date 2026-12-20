@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "n(n,r){return n&&r+1}function r(n,r)",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: the first pass substitutes the nested plus helper into the guarded return. A second pass folds f(1,2) and f(0,2), then removes f."
+	}
+]

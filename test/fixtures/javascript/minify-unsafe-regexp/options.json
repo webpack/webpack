@@ -1,0 +1,1 @@
+[{ "mode": "minify", "compress": { "unsafe_regexp": true }, "mangle": false, "behavior": true }]

@@ -6,9 +6,15 @@ const path = require("path");
 const testDirectory = path.resolve(__dirname, "..");
 const { Volume, createFsFromVolume } = require("memfs");
 const webpack = require("../..");
+const MultiCompiler = require("../../lib/MultiCompiler");
 const MultiStats = require("../../lib/stats/MultiStats");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
+
+// The fake file systems start no watcher: `Watching` then skips pausing,
+// reading and closing one.
+const NO_WATCHER =
+	/** @type {import("../../lib/fs/fs").Watcher | undefined} */ (undefined);
 
 // Not exported by name; it is the type `MultiCompiler.watching` carries.
 /** @typedef {NonNullable<import("../../").MultiCompiler["watching"]>} MultiWatching */
@@ -25,12 +31,12 @@ const createMultiCompiler = (options) => {
 					[
 						{
 							name: "a",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "helpers/compiler"),
 							entry: "./a.js"
 						},
 						{
 							name: "b",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "helpers/compiler"),
 							entry: "./b.js"
 						}
 					],
@@ -40,14 +46,12 @@ const createMultiCompiler = (options) => {
 		)
 	);
 	compiler.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-		/** @type {unknown} */ (createFsFromVolume(new Volume()))
+		createFsFromVolume(new Volume())
 	);
 	compiler.watchFileSystem =
 		/** @type {import("../../lib/fs/fs").WatchFileSystem} */ ({
 			watch: (_a, _b, _c, _d, _e, _f, _g) =>
-				/** @type {import("../../lib/fs/fs").Watcher} */ (
-					/** @type {unknown} */ (undefined)
-				)
+				/** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER)
 		});
 	return compiler;
 };
@@ -75,9 +79,8 @@ describe("MultiCompiler", () => {
 
 		compiler.hooks.watchRun.tap("MultiCompiler test", () => called++);
 		compiler.watch(
-			/** @type {import("../../declarations/WebpackOptions").WatchOptions} */ (
-				/** @type {unknown} */ (1000)
-			),
+			// a number is the legacy form of this
+			{ aggregateTimeout: 1000 },
 			(err) => {
 				if (err) {
 					throw err;
@@ -153,7 +156,7 @@ describe("MultiCompiler", () => {
 		);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		compiler.run((err, _stats) => {
 			if (err) {
@@ -172,6 +175,55 @@ describe("MultiCompiler", () => {
 				compiler.close(done);
 			});
 		});
+	});
+
+	it("should run again after a tap throws synchronously during run", (done) => {
+		const compiler = createMultiCompiler();
+		let throws = true;
+		compiler.compilers[0].hooks.compilation.tap("ThrowOnce", () => {
+			if (throws) throw new Error("thrown from a compilation tap");
+		});
+		expect(() =>
+			compiler.run(() => {
+				done(new Error("the run that threw must not call back"));
+			})
+		).toThrow("thrown from a compilation tap");
+		throws = false;
+		compiler.run((err, stats) => {
+			if (err) return done(err);
+			expect(
+				/** @type {import("../../").MultiStats} */ (stats).toJson({
+					all: false,
+					errors: true
+				}).errors
+			).toEqual([]);
+			compiler.close(done);
+		});
+	});
+
+	it("should keep a newer run running when the callback of a failed run throws", (done) => {
+		const compiler = createMultiCompiler();
+		let fails = true;
+		compiler.compilers[0].hooks.beforeRun.tapAsync(
+			"FailOnce",
+			(_compiler, callback) => {
+				if (fails) {
+					fails = false;
+					return callback(new Error("failed before the run"));
+				}
+				callback();
+			}
+		);
+		expect(() =>
+			compiler.run(() => {
+				compiler.run((err) => {
+					if (err) return done(err);
+					compiler.close(done);
+				});
+				throw new Error("thrown from the callback");
+			})
+		).toThrow("thrown from the callback");
+		expect(compiler.running).toBe(true);
 	});
 
 	it("should release per-child compilation memory as each child finishes (#15521)", (done) => {
@@ -203,12 +255,12 @@ describe("MultiCompiler", () => {
 						[
 							{
 								name: "a",
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "helpers/compiler"),
 								entry: "./a.js"
 							},
 							{
 								name: "b",
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "helpers/compiler"),
 								entry: "./b.js",
 								dependencies: ["a"]
 							}
@@ -220,14 +272,12 @@ describe("MultiCompiler", () => {
 		);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		compiler.watchFileSystem =
 			/** @type {import("../../lib/fs/fs").WatchFileSystem} */ ({
 				watch: (_a, _b, _c, _d, _e, _f, _g) =>
-					/** @type {import("../../lib/fs/fs").Watcher} */ (
-						/** @type {unknown} */ (undefined)
-					)
+					/** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER)
 			});
 		const [a, b] = compiler.compilers;
 		/** @type {import("../../").Compilation | undefined} */
@@ -266,13 +316,13 @@ describe("MultiCompiler", () => {
 					/** @type {import("../../").MultiConfiguration} */ ([
 						{
 							name: "a",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "helpers/compiler"),
 							entry: "./a.js",
 							output: { path: pathA }
 						},
 						{
 							name: "b",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "helpers/compiler"),
 							entry: "./b.js",
 							output: { path: pathB }
 						}
@@ -325,12 +375,10 @@ describe("MultiCompiler", () => {
 
 	it("should run again correctly after first closed watch", (done) => {
 		const compiler = createMultiCompiler();
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (err, _stats) => {
-					if (err) return done(err);
-				})
-			)
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (err, _stats) => {
+				if (err) return done(err);
+			})
 		);
 		watching.close(() => {
 			compiler.run((err, _stats) => {
@@ -342,12 +390,10 @@ describe("MultiCompiler", () => {
 
 	it("should watch again correctly after first closed watch", (done) => {
 		const compiler = createMultiCompiler();
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (err, _stats) => {
-					if (err) return done(err);
-				})
-			)
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (err, _stats) => {
+				if (err) return done(err);
+			})
 		);
 		watching.close(() => {
 			compiler.watch({}, (err, _stats) => {
@@ -360,12 +406,10 @@ describe("MultiCompiler", () => {
 	it("should expose the active MultiWatching on `watching`", (done) => {
 		const compiler = createMultiCompiler();
 		expect(compiler.watching).toBeUndefined();
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (err, _stats) => {
-					if (err) return done(err);
-				})
-			)
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (err, _stats) => {
+				if (err) return done(err);
+			})
 		);
 		expect(compiler.watching).toBe(watching);
 		watching.close(() => {
@@ -485,13 +529,13 @@ describe("MultiCompiler", () => {
 				/** @type {import("../../").MultiConfiguration} */ ([
 					{
 						name: "a",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "helpers/compiler"),
 						entry: "./a.js",
 						dependencies: ["missing"]
 					},
 					{
 						name: "b",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "helpers/compiler"),
 						entry: "./b.js"
 					}
 				])
@@ -499,7 +543,7 @@ describe("MultiCompiler", () => {
 		);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toMatch(
@@ -577,13 +621,13 @@ describe("MultiCompiler", () => {
 				/** @type {import("../../").MultiConfiguration} */ ([
 					{
 						name: "a",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "helpers/compiler"),
 						entry: "./a.js",
 						dependencies: ["missing"]
 					},
 					{
 						name: "b",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "helpers/compiler"),
 						entry: "./b.js"
 					}
 				])
@@ -591,12 +635,10 @@ describe("MultiCompiler", () => {
 		);
 		/** @type {Error | null | undefined} */
 		let error;
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (err) => {
-					error = err;
-				})
-			)
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (err) => {
+				error = err;
+			})
 		);
 		expect(error).toBeInstanceOf(Error);
 		expect(compiler.watching).toBe(watching);
@@ -612,18 +654,18 @@ describe("MultiCompiler", () => {
 				parallelism: 1,
 				2: {
 					name: "c",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js",
 					dependencies: ["d", "e"]
 				},
 				3: {
 					name: "d",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js"
 				},
 				4: {
 					name: "e",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js"
 				}
 			})
@@ -653,13 +695,13 @@ describe("MultiCompiler", () => {
 					{
 						name: "a",
 						mode: "development",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "helpers/compiler"),
 						entry: "./a.js"
 					},
 					{
 						name: "b",
 						mode: "development",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "helpers/compiler"),
 						entry: "./b.js",
 						dependencies: ["a"]
 					}
@@ -668,14 +710,12 @@ describe("MultiCompiler", () => {
 		);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		compiler.watchFileSystem =
 			/** @type {import("../../lib/fs/fs").WatchFileSystem} */ ({
 				watch: (_a, _b, _c, _d, _e, _f, _g) =>
-					/** @type {import("../../lib/fs/fs").Watcher} */ (
-						/** @type {unknown} */ (undefined)
-					)
+					/** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER)
 			});
 		/** @type {boolean | undefined} */
 		let blockedWhileParentBuilds;
@@ -704,24 +744,22 @@ describe("MultiCompiler", () => {
 		const compiler = /** @type {import("../../").MultiCompiler} */ (
 			webpack(
 				/** @type {import("../../").MultiConfiguration} */ (
-					/** @type {unknown} */ (
-						Object.assign(
-							[
-								{
-									name: "a",
-									mode: "development",
-									entry: { a: "./a.js" },
-									context: path.join(testDirectory, "fixtures")
-								},
-								{
-									name: "b",
-									mode: "development",
-									entry: { b: "./b.js" },
-									context: path.join(testDirectory, "fixtures")
-								}
-							],
-							{ parallelism: 1 }
-						)
+					Object.assign(
+						/** @type {import("../../").Configuration[]} */ ([
+							{
+								name: "a",
+								mode: "development",
+								entry: { a: "./a.js" },
+								context: path.join(testDirectory, "helpers/compiler")
+							},
+							{
+								name: "b",
+								mode: "development",
+								entry: { b: "./b.js" },
+								context: path.join(testDirectory, "helpers/compiler")
+							}
+						]),
+						{ parallelism: 1 }
 					)
 				)
 			)
@@ -742,62 +780,58 @@ describe("MultiCompiler", () => {
 		}
 
 		compiler.watchFileSystem = {
-			watch: /** @type {import("../../lib/fs/fs").WatchMethod} */ (
-				/** @type {unknown} */ (/** @type {() => void} */ (() => {}))
-			)
+			watch: () => /** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER)
 		};
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 
 		let state = 0;
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (error) => {
-					if (error) {
-						done(error);
-						return;
-					}
-					if (state !== 0) return;
-					state++;
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (error) => {
+				if (error) {
+					done(error);
+					return;
+				}
+				if (state !== 0) return;
+				state++;
 
-					expect(events).toMatchInlineSnapshot(`
+				expect(events).toMatchInlineSnapshot(`
+		Array [
+		  "a run",
+		  "a done",
+		  "b run",
+		  "b done",
+		]
+	`);
+				events.length = 0;
+
+				watching.invalidate((err) => {
+					try {
+						if (err) return done(err);
+
+						expect(events).toMatchInlineSnapshot(`
 			Array [
+			  "a invalid",
+			  "b invalid",
 			  "a run",
 			  "a done",
 			  "b run",
 			  "b done",
 			]
 		`);
-					events.length = 0;
-
-					watching.invalidate((err) => {
-						try {
-							if (err) return done(err);
-
-							expect(events).toMatchInlineSnapshot(`
-				Array [
-				  "a invalid",
-				  "b invalid",
-				  "a run",
-				  "a done",
-				  "b run",
-				  "b done",
-				]
-			`);
-							events.length = 0;
-							expect(state).toBe(1);
-							setTimeout(() => {
-								compiler.close(done);
-							}, 1000);
-						} catch (err) {
-							console.error(err);
-							done(err);
-						}
-					});
-				})
-			)
+						events.length = 0;
+						expect(state).toBe(1);
+						setTimeout(() => {
+							compiler.close(done);
+						}, 1000);
+					} catch (err) {
+						console.error(err);
+						done(err);
+					}
+				});
+			})
 		);
 	}, 2000);
 
@@ -808,14 +842,14 @@ describe("MultiCompiler", () => {
 					name: "a",
 					mode: "development",
 					entry: { a: "./a.js" },
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					dependencies: ["b"]
 				},
 				{
 					name: "b",
 					mode: "development",
 					entry: { b: "./b.js" },
-					context: path.join(testDirectory, "fixtures")
+					context: path.join(testDirectory, "helpers/compiler")
 				}
 			])
 		);
@@ -835,62 +869,58 @@ describe("MultiCompiler", () => {
 		}
 
 		compiler.watchFileSystem = {
-			watch: /** @type {import("../../lib/fs/fs").WatchMethod} */ (
-				/** @type {unknown} */ (/** @type {() => void} */ (() => {}))
-			)
+			watch: () => /** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER)
 		};
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 
 		let state = 0;
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (error) => {
-					if (error) {
-						done(error);
-						return;
-					}
-					if (state !== 0) return;
-					state++;
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (error) => {
+				if (error) {
+					done(error);
+					return;
+				}
+				if (state !== 0) return;
+				state++;
 
-					expect(events).toMatchInlineSnapshot(`
+				expect(events).toMatchInlineSnapshot(`
+		Array [
+		  "b run",
+		  "b done",
+		  "a run",
+		  "a done",
+		]
+	`);
+				events.length = 0;
+
+				watching.invalidate((err) => {
+					try {
+						if (err) return done(err);
+
+						expect(events).toMatchInlineSnapshot(`
 			Array [
+			  "a invalid",
+			  "b invalid",
 			  "b run",
 			  "b done",
 			  "a run",
 			  "a done",
 			]
 		`);
-					events.length = 0;
-
-					watching.invalidate((err) => {
-						try {
-							if (err) return done(err);
-
-							expect(events).toMatchInlineSnapshot(`
-				Array [
-				  "a invalid",
-				  "b invalid",
-				  "b run",
-				  "b done",
-				  "a run",
-				  "a done",
-				]
-			`);
-							events.length = 0;
-							expect(state).toBe(1);
-							setTimeout(() => {
-								compiler.close(done);
-							}, 1000);
-						} catch (err) {
-							console.error(err);
-							done(err);
-						}
-					});
-				})
-			)
+						events.length = 0;
+						expect(state).toBe(1);
+						setTimeout(() => {
+							compiler.close(done);
+						}, 1000);
+					} catch (err) {
+						console.error(err);
+						done(err);
+					}
+				});
+			})
 		);
 	}, 2000);
 
@@ -903,44 +933,40 @@ describe("MultiCompiler", () => {
 					name: "a",
 					mode: "development",
 					entry: () => entriesA,
-					context: path.join(testDirectory, "fixtures")
+					context: path.join(testDirectory, "helpers/compiler")
 				},
 				{
 					name: "b",
 					mode: "development",
 					entry: () => entriesB,
-					context: path.join(testDirectory, "fixtures")
+					context: path.join(testDirectory, "helpers/compiler")
 				}
 			])
 		);
 
 		compiler.watchFileSystem = {
-			watch: /** @type {import("../../lib/fs/fs").WatchMethod} */ (
-				/** @type {unknown} */ (/** @type {() => void} */ (() => {}))
-			)
+			watch: () => /** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER)
 		};
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 
-		const watching = /** @type {import("../../lib/watch/MultiWatching")} */ (
-			/** @type {unknown} */ (
-				compiler.watch({}, (error) => {
-					if (error) {
-						done(error);
-						return;
-					}
+		const watching = /** @type {MultiWatching} */ (
+			compiler.watch({}, (error) => {
+				if (error) {
+					done(error);
+					return;
+				}
 
-					entriesA.b = "./b.js";
-					entriesB.a = "./a.js";
+				entriesA.b = "./b.js";
+				entriesB.a = "./a.js";
 
-					watching.invalidate((err) => {
-						if (err) return done(err);
-						compiler.close(done);
-					});
-				})
-			)
+				watching.invalidate((err) => {
+					if (err) return done(err);
+					compiler.close(done);
+				});
+			})
 		);
 	}, 2000);
 
@@ -952,13 +978,13 @@ describe("MultiCompiler", () => {
 						{
 							name: "a",
 							mode: "development",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "helpers/compiler"),
 							entry: "./a.js"
 						},
 						{
 							name: "b",
 							mode: "development",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "helpers/compiler"),
 							entry: "./b.js",
 							dependencies: ["a"]
 						}
@@ -968,11 +994,11 @@ describe("MultiCompiler", () => {
 		);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
-		/** @type {((...args: EXPECTED_ANY[]) => void)[]} */
+		/** @type {Parameters<import("../../lib/fs/fs").WatchMethod>[5][]} */
 		const watchCallbacks = [];
-		/** @type {((...args: EXPECTED_ANY[]) => void)[]} */
+		/** @type {Parameters<import("../../lib/fs/fs").WatchMethod>[6][]} */
 		const watchCallbacksUndelayed = [];
 		let firstRun = true;
 		compiler.watchFileSystem =
@@ -991,7 +1017,7 @@ describe("MultiCompiler", () => {
 					if (
 						firstRun &&
 						/** @type {Set<string>} */ (files).has(
-							path.join(testDirectory, "fixtures", "a.js")
+							path.join(testDirectory, "helpers/compiler", "a.js")
 						)
 					) {
 						process.nextTick(() => {
@@ -999,9 +1025,7 @@ describe("MultiCompiler", () => {
 						});
 						firstRun = false;
 					}
-					return /** @type {import("../../lib/fs/fs").Watcher} */ (
-						/** @type {unknown} */ (undefined)
-					);
+					return /** @type {import("../../lib/fs/fs").Watcher} */ (NO_WATCHER);
 				}
 			});
 		compiler.watch({}, (err, _stats) => {
@@ -1013,16 +1037,13 @@ describe("MultiCompiler", () => {
 
 describe("MultiCompiler deprecated 'done' hook call", () => {
 	/**
-	 * @returns {import("../../").MultiStats} stats of no compilers
+	 * @returns {MultiStats} stats of no compilers
 	 */
-	const createStats = () =>
-		/** @type {import("../../").MultiStats} */ (
-			/** @type {unknown} */ (new MultiStats([]))
-		);
+	const createStats = () => new MultiStats([]);
 
 	it("should run the taps synchronously and report a deprecation", () => {
 		const tracker = deprecationTracking.start();
-		const compiler = new webpack.MultiCompiler([], {});
+		const compiler = new MultiCompiler([], {});
 		const stats = createStats();
 		/** @type {string[]} */
 		const calls = [];
@@ -1043,7 +1064,7 @@ describe("MultiCompiler deprecated 'done' hook call", () => {
 
 	it("should throw an error of a sync tap", () => {
 		const tracker = deprecationTracking.start();
-		const compiler = new webpack.MultiCompiler([], {});
+		const compiler = new MultiCompiler([], {});
 		const error = new Error("done failed");
 		compiler.hooks.done.tap("test", () => {
 			throw error;
@@ -1054,7 +1075,7 @@ describe("MultiCompiler deprecated 'done' hook call", () => {
 
 	it("should throw without running the taps when one is async", () => {
 		const tracker = deprecationTracking.start();
-		const compiler = new webpack.MultiCompiler([], {});
+		const compiler = new MultiCompiler([], {});
 		let called = false;
 		compiler.hooks.done.tap("sync", () => {
 			called = true;
@@ -1080,13 +1101,13 @@ describe("MultiCompiler runWithDependencies", () => {
 			webpack([
 				{
 					name: "a",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js"
 				},
 				{
 					name: "b",
 					dependencies: ["a"],
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./b.js"
 				}
 			])
@@ -1117,13 +1138,13 @@ describe("MultiCompiler runWithDependencies", () => {
 			webpack([
 				{
 					name: "a",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./a.js"
 				},
 				{
 					name: "b",
 					dependencies: ["a"],
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "helpers/compiler"),
 					entry: "./b.js"
 				}
 			])

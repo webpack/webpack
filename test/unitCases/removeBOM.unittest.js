@@ -70,16 +70,11 @@ describe("adjustSourceMapForRemovedBOM", () => {
 		const older = { ...map("CAAA"), version: 2 };
 		const versionless = { mappings: "CAAA", sources: ["x.js"] };
 
+		expect(adjustSourceMapForRemovedBOM(older)).toBe(older);
 		expect(
 			adjustSourceMapForRemovedBOM(
-				/** @type {import("webpack-sources").RawSourceMap} */
-				(/** @type {unknown} */ (older))
-			)
-		).toBe(older);
-		expect(
-			adjustSourceMapForRemovedBOM(
-				/** @type {import("webpack-sources").RawSourceMap} */
-				(/** @type {unknown} */ (versionless))
+				// a partial map without a version
+				/** @type {import("webpack-sources").RawSourceMap} */ (versionless)
 			)
 		).toEqual({ mappings: "AAAA", sources: ["x.js"] });
 	});
@@ -98,6 +93,7 @@ describe("adjustSourceMapForRemovedBOM", () => {
 
 	it("leaves anything that is not a map with mappings alone", () => {
 		const notJson = "/some/source.js";
+		/** @type {{ version: number, sources: string[] }} */
 		const withoutMappings = { version: 3, sources: [] };
 
 		expect(adjustSourceMapForRemovedBOM(undefined)).toBeUndefined();
@@ -107,8 +103,8 @@ describe("adjustSourceMapForRemovedBOM", () => {
 		);
 		expect(
 			adjustSourceMapForRemovedBOM(
-				/** @type {import("webpack-sources").RawSourceMap} */
-				(/** @type {unknown} */ (withoutMappings))
+				// a partial map without mappings
+				/** @type {import("webpack-sources").RawSourceMap} */ (withoutMappings)
 			)
 		).toBe(withoutMappings);
 	});
@@ -123,8 +119,8 @@ describe("removeBOMFromResult", () => {
 
 	it("keeps the arity of a result carrying no source map", () => {
 		const result = removeBOMFromResult(
-			/** @type {import("../../lib/module/NormalModule").Result} */
-			(/** @type {unknown} */ ([`${BOM}const a = 1;`]))
+			// @ts-expect-error Result is typed as a 3-tuple, the 1-tuple a loader can produce is on purpose
+			[`${BOM}const a = 1;`]
 		);
 
 		expect(result).toEqual(["const a = 1;"]);

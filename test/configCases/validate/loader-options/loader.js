@@ -1,4 +1,6 @@
-const schema = /** @type {EXPECTED_ANY} */ (require("./loader.options.json"));
+/** @import { Schema } from "schema-utils" */
+
+const schema = /** @type {Schema} */ (require("./loader.options.json"));
 
 /** @type {import("../../../../").LoaderDefinition} */
 module.exports = function () {

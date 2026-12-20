@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+name[0,9] name[10,11] name[12,18] name[19,20] {[21,22] name[23,24] :[24,25] name[26,32] }[33,34] end=35
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+warning[0,9]:unexpected-reserved-word error[10,11]:unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: The keyword 'interface' is reserved (1:0)
+```

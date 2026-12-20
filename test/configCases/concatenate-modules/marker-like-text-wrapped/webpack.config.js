@@ -2,14 +2,22 @@
 
 const PLUGIN_NAME = "ModuleReferencePlugin";
 
-/** @import { Compiler, Module, ModuleGraph, javascript, optimize, Configuration } from "../../../../" */
+/** @import { Compiler, Dependency, Module, ModuleGraph, javascript, optimize, template, ObjectSerializerContext, ObjectDeserializerContext, Configuration } from "../../../../" */
 /** @import { ReplaceSource } from "webpack-sources" */
 
 /** @typedef {Compiler["webpack"]} WebpackApi */
 /** @typedef {javascript.JavascriptParser} JavascriptParser */
 /** @typedef {optimize.ConcatenationScope} ConcatenationScope */
 
-/** @type {undefined | EXPECTED_ANY} */
+/** @typedef {Dependency & { range: [number, number] }} ModuleReferenceTestDependency */
+/**
+ * @typedef {{
+ * ModuleReferenceTestDependency: new (range: [number, number]) => ModuleReferenceTestDependency,
+ * ModuleReferenceTestDependencyTemplate: new () => template.DependencyTemplate,
+ * }} ModuleReference
+ */
+
+/** @type {undefined | ModuleReference} */
 let cached;
 
 /**
@@ -30,7 +38,7 @@ const findTarget = (moduleGraph, module) => {
 /**
  * Builds a dependency whose template writes a module reference token.
  * @param {WebpackApi} webpack the `compiler.webpack` object
- * @returns {EXPECTED_ANY} the dependency class and its template
+ * @returns {ModuleReference} the dependency class and its template
  */
 const getReference = (webpack) => {
 	if (cached !== undefined) return cached;
@@ -62,7 +70,7 @@ const getReference = (webpack) => {
 		}
 
 		/**
-		 * @param {EXPECTED_ANY} context context
+		 * @param {ObjectSerializerContext<[[number, number]]>} context context
 		 */
 		serialize(context) {
 			context.write(this.range);
@@ -70,7 +78,7 @@ const getReference = (webpack) => {
 		}
 
 		/**
-		 * @param {EXPECTED_ANY} context context
+		 * @param {ObjectDeserializerContext<[[number, number]]>} context context
 		 */
 		deserialize(context) {
 			this.range = context.read();
@@ -85,7 +93,7 @@ const getReference = (webpack) => {
 
 	class ModuleReferenceTestDependencyTemplate extends DependencyTemplate {
 		/**
-		 * @param {EXPECTED_ANY} dependency the dependency
+		 * @param {ModuleReferenceTestDependency} dependency the dependency
 		 * @param {ReplaceSource} source the current replace source
 		 * @param {{ module: Module, moduleGraph: ModuleGraph, concatenationScope?: ConcatenationScope }} templateContext the context
 		 * @returns {void}

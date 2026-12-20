@@ -1,0 +1,17 @@
+a { transform:translate(/* one */
+/* two */
+/* three */10px/* tail one */
+/* tail two */); }
+a { transform:translate(/* first very long leading comment */
+/* second very long leading comment */
+10px); }
+a { background:linear-gradient(/* first */
+/* second */red,/* next */
+/* next two */blue); }
+@supports (/* before display */display:/* value keyword */flex/* after value */) {}
+@media screen and (/* before width */min-width:/* number */320px/* after width */) {}
+@media /* header */ screen and (min-width: 320px), print and (monochrome) {}
+a { color:red /* first */
+/* second */
+/* third */; --raw:/* first */  X /* second */; }
+a { content:"/* literal */" "a:b"; }

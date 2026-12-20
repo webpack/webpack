@@ -1,12 +1,7 @@
 "use strict";
 
-/**
- * @import {
- * 	Resolver,
- * 	ResolveRequest,
- * 	ResolveContext
- * } from "enhanced-resolve"
- */
+/** @import { ResolveRequest, ResolveContext } from "enhanced-resolve" */
+/** @import { Resolver } from "../../../" */
 
 /**
  * @template T, R
@@ -34,10 +29,11 @@ module.exports = class ResolvePackageFromRootPlugin {
 	}
 
 	/**
-	 * @param {Resolver & { hooks: { resolved: AsyncSeriesBailHook<[ResolveRequest & { context: { issuer: string } }, ResolveContext], null | ResolveRequest> } }} resolver resolver
+	 * @param {Resolver} resolver resolver
 	 */
 	apply(resolver) {
-		resolver.hooks.resolved.tapAsync("ResolvePackageFromRootPlugin", (originalResolved, _, callback) => {
+		/** @type {Resolver["hooks"] & { resolved: AsyncSeriesBailHook<[ResolveRequest & { context: { issuer: string } }, ResolveContext], null | ResolveRequest> }} */
+		(resolver.hooks).resolved.tapAsync("ResolvePackageFromRootPlugin", (originalResolved, _, callback) => {
 
 			if (!nestedNodeModuleRegex.test(
 				/** @type {string} */

@@ -28,12 +28,12 @@ it("composes the SSR manifest and collected css into a rendered document", async
 	const doc = `<!doctype html><html><head>${preloads}<style>${criticalCss}</style></head><body>${html}</body></html>`;
 
 	// the collected css is the page's stylesheet, inlined as critical css
-	expect(criticalCss).toContain("rebeccapurple");
+	expect(criticalCss).toMatch(/rebeccapurple|#639\b/);
 	// the manifest drove a modulepreload for the page's client chunk, rooted so it
 	// resolves the same from any route rather than against the rendered page's URL
 	expect(doc).toMatch(/<link rel="modulepreload" href="\/page_js[^"]*\.mjs">/);
 	// the rendered markup and the inlined critical css are both in the document
 	expect(doc).toContain("<style>");
-	expect(doc).toContain("rebeccapurple");
+	expect(doc).toMatch(/rebeccapurple|#639\b/);
 	expect(doc).toContain(html);
 });

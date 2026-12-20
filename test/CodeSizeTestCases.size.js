@@ -29,12 +29,12 @@ const prepareOptions = require("./helpers/prepareOptions");
  * 	Compiler,
  * 	Configuration,
  * 	MultiCompiler,
+ * 	Module,
  * 	MultiStats,
  * 	Stats
  * } from ".."
  */
 
-/** @import LibCompilation from "../lib/Compilation.js" */
 /** @import LibModule from "../lib/module/Module.js" */
 
 /** @typedef {"raw" | "gzip" | "brotli" | "zstd"} Metric */
@@ -257,15 +257,21 @@ const measureAsset = (content) => ({
  * most read a bundle this harness deliberately minifies. The global is stubbed
  * rather than evaluated, so every access and call returns the stub again and
  * swallows `expect(x).not.toBe(y)` and friends alike.
- * @type {EXPECTED_ANY}
+ * @typedef {{ (...args: never[]): ExpectStub, [property: string]: ExpectStub | undefined }} ExpectStub
  */
-const expectStub = new Proxy(() => {}, {
-	get: (target, property) => (property === "then" ? undefined : expectStub),
-	apply: () => expectStub
-});
 
-if (typeof (/** @type {EXPECTED_ANY} */ (globalThis).expect) === "undefined") {
-	/** @type {EXPECTED_ANY} */ (globalThis).expect = expectStub;
+// the stub is a function only so it can be called; the proxy answers the rest
+const expectStub = /** @type {ExpectStub} */ (
+	new Proxy(() => {}, {
+		get: (target, property) => (property === "then" ? undefined : expectStub),
+		apply: () => expectStub
+	})
+);
+
+const globalWithExpect =
+	/** @type {typeof globalThis & { expect?: ExpectStub }} */ (globalThis);
+if (typeof globalWithExpect.expect === "undefined") {
+	globalWithExpect.expect = expectStub;
 }
 
 /**
@@ -292,8 +298,7 @@ const applyDefaults = (options, index, testDirectory, outputDirectory) => {
 	}
 	if (!options.optimization) options.optimization = {};
 	// `optimization.minimizer` is deliberately left alone: webpack's default is
-	// not `new TerserPlugin()` but two compress passes plus the native CSS and
-	// HTML minifiers, so overriding it would report unminified CSS/HTML.
+	// two compress passes plus the native CSS and HTML minifiers, so overriding it would report unminified CSS/HTML.
 	if (!options.snapshot) options.snapshot = {};
 	if (!options.snapshot.managedPaths) {
 		options.snapshot.managedPaths = [path.resolve(rootPath, "node_modules")];
@@ -388,18 +393,17 @@ const collectRuntimes = (compilations, prefix) => {
  * pull request edited feeds the build more bytes, which is why its bundle grew
  * — the report needs that apart from webpack generating more code for the same
  * input.
- * @param {LibCompilation} compilation compilation that emitted, typed against
- * `lib/` because concatenation is recognized by its class
+ * @param {Compilation} compilation compilation that emitted
  * @param {Input} input accumulator, mutated
  * @param {string[]} digests one digest per module, appended to
  * @returns {void}
  */
 const collectInput = (compilation, input, digests) => {
 	const { chunkGraph } = compilation;
-	/** @type {Set<LibModule>} */
+	/** @type {Set<Module | LibModule>} */
 	const seen = new Set();
 	/**
-	 * @param {LibModule} module module reachable from a chunk
+	 * @param {Module | LibModule} module module reachable from a chunk
 	 * @returns {void}
 	 */
 	const visit = (module) => {
@@ -443,6 +447,12 @@ const closeCompiler = (compiler) =>
 		compiler.close(done);
 	});
 
+// What changes with the Node.js release that builds a bundle, so a bundle that
+// holds one differs between the size report's base and head builds.
+const MACHINE_VALUES = [process.version, process.versions.v8];
+/** @type {string[]} the assets holding one, as `<case>: <asset>` */
+const machineValueAssets = [];
+
 /**
  * Builds one config case and measures every asset it generated.
  * @param {Case} testCase case to measure
@@ -450,6 +460,7 @@ const closeCompiler = (compiler) =>
  */
 const measureCase = async ({ category, name, directory: testDirectory }) => {
 	const app = category === APP_CATEGORY;
+	const caseId = `${category}/${name}`;
 	const outputDirectory = path.join(outputBaseDir, category, name);
 
 	fs.rmSync(outputDirectory, { recursive: true, force: true });
@@ -506,13 +517,14 @@ const measureCase = async ({ category, name, directory: testDirectory }) => {
 	/** @type {Map<Compilation, string>} */
 	const emitted = new Map();
 	try {
-		const activeCompiler = /** @type {Compiler | MultiCompiler} */ (
-			webpack(
-				/** @type {EXPECTED_ANY} */ (
-					optionsArr.length === 1 ? optionsArr[0] : optionsArr
-				)
-			)
-		);
+		/** @type {Compiler | MultiCompiler} */
+		let activeCompiler;
+		// one config builds a compiler, several a multi compiler
+		if (optionsArr.length === 1) {
+			activeCompiler = webpack(optionsArr[0]);
+		} else {
+			activeCompiler = webpack(optionsArr);
+		}
 		compiler = activeCompiler;
 		const compilers =
 			"compilers" in activeCompiler
@@ -535,7 +547,11 @@ const measureCase = async ({ category, name, directory: testDirectory }) => {
 				emitted.set(compilation, prefix);
 				if (compilers.length > 1) result.compilers[key] = createMetrics();
 				for (const asset of compilation.getAssets()) {
-					const metrics = measureAsset(asset.source.buffer());
+					const buffer = asset.source.buffer();
+					if (MACHINE_VALUES.some((value) => buffer.includes(value))) {
+						machineValueAssets.push(`${caseId}: ${prefix}${asset.name}`);
+					}
+					const metrics = measureAsset(buffer);
 					const name = `${prefix}${normalizeAssetName(asset.name, asset.info)}`;
 					// Two hashed assets can normalize to one name; report them as one.
 					const existing = result.assets[name];
@@ -575,12 +591,7 @@ const measureCase = async ({ category, name, directory: testDirectory }) => {
 		const digests = [];
 		for (const [compilation, prefix] of emitted) {
 			Object.assign(result.runtimes, collectRuntimes([compilation], prefix));
-			collectInput(
-				/** @type {LibCompilation} */
-				(/** @type {unknown} */ (compilation)),
-				result.input,
-				digests
-			);
+			collectInput(compilation, result.input, digests);
 		}
 		result.input.digest = combineDigests(digests);
 		if (emitted.size === 0) {
@@ -1158,6 +1169,7 @@ const appRows = (report) => {
  */
 const formatApps = (report, baseline) => {
 	const current = appRows(report);
+	/** @type {Map<string, Metrics | null>} */
 	const previous = baseline ? appRows(baseline) : new Map();
 	if (current.size === 0 && previous.size === 0) return [];
 
@@ -1519,7 +1531,8 @@ const OPTIONS = new Set([
 	"baseline",
 	"summary",
 	"filter",
-	"negative-filter"
+	"negative-filter",
+	"machine-values"
 ]);
 
 /**
@@ -1713,6 +1726,19 @@ const run = async () => {
 		}
 	}
 	console.log(`\nReport written to ${path.relative(rootPath, outputFile)}`);
+
+	if (machineValueAssets.length > 0) {
+		console.log(
+			`\n${machineValueAssets.length} asset(s) hold the Node.js or V8 version that built them:`
+		);
+		for (const asset of machineValueAssets) console.log(`  ${asset}`);
+	}
+	if (args["machine-values"]) {
+		fs.writeFileSync(
+			path.resolve(rootPath, args["machine-values"]),
+			machineValueAssets.map((asset) => `${asset}\n`).join("")
+		);
+	}
 
 	const baseline = args.baseline
 		? readBaseline(path.resolve(rootPath, args.baseline))

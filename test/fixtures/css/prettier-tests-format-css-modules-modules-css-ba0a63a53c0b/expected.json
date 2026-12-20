@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree nest: { myColor: blue; } myColor: red, tool rule nest:",
+    "why": "The `nest: { ... }` extension uses a brace block in a non-custom declaration; webpack reads a nested rule while css-tree retains a declaration.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

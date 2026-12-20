@@ -14,11 +14,11 @@ it("should keep the loaders behind the fake-map slot", () => {
 		"utf8"
 	);
 
-	const importMap = `${"chunkImports"} = {`;
-	const start = bundle.indexOf(importMap);
+	const importMap = /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	expect(region.split("import(")).toHaveLength(3);
 	// The exports type sits at 1, so the loaders moved one along.

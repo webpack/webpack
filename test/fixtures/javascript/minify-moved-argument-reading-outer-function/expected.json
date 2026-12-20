@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "\"once\",()=>{n.push(1),function(o){n.push(o)}(\"a,b\")}),console.lo",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

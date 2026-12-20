@@ -1,0 +1,16 @@
+:root {
+  --prop: {
+  /* before */
+color/* name */: /* value */#fff/* tail */;
+  /* between */
+font-size:12px;
+  };
+  --nested: {color:var( --color , RED ); --inner:{display:block;};};
+  --text: {content:"a:b,c;{}";};
+  --list: [1, "2", {"three": {"a":1}}, [4]];
+  --font: 1rem   /   1;
+  --function: --custom(1px)   /2;
+}
+a { font:1rem   /   1; font:1rem/   1; font:calc(var(--size)/2)/2; font:--custom(1px)   /2; --policy: {color/* DROP */:/* DROP2 */red/* DROP3 */;/* DROP4 */}; --continued: {content:"a\
+b"; /* body
+   exact */ width:1px;}; --policy:{color /* KEEP1 */ /* DROP */ /* KEEP2 */ :/* DROPVALUE */red;};}

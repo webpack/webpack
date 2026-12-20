@@ -74,7 +74,7 @@ const config = (name, expected, options) => ({
 				const emitted = (file) =>
 					fs.readFileSync(
 						path.join(
-							/** @type {string} */ (compilation.outputOptions.path),
+							/** @type {string} */ (compilation.options.output.path),
 							`${name}-${file}`
 						),
 						"utf8"

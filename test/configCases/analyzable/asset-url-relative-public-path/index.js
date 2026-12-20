@@ -8,10 +8,11 @@ const deep = () => import(/* webpackChunkName: "nested/deep" */ "./deep");
 export const own = new URL("./asset.txt", import.meta.url);
 
 const stats = __STATS__.children[__INDEX__];
+const baked = /asset import \*\/ "([^"]+)"/;
 const read = (...parts) =>
 	fs
 		.readFileSync(path.join(stats.outputPath, ...parts), "utf8")
-		.match(/asset import \*\/ "([^"]+)"/)[1];
+		.match(baked)[1];
 const specifier = (name) => read(__DIR__, name);
 const entry = () => read(`bundle${__INDEX__}.mjs`);
 

@@ -1,3 +1,7 @@
 [
-	{ "entry": "parseProgram", "options": { "sourceType": "module" } }
+	{
+		"options": {
+			"sourceType": "module"
+		}
+	}
 ]

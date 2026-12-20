@@ -8,7 +8,7 @@
 var urlBase = decodeURIComponent(__resourceQuery.slice(1));
 
 /**
- * @param {{ data: string, onError: (err: Error) => void, active: boolean, module: module }} options options
+ * @param {{ data: string, onError: (err: Error) => void, active: boolean, module: typeof module }} options options
  * @returns {() => void} function to destroy response
  */
 exports.keepAlive = function (options) {

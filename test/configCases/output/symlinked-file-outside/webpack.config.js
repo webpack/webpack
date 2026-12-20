@@ -5,7 +5,7 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { RawSource } = require("webpack-sources");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler } from "../../../../" */
 
 const PLUGIN_NAME = "SymlinkedFileOutsidePlugin";
 
@@ -28,7 +28,7 @@ const MODES = [
 		: /** @type {Mode[]} */ (["backslash-name"]))
 ];
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) =>
 	MODES.map((mode) => {
 		const outputPath = path.join(testPath, mode, "dist");

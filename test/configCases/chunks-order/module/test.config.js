@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case reads the chunk order webpack generates.
+	unminified: true,
 	findBundle() {
 		return [
 			"runtime~nested-shared.mjs",

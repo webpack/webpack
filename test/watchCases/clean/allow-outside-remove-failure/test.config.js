@@ -15,7 +15,7 @@ module.exports = {
 		expect(error.message).toBe("removal failed");
 		if ("compilers" in compiler) throw error;
 		const outside = path.join(
-			compiler.outputPath,
+			compiler.options.output.path,
 			"..",
 			"outside-remove-failure"
 		);

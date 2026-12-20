@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling leading-zero",
+    "presets": [
+      "default"
+    ],
+    "contains": "    .5\n      -> 0.5",
+    "why": "Minify mode preserves numeric spelling in unknown at-rule preludes, so a leading-zero respelling remains visible."
+  }
+]

@@ -19,7 +19,7 @@ describe("Watch", () => {
 		const compiler = /** @type {import("../../").Compiler} */ (
 			webpack(
 				{
-					context: path.resolve(testDirectory, "fixtures/watch"),
+					context: path.resolve(testDirectory, "helpers/watch"),
 					watch: true,
 					mode: "development",
 					snapshot: {
@@ -63,7 +63,7 @@ describe("Watch", () => {
 		);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		setTimeout(() => {
 			expect(counterBeforeCompile).toBe(1);
@@ -75,15 +75,15 @@ describe("Watch", () => {
 
 	it("should correctly emit asset when invalidation occurs again", (done) => {
 		/**
-		 * @param {unknown} err error
+		 * @param {Error | null} err error
 		 */
 		function handleError(err) {
-			if (err) done(/** @type {Error} */ (err));
+			if (err) done(err);
 		}
 		let calls = 0;
 		const compiler = webpack({
 			mode: "development",
-			context: path.resolve(testDirectory, "fixtures/watch"),
+			context: path.resolve(testDirectory, "helpers/watch"),
 			plugins: [
 				(c) => {
 					// Ensure the second invalidation can occur during compiler running
@@ -140,7 +140,7 @@ describe("Watch", () => {
 		});
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		const later = new Date(Date.now() + 10000);
 		/** @type {import("../../").Stats[]} */
@@ -206,7 +206,7 @@ describe("Watch", () => {
 		});
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		compiler.watch({ aggregateTimeout: 50 }, (err) => {
 			if (err) return done(err);

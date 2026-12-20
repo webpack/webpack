@@ -2,7 +2,7 @@
 
 // What `schema-utils precompile` makes of `loader.options.json`, written by hand
 /**
- * @param {EXPECTED_ANY} options options
+ * @param {{ name?: string }} options options
  * @returns {boolean} whether the options are valid
  */
 module.exports = (options) =>

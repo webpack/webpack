@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+name[0,4] .[4,5] name[5,8] ([8,9] ...[9,12] name[12,13] )[13,14] end=14
+```
+
+## parses: tree
+
+```
+Program[0,14] sourceType="module"
+  body: ExpressionStatement[0,14]
+    expression: CallExpression[0,14]
+      callee: MemberExpression[0,8]
+        object: Identifier[0,4] name="Math"
+        property: Identifier[5,8] name="sin"
+      arguments: SpreadElement[9,13]
+        argument: Identifier[12,13] name="a"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+Math.sin(...a);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.sin(...a)
+```

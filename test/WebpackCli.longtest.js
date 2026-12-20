@@ -6,7 +6,7 @@ const path = require("path");
 
 const MOCK_WEBPACK = path.resolve(
 	__dirname,
-	"fixtures/webpack-cli/mock-webpack.js"
+	"helpers/webpack-cli/mock-webpack.js"
 );
 
 // webpack-cli requires a newer Node than webpack itself, so skip on Node versions
@@ -60,7 +60,6 @@ const run = async (args) => {
 	process.env.WEBPACK_CLI_TEST_CAPTURE = capture;
 	jest.resetModules();
 
-	/** @type {EXPECTED_ANY} */
 	const WebpackCLI = require("webpack-cli").default;
 
 	const exitSpy = jest.spyOn(process, "exit").mockImplementation((code) => {
@@ -194,7 +193,7 @@ describe("WebpackCLI integration", () => {
 	// `webpack.defineConfig` is a runtime identity; the user config requires the
 	// real webpack while the CLI builds against the mock, so the capture proves
 	// every config shape is loaded and resolved end-to-end through webpack-cli.
-	const CONFIG = path.resolve(__dirname, "fixtures/webpack-cli/define-config");
+	const CONFIG = path.resolve(__dirname, "helpers/webpack-cli/define-config");
 
 	/**
 	 * @param {string} file fixture file name in the define-config directory
@@ -210,8 +209,11 @@ describe("WebpackCLI integration", () => {
 	 * @returns {Promise<CapturedConfig[]>} the resolved multi-compiler config
 	 */
 	const loadMultiConfig = async (file, args) =>
+		// a multi config's capture holds the array of its configs
 		/** @type {CapturedConfig[]} */ (
-			/** @type {unknown} */ (await loadConfig(file, args))
+			/** @type {CapturedConfig | CapturedConfig[]} */ (
+				await loadConfig(file, args)
+			)
 		);
 
 	it("loads a defineConfig object configuration", async () => {

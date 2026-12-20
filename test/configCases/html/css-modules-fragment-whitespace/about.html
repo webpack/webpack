@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+	<head>
+		<link rel="stylesheet" href="./style.module.css">
+	</head>
+	<body>
+		<h1 id="hero">Hi</h1>
+		<a href=" #hero">lead</a>
+		<a href="#hero ">trail</a>
+		<a href=" #hero ">both</a>
+		<a href="&#9;&#10; #hero &#12;&#13;">ascii</a>
+		<a href="&#32;#hero">entity-lead</a>
+		<a href="#hero&#32;">entity-trail</a>
+		<a href=&#32;#hero&#32;>unquoted-entity</a>
+		<a href="about.html#hero ">self-trail</a>
+		<a href=" about.html#hero ">self-both</a>
+		<a href="&#32;about.html#hero ">self-entity-lead</a>
+		<a href="&#9;&#10;about.html#hero&#32;">self-entity-both</a>
+		<a href="&Tab;about.html#hero ">self-named-entity</a>
+		<a href="&#32;about.html&#35;hero ">self-entity-hash</a>
+		<a href=about.html#hero&#32;>self-unquoted-trail</a>
+		<a href=&#32;about.html#hero&#32;>self-unquoted-entity-both</a>
+		<a href="&#160;#hero">nbsp</a>
+		<a href=" # ">empty</a>
+		<a href="about.html# ">self-empty</a>
+		<a href="about.html/#hero ">trailing-slash</a>
+		<a href="&#32;about.html/#hero ">entity-trailing-slash</a>
+		<svg>
+			<g id="icon"></g>
+			<use href=" #icon " />
+			<use xlink:href=" #icon " />
+		</svg>
+	</body>
+</html>

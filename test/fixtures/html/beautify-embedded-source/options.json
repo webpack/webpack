@@ -1,0 +1,10 @@
+[
+	{ "mode": "beautify", "printWidth": 40, "renderEmbeddedSource": "builtin", "check": { "fixture": "stable" } },
+	{ "mode": "beautify", "printWidth": 80, "tabWidth": 4, "renderEmbeddedSource": "builtin", "check": { "fixture": "stable" } },
+	{ "print": "processAsync", "mode": "beautify", "printWidth": 40, "renderEmbeddedSource": { "name": "builtin", "async": true } },
+	{ "print": "processAsync", "mode": "beautify", "printWidth": 80, "tabWidth": 4, "renderEmbeddedSource": { "name": "builtin", "async": true } },
+	{ "mode": "beautify", "printWidth": 40, "renderEmbeddedSource": "decline" },
+	{ "print": "processAsync", "mode": "beautify", "printWidth": 40, "renderEmbeddedSource": { "name": "decline", "async": true } },
+	{ "mode": "beautify", "printWidth": 40, "renderEmbeddedSource": "offers" },
+	{ "mode": "minify", "renderEmbeddedSource": "builtin", "check": { "fixture": "reuse" } }
+]

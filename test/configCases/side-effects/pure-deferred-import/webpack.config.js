@@ -32,7 +32,7 @@ module.exports = [
 			library: { type: "module" },
 			module: true
 		},
-		experiments: { deferImport: true, outputModule: true },
+		experiments: { deferImport: true },
 		optimization: {
 			// Renders the deferred import through `importStatement`.
 			concatenateModules: false
@@ -48,7 +48,7 @@ module.exports = [
 			library: { type: "module" },
 			module: true
 		},
-		experiments: { deferImport: true, outputModule: true },
+		experiments: { deferImport: true },
 		// A CommonJS module cannot join the concatenation, so it stays an external
 		// member of it and `ConcatenatedModule` renders the deferred loader itself.
 		optimization: { concatenateModules: true },

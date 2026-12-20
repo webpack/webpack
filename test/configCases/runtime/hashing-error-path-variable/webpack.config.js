@@ -30,11 +30,11 @@ class RootDirRuntimeModule extends RuntimeModule {
 			compilation.getPath(
 				JavascriptModulesPlugin.getChunkFilenameTemplate(
 					chunk,
-					compilation.outputOptions
+					compilation.options.output
 				),
 				{ chunk, contentHashType: "javascript" }
 			),
-			/** @type {string} */ (compilation.outputOptions.path),
+			/** @type {string} */ (compilation.options.output.path),
 			false
 		);
 		return `__webpack_require__.rootDir = ${JSON.stringify(dir)};`;

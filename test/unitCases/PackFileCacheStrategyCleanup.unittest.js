@@ -78,11 +78,9 @@ describe("PackFileCacheStrategy cleanup", () => {
 			() => logger
 		);
 		return new PackFileCacheStrategy({
-			compiler: /** @type {import("../../lib/Compiler")} */ (
-				/** @type {unknown} */ ({
-					options: { output: { hashFunction: "md4" } }
-				})
-			),
+			compiler: /** @type {import("../../lib/Compiler")} */ ({
+				options: { output: { hashFunction: "md4" } }
+			}),
 			fs,
 			context: tempPath,
 			cacheLocation: tempPath,
@@ -320,19 +318,17 @@ describe("PackFileCacheStrategy cleanup", () => {
 		const fs = Object.create(gracefulFs);
 		// only the three argument overload is used by the strategy
 		fs.open = /** @type {import("../../lib/fs/fs").Open} */ (
-			/** @type {unknown} */ (
-				(
-					/** @type {string} */ file,
-					/** @type {string} */ flags,
-					/** @type {import("../../lib/fs/fs").NumberCallback} */ callback
-				) => {
-					// the strategy joins paths with "/"; normalize so lookups built with
-					// path.join match on Windows too
-					const key = path.normalize(file);
-					readCounts.set(key, (readCounts.get(key) || 0) + 1);
-					gracefulFs.open(file, flags, callback);
-				}
-			)
+			(
+				/** @type {string} */ file,
+				/** @type {string} */ flags,
+				/** @type {import("../../lib/fs/fs").NumberCallback} */ callback
+			) => {
+				// the strategy joins paths with "/"; normalize so lookups built with
+				// path.join match on Windows too
+				const key = path.normalize(file);
+				readCounts.set(key, (readCounts.get(key) || 0) + 1);
+				gracefulFs.open(file, flags, callback);
+			}
 		);
 
 		const strategy = createStrategy(fs);

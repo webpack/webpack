@@ -1,0 +1,5 @@
+:where(input:not([type="button"],[type="reset"],[type="submit"]),textarea,select) { color:red; }
+.long-selector-prefix :is(.first-long-selector-name,.second-long-selector-name,.third-long-selector-name) > .child { color:blue; }
+:is(.a,.b),:not(.c,.d),:nth-child(2n + 1 of .a,.b) {}
+.module :global(.first-long-selector-name,.second-long-selector-name) :local(.value) {}
+.unknown:future(.a,.b) {}

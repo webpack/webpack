@@ -2,8 +2,8 @@
 
 const outsideRoutes = require("../../../helpers/outsideRoutes");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv } from "../../../../" */
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) =>
 	outsideRoutes(testPath, "futureDefaults");

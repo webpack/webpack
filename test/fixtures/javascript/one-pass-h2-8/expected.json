@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "\"+\"1a--2\"+\"q4\",\"31\"+\"false\"+\"3a1\".length+\"3\",\"Infinity6\"+\"56",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

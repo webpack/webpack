@@ -9,22 +9,30 @@ const stripVTControlCharacters = require("../helpers/stripVTControlCharacters");
 
 // Stub `stripTypeScriptTypes` (Node.js >= 22.6) on runtimes lacking it (Bun/Deno)
 // so the `typescript: "auto"` default resolves on, keeping snapshots identical.
-const anyNodeModuleApi = /** @type {EXPECTED_ANY} */ (nodeModuleApi);
+/** @typedef {{ stripTypeScriptTypes?: (source: string) => string }} StripTypesModule */
+// the function is missing on some runtimes, so it is optional here
+const stripTypesModule = /** @type {StripTypesModule} */ (nodeModuleApi);
 const hadStripTypeScriptTypes =
-	typeof anyNodeModuleApi.stripTypeScriptTypes === "function";
+	typeof stripTypesModule.stripTypeScriptTypes === "function";
 if (!hadStripTypeScriptTypes) {
-	anyNodeModuleApi.stripTypeScriptTypes = (/** @type {string} */ source) =>
-		source;
+	stripTypesModule.stripTypeScriptTypes = (source) => source;
 }
 // eslint-disable-next-line jest/require-top-level-describe, jest/padding-around-after-all-blocks
 afterAll(() => {
 	if (!hadStripTypeScriptTypes) {
-		delete anyNodeModuleApi.stripTypeScriptTypes;
+		delete stripTypesModule.stripTypeScriptTypes;
 	}
 });
 
 /** @import { Configuration, WebpackOptionsNormalized } from "../../lib/index" */
-/** @typedef {ReturnType<expect>} ExceptResult */
+/** @import { Compiler, WebpackPluginInstance } from "../.." */
+/** @typedef {import("../../lib/javascript/jsMinify")} JsMinify */
+/**
+ * The options of a MinimizerPlugin instance read here.
+ * @typedef {{ minimizer: { implementation: JsMinify | JsMinify[] } }} MinimizerPluginOptions
+ */
+/** @typedef {ReturnType<typeof expect>} ExceptResult */
+/** @typedef {Parameters<import("pretty-format").OldPlugin["print"]>[0]} SerializedValue */
 
 /**
  * Escapes regular expression metacharacters
@@ -85,10 +93,11 @@ expect.addSnapshotSerializer({
 		return value instanceof Diff;
 	},
 	/**
-	 * @param {unknown} received received
+	 * @param {SerializedValue} received received
 	 * @returns {string} result
 	 */
 	print(received) {
+		// `test` only lets Diff values through
 		return normalize(/** @type {Diff} */ (received).value);
 	}
 });
@@ -98,10 +107,11 @@ expect.addSnapshotSerializer({
 		return typeof value === "string";
 	},
 	/**
-	 * @param {unknown} received received
+	 * @param {SerializedValue} received received
 	 * @returns {string} result
 	 */
 	print(received) {
+		// `test` only lets strings through
 		return JSON.stringify(normalize(/** @type {string} */ (received)));
 	}
 });
@@ -111,13 +121,13 @@ expect.addSnapshotSerializer({
  * @returns {WebpackOptionsNormalized} normalized configuration
  */
 const getDefaultConfig = (config) => {
-	const { applyWebpackOptionsDefaults, getNormalizedWebpackOptions } =
-		require("../..").config;
+	const {
+		getNormalizedWebpackOptions
+	} = require("../../lib/config/normalization");
+	const { applyWebpackOptionsDefaults } = require("../../lib/config/defaults");
 
-	const normalized = getNormalizedWebpackOptions(
-		/** @type {EXPECTED_ANY} */ (config)
-	);
-	applyWebpackOptionsDefaults(/** @type {EXPECTED_ANY} */ (normalized));
+	const normalized = getNormalizedWebpackOptions(config);
+	applyWebpackOptionsDefaults(normalized);
 	// `process.chdir` throws in a worker thread, where the cwd cannot have moved
 	if (process.cwd() !== cwd) process.chdir(cwd);
 	return /** @type {WebpackOptionsNormalized} */ (normalized);
@@ -225,6 +235,7 @@ describe("snapshots", () => {
 		      "symbol": true,
 		      "templateLiteral": true,
 		      "topLevelAwait": true,
+		      "uint8ArrayFromBase64": false,
 		    },
 		    "target": "web",
 		  },
@@ -539,10 +550,22 @@ describe("snapshots", () => {
 		        },
 		      },
 		      Object {
+		        "assert": Object {
+		          "type": "text",
+		        },
+		        "type": "asset/source",
+		      },
+		      Object {
 		        "type": "asset/bytes",
 		        "with": Object {
 		          "type": "bytes",
 		        },
+		      },
+		      Object {
+		        "assert": Object {
+		          "type": "bytes",
+		        },
+		        "type": "asset/bytes",
 		      },
 		      Object {
 		        "dependency": "url",
@@ -638,6 +661,7 @@ describe("snapshots", () => {
 		      },
 		      "javascript": Object {
 		        "anonymousDefaultExportName": true,
+		        "classicWorker": "module",
 		        "createRequire": false,
 		        "deferImport": false,
 		        "dynamicImportFetchPriority": false,
@@ -797,6 +821,7 @@ describe("snapshots", () => {
 		      "symbol": true,
 		      "templateLiteral": true,
 		      "topLevelAwait": true,
+		      "uint8ArrayFromBase64": false,
 		    },
 		    "filename": "[name].js",
 		    "globalObject": "self",
@@ -2040,7 +2065,7 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)raw(&|$)/,
 			+             "type": "asset/source",
-			+           },
+			@@ ... @@
 			+           Object {
 			+             "resourceQuery": /(\\?|&)url(&|$)/,
 			+             "type": "asset/resource",
@@ -2052,9 +2077,9 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)inline(&|$)/,
 			+             "type": "asset/inline",
-			@@ ... @@
+			+           },
+			+         ],
 			+       },
-			+     ],
 			@@ ... @@
 			-         "localIdentHashFunction": "md4",
 			+         "localIdentHashFunction": "xxhash64",
@@ -2111,9 +2136,6 @@ describe("snapshots", () => {
 			@@ ... @@
 			-     "allowOutside": undefined,
 			+     "allowOutside": false,
-			@@ ... @@
-			-     "charset": true,
-			+     "charset": false,
 			@@ ... @@
 			-     "chunkLoadingGlobal": "webpackChunkwebpack",
 			+     "chunkLoadingGlobal": "webpackChunkmyLib",
@@ -4446,7 +4468,8 @@ describe("snapshots", () => {
 
 	test(
 		"ecmaVersion",
-		{ output: /** @type {EXPECTED_ANY} */ ({ ecmaVersion: 2020 }) },
+		// @ts-expect-error a removed option, on purpose: it must change nothing
+		{ output: { ecmaVersion: 2020 } },
 		(e) => e.toMatchInlineSnapshot("Compared values have no visual difference.")
 	);
 
@@ -5009,7 +5032,7 @@ describe("snapshots", () => {
 
 	test(
 		"browserslist",
-		{ context: path.resolve(__dirname, "../fixtures/browserslist") },
+		{ context: path.resolve(__dirname, "./target-browserslist") },
 		(e) =>
 			e.toMatchInlineSnapshot(`
 			- Expected
@@ -5017,7 +5040,7 @@ describe("snapshots", () => {
 
 			@@ ... @@
 			-   "context": "<cwd>",
-			+   "context": "<cwd>/test/fixtures/browserslist",
+			+   "context": "<cwd>/test/unitCases/target-browserslist",
 			@@ ... @@
 			-       "arrowFunction": true,
 			-       "asyncFunction": true,
@@ -5140,7 +5163,7 @@ describe("snapshots", () => {
 			+     "uniqueName": "browserslist-test",
 			@@ ... @@
 			-       "<cwd>",
-			+       "<cwd>/test/fixtures/browserslist",
+			+       "<cwd>/test/unitCases/target-browserslist",
 			@@ ... @@
 			-   "target": "web",
 			+   "target": "browserslist",
@@ -6028,7 +6051,7 @@ describe("snapshots", () => {
 describe("experiments.css/html/asyncWebAssembly auto", () => {
 	/**
 	 * @param {Configuration} config configuration
-	 * @returns {{ css: unknown, html: unknown, asyncWebAssembly: unknown }} resolved experiments
+	 * @returns {Pick<WebpackOptionsNormalized["experiments"], "css" | "html" | "asyncWebAssembly">} resolved experiments
 	 */
 	const resolve = (config) => {
 		const { experiments } = getDefaultConfig(config);
@@ -6232,7 +6255,8 @@ describe("experiments.css/html/asyncWebAssembly auto", () => {
 		// Auto-enabled html must not let `x.html` shadow `x.js` for `import "./x"`.
 		const { resolve: r } = getDefaultConfig({});
 		const exts = /** @type {string[]} */ (
-			/** @type {EXPECTED_ANY} */ (r.byDependency).esm.extensions
+			/** @type {NonNullable<typeof r.byDependency>} */ (r.byDependency).esm
+				.extensions
 		);
 		expect(exts.indexOf(".html")).toBeGreaterThan(exts.indexOf(".js"));
 	});
@@ -6241,7 +6265,8 @@ describe("experiments.css/html/asyncWebAssembly auto", () => {
 		// Explicit opt-in preserves the html-as-entry priority (`.html` before `.js`).
 		const { resolve: r } = getDefaultConfig({ experiments: { html: true } });
 		const exts = /** @type {string[]} */ (
-			/** @type {EXPECTED_ANY} */ (r.byDependency).esm.extensions
+			/** @type {NonNullable<typeof r.byDependency>} */ (r.byDependency).esm
+				.extensions
 		);
 		expect(exts.indexOf(".html")).toBeLessThan(exts.indexOf(".js"));
 	});
@@ -6292,7 +6317,7 @@ describe("experiments.css/html/asyncWebAssembly auto", () => {
 describe("experiments.typescript auto", () => {
 	/**
 	 * @param {Configuration} config configuration
-	 * @returns {unknown} resolved experiments.typescript
+	 * @returns {WebpackOptionsNormalized["experiments"]["typescript"]} resolved experiments.typescript
 	 */
 	const resolve = (config) => getDefaultConfig(config).experiments.typescript;
 
@@ -6352,7 +6377,7 @@ describe("experiments.typescript auto", () => {
 	it("turns typescript on without the Node.js TypeScript API", () => {
 		// the JavaScript parser reads TypeScript itself, so `"auto"` needs no
 		// `module.stripTypeScriptTypes`, which Node.js < 22.6 lacks
-		const mod = /** @type {EXPECTED_ANY} */ (require("module"));
+		const mod = /** @type {StripTypesModule} */ (require("module"));
 
 		const saved = mod.stripTypeScriptTypes;
 		mod.stripTypeScriptTypes = undefined;
@@ -6539,7 +6564,7 @@ describe("optimization.minimize", () => {
 		 * The JavaScript `minify` the default minimizer dispatches to, taken off
 		 * the plugin instead of applied: the asset pipeline is not the subject.
 		 * @param {boolean} futureDefaults whether `experiments.futureDefaults` is on
-		 * @returns {EXPECTED_ANY} the minify function, or the array it sits first in
+		 * @returns {JsMinify} the minify function, or the first of the array it sits in
 		 */
 		const wiredMinify = (futureDefaults) => {
 			const normalized = getNormalizedWebpackOptions({
@@ -6547,25 +6572,27 @@ describe("optimization.minimize", () => {
 				experiments: { futureDefaults }
 			});
 			applyWebpackOptionsDefaults(normalized);
-			/** @type {EXPECTED_ANY} */
+			/** @type {JsMinify | JsMinify[] | undefined} */
 			let implementation;
 			const { apply } = MinimizerPlugin.prototype;
-			MinimizerPlugin.prototype.apply =
-				/** @type {EXPECTED_ANY} */
-				(
-					function () {
-						implementation =
-							/** @type {EXPECTED_ANY} */
-							(this).options.minimizer.implementation;
-					}
-				);
+			MinimizerPlugin.prototype.apply = function () {
+				// `options` is private (and so untyped) in the plugin's types
+				implementation = /** @type {MinimizerPluginOptions} */ (this["options"])
+					.minimizer.implementation;
+			};
 			try {
-				/** @type {EXPECTED_ANY} */
-				(normalized.optimization.minimizer)[0].apply({ options: normalized });
+				// the default minimizer only reads the options of the compiler
+				/** @type {WebpackPluginInstance} */ (
+					/** @type {NonNullable<typeof normalized.optimization.minimizer>} */ (
+						normalized.optimization.minimizer
+					)[0]
+				).apply(/** @type {Compiler} */ ({ options: normalized }));
 			} finally {
 				MinimizerPlugin.prototype.apply = apply;
 			}
-			return Array.isArray(implementation) ? implementation[0] : implementation;
+			return /** @type {JsMinify} */ (
+				Array.isArray(implementation) ? implementation[0] : implementation
+			);
 		};
 
 		// webpack's own minifier with or without `futureDefaults`.
@@ -6574,7 +6601,7 @@ describe("optimization.minimize", () => {
 
 		/**
 		 * @param {boolean} futureDefaults whether `experiments.futureDefaults` is on
-		 * @returns {unknown} the resolved `optimization.minimizeOptions.javascript`
+		 * @returns {NonNullable<import("../..").WebpackOptionsNormalized["optimization"]["minimizeOptions"]>["javascript"]} the resolved `optimization.minimizeOptions.javascript`
 		 */
 		const javascriptOptions = (futureDefaults) => {
 			const normalized = getNormalizedWebpackOptions({
@@ -6597,9 +6624,9 @@ describe("optimization.minimize", () => {
 			require("../..").config;
 
 		// What a plugin does in `apply()`, between normalization and defaults.
-		// The normalized type is a boolean, hence the casts.
+		// The normalized type is a boolean, hence the expected type error.
 		const withTrue = getNormalizedWebpackOptions({ mode: "development" });
-		withTrue.optimization.minimize = /** @type {EXPECTED_ANY} */ (true);
+		withTrue.optimization.minimize = true;
 		expect(() => applyWebpackOptionsDefaults(withTrue)).not.toThrow();
 		expect(withTrue.optimization.minimize).toBe(true);
 		expect(withTrue.optimization.minimizeOptions).toEqual(
@@ -6607,9 +6634,8 @@ describe("optimization.minimize", () => {
 		);
 
 		const withObject = getNormalizedWebpackOptions({ mode: "development" });
-		withObject.optimization.minimize = /** @type {EXPECTED_ANY} */ ({
-			html: false
-		});
+		// @ts-expect-error the normalized type is a boolean, the shorthand a plugin may assign is on purpose
+		withObject.optimization.minimize = { html: false };
 		expect(() => applyWebpackOptionsDefaults(withObject)).not.toThrow();
 		expect(withObject.optimization.minimize).toBe(true);
 		expect(withObject.optimization.minimizeOptions).toEqual({
@@ -6629,9 +6655,8 @@ describe("optimization.minimize", () => {
 
 		// Assigning `optimization.minimize` in `apply()` replaces what the config
 		// named, as overwriting the resolved option always has.
-		normalized.optimization.minimize = /** @type {EXPECTED_ANY} */ ({
-			html: false
-		});
+		// @ts-expect-error the normalized type is a boolean, the shorthand a plugin may assign is on purpose
+		normalized.optimization.minimize = { html: false };
 		applyWebpackOptionsDefaults(normalized);
 
 		expect(normalized.optimization.minimize).toBe(true);
@@ -6728,7 +6753,7 @@ describe("futureDefaults module output", () => {
 		// The fixture selects `ie >= 9`, which reads no ECMAScript module.
 		const config = getDefaultConfig({
 			mode: "none",
-			context: path.resolve(__dirname, "../fixtures/browserslist"),
+			context: path.resolve(__dirname, "./target-browserslist"),
 			experiments: { futureDefaults: true }
 		});
 
@@ -6848,6 +6873,65 @@ describe("futureDefaults module output", () => {
 	});
 });
 
+describe("output.environment.uint8ArrayFromBase64", () => {
+	/** @type {[NonNullable<Configuration["target"]>, boolean][]} */
+	const targets = [
+		["web", false],
+		["node", false],
+		["node24", false],
+		["node25", true],
+		["async-node25", true],
+		["deno2.4", false],
+		["deno2.5", true],
+		["bun", false],
+		["bun1.1", false],
+		["bun1.2", true],
+		["electron37-renderer", false],
+		["electron38-renderer", true],
+		["electron38-main", true],
+		["nwjs0.102", false],
+		["nwjs0.103", true],
+		["browserslist: chrome 139", false],
+		["browserslist: chrome 140", true],
+		["browserslist: firefox 132", false],
+		["browserslist: firefox 133", true],
+		["browserslist: safari 18.1", false],
+		["browserslist: safari 18.2", true],
+		[["browserslist: chrome 140", "node25"], true],
+		[["browserslist: chrome 140", "node24"], false],
+		[["web", "node25"], false],
+		[["web", "es2026"], false]
+	];
+	it.each(targets)(
+		"should infer the capability for %j as %s",
+		(target, expected) => {
+			expect(
+				getDefaultConfig({ target }).output.environment.uint8ArrayFromBase64
+			).toBe(expected);
+		}
+	);
+	it.each([
+		["es2025", false],
+		["es2026", true]
+	])("should infer the capability for %s as %s", (target, expected) => {
+		const config = getDefaultConfig({
+			target,
+			output: { chunkFormat: "array-push" }
+		});
+		expect(config.output.environment.uint8ArrayFromBase64).toBe(expected);
+	});
+	it.each([true, false])(
+		"should preserve an explicit %s through normalization",
+		(value) => {
+			const config = getDefaultConfig({
+				target: value ? "web" : "node25",
+				output: { environment: { uint8ArrayFromBase64: value } }
+			});
+			expect(config.output.environment.uint8ArrayFromBase64).toBe(value);
+		}
+	);
+});
+
 describe("cache.buildDependencies.defaultWebpack", () => {
 	// Derived from defaults.js's own directory, so this pins it to lib/: a pack
 	// stops invalidating on a webpack change the moment it names anything else.
@@ -6860,7 +6944,11 @@ describe("cache.buildDependencies.defaultWebpack", () => {
 		});
 		applyWebpackOptionsDefaults(normalized);
 
-		const cache = /** @type {EXPECTED_ANY} */ (normalized.cache);
+		// defaults always set the build dependencies of a filesystem cache
+		const cache =
+			/** @type {import("../..").FileCacheOptions & { buildDependencies: NonNullable<import("../..").FileCacheOptions["buildDependencies"]> }} */ (
+				normalized.cache
+			);
 
 		expect(cache.buildDependencies.defaultWebpack).toEqual([
 			{

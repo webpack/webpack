@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "].concat(1))}several();several();function afterParam(){return 1+[2,3].",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: after rest arguments become arrays, only a second pass folds the literal-array concat and the numeric-plus-array-join string value."
+	}
+]

@@ -1,0 +1,38 @@
+[
+	{
+		"mode": "minify",
+		"mangle": false,
+		"compress": false,
+		"sourceType": "script",
+		"format": {
+			"asciiOnly": true,
+			"ecma": 5,
+			"safari10": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"mangle": false,
+		"compress": false,
+		"sourceType": "script",
+		"format": {
+			"asciiOnly": true,
+			"ecma": 2015,
+			"safari10": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"mangle": false,
+		"compress": false,
+		"sourceType": "script",
+		"format": {
+			"asciiOnly": true,
+			"ecma": 2015,
+			"safari10": true
+		},
+		"behavior": true
+	}
+]

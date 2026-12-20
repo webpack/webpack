@@ -2,9 +2,10 @@ import { readFileSync } from "fs";
 
 const isBrowser = typeof window !== "undefined";
 
-// Built dynamically so the asserted phrase never appears verbatim in this file,
-// which is itself embedded into the bundle being inspected.
-const staticImport = new RegExp(`${"from"}\\s+"node:fs"`);
+// Patterns, so the asserted phrases never appear verbatim in this file, which is
+// itself embedded into the bundle being inspected; a minimizer re-quotes them.
+const staticImport = new RegExp("from\\s*[\"'`]node:fs[\"'`]");
+const getter = new RegExp("getBuiltinModule\\([\"'`]node:fs[\"'`]\\)");
 
 it("should read the ESM-imported builtin on node", () => {
 	if (!isBrowser) {
@@ -21,10 +22,12 @@ it("should statically import the builtin only when the getter is unknown", () =>
 		),
 		"utf-8"
 	);
-	const header = source.slice(0, source.indexOf("__webpack_modules__"));
+	// a minimizer renames `__webpack_modules__`, so the header is all there is
+	const end = source.indexOf("__webpack_modules__");
+	const header = end < 0 ? source : source.slice(0, end);
 	if (__STATS_I__ === 0) {
 		expect(header).not.toMatch(staticImport);
-		expect(source).toContain(`${"getBuiltinModule"}("node:fs")`);
+		expect(source).toMatch(getter);
 	} else {
 		expect(header).toMatch(staticImport);
 	}
@@ -39,10 +42,10 @@ it("should yield false against a browser `process` shim without the getter", () 
 		),
 		"utf-8"
 	);
-	const line = source
-		.split("\n")
-		.find((l) => l.includes(`${"getBuiltinModule"}("node:fs")`) && l.includes("="));
-	const expression = line.slice(line.indexOf("=") + 1).replace(/;\s*$/, "");
+	// the guarded getter call one binding is initialized with
+	const [, expression] = new RegExp(
+		`=\\s*(typeof process[^;]*?${getter.source})`
+	).exec(source);
 	// eslint-disable-next-line no-new-func
 	const evaluate = new Function("process", `return ${expression};`);
 	expect(evaluate({ env: {} })).toBe(false);

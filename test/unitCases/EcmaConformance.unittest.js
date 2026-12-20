@@ -14,12 +14,16 @@ const {
 	reportEcmaConformance
 } = require("../helpers/ecmaConformance");
 
+/** @typedef {import("../helpers/ecmaConformance").Environment} Environment */
+
 /**
  * @param {string} target a webpack target
- * @returns {EXPECTED_ANY} the environment that target implies
+ * @returns {Environment} the environment that target implies, its `null` flags read as off
  */
 const environmentOf = (target) =>
-	getTargetProperties(target, path.resolve(__dirname, ".."));
+	/** @type {Environment} */ (
+		getTargetProperties(target, path.resolve(__dirname, ".."))
+	);
 
 /**
  * @param {string} code generated JavaScript
@@ -45,7 +49,8 @@ describe("ecmaVersionOf", () => {
 		["es2017", 2017],
 		["es2018", 2018],
 		["es2020", 2020],
-		["es2022", 2022]
+		["es2022", 2022],
+		["es2026", 2022]
 	]) {
 		it(`should read ${target} back as ES${version}`, () => {
 			expect(ecmaVersionOf(environmentOf(/** @type {string} */ (target)))).toBe(
@@ -61,6 +66,15 @@ describe("ecmaVersionOf", () => {
 			ecmaVersionOf({ ...environmentOf("es2022"), globalThis: false })
 		).toBe(2022);
 	});
+
+	it.each([true, false])(
+		"should ignore native Base64 support set to %s",
+		(uint8ArrayFromBase64) => {
+			expect(
+				ecmaVersionOf({ ...environmentOf("es2022"), uint8ArrayFromBase64 })
+			).toBe(2022);
+		}
+	);
 
 	it("should ignore what a target can lack at any version", () => {
 		// electron 10 cannot load an ES module, which must not drag it down to ES5;

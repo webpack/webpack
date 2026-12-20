@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "r(e,r,t){return e?1:r?2:t?4:3}",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: removing returning else branches exposes conditional-return helpers after call folding is decided; a second pass inlines the calls with constant arguments"
+	}
+]

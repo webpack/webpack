@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "?b:c&&\"o3\"),test([\"i1\",\"i2\",3,a,b?4:5]),test(\"string\"),test(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

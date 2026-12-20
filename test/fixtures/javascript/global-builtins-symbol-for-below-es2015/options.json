@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"builtinsEcma": 5
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"builtinsEcma": 2015
+		}
+	}
+]

@@ -1,0 +1,1 @@
+(function(){var seen=[],holder={get U(){seen.push("get U");return "undefined"}},value;function rhs(){seen.push("rhs");return "undefined"}console.log(typeof value===holder.U,typeof value===rhs(),seen.join(","));try{console.log(typeof value===(function(){seen.push("throw");throw Error("rhs")})())}catch(error){console.log(error.message,seen.join(","))}})();

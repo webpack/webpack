@@ -1,0 +1,1 @@
+(function(){class C extends (1 || class {}){} g()})()

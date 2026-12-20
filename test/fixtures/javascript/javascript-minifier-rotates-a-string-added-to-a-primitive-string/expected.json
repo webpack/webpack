@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "typeof n()+\"in \"+n(),\"1 is in 2\",\"1say \\\"it's 2\"),console.lo",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

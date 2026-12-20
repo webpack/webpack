@@ -4,5 +4,9 @@ const directory = path.resolve(__dirname, "dir-a");
 /** @type {import("../../../../../").LoaderDefinition} */
 module.exports = function () {
 	this.addContextDependency(directory);
-	return `module.exports = ${Math.random()};`;
+	const callback = this.async();
+	this.fs.readdir(directory, (err, files) => {
+		if (err) return callback(err);
+		callback(null, `module.exports = ${JSON.stringify(/** @type {string[]} */ (files).sort())};`);
+	});
 };

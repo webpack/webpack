@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "Known gap: compression changes the source character frequencies used for mangled names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "u(0,1)",
+		"presets": ["default"],
+		"why": "Late IIFE reduction exposes the boolean comparison in lessInline; another compressing pass evaluates its call with 0 and 1."
+	}
+]

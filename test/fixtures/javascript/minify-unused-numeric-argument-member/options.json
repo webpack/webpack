@@ -1,0 +1,8 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "pure_getters": "strict", "keep_fargs": false },
+		"mangle": false,
+		"behavior": true
+	}
+]

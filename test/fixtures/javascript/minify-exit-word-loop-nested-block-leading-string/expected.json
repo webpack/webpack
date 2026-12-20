@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function n(n){console.log(n)}console.log",
+		"presets": [
+			"default"
+		],
+		"why": "After the nested block/loop rewrite settles, a later pass inlines the retained logger helper call and removes the helper declaration, exposing console.log(\"continue\") directly."
+	}
+]

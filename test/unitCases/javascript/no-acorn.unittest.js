@@ -23,13 +23,14 @@ describe("parsing without acorn", () => {
 	it("should build a module covering the parser's grammar", (done) => {
 		const compiler = webpack({
 			mode: "development",
-			context: path.resolve(__dirname, "../../fixtures", "parser-no-acorn"),
+			context: path.resolve(__dirname, "./no-acorn"),
 			entry: "./index.js",
 			output: { path: "/out" }
 		});
-		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
-			/** @type {unknown} */ (createFsFromVolume(new Volume()))
-		);
+		compiler.outputFileSystem =
+			/** @type {OutputFileSystem & import("memfs").IFs} */ (
+				createFsFromVolume(new Volume())
+			);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			const { errors, warnings } =

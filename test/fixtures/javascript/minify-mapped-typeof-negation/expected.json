@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "typeof absent",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the first print leaves redundant parentheses around the folded comparison"
+	},
+	{
+		"relation": "second pass",
+		"contains": "typeof absent",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second compressing pass folds the remaining negation around the comparison"
+	}
+]

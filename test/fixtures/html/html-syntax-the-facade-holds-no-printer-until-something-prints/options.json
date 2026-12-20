@@ -1,5 +1,10 @@
 [
 	{
 		"mode": "minify"
+	},
+	{
+		"visit": {
+			"fixture": "rootOnly"
+		}
 	}
 ]

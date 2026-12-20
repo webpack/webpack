@@ -15,7 +15,7 @@ const declarationValue = (className, property) => {
 	// The char before the property must be whitespace / `{` / `;`, or `color`
 	// would also match inside `--theme-color`.
 	const rule = new RegExp(
-		`\\.[^\\s{}]*_css-${className}\\s*\\{[^}]*?[\\s{;]${property}:\\s*([^;\\n]+)`
+		`\\.[^\\s{}]*_css-${className}(?:,[^{}]*)?\\s*\\{(?:[^}]*?[\\s;])?${property}:\\s*([^;}\\n]+)`
 	).exec(css);
 	expect(rule).not.toBe(null);
 	return rule[1].trim();
@@ -28,7 +28,7 @@ const declarationValue = (className, property) => {
  */
 const gridLineName = (className) => {
 	const rule = new RegExp(
-		`\\.[^\\s{}]*_css-${className}\\s*\\{[^}]*?[\\s{;]grid-template-columns:\\s*\\[([^\\]]+)\\]`
+		`\\.[^\\s{}]*_css-${className}(?:,[^{}]*)?\\s*\\{(?:[^}]*?[\\s;])?grid-template-columns:\\s*\\[([^\\]]+)\\]`
 	).exec(css);
 	expect(rule).not.toBe(null);
 	return rule[1].trim();

@@ -14,12 +14,15 @@ it("should work", async () => {
 	const jsFile = (await import(/* webpackIgnore: true */ "./file.js", { with: { type: "bytes" } })).default;
 	const jsFileContent = decoder.decode(jsFile);
 
-	expect(jsFileContent.trim()).toBe("export default \"test\";");
+	// the copied asset is a `.js` file, so a minimizer reprints it
+	expect(jsFileContent.trim()).toMatch(/^export default\s*(["'`])test\1;?$/);
 
 	const cssFile = (await import(/* webpackIgnore: true */ "./file.css", { with: { type: "bytes" } })).default;
 	const cssFileContent = decoder.decode(cssFile);
 
-	expect(cssFileContent.trim()).toBe("body { color: red; }");
+	expect(cssFileContent.replace(/\s/g, "").replace(/;\}/g, "}")).toBe(
+		"body{color:red}"
+	);
 
 	const htmlFile = (await import(/* webpackIgnore: true */ "./file.html", { with: { type: "bytes" } })).default;
 	const htmlFileContent = decoder.decode(htmlFile);

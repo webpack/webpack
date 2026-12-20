@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "b(),(let[1])==1,c?d():let[2]==1;",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass drops redundant parentheses around the indexed read"
+	},
+	{
+		"relation": "second pass",
+		"contains": "b(),(let[1])==1,c?d():let[2]==1;",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass drops redundant parentheses around the indexed read"
+	}
+]

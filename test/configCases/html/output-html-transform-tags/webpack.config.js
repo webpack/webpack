@@ -3,7 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 const webpack = require("../../../../");
-const HtmlModulesPlugin = require("../../../../lib/html/HtmlModulesPlugin");
+
+const { HtmlModulesPlugin } = webpack.html;
 
 /** @import { HtmlMutableTag } from "../../../../lib/html/HtmlModulesPlugin.js" */
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
@@ -34,9 +35,10 @@ const copyTest = {
 const alterPlugin = (mutate) => ({
 	apply(compiler) {
 		compiler.hooks.compilation.tap("AlterPlugin", (compilation) => {
-			HtmlModulesPlugin.getCompilationHooks(
-				/** @type {EXPECTED_ANY} */ (compilation)
-			).transformTags.tap("AlterPlugin", mutate);
+			HtmlModulesPlugin.getCompilationHooks(compilation).transformTags.tap(
+				"AlterPlugin",
+				mutate
+			);
 		});
 	}
 });

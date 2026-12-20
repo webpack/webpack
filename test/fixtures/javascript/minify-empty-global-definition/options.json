@@ -1,0 +1,8 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "global_defs": { "@isDevMode": "function(){}" } },
+		"mangle": false,
+		"behavior": true
+	}
+]

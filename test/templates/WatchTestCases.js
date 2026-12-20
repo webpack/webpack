@@ -4,19 +4,20 @@
 
 require("../helpers/warmup-webpack");
 
-/** @typedef {Record<string, EXPECTED_ANY>} Env */
+
 /** @typedef {{ testPath: string, srcPath: string }} TestOptions */
 /**
  * @typedef {object} SuiteConfig
  * @property {string} name suite name
  * @property {boolean=} incremental override experiments.incremental for every fixture
- * @property {EXPECTED_ANY=} experiments experiments overrides
- * @property {EXPECTED_ANY=} optimization optimization overrides
+ * @property {Configuration["experiments"]=} experiments experiments overrides
+ * @property {Configuration["optimization"]=} optimization optimization overrides
  */
 /**
  * @typedef {object} WatchTestConfig
- * @property {((i: EXPECTED_ANY, options: EXPECTED_ANY) => string)=} findBundle
+ * @property {((i: number, options: Configuration) => string)=} findBundle
  * @property {boolean=} noTests
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  * @property {boolean=} restartCompiler close the compiler after each step and start a new one
  * @property {boolean=} strictWatchDependencies require identical dependency sets for history-independent fixtures
  * @property {((error: Error, compiler: Compiler | MultiCompiler) => void | Promise<void>)=} watchError check a watch or comparison error and request recovery on the same compiler
@@ -27,18 +28,41 @@ require("../helpers/warmup-webpack");
 
 const path = require("path");
 const fs = require("graceful-fs");
-/** @type {{ sync: (p: string) => void, (p: string, cb: (err: EXPECTED_ANY) => void): void }} */
+/** @type {{ sync: (p: string) => void, (p: string, cb: (err: Error | null | undefined) => void): void }} */
 const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const assertModuleGraph = require("../helpers/assertModuleGraph");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const compareWatchCompilation = require("../helpers/compareWatchCompilation");
+const copyDiff = require("../helpers/copyDiff");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
+const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
+const recordWatchBuilds = require("../helpers/recordWatchBuilds");
 const { remove } = require("../helpers/remove");
+
+/** @typedef {ReturnType<typeof createLazyTestEnv>} LazyTestEnv */
+
+/**
+ * Copies each option the suite sets that the case leaves unset.
+ * @template {object} T
+ * @param {T} options the case's options
+ * @param {T} overrides the suite's options
+ * @returns {void}
+ */
+const fillUnset = (options, overrides) => {
+	for (const key of /** @type {(keyof T)[]} */ (Object.keys(overrides))) {
+		if (options[key] === undefined) {
+			options[key] = overrides[key];
+		}
+	}
+};
+
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
@@ -53,67 +77,6 @@ const RETOUCH_DELAY = 1000;
 const RETOUCH_LIMIT = 5;
 // how often a suspended watching checks whether its watcher received the step
 const RECEIVE_INTERVAL = 10;
-
-// A step's file lands whole: written in place, a watcher could read it truncated, or
-// see the truncation and the write as two changes and rebuild once more. Staged
-// beside the suites' sources, on their file system and outside what they watch.
-const STAGING_DIRECTORY = path.join(testRootDirectory, "js", ".watch-staging");
-let staged = 0;
-
-/**
- * Replace a file with its next content in one rename, or write it in place where the
- * file system refuses, as Windows does while the file is open.
- * @param {string} file the file
- * @param {Buffer} content its next content
- */
-function writeWhole(file, content) {
-	fs.mkdirSync(STAGING_DIRECTORY, { recursive: true });
-	const staging = path.join(STAGING_DIRECTORY, `${process.pid}-${staged++}`);
-	fs.writeFileSync(staging, content);
-	try {
-		fs.renameSync(staging, file);
-	} catch (_err) {
-		fs.unlinkSync(staging);
-		fs.writeFileSync(file, content);
-	}
-}
-
-/**
- * @param {string} src src
- * @param {string} dest dest
- * @param {boolean} initial is initial?
- * @param {Set<string>=} changed collects the files written or deleted
- */
-function copyDiff(src, dest, initial, changed) {
-	if (!fs.existsSync(dest)) fs.mkdirSync(dest);
-	const files = fs.readdirSync(src);
-	for (const filename of files) {
-		const srcFile = path.join(src, filename);
-		const destFile = path.join(dest, filename);
-		const directory = fs.statSync(srcFile).isDirectory();
-		if (directory) {
-			copyDiff(srcFile, destFile, initial, changed);
-		} else {
-			const content = fs.readFileSync(srcFile);
-			if (changed) changed.add(destFile);
-			if (/^DELETE\s*$/.test(content.toString("utf8"))) {
-				fs.unlinkSync(destFile);
-			} else if (/^DELETE_DIRECTORY\s*$/.test(content.toString("utf8"))) {
-				rimraf.sync(destFile);
-			} else if (initial) {
-				fs.writeFileSync(destFile, content);
-				const longTimeAgo = Date.now() - 1000 * 60 * 60 * 24;
-				fs.utimesSync(
-					destFile,
-					Date.now() - longTimeAgo,
-					Date.now() - longTimeAgo
-				);
-			} else {
-				writeWhole(destFile, content);
-			}
-		}
-	}
-}
 
 /**
  * @param {string} file file
@@ -191,6 +154,8 @@ const describeCases = (config) => {
 						const testDirectory = path.join(casesPath, category.name, testName);
 						/** @type {Compiler | MultiCompiler | undefined} */
 						let watchedCompiler;
+						/** @type {ReturnType<typeof recordWatchBuilds> | undefined} */
+						let watchBuilds;
 						/** @type {Promise<Error | null | undefined> | undefined} */
 						let closing;
 						/** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -214,7 +179,7 @@ const describeCases = (config) => {
 							}
 							return closing;
 						};
-						/** @type {{ name: string, done?: boolean, comparing?: boolean, lateHash?: string, stats?: Stats | MultiStats, it?: EXPECTED_ANY, getNumberOfTests?: () => number }[]} */
+						/** @type {{ name: string, done?: boolean, comparing?: boolean, lateHash?: string, pendingStats?: Stats | MultiStats, stats?: Stats | MultiStats, it?: LazyTestEnv["it"], getNumberOfTests?: () => number }[]} */
 						const runs = fs
 							.readdirSync(testDirectory)
 							.sort()
@@ -271,6 +236,14 @@ const describeCases = (config) => {
 								/** @type {number} */ idx
 							) => {
 								if (!options.mode) options.mode = "development";
+								if (minimizesCase(testDirectory)) {
+									if (!options.optimization) options.optimization = {};
+									if (!options.optimization.minimize) {
+										options.optimization.minimize = true;
+									}
+									capMinimizeEcma(options);
+									minimizeInline(options);
+								}
 								if (!options.context) options.context = tempDirectory;
 								if (!options.entry) options.entry = "./index.js";
 								if (!options.target) options.target = "async-node";
@@ -320,28 +293,11 @@ const describeCases = (config) => {
 								}
 								if (config.experiments) {
 									if (!options.experiments) options.experiments = {};
-									for (const key of Object.keys(config.experiments)) {
-										if (
-											/** @type {EXPECTED_ANY} */ (options.experiments)[key] ===
-											undefined
-										) {
-											/** @type {EXPECTED_ANY} */ (options.experiments)[key] =
-												config.experiments[key];
-										}
-									}
+									fillUnset(options.experiments, config.experiments);
 								}
 								if (config.optimization) {
 									if (!options.optimization) options.optimization = {};
-									for (const key of Object.keys(config.optimization)) {
-										if (
-											/** @type {EXPECTED_ANY} */ (options.optimization)[
-												key
-											] === undefined
-										) {
-											/** @type {EXPECTED_ANY} */ (options.optimization)[key] =
-												config.optimization[key];
-										}
-									}
+									fillUnset(options.optimization, config.optimization);
 								}
 								if (config.incremental !== undefined) {
 									if (!options.experiments) options.experiments = {};
@@ -458,12 +414,64 @@ const describeCases = (config) => {
 							const fail = async (error) => {
 								if (failed) return;
 								failed = true;
+								if (watchBuilds) watchBuilds.annotate(error);
 								pendingError = error;
 								await closeCompiler();
 								if (compilationFinished) {
 									pendingError = undefined;
 									finish(error);
 								}
+							};
+							/**
+							 * Makes a failing test of the step also print the step's builds.
+							 * @param {LazyTestEnv["it"]} it the step's `it`
+							 * @returns {LazyTestEnv["it"]} the same `it`, whose failures name the builds
+							 */
+							const withStepBuilds = (it) => (name, fn, timeout) => {
+								if (!fn) return it(name, fn, timeout);
+								/**
+								 * @param {ThrownValue} error a failure of the test
+								 * @returns {ThrownValue} the failure, now naming the step's builds
+								 */
+								const annotate = (error) => {
+									if (watchBuilds) watchBuilds.annotate(error);
+									return error;
+								};
+								if (fn.length >= 1) {
+									const test = /** @type {(done: jest.DoneCallback) => void} */ (
+										fn
+									);
+									return it(
+										name,
+										(done) => {
+											/** @type {jest.DoneCallback} */
+											const annotatedDone = Object.assign(
+												(/** @type {ThrownValue} */ error) =>
+													error ? done(annotate(error)) : done(),
+												{ fail: done.fail }
+											);
+
+											try {
+											test(annotatedDone);
+										} catch (error) {
+											throw annotate(error);
+										}
+										},
+										timeout
+									);
+								}
+								const test = /** @type {() => void | Promise<void>} */ (fn);
+								return it(
+									name,
+									async () => {
+										try {
+											await test();
+										} catch (error) {
+											throw annotate(error);
+										}
+									},
+									timeout
+								);
 							};
 							/** @type {{ step: string | undefined }} */ (
 								currentWatchStepModule
@@ -474,7 +482,13 @@ const describeCases = (config) => {
 							let testConfig = {
 								findBundle(_, options) {
 									const ext = path.extname(
-										parseResource(options.output.filename).path
+										parseResource(
+											/** @type {string} */ (
+												/** @type {NonNullable<Configuration["output"]>} */ (
+													options.output
+												).filename
+											)
+										).path
 									);
 									return `./bundle${ext}`;
 								}
@@ -682,6 +696,7 @@ const describeCases = (config) => {
 										compiler instanceof webpack.MultiCompiler
 											? compiler.compilers
 											: [compiler];
+									watchBuilds = recordWatchBuilds(compilers);
 									/** @type {Map<Compiler, Stats>} */
 									const latestStats = new Map();
 									for (const child of compilers) {
@@ -730,10 +745,10 @@ const describeCases = (config) => {
 										{
 											aggregateTimeout: AGGREGATE_TIMEOUT
 										},
-										async (
+										async function handleWatchResult(
 											err,
 											/** @type {Stats | MultiStats | undefined} */ stats
-										) => {
+										) {
 											try {
 												if (failed) return;
 												if (err) return handleWatchError(err);
@@ -868,6 +883,8 @@ const describeCases = (config) => {
 												// a late event can rebuild what the build being compared left stale:
 												// that build's comparison, or the recovery it fails into, decides
 												if (run.comparing) {
+													// Recovery can finish before the failed comparison requests it.
+													run.pendingStats = stats;
 													// the first that differs stays, so a later one cannot hide it
 													if (hash !== lastHash && run.lateHash === undefined) {
 														run.lateHash = hash;
@@ -888,11 +905,18 @@ const describeCases = (config) => {
 												try {
 													await compare(stats);
 												} catch (error) {
-													run.comparing = false;
 													run.done = false;
-													return handleWatchError(/** @type {Error} */ (error));
+													await handleWatchError(/** @type {Error} */ (error));
+													run.comparing = false;
+													const pendingStats = run.pendingStats;
+													run.pendingStats = undefined;
+													if (!failed && pendingStats) {
+														await handleWatchResult(null, pendingStats);
+													}
+													return;
 												}
 												run.comparing = false;
+												run.pendingStats = undefined;
 												if (run.lateHash !== undefined) {
 													throw new Error(
 														`Compilation changed but no change was issued ${hash} != ${run.lateHash} (run ${runIdx})\n` +
@@ -981,7 +1005,9 @@ const describeCases = (config) => {
 													testName,
 													setupRunner: ({ runner, index }) => {
 														runner.mergeModuleScope({
-															it: run.it,
+															it: withStepBuilds(
+																/** @type {LazyTestEnv["it"]} */ (run.it)
+															),
 															beforeEach: _beforeEach,
 															afterEach: _afterEach,
 															STATS_JSON: jsonStats,
@@ -1009,7 +1035,7 @@ const describeCases = (config) => {
 													throw new Error("No tests exported by test case");
 												}
 
-												/** @type {EXPECTED_ANY} */ (run.it)(
+												/** @type {LazyTestEnv["it"]} */ (run.it)(
 													"should compile the next step",
 													(
 														/** @type {(err?: Error | null) => void} */ done
@@ -1065,6 +1091,7 @@ const describeCases = (config) => {
 																	).step = run.name;
 																	/** @type {Set<string>} */
 																	const changed = new Set();
+																	if (watchBuilds) watchBuilds.reset();
 																	copyDiff(
 																		path.join(testDirectory, run.name),
 																		tempDirectory,

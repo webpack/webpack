@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+true[0,4] ||[5,7] name[8,9] =>[10,12] {[13,14] }[14,15] end=16
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[10,12]:unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected token (1:10)
+```

@@ -3,8 +3,7 @@
 const { RawSource } = require("webpack-sources");
 const webpack = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 class CopyPlugin {
 	/**

@@ -9,24 +9,24 @@ it("should handle HMR for all exportTypes with concatenation", function (done) {
 
 	// Initial state: text
 	expect(typeof textA).toBe("string");
-	expect(textA).toContain("color: red");
-	expect(textA).toContain("font-size: 12px");
+	expect(textA).toMatch(/color:\s*red\b/);
+	expect(textA).toMatch(/font-size:\s*12px\b/);
 	expect(typeof textB).toBe("string");
-	expect(textB).toContain("color: blue");
+	expect(textB).toMatch(/color:\s*blue\b/);
 
 	// Initial state: css-style-sheet
 	expect(sheetA).toBeInstanceOf(CSSStyleSheet);
-	expect(sheetA._cssText).toContain("color: green");
-	expect(sheetA._cssText).toContain("font-weight: bold");
+	expect(sheetA._cssText).toMatch(/color:\s*green\b/);
+	expect(sheetA._cssText).toMatch(/font-weight:\s*(?:bold|700)\b/);
 	expect(sheetB).toBeInstanceOf(CSSStyleSheet);
-	expect(sheetB._cssText).toContain("color: purple");
+	expect(sheetB._cssText).toMatch(/color:\s*purple\b/);
 
 	// Initial state: style (style-a has @import of style-a-dep)
 	expect(typeof styleB).toBe("string");
 	const allStyles = () => Array.from(window.document.getElementsByTagName("style")).map(s => s.textContent);
-	expect(allStyles().some(c => c.includes("color: red"))).toBe(true);
-	expect(allStyles().some(c => c.includes("font-size: 12px"))).toBe(true);
-	expect(allStyles().some(c => c.includes("color: blue"))).toBe(true);
+	expect(allStyles().some(c => /color:\s*red\b/.test(c))).toBe(true);
+	expect(allStyles().some(c => /font-size:\s*12px\b/.test(c))).toBe(true);
+	expect(allStyles().some(c => /color:\s*blue\b/.test(c))).toBe(true);
 
 	// Initial state: link
 	expect(typeof linkAClass).toBe("string");
@@ -35,30 +35,30 @@ it("should handle HMR for all exportTypes with concatenation", function (done) {
 	expect(linkBClass.length).toBeGreaterThan(0);
 	const allLinks = () => [...window.document.getElementsByTagName("link")];
 	const allLinkCss = () => allLinks().map(l => l.sheet.css).join("\n");
-	expect(allLinkCss()).toContain("text-align: center");
-	expect(allLinkCss()).toContain("letter-spacing: 1px");
-	expect(allLinkCss()).toContain("text-align: right");
+	expect(allLinkCss()).toMatch(/text-align:\s*center\b/);
+	expect(allLinkCss()).toMatch(/letter-spacing:\s*1px\b/);
+	expect(allLinkCss()).toMatch(/text-align:\s*right\b/);
 
 	module.hot.accept(
 		["./lib.js"],
 		() => {
 			// After HMR: text
-			expect(textA).toContain("font-size: 14px");
-			expect(textB).toContain("color: cyan");
+			expect(textA).toMatch(/font-size:\s*14px\b/);
+			expect(textB).toMatch(/color:\s*(?:cyan|#0ff)\b/);
 
 			// After HMR: css-style-sheet
-			expect(sheetA._cssText).toContain("font-weight: normal");
-			expect(sheetB._cssText).toContain("color: violet");
+			expect(sheetA._cssText).toMatch(/font-weight:\s*(?:normal|400)\b/);
+			expect(sheetB._cssText).toMatch(/color:\s*violet\b/);
 
 			// After HMR: style (style-a no longer has @import after update)
 			expect(typeof styleB).toBe("string");
 			expect(allStyles().length).toBe(2);
-			expect(allStyles().some(c => c.includes("font-size: 12px"))).toBe(false);
-			expect(allStyles().some(c => c.includes("color: blue"))).toBe(true);
+			expect(allStyles().some(c => /font-size:\s*12px\b/.test(c))).toBe(false);
+			expect(allStyles().some(c => /color:\s*blue\b/.test(c))).toBe(true);
 
 			// After HMR: link
-			expect(allLinkCss()).toContain("letter-spacing: 2px");
-			expect(allLinkCss()).toContain("text-align: left");
+			expect(allLinkCss()).toMatch(/letter-spacing:\s*2px\b/);
+			expect(allLinkCss()).toMatch(/text-align:\s*left\b/);
 		}
 	);
 

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling references",
+    "contains": "<img class=\"&#123;{ ...classes }}\">",
+    "why": "A template delimiter written escaped stays escaped so a later template engine never runs a placeholder the source kept inert.",
+    "presets": [
+      "default"
+    ]
+  }
+]

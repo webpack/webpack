@@ -2,7 +2,7 @@
 
 exports[`ConfigCacheTestCases html minify-inline-handlers minify-inline-handlers should compile 1`] = `
 "<!doctype html><div>
-	<button onclick=\\"var t=3;report(t)\\">plain body</button>
+	<button onclick=\\"var r=3;report(r)\\">plain body</button>
 	<form onsubmit=if(!window.ready)return!1;send()>
 		<input onfocus=\\"track(\`focus\`)\\">
 	</form>

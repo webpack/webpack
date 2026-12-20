@@ -1,0 +1,1 @@
+let events=[],i=1;function test(){events.push('test');throw Error('boom')}try{switch(true){case test():events.push('bad');break;case i==1:events.push('bad2')}}catch(e){console.log(e.message,events.join('|'))}

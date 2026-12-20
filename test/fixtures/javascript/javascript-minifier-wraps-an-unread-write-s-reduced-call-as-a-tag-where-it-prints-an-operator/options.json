@@ -7,7 +7,9 @@
 	},
 	{
 		"mode": "minify",
-		"compress": { "unsafe": true },
+		"compress": {
+			"unsafe": true
+		},
 		"ecma": 2016,
 		"mangle": false,
 		"behavior": true

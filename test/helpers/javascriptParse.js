@@ -3,14 +3,16 @@
 /** @import { CollectedComment, JavascriptParseOptions, Token, ParserSourceLocation as Location } from "../../lib/javascript/syntax-parser.js" */
 /** @import { Program } from "estree" */
 /** @typedef {{ type: "Block" | "Line", value: string, start: number, end: number, loc?: Location, range?: [number, number] }} AcornComment */
-/** @typedef {(end: number, loc?: Position) => void} AcornOnPunctuation */
-/** @typedef {(block: boolean, text: string, start: number, end: number, startLoc?: Position, endLoc?: Position) => void} AcornOnComment */
+/** @typedef {(end: number, loc?: InstanceType<typeof Position>) => void} AcornOnPunctuation */
+/** @typedef {(block: boolean, text: string, start: number, end: number, startLoc?: InstanceType<typeof Position>, endLoc?: InstanceType<typeof Position>) => void} AcornOnComment */
 /**
  * The options acorn's `parse` takes: `parseProgram`'s, what the objects hold
  * beside ESTree's fields, and comments and tokens reported as acorn reports them.
  * @typedef {Omit<JavascriptParseOptions, "onComment" | "onToken" | "comments" | "onInsertedSemicolon" | "onTrailingComma"> & { ranges?: boolean, locations?: boolean, sourceFile?: string, comments?: boolean, onComment?: AcornComment[] | AcornOnComment, onToken?: Token[] | ((token: Token) => void), onInsertedSemicolon?: AcornOnPunctuation, onTrailingComma?: AcornOnPunctuation }} EstreeParseOptions
  */
 /** @typedef {{ ast: Program, comments: CollectedComment[] }} ParseResult */
+/** @typedef {string | number | boolean | null | PlainArray | { [key: string]: PlainData }} PlainData */
+/** @typedef {PlainData[]} PlainArray */
 
 const {
 	ParserSourceLocation,
@@ -24,7 +26,7 @@ const {
  * Locates offsets of one source by a table of its line starts, made on the
  * first call, so many comments and tokens cost one scan of the source.
  * @param {string} code the source
- * @returns {(offset: number) => Position} the line and column an offset falls on
+ * @returns {(offset: number) => InstanceType<typeof Position>} the line and column an offset falls on
  */
 const lineLocator = (code) => {
 	/** @type {number[] | undefined} */
@@ -51,7 +53,7 @@ const lineLocator = (code) => {
 };
 
 /**
- * @param {(offset: number) => Position} positionOf locates an offset of the source
+ * @param {(offset: number) => InstanceType<typeof Position>} positionOf locates an offset of the source
  * @param {number} start where it starts
  * @param {number} end where it ends
  * @param {string | undefined} sourceFile what the location names as its source
@@ -202,8 +204,9 @@ const estree = (code, options) => parseEstree(code, options).ast;
 
 /**
  * A tree, token, comment or error as plain data, so acorn's and ours compare by value.
- * @param {unknown} value what to convert
- * @returns {unknown} the plain data
+ * @template T
+ * @param {T} value what to convert
+ * @returns {PlainData} the plain data
  */
 const plain = (value) =>
 	JSON.parse(

@@ -53,9 +53,8 @@ class CssModuleTypesPlugin {
 					},
 					() => {
 						for (const module of compilation.modules) {
-							const cssData =
-								/** @type {{ exports?: Map<string, string> }=} */
-								(module.buildInfo && module.buildInfo.cssData);
+							/** @type {{ exports?: Map<string, string> }=} */
+							const cssData = module.buildInfo && module.buildInfo.cssData;
 							if (!cssData || !cssData.exports || cssData.exports.size === 0) {
 								continue;
 							}

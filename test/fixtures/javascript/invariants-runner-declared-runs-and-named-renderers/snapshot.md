@@ -1,0 +1,133 @@
+## tokenizes: tokens
+
+```
+comment[0,4|2,4|0,2]// name[5,6] =[7,8] function[9,17] name[18,21] ([21,22] name[22,25] )[25,26] {[27,28] return[30,36] name[37,40] ;[40,41] }[42,43] ;[43,44] end=44
+```
+
+## parses: tree
+
+```
+Program[0,44] sourceType="module"
+  body: ExpressionStatement[5,44]
+    expression: AssignmentExpression[5,43] operator="="
+      left: Identifier[5,6] name="x"
+      right: FunctionExpression[9,43]
+        id: Identifier[18,21] name="foo"
+        params: Identifier[22,25] name="bar"
+        body: BlockStatement[27,43]
+          body: ReturnStatement[30,41]
+            argument: Identifier[37,40] name="bar"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+x = function foo(bar) {
+  return bar;
+};
+```
+
+## prints {"mode":"minify"}: code
+
+```
+x=function foo(bar){return bar};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"keep_fnames":{"regexp":"^foo$"}}: code
+
+```
+x=function foo(r){return r};
+```
+
+## prints {"mode":"minify","mangle":{}}: code
+
+```
+x=function(r){return r};
+```
+
+## prints {"mode":"minify","visit":{"types":["Identifier"],"fields":["name"],"exit":false}}: visits
+
+```
+Identifier[5,6] name="x"
+Identifier[18,21] name="foo"
+Identifier[22,25] name="bar"
+Identifier[37,40] name="bar"
+```
+
+## prints {"visit":true}: visits
+
+```
+Program[0,44] ExpressionStatement[5,44] AssignmentExpression[5,43] Identifier(x)[5,6] /Identifier FunctionExpression[9,43] Identifier(foo)[18,21] /Identifier Identifier(bar)[22,25] /Identifier BlockStatement[27,43] ReturnStatement[30,41] Identifier(bar)[37,40] /Identifier /ReturnStatement /BlockStatement /FunctionExpression /AssignmentExpression /ExpressionStatement /Program
+```
+
+## prints {"visit":{"types":["Identifier","FunctionExpression"],"fields":["name","parent"],"at":[{"type":"FunctionExpression","on":"exit","do":"stop"}]}}: visits
+
+```
+Identifier[5,6] name="x" parent="AssignmentExpression"
+/Identifier
+FunctionExpression[9,43] name="" parent="AssignmentExpression"
+Identifier[18,21] name="foo" parent="FunctionExpression"
+/Identifier
+Identifier[22,25] name="bar" parent="FunctionExpression"
+/Identifier
+Identifier[37,40] name="bar" parent="ReturnStatement"
+/Identifier
+/FunctionExpression !stop
+```
+
+## parses {"entry":"parse","options":{"sourceType":"module"},"visit":true}: estree
+
+```
+Program[0,44](body=[ExpressionStatement[5,44](expression=AssignmentExpression[5,43](operator="=" left=Identifier[5,6](name="x") right=FunctionExpression[9,43](id=Identifier[18,21](name="foo") expression=false generator=false async=false params=[Identifier[22,25](name="bar")] body=BlockStatement[27,43](body=[ReturnStatement[30,41](argument=Identifier[37,40](name="bar"))]))))] sourceType="module")
+```
+
+## parses {"entry":"parse","options":{"sourceType":"module"},"visit":true}: callbacks
+
+```
+comment[0,4|2,4|0,2]// name[5,6] =[7,8] function[9,17] name[18,21] ([21,22] name[22,25] )[25,26] {[27,28] return[30,36] name[37,40] ;[40,41] }[42,43] ;[43,44] eof[44,44]
+```
+
+## parses {"options":{"sourceType":"script"}}: tree
+
+```
+Program[0,44] sourceType="script"
+  body: ExpressionStatement[5,44]
+    expression: AssignmentExpression[5,43] operator="="
+      left: Identifier[5,6] name="x"
+      right: FunctionExpression[9,43]
+        id: Identifier[18,21] name="foo"
+        params: Identifier[22,25] name="bar"
+        body: BlockStatement[27,43]
+          body: ReturnStatement[30,41]
+            argument: Identifier[37,40] name="bar"
+```
+
+## parses {"pos":5,"options":{"sourceType":"script"}}: tree
+
+```
+Program[5,44] sourceType="script"
+  body: ExpressionStatement[5,44]
+    expression: AssignmentExpression[5,43] operator="="
+      left: Identifier[5,6] name="x"
+      right: FunctionExpression[9,43]
+        id: Identifier[18,21] name="foo"
+        params: Identifier[22,25] name="bar"
+        body: BlockStatement[27,43]
+          body: ReturnStatement[30,41]
+            argument: Identifier[37,40] name="bar"
+```
+
+## prints {"mode":"minify","visit":{"types":["Identifier"],"fields":["name"],"exit":false}}: code
+
+```
+x=function foo(bar){return bar};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// c
+x = function foo(bar) {
+	return bar;
+};
+```

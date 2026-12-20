@@ -6,6 +6,8 @@ const path = require("path");
 /** @import { Configuration } from "../../../../" */
 
 module.exports = {
+	// The case reads the code webpack generates.
+	unminified: true,
 	findBundle() {
 		return ["bundle0.mjs"];
 	},

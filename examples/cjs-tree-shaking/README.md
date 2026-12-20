@@ -191,14 +191,14 @@ inc2(a); // 2
 
 ```javascript
 /*! For license information please see output.js.LICENSE.txt */
-(()=>{var n=[(n,r)=>{r.add=function(){for(var n=0,r=0,t=arguments,e=t.length;r<e;)n+=t[r++];return n}},(n,r,t)=>{const e=t(0).add;r.increment=function(n){return e(n,1)}}],r={};function t(e){var o=r[e];if(void 0!==o)return o.exports;var c=r[e]={exports:{}};return n[e](c,c.exports,t),c.exports}(0,t(1).increment)(1);const{add:e}=t(0);e(1,2);const{increment:o}=t(1);o(1)})();
+(()=>{var n=[(n,r)=>{r.add=function(){for(var n=0,r=0,t=arguments.length;r<t;)n+=arguments[r++];return n}},(n,r,t)=>{let u=t(0).add;r.increment=function(n){return u(n,1)}}],r={};function t(e){var u=r[e];if(u!==void 0)return u.exports;var a=r[e]={exports:{}};return n[e](a,a.exports,t),a.exports}let e=t(1).increment;e(1);let{add:u}=t(0);u(1,2);let{increment:a}=t(1);a(1)})();
 ```
 
 # dist/without.js (same without tree shaking)
 
 ```javascript
 /*! For license information please see without.js.LICENSE.txt */
-(()=>{var n=[(n,r)=>{r.add=function(){for(var n=0,r=0,t=arguments,e=t.length;r<e;)n+=t[r++];return n},r.multiply=function(){for(var n=0,r=arguments,t=r.length;n<t;)sum*=r[n++];return sum}},(n,r,t)=>{const e=t(0).add;r.increment=function(n){return e(n,1)},r.incrementBy2=function(n){return e(n,2)},r.decrement=function(n){return e(n,1)}}],r={};function t(e){var o=r[e];if(void 0!==o)return o.exports;var u=r[e]={exports:{}};return n[e](u,u.exports,t),u.exports}(0,t(1).increment)(1);const{add:e}=t(0);e(1,2);const{increment:o}=t(1);o(1)})();
+(()=>{var n=[(n,r)=>{r.add=function(){for(var n=0,r=0,t=arguments.length;r<t;)n+=arguments[r++];return n},r.multiply=function(){for(var n=0,r=arguments.length;n<r;)sum*=arguments[n++];return sum}},(n,r,t)=>{let e=t(0).add;r.increment=function(n){return e(n,1)},r.incrementBy2=function(n){return e(n,2)},r.decrement=function(n){return e(n,1)}}],r={};function t(e){var u=r[e];if(u!==void 0)return u.exports;var c=r[e]={exports:{}};return n[e](c,c.exports,t),c.exports}let e=t(1).increment;e(1);let{add:u}=t(0);u(1,2);let{increment:c}=t(1);c(1)})();
 ```
 
 # Info
@@ -228,7 +228,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 437 bytes [emitted] [minimized] (name: main) 1 related asset
+asset output.js 439 bytes [emitted] [minimized] (name: main) 1 related asset
 chunk (runtime: main) output.js (main) 841 bytes [entry] [rendered]
   > ./example.js main
   dependent modules 564 bytes [dependent] 2 modules
@@ -237,7 +237,7 @@ chunk (runtime: main) output.js (main) 841 bytes [entry] [rendered]
     entry ./example.js main
 webpack X.X.X compiled successfully
 
-asset without.js 605 bytes [emitted] [minimized] (name: main) 1 related asset
+asset without.js 611 bytes [emitted] [minimized] (name: main) 1 related asset
 chunk (runtime: main) without.js (main) 841 bytes [entry] [rendered]
   > ./example.js main
   dependent modules 564 bytes [dependent] 2 modules

@@ -2,11 +2,57 @@
 
 const fs = require("fs");
 const path = require("path");
-const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
+const { toServedPath } = require("../harness/runner/RunnerHelpers");
+
+// A minifier drops the quotes around a url where it can.
+const IMPORT_URL = /@import url\((?:"([^"]*)"|'([^']*)'|([^"')\s]+))\);/g;
+// Only CSS whitespace: a no-break space around a value is part of it.
+const CSS_WHITESPACE_AROUND = /^[ \t\n\f\r]+|[ \t\n\f\r]+$/g;
+
+/**
+ * @param {string | undefined} double the url `"` quoted
+ * @param {string | undefined} single the url `'` quoted
+ * @param {string} bare the url unquoted
+ * @returns {string} the url, whichever way it was written
+ */
+const importUrl = (double, single, bare) =>
+	double !== undefined ? double : single !== undefined ? single : bare;
+
+/**
+ * @param {string} list a selector list
+ * @returns {string[]} its selectors, split at commas outside strings and brackets
+ */
+const splitSelectorList = (list) => {
+	/** @type {string[]} */
+	const selectors = [];
+	let depth = 0;
+	/** @type {string | undefined} */
+	let quote;
+	let start = 0;
+	for (let i = 0; i < list.length; i++) {
+		const char = list[i];
+		if (quote !== undefined) {
+			if (char === "\\") i++;
+			else if (char === quote) quote = undefined;
+		} else if (char === '"' || char === "'") {
+			quote = char;
+		} else if (char === "(" || char === "[") {
+			depth++;
+		} else if (char === ")" || char === "]") {
+			depth--;
+		} else if (char === "," && depth === 0) {
+			selectors.push(list.slice(start, i).trim());
+			start = i + 1;
+		}
+	}
+	selectors.push(list.slice(start).trim());
+	return selectors;
+};
 
 /** @import { MutableToken } from "../../lib/css/syntax-tokenizer.js" */
 /** @import syntax from "../../lib/html/syntax.js" */
-/** @typedef {Record<string, unknown> & { getPropertyValue: (property: string) => unknown }} StyleDeclaration */
+/** @typedef {(property: string) => string | undefined} GetPropertyValue */
+/** @typedef {{ [property: string]: string | GetPropertyValue | undefined, getPropertyValue: GetPropertyValue }} StyleDeclaration */
 /** @typedef {{ selectorText: string | undefined, style: StyleDeclaration, cssText: string }} CssRule */
 /** @typedef {{ type: string, target?: FakeElement }} FakeEvent */
 /** @typedef {(event: FakeEvent) => void} EventHandler */
@@ -14,10 +60,11 @@ const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 /**
  * @this {StyleDeclaration}
  * @param {string} property property
- * @returns {unknown} value
+ * @returns {string | undefined} value
  */
 function getPropertyValue(property) {
-	return this[property];
+	// Declarations hold strings; only `getPropertyValue` itself is a function.
+	return /** @type {string | undefined} */ (this[property]);
 }
 
 /** @type {typeof syntax | undefined} */
@@ -109,7 +156,7 @@ class FakeDocument {
 			["body", [this.body]]
 		]);
 		this._basePath = basePath;
-		/** @type {undefined | ((src: string | undefined) => void)} */
+		/** @type {undefined | ((src: string) => void)} */
 		this.onScript = undefined;
 	}
 
@@ -233,7 +280,10 @@ class FakeDocument {
 		for (const link of links) {
 			if (!link.sheet) continue;
 			for (const rule of link.sheet.cssRules) {
-				if (rule.selectorText === element._type) {
+				if (
+					rule.selectorText !== undefined &&
+					splitSelectorList(rule.selectorText).includes(element._type)
+				) {
 					Object.assign(style, rule.style);
 				}
 			}
@@ -253,7 +303,7 @@ class FakeElement {
 		this._type = type;
 		/** @type {FakeElement[]} */
 		this._children = [];
-		/** @type {Record<string, unknown>} */
+		/** @type {Record<string, string>} */
 		this._attributes = Object.create(null);
 		/** @type {string | undefined} */
 		this._src = undefined;
@@ -360,8 +410,8 @@ class FakeElement {
 			this._document.onScript
 		) {
 			Promise.resolve().then(() => {
-				/** @type {(src: string | undefined) => void} */
-				(this._document.onScript)(node.src);
+				/** @type {(src: string) => void} */
+				(this._document.onScript)(/** @type {string} */ (node.src));
 			});
 		}
 	}
@@ -444,7 +494,7 @@ class FakeElement {
 
 	/**
 	 * @param {string} name attribute name
-	 * @returns {unknown} attribute value
+	 * @returns {string | undefined} attribute value
 	 */
 	getAttribute(name) {
 		if (this._type === "link" && name === "href") {
@@ -472,6 +522,16 @@ class FakeElement {
 		}
 
 		return `https://test.cases/path/${value}`;
+	}
+
+	get type() {
+		// A script reads an absent `type` as "", which the chunk loader matches
+		if (this._type === "script") return this._attributes.type || "";
+		return this._attributes.type;
+	}
+
+	set type(value) {
+		this._attributes.type = value;
 	}
 
 	set src(value) {
@@ -625,24 +685,33 @@ class FakeSheet {
 		this._cssRules = undefined;
 	}
 
+	/**
+	 * The stylesheet file a server sends for the link's href.
+	 * @returns {string | URL} the file path, or its `file:` URL
+	 */
+	_hrefFile() {
+		const href = /** @type {string} */ (this._element.href);
+		return /file:\/\//.test(href)
+			? new URL(href)
+			: path.resolve(
+					this._basePath,
+					toServedPath(
+						href
+							.replace(/^https:\/\/test\.cases\/path\//, "")
+							.replace(/^https:\/\/example\.com\/public\/path\//, "")
+							.replace(/^https:\/\/example\.com\//, "")
+					)
+				);
+	}
+
 	get css() {
 		if (this._css) return this._css;
-		let css = fs.readFileSync(
-			path.resolve(
-				this._basePath,
-				decodeUrlPath(
-					/** @type {string} */ (this._element.href)
-						.replace(/^https:\/\/test\.cases\/path\//, "")
-						.replace(/^https:\/\/example\.com\//, "")
-						.split("?", 1)[0] // Remove query parameters (e.g., ?hmr=timestamp)
-				)
-			),
-			"utf8"
-		);
+		let css = fs.readFileSync(this._hrefFile(), "utf8");
 
-		css = css.replace(/@import url\("([^"]+)"\);/g, (match, url) => {
+		css = css.replace(IMPORT_URL, (match, double, single, bare) => {
+			const url = importUrl(double, single, bare);
 			if (!/^https:\/\/test\.cases\/path\//.test(url)) {
-				return `@import url("${url}");`;
+				return match;
 			}
 
 			if (url.startsWith("#")) {
@@ -678,29 +747,18 @@ class FakeSheet {
 			const colon = str.indexOf(":");
 			if (colon > 0) {
 				const property = str.slice(0, colon).trim();
-				const value = str.slice(colon + 1);
+				const value = str.slice(colon + 1).replace(CSS_WHITESPACE_AROUND, "");
 				currentRule[property] = value;
 			}
 		};
-		const href = /** @type {string} */ (this._element.href).split("?", 1)[0]; // Remove query parameters (e.g., ?hmr=timestamp)
-		const filepath = /file:\/\//.test(href)
-			? new URL(href)
-			: path.resolve(
-					this._basePath,
-					decodeUrlPath(
-						href
-							.replace(/^https:\/\/test\.cases\/path\//, "")
-							.replace(/^https:\/\/example\.com\/public\/path\//, "")
-							.replace(/^https:\/\/example\.com\//, "")
-					)
-				);
-		let css = fs.readFileSync(filepath, "utf8");
+		let css = fs.readFileSync(this._hrefFile(), "utf8");
 		css = css
 			// Remove comments
 			.replace(/\/\*[\s\S]*?\*\//g, "")
-			.replace(/@import url\("([^"]+)"\);/g, (match, url) => {
+			.replace(IMPORT_URL, (match, double, single, bare) => {
+				const url = importUrl(double, single, bare);
 				if (!/^https:\/\/test\.cases\/path\//.test(url)) {
-					return url;
+					return double !== undefined ? url : match;
 				}
 
 				if (url.startsWith("#")) {
@@ -803,7 +861,7 @@ class CSSStyleSheet {
 			const colon = str.indexOf(":");
 			if (colon > 0) {
 				const property = str.slice(0, colon).trim();
-				const value = str.slice(colon + 1).trim();
+				const value = str.slice(colon + 1).replace(CSS_WHITESPACE_AROUND, "");
 				currentRule[property] = value;
 			}
 		};

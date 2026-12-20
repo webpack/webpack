@@ -1,0 +1,41 @@
+[
+	{
+		"mode": "minify",
+		"behavior": true,
+		"module": false,
+		"ecma": 2022,
+		"mangle": false,
+		"compress": {
+			"defaults": false,
+			"evaluate": true
+		}
+	},
+	{
+		"mode": "minify",
+		"behavior": true,
+		"module": false,
+		"ecma": 2022,
+		"mangle": false,
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"unsafe": true,
+			"pristineGlobals": false
+		}
+	},
+	{
+		"mode": "minify",
+		"behavior": true,
+		"module": false,
+		"ecma": 2022,
+		"mangle": false,
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"unsafe": true,
+			"global_defs": {
+				"other": 1
+			}
+		}
+	}
+]

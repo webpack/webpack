@@ -1,0 +1,3 @@
+@media (min-width:600px){.card,.panel{color:red;--tokens: first
+  second;content:"first\
+second";&:hover{margin:0}}}

@@ -4,8 +4,13 @@ const { createColors, getArguments, isColorSupported, processArguments } =
 	require("../").cli;
 
 /** @import { Configuration } from "../" */
-/** @import { Values, Flags, SimpleType } from "../lib/config/cli.js" */
-/** @import { PrintFunction } from "../lib/util/terminalColors.js" */
+/** @import { Values, Value, Flags, Problem, Schema, SimpleType } from "../lib/config/cli.js" */
+/** @import { Colors } from "../lib/util/terminalColors.js" */
+
+/**
+ * What `processArguments` reads for each flag: one value or a list of them.
+ * @typedef {Record<string, Value | Value[]>} ArgumentValues
+ */
 
 describe("Cli", () => {
 	describe("getArguments", () => {
@@ -14,6 +19,8 @@ describe("Cli", () => {
 		});
 
 		it("should generate the correct cli flags with custom schema", () => {
+			// a test schema leaves out the keys only webpack's own schema root sets
+			/** @type {Partial<Schema>} */
 			const schema = {
 				title: "custom CLI options",
 				type: "object",
@@ -54,16 +61,11 @@ describe("Cli", () => {
 				}
 			};
 
-			expect(
-				getArguments(
-					/** @type {Parameters<typeof getArguments>[0]} */ (
-						/** @type {unknown} */ (schema)
-					)
-				)
-			).toMatchSnapshot();
+			expect(getArguments(/** @type {Schema} */ (schema))).toMatchSnapshot();
 		});
 
 		it("should generate flags for a schema using `const`", () => {
+			/** @type {Partial<Schema>} */
 			const schema = {
 				title: "custom CLI options",
 				type: "object",
@@ -76,16 +78,11 @@ describe("Cli", () => {
 				}
 			};
 
-			expect(
-				getArguments(
-					/** @type {Parameters<typeof getArguments>[0]} */ (
-						/** @type {unknown} */ (schema)
-					)
-				)
-			).toMatchSnapshot();
+			expect(getArguments(/** @type {Schema} */ (schema))).toMatchSnapshot();
 		});
 
 		it("should generate flags for both branches of an `if/then/else` schema", () => {
+			/** @type {Partial<Schema>} */
 			const schema = {
 				title: "custom CLI options",
 				type: "object",
@@ -109,16 +106,11 @@ describe("Cli", () => {
 				}
 			};
 
-			expect(
-				getArguments(
-					/** @type {Parameters<typeof getArguments>[0]} */ (
-						/** @type {unknown} */ (schema)
-					)
-				)
-			).toMatchSnapshot();
+			expect(getArguments(/** @type {Schema} */ (schema))).toMatchSnapshot();
 		});
 
 		it("reports the schema origin path in conflicting-schema errors", () => {
+			/** @type {Partial<Schema>} */
 			const schema = {
 				type: "object",
 				additionalProperties: false,
@@ -132,24 +124,44 @@ describe("Cli", () => {
 				}
 			};
 
-			expect(() =>
-				getArguments(
-					/** @type {Parameters<typeof getArguments>[0]} */ (
-						/** @type {unknown} */ (schema)
-					)
-				)
-			).toThrow(
+			expect(() => getArguments(/** @type {Schema} */ (schema))).toThrow(
 				"Conflicting schema for foo[] (#/properties/foo/oneOf/1/items) with string type"
 			);
+		});
+
+		it("gives each tuple item its own index", () => {
+			/** @type {Partial<Schema>} */
+			const schema = {
+				type: "object",
+				properties: {
+					pair: {
+						type: "array",
+						items: [
+							{ type: "string", description: "a" },
+							{ type: "number", description: "b" }
+						]
+					}
+				}
+			};
+
+			const args = getArguments(/** @type {Schema} */ (schema));
+
+			expect(Object.keys(args)).toEqual(["pair-0", "pair-1"]);
+			expect(args["pair-0"].configs).toEqual([
+				expect.objectContaining({ type: "string", path: "pair.0" })
+			]);
+			expect(args["pair-1"].configs).toEqual([
+				expect.objectContaining({ type: "number", path: "pair.1" })
+			]);
 		});
 	});
 
 	describe("processArguments", () => {
 		const test = (
 			/** @type {string} */ name,
-			/** @type {Record<string, EXPECTED_ANY>} */ values,
+			/** @type {ArgumentValues} */ values,
 			/** @type {Configuration} */ config,
-			/** @type {(e: EXPECTED_ANY) => void} */ fn
+			/** @type {(e: jest.JestMatchers<Problem[] | Configuration>) => void} */ fn
 		) => {
 			it(`should correctly process arguments for ${name}`, () => {
 				const args = getArguments();
@@ -161,6 +173,34 @@ describe("Cli", () => {
 				fn(expect(problems || config));
 			});
 		};
+
+		it("sets tuple items into an array", () => {
+			/** @type {Partial<Schema>} */
+			const schema = {
+				type: "object",
+				properties: {
+					pair: {
+						type: "array",
+						items: [
+							{ type: "string", description: "a" },
+							{ type: "number", description: "b" }
+						]
+					}
+				}
+			};
+			const args = getArguments(/** @type {Schema} */ (schema));
+			/** @type {ArgumentValues} */
+			const values = { "pair-0": "a", "pair-1": 2 };
+			/** @type {(Configuration & { pair?: Value[] })[]} */
+			const configs = [{}, { pair: [] }];
+
+			for (const config of configs) {
+				expect(
+					processArguments(args, config, /** @type {Values} */ (values))
+				).toBeNull();
+				expect(config).toEqual({ pair: ["a", 2] });
+			}
+		});
 
 		test("none", {}, {}, (e) => e.toMatchInlineSnapshot("Object {}"));
 
@@ -672,12 +712,12 @@ describe("Cli", () => {
 					args,
 					config,
 					/** @type {Values} */ (
-						/** @type {unknown} */ ({ "evil-flag": "PWNED" })
+						/** @type {ArgumentValues} */ ({ "evil-flag": "PWNED" })
 					)
 				);
 
 				expect(
-					/** @type {Record<string, unknown>} */ ({}).polluted
+					/** @type {{ polluted?: string }} */ ({}).polluted
 				).toBeUndefined();
 				expect(problems).toEqual([
 					expect.objectContaining({ type: "prototype-pollution-in-path" })
@@ -705,12 +745,12 @@ describe("Cli", () => {
 					args,
 					config,
 					/** @type {Values} */ (
-						/** @type {unknown} */ ({ "evil-flag": "PWNED" })
+						/** @type {ArgumentValues} */ ({ "evil-flag": "PWNED" })
 					)
 				);
 
 				expect(
-					/** @type {Record<string, unknown>} */ ({}).polluted
+					/** @type {{ polluted?: string }} */ ({}).polluted
 				).toBeUndefined();
 				expect(problems).toEqual([
 					expect.objectContaining({ type: "prototype-pollution-in-path" })
@@ -861,11 +901,9 @@ describe("Cli", () => {
 
 		it("simple", () => {
 			for (const [name, open, close] of colorsMap) {
-				expect(
-					/** @type {Record<string, PrintFunction>} */ (
-						/** @type {unknown} */ (colors)
-					)[name](name)
-				).toBe(open + name + close);
+				expect(colors[/** @type {keyof Colors} */ (name)](name)).toBe(
+					open + name + close
+				);
 			}
 		});
 
@@ -917,11 +955,7 @@ describe("Cli", () => {
 
 		it("simple (no colors)", () => {
 			for (const [name] of colorsMap) {
-				expect(
-					/** @type {Record<string, PrintFunction>} */ (
-						/** @type {unknown} */ (noColors)
-					)[name](name)
-				).toBe(name);
+				expect(noColors[/** @type {keyof Colors} */ (name)](name)).toBe(name);
 			}
 		});
 
@@ -929,11 +963,9 @@ describe("Cli", () => {
 
 		it("simple (colors by default)", () => {
 			for (const [name, open, close] of colorsMap) {
-				expect(
-					/** @type {Record<string, PrintFunction>} */ (
-						/** @type {unknown} */ (defaultColors)
-					)[name](name)
-				).toBe(open + name + close);
+				expect(defaultColors[/** @type {keyof Colors} */ (name)](name)).toBe(
+					open + name + close
+				);
 			}
 		});
 	});

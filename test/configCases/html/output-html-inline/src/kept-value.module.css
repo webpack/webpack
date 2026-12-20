@@ -1,0 +1,5 @@
+@value bg from "./kept-values.module.css";
+
+.imported-value {
+	background: bg;
+}

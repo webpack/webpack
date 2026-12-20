@@ -1,0 +1,17 @@
+[
+	{
+		"compress": {
+			"defaults": true,
+			"passes": 2,
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"format": {
+			"comments": "all"
+		},
+		"mode": "minify",
+		"behavior": true
+	}
+]

@@ -1,5 +1,6 @@
 /** @import { Compiler, Compilation } from "../../../../../" */
 
+/** @type {Map<string | undefined, string>} */
 var map = new Map();
 var currentWatchStepModule = require("../../../../helpers/currentWatchStep");
 

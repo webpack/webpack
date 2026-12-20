@@ -122,6 +122,7 @@ const createRetryFs = (code) => {
 	const dirs = new Set(["/"]);
 	/** @type {string[]} */
 	const created = [];
+	/** @type {Set<string>} */
 	const attempted = new Set();
 	/**
 	 * @param {string} p the directory to create
@@ -157,7 +158,8 @@ const IMPLEMENTATIONS = [
 		(fs, p) =>
 			new Promise((resolve, reject) => {
 				mkdirp(
-					/** @type {OutputFileSystem} */ (/** @type {unknown} */ (fs)),
+					// the fake only has the mkdir mkdirp calls
+					/** @type {OutputFileSystem & FakeFs} */ (fs),
 					p,
 					(err) => {
 						if (err) reject(err);
@@ -170,7 +172,8 @@ const IMPLEMENTATIONS = [
 		"mkdirpSync",
 		async (fs, p) => {
 			mkdirpSync(
-				/** @type {IntermediateFileSystem} */ (/** @type {unknown} */ (fs)),
+				// the fake only has the mkdirSync mkdirpSync calls
+				/** @type {IntermediateFileSystem & FakeFs} */ (fs),
 				p
 			);
 		}

@@ -1,0 +1,16 @@
+[
+	{
+		"compress": {
+			"defaults": true,
+			"passes": 2,
+			"pure_getters": false,
+			"ie8": true
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"ie8": true,
+		"mode": "minify",
+		"behavior": true
+	}
+]

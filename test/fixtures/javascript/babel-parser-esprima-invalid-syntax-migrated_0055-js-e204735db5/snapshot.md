@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+++/--[0,2] num[2,3] end=4
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[2,3]:invalid-lhs
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Assigning to rvalue (1:2)
+```

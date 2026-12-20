@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The folds change character frequencies used to choose the remaining binding names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "o=o;return[o,void 0]",
+		"presets": [
+			"default"
+		],
+		"why": "Reducing the IIFEs exposes a self-assignment and assignment consumers that a second pass combines."
+	}
+]

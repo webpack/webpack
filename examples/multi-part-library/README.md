@@ -19,7 +19,9 @@ Note: When your library has dependencies that should not be included in the comp
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -217,8 +219,8 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset MyLibrary.alpha.js 420 bytes [emitted] [minimized] (name: alpha)
-asset MyLibrary.beta.js 418 bytes [emitted] [minimized] (name: beta)
+asset MyLibrary.alpha.js 425 bytes [emitted] [minimized] (name: alpha)
+asset MyLibrary.beta.js 423 bytes [emitted] [minimized] (name: beta)
 chunk (runtime: beta) MyLibrary.beta.js (beta) 24 bytes [entry] [rendered]
   > ./beta beta
   ./beta.js 24 bytes [built] [code generated]

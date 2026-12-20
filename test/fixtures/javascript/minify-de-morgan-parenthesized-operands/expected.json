@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "!(!(l,g>0)||!l.c&&!l.d))e.push(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass pushes the outer negation through the parenthesized logical expression."
+	}
+]

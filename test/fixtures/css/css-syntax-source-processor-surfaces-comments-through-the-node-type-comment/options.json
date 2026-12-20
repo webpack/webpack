@@ -1,0 +1,14 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Declaration",
+				"Comment"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false
+		}
+	}
+]

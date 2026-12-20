@@ -13,8 +13,9 @@ it("should keep the general dispatch rather than throwing on such a module", () 
 		"utf8"
 	);
 
-	// Built at runtime so the needles are not source string literals here.
-	const handlers = `${"__webpack_require__"}.f`;
-	expect(source).toContain(`Object.keys(${handlers})`);
-	expect(source).not.toContain(`${handlers}.require(chunkId, promises)`);
+	// a minimizer renames the runtime and its parameters, so match shapes
+	const generalDispatch = /Object\.keys\(\s*[\w$]+\.f\s*\)/;
+	const directCall = /[\w$]\.f\.require\(\s*[\w$]+\s*,\s*[\w$]+\s*\)/;
+	expect(source).toMatch(generalDispatch);
+	expect(source).not.toMatch(directCall);
 });

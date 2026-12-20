@@ -15,7 +15,8 @@ const header = source.slice(0, source.indexOf("__webpack_modules__"));
 // which is itself embedded into the bundle being inspected.
 const external = (guard) =>
 	`module.exports = ${guard}process.${"getBuiltinModule"}("node:os");`;
-const processGuard = 'typeof process !== "undefined" && ';
+const processGuard =
+	'typeof process !== "undefined" && process.window !== process && ';
 const getterGuard = 'typeof process.getBuiltinModule === "function" && ';
 
 it("should load node built-in modules in a universal bundle", () => {

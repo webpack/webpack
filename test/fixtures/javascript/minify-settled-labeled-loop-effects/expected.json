@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Dropping labels and joining their loop heads changes the character frequencies used by a later print."
+	}
+]

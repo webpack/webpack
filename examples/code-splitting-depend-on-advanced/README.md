@@ -5,7 +5,9 @@ This example shows how to use Code Splitting with entrypoint dependOn
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	entry: {
 		app: { import: "./app.js", dependOn: ["other-vendors"] },
@@ -183,7 +185,7 @@ console.log(lodash, isomorphicFetch);
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -205,8 +207,8 @@ console.log(lodash, isomorphicFetch);
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -523,7 +525,7 @@ module.exports = 'prop-types';
 ## Unoptimized
 
 ```
-asset runtime.js 10 KiB [emitted] (name: runtime)
+asset runtime.js 10.1 KiB [emitted] (name: runtime)
 asset other-vendors.js 2.14 KiB [emitted] (name: other-vendors)
 asset page1.js 1.9 KiB [emitted] (name: page1)
 asset app.js 1.45 KiB [emitted] (name: app)
@@ -531,8 +533,8 @@ asset react-vendors.js 1.34 KiB [emitted] (name: react-vendors)
 asset lazy_js.js 1.14 KiB [emitted]
 Entrypoint app 1.45 KiB = app.js
 Entrypoint page1 1.9 KiB = page1.js
-Entrypoint react-vendors 11.4 KiB = runtime.js 10 KiB react-vendors.js 1.34 KiB
-Entrypoint other-vendors 12.2 KiB = runtime.js 10 KiB other-vendors.js 2.14 KiB
+Entrypoint react-vendors 11.5 KiB = runtime.js 10.1 KiB react-vendors.js 1.34 KiB
+Entrypoint other-vendors 12.3 KiB = runtime.js 10.1 KiB other-vendors.js 2.14 KiB
 chunk (runtime: runtime) app.js (app) 116 bytes <{other-vendors}> <{runtime}> >{page1}< [initial] [rendered]
   > ./app.js app
   ./app.js 116 bytes [built] [code generated]
@@ -583,28 +585,28 @@ chunk (runtime: runtime) react-vendors.js (react-vendors) 87 bytes ={runtime}= >
       harmony import specifier react ./page1.js 5:29-34
     cjs self exports reference ./node_modules/react.js 1:0-14
     entry react react-vendors
-chunk (runtime: runtime) runtime.js (runtime) 6.09 KiB ={other-vendors}= ={react-vendors}= >{app}< >{page1}< [entry] [rendered]
+chunk (runtime: runtime) runtime.js (runtime) 6.16 KiB ={other-vendors}= ={react-vendors}= >{app}< >{page1}< [entry] [rendered]
   > ./other-vendors other-vendors
   > prop-types react-vendors
   > react react-vendors
   > react-dom react-vendors
-  runtime modules 6.09 KiB 10 modules
+  runtime modules 6.16 KiB 10 modules
 webpack X.X.X compiled successfully
 ```
 
 ## Production mode
 
 ```
-asset runtime.js 2.1 KiB [emitted] [minimized] (name: runtime)
-asset page1.js 303 bytes [emitted] [minimized] (name: page1)
+asset runtime.js 2.19 KiB [emitted] [minimized] (name: runtime)
+asset page1.js 317 bytes [emitted] [minimized] (name: page1)
 asset other-vendors.js 264 bytes [emitted] [minimized] (name: other-vendors)
+asset app.js 239 bytes [emitted] [minimized] (name: app)
 asset react-vendors.js 229 bytes [emitted] [minimized] (name: react-vendors)
-asset app.js 225 bytes [emitted] [minimized] (name: app)
 asset lazy_js.js 189 bytes [emitted] [minimized]
-Entrypoint app 225 bytes = app.js
-Entrypoint page1 303 bytes = page1.js
-Entrypoint react-vendors 2.33 KiB = runtime.js 2.1 KiB react-vendors.js 229 bytes
-Entrypoint other-vendors 2.36 KiB = runtime.js 2.1 KiB other-vendors.js 264 bytes
+Entrypoint app 239 bytes = app.js
+Entrypoint page1 317 bytes = page1.js
+Entrypoint react-vendors 2.42 KiB = runtime.js 2.19 KiB react-vendors.js 229 bytes
+Entrypoint other-vendors 2.45 KiB = runtime.js 2.19 KiB other-vendors.js 264 bytes
 chunk (runtime: runtime) app.js (app) 116 bytes <{other-vendors}> <{runtime}> >{page1}< [initial] [rendered]
   > ./app.js app
   ./app.js 116 bytes [built] [code generated]
@@ -654,11 +656,11 @@ chunk (runtime: runtime) react-vendors.js (react-vendors) 87 bytes ={runtime}= >
       harmony import specifier react ./page1.js 5:29-34
     cjs self exports reference ./node_modules/react.js 1:0-14
     entry react react-vendors
-chunk (runtime: runtime) runtime.js (runtime) 6.09 KiB ={other-vendors}= ={react-vendors}= >{app}< >{page1}< [entry] [rendered]
+chunk (runtime: runtime) runtime.js (runtime) 6.16 KiB ={other-vendors}= ={react-vendors}= >{app}< >{page1}< [entry] [rendered]
   > ./other-vendors other-vendors
   > prop-types react-vendors
   > react react-vendors
   > react-dom react-vendors
-  runtime modules 6.09 KiB 10 modules
+  runtime modules 6.16 KiB 10 modules
 webpack X.X.X compiled successfully
 ```

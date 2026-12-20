@@ -1,7 +1,7 @@
 "use strict";
 
 /** @type {import("../../../../").LoaderDefinition<{ value: string }>} */
-module.exports = function (source) {
+const loader = function (source) {
 	if (!this.data.pitched) throw new Error("The loader pitch function did not run");
 	if (!this.loaders[this.loaderIndex].request.includes("transform-loader.js")) {
 		throw new Error("The source test changed the loader request");
@@ -14,6 +14,8 @@ module.exports = function (source) {
 };
 
 /** @type {import("../../../../").PitchLoaderDefinitionFunction} */
-module.exports.pitch = function (_remaining, _previous, data) {
+loader.pitch = function (_remaining, _previous, data) {
 	data.pitched = true;
 };
+
+module.exports = loader;

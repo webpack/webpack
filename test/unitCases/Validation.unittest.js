@@ -2,20 +2,29 @@
 
 require("../helpers/warmup-webpack");
 
+/** @typedef {import("../../").Configuration} Configuration */
+/** @typedef {{ apply: (compiler: import("../../").Compiler) => void }} PluginInput */
+/**
+ * What a user may hand webpack as its configuration, valid or not: checking it
+ * is what these tests are about.
+ * @typedef {string | number | boolean | null | undefined | RegExp | ((...args: never[]) => void) | PluginInput | ConfigArray | ConfigObject} ConfigInput
+ */
+/** @typedef {ConfigInput[]} ConfigArray */
+/** @typedef {{ [key: string]: ConfigInput }} ConfigObject */
+
 describe("Validation", () => {
 	const createTestCase = (
 		/** @type {string} */ name,
-		/** @type {EXPECTED_ANY} */ config,
-		/** @type {(msg: string) => void} */ fn,
-		/** @type {unknown} */ only = undefined
+		/** @type {ConfigInput} */ config,
+		/** @type {(msg: string) => void} */ fn
 	) => {
 		it(`should fail validation for ${name}`, () => {
 			try {
 				const webpack = require("../..");
 
-				webpack(config);
+				webpack(/** @type {Configuration} */ (config));
 			} catch (err) {
-				if (/** @type {EXPECTED_ANY} */ (err).name !== "ValidationError") {
+				if (/** @type {Error} */ (err).name !== "ValidationError") {
 					throw err;
 				}
 				fn(/** @type {Error} */ (err).message);
@@ -29,16 +38,16 @@ describe("Validation", () => {
 
 	const createTestCaseOnlyValidate = (
 		/** @type {string} */ name,
-		/** @type {EXPECTED_ANY} */ config,
+		/** @type {ConfigInput} */ config,
 		/** @type {(msg: string) => void} */ fn
 	) => {
 		it(`should fail validation for ${name}`, () => {
 			try {
 				const webpack = require("../..");
 
-				webpack.validate(config);
+				webpack.validate(/** @type {Configuration} */ (config));
 			} catch (err) {
-				if (/** @type {EXPECTED_ANY} */ (err).name !== "ValidationError") {
+				if (/** @type {Error} */ (err).name !== "ValidationError") {
 					throw err;
 				}
 				fn(/** @type {Error} */ (err).message);
@@ -52,7 +61,7 @@ describe("Validation", () => {
 
 	const createTestCaseWithoutError = (
 		/** @type {string} */ name,
-		/** @type {EXPECTED_ANY} */ config
+		/** @type {ConfigInput} */ config
 	) => {
 		it(`should success validation for ${name}`, () => {
 			let errored;
@@ -60,9 +69,9 @@ describe("Validation", () => {
 			try {
 				const webpack = require("../..");
 
-				webpack(config);
+				webpack(/** @type {Configuration} */ (config));
 			} catch (err) {
-				if (/** @type {EXPECTED_ANY} */ (err).name === "ValidationError") {
+				if (/** @type {Error} */ (err).name === "ValidationError") {
 					throw new Error("Validation didn't success", {
 						cause: /** @type {Error} */ (err)
 					});
@@ -240,7 +249,7 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.module.rules[0].oneOf[0] has an unknown property 'passer'. These properties are valid:
-			   object { assert?, compiler?, dependency?, descriptionData?, descriptionRelativePath?, enforce?, exclude?, extractSourceMap?, generator?, glob?, include?, issuer?, issuerLayer?, layer?, loader?, mimetype?, oneOf?, options?, parser?, phase?, realResource?, resolve?, resource?, resourceFragment?, resourceQuery?, rules?, scheme?, sideEffects?, test?, type?, use?, with? }
+			   object { assert?, compiler?, dependency?, descriptionData?, descriptionRelativePath?, enforce?, exclude?, extractSourceMap?, generator?, glob?, include?, issuer?, issuerLayer?, layer?, loader?, mimetype?, oneOf?, options?, parser?, phase?, realResource?, resolve?, resource?, resourceFragment?, resourceQuery?, rules?, scheme?, sideEffects?, test?, threads?, type?, use?, with? }
 			   -> A rule description with conditions and effects for modules."
 		`)
 	);
@@ -379,12 +388,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -403,12 +416,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -427,12 +444,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -451,12 +472,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -799,8 +824,8 @@ describe("Validation", () => {
 		{
 			plugins: [
 				new (require("../..").SSRManifestPlugin)(
-					// deliberately the wrong type, which is what the schema has to reject
-					/** @type {EXPECTED_ANY} */ ({ filename: 42 })
+					// @ts-expect-error a number is no filename, which the schema has to reject
+					{ filename: 42 }
 				)
 			]
 		},
@@ -948,6 +973,24 @@ describe("Validation", () => {
 			   -> Options object for splitting chunks into smaller chunks."
 		`)
 		);
+		createTestCase(
+			"process",
+			{
+				process: false
+			},
+			(msg) =>
+				expect(msg).toMatchInlineSnapshot(`
+			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
+			 - configuration has an unknown property 'process'. These properties are valid:
+			   object { amd?, bail?, cache?, context?, dependencies?, devServer?, devtool?, dotenv?, entry?, experiments?, extends?, externals?, externalsPresets?, externalsType?, ignoreWarnings?, infrastructureLogging?, loader?, mode?, module?, name?, node?, optimization?, output?, parallelism?, performance?, plugins?, profile?, recordsInputPath?, recordsOutputPath?, recordsPath?, resolve?, resolveLoader?, snapshot?, stats?, target?, validate?, watch?, watchOptions? }
+			   -> Options object as provided by the user.
+			   Did you mean to use the ProvidePlugin to process the process variable to modules as polyfill
+			   BREAKING CHANGE: webpack 5 no longer provided Node.js polyfills by default.
+			   Note: if you are using 'node.process: false', you can just remove that as this is the default behavior now.
+			   To provide a polyfill to modules use:
+			   new ProvidePlugin({ process: \\"process\\" }) and npm install process.?"
+		`)
+		);
 	});
 
 	it("accepts the conditions a rule's test takes as loader source tests", () => {
@@ -968,6 +1011,48 @@ describe("Validation", () => {
 					}))
 				}
 			})
+		).not.toThrow();
+	});
+
+	it("rejects an output.hashDigest that no hash can encode", () => {
+		const webpack = require("../..");
+
+		expect(() => webpack({ output: { hashDigest: "base99" } })).toThrow(
+			'Unsupported hash digest "base99" in output.hashDigest (use hex, base64, base64url, or base26/32/36/49/52/58/62)'
+		);
+	});
+
+	it("accepts each digest output.hashDigest supports", () => {
+		const webpack = require("../..");
+
+		for (const hashDigest of [
+			"hex",
+			"base64",
+			"base64url",
+			"base26",
+			"base32",
+			"base36",
+			"base49",
+			"base52",
+			"base58",
+			"base62"
+		]) {
+			expect(() => webpack({ output: { hashDigest } })).not.toThrow();
+		}
+	});
+
+	it("leaves output.hashDigest to a custom hash function", () => {
+		const webpack = require("../..");
+		const Hash = require("../../lib/util/Hash");
+
+		class CustomHash extends Hash {
+			update() {
+				return this;
+			}
+		}
+
+		expect(() =>
+			webpack({ output: { hashFunction: CustomHash, hashDigest: "custom" } })
 		).not.toThrow();
 	});
 

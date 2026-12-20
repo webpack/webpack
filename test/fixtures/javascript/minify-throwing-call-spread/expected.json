@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Replacing the native call with its throwing spread changes the character counts used to name the catch binding."
+	}
+]

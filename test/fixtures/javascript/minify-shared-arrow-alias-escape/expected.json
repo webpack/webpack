@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "let l=l=>l+1;globalThis.g=l,globalThis.r",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after local calls settle, the remaining local arrow binding is read only by the globalThis.g assignment. A later pass moves that arrow directly to the assignment and removes the local binding, keeping the global g(9) read."
+	}
+]

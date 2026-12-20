@@ -7,11 +7,7 @@ describe("Chunk", () => {
 	let ChunkInstance;
 
 	beforeEach(() => {
-		const ChunkAny =
-			/** @type {new (...args: unknown[]) => InstanceType<typeof Chunk>} */ (
-				/** @type {unknown} */ (Chunk)
-			);
-		ChunkInstance = new ChunkAny("chunk-test", "module-test", "loc-test");
+		ChunkInstance = new Chunk("chunk-test");
 	});
 
 	it("should have debugId more than 999", () => {

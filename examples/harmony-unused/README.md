@@ -1,6 +1,6 @@
 This example demonstrates how webpack tracks the usage of ES6 imports and exports. Only used exports are emitted to the resulting bundle. The minimizing step then removes the declarations because they are unused.
 
-Excluding unused exports from bundles is known as "[tree-shaking](https://www.2ality.com/2015/12/webpack-tree-shaking.html)".
+Excluding unused exports from bundles is known as "[tree-shaking](https://webpack.js.org/guides/tree-shaking/)".
 
 In this example, only `add` and `multiply` in `./math.js` are used by the app. `list` is unused and is not included in the minimized bundle (Look for `Array.from` in the minimized bundle).
 
@@ -228,7 +228,7 @@ _library__WEBPACK_IMPORTED_MODULE_1__.reexportedMultiply(1, 2);
 # dist/output.js
 
 ```javascript
-(()=>{"use strict";var r={627(r,e,t){function o(){for(var r=0,e=0,t=arguments,o=t.length;e<o;)r+=t[e++];return r}function n(){for(var r=1,e=0,t=arguments,o=t.length;e<o;)r*=t[e++];return r}t.d(e,{WQ:()=>o,lw:()=>n})}},e={};function t(o){var n=e[o];if(void 0!==n)return n.exports;var a=e[o]={exports:{}};return r[o](a,a.exports,t),a.exports}t.d=(r,e)=>{for(var o in e)t.o(e,o)&&!t.o(r,o)&&Object.defineProperty(r,o,{enumerable:!0,get:e[o]})},t.o=(r,e)=>Object.prototype.hasOwnProperty.call(r,e);var o=t(627);(0,o.WQ)(1,2),o.lw(1,2)})();
+(()=>{"use strict";var r={627(r,e,t){t.d(e,{WQ:()=>n,lw:()=>o});function n(){for(var r=0,e=0,t=arguments.length;e<t;)r+=arguments[e++];return r}function o(){for(var r=1,e=0,t=arguments.length;e<t;)r*=arguments[e++];return r}}},e={};function t(n){var o=e[n];if(o!==void 0)return o.exports;var u=e[n]={exports:{}};return r[n](u,u.exports,t),u.exports}t.d=(r,e)=>{for(var n in e)t.o(e,n)&&!t.o(r,n)&&Object.defineProperty(r,n,{enumerable:!0,get:e[n]})},t.o=(r,e)=>Object.prototype.hasOwnProperty.call(r,e);var n=t(627);(0,n.WQ)(1,2),n.lw(1,2)})();
 ```
 
 # Info
@@ -251,7 +251,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 535 bytes [emitted] [minimized] (name: main)
+asset output.js 544 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 461 bytes (javascript) 403 bytes (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 403 bytes 2 modules

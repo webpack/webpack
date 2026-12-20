@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+num[0,3]=1 num[3,4] end=5
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[3,4]:unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected token (1:3)
+```

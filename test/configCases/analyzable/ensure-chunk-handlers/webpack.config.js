@@ -8,8 +8,8 @@ const path = require("path");
 
 /** @import { Configuration } from "../../../../" */
 
-// Needle built here so it is not a source string literal the search would find.
-const handlers = "__webpack_require__.f";
+// The map is created as `__webpack_require__.f = {}`, a name the minimizer mangles.
+const handlers = /[\w$]\.f\s*=\s*\{\}/;
 
 /**
  * @param {number} index position of this config, so it finds its own bundle
@@ -32,13 +32,13 @@ const base = (index, entry) => ({
 		(compiler) => {
 			compiler.hooks.done.tap("Test", (stats) => {
 				const outputPath = /** @type {string} */ (
-					stats.compilation.outputOptions.path
+					stats.compilation.options.output.path
 				);
 				const bundle = fs.readFileSync(
 					path.join(outputPath, `bundle${index}.mjs`),
 					"utf8"
 				);
-				expect(bundle).toContain(handlers);
+				expect(bundle).toMatch(handlers);
 			});
 		}
 	]

@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "module": false,
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "module": false,
+    "mangle": true,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "module": false,
+    "mangle": false,
+    "format": {
+      "comments": true
+    },
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "module": false,
+    "compress": {
+      "ie8": true
+    },
+    "mangle": false,
+    "behavior": true
+  }
+]

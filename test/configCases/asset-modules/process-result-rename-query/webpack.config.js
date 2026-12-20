@@ -1,11 +1,10 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 const { parseResource } = require("../../../../lib/util/identifier");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
+/** @import { Compiler, Configuration } from "../../../../" */
 /** @import { AssetModuleBuildInfo } from "../../../../lib/asset/AssetModule.js" */
-/** @import { Configuration } from "../../../../" */
 
 // A request carries its query and fragment into the asset's name, so a rename
 // has to keep them: only the extension is the encoder's to change.

@@ -17,6 +17,7 @@ const REPOSITORY_PATH_REGEXP = /"((?:test|lib|tooling)\/[^"]+)"/g;
  * @returns {string[]} the paths named, in the order they appear
  */
 function collectRepositoryPaths(patch) {
+	/** @type {string[]} */
 	const paths = [];
 	for (const line of patch.split("\n")) {
 		if (!line.startsWith("+")) continue;

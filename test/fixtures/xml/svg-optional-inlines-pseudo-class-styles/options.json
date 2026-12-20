@@ -1,16 +1,19 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"collapseWhitespace": true,
 		"inlineSvgStyles": true,
-		"inlineSvgStylePseudoClasses": [":hover", "FOCUS"]
+		"inlineSvgStylePseudoClasses": [
+			":hover",
+			"FOCUS"
+		]
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"collapseWhitespace": true,
 		"inlineSvgStyles": true,
-		"inlineSvgStylePseudoClasses": [":hover"]
+		"inlineSvgStylePseudoClasses": [
+			":hover"
+		]
 	}
 ]

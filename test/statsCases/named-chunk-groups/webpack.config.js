@@ -12,6 +12,7 @@ const stats = {
 	modules: false
 };
 
+/** @type {Configuration} */
 const config = {
 	mode: "production",
 	entry: {

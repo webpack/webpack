@@ -65,9 +65,10 @@ describe("JavascriptParser object forms", () => {
 					value: objectOf([property("type", "css", true)])
 				})
 			]);
-			const result = /** @type {Record<string, unknown>} */ (
-				getImportAttributes(node)
-			);
+			const result =
+				/** @type {import("../../../lib/javascript/JavascriptParser").ImportAttributes} */ (
+					getImportAttributes(node)
+				);
 			expect(result.type).toBe("css");
 			expect(result._isLegacyAssert).toBe(true);
 		});
@@ -178,9 +179,7 @@ describe("JavascriptParser object forms", () => {
 					"javascript",
 					"javascript-parser-object-forms-statement-path-should-give-an-object-tap-the"
 				),
-				/** @type {import("../../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
+				/** @type {import("../../../lib/module/Parser").ParserState} */ ({})
 			);
 			expect(paths).toEqual([
 				["IfStatement"],

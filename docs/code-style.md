@@ -10,7 +10,22 @@ Spell names out in full (functions, variables, parameters, properties): `insertH
 
 **Name a class for what it does, and the file for the class.** The name says the idea, and ends in the suffix its kind uses — `*Plugin`, `*Dependency`, `*RuntimeModule`, `*Warning`, `*Error`, `*Module`, `*Factory`, `*Generator`, `*Parser`, `*Template` (546 of 668 PascalCase files in `lib/`). A file exporting one class takes that name; where the two disagree, rename whichever is wrong — often the file. Exempt: core nouns (`Compiler`, `Chunk`), helper and data-structure modules, and any module exporting several things.
 
-**A name never** invents a role suffix (`lib/` has no `*Controller`, `*Manager`, `*Service` or `*Util` — a class that controls a thing is the thing), carries a `Webpack` prefix where the bare word is free, or repeats another class in `lib/`, since a stack trace and `types.d.ts` show the name alone. The one exception is a language's syntax layer (`lib/{css,html,javascript}/syntax*.js`), where the namespace names the language: it declares `Tokenizer`, `SyntaxParser` or `SyntaxPath`, not `CssTokenizer`, and exports its `SyntaxParser` as `Parser`. `types.d.ts` publishes a class whose name another directory also declares as `<Directory><Name>` (`CssTokenizer`), exported under the bare name in its namespace; `yarn lint:class-names` fails a repeat two directories cannot tell apart, or whose qualified name another class holds.
+**A name never** invents a role suffix (`lib/` has no `*Controller`, `*Manager`, `*Service` or `*Util` — a class that controls a thing is the thing), carries a `Webpack` prefix where the bare word is free, or repeats another class in `lib/`, since a stack trace and `types.d.ts` show the name alone. The one exception is a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`), where the namespace names the language: it declares `Tokenizer`, `SyntaxParser` or `SyntaxPath`, not `CssTokenizer`, and exports its `SyntaxParser` as `Parser`. `types.d.ts` publishes a class whose name another directory also declares as `<Directory><Name>` (`CssTokenizer`), exported under the bare name in its namespace; `yarn lint:class-names` fails a repeat two directories cannot tell apart, or whose qualified name another class holds.
+
+## Error codes
+
+Every error and warning class in `lib/errors/` but the `WebpackError` base sets one `code` in its constructor, right after its `name`, as Node.js does (`ERR_INVALID_ARG_TYPE`):
+
+```js
+this.name = "ModuleNotFoundError";
+this.code = "ERR_WEBPACK_MODULE_NOT_FOUND";
+```
+
+- **Shape**: `ERR_WEBPACK_` for a `*Error`, `WARN_WEBPACK_` for a `*Warning`, then the class name without its suffix, in upper snake case. `WEBPACK` keeps a code apart from Node.js's own (`ERR_MODULE_NOT_FOUND`).
+- **A code is public API**: users search for it and match `error.code`, so never rename or reuse one; a new condition gets a new class and a new code.
+- **Write it as a literal**: searching for the code finds the class that sets it. Stats prints it beside the label (`ERROR[ERR_WEBPACK_MODULE_NOT_FOUND] in ./a.js`) and puts it in the JSON as `code`.
+- **The kind stays with the class**: `performance.hints: "error"` moves a warning into the errors, and it keeps its `WARN_` code.
+- `test/unitCases/WebpackError.unittest.js` holds each class to the one code its name gives, unique across classes.
 
 ## Path regexps and helpers live in one file
 
@@ -92,3 +107,7 @@ module.exports = function filter() {
 ```
 
 Otherwise write it in baseline syntax so it runs everywhere. This capability gate is unrelated to the cache-suite silencing [AGENTS.md forbids](../AGENTS.md#the-persistent-cache-has-to-keep-working) — a filtered case still runs in both suites wherever it can execute.
+
+## Security stopgaps expire with the update that fixes them
+
+`osv-scanner.toml` (root and `tooling/comparison/*/`) ignores advisories with no reachable fix, and `package.json` `resolutions` forces patched versions. On every dependency update, re-run `yarn audit` (or `npm audit --package-lock-only` beside a `package-lock.json`) and delete each entry the update fixed or whose package left the lockfile.

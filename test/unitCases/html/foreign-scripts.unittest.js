@@ -5,6 +5,8 @@ const http = require("http");
 const path = require("path");
 const launchBrowser = require("../../helpers/launchBrowser");
 
+/** @typedef {Window & { order?: string[] }} OrderedWindow the page's window, where its scripts log their order */
+
 const FIXTURE = path.resolve(
 	__dirname,
 	"../../fixtures/html/html-foreign-scripts-run-in-authored-order/index.html"
@@ -85,13 +87,12 @@ describe("HTML foreign scripts", () => {
 				);
 				const page = await browser.newPage();
 				await page.goto(`http://127.0.0.1:${port}/index.html`);
-				await page.waitForFunction(
-					() =>
-						/** @type {EXPECTED_ANY} */ (window).order &&
-						/** @type {EXPECTED_ANY} */ (window).order.includes("last")
-				);
+				await page.waitForFunction(() => {
+					const { order } = /** @type {OrderedWindow} */ (window);
+					return order !== undefined && order.includes("last");
+				});
 				expect(
-					await page.evaluate(() => /** @type {EXPECTED_ANY} */ (window).order)
+					await page.evaluate(() => /** @type {OrderedWindow} */ (window).order)
 				).toEqual(["page", "comment", "element", "plain", "last"]);
 				// the element in the script's body stays in the document
 				expect(

@@ -216,7 +216,7 @@ describe("retry", () => {
 		itSpawnErrors("rejects when the command cannot be spawned", async () => {
 			const reason = await runOnce("webpack-no-such-command", []).then(
 				() => "resolved",
-				(error) => error.code
+				(/** @type {NodeJS.ErrnoException} */ error) => error.code
 			);
 			expect(reason).toBe("ENOENT");
 		});

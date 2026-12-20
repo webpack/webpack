@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Compression changes character frequencies; another mangling pass chooses a different parameter name while preserving the other tokens."
+	}
+]

@@ -4,7 +4,7 @@
 
 // with explicit cache names
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		mode: "production",

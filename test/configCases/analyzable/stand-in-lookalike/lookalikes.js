@@ -1,5 +1,5 @@
-// Text of our own that spells the stand-in the deferred pass fills in. Nothing about
-// a payload is given, so each of these has to reach the bundle exactly as written.
+// Text of our own that spells the stand-in the deferred pass fills in. Each reaches
+// the bundle with the `@` of its reserved name escaped, and keeps its value.
 // Held in source, as bundled json escapes text spelled like a stand-in.
 export const lookalikes = {
 	notJson: "./@@webpackAnalyzableChunk:zzzz@@",

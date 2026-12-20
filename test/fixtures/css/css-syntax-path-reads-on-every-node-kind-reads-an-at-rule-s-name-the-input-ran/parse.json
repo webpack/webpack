@@ -1,8 +1,5 @@
 [
 	{
-		"entry": "SourceProcessor"
-	},
-	{
 		"entry": "parseARule"
 	}
 ]

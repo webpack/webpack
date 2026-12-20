@@ -2,11 +2,14 @@
 
 /** @import { Configuration } from "../../../../" */
 
+// a minimizer turns `/*!` pathinfo comments into a license banner that names
+// the bundle, and so changes the content hashes compared here
 /** @type {Configuration[]} */
 module.exports = [
 	{
 		output: {
 			filename: "bundle0.[contenthash].js",
+			pathinfo: false,
 			assetModuleFilename: "[name].[contenthash][ext]",
 			hashSalt: "1"
 		},
@@ -22,6 +25,7 @@ module.exports = [
 	{
 		output: {
 			filename: "bundle1.[contenthash].js",
+			pathinfo: false,
 			assetModuleFilename: "[name].[contenthash][ext]",
 			hashSalt: "1"
 		},
@@ -37,6 +41,7 @@ module.exports = [
 	{
 		output: {
 			filename: "bundle2.[contenthash].js",
+			pathinfo: false,
 			assetModuleFilename: "[name].[contenthash][ext]",
 			hashSalt: "2"
 		},

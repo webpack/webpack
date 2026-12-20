@@ -1,21 +1,37 @@
 [
 	{
 		"mode": "minify",
-		"compress": { "unsafe": true },
+		"compress": {
+			"unsafe": true
+		},
 		"mangle": false,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
-		"compress": { "unsafe": true, "toplevel": true },
-		"mangle": { "toplevel": true },
+		"compress": {
+			"unsafe": true,
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
 		"behavior": true
 	},
-	{ "mode": "minify", "compress": {}, "mangle": false, "behavior": true },
 	{
 		"mode": "minify",
-		"compress": { "toplevel": true },
-		"mangle": { "toplevel": true },
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
 		"behavior": true
 	}
 ]

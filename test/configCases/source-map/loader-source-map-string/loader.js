@@ -6,7 +6,20 @@
 
 /**
  * @typedef {object} Babel
- * @property {(code: string, options: EXPECTED_OBJECT, callback: (err: Error | null, result: BabelResult | null) => void) => void} transform transforms code
+ * @property {(code: string, options: BabelOptions, callback: (err: Error | null, result: BabelResult | null) => void) => void} transform transforms code
+ */
+
+/** @typedef {{ node: { value: number } }} NumericLiteralPath */
+/** @typedef {{ visitor: { NumericLiteral: (path: NumericLiteralPath) => void } }} BabelPlugin */
+
+/**
+ * The options of `babel.transform` this loader passes.
+ * @typedef {object} BabelOptions
+ * @property {string} filename file name
+ * @property {string} sourceFileName file name in the source map
+ * @property {Parameters<import("../../../../").LoaderDefinition>[1]} inputSourceMap source map of the input
+ * @property {boolean=} sourceMaps whether to make a source map
+ * @property {(() => BabelPlugin)[]} plugins plugins
  */
 
 /** @type {import("../../../../").LoaderDefinition} */
@@ -29,7 +42,7 @@ module.exports = function (source, inputSourceMap) {
 						return {
 							visitor: {
 								/**
-								 * @param {EXPECTED_ANY} path path
+								 * @param {NumericLiteralPath} path path
 								 */
 								NumericLiteral(path) {
 									path.node.value = 43;

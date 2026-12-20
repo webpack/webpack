@@ -1,0 +1,2 @@
+@import "./order-a.css" layer(foo);
+.b { color: blue; }

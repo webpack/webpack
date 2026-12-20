@@ -1,0 +1,6 @@
+[
+	{"mode": "minify", "compress": {"keep_fnames": true, "keep_classnames": true, "keep_fargs": true, "pure_getters": false, "pure_conversions": false}, "mangle": false, "toplevel": true, "behavior": true, "keep_fnames": true, "keep_classnames": true},
+	{"mode": "minify", "compress": {"keep_fnames": true, "keep_classnames": true, "keep_fargs": true, "passes": 2}, "mangle": true, "toplevel": true, "behavior": true, "keep_fnames": true, "keep_classnames": true},
+	{"mode": "minify", "compress": {"keep_fnames": true, "keep_classnames": true, "keep_fargs": true, "reduce_funcs": false}, "mangle": false, "behavior": true, "keep_fnames": true, "keep_classnames": true},
+	{"mode": "minify", "compress": {"keep_fnames": true, "keep_classnames": true, "keep_fargs": true}, "mangle": true, "format": {"semicolons": false}, "behavior": true, "keep_fnames": true, "keep_classnames": true}
+]

@@ -55,7 +55,7 @@ const {
  * purity for the parser; idempotence, what each preset keeps, respelling and
  * cut inputs for the printer, a cut's spans and slices reported as `cut spans`
  * and `cut slices`. A source past `INVARIANT_BUDGET` skips the cuts,
- * slices, respellings, per-source purity and all presets but the first; one
+ * slices, respellings, per-source purity and extra minify presets; one
  * deeper than the stack, every relation.
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {readonly [string, string][]} sources `[label, source]` pairs
@@ -89,12 +89,14 @@ const invariantFindings = (syntax, sources) => {
 	/**
 	 * @param {string} label the source
 	 * @param {string} source its text
-	 * @param {number=} presets how many of the presets to print it under, all where absent
+	 * @param {boolean=} large whether to skip extra minify presets
 	 * @returns {{ printer: InvariantPrinter, printed: string | null }[]} each preset's output
 	 */
-	const print = (label, source, presets = Infinity) =>
-		syntax.printers(source).slice(0, presets).map((printer) => {
-			/** @type {unknown} */
+	const print = (label, source, large = false) =>
+		syntax.printers(source).filter(
+			({ name }, index) => !large || index === 0 || name === "beautify" || name === "copy"
+		).map((printer) => {
+			/** @type {ThrownValue} */
 			let overflow;
 			/**
 			 * @param {(text: string) => string} read a print
@@ -125,8 +127,8 @@ const invariantFindings = (syntax, sources) => {
 		const held = unlessOverflow(() => {
 			add(label, "parse", syntax.spans(source));
 			if (!large) add(label, "parse", syntax.slices(source));
-			const outputs = print(label, source, large ? 1 : Infinity);
-			for (const { printer, printed } of outputs) {
+			const outputs = print(label, source, large);
+			for (const { printer, printed } of large ? outputs.slice(0, 1) : outputs) {
 				if (printer.keeps !== undefined && printed !== null) {
 					add(label, printer.name, printer.keeps(source, printed));
 				}

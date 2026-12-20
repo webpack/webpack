@@ -1,0 +1,14 @@
+@value between, spacing from "./layout.module.css";
+@value mdGap from "./breakpoints.module.css";
+@value wide: between and (orientation: landscape);
+
+@media wide {
+	.wideRule {
+		color: blue;
+	}
+}
+
+.consumer {
+	padding: spacing;
+	width: mdGap;
+}

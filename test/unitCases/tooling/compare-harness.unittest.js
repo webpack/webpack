@@ -5,14 +5,20 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { Readable } = require("stream");
+const { INVARIANT_BUDGET, fixture } = require("../../helpers/fixture");
+const { invariantFindings } = require("../../helpers/syntaxInvariants");
 const { pathToFileURL } = require("url");
 const {
+	STAGES,
 	TreeEvents,
 	agreement,
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
 	compress,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	cutsAt,
 	exists,
 	filterFrom,
@@ -37,16 +43,77 @@ const {
 	sweepMode,
 	treeDifferences,
 	wantedExpectations,
-	wantedRespelling
+	wantedRespelling,
+	withPrintStages
 } = require("../../../tooling/compare-tools-harness");
+
+/** @typedef {typeof import("../../../tooling/compare-tools-harness")} Harness */
+/** @typedef {import("../../../tooling/compare-tools-harness").Measurement} Measurement */
+/**
+ * A row as the measuring tests read it: what a run reports, and the error a
+ * failed one reports instead.
+ * @typedef {Extract<Measurement, { wall: number }> & Partial<Extract<Measurement, { error: string }>>} MeasuredRow
+ */
+/**
+ * @template P
+ * @typedef {import("../../../tooling/compare-tools-harness").PackageLoader<P>} PackageLoader
+ */
 
 /** @type {string} */
 let directory;
 
 let made = 0;
+let preparedClock = 0;
+let disposed = 0;
+/** @type {string[]} */
+const sourceCalls = [];
 
 /** @type {import("../../../tooling/compare-tools-harness").Tool[]} */
 const TOOLS = [
+	{
+		name: "prepared",
+		stage: "print:beautify",
+		create: () => (source) => {
+			sourceCalls.push(source);
+			return source.trim();
+		},
+		prepare: async (source) => {
+			preparedClock += 1000000000;
+			let consumed = false;
+			return {
+				run: () => {
+					if (consumed) throw new Error("tree was consumed");
+					consumed = true;
+					preparedClock += 3000000;
+					return source.trim();
+				},
+				dispose: () => {
+					disposed++;
+				}
+			};
+		}
+	},
+	{
+		name: "bad preparation",
+		stage: "print:beautify",
+		create: () => (source) => source,
+		prepare: async () => {
+			throw new Error("cannot prepare");
+		}
+	},
+	{
+		name: "bad printer",
+		stage: "print:beautify",
+		create: () => (source) => source,
+		prepare: () => ({
+			run: () => {
+				throw new Error("cannot print");
+			},
+			dispose: () => {
+				disposed++;
+			}
+		})
+	},
 	{
 		name: "counts",
 		stage: "parse",
@@ -135,6 +202,146 @@ const rejection = async (entry) => {
 };
 
 describe("compare-tools-harness", () => {
+	it.each([
+		["parse", ["parse"]],
+		["print", ["print:copy", "print:beautify", "print:minify"]],
+		["parse+print", ["copy", "beautify", "minify"]],
+		["beautify", ["print:beautify", "beautify"]],
+		["print:beautify", ["print:beautify"]],
+		["copy", ["print:copy", "copy"]]
+	])(
+		"selects the %s operation without including another phase",
+		(filter, stages) => {
+			const previous = process.env.STAGE;
+			process.env.STAGE = /** @type {string} */ (filter);
+			try {
+				expect(STAGES.filter(filterFrom("STAGE"))).toEqual(stages);
+			} finally {
+				if (previous === undefined) delete process.env.STAGE;
+				else process.env.STAGE = previous;
+			}
+		}
+	);
+
+	it("adds printer-only stages only when the adapter exposes an AST printer", () => {
+		const combined = { ...TOOLS[0], stage: "beautify" };
+		const parser = TOOLS[3];
+		expect(
+			withPrintStages([combined, parser]).map(({ stage }) => stage)
+		).toEqual(["beautify", "parse", "print:beautify"]);
+	});
+
+	it("groups operations by tool and keeps the worker's first adapter for duplicate keys", () => {
+		const base = TOOLS[0];
+		const adapters = [
+			{ ...base, name: "first", stage: "minify" },
+			{ ...base, name: "second", stage: "parse" },
+			{ ...base, name: "first", stage: "copy" },
+			{ ...base, name: "first", stage: "parse" },
+			{ ...base, name: "first", stage: "print:copy" },
+			{ ...base, name: "first", stage: "print:minify" },
+			{ ...base, name: "first", stage: "print:beautify" },
+			{ ...base, name: "first", stage: "beautify" },
+			{ ...base, name: "first", stage: "parse" }
+		];
+		const ordered = comparisonTools(adapters);
+		expect(ordered.map(({ name, stage }) => [name, stage])).toEqual([
+			...STAGES.map((stage) => ["first", stage]),
+			["second", "parse"]
+		]);
+		expect(ordered[0]).toBe(adapters[3]);
+	});
+
+	it("puts webpack first, then its variants, while keeping other tools in their original order", () => {
+		const base = TOOLS[0];
+		const adapters = [
+			{ ...base, name: "other first", stage: "parse" },
+			{ ...base, name: "webpack printer", stage: "print:minify" },
+			{ ...base, name: "other second", stage: "minify" },
+			{ ...base, name: "webpack+target", stage: "minify" },
+			{ ...base, name: "webpack", stage: "minify" },
+			{ ...base, name: "webpack (GFM)", stage: "parse" },
+			{ ...base, name: "webpack", stage: "parse" }
+		];
+		expect(
+			comparisonTools(adapters).map(({ name, stage }) => [name, stage])
+		).toEqual([
+			["webpack", "parse"],
+			["webpack", "minify"],
+			["webpack printer", "print:minify"],
+			["webpack+target", "minify"],
+			["webpack (GFM)", "parse"],
+			["other first", "parse"],
+			["other second", "minify"]
+		]);
+	});
+
+	it("labels parser, copy, beautify, minify and combined rows with consistent columns", async () => {
+		const base = { wall: 2, cpu: 3, peak: 4096, second: undefined };
+		const tool = {
+			name: "example",
+			stage: "parse",
+			create: () => (/** @type {string} */ source) => source
+		};
+		const parser = await comparisonRow(
+			tool,
+			{ ...base, code: undefined },
+			"reference"
+		);
+		const columns = parser.trim().split(/\s{2,}/);
+		expect(columns).toEqual([
+			"example",
+			"Parse",
+			"2.00",
+			"3.00",
+			"4",
+			"-",
+			"-",
+			"reference"
+		]);
+		for (const stage of STAGES.slice(1)) {
+			const row = await comparisonRow(
+				{ ...tool, stage },
+				{ ...base, code: "text" }
+			);
+			const fields = row.trim().split(/\s{2,}/);
+			expect(fields).toHaveLength(8);
+			expect(fields[1]).toBe(
+				stage.startsWith("print:")
+					? `Print ${stage.slice(6)}`
+					: `Parse + print ${stage}`
+			);
+			expect(fields.slice(2, 5)).toEqual(["2.00", "3.00", "4"]);
+			expect(fields[5]).toMatch(/KB \/ .*KB \/ .*KB \/ .*KB/);
+			expect(row.lastIndexOf("-\n")).toBe(parser.indexOf("reference"));
+		}
+		const failed = await comparisonRow(tool, { error: "failure" });
+		expect(failed.indexOf("rejects it:")).toBe(parser.indexOf("reference"));
+		const external = await comparisonRow(
+			{ ...tool, external: true },
+			{ ...base, code: undefined }
+		);
+		expect(
+			external
+				.trim()
+				.split(/\s{2,}/)
+				.slice(3, 5)
+		).toEqual(["-", "-"]);
+		const header = comparisonHeader("reference parser");
+		expect(header).toContain("Parser reference: reference parser");
+		for (const label of [
+			"Tool",
+			"Operation",
+			"Wall ms",
+			"CPU ms",
+			"Peak MB",
+			"Raw / gzip / brotli / zstd",
+			"2nd",
+			"Checks"
+		])
+			expect(header).toContain(label);
+	});
+
 	beforeAll(() => {
 		directory = fs.mkdtempSync(path.join(os.tmpdir(), "compare-tools-"));
 	});
@@ -194,7 +401,7 @@ describe("compare-tools-harness", () => {
 		 * @param {string} stage which table the row belongs to
 		 * @param {string} name the tool to run
 		 * @param {string} source what to hand it on stdin
-		 * @returns {Promise<EXPECTED_ANY>} the report it wrote
+		 * @returns {Promise<MeasuredRow>} the report it wrote
 		 */
 		const measureHere = async (stage, name, source) => {
 			const argv = process.argv;
@@ -231,6 +438,40 @@ describe("compare-tools-harness", () => {
 			expect(result.wall).toBeGreaterThanOrEqual(0);
 			expect(result.cpu).toBeGreaterThanOrEqual(0);
 			expect(result.peak).toBeGreaterThan(0);
+		});
+
+		it("prepares fresh trees outside the clock and reparses output for the second pass", async () => {
+			preparedClock = 0;
+			disposed = 0;
+			sourceCalls.length = 0;
+			const clock = jest
+				.spyOn(process.hrtime, "bigint")
+				.mockImplementation(() => BigInt(preparedClock));
+			try {
+				const result = await measureHere(
+					"print:beautify",
+					"prepared",
+					" text "
+				);
+				expect(result.code).toBe("text");
+				expect(result.wall).toBe(3);
+				expect(result.second).toEqual({ stable: true, delta: 0 });
+				expect(sourceCalls).toEqual(["text"]);
+				expect(disposed).toBe(4);
+			} finally {
+				clock.mockRestore();
+			}
+		});
+
+		it("reports preparation errors and releases a tree when printing fails", async () => {
+			expect(
+				await measureHere("print:beautify", "bad preparation", "text")
+			).toEqual({ error: "cannot prepare" });
+			disposed = 0;
+			expect(
+				await measureHere("print:beautify", "bad printer", "text")
+			).toEqual({ error: "cannot print" });
+			expect(disposed).toBe(1);
 		});
 
 		it("stops warming up a tool once the time bound is spent", async () => {
@@ -270,14 +511,17 @@ describe("compare-tools-harness", () => {
 				const result = await measureHere("minify", "trims", "  a{}  ");
 				expect(result.code).toBe("a{}");
 				expect(Array.isArray(result.profile)).toBe(true);
+				const profile = /** @type {NonNullable<MeasuredRow["profile"]>} */ (
+					result.profile
+				);
 				let total = 0;
-				for (const [bucket, share] of result.profile) {
+				for (const [bucket, share] of profile) {
 					expect(typeof bucket).toBe("string");
 					total += share;
 				}
 				expect(total).toBeLessThanOrEqual(1.0001);
 				expect(formatProfile(result)).toBe(
-					result.profile
+					profile
 						.map(
 							(/** @type {[string, number]} */ [bucket, share]) =>
 								`${`${(share * 100).toFixed(1)}%`.padStart(12)}  ${bucket}\n`
@@ -296,7 +540,7 @@ describe("compare-tools-harness", () => {
 				const { Session } = require("inspector");
 				const post = Session.prototype.post;
 				const stop = jest.spyOn(Session.prototype, "post").mockImplementation(
-					/** @type {EXPECTED_ANY} */ (
+					/** @type {import("inspector").Session["post"]} */ (
 						function post_(
 							/** @type {string} */ method,
 							/** @type {(error: Error | null) => void} */ callback
@@ -331,19 +575,20 @@ describe("compare-tools-harness", () => {
 		});
 
 		/**
+		 * @template T
 		 * @param {() => string} answer what `/proc/self/status` reads as
-		 * @param {() => Promise<EXPECTED_ANY>} what to run meanwhile
-		 * @returns {Promise<EXPECTED_ANY>} whatever it answered
+		 * @param {() => Promise<T>} what to run meanwhile
+		 * @returns {Promise<T>} whatever it answered
 		 */
 		const withStatusFile = async (answer, what) => {
 			const real = fs.readFileSync;
 			const read = jest
 				.spyOn(fs, "readFileSync")
 				.mockImplementation(
-					/** @type {EXPECTED_ANY} */ (
+					/** @type {typeof fs.readFileSync} */ (
 						(
 							/** @type {string} */ file,
-							/** @type {EXPECTED_ANY} */ options
+							/** @type {Parameters<typeof fs.readFileSync>[1]} */ options
 						) =>
 							file === "/proc/self/status"
 								? answer()
@@ -399,7 +644,7 @@ describe("compare-tools-harness", () => {
 		});
 
 		it("weighs no zstd size where zlib has no zstd", async () => {
-			/** @type {EXPECTED_ANY} */
+			/** @type {Harness | undefined} */
 			let isolated;
 			jest.isolateModules(() => {
 				jest.doMock("zlib", () => ({
@@ -409,7 +654,10 @@ describe("compare-tools-harness", () => {
 				isolated = require("../../../tooling/compare-tools-harness");
 			});
 			jest.unmock("zlib");
-			expect((await isolated.compress(Buffer.from("a"))).zstd).toBeUndefined();
+			expect(
+				(await /** @type {Harness} */ (isolated).compress(Buffer.from("a")))
+					.zstd
+			).toBeUndefined();
 		});
 
 		it("prints a count in KB, and a dash for one it cannot have", () => {
@@ -468,18 +716,24 @@ describe("compare-tools-harness", () => {
 			);
 		});
 
+		/** @typedef {{ "plain-package": { named: string }, "mapped-package": { named: string }, "mapped-package/package.json": { name: string } }} FixturePackages */
+		/** @type {(cache: string) => PackageLoader<FixturePackages>} */
+		const fixtureLoader = loaderFor;
+
 		it("loads a package that names a main", () => {
-			expect(loaderFor(cache)("plain-package")).toEqual({ named: "plain" });
+			expect(fixtureLoader(cache)("plain-package")).toEqual({ named: "plain" });
 		});
 
 		it("loads one that ships only an exports map", () => {
-			expect(loaderFor(cache)("mapped-package")).toEqual({ named: "mapped" });
+			expect(fixtureLoader(cache)("mapped-package")).toEqual({
+				named: "mapped"
+			});
 		});
 
 		// The map does not list `./package.json`, so resolving it as a specifier
 		// throws and the joined path is what answers.
 		it("falls back to the joined path for a subpath the map withholds", () => {
-			expect(loaderFor(cache)("mapped-package/package.json").name).toBe(
+			expect(fixtureLoader(cache)("mapped-package/package.json").name).toBe(
 				"mapped-package"
 			);
 		});
@@ -549,8 +803,9 @@ describe("compare-tools-harness", () => {
 		/**
 		 * Run with an `npm` of our own first on `PATH`, so nothing is fetched.
 		 * @param {number} code what that npm exits with
-		 * @param {() => Promise<EXPECTED_ANY>} what to run meanwhile
-		 * @returns {Promise<EXPECTED_ANY>} whatever it answered
+		 * @template T
+		 * @param {() => Promise<T>} what to run meanwhile
+		 * @returns {Promise<T>} whatever it answered
 		 */
 		const withStandInNpm = async (code, what) => {
 			const bin = fs.mkdtempSync(path.join(os.tmpdir(), "stand-in-npm-"));
@@ -714,10 +969,27 @@ describe("compare-tools-harness", () => {
 	});
 
 	describe("formatCost", () => {
+		it.each(
+			/** @type {[number, number, string, string][]} */ ([
+				[0.1234, 0.5678, "0.123", "0.568"],
+				[0.0004, 0, "<0.001", "<res"],
+				[1234.5, 2456.7, "1235", "2457"]
+			])
+		)(
+			"keeps small measurements visible (%s ms, %s ms)",
+			(wall, cpu, shownWall, shownCpu) => {
+				expect(formatCost({ wall, cpu, peak: 4096 })).toEqual({
+					wall: shownWall,
+					cpu: shownCpu,
+					peak: "4 MB"
+				});
+			}
+		);
+
 		it("rounds the three cells", () => {
 			expect(formatCost({ wall: 12.4, cpu: 30.6, peak: 71024 })).toEqual({
-				wall: "12",
-				cpu: "31",
+				wall: "12.40",
+				cpu: "30.60",
 				peak: "69 MB"
 			});
 		});
@@ -726,7 +998,7 @@ describe("compare-tools-harness", () => {
 		// worker cannot see them, so neither is reported as a number.
 		it("withholds cpu and peak from a tool that works out of process", () => {
 			expect(formatCost({ wall: 22.2, cpu: 1.6, peak: 71024 }, true)).toEqual({
-				wall: "22",
+				wall: "22.20",
 				cpu: "-",
 				peak: "-"
 			});
@@ -734,6 +1006,81 @@ describe("compare-tools-harness", () => {
 	});
 
 	describe("idempotence", () => {
+		it.each([
+			["css", "  a { color: red; }  "],
+			["html", "  <p class='x'>hello</p>  "],
+			["xml", "  <svg><path d='M0 0'/></svg>  "],
+			["javascript", "  const value = 1;  "],
+			["javascript", "  export const value = 1;  "],
+			["javascript", "  with (object) { value; }  "],
+			["markdown", fixture("markdown", "editor-body")]
+		])(
+			"holds %s copy and beautify prints to idempotence",
+			(language, source) => {
+				const syntax =
+					/** @type {import("../../helpers/syntaxInvariants").SyntaxInvariants} */ (
+						require(`../../helpers/syntaxInvariants/${language}`)
+					);
+				const printers = syntax.printers(source);
+				for (const mode of ["copy", "beautify"]) {
+					const printer = printers.find(({ name }) => name === mode);
+					expect(printer).toBeDefined();
+					if (printer === undefined) continue;
+					const { printed, reports } = idempotence({ ...printer, source });
+					expect(reports).toEqual([]);
+					if (mode === "copy") expect(printed).toBe(source);
+				}
+			}
+		);
+
+		it.each([false, true])(
+			"checks every print mode for a large input: %s",
+			(large) => {
+				const source = "a".repeat(large ? INVARIANT_BUDGET + 1 : 1);
+				/** @type {jest.Mock<[string, string][], [], void>} */
+				const cuts = jest.fn(() => [["end", "cut"]]);
+				/** @type {jest.Mock<import("../../helpers/syntaxInvariants/relations").Report[], [], void>} */
+				const keeps = jest.fn(() => []);
+				/** @type {import("../../helpers/syntaxInvariants").SyntaxInvariants} */
+				const syntax = {
+					printers: () =>
+						["default", "target", "beautify", "copy"].map((name) => ({
+							name,
+							minify: (text) => `${text}!`,
+							says: (text) => text,
+							keeps
+						})),
+					spans: () => [],
+					slices: () => [],
+					digest: (text) => text,
+					respellings: () => [],
+					cuts
+				};
+				const findings = invariantFindings(syntax, [["source", source]]);
+				const presets = large
+					? ["default", "beautify", "copy"]
+					: ["default", "target", "beautify", "copy"];
+				expect(
+					findings.map(({ label, preset, report }) => [
+						label,
+						preset,
+						report.relation
+					])
+				).toEqual([
+					...presets.map((preset) => ["source", preset, "idempotence"]),
+					...(large
+						? []
+						: presets.map((preset) => [
+								"source, cut end",
+								preset,
+								"idempotence"
+							]))
+				]);
+				expect(cuts).toHaveBeenCalledTimes(large ? 0 : 1);
+				expect(keeps).toHaveBeenCalledTimes(large ? 1 : 4);
+			}
+		);
+
 		/**
 		 * @param {string} text a text
 		 * @returns {string} what it says, ignoring case
@@ -958,6 +1305,22 @@ describe("compare-tools-harness", () => {
 			expect(written(groups).count).toBe(3);
 		});
 
+		it("expects only the outcome an entry names in `what`", () => {
+			const groups = findingGroups([
+				{ relation: "respelling", contains: "a ->", what: "bytes", why: "…" }
+			]);
+			groups.add(finding("respelling", "    a -> b"), "default", "one.html");
+			expect(written(groups).count).toBe(0);
+			groups.add(
+				{ relation: "respelling", what: "differs, 0 B", repro: "    a -> c" },
+				"default",
+				"two.html"
+			);
+			const { text, count } = written(groups);
+			expect(count).toBe(1);
+			expect(text).toContain("respelling — differs, 0 B");
+		});
+
 		it("reports an entry that matched nothing as stale", () => {
 			const groups = findingGroups([
 				{ relation: "idempotence", contains: "gone", why: "…" }
@@ -1136,6 +1499,7 @@ describe("compare-tools-harness", () => {
 			const moved = source.replace("margin : 0  auto ;", "margin : 1px auto ;");
 			const large = source + " ".repeat(INVARIANT_BUDGET);
 			const unprinted = `${source}\n`;
+			/** @type {jest.Mock<string | null, [string], void>} */
 			const print = jest.fn((/** @type {string} */ text) =>
 				text === unprinted ? null : text === moved ? source : text
 			);
@@ -1288,7 +1652,7 @@ describe("profileShares", () => {
 describe("parser agreement", () => {
 	/**
 	 * @param {string[]} texts what each `<p>` holds
-	 * @returns {TreeEvents} a body of paragraphs
+	 * @returns {InstanceType<typeof TreeEvents>} a body of paragraphs
 	 */
 	const paragraphs = (texts) => {
 		const events = new TreeEvents();
@@ -1340,13 +1704,13 @@ describe("parser agreement", () => {
 			treeDifferences(paragraphs(["a", "b"]), paragraphs(["a", "c"]), "ref")
 		).toEqual(['/body[1]/p[2]: ref text "b", tool text "c"']);
 		// A run of closes alone, as an unbalanced reader leaves, names its first.
-		const balanced = /** @type {EXPECTED_ANY} */ ({
+		const balanced = /** @type {InstanceType<typeof TreeEvents>} */ ({
 			list: [
 				["/a[1]", "open", "a"],
 				["/a[1]", "close", "}"]
 			]
 		});
-		const closedTwice = /** @type {EXPECTED_ANY} */ ({
+		const closedTwice = /** @type {InstanceType<typeof TreeEvents>} */ ({
 			list: [...balanced.list, ["/a[1]", "close", "}"]]
 		});
 		expect(treeDifferences(balanced, closedTwice, "ref")).toEqual([
@@ -1384,7 +1748,7 @@ describe("parser agreement", () => {
 		).toEqual([`/body[1]/p[1]: ref text "${"x".repeat(41)}…, tool text "y"`]);
 		/**
 		 * @param {string} said what the innermost node says
-		 * @returns {TreeEvents} it under twenty nested sections
+		 * @returns {InstanceType<typeof TreeEvents>} it under twenty nested sections
 		 */
 		const deep = (said) => {
 			const events = new TreeEvents();
@@ -1420,6 +1784,7 @@ describe("parser agreement", () => {
 	});
 
 	it("answers each parser's cell, reading the reference once", async () => {
+		/** @type {jest.Mock<InstanceType<typeof TreeEvents>, [string], void>} */
 		const reference = jest.fn((/** @type {string} */ source) =>
 			paragraphs(source.split(" "))
 		);
@@ -1459,7 +1824,7 @@ describe("parser agreement", () => {
 describe("agreementInvariant", () => {
 	/**
 	 * @param {string} source words a paragraph holds
-	 * @returns {TreeEvents} the paragraph
+	 * @returns {InstanceType<typeof TreeEvents>} the paragraph
 	 */
 	const paragraph = (source) => {
 		const events = new TreeEvents();
@@ -1482,7 +1847,7 @@ describe("agreementInvariant", () => {
 
 	/**
 	 * @param {boolean} wanted whether the run asks for the relation
-	 * @param {() => (source: string) => TreeEvents} reference the reference's reader
+	 * @param {() => (source: string) => InstanceType<typeof TreeEvents>} reference the reference's reader
 	 * @returns {{ missing: string[], held: ReturnType<typeof agreementInvariant>, reports: [string, string, string][] }} what the sweep made of it
 	 */
 	const sweep = (wanted, reference) => {
@@ -1559,6 +1924,7 @@ describe("agreementInvariant", () => {
 	});
 
 	it("reads nothing where the run does not ask for the relation", () => {
+		/** @type {jest.Mock<(source: string) => InstanceType<typeof TreeEvents>, [], void>} */
 		const reference = jest.fn(() => paragraph);
 		const { missing, held, reports } = sweep(false, reference);
 		expect(reference).not.toHaveBeenCalled();

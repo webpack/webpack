@@ -1,0 +1,2 @@
+@layer c1, /* note */ c2;
+@import "./in-c.css" layer(c2);

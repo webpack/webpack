@@ -1,0 +1,723 @@
+{
+  "references": {
+    "@textlint/markdown-to-ast": "16.1.4",
+    "marked": "18.4.1",
+    "md4c": "0.5.2"
+  },
+  "cases": [
+    {
+      "fixture": "reference-gfm-delimiter-precedence",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a* "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "*b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c*"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a_ "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "_b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c_d_"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "*b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c*"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "~a"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " b~"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a *b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c*"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "z"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a *b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c"
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "emphasis",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "delete",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "value": " b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a* "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "*b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": "\nc*"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a "
+                  },
+                  {
+                    "type": "delete",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "value": " c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a "
+                  },
+                  {
+                    "type": "delete",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "value": " c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "z"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " a ~~~literal~~~ "
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "x"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "inlineCode",
+                    "value": "*code*"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "link",
+                "url": "url",
+                "title": null,
+                "children": [
+                  {
+                    "type": "emphasis",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "link"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p>a* <del>*b</del> c*</p>\n<p>a_ <del>_b</del> c_d_</p>\n<p><del>*b</del> c*</p>\n<p><em>~a</em> b~</p>\n<p><del>a *b</del> c*</p>\n<p><em>z</em> <del>a *b</del> c<em>d</em></p>\n<p><del><em>a</em></del> <em>b</em></p>\n<p><em><del>a</del> b</em></p>\n<p>a* <del>*b</del>\nc*</p>\n<p><del>a <del>b</del> c</del></p>\n<p><del>a <del>b</del> c</del></p>\n<p><em>z</em> a ~~~literal~~~ <em>x</em></p>\n<p><del><code>*code*</code></del> <a href=\"url\"><em>link</em></a></p>",
+      "md4cHtml": "<p>a* <del>*b</del> c*</p>\n<p>a_ <del>_b</del> c_d_</p>\n<p><del>*b</del> c*</p>\n<p><em>~a</em> b~</p>\n<p><del>a *b</del> c*</p>\n<p><em>z</em> <del>a *b</del> c<em>d</em></p>\n<p><del><em>a</em></del> <em>b</em></p>\n<p><em><del>a</del> b</em></p>\n<p>a* <del>*b</del>\nc*</p>\n<p><del>a <del>b</del> c</del></p>\n<p><del>a <del>b</del> c</del></p>\n<p><em>z</em> a ~~~literal~~~ <em>x</em></p>\n<p><del><code>*code*</code></del> <a href=\"url\"><em>link</em></a></p>"
+    },
+    {
+      "fixture": "review-gfm-cached-deletion-boundary",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "x "
+                  },
+                  {
+                    "type": "emphasis",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "~a"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "value": " b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p>~x <em>~a</em> b~</p>",
+      "md4cHtml": "<p><del>x *</del>a* b~</p>"
+    },
+    {
+      "fixture": "review-deletion-after-emphasis",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "z"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a *b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c*"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><em>z</em> <del>a *b</del> c*</p>",
+      "md4cHtml": "<p><em>z</em> <del>a *b</del> c*</p>"
+    },
+    {
+      "fixture": "spec-gfm-delete-emphasis-scope",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "emphasis",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "emphasis",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " "
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a ~~b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": "~~"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "delete",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "value": " b"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a ~~b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c~~"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "*a"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "c"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a* "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "*b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c"
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a_ "
+              },
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "_b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c_d_"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><del><em>a</em></del> <em>b</em></p>\n<p><del><em>a</em></del> <em>b</em></p>\n<p><del>a</del> <em>b</em></p>\n<p><em>a ~~b</em>~~</p>\n<p><em><del>a</del> b</em></p>\n<p><em>a ~~b</em> c~~</p>\n<p><del>*a</del>b<em>c</em></p>\n<p>a* <del>*b</del> c<em>d</em></p>\n<p>a_ <del>_b</del> c_d_</p>",
+      "md4cHtml": "<p><del><em>a</em></del> <em>b</em></p>\n<p><del><em>a</em></del> <em>b</em></p>\n<p><del>a</del> <em>b</em></p>\n<p><em>a ~~b</em>~~</p>\n<p><em><del>a</del> b</em></p>\n<p><em>a ~~b</em> c~~</p>\n<p><del>*a</del>b<em>c</em></p>\n<p>a* <del>*b</del> c<em>d</em></p>\n<p>a_ <del>_b</del> c_d_</p>"
+    },
+    {
+      "fixture": "review-gfm-cached-deletion-attention-first",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "~a"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " b~"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><em>~a</em> b~</p>",
+      "md4cHtml": "<p><em>~a</em> b~</p>"
+    },
+    {
+      "fixture": "review-deletion-first",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a *b"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": " c*"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><del>a *b</del> c*</p>",
+      "md4cHtml": "<p><del>a *b</del> c*</p>"
+    }
+  ]
+}

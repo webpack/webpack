@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the unused class binding and joining the return changes the character frequencies used by a later print."
+	}
+]

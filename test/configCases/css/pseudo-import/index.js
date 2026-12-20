@@ -15,7 +15,7 @@ it("should re-export", (done) => {
 	import("./reexport.modules.css").then((module) => {
 		try {
 			expect(module).toEqual(nsObj({
-				"className": "reexport_modules_css_d342-className",
+				"className": "reexport_modules_css-className",
 				"primary-color": "red",
 				"secondary-color": "block",
 			}));

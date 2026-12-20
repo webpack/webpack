@@ -3,7 +3,7 @@
 const path = require("path");
 const NodeWatchFileSystem = require("../../lib/node/NodeWatchFileSystem");
 
-const fixtures = path.join(__dirname, "../fixtures");
+const fixtures = path.join(__dirname, "../helpers/compiler");
 const file = path.join(fixtures, "a.js");
 
 /** @type {{ close: () => void }[]} */
@@ -221,7 +221,8 @@ describe("NodeWatchFileSystem", () => {
 		expect(() =>
 			watch({
 				aggregateTimeout: 20,
-				ignored: /** @type {EXPECTED_ANY} */ (42)
+				// @ts-expect-error a number is no `ignored` option, which watchpack rejects
+				ignored: 42
 			})
 		).toThrow("Invalid option for 'ignored'");
 	});

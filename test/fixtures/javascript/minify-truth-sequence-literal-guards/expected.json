@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the guarded branches and keeping their effects changes the character frequencies used by a later mangling pass."
+	},
+	{
+		"relation": "second pass",
+		"contains": "s=(e.push(\"left\"),!1),n=(e.push(\"right\"),!1)",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass retains the effectful comma initializers as stored values. Reparsing separates their effects and propagates each known false value into its later reads."
+	}
+]

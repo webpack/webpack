@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var e={name:1,longer:\"a much longer string than its name\"};c",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

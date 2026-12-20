@@ -2,5 +2,13 @@
 	{
 		"mode": "minify",
 		"recurseBlocks": false
+	},
+	{
+		"recurseBlocks": true,
+		"visit": true
+	},
+	{
+		"recurseBlocks": false,
+		"visit": true
 	}
 ]

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "\\n <script>\\n const tpl = html\\`<div>\\${innerExpr(1)} ${outerExpr(",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an untagged template left unread after dropping its binding retains literal text until another pass keeps its substitutions"
+  }
+]

@@ -1,6 +1,10 @@
 "use strict";
 
 const ExportsInfo = require("../../lib/graph/ExportsInfo");
+const { InlinedValue } = require("../../lib/optimize/InlineExports");
+
+/** @typedef {import("../../lib/graph/Dependency")} Dependency */
+/** @typedef {import("../../lib/graph/ModuleGraphConnection")} ModuleGraphConnection */
 
 const { ExportInfo, UsageState } = ExportsInfo;
 
@@ -51,15 +55,16 @@ describe("ExportInfo", () => {
 
 		it("clears the target map, the max-target memo and canInlineProvide", () => {
 			const info = new ExportInfo("foo");
+			// stand-ins: the target is only stored and compared by identity
 			info.setTarget(
-				/** @type {EXPECTED_ANY} */ ({}),
-				/** @type {EXPECTED_ANY} */ ({}),
+				/** @type {Dependency} */ ({}),
+				/** @type {ModuleGraphConnection} */ ({}),
 				["a"],
 				1
 			);
 			// prime the memo so a stale entry would be observable
 			info._getMaxTarget();
-			info.canInlineProvide = /** @type {EXPECTED_ANY} */ (true);
+			info.canInlineProvide = new InlinedValue("boolean", true);
 
 			info._resetProvideInfo();
 

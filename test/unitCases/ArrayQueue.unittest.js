@@ -19,11 +19,15 @@ describe("ArrayQueue", () => {
 	});
 
 	it("should keep FIFO order past the reversed-buffer threshold", () => {
+		/** @type {ArrayQueue<number>} */
 		const queue = new ArrayQueue();
 		for (let i = 0; i < 20; i++) queue.enqueue(i);
+		/** @type {(number | undefined)[]} */
 		const out = [];
 		for (let i = 0; i < 20; i++) out.push(queue.dequeue());
-		expect(out).toEqual([...Array.from({ length: 20 }).keys()]);
+		expect(out).toEqual(
+			Array.from({ length: 20 }, (/** @type {undefined} */ _, i) => i)
+		);
 	});
 
 	it("should clear both buffers", () => {
@@ -40,6 +44,7 @@ describe("ArrayQueue", () => {
 	});
 
 	it("should delete an item from the reversed buffer", () => {
+		/** @type {ArrayQueue<number>} */
 		const queue = new ArrayQueue();
 		for (let i = 0; i < 20; i++) queue.enqueue(i);
 		// dequeue once to move the pending list into the reversed buffer
@@ -49,6 +54,7 @@ describe("ArrayQueue", () => {
 	});
 
 	it("should ignore a delete of an item that is not queued", () => {
+		/** @type {ArrayQueue<number>} */
 		const queue = new ArrayQueue();
 		for (let i = 0; i < 20; i++) queue.enqueue(i);
 		// move items into the reversed buffer, then delete something absent

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "class o{}out.f=new t(1,g()),out.c=new u(1,h(),k(),m()),out.b",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

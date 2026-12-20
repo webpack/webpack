@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes the emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "e(1),e(3)])),(()=>{let e=[];function t(e){return e.outer?e.early:e.tes",
+		"presets": [
+			"default"
+		],
+		"why": "After the return body settles, a later pass evaluates the remaining calls with primitive literal arguments, replacing e(1) and e(3) with 5 and 4."
+	}
+]

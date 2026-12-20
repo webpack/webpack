@@ -15,7 +15,7 @@ const properties = require("mdn-data/css/properties.json");
 const selectors = require("mdn-data/css/selectors.json");
 /** @type {Record<string, { syntax: string }>} */
 const syntaxes = require("mdn-data/css/syntaxes.json");
-/** @type {Record<string, unknown>} */
+/** @type {Record<string, { groups: string[], status: string }>} */
 const units = require("mdn-data/css/units.json");
 const { VOID } = require("../../lib/html/data");
 const {

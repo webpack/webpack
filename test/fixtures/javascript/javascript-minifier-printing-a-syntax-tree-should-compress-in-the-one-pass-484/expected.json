@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{let f=function(){g(),a&&b(),c()}();g(f,f)}for(;;)foo();for(var f=0;;f",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

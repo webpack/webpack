@@ -64,7 +64,8 @@ describe("createConsoleLogger", () => {
 		const value = { modules: 3 };
 		logger("webpack.Compiler", LogType.log, [value, "after"]);
 		expect(calls).toEqual([["log", ["[webpack.Compiler]", value, "after"]]]);
-		expect(calls[0][1][1]).toBe(value);
+		// the very object, not a copy
+		expect(calls[0][1].indexOf(value)).toBe(1);
 	});
 
 	it("labels an entry without arguments by the name alone", () => {
@@ -104,6 +105,24 @@ describe("createConsoleLogger", () => {
 		logger("OtherPlugin", LogType.error, ["hidden too"]);
 		expect(calls).toEqual([["debug", ["[MyPlugin] shown"]]]);
 	});
+
+	it.each(["g", "y"])(
+		"logs every match of a debug filter with the %s flag",
+		(flags) => {
+			const { console, calls } = recordingConsole();
+			const logger = createConsoleLogger({
+				level: "none",
+				debug: [new RegExp(".*Plugin", flags)],
+				console
+			});
+			logger("MyPlugin", LogType.debug, ["first"]);
+			logger("MyPlugin", LogType.debug, ["second"]);
+			expect(calls).toEqual([
+				["debug", ["[MyPlugin] first"]],
+				["debug", ["[MyPlugin] second"]]
+			]);
+		}
+	);
 
 	it("writes a time as milliseconds", () => {
 		const { console, calls } = recordingConsole();

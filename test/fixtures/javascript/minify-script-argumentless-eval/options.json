@@ -1,0 +1,3 @@
+[
+	{"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"toplevel":true,"passes":2},"mangle":true,"toplevel":true,"behavior":true,"module":false}
+]

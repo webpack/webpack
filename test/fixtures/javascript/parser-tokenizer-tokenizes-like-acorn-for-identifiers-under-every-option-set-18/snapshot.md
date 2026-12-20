@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+error[1,1]:invalid-or-unexpected-token end=1
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[1,2]:invalid-or-unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected character '1' (1:1)
+```

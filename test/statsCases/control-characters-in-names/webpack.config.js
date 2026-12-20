@@ -2,7 +2,7 @@
 
 const { Volume, createFsFromVolume } = require("memfs");
 
-/** @import { Configuration } from "../../../" */
+/** @import { Configuration, OutputFileSystem } from "../../../" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -15,7 +15,7 @@ module.exports = {
 		{
 			apply(compiler) {
 				// Windows can't create a file whose name holds a control character
-				compiler.outputFileSystem = /** @type {EXPECTED_ANY} */ (
+				compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
 					createFsFromVolume(new Volume())
 				);
 			}

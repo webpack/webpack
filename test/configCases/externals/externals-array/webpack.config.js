@@ -15,7 +15,9 @@ module.exports = [
 		},
 		plugins: [
 			new webpack.DefinePlugin({
-				EXPECTED: JSON.stringify(process.version)
+				// the expression, not its value: a value would put the Node.js version
+				// into the bundle, which then changes with every Node.js release
+				EXPECTED: "process.version"
 			})
 		]
 	},

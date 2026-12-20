@@ -1,0 +1,3 @@
+x;
+let x;
+export {};

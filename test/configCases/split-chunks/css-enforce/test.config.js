@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case snapshots the CSS webpack generates.
+	unminified: true,
 	findBundle() {
 		return ["main.js"];
 	},

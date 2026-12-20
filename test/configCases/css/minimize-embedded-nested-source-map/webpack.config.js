@@ -29,7 +29,7 @@ module.exports = {
 						test: /\.(?:[cm]?js|css|svg)(\?.*)?$/i,
 						minify: [jsMinify, cssMinify, svgMinify],
 						minimizerOptions: [{ compress: { passes: 2 } }, {}, {}]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

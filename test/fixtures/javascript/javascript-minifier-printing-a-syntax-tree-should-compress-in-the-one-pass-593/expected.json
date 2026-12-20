@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";x||d();{let e=g();h(e,e)}d();if(a){d(),e()}else f();a===1&&b();",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -3,6 +3,8 @@
 const path = require("path");
 
 module.exports = {
+	// The case reads the stylesheet webpack generates.
+	unminified: true,
 	setupDocument(document, { options }) {
 		// Only the "link" exportType emits a separate CSS chunk file. The other
 		// exportTypes (text/css-style-sheet/style) inline or inject CSS via JS,

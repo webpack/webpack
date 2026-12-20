@@ -1,0 +1,12 @@
+@keyframes move { 0% { top:0; }
+
+30% { top:50px; } }
+@media screen { .a { color:red; }
+
+.b { color:blue; }
+/* in a row */
+
+.c { color:green; } }
+@supports (display:grid) { button:focus {}
+
+button:focus-visible {} }

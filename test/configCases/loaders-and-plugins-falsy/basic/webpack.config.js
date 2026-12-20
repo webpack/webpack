@@ -26,7 +26,7 @@ class TestChildCompilationPlugin {
 			(compilation, cb) => {
 				const child = compilation.createChildCompiler(
 					"name",
-					compilation.outputOptions,
+					compilation.options.output,
 					[
 						undefinedValue && new FailPlugin(),
 						nullValue && new FailPlugin(),

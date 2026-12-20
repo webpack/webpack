@@ -1,0 +1,19 @@
+## tokenizes: tokens
+
+```
+regexp[0,18|1,16|17,18]=/(?<\u{1d4d1}>a)/u ;[18,19] end=19
+```
+
+## parses: tree
+
+```
+Program[0,19] sourceType="module"
+  body: ExpressionStatement[0,19]
+    expression: Literal[0,18] raw="/(?<\\u{1d4d1}>a)/u"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+/(?<\u{1d4d1}>a)/u;
+```

@@ -1,0 +1,7 @@
+.first {}
+@media screen {
+  .second {}
+  @supports (display: grid) {}
+}
+@layer example {}
+.\31 {}
