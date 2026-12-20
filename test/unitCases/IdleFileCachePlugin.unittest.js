@@ -61,7 +61,11 @@ describe("IdleFileCachePlugin", () => {
 		expect(calls[0].canSerialize()).toBe(false);
 		calls[0].resolve(false);
 		// lets the plugin note that the pack is not stored yet
-		await new Promise((resolve) => setImmediate(resolve));
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
 
 		// not stored yet, so the next idle tries again
 		compiler.cache.beginIdle();
