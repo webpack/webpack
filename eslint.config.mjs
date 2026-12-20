@@ -104,9 +104,6 @@ export default defineConfig([
 		// Ignore precompiled schemas
 		"schemas/**/*.check.js",
 
-		// Auto generation
-		"lib/sharing/semver.js",
-
 		// Ignore some examples files
 		"examples/**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,md}",
 		"!examples/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,md}",
@@ -172,6 +169,34 @@ export default defineConfig([
 		"examples/**/internals/*.{js,mjs}"
 	]),
 	typedConfig("./tsconfig.types.test.json", ["test/helpers/**/*.js"]),
+	{
+		files: ["lib/sharing/semver.js"],
+		rules: {
+			// WHY: `tooling/generate-runtime-code.js` minifies these functions into
+			// emitted runtime code, written in ES5 and kept short: `var`, `==`,
+			// `apply` and function expressions. Holey arrays are the range format.
+			"no-var": "off",
+			eqeqeq: "off",
+			"block-scoped-var": "off",
+			"no-redeclare": "off",
+			"no-implicit-coercion": "off",
+			"no-sparse-arrays": "off",
+			"no-lonely-if": "off",
+			"prefer-spread": "off",
+			"prefer-template": "off",
+			"prefer-arrow-callback": "off",
+			"func-style": "off",
+			"func-names": "off",
+			// Each export sits by its function, and each runtime code export in the
+			// `//#region` the generator finds it by
+			"import-x/order": "off",
+			"@stylistic/spaced-comment": [
+				"error",
+				"always",
+				{ line: { markers: ["#region", "#endregion"] } }
+			]
+		}
+	},
 	{
 		files: [
 			"lib/css/data.js",
