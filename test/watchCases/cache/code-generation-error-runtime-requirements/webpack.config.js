@@ -4,6 +4,22 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 
 /** @import { Built, Configuration, Module } from "../../../../" */
 
+/**
+ * Makes the module's code generation throw in the first build only. Declared
+ * here, so the wrapper keeps no compilation alive.
+ * @param {Built<Module>} module the module
+ * @returns {void}
+ */
+const breakCodeGeneration = (module) => {
+	const original = module.codeGeneration;
+	module.codeGeneration = (context) => {
+		if (currentWatchStep.step === "0") {
+			throw new Error("broken code generation");
+		}
+		return original.call(module, context);
+	};
+};
+
 /** @type {Configuration} */
 module.exports = {
 	mode: "development",
@@ -22,14 +38,7 @@ module.exports = {
 								/public-path\.js$/.test(module.identifier()) &&
 								!Object.prototype.hasOwnProperty.call(module, "codeGeneration")
 							) {
-								const built = /** @type {Built<Module>} */ (module);
-								const original = module.codeGeneration;
-								module.codeGeneration = (context) => {
-									if (currentWatchStep.step === "0") {
-										throw new Error("broken code generation");
-									}
-									return original.call(built, context);
-								};
+								breakCodeGeneration(/** @type {Built<Module>} */ (module));
 							}
 						}
 					}

@@ -4,6 +4,24 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 
 /** @import { Built, Configuration, Module } from "../../../../" */
 
+/**
+ * Makes the module's second code generation in the first build throw. Declared
+ * here, so the wrapper keeps no compilation alive.
+ * @param {Built<Module>} module the module
+ * @returns {void}
+ */
+const breakCodeGeneration = (module) => {
+	const original = module.codeGeneration;
+	let calls = 0;
+	module.codeGeneration = (context) => {
+		calls++;
+		if (currentWatchStep.step === "0" && calls === 2) {
+			throw new Error("broken regeneration");
+		}
+		return original.call(module, context);
+	};
+};
+
 /** @type {Configuration} */
 module.exports = {
 	mode: "development",
@@ -34,16 +52,7 @@ module.exports = {
 							/public-path\.js$/.test(module.identifier()) &&
 							!Object.prototype.hasOwnProperty.call(module, "codeGeneration")
 						) {
-							const built = /** @type {Built<Module>} */ (module);
-							const original = module.codeGeneration;
-							let calls = 0;
-							module.codeGeneration = (context) => {
-								calls++;
-								if (currentWatchStep.step === "0" && calls === 2) {
-									throw new Error("broken regeneration");
-								}
-								return original.call(built, context);
-							};
+							breakCodeGeneration(/** @type {Built<Module>} */ (module));
 						}
 					}
 				});
