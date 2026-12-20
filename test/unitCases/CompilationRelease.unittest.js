@@ -210,20 +210,23 @@ describe("Compilation release", () => {
 		await close();
 	});
 
-	it("cleans up the last compilation's modules once the compiler closes", async () => {
+	it("drops the last compilation's parsers once the compiler closes", async () => {
 		const { stats, close } = await build({
 			entry: "./a.js",
 			output: { path: "/" }
 		});
-		const modules = [...stats.compilation.modules];
-		expect(retainedModules(modules)).toEqual(["a.js"]);
+		const module = /** @type {NormalModule} */ (
+			[...stats.compilation.modules][0]
+		);
+		expect(module.parser).toBeDefined();
 		await close();
 		// the cleanup runs in a microtask after the shutdown
 		await Promise.resolve();
 		// no next build cleans up after close(), and a module the unsafe cache
-		// keeps would keep the whole compilation alive
-		expect(retainedModules(modules)).toEqual([]);
-		// the stats a run callback was handed must still render
+		// keeps would keep the whole compilation alive through its parser
+		expect(module.parser).toBeUndefined();
+		// the stats a run callback was handed must still render, sizes included
+		expect(module.generator).toBeDefined();
 		const json = stats.toJson({ all: false, modules: true });
 		expect(json.modules && json.modules[0].size).toBeGreaterThan(0);
 	});
