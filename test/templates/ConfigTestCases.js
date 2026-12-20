@@ -535,7 +535,10 @@ const describeCases = (config) => {
 													/** @type {Stats} */ (stats).toString({
 														all: false,
 														modules: true,
-														modulesSpace: 100
+														modulesSpace: 100,
+														// Names the path that invalidated each snapshot.
+														logging: false,
+														loggingDebug: [/FileSystemInfo/]
 													})
 												}`
 											);
