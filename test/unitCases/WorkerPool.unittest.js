@@ -2063,6 +2063,36 @@ describe("WorkerPool", () => {
 			}
 		});
 
+		it("packs a loader job into a running thread when growth is refused", async () => {
+			// Too few jobs for another thread to pay for itself keep the pool
+			// below `max`, where loader jobs use a running thread's capacity.
+			const pool = createThreadPool({ max: 4, loaderParallelJobs: 2 });
+			const flags = [0, 1, 2].map(
+				() => new Int32Array(new SharedArrayBuffer(8))
+			);
+			const jobs = flags.map((flag) =>
+				pool.runJob(TARGET, "loaderWaitForSignal", [flag], {
+					rpc: () => undefined
+				})
+			);
+			try {
+				// One thread starts; the second job packs beside it up to
+				// `loaderParallelJobs`; the third waits.
+				expect(pool.stats).toMatchObject({
+					workers: 1,
+					running: 2,
+					queued: 1
+				});
+				for (const flag of flags) Atomics.store(flag, 1, 1);
+				await Promise.all(jobs);
+			} finally {
+				for (const flag of flags) Atomics.store(flag, 1, 1);
+				const settled = Promise.all(jobs.map((call) => call.catch(() => {})));
+				await pool.end();
+				await settled;
+			}
+		});
+
 		it("sends a job to the idle thread that loaded its affinity", async () => {
 			const pool = createThreadPool({ max: 2 });
 			/**
