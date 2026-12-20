@@ -1,9 +1,8 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // `beforeParse` is an AsyncSeriesHook, so a tap can fail synchronously or by
 // rejecting. Either way the module carries the error and the build goes on.

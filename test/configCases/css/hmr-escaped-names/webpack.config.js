@@ -29,8 +29,7 @@ module.exports = [
 		},
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		experiments: {
-			css: true,
-			outputModule: true
+			css: true
 		}
 	}
 ];

@@ -1,7 +1,6 @@
 "use strict";
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // A tap that fails with something that is not an Error still has to say what
 // it failed with, so the value is wrapped rather than read as one.

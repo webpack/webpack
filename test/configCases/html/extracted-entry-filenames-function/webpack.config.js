@@ -36,7 +36,6 @@ module.exports = {
 	},
 	experiments: {
 		html: true,
-		css: true,
-		outputModule: true
+		css: true
 	}
 };

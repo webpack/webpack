@@ -5,7 +5,7 @@ const webpack = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		target: "web",

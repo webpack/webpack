@@ -18,9 +18,6 @@ module.exports = [
 		output: {
 			module: true,
 			assetModuleFilename: "[name][ext]"
-		},
-		experiments: {
-			outputModule: true
 		}
 	}
 ];

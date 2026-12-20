@@ -4,7 +4,7 @@ const { DefinePlugin } = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		output: {

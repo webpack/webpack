@@ -9,6 +9,7 @@ const webpack = require("../../../../");
  * } from "../../../../"
  */
 
+/** @type {Configuration} */
 const common = {
 	optimization: {
 		chunkIds: "named"
@@ -76,7 +77,7 @@ const common = {
 	}
 };
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		...common,

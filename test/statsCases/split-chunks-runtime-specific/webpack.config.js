@@ -11,7 +11,7 @@ const stats = {
 	chunks: true
 };
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		name: "used-exports",

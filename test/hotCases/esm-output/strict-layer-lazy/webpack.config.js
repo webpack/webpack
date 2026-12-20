@@ -20,7 +20,6 @@ module.exports = {
 		]
 	},
 	experiments: {
-		layers: true,
 		lazyCompilation: {
 			entries: false
 		}

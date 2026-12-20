@@ -9,8 +9,5 @@ module.exports = {
 	target: "node",
 	output: {
 		strictModuleErrorHandling: true
-	},
-	experiments: {
-		topLevelAwait: true
 	}
 };

@@ -31,6 +31,5 @@ module.exports = {
 	optimization: {
 		concatenateModules: false
 	},
-	plugins: [snapshotBundle],
-	experiments: { outputModule: true }
+	plugins: [snapshotBundle]
 };

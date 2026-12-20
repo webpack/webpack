@@ -2,7 +2,7 @@
 
 /** @import { Configuration } from "../../../../types.d.ts" */
 
-/** @type {Configuration} */
+/** @type {() => Configuration} */
 module.exports = () => ({
 	devtool: false,
 	mode: "development",

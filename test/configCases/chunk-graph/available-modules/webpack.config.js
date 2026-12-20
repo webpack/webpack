@@ -5,7 +5,7 @@ const webpack = require("../../../../");
 const { VirtualUrlPlugin } = webpack.experiments.schemes;
 const { WebpackError } = webpack;
 
-/** @import { Configuration, Compilation } from "../../../../" */
+/** @import { Configuration, Compilation, EntryObject } from "../../../../" */
 
 const scenarios = [
 	"late-addition",
@@ -223,10 +223,11 @@ module.exports = scenarios.map((scenario, index) => ({
 	target: "web",
 	devtool: false,
 	cache: false,
-	entry:
+	entry: /** @type {EntryObject} */ (
 		scenario === "multiple-runtimes"
 			? { main: "virtual:index.js", extra: "virtual:extra.js" }
-			: { main: "virtual:index.js" },
+			: { main: "virtual:index.js" }
+	),
 	output: {
 		// One JSONP chunk loading global for each bundle, as they run in one realm.
 		uniqueName: `available-modules-${index}`,

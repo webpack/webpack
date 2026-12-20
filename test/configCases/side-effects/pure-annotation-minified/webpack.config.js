@@ -40,6 +40,5 @@ module.exports = {
 		// minifier options `defaults.js` picks for a library.
 		minimizer: ["..."]
 	},
-	plugins: [expectAnnotation],
-	experiments: { outputModule: true }
+	plugins: [expectAnnotation]
 };

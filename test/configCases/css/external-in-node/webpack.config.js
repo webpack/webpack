@@ -4,7 +4,7 @@ const path = require("path");
 
 /** @import { Configuration } from "../../../../" */
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		context: path.join(__dirname, "../external"),

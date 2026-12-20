@@ -10,6 +10,7 @@ const lessLoader =
 		? { loader: "less-loader", options: { implementation: require("less") } }
 		: "less-loader";
 
+/** @type {Configuration} */
 const common = {
 	mode: "development",
 	devtool: false,
@@ -118,7 +119,7 @@ const common = {
 	}
 };
 
-/** @type {Configuration} */
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		...common,

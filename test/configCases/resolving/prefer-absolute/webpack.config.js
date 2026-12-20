@@ -1,14 +1,8 @@
 "use strict";
 
-/**
- * @import {
- * 	Resolver,
- * 	ResolveRequest,
- * 	ResolveContext
- * } from "enhanced-resolve"
- */
+/** @import { ResolveRequest, ResolveContext } from "enhanced-resolve" */
 /** @import { SyncBailHook } from "tapable" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, Resolver } from "../../../../" */
 
 /** @type {Configuration} */
 
@@ -18,10 +12,11 @@ module.exports = {
 		plugins: [
 			{
 				/**
-				 * @param {Resolver & { hooks: { file: SyncBailHook<[ResolveRequest, ResolveContext], void> } }} resolver resolver
+				 * @param {Resolver} resolver resolver
 				 */
 				apply(resolver) {
-					resolver.hooks.file.tap("Test", (request) => {
+					/** @type {Resolver["hooks"] & { file: SyncBailHook<[ResolveRequest, ResolveContext], void> }} */
+					(resolver.hooks).file.tap("Test", (request) => {
 						if (
 							/test.configCases.*test.configCases/.test(
 								/** @type {string} */

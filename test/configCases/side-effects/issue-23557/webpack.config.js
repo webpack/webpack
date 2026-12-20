@@ -6,13 +6,13 @@ const lateParent = require.resolve("./node_modules/lib/es/late-parent");
 const lateLeaf = require.resolve("./node_modules/lib/es/late-leaf");
 
 /** @type {Configuration[]} */
-module.exports = [
+module.exports = /** @satisfies {Configuration[]} */ ([
 	{ mode: "development" },
 	{ mode: "development", optimization: { sideEffects: true } },
 	{ mode: "development", optimization: { usedExports: true } },
 	{ mode: "production", optimization: { usedExports: false } },
 	{ mode: "production" }
-].map((config) => ({
+]).map((config) => ({
 	...config,
 	devtool: false,
 	optimization: {

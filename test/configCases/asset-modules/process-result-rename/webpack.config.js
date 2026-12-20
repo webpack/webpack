@@ -1,10 +1,9 @@
 "use strict";
 
-const NormalModule = require("../../../../lib/module/NormalModule");
+const { NormalModule } = require("../../../../");
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
+/** @import { Compiler, Configuration } from "../../../../" */
 /** @import { AssetModuleBuildInfo } from "../../../../lib/asset/AssetModule.js" */
-/** @import { Configuration } from "../../../../" */
 
 // An image minimizer's shape: it awaits, and re-encodes the asset as another
 // format, so the name it is emitted under has to change with the bytes.

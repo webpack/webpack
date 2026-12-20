@@ -2,7 +2,7 @@
 
 /** @import { Configuration } from "../../../../" */
 
-/** @type {Configuration[]} */
+/** @type {Configuration} */
 module.exports = {
 	entry: "./index.cjs",
 	output: {

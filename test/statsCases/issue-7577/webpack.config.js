@@ -2,6 +2,7 @@
 
 /** @import { Configuration } from "../../../" */
 
+/** @type {Configuration} */
 const base = {
 	mode: "production",
 	optimization: {

@@ -1,7 +1,8 @@
 "use strict";
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ParserOptionsByModuleTypeKnown } from "../../../../" */
 
+/** @type {NonNullable<ParserOptionsByModuleTypeKnown["javascript"]>["urlHints"]} */
 const rules = [
 	{ test: /\.(png|webp|jpg)$/, prefetch: true, fetchPriority: "low" },
 	{ test: /\.woff2$/, preload: true, fetchPriority: "high" }

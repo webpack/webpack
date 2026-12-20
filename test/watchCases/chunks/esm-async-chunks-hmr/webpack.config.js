@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Configuration, Entrypoint } from "../../../../" */
+/** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -19,7 +19,7 @@ module.exports = {
 		},
 		runtimeChunk: {
 			/**
-			 * @param {Entrypoint} entrypoint The entrypoint to generate runtime chunk name for
+			 * @param {{ name: string }} entrypoint The entrypoint to generate runtime chunk name for
 			 * @returns {string} The generated runtime chunk name
 			 */
 			name: (entrypoint) => `runtime-${entrypoint.name}`

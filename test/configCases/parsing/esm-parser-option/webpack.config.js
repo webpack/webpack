@@ -1,8 +1,7 @@
 "use strict";
 
-/** @import Compiler from "../../../../lib/Compiler.js" */
-/** @import JavascriptParser from "../../../../lib/javascript/JavascriptParser.js" */
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration, javascript } from "../../../../" */
+/** @typedef {javascript.JavascriptParser} JavascriptParser */
 
 const PLUGIN_NAME = "CheckParserStateAliasPlugin";
 
