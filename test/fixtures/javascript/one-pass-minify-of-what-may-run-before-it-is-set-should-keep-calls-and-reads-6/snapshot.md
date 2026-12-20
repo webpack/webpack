@@ -59,7 +59,7 @@ function f(){try{return g()}catch(e){return 0}let x=1;function g(){return x+x}}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){try{return x+x}catch(e){return 0}let x=1}
+function f(){try{return x+1}catch(e){return 0}let x=1}
 ```
 
 ## prints {"mode":"copy"}: code

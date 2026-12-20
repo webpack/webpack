@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "\"final\"}console.log",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass inlines the nested function after the guard read, so its read prints the name. The next pass sees the read after the guard in one statement list and folds it."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	}
+]
