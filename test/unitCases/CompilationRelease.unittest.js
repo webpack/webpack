@@ -210,6 +210,24 @@ describe("Compilation release", () => {
 		await close();
 	});
 
+	it("cleans up the last compilation's modules once the compiler closes", async () => {
+		const { stats, close } = await build({
+			entry: "./a.js",
+			output: { path: "/" }
+		});
+		const modules = [...stats.compilation.modules];
+		expect(retainedModules(modules)).toEqual(["a.js"]);
+		await close();
+		// the cleanup runs in a microtask after the shutdown
+		await Promise.resolve();
+		// no next build cleans up after close(), and a module the unsafe cache
+		// keeps would keep the whole compilation alive
+		expect(retainedModules(modules)).toEqual([]);
+		// the stats a run callback was handed must still render
+		const json = stats.toJson({ all: false, modules: true });
+		expect(json.modules && json.modules[0].size).toBeGreaterThan(0);
+	});
+
 	it("releases code generation results once a watch build goes idle", async () => {
 		const { compiler, stats, close } = await watchOnce({
 			entry: "./c.js",
