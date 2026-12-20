@@ -84,7 +84,7 @@ export { increment as inc, print };
 # dist/output.js (production)
 
 ```javascript
-let e=0;function n(){e++}let t=e=>console.log(e);t(e),n(),n(),n(),t(e),e=0,t(e);export{n as inc,t as print};
+let n=0;function t(){n++}let i=n=>console.log(n);i(n),t();t();t(),i(n),n=0,i(n);export{t as inc,i as print};
 ```
 
 # Info

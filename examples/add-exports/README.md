@@ -148,7 +148,7 @@ function add(first, second) {
 	return first + second;
 }
 
-;
+
 
 /***/ })
 /******/ 	]);
@@ -261,7 +261,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 502 bytes [emitted] [minimized] (name: main)
+asset output.js 500 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 417 bytes (javascript) 670 bytes (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 670 bytes 3 modules

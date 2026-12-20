@@ -410,7 +410,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.84 KiB [emitted] [minimized] (name: main)
+asset output.js 2.83 KiB [emitted] [minimized] (name: main)
 asset 140.output.js 98 bytes [emitted] [minimized]
 asset 197.output.js 98 bytes [emitted] [minimized]
 asset 414.output.js 98 bytes [emitted] [minimized]

@@ -205,13 +205,13 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-assets by path *.js 3.12 KiB
-  asset output.js 2.97 KiB [emitted] [minimized] (name: main) 1 related asset
-  asset async_js.c699edad4473ef4605cf.js 158 bytes [emitted] [immutable] [minimized]
-asset manifest.json 417 bytes [emitted]
+assets by path *.js 3.17 KiB
+  asset output.js 2.96 KiB [emitted] [minimized] (name: main) 1 related asset
+  asset async_js.236d9d068eb6a6e6c03f.js 216 bytes [emitted] [immutable] [minimized] 1 related asset
+asset manifest.json 507 bytes [emitted]
 asset manifest.yml 309 bytes [emitted]
 asset 3ee037f347c64cc372ad18857b0db91f.txt 4 bytes [emitted] [immutable] [from: foo.txt] (auxiliary name: main)
-chunk (runtime: main) async_js.c699edad4473ef4605cf.js 24 bytes [rendered]
+chunk (runtime: main) async_js.236d9d068eb6a6e6c03f.js 24 bytes [rendered]
   > ./async.js ./example.js 6:8-28
   ./async.js 24 bytes [built] [code generated]
     [exports: default]

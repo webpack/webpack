@@ -236,7 +236,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset dll.js 608 bytes [emitted] [minimized] (name: dll)
+asset dll.js 606 bytes [emitted] [minimized] (name: dll)
 chunk (runtime: dll) dll.js (dll) 211 bytes (javascript) 583 bytes (runtime) [entry] [rendered]
   > dll
   runtime modules 583 bytes 3 modules

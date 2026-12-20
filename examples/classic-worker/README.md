@@ -267,7 +267,7 @@ webpack X.X.X compiled successfully
 
 ```
 asset module.js 1020 bytes [emitted] [javascript module] [minimized] (name: module)
-asset legacy.js 708 bytes [emitted] [javascript module] [minimized] (name: legacy)
+asset legacy.js 703 bytes [emitted] [javascript module] [minimized] (name: legacy)
 asset main.js 327 bytes [emitted] [javascript module] [minimized] (name: main)
 asset 30.js 113 bytes [emitted] [javascript module] [minimized]
 asset 078c08d2f9d26b826bc6.js 36 bytes [emitted] [immutable] [from: legacy-lib.js] [minimized] (auxiliary name: legacy)

@@ -191,14 +191,14 @@ inc2(a); // 2
 
 ```javascript
 /*! For license information please see output.js.LICENSE.txt */
-(()=>{var e=[(e,_)=>{_.add=function(){for(var e=0,_=0,r=arguments.length;_<r;)e+=arguments[_++];return e}},(e,_,r)=>{let u=r(0).add;_.increment=function(e){return u(e,1)}}],_={};function r(a){var u=_[a];if(u!==void 0)return u.exports;var d=_[a]={exports:{}};return e[a](d,d.exports,r),d.exports}let a=r(1).increment;a(1);let{add:u}=r(0);u(1,2);let{increment:d}=r(1);d(1)})();
+(()=>{var n=[(n,r)=>{r.add=function(){for(var n=0,r=0,t=arguments.length;r<t;)n+=arguments[r++];return n}},(n,r,t)=>{let u=t(0).add;r.increment=function(n){return u(n,1)}}],r={};function t(e){var u=r[e];if(u!==void 0)return u.exports;var a=r[e]={exports:{}};return n[e](a,a.exports,t),a.exports}let e=t(1).increment;e(1);let{add:u}=t(0);u(1,2);let{increment:a}=t(1);a(1)})();
 ```
 
 # dist/without.js (same without tree shaking)
 
 ```javascript
 /*! For license information please see without.js.LICENSE.txt */
-(()=>{var e=[(e,_)=>{_.add=function(){for(var e=0,_=0,r=arguments.length;_<r;)e+=arguments[_++];return e},_.multiply=function(){for(var e=0,_=arguments.length;e<_;)sum*=arguments[e++];return sum}},(e,_,r)=>{let a=r(0).add;_.increment=function(e){return a(e,1)},_.incrementBy2=function(e){return a(e,2)},_.decrement=function(e){return a(e,1)}}],_={};function r(a){var u=_[a];if(u!==void 0)return u.exports;var c=_[a]={exports:{}};return e[a](c,c.exports,r),c.exports}let a=r(1).increment;a(1);let{add:u}=r(0);u(1,2);let{increment:c}=r(1);c(1)})();
+(()=>{var n=[(n,r)=>{r.add=function(){for(var n=0,r=0,t=arguments.length;r<t;)n+=arguments[r++];return n},r.multiply=function(){for(var n=0,r=arguments.length;n<r;)sum*=arguments[n++];return sum}},(n,r,t)=>{let e=t(0).add;r.increment=function(n){return e(n,1)},r.incrementBy2=function(n){return e(n,2)},r.decrement=function(n){return e(n,1)}}],r={};function t(e){var u=r[e];if(u!==void 0)return u.exports;var c=r[e]={exports:{}};return n[e](c,c.exports,t),c.exports}let e=t(1).increment;e(1);let{add:u}=t(0);u(1,2);let{increment:c}=t(1);c(1)})();
 ```
 
 # Info
