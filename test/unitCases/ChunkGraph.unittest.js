@@ -2,8 +2,10 @@
 
 const Chunk = require("../../lib/graph/Chunk");
 const ChunkGraph = require("../../lib/graph/ChunkGraph");
+const Dependency = require("../../lib/graph/Dependency");
 const Entrypoint = require("../../lib/graph/Entrypoint");
 const ModuleGraph = require("../../lib/graph/ModuleGraph");
+const { TRANSITIVE_ONLY } = require("../../lib/graph/ModuleGraphConnection");
 const RawModule = require("../../lib/module/RawModule");
 
 // The build-level behaviour lives in `configCases/runtime/depend-on-diamond-chain`.
@@ -57,6 +59,38 @@ const countVisits = (entrypoint) => {
 };
 
 describe("ChunkGraph", () => {
+	it("expands a shared transitive dependency only once per chunk root", () => {
+		const moduleGraph = new ModuleGraph();
+		const chunkGraph = new ChunkGraph(moduleGraph, "xxhash64");
+		const chunk = new Chunk("chunk", false);
+		const entry = new RawModule("", "entry");
+		const left = new RawModule("", "left");
+		const right = new RawModule("", "right");
+		const shared = new RawModule("", "shared");
+		const leaf = new RawModule("", "leaf");
+		chunkGraph.connectChunkAndModule(chunk, entry);
+		chunkGraph.connectChunkAndModule(chunk, leaf);
+		for (const [from, to] of [
+			[entry, left],
+			[entry, right],
+			[left, shared],
+			[right, shared]
+		]) {
+			const dependency = new Dependency();
+			jest
+				.spyOn(dependency, "getCondition")
+				.mockReturnValue(() => TRANSITIVE_ONLY);
+			moduleGraph.setResolvedModule(from, dependency, to);
+		}
+		const state = jest.fn(() => true);
+		const dependency = new Dependency();
+		jest.spyOn(dependency, "getCondition").mockReturnValue(state);
+		moduleGraph.setResolvedModule(shared, dependency, leaf);
+
+		expect(chunkGraph.getChunkRootModules(chunk)).toEqual([entry]);
+		expect(state).toHaveBeenCalledTimes(1);
+	});
+
 	describe("getRuntimeChunkDependentChunksIterable", () => {
 		it("visits a shared dependent entrypoint only once", () => {
 			const chunkGraph = new ChunkGraph(new ModuleGraph(), "xxhash64");
