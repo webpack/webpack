@@ -1230,6 +1230,44 @@ const fromTypeNode = (node, known, spoken = 0) => {
 };
 
 /**
+ * Whether a type is `XKnown["key"]`, or that type wrapped in `NonNullable`.
+ * @param {ts.TypeNode} type a member of an index signature's union
+ * @returns {boolean} whether it names a property of a `Known` half
+ */
+const isKnownProperty = (type) => {
+	const accessed =
+		ts.isTypeReferenceNode(type) &&
+		type.typeName.getText() === "NonNullable" &&
+		type.typeArguments
+			? type.typeArguments[0]
+			: type;
+	return (
+		ts.isIndexedAccessTypeNode(accessed) &&
+		ts.isTypeReferenceNode(accessed.objectType) &&
+		accessed.objectType.typeName.getText().endsWith("Known")
+	);
+};
+
+/**
+ * Drops the `XKnown["key"]` members of an index signature's union. TypeScript
+ * needs them for the keys the `Known` half names; `additionalProperties`
+ * never applies to those keys.
+ * @param {ts.TypeNode} node the index signature's value type
+ * @returns {ts.TypeNode} the type the other keys hold
+ */
+const withoutKnownProperties = (node) => {
+	if (!ts.isUnionTypeNode(node)) return node;
+	const rest = node.types.filter((type) => !isKnownProperty(type));
+	if (rest.length === node.types.length) return node;
+	if (rest.length !== 1) {
+		throw new Error(
+			`${node.getText()}: an index signature keeps one type beside its Known members`
+		);
+	}
+	return rest[0];
+};
+
+/**
  * @param {readonly ts.TypeElement[]} members the members of an interface or type literal
  * @param {Map<string, string>} known what each name declared in the same file says
  * @param {Schema} head keywords the declaration itself carries
@@ -1261,7 +1299,7 @@ const fromMembers = (members, known, head) => {
 				continue;
 			}
 			const { description, tags } = readJsDoc(member);
-			const value = fromTypeNode(valueType, known);
+			const value = fromTypeNode(withoutKnownProperties(valueType), known);
 			additionalProperties = {
 				...(description && { description }),
 				...fromDocumentationTags(tags),

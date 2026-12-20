@@ -1054,7 +1054,7 @@ const legalNotices = (css) => {
 const noticeReports = (css, printed) =>
 	noticeRelation(legalNotices, css, printed);
 
-/** @typedef {import("../../../tooling/compare-tools-harness").TreeEvents} TreeEvents */
+/** @typedef {InstanceType<typeof import("../../../tooling/compare-tools-harness").TreeEvents>} TreeEvents */
 
 /**
  * webpack's and css-tree's tree readers, as the comparison holds one to the

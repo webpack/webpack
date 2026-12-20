@@ -2118,7 +2118,7 @@ const compareStyles = async ({ pairs, types }) => {
 	};
 
 	/**
-	 * @param {CSSStyleDeclaration} style a block no element computes
+	 * @param {Pick<CSSStyleDeclaration, "length" | "item" | "getPropertyValue">} style a block no element computes, a font face's descriptors among them
 	 * @returns {string} its declarations, spelled once
 	 */
 	const described = (style) => {

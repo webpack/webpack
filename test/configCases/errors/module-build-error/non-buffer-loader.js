@@ -4,5 +4,6 @@
 // without a `from` prefix, since the error is webpack's rather than the loader's.
 /** @type {import("../../../../").LoaderDefinition} */
 module.exports = function loader() {
-	return 42;
+	// a number, not a Buffer or a string, on purpose: the case tests that error
+	return /** @type {string} */ (/** @type {unknown} */ (42));
 };

@@ -7,7 +7,7 @@ export default {
 };
 
 /**
- * @param {Webpack} webpack the baseline's webpack
+ * @param {typeof Webpack} webpack the baseline's webpack
  * @returns {WebpackPluginInstance[]} plugins
  */
 export function createPlugins(webpack) {

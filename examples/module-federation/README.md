@@ -33,7 +33,10 @@ const stats = {
 	chunkOrigins: true
 };
 
-/** @type {(env: "development" | "production") => Configuration[]} */
+/**
+ * @param {"development" | "production"} env the mode
+ * @returns {Configuration[]} the configurations
+ */
 const config = (env = "development") => [
 	// For this example we have 3 configs in a single file
 	// In practice you probably would have separate config

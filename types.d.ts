@@ -2926,8 +2926,18 @@ declare abstract class ChunkGroup {
 	 */
 	getModulePostOrderIndex(module: Module): undefined | number;
 	checkConstraints(): void;
-	getModuleIndex: (module: Module) => undefined | number;
-	getModuleIndex2: (module: Module) => undefined | number;
+
+	/**
+	 * Returns the module's top-down traversal index within this group.
+	 * @deprecated Use `getModulePreOrderIndex` instead.
+	 */
+	getModuleIndex(module: Module): undefined | number;
+
+	/**
+	 * Returns the module's bottom-up traversal index within this group.
+	 * @deprecated Use `getModulePostOrderIndex` instead.
+	 */
+	getModuleIndex2(module: Module): undefined | number;
 }
 declare interface ChunkGroupInfoWithName {
 	name: string;
@@ -12246,15 +12256,60 @@ declare interface ExternalItemObjectKnown {
 	 * Specify externals depending on the layer.
 	 */
 	byLayer?:
-		| { [index: string]: ExternalItem }
-		| ((layer: null | string) => ExternalItem);
+		| { [index: string]: ExternalItemObject }
+		| ((
+				layer: null | string
+		  ) =>
+				| undefined
+				| string
+				| RegExp
+				| ExternalItemObject
+				| ((
+						data: ExternalItemFunctionData,
+						callback: (
+							err?: null | Error,
+							result?:
+								| string
+								| boolean
+								| string[]
+								| ExternalItemValueObject
+								| ExternalItemValueWithOptions
+						) => void
+				  ) => void)
+				| ((data: ExternalItemFunctionData) => Promise<ExternalItemValue>));
 }
 
 /**
  * If an dependency matches exactly a property of the object, the property value is used as dependency.
  */
 declare interface ExternalItemObjectUnknown {
-	[index: string]: ExternalItemValue;
+	[index: string]:
+		| string
+		| boolean
+		| string[]
+		| ExternalItemValueObject
+		| ExternalItemValueWithOptions
+		| { [index: string]: ExternalItemObject }
+		| ((
+				layer: null | string
+		  ) =>
+				| undefined
+				| string
+				| RegExp
+				| ExternalItemObject
+				| ((
+						data: ExternalItemFunctionData,
+						callback: (
+							err?: null | Error,
+							result?:
+								| string
+								| boolean
+								| string[]
+								| ExternalItemValueObject
+								| ExternalItemValueWithOptions
+						) => void
+				  ) => void)
+				| ((data: ExternalItemFunctionData) => Promise<ExternalItemValue>));
 }
 type ExternalItemValue =
 	| string
@@ -21057,7 +21112,7 @@ declare class JavascriptSourceProcessor<
 	PrintOptions,
 	AnyParts,
 	TState,
-	VisitorMap<JavascriptSyntaxPath & { readonly state: TState }>
+	JavascriptVisitorMap<TState>
 > {
 	constructor();
 	static EditContext: typeof EditContext;
@@ -21967,6 +22022,13 @@ declare abstract class JavascriptTokenizer {
 	readWord1(): string;
 	readWord(): void;
 	[Symbol.iterator](): Iterator<Token, Token>;
+}
+
+/**
+ * The JavaScript visitor map, each path carrying the run's `state`.
+ */
+declare interface JavascriptVisitorMap<S = undefined> {
+	[index: number]: VisitorBucket<JavascriptSyntaxPath & { readonly state: S }>;
 }
 declare interface JoinCacheEntry {
 	/**
@@ -42229,11 +42291,6 @@ declare abstract class Worker<
 	M extends Record<string, unknown> = WorkerDefaultModule
 > {
 	/**
-	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
-	 * `@overload` takes no implementation rest parameter but an `any` one.
-	 */
-
-	/**
 	 * Calls one export of the module.
 	 */
 	run<K extends string>(
@@ -42244,11 +42301,6 @@ declare abstract class Worker<
 			Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>
 		>
 	>;
-
-	/**
-	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
-	 * `@overload` takes no implementation rest parameter but an `any` one.
-	 */
 
 	/**
 	 * Calls one export with an explicit task and per-call options.

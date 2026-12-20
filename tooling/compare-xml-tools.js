@@ -484,7 +484,7 @@ const TOOLS = withPrintStages([
 				tree: true,
 				xml: true
 			});
-			/** @type {import("../lib/html/syntax").SourceProcessor} */
+			/** @type {InstanceType<typeof import("../lib/html/syntax").SourceProcessor>} */
 			const copier = new CopyProcessor(
 				(_source, visitors, writer, options, path) =>
 					grammar(tree, visitors, writer, options, path),

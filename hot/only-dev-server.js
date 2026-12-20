@@ -3,7 +3,7 @@
 	Author Tobias Koppers @sokra
 */
 /* globals __webpack_hash__ */
-if (module.hot) {
+if (/** @type {NodeJS.Module} */ (module).hot) {
 	/** @type {undefined | string} */
 	var lastHash;
 	var upToDate = function upToDate() {
@@ -11,7 +11,7 @@ if (module.hot) {
 	};
 	var log = require("./log");
 	var check = function check() {
-		module.hot
+		/** @type {NodeJS.Module} */ (module).hot
 			.check()
 			.then(function (updatedModules) {
 				if (!updatedModules) {
@@ -23,7 +23,7 @@ if (module.hot) {
 					return;
 				}
 
-				return module.hot
+				return /** @type {NodeJS.Module} */ (module).hot
 					.apply({
 						ignoreUnaccepted: true,
 						ignoreDeclined: true,
@@ -67,7 +67,7 @@ if (module.hot) {
 					});
 			})
 			.catch(function (/** @type {Error} */ err) {
-				var status = module.hot.status();
+				var status = /** @type {NodeJS.Module} */ (module).hot.status();
 				if (["abort", "fail"].indexOf(status) >= 0) {
 					log(
 						"warning",
@@ -87,7 +87,7 @@ if (module.hot) {
 	var handler = function (event) {
 		lastHash = typeof event === "string" ? event : event.detail.currentHash;
 		if (!upToDate()) {
-			var status = module.hot.status();
+			var status = /** @type {NodeJS.Module} */ (module).hot.status();
 			if (status === "idle") {
 				log("info", "[HMR] Checking for updates on the server...");
 				check();

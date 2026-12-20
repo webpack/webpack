@@ -10,6 +10,8 @@ const { parseCommonmark } = require("../../helpers/markdownCommonmark");
 const { SourceProcessor, parser } = markdown.syntax;
 const { A, NodeType, Part, parseMarkdown } = parser;
 
+/** @import { DefaultTreeAdapterTypes } from "parse5" */
+
 describe("Markdown autolink printing", () => {
 	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
 		it.each(/** @type {const} */ (["commonmark", "gfm"]))(
@@ -240,7 +242,6 @@ if (process.env.WEBPACK_MARKDOWN_ISSUES_LIVE === "1") {
  * @returns {{ url: string, text: string }[]} link destinations and labels
  */
 const linkValues = (html) => {
-	/** @import { DefaultTreeAdapterTypes } from "parse5" */
 	/** @type {{ url: string, text: string }[]} */
 	const links = [];
 	/**

@@ -1563,7 +1563,7 @@ export interface ExternalItemObjectKnown {
 	 */
 	byLayer?:
 		| {
-				[key: string]: ExternalItem;
+				[key: string]: ExternalItemObject;
 		  }
 		| import("../lib/externals/ExternalModuleFactoryPlugin").ExternalItemByLayerFn;
 }
@@ -1572,7 +1572,8 @@ export interface ExternalItemObjectKnown {
  * If an dependency matches exactly a property of the object, the property value is used as dependency.
  */
 export interface ExternalItemObjectUnknown {
-	[key: string]: ExternalItemValue;
+	[key: string]:
+		ExternalItemValue | NonNullable<ExternalItemObjectKnown["byLayer"]>;
 }
 
 /**

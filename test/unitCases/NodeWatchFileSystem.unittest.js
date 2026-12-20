@@ -12,7 +12,7 @@ let watchers;
 /**
  * Starts a watcher over the same file with the given options.
  * @param {import("../../lib/fs/fs").WatchOptions} options watch options
- * @returns {InstanceType<import("watchpack")>} the watchpack instance behind it
+ * @returns {InstanceType<typeof import("watchpack")>} the watchpack instance behind it
  */
 const watch = (options) => {
 	const wfs = new NodeWatchFileSystem(
@@ -29,7 +29,7 @@ const watch = (options) => {
 			() => {}
 		)
 	);
-	return /** @type {InstanceType<import("watchpack")>} */ (wfs.watcher);
+	return /** @type {InstanceType<typeof import("watchpack")>} */ (wfs.watcher);
 };
 
 describe("NodeWatchFileSystem", () => {
@@ -212,7 +212,7 @@ describe("NodeWatchFileSystem", () => {
 		// the second call compares against the first, reading these once
 		start([file].values(), [].values());
 		const watcher =
-			/** @type {InstanceType<import("watchpack")>} */
+			/** @type {InstanceType<typeof import("watchpack")>} */
 			(wfs.watcher);
 		expect([...watcher.fileWatchers.keys()]).toEqual([file]);
 	});

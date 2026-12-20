@@ -1594,7 +1594,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("hands every visitor the run's state, typed by the processor", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<{ values: string[] }>} */
+			/** @type {InstanceType<typeof import("../../lib/css/syntax").SourceProcessor<{ values: string[] }>>} */
 			const css = new CssSourceProcessor();
 			css
 				.use([CssNodeType.Ident], (path) => {
@@ -1631,7 +1631,7 @@ describe("SourceProcessor", () => {
 				);
 			expect(typeof wrongState).toBe("function");
 
-			/** @type {import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>} */
+			/** @type {InstanceType<typeof import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>>} */
 			const html = new HtmlSourceProcessor();
 			/** @type {(boolean | number)[]} */
 			const seen = [];
@@ -1664,7 +1664,7 @@ describe("SourceProcessor", () => {
 			// The run's state lives on the processor's own path; the language's
 			// path, which every processor reads through, never holds one.
 			expect(Object.prototype.hasOwnProperty.call(A, "state")).toBe(false);
-			/** @type {import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>} */
+			/** @type {InstanceType<typeof import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>>} */
 			const throwing = new HtmlSourceProcessor();
 			throwing.use([HtmlNodeType.Element], () => {
 				throw new Error("visitor");
