@@ -240,6 +240,67 @@ describe("Watching async iterator", () => {
 		});
 	});
 
+	it("should not reuse the module graph of stats it has not yielded yet", async () => {
+		fs.writeFileSync(entry, 'import "./a.js";', "utf8");
+		fs.writeFileSync(path.join(fixturePath, "a.js"), "", "utf8");
+		fs.writeFileSync(path.join(fixturePath, "b.js"), "", "utf8");
+		const compiler = webpack({
+			mode: "development",
+			context: fixturePath,
+			entry: "./index.js",
+			experiments: { incremental: true },
+			optimization: { sideEffects: false, concatenateModules: false }
+		});
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				createFsFromVolume(new Volume())
+			);
+		/** @type {(() => void)[]} */
+		const waiting = [];
+		compiler.hooks.afterDone.tap("test", () => {
+			const resolve = waiting.shift();
+			if (resolve) resolve();
+		});
+		/** @returns {Promise<void>} resolves when the next build ends */
+		const nextBuild = () =>
+			new Promise((resolve) => {
+				waiting.push(resolve);
+			});
+		/**
+		 * @param {import("../../").Stats} stats stats of a rebuild
+		 * @returns {string[]} the incremental log of that rebuild
+		 */
+		const incrementalLog = (stats) =>
+			(stats.toJson({ all: false, logging: "log" }).logging || {})[
+				"webpack.Incremental"
+			].entries.map((entry) => `${entry.message}`);
+		let built = nextBuild();
+		const watching = compiler.watch({ aggregateTimeout: 50 });
+		const iterator = watching[Symbol.asyncIterator]();
+		await built;
+		built = nextBuild();
+		fs.writeFileSync(entry, 'import "./b.js";', "utf8");
+		await built;
+		const unread = await iterator.next();
+		expect(
+			incrementalLog(/** @type {import("../../").Stats} */ (unread.value))
+		).toEqual([
+			"Rebuilding the module graph: the previous build's stats are not read yet"
+		]);
+		built = nextBuild();
+		fs.writeFileSync(entry, 'import "./a.js";', "utf8");
+		const read = await iterator.next();
+		await built;
+		expect(
+			incrementalLog(/** @type {import("../../").Stats} */ (read.value))
+		).not.toContain(
+			"Rebuilding the module graph: the previous build's stats are not read yet"
+		);
+		await /** @type {NonNullable<typeof iterator.return>} */ (
+			iterator.return
+		)();
+	});
+
 	it("should refuse to iterate a watching with a handler", (done) => {
 		const compiler = createCompiler();
 		const watching = /** @type {import("../../").Watching} */ (
