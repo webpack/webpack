@@ -20,7 +20,7 @@ Document[0,175]
           childNodes: Element[58,83] name="div" name[59,62] content[76,77] startTag[58,76] endTag[77,83]
             attributes: Attribute[63,75] name="class" value="a  b" name[63,68] value[70,74]
             childNodes: Text[76,77] value="x"
-        childNodes[2]: Element[99,109] name="mything" svg name[100,107] content[109,109] startTag[99,109]
+        childNodes[2]: Element[99,109] name="mything" svg selfClosing name[100,107] content[109,109] startTag[99,109]
       childNodes[1]: Element[115,175] name="svg" svg name[116,119] content[120,169] startTag[115,120] endTag[169,175]
         childNodes: Element[120,169] name="style" svg name[121,126] content[127,161] startTag[120,127] endTag[161,169]
           childNodes: Text[127,161] value=".a:after{content:\"</style>\"}"

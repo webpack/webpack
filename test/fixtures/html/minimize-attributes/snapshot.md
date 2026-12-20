@@ -129,10 +129,10 @@ Document[0,3227]
       childNodes[50]: Text[2150,2152] value="\n\t"
       childNodes[51]: Element[2152,2215] name="svg" svg name[2153,2156] content[2175,2209] startTag[2152,2175] endTag[2209,2215]
         attributes: Attribute[2157,2174] name="viewBox" value="0 0 8 8" name[2157,2164] value[2166,2173]
-        childNodes[0]: Element[2175,2194] name="rect" svg name[2176,2180] content[2194,2194] startTag[2175,2194]
+        childNodes[0]: Element[2175,2194] name="rect" svg selfClosing name[2176,2180] content[2194,2194] startTag[2175,2194]
           attributes[0]: Attribute[2181,2186] name="x" value="1" name[2181,2182] value[2184,2185]
           attributes[1]: Attribute[2187,2192] name="y" value="2" name[2187,2188] value[2190,2191]
-        childNodes[1]: Element[2194,2209] name="circle" svg name[2195,2201] content[2209,2209] startTag[2194,2209]
+        childNodes[1]: Element[2194,2209] name="circle" svg selfClosing name[2195,2201] content[2209,2209] startTag[2194,2209]
           attributes: Attribute[2202,2207] name="r" value="1" name[2202,2203] value[2205,2206]
       childNodes[52]: Text[2215,2217] value="\n\t"
       childNodes[53]: Element[2217,2251] name="div" name[2218,2221] content[2232,2245] startTag[2217,2232] endTag[2245,2251]

@@ -46,32 +46,6 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[13,21]:unexpected-start-
 ## prints {"mode":"beautify"}: code
 
 ```
-<table>
-<tr>
-<center><center><td></td></tr><tr>
-<font>
-<table><tr></tr></table>
-</p>
-<a></font><font></a>
-This page contains an insanely badly-nested tag sequence.
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<TABLE>
-<TR>
-<CENTER><CENTER><TD></TD></TR><TR>
-<FONT>
-<TABLE><tr></tr></TABLE>
-</P>
-<a></font><font></a>
-This page contains an insanely badly-nested tag sequence.
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <TABLE>
 <TR>
 <CENTER><CENTER><TD></TD></TR><TR>

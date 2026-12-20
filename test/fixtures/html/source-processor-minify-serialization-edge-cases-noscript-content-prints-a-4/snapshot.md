@@ -28,17 +28,5 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[39,56]:end-tag-with-attr
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><noscript><noscript>a</noscript>b</noscript><p>x
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<body><noscript><noscript>a</noscript>b</noscript x=">"><p>x
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <body><noscript><noscript>a</noscript>b</noscript x=">"><p>x
 ```

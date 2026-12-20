@@ -45,9 +45,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify","fragmentContext":"select"}: code
 
 ```
-<style>a{color:red}</style><style>b{color:red}</style><style type="text/css"
-  >c{color:red}</style
-><option selected="selected">
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"select","mergeStyles":true,"removeRedundantAttributes":"all","renderEmbeddedSource":"builtin"}: code

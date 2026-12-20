@@ -24,7 +24,7 @@ Document[0,258]
       childNodes[1]: Element[159,201] name="svg" svg name[160,163] content[182,195] startTag[159,182] endTag[195,201]
         attributes: Attribute[164,181] name="viewBox" value="0 0 2 2" name[164,171] value[173,180]
         childNodes[0]: Text[182,185] value="   "
-        childNodes[1]: Element[185,192] name="rect" svg name[186,190] content[192,192] startTag[185,192]
+        childNodes[1]: Element[185,192] name="rect" svg selfClosing name[186,190] content[192,192] startTag[185,192]
         childNodes[2]: Text[192,195] value="   "
       childNodes[2]: Element[201,258] name="iframe" name[202,208] content[249,249] startTag[201,249] endTag[249,258]
         attributes: Attribute[209,248] name="srcdoc" value="<p>   inner   </p>" name[209,215] value[217,247]

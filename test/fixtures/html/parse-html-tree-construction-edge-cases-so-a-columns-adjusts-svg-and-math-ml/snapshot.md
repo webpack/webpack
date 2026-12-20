@@ -11,7 +11,7 @@ Document[0,40]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,40] name="svg" svg name[1,4] content[40,40] startTag[0,40]
+      childNodes: Element[0,40] name="svg" svg selfClosing name[1,4] content[40,40] startTag[0,40]
         attributes[0]: Attribute[5,22] name="viewBox" value="0 0 1 1" name[5,12] value[14,21]
         attributes[1]: Attribute[23,38] name="xlink:href" value="#a" name[23,33] value[35,37]
 ```

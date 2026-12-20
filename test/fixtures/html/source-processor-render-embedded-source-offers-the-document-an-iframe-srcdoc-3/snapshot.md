@@ -12,7 +12,7 @@ Document[0,50]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,50] name="svg" svg name[1,4] content[5,44] startTag[0,5] endTag[44,50]
-        childNodes: Element[5,44] name="iframe" svg name[6,12] content[44,44] startTag[5,44]
+        childNodes: Element[5,44] name="iframe" svg selfClosing name[6,12] content[44,44] startTag[5,44]
           attributes: Attribute[13,42] name="srcdoc" value="<p>x</p>" name[13,19] value[21,41]
 ```
 

@@ -22,7 +22,7 @@ Document[0,812]
         attributes[0]: Attribute[83,94] name="width" value="100" name[83,88] value[90,93]
         attributes[1]: Attribute[95,107] name="height" value="100" name[95,101] value[103,106]
         childNodes[0]: Text[108,115] value="\n      "
-        childNodes[1]: Element[115,194] name="circle" svg name[116,122] content[194,194] startTag[115,194]
+        childNodes[1]: Element[115,194] name="circle" svg selfClosing name[116,122] content[194,194] startTag[115,194]
           attributes[0]: Attribute[123,130] name="cx" value="50" name[123,125] value[127,129]
           attributes[1]: Attribute[131,138] name="cy" value="50" name[131,133] value[135,137]
           attributes[2]: Attribute[139,145] name="r" value="40" name[139,140] value[142,144]
@@ -35,12 +35,12 @@ Document[0,812]
         attributes[0]: Attribute[230,251] name="viewBox" value="0 0 200 200" name[230,237] value[239,250]
         attributes[1]: Attribute[252,286] name="xmlns" value="http://www.w3.org/2000/svg" name[252,257] value[259,285]
         childNodes[0]: Text[287,288] value="\n"
-        childNodes[1]: Element[288,296] name="defs" svg name[289,293] content[296,296] startTag[288,296]
+        childNodes[1]: Element[288,296] name="defs" svg selfClosing name[289,293] content[296,296] startTag[288,296]
         childNodes[2]: Text[296,300] value=" \n\n "
         childNodes[3]: Element[300,394] name="g" svg name[301,302] content[303,390] startTag[300,303] endTag[390,394]
           childNodes[0]: Text[303,306] value="\n  "
           childNodes[1]: Element[306,387] name="g" svg name[307,308] content[309,383] startTag[306,309] endTag[383,387]
-            childNodes[0]: Element[309,355] name="polygon" svg name[310,317] content[355,355] startTag[309,355]
+            childNodes[0]: Element[309,355] name="polygon" svg selfClosing name[310,317] content[355,355] startTag[309,355]
               attributes: Attribute[318,352] name="points" value="5,5 195,10 185,185 10,195" name[318,324] value[326,351]
             childNodes[1]: Text[355,362] value="\n      "
             childNodes[2]: Element[362,383] name="text" svg name[363,367] content[368,376] startTag[362,368] endTag[376,383]

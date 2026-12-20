@@ -11,7 +11,7 @@ Document[0,88]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Element[9,16] name="math" mathml name[10,14] content[16,16] startTag[9,16]
+      childNodes[0]: Element[9,16] name="math" mathml selfClosing name[10,14] content[16,16] startTag[9,16]
       childNodes[1]: Element[16,46] name="h2" name[17,19] content[20,41] startTag[16,20] endTag[41,46]
         childNodes: Element[20,41] name="a" name[21,22] content[30,37] startTag[20,30] endTag[37,41]
           attributes: Attribute[23,29] name="href" value="x" name[23,27] value[28,29]
@@ -32,13 +32,25 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 <math /><h2><a href="x"><input /></a></h2><source /><mi></mi>
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+<math/><h2><a href=x><input></a></h2><source><mi></mi>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<caption><math/><h2><a href=x><input></a></h2></caption><source><thead></thead><mi></mi>
+```
+
 ## parses {"options":{"fragmentContext":"table","scripting":true}}: tree
 
 ```
 Document[0,88]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,56] name="caption" name[1,8] content[9,46] startTag[0,9] endTag[46,56]
-      childNodes[0]: Element[9,16] name="math" mathml name[10,14] content[16,16] startTag[9,16]
+      childNodes[0]: Element[9,16] name="math" mathml selfClosing name[10,14] content[16,16] startTag[9,16]
       childNodes[1]: Element[16,46] name="h2" name[17,19] content[20,41] startTag[16,20] endTag[41,46]
         childNodes: Element[20,41] name="a" name[21,22] content[30,37] startTag[20,30] endTag[37,41]
           attributes: Attribute[23,29] name="href" value="x" name[23,27] value[28,29]
@@ -52,16 +64,4 @@ Document[0,88]
 
 ```
 warning[56,64]:unexpected-start-tag-implies-table-voodoo warning[79,83]:unexpected-start-tag-implies-table-voodoo warning[83,88]:unexpected-end-tag-implies-table-voodoo
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<caption><math/><h2><a href=x><input></a></h2></caption><source><thead></thead><mi></mi>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<math/><h2><a href=x><input></a></h2><source><mi></mi>
 ```

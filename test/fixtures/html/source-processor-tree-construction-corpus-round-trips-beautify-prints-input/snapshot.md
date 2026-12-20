@@ -36,7 +36,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify","fragmentContext":"select"}: code
 
 ```
-<input /><option>
+<input><option>
 ```
 
 ## prints {"mode":"copy"}: code

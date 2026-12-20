@@ -12,7 +12,7 @@ Document[0,41]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes[0]: Element[0,18] name="svg" svg name[1,4] content[5,12] startTag[0,5] endTag[12,18]
-        childNodes: Element[5,12] name="path" svg name[6,10] content[12,12] startTag[5,12]
+        childNodes: Element[5,12] name="path" svg selfClosing name[6,10] content[12,12] startTag[5,12]
       childNodes[1]: Element[18,41] name="math" mathml name[19,23] content[24,34] startTag[18,24] endTag[34,41]
         childNodes: Element[24,34] name="mi" mathml name[25,27] content[28,29] startTag[24,28] endTag[29,34]
           childNodes: Text[28,29] value="x"

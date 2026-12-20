@@ -17,9 +17,9 @@ Document[0,114]
       childNodes[1]: Element[73,114] name="li" name[74,76] content[77,114] startTag[73,77]
         childNodes[0]: Text[77,78] value="b"
         childNodes[1]: Element[78,96] name="svg" svg name[79,82] content[83,90] startTag[78,83] endTag[90,96]
-          childNodes: Element[83,90] name="path" svg name[84,88] content[90,90] startTag[83,90]
+          childNodes: Element[83,90] name="path" svg selfClosing name[84,88] content[90,90] startTag[83,90]
         childNodes[2]: Element[96,114] name="math" mathml name[97,101] content[102,107] startTag[96,102] endTag[107,114]
-          childNodes: Element[102,107] name="mi" mathml name[103,105] content[107,107] startTag[102,107]
+          childNodes: Element[102,107] name="mi" mathml selfClosing name[103,105] content[107,107] startTag[102,107]
 ```
 
 ## parses: errors

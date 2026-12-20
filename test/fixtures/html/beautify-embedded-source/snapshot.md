@@ -54,7 +54,7 @@ Document[0,1672]
       childNodes[12]: Element[884,984] name="svg" svg name[885,888] content[889,978] startTag[884,889] endTag[978,984]
         childNodes[0]: Element[889,916] name="style" svg name[890,895] content[896,908] startTag[889,896] endTag[908,916]
           childNodes: Text[896,908] value=".a{fill:RED}"
-        childNodes[1]: Element[916,978] name="g" svg name[917,918] content[978,978] startTag[916,978]
+        childNodes[1]: Element[916,978] name="g" svg selfClosing name[917,918] content[978,978] startTag[916,978]
           attributes[0]: Attribute[919,936] name="style" value="fill: RED" name[919,924] value[926,935]
           attributes[1]: Attribute[937,976] name="onclick" value="return event && false" name[937,944] value[946,975]
       childNodes[13]: Text[984,985] value="\n"

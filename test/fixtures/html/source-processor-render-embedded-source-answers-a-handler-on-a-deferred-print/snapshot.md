@@ -12,7 +12,7 @@ Document[0,35]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,35] name="svg" svg name[1,4] content[5,29] startTag[0,5] endTag[29,35]
-        childNodes: Element[5,29] name="circle" svg name[6,12] content[29,29] startTag[5,29]
+        childNodes: Element[5,29] name="circle" svg selfClosing name[6,12] content[29,29] startTag[5,29]
           attributes: Attribute[13,27] name="onclick" value="f(1)" name[13,20] value[22,26]
 ```
 
@@ -34,12 +34,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><circle onclick=f(1) /></svg>
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/event-handler:"f(1)" svg/foreign-element:"<svg><circle\u00000:0\u0000/></svg>"
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
 
 ```
@@ -50,6 +44,12 @@ javascript/event-handler:"f(1)" svg/foreign-element:"<svg><circle\u00000:0\u0000
 
 ```
 <svg><circle onclick="f(1)"/></svg>
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:"f(1)" svg/foreign-element:"<svg><circle\u00000:0\u0000/></svg>"
 ```
 
 ## prints {"mode":"copy"}: code

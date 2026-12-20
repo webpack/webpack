@@ -16,7 +16,7 @@ Document[0,83]
         childNodes[0]: Element[23,59] name="style" svg name[24,29] content[30,51] startTag[23,30] endTag[51,59]
           childNodes: Text[30,51] value="  .s { fill : red }  "
         childNodes[1]: Element[59,77] name="svg" svg name[60,63] content[64,71] startTag[59,64] endTag[71,77]
-          childNodes: Element[64,71] name="rect" svg name[65,69] content[71,71] startTag[64,71]
+          childNodes: Element[64,71] name="rect" svg selfClosing name[65,69] content[71,71] startTag[64,71]
 ```
 
 ## parses: errors
@@ -34,6 +34,12 @@ warning[0,23]:expected-doctype-but-got-start-tag
 >
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>  .s { fill : red }  </style><svg><rect/></svg></svg>
+```
+
 ## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"renderSvg"},"check":{"fixture":"offeredSvg"}}: code
 
 ```
@@ -44,12 +50,6 @@ warning[0,23]:expected-doctype-but-got-start-tag
 
 ```
 {"asserted":[["<svg viewBox=\"0 0 2 2\"><style>.s{fill:red}</style><svg><rect/></svg></svg>"],"<svg v=\"0 0 2 2\"><style>.s{fill:red}</style><svg><rect/></svg></svg>"]}
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg viewBox="0 0 2 2"><style>  .s { fill : red }  </style><svg><rect/></svg></svg>
 ```
 
 ## prints {"mode":"copy"}: code

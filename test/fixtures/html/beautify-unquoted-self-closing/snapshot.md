@@ -23,7 +23,7 @@ Document[0,141]
         attributes: Attribute[95,101] name="hidden" name[95,101]
       childNodes[5]: Text[104,105] value="\n"
       childNodes[6]: Element[105,140] name="svg" svg name[106,109] content[110,134] startTag[105,110] endTag[134,140]
-        childNodes: Element[110,134] name="rect" svg name[111,115] content[134,134] startTag[110,134]
+        childNodes: Element[110,134] name="rect" svg selfClosing name[111,115] content[134,134] startTag[110,134]
           attributes: Attribute[116,131] name="style" value="color:red" name[116,121] value[122,131]
       childNodes[7]: Text[140,141] value="\n"
 ```
@@ -49,6 +49,14 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ```
 <input data-value=one><img src=two><br data-value=three/><input data-value=four><input hidden>
 <svg><rect style=color:red /></svg>
+
+```
+
+## prints {"mode":"beautify","printWidth":120}: code
+
+```
+<input data-value="one" /><img src="two" /><br data-value="three/" /><input data-value="four" /><input hidden />
+<svg><rect style="color:red" /></svg>
 
 ```
 
@@ -79,13 +87,5 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ```
 <input data-value=one /><img src=two /><br data-value=three/><input data-value="four" /><input hidden />
 <svg><rect style=color:red /></svg>
-
-```
-
-## prints {"mode":"beautify","printWidth":120}: code
-
-```
-<input data-value="one" /><img src="two" /><br data-value="three/" /><input data-value="four" /><input hidden />
-<svg><rect style="color:red" /></svg>
 
 ```

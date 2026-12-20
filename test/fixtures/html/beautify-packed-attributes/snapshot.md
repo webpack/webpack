@@ -24,7 +24,7 @@ Document[0,284]
         childNodes[2]: Text[142,147] value=" last"
       childNodes[1]: Text[157,158] value="\n"
       childNodes[2]: Element[158,238] name="svg" svg name[159,162] content[163,232] startTag[158,163] endTag[232,238]
-        childNodes: Element[163,232] name="rect" svg name[164,168] content[232,232] startTag[163,232]
+        childNodes: Element[163,232] name="rect" svg selfClosing name[164,168] content[232,232] startTag[163,232]
           attributes[0]: Attribute[169,172] name="x" value="1" name[169,170] value[171,172]
           attributes[1]: Attribute[173,176] name="y" value="2" name[173,174] value[175,176]
           attributes[2]: Attribute[177,185] name="width" value="30" name[177,182] value[183,185]

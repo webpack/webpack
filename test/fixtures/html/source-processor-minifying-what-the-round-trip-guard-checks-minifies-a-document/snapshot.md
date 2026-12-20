@@ -14,7 +14,7 @@ Document[0,117]
       childNodes[0]: Element[9,73] name="svg" svg name[10,13] content[32,67] startTag[9,32] endTag[67,73]
         attributes: Attribute[14,31] name="viewBox" value="0 0 8 8" name[14,21] value[23,30]
         childNodes[0]: Text[32,35] value="   "
-        childNodes[1]: Element[35,64] name="circle" svg name[36,42] content[64,64] startTag[35,64]
+        childNodes[1]: Element[35,64] name="circle" svg selfClosing name[36,42] content[64,64] startTag[35,64]
           attributes[0]: Attribute[43,49] name="cx" value="4" name[43,45] value[47,48]
           attributes[1]: Attribute[50,56] name="cy" value="4" name[50,52] value[54,55]
           attributes[2]: Attribute[57,62] name="r" value="3" name[57,58] value[60,61]
