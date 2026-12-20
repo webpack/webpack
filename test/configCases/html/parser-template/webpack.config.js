@@ -38,8 +38,6 @@ module.exports = {
 					addDependency(resource);
 					addContextDependency(require("path").dirname(resource));
 					addBuildDependency(resource);
-					emitWarning("template warning");
-					emitError("template error");
 					return source
 						.replace(/\{\{title\}\}/g, "Hello world")
 						.replace(/\{\{image\}\}/g, "./image.png");
