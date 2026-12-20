@@ -2,8 +2,8 @@
 
 const { EntryPlugin } = require("../../../../");
 
-/** @import { Compilation, Compiler, Configuration } from "../../../../" */
-/** @typedef {{ results: (Error | null | undefined)[], lateDone: Promise<void> }} LateTree what `late.js` reported, and when */
+/** @import { Compilation, Compiler, Configuration, WebpackError } from "../../../../" */
+/** @typedef {{ results: (WebpackError | null | undefined)[], lateDone: Promise<void> }} LateTree what `late.js` reported, and when */
 
 const PLUGIN_NAME = "RequestAfterSealPlugin";
 
@@ -40,7 +40,7 @@ const requestAfterSeal = (compiler) => {
 		sealed = new Promise((resolve) => {
 			onSealed = resolve;
 		});
-		/** @type {(Error | null | undefined)[]} */
+		/** @type {(WebpackError | null | undefined)[]} */
 		const results = [];
 		/** @type {Promise<void>} */
 		const lateDone = new Promise((resolve) => {
@@ -76,6 +76,7 @@ const requestAfterSeal = (compiler) => {
 		// the refused re-export fails the late tree, once
 		expect(results).toHaveLength(1);
 		expect(results[0] && results[0].message).toBe("Queue was stopped");
+		expect(results[0] && results[0].code).toBe("ERR_WEBPACK_QUEUE_STOPPED");
 		expect(compilation.errors).toHaveLength(0);
 	});
 };
