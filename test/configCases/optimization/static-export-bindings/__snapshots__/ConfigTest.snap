@@ -71,7 +71,7 @@ __webpack_require__.r(__webpack_exports__);
 const cyclicConst = \\"cyclic\\";
 
 function readViaB() {
-	return (0,_cycle_b__WEBPACK_IMPORTED_MODULE_0__.readFromB)();
+	return _cycle_b__WEBPACK_IMPORTED_MODULE_0__.readFromB();
 }
 
 
