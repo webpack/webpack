@@ -44220,30 +44220,30 @@ declare namespace exports {
 		export const isColorSupported: () => boolean;
 	}
 	export namespace ModuleFilenameHelpers {
-		export let DEFAULT_MODULE_FILENAME_TEMPLATE: string;
-		export let DEFAULT_FALLBACK_MODULE_FILENAME_TEMPLATE: string;
-		export let ALL_LOADERS_RESOURCE: string;
-		export let REGEXP_ALL_LOADERS_RESOURCE: RegExp;
-		export let LOADERS_RESOURCE: string;
-		export let REGEXP_LOADERS_RESOURCE: RegExp;
-		export let RESOURCE: string;
-		export let REGEXP_RESOURCE: RegExp;
 		export let ABSOLUTE_RESOURCE_PATH: string;
-		export let REGEXP_ABSOLUTE_RESOURCE_PATH: RegExp;
-		export let RESOURCE_PATH: string;
-		export let REGEXP_RESOURCE_PATH: RegExp;
 		export let ALL_LOADERS: string;
-		export let REGEXP_ALL_LOADERS: RegExp;
-		export let LOADERS: string;
-		export let REGEXP_LOADERS: RegExp;
-		export let QUERY: string;
-		export let REGEXP_QUERY: RegExp;
-		export let ID: string;
-		export let REGEXP_ID: RegExp;
+		export let ALL_LOADERS_RESOURCE: string;
+		export let DEFAULT_FALLBACK_MODULE_FILENAME_TEMPLATE: string;
+		export let DEFAULT_MODULE_FILENAME_TEMPLATE: string;
 		export let HASH: string;
-		export let REGEXP_HASH: RegExp;
+		export let ID: string;
+		export let LOADERS: string;
+		export let LOADERS_RESOURCE: string;
 		export let NAMESPACE: string;
+		export let QUERY: string;
+		export let REGEXP_ABSOLUTE_RESOURCE_PATH: RegExp;
+		export let REGEXP_ALL_LOADERS: RegExp;
+		export let REGEXP_ALL_LOADERS_RESOURCE: RegExp;
+		export let REGEXP_HASH: RegExp;
+		export let REGEXP_ID: RegExp;
+		export let REGEXP_LOADERS: RegExp;
+		export let REGEXP_LOADERS_RESOURCE: RegExp;
 		export let REGEXP_NAMESPACE: RegExp;
+		export let REGEXP_QUERY: RegExp;
+		export let REGEXP_RESOURCE: RegExp;
+		export let REGEXP_RESOURCE_PATH: RegExp;
+		export let RESOURCE: string;
+		export let RESOURCE_PATH: string;
 		export let createFilename: (
 			module: string | Module,
 			options: {
@@ -44259,6 +44259,8 @@ declare namespace exports {
 				hashSalt?: string;
 			}
 		) => string;
+		export let matchObject: (obj: MatchObject, str: string) => boolean;
+		export let matchPart: (str: string, test: Matcher) => boolean;
 		export let replaceDuplicates: <T>(
 			array: T[],
 			fn: (
@@ -44268,8 +44270,6 @@ declare namespace exports {
 			) => T,
 			comparator?: (firstIndex: number, nextIndex: number) => number
 		) => T[];
-		export let matchPart: (str: string, test: Matcher) => boolean;
-		export let matchObject: (obj: MatchObject, str: string) => boolean;
 	}
 	/** The stage constants the optimization hooks are tapped at. @deprecated use `optimize.OptimizationStages` - TODO in the next major release: remove */ export namespace OptimizationStages {
 		export let STAGE_ADVANCED: 10;
