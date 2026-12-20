@@ -67,6 +67,12 @@ describe("findGraphRoots", () => {
 		expect(findGraphRoots(...args(g))).toEqual(new Set(["A", "C", "D"]));
 	});
 
+	it("counts an item listed twice once", () => {
+		expect(
+			findGraphRoots(["A", "A", "B"], (item) => (item === "A" ? ["B"] : ["A"]))
+		).toEqual(new Set(["A", "B"]));
+	});
+
 	it("handles multiple root SCCs in a complex multi-cycle graph", () => {
 		const g = {
 			A: ["B"],

@@ -82,13 +82,17 @@ describe("ChunkGraph", () => {
 				.mockReturnValue(() => TRANSITIVE_ONLY);
 			moduleGraph.setResolvedModule(from, dependency, to);
 		}
-		const state = jest.fn(() => true);
+		let visits = 0;
+		const state = () => {
+			visits++;
+			return true;
+		};
 		const dependency = new Dependency();
 		jest.spyOn(dependency, "getCondition").mockReturnValue(state);
 		moduleGraph.setResolvedModule(shared, dependency, leaf);
 
 		expect(chunkGraph.getChunkRootModules(chunk)).toEqual([entry]);
-		expect(state).toHaveBeenCalledTimes(1);
+		expect(visits).toBe(1);
 	});
 
 	describe("getRuntimeChunkDependentChunksIterable", () => {
