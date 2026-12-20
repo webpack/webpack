@@ -45,7 +45,11 @@ function hashTypedSources() {
 		hash.update(fs.readFileSync(path.join(root, file)));
 	};
 	for (const file of fs.readdirSync(root).sort()) {
-		if (/^(?:tsconfig.*\.json|.*\.d\.ts|yarn\.lock)$/.test(file)) add(file);
+		if (
+			/^(?:tsconfig.*\.json|.*\.d\.ts|package\.json|yarn\.lock)$/.test(file)
+		) {
+			add(file);
+		}
 	}
 	for (const directory of [
 		"bin",
@@ -54,6 +58,8 @@ function hashTypedSources() {
 		"lib",
 		"schemas",
 		"setup",
+		"test/fixtures/markdown/_shared",
+		"test/harness",
 		"test/helpers",
 		"tooling"
 	]) {
