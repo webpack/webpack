@@ -17,24 +17,29 @@ util.deprecate = (fn, message, _code) => {
 	const original = originalDeprecate(fn, message, _code);
 
 	/**
-	 * @this {unknown} whatever the deprecated function is called on
-	 * @param {unknown[]} args its arguments
-	 * @returns {unknown} what it returns
+	 * Records the call while deprecations are intercepted.
+	 * @returns {boolean} true when it was recorded, so `fn` runs without a warning
 	 */
-	function deprecate(...args) {
-		if (interception) {
-			interception.set(`${_code}: ${message}`, {
-				code: /** @type {string} */ (_code),
-				message,
-				stack: /** @type {string} */ (new Error(message).stack)
-			});
-			return fn.apply(this, args);
-		}
+	const record = () => {
+		if (!interception) return false;
+		interception.set(`${_code}: ${message}`, {
+			code: /** @type {string} */ (_code),
+			message,
+			stack: /** @type {string} */ (new Error(message).stack)
+		});
+		return true;
+	};
 
-		return original.apply(this, args);
-	}
-	// `deprecate` stands in for `fn`, whose generic type it cannot be declared as
-	return /** @type {typeof fn} */ (/** @type {unknown} */ (deprecate));
+	// A proxy keeps `fn`'s own type, which a wrapper function can't be declared
+	// as; deprecated constructors are called with `new`, so it traps both
+	return new Proxy(fn, {
+		apply(target, thisArg, args) {
+			return Reflect.apply(record() ? target : original, thisArg, args);
+		},
+		construct(target, args, newTarget) {
+			return Reflect.construct(record() ? target : original, args, newTarget);
+		}
+	});
 };
 
 // util is shared by every test file in a jest worker: restore it, or each
