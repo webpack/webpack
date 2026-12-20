@@ -1,0 +1,19 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"evaluate": true,
+			"inline": 3,
+			"join_vars": true,
+			"loops": true,
+			"reduce_vars": true,
+			"sequences": true,
+			"side_effects": true,
+			"unused": true
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

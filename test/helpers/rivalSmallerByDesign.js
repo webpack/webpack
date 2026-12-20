@@ -98,31 +98,25 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"swc writes a function at its call by binding each argument to a `var` first, `var option;…(option={…})`, which measured bigger once gzipped across the bundles and closed no case; webpack keeps the call",
 		[
-			"swc minifier: fixture/issues/6279/1/input.js",
 			"swc minifier: fixture/issues/6279/2/input.js",
-			"swc minifier: fixture/issues/7004/input.js",
 			"swc minifier: fixture/issues/9468/input.js",
 			"swc minifier: fixture/issues/emotion/react/2/input.js",
 			"swc minifier: fixture/projects/react/10/input.js",
-			"swc minifier: fixture/projects/react/12/input.js",
 			"swc minifier: fixture/projects/react/7/input.js",
 			"swc minifier: full/issues/8288/input.js",
 			"swc minifier: full/vercel/ms/1/input.js",
-			"terser compress: collapse_vars/issue_2436_4",
 			"terser compress: collapse_vars/issue_2436_8"
 		]
 	],
 	[
 		"SWC_SMALLER",
-		"swc moves a function read once into the loop calling it, which makes the function anew each turn; webpack moves one into a loop only where its call passes nothing and prints as the value it returns",
+		"swc moves a function read once into the loop calling it, which makes the function anew each turn; webpack keeps the function outside unless it can eliminate the call without recreating the function",
 		[
 			"swc minifier: fixture/issues/10807/input.js",
 			"swc minifier: fixture/issues/12128/input.js",
 			"terser compress: functions/issue_2476",
 			"terser compress: functions/issue_2663_1",
-			"terser compress: functions/issue_2663_3",
-			"terser compress: issue-t120/issue_t120_1",
-			"terser compress: issue-t120/issue_t120_2"
+			"terser compress: functions/issue_2663_3"
 		]
 	],
 	[
@@ -137,8 +131,8 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"swc prints a function called in place as its statements where the call passes values its parameters substitute and the body runs more than two statements; webpack keeps the call there, as renaming those statements measured bigger once gzipped",
-		["swc minifier: fixture/issues/6751/1/input.js"]
+		"The source reads lineNumber before converting the result of replace to a string. Inlining both reads into the concatenation lets that conversion run before the getter.",
+		["swc minifier: fixture/projects/react/12/input.js"]
 	],
 	[
 		"OXC_SMALLER",
