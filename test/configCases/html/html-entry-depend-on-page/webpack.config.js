@@ -11,6 +11,8 @@ module.exports = {
 	mode: "development",
 	target: "web",
 	entry: {
+		// Resolves to the same page first, so `page` is not the name a lookup finds.
+		first: "./page.html",
 		page: "./page.html",
 		main: { import: "./main.js", dependOn: "page" }
 	},
