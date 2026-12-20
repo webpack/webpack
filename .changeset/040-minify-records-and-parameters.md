@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Inline JavaScript object factories and reuse names across sibling functions.
+Inline JavaScript helpers and reuse parameter names across sibling functions.

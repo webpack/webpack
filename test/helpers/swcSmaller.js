@@ -48,21 +48,15 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/10876/1/input.js",
 			"swc minifier: fixture/issues/10876/2/input.js",
 			"swc minifier: fixture/issues/10876/3/input.js",
-			"swc minifier: fixture/issues/11512-exhaustive/fn-multi-use-default-side-effect/input.js",
-			"swc minifier: fixture/issues/11512-exhaustive/iife-default-side-effect/input.js",
 			"swc minifier: fixture/issues/11871/input.js",
 			"swc minifier: fixture/issues/8271/input.js",
 			"swc minifier: fixture/issues/9148/input.js",
-			"swc minifier: fixture/pr/7690/input.js",
 			"terser compress: functions/issue_2630_3",
 			"terser compress: functions/issue_2630_4",
 			"terser compress: functions/issue_2663_2",
 			"terser compress: functions/issue_2737_1",
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/11007/input.js",
-			"swc minifier: fixture/issues/11158/input.js",
-			"swc minifier: fixture/issues/11755/input.js",
 			"swc minifier: fixture/issues/12177/input.js",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/issues/12545/iife_rest_escape_array/input.js",
@@ -108,7 +102,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc replaces calls to the export helper with direct property assignments",
-		["swc minifier: fixture/simple/inline/4/input.js"]
+		[]
 	],
 	[
 		"swc goes further than webpack on what terser's `hoist_props` tests cover",
