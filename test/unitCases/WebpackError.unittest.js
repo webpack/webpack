@@ -95,3 +95,13 @@ describe("wrapped error codes", () => {
 		);
 	});
 });
+
+describe("missing referenced asset error", () => {
+	const MissingReferencedAssetError = require("../../lib/errors/MissingReferencedAssetError");
+
+	it("should keep its message and report its code", () => {
+		const error = new MissingReferencedAssetError("a cached asset is gone");
+		expect(error.message).toBe("a cached asset is gone");
+		expect(error.code).toBe("ERR_WEBPACK_MISSING_REFERENCED_ASSET");
+	});
+});

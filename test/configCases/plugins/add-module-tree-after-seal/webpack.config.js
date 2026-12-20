@@ -17,7 +17,7 @@ const processAfterSeal = (compilation, callback) => {
 			/index\.js$/.test(module.identifier())
 		)
 	);
-	/** @type {(Error | null | undefined)[]} */
+	/** @type {(import("../../../../").WebpackError | null | undefined)[]} */
 	const results = [];
 	// the public entry point is a queue that refuses before any walk starts
 	const walker =
@@ -30,6 +30,7 @@ const processAfterSeal = (compilation, callback) => {
 	setImmediate(() => {
 		expect(results).toHaveLength(1);
 		expect(results[0] && results[0].message).toBe("Queue was stopped");
+		expect(results[0] && results[0].code).toBe("ERR_WEBPACK_QUEUE_STOPPED");
 		expect(compilation.errors).toHaveLength(0);
 		callback();
 	});
@@ -52,6 +53,7 @@ module.exports = {
 						},
 						(err, module) => {
 							expect(err && err.message).toBe("Queue was stopped");
+							expect(err && err.code).toBe("ERR_WEBPACK_QUEUE_STOPPED");
 							expect(module).toBeUndefined();
 							expect(compilation.errors).toHaveLength(0);
 							processAfterSeal(compilation, callback);

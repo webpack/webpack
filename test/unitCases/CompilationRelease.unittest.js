@@ -224,4 +224,109 @@ describe("Compilation release", () => {
 		expect(assets && assets.length).toBeGreaterThan(0);
 		await close();
 	});
+
+	it("builds nothing more once the make hook fails", async () => {
+		const webpack = require("../../lib/webpack");
+
+		const compiler = webpack({
+			mode: "production",
+			context: CONTEXT,
+			entry: { main: { import: "./a.js", filename: "a.js" } },
+			output: { path: "/" },
+			plugins: [
+				(compiler) => {
+					// the same entry with another filename fails the make hook
+					new compiler.webpack.EntryPlugin(CONTEXT, "./a.js", {
+						name: "main",
+						filename: "b.js"
+					}).apply(compiler);
+				}
+			]
+		});
+		compiler.outputFileSystem = /** @type {MemoryOutputFileSystem} */ (
+			createFsFromVolume(new Volume())
+		);
+		let failed = false;
+		/** @type {string[]} */
+		const builtAfterFailure = [];
+		compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+			compilation.hooks.buildModule.tap("Test", (module) => {
+				if (failed) builtAfterFailure.push(module.identifier());
+			});
+		});
+		const error = await /** @type {Promise<Error | null>} */ (
+			new Promise((resolve) => {
+				compiler.run((err) => {
+					failed = true;
+					resolve(err);
+				});
+			})
+		);
+		expect(error && error.message).toMatch(/^Conflicting entry option/);
+		// what was already resolving when the hook failed settles meanwhile
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 200);
+			})
+		);
+		expect(builtAfterFailure).toEqual([]);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				compiler.close(() => resolve());
+			})
+		);
+	});
+
+	it("builds no module whose needBuild check ends after the make hook fails", async () => {
+		const webpack = require("../../lib/webpack");
+
+		const compiler = webpack({
+			mode: "production",
+			context: CONTEXT,
+			entry: "./a.js",
+			output: { path: "/" }
+		});
+		compiler.outputFileSystem = /** @type {MemoryOutputFileSystem} */ (
+			createFsFromVolume(new Volume())
+		);
+		/** @type {((err: Error) => void) | undefined} */
+		let failMake;
+		compiler.hooks.make.tapAsync("Test", (compilation, callback) => {
+			failMake = callback;
+		});
+		/** @type {string[]} */
+		const built = [];
+		compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+			compilation.hooks.buildModule.tap("Test", (module) => {
+				built.push(module.identifier());
+			});
+			compilation.buildQueue.hooks.beforeStart.tap("Test", (module) => {
+				const needBuild = module.needBuild.bind(module);
+				module.needBuild = (context, callback) => {
+					// the make hook fails while this check is still pending
+					/** @type {(err: Error) => void} */ (failMake)(
+						new Error("make failed")
+					);
+					setTimeout(() => needBuild(context, callback), 50);
+				};
+			});
+		});
+		const error = await /** @type {Promise<Error | null>} */ (
+			new Promise((resolve) => {
+				compiler.run((err) => resolve(err));
+			})
+		);
+		expect(error && error.message).toBe("make failed");
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 200);
+			})
+		);
+		expect(built).toEqual([]);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				compiler.close(() => resolve());
+			})
+		);
+	});
 });
