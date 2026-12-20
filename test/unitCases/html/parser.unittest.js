@@ -55,9 +55,10 @@ describe("HtmlSyntax — the facade", () => {
 		expect(typeof syntax.printer.printer).toBe("function");
 	});
 
-	it("publishes only the two halves and the processor", () => {
+	it("publishes only the two halves, the processor and the compression plugin", () => {
 		expect(Object.keys(syntax).sort()).toEqual([
 			"SourceProcessor",
+			"compressionPlugin",
 			"parser",
 			"printer"
 		]);

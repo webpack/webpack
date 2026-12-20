@@ -15,7 +15,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { SourceProcessor } = require("../../lib/html/syntax");
+const { SourceProcessor, compressionPlugin } = require("../../lib/html/syntax");
 const {
 	A,
 	Field,
@@ -189,7 +189,9 @@ const canonicalOf = (source) => canonical(parseHtml(source, 0, { xml: true }));
  */
 const print = (source, mode) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().process(source, { xml: true, minimize: true, mode })
+		new SourceProcessor()
+			.use(compressionPlugin)
+			.process(source, { xml: true, minimize: true, mode })
 	).code;
 
 /** @type {ConformanceTest[]} */

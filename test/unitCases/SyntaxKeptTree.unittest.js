@@ -69,11 +69,15 @@ const PROCESSORS = {
 		return processorOf(processor, processor);
 	},
 	html: () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.html.syntax.SourceProcessor().use(
+			webpack.html.syntax.compressionPlugin
+		);
 		return processorOf(processor, processor);
 	},
 	xml: () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.html.syntax.SourceProcessor().use(
+			webpack.html.syntax.compressionPlugin
+		);
 		return processorOf(processor, processor);
 	},
 	javascript: () => {

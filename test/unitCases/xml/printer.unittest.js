@@ -99,10 +99,10 @@ describe("XML scripts and event handlers", () => {
 	it("should offer JavaScript bodies an SVG or XHTML document runs, as HTML does", () => {
 		/** @type {string[]} */
 		const offered = [];
-		const { SourceProcessor } = webpack.html.syntax;
-		const { code } = new SourceProcessor().process(
-			fixture("xml", "xml-printer-offers-scripts-and-handlers"),
-			{
+		const { SourceProcessor, compressionPlugin } = webpack.html.syntax;
+		const { code } = new SourceProcessor()
+			.use(compressionPlugin)
+			.process(fixture("xml", "xml-printer-offers-scripts-and-handlers"), {
 				xml: true,
 				mode: "minify",
 				collapseWhitespace: true,
@@ -111,8 +111,7 @@ describe("XML scripts and event handlers", () => {
 					// Longer than the source, so a handler stays as written.
 					return body.trim() === "x" ? "x;" : "JS";
 				}
-			}
-		);
+			});
 		expect(offered).toEqual([
 			"event-handler long ( )",
 			"event-handler x",
@@ -310,7 +309,14 @@ describe("SourceProcessor — XML printing", () => {
 });
 
 describe("SourceProcessor — SVG minification", () => {
-	const { SourceProcessor } = webpack.html.syntax;
+	const { compressionPlugin } = webpack.html.syntax;
+	/** A processor that compresses what it minifies, as `xmlMinify` does. */
+	class SourceProcessor extends webpack.html.syntax.SourceProcessor {
+		constructor() {
+			super();
+			this.use(compressionPlugin);
+		}
+	}
 	const { builtinEmbeddedRenderer, htmlMinify } = webpack.html;
 
 	const svg = "http://www.w3.org/2000/svg";

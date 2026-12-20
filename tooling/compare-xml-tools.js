@@ -34,7 +34,19 @@ const { pathToFileURL } = require("url");
 const {
 	builtinEmbeddedRenderer
 } = require("../lib/html/builtinEmbeddedRenderer");
-const { SourceProcessor } = require("../lib/html/syntax");
+const {
+	SourceProcessor: HtmlSourceProcessor,
+	compressionPlugin
+} = require("../lib/html/syntax");
+
+/** The processor every webpack row runs: it compresses what it minifies, as `xmlMinify` does. */
+class SourceProcessor extends HtmlSourceProcessor {
+	constructor() {
+		super();
+		this.use(compressionPlugin);
+	}
+}
+
 const { NodeType, Part, parseHtml, tokenizeXml } =
 	require("../lib/html/syntax").parser;
 const {

@@ -8,7 +8,10 @@
 const {
 	builtinEmbeddedRenderer
 } = require("../../../lib/html/builtinEmbeddedRenderer");
-const { SourceProcessor } = require("../../../lib/html/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin
+} = require("../../../lib/html/syntax");
 const {
 	Field,
 	Namespace,
@@ -108,7 +111,7 @@ const printerFor = (options) => {
 	};
 	return (html) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor().process(html, printOptions)
+			new SourceProcessor().use(compressionPlugin).process(html, printOptions)
 		).code;
 };
 

@@ -1,6 +1,10 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../../lib/html/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin,
+	parser
+} = require("../../../lib/html/syntax");
 const { parseHtml } = require("../../../lib/html/syntax-parser");
 const {
 	declaresPrint,
@@ -95,12 +99,20 @@ const ENTRIES = {
  */
 const withXml = (set) => ({ xml: true, ...set });
 
+/** A processor that compresses what it minifies, as `htmlMinify` and `xmlMinify` do. */
+class CompressingSourceProcessor extends SourceProcessor {
+	constructor() {
+		super();
+		this.use(compressionPlugin);
+	}
+}
+
 /**
  * The printers a print set's `print` may name.
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	Processor: CompressingSourceProcessor,
 	enums: parser,
 	minimizer: "xmlMinify",
 	load: () => require("../../../lib/html/xmlMinify"),
@@ -159,7 +171,7 @@ describe("XML syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(set);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().process(source, given)
+						new CompressingSourceProcessor().process(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -196,7 +208,7 @@ describe("XML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().process(
+							new CompressingSourceProcessor().process(
 								source,
 								printOptions(withXml(one)).options
 							)
