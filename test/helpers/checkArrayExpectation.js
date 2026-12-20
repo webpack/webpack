@@ -227,7 +227,7 @@ ${tooMuch.map((item) => explain(item)).join("\n\n")}`);
  * @param {Done=} done done callback
  * @returns {boolean | undefined} true if expectation failed
  */
-module.exports = function checkArrayExpectation(
+function checkArrayExpectation(
 	testDirectory,
 	object,
 	kind,
@@ -286,4 +286,6 @@ module.exports = function checkArrayExpectation(
 			);
 		}
 	}
-};
+}
+
+module.exports = checkArrayExpectation;
