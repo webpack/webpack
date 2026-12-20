@@ -41,7 +41,7 @@ export const q=["a",'b"'];g("d'");import("x");
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true,"ecma":2020}: code
 
 ```
-export const q=[`a`,`b"`];g(`d'`),import(`x`);
+export const q=[`a`,`b"`];g(`d'`),import("x");
 ```
 
 ## prints {"mode":"copy"}: code

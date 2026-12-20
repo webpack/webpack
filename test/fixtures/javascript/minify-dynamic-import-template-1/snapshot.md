@@ -37,7 +37,7 @@ import("./styles.css",{with:{type:"cs"+"s"}});
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-import(`./styles.css`,{with:{type:`css`}});
+import("./styles.css",{with:{type:`css`}});
 ```
 
 ## prints {"mode":"copy"}: code

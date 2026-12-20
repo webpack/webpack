@@ -38,7 +38,7 @@ const data=await import("./data.json",{assert:{type:"json"}});
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020}: code
 
 ```
-await import(`./data.json`,{assert:{type:`json`}});
+await import("./data.json",{assert:{type:`json`}});
 ```
 
 ## prints {"mode":"copy"}: code
