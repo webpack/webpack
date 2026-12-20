@@ -175,6 +175,59 @@ describe("Markdown Tokenizer", () => {
 		expect(nested).toEqual(expectedNested.events);
 	});
 
+	for (const outer of ["block", "inline"]) {
+		for (const inner of ["block", "inline"]) {
+			it.each([false, true])(
+				`rejects ${inner} reentry during ${outer} tokenization (caught: %s)`,
+				(caught) => {
+					const source = fixture("markdown", "nested-token-lists");
+					const nested = fixture("markdown", "review-tokenizer-triples");
+					const tokenizer = new RecordingTokenizer();
+					const expected = new RecordingTokenizer();
+					/**
+					 * @param {RecordingTokenizer} target the tokenizer
+					 * @returns {void}
+					 */
+					const run = (target) => {
+						if (outer === "block") target.tokenize(source);
+						else target.tokenizeText(source, 0, source.length);
+					};
+					run(expected);
+					const onEnter = tokenizer.onEnter;
+					let entered = false;
+					tokenizer.onEnter = (input, type, start, end) => {
+						onEnter.call(tokenizer, input, type, start, end);
+						if (entered) return;
+						entered = true;
+						/** @returns {void} */
+						const reenter = () => {
+							if (inner === "block") tokenizer.tokenize(nested);
+							else tokenizer.tokenizeText(nested, 0, nested.length);
+						};
+						if (caught) expect(reenter).toThrow(/already tokenizing/);
+						else reenter();
+					};
+					if (caught) {
+						run(tokenizer);
+						expect(tokenizer.events).toEqual(expected.events);
+						expect(tokenizer.errors).toEqual(expected.errors);
+					} else {
+						expect(() => run(tokenizer)).toThrow(/already tokenizing/);
+					}
+					expect(tokenizer._source).toBe("");
+					expect(tokenizer._lines).toEqual([]);
+					expect(tokenizer._lineIndex).toBe(0);
+					tokenizer.onEnter = onEnter;
+					tokenizer.events.length = 0;
+					tokenizer.errors.length = 0;
+					run(tokenizer);
+					expect(tokenizer.events).toEqual(expected.events);
+					expect(tokenizer.errors).toEqual(expected.errors);
+				}
+			);
+		}
+	}
+
 	it("tokenizes inline ranges with overridable handlers", () => {
 		const source = fixture("markdown", "review-tokenizer-triples");
 		const tokenizer = new RecordingTokenizer();
