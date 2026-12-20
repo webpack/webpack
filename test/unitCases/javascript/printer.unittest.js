@@ -2966,6 +2966,32 @@ describe("syntax-printer", () => {
 		);
 	}
 
+	it("should retain numeric errors in an exposed instance constructor", () => {
+		const fs = require("fs");
+		const source = fs.readFileSync(
+			require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/constructor.js"),
+			"utf8"
+		);
+		const invocations = fs.readFileSync(
+			require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/constructor-invoke.js"),
+			"utf8"
+		);
+		const expected = behaviorOf(source + "\n" + invocations, false).transcript;
+		expect(expected).toMatch(/^0 3 5\nTypeError /);
+		for (const mangle of [false, true]) {
+			const options = {
+				sourceType: /** @type {const} */ ("script"),
+				module: false,
+				compress: {},
+				mangle
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(behaviorOf(code + "\n" + invocations, false).transcript).toBe(
+				expected
+			);
+		}
+	});
+
 	it("should discard pure values after reducing bigint calls", () => {
 		const source = fixture("javascript", "minify-unread-reduced-bigint");
 		const { code } = minifyOnePass(source, { compress: {}, mangle: false });
@@ -12789,6 +12815,55 @@ describe("returned object primitive reads", () => {
 							}
 						}
 					}
+				}
+			}
+		);
+		goalTest(
+			`should reprint constructed returned-object members (${sourceType})`,
+			() => {
+				const source = read("construct-reference.js");
+				const expected = "argument\nTypeError";
+				expect(behaviorOf(source, moduleGoal).transcript).toBe(expected);
+				for (const mangle of [false, true]) {
+					const options = {
+						sourceType,
+						module: moduleGoal,
+						compress: {},
+						mangle
+					};
+					const { code } = minifyOnePass(source, options);
+					expect(code).toContain("new{a:/x/}.a(");
+					expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+					expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(
+						code
+					);
+					expect(
+						minifyOnePass(code, {
+							...options,
+							compress: false,
+							mangle: false
+						}).code
+					).toBe(code);
+					const mapped = new SourceProcessor().process(source, {
+						mode: "minify",
+						...options,
+						source: "construct.js",
+						content: source
+					});
+					expect(mapped.code).toBe(code);
+					const argument = source.indexOf('console.log("argument")');
+					const before = source.slice(0, argument);
+					expect(
+						originalPositionFor(new TraceMap(mapped.map), {
+							line: 1,
+							column: code.indexOf('console.log("argument")')
+						})
+					).toEqual({
+						source: "construct.js",
+						line: before.split("\n").length,
+						column: argument - before.lastIndexOf("\n") - 1,
+						name: "console"
+					});
 				}
 			}
 		);

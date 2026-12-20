@@ -142,9 +142,18 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Subtracting zero from an unknown BigInt throws a different TypeError message from unary plus; webpack preserves the original conversion error.",
+		"Arithmetic with a Number and an unknown BigInt throws a different TypeError message from unary plus. Webpack preserves the original conversion error.",
 		[
-			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1"
+			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1",
+			"oxc minifier: peephole/dead_code_elimination.rs:keeps_numeric_identities:ef934d94"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"An instance exposes its constructor through A.constructor. A later BigInt argument makes multiplication throw a different error from unary plus.",
+		[
+			"swc exec: terser_reduce_vars_iife_new",
+			"terser compress: reduce_vars/iife_new"
 		]
 	],
 	[
