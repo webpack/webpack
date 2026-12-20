@@ -1225,7 +1225,9 @@ describe("syntax-printer", () => {
 					"after-delayed function",
 					"receiver custom",
 					"converted 1",
-					"digits,extra,RangeError"
+					"digits,extra,RangeError",
+					"unknown TypeError",
+					"radix RangeError"
 				]
 			},
 			{
