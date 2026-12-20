@@ -71,7 +71,7 @@ export { decrement, increment, print, counter_reset as reset, counter_reset as r
 # dist/output.js (production)
 
 ```javascript
-let e=0;function t(){e++}function n(){e--}function r(){e=0}let u=e=>console.log(e);export{n as decrement,t as increment,u as print,r as reset,r as resetCounter,e as value};
+let e=0;function t(){e++}function n(){e--}function r(){e=0}let c=e=>console.log(e);export{n as decrement,t as increment,c as print,r as reset,r as resetCounter,e as value};
 ```
 
 # Info

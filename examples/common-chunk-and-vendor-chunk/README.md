@@ -717,13 +717,13 @@ webpack X.X.X compiled successfully
 assets by chunk 274 bytes (id hint: commons)
   asset commons-utility2_js.js 137 bytes [emitted] [minimized] (id hint: commons)
   asset commons-utility3_js.js 137 bytes [emitted] [minimized] (id hint: commons)
-asset pageA.js 905 bytes [emitted] [minimized] (name: pageA)
-asset pageB.js 900 bytes [emitted] [minimized] (name: pageB)
-asset pageC.js 884 bytes [emitted] [minimized] (name: pageC)
+asset pageA.js 901 bytes [emitted] [minimized] (name: pageA)
+asset pageB.js 896 bytes [emitted] [minimized] (name: pageB)
+asset pageC.js 880 bytes [emitted] [minimized] (name: pageC)
 asset vendor.js 151 bytes [emitted] [minimized] (name: vendor) (id hint: vendor)
-Entrypoint pageA 1.17 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes pageA.js 905 bytes
-Entrypoint pageB 1.29 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageB.js 900 bytes
-Entrypoint pageC 1.13 KiB = commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageC.js 884 bytes
+Entrypoint pageA 1.16 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes pageA.js 901 bytes
+Entrypoint pageB 1.29 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageB.js 896 bytes
+Entrypoint pageC 1.13 KiB = commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageC.js 880 bytes
 chunk (runtime: pageA, pageB, pageC) commons-utility2_js.js (id hint: commons) 28 bytes [initial] [rendered] split chunk (cache group: commons)
   > ./pageA pageA
   > ./pageB pageB

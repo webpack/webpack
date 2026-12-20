@@ -842,10 +842,10 @@ url-hints:
     asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
   assets by path *.js 4.56 KiB
     asset runtime.11585cc0.js 3.12 KiB [emitted] [immutable] [javascript module] (name: runtime)
-    asset home.bf92a04f.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
-  asset home.b703f890.html 576 bytes [emitted] [immutable] (auxiliary name: home)
+    asset home.01e9a230.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.4033c67a.html 576 bytes [emitted] [immutable] (auxiliary name: home)
   Entrypoint home 3.12 KiB (576 bytes) = runtime.11585cc0.js 1 auxiliary asset
-  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.bf92a04f.js 1.45 KiB 4 auxiliary assets
+  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.01e9a230.js 1.45 KiB 4 auxiliary assets
   runtime modules 1.23 KiB 3 modules
   modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
     modules by path ./src/*.png 2 bytes
@@ -883,10 +883,10 @@ url-hints-scoped:
     asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
   assets by path *.js 4.56 KiB
     asset runtime.11585cc0.js 3.12 KiB [emitted] [immutable] [javascript module] (name: runtime)
-    asset home.bf92a04f.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
-  asset home.75ba3742.html 347 bytes [emitted] [immutable] (auxiliary name: home)
+    asset home.01e9a230.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.3040b02e.html 347 bytes [emitted] [immutable] (auxiliary name: home)
   Entrypoint home 3.12 KiB (347 bytes) = runtime.11585cc0.js 1 auxiliary asset
-  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.bf92a04f.js 1.45 KiB 4 auxiliary assets
+  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.01e9a230.js 1.45 KiB 4 auxiliary assets
   runtime modules 1.23 KiB 3 modules
   modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
     modules by path ./src/*.png 2 bytes
@@ -926,11 +926,11 @@ ssr:
     asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: home)
   assets by path *.js 6.9 KiB
     asset runtime.adcea5b5.js 3.9 KiB [emitted] [immutable] [javascript module] (name: runtime)
-    asset home.32dfb1d1.js 2.32 KiB [emitted] [immutable] [javascript module] (name: home)
-    asset product.03d1fc92.js 692 bytes [emitted] [immutable] [javascript module] (name: product)
+    asset home.1c66e6a8.js 2.32 KiB [emitted] [immutable] [javascript module] (name: home)
+    asset product.4b99f94d.js 692 bytes [emitted] [immutable] [javascript module] (name: product)
   asset ssr-hints.json 699 bytes [emitted]
-  Entrypoint home 6.22 KiB = runtime.adcea5b5.js 3.9 KiB home.32dfb1d1.js 2.32 KiB 4 auxiliary assets
-  Entrypoint product 4.58 KiB = runtime.adcea5b5.js 3.9 KiB product.03d1fc92.js 692 bytes 1 auxiliary asset
+  Entrypoint home 6.22 KiB = runtime.adcea5b5.js 3.9 KiB home.1c66e6a8.js 2.32 KiB 4 auxiliary assets
+  Entrypoint product 4.58 KiB = runtime.adcea5b5.js 3.9 KiB product.4b99f94d.js 692 bytes 1 auxiliary asset
   runtime modules 2.31 KiB 5 modules
   cacheable modules 5 bytes (asset) 881 bytes (javascript)
     asset modules 5 bytes
@@ -1032,10 +1032,10 @@ url-hints-global:
     asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
   assets by path *.js 4.56 KiB
     asset runtime.11585cc0.js 3.12 KiB [emitted] [immutable] [javascript module] (name: runtime)
-    asset home.bf92a04f.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
-  asset home.faf13e8c.html 558 bytes [emitted] [immutable] (auxiliary name: home)
+    asset home.01e9a230.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.3696f552.html 558 bytes [emitted] [immutable] (auxiliary name: home)
   Entrypoint home 3.12 KiB (558 bytes) = runtime.11585cc0.js 1 auxiliary asset
-  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.bf92a04f.js 1.45 KiB 4 auxiliary assets
+  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.01e9a230.js 1.45 KiB 4 auxiliary assets
   runtime modules 1.23 KiB 3 modules
   modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
     modules by path ./src/*.png 2 bytes
@@ -1142,11 +1142,11 @@ object-form:
     asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
   assets by path *.js 4.56 KiB
     asset runtime.11585cc0.js 3.12 KiB [emitted] [immutable] [javascript module] (name: runtime)
-    asset home.bf92a04f.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
-  asset home.d6467e99.html 1.16 KiB [emitted] [immutable] (auxiliary name: home)
+    asset home.01e9a230.js 1.45 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.906b7636.html 1.16 KiB [emitted] [immutable] (auxiliary name: home)
   asset ssr-hints.json 667 bytes [emitted]
   Entrypoint home 3.12 KiB (1.16 KiB) = runtime.11585cc0.js 1 auxiliary asset
-  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.bf92a04f.js 1.45 KiB 4 auxiliary assets
+  Entrypoint data-545c7cf9-0 4.56 KiB = runtime.11585cc0.js 3.12 KiB home.01e9a230.js 1.45 KiB 4 auxiliary assets
   runtime modules 1.23 KiB 3 modules
   modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
     modules by path ./src/*.png 2 bytes

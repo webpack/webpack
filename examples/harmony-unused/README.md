@@ -228,7 +228,7 @@ _library__WEBPACK_IMPORTED_MODULE_1__.reexportedMultiply(1, 2);
 # dist/output.js
 
 ```javascript
-(()=>{"use strict";var _={627(_,e,r){r.d(e,{WQ:()=>u,lw:()=>o});function u(){for(var _=0,e=0,r=arguments.length;e<r;)_+=arguments[e++];return _}function o(){for(var _=1,e=0,r=arguments.length;e<r;)_*=arguments[e++];return _}}},e={};function r(u){var o=e[u];if(o!==void 0)return o.exports;var a=e[u]={exports:{}};return _[u](a,a.exports,r),a.exports}r.d=(_,e)=>{for(var u in e)if(r.o(e,u)&&!r.o(_,u))Object.defineProperty(_,u,{enumerable:!0,get:e[u]})},r.o=(_,e)=>Object.prototype.hasOwnProperty.call(_,e);var u=r(627);(0,u.WQ)(1,2),u.lw(1,2)})();
+(()=>{"use strict";var r={627(r,e,t){t.d(e,{WQ:()=>n,lw:()=>o});function n(){for(var r=0,e=0,t=arguments.length;e<t;)r+=arguments[e++];return r}function o(){for(var r=1,e=0,t=arguments.length;e<t;)r*=arguments[e++];return r}}},e={};function t(n){var o=e[n];if(o!==void 0)return o.exports;var u=e[n]={exports:{}};return r[n](u,u.exports,t),u.exports}t.d=(r,e)=>{for(var n in e)t.o(e,n)&&!t.o(r,n)&&Object.defineProperty(r,n,{enumerable:!0,get:e[n]})},t.o=(r,e)=>Object.prototype.hasOwnProperty.call(r,e);var n=t(627);(0,n.WQ)(1,2),n.lw(1,2)})();
 ```
 
 # Info
@@ -251,7 +251,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 546 bytes [emitted] [minimized] (name: main)
+asset output.js 544 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 461 bytes (javascript) 403 bytes (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 403 bytes 2 modules

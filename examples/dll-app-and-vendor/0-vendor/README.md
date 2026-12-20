@@ -175,7 +175,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset vendor.js 571 bytes [emitted] [minimized] (name: main)
+asset vendor.js 569 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) vendor.js (main) 57 bytes (javascript) 583 bytes (runtime) [entry] [rendered]
   > main
   runtime modules 583 bytes 3 modules

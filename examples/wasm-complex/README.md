@@ -430,7 +430,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.97 KiB [emitted] [minimized] (name: main)
+asset output.js 2.96 KiB [emitted] [minimized] (name: main)
 asset 47966e1f5b3cc3c4f5d0.module.wasm 139 bytes [emitted] [immutable] (auxiliary name: main)
 chunk (runtime: main) output.js (main) 696 bytes (javascript) 139 bytes (webassembly) 4.03 KiB (runtime) [entry] [rendered]
   > ./example.js main

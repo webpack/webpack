@@ -661,7 +661,7 @@ onmessage = async event => {
 ```
 
 ```javascript
-(()=>{var e={},_={};function r(a){var u=_[a];if(u!==void 0)return u.exports;var o=_[a]={exports:{}};return e[a](o,o.exports,r),o.exports}r.m=e,r.d=(e,_)=>{for(var a in _)if(r.o(_,a)&&!r.o(e,a))Object.defineProperty(e,a,{enumerable:!0,get:_[a]})},r.f={},r.e=e=>{var _=[];return r.f.i(e,_),Promise.all(_)},r.u=e=>e+`.js`,r.o=(e,_)=>Object.prototype.hasOwnProperty.call(e,_),r.p=`/dist/`;var a={721:1},u=e=>{let[_,u,o]=e;for(var n in u)if(r.o(u,n))r.m[n]=u[n];if(o)o(r);for(;_.length;)a[_.pop()]=1;i(e)};r.f.i=e=>{if(!a[e])importScripts(r.p+r.u(e))};var o=self.webpackChunk=self.webpackChunk||[],i=o.push.bind(o);o.forEach(u),o.push=u,onmessage=async e=>{let{fibonacci:_}=await r.e(129).then(()=>r(129)),a=JSON.parse(e.data);postMessage(`fib(${a}) = ${_(a)}`)}})();
+(()=>{var e={},r={};function t(a){var i=r[a];if(i!==void 0)return i.exports;var o=r[a]={exports:{}};return e[a](o,o.exports,t),o.exports}t.m=e,t.d=(e,r)=>{for(var a in r)t.o(r,a)&&!t.o(e,a)&&Object.defineProperty(e,a,{enumerable:!0,get:r[a]})},t.f={},t.e=e=>{var r=[];return t.f.i(e,r),Promise.all(r)},t.u=e=>e+`.js`,t.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),t.p=`/dist/`;var a={721:1},i=e=>{let[r,i,o]=e;for(var s in i)if(t.o(i,s))t.m[s]=i[s];for(o&&o(t);r.length;)a[r.pop()]=1;n(e)};t.f.i=e=>{if(!a[e])importScripts(t.p+t.u(e))};var o=self.webpackChunk=self.webpackChunk||[],n=o.push.bind(o);o.forEach(i),o.push=i,onmessage=async e=>{let{fibonacci:r}=await t.e(129).then(()=>t(129)),a=JSON.parse(e.data);postMessage(`fib(${a}) = ${r(a)}`)}})();
 ```
 
 # dist/129.js
@@ -734,7 +734,7 @@ webpack X.X.X compiled successfully
 
 ```
 asset main.js 3.31 KiB [emitted] [minimized] (name: main)
-asset workers/fibonacci.js 762 bytes [emitted] [minimized] (name: fibonacci)
+asset workers/fibonacci.js 757 bytes [emitted] [minimized] (name: fibonacci)
 asset chat.js 267 bytes [emitted] [minimized] (name: chat)
 asset 129.js 189 bytes [emitted] [minimized]
 chunk (runtime: 9a81d90cfd0dfd13d748, main) 129.js 103 bytes [rendered]

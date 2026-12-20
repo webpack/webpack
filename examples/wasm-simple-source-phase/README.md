@@ -405,7 +405,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.97 KiB [emitted] [minimized] (name: main)
+asset output.js 2.96 KiB [emitted] [minimized] (name: main)
 asset cf7e85ed8e63f4d888d1.wasm 67 bytes [emitted] [immutable] (auxiliary name: main)
 asset a2f8efa4d5c0dcec35af.wasm 62 bytes [emitted] [immutable] (auxiliary name: main)
 asset 8c504d8ec13ead0a0a07.wasm 41 bytes [emitted] [immutable] (auxiliary name: main)

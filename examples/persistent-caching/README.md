@@ -76,18 +76,18 @@ chunk (runtime: main) output.js, output.css (main) 2.23 MiB (javascript) 27 byte
   > ./example.js main
   cached modules 2.23 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [cached] 38 modules
 
-WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+WARNING[WARN_WEBPACK_ASSETS_OVER_SIZE_LIMIT] in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
 This can impact web performance.
 Assets: 
   output.js (537 KiB)
 
-WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+WARNING[WARN_WEBPACK_ENTRYPOINTS_OVER_SIZE_LIMIT] in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
 Entrypoints:
   main (537 KiB)
       output.js
       output.css
 
-WARNING in webpack performance recommendations: 
+WARNING[WARN_WEBPACK_NO_ASYNC_CHUNKS] in webpack performance recommendations: 
 You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
 For more info visit https://webpack.js.org/guides/code-splitting/
 
