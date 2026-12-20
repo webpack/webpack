@@ -464,4 +464,46 @@ describe("PackFileCacheStrategy", () => {
 			);
 		});
 	});
+
+	describe("storing the pack", () => {
+		const tempPath = path.resolve(testDirectory, "js", "pack-store-postponed");
+
+		beforeEach((done) => {
+			require("rimraf")(tempPath, done);
+		});
+
+		it("keeps a pack whose serializing was postponed and stores it later", async () => {
+			const fs = require("graceful-fs");
+			const PackFileCacheStrategy = require("../../lib/cache/PackFileCacheStrategy");
+
+			/** @type {string[]} */
+			const messages = [];
+			const strategy = new PackFileCacheStrategy({
+				compiler: /** @type {import("../../lib/Compiler")} */ ({
+					options: { output: { hashFunction: "md4" } }
+				}),
+				fs,
+				context: tempPath,
+				cacheLocation: tempPath,
+				version: "test",
+				logger: createLogger(messages),
+				snapshot: { managedPaths: [], immutablePaths: [] },
+				maxAge: 1000 * 60
+			});
+			await strategy.store("item", null, "value");
+			const pack = strategy.packPromise;
+
+			await expect(strategy.afterAllStored(() => false)).resolves.toBe(false);
+			expect(messages).toContain(
+				"log: Storing pack postponed, as a build started"
+			);
+			expect(fs.existsSync(path.join(tempPath, "index.pack"))).toBe(false);
+			// read from memory, not from a store that never happened
+			expect(strategy.packPromise).toBe(pack);
+			await expect(strategy.restore("item", null)).resolves.toBe("value");
+
+			await expect(strategy.afterAllStored(() => true)).resolves.toBe(true);
+			expect(fs.existsSync(path.join(tempPath, "index.pack"))).toBe(true);
+		});
+	});
 });
