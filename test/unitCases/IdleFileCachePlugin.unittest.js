@@ -73,4 +73,59 @@ describe("IdleFileCachePlugin", () => {
 		expect(calls[1].canSerialize()).toBe(true);
 		calls[1].resolve(true);
 	});
+
+	it("does not let a later idle period serialize an interrupted store", async () => {
+		const webpack = require("../../lib/webpack");
+		const IdleFileCachePlugin = require("../../lib/cache/IdleFileCachePlugin");
+
+		const compiler = webpack({
+			cache: false,
+			infrastructureLogging: { level: "none" }
+		});
+		/** @type {(() => boolean)[]} */
+		const calls = [];
+		/** @type {Pick<PackFileCacheStrategy, "afterAllStored">} */
+		const strategy = {
+			afterAllStored: (canSerialize) => {
+				calls.push(/** @type {() => boolean} */ (canSerialize));
+				// the dependency capture never ends in this test
+				return new Promise(() => {});
+			}
+		};
+		new IdleFileCachePlugin(
+			/** @type {PackFileCacheStrategy} */ (strategy),
+			60000,
+			0,
+			0
+		).apply(compiler);
+		const timers = () =>
+			/** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					setTimeout(resolve, 10);
+				})
+			);
+
+		compiler.cache.beginIdle();
+		await timers();
+		expect(calls).toHaveLength(1);
+		expect(calls[0]()).toBe(true);
+
+		// a rebuild runs and ends while the store captures build dependencies
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				compiler.cache.endIdle((err) => (err ? reject(err) : resolve()));
+			})
+		);
+		// a large change, so the next idle period starts at once
+		await compiler.hooks.done.promise(
+			/** @type {import("../../lib/stats/Stats")} */ ({
+				startTime: 0,
+				endTime: 100
+			})
+		);
+		compiler.cache.beginIdle();
+		await timers();
+		// its build dependencies are not in this attempt's capture
+		expect(calls[0]()).toBe(false);
+	});
 });

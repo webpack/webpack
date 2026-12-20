@@ -505,5 +505,42 @@ describe("PackFileCacheStrategy", () => {
 			await expect(strategy.afterAllStored(() => true)).resolves.toBe(true);
 			expect(fs.existsSync(path.join(tempPath, "index.pack"))).toBe(true);
 		});
+
+		it("keeps build dependencies reported while the store captured others", async () => {
+			const fs = require("graceful-fs");
+			const PackFileCacheStrategy = require("../../lib/cache/PackFileCacheStrategy");
+
+			const strategy = new PackFileCacheStrategy({
+				compiler: /** @type {import("../../lib/Compiler")} */ ({
+					options: { output: { hashFunction: "md4" } }
+				}),
+				fs,
+				context: tempPath,
+				cacheLocation: tempPath,
+				version: "test",
+				logger: createLogger([]),
+				snapshot: { managedPaths: [], immutablePaths: [] },
+				maxAge: 1000 * 60
+			});
+			const captured = __filename;
+			const reportedLater = require.resolve("../../lib/util/LazySet");
+			await strategy.store("item", null, "value");
+			strategy.storeBuildDependencies([captured], [captured]);
+
+			await expect(
+				strategy.afterAllStored(() => {
+					strategy.storeBuildDependencies([reportedLater], [reportedLater]);
+					return true;
+				})
+			).resolves.toBe(true);
+			expect(strategy.buildDependencies.has(captured)).toBe(true);
+			expect(strategy.newBuildDependencies.has(captured)).toBe(false);
+			// left for the next store to capture
+			expect(strategy.newBuildDependencies.has(reportedLater)).toBe(true);
+			expect(strategy.newOptionalBuildDependencies.has(captured)).toBe(false);
+			expect(strategy.newOptionalBuildDependencies.has(reportedLater)).toBe(
+				true
+			);
+		});
 	});
 });
