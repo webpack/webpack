@@ -93,8 +93,8 @@ function mul(a, b) {
 
 
 it(\\"should compute\\", () => {
-	expect((0,_pure_esm__WEBPACK_IMPORTED_MODULE_0__/* .mul */ .l)(6, 7)).toBe(42);
-	expect((0,_impure_esm__WEBPACK_IMPORTED_MODULE_1__/* .div */ .y)(84, 2)).toBe(42);
+	expect(_pure_esm__WEBPACK_IMPORTED_MODULE_0__/* .mul */ .l(6, 7)).toBe(42);
+	expect(_impure_esm__WEBPACK_IMPORTED_MODULE_1__/* .div */ .y(84, 2)).toBe(42);
 });
 
 "

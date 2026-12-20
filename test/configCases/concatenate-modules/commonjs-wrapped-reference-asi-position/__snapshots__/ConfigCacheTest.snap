@@ -90,7 +90,7 @@ function shapes() {
 	const seen = []
 	seen.push(\\"start\\")
 	;(thing_namespaceFn())
-	;(0,thing_namespaceFn().named)()
+	;(thing_namespaceFn().named)()
 	;(thing_namespaceFn().named)()
 	seen.push(\\"end\\")
 	return seen
@@ -202,7 +202,7 @@ function shapes() {
 	const seen = []
 	seen.push(\\"start\\")
 	;(thing_namespaceFn())
-	;(0,thing_namespaceFn().named)()
+	;(thing_namespaceFn().named)()
 	;(thing_namespaceFn().named)()
 	seen.push(\\"end\\")
 	return seen
@@ -314,7 +314,7 @@ function shapes() {
 	const seen = []
 	seen.push(\\"start\\")
 	;(thing_namespaceFn())
-	;(0,thing_namespaceFn().named)()
+	;(thing_namespaceFn().named)()
 	;(thing_namespaceFn().named)()
 	seen.push(\\"end\\")
 	return seen
@@ -426,7 +426,7 @@ function shapes() {
 	const seen = []
 	seen.push(\\"start\\")
 	;(thing_namespaceFn())
-	;(0,thing_namespaceFn().named)()
+	;(thing_namespaceFn().named)()
 	;(thing_namespaceFn().named)()
 	seen.push(\\"end\\")
 	return seen

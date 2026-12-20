@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Shrink one-pass minified output; call imported const arrows without `(0,…)`.
+Shrink one-pass minified output; call imports ignoring `this` without `(0,…)`.

@@ -18,7 +18,7 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 
 
 function readLazy(a, b) {
-	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + (0,_side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P)(0);
+	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + _side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P(0);
 }
 
 
@@ -138,7 +138,7 @@ function extra(a) {
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
-	expect((0,_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n)(6, 7)).toBe(43);
+	expect(_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n(6, 7)).toBe(43);
 });
 
 "
@@ -162,7 +162,7 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 
 
 function readLazy(a, b) {
-	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + (0,_side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P)(0);
+	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + _side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P(0);
 }
 
 
@@ -282,7 +282,7 @@ function extra(a) {
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
-	expect((0,_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n)(6, 7)).toBe(43);
+	expect(_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n(6, 7)).toBe(43);
 });
 
 "
@@ -526,7 +526,7 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 
 
 function readLazy(a, b) {
-	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + (0,_side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P)(0);
+	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + _side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P(0);
 }
 
 
@@ -646,7 +646,7 @@ function extra(a) {
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
-	expect((0,_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n)(6, 7)).toBe(43);
+	expect(_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n(6, 7)).toBe(43);
 });
 
 "
@@ -780,7 +780,7 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 
 
 function readLazy(a, b) {
-	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + (0,_side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P)(0);
+	return _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__.a/* .mul */ .l(a, b) + _side_js__WEBPACK_IMPORTED_MODULE_0__/* .extra */ .P(0);
 }
 
 
@@ -900,7 +900,7 @@ function extra(a) {
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
-	expect((0,_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n)(6, 7)).toBe(43);
+	expect(_lib_js__WEBPACK_IMPORTED_MODULE_0__/* .readLazy */ .n(6, 7)).toBe(43);
 });
 
 "
