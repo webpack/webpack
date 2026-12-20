@@ -21,7 +21,9 @@ const {
 	NodeType: HtmlNodeType,
 	Part: HtmlPart
 } = require("../../lib/html/syntax-parser");
-const GenericSourceProcessor = require("../../lib/util/SourceProcessor");
+const {
+	SourceProcessor: GenericSourceProcessor
+} = require("../../lib/util/SourceProcessor");
 const { PrintContext } = require("../../lib/util/SourceProcessor");
 
 const CSS = fixture(

@@ -23,8 +23,6 @@ const expectNoDeprecations = () => {
 	});
 };
 
-module.exports = expectNoDeprecations;
-
 /**
  * Like `expectNoDeprecations`, but deprecations whose code matches an entry of
  * the running case's `deprecations.js` (same `[{ code: /RegExp/ }]` format used
@@ -34,7 +32,7 @@ module.exports = expectNoDeprecations;
  * @param {() => string} getTestDirectory current case directory
  * @returns {void}
  */
-module.exports.expectOnlyListedDeprecations = (getTestDirectory) => {
+expectNoDeprecations.expectOnlyListedDeprecations = (getTestDirectory) => {
 	/** @type {ReturnType<typeof deprecationTracking.start>} */
 	let deprecationTracker;
 
@@ -52,3 +50,5 @@ module.exports.expectOnlyListedDeprecations = (getTestDirectory) => {
 		expect(unexpected).toEqual([]);
 	});
 };
+
+module.exports = expectNoDeprecations;

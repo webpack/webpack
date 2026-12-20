@@ -475,7 +475,9 @@ const TOOLS = withPrintStages([
 		name: "webpack",
 		stage: "copy",
 		prepare: (source) => {
-			const CopyProcessor = require("../lib/util/SourceProcessor");
+			const {
+				SourceProcessor: CopyProcessor
+			} = require("../lib/util/SourceProcessor");
 			const { grammar, A } = require("../lib/html/syntax").parser;
 
 			const { tree } = new SourceProcessor().process(source, {

@@ -2,7 +2,7 @@
 
 const { answerOf, fixture, fixtures } = require("../helpers/fixture");
 const webpack = require("../..");
-const SourceProcessor = require("../../lib/util/SourceProcessor");
+const { SourceProcessor } = require("../../lib/util/SourceProcessor");
 
 /** @typedef {import("../helpers/fixture").FixtureLanguage} FixtureLanguage */
 /** @typedef {import("../helpers/fixture").PrintOptionSet} PrintOptionSet */
