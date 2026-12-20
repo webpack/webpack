@@ -1,0 +1,1 @@
+globalThis.__typeLast = true;
