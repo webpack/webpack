@@ -2,6 +2,7 @@
 
 const AsyncQueue = require("../../lib/util/AsyncQueue");
 
+/** @typedef {import("../../lib/errors/WebpackError")} WebpackError */
 /** @typedef {import("../../lib/util/AsyncQueue").Processor<number, number>} NumberProcessor */
 
 /**
@@ -157,10 +158,23 @@ describe("AsyncQueue", () => {
 		queue.add(1, (err) => {
 			expect(err).toBeInstanceOf(Error);
 			expect(/** @type {Error} */ (err).message).toMatch("Queue was stopped");
+			expect(/** @type {WebpackError} */ (err).code).toBe(
+				"ERR_WEBPACK_QUEUE_STOPPED"
+			);
 			done();
 		});
 		// stop before the async beforeAdd hook completes
 		queue.stop();
+	});
+
+	it("should refuse to wait for an item that never started", (done) => {
+		const queue = createQueue();
+		queue.waitFor(1, (err) => {
+			expect(/** @type {WebpackError} */ (err).code).toBe(
+				"ERR_WEBPACK_QUEUE_ITEM_NOT_STARTED"
+			);
+			done();
+		});
 	});
 
 	it("should run a child queue's items within its parent's parallelism", (done) => {
