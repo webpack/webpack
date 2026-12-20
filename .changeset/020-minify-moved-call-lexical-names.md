@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep an inlined function's locals from colliding with its caller's parameters.
+Keep inlined functions from clashing with caller parameters or escaping an `if`.

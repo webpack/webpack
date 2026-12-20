@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "else console.log(\"skip\")",
+		"presets": ["default"],
+		"why": "known bug: the one pass does not know an inlined call always throws, so it keeps an else the second pass drops"
+	}
+]
