@@ -18,7 +18,9 @@ module.exports = {
 		attrs: "./attrs.html",
 		nbsp: "./nbsp.html",
 		"entry-adjacent-async": "./entry-adjacent-async.html",
-		"entry-adjacent-defer": "./entry-adjacent-defer.html"
+		"entry-adjacent-defer": "./entry-adjacent-defer.html",
+		"slash-async": "./slash-async.html",
+		"slash-defer": "./slash-defer.html"
 	},
 	output: {
 		filename: "[name].js",
