@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "console.log(e===\"object\"?\"object\":\"leaf\")",
+		"presets": ["default"],
+		"why": "known bug: a case ending in `break` that runs as the `default` does is joined only while printing, after the one pass chose to keep the `switch`"
+	}
+]
