@@ -12877,3 +12877,193 @@ describe("returned object primitive reads", () => {
 		);
 	}
 });
+
+describe("numeric initialization in a committed first loop", () => {
+	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const fixtureName = "one-pass-only-call-holding-a-never-looping-start";
+	/**
+	 * @param {string} file a guard source or oracle
+	 * @returns {string} its fixture text
+	 */
+	const guardText = (file) =>
+		require("fs").readFileSync(
+			require.resolve(`../../fixtures/javascript/${fixtureName}/${file}`),
+			"utf8"
+		);
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should publish the first loop's numeric value (${sourceType})`,
+			() => {
+				const source = fixture("javascript", fixtureName);
+				const shared = new SourceProcessor();
+				for (const module of [false, true])
+					for (const mangle of [false, true]) {
+						const options = { compress: {}, mangle, module, sourceType };
+						const first = shared.process(source, {
+							mode: "minify",
+							...options
+						}).code;
+						expect(first).toContain("console.log(5)");
+						expect(first).not.toContain("var ");
+						const next = minifyOnePass(first, {
+							...options,
+							mangle: false
+						}).code;
+						if (moduleGoal) expect(next).toBe(first);
+						expect(next).toContain("console.log(5)");
+						expect(behaviorOf(next, moduleGoal).transcript).toBe("5");
+						expect(minifyOnePass(source, options).code).toBe(first);
+						expect(behaviorOf(first, moduleGoal).transcript).toBe("5");
+						const mapped =
+							/** @type {{ code: string, map: { mappings: string } }} */ (
+								shared.process(source, {
+									mode: "minify",
+									...options,
+									source: "input.js",
+									content: source
+								})
+							);
+						expect(mapped.code).toBe(first);
+						expect(mapped.map.mappings.length).toBeGreaterThan(0);
+					}
+			}
+		);
+		goalTest(
+			`should retain the four directive-control prints (${sourceType})`,
+			() => {
+				const source = guardText("directive.js");
+				const expected =
+					'!function(){;"use strict";console.log(this===void 0)}();';
+				for (const mangle of [false, true]) {
+					const options = {
+						compress: { side_effects: false, directives: false },
+						mangle,
+						module: moduleGoal,
+						sourceType
+					};
+					const first = minifyOnePass(source, options).code;
+					expect(first).toBe(expected);
+					expect(minifyOnePass(first, options).code).toBe(first);
+					expect(behaviorOf(first, moduleGoal).transcript).toBe(
+						String(moduleGoal)
+					);
+				}
+			}
+		);
+		goalTest.each([
+			["earlier-read.js", "before undefined\nafter 5"],
+			["capture.js", "5"],
+			["defaults.js", "7 5"],
+			["conditional.js", "conditional undefined\nconditional 5"]
+		])(
+			`should preserve initialization guards in %s (${sourceType})`,
+			(file, expected) => {
+				const source = guardText(file);
+				const shared = new SourceProcessor();
+				for (const mangle of [false, true]) {
+					const options = {
+						compress: {},
+						mangle,
+						module: moduleGoal,
+						sourceType
+					};
+					const first = shared.process(source, {
+						mode: "minify",
+						...options
+					}).code;
+					const next = shared.process(first, {
+						mode: "minify",
+						...options
+					}).code;
+					for (const code of [source, first, next])
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+					expect(minifyOnePass(source, options).code).toBe(first);
+					expect(
+						shared.process(source, {
+							mode: "minify",
+							...options,
+							source: "guard.js",
+							content: source
+						}).code
+					).toBe(first);
+				}
+			}
+		);
+		goalTest(
+			`should retain disabled-option control prints (${sourceType})`,
+			() => {
+				const source = fixture("javascript", fixtureName);
+				const shared = new SourceProcessor();
+				/** @type {(Pick<ProcessOptions, "sourceType" | "mangle" | "compress"> & { code: string })[]} */
+				const controls = JSON.parse(guardText("disabled-options.json"));
+				for (const control of controls) {
+					if (control.sourceType !== sourceType) continue;
+					const options = {
+						compress: control.compress,
+						mangle: control.mangle,
+						module: moduleGoal,
+						sourceType
+					};
+					const first = shared.process(source, {
+						mode: "minify",
+						...options
+					}).code;
+					expect(first).toBe(control.code);
+					expect(minifyOnePass(source, options).code).toBe(first);
+					expect(behaviorOf(first, moduleGoal).transcript).toBe("5");
+				}
+			}
+		);
+		goalTest(
+			`should preserve comment-callback counts and order (${sourceType})`,
+			() => {
+				const source = guardText("comment-owners.js");
+				/** @type {Record<"all" | "none" | "alternating", string[]>} */
+				const expectedCalls = JSON.parse(guardText("comment-callbacks.json"));
+				const shared = new SourceProcessor();
+				for (const mangle of [false, true])
+					for (const policy of /** @type {const} */ ([
+						"all",
+						"none",
+						"alternating"
+					])) {
+						/** @type {string[]} */
+						const calls = [];
+						/** @type {ProcessOptions} */
+						const options = {
+							compress: {},
+							mangle,
+							module: moduleGoal,
+							sourceType,
+							format: {
+								comments(_node, comment) {
+									calls.push(comment.value.trim());
+									return (
+										policy === "all" ||
+										(policy === "alternating" && calls.length % 2 === 1)
+									);
+								}
+							}
+						};
+						const first = shared.process(source, {
+							mode: "minify",
+							...options
+						}).code;
+						expect(calls).toEqual(expectedCalls[policy]);
+						calls.length = 0;
+						expect(
+							shared.process(source, {
+								mode: "minify",
+								...options,
+								source: "comments.js",
+								content: source
+							}).code
+						).toBe(first);
+						expect(calls).toEqual(expectedCalls[policy]);
+					}
+			}
+		);
+	}
+});
