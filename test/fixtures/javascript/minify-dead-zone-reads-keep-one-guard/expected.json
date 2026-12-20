@@ -1,11 +1,11 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "\"final\"}console.log",
+		"contains": "\"Profit\",o=\"Loss\"",
 		"presets": [
 			"default"
 		],
-		"why": "The first pass inlines the nested function after the guard read, so its read prints the name. The next pass sees the read after the guard in one statement list and folds it."
+		"why": "The first pass keeps an object whose reads are each a guard, and a name read at the top level that the guarded object sets. The next pass reads the printed guards as plain names and folds the rest."
 	},
 	{
 		"relation": "idempotence",
