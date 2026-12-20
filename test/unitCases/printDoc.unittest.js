@@ -16,6 +16,14 @@ const {
 } = require("../../lib/util/printDoc");
 
 describe("document layout", () => {
+	it("renders fixed nested documents and falls back to layout after text", () => {
+		const prefix = ["first\r\n raw", [], [hardline, "last", hardline]];
+		expect(printDoc(prefix, { printWidth: 1 })).toBe("first\r\n raw\nlast\n");
+		expect(printDoc([prefix, indent([hardline, "body"])])).toBe(
+			"first\r\n raw\nlast\n\n  body"
+		);
+	});
+
 	const call = group([
 		"render(",
 		indent([softline, "first", ",", line, "second"]),

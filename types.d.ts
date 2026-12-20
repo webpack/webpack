@@ -16629,6 +16629,22 @@ declare interface InitLayout {
 	 */
 	classes: [number, number, string][];
 }
+
+/**
+ * Cached comment and delimiter searches within one inline source range.
+ */
+declare interface InlineSearch {
+	commentFrom: number;
+	commentLimit: number;
+	commentClose: number;
+	strikethrough?: boolean;
+	delimiters?: Map<number, number>;
+	emphasis?: Map<number, { close: number; width: number }>;
+	definitions?: ReadonlySet<string>;
+	containsLink?: (open: number, close: number) => boolean;
+	ticks?: ReadonlyArray<Readonly<{ start: number; length: number }>>;
+	htmlCloses?: Map<string, { from: number; limit: number; close: number }>;
+}
 declare abstract class InlinedUsedName {
 	value: InlinedValue;
 	suffix: string[];
@@ -24969,9 +24985,11 @@ declare class MarkdownSourceProcessor<
 }
 
 /**
- * Parse and walk state the hot paths read as a constant.
+ * Markdown's tokenizer and semantic parse, walk and print state.
+ * Hot paths read the active parser through the constant `S`.
+ * @experimental exposed as `webpack.markdown.syntax.parser.Parser`; unstable API
  */
-declare class MarkdownSyntaxParser {
+declare class MarkdownSyntaxParser extends MarkdownTokenizer {
 	constructor();
 }
 
@@ -25080,6 +25098,55 @@ declare interface MarkdownTokenCallbacks {
 		end: number,
 		severity: "error" | "warning"
 	) => void;
+}
+
+/**
+ * Markdown's block and inline tokenizer, with per-run state and token handlers.
+ * @experimental exposed as `webpack.markdown.syntax.parser.Tokenizer`; unstable API
+ */
+declare class MarkdownTokenizer {
+	constructor();
+
+	/**
+	 * Prepare a source and its line cursor for tokenization or semantic parsing.
+	 */
+	reset(input: string, pos?: number): MarkdownTokenizer;
+
+	/**
+	 * Open a token spanning the original source.
+	 */
+	onEnter(input: string, type: number, start: number, end: number): void;
+
+	/**
+	 * Close a token spanning the original source.
+	 */
+	onExit(input: string, type: number, start: number, end: number): void;
+
+	/**
+	 * Report a recoverable tokenization problem.
+	 */
+	onParseError(
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: "error" | "warning"
+	): void;
+
+	/**
+	 * Tokenize a source and release it even when a handler throws.
+	 */
+	tokenize(input: string, pos?: number): number;
+
+	/**
+	 * Tokenize one inline range and release its source afterwards.
+	 */
+	tokenizeText(
+		input: string,
+		start: number,
+		end: number,
+		inlineSearch?: InlineSearch
+	): void;
 }
 declare interface MarkdownVisitorMap<S = undefined> {
 	"1"?:
@@ -46008,7 +46075,8 @@ declare namespace exports {
 				) => number;
 				export {
 					MarkdownSyntaxParser as Parser,
-					MarkdownSyntaxTree as SyntaxTree
+					MarkdownSyntaxTree as SyntaxTree,
+					MarkdownTokenizer as Tokenizer
 				};
 			}
 			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
