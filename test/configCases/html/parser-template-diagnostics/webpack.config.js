@@ -16,6 +16,9 @@ module.exports = {
 			}
 		}
 	},
+	optimization: {
+		emitOnErrors: true
+	},
 	experiments: {
 		html: true
 	}
