@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks names before compression, so a second pass ranks names differently"
+	},
+	{
+		"relation": "second pass",
+		"contains": "return console.log(u),t=e()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass inlines a local holding one call result"
+	}
+]
