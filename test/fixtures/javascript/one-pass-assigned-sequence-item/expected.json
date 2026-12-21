@@ -1,23 +1,23 @@
 [
-	{
-		"relation": "behavior",
-		"contains": "[object Object] named",
-		"why": "with `keep_fnames` off, as terser and oxc do, a function the sequence held takes the name of the variable it is assigned to, so the `name` the fixture logs changes by contract"
-	},
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": "o=function(){},r={value:a-1,list:[...a>9?[1]:[2]]};return co",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	}
+  {
+    "relation": "behavior",
+    "contains": "[object Object] named",
+    "why": "with `keep_fnames` off, as terser and oxc do, a function the sequence held takes the name of the variable it is assigned to, so the `name` the fixture logs changes by contract"
+  },
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+  },
+  {
+    "relation": "second pass",
+    "contains": "o=function(){},r={value:a-1,list:[...[a>9?1:2]]};return console.log(a,",
+    "presets": [
+      "default"
+    ],
+    "why": "Factoring a conditional singleton array exposes a fresh one-element spread after spread elimination was analyzed. Another pass flattens it and removes an unused local function binding."
+  }
 ]

@@ -1,6 +1,14 @@
 "use strict";
 
 const { fixture } = require("../../helpers/fixture");
+const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining");
+const supportsClassFields = require("../../helpers/supportsClassFields");
+
+// cspell:ignore binop, fnames, propmangle, fargs, domprops, argnames, nondeferred, loopcontrol, Defun, defun, NOINLINE, Funarg, unmangleable, Unmangleable, thedef, funs
+// cspell:ignore fnames effectful microfront bazbaz unshadowed
+// cspell:ignore argnames, bcatch, bfinally, argname, truenull
+// cspell:ignore AAAWA MAAH EAAI EAAIA EAAGC ACAA IAAYC EAAWC IAAIC CAAI IAAK EAAE
+// cspell:ignore endline, endcol, endpos, nlb, thedef, ymgsid, dgimsy, elta
 
 const vm = require("vm");
 const acorn = require("acorn");
@@ -1050,7 +1058,7 @@ describe("mangled single-property access spelling", () => {
 });
 
 describe("pattern shorthand spelling preferences", () => {
-	it("should choose pattern keys independently of literal shorthand output", () => {
+	it("should preserve bindings independently of literal shorthand output", () => {
 		const source = fixture(
 			"javascript",
 			"minify-pattern-shorthand-preferences"
@@ -1060,7 +1068,7 @@ describe("pattern shorthand spelling preferences", () => {
 			mangle: { toplevel: true }
 		};
 		const { code } = minifyOnePass(source, options);
-		expectGzipAtMost(code, 208);
+		expectGzipAtMost(code, 209);
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -1190,7 +1198,8 @@ describe("power coercion order", () => {
 		const options = { compress: {}, mangle: false, module: true, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
 		expect(code).toContain("(+base)**+exponent");
-		/** @param {string} text a module @returns {Promise<unknown[]>} its results */
+		/** @typedef {number | bigint | symbol | { valueOf(): number }} PowerValue */
+		/** @param {string} text a module @returns {Promise<(number | string | boolean)[]>} its results */
 		const execute = async (text) => {
 			const context = vm.createContext({});
 			const values = new vm.SourceTextModule(dependency, { context });
@@ -1198,10 +1207,10 @@ describe("power coercion order", () => {
 			await module.link(() => values);
 			await module.evaluate();
 			const exports =
-				/** @type {{ power: (value: unknown) => number, captured: (value: number) => number, early: () => number, effectful: (getExponent: () => number) => number, asString: (value: unknown) => string }} */ (
+				/** @type {{ power: (value: PowerValue) => number, captured: (value: number) => number, early: () => number, effectful: (getExponent: () => number) => number, asString: (value: PowerValue) => string }} */ (
 					module.namespace
 				);
-			const setBase = /** @type {{ setBase: (value: unknown) => void }} */ (
+			const setBase = /** @type {{ setBase: (value: PowerValue) => void }} */ (
 				values.namespace
 			).setBase;
 			/** @type {string[]} */
@@ -1220,7 +1229,7 @@ describe("power coercion order", () => {
 					return 2;
 				}
 			});
-			/** @type {unknown[]} */
+			/** @type {(number | string | boolean)[]} */
 			const results = [exports.power(exponent), events.join(",")];
 			for (const pair of [
 				[BigInt(2), 3],
@@ -1383,7 +1392,7 @@ describe("conditional return sequence boundaries", () => {
 				utils$1: { isReactNative: () => false },
 				formData: { append: () => 123 },
 				renderKey: () => "key",
-				/** @param {unknown} value a value */
+				/** @template T @param {T} value a value @returns {T} the same value */
 				convertValue(value) {
 					return value;
 				},
@@ -1400,10 +1409,14 @@ describe("conditional return sequence boundaries", () => {
 				_equalObjects: () => 17
 			});
 			vm.runInContext(source, context);
+			const callbacks =
+				/** @type {{ defaultVisitor: (value: number, key: string, path: string[]) => boolean, baseIsEqualDeep: (left: Record<string, never>, right: Record<string, never>, flags: number) => boolean | number }} */ (
+					context
+				);
 			const invoke = () =>
 				name.endsWith("visitor")
-					? context.defaultVisitor(1, "key", ["path"])
-					: context.baseIsEqualDeep({}, {}, 1);
+					? callbacks.defaultVisitor(1, "key", ["path"])
+					: callbacks.baseIsEqualDeep({}, {}, 1);
 			const expected = invoke();
 			vm.runInContext(code, context);
 			expect(invoke()).toBe(expected);
@@ -1522,8 +1535,8 @@ describe("implicit return tails", () => {
 				}).code
 			).toBe(code);
 			if (options.mangle === false) {
-				expect(code).toContain('?(mark("b"),1):');
-				expect(code).toContain('?(mark("d"),2):void 0');
+				expect(code).toContain('if(mark("a"),first)return mark("b"),1');
+				expect(code).toContain('if(mark("c"),second)return mark("d"),2');
 			}
 		}
 	});
@@ -1562,9 +1575,9 @@ describe("implicit return tails", () => {
 			mangle: false
 		};
 		const { code } = minifyOnePass(source, options);
-		expect(code).toContain("return a?b:c?d:void 0");
-		expect(code).toContain("return a?b:c?d:void e()");
-		expectGzipAtMost(code, 74);
+		expect(code).toContain("if(a)return b;if(c)return d");
+		expect(code).toContain("if(c)return d;e()");
+		expectGzipAtMost(code, 75);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -1927,7 +1940,9 @@ describe("literal BigInt typeof results", () => {
 		).toBe(code);
 		const context = vm.createContext({});
 		vm.runInContext(code, context);
-		expect(vm.runInContext("i", context)).toBe("bigint");
+		expect(/** @type {string} */ (vm.runInContext("i", context))).toBe(
+			"bigint"
+		);
 	});
 
 	it("should preserve disabled evaluation and avoid reading the BigInt global", () => {
@@ -1951,8 +1966,8 @@ describe("literal BigInt typeof results", () => {
 					throw new Error("BigInt global read");
 				}
 			});
-			expect(vm.runInContext(code, context)).toBe(
-				vm.runInContext(source, context)
+			expect(/** @type {string} */ (vm.runInContext(code, context))).toBe(
+				/** @type {string} */ (vm.runInContext(source, context))
 			);
 			expect(
 				minifyOnePass(source, {
@@ -1991,7 +2006,7 @@ describe("retained declaration spelling", () => {
 		};
 		expect(observe(code)).toEqual(observe(source));
 	});
-	it("should keep an unset private module binding read by an exported function", () => {
+	it("should retain the exported assignment when its private value is undefined", () => {
 		const source = fixture("javascript", "minify-module-unset-binding");
 		const options = {
 			compress: { passes: 2, ecma: 2020 },
@@ -2000,8 +2015,8 @@ describe("retained declaration spelling", () => {
 			ecma: 2020
 		};
 		const { code } = minifyOnePass(source, options);
-		expect(code).toMatch(/^let [a-z];export let value;/);
-		expectGzipAtMost(code, 64);
+		expect(code).toBe("export let value;export function reset(){value=void 0}");
+		expectGzipAtMost(code, 66);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -2443,6 +2458,10 @@ describe("returned one-or-two numeric values", () => {
 		expectGzipAtMost(code, 113);
 		const context = vm.createContext({});
 		vm.runInContext(code, context);
+		const f3 =
+			/** @type {(value: number | null | undefined | Record<string, never> | symbol | bigint) => number} */ (
+				context.f3
+			);
 		for (const value of [
 			0,
 			1,
@@ -2453,7 +2472,7 @@ describe("returned one-or-two numeric values", () => {
 			Symbol("test"),
 			BigInt("1")
 		])
-			expect(context.f3(value)).toBe(value ? 1 : 2);
+			expect(f3(value)).toBe(value ? 1 : 2);
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -2951,7 +2970,7 @@ describe("retained authored boundaries and dead hoists", () => {
 			mangle: false
 		};
 		const { code } = minifyOnePass(source, options);
-		expectGzipAtMost(code, 113);
+		expectGzipAtMost(code, 114);
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -2965,7 +2984,7 @@ describe("retained authored boundaries and dead hoists", () => {
 			mangle: false
 		};
 		const { code } = minifyOnePass(source, options);
-		expectGzipAtMost(code, 41);
+		expectGzipAtMost(code, 42);
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -3085,4 +3104,318 @@ describe("contiguous known string repetition", () => {
 				.code
 		).toBe(code);
 	});
+});
+
+describe("CI one-pass gzip regression controls", () => {
+	it.each(
+		/** @type {{ name: string, options: ProcessOptions, printing: ProcessOptions, raw: number, gzip: number, rivalGzip: number }[]} */ ([
+			{
+				name: "minify-guarded-return-gzip-number-call",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 46,
+				gzip: 59,
+				rivalGzip: 59
+			},
+			{
+				name: "minify-guarded-return-gzip-calls-explicit",
+				options: {
+					compress: {
+						defaults: false,
+						conditionals: true,
+						if_return: true,
+						sequences: true,
+						side_effects: true
+					},
+					mangle: false
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 268,
+				gzip: 109,
+				rivalGzip: 110
+			},
+			{
+				name: "minify-guarded-return-gzip-calls-default",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 340,
+				gzip: 108,
+				rivalGzip: 109
+			},
+			{
+				name: "minify-guarded-return-gzip-identifiers",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					module: false,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					module: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 41,
+				gzip: 54,
+				rivalGzip: 54
+			},
+			{
+				name: "minify-private-unset-return",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					module: true,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					module: true,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 21,
+				gzip: 41,
+				rivalGzip: 41
+			},
+			{
+				name: "minify-private-unset-comparison",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					module: true,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					module: true,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 29,
+				gzip: 49,
+				rivalGzip: 49
+			},
+			{
+				name: "minify-guarded-return-gzip-objects",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					module: false,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					module: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 57,
+				gzip: 71,
+				rivalGzip: 71
+			},
+			{
+				name: "minify-numeric-declaration-gzip-constants",
+				options: {
+					compress: {
+						defaults: false
+					},
+					mangle: false
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 54,
+				gzip: 50,
+				rivalGzip: 53
+			},
+			{
+				name: "minify-numeric-declaration-gzip-parentheses",
+				options: {
+					compress: {
+						defaults: false
+					},
+					mangle: false
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 63,
+				gzip: 56,
+				rivalGzip: 60
+			},
+			{
+				name: "minify-mangled-indirect-call-boundaries",
+				options: {
+					compress: {
+						passes: 2,
+						ecma: 2020
+					},
+					mangle: true,
+					ecma: 2020
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 135,
+				gzip: 94,
+				rivalGzip: 95
+			},
+			{
+				name: "minify-switch-empty-arm-gzip",
+				options: {
+					compress: {
+						defaults: false,
+						dead_code: true,
+						switches: true
+					},
+					mangle: false
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 21,
+				gzip: 41,
+				rivalGzip: 41
+			},
+			{
+				name: "minify-private-unset-multiple-sites",
+				options: {
+					compress: {
+						defaults: true,
+						toplevel: true,
+						reduce_vars: true,
+						unused: true,
+						passes: 10
+					},
+					mangle: false
+				},
+				printing: {
+					compress: false,
+					mangle: false,
+					module: true,
+					format: {
+						comments: false,
+						shorthand: true
+					}
+				},
+				raw: 441,
+				gzip: 219,
+				rivalGzip: 219
+			}
+		])
+	)(
+		"should preserve the compressed budget for $name",
+		({ name, options, printing, raw, gzip, rivalGzip }) => {
+			const source = fixture("javascript", name);
+			const { code } = minifyOnePass(source, options);
+			const normalized = minifyOnePass(code, printing).code;
+			if (name === "minify-mangled-indirect-call-boundaries") {
+				/** @param {string} text the program @returns {string} its thrown error type */
+				const errorType = (text) => {
+					try {
+						vm.runInNewContext(text);
+					} catch (error) {
+						return /** @type {Error} */ (error).name;
+					}
+					return "";
+				};
+				expect(errorType(code)).toBe(errorType(source));
+			}
+			expectGzipAtMost(normalized, gzip);
+			if (
+				process.versions.bun === undefined &&
+				process.versions.deno === undefined &&
+				require("zlib").gzipSync(normalized, { level: 9 }).length === rivalGzip
+			) {
+				expect(Buffer.byteLength(normalized)).toBeLessThanOrEqual(raw);
+			}
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	);
 });

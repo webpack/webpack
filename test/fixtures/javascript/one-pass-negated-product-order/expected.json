@@ -1,10 +1,18 @@
 [
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	}
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+  },
+  {
+    "relation": "second pass",
+    "contains": ";!function(l){let i={valueOf:()=>(l=5,2)};n.log(-(i*l)),n.log(-(i%l))}",
+    "presets": [
+      "default"
+    ],
+    "why": "Inlining the sink method exposes repeated console.log reads after property-hoisting candidates were collected. Another pass can share that newly exposed member while preserving the coercion order."
+  }
 ]

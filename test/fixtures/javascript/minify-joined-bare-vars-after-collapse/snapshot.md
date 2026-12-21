@@ -168,7 +168,7 @@ function choose(source){var kept=source.keep,result;console.log(kept),!!source.e
 ## prints {"compress":{"defaults":true,"toplevel":true,"join_vars":false},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
 
 ```
-function choose(source){var kept=source.keep;console.log(kept);var use=!!source.enabled&&source.other,result;use?(result=source.proxy).value=1:result=source.fallback,console.log(kept,result.value)}choose({keep:"first",enabled:!0,other:1,proxy:{},fallback:{value:2}}),choose({keep:"second",enabled:!1,other:1,proxy:{},fallback:{value:3}});
+function choose(source){var kept=source.keep;console.log(kept);var use=!!source.enabled&&source.other;var result;use?(result=source.proxy).value=1:result=source.fallback,console.log(kept,result.value)}choose({keep:"first",enabled:!0,other:1,proxy:{},fallback:{value:2}}),choose({keep:"second",enabled:!1,other:1,proxy:{},fallback:{value:3}});
 ```
 
 ## prints {"mode":"copy"}: code

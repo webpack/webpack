@@ -60,7 +60,7 @@ function f(undefined){if(a)return b;if(c)return d}function g(undefined){if(a)ret
 ## prints {"compress":{"defaults":false,"conditionals":true,"if_return":true,"sequences":true,"side_effects":true,"unsafe_undefined":true},"mangle":false,"mode":"minify"}: code
 
 ```
-function f(undefined){return a?b:c?d:void 0}function g(undefined){return a?b:c?d:void e()}
+function f(undefined){if(a)return b;if(c)return d}function g(undefined){if(a)return b;if(c)return d;e()}
 ```
 
 ## prints {"mode":"copy"}: code

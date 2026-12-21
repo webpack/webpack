@@ -211,7 +211,7 @@ let events=[];function C(value){events.push(`C`+value),this.value=value}const fi
 ## prints {"mode":"minify","compress":{"join_vars":false,"toplevel":true},"mangle":false,"ecma":2020}: code
 
 ```
-let events=[];function C(value){events.push(`C`+value),this.value=value}let first=new C(1),second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3),mixedSecond=new function(value){events.push(`D`+value),this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value),console.log(new C(5).value);let patternFirst=new C(6),{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue),new C(8),new C(9),console.log(10),console.log(events.join(`|`));
+let events=[];function C(value){events.push(`C`+value),this.value=value}let first=new C(1);let second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3);let mixedSecond=new function(value){events.push(`D`+value),this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value),console.log(new C(5).value);let patternFirst=new C(6);let{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue),new C(8),new C(9),console.log(10),console.log(events.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020}: code

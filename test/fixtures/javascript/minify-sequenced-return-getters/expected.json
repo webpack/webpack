@@ -1,8 +1,10 @@
 [
-	{
-		"relation": "second pass",
-		"contains": "b&&(c=b)",
-		"presets": ["default"],
-		"why": "The first pass prints the intervening if as a logical expression after return candidates were collected. Another pass can join that new expression and the final return into the preceding conditional return while retaining both global reads."
-	}
+  {
+    "relation": "second pass",
+    "contains": "?c=b:0,c)}console.log(n(),e.join(\",\")),t=!1,e.length=0,console.log(n()",
+    "presets": [
+      "default"
+    ],
+    "why": "Joining the guarded assignment and final return introduces a conditional expression whose discarded false arm becomes a logical AND on another parse. That spelling grows one byte while preserving both global reads and getter order."
+  }
 ]

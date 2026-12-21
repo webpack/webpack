@@ -66,7 +66,7 @@ Program[0,109] sourceType="module"
 ## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":{"toplevel":true}}: code
 
 ```
-[](function(){var a=b;d.e(a);var r=b;d.e(r);var v=e(v)});
+[]();
 ```
 
 ## prints {"mode":"copy"}: code

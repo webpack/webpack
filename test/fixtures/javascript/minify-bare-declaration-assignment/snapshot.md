@@ -42,7 +42,7 @@ var x,foo,bar,baz;x=(foo,bar,baz);
 ## prints {"compress":{"defaults":false,"side_effects":true},"mangle":false,"mode":"minify"}: code
 
 ```
-var x,foo,bar,baz;x=baz;
+var x=baz,foo,bar,baz;
 ```
 
 ## prints {"mode":"copy"}: code

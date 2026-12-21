@@ -9,10 +9,10 @@
   },
   {
     "relation": "second pass",
-    "contains": "(function(o){o(),(0,o.bar)()",
+    "contains": "(0,f)(\"console.log(foo);\")}();",
     "presets": [
       "default"
     ],
-    "why": "The default normalization joins the retained calls and then chooses a shorter IIFE delimiter on another pass. The explicit behavior configuration retains the original unbound error site."
+    "why": "The first pass retains an indirect-call sequence while renaming a local callee. A second parse sees the resulting local identifier call and removes the redundant zero prefix."
   }
 ]

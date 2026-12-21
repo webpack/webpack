@@ -1252,6 +1252,28 @@ const BY_DESIGN = [
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5"
 		]
+	],
+	[
+		"SWC_SMALLER",
+		"swc runs a transform the case's own options leave off (`evaluate`, `side_effects`, `unused`, `inline` levels, `keep_fargs`, `if_return`, the target `ecma`, or any when the case sets none), so the gap is the options, not a missing transform",
+		["terser compress: sequences/unsafe_undefined"]
+	],
+	[
+		"SWC_SMALLER",
+		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
+		[
+			"terser compress: sequences/lift_sequences_4",
+			"terser compress: comparing/keep_comparisons",
+			"terser compress: harmony/object_rest_spread",
+			"terser compress: unicode/check_escape_style"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"Replacing the one read of the unset local with void 0 saves one raw byte. Keeping the declaration and reading its short name saves two gzip bytes.",
+		[
+			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d4f132e4"
+		]
 	]
 ];
 

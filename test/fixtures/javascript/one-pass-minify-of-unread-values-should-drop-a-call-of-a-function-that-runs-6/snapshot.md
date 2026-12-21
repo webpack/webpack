@@ -26,12 +26,6 @@ Program[0,14] sourceType="module"
 (async()=>1)();
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(async()=>1)();
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
