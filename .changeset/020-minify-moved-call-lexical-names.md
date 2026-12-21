@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep inlined functions from clashing with caller parameters or escaping an `if`.
+Keep inlined functions' names and scopes clear of callers and `if`s.
