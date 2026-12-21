@@ -10,7 +10,6 @@
 const fs = require("fs");
 const path = require("path");
 const acorn = require("acorn");
-const { useTypeScript7 } = require("./typescript-api");
 
 /** @import { SupportStatement as BcdSupport, CompatStatement as BcdCompat, MetaBlock } from "@mdn/browser-compat-data" */
 /** @typedef {{ [name: string]: { __compat: BcdCompat } }} BcdMembers */
@@ -300,85 +299,14 @@ const interfaceMemberKey = (namespace, name, member) => {
 };
 
 /**
- * Reads a lib file's declarations with TypeScript 6's compiler API.
- * TODO when every tooling script runs on TypeScript 7.1: remove this and its caller's switch.
+ * Reads a lib file's declarations.
+ * @param {import("typescript7/sync").API} api a TypeScript API client
  * @param {string} fileName the lib file's name
  * @param {string} text its source
  * @param {DeclareName} declare called for each declared name
  * @returns {void}
  */
-const readLibFile = (fileName, text, declare) => {
-	const ts = require("typescript");
-
-	/**
-	 * @param {import("typescript").Node} node a node of the file
-	 * @param {string} namespace the dotted namespace it is declared in
-	 * @returns {void}
-	 */
-	const visit = (node, namespace) => {
-		if (ts.isModuleDeclaration(node) && ts.isIdentifier(node.name)) {
-			const name = node.name.text;
-			declare(name, name === "global" ? undefined : namespace + name);
-			if (node.body && ts.isModuleBlock(node.body)) {
-				const inner = name === "global" ? namespace : `${namespace}${name}.`;
-				for (const statement of node.body.statements) {
-					visit(statement, inner);
-				}
-			}
-			return;
-		}
-		if (ts.isInterfaceDeclaration(node)) {
-			const name = node.name.text;
-			declare(name);
-			// Their keys are tag and event names, not properties.
-			if (/(?:TagNameMap|EventMap)$/.test(name)) return;
-			for (const member of node.members) {
-				if (
-					!member.name ||
-					!(ts.isIdentifier(member.name) || ts.isStringLiteral(member.name))
-				) {
-					continue;
-				}
-				const memberName = member.name.text;
-				declare(memberName, interfaceMemberKey(namespace, name, memberName));
-			}
-			return;
-		}
-		if (
-			(ts.isVariableDeclaration(node) ||
-				ts.isFunctionDeclaration(node) ||
-				ts.isClassDeclaration(node)) &&
-			node.name &&
-			ts.isIdentifier(node.name)
-		) {
-			declare(node.name.text, namespace + node.name.text);
-		}
-		if (
-			(ts.isPropertySignature(node) ||
-				ts.isPropertyDeclaration(node) ||
-				ts.isMethodSignature(node) ||
-				ts.isMethodDeclaration(node) ||
-				ts.isGetAccessorDeclaration(node) ||
-				ts.isSetAccessorDeclaration(node)) &&
-			(ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))
-		) {
-			declare(node.name.text);
-		}
-		ts.forEachChild(node, (child) => visit(child, namespace));
-	};
-	visit(ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest), "");
-};
-
-/**
- * Reads a lib file's declarations with TypeScript 7.1's API, the same way
- * `readLibFile` does with TypeScript 6's.
- * @param {import("typescript7/sync").API} api a TypeScript 7.1 API client
- * @param {string} fileName the lib file's name
- * @param {string} text its source
- * @param {DeclareName} declare called for each declared name
- * @returns {void}
- */
-const readLibFileWithTypeScript7 = (api, fileName, text, declare) => {
+const readLibFile = (api, fileName, text, declare) => {
 	const is = require("typescript7/ast/is");
 	const { getNameOfDeclaration } = require("typescript7/ast/utils");
 
@@ -462,12 +390,10 @@ let typeScriptLibs;
 const collectTypeScriptLibs = () => {
 	if (typeScriptLibs) return typeScriptLibs;
 
-	// Both parsers read the installed TypeScript's lib files, so the switch
-	// can't change what this generates.
+	// TypeScript 7 builds its lib files into its binary, so they are read from
+	// TypeScript 6's package. TODO when `typescript` is 7: find another source.
 	const directory = path.dirname(require.resolve("typescript/lib/lib.d.ts"));
-	const api = useTypeScript7
-		? new (require("typescript7/sync").API)({ cwd: directory })
-		: undefined;
+	const api = new (require("typescript7/sync").API)({ cwd: directory });
 	/** @type {Set<string>} */
 	const names = new Set();
 	/** @type {Map<string, number>} */
@@ -496,11 +422,10 @@ const collectTypeScriptLibs = () => {
 				if (known === undefined || known > edition) editions.set(key, edition);
 			};
 			const text = fs.readFileSync(path.join(directory, file), "utf8");
-			if (api) readLibFileWithTypeScript7(api, file, text, declare);
-			else readLibFile(file, text, declare);
+			readLibFile(api, file, text, declare);
 		}
 	} finally {
-		if (api) api.close();
+		api.close();
 	}
 	return (typeScriptLibs = { names, editions });
 };
@@ -1930,94 +1855,45 @@ const FIELD_GOAL_SUPPLEMENT = {
 };
 
 /**
- * The part of a TypeScript API `collectFieldGoals` parses with, typed as TypeScript 6's.
- * @typedef {object} FieldGoalsSyntax
- * @property {Pick<typeof import("typescript"), "isArrayTypeNode" | "isIndexedAccessTypeNode" | "isInterfaceDeclaration" | "isLiteralTypeNode" | "isParenthesizedTypeNode" | "isPropertySignature" | "isStringLiteral" | "isTypeAliasDeclaration" | "isTypeReferenceNode" | "isUnionTypeNode">} is the type guards
- * @property {typeof import("typescript").SyntaxKind} SyntaxKind the node kinds, whose values differ between versions
- * @property {(fileName: string, text: string) => import("typescript").SourceFile} parse parses a file, with parent pointers
- * @property {() => void} close releases the parser
- */
-
-/**
- * TypeScript 6's or, with `WEBPACK_TOOLING_TYPESCRIPT=7`, TypeScript 7.1's syntax API.
- * TODO when every tooling script runs on TypeScript 7.1: keep only 7.1's, typed as its own.
- * @returns {FieldGoalsSyntax} the API
- */
-const fieldGoalsSyntax = () => {
-	if (!useTypeScript7) {
-		const ts = require("typescript");
-
-		return {
-			is: ts,
-			SyntaxKind: ts.SyntaxKind,
-			parse: (fileName, text) =>
-				ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true),
-			close: () => {}
-		};
-	}
-
-	const is = require("typescript7/ast/is");
-	const { SyntaxKind } = require("typescript7/ast");
-
-	const api = new (require("typescript7/sync").API)({
-		cwd: path.resolve(__dirname, "..")
-	});
-	// WHY: `unknown` bridges two declarations of the same nodes, which TypeScript
-	// cannot compare; every field `readFieldGoals` reads means the same in both,
-	// except the optional member's `?`, which `isOptional` reads either way.
-	return /** @type {FieldGoalsSyntax} */ (
-		/** @type {unknown} */ ({
-			is: { ...is, isPropertySignature: is.isPropertySignatureDeclaration },
-			SyntaxKind,
-			parse: (/** @type {string} */ fileName, /** @type {string} */ text) =>
-				api.createSourceFile(fileName, text).sourceFile,
-			close: () => api.close()
-		})
-	);
-};
-
-/**
- * @param {import("typescript").PropertySignature} member a member of an interface
- * @returns {boolean} whether it is optional: TypeScript 6 holds its `?` in `questionToken`, 7.1 in `postfixToken`
- */
-const isOptional = (member) =>
-	Boolean(
-		member.questionToken ||
-		/** @type {import("typescript").PropertySignature & { postfixToken?: import("typescript").QuestionToken }} */ (
-			member
-		).postfixToken
-	);
-
-/**
  * Each node type's node and list fields as `name:goal:set`, `goal?` where the
  * field may hold no node: what text written into the field is parsed as, and
  * the index in `types` of the node types it holds. Read off `@types/estree`.
  * @returns {{ goals: Record<string, string>, types: string[] }} the goals by node type, and the type sets they index
  */
 const collectFieldGoals = () => {
-	const { is, SyntaxKind, parse, close } = fieldGoalsSyntax();
+	const api = new (require("typescript7/sync").API)({
+		cwd: path.resolve(__dirname, "..")
+	});
 	try {
-		return readFieldGoals(is, SyntaxKind, parse);
+		return readFieldGoals(api);
 	} finally {
-		close();
+		api.close();
 	}
 };
 
 /**
- * `collectFieldGoals` on a given syntax API.
- * @param {FieldGoalsSyntax["is"]} is the type guards
- * @param {FieldGoalsSyntax["SyntaxKind"]} SyntaxKind the node kinds
- * @param {FieldGoalsSyntax["parse"]} parse parses a file
+ * `collectFieldGoals` with an open API client.
+ * @param {import("typescript7/sync").API} api a TypeScript API client
  * @returns {{ goals: Record<string, string>, types: string[] }} the goals by node type, and the type sets they index
  */
-const readFieldGoals = (is, SyntaxKind, parse) => {
+const readFieldGoals = (api) => {
+	const is = require("typescript7/ast/is");
+	const { SyntaxKind } = require("typescript7/ast");
+
+	/**
+	 * @param {string} fileName the file's name
+	 * @param {string} text its source
+	 * @returns {import("typescript7/ast").SourceFile} it parsed
+	 */
+	const parse = (fileName, text) =>
+		api.createSourceFile(fileName, text).sourceFile;
 	const file = require.resolve("@types/estree/index.d.ts");
 	const source = parse(file, fs.readFileSync(file, "utf8"));
-	/** @type {Map<string, import("typescript").InterfaceDeclaration>} */
+	/** @type {Map<string, import("typescript7/ast").InterfaceDeclaration>} */
 	const interfaces = new Map();
-	/** @type {Map<string, import("typescript").InterfaceDeclaration>} */
+	/** @type {Map<string, import("typescript7/ast").InterfaceDeclaration>} */
 	const byType = new Map();
-	/** @type {Map<string, import("typescript").TypeNode>} */
+	/** @type {Map<string, import("typescript7/ast").TypeNode>} */
 	const aliases = new Map();
 	for (const statement of source.statements) {
 		if (is.isTypeAliasDeclaration(statement)) {
@@ -2027,7 +1903,7 @@ const readFieldGoals = (is, SyntaxKind, parse) => {
 		interfaces.set(statement.name.text, statement);
 		for (const member of statement.members) {
 			if (
-				is.isPropertySignature(member) &&
+				is.isPropertySignatureDeclaration(member) &&
 				member.name.getText() === "type" &&
 				member.type !== undefined &&
 				is.isLiteralTypeNode(member.type) &&
@@ -2038,15 +1914,14 @@ const readFieldGoals = (is, SyntaxKind, parse) => {
 		}
 	}
 	/**
-	 * @param {import("typescript").InterfaceDeclaration | undefined} declaration an interface
-	 * @param {Map<string, import("typescript").PropertySignature>} properties what it holds so far
-	 * @returns {Map<string, import("typescript").PropertySignature>} its properties, inherited ones included
+	 * @param {import("typescript7/ast").InterfaceDeclaration | undefined} declaration an interface
+	 * @param {Map<string, import("typescript7/ast").PropertySignatureDeclaration>} properties what it holds so far
+	 * @returns {Map<string, import("typescript7/ast").PropertySignatureDeclaration>} its properties, inherited ones included
 	 */
 	const propertiesOf = (declaration, properties = new Map()) => {
 		if (declaration === undefined) return properties;
 		for (const clause of declaration.heritageClauses || []) {
 			for (const base of clause.types) {
-				// TypeScript 6 parses a base as an expression, 7.1 as a type reference;
 				// `Omit<BlockStatement, "type">` inherits from its first argument.
 				const head = base.getText().replace(/\s*<[^]*$/, "");
 				const name =
@@ -2057,14 +1932,14 @@ const readFieldGoals = (is, SyntaxKind, parse) => {
 			}
 		}
 		for (const member of declaration.members) {
-			if (is.isPropertySignature(member)) {
+			if (is.isPropertySignatureDeclaration(member)) {
 				properties.set(member.name.getText(), member);
 			}
 		}
 		return properties;
 	};
 	/**
-	 * @param {import("typescript").TypeNode} type a property's type
+	 * @param {import("typescript7/ast").TypeNode} type a property's type
 	 * @param {{ names: string[], nullable: boolean }} into the names read so far
 	 * @returns {{ names: string[], nullable: boolean }} the type names it unites, and whether null is one
 	 */
@@ -2093,7 +1968,7 @@ const readFieldGoals = (is, SyntaxKind, parse) => {
 		return into;
 	};
 	/**
-	 * @param {import("typescript").TypeNode} type a type
+	 * @param {import("typescript7/ast").TypeNode} type a type
 	 * @param {Set<string>} into the node types read so far
 	 * @returns {Set<string>} the ESTree node types it names, aliases and maps expanded
 	 */
@@ -2138,7 +2013,7 @@ const readFieldGoals = (is, SyntaxKind, parse) => {
 	const typeSetOf = (key) => {
 		const names = [
 			...nodeTypesOf(
-				/** @type {import("typescript").TypeAliasDeclaration} */ (
+				/** @type {import("typescript7/ast").TypeAliasDeclaration} */ (
 					parse("field.ts", `type T = ${key};`).statements[0]
 				).type,
 				new Set()
@@ -2171,7 +2046,10 @@ const readFieldGoals = (is, SyntaxKind, parse) => {
 			} else {
 				const read = readTypes(property.type, { names: [], nullable: false });
 				key = read.names.sort().join("|");
-				nullable = read.nullable || isOptional(property);
+				nullable =
+					read.nullable ||
+					(property.postfixToken !== undefined &&
+						property.postfixToken.kind === SyntaxKind.QuestionToken);
 			}
 			// A field that never holds a node takes no text and no type.
 			const goal = key === "" ? "none" : FIELD_GOAL_BY_TYPES[key];
