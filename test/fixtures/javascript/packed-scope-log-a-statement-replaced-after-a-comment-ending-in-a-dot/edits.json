@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				12,
+				20,
+				"exports.U"
+			]
+		],
+		"why": "a statement replaced after a comment ending in a dot"
+	}
+]

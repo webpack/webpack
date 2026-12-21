@@ -39,3 +39,9 @@ warning[0,13]:expected-doctype-but-got-start-tag
 ```
 <p class='x'>  a  </p>
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<p class=x>  a  
+```

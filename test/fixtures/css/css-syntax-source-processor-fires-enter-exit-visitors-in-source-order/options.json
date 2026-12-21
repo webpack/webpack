@@ -1,5 +1,16 @@
 [
 	{
 		"visit": true
+	},
+	{
+		"visit": {
+			"types": [
+				"QualifiedRule",
+				"Declaration"
+			],
+			"fields": [
+				"name"
+			]
+		}
 	}
 ]

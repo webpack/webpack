@@ -6,5 +6,23 @@
 	{
 		"recurseBlocks": true,
 		"visit": true
+	},
+	{
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule"
+			]
+		},
+		"recurseBlocks": false
+	},
+	{
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule"
+			]
+		},
+		"recurseBlocks": true
 	}
 ]

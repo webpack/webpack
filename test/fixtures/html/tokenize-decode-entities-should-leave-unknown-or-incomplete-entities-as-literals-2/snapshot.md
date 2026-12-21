@@ -25,3 +25,15 @@ warning[2,3]:absence-of-digits-in-numeric-character-reference warning[0,3]:expec
 ```
 &#;
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&#;"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&#;"}
+```

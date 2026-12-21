@@ -1309,6 +1309,7 @@ const visitorsOf = (spec, enums, log) => {
 						action.do === "replace"
 							? [/** @type {string} */ (action.with)]
 							: (action.args || []).map((one) => argumentOf(one, path, enums));
+					// `unknown`: the method is named in JSON, on any language's path
 					const put =
 						/** @type {Record<string, (...given: FixtureExport[]) => number[] | void>} */ (
 							/** @type {unknown} */ (path)

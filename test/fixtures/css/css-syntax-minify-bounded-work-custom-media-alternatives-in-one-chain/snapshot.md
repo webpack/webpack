@@ -57,3 +57,14 @@ length 10635, sha256 182b3dafffc573eb
 …
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa){a{top:0}}
 ```
+
+## prints {"print":"cssMinify","customMedia":true}: code
+
+```
+length 1068340, sha256 db1a0eec63783eef
+@custom-media --m0 (color),(monochrome);@custom-media --m1 (color),(monochrome);@custom-media --m2 (color),(monochrome);@custom-media --m3 (color),(monochrome);@custom-media --m4 (color),(monochrome);
+…
+AwC,wCAAwC,yCAAyC,yCAAyC,ykwgCAAg6T"}
+── warnings
+CSS minification: writing every @custom-media and @custom-selector name out would grow the stylesheet past its size bound, so some are left as written
+```

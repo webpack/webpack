@@ -4,5 +4,8 @@
 		"minimizer": {
 			"asset": "a.svg"
 		}
+	},
+	{
+		"print": "xmlMinify"
 	}
 ]

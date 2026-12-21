@@ -57,3 +57,46 @@ a{b:x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x 
 …
  x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x }
 ```
+
+## prints {"visit":{"types":["Ident"]}}: visits
+
+```
+length 1848927, sha256 1f92dcb0b31a8511
+Ident[0,1]
+/Ident
+Ident[4,5]
+/Ident
+Ident[6,7]
+/Ident
+Ident[8,9]
+/Ident
+Ident[10,11]
+/Ident
+Ident[12,13]
+/Ident
+Ident[14,15]
+/Ident
+Ident[16,17]
+/Ident
+Ident[18,19]
+/Ident
+Ident[20,21]
+/Ident
+Ident[22
+…
+dent
+Ident[139990,139991]
+/Ident
+Ident[139992,139993]
+/Ident
+Ident[139994,139995]
+/Ident
+Ident[139996,139997]
+/Ident
+Ident[139998,139999]
+/Ident
+Ident[140000,140001]
+/Ident
+Ident[140002,140003]
+/Ident
+```

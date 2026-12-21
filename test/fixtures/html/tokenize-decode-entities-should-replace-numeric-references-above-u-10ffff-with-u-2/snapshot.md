@@ -31,3 +31,15 @@ warning[0,10]:character-reference-outside-unicode-range warning[0,10]:expected-d
 ```
 �
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"�","map":[0,10]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"�","map":[0,10]}
+```

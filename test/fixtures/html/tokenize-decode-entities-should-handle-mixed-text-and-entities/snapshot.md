@@ -31,3 +31,15 @@ foo &amp; bar &#x41; baz
 ```
 foo & bar A baz
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"foo & bar A baz","map":[0,1,2,3,4,9,10,11,12,13,14,20,21,22,23,24]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"foo & bar A baz","map":[0,1,2,3,4,9,10,11,12,13,14,20,21,22,23,24]}
+```

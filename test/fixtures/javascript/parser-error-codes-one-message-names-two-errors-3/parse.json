@@ -1,0 +1,12 @@
+[
+	{
+		"options": {
+			"sourceType": "module"
+		}
+	},
+	{
+		"options": {
+			"sourceType": "script"
+		}
+	}
+]

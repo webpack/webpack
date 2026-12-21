@@ -97,3 +97,51 @@ Element[15,19] source="<p>x" !insert: html syntax: an Element's childNodes hold 
 Doctype[0,15] source="<!DOCTYPE html>"
 Text[18,19] source="x" !insert: html syntax: a Document's childNodes hold no Text
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Doctype"],"exit":false,"fields":["textOf:publicId"],"at":[{"type":"Doctype","do":"setText","args":[{"Part":"publicId"},"-//W3C//DTD"]}]}}: code
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD"><p>x</p>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Doctype"],"exit":false,"fields":["textOf:publicId"],"at":[{"type":"Doctype","do":"setText","args":[{"Part":"publicId"},"-//W3C//DTD"]}]}}: visits
+
+```
+Doctype[0,15] textOf:publicId=null !setText
+```
+
+## prints {"mode":"minify","visit":{"types":["Doctype"],"exit":false,"fields":["textOf:publicId"],"at":[{"type":"Doctype","do":"setText","args":[{"Part":"publicId"},"-//W3C//DTD"]}]}}: code
+
+```
+<!doctype html PUBLIC "-//W3C//DTD"><p>x
+```
+
+## prints {"mode":"minify","visit":{"types":["Doctype"],"exit":false,"fields":["textOf:publicId"],"at":[{"type":"Doctype","do":"setText","args":[{"Part":"publicId"},"-//W3C//DTD"]}]}}: visits
+
+```
+Doctype[0,15] textOf:publicId=null !setText
+```
+
+## prints {"mode":"minify","visit":{"types":["Doctype"],"exit":false,"fields":["textOf:systemId"],"at":[{"type":"Doctype","do":"setName","args":["HTML"]},{"type":"Doctype","do":"setText","args":[{"Part":"systemId"},"about:legacy-compat"]},{"type":"Doctype","do":"setText","args":[{"Part":"publicId"},"a\"b"]}]}}: code
+
+```
+<!doctype html PUBLIC 'a"b' "about:legacy-compat"><p>x
+```
+
+## prints {"mode":"minify","visit":{"types":["Doctype"],"exit":false,"fields":["textOf:systemId"],"at":[{"type":"Doctype","do":"setName","args":["HTML"]},{"type":"Doctype","do":"setText","args":[{"Part":"systemId"},"about:legacy-compat"]},{"type":"Doctype","do":"setText","args":[{"Part":"publicId"},"a\"b"]}]}}: visits
+
+```
+Doctype[0,15] textOf:systemId=null !setName !setText !setText
+```
+
+## prints {"mode":"minify","visit":{"types":["Doctype"],"exit":false,"at":[{"type":"Doctype","do":"setText","args":[{"Part":"systemId"},"s"]}]}}: code
+
+```
+<!doctype html SYSTEM "s"><p>x
+```
+
+## prints {"mode":"minify","visit":{"types":["Doctype"],"exit":false,"at":[{"type":"Doctype","do":"setText","args":[{"Part":"systemId"},"s"]}]}}: visits
+
+```
+Doctype[0,15] !setText
+```

@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				8,
+				8,
+				"a: b"
+			]
+		],
+		"refused": true,
+		"why": "a pattern's shorthand turned into `key: value`"
+	}
+]

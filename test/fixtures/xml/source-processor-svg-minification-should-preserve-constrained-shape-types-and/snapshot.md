@@ -25,3 +25,15 @@ Document[0,138]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><metadata><line x1="10" y1="20" x2="10" y2="30"/></metadata><polyline points="10 20 10 30"/></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","convertSvgShapes":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><metadata><path d="M10 20V30"/></metadata><path d="M10 20V30"/></svg>
+```
+
+## prints {"xml":true,"mode":"minify","convertSvgShapes":true,"sortAttributes":true,"removeSvgMetadata":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M10 20V30"/></svg>
+```

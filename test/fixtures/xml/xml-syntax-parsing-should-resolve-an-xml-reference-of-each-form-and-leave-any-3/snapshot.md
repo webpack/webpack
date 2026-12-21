@@ -15,3 +15,9 @@ Document[0,30]
 ```
 &#65;&#x41;&#x6a;&#x6A;&#0065;
 ```
+
+## parses {"entry":"decodeXmlEntities"}: answer
+
+```
+"AAjjA"
+```

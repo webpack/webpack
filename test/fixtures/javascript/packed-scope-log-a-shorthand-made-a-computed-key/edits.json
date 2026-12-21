@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				40,
+				48,
+				"[\"__proto__\"]: y"
+			]
+		],
+		"why": "a shorthand made a computed key"
+	}
+]

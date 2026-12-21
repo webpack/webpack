@@ -96,3 +96,21 @@ Document[0,573]
 </svg>
 
 ```
+
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"renderEmbeddedSource":"offers"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" onload="  long ( )  " onclick="x"><script type="text/plain"> data ( ) </script><script type="module"> import ( "a" ) </script><svg:script> prefixed ( ) </svg:script><script xlink:href="external.js" xmlns:xlink="http://www.w3.org/1999/xlink"> kept ( ) </script><script>  </script><animate onbegin=" begun ( ) " onfoo=" not ( a , handler ) "/><rect onclick=" pick ( 'a' , &quot;b&quot; ) "/><data xmlns="urn:data" onload=" not ( svg ) "><script> other ( ) </script></data></svg>
+```
+
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:"  long ( )  " javascript/event-handler:"x" javascript/module:" import ( \"a\" ) " javascript/script:" prefixed ( ) " javascript/event-handler:" begun ( ) " javascript/event-handler:" pick ( 'a' , \"b\" ) "
+```
+
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"renderEmbeddedSource":{"name":"answers","options":{"javascript":"JS"}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" onload="JS" onclick="x"><script type="text/plain"> data ( ) </script><script type="module">JS</script><svg:script>JS</svg:script><script xlink:href="external.js" xmlns:xlink="http://www.w3.org/1999/xlink"> kept ( ) </script><script>  </script><animate onbegin="JS" onfoo=" not ( a , handler ) "/><rect onclick="JS"/><data xmlns="urn:data" onload=" not ( svg ) "><script> other ( ) </script></data></svg>
+```

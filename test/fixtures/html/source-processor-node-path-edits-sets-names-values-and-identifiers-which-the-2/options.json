@@ -203,5 +203,115 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"textOf:publicId"
+			],
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"-//W3C//DTD"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"textOf:publicId"
+			],
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"-//W3C//DTD"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"textOf:systemId"
+			],
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setName",
+					"args": [
+						"HTML"
+					]
+				},
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "systemId"
+						},
+						"about:legacy-compat"
+					]
+				},
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"a\"b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "systemId"
+						},
+						"s"
+					]
+				}
+			]
+		}
 	}
 ]

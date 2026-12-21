@@ -37,3 +37,19 @@ Program[0,33] sourceType="module"
         local: Identifier[29,30] name="d"
         exported: Identifier[29,30] name="d"
 ```
+
+## parses {"options":{"sourceType":"module","preserveParens":true,"allowImportExportEverywhere":true}}: tree
+
+```
+Program[0,33] sourceType="module"
+  body[0]: VariableDeclaration[0,6] kind="let"
+    declarations: VariableDeclarator[4,5]
+      id: Identifier[4,5] name="d"
+  body[1]: ForOfStatement[7,33]
+    left: Identifier[12,13] name="d"
+    right: Identifier[17,18] name="e"
+    body: ExportNamedDeclaration[20,33]
+      specifiers: ExportSpecifier[29,30]
+        local: Identifier[29,30] name="d"
+        exported: Identifier[29,30] name="d"
+```

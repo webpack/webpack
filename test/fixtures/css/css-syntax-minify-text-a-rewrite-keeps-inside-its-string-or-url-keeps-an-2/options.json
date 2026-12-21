@@ -1,0 +1,12 @@
+[
+	{
+		"print": "processAsync",
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"chrome 100"
+			]
+		},
+		"renderEmbeddedSource": "as-written"
+	}
+]

@@ -50,3 +50,15 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>x<style>a{}</style><div style="color:"></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
 ```
+
+## prints {"mode":"minify","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<p>x</p><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
+```
+
+## prints {"print":"processAsync","mode":"minify","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<p>x</p><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
+```

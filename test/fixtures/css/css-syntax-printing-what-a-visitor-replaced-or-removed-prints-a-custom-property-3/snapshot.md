@@ -42,3 +42,19 @@ a{--x:a,b c;b:x}
 ```
 a{--x: a, b c;b:x}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Comma","Whitespace"],"exit":false,"at":[{"type":"Comma","do":"replace","with":" / "},{"type":"Whitespace","do":"remove"}]}}: code
+
+```
+a{--x:a / bc;b:x}
+```
+
+## prints {"mode":"minify","visit":{"types":["Comma","Whitespace"],"exit":false,"at":[{"type":"Comma","do":"replace","with":" / "},{"type":"Whitespace","do":"remove"}]}}: visits
+
+```
+Comma[8,9] !replace
+Whitespace[18,19]
+Whitespace[20,21]
+Whitespace[9,10] !remove
+Whitespace[11,12] !remove
+```

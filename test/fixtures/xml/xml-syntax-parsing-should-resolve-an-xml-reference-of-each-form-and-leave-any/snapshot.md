@@ -15,3 +15,9 @@ Document[0,25]
 ```
 &lt;&gt;&amp;&quot;&apos;
 ```
+
+## parses {"entry":"decodeXmlEntities"}: answer
+
+```
+"<>&\"'"
+```

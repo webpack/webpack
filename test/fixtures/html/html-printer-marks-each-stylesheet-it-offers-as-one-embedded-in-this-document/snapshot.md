@@ -46,3 +46,27 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a{b:c}</style><p style="b:c"></p><link rel=stylesheet href="data:text/css,a{b:c}">
 ```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<style>a{b:c}</style><p style=b:c></p><link rel=stylesheet href=data:text/css,a{b:c}>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"a{b:c}" css/block-contents:"b:c" css:"a{b:c}"
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<style>a{b:c}</style><p style=b:c></p><link rel=stylesheet href=data:text/css,a{b:c}>
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"a{b:c}" css/block-contents:"b:c" css:"a{b:c}"
+```

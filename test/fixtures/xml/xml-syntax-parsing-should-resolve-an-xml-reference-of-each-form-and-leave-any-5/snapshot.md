@@ -15,3 +15,9 @@ Document[0,94]
 ```
 &#x110000;&#1114112;&#xFFFFFFFFFFFFFFFFFFFFFFFF;&#99999999999999999999999;&#0;&#xD800;&#65534;
 ```
+
+## parses {"entry":"decodeXmlEntities"}: answer
+
+```
+"�������"
+```

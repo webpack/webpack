@@ -38,3 +38,11 @@ a {
 }
 
 ```
+
+## prints {"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
+
+```
+a{color:red}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["a {\n\tcolor: red;\n}\n"],"names":[],"mappings":"AAAA"}
+```

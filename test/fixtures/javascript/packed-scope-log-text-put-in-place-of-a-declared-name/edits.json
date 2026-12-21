@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				8,
+				12,
+				"/* value */ \"U\": v"
+			]
+		],
+		"refused": true,
+		"why": "text put in place of a declared name"
+	}
+]

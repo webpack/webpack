@@ -31,3 +31,15 @@ warning[4,5]:missing-semicolon-after-character-reference warning[0,8]:expected-d
 ```
 ¬pre;
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"¬pre;","map":[0,0,0,0,0,8]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&notpre;"}
+```

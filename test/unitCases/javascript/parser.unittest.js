@@ -33,14 +33,11 @@ const { fixture, fixtures } = require("../../helpers/fixture");
 /* eslint-disable no-template-curly-in-string */
 
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 const acorn = require("acorn");
 const JavascriptParser = require("../../../lib/javascript/JavascriptParser");
 const { estree, parse, plain } = require("../../helpers/javascriptParse");
 const { Parser } = require("../../../lib/javascript/syntax-parser");
-
-const { reportable } = require("../../../tooling/compare-js-tools");
 
 /**
  * @param {string} code source code the parser mapped
@@ -988,43 +985,6 @@ describe("Parser", () => {
 			}
 		});
 
-		it("reads numbers like acorn", () => {
-			const {
-				parser,
-				toEstreeObject
-			} = require("../../../lib/javascript/syntax");
-			const source = fixture(
-				"javascript",
-				"parser-helpers-reads-numbers-like-acorn"
-			);
-			const program = /** @type {import("estree").Program} */ (
-				toEstreeObject(parser.parseProgram(source, 0, { sourceType: "script" }))
-			);
-			/**
-			 * @param {import("estree").Program} tree a program of expression statements
-			 * @returns {import("estree").Literal["value"][]} each statement's literal value
-			 */
-			const values = (tree) =>
-				tree.body.map(
-					(statement) =>
-						/** @type {import("estree").Literal} */ (
-							/** @type {import("estree").ExpressionStatement} */ (statement)
-								.expression
-						).value
-				);
-			expect(values(program)).toEqual([8, 511, 1000, 1000.5]);
-			expect(values(program)).toEqual(
-				values(
-					/** @type {import("estree").Program} */ (
-						acorn.parse(source, {
-							ecmaVersion: "latest",
-							sourceType: "script"
-						})
-					)
-				)
-			);
-		});
-
 		it("exposes acorn's token tables", () => {
 			expect(Object.keys(tokTypes).sort()).toEqual(
 				Object.keys(acornPort.tokTypes).sort()
@@ -1204,8 +1164,7 @@ describe("SyntaxTree", () => {
 			LEGACY_ASSERT_ATTRIBUTES,
 			lazyObjectOfSource,
 			parseProgram,
-			takeParsedTree,
-			toEstreeObject
+			takeParsedTree
 		} = require("../../../lib/javascript/syntax-parser");
 		const source = fixture(
 			"javascript",
@@ -1254,31 +1213,6 @@ describe("SyntaxTree", () => {
 				lazyObjectOfSource(pinned, first)
 			).source.value
 		).toBe("./a");
-	});
-
-	it("marks legacy assert on an export-all declaration", () => {
-		const { parseProgram, takeParsedTree } =
-			require("../../../lib/javascript/syntax").parser;
-		const program = /** @type {number} */ (
-			parseProgram(
-				fixture(
-					"javascript",
-					"syntax-tree-marks-legacy-assert-on-an-export-all"
-				),
-				0,
-				{ sourceType: "module" }
-			)
-		);
-		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
-		const declarations = [0, 1].map((index) =>
-			tree.field(index, Field.body, program)
-		);
-		expect(declarations.map((node) => tree.legacyAssert(node))).toEqual([
-			true,
-			false
-		]);
-		expect(tree.name(tree.field(0, Field.exported, declarations[1]))).toBe("b");
-		tree.release();
 	});
 
 	it("marks legacy assert on a re-export, and writes one an edition before attributes parsed", () => {
@@ -2312,13 +2246,6 @@ describe("WebpackParser writing a SyntaxTree", () => {
 		sourceType: "module",
 		preserveParens: true
 	};
-	/** @type {import("acorn").Options} */
-	const acornOptions = {
-		ecmaVersion: "latest",
-		sourceType: "module",
-		preserveParens: true
-	};
-
 	/**
 	 * @param {string} source the source
 	 * @returns {{ tree: InstanceType<typeof SyntaxTree>, program: number }} the tree and its program
@@ -2492,37 +2419,6 @@ describe("WebpackParser writing a SyntaxTree", () => {
 		}
 		expect(shared).toEqual([]);
 	});
-
-	it("writes an import or export a loop runs, where they are allowed everywhere", () => {
-		for (const source of [
-			fixture(
-				"javascript",
-				"webpack-parser-writing-a-syntax-tree-writes-an-import-or-export-a-loop-runs"
-			),
-			fixture(
-				"javascript",
-				"webpack-parser-writing-a-syntax-tree-writes-an-import-or-export-a-loop-runs-2"
-			),
-			fixture(
-				"javascript",
-				"webpack-parser-writing-a-syntax-tree-writes-an-import-or-export-a-loop-runs-3"
-			)
-		]) {
-			const everywhere = { ...options, allowImportExportEverywhere: true };
-			const tree = new SyntaxTree();
-			const program = /** @type {number} */ (
-				new WebpackParser({ ...everywhere, syntaxTree: tree }, source).parse()
-			);
-			expect(plain(tree.estree(program))).toEqual(
-				plain(
-					acorn.parse(source, {
-						...acornOptions,
-						allowImportExportEverywhere: true
-					})
-				)
-			);
-		}
-	});
 });
 
 describe("parseProgram", () => {
@@ -2640,36 +2536,6 @@ describe("parseProgram", () => {
 				)
 			)
 		).toBe("number");
-	});
-
-	it("collects comments and reports them to `onComment` in one parse", () => {
-		/** @type {import("../../../lib/javascript/syntax-parser").CollectedComment[]} */
-		const comments = [];
-		/** @type {[boolean, string, number, number][]} */
-		const reported = [];
-		parseProgram(
-			fixture(
-				"javascript",
-				"parse-program-collects-comments-and-reports-them-to-on-comment-in-one-parse"
-			),
-			0,
-			{
-				sourceType: "script",
-				comments,
-				onComment: (block, text, start, end) =>
-					reported.push([block, text, start, end])
-			}
-		);
-		expect(comments.map((comment) => comment.value)).toEqual([
-			"x",
-			" a ",
-			" c"
-		]);
-		expect(reported).toEqual([
-			[false, "x", 0, 3],
-			[true, " a ", 4, 11],
-			[false, " c", 15, 19]
-		]);
 	});
 
 	it("refuses a parse a visitor starts", () => {
@@ -2841,53 +2707,6 @@ describe("parseProgram", () => {
 	});
 
 	describe("paths only the tree's own syntax reaches", () => {
-		it("reads whitespace and a comment after an HTML-style comment", () => {
-			/** @type {import("../../../lib/javascript/syntax-parser").CollectedComment[]} */
-			const comments = [];
-			const program = /** @type {import("estree").Program} */ (
-				toEstreeObject(
-					parseProgram(
-						fixture(
-							"javascript",
-							"parser-paths-only-the-tree-s-own-syntax-reaches-reads-whitespace-and-a-comment-after-an-html-style-comment"
-						),
-						0,
-						{
-							sourceType: "script",
-							comments
-						}
-					)
-				)
-			);
-			expect(comments.map((comment) => [comment.type, comment.value])).toEqual([
-				["Line", " x"],
-				["Block", " c "]
-			]);
-			expect(program.body).toHaveLength(1);
-		});
-
-		it("reports each parenthesized binding an arrow's parameters hold", () => {
-			/** @type {[string, number, string][]} */
-			const errors = [];
-			parseProgram(
-				fixture(
-					"javascript",
-					"parser-paths-only-the-tree-s-own-syntax-reaches-reports-each-parenthesized-binding-an-arrow-s-parameters-hold"
-				),
-				0,
-				{
-					preserveParens: true,
-					parseError: (input, code, start, end, severity) => {
-						errors.push([code, start, severity]);
-					}
-				}
-			);
-			expect(errors).toEqual([
-				["invalid-parenthesized-assignment", 2, "warning"],
-				["invalid-parenthesized-assignment", 7, "warning"]
-			]);
-		});
-
 		it("logs the scope of a block holding an import", () => {
 			const { ScopeLog } = require("../../../lib/javascript/syntax-parser");
 			const scopes = new ScopeLog();
@@ -3390,8 +3209,7 @@ describe("fromEstreeObject", () => {
 });
 
 describe("parseProgram and parse beside the fast paths", () => {
-	const { parseProgram, toEstreeObject } =
-		require("../../../lib/javascript/syntax").parser;
+	const { parseProgram } = require("../../../lib/javascript/syntax").parser;
 
 	it("should throw an error it could go on past where no `parseError` takes it", () => {
 		expect(() =>
@@ -3408,35 +3226,7 @@ describe("parseProgram and parse beside the fast paths", () => {
 });
 
 describe("parse error codes — one message naming two errors", () => {
-	const {
-		parseErrorCode,
-		parseProgram
-	} = require("../../../lib/javascript/syntax-parser");
-
-	it.each([
-		["", "strict-octal-literal", "module"],
-		["-2", "invalid-or-missing-exponent", "module"],
-		["-3", "await-binding-identifier-in-static-block", "module"],
-		["-4", "arguments-in-class", "module"],
-		["-5", "invalid-or-missing-exponent", "script"]
-	])(
-		"reports the code of the error raised (%s)",
-		(suffix, expected, sourceType) => {
-			const source = fixture(
-				"javascript",
-				`parser-error-codes-one-message-names-two-errors${suffix}`
-			);
-			/** @type {string[]} */
-			const codes = [];
-			parseProgram(source, 0, {
-				sourceType: /** @type {"module" | "script"} */ (sourceType),
-				parseError: (input, code) => {
-					codes.push(code);
-				}
-			});
-			expect(codes[0]).toBe(expected);
-		}
-	);
+	const { parseErrorCode } = require("../../../lib/javascript/syntax-parser");
 
 	it("reads a message alone as the error its position cannot tell apart", () => {
 		expect(parseErrorCode("Invalid number (1:0)")).toBe(

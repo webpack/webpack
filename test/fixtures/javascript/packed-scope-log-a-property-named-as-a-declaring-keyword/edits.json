@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				42,
+				48,
+				"_a__WEBPACK_IMPORTED_MODULE_0__.a.class"
+			]
+		],
+		"why": "a property named as a declaring keyword"
+	}
+]

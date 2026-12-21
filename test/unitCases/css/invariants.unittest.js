@@ -499,6 +499,10 @@ describe("CSS syntax — invariants", () => {
 				for (const report of agreed || []) {
 					findings.push({ label: name, preset: "parse", report });
 				}
+				const skipped = unlessOverflow(() => syntax.skipReports(source));
+				for (const report of Array.isArray(skipped) ? skipped : []) {
+					findings.push({ label: name, preset: "parse", report });
+				}
 				// Without css-tree nothing is compared, so no difference is excused; a
 				// fixture marking no set answers no `behavior` entry, so it is stale here.
 				const reachable = expected.filter(

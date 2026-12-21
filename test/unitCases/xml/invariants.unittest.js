@@ -5,7 +5,10 @@ const {
 	compressionPlugin,
 	parser
 } = require("../../../lib/html/syntax");
-const { parseHtml } = require("../../../lib/html/syntax-parser");
+const {
+	decodeXmlEntities,
+	parseHtml
+} = require("../../../lib/html/syntax-parser");
 const {
 	declaresPrint,
 	fixtures,
@@ -83,6 +86,9 @@ const ENTRIES = {
 				["errors", errors.join(" ")]
 			];
 		}
+	},
+	decodeXmlEntities: {
+		read: (source) => [["answer", JSON.stringify(decodeXmlEntities(source))]]
 	},
 	tokenizeXml: {
 		records: true,

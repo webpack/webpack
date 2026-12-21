@@ -11,5 +11,17 @@
 				}
 			}
 		}
+	},
+	{
+		"mode": "minify",
+		"transforms": {
+			"normalizeAttributeQuotes": false
+		},
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css": "content:\"'\""
+			}
+		}
 	}
 ]

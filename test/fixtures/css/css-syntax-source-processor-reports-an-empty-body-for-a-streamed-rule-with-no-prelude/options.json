@@ -1,0 +1,12 @@
+[
+	{
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"fields": [
+				"fieldCount:declarations"
+			]
+		}
+	}
+]

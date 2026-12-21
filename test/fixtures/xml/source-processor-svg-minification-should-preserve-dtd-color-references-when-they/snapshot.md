@@ -21,3 +21,15 @@ Document[0,132]
 ```
 <!DOCTYPE svg [<!ENTITY c "lightgoldenrodyellow">]><svg xmlns="http://www.w3.org/2000/svg" fill="&c;"><path stroke="#ff0000"/></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"xmlQuote":"'","renderEmbeddedSource":"builtin"}: code
+
+```
+<!DOCTYPE svg [<!ENTITY c "lightgoldenrodyellow">]><svg xmlns='http://www.w3.org/2000/svg' fill="&c;"><path stroke='red'/></svg>
+```
+
+## prints {"print":"processAsync","xml":true,"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"xmlQuote":"'","renderEmbeddedSource":"builtin"}: code
+
+```
+<!DOCTYPE svg [<!ENTITY c "lightgoldenrodyellow">]><svg xmlns='http://www.w3.org/2000/svg' fill="&c;"><path stroke='red'/></svg>
+```

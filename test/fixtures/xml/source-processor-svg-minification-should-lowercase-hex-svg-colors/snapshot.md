@@ -31,3 +31,9 @@ Document[0,125]
 <svg xmlns="http://www.w3.org/2000/svg"><path fill="#FFF" stroke="#C8102E" d="M0 0"/><path fill="#ABCDEF80" d="M0 0"/></svg>
 
 ```
+
+## prints {"xml":true,"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path fill="#fff" stroke="#c8102e" d="M0 0"/><path fill="#ABCDEF80" d="M0 0"/></svg>
+```

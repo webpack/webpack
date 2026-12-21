@@ -1,0 +1,15 @@
+[
+	{
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"fields": [
+				"source"
+			]
+		},
+		"skip": {
+			"selectorPrelude": true
+		}
+	}
+]

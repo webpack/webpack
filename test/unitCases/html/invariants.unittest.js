@@ -6,11 +6,14 @@ const {
 	parser
 } = require("../../../lib/html/syntax");
 const {
+	declaresUtf8,
+	decodeEntities,
 	parseCssUrls,
 	parseHtml,
 	parseMsapplicationTask,
 	parseSrc,
-	parseSrcset
+	parseSrcset,
+	sheetClosing
 } = require("../../../lib/html/syntax-parser");
 const {
 	answerOf,
@@ -126,6 +129,20 @@ const ENTRIES = {
 			return [["tokens", tokenLine(source, given, pos)]];
 		}
 	},
+	declaresUtf8: valueEntry(declaresUtf8),
+	decodeEntities: {
+		read: (source, options) => [
+			[
+				"answer",
+				answerOf(() =>
+					JSON.stringify(
+						decodeEntities(source, options.isAttribute === true, true)
+					)
+				)
+			]
+		]
+	},
+	sheetClosing: valueEntry(sheetClosing),
 	parseSrcset: valueEntry(parseSrcset),
 	parseSrc: valueEntry(parseSrc),
 	parseCssUrls: valueEntry(parseCssUrls),
@@ -267,9 +284,17 @@ describe("HTML syntax — invariants", () => {
 			}
 
 			it("holds its invariants", () => {
+				const skipped = unlessOverflow(() => syntax.skipReports(source));
 				expect(
 					unexplained(
-						invariantFindings(syntax, [[name, source]]),
+						[
+							...invariantFindings(syntax, [[name, source]]),
+							...(Array.isArray(skipped) ? skipped : []).map((report) => ({
+								label: name,
+								preset: "parse",
+								report
+							}))
+						],
 						// A fixture marking no set answers no `behavior` entry, so its
 						// entries are stale here.
 						behavior.length > 0

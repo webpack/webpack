@@ -1,0 +1,17 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				10,
+				""
+			],
+			[
+				11,
+				11,
+				"A"
+			]
+		],
+		"why": "a declaring keyword cut off a name holding a function"
+	}
+]

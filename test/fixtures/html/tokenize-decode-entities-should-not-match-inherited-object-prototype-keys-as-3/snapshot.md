@@ -25,3 +25,15 @@ warning[15,16]:unknown-named-character-reference warning[0,16]:expected-doctype-
 ```
 &hasOwnProperty;
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&hasOwnProperty;"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&hasOwnProperty;"}
+```

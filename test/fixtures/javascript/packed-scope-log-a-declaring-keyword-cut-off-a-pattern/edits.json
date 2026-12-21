@@ -1,0 +1,33 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				10,
+				""
+			],
+			[
+				11,
+				10,
+				"("
+			],
+			[
+				16,
+				16,
+				"A"
+			],
+			[
+				23,
+				23,
+				"C"
+			],
+			[
+				42,
+				41,
+				")"
+			]
+		],
+		"refused": true,
+		"why": "a declaring keyword cut off a pattern"
+	}
+]

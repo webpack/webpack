@@ -13,6 +13,7 @@ const {
 	compressionPlugin
 } = require("../../../lib/html/syntax");
 const {
+	A,
 	Field,
 	Namespace,
 	NodeType,
@@ -20,6 +21,7 @@ const {
 	Quote,
 	decodeEntities,
 	namespaceOf,
+	parseHtml,
 	pickTransforms,
 	tokenize
 } = require("../../../lib/html/syntax-parser");
@@ -1226,6 +1228,71 @@ const HTML_CUTS = [
 	["in a style attribute", /style="[^"]/gi]
 ];
 
+/**
+ * Each element of a document where it starts, its attributes and children. The
+ * end is left out: text a parse skips closes its element a whitespace run early.
+ * @param {string} html a document
+ * @param {import("../../../lib/html/syntax-parser").HtmlAstSkip=} skip what the parse leaves out
+ * @returns {string[]} one line per element, in document order
+ */
+const elementsOf = (html, skip) => {
+	/** @type {string[]} */
+	const out = [];
+	const pending = [parseHtml(html, 0, { skip })];
+	while (pending.length !== 0) {
+		const node = /** @type {number} */ (pending.pop());
+		const children = A.children(node);
+		if (A.type(node) === NodeType.Element) {
+			const attributes = [];
+			for (let i = 0; i < A.fieldCount(Field.attributes, node); i++) {
+				const attribute = A.field(i, Field.attributes, node);
+				attributes.push(
+					`${A.name(attribute)}[${A.start(attribute)},${A.end(attribute)}]`
+				);
+			}
+			const inner = children.filter(
+				(child) => A.type(child) === NodeType.Element
+			).length;
+			out.push(
+				`${A.name(node)}[${A.start(node)}] ${attributes.join(" ")} holding ${inner}`
+			);
+		}
+		for (let i = children.length - 1; i >= 0; i--) pending.push(children[i]);
+	}
+	return out;
+};
+
+/**
+ * Whether a parse told to skip text, comments or the doctype still builds the
+ * elements a full one does.
+ * @param {string} html a document
+ * @returns {import("./relations").Report[]} the first difference under each skip
+ */
+const skipReports = (html) => {
+	const full = elementsOf(html);
+	/** @type {import("./relations").Report[]} */
+	const reports = [];
+	for (const skip of [
+		{ text: true },
+		{ comments: true },
+		{ doctype: true },
+		{ text: true, comments: true, doctype: true }
+	]) {
+		const got = elementsOf(html, skip);
+		const length = Math.max(full.length, got.length);
+		for (let i = 0; i < length; i++) {
+			if (full[i] === got[i]) continue;
+			reports.push({
+				relation: "skip",
+				what: `${Object.keys(skip).join("+")} moves an element`,
+				repro: `    ${full[i]}\n      -> ${got[i]}`
+			});
+			break;
+		}
+	}
+	return reports;
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const invariants = {
 	printers: () =>
@@ -1268,6 +1335,7 @@ module.exports = {
 	noticeReports,
 	printerFor,
 	sameSheets,
+	skipReports,
 	sweepRespellings,
 	tokenStream
 };

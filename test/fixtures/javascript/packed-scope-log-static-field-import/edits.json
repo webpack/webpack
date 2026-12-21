@@ -1,0 +1,33 @@
+[
+	{
+		"edits": [
+			[
+				54,
+				54,
+				"_a__WEBPACK_IMPORTED_MODULE_0__.a"
+			]
+		],
+		"why": "a field's value an import made a member"
+	},
+	{
+		"edits": [
+			[
+				54,
+				54,
+				"(0,_a__WEBPACK_IMPORTED_MODULE_0__.a)"
+			]
+		],
+		"why": "a field's value an import made an indirect callee"
+	},
+	{
+		"edits": [
+			[
+				54,
+				54,
+				"f(a)"
+			]
+		],
+		"refused": true,
+		"why": "a field's value replaced by a call"
+	}
+]

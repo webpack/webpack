@@ -1,0 +1,24 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				6,
+				"0;\nfunction f() "
+			]
+		],
+		"refused": true,
+		"why": "a named function head put before a block that is no function's body"
+	},
+	{
+		"edits": [
+			[
+				0,
+				4,
+				"0;\nfunction f("
+			]
+		],
+		"refused": true,
+		"why": "a named function head put before parentheses that are no function's parameters"
+	}
+]

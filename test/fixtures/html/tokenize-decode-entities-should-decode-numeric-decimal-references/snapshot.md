@@ -31,3 +31,15 @@ warning[0,15]:expected-doctype-but-got-chars
 ```
 ABC
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"ABC","map":[0,5,10,15]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"ABC","map":[0,5,10,15]}
+```

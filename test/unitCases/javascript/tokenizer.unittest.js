@@ -1,6 +1,6 @@
 "use strict";
 
-const { fixture } = require("../../helpers/fixture");
+const { fixture, fixtures } = require("../../helpers/fixture");
 
 // cspell:ignore dgimsuy
 
@@ -49,21 +49,11 @@ describe("WebpackParser", () => {
 		it("should re-read a `/=` the tokenizer took for division as a regexp", () => {
 			// `await` and a block's `}` leave the tokenizer guessing division, but
 			// an expression belongs there, so the spec reads a regexp (acorn throws)
-			const sources = [
-				fixture(
+			for (const suffix of ["", "-2", "-3"]) {
+				const source = fixture(
 					"javascript",
-					"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the"
-				),
-				fixture(
-					"javascript",
-					"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the-2"
-				),
-				fixture(
-					"javascript",
-					"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the-3"
-				)
-			];
-			for (const source of sources) {
+					`webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the${suffix}`
+				);
 				expect(() => acorn.parse(source, { ecmaVersion: "latest" })).toThrow(
 					/Unexpected token/
 				);
@@ -327,770 +317,70 @@ const TOKENIZER_OPTION_SETS = [
 	["latest without hashbang", { ecmaVersion: "latest", allowHashBang: false }]
 ];
 
-// template sources spell `${` as text on purpose
-/* eslint-disable no-template-curly-in-string */
 /**
- * Sources by what they exercise, each tokenized under every option set: the
- * option sets cross the ecmaVersion gates (`**`, `?.`, `??=`, bigint,
- * separators, private names, template escapes, regexp flags) and the
- * locations/ranges bookkeeping.
- * @type {Record<string, string[]>}
+ * The fixtures tokenized under every option set: the sets cross the
+ * ecmaVersion gates and the locations and ranges bookkeeping.
  */
-const TOKENIZER_SOURCES = {
-	punctuators: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-10"
-		)
-	],
-	numbers: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-22"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-23"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-24"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-14"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-15"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-16"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-17"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-18"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-19"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-20"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-21"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-numbers-under-every-option-set-25"
-		)
-	],
-	strings: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-14"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-15"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-16"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-17"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-18"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-strings-under-every-option-set-19"
-		)
-	],
-	templates: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-14"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-15"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-16"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-17"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-18"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-19"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-21"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-templates-under-every-option-set-20"
-		)
-	],
-	regexps: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-18"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-14"
-		),
-		fixture(
-			"javascript",
-			"acorn-corpus-the-parser-a-build-runs-builds-acorn-s-tree-as-acorn-s-own-suite-15"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-15"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-16"
-		),
-		// syntax V8 builds whatever the edition, which acorn gates on ES2018
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-regexps-under-every-option-set-17"
-		)
-	],
-	"comments and whitespace": [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-8"
-		),
-		fixture(
-			"javascript",
-			"parser-parses-like-acorn-for-every-program-as-script-latest-150"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-14"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-comments-and-whitespace-under-every-12"
-		)
-	],
-	identifiers: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-16"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-19"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-20"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-21"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-17"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-14"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-18"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-15"
-		),
-		// words past the 12 chars WORD_CACHE holds, which `readWord` hands on
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-22"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-23"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-24"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-identifiers-under-every-option-set-25"
-		)
-	],
-	keywords: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-keywords-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-keywords-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-keywords-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-keywords-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-keywords-under-every-option-set-5"
-		)
-	],
-	// where `/` is a regexp or a division depends on the tokenizer's context
-	contexts: [
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-2"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-3"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-4"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-5"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-6"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-7"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-8"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-9"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-10"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-11"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-12"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-13"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-14"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-15"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-16"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-17"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-18"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-19"
-		),
-		// a keyword property name pushes a function context its colon pops
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-20"
-		),
-		// `yield` in a generator is an operator, so a regexp follows it
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-21"
-		),
-		fixture(
-			"javascript",
-			"parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-22"
-		)
-	]
-};
-/* eslint-enable no-template-curly-in-string */
+const TOKENIZER_FIXTURES = fixtures("javascript").filter(({ name }) =>
+	name.startsWith("parser-tokenizer-tokenizes-like-acorn-for-")
+);
 
 describe("Parser.tokenizer", () => {
-	describe("tokenizes like acorn", () => {
-		for (const [group, sources] of Object.entries(TOKENIZER_SOURCES)) {
-			it(`for ${group} under every option set`, () => {
-				/** @type {{ parser: string, source: string, options: string, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
-				const differences = [];
-				for (const source of sources) {
-					for (const [name, options] of TOKENIZER_OPTION_SETS) {
-						const theirs = tokenized(acornPort.Parser, source, options);
-						const ours = tokenized(Parser, source, options);
-						if (JSON.stringify(ours) !== JSON.stringify(theirs)) {
-							differences.push({
-								parser: "Parser",
-								source,
-								options: name,
-								ours,
-								theirs
-							});
-						}
-						// webpack's tokens hold offsets alone, so only the sets
-						// without ranges and locations can compare
-						if (options.locations || options.ranges) continue;
-						const expected =
-							/** @type {{ tokens?: PlainData[], comments: CommentFields[] }} */ (
-								theirs
-							);
-						for (const [
-							variant,
-							collect
-						] of /** @type {[string, boolean][]} */ ([
-							["comments collected", true],
-							["comments skipped", false]
-						])) {
-							const ours = tokenizedByWebpack(source, options, collect);
-							const wanted = expected.tokens
-								? {
-										tokens: expected.tokens,
-										comments: collect ? commentFields(expected.comments) : []
-									}
-								: expected;
-							if (JSON.stringify(ours) !== JSON.stringify(wanted)) {
-								differences.push({
-									parser: `WebpackParser, ${variant}`,
-									source,
-									options: name,
-									ours,
-									theirs: wanted
-								});
+	it("tokenizes like acorn under every option set", () => {
+		expect(TOKENIZER_FIXTURES.length).toBeGreaterThan(150);
+		/** @type {{ parser: string, source: string, options: string, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
+		const differences = [];
+		for (const { source } of TOKENIZER_FIXTURES) {
+			for (const [name, options] of TOKENIZER_OPTION_SETS) {
+				const theirs = tokenized(acornPort.Parser, source, options);
+				const ours = tokenized(Parser, source, options);
+				if (JSON.stringify(ours) !== JSON.stringify(theirs)) {
+					differences.push({
+						parser: "Parser",
+						source,
+						options: name,
+						ours,
+						theirs
+					});
+				}
+				// webpack's tokens hold offsets alone, so only the sets
+				// without ranges and locations can compare
+				if (options.locations || options.ranges) continue;
+				const expected =
+					/** @type {{ tokens?: PlainData[], comments: CommentFields[] }} */ (
+						theirs
+					);
+				for (const [variant, collect] of /** @type {[string, boolean][]} */ ([
+					["comments collected", true],
+					["comments skipped", false]
+				])) {
+					const ours = tokenizedByWebpack(source, options, collect);
+					const wanted = expected.tokens
+						? {
+								tokens: expected.tokens,
+								comments: collect ? commentFields(expected.comments) : []
 							}
-						}
+						: expected;
+					if (JSON.stringify(ours) !== JSON.stringify(wanted)) {
+						differences.push({
+							parser: `WebpackParser, ${variant}`,
+							source,
+							options: name,
+							ours,
+							theirs: wanted
+						});
 					}
 				}
-				expect(differences).toEqual([]);
-			});
+			}
 		}
+		expect(differences).toEqual([]);
 	});
 
 	describe("parser-decided contexts", () => {
 		it("should report the same tokens as acorn when the parser overrides a context", () => {
-			const sources = [
-				fixture(
-					"javascript",
-					"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn-3"
-				),
-				fixture(
-					"javascript",
-					"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn-4"
-				)
-			];
 			/** @type {{ source: string, options: PortOptions, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
 			const differences = [];
-			for (const source of sources) {
+			for (const { source } of TOKENIZER_FIXTURES) {
 				for (const options of /** @type {PortOptions[]} */ ([
 					{ ecmaVersion: "latest", locations: true, ranges: true },
 					{ ecmaVersion: 8 }

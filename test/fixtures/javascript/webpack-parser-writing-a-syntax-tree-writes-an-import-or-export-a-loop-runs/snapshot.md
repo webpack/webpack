@@ -32,3 +32,14 @@ Program[0,27] sourceType="module"
         local: Identifier[16,17] name="a"
       source: Literal[23,26] value="b" raw="\"b\""
 ```
+
+## parses {"options":{"sourceType":"module","preserveParens":true,"allowImportExportEverywhere":true}}: tree
+
+```
+Program[0,27] sourceType="module"
+  body: ForStatement[0,27]
+    body: ImportDeclaration[9,27]
+      specifiers: ImportDefaultSpecifier[16,17]
+        local: Identifier[16,17] name="a"
+      source: Literal[23,26] value="b" raw="\"b\""
+```

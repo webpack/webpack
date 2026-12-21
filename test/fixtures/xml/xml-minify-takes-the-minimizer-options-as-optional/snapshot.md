@@ -22,3 +22,15 @@ Document[0,12]
 ```
 <svg/>
 ```
+
+## prints {"print":"xmlMinify","minimizer":{"asset":"a.svg"}}: code
+
+```
+<svg/>
+```
+
+## prints {"print":"xmlMinify"}: code
+
+```
+<svg/>
+```

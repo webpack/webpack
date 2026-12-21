@@ -42,3 +42,9 @@ Stylesheet[0,72]
 ```
 .p{[x=")}.x{color:red}"]{background:url(data:image/svg+xml,%3Csvg/%3E)}}
 ```
+
+## prints {"print":"processAsync","mode":"minify","environment":{"browsers":["chrome 100"]},"renderEmbeddedSource":"as-written"}: code
+
+```
+.p [x=")}.x{color:red}"]{background:url(data:image/svg+xml,<svg/>)}
+```

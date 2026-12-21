@@ -25,3 +25,9 @@ warning[0,23]:expected-doctype-but-got-chars
 ```
 .a{color:#\75rl(foo"bar
 ```
+
+## parses {"entry":"sheetClosing"}: answer
+
+```
+"\")}"
+```

@@ -16,5 +16,63 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration",
+				"Ident",
+				"Dimension"
+			],
+			"exit": false,
+			"fields": [
+				"name",
+				"value"
+			],
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "setName",
+					"args": [
+						"background-color"
+					]
+				},
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "important"
+						},
+						true
+					]
+				},
+				{
+					"type": "Ident",
+					"source": "red",
+					"do": "setValue",
+					"args": [
+						"blue"
+					]
+				},
+				{
+					"type": "Dimension",
+					"do": "setValue",
+					"args": [
+						2
+					]
+				},
+				{
+					"type": "Dimension",
+					"do": "setName",
+					"args": [
+						"em"
+					]
+				}
+			]
+		}
 	}
 ]

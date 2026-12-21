@@ -1,0 +1,18 @@
+[
+	{
+		"edits": [
+			[
+				7,
+				10,
+				"/* let */ "
+			],
+			[
+				11,
+				11,
+				"b"
+			]
+		],
+		"refused": true,
+		"why": "a declaring keyword replaced by other text"
+	}
+]

@@ -35,3 +35,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a { b : c }</style><p style="b : c">x
 ```
+
+## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css":"a{b:'</style><b>x</b>'}"}}}: code
+
+```
+<style>a { b : c }</style><p style="a{b:'</style><b>x</b>'}">x
+```

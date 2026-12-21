@@ -1,0 +1,176 @@
+[
+	{
+		"edits": [],
+		"suffix": "\nvoid (c // x\r + d);\n",
+		"why": "a line comment ending at a carriage return"
+	},
+	{
+		"edits": [],
+		"prefix": "if(o(c, \"d\")) d(e, {});\n",
+		"why": "a prefix with a guarded statement"
+	},
+	{
+		"edits": [],
+		"prefix": "f(import.meta.url, c);\n",
+		"why": "a prefix with `import.meta`"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"f(() => (c))"
+			]
+		],
+		"why": "inserted text with an arrow's parenthesized body"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"f(() => (g(() => (c))))"
+			]
+		],
+		"why": "inserted text with a nested arrow"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(c ? c : 1)"
+			]
+		],
+		"why": "inserted text with a conditional expression"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"({ [\"a\"]: () => (c), ['b']: 1 })"
+			]
+		],
+		"why": "inserted text with computed string keys"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"({ ...c, d: 1, ...(e) })"
+			]
+		],
+		"why": "inserted text with a spread in an object"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"({ [c]: 1 })"
+			]
+		],
+		"why": "inserted text with a computed key reading a name"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"({ c })"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with a brace"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				";{ a: c }"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with an object after a statement"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"0;\nc: d"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with a label"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(4 / 2)"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with a division"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"\"c"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with an unclosed string"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"\"c\n\""
+			]
+		],
+		"refused": true,
+		"why": "inserted text with a line break in a string"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"/* c"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with an unclosed comment"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"`${c}`"
+			]
+		],
+		"refused": true,
+		"why": "inserted text with a template's substitution"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"c."
+			]
+		],
+		"refused": true,
+		"why": "inserted text with a trailing dot"
+	}
+]

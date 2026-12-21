@@ -70,3 +70,31 @@ Stylesheet[0,121]
 }
 
 ```
+
+## prints {"mode":"minify","map":true}: code
+
+```
+.a{color:red}.b{background:url("data:image/svg+xml,<svg>    <rect/>    </svg>")}.c{color:blue}
+```
+
+## prints {"mode":"minify","map":true}: map
+
+```
+1:0 .a{color:red} <- 1:0
+1:13 .b{background:url("data:image/svg+xml,<svg>    <rect/>    </svg>")} <- 4:0
+1:80 .c{color:blue} <- 7:0
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg/>"}},"map":true}: code
+
+```
+.a{color:red}.b{background:url(data:image/svg+xml,<svg/>)}.c{color:blue}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg/>"}},"map":true}: map
+
+```
+1:0 .a{color:red} <- 1:0
+1:13 .b{background:url(data:image/svg+xml,<svg/>)} <- 4:0
+1:58 .c{color:blue} <- 7:0
+```

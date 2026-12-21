@@ -31,3 +31,15 @@ warning[0,7]:expected-doctype-but-got-chars
 ```
 Æ
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"Æ","map":[0,7]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"Æ","map":[0,7]}
+```

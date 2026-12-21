@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				30,
+				30,
+				"...void (x)"
+			]
+		],
+		"why": "a shorthand made a spread"
+	}
+]

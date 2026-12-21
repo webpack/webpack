@@ -31,3 +31,16 @@ Stylesheet[0,15]
 ```
 @import url(x);
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+@import url(x);
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+AtRule[0,14] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/AtRule
+```

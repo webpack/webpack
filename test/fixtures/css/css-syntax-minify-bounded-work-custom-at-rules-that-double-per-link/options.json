@@ -1,0 +1,7 @@
+[
+	{
+		"print": "cssMinify",
+		"customMedia": true,
+		"customSelectors": true
+	}
+]
