@@ -1,5 +1,105 @@
 # webpack
 
+## 5.114.2
+
+### Patch Changes
+
+- Keep runtime-only CommonJS re-exports in concatenated namespace objects. (by [@alexander-akait](https://github.com/alexander-akait) in [#24255](https://github.com/webpack/webpack/pull/24255))
+
+- Add a `code` to the error and warning classes, and print it in stats output. (by [@alexander-akait](https://github.com/alexander-akait) in [#24228](https://github.com/webpack/webpack/pull/24228))
+
+- Keep a constant argument read through an alias in the JavaScript minifier. (by [@bjohansebas](https://github.com/bjohansebas) in [#24227](https://github.com/webpack/webpack/pull/24227))
+
+- Keep the value of a `const` inlined into an inlined call's argument. (by [@alexander-akait](https://github.com/alexander-akait) in [#24328](https://github.com/webpack/webpack/pull/24328))
+
+- Keep inlined functions' names and scopes clear of callers and `if`s. (by [@alexander-akait](https://github.com/alexander-akait) in [#24239](https://github.com/webpack/webpack/pull/24239))
+
+- Parenthesize a sequence the minifier prints as a nested conditional's test. (by [@aryanraj45](https://github.com/aryanraj45) in [#24250](https://github.com/webpack/webpack/pull/24250))
+
+- Fix minified `null` checks written `null` first or against an unbuilt regexp. (by [@alexander-akait](https://github.com/alexander-akait) in [#24220](https://github.com/webpack/webpack/pull/24220))
+
+- Add codes to common webpack errors and warnings. (by [@alexander-akait](https://github.com/alexander-akait) in [#24247](https://github.com/webpack/webpack/pull/24247))
+
+- Allow loaders to handle JSX in `.tsx` files with built-in TypeScript. (by [@xiaoxiaojx](https://github.com/xiaoxiaojx) in [#24256](https://github.com/webpack/webpack/pull/24256))
+
+- Add codes to more webpack errors and warnings. (by [@alexander-akait](https://github.com/alexander-akait) in [#24249](https://github.com/webpack/webpack/pull/24249))
+
+- Bundle workers imported from `node:worker_threads`. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#24232](https://github.com/webpack/webpack/pull/24232))
+
+- Report the webpack code of a wrapped error or warning. (by [@alexander-akait](https://github.com/alexander-akait) in [#24262](https://github.com/webpack/webpack/pull/24262))
+
+- Add codes to the remaining errors and warnings that had none. (by [@alexander-akait](https://github.com/alexander-akait) in [#24288](https://github.com/webpack/webpack/pull/24288))
+
+- Keep a catch-shadowed `var` bound to its catch parameter in concatenation. (by [@alexander-akait](https://github.com/alexander-akait) in [#24325](https://github.com/webpack/webpack/pull/24325))
+
+- Stop CSS minification from folding `line-height` into an invalid `font`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24241](https://github.com/webpack/webpack/pull/24241))
+
+- Preserve catch-shadowed and impure redeclared var initializers. (by [@alexander-akait](https://github.com/alexander-akait) in [#24318](https://github.com/webpack/webpack/pull/24318))
+
+- Avoid redundant semicolons after declarations when removing exports. (by [@xiaoxiaojx](https://github.com/xiaoxiaojx) in [#24253](https://github.com/webpack/webpack/pull/24253))
+
+- Reject a write through a re-exported namespace after module concatenation. (by [@alexander-akait](https://github.com/alexander-akait) in [#24261](https://github.com/webpack/webpack/pull/24261))
+
+- Fold CSS name case the same way in minify and beautify. (by [@alexander-akait](https://github.com/alexander-akait) in [#24230](https://github.com/webpack/webpack/pull/24230))
+
+- Fold const alias reads and drop unread function stores when minifying. (by [@bjohansebas](https://github.com/bjohansebas) in [#24224](https://github.com/webpack/webpack/pull/24224))
+
+- Apply `node:` built-in keys of `resolve.alias` and `resolve.fallback` to bare imports. (by [@alexander-akait](https://github.com/alexander-akait) in [#24221](https://github.com/webpack/webpack/pull/24221))
+
+- Emit classic deferred script siblings for classic HTML pages. (by [@xiaoxiaojx](https://github.com/xiaoxiaojx) in [#24294](https://github.com/webpack/webpack/pull/24294))
+
+- Skip unused JavaScript output for page-only HTML entries. (by [@xiaoxiaojx](https://github.com/xiaoxiaojx) in [#24290](https://github.com/webpack/webpack/pull/24290))
+
+- Escape quotes in chunks inlined into `<iframe srcdoc>` attributes. (by [@alexander-akait](https://github.com/alexander-akait) in [#24322](https://github.com/webpack/webpack/pull/24322))
+
+- Keep a `<script type>` the HTML minifier needs over a non-JavaScript `language`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24219](https://github.com/webpack/webpack/pull/24219))
+
+- Report modules moved off exited loader threads; keep plugin symbols on Node 10. (by [@alexander-akait](https://github.com/alexander-akait) in [#24240](https://github.com/webpack/webpack/pull/24240))
+
+- Shrink one-pass minified repeated forms, recursive functions and comparisons. (by [@alexander-akait](https://github.com/alexander-akait) in [#24226](https://github.com/webpack/webpack/pull/24226))
+
+- Keep rewritten Web App Manifest icon URLs intact after a BOM or non-ASCII text. (by [@alexander-akait](https://github.com/alexander-akait) in [#24260](https://github.com/webpack/webpack/pull/24260))
+
+- Shrink and stabilize one-pass JavaScript output and prevent late cache restores from retaining closed compilers. (by [@alexander-akait](https://github.com/alexander-akait) in [#24275](https://github.com/webpack/webpack/pull/24275))
+
+- Fix `SerializedMap` and `SerializedSet` types failing with the `esnext` lib. (by [@alexander-akait](https://github.com/alexander-akait) in [#24254](https://github.com/webpack/webpack/pull/24254))
+
+- Let `runtimeChunk.name` functions return `undefined` in the types. (by [@alexander-akait](https://github.com/alexander-akait) in [#24281](https://github.com/webpack/webpack/pull/24281))
+
+- Fix `externals.byLayer` and `SourceProcessor` option types for TypeScript 7. (by [@alexander-akait](https://github.com/alexander-akait) in [#24287](https://github.com/webpack/webpack/pull/24287))
+
+- Match `output.copy` globs as Node.js `fs.globSync` does for a `..` after `**`, for an `ignore` naming a directory above the copied files, and for symlinks to one directory. (by [@alexander-akait](https://github.com/alexander-akait) in [#24209](https://github.com/webpack/webpack/pull/24209))
+
+- Preserve Markdown automatic links and align syntax classes and beautify layout. (by [@alexander-akait](https://github.com/alexander-akait) in [#24218](https://github.com/webpack/webpack/pull/24218))
+
+- Drop unused classes whose super webpack replaced as unused when minifying. (by [@alexander-akait](https://github.com/alexander-akait) in [#24264](https://github.com/webpack/webpack/pull/24264))
+
+- Speed up watch rebuilds by reusing resolutions and postponing idle cache stores. (by [@alexander-akait](https://github.com/alexander-akait) in [#24291](https://github.com/webpack/webpack/pull/24291))
+
+- Fold reads of constant objects built from other constant objects when minifying. (by [@alexander-akait](https://github.com/alexander-akait) in [#24268](https://github.com/webpack/webpack/pull/24268))
+
+- Fold constants hoisted functions read early when minifying with `unsafe`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24273](https://github.com/webpack/webpack/pull/24273))
+
+- Read later declarations from nested functions when minifying with `unsafe`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24277](https://github.com/webpack/webpack/pull/24277))
+
+- Read the scopes each module's build parse logged when concatenating modules, so most inner module code is not parsed again. (by [@alexander-akait](https://github.com/alexander-akait) in [#24272](https://github.com/webpack/webpack/pull/24272))
+
+- Pack loader jobs into running threads when growth is refused. (by [@xiaoxiaojx](https://github.com/xiaoxiaojx) in [#24299](https://github.com/webpack/webpack/pull/24299))
+
+- Speed up JavaScript minifier analysis, naming and expression printing. (by [@aryanraj45](https://github.com/aryanraj45) in [#24229](https://github.com/webpack/webpack/pull/24229))
+
+- Speed up the JavaScript minifier on many imports, classes or chained calls. (by [@bjohansebas](https://github.com/bjohansebas) in [#24223](https://github.com/webpack/webpack/pull/24223))
+
+- Reduce repeated syntax tree searches and source map lookups during JavaScript minification. (by [@aryanraj45](https://github.com/aryanraj45) in [#24283](https://github.com/webpack/webpack/pull/24283))
+
+- Reduce the memory reserved when writing compressed filesystem cache files. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#24280](https://github.com/webpack/webpack/pull/24280))
+
+- Speed up watch rebuilds by reusing module identifiers and lowercased names. (by [@alexander-akait](https://github.com/alexander-akait) in [#24265](https://github.com/webpack/webpack/pull/24265))
+
+- Reduce memory allocated while building the chunk graph and naming chunks. (by [@alexander-akait](https://github.com/alexander-akait) in [#24295](https://github.com/webpack/webpack/pull/24295))
+
+- Preserve unquoted script attributes ending in a slash when emitting classic scripts. (by [@alexander-akait](https://github.com/alexander-akait) in [#24306](https://github.com/webpack/webpack/pull/24306))
+
 ## 5.114.1
 
 ### Patch Changes
