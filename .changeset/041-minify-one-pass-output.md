@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Shrink and stabilize one-pass JavaScript output, keeping host checks safe.
+Shrink and stabilize one-pass JavaScript output and prevent late cache restores from retaining closed compilers.
