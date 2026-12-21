@@ -14422,3 +14422,210 @@ describe("folded template bounds", () => {
 		);
 	}
 });
+describe("known unread conditional branch openers", () => {
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(`should settle the original unread branch (${sourceType})`, () => {
+			const source = fixture("javascript", "one-pass-unread-operand-call-bare");
+			const options = {
+				sourceType,
+				module: moduleGoal,
+				compress: { toplevel: true },
+				mangle: true
+			};
+			const { code } = minifyOnePass(source, options);
+			const next = minifyOnePass(code, { ...options, mangle: false }).code;
+			expect(code).not.toContain("1?");
+			expect(next).toBe(code);
+			expect(
+				minifyOnePass(code, {
+					sourceType,
+					compress: false,
+					mangle: false
+				}).code
+			).toBe(code);
+			const expected = behaviorOf(source, moduleGoal).transcript;
+			expect(typeof expected).toBe("string");
+			expect(expected).not.toBe("");
+			expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+			expect(behaviorOf(next, moduleGoal).transcript).toBe(expected);
+			expectGzipAtMost(code, moduleGoal ? 211 : 212);
+		});
+		goalTest(
+			`should retain both ordered branch effects (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const path = require("path");
+				const folder = path.join(
+					__dirname,
+					"../../fixtures/javascript/one-pass-unread-operand-call-bare"
+				);
+				const source = fs.readFileSync(
+					path.join(folder, "unread-conditional-effects.js"),
+					"utf8"
+				);
+				const invoke = fs.readFileSync(
+					path.join(folder, "unread-conditional-effects-invoke.js"),
+					"utf8"
+				);
+				const expected = behaviorOf(
+					source + "\n" + invoke,
+					moduleGoal
+				).transcript;
+				expect(typeof expected).toBe("string");
+				expect(expected).toContain("kept-true");
+				expect(expected).toContain("tail-true");
+				expect(expected).toContain("kept-false");
+				expect(expected).toContain("tail-false");
+				expect(expected).toMatch(
+					/kept-true[\s\S]*tail-true[\s\S]*kept-false[\s\S]*tail-false/
+				);
+				expect(expected).not.toContain("unreachable");
+				for (const hint of /** @type {const} */ ([undefined, false, true])) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							...(hint === undefined ? {} : { module: hint }),
+							compress: {},
+							mangle
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(next).toBe(code);
+						expect(
+							minifyOnePass(code, {
+								sourceType,
+								compress: false,
+								mangle: false
+							}).code
+						).toBe(code);
+						expect(
+							behaviorOf(code + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							behaviorOf(next + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+					}
+				}
+			}
+		);
+		goalTest(
+			`should preserve excluded frames and native errors (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const path = require("path");
+				const folder = path.join(
+					__dirname,
+					"../../fixtures/javascript/one-pass-unread-operand-call-bare"
+				);
+				const source = fs.readFileSync(
+					path.join(folder, "unread-conditional-guards.js"),
+					"utf8"
+				);
+				const invoke = fs.readFileSync(
+					path.join(folder, "unread-conditional-guards-invoke.js"),
+					"utf8"
+				);
+				const expected = behaviorOf(
+					source + "\n" + invoke,
+					moduleGoal
+				).transcript;
+				expect(typeof expected).toBe("string");
+				expect(expected).toContain("native-error");
+				expect(expected).toContain("TypeError");
+				expect(expected).toContain("coerced");
+				expect(expected).toContain("native-after");
+				expect(expected).toContain("eval");
+				expect(expected).toContain("default");
+				expect(expected).toContain("receiver-tail");
+				expect(expected).not.toContain("unreachable");
+				for (const compress of /** @type {ProcessOptions["compress"][]} */ ([
+					{},
+					{ dead_code: false },
+					{ side_effects: false },
+					{ evaluate: false },
+					{ inline: false },
+					{ reduce_vars: false },
+					false
+				])) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							module: !moduleGoal,
+							compress,
+							mangle,
+							format: { comments: /** @type {const} */ ("all") }
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(code).toContain("kept unread branch");
+						expect(
+							behaviorOf(code + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							behaviorOf(next + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "unread-guards.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+		goalTest(`should map the retained branch literal (${sourceType})`, () => {
+			const source = require("fs").readFileSync(
+				require("path").join(
+					__dirname,
+					"../../fixtures/javascript/one-pass-unread-operand-call-bare/unread-conditional-effects.js"
+				),
+				"utf8"
+			);
+			const { SourceProcessor } = require("../../../lib/javascript/syntax");
+			const {
+				TraceMap,
+				originalPositionFor
+			} = require("@jridgewell/trace-mapping");
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				sourceType,
+				module: !moduleGoal,
+				compress: {},
+				mangle: false
+			};
+			const mapped = new SourceProcessor().process(source, {
+				...options,
+				source: "unread-effects.js",
+				content: source
+			});
+			if (mapped.map === undefined) throw Error("missing unread branch map");
+			expect(mapped.code).toBe(
+				new SourceProcessor().process(source, options).code
+			);
+			expect(mapped.map.sourcesContent).toEqual([source]);
+			const anchor = '"kept-true"';
+			const before = source.slice(0, source.indexOf(anchor)).split("\n");
+			const generated = mapped.code
+				.slice(0, mapped.code.indexOf(anchor))
+				.split("\n");
+			expect(mapped.code).toContain(anchor);
+			const original = originalPositionFor(new TraceMap(mapped.map), {
+				line: generated.length,
+				column: generated[generated.length - 1].length
+			});
+			expect(original.source).toBe("unread-effects.js");
+			expect(original.line).toBe(before.length);
+			expect(original.column).toBe(before[before.length - 1].length);
+		});
+	}
+});

@@ -317,7 +317,7 @@ var r={},ok=1,i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;ok&&func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var r={},i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;["a","b"].forEach(function(t){r[t]||(r[t]=function(){return t})}),i||o.length===0&&o.needDrain&&(o.needDrain=!1,o.emit("drain")),c++,c=c||1,i&&c++,1?c+=1:(c=2,i++),c>>=1,c>=1&&i++,c++,c++,console.log(Object.keys(r),c,i,o.needDrain);
+var r={},i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;["a","b"].forEach(function(t){r[t]||(r[t]=function(){return t})}),i||o.length===0&&o.needDrain&&(o.needDrain=!1,o.emit("drain")),c++,c=c||1,i&&c++,c+=1,c>>=1,c>=1&&i++,c++,c++,console.log(Object.keys(r),c,i,o.needDrain);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
