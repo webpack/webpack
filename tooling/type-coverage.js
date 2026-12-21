@@ -13,6 +13,7 @@ const path = require("path");
 const ts = require("typescript");
 const { base, baseCounts: baseCountsFile, root } = require("./argv");
 
+const { useTypeScript7 } = require("./typescript-api");
 const createTypeScriptProgram = require("./typescript-program");
 
 /**
@@ -74,13 +75,18 @@ const mentionsAny = (typeText) =>
 
 // `hot/` is a project of its own, so its files reach only that program; the
 // tests are one too.
-/** @type {[ts.SourceFile, ts.TypeChecker, ts.Program][]} */
-const sourceFiles = [];
-for (const configName of [
+const CONFIG_NAMES = [
 	"tsconfig.json",
 	"tsconfig.hot.json",
 	"tsconfig.types.test.json"
-]) {
+];
+// TODO when every tooling script runs on TypeScript 7.1: walk with it alone.
+const typeScript7 = useTypeScript7
+	? require("./type-coverage-typescript7")(CONFIG_NAMES, mentionsAny)
+	: undefined;
+/** @type {[ts.SourceFile, ts.TypeChecker, ts.Program][]} */
+const sourceFiles = [];
+for (const configName of typeScript7 ? [] : CONFIG_NAMES) {
 	const program = createTypeScriptProgram(configName);
 	const checker = program.getTypeChecker();
 	for (const sourceFile of program.getSourceFiles()) {
@@ -125,9 +131,10 @@ const CHECKED_ONLY_DIRECTORIES = ["tooling/", "test/"];
 
 // Every file a type check compiles, relative to the root.
 const checkedFiles = new Set(
-	sourceFiles.map(([sourceFile]) =>
-		path.relative(root, sourceFile.fileName).split(path.sep).join("/")
-	)
+	(typeScript7
+		? typeScript7.fileNames
+		: sourceFiles.map(([sourceFile]) => sourceFile.fileName)
+	).map((fileName) => path.relative(root, fileName).split(path.sep).join("/"))
 );
 
 /**
@@ -1033,6 +1040,31 @@ for (const [sourceFile, typeChecker, program] of sourceFiles) {
 
 		sourceFile.forEachChild(walkNode);
 	}
+}
+
+if (typeScript7) {
+	for (const file of typeScript7.walkedFileNames) {
+		/** @type {FileReport} */
+		const rep = {
+			path: path.sep !== "/" ? file.replace(/\//g, path.sep) : file,
+			statementMap: {},
+			fnMap: {},
+			branchMap: {},
+			s: {},
+			f: {},
+			b: {}
+		};
+		coverageReport[rep.path] = rep;
+		const relativeFile = path.relative(root, file).split(path.sep).join("/");
+		const counted = isCounted(relativeFile);
+		const { identifiers, untyped } = typeScript7.walkFile(file, counted);
+		for (const [index, { start, end, typed }] of identifiers.entries()) {
+			rep.statementMap[index] = { start, end };
+			rep.s[index] = typed;
+		}
+		if (counted) untypedByFile[relativeFile] = untyped;
+	}
+	typeScript7.close();
 }
 
 const outputDirectory = path.resolve(root, "coverage");

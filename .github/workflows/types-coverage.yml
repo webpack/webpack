@@ -52,6 +52,7 @@ jobs:
 
       # The same script, run on the base commit's tree, counts its untyped identifiers.
       - name: Collect the base commit's untyped identifiers
+        id: base-counts
         run: |
           git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/base/node_modules"
@@ -88,3 +89,14 @@ jobs:
           name: pr-report-types-coverage
           path: types-coverage-report.md
           retention-days: 90
+
+      # TypeScript 7.1 must count the same untyped identifiers and escape hatches;
+      # its printed types and some inferences differ, so only the counts compare.
+      # Runs last, so a mismatch never hides this pull request's own report.
+      # TODO when every tooling script runs on TypeScript 7.1: remove this step
+      - name: Compare the counts with TypeScript 7.1
+        if: (success() || failure()) && steps.base-counts.outcome == 'success'
+        run: |
+          cp "$RUNNER_TEMP/base/coverage/type-counts.json" "$RUNNER_TEMP/type-counts-6.json"
+          WEBPACK_TOOLING_TYPESCRIPT=7 node tooling/type-coverage.js --root "$RUNNER_TEMP/base" > /dev/null
+          diff "$RUNNER_TEMP/type-counts-6.json" "$RUNNER_TEMP/base/coverage/type-counts.json"
