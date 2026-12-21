@@ -1,6 +1,7 @@
 "use strict";
 
 const { SourceProcessor, parser } = require("../../lib/javascript/syntax");
+const { ACORN_RELATION, acornFindings } = require("./acornAgreement");
 const {
 	OVERFLOW,
 	answerOf,
@@ -338,6 +339,15 @@ const describeFixtures = () => {
 					);
 				});
 
+				const parsed = expected.filter(
+					(entry) => entry.relation === ACORN_RELATION
+				);
+				it("parses as acorn does", () => {
+					expect(unexplained(acornFindings(source), parsed, source)).toEqual(
+						[]
+					);
+				});
+
 				it.each(options.map((one) => [JSON.stringify(one), one]))(
 					"prints %s",
 					async (_title, one) => {
@@ -462,7 +472,10 @@ const describeFixtures = () => {
 						unexplained(
 							invariantFindings(syntax, [[name, source]]),
 							expected.filter(
-								(entry) => !marked.includes(entry) && !mapped.includes(entry)
+								(entry) =>
+									!marked.includes(entry) &&
+									!mapped.includes(entry) &&
+									!parsed.includes(entry)
 							),
 							source
 						)

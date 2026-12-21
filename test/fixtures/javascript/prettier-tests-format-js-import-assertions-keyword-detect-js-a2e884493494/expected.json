@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "webpack reads the legacy `assert` clause acorn has dropped"
+	}
+]
