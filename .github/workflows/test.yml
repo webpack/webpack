@@ -408,7 +408,8 @@ jobs:
       - name: Run Node.js reference tests
         run: yarn test:node --ci --cacheDirectory .jest-cache
 
-      - run: yarn cover:unit --ci --cacheDirectory .jest-cache
+      # `--maxWorkers=100%`: Jest's default leaves one of the runner's cores idle.
+      - run: yarn cover:unit --maxWorkers=100% --ci --cacheDirectory .jest-cache
 
       - name: Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
