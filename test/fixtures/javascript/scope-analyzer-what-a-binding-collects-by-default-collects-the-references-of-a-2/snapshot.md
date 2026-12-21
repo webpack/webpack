@@ -46,3 +46,15 @@ class C{m(){return C}}C;
 					C;
 				
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    C [12,13] <- 41#1
+    #2 class ClassDeclaration@6
+      C [12,13] <- 29#3
+      #3 function FunctionExpression@17
+        arguments
+```

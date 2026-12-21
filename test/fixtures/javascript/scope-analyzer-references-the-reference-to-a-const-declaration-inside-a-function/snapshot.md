@@ -46,3 +46,15 @@ const a=0;function foo(){const b=a}
 					}
 				
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [12,13] <- 12#1 57#2
+    foo [33,36]
+    #2 function FunctionDeclaration@24
+      arguments
+      b [53,54] <- 53#2
+```

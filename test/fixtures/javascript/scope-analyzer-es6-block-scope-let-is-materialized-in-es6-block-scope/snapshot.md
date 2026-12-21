@@ -42,3 +42,12 @@ Program[0,41] sourceType="module"
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 block BlockStatement@5
+      i [16,17] <- 16#2 29#2
+```

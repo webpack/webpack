@@ -514,3 +514,9 @@ console.log({ p: function () { return arguments.length; } }.p(1, 2));
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false}: code
+
+```
+var log=[];console.log(42),console.log(42),console.log(42),console.log(42),log.push("statement"),console.log(log.join()),console.log(42),log.push("moved"),console.log(1),console.log(log.join()),console.log(1),console.log({p:function(){return this.q},q:1}.p()),console.log((log.push("value"),function(){return 1})()),console.log(3),console.log({__proto__:{p:function(){return 4}}}.p()),console.log({p:function(){return arguments.length}}.p(1,2)),console.log(log.join());
+```

@@ -42,3 +42,12 @@ const type="json";import("./package.json",{with:{type:type}});
 ```
 const type = "json"; import("./package.json", { with: { type } });
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    type [6,10] <- 6#1 56#1
+shorthands: 56
+```

@@ -98,3 +98,21 @@ function moved() {
 console.log(moved());
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true,"inline":false},"mangle":false}: code
+
+```
+function moved(){return{p:function(){return{a:108}}}.p().a}console.log(moved());
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
+
+```
+function o(){var o={p:function(){return{a:108}}};return o.p().a}console.log(o());
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true,"inline":false},"mangle":true}: code
+
+```
+function o(){return{p:function(){return{a:108}}}.p().a}console.log(o());
+```

@@ -1,8 +1,13 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../lib/javascript/syntax");
+const {
+	SourceProcessor,
+	parser,
+	scopes
+} = require("../../lib/javascript/syntax");
 const { ACORN_RELATION, acornFindings } = require("./acornAgreement");
 const {
+	INVARIANT_BUDGET,
 	OVERFLOW,
 	answerOf,
 	commentText,
@@ -21,6 +26,12 @@ const {
 	unlessOverflow
 } = require("./fixture");
 const { parse, plain } = require("./javascriptParse");
+const {
+	SCOPE_RELATION,
+	scopeFindings,
+	scopesText
+} = require("./scopeAgreement");
+const supportsEslintScope = require("./supportsEslintScope");
 const { invariantFindings, unexplainedScaling } = require("./syntaxInvariants");
 const syntax = require("./syntaxInvariants/javascript");
 const { purityRelation } = require("./syntaxInvariants/relations");
@@ -265,6 +276,34 @@ const ENTRIES = {
 			]
 		]
 	},
+	// As a module concatenated with others is analysed, every reference recorded.
+	analyzeScope: {
+		read: (source, options) => [
+			[
+				"scopes",
+				answerOf(() => {
+					const { analyzeScope } = scopes;
+					const analysis = analyzeScope(
+						/** @type {number} */ (
+							parser.parseProgram(source, 0, {
+								sourceType: "module",
+								...options,
+								scopes: true
+							})
+						),
+						true
+					);
+					const shorthands = [...analysis.shorthandIdentifierStarts];
+					return [
+						scopesText(analysis),
+						...(shorthands.length === 0
+							? []
+							: [`shorthands: ${shorthands.join(" ")}`])
+					].join("\n");
+				})
+			]
+		]
+	},
 	tokenizer: {
 		read: (source, options) => [["tokens", tokenLine(source, options)]]
 	}
@@ -346,6 +385,24 @@ const describeFixtures = () => {
 					expect(unexplained(acornFindings(source), parsed, source)).toEqual(
 						[]
 					);
+				});
+
+				const scoped = expected.filter(
+					(entry) => entry.relation === SCOPE_RELATION
+				);
+				it("scopes as eslint-scope does", () => {
+					const goal = syntax.goalFor(source);
+					if (goal === null || source.length > INVARIANT_BUDGET) return;
+					expect(
+						unexplained(
+							scopeFindings(source, goal.sourceType).map((report) => ({
+								preset: "",
+								report
+							})),
+							supportsEslintScope() ? scoped : [],
+							source
+						)
+					).toEqual([]);
 				});
 
 				it.each(options.map((one) => [JSON.stringify(one), one]))(
@@ -475,7 +532,8 @@ const describeFixtures = () => {
 								(entry) =>
 									!marked.includes(entry) &&
 									!mapped.includes(entry) &&
-									!parsed.includes(entry)
+									!parsed.includes(entry) &&
+									!scoped.includes(entry)
 							),
 							source
 						)

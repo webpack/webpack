@@ -4,5 +4,157 @@
 		"compress": {},
 		"mangle": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true,
+		"sourceType": "script",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"sourceType": "script",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"sourceType": "module",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": false,
+		"sourceType": "module",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true,
+		"sourceType": "module",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"evaluate": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"evaluate": false
+		},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"evaluate": false
+		},
+		"mangle": false,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": false,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"evaluate": false
+		},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
 	}
 ]

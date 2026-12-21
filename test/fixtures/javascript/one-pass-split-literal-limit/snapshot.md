@@ -145,3 +145,9 @@ function kept(limit) {
 console.log(first, count, none, kept(1));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log("a",2,"",["a,b,c".split(",",-1).join(),"a,b,c".split(",",1.5).join(),"a"]);
+```

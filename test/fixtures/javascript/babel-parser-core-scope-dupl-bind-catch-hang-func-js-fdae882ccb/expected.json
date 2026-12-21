@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "scopes",
+		"contains": "eslint-scope:",
+		"why": "eslint-scope gives a block a scope for a function that is an `if`'s whole branch, which only a sloppy script may write; the analyser reads modules and scopes a block by its own statements"
+	}
+]

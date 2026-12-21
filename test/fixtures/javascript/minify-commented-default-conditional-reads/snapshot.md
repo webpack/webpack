@@ -155,3 +155,432 @@ report("legal", function () { return legal(); });
 report("ordinary", function () { return ordinary(); });
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(next,n),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":false}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(next,n),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":false}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>next?n:n)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(()=>/*! keep-default-test */e?n:n)(),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(()=>/*! keep-default-test */e?n:n)(),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(()=>/*! keep-default-test */e?n:n)(),e=0){return r}function ordinary(r=(()=>e?n:n)(),e=0){return r}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
+
+```
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}()}),report("ordinary",function(){return function(first=(next,2),next=0){return first}()});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":false}: code
+
+```
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}()});report("ordinary",function(){return function(first=(next,2),next=0){return first}()});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
+
+```
+function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(()=>/*! keep-default-test */r?2:2)(),r=0){return n}()}),n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code
+
+```
+function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(()=>/*! keep-default-test */r?2:2)(),r=0){return n}()});n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
+
+```
+var n=2;function r(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function e(r=(()=>/*! keep-default-test */e?n:n)(),e=0){return r}function t(r=(()=>e?n:n)(),e=0){return r}r("legal",function(){return e()});r("ordinary",function(){return t()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
+
+```
+1:0 var  <- 1:0
+1:4 n= <- 1:4 n
+1:6 2; <- 1:8
+1:8 function  <- 2:0
+1:17 report( <- 2:9 report
+1:24 label, <- 2:16 label
+1:30 run){ <- 2:23 run
+1:35 try <- 3:1
+1:38 { <- 3:5
+1:39 console.log( <- 4:2 console
+1:51 label, <- 4:14 label
+1:57 run())} <- 4:21 run
+1:64 catch( <- 5:3
+1:70 e){ <- 5:10 e
+1:73 console.log( <- 6:2 console
+1:85 label, <- 6:14 label
+1:91 e.name)}} <- 6:21 e
+1:100 function  <- 9:0
+1:109 legal( <- 9:9 legal
+1:115 first= <- 9:15 first
+1:121 (()=>/*! keep-default-test */ <- 9:24
+1:150 next? <- 9:55 next
+1:155 n: <- 9:62 n
+1:157 n)(), <- 9:66 n
+1:162 next= <- 9:72 next
+1:167 0){ <- 9:79
+1:170 return  <- 10:1
+1:177 first} <- 10:8 first
+1:183 function  <- 12:0
+1:192 ordinary( <- 12:9 ordinary
+1:201 first= <- 12:18 first
+1:207 (()=>/* keep ordinary default */ <- 12:27
+1:239 next? <- 12:61 next
+1:244 n: <- 12:68 n
+1:246 n)(), <- 12:72 n
+1:251 next= <- 12:78 next
+1:256 0){ <- 12:85
+1:259 return  <- 13:1
+1:266 first} <- 13:8 first
+1:272 report( <- 15:0 report
+1:279 "legal", <- 15:7
+1:287 function(){ <- 15:16
+1:298 return  <- 15:30
+1:305 legal()}), <- 15:37 legal
+1:315 report( <- 16:0 report
+1:322 "ordinary", <- 16:7
+1:333 function(){ <- 16:19
+1:344 return  <- 16:33
+1:351 ordinary()}); <- 16:40 ordinary
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"}}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
+
+```
+1:0 var  <- 1:0
+1:4 n= <- 1:4 n
+1:6 2; <- 1:8
+1:8 function  <- 2:0
+1:17 report( <- 2:9 report
+1:24 label, <- 2:16 label
+1:30 run){ <- 2:23 run
+1:35 try <- 3:1
+1:38 { <- 3:5
+1:39 console.log( <- 4:2 console
+1:51 label, <- 4:14 label
+1:57 run())} <- 4:21 run
+1:64 catch( <- 5:3
+1:70 e){ <- 5:10 e
+1:73 console.log( <- 6:2 console
+1:85 label, <- 6:14 label
+1:91 e.name)}} <- 6:21 e
+1:100 function  <- 9:0
+1:109 legal( <- 9:9 legal
+1:115 first= <- 9:15 first
+1:121 (()=>/*! keep-default-test */ <- 9:24
+1:150 next? <- 9:55 next
+1:155 n: <- 9:62 n
+1:157 n)(), <- 9:66 n
+1:162 next= <- 9:72 next
+1:167 0){ <- 9:79
+1:170 return  <- 10:1
+1:177 first} <- 10:8 first
+1:183 function  <- 12:0
+1:192 ordinary( <- 12:9 ordinary
+1:201 first= <- 12:18 first
+1:207 (()=>/* keep ordinary default */ <- 12:27
+1:239 next? <- 12:61 next
+1:244 n: <- 12:68 n
+1:246 n)(), <- 12:72 n
+1:251 next= <- 12:78 next
+1:256 0){ <- 12:85
+1:259 return  <- 13:1
+1:266 first} <- 13:8 first
+1:272 report( <- 15:0 report
+1:279 "legal", <- 15:7
+1:287 function(){ <- 15:16
+1:298 return  <- 15:30
+1:305 legal()}), <- 15:37 legal
+1:315 report( <- 16:0 report
+1:322 "ordinary", <- 16:7
+1:333 function(){ <- 16:19
+1:344 return  <- 16:33
+1:351 ordinary()}); <- 16:40 ordinary
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
+
+```
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
+
+```
+1:0 var  <- 1:0
+1:4 n= <- 1:4 n
+1:6 2; <- 1:8
+1:8 function  <- 2:0
+1:17 report( <- 2:9 report
+1:24 label, <- 2:16 label
+1:30 run){ <- 2:23 run
+1:35 try <- 3:1
+1:38 { <- 3:5
+1:39 console.log( <- 4:2 console
+1:51 label, <- 4:14 label
+1:57 run())} <- 4:21 run
+1:64 catch( <- 5:3
+1:70 e){ <- 5:10 e
+1:73 console.log( <- 6:2 console
+1:85 label, <- 6:14 label
+1:91 e.name)}} <- 6:21 e
+1:100 function  <- 9:0
+1:109 legal( <- 9:9 legal
+1:115 first= <- 9:15 first
+1:121 (()=>/*! keep-default-test */ <- 9:24
+1:150 next? <- 9:55 next
+1:155 n: <- 9:62 n
+1:157 n)(), <- 9:66 n
+1:162 next= <- 9:72 next
+1:167 0){ <- 9:79
+1:170 return  <- 10:1
+1:177 first} <- 10:8 first
+1:183 function  <- 12:0
+1:192 ordinary( <- 12:9 ordinary
+1:201 first= <- 12:18 first
+1:207 (()=>/* keep ordinary default */ <- 12:27
+1:239 next? <- 12:61 next
+1:244 n: <- 12:68 n
+1:246 n)(), <- 12:72 n
+1:251 next= <- 12:78 next
+1:256 0){ <- 12:85
+1:259 return  <- 13:1
+1:266 first} <- 13:8 first
+1:272 report( <- 15:0 report
+1:279 "legal", <- 15:7
+1:287 function(){ <- 15:16
+1:298 return  <- 15:30
+1:305 legal()}), <- 15:37 legal
+1:315 report( <- 16:0 report
+1:322 "ordinary", <- 16:7
+1:333 function(){ <- 16:19
+1:344 return  <- 16:33
+1:351 ordinary()}); <- 16:40 ordinary
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
+
+```
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
+
+```
+1:0 function  <- 2:0
+1:9 report( <- 2:9 report
+1:16 label, <- 2:16 label
+1:22 run){ <- 2:23 run
+1:27 try <- 3:1
+1:30 { <- 3:5
+1:31 console.log( <- 4:2 console
+1:43 label, <- 4:14 label
+1:49 run())} <- 4:21 run
+1:56 catch( <- 5:3
+1:62 e){ <- 5:10 e
+1:65 console.log( <- 6:2 console
+1:77 label, <- 6:14 label
+1:83 e.name)}} <- 6:21 e
+1:92 function  <- 9:0
+1:101 legal( <- 9:9 legal
+1:107 first= <- 9:15 first
+1:113 (()=>/*! keep-default-test */ <- 9:24
+1:142 next? <- 9:55 next
+1:147 2: <- 1:8
+1:149 2)(), <- 1:8
+1:154 next= <- 9:72 next
+1:159 0){ <- 9:79
+1:162 return  <- 10:1
+1:169 first} <- 10:8 first
+1:175 function  <- 12:0
+1:184 ordinary( <- 12:9 ordinary
+1:193 first= <- 12:18 first
+1:199 (()=>/* keep ordinary default */ <- 12:27
+1:231 next? <- 12:61 next
+1:236 2: <- 1:8
+1:238 2)(), <- 1:8
+1:243 next= <- 12:78 next
+1:248 0){ <- 12:85
+1:251 return  <- 13:1
+1:258 first} <- 13:8 first
+1:264 report( <- 15:0 report
+1:271 "legal", <- 15:7
+1:279 function(){ <- 15:16
+1:290 return  <- 15:30
+1:297 legal()}), <- 15:37 legal
+1:307 report( <- 16:0 report
+1:314 "ordinary", <- 16:7
+1:325 function(){ <- 16:19
+1:336 return  <- 16:33
+1:343 ordinary()}); <- 16:40 ordinary
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"}}: code
+
+```
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
+
+```
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
+
+```
+1:0 function  <- 2:0
+1:9 report( <- 2:9 report
+1:16 label, <- 2:16 label
+1:22 run){ <- 2:23 run
+1:27 try <- 3:1
+1:30 { <- 3:5
+1:31 console.log( <- 4:2 console
+1:43 label, <- 4:14 label
+1:49 run())} <- 4:21 run
+1:56 catch( <- 5:3
+1:62 e){ <- 5:10 e
+1:65 console.log( <- 6:2 console
+1:77 label, <- 6:14 label
+1:83 e.name)}} <- 6:21 e
+1:92 function  <- 9:0
+1:101 legal( <- 9:9 legal
+1:107 first= <- 9:15 first
+1:113 (()=>/*! keep-default-test */ <- 9:24
+1:142 next? <- 9:55 next
+1:147 2: <- 1:8
+1:149 2)(), <- 1:8
+1:154 next= <- 9:72 next
+1:159 0){ <- 9:79
+1:162 return  <- 10:1
+1:169 first} <- 10:8 first
+1:175 function  <- 12:0
+1:184 ordinary( <- 12:9 ordinary
+1:193 first= <- 12:18 first
+1:199 (()=>/* keep ordinary default */ <- 12:27
+1:231 next? <- 12:61 next
+1:236 2: <- 1:8
+1:238 2)(), <- 1:8
+1:243 next= <- 12:78 next
+1:248 0){ <- 12:85
+1:251 return  <- 13:1
+1:258 first} <- 13:8 first
+1:264 report( <- 15:0 report
+1:271 "legal", <- 15:7
+1:279 function(){ <- 15:16
+1:290 return  <- 15:30
+1:297 legal()}), <- 15:37 legal
+1:307 report( <- 16:0 report
+1:314 "ordinary", <- 16:7
+1:325 function(){ <- 16:19
+1:336 return  <- 16:33
+1:343 ordinary()}); <- 16:40 ordinary
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
+
+```
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
+
+```
+1:0 function  <- 2:0
+1:9 report( <- 2:9 report
+1:16 label, <- 2:16 label
+1:22 run){ <- 2:23 run
+1:27 try <- 3:1
+1:30 { <- 3:5
+1:31 console.log( <- 4:2 console
+1:43 label, <- 4:14 label
+1:49 run())} <- 4:21 run
+1:56 catch( <- 5:3
+1:62 e){ <- 5:10 e
+1:65 console.log( <- 6:2 console
+1:77 label, <- 6:14 label
+1:83 e.name)}} <- 6:21 e
+1:92 function  <- 9:0
+1:101 legal( <- 9:9 legal
+1:107 first= <- 9:15 first
+1:113 (()=>/*! keep-default-test */ <- 9:24
+1:142 next? <- 9:55 next
+1:147 2: <- 1:8
+1:149 2)(), <- 1:8
+1:154 next= <- 9:72 next
+1:159 0){ <- 9:79
+1:162 return  <- 10:1
+1:169 first} <- 10:8 first
+1:175 function  <- 12:0
+1:184 ordinary( <- 12:9 ordinary
+1:193 first= <- 12:18 first
+1:199 (()=>/* keep ordinary default */ <- 12:27
+1:231 next? <- 12:61 next
+1:236 2: <- 1:8
+1:238 2)(), <- 1:8
+1:243 next= <- 12:78 next
+1:248 0){ <- 12:85
+1:251 return  <- 13:1
+1:258 first} <- 13:8 first
+1:264 report( <- 15:0 report
+1:271 "legal", <- 15:7
+1:279 function(){ <- 15:16
+1:290 return  <- 15:30
+1:297 legal()}), <- 15:37 legal
+1:307 report( <- 16:0 report
+1:314 "ordinary", <- 16:7
+1:325 function(){ <- 16:19
+1:336 return  <- 16:33
+1:343 ordinary()}); <- 16:40 ordinary
+```

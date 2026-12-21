@@ -65,3 +65,15 @@ try{1.23.toFixed(-1.5),console.log(`not-classified`)}catch(e){console.log(e.name
 try{(1.23).toFixed(-1.5);console.log("not-classified")}catch(e){console.log(e.name)}
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+try{1.23.toFixed(-1.5),console.log("not-classified")}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+try{1.23.toFixed(-1.5),console.log("not-classified")}catch(o){console.log(o.name)}
+```

@@ -90,3 +90,21 @@ var events=[],value={valueOf:()=>(events.push(`convert`),3)};if(--value,0)var ig
 var events=[],value={valueOf(){events.push("convert");return 3}};if((--value,false)){if(unknown())var ignore=bad()}console.log(value,typeof ignore,events.join("|"));
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+var events=[],value={valueOf:()=>(events.push("convert"),3)};if(--value,0)var ignore;console.log(value,typeof ignore,events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
+
+```
+var events=[],value={valueOf:()=>(events.push("convert"),3)};if(--value,0)var ignore;console.log(value,"undefined",events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var e=[],n={valueOf:()=>(e.push("convert"),3)};if(--n,0)var v;console.log(n,"undefined",e.join("|"));
+```

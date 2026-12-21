@@ -40,3 +40,11 @@ const type="json";export{default}from"./package.json"with{type:"json"};
 ```
 const type = "json"; export { default } from "./package.json" with { type: "json" };
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    type [6,10] <- 6#1
+```

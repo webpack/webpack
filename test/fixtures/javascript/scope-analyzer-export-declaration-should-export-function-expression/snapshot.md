@@ -31,3 +31,12 @@ export default function(){}
 ```
 export default function(){};
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionDeclaration@15
+      arguments
+```

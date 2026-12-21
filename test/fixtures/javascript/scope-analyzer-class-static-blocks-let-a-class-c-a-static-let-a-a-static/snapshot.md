@@ -68,3 +68,22 @@ let a;class C{[a];static{let a}[a];static{function a(){}}[a];static{var a}[a]}
 ```
 let a; class C { [a]; static { let a; } [a]; static { function a(){} } [a]; static { var a; } [a]; }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 18#2 41#2 72#2 95#2
+    C [13,14]
+    #2 class ClassDeclaration@7
+      C [13,14]
+      #3 class-static-block StaticBlock@22
+        a [35,36]
+      #4 class-static-block StaticBlock@45
+        a [63,64]
+        #5 function FunctionDeclaration@54
+          arguments
+      #6 class-static-block StaticBlock@76
+        a [89,90]
+```

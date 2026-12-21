@@ -36,3 +36,17 @@ Program[0,38] sourceType="module"
 ```
 ({a(){},get b(){},set c(v){}});
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@4
+      arguments
+    #3 function FunctionExpression@16
+      arguments
+    #4 function FunctionExpression@28
+      arguments
+      v [29,30]
+```

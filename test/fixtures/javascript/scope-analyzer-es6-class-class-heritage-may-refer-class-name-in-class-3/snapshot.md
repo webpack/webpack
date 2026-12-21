@@ -48,3 +48,15 @@ let foo;class C extends(foo=C,class{}){}new C;
 				new C();
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    foo [9,12] <- 35#2
+    C [24,25] <- 65#1
+    #2 class ClassDeclaration@18
+      C [24,25] <- 41#2
+      #3 class ClassExpression@44
+```

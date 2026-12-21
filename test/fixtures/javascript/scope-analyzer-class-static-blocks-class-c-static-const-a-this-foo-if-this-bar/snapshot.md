@@ -65,3 +65,18 @@ class C{static{const{a}=this.foo;if(this.bar){const b=a+1;this.baz(b)}}}
 ```
 class C { static { const { a } = this.foo; if (this.bar) { const b = a + 1; this.baz(b); } } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    C [6,7]
+    #2 class ClassDeclaration@0
+      C [6,7]
+      #3 class-static-block StaticBlock@10
+        a [27,28] <- 27#3 69#4
+        #4 block BlockStatement@57
+          b [65,66] <- 65#4 85#4
+shorthands: 27
+```

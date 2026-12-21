@@ -103,3 +103,21 @@ let n0;let n1;let n2;let n3;let n4;let n5;let n6;let n7;let n8;let n9;let n10;n0
 ```
 let n0;let n1;let n2;let n3;let n4;let n5;let n6;let n7;let n8;let n9;let n10;n0;n1;n2;n3;n4;n5;n6;n7;n8;n9;n10;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    n0 [4,6] <- 78#1
+    n1 [11,13] <- 81#1
+    n2 [18,20] <- 84#1
+    n3 [25,27] <- 87#1
+    n4 [32,34] <- 90#1
+    n5 [39,41] <- 93#1
+    n6 [46,48] <- 96#1
+    n7 [53,55] <- 99#1
+    n8 [60,62] <- 102#1
+    n9 [67,69] <- 105#1
+    n10 [74,77] <- 108#1
+```

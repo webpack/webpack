@@ -32,3 +32,10 @@ export{v as x}from"mod";
 ```
 export {v as x} from "mod";
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+```

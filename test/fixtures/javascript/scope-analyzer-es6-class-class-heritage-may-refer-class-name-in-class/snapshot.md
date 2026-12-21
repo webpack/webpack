@@ -34,3 +34,13 @@ const A=class A extends A{};
 ```
 const A = class A extends A {}
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    A [6,7] <- 6#1
+    #2 class ClassExpression@10
+      A [16,17] <- 26#2
+```

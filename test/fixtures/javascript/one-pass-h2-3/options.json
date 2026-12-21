@@ -11,5 +11,29 @@
 		"module": true,
 		"compress": {},
 		"mangle": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": true,
+		"compress": {},
+		"mangle": false,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"behavior": true
 	}
 ]

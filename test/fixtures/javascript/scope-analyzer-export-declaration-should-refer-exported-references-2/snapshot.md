@@ -36,3 +36,11 @@ const v=1;export{v as x};
 ```
 const v = 1; export {v as x};
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    v [6,7] <- 6#1 21#1
+```

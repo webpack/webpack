@@ -146,3 +146,9 @@ function kept(value) {
 console.log(replaced, listed, spaced, kept("x_y"));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log("x_x_x","a,b,c","a-b-c",["abc".split(/b/).join("-"),"a-c","xy"]);
+```

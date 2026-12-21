@@ -28,3 +28,11 @@ var [a = 1] = [];
 ```
 var[a=1]=[];
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [5,6] <- 5#1 5#1
+```

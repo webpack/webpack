@@ -100,3 +100,21 @@ var target = {};
 })();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+var target={};(target.math={}).add=function(value){return value+1},(()=>{"use strict";console.log(target.math.add(1))})();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
+
+```
+var target={};(target.math={}).add=function(t){return t+1},(()=>{"use strict";console.log(target.math.add(1))})();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var t={};(t.math={}).add=function(t){return t+1},console.log(t.math.add(1));
+```

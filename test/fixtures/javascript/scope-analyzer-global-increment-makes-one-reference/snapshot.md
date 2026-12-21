@@ -18,3 +18,11 @@ Program[0,4] sourceType="module"
 ```
 b++;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: b 0#1
+```

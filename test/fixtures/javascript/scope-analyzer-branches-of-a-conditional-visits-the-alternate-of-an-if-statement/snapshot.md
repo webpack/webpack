@@ -39,3 +39,11 @@ if(a){b}else{c}
 ```
 if (a) { b } else { c }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: a 4#1, b 9#1, c 20#1
+```

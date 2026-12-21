@@ -89,3 +89,17 @@ Program[0,242] sourceType="module"
 				}());
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+      i [29,30] <- 29#2 49#2 218#2
+      #3 block BlockStatement@65
+        i [173,174] <- 73#3 173#3 195#3
+        #4 block BlockStatement@90
+          i [121,122] <- 99#4 121#4 144#4
+```

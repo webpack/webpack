@@ -143,3 +143,15 @@ console.log(function(){var calls=0;if(++calls,0)var unused;return[calls,unused]}
 ```
 console.log(function(){var l=0;if(++l,0)var e;return[l,e]}(),function(){var l=0;if(++l,1)if(l)var e="live";return e}());
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"dead_code":false},"mangle":false}: code
+
+```
+function check(){var calls=0;if(++calls,0)if(calls)var unused=console.log("unreachable");return[calls,unused]}function live(){var calls=0;if(++calls,1)if(calls)var used="live";return used}console.log(check(),live());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"dead_code":false},"mangle":false}: code
+
+```
+console.log(function(){var calls=0;if(++calls,0)if(calls)var unused=console.log("unreachable");return[calls,unused]}(),function(){var calls=0;if(++calls,1)if(calls)var used="live";return used}());
+```

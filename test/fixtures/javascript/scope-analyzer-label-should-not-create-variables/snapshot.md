@@ -40,3 +40,13 @@ function bar(){q:for(;;){break q}}
 ```
 function bar() { q: for(;;) { break q; } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    bar [9,12]
+    #2 function FunctionDeclaration@0
+      arguments
+```
