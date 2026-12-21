@@ -14267,3 +14267,158 @@ it("should keep repeated infinity member reads within their gzip cost", () => {
 	expect(code).toContain("c=-[1/0][0]");
 	expectGzipAtMost(code, 65);
 });
+
+describe("numeric property keys", () => {
+	for (const name of [
+		"one-pass-h2-3",
+		"one-pass-minify-of-reads-and-calls-on-literals-should-evaluate-what-a-literal-3"
+	]) {
+		it(`should settle the original missing NaN read (${name})`, () => {
+			const source = fixture("javascript", name);
+			const options = {
+				sourceType: /** @type {const} */ ("module"),
+				module: true,
+				compress: {},
+				mangle: true
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(code).not.toContain("[1,2].NaN");
+			expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(
+				code
+			);
+			expectGzipAtMost(code, 85);
+		});
+	}
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(`should preserve key and element effects (${sourceType})`, () => {
+			for (const name of ["number-key-effects.js", "number-key-guards.js"]) {
+				const source = require("fs").readFileSync(
+					require("path").join(
+						__dirname,
+						"../../fixtures/javascript/one-pass-h2-3",
+						name
+					),
+					"utf8"
+				);
+				const expected = behaviorOf(source, moduleGoal).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true])
+					for (const compress of [
+						{},
+						{ evaluate: false },
+						{ defaults: false },
+						false
+					]) {
+						const options = {
+							sourceType,
+							module,
+							compress,
+							mangle: false,
+							format: { comments: /** @type {const} */ ("all") }
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+						expect(behaviorOf(next, moduleGoal).transcript).toBe(expected);
+						if (name === "number-key-guards.js") {
+							expect(code).toContain("/* element */");
+							expect(code).toContain("/* key */");
+						}
+					}
+			}
+		});
+		goalTest(`should map the settled missing read (${sourceType})`, () => {
+			const { SourceProcessor } = require("../../../lib/javascript/syntax");
+			const {
+				TraceMap,
+				decodedMappings
+			} = require("@jridgewell/trace-mapping");
+			const source = fixture("javascript", "one-pass-h2-3");
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				sourceType,
+				module: !moduleGoal,
+				compress: {},
+				mangle: false
+			};
+			const mapped = new SourceProcessor().process(source, {
+				...options,
+				source: "keys.js",
+				content: source
+			});
+			if (mapped.map === undefined) throw Error("missing key map");
+			expect(mapped.code).toBe(
+				new SourceProcessor().process(source, options).code
+			);
+			expect(mapped.map.sourcesContent).toEqual([source]);
+			const inputLines = source.split("\n");
+			const outputLines = mapped.code.split("\n");
+			for (const [line, segments] of decodedMappings(
+				new TraceMap(mapped.map)
+			).entries())
+				for (const segment of segments) {
+					expect(segment[0]).toBeLessThanOrEqual(outputLines[line].length);
+					if (segment.length === 1) continue;
+					expect(segment[1]).toBe(0);
+					expect(segment[2]).toBeLessThan(inputLines.length);
+					expect(segment[3]).toBeLessThanOrEqual(inputLines[segment[2]].length);
+				}
+		});
+	}
+});
+
+describe("folded template bounds", () => {
+	it("should settle the original missing template index", () => {
+		const source = fixture("javascript", "minify-missing-key-of-a-template");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain('"aq"[9]');
+		expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(code);
+	});
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should preserve template effects and prototypes (${sourceType})`,
+			() => {
+				const source = require("fs").readFileSync(
+					require("path").join(
+						__dirname,
+						"../../fixtures/javascript/minify-missing-key-of-a-template/template-hole-effects.js"
+					),
+					"utf8"
+				);
+				const expected = behaviorOf(source, moduleGoal).transcript;
+				expect(expected).toBe("text\nundefined\nprototype");
+				for (const module of [false, true])
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, mangle, compress: {} };
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+						expect(behaviorOf(next, moduleGoal).transcript).toBe(expected);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "template.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+			}
+		);
+	}
+});
