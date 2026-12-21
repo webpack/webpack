@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){r.push(\"record\");return\"key\"}();Symbol.for(e);console",
+		"contains": "function(){r.push(\"record\");return\"key\"}()",
 		"presets": [
 			"default"
 		],

@@ -187,7 +187,7 @@ function once(){var calls=0;return{test:function(){return calls++===0},c:1}}func
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function once(){var n=0;return{test:function(){return n++===0},c:1}}function negatedConditional(n,t){!(n.test(/'/)?n.test(/'/):n.c)&&t()}function orTest(n,t){if(n.test(/'/)||n.test(/'/))t()}function nullishTest(n,t){if(n.test(/'/)??n.test(/'/))t()}var runs=[];function run(n){return function(){runs.push(n)}}negatedConditional(once(),run("negated")),orTest(once(),run("or")),nullishTest(once(),run("nullish")),console.log(runs.join());
+function once(){var n=0;return{test:function(){return n++===0},c:1}}function negatedConditional(n,t){(n.test(/'/)?n.test(/'/):n.c)||t()}function orTest(n,t){if(n.test(/'/)||n.test(/'/))t()}function nullishTest(n,t){if(n.test(/'/)??n.test(/'/))t()}var runs=[];function run(n){return function(){runs.push(n)}}negatedConditional(once(),run("negated")),orTest(once(),run("or")),nullishTest(once(),run("nullish")),console.log(runs.join());
 ```
 
 ## prints {"mode":"copy"}: code

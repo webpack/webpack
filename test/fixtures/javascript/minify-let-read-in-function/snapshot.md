@@ -194,13 +194,13 @@ var log=[];function late(){let size=3;function read(){return size*2}return read(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function late(){function read(){return 6}return read()+read()}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
+var log=[];function late(){return 12}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function late(){function read(){return 6}return read()+read()}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
+var log=[];function late(){return 12}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"copy"}: code

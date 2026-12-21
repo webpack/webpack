@@ -25503,6 +25503,30 @@ declare abstract class MinifierLabel {
 }
 
 /**
+ * A scope as the minifier reads it: the printer's, which opens one for every block
+ * and loop, besides what it names in.
+ */
+declare abstract class MinifierScope extends Scope {
+	node: number;
+	enclosed: MinifierVariable[];
+	cname: number;
+	usesEval: boolean;
+	usesWith: boolean;
+	withNames: null | Set<string>;
+	functionName: null | MinifierVariable;
+	parameterStart: number;
+	parameterEnd: number;
+	strict: boolean;
+	inPlace: boolean;
+
+	/**
+	 * `pinned`.
+	 */
+	isPinned(): boolean;
+	pinsName(name: string): boolean;
+}
+
+/**
  * One name declared in one scope, or a global: `SymbolDef`, less
  * what only the printer's compressor reads.
  */
@@ -40644,7 +40668,8 @@ declare interface TreeNames {
 		| ((
 				unprinted: null | Set<MinifierVariable>,
 				readsGone: null | Map<TreeDefinition, number>,
-				keptGlobals: null | Set<string>
+				keptGlobals: null | Set<string>,
+				placements?: null | Map<MinifierVariable, MinifierScope>
 		  ) => void);
 
 	/**

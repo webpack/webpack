@@ -1,10 +1,1 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "typeof e<\"u\"}console.log(e(void 0),e({})",
-		"presets": [
-			"default"
-		],
-		"why": "In the default invariant preset, re-reading a native typeof/u relation on a local parameter selects the direct void 0 comparison. The scenario-specific comments-preserving print is checked separately."
-	}
-]
+[]

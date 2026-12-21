@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e(e){return e===void 0}function u(e){return e!==void 0}",
+		"contains": "e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}",
 		"presets": [
 			"default"
 		],
-		"why": "known gap: negated typeof tests first print as comparisons with void 0; a second pass folds the constant calls to before, after and spelled and removes those helpers"
+		"why": "known gap: negated typeof tests first print compact relations; a second pass folds the constant calls to before, after and spelled and removes those helpers"
 	}
 ]

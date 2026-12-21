@@ -42,7 +42,7 @@ function q(){const a=b;const b=a;return a}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function q(){let n=n;return n}
+function q(){let n=t,t=n;return n}
 ```
 
 ## prints {"mode":"copy"}: code

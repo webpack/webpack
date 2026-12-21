@@ -242,7 +242,7 @@ var log=[];function returned(target){var value=target.x;return value!==null&&val
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function returned(target){return target.x!=null}function tested(target){target.x!=null&&log.push("set")}function guarded(target){target.read()==null||log.push("guarded")}function declared(target){var known=target.x!=null;log.push(known)}for(var targets=[{x:0,read:function(){return null}},{x:null,read:function(){return 1}},{read:function(){}}],i=0;i<targets.length;i++)log.push(returned(targets[i])),tested(targets[i]),guarded(targets[i]),declared(targets[i]);console.log(log.join());
+var log=[];function returned(target){return target.x!=null}function tested(target){target.x!=null&&log.push("set")}function guarded(target){target.read()==null||log.push("guarded")}function declared(target){var value=target.x;log.push(value!==null&&typeof value<"u")}for(var targets=[{x:0,read:function(){return null}},{x:null,read:function(){return 1}},{read:function(){}}],i=0;i<targets.length;i++)log.push(returned(targets[i])),tested(targets[i]),guarded(targets[i]),declared(targets[i]);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

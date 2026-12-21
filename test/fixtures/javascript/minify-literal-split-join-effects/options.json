@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "pure_getters": false,
+      "pure_conversions": false
+    },
+    "mangle": true,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "evaluate": false
+    },
+    "mangle": true,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true
+    },
+    "mangle": true,
+    "format": {
+      "comments": "all"
+    },
+    "behavior": true
+  }
+]

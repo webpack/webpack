@@ -104,7 +104,7 @@ function g(){return 1}var f=console.log;f([][-1],[1,2,3]["-1"],"abc"["01"],[1]["
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f(void g(),"ab".x,void 0,[1,2].NaN,2);
+function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f(void g(),"ab".x,void 0,void 0,2);
 ```
 
 ## prints {"mode":"copy"}: code

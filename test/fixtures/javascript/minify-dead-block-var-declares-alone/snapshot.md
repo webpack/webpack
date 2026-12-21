@@ -352,13 +352,13 @@ var fromLabel=2,unset,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,void 0);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared),0||console.log("else");console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,void 0);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,console.log(e,o,void 0);if(0){var r;function l(){return r}}r=2,console.log(r,typeof l),0||console.log("else");console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(s){var s=3;console.log(s)}console.log(typeof s),console.log(2);
+console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,console.log(e,o,void 0);if(0){var r;function l(){return r}}r=2,console.log(r,typeof l),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(s){var s=3;console.log(s)}console.log(typeof s),console.log(2);
 ```
 
 ## prints {"mode":"copy"}: code

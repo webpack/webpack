@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": ";c.push(\"b1\");c.push(\"b\");c.push(\"cd\");c.push(\"c\"),o();o(),c.push(\"e\")",
-		"presets": [
-			"default"
-		],
-		"why": "The Program spelling preference retains separate identical simple-call statements. Reparsing emitted comma sequences changes which adjacent statements qualify, so the second pass regroups comma and semicolon separators at the same byte length."
 	}
 ]

@@ -1,0 +1,1 @@
+var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){console.log("species");return Array},configurable:true});var list=[4,5];console.log([...list,2].slice(1)[0]);Object.defineProperty(Array,Symbol.species,saved);

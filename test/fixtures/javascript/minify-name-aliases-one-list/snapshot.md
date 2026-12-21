@@ -163,11 +163,11 @@ throws: Deleting local variable in strict mode (13:10)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function use(value){return log.push(value),value}function run(a,c,d,e,k){use(a),use(a+1);var deleted=c;log.push(!1),use(early),use(early);var early=d;if(a){var leaks=e;use(leaks)}use(leaks),c&&use(k),use("shadow");return[a,deleted,early,leaks]}log.push(run(1,2,3,4,5).join("|")),log.push(run(0,0,3,4,5).join("|")),console.log(log.join(","));
+var log=[];function use(value){return log.push(value),value}function run(a,c,d,e,k){use(a),use(a+1),log.push(!1),use(early),use(early);var early=d;if(a){var leaks=e;use(leaks)}use(leaks),c&&use(k),use("shadow");return[a,c,early,leaks]}log.push(run(1,2,3,4,5).join("|")),log.push(run(0,0,3,4,5).join("|")),console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function use(e){return log.push(e),e}function run(e,l,u,a,r){use(e),use(e+1);var s=l;log.push(!1),use(n),use(n);var n=u;if(e){var o=a;use(o)}use(o),l&&use(r),use("shadow");return[e,s,n,o]}log.push(run(1,2,3,4,5).join("|")),log.push(run(0,0,3,4,5).join("|")),console.log(log.join(","));
+var log=[];function use(e){return log.push(e),e}function run(e,l,u,a,r){use(e),use(e+1),log.push(!1),use(s),use(s);var s=u;if(e){var n=a;use(n)}use(n),l&&use(r),use("shadow");return[e,l,s,n]}log.push(run(1,2,3,4,5).join("|")),log.push(run(0,0,3,4,5).join("|")),console.log(log.join(","));
 ```

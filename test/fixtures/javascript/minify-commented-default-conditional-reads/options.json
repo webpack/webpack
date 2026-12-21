@@ -1,0 +1,4 @@
+[
+  { "mode": "minify", "compress": {}, "mangle": false, "ecma": 2015, "behavior": true },
+  { "mode": "minify", "compress": {}, "mangle": false, "ecma": 2015, "format": { "comments": "all" }, "behavior": true }
+]

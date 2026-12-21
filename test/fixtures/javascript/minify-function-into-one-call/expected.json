@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{f:function(e){return e+\"000\"},p:\"x\"}.f(\"x\".length));function r(e){ret",
+		"contains": "{f:function(e){return e+\"000\"},p:\"x\"}.f(1));function r(e){return e}fun",
 		"presets": [
 			"default"
 		],

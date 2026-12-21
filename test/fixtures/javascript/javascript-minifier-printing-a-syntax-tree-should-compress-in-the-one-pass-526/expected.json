@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "idempotence",
-		"contains": "(void g());g().x;({a:g()}).b.c();",
+		"contains": "(g());g().x;({a:g()}).b.c();",
 		"presets": [
 			"default"
 		],

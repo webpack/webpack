@@ -43,7 +43,7 @@ exports[`JavaScript minifier printing a SyntaxTree should map what the one pass 
 
 exports[`JavaScript minifier printing a SyntaxTree should map what the one pass joins of templates and of alike branches 2`] = `"function f(c){g(),h()}"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should print a part a node prints as without the parentheses it took as that node's operand 1`] = `"const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g\`\`,(a,b)\`\`,x={}.y,x(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c,b||!c||f(),a(),- -b;(void g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()==x;x=function(){g()}()==x,a=c,a;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c),x=(a||g()+1,c);if(x)c(),y();x=new F(1);"`;
+exports[`JavaScript minifier printing a SyntaxTree should print a part a node prints as without the parentheses it took as that node's operand 1`] = `"const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g\`\`,(a,b)\`\`,x={}.y,x(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c,b||!c||f(),a(),- -b;(g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()==x;x=function(){g()}()==x,a=c,a;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c),x=(a||g()+1,c);if(x)c(),y();x=new F(1);"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should print alone the comments it keeps, however they are chosen 1`] = `"/*! a */f();g();"`;
 
@@ -225,7 +225,7 @@ exports[`one-pass minify of reads and calls on literals should print a number co
 
 exports[`one-pass minify of statement sequences should parenthesize a fold or element read keeping an infinity, which prints as a division 1`] = `"console.log(\\"Infinity\\",\\"Infinity\\",\\"-Infinity\\",new(1/0),(1/0).x,\\"Infinity\\",\\"Infinity\\",\\"number\\",0,1/0);"`;
 
-exports[`one-pass minify of statement sequences should print a binary expression folding to an infinity or \`NaN\` as \`1/0\`, \`-1/0\` or \`NaN\` 1`] = `"var a=2;console.log(1/0,2/0,1/0,-1/0,NaN,NaN,a/(2/0),a- -2/0,-2/0,(2/0).toLocaleString(),1/0,a**(2/0),f()/0,a/(1/0),a- -1/0,-(1/0),(1/0).toLocaleString(),a**(1/0));"`;
+exports[`one-pass minify of statement sequences should print a binary expression folding to an infinity or \`NaN\` as \`1/0\`, \`-1/0\` or \`NaN\` 1`] = `"var a=2;console.log(1/0,2/0,1/0,-1/0,NaN,NaN,a/(2/0),a- -2/0,-2/0,(2/0).toLocaleString(),1/0,a**(2/0),f()/0,a/(1/0),a- -1/0,-1/0,(1/0).toLocaleString(),a**(1/0));"`;
 
 exports[`one-pass minify of statement sequences should print a binary expression folding to an infinity or \`NaN\` as \`1/0\`, \`-1/0\` or \`NaN\` 2`] = `"!function(NaN){eval(\\"\\"),console.log(0/0,NaN)}(5);"`;
 
@@ -259,13 +259,13 @@ exports[`one-pass minify, family O round 7 should lift a test's or exit's operat
 
 exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 2`] = `"async function f(){await(a(),b)&&c()}"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 3`] = `"!(a(\`x\`),b)&&c();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 3`] = `"(a(\`x\`),b)||c();"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 4`] = `"function*g(){!(a(),yield)&&c()}"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 4`] = `"function*g(){(a(),yield)||c()}"`;
 
 exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 5`] = `"x||y();"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 6`] = `"!(a(),!(b+c))&&d();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 6`] = `"(a(),!(b+c))||d();"`;
 
 exports[`one-pass minify, family O round 7 should negate a chain of \`||\` or \`&&\` whose links each flip only equalities or drop \`!\`s 1`] = `"function chains(a,b,c){a!=1&&b!=2&&c!=3&&console.log(\\"none\\",a,b,c),a===1&&b===2&&c===3||console.log(\\"not all\\",a,b,c);var w=a!=1&&b!=2&&!c,u=!(a==1||b<2||c==3),t=a&&a!=1&&b!=2&&c!=3,s=a||a!=1||b!=2||c!=3,r=a&&!(a==1&&b==2&&c==3),q=c??!(a==1||b==2||c==3),p=1+!(a==1||b==2||c==3),o=c?!(a==1||b==2||c==3):0,n=a==1||b==2||c==3?2:1;a<1||b<2||!c||console.log(\\"unlinked\\",a,b,c),console.log(!(a===1||b===2||!c),w,u,t,s,r,q,p,o,n)}for(let a of[0,1])for(let b of[1,2])for(let c of[0,3])chains(a,b,c);"`;
 
@@ -512,4 +512,4 @@ exports[`one-pass minify, round 6 review should keep the parentheses of a \`!!\`
 
 exports[`one-pass minify, round 6 review should parenthesize an arrow's returned value that a fold opens with an object 1`] = `"g(()=>({value:1}.missing),()=>({value:1}));"`;
 
-exports[`one-pass minify, round 6 review should read a name a loop's head sets through its alias, which a cycle reads in its dead zone 1`] = `"function f(l){for(let x of l)g(()=>x)}function c(){let a=a;return a}h(f,c);"`;
+exports[`one-pass minify, round 6 review should read a name a loop's head sets through its alias, which a cycle reads in its dead zone 1`] = `"function f(l){for(let x of l)g(()=>x)}function c(){let a=b,b=a;return a}h(f,c);"`;

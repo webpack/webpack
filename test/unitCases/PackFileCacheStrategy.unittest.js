@@ -543,4 +543,289 @@ describe("PackFileCacheStrategy", () => {
 			);
 		});
 	});
+
+	describe("restore while the compiler closes", () => {
+		/** @typedef {Awaited<ReturnType<PackFileCacheStrategy["restore"]>>} RestoredValue */
+		/** @typedef {{ started: Promise<void>, release: () => void }} ReadGate */
+		/**
+		 * @typedef {object} LifecycleFixture
+		 * @property {import("../../lib/Compiler")} compiler the real cache owner
+		 * @property {PackFileCacheStrategy} strategy its read-only filesystem cache
+		 * @property {{ cached: string }} payload a decoded cached value
+		 * @property {Pack[]} packs decoded packs to clean up on failed assertions
+		 * @property {() => Promise<void>} close closes the real compiler
+		 * @property {Promise<void>} closeStarted resolves at the first shutdown hook
+		 * @property {() => void} releaseClose releases the first shutdown callback
+		 * @property {() => number} reads the backend deserialization count
+		 * @property {() => number} shutdowns the real shutdown hook count
+		 * @property {() => ReadGate} holdNextRead defers the next backend response
+		 * @property {() => Promise<void>} cleanup releases gates and closes resources
+		 */
+		/**
+		 * @template T
+		 * @typedef {{ promise: Promise<T>, resolve: (value: T) => void }} Deferred
+		 */
+		/**
+		 * @template T
+		 * @returns {Deferred<T>} an explicitly released operation
+		 */
+		const deferred = () => {
+			/** @type {(value: T) => void} */
+			let resolve = () => {};
+			/** @type {Promise<T>} */
+			const promise = new Promise((done) => {
+				resolve = done;
+			});
+			return { promise, resolve };
+		};
+
+		/** @returns {Promise<LifecycleFixture>} a real compiler/cache with controlled I/O */
+		const createLifecycle = async () => {
+			const webpack = require("../../lib/webpack");
+			const { Volume, createFsFromVolume } = require("memfs");
+			const PackFileCacheStrategy = require("../../lib/cache/PackFileCacheStrategy");
+			const IdleFileCachePlugin = require("../../lib/cache/IdleFileCachePlugin");
+			const compiler = webpack({
+				mode: "none",
+				target: "node",
+				context: path.join(testDirectory, "helpers/compiler"),
+				entry: "./c",
+				cache: false,
+				output: { path: "/directory" }
+			});
+			compiler.outputFileSystem =
+				/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
+					createFsFromVolume(new Volume())
+				);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync("/project/.cache", { recursive: true });
+			const strategy = new PackFileCacheStrategy({
+				compiler,
+				fs: /** @type {import("../../lib/fs/fs").IntermediateFileSystem & import("memfs").IFs} */ (
+					fs
+				),
+				context: compiler.context,
+				cacheLocation: "/project/.cache",
+				version: "lifecycle",
+				logger: createLogger([]),
+				snapshot: { managedPaths: [], immutablePaths: [] },
+				maxAge: 60000,
+				readonly: true
+			});
+			// Let the constructor's initial lookup finish before controlling I/O.
+			const initialPack = /** @type {Pack} */ (await strategy.packPromise);
+			initialPack.stopCapturingRequests();
+			strategy.clear();
+
+			/** @type {Pack[]} */
+			const packs = [];
+			const payload = { cached: "value" };
+			/** @returns {Pack} a decoded pack holding the fixture payload */
+			const createPack = () => {
+				const items = /** @type {PackContentItems} */ (
+					getSerializer("PackContentItems").deserialize(
+						createContext([true, new Map([["cached-key", payload]])])
+					)
+				);
+				const pack = /** @type {Pack} */ (
+					getSerializer("Pack").deserialize(
+						createContext(
+							[
+								"cached-key",
+								null,
+								"etag",
+								1,
+								new Set(["cached-key"]),
+								() => Promise.resolve(items),
+								null
+							],
+							{ logger: createLogger([]) }
+						)
+					)
+				);
+				packs.push(pack);
+				return pack;
+			};
+			/** @returns {PackContainer} a valid container decoding a fresh pack */
+			const createContainer = () =>
+				/** @type {PackContainer} */ (
+					getSerializer("PackContainer").deserialize(
+						createContext([
+							"lifecycle",
+							"build-snapshot",
+							new Set(),
+							new Map(),
+							"resolve-snapshot",
+							createPack
+						])
+					)
+				);
+			let reads = 0;
+			/** @type {{ started: Deferred<void>, answer: Deferred<PackContainer> } | undefined} */
+			let nextRead;
+			/** @type {(() => void) | undefined} */
+			let releaseRead;
+			/** @type {Pick<PackFileCacheStrategy["fileSerializer"], "deserialize">} */
+			const fileSerializer = {
+				/** @returns {Promise<PackContainer>} a container after any held I/O response */
+				deserialize: () => {
+					reads++;
+					if (nextRead !== undefined) {
+						const held = nextRead;
+						nextRead = undefined;
+						held.started.resolve(undefined);
+						return held.answer.promise;
+					}
+					return Promise.resolve(createContainer());
+				}
+			};
+			strategy.fileSerializer =
+				/** @type {PackFileCacheStrategy["fileSerializer"]} */ (fileSerializer);
+			const fileSystemInfo = {
+				checkSnapshotValid:
+					/** @type {FileSystemInfo["checkSnapshotValid"]} */ (
+						(_snapshot, callback) => callback(null, true)
+					),
+				checkResolveResultsValid:
+					/** @type {FileSystemInfo["checkResolveResultsValid"]} */ (
+						(_results, callback) => callback(null, true)
+					),
+				/** @returns {void} completes this stateless validation boundary's cleanup */
+				clear: () => {}
+			};
+			strategy.fileSystemInfo = /** @type {FileSystemInfo} */ (fileSystemInfo);
+			new IdleFileCachePlugin(strategy, 60000, 60000, 60000).apply(compiler);
+
+			const closeStarted = /** @type {Deferred<void>} */ (deferred());
+			let holdClose = true;
+			let shutdowns = 0;
+			/** @type {(() => void) | undefined} */
+			let closeCallback;
+			compiler.hooks.shutdown.tapAsync("HoldFirstClose", (callback) => {
+				shutdowns++;
+				if (!holdClose) return callback();
+				holdClose = false;
+				closeCallback = callback;
+				closeStarted.resolve(undefined);
+			});
+			/** @returns {void} releases the held close and permits subsequent closes */
+			const releaseClose = () => {
+				holdClose = false;
+				const callback = closeCallback;
+				closeCallback = undefined;
+				if (callback !== undefined) callback();
+			};
+			/** @returns {Promise<void>} resolves once the real compiler has closed */
+			const close = () =>
+				new Promise((resolve, reject) => {
+					compiler.close((error) =>
+						error ? reject(error) : resolve(undefined)
+					);
+				});
+			return {
+				compiler,
+				strategy,
+				payload,
+				packs,
+				close,
+				closeStarted: closeStarted.promise,
+				releaseClose,
+				/** @returns {number} how often the backend was opened */
+				reads: () => reads,
+				/** @returns {number} how often the real shutdown hook ran */
+				shutdowns: () => shutdowns,
+				/** @returns {ReadGate} the next backend response's start/release controls */
+				holdNextRead: () => {
+					const started = /** @type {Deferred<void>} */ (deferred());
+					const answer = /** @type {Deferred<PackContainer>} */ (deferred());
+					nextRead = { started, answer };
+					let released = false;
+					/** @returns {void} resolves the backend response once */
+					const release = () => {
+						if (released) return;
+						released = true;
+						releaseRead = undefined;
+						answer.resolve(createContainer());
+					};
+					releaseRead = release;
+					return { started: started.promise, release };
+				},
+				/** @returns {Promise<void>} releases gates and closes/stops all resources */
+				cleanup: async () => {
+					if (releaseRead !== undefined) releaseRead();
+					releaseClose();
+					try {
+						await close();
+					} finally {
+						for (const pack of packs) pack.stopCapturingRequests();
+					}
+				}
+			};
+		};
+
+		it("does not reopen while closing or closed and restores after a new run", async () => {
+			const fixture = await createLifecycle();
+			try {
+				await expect(
+					fixture.strategy.restore("cached-key", "etag")
+				).resolves.toEqual(fixture.payload);
+				const closing = fixture.close();
+				await fixture.closeStarted;
+				await expect(
+					fixture.strategy.restore("cached-key", "etag")
+				).resolves.toBeUndefined();
+				fixture.releaseClose();
+				await closing;
+				const readsAfterClose = fixture.reads();
+				await expect(
+					fixture.strategy.restore("cached-key", "etag")
+				).resolves.toBeUndefined();
+				expect(fixture.reads()).toBe(readsAfterClose);
+
+				/** @type {RestoredValue} */
+				let reopened;
+				fixture.compiler.hooks.beforeRun.tapPromise(
+					"ReadAfterReopen",
+					async () => {
+						reopened = await fixture.strategy.restore("cached-key", "etag");
+					}
+				);
+				const stats =
+					await /** @type {Promise<import("../../lib/stats/Stats") | undefined>} */ (
+						new Promise((resolve, reject) => {
+							fixture.compiler.run((error, result) =>
+								error ? reject(error) : resolve(result)
+							);
+						})
+					);
+				expect(
+					/** @type {import("../../lib/stats/Stats")} */ (stats).hasErrors()
+				).toBe(false);
+				expect(reopened).toEqual(fixture.payload);
+				await fixture.close();
+				expect(fixture.shutdowns()).toBe(2);
+			} finally {
+				await fixture.cleanup();
+			}
+		});
+
+		it("ignores a restore that resolves after closing begins", async () => {
+			const fixture = await createLifecycle();
+			try {
+				const read = fixture.holdNextRead();
+				const restoring = fixture.strategy.restore("cached-key", "etag");
+				await read.started;
+				const closing = fixture.close();
+				await fixture.closeStarted;
+				read.release();
+				await expect(restoring).resolves.toBeUndefined();
+				expect(fixture.packs).toHaveLength(1);
+				expect(fixture.packs[0].requestsTimeout).toBeUndefined();
+				fixture.releaseClose();
+				await closing;
+			} finally {
+				await fixture.cleanup();
+			}
+		});
+	});
 });

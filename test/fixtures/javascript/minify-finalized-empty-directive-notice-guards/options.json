@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"dead_code": true,
+			"evaluate": true,
+			"side_effects": false,
+			"directives": false,
+			"sequences": true,
+			"join_vars": true,
+			"conditionals": true
+		},
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"format": { "comments": "all" },
+		"behavior": true
+	}
+]

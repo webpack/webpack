@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";f(),b();if(x){y()}else z();",
+		"contains": ";if(x){y()}else z();",
 		"presets": [
 			"default"
 		],

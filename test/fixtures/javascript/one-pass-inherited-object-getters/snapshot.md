@@ -97,13 +97,13 @@ Object.defineProperty(Object.prototype,"x",{configurable:true,get:function(){con
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-Object.defineProperty(Object.prototype,"x",{configurable:!0,get:function(){console.log("got inherited")}});({}).x;delete Object.prototype.x,console.log("end");
+Object.defineProperty(Object.prototype,"x",{configurable:!0,get:function(){console.log("got inherited")}}),{}.x,delete Object.prototype.x,console.log("end");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":"strict"},"mangle":{"toplevel":true}}: code
 
 ```
-Object.defineProperty(Object.prototype,"x",{configurable:!0,get:function(){console.log("got inherited")}});({}).x;delete Object.prototype.x,console.log("end");
+Object.defineProperty(Object.prototype,"x",{configurable:!0,get:function(){console.log("got inherited")}}),{}.x,delete Object.prototype.x,console.log("end");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

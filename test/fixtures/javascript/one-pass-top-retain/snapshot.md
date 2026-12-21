@@ -114,7 +114,7 @@ function moved(){return x}function keep(){return x}function read(){return y}var 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(2,2,3);function n(){return 4}console.log(n(),n());function e(){return 1}e=function(){return 5},console.log(e());
+console.log(2,2,3),console.log(4,4);function n(){return 1}n=function(){return 5},console.log(n());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -132,7 +132,7 @@ function moved(){return 2}function keep(){return 2}function read(){return 3}cons
 ## prints {"mode":"minify","compress":{"top_retain":"y,keep","passes":2},"mangle":false}: code
 
 ```
-function keep(){return 2}var y=3;console.log(2,keep(),y);function twice(){return 4}console.log(twice(),twice());function written(){return 1}written=function(){return 5},console.log(written());
+function keep(){return 2}var y=3;console.log(2,keep(),y),console.log(4,4);function written(){return 1}written=function(){return 5},console.log(written());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -217,17 +217,17 @@ throws: Deleting local variable in strict mode (22:9)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(){this.count++?this.foo():this.bar()}var o={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};run.call(o),run.call(o),console.log(function(){var that=this;return[1,2].map(function(){return that.base})}.call(o),function(){return[1,2].map(n=>this.base+n)}.call(o)),console.log(function(){return{self:this,again:{self:this}}}.call(o).again.self===o,function(){var self=this;return[!1,self.base]}.call(o)),console.log(function(){return function(){return this}()}.call(o)===o);
+function run(){this.count++?this.foo():this.bar()}var o={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};run.call(o),run.call(o),console.log(function(){var that=this;return[1,2].map(function(){return that.base})}.call(o),function(){return[1,2].map(n=>this.base+n)}.call(o)),console.log(function(){return{self:this,again:{self:this}}}.call(o).again.self===o,function(){return[!1,this.base]}.call(o)),console.log(function(){return function(){return this}()}.call(o)===o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(){this.count++?this.foo():this.bar()}function arrows(){var that=this;return[1,2].map(function(){return that.base})}function lexical(){return[1,2].map(n=>this.base+n)}function shorthand(){return{self:this,again:{self:this}}}function deleted(){var self=this;return[!1,self.base]}function called(){return function(){return this}()}var o={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};run.call(o),run.call(o),console.log(arrows.call(o),lexical.call(o)),console.log(shorthand.call(o).again.self===o,deleted.call(o)),console.log(called.call(o)===o);
+function run(){this.count++?this.foo():this.bar()}function arrows(){var that=this;return[1,2].map(function(){return that.base})}function lexical(){return[1,2].map(n=>this.base+n)}function shorthand(){return{self:this,again:{self:this}}}function deleted(){return[!1,this.base]}function called(){return function(){return this}()}var o={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};run.call(o),run.call(o),console.log(arrows.call(o),lexical.call(o)),console.log(shorthand.call(o).again.self===o,deleted.call(o)),console.log(called.call(o)===o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-function l(){this.count++?this.foo():this.bar()}function o(){var l=this;return[1,2].map(function(){return l.base})}function e(){return[1,2].map(l=>this.base+l)}function n(){return{self:this,again:{self:this}}}function a(){var l=this;return[!1,l.base]}function t(){return function(){return this}()}var s={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};l.call(s),l.call(s),console.log(o.call(s),e.call(s)),console.log(n.call(s).again.self===s,a.call(s)),console.log(t.call(s)===s);
+function l(){this.count++?this.foo():this.bar()}function o(){var l=this;return[1,2].map(function(){return l.base})}function e(){return[1,2].map(l=>this.base+l)}function n(){return{self:this,again:{self:this}}}function a(){return[!1,this.base]}function t(){return function(){return this}()}var s={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};l.call(s),l.call(s),console.log(o.call(s),e.call(s)),console.log(n.call(s).again.self===s,a.call(s)),console.log(t.call(s)===s);
 ```

@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "pure_getters": false
+    },
+    "mangle": true,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "pristineGlobals": false
+    },
+    "mangle": true,
+    "behavior": true
+  }
+]

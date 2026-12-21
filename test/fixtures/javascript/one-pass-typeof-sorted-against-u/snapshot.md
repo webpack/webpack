@@ -160,13 +160,13 @@ function missing(holder){return typeof holder.value>"u"}function present(holder)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function missing(holder){return holder.value===void 0}function present(holder){return holder.value!==void 0}function swapped(holder){return[holder.value===void 0,holder.value!==void 0]}function paired(value){return value!=null}function undeclared(){return[typeof notDeclaredAnywhere>"u",typeof notDeclaredAnywhere<"u"]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
+function missing(holder){return typeof holder.value>"u"}function present(holder){return typeof holder.value<"u"}function swapped(holder){return[typeof holder.value>"u",typeof holder.value<"u"]}function paired(value){return typeof value<"u"&&value!==null}function undeclared(){return[typeof notDeclaredAnywhere>"u",typeof notDeclaredAnywhere<"u"]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function missing(e){return e.value===void 0}function present(e){return e.value!==void 0}function swapped(e){return[e.value===void 0,e.value!==void 0]}function paired(e){return e!=null}function undeclared(){return[typeof notDeclaredAnywhere>"u",typeof notDeclaredAnywhere<"u"]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
+function missing(e){return typeof e.value>"u"}function present(e){return typeof e.value<"u"}function swapped(e){return[typeof e.value>"u",typeof e.value<"u"]}function paired(e){return typeof e<"u"&&e!==null}function undeclared(){return[typeof notDeclaredAnywhere>"u",typeof notDeclaredAnywhere<"u"]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
 ```
 
 ## prints {"mode":"copy"}: code

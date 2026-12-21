@@ -117,7 +117,7 @@ function f(){var q=String(Math.random()<2);console.log(q,q)}function h(){var r=S
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function o(r){var o=String(Math.random()<2);console.log(o,o);var n=String(Math.random()<3);console.log(n,n),console.log(r,r);return r}console.log(o("A")),console.log(o("B"));
+function o(o){var n=String(Math.random()<2);console.log(n,n);var r=String(Math.random()<3);console.log(r,r),console.log(o,o);return o}console.log(o("A")),console.log(o("B"));
 ```
 
 ## prints {"mode":"copy"}: code

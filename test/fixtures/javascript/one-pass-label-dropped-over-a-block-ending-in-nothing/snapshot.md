@@ -58,7 +58,7 @@ function tried(log){L:{try{log("try")}finally{}}log("after")}tried(console.log);
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function tried(l){l("try");l("after")}tried(console.log);
+function tried(l){l("try"),l("after")}tried(console.log);
 ```
 
 ## prints {"mode":"copy"}: code

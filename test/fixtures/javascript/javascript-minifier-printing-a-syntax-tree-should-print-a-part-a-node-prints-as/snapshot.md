@@ -36,7 +36,7 @@ x,void{a:g()}.b;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-x,void g();
+x,g();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -252,7 +252,7 @@ function g(){return console.log("g"),1}function h(s){return s.length-1}function 
 ## prints {"mode":"minify","compress":{"unsafe":true,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function n(){return console.log("g"),1}console.log(function(e){return!!(2+e)&&n()}(-2),!1,!1,!1,function(e){return!!(2+e)&&n()}(-2)),console.log(!!('a"b'.length-1)&&n(),function(t){return!!(t("x")+t("y"))&&n()}(function(n){return n.length-1}));
+function n(){return console.log("g"),1}console.log(function(e){return!!(2+e)&&n()}(-2),!1,!1,!1,function(e){return!!(2+e)&&n()}(-2)),console.log(n(),function(t){return!!(t("x")+t("y"))&&n()}(function(n){return n.length-1}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -264,7 +264,7 @@ function g(){return console.log("g"),1}function h(s){return s.length-1}function 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function n(){return console.log("g"),1}console.log(function(e){return!!(2+e)&&n()}(-2),!1,!1,!1,function(e){return!!(2+e)&&n()}(-2)),console.log(!!('a"b'.length-1)&&n(),function(t){return!!(t("x")+t("y"))&&n()}(function(n){return n.length-1}));
+function n(){return console.log("g"),1}console.log(function(e){return!!(2+e)&&n()}(-2),!1,!1,!1,function(e){return!!(2+e)&&n()}(-2)),console.log(n(),function(t){return!!(t("x")+t("y"))&&n()}(function(n){return n.length-1}));
 ```
 
 ## prints {"mode":"copy"}: code

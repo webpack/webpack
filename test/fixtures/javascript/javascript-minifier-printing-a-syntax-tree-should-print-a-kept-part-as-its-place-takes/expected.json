@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(void g());({a:g()}).b.c();({m(){}}).m()?a():b()",
+		"contains": "(g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()==x;x=f",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";(void g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()=",
+		"contains": ";(g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()==x;x=",
 		"presets": [
 			"default"
 		],
