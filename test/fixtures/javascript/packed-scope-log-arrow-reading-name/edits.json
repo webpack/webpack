@@ -12,6 +12,16 @@
 	{
 		"edits": [
 			[
+				17,
+				23,
+				"/* unused reexport */ 0"
+			]
+		],
+		"why": "an arrow replaced by an expression"
+	},
+	{
+		"edits": [
+			[
 				15,
 				17,
 				"= ("
