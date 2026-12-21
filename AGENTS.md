@@ -87,7 +87,7 @@ Every other script: [TESTING_DOCS.md](./TESTING_DOCS.md#more-scripts).
 
 Never run `yarn jest`/`npx jest`: the required `--experimental-vm-modules` flag lives only in `test:base`, and bare jest crashes the ESM/test262 suites. Running a single case: [TESTING_DOCS.md](./TESTING_DOCS.md).
 
-**CI must come back fully green** ([details](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green)); read the job list from `.github/workflows/`, not memory. Watch two unusual jobs when touching hot paths or large fixtures: the benchmark's memory mode is sensitive to fixture size and to which cases share its process, and the Bun job runs under `--smol` and surfaces OOMs Node doesn't. Every job costing more than a few minutes waits on `lint`, `basic` and `unit` (needed for merge anyway), so while one is red most of the run reports `skipped`. That includes the benchmarks: on a PR `test.yml` calls `benchmarks.yml` behind those three (`benchmarks / benchmark (1/8)`); on `main` nothing gates them (`benchmark (1/8)`) so CodSpeed always has a baseline.
+**CI must come back fully green** ([details](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green)); read the job list from `.github/workflows/`, not memory. Watch two unusual jobs when touching hot paths or large fixtures: the benchmark's memory mode is sensitive to fixture size and to which cases share its process, and the Bun job runs under `--smol` and surfaces OOMs Node doesn't. Every job costing more than a few minutes waits on `lint`, `basic`, `unit`, `spec`, `test262` and `invariants` (needed for merge anyway), so while one is red most of the run reports `skipped`. That includes the benchmarks: on a PR `test.yml` calls `benchmarks.yml` behind those six (`benchmarks / benchmark (1/8)`); on `main` nothing gates them (`benchmark (1/8)`) so CodSpeed always has a baseline.
 
 ## Architecture
 
@@ -227,7 +227,7 @@ Directory structure, naming and running one case: [TESTING_DOCS.md](./TESTING_DO
 - **Snapshot printed code; assert everything else**: never snapshot a value some machine can't produce, and keep control characters out ([details](./TESTING_DOCS.md#writing-a-test)).
 - **Run targeted tests only** (`--testPathPatterns` / `-t`) covering the touched code; leave broad suites to CI. Eyeball the diff before `-u`.
 
-> [!REQUIRED] > **Two kinds of change widen the blast radius**: touching `schemas/**`, `lib/config/**` or anything `yarn fix:special` generates. Still don't sweep suites locally: run only the touched `configCases/`, `yarn fix:special` and `yarn lint`, push, and let CI sweep. A red `lint`, `basic` or `unit` stops every integration upload, so a coverage drop then isn't one ([details](./docs/verifying.md#changes-that-widen-the-blast-radius)).
+> [!REQUIRED] > **Two kinds of change widen the blast radius**: touching `schemas/**`, `lib/config/**` or anything `yarn fix:special` generates. Still don't sweep suites locally: run only the touched `configCases/`, `yarn fix:special` and `yarn lint`, push, and let CI sweep. A red gate job (`lint`, `basic`, `unit`, `spec`, `test262`, `invariants`) stops every integration upload, so a coverage drop then isn't one ([details](./docs/verifying.md#changes-that-widen-the-blast-radius)).
 
 > [!REQUIRED] > **Run every stage of `lint` before every push — `yarn lint`, not a chosen few, not only your files**, and read each stage's output whole, never through `tail`/`grep`. A generated file is stale as soon as any JSDoc it copies changes, prose included ([details](./docs/verifying.md#running-lint)).
 

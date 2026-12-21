@@ -272,7 +272,7 @@ jobs:
 
   # every ES module output config case again, with cross-chunk imports forced on
   cross-chunk-imports:
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -297,7 +297,7 @@ jobs:
   # every case suite again, its output minimized by webpack's own printer
   minimize:
     name: Minimized builds (Ubuntu, Node ${{ matrix.node-version }})
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     strategy:
       matrix:
         node-version: [24.x]
@@ -325,7 +325,7 @@ jobs:
   # every case built twice and closed, checking nothing outlives it
   leak:
     name: Memory leaks (Ubuntu, Node ${{ matrix.node-version }})
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     strategy:
       matrix:
         node-version: [24.x]
@@ -520,15 +520,15 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-  # Every suite from here down is held behind the three cheap ones, which are
-  # also the three a merge needs: each costs tens of runner-minutes, and a tree
-  # that fails `lint`, `basic` or `unit` is not going to land on what they say.
+  # Every suite from here down waits for the merge-required suites above: each
+  # costs tens of runner-minutes, and a tree that fails `lint`, `basic`, `unit`,
+  # `spec`, `test262` or `invariants` is not going to land on what they say.
 
   # One job per engine, the way `runtimes` is one per runtime: a rewrite only
   # one engine reads differently is invisible to a suite that asks one, and
   # several of the defects filed today are ones only Gecko sees.
   syntax-equivalence:
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -680,7 +680,7 @@ jobs:
   # Deno also leaves out the syntax invariant suites, which `unit` and Bun run:
   # in CI they take it over 45 minutes and starve the watch tests beside them.
   runtimes:
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     strategy:
       fail-fast: false
       matrix:
@@ -765,7 +765,7 @@ jobs:
       - run: yarn test:${{ matrix.runtime }} ${{ matrix.runtime == 'deno' && '--maxWorkers=100%' || '' }} --ci
 
   integration:
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     strategy:
       fail-fast: false
       matrix:
@@ -933,7 +933,7 @@ jobs:
   # CodSpeed draws every later comparison against that commit's baseline.
   benchmarks:
     if: github.event_name == 'pull_request'
-    needs: [lint, basic, unit]
+    needs: [lint, basic, unit, spec, test262, invariants]
     # At least what the called workflow declares, or the call is rejected.
     permissions:
       contents: read
