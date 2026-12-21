@@ -5212,6 +5212,17 @@ describe("SourceProcessor — a run inside a run", () => {
 		expect(alone.outer).toContain("/color : #ffffff ");
 	});
 
+	it("finishes reading the last escaped custom at-rule before ordinary rules", () => {
+		const source = fixture("css", "custom-media-last-escaped-rule");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "minify",
+			transforms: { customMedia: true }
+		});
+		expect(code).toBe(
+			"@media (width<30em){.notice{color:red}}@custom-media --n\uFFFDame (width<30em);.other{color:blue}"
+		);
+	});
+
 	it("reads custom at-rules ahead while a renderer nests a run", () => {
 		const options = {
 			mode: /** @type {"minify"} */ ("minify"),
