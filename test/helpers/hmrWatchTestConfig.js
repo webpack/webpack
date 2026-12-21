@@ -2,7 +2,9 @@
 
 const path = require("path");
 
-/** @typedef {Record<string, unknown>} RuntimeState */
+/** @typedef {{ accepted: number | number[], entries?: number }} AcceptState */
+/** @typedef {{ read: () => { value: number }, state: () => AcceptState, update: () => Promise<string[] | null> }} HmrRuntime */
+/** @typedef {{ runtime?: HmrRuntime, state?: AcceptState }} RuntimeState */
 /** @typedef {{ name: string, context: string, output: { path: string, filename: string } }} RuntimeOptions */
 /** @typedef {{ STATE: Record<string, RuntimeState>, HMR_STATE?: RuntimeState, BUNDLE_PATH?: string }} RuntimeScope */
 
