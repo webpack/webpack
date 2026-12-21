@@ -4,7 +4,7 @@ const makeKey = () => {
 };
 class Container {
 	inner = new class {
-		[makeKey()]() { return 42; }
+		[makeKey()()]() { return 42; }
 	}();
 }
 for (let index = 0; index < 2; index++) console.log(new Container().inner[1]());
