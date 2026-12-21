@@ -40583,6 +40583,12 @@ declare class TopLevelSymbol {
 	 * Sets the pure condition
 	 */
 	setPure(pure: PureCondition): void;
+
+	/**
+	 * Combines the pure condition of another declaration of the same variable.
+	 * The symbol stays pure only while every one of its initializers is pure.
+	 */
+	addPure(pure: PureCondition): void;
 	isPure(compilation: Compilation, module: Module): boolean;
 }
 
