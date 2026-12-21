@@ -49,7 +49,10 @@ const {
 	toolsFor
 } = require("../../../tooling/compare-xml-tools");
 const { agreement, cutsAt } = require("../../../tooling/compare-tools-harness");
-const { SourceProcessor } = require("../../../lib/html/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin
+} = require("../../../lib/html/syntax");
 
 describe("the XML tool comparison", () => {
 	it("should start nothing when the script is required rather than run", () => {
@@ -72,7 +75,9 @@ describe("the XML tool comparison", () => {
 		["XLIFF", XLIFF]
 	])("should minify the %s to a document saying the same", (_name, xml) => {
 		const minified = /** @type {{ code: string }} */ (
-			new SourceProcessor().process(xml, { xml: true, mode: "minify" })
+			new SourceProcessor()
+				.use(compressionPlugin)
+				.process(xml, { xml: true, mode: "minify" })
 		).code;
 		expect(minified.length).toBeLessThan(xml.length);
 		expect(canonical(minified)).toBe(canonical(xml));

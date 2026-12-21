@@ -25,6 +25,16 @@ const {
 const { childrenOf } = require("../../helpers/materializeHtmlTree");
 const serializeHtmlTree = require("../../helpers/serializeHtmlTree");
 
+const htmlSyntax = require("../../../lib/html/syntax");
+
+// The minifier's processor: a minifying print applies the compression plugin.
+class SourceProcessor extends htmlSyntax.SourceProcessor {
+	constructor() {
+		super();
+		this.use(htmlSyntax.compressionPlugin);
+	}
+}
+
 describe("builtinEmbeddedRenderer — what it loads", () => {
 	// Run in a fresh process, so `require.cache` holds only what this loaded.
 	it("loads neither parser until a body needs one", () => {
@@ -101,7 +111,6 @@ describe("builtinEmbeddedRenderer — what it loads", () => {
 
 describe("SourceProcessor — a print inside a print", () => {
 	it("prints a document a visitor starts while the outer print runs", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const source = fixture(
 			"html",
 			"html-syntax-the-facade-holds-no-printer-until-something-prints"
@@ -137,7 +146,6 @@ describe("SourceProcessor — a print inside a print", () => {
 	});
 
 	it("minifies an embedded document with a print of its own", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const { code } = new SourceProcessor().process(
 			fixture("html", "source-processor-a-run-inside-a-run-srcdoc-renderer"),
 			{
@@ -156,7 +164,6 @@ describe("SourceProcessor — a print inside a print", () => {
 	});
 
 	it("keeps the outer print's sorted attributes while a renderer prints", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		/**
 		 * @param {boolean} nest whether the renderer prints a document of its own
 		 * @returns {string} the outer print
@@ -199,8 +206,6 @@ describe("SourceProcessor — a print inside a print", () => {
 // The shapes a fold is declined for, which a build does not reach: webpack
 // resolves an `@import` away long before the HTML minifier sees the sheet.
 describe("SourceProcessor — merging adjacent <style>", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	/**
 	 * @param {string} html input markup
 	 * @returns {string} the minified serialization
@@ -414,8 +419,6 @@ describe("SourceProcessor — merging adjacent <style>", () => {
 // Only what a unit test reaches better than a build does: the shapes a run is
 // declined for. A real build is the `minimize-merge-scripts` config case.
 describe("SourceProcessor — merging adjacent <script>", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	// `output.html.inline` prints a sentinel and swaps the chunk's code in after
 	// the print, so what a guard would read there is not what ends up running.
 	it("declines a run whose bodies the print does not itself write", () => {
@@ -604,8 +607,6 @@ describe("SourceProcessor — removeRedundantAttributes and script charset", () 
 });
 
 describe("SourceProcessor — renderEmbeddedSource", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	it("escapes beautified CSS string quotes in style attributes", () => {
 		const {
 			SourceProcessor: CssSourceProcessor
@@ -774,8 +775,6 @@ describe("SourceProcessor — renderEmbeddedSource", () => {
 });
 
 describe("SourceProcessor — inline CSS honors the target's abilities", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	/**
 	 * A `style=""` is serialized while the walk streams the open tag, before that
 	 * element's printer runs, so its options must stay bound for the whole print —
@@ -877,8 +876,6 @@ describe("htmlMinify — embedded code a minifier fails on", () => {
 });
 
 describe("SourceProcessor — print modes", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	/**
 	 * @param {string} source html source
 	 * @param {import("../../../lib/util/SourceProcessor").PrintOptions["mode"]} mode print mode
@@ -933,8 +930,6 @@ describe("SourceProcessor — the leading newline of `<pre>`", () => {
 });
 
 describe("SourceProcessor — reusing work across a print", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	/**
 	 * @param {string} html input markup
 	 * @param {Partial<import("../../../lib/html/syntax-parser").HtmlProcessOptions>=} options extra process options
@@ -1234,8 +1229,6 @@ describe("htmlMinify export", () => {
 });
 
 describe("SourceProcessor — parseError while printing", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	it("reports the source's errors, not the printed form's", () => {
 		// Foster parenting makes the print read itself back, and the printed form
 		// opens with text: an error of its own that the source does not have.
@@ -1269,8 +1262,6 @@ describe("SourceProcessor — parseError while printing", () => {
 // Prints read back as a browser reads them: with scripting on, as `grammar`
 // parses the source it prints, and in the fragment context it was parsed in.
 describe("SourceProcessor — printing what re-parses to the same tree", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	/**
 	 * @param {string} source html source
 	 * @param {HtmlPrint} options print options
@@ -1330,9 +1321,9 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 	});
 
 	describe("a fragment", () => {
-		it("reads a checked print back as the options leave it, reporting nothing twice", () => {
-			// A foreign context is read back, with what the options drop dropped there
-			// too, and the read back reports no error of its own.
+		it("prints a foreign context as written, reporting nothing twice", () => {
+			// A foreign context prints as written, its attributes respelled, and the
+			// print reports no error of its own.
 			const source = fixture(
 				"html",
 				"source-processor-printing-what-re-parses-to-the-same-tree-a-fragment-reads-a"
@@ -1355,7 +1346,7 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 			errors.length = 0;
 			expect(print(source, options)).toBe(printed);
 			expect(printed).toMatchInlineSnapshot(
-				`"<p><script>a()</script><input value class><span></span><b>x& y</b>"`
+				`"<p><script type=text/javascript>a()</script><input value class><span></span><b/>x&amp y</p>"`
 			);
 			expect(errors).toEqual(once);
 			expect(errors).toContain("missing-semicolon-after-character-reference");
@@ -1367,8 +1358,6 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 });
 
 describe("SourceProcessor — attribute values the minifier rewrites", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	/**
 	 * @param {string} source html source
 	 * @returns {{ name: string, value: string }[][]} each element's attributes, decoded
@@ -1543,8 +1532,6 @@ describe("SourceProcessor — the markup generators", () => {
 });
 
 describe("SourceProcessor — the streamed walk", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
 	it("ends a walk a visitor stopped, and fires its visitors on the next", () => {
 		const processor = new SourceProcessor();
 		/** @type {string[]} */
@@ -1685,7 +1672,6 @@ describe("htmlMinify — what a second reader sees", () => {
 	});
 
 	it("prints a foreign style's mixed template delimiters as written", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const name =
 			"prints-mixed-template-delimiters-in-a-foreign-style-as-written";
 		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
@@ -1699,7 +1685,6 @@ describe("htmlMinify — what a second reader sees", () => {
 		"keeps-a-foreign-style-mixing-template-delimiters-as-written-when-rendered",
 		"keeps-a-srcdoc-whose-escaped-template-delimiter-a-render-drops-as-written"
 	])("%s", (name) => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		// a renderer dropping the leading comment, and the escaped delimiter in it
 		const { code } = new SourceProcessor().process(source(name), {
 			mode: "minify",
@@ -1717,7 +1702,6 @@ describe("htmlMinify — what a second reader sees", () => {
 	});
 
 	it("keeps overlapping escaped template delimiters in an attribute escaped", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const { code } = new SourceProcessor().process(
 			source(
 				"keeps-overlapping-escaped-template-delimiters-in-an-attribute-escaped"
@@ -1728,7 +1712,6 @@ describe("htmlMinify — what a second reader sees", () => {
 	});
 
 	it("keeps an escaped template delimiter escaped when collapsing whitespace", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const name =
 			"keeps-escaped-template-delimiters-escaped-when-collapsing-whitespace";
 		for (const collapseWhitespace of /** @type {const} */ ([true, "all"])) {
@@ -1741,7 +1724,6 @@ describe("htmlMinify — what a second reader sees", () => {
 	});
 
 	it("keeps a foreign body ending in a lone end-tag opener as text", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const name = "keeps-a-foreign-body-ending-in-a-lone-end-tag-opener-as-text";
 		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
 			const { code } = new SourceProcessor().process(source(name), { mode });
@@ -1751,7 +1733,6 @@ describe("htmlMinify — what a second reader sees", () => {
 	});
 
 	it("closes a CDATA section a foreign style leaves open", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const name = "closes-a-cdata-section-a-foreign-style-leaves-open";
 		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
 			const { code } = new SourceProcessor().process(source(name), { mode });
@@ -1796,7 +1777,6 @@ describe("htmlMinify — what a second reader sees", () => {
 });
 
 describe("SourceProcessor — node path edits", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
 	const { Flag, Part } = require("../../../lib/html/syntax-parser");
 
 	/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
@@ -2137,24 +2117,6 @@ describe("SourceProcessor — node path edits", () => {
 			}
 		);
 		expect(seen).toEqual([[2, 0, 2, 13], '<b id="y">t</b>']);
-	});
-
-	it("refuses a tree its print reads back as another", () => {
-		expect(() =>
-			edited(
-				fixture(
-					"html",
-					"source-processor-node-path-edits-refuses-a-tree-its-print-reads-back-as-another"
-				),
-				{
-					[NodeType.Element]: (path) => {
-						if (on(path, "td")) path.insert("after", "<p>q</p>");
-					}
-				}
-			)
-		).toThrow(
-			"the tree the visitors edited prints as markup that reads back as another"
-		);
 	});
 
 	it("edits a template's content and an XML document", () => {

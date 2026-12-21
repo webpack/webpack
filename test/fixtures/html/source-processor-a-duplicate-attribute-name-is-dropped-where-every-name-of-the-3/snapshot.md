@@ -12,7 +12,7 @@ Document[0,30]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,30] name="svg" svg name[1,4] content[5,24] startTag[0,5] endTag[24,30]
-        childNodes: Element[5,24] name="rect" svg name[6,10] content[24,24] startTag[5,24]
+        childNodes: Element[5,24] name="rect" svg selfClosing name[6,10] content[24,24] startTag[5,24]
           attributes: Attribute[11,16] name="x" value="1" name[11,12] value[14,15]
 ```
 

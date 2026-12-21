@@ -30,13 +30,25 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[15,20]:unexpected-end-t
 <p class="x"><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+<p class=x><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
+```
+
 ## prints {"mode":"beautify","fragmentContext":"svg path"}: code
 
 ```
-<p class="x"><mo><xmp><input></i></caption>&amp;<listing>
+<p class=x><mo><xmp><input></i></caption>&amp;<listing>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"svg path"}: code
+
+```
+<p class=x><mo><xmp><input></i></caption>&amp;<listing>
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <p class=x><mo><xmp><input></i></caption>&amp;<listing>
@@ -58,16 +70,4 @@ Document[0,55]
 
 ```
 warning[0,11]:unexpected-html-element-in-foreign-content warning[15,20]:unexpected-end-tag warning[55,55]:expected-named-closing-tag-but-got-eof
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<p class=x><mo><xmp><input></i></caption>&amp;<listing>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<p class=x><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
 ```

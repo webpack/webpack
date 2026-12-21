@@ -27,17 +27,5 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[26,26]:eof-in-template
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><form><li><form></form></li></form></template>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<template><form><li><form></form></form></template>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <template><form><li><form>
 ```

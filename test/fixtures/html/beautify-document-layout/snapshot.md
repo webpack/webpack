@@ -96,7 +96,7 @@ Document[0,1397]
           childNodes[0]: Element[1003,1040] name="mglyph" mathml name[1004,1010] content[1024,1031] startTag[1003,1024] endTag[1031,1040]
             attributes: Attribute[1011,1023] name="class" value="A  B" name[1011,1016] value[1018,1022]
             childNodes: Text[1024,1031] value=" A  \n B"
-          childNodes[1]: Element[1040,1067] name="malignmark" mathml name[1041,1051] content[1067,1067] startTag[1040,1067]
+          childNodes[1]: Element[1040,1067] name="malignmark" mathml selfClosing name[1041,1051] content[1067,1067] startTag[1040,1067]
             attributes: Attribute[1052,1064] name="class" value="C  D" name[1052,1057] value[1059,1063]
       childNodes[29]: Text[1082,1083] value="\n"
       childNodes[30]: Element[1083,1155] name="textarea" name[1084,1092] content[1125,1144] startTag[1083,1125] endTag[1144,1155]
@@ -124,6 +124,12 @@ Document[0,1397]
             attributes: Attribute[1353,1373] name="class" value="letter vowel" name[1353,1358] value[1360,1372]
             childNodes: Text[1374,1375] value="u"
       childNodes[33]: Text[1396,1397] value="\n"
+```
+
+## parses: errors
+
+```
+warning[745,746]:absence-of-digits-in-numeric-character-reference warning[943,952]:cdata-in-html-content warning[970,979]:unexpected-end-tag
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -200,42 +206,6 @@ B</div><div style=white-space:pre-wrap>A   B
 </textarea>
 <span class=word><span class=syllable><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class=syllable><span class="letter consonant onset">s</span><span class="letter vowel">u</span></span></span>
 
-```
-
-## prints {"mode":"minify","printWidth":10,"tabWidth":8}: code
-
-```
-<!doctype html><p class="first second third" title="a quoted > value" data-lines="first
-  second">Hello <b>world</b>!<pre class="first second third" title="a long attribute">first
-  second</pre><script data-name="first second third">const text = `first
-  second`;</script><input disabled data-name=first-second-third><a href=x/>text</a>
-<div class=mY-ClAsS title='a "quote" €'>A<br></div>
-<div><p>A<p>B</div>
-<div style=display:inline>A</div><div style=display:inline>B</div>
-<div style=white-space:pre-line>A
-B</div><div style=white-space:pre-wrap>A   B
- C</div>
-<p>A   B
- C<span>joined</span><span>together</span> <span>separated</span>end</p>
-<p>€ € €     & < &amp;#x; &am</p>
-<pre>€  €
-   </pre><pre>
-
-€</pre><textarea>€</textarea>
-<svg viewBox="0 0 10 10"><linearGradient id=MyGradient></linearGradient></svg>
-<span>John Smith]]></span>
-<math><mtext><mglyph class="A  B"> A  
- B</mglyph><malignmark class="C  D"/></mtext></math>
-<textarea rows=10 cols=45 name=text>  keep this value
-</textarea>
-<span class=word><span class=syllable><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class=syllable><span class="letter consonant onset">s</span><span class="letter vowel">u</span></span></span>
-
-```
-
-## parses: errors
-
-```
-warning[745,746]:absence-of-digits-in-numeric-character-reference warning[943,952]:cdata-in-html-content warning[970,979]:unexpected-end-tag
 ```
 
 ## prints {"mode":"beautify","printWidth":40,"tabWidth":4,"check":{"fixture":"preservesDom"}}: code
@@ -326,42 +296,6 @@ B</div><div style="white-space:pre-wrap"
 {"domPreserved":true}
 ```
 
-## prints {"mode":"beautify","printWidth":120,"check":{"fixture":"preservesDom"}}: check
-
-```
-{"domPreserved":true}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!doctype html><p class="first second third" title="a quoted > value" data-lines="first
-  second">Hello <b>world</b>!</p><pre class="first second third" title="a long attribute">first
-  second</pre><script data-name="first second third">const text = `first
-  second`;</script><input disabled data-name=first-second-third><a href=x/>text</a>
-<DIV CLASS="mY-ClAsS" TITLE = 'a "quote" &euro;'>A<BR></DIV>
-<div><p>A</p><p>B</p></div>
-<div style="display:inline">A</div><div style="display:inline">B</div>
-<div style="white-space:pre-line">A
-B</div><div style="white-space:pre-wrap">A   B
- C</div>
-<p>A   B
- C<span>joined</span><span>together</span> <span>separated</span><!-- note -->end</p>
-<p>&euro; &#8364; &#x20AC; &nbsp; &#x202F; &amp; &lt; &#x; &am</p>
-<pre>
-&euro;  &#x20AC;
-  &nbsp;</pre><pre>&#10;&#10;&euro;</pre><textarea>&NewLine;&euro;</textarea>
-<svg viewBox="0 0 10 10"><linearGradient id='MyGradient'></linearGradient></svg>
-<span><![CDATA[<sender>John Smith</sender>]]></span>
-<math><mtext><mglyph class="A  B"> A  
- B</mglyph><malignmark class="C  D" /></mtext></math>
-<textarea rows="10" cols="45" name="text">
-  keep this value
-</textarea>
-<span class="word"><span class="syllable"><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class="syllable"><span class="letter consonant onset">s</span><span class="letter vowel">u</span></span></span>
-
-```
-
 ## prints {"mode":"beautify","printWidth":120,"check":{"fixture":"preservesDom"}}: code
 
 ```
@@ -398,5 +332,71 @@ B</div><div style="white-space:pre-wrap">A   B
   ><span class="syllable"><span class="letter vowel">i</span><span class="letter consonant">p</span></span
   ><span class="syllable"><span class="letter consonant onset">s</span><span class="letter vowel">u</span></span></span
 >
+
+```
+
+## prints {"mode":"beautify","printWidth":120,"check":{"fixture":"preservesDom"}}: check
+
+```
+{"domPreserved":true}
+```
+
+## prints {"mode":"minify","printWidth":10,"tabWidth":8}: code
+
+```
+<!doctype html><p class="first second third" title="a quoted > value" data-lines="first
+  second">Hello <b>world</b>!<pre class="first second third" title="a long attribute">first
+  second</pre><script data-name="first second third">const text = `first
+  second`;</script><input disabled data-name=first-second-third><a href=x/>text</a>
+<div class=mY-ClAsS title='a "quote" €'>A<br></div>
+<div><p>A<p>B</div>
+<div style=display:inline>A</div><div style=display:inline>B</div>
+<div style=white-space:pre-line>A
+B</div><div style=white-space:pre-wrap>A   B
+ C</div>
+<p>A   B
+ C<span>joined</span><span>together</span> <span>separated</span>end</p>
+<p>€ € €     & < &amp;#x; &am</p>
+<pre>€  €
+   </pre><pre>
+
+€</pre><textarea>€</textarea>
+<svg viewBox="0 0 10 10"><linearGradient id=MyGradient></linearGradient></svg>
+<span>John Smith]]></span>
+<math><mtext><mglyph class="A  B"> A  
+ B</mglyph><malignmark class="C  D"/></mtext></math>
+<textarea rows=10 cols=45 name=text>  keep this value
+</textarea>
+<span class=word><span class=syllable><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class=syllable><span class="letter consonant onset">s</span><span class="letter vowel">u</span></span></span>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p class="first second third" title="a quoted > value" data-lines="first
+  second">Hello <b>world</b>!</p><pre class="first second third" title="a long attribute">first
+  second</pre><script data-name="first second third">const text = `first
+  second`;</script><input disabled data-name=first-second-third><a href=x/>text</a>
+<DIV CLASS="mY-ClAsS" TITLE = 'a "quote" &euro;'>A<BR></DIV>
+<div><p>A</p><p>B</p></div>
+<div style="display:inline">A</div><div style="display:inline">B</div>
+<div style="white-space:pre-line">A
+B</div><div style="white-space:pre-wrap">A   B
+ C</div>
+<p>A   B
+ C<span>joined</span><span>together</span> <span>separated</span><!-- note -->end</p>
+<p>&euro; &#8364; &#x20AC; &nbsp; &#x202F; &amp; &lt; &#x; &am</p>
+<pre>
+&euro;  &#x20AC;
+  &nbsp;</pre><pre>&#10;&#10;&euro;</pre><textarea>&NewLine;&euro;</textarea>
+<svg viewBox="0 0 10 10"><linearGradient id='MyGradient'></linearGradient></svg>
+<span><![CDATA[<sender>John Smith</sender>]]></span>
+<math><mtext><mglyph class="A  B"> A  
+ B</mglyph><malignmark class="C  D" /></mtext></math>
+<textarea rows="10" cols="45" name="text">
+  keep this value
+</textarea>
+<span class="word"><span class="syllable"><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class="syllable"><span class="letter consonant onset">s</span><span class="letter vowel">u</span></span></span>
 
 ```

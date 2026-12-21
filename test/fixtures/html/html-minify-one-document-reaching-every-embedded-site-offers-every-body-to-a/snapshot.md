@@ -37,7 +37,7 @@ Document[0,1215]
       childNodes[3]: Element[973,1029] name="svg" svg name[974,977] content[996,1023] startTag[973,996] endTag[1023,1029]
         attributes: Attribute[978,995] name="viewBox" value="0 0 2 2" name[978,985] value[987,994]
         childNodes[0]: Text[996,999] value="   "
-        childNodes[1]: Element[999,1020] name="rect" svg name[1000,1004] content[1020,1020] startTag[999,1020]
+        childNodes[1]: Element[999,1020] name="rect" svg selfClosing name[1000,1004] content[1020,1020] startTag[999,1020]
           attributes: Attribute[1006,1016] name="fill" value="red" name[1006,1010] value[1012,1015]
         childNodes[2]: Text[1020,1023] value="   "
       childNodes[4]: Text[1029,1030] value="\n"

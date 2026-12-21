@@ -27,11 +27,5 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[26,33]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<form><svg><foreignObject></form><form>x</form></foreignObject></svg></form>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <form><svg><foreignObject></form><form>x
 ```

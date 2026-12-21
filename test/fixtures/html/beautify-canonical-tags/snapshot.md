@@ -36,7 +36,7 @@ Document[0,1222]
         childNodes[7]: Element[221,273] name="svg" svg name[222,225] content[226,267] startTag[221,226] endTag[267,273]
           childNodes: Element[226,267] name="g" svg name[227,228] content[243,263] startTag[226,243] endTag[263,267]
             attributes: Attribute[229,242] name="class" value="small" name[229,234] value[236,241]
-            childNodes: Element[243,263] name="rect" svg name[244,248] content[263,263] startTag[243,263]
+            childNodes: Element[243,263] name="rect" svg selfClosing name[244,248] content[263,263] startTag[243,263]
               attributes[0]: Attribute[249,254] name="x" value="1" name[249,250] value[252,253]
               attributes[1]: Attribute[255,260] name="y" value="2" name[255,256] value[258,259]
         childNodes[8]: Text[273,276] value="\n  "
@@ -277,38 +277,6 @@ this</DIV></pre>
 
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-<section id="sample" data-empty="" title='a "quote"'>
-  <x-item a="one" b='two'>text</x-item>
-  <x-item a = "one"  b = 'two' >spaced</x-item>
-  <x-item class=small href=/path hidden data-note="quoted">unquoted</x-item>
-  <svg><g class="small"><rect x="1" y="2" /></g></svg>
-  <input hidden data-note="quoted" />
-  <span title="first
-second">opaque</span>
-</section>
-<div CaseSensitive title='John "ShotGun" Nelson' class="first
-  second first" data-value="keep  these
-spaces"></div>
-<CaseSensitive CaseSensitive="true">hello</CaseSensitive>
-<iframe allow="   camera;; microphone;;; payment 'self'; CAMERA https://EXAMPLE.com:443; camera 'none'"></iframe>
-<iframe allow="camera 'broken token'; microphone"></iframe>
-<div allow="camera ; microphone"></div>
-<img srcset="data:image/png;base64,AAAA 1x, second.png 2x" />
-<img srcset="first.png 400w 100h, second.png 500w 200h" />
-<div srcset=" first.png 1x,  second.png 2x "></div>
-<img imagesrcset=" first.png 1x,  second.png 2x " />
-<p title='&#340; &#x220; &#34; &#x22; &quot; &apos; &euro;'>quotes</p>
-<pre><HR/><DIV CLASS='keep'>  keep
-this</DIV></pre>
-<!--[if IE 5]>This is IE 5<br><![endif]-->
-<!--[if IE]><table><![endif]-->
-<!--[iffy]>not a condition<br><![endif]-->
-
-```
-
 ## prints {"mode":"beautify","printWidth":120}: code
 
 ```
@@ -343,6 +311,38 @@ spaces"
 <pre><HR/><DIV CLASS='keep'>  keep
 this</DIV></pre>
 <!--[if IE 5]>This is IE 5<br /><![endif]-->
+<!--[if IE]><table><![endif]-->
+<!--[iffy]>not a condition<br><![endif]-->
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<section id="sample" data-empty="" title='a "quote"'>
+  <x-item a="one" b='two'>text</x-item>
+  <x-item a = "one"  b = 'two' >spaced</x-item>
+  <x-item class=small href=/path hidden data-note="quoted">unquoted</x-item>
+  <svg><g class="small"><rect x="1" y="2" /></g></svg>
+  <input hidden data-note="quoted" />
+  <span title="first
+second">opaque</span>
+</section>
+<div CaseSensitive title='John "ShotGun" Nelson' class="first
+  second first" data-value="keep  these
+spaces"></div>
+<CaseSensitive CaseSensitive="true">hello</CaseSensitive>
+<iframe allow="   camera;; microphone;;; payment 'self'; CAMERA https://EXAMPLE.com:443; camera 'none'"></iframe>
+<iframe allow="camera 'broken token'; microphone"></iframe>
+<div allow="camera ; microphone"></div>
+<img srcset="data:image/png;base64,AAAA 1x, second.png 2x" />
+<img srcset="first.png 400w 100h, second.png 500w 200h" />
+<div srcset=" first.png 1x,  second.png 2x "></div>
+<img imagesrcset=" first.png 1x,  second.png 2x " />
+<p title='&#340; &#x220; &#34; &#x22; &quot; &apos; &euro;'>quotes</p>
+<pre><HR/><DIV CLASS='keep'>  keep
+this</DIV></pre>
+<!--[if IE 5]>This is IE 5<br><![endif]-->
 <!--[if IE]><table><![endif]-->
 <!--[iffy]>not a condition<br><![endif]-->
 

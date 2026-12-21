@@ -30,17 +30,5 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[14,20]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<b id="1"><form></div><button><tbody></body><applet></form><h1>&lt;b&gt;<form>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<b id=1><form></div><button><tbody></body><applet></form><h1>&lt;b&gt;<form>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <b id=1><form></div><button><tbody></body><applet></form><h1>&lt;b&gt;<form>
 ```

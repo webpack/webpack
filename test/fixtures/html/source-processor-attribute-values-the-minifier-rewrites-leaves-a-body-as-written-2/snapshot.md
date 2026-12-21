@@ -14,7 +14,7 @@ Document[0,24]
       childNodes: Element[0,24] name="p" name[1,2] content[17,24] startTag[0,17]
         attributes: Attribute[3,16] name="style" value="a : b" name[3,8] value[10,15]
         childNodes[0]: Text[17,18] value="x"
-        childNodes[1]: Element[18,24] name="svg" svg name[19,22] content[24,24] startTag[18,24]
+        childNodes[1]: Element[18,24] name="svg" svg selfClosing name[19,22] content[24,24] startTag[18,24]
 ```
 
 ## parses: errors

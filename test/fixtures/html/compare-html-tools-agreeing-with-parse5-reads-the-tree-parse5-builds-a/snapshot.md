@@ -21,7 +21,7 @@ Document[0,141]
         content: DocumentFragment[0,0]
           childNodes: Text[82,83] value="t"
       childNodes[3]: Element[94,127] name="svg" svg name[95,98] content[99,121] startTag[94,99] endTag[121,127]
-        childNodes: Element[99,121] name="use" svg name[100,103] content[121,121] startTag[99,121]
+        childNodes: Element[99,121] name="use" svg selfClosing name[100,103] content[121,121] startTag[99,121]
           attributes: Attribute[104,119] name="xlink:href" value="#i" name[104,114] value[116,118]
 ```
 

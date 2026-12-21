@@ -12,7 +12,7 @@ Document[0,30]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,30] name="svg" svg name[1,4] content[5,24] startTag[0,5] endTag[24,30]
-        childNodes: Element[20,24] name="g" svg name[21,22] content[24,24] startTag[20,24]
+        childNodes: Element[20,24] name="g" svg selfClosing name[21,22] content[24,24] startTag[20,24]
 ```
 
 ## parses: errors
@@ -27,14 +27,14 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,20]:unexpected-doctype
 <svg><g /></svg>
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-<svg><!DOCTYPE html><g/></svg>
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 <svg><g/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><!DOCTYPE html><g/></svg>
 ```

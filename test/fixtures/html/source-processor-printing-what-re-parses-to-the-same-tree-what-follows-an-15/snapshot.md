@@ -28,3 +28,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[15,18]:unexpected-start-ta
 ```
 </body><!--c--><p><plaintext>a
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<p></p><plaintext>a
+```

@@ -1,6 +1,10 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../../lib/html/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin,
+	parser
+} = require("../../../lib/html/syntax");
 const {
 	parseCssUrls,
 	parseHtml,
@@ -127,12 +131,20 @@ const ENTRIES = {
 	parseMsapplicationTask: valueEntry(parseMsapplicationTask)
 };
 
+/** A processor that compresses what it minifies, as `htmlMinify` and `xmlMinify` do. */
+class CompressingSourceProcessor extends SourceProcessor {
+	constructor() {
+		super();
+		this.use(compressionPlugin);
+	}
+}
+
 /**
  * The printers a print set's `print` may name.
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	Processor: CompressingSourceProcessor,
 	enums: parser,
 	minimizer: "htmlMinify",
 	load: () => require("../../../lib/html/htmlMinify"),
@@ -194,7 +206,7 @@ describe("HTML syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().process(source, given)
+						new CompressingSourceProcessor().process(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -230,7 +242,10 @@ describe("HTML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().process(source, printOptions(one).options)
+							new CompressingSourceProcessor().process(
+								source,
+								printOptions(one).options
+							)
 						);
 						const reports = await renders.difference(source, code);
 						// A marked source past the budget would hold nothing.

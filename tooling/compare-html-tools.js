@@ -31,7 +31,19 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 const htmlMinify = require("../lib/html/htmlMinify");
-const { SourceProcessor } = require("../lib/html/syntax");
+const {
+	SourceProcessor: HtmlSourceProcessor,
+	compressionPlugin
+} = require("../lib/html/syntax");
+
+/** The processor every webpack row runs: it compresses what it minifies, as `htmlMinify` does. */
+class SourceProcessor extends HtmlSourceProcessor {
+	constructor() {
+		super();
+		this.use(compressionPlugin);
+	}
+}
+
 const { Field, NodeType, Part, namespaceOf } =
 	require("../lib/html/syntax").parser;
 const {

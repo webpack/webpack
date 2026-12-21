@@ -38,10 +38,16 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ## prints {"mode":"beautify","fragmentContext":"svg path"}: code
 
 ```
-<th><p><html lang="en"></tt><svg><dt>
+<th><p><html lang=en></tt><svg><dt>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"svg path"}: code
+
+```
+<th><p><html lang=en></tt><svg><dt>
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <th><p><html lang=en></tt><svg><dt>
@@ -63,10 +69,4 @@ Document[0,35]
 
 ```
 warning[4,7]:unexpected-html-element-in-foreign-content warning[7,21]:non-html-root warning[21,26]:unexpected-end-tag warning[31,35]:unexpected-html-element-in-foreign-content
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<th><p><html lang=en></tt><svg><dt>
 ```

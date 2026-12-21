@@ -29,7 +29,8 @@ const {
 	builtinEmbeddedRenderer
 } = require("../../lib/html/builtinEmbeddedRenderer");
 const {
-	SourceProcessor: HtmlSourceProcessor
+	SourceProcessor: HtmlSourceProcessor,
+	compressionPlugin
 } = require("../../lib/html/syntax");
 const { parseHtml } = require("../../lib/html/syntax-parser");
 const {
@@ -131,7 +132,9 @@ const cssPrinter = (options) => (css) =>
  */
 const htmlPrinter = (options) => (html) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().process(html, { mode: "minify", ...options })
+		new HtmlSourceProcessor()
+			.use(compressionPlugin)
+			.process(html, { mode: "minify", ...options })
 	).code;
 
 // The option sets the equivalence suite holds its corpora to, and the legacy

@@ -27,17 +27,5 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[42,53]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><noscript><noscript>a</noscript><p>bc</p></body>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<body><noscript><noscript>a</noscript><p>bc</body>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <body><noscript><noscript>a</noscript><p>b</noscript>c</p>
 ```

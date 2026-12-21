@@ -97,15 +97,19 @@ class SampleEmbeddedMinifyPlugin {
 						// generator embedding this has to take either.
 						return new RawSource(
 							Buffer.from(
-								new htmlSyntax.SourceProcessor().process(
-									typeof markup === "string" ? markup : markup.toString("utf8"),
-									{
-										mode: "minify",
-										// What the document itself embeds.
-										renderEmbeddedSource: renderer,
-										...minimizerOptions
-									}
-								).code,
+								new htmlSyntax.SourceProcessor()
+									.use(htmlSyntax.compressionPlugin)
+									.process(
+										typeof markup === "string"
+											? markup
+											: markup.toString("utf8"),
+										{
+											mode: "minify",
+											// What the document itself embeds.
+											renderEmbeddedSource: renderer,
+											...minimizerOptions
+										}
+									).code,
 								"utf8"
 							)
 						);

@@ -13,7 +13,7 @@ Document[0,55]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,55] name="svg" svg name[1,4] content[23,49] startTag[0,23] endTag[49,55]
         attributes: Attribute[5,22] name="viewBox" value="0 0 2 2" name[5,12] value[14,21]
-        childNodes: Element[23,49] name="rect" svg name[24,28] content[49,49] startTag[23,49]
+        childNodes: Element[23,49] name="rect" svg selfClosing name[24,28] content[49,49] startTag[23,49]
           attributes: Attribute[29,47] name="style" value="fill : red" name[29,34] value[36,46]
 ```
 
@@ -27,12 +27,6 @@ warning[0,23]:expected-doctype-but-got-start-tag
 
 ```
 <svg viewBox="0 0 2 2"><rect style="fill : red" /></svg>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"fill : red" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><rect style=\"fill : red\"/></svg>"
 ```
 
 ## prints {"mode":"minify"}: code
@@ -51,6 +45,12 @@ css/block-contents:"fill : red" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><r
 
 ```
 <svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/block-contents:"fill : red" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><rect style=\"fill : red\"/></svg>"
 ```
 
 ## prints {"mode":"copy"}: code

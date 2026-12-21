@@ -8,7 +8,10 @@
 const {
 	builtinEmbeddedRenderer
 } = require("../../../lib/html/builtinEmbeddedRenderer");
-const { SourceProcessor } = require("../../../lib/html/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin
+} = require("../../../lib/html/syntax");
 const {
 	Field,
 	Namespace,
@@ -108,7 +111,7 @@ const printerFor = (options) => {
 	};
 	return (html) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor().process(html, printOptions)
+			new SourceProcessor().use(compressionPlugin).process(html, printOptions)
 		).code;
 };
 
@@ -148,18 +151,18 @@ const isWordName = (name) => /^[A-Za-z_-][^{}<>]*$/.test(name);
 /**
  * Every attribute the tokenizer reports, with the open tag holding it. A close
  * tag's attributes are dropped by the tree builder, so they are dropped here,
- * as is every attribute of a tag carrying template syntax. Read with scripting
- * on, as the printer reads: a `noscript` holds text, whose spelling is its own.
+ * as is every attribute of a tag carrying template syntax.
  * @param {string} html a document
+ * @param {boolean} scripting whether to read a `noscript` as text
  * @returns {Site[]} the sites, in source order
  */
-const attributeSites = (html) => {
+const tokenizedAttributeSites = (html, scripting) => {
 	/** @type {Site[]} */
 	const sites = [];
 	/** @type {Site[]} */
 	let pending = [];
 	tokenize(html, 0, {
-		scripting: true,
+		scripting,
 		attribute: (input, nameStart, nameEnd, valueStart, valueEnd, quoteType) => {
 			const end = afterAttribute(valueStart, valueEnd, nameEnd, quoteType);
 			pending.push({
@@ -195,6 +198,24 @@ const attributeSites = (html) => {
 		}
 	});
 	return sites;
+};
+
+/**
+ * The attributes a reader with scripting on and one with it off both report.
+ * Where a `noscript` holds markup, one reads as text what the other reads as
+ * an attribute, and respelling that text changes the page the other gets.
+ * @param {string} html a document
+ * @returns {Site[]} the sites, in source order
+ */
+const attributeSites = (html) => {
+	const sites = tokenizedAttributeSites(html, true);
+	if (!/<noscript/i.test(html)) return sites;
+	const off = new Set(
+		tokenizedAttributeSites(html, false).map(
+			(site) => `${site.start}:${site.end}`
+		)
+	);
+	return sites.filter((site) => off.has(`${site.start}:${site.end}`));
 };
 
 /**

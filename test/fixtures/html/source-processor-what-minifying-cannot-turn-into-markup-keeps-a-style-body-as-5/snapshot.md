@@ -37,7 +37,7 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"json":"{\"a\":\"</noscript>\"}"}}}: code
 
 ```
-<script type=application/json>{"a":"</noscript>"}</script>
+<script type=application/json>{ "a" : "</noscript>" }</script>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code

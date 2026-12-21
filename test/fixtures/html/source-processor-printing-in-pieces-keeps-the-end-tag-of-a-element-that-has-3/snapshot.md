@@ -12,8 +12,8 @@ Document[0,27]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,27] name="svg" svg name[1,4] content[5,21] startTag[0,5] endTag[21,27]
-        childNodes[0]: Element[5,12] name="path" svg name[6,10] content[12,12] startTag[5,12]
-        childNodes[1]: Element[12,21] name="circle" svg name[13,19] content[21,21] startTag[12,21]
+        childNodes[0]: Element[5,12] name="path" svg selfClosing name[6,10] content[12,12] startTag[5,12]
+        childNodes[1]: Element[12,21] name="circle" svg selfClosing name[13,19] content[21,21] startTag[12,21]
 ```
 
 ## parses: errors

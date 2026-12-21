@@ -14,10 +14,10 @@ Document[0,54]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[15,54] name="div" name[16,19] content[21,54] startTag[15,21]
         childNodes[0]: Element[21,26] name="br" selfClosing name[22,24] content[26,26] startTag[21,26]
-        childNodes[1]: Element[26,32] name="svg" svg name[27,30] content[32,32] startTag[26,32]
-        childNodes[2]: Element[32,39] name="math" mathml name[33,37] content[39,39] startTag[32,39]
+        childNodes[1]: Element[26,32] name="svg" svg selfClosing name[27,30] content[32,32] startTag[26,32]
+        childNodes[2]: Element[32,39] name="math" mathml selfClosing name[33,37] content[39,39] startTag[32,39]
         childNodes[3]: Element[39,54] name="svg" svg name[40,43] content[44,48] startTag[39,44] endTag[48,54]
-          childNodes: Element[44,48] name="g" svg name[45,46] content[48,48] startTag[44,48]
+          childNodes: Element[44,48] name="g" svg selfClosing name[45,46] content[48,48] startTag[44,48]
 ```
 
 ## parses: errors

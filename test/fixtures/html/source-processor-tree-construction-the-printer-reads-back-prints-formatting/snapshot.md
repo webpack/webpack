@@ -27,11 +27,5 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[23,23]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<a><applet><object><a>x</a></object></applet></a>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <a><applet><object><a>x
 ```

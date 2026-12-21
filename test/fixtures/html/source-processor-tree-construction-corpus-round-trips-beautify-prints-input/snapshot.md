@@ -39,6 +39,12 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <option></option>
 ```
 
+## prints {"mode":"copy"}: code
+
+```
+<input><option>
+```
+
 ## parses {"options":{"fragmentContext":"select","scripting":true}}: tree
 
 ```
@@ -65,10 +71,4 @@ Document[0,15]
 
 ```
 warning[0,7]:unexpected-input-in-select
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<input><option>
 ```

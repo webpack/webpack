@@ -15,7 +15,7 @@ Document[0,113]
         attributes: Attribute[5,22] name="viewBox" value="0 0 2 2" name[5,12] value[14,21]
         childNodes[0]: Element[23,55] name="style" svg name[24,29] content[30,47] startTag[23,30] endTag[47,55]
           childNodes: Text[30,47] value=".s { fill : red }"
-        childNodes[1]: Element[55,81] name="rect" svg name[56,60] content[81,81] startTag[55,81]
+        childNodes[1]: Element[55,81] name="rect" svg selfClosing name[56,60] content[81,81] startTag[55,81]
           attributes: Attribute[61,79] name="style" value="fill : red" name[61,66] value[68,78]
         childNodes[2]: Element[81,107] name="script" svg name[82,88] content[89,98] startTag[81,89] endTag[98,107]
           childNodes: Text[89,98] value="var b = 2"
@@ -36,12 +36,6 @@ warning[0,23]:expected-doctype-but-got-start-tag
 >
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/embedded-stylesheet:".s { fill : red }" css/block-contents:"fill : red" javascript/script:"var b = 2" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><style>.s { fill : red }</style><rect style=\"fill : red\"/><script>var b = 2</script></svg>"
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -58,6 +52,12 @@ css/embedded-stylesheet:".s { fill : red }" css/block-contents:"fill : red" java
 
 ```
 <svg viewBox="0 0 2 2"><style>.s { fill : red }</style><rect style="fill : red"/><script>var b = 2</script></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:".s { fill : red }" css/block-contents:"fill : red" javascript/script:"var b = 2" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><style>.s { fill : red }</style><rect style=\"fill : red\"/><script>var b = 2</script></svg>"
 ```
 
 ## prints {"mode":"copy"}: code

@@ -8,7 +8,7 @@ const { fixture } = require("../../helpers/fixture");
 const webpack = require("../../../");
 
 const { xmlMinify } = webpack.html;
-const { SourceProcessor } = webpack.html.syntax;
+const { SourceProcessor, compressionPlugin } = webpack.html.syntax;
 
 const FIXTURES = path.join(__dirname, "../../fixtures/xml");
 
@@ -55,10 +55,10 @@ describe("xmlMinify against svgo's plugin tests", () => {
 					MINIFY
 				)
 			).code.length;
-			const theirs = new SourceProcessor().process(
-				fs.readFileSync(path.join(dir, "svgo.xml"), "utf8"),
-				COMPACT
-			).code.length;
+			const theirs = new SourceProcessor()
+				.use(compressionPlugin)
+				.process(fs.readFileSync(path.join(dir, "svgo.xml"), "utf8"), COMPACT)
+				.code.length;
 			webpackTotal += ours;
 			svgoTotal += theirs;
 			rows.push(

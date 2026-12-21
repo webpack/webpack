@@ -11,7 +11,7 @@ Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Element[9,16] name="math" mathml name[10,14] content[16,16] startTag[9,16]
+      childNodes[0]: Element[9,16] name="math" mathml selfClosing name[10,14] content[16,16] startTag[9,16]
       childNodes[1]: Element[16,66] name="h2" name[17,19] content[20,66] startTag[16,20]
         childNodes: Element[20,66] name="a" name[21,22] content[30,66] startTag[20,30]
           attributes: Attribute[23,29] name="href" value="x" name[23,27] value[28,29]
@@ -32,6 +32,12 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 <math /><h2><a href="x"><input /><source /><mi></mi></a></h2>
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+<math/><h2><a href=x><input><source><mi></mi></a></h2>
+```
+
 ## prints {"mode":"beautify","fragmentContext":"table"}: code
 
 ```
@@ -46,13 +52,19 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 <caption><math/><h2><a href=x><input></a></h2></caption><source><thead></thead><mi></mi>
 ```
 
+## prints {"mode":"copy"}: code
+
+```
+<caption><math/><h2><a href=x><input></caption><source><thead><mi>
+```
+
 ## parses {"options":{"fragmentContext":"table","scripting":true}}: tree
 
 ```
 Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,47] name="caption" name[1,8] content[9,37] startTag[0,9] endTag[37,47]
-      childNodes[0]: Element[9,16] name="math" mathml name[10,14] content[16,16] startTag[9,16]
+      childNodes[0]: Element[9,16] name="math" mathml selfClosing name[10,14] content[16,16] startTag[9,16]
       childNodes[1]: Element[16,37] name="h2" name[17,19] content[20,37] startTag[16,20]
         childNodes: Element[20,37] name="a" name[21,22] content[30,37] startTag[20,30]
           attributes: Attribute[23,29] name="href" value="x" name[23,27] value[28,29]
@@ -66,16 +78,4 @@ Document[0,66]
 
 ```
 warning[37,47]:expected-one-end-tag-but-got-another warning[47,55]:unexpected-start-tag-implies-table-voodoo warning[62,66]:unexpected-start-tag-implies-table-voodoo warning[66,66]:expected-closing-tag-but-got-eof
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<caption><math/><h2><a href=x><input></caption><source><thead><mi>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<math/><h2><a href=x><input><source><mi></mi></a></h2>
 ```

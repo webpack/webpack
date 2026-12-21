@@ -43,7 +43,7 @@ Document[0,417]
           childNodes: Text[277,278] value="t"
       childNodes[3]: Element[291,338] name="svg" svg name[292,295] content[314,332] startTag[291,314] endTag[332,338]
         attributes: Attribute[296,313] name="viewBox" value="0 0 1 1" name[296,303] value[305,312]
-        childNodes: Element[314,332] name="rect" svg name[315,319] content[332,332] startTag[314,332]
+        childNodes: Element[314,332] name="rect" svg selfClosing name[315,319] content[332,332] startTag[314,332]
           attributes[0]: Attribute[320,324] name="zz" value="1" name[320,322] value[323,324]
           attributes[1]: Attribute[325,329] name="aa" value="2" name[325,327] value[328,329]
       childNodes[4]: Element[338,372] name="table" name[339,344] content[345,364] startTag[338,345] endTag[364,372]

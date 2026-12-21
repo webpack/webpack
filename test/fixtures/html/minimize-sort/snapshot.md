@@ -35,7 +35,7 @@ Document[0,422]
         childNodes: Text[227,255] value="ping keeps its request order"
       childNodes[6]: Text[259,260] value="\n"
       childNodes[7]: Element[260,292] name="svg" svg name[261,264] content[265,286] startTag[260,265] endTag[286,292]
-        childNodes: Element[265,286] name="rect" svg name[266,270] content[286,286] startTag[265,286]
+        childNodes: Element[265,286] name="rect" svg selfClosing name[266,270] content[286,286] startTag[265,286]
           attributes[0]: Attribute[271,277] name="zz" value="1" name[271,273] value[275,276]
           attributes[1]: Attribute[278,284] name="aa" value="2" name[278,280] value[282,283]
       childNodes[8]: Text[292,293] value="\n"

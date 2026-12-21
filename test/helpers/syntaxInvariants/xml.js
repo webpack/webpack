@@ -8,7 +8,10 @@
 const {
 	builtinEmbeddedRenderer
 } = require("../../../lib/html/builtinEmbeddedRenderer");
-const { SourceProcessor } = require("../../../lib/html/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin
+} = require("../../../lib/html/syntax");
 const {
 	Field,
 	NodeType,
@@ -41,7 +44,9 @@ const {
  */
 const printXml = (xml, mode) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().process(xml, { xml: true, mode })
+		new SourceProcessor()
+			.use(compressionPlugin)
+			.process(xml, { xml: true, mode })
 	).code;
 
 /** @typedef {Pick<import("../../../lib/html/syntax-printer").HtmlProcessOptions, "sortAttributes" | "renderEmbeddedSource" | "collapseWhitespace" | "removeEmptyAttributes" | "removeEmptyElements" | "removeSvgMetadata" | "removeSvgEditorData" | "removeUnusedSvgNamespaces" | "shortenSvgNumbers" | "shortenSvgColors" | "shortenSvgPathData" | "sortSvgSymbols" | "convertSvgShapes" | "cleanupSvgStructure" | "removeSvgScripts" | "removeSvgTitles" | "removeSvgDescriptions" | "removeSvgRasterImages" | "removeSvgXlink" | "removeSvgDimensions" | "removeSvgViewBox" | "removeXmlDoctype" | "cleanupSvgIds" | "removeHiddenSvgElements" | "removeSvgAttributes" | "removeSvgElements" | "inlineSvgStyles" | "svgPrecision" | "mergeSvgPaths" | "reuseSvgPaths" | "sortSvgDefinitions"> & { mode?: "minify" | "beautify" | "copy" }} XmlPrintOptions */
@@ -161,7 +166,9 @@ const printerFor = (options) => {
 			new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
 	}
 	return (xml) =>
-		new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
+		new SourceProcessor()
+			.use(compressionPlugin)
+			.process(xml, { ...given, xml: true, mode }).code;
 };
 
 /**

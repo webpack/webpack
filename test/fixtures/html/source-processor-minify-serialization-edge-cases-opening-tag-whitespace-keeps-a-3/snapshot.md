@@ -12,7 +12,7 @@ Document[0,20]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,20] name="svg" svg name[1,4] content[5,14] startTag[0,5] endTag[14,20]
-        childNodes: Element[5,14] name="circle" svg name[6,12] content[14,14] startTag[5,14]
+        childNodes: Element[5,14] name="circle" svg selfClosing name[6,12] content[14,14] startTag[5,14]
 ```
 
 ## parses: errors

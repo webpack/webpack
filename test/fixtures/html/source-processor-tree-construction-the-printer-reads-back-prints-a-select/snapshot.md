@@ -42,10 +42,22 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected>
 ```
 
+## prints {"mode":"beautify","fragmentContext":"select"}: code
+
+```
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected>
+```
+
 ## prints {"mode":"minify","fragmentContext":"select","mergeStyles":true,"removeRedundantAttributes":"all","renderEmbeddedSource":"builtin"}: code
 
 ```
-<style>a,b,c{color:red}</style><option selected>
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected>
 ```
 
 ## parses {"options":{"fragmentContext":"select","scripting":true}}: tree
@@ -62,10 +74,4 @@ Document[0,121]
       childNodes: Text[75,87] value="c{color:red}"
     childNodes[3]: Element[95,121] name="option" name[96,102] content[121,121] startTag[95,121]
       attributes: Attribute[103,120] name="selected" value="selected" name[103,111] value[112,120]
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected>
 ```

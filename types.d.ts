@@ -45914,6 +45914,7 @@ declare namespace exports {
 					writer: PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>
 				) => string;
 			}
+			/** exposed as `webpack.html.syntax.compressionPlugin`; unstable API @experimental */ export const compressionPlugin: HtmlVisitorMap<undefined>;
 			export { HtmlSourceProcessor as SourceProcessor };
 		}
 		export function xmlMinify<T extends string | Buffer>(

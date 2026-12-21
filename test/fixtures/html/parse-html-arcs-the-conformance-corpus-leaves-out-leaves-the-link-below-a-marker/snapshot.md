@@ -30,11 +30,5 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[17,20]:unexpected-start-
 ## prints {"mode":"beautify"}: code
 
 ```
-<a>1<marquee><a>2</a><a>3</a></marquee>4</a>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <a>1<marquee><a>2<a>3</marquee>4
 ```

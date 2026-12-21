@@ -27,10 +27,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,13]:unexpected-inhea
 ```
 <noscript><p>Scripts are off.</p
 ```
-
-## prints {"mode":"beautify","printWidth":20}: code
-
-```
-<noscript
-  ><p>Scripts are off.</p
-```

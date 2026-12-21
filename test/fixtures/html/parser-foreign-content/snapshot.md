@@ -23,7 +23,7 @@ Document[0,216]
         childNodes: Text[91,107] value="d]]e"
       childNodes[6]: Text[113,115] value="\n\t"
       childNodes[7]: Element[115,129] name="svg" svg name[116,119] content[120,129] startTag[115,120]
-        childNodes: Element[120,129] name="circle" svg name[121,127] content[129,129] startTag[120,129]
+        childNodes: Element[120,129] name="circle" svg selfClosing name[121,127] content[129,129] startTag[120,129]
       childNodes[8]: Element[129,133] name="p" name[130,132] content[133,129] endTag[129,133]
       childNodes[9]: Text[133,142] value="after-p\n\t"
       childNodes[10]: Element[142,187] name="div" name[143,146] content[147,181] startTag[142,147] endTag[181,187]

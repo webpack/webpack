@@ -23,7 +23,8 @@ const {
 	REWRITABLE_ATTRIBUTES
 } = require("../../lib/html/data");
 const {
-	SourceProcessor: HtmlSourceProcessor
+	SourceProcessor: HtmlSourceProcessor,
+	compressionPlugin
 } = require("../../lib/html/syntax");
 const {
 	A,
@@ -352,7 +353,9 @@ const FILED_WPT_VALUE_DEFECTS = new Map([
  */
 const minifyHtml = (source, options) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().process(source, { mode: "minify", ...options })
+		new HtmlSourceProcessor()
+			.use(compressionPlugin)
+			.process(source, { mode: "minify", ...options })
 	).code;
 
 /**
@@ -610,7 +613,7 @@ describe(`XML fixture DOM in real ${ENGINE}`, () => {
 		}
 		expect(source.difference).toBe("");
 		const printed = /** @type {{ code: string }} */ (
-			new HtmlSourceProcessor().process(fixture.raw, {
+			new HtmlSourceProcessor().use(compressionPlugin).process(fixture.raw, {
 				xml: true,
 				mode: "minify"
 			})
@@ -2884,7 +2887,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 			 * @returns {string} the head, minified
 			 */
 			const print = (html, mergeStyles) =>
-				new HtmlSourceProcessor().process(html, {
+				new HtmlSourceProcessor().use(compressionPlugin).process(html, {
 					mode: "minify",
 					mergeStyles,
 					renderEmbeddedSource: renderer
