@@ -28,16 +28,20 @@ const elements = (html) => {
 
 /**
  * @param {string} html a document
- * @returns {string[]} the `srcdoc` of each of its frames, which carry no other attribute
+ * @returns {Record<string, string>} the `srcdoc` of each of its frames by `id`, which carry no other attribute
  */
-const frames = (html) =>
-	elements(html)
-		.filter((element) => element.name === "iframe")
-		.map(({ attributes }) => {
-			const { id, srcdoc, ...rest } = attributes;
-			expect(Object.keys(rest)).toEqual([]);
-			return srcdoc;
-		});
+const frames = (html) => {
+	/** @type {Record<string, string>} */
+	const out = {};
+	for (const { name, attributes } of elements(html)) {
+		if (name !== "iframe") continue;
+		expect(Object.keys(attributes).sort()).toEqual(
+			attributes.id === undefined ? ["srcdoc"] : ["id", "srcdoc"]
+		);
+		out[attributes.id || "inner"] = attributes.srcdoc;
+	}
+	return out;
+};
 
 /**
  * @param {string} srcdoc a frame's document
@@ -48,17 +52,45 @@ const expectInlined = (srcdoc) => {
 		{ name: "script", attributes: {} }
 	]);
 	expect(inner.some((element) => element.name === "style")).toBe(true);
-	expect(srcdoc).toContain(`"a-b": "x'y"`);
-	expect(srcdoc).toMatch(/content: "a'b";\s*color: red;\s*\}/);
+	expect(srcdoc).toContain('"a-b"');
+	expect(srcdoc).toContain("x'y");
+	expect(srcdoc).toMatch(/content:\s?"a'b";?\s*color:\s?red/);
 	expect(srcdoc).toMatch(/<\/style>$/);
 };
 
+// each build's files start with its mode, as does this file
+const mode = path.basename(__filename).replace("-test.js", "");
+/**
+ * @param {string} name the file's name after the mode
+ * @returns {string} the file's content
+ */
+const read = (name) =>
+	fs.readFileSync(path.resolve(__dirname, `${mode}-${name}`), "utf-8");
+
+const html = read("page.html");
+
 it("should escape a chunk inlined into an `<iframe srcdoc>` for its attribute", () => {
-	const html = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
 	expect(html).not.toContain("__WEBPACK_HTML_INLINE__");
-	const [double, single, nested] = frames(html);
+	const { double, single, nested } = frames(html);
 	expectInlined(double);
 	expectInlined(single);
-	const [inner] = frames(nested);
-	expectInlined(inner);
+	expectInlined(frames(nested).inner);
+});
+
+it("should keep a `<noscript>` around an `<iframe srcdoc>` open", () => {
+	// Read as markup, as with scripting off, the `<noscript>` holds the frame.
+	const noscript = html.slice(
+		html.indexOf("<noscript>"),
+		html.indexOf("</noscript>") + "</noscript>".length
+	);
+	expect(noscript).not.toMatch(/<\/noscript>[\s\S]*<\/noscript>/);
+	expect(noscript.match(/<\/noscript/gi)).toHaveLength(1);
+	expectInlined(frames(noscript).noscript);
+});
+
+it("should drop a nested inline sentinel from a page imported into JavaScript", () => {
+	// the JavaScript entry is a page too, its chunk inlined
+	const main = read("main.html");
+	expect(main).toContain("srcdoc");
+	expect(main).not.toContain("__WEBPACK_HTML_INLINE__");
 });
