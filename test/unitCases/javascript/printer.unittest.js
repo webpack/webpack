@@ -12867,6 +12867,79 @@ describe("returned object primitive reads", () => {
 				}
 			}
 		);
+		goalTest(
+			`should let object receivers own tag grouping (${sourceType})`,
+			() => {
+				for (const [name, expected] of [
+					["tag-scalar-function.js", "substitution\nTypeError"],
+					["tag-scalar-arrow.js", "substitution\nTypeError"],
+					["tag-physical-statement.js", "17"],
+					["tag-physical-expression.js", "18"],
+					["tag-write-statement.js", "19"],
+					["tag-write-expression.js", "20"],
+					["tag-reduced-statement.js", "21"],
+					["tag-reduced-expression.js", "22"],
+					["tag-returned-sequence.js", "bound"],
+					[
+						"tag-callee-getter.js",
+						"get-callee\nargument\nTypeError\nget-callee\nsubstitution\nTypeError"
+					],
+					[
+						"tag-callee-sequence.js",
+						"callee\nargument\nTypeError\ncallee\nsubstitution\nTypeError"
+					]
+				]) {
+					const source = read(name);
+					expect(behaviorOf(source, moduleGoal).transcript).toBe(expected);
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							module: moduleGoal,
+							compress: {},
+							mangle
+						};
+						const { code } = minifyOnePass(source, options);
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+						expect(
+							minifyOnePass(code, {
+								...options,
+								compress: false,
+								mangle: false
+							}).code
+						).toBe(code);
+						if (name.startsWith("tag-scalar-")) {
+							expect(code).toContain("1`tag");
+						} else if (name === "tag-physical-statement.js") {
+							expect(code).toContain("x:17}).a`tag`");
+						}
+						const mapped = new SourceProcessor().process(source, {
+							mode: "minify",
+							...options,
+							source: "tag.js",
+							content: source
+						});
+						expect(mapped.code).toBe(code);
+						expect(mapped.map).toBeTruthy();
+						if (name === "tag-returned-sequence.js") {
+							const returned =
+								source.lastIndexOf("return result") + "return ".length;
+							const before = source.slice(0, returned);
+							expect(
+								originalPositionFor(new TraceMap(mapped.map), {
+									line: 1,
+									column: code.indexOf("`tag`,") + "`tag`,".length
+								})
+							).toEqual({
+								source: "tag.js",
+								line: before.split("\n").length,
+								column: returned - before.lastIndexOf("\n") - 1,
+								name: "result"
+							});
+						}
+					}
+				}
+			}
+		);
 		goalTest(`should respect disabled call plans (${sourceType})`, () => {
 			const source = fixture("javascript", "minify-returned-object-call-reads");
 			for (const module of [undefined, false, true]) {
