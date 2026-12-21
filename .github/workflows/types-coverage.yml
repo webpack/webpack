@@ -59,6 +59,15 @@ jobs:
         env:
           BASE_SHA: ${{ steps.base.outputs.sha }}
 
+      # TypeScript 7.1 must count the same untyped identifiers and escape hatches;
+      # its printed types and some inferences differ, so only the counts compare.
+      # TODO when every tooling script runs on TypeScript 7.1: remove this step
+      - name: Compare the counts with TypeScript 7.1
+        run: |
+          cp "$RUNNER_TEMP/base/coverage/type-counts.json" "$RUNNER_TEMP/type-counts-6.json"
+          WEBPACK_TOOLING_TYPESCRIPT=7 node tooling/type-coverage.js --root "$RUNNER_TEMP/base" > /dev/null
+          diff "$RUNNER_TEMP/type-counts-6.json" "$RUNNER_TEMP/base/coverage/type-counts.json"
+
       # Renders the report too: overall typed lines, the escape hatches, `any` and
       # untyped identifiers this pull request adds or removes, and the files that still have some.
       # Fails when the pull request adds an untyped identifier or a `Function`.
