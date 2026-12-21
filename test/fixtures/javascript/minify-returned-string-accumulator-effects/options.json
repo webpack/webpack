@@ -1,0 +1,38 @@
+[
+  {
+    "compress": true,
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": true,
+    "mangle": true,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": {
+      "conditionals": false
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": {
+      "if_return": false
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": {
+      "sequences": false
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  }
+]

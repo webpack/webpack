@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "Removing the literal dead branches changes the source character counts on reread; only private names change."
+  },
+  {
+    "relation": "second pass",
+    "contains": "return function",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass substitutes the block-local literal and exposes the local function assignment and return. A reread then recognizes the remaining aliases and returns that closure directly; the structural and eval capture guards remain active."
+  }
+]

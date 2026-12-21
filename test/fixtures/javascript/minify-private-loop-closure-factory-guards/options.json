@@ -1,0 +1,39 @@
+[
+  {
+    "compress": {
+      "defaults": false,
+      "inline": true,
+      "reduce_vars": true,
+      "unused": true
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true,
+    "ecma": 2015
+  },
+  {
+    "compress": {
+      "defaults": false,
+      "inline": false,
+      "reduce_vars": true,
+      "unused": true
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true,
+    "ecma": 2015
+  },
+  {
+    "compress": {
+      "defaults": false,
+      "inline": true,
+      "reduce_vars": true,
+      "unused": true
+    },
+    "mangle": false,
+    "keep_fnames": true,
+    "mode": "minify",
+    "behavior": true,
+    "ecma": 2015
+  }
+]

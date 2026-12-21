@@ -2015,8 +2015,10 @@ describe("retained declaration spelling", () => {
 			ecma: 2020
 		};
 		const { code } = minifyOnePass(source, options);
-		expect(code).toBe("export let value;export function reset(){value=void 0}");
-		expectGzipAtMost(code, 66);
+		expect(code).toBe(
+			"let e;export let value;export function reset(){value=e}"
+		);
+		expectGzipAtMost(code, 64);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -3418,4 +3420,403 @@ describe("CI one-pass gzip regression controls", () => {
 			).toBe(code);
 		}
 	);
+});
+
+describe("one-use regular-expression literals", () => {
+	it("should create an unread literal at its sole argument use", () => {
+		const source = fixture("javascript", "minify-one-use-regexp-literal");
+		const options = { compress: { defaults: true, passes: 10 }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("escapeRegex");
+		expectGzipAtMost(code, 193);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should preserve fresh state, closure state, loops, writes and eval", () => {
+		const source = fixture(
+			"javascript",
+			"minify-one-use-regexp-literal-guards"
+		);
+		const options = { compress: true, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("expression=/a/g");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("private unset export assignment", () => {
+	it("should keep one short private source for an exported assignment", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-unset-export-assignment"
+		);
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("void 0");
+		expectGzipAtMost(code, 64);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	(runsModules() ? it : it.skip)(
+		"should keep module writes and distinct assignment sites",
+		() => {
+			const source = fixture(
+				"javascript",
+				"minify-private-unset-export-assignment-guards"
+			);
+			const expected = behaviorOf(source, true).transcript;
+			for (const mangle of [false, true]) {
+				const options = {
+					compress: { passes: 2, ecma: 2020 },
+					mangle,
+					module: true,
+					ecma: 2020
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(behaviorOf(code, true).transcript).toBe(expected);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	);
+});
+
+describe("returned call own argument projection", () => {
+	it("should project own primitive slots and a single fresh array", () => {
+		const source = fixture("javascript", "minify-returned-call-own-arguments");
+		const options = {
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("option.");
+		expectGzipAtMost(code, 103);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should preserve getters, fresh identity, inherited slots and receivers", () => {
+		const source = fixture(
+			"javascript",
+			"minify-returned-call-own-arguments-guards"
+		);
+		const expected = runProgram(source);
+		for (const mangle of [false, true]) {
+			const options = { compress: true, mangle };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("paired string accumulator layout", () => {
+	it("should join both guards with the existing explicit return", () => {
+		const source = fixture(
+			"javascript",
+			"minify-returned-string-accumulator-guards"
+		);
+		const options = { compress: { defaults: true, passes: 10 }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expectGzipAtMost(code, 166);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain getter, call and string conversion order", () => {
+		const source = fixture(
+			"javascript",
+			"minify-returned-string-accumulator-effects"
+		);
+		for (const mangle of [false, true]) {
+			const options = { compress: true, mangle };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("conditional parameter setup guard", () => {
+	it("should join adjacent setup into the assignment guard", () => {
+		const source = fixture("javascript", "minify-conditional-parameter-guard");
+		const options = { compress: { defaults: true, passes: 10 }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expectGzipAtMost(code, 199);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	(runsModules() ? it : it.skip)(
+		"should preserve setup, receivers and failed preparation",
+		() => {
+			const source = fixture(
+				"javascript",
+				"minify-conditional-parameter-guard-effects"
+			);
+			const expected = behaviorOf(source, true).transcript;
+			for (const mangle of [false, true]) {
+				const options = { compress: true, mangle, module: true };
+				const { code } = minifyOnePass(source, options);
+				expect(behaviorOf(code, true).transcript).toBe(expected);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	);
+});
+
+describe("private loop closure factory frames", () => {
+	it.each(
+		/** @type {[string, number][]} */ ([
+			["1", 112],
+			["3", 221]
+		])
+	)("should keep fresh ES5 call frames for factory %s", (suffix, maximum) => {
+		const source = fixture(
+			"javascript",
+			"minify-private-loop-closure-factory-" + suffix
+		);
+		const options = {
+			compress: {
+				defaults: false,
+				inline: true,
+				reduce_vars: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expectGzipAtMost(code, maximum);
+		expect(code).not.toMatch(/\b(?:let|const)\b/);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain closure cells, names, key order and observed factory identity", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-loop-closure-factory-guards"
+		);
+		const options = {
+			compress: {
+				defaults: false,
+				inline: true,
+				reduce_vars: true,
+				unused: true
+			},
+			mangle: false,
+			ecma: 2015
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("escaped surrogate concat boundaries", () => {
+	it("should retain a repeated call boundary beside a lone surrogate escape", () => {
+		const source = fixture("javascript", "minify-surrogate-concat-chain");
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		expectGzipAtMost(code, 48);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should preserve argument evaluation and string conversion boundaries", () => {
+		const source = fixture(
+			"javascript",
+			"minify-surrogate-concat-chain-effects"
+		);
+		for (const mangle of [false, true]) {
+			const options = { compress: { ecma: 2020 }, mangle, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("native naming source facts", () => {
+	it.each(
+		/** @type {[string, number][]} */ ([
+			["minify-mangle-committed-const-keywords-1", 88],
+			["minify-mangle-committed-const-keywords-2", 88],
+			["minify-mangle-dead-capture-boundaries", 313],
+			["minify-mangle-class-extends-prefix", 64]
+		])
+	)("should meet the gzip budget for %s", (name, maximum) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		expectGzipAtMost(code, maximum);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it.each([
+		"minify-mangle-dead-capture-guards",
+		"minify-mangle-keyword-frequency-guards",
+		"minify-mangle-restored-capture-effects"
+	])("should preserve scope behavior for %s", (name) => {
+		const source = fixture("javascript", name);
+		const options = { compress: true, mangle: true, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	(supportsClassFields() ? it : it.skip)(
+		"should retain class prototypes, computed keys, TDZ and visible outer names",
+		() => {
+			const source = fixture(
+				"javascript",
+				"minify-mangle-class-extends-prefix-guards"
+			);
+			for (const mangle of [true, { reserved: ["e"] }]) {
+				const options = { compress: true, mangle, ecma: 2020 };
+				const { code } = minifyOnePass(source, options);
+				expect(runProgram(code)).toBe(runProgram(source));
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	);
+});
+
+describe("retained private loop frames", () => {
+	it.each([undefined, 3])(
+		"should move a traverser while retaining its call frame, passes=%s",
+		(passes) => {
+			const source = fixture(
+				"javascript",
+				"minify-private-loop-traverse-frame"
+			);
+			const options = {
+				compress: {
+					defaults: false,
+					collapse_vars: true,
+					evaluate: true,
+					inline: 3,
+					join_vars: true,
+					loops: true,
+					reduce_vars: true,
+					sequences: true,
+					side_effects: true,
+					unused: true,
+					...(passes === undefined ? {} : { passes })
+				},
+				mangle: false
+			};
+			const { code } = minifyOnePass(source, options);
+			expectGzipAtMost(code, 150);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	);
+	it("should move an effect-only loop closure while retaining its frame", () => {
+		const source = fixture("javascript", "minify-private-loop-effect-frame");
+		const options = {
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("_loop_1=");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain getter order, per-call cells, receivers and observed function identity", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-loop-retained-frame-guards"
+		);
+		const options = {
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
 });

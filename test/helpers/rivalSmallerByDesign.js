@@ -94,7 +94,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/6279/2/input.js",
 			"swc minifier: fixture/issues/9468/input.js",
 			"swc minifier: fixture/issues/emotion/react/2/input.js",
-			"swc minifier: fixture/projects/react/7/input.js",
 			"swc minifier: full/issues/8288/input.js",
 			"swc minifier: full/vercel/ms/1/input.js",
 			"terser compress: collapse_vars/issue_2436_8"
@@ -104,11 +103,8 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"swc moves a function read once into the loop calling it, which makes the function anew each turn; webpack keeps the function outside unless it can eliminate the call without recreating the function",
 		[
-			"swc minifier: fixture/issues/10807/input.js",
 			"swc minifier: fixture/issues/12128/input.js",
-			"terser compress: functions/issue_2476",
-			"terser compress: functions/issue_2663_1",
-			"terser compress: functions/issue_2663_3"
+			"terser compress: functions/issue_2476"
 		]
 	],
 	[
@@ -146,11 +142,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Both forms use 600 bytes. Changing the local names reverses the one-byte gzip difference between the two placements of return and the string literal.",
 		["swc minifier: fixture/projects/jquery/15/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 389 bytes. Moving the assignment into the test saves one gzip byte. Renaming the locals reverses that advantage.",
-		["swc minifier: fixture/projects/backbone/17/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -199,11 +190,9 @@ const BY_DESIGN = [
 		[
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
-			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb",
 			"terser compress: functions/hoist_funs",
 			"terser compress: reduce_vars/var_assign_5",
 			"swc minifier: fixture/issues/8161/input.js",
-
 			"swc minifier: fixture/projects/react/12/input.js",
 			"swc minifier: pass-1/seq/1/input.js",
 			"oxc minifier: peephole/minimize_conditions.rs:test_combine_ifs2:a65c42db",
@@ -251,7 +240,6 @@ const BY_DESIGN = [
 		[
 			"terser compress: async/async_function_declaration",
 			"terser compress: drop-unused/issue_3192",
-
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/issues/9460/strict-mode/input.js",
 			"swc minifier: fixture/issues/stylis/1/input.js",
@@ -264,8 +252,7 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/7634/1/input.js",
 			"swc minifier: fixture/issues/8161/input.js",
 			"swc minifier: fixture/issues/firebase/2/input.js",
-			"swc minifier: fixture/simple/order/fn/1/input.js",
-			"swc minifier: fixture/projects/react/2/input.js"
+			"swc minifier: fixture/simple/order/fn/1/input.js"
 		]
 	],
 	[
@@ -865,13 +852,10 @@ const BY_DESIGN = [
 		"Only the short names differ. At equal raw size, the rival saves 1 gzip byte.",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:ea77cd81",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:9457a854",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:b1a58ea3",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_property_write_side_effects:ef99659c",
 			"swc exec: terser_issue_t292_no_flatten_with_arg_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
-			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
 			"terser compress: harmony/format_methods",
 			"terser compress: inline/dont_inline_funcs_into_default_param_2",
 			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope"
@@ -882,7 +866,6 @@ const BY_DESIGN = [
 		"Only the short names differ. At equal raw size, the rival saves 2 gzip bytes.",
 		[
 			"swc exec: issue_10095",
-			"swc minifier: fixture/issues/2044/full/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
 			"swc minifier: fixture/projects/underscore/7/input.js",
 			"terser compress: collapse_vars/issue_2313_1",
@@ -1266,13 +1249,6 @@ const BY_DESIGN = [
 			"terser compress: comparing/keep_comparisons",
 			"terser compress: harmony/object_rest_spread",
 			"terser compress: unicode/check_escape_style"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Replacing the one read of the unset local with void 0 saves one raw byte. Keeping the declaration and reading its short name saves two gzip bytes.",
-		[
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d4f132e4"
 		]
 	]
 ];
