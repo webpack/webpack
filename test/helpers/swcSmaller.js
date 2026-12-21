@@ -36,7 +36,6 @@ const SWC_SMALLER_BY_REASON = [
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
 		[
 			"swc minifier: fixture/issues/3256/2/input.js",
-			"swc minifier: fixture/projects/yui/12/input.js",
 			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
 			"swc minifier: fixture/reduced/2/input.js",
 			"swc minifier: fixture/issues/react-autosuggest/1/input.js"
@@ -47,25 +46,16 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/10876/1/input.js",
 			"swc minifier: fixture/issues/10876/2/input.js",
-			"swc minifier: fixture/issues/10876/3/input.js",
-			"swc minifier: fixture/issues/11512-exhaustive/fn-multi-use-default-side-effect/input.js",
-			"swc minifier: fixture/issues/11512-exhaustive/iife-default-side-effect/input.js",
 			"swc minifier: fixture/issues/11871/input.js",
 			"swc minifier: fixture/issues/8271/input.js",
 			"swc minifier: fixture/issues/9148/input.js",
-			"swc minifier: fixture/pr/7690/input.js",
 			"terser compress: functions/issue_2630_3",
 			"terser compress: functions/issue_2630_4",
-			"terser compress: functions/issue_2663_2",
 			"terser compress: functions/issue_2737_1",
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/11007/input.js",
-			"swc minifier: fixture/issues/11158/input.js",
-			"swc minifier: fixture/issues/11755/input.js",
 			"swc minifier: fixture/issues/12177/input.js",
 			"swc minifier: fixture/issues/12311/input.js",
-			"swc minifier: fixture/issues/12545/iife_rest_escape_array/input.js",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
 			"swc minifier: fixture/issues/7784/1/input.js",
@@ -75,7 +65,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
 			"swc minifier: fixture/next/46887/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/._app-b4bcb0e52cac90b0d2d8/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/prerender.93c6f601/input.js",
 			"swc minifier: fixture/issues/7568/1/input.js"
 		]
 	],
@@ -108,7 +97,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc replaces calls to the export helper with direct property assignments",
-		["swc minifier: fixture/simple/inline/4/input.js"]
+		[]
 	],
 	[
 		"swc goes further than webpack on what terser's `hoist_props` tests cover",
@@ -133,7 +122,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc inlines an object factory and writes undefined values for missing arguments",
-		["swc minifier: fixture/object-factory-inline-cost/single-use/input.js"]
+		[]
 	],
 	[
 		"swc writes the first early exit as a return of void, moves declarations into the loop header and sequences the script setup; webpack keeps the measured guarded if form",
@@ -154,10 +143,8 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
 		[
-			"swc minifier: fixture/projects/backbone/20/input.js",
 			"swc minifier: fixture/projects/jquery/2/input.js",
 			"swc minifier: fixture/projects/mootools/6/input.js",
-			"swc minifier: fixture/projects/yui/9/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/issues/8643/input.js",
 			"swc minifier: fixture/projects/backbone/19/input.js",

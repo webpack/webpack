@@ -277,13 +277,13 @@ function last(node){var next=function(item){var data=item.data;return data&&data
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function last(node){for(var next=function(item){var data=item.data;return data&&data.a!=data.b};next(node);)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a),console.log(function(list){for(var i=0;i<list.length;)i++;return i}([1,2,3])),console.log(function(list){for(;list.length<3;)list.push(list.length);return list.join()}([])),console.log(function(n){for(;n<5;)n++;return n}(1)),function(list){for(var show=function(item){console.log("item",item)},i=0;i<list.length;i++)show(list[i])}([1,2]);
+function last(node){for(var next;(next=node.data)&&next.a!=next.b;)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a),console.log(function(list){for(var i=0;i<list.length;)i++;return i}([1,2,3])),console.log(function(list){for(;list.length<3;)list.push(list.length);return list.join()}([])),console.log(function(n){for(;n<5;)n++;return n}(1)),function(list){for(var show=function(item){console.log("item",item)},i=0;i<list.length;i++)show(list[i])}([1,2]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function last(node){for(var next=function(item){var data=item.data;return data&&data.a!=data.b};next(node);)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a);function count(list){for(var i=0;i<list.length;)i++;return i}console.log(count([1,2,3]));function grow(list){for(;list.length<3;)list.push(list.length);return list.join()}console.log(grow([]));function constant(n){for(;n<5;)n++;return n}console.log(constant(1));function apart(list){for(var show=function(item){console.log("item",item)},i=0;i<list.length;i++)show(list[i])}apart([1,2]);
+function last(node){for(var next;(next=node.data)&&next.a!=next.b;)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a);function count(list){for(var i=0;i<list.length;)i++;return i}console.log(count([1,2,3]));function grow(list){for(;list.length<3;)list.push(list.length);return list.join()}console.log(grow([]));function constant(n){for(;n<5;)n++;return n}console.log(constant(1));function apart(list){for(var show=function(item){console.log("item",item)},i=0;i<list.length;i++)show(list[i])}apart([1,2]);
 ```
 
 ## prints {"mode":"copy"}: code
