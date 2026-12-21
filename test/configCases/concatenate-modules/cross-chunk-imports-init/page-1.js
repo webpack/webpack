@@ -12,7 +12,8 @@ import {
 	nested,
 	key,
 	separated,
-	unset
+	unset,
+	statements
 } from "./shared/declarations.js";
 import Default from "./shared/default.js";
 import expression from "./shared/expression.js";
@@ -37,6 +38,7 @@ export const run = () => {
 		key,
 		separated,
 		unset,
+		statements: statements(),
 		name: new Default().name(),
 		expression,
 		both: both(),
