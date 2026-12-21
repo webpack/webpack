@@ -1091,6 +1091,68 @@ ${details(snapshot)}`)
 		);
 	});
 
+	describe("paths below a file", () => {
+		const below = "/path/file.txt/below";
+
+		/** @type {[string, SnapshotOptions][]} */
+		const modes = [
+			["timestamp", { timestamp: true }],
+			["hash", { hash: true }],
+			["timestamp and hash", { timestamp: true, hash: true }]
+		];
+		/** @type {[string, [string[], string[], string[]]][]} */
+		const kinds = [
+			["file", [[below], [], []]],
+			["directory", [[], [below], []]],
+			["missing", [[], [], [below]]]
+		];
+		for (const [mode, options] of modes) {
+			for (const [kind, [files, directories, missing]] of kinds) {
+				it(`should track one as a ${kind} dependency in ${mode} mode`, (done) => {
+					const fs = createFs();
+					createFsInfo(fs).createSnapshot(
+						Date.now() + 10000,
+						files,
+						directories,
+						missing,
+						options,
+						(err, snapshot) => {
+							if (err) return done(err);
+							expectSnapshotState(fs, snapshot, true, (err) => {
+								if (err) return done(err);
+								fs.unlinkSync("/path/file.txt");
+								fs.mkdirSync(below, { recursive: true });
+								fs.writeFileSync(`${below}/file.txt`, "Hello World");
+								expectSnapshotState(fs, snapshot, false, done);
+							});
+						}
+					);
+				});
+			}
+
+			// Its content would go untracked were it taken for a missing directory.
+			it(`should not snapshot a file as a directory in ${mode} mode`, (done) => {
+				const fs = createFs();
+				const fsInfo = createFsInfo(fs);
+				fsInfo.logger = /** @type {Logger} */ (
+					/** @type {Partial<Logger>} */ ({ error: () => {}, debug: () => {} })
+				);
+				fsInfo.createSnapshot(
+					Date.now() + 10000,
+					[],
+					["/path/file.txt"],
+					[],
+					options,
+					(err, snapshot) => {
+						if (err) return done(err);
+						expect(snapshot).toBeNull();
+						done();
+					}
+				);
+			});
+		}
+	});
+
 	describe("unsupported directory entries", () => {
 		// #21482: entries that are neither file, dir nor symlink (FIFO, socket)
 		// reduce to `null`; the hash reduce must skip them like the tsh reduce.
