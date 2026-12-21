@@ -37,7 +37,9 @@ it("should keep attributes separated when a classic sibling drops type", () => {
 		"attrs.html": { defer: true, async: false },
 		"nbsp.html": { defer: true, async: false },
 		"entry-adjacent-async.html": { defer: false, async: true },
-		"entry-adjacent-defer.html": { defer: true, async: false }
+		"entry-adjacent-defer.html": { defer: true, async: false },
+		"slash-async.html": { defer: false, async: true },
+		"slash-defer.html": { defer: true, async: false }
 	};
 	for (const [name, expected] of Object.entries(pages)) {
 		const tags = readTags(name);
@@ -72,4 +74,12 @@ it("should keep attributes separated when a classic sibling drops type", () => {
 		expect(tag).not.toContain('"defer');
 	}
 	expect(readTags("attrs.html")[0]).not.toContain("sha384-authored");
+});
+
+it("should preserve an unquoted URL ending in a slash in both tags", () => {
+	for (const file of ["slash-async.html", "slash-defer.html"]) {
+		const tags = readTags(file);
+		expect(tags).toHaveLength(2);
+		for (const tag of tags) expect(tag).toMatch(/ data-base=\/app\/(?=[\t\n\f\r >])/);
+	}
 });
