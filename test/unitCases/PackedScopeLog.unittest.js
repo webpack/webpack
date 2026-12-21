@@ -262,6 +262,19 @@ describe("PackedScopeLog", () => {
 		expect(
 			scopeLogOfSource(packed, ownOfBlanked, blankedCode, parsed)
 		).toBeDefined();
+		// a removed statement's `;` and an arrow's moved `)` name nothing
+		for (const content of [";    ", "    )"]) {
+			const marked = new ReplaceSource(parsed);
+			marked.replace(0, 4, content);
+			expect(
+				scopeLogOfSource(
+					packed,
+					new ReplaceSource(marked),
+					/** @type {string} */ (marked.source()),
+					parsed
+				)
+			).toBeDefined();
+		}
 		const rewritten = new ReplaceSource(parsed);
 		rewritten.replace(0, 4, "let  ");
 		expect(
