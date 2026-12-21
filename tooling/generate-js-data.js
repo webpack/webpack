@@ -1930,21 +1930,89 @@ const FIELD_GOAL_SUPPLEMENT = {
 };
 
 /**
+ * The part of a TypeScript API `collectFieldGoals` parses with, typed as TypeScript 6's.
+ * @typedef {object} FieldGoalsSyntax
+ * @property {Pick<typeof import("typescript"), "isArrayTypeNode" | "isIndexedAccessTypeNode" | "isInterfaceDeclaration" | "isLiteralTypeNode" | "isParenthesizedTypeNode" | "isPropertySignature" | "isStringLiteral" | "isTypeAliasDeclaration" | "isTypeReferenceNode" | "isUnionTypeNode">} is the type guards
+ * @property {typeof import("typescript").SyntaxKind} SyntaxKind the node kinds, whose values differ between versions
+ * @property {(fileName: string, text: string) => import("typescript").SourceFile} parse parses a file, with parent pointers
+ * @property {() => void} close releases the parser
+ */
+
+/**
+ * TypeScript 6's or, with `WEBPACK_TOOLING_TYPESCRIPT=7`, TypeScript 7.1's syntax API.
+ * TODO when every tooling script runs on TypeScript 7.1: keep only 7.1's, typed as its own.
+ * @returns {FieldGoalsSyntax} the API
+ */
+const fieldGoalsSyntax = () => {
+	if (!useTypeScript7) {
+		const ts = require("typescript");
+
+		return {
+			is: ts,
+			SyntaxKind: ts.SyntaxKind,
+			parse: (fileName, text) =>
+				ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true),
+			close: () => {}
+		};
+	}
+
+	const is = require("typescript7/ast/is");
+	const { SyntaxKind } = require("typescript7/ast");
+
+	const api = new (require("typescript7/sync").API)({
+		cwd: path.resolve(__dirname, "..")
+	});
+	// WHY: `unknown` bridges two declarations of the same nodes, which TypeScript
+	// cannot compare; every field `readFieldGoals` reads means the same in both,
+	// except the optional member's `?`, which `isOptional` reads either way.
+	return /** @type {FieldGoalsSyntax} */ (
+		/** @type {unknown} */ ({
+			is: { ...is, isPropertySignature: is.isPropertySignatureDeclaration },
+			SyntaxKind,
+			parse: (/** @type {string} */ fileName, /** @type {string} */ text) =>
+				api.createSourceFile(fileName, text).sourceFile,
+			close: () => api.close()
+		})
+	);
+};
+
+/**
+ * @param {import("typescript").PropertySignature} member a member of an interface
+ * @returns {boolean} whether it is optional: TypeScript 6 holds its `?` in `questionToken`, 7.1 in `postfixToken`
+ */
+const isOptional = (member) =>
+	Boolean(
+		member.questionToken ||
+		/** @type {import("typescript").PropertySignature & { postfixToken?: import("typescript").QuestionToken }} */ (
+			member
+		).postfixToken
+	);
+
+/**
  * Each node type's node and list fields as `name:goal:set`, `goal?` where the
  * field may hold no node: what text written into the field is parsed as, and
  * the index in `types` of the node types it holds. Read off `@types/estree`.
  * @returns {{ goals: Record<string, string>, types: string[] }} the goals by node type, and the type sets they index
  */
 const collectFieldGoals = () => {
-	const ts = require("typescript");
+	const { is, SyntaxKind, parse, close } = fieldGoalsSyntax();
+	try {
+		return readFieldGoals(is, SyntaxKind, parse);
+	} finally {
+		close();
+	}
+};
 
+/**
+ * `collectFieldGoals` on a given syntax API.
+ * @param {FieldGoalsSyntax["is"]} is the type guards
+ * @param {FieldGoalsSyntax["SyntaxKind"]} SyntaxKind the node kinds
+ * @param {FieldGoalsSyntax["parse"]} parse parses a file
+ * @returns {{ goals: Record<string, string>, types: string[] }} the goals by node type, and the type sets they index
+ */
+const readFieldGoals = (is, SyntaxKind, parse) => {
 	const file = require.resolve("@types/estree/index.d.ts");
-	const source = ts.createSourceFile(
-		file,
-		fs.readFileSync(file, "utf8"),
-		ts.ScriptTarget.Latest,
-		true
-	);
+	const source = parse(file, fs.readFileSync(file, "utf8"));
 	/** @type {Map<string, import("typescript").InterfaceDeclaration>} */
 	const interfaces = new Map();
 	/** @type {Map<string, import("typescript").InterfaceDeclaration>} */
@@ -1952,18 +2020,18 @@ const collectFieldGoals = () => {
 	/** @type {Map<string, import("typescript").TypeNode>} */
 	const aliases = new Map();
 	for (const statement of source.statements) {
-		if (ts.isTypeAliasDeclaration(statement)) {
+		if (is.isTypeAliasDeclaration(statement)) {
 			aliases.set(statement.name.text, statement.type);
 		}
-		if (!ts.isInterfaceDeclaration(statement)) continue;
+		if (!is.isInterfaceDeclaration(statement)) continue;
 		interfaces.set(statement.name.text, statement);
 		for (const member of statement.members) {
 			if (
-				ts.isPropertySignature(member) &&
+				is.isPropertySignature(member) &&
 				member.name.getText() === "type" &&
 				member.type !== undefined &&
-				ts.isLiteralTypeNode(member.type) &&
-				ts.isStringLiteral(member.type.literal)
+				is.isLiteralTypeNode(member.type) &&
+				is.isStringLiteral(member.type.literal)
 			) {
 				byType.set(member.type.literal.text, statement);
 			}
@@ -1978,17 +2046,18 @@ const collectFieldGoals = () => {
 		if (declaration === undefined) return properties;
 		for (const clause of declaration.heritageClauses || []) {
 			for (const base of clause.types) {
+				// TypeScript 6 parses a base as an expression, 7.1 as a type reference;
 				// `Omit<BlockStatement, "type">` inherits from its first argument.
+				const head = base.getText().replace(/\s*<[^]*$/, "");
 				const name =
-					base.typeArguments !== undefined &&
-					base.expression.getText() === "Omit"
+					base.typeArguments !== undefined && head === "Omit"
 						? base.typeArguments[0].getText()
-						: base.expression.getText();
+						: head;
 				propertiesOf(interfaces.get(name), properties);
 			}
 		}
 		for (const member of declaration.members) {
-			if (ts.isPropertySignature(member)) {
+			if (is.isPropertySignature(member)) {
 				properties.set(member.name.getText(), member);
 			}
 		}
@@ -2000,22 +2069,22 @@ const collectFieldGoals = () => {
 	 * @returns {{ names: string[], nullable: boolean }} the type names it unites, and whether null is one
 	 */
 	const readTypes = (type, into) => {
-		if (ts.isUnionTypeNode(type)) {
+		if (is.isUnionTypeNode(type)) {
 			for (const member of type.types) readTypes(member, into);
-		} else if (ts.isParenthesizedTypeNode(type)) {
+		} else if (is.isParenthesizedTypeNode(type)) {
 			readTypes(type.type, into);
-		} else if (ts.isArrayTypeNode(type)) {
+		} else if (is.isArrayTypeNode(type)) {
 			readTypes(type.elementType, into);
 		} else if (
-			ts.isTypeReferenceNode(type) &&
+			is.isTypeReferenceNode(type) &&
 			type.typeName.getText() === "Array" &&
 			type.typeArguments !== undefined
 		) {
 			readTypes(type.typeArguments[0], into);
 		} else if (
-			type.kind === ts.SyntaxKind.UndefinedKeyword ||
-			(ts.isLiteralTypeNode(type) &&
-				type.literal.kind === ts.SyntaxKind.NullKeyword)
+			type.kind === SyntaxKind.UndefinedKeyword ||
+			(is.isLiteralTypeNode(type) &&
+				type.literal.kind === SyntaxKind.NullKeyword)
 		) {
 			into.nullable = true;
 		} else {
@@ -2029,17 +2098,17 @@ const collectFieldGoals = () => {
 	 * @returns {Set<string>} the ESTree node types it names, aliases and maps expanded
 	 */
 	const nodeTypesOf = (type, into) => {
-		if (ts.isUnionTypeNode(type)) {
+		if (is.isUnionTypeNode(type)) {
 			for (const member of type.types) nodeTypesOf(member, into);
-		} else if (ts.isParenthesizedTypeNode(type)) {
+		} else if (is.isParenthesizedTypeNode(type)) {
 			nodeTypesOf(type.type, into);
-		} else if (ts.isIndexedAccessTypeNode(type)) {
+		} else if (is.isIndexedAccessTypeNode(type)) {
 			// `ExpressionMap[keyof ExpressionMap]`: every type the map holds.
 			const map = interfaces.get(type.objectType.getText());
 			for (const property of propertiesOf(map).values()) {
 				if (property.type !== undefined) nodeTypesOf(property.type, into);
 			}
-		} else if (ts.isTypeReferenceNode(type)) {
+		} else if (is.isTypeReferenceNode(type)) {
 			const name = type.typeName.getText();
 			const alias = aliases.get(name);
 			if (alias !== undefined) return nodeTypesOf(alias, into);
@@ -2047,8 +2116,8 @@ const collectFieldGoals = () => {
 			if (
 				typeField === undefined ||
 				typeField.type === undefined ||
-				!ts.isLiteralTypeNode(typeField.type) ||
-				!ts.isStringLiteral(typeField.type.literal)
+				!is.isLiteralTypeNode(typeField.type) ||
+				!is.isStringLiteral(typeField.type.literal)
 			) {
 				throw new Error(`@types/estree's ${name} names no node type`);
 			}
@@ -2070,12 +2139,7 @@ const collectFieldGoals = () => {
 		const names = [
 			...nodeTypesOf(
 				/** @type {import("typescript").TypeAliasDeclaration} */ (
-					ts.createSourceFile(
-						"field.ts",
-						`type T = ${key};`,
-						ts.ScriptTarget.Latest,
-						true
-					).statements[0]
+					parse("field.ts", `type T = ${key};`).statements[0]
 				).type,
 				new Set()
 			)
@@ -2107,7 +2171,7 @@ const collectFieldGoals = () => {
 			} else {
 				const read = readTypes(property.type, { names: [], nullable: false });
 				key = read.names.sort().join("|");
-				nullable = read.nullable || property.questionToken !== undefined;
+				nullable = read.nullable || isOptional(property);
 			}
 			// A field that never holds a node takes no text and no type.
 			const goal = key === "" ? "none" : FIELD_GOAL_BY_TYPES[key];
