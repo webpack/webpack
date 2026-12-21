@@ -20,9 +20,8 @@
 const fs = require("fs");
 const path = require("path");
 const prettier = require("prettier");
-const { useTypeScript7 } = require("./typescript-api");
 
-/** @import * as ts from "typescript" */
+/** @import * as ts from "typescript7/ast" */
 /** @import { JSONSchema7, JSONSchema7Object, JSONSchema7Type, JSONSchema7TypeName } from "json-schema" */
 
 /**
@@ -312,109 +311,45 @@ const findDifferences = (expected, actual, at = "") => {
 
 // #region TypeScript's syntax API
 
-/**
- * The type guards this script reads nodes with, as TypeScript 6 names them.
- * @typedef {Pick<typeof import("typescript"), "isArrayTypeNode" | "isBinaryExpression" | "isClassDeclaration" | "isClassExpression" | "isConstructorTypeNode" | "isExportDeclaration" | "isExpressionStatement" | "isFunctionDeclaration" | "isFunctionExpression" | "isFunctionTypeNode" | "isIdentifier" | "isImportTypeNode" | "isIndexSignatureDeclaration" | "isIndexedAccessTypeNode" | "isInterfaceDeclaration" | "isIntersectionTypeNode" | "isJSDocCallbackTag" | "isJSDocImportTag" | "isJSDocOptionalType" | "isJSDocParameterTag" | "isJSDocPropertyTag" | "isJSDocTypeLiteral" | "isJSDocTypedefTag" | "isLiteralTypeNode" | "isNamespaceImport" | "isNumericLiteral" | "isParenthesizedTypeNode" | "isPropertySignature" | "isQualifiedName" | "isStringLiteral" | "isTypeAliasDeclaration" | "isTypeLiteralNode" | "isTypeQueryNode" | "isTypeReferenceNode" | "isUnionTypeNode">} Guards
- */
+const { NodeFlags, SyntaxKind } = require("typescript7/ast");
+const is = require("typescript7/ast/is");
+const { getNameOfDeclaration } = require("typescript7/ast/utils");
+
+const api = new (require("typescript7/sync").API)({ cwd: ROOT });
 
 /**
- * The part of a TypeScript API this script parses with: it reads syntax alone.
- * @typedef {object} SyntaxApi
- * @property {Guards} is the type guards
- * @property {typeof ts.SyntaxKind} SyntaxKind the node kinds, whose values differ between versions
- * @property {(fileName: string, text: string) => ts.SourceFile} parse parses a file, with parent pointers
- * @property {(node: ts.Node) => boolean} isReparsed whether 7.1 made the node again from a JSDoc block it also keeps, which TypeScript 6 never does
- * @property {(node: ts.Node, visit: (child: ts.Node) => void) => void} forEachChild calls `visit` on each child that is not reparsed
- * @property {() => void} close releases the parser
+ * @param {string} fileName the file's name
+ * @param {string} text its source
+ * @returns {ts.SourceFile} it parsed, with parent pointers
  */
+const parse = (fileName, text) =>
+	api.createSourceFile(fileName, text).sourceFile;
 
 /**
- * TypeScript 6's compiler API.
- * TODO when every tooling script runs on TypeScript 7.1: remove this and its caller's switch.
- * @returns {SyntaxApi} the API
+ * WHY: TypeScript also re-parses JSDoc into declarations, each carrying the block it
+ * came from, so reading them as well would read every block twice.
+ * @param {ts.Node} node a node
+ * @returns {boolean} whether it was made from a JSDoc block
  */
-const typeScript6Syntax = () => {
-	const typescript = require("typescript");
+const isReparsed = (node) => (node.flags & NodeFlags.Reparsed) !== 0;
 
-	return {
-		is: typescript,
-		SyntaxKind: typescript.SyntaxKind,
-		parse: (fileName, text) =>
-			typescript.createSourceFile(
-				fileName,
-				text,
-				typescript.ScriptTarget.Latest,
-				true
-			),
-		isReparsed: () => false,
-		forEachChild: (node, visit) => {
-			typescript.forEachChild(node, visit);
-		},
-		close: () => {}
-	};
+/**
+ * @param {ts.Node} node the node to walk
+ * @param {(child: ts.Node) => void} visit called on each child that is not reparsed
+ * @returns {void}
+ */
+const forEachChild = (node, visit) => {
+	node.forEachChild((child) => {
+		if (!isReparsed(child)) visit(child);
+	});
 };
 
 /**
- * TypeScript 7.1's API, whose nodes are read through TypeScript 6's types:
- * every field this script reads has the same name and meaning in both, except
- * those `commentText`, `propertyTagsOf` and `isOptionalMember` read either way.
- * @returns {SyntaxApi} the API
- */
-const typeScript7Syntax = () => {
-	const is = require("typescript7/ast/is");
-	const { NodeFlags, SyntaxKind } = require("typescript7/ast");
-
-	const api = new (require("typescript7/sync").API)({ cwd: ROOT });
-	/**
-	 * @param {string} fileName the file's name
-	 * @param {string} text its source
-	 * @returns {import("typescript7/ast").SourceFile} it parsed
-	 */
-	const parse = (fileName, text) =>
-		api.createSourceFile(fileName, text).sourceFile;
-	/**
-	 * WHY: 7.1 also re-parses JSDoc into declarations, each carrying the block it
-	 * came from, so reading them as well would read every block twice.
-	 * @param {import("typescript7/ast").Node} node a node
-	 * @returns {boolean} whether it was made from a JSDoc block
-	 */
-	const isReparsed = (node) => (node.flags & NodeFlags.Reparsed) !== 0;
-	/**
-	 * @param {import("typescript7/ast").Node} node the node to walk
-	 * @param {(child: import("typescript7/ast").Node) => void} visit called on each child
-	 * @returns {void}
-	 */
-	const forEachChild = (node, visit) => {
-		node.forEachChild((child) => {
-			if (!isReparsed(child)) visit(child);
-		});
-	};
-	// WHY: `unknown` bridges two declarations of the same nodes, which TypeScript
-	// cannot compare. TODO when every tooling script runs on TypeScript 7.1: type
-	// the nodes as 7.1's and drop this cast.
-	return /** @type {SyntaxApi} */ (
-		/** @type {unknown} */ ({
-			is: { ...is, isPropertySignature: is.isPropertySignatureDeclaration },
-			SyntaxKind,
-			parse,
-			isReparsed,
-			forEachChild,
-			close: () => api.close()
-		})
-	);
-};
-
-const { is, SyntaxKind, parse, isReparsed, forEachChild, close } =
-	useTypeScript7 ? typeScript7Syntax() : typeScript6Syntax();
-
-/**
- * A JSDoc comment's text, as TypeScript 6 states it: 6 gives a string unless the
- * comment holds a link, and 7.1 always gives its parts.
- * @param {string | ts.NodeArray<ts.JSDocComment> | undefined} comment the comment
+ * A JSDoc comment's text, joined from its parts.
+ * @param {ts.NodeArray<ts.JSDocComment> | undefined} comment the comment
  * @returns {string} its text, or the empty string where it holds a link
  */
 const commentText = (comment) => {
-	if (typeof comment === "string") return comment;
 	if (!comment) return "";
 	let text = "";
 	for (const part of comment) {
@@ -425,13 +360,18 @@ const commentText = (comment) => {
 };
 
 /**
- * A `@typedef`'s `@property` tags, read as its children: 7.1's nodes do not
- * expose the field TypeScript 6 also holds them in.
+ * A `@property` or `@param` tag.
+ * @typedef {ts.JSDocPropertyTag | ts.JSDocParameterTag} JSDocPropertyLikeTag
+ */
+
+/**
+ * A `@typedef`'s `@property` tags, read as its children: its nodes expose no field
+ * that holds them.
  * @param {ts.JSDocTypeLiteral} literal the type a `@typedef` declares
- * @returns {ts.JSDocPropertyLikeTag[]} its `@property` tags
+ * @returns {JSDocPropertyLikeTag[]} its `@property` tags
  */
 const propertyTagsOf = (literal) => {
-	/** @type {ts.JSDocPropertyLikeTag[]} */
+	/** @type {JSDocPropertyLikeTag[]} */
 	const tags = [];
 	forEachChild(literal, (child) => {
 		if (is.isJSDocPropertyTag(child) || is.isJSDocParameterTag(child)) {
@@ -442,19 +382,12 @@ const propertyTagsOf = (literal) => {
 };
 
 /**
- * A property signature, with the field 7.1 holds its `?` in.
- * @typedef {ts.PropertySignature & { postfixToken?: ts.QuestionToken }} PostfixTokenHolder
- */
-
-/**
- * @param {ts.PropertySignature} member a member of an interface or type literal
+ * @param {ts.PropertySignatureDeclaration} member a member of an interface or type literal
  * @returns {boolean} whether it is written with `?`
  */
 const isOptionalMember = (member) =>
-	Boolean(
-		member.questionToken ||
-		/** @type {PostfixTokenHolder} */ (member).postfixToken
-	);
+	member.postfixToken !== undefined &&
+	member.postfixToken.kind === SyntaxKind.QuestionToken;
 
 // #endregion
 
@@ -552,7 +485,8 @@ const implementedMembers = (node, declaredByName) => {
 		const declared = declaredByName.get(one.typeName.getText());
 		if (!declared || !declared.members) return undefined;
 		for (const member of declared.members) {
-			const name = member.name && member.name.getText();
+			const nameNode = getNameOfDeclaration(member);
+			const name = nameNode && nameNode.getText();
 			if (!name || seen.has(name)) continue;
 			seen.add(name);
 			members.push(member);
@@ -1425,8 +1359,8 @@ const fromMembers = (members, known, head) => {
 		head.additionalProperties === true ? undefined : false;
 	for (const member of members) {
 		if (is.isIndexSignatureDeclaration(member)) {
-			/** @type {ts.TypeNode} */
-			const valueType = member.type;
+			// An index signature always declares its value's type.
+			const valueType = /** @type {ts.TypeNode} */ (member.type);
 			if (
 				valueType.kind === SyntaxKind.AnyKeyword ||
 				valueType.kind === SyntaxKind.UnknownKeyword ||
@@ -1445,7 +1379,7 @@ const fromMembers = (members, known, head) => {
 			};
 			continue;
 		}
-		if (!is.isPropertySignature(member) || !member.type) continue;
+		if (!is.isPropertySignatureDeclaration(member) || !member.type) continue;
 		const name = is.isIdentifier(member.name)
 			? member.name.text
 			: /** @type {ts.StringLiteral} */ (member.name).text;
@@ -1475,7 +1409,7 @@ const fromMembers = (members, known, head) => {
  * @property {string} description what it says about itself
  * @property {Map<string, string>} tags the keywords beside that
  * @property {ts.NodeArray<ts.TypeElement>=} members an interface's members
- * @property {readonly ts.JSDocPropertyLikeTag[]=} propertyTags a typedef's members
+ * @property {readonly JSDocPropertyLikeTag[]=} propertyTags a typedef's members
  * @property {ts.TypeNode=} type the type it is an alias for
  */
 
@@ -1570,7 +1504,7 @@ const toObjectSchema = (head, properties, required, additionalProperties) => {
 /**
  * The same as `fromMembers`, for an object written as a JSDoc `@typedef` whose
  * members are `@property` tags rather than an interface's.
- * @param {readonly ts.JSDocPropertyLikeTag[]} propertyTags the `@property` tags
+ * @param {readonly JSDocPropertyLikeTag[]} propertyTags the `@property` tags
  * @param {Map<string, string>} known what each name declared in the file says
  * @param {Schema} head keywords the typedef carries
  * @returns {Schema} the object schema they are
@@ -2123,4 +2057,4 @@ main()
 		console.error(err);
 		process.exitCode = 1;
 	})
-	.finally(close);
+	.finally(() => api.close());

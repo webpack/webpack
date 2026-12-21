@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": 3,
+			"unused": false,
+			"side_effects": false,
+			"reduce_vars": false,
+			"evaluate": false,
+			"collapse_vars": false,
+			"keep_fargs": false
+		},
+		"mangle": false,
+		"behavior": true,
+		"module": true
+	}
+]

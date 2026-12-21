@@ -56,6 +56,13 @@ jobs:
 
       - run: yarn lint
 
+      # `yarn lint` passes a schema equal to its source only after normalizing;
+      # writing it and an empty diff also hold it byte for byte
+      - name: Check schemas byte for byte
+        run: |
+          node tooling/generate-schemas.js --write
+          git diff --exit-code -- schemas
+
       # `typescript7` is TypeScript 7.1 under an alias, beside the repository's
       # TypeScript 6; this runs before the steps below swap the latter.
       # TODO when TypeScript 7.1 is the repository's TypeScript: remove this step
@@ -66,10 +73,6 @@ jobs:
           for project in tsconfig.json tsconfig.types.test.json tsconfig.types.benchmark.json tsconfig.module.test.json tsconfig.hot.json; do
             node "$tsc" -p "$project" --noEmit
           done
-          WEBPACK_TOOLING_TYPESCRIPT=7 node tooling/generate-js-data.js
-          # `--write` and an empty diff: the check alone passes schemas equal only after normalizing
-          WEBPACK_TOOLING_TYPESCRIPT=7 node tooling/generate-schemas.js --write
-          git diff --exit-code -- schemas
 
       # `types.d.ts` against the `es2017` and `esnext` libs, on the oldest minor
       # of each supported TypeScript major and the latest release; each step

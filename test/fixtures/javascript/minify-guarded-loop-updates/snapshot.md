@@ -230,7 +230,7 @@ function merge(items,enabled,pending,report){var entry,key,found,result=0;for(le
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function merge(items,enabled,pending,report){var entry,key,found,result=0;for(let index=0;index<items.length;index++){if(found=pending[key=(entry=items[index]).id]){if(enabled)found.count=0;if(report){found.count+=1;if(entry.active)found.active=!0;report(found.count)}result+=found.count}report&&report(key)}if(enabled&&items.length){if(report)result=1;result+=items.length,result>1&&report&&report(result)}return result}for(let enabled of[!1,!0]){let entries=[{id:"a",active:!0},{id:"b"}];console.log(merge(entries,enabled,{a:{count:2}},console.log)),console.log(merge(entries,enabled,{},null))}
+function merge(items,enabled,pending,report){var entry,key,found,result=0;for(let index=0;index<items.length;index++){if(found=pending[key=(entry=items[index]).id])enabled&&(found.count=0),report&&(found.count+=1,entry.active&&(found.active=!0),report(found.count)),result+=found.count;report&&report(key)}if(enabled&&items.length)report&&(result=1),result+=items.length,result>1&&report&&report(result);return result}for(let enabled of[!1,!0]){let entries=[{id:"a",active:!0},{id:"b"}];console.log(merge(entries,enabled,{a:{count:2}},console.log)),console.log(merge(entries,enabled,{},null))}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -6,14 +6,17 @@
 "use strict";
 
 const path = require("path");
-const ts = require("typescript");
 const { root } = require("./argv");
+
+/** @import * as ts from "typescript" */
 
 /**
  * @param {ts.Diagnostic} diagnostic info
  * @returns {void}
  */
 const printDiagnostic = (diagnostic) => {
+	const ts = require("typescript");
+
 	if (diagnostic.file && typeof diagnostic.start === "number") {
 		const { line, character } = diagnostic.file.getLineAndCharacterOfPosition(
 			diagnostic.start
@@ -38,6 +41,8 @@ const printDiagnostic = (diagnostic) => {
  * @returns {ts.Program} the program over every file that config includes
  */
 const createTypeScriptProgram = (configName) => {
+	const ts = require("typescript");
+
 	const configPath = path.resolve(root, configName);
 	const configContent = ts.sys.readFile(configPath);
 	if (!configContent) {

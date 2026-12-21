@@ -127,7 +127,7 @@ const made=()=>null;const pick=()=>made;console.log(pick()===pick());const list=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let made=()=>null,pick=()=>made;console.log(pick()==pick());let list=[],listed=()=>list;console.log(listed()!=listed()),console.log(function(){let box={},boxed=()=>box;return boxed()==boxed()}());let later={},read=()=>later;later=1,console.log(read()===read());
+console.log(!0);let list=[],listed=()=>list;console.log(listed()!=listed()),console.log(function(){let box={},boxed=()=>box;return boxed()==boxed()}());let later={},read=()=>later;later=1,console.log(read()===read());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
