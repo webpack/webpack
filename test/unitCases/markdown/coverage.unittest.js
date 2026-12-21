@@ -8,19 +8,11 @@ const {
 	readCharacterReference
 } = require("../../../lib/markdown/decode-entities");
 const {
-	normalizeMarkdownOptions
-} = require("../../../lib/markdown/syntax-core");
-const {
 	SourceProcessor,
 	parser,
 	printer
 } = require("../../../lib/markdown/syntax");
-const {
-	NodeType,
-	parseMarkdown,
-	readParsedTree,
-	takeParsedTree
-} = require("../../../lib/markdown/syntax-parser");
+const { A, NodeType, parseMarkdown, readParsedTree, takeParsedTree } = parser;
 
 /** @typedef {NonNullable<ReturnType<typeof takeParsedTree>>} MarkdownTree */
 
@@ -34,26 +26,33 @@ describe("markdown coverage edges", () => {
 	});
 
 	it("normalizes dialect and frontmatter option shapes", () => {
-		expect(normalizeMarkdownOptions().dialect).toBe("commonmark");
-		expect(normalizeMarkdownOptions({ dialect: "gfm" }).dialect).toBe("gfm");
-		expect(normalizeMarkdownOptions({ frontmatter: true }).frontmatter).toEqual(
-			[{ type: "yaml", marker: "-" }]
+		const gfm = fixture("markdown", "gfm-strikethrough-task-table");
+		expect(A.type(A.child(0, A.child(0, parseMarkdown(gfm))))).toBe(
+			NodeType.Text
 		);
-		expect(
-			normalizeMarkdownOptions({ frontmatter: "toml" }).frontmatter
-		).toEqual([{ type: "toml", marker: "+" }]);
-		expect(
-			normalizeMarkdownOptions({ frontmatter: ["yaml", "toml", "yaml"] })
-				.frontmatter
-		).toEqual([
-			{ type: "yaml", marker: "-" },
-			{ type: "toml", marker: "+" }
-		]);
-		expect(
-			normalizeMarkdownOptions({
-				frontmatter: /** @type {never[]} */ (["nope"])
-			}).frontmatter
-		).toEqual([]);
+		const gfmRoot = parseMarkdown(gfm, 0, { dialect: "gfm" });
+		expect(A.type(A.child(0, A.child(0, gfmRoot)))).toBe(NodeType.Delete);
+
+		const yaml = fixture("markdown", "frontmatter-yaml");
+		const toml = fixture("markdown", "frontmatter-toml");
+		const yamlRoot = parseMarkdown(yaml, 0, { frontmatter: true });
+		const yamlNode = A.child(0, yamlRoot);
+		expect(A.type(yamlNode)).toBe(NodeType.Frontmatter);
+		expect(A.name(yamlNode)).toBe("yaml");
+		const tomlRoot = parseMarkdown(toml, 0, { frontmatter: "toml" });
+		const tomlNode = A.child(0, tomlRoot);
+		expect(A.type(tomlNode)).toBe(NodeType.Frontmatter);
+		expect(A.name(tomlNode)).toBe("toml");
+		for (const source of [yaml, toml]) {
+			const root = parseMarkdown(source, 0, {
+				frontmatter: ["yaml", "toml", "yaml"]
+			});
+			expect(A.type(A.child(0, root))).toBe(NodeType.Frontmatter);
+		}
+		const unknownRoot = parseMarkdown(yaml, 0, {
+			frontmatter: /** @type {never[]} */ (["nope"])
+		});
+		expect(A.type(A.child(0, unknownRoot))).not.toBe(NodeType.Frontmatter);
 	});
 
 	it("decodes character references and escapes", () => {

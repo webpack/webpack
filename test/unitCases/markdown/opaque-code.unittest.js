@@ -79,6 +79,14 @@ describe("Markdown literal code in containers", () => {
 	});
 });
 
+it("keeps mixed line endings in an unclosed quoted fence", () => {
+	const source = "> ```js\r\n> first\r> second\r\n> last";
+	const document = parser.parseMarkdown(source);
+	const code = A.child(0, A.child(0, document));
+	expect(A.type(code)).toBe(NodeType.Code);
+	expect(A.value(code)).toBe("first\rsecond\r\nlast");
+});
+
 /** @type {[string, boolean][]} */
 const htmlFlowCases = [
 	["review-quote-list-html-lazy-fence", false],
