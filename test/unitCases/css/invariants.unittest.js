@@ -351,7 +351,7 @@ const PRINTERS = {
 	Processor: SourceProcessor,
 	enums: parser,
 	minimizer: "cssMinify",
-	load: () => require("../../../lib/css/cssMinify"),
+	load: () => require("../../../lib/css/css-minify"),
 	asset: "index.css",
 	prepare: (options) =>
 		/** @type {RunOptions} */ (

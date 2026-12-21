@@ -15,7 +15,7 @@ module.exports = [
 		// A minifier keeps the name a function took from its binding only when asked
 		minimizer: [
 			new MinimizerPlugin({
-				minify: require.resolve("../../../../lib/javascript/jsMinify"),
+				minify: require.resolve("../../../../lib/javascript/js-minify"),
 				minimizerOptions: { keep_fnames: true }
 			})
 		]

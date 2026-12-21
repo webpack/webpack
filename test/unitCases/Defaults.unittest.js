@@ -26,7 +26,7 @@ afterAll(() => {
 
 /** @import { Configuration, WebpackOptionsNormalized } from "../../lib/index" */
 /** @import { Compiler, WebpackPluginInstance } from "../.." */
-/** @typedef {typeof import("../../lib/javascript/jsMinify")} JsMinify */
+/** @typedef {typeof import("../../lib/javascript/js-minify")} JsMinify */
 /**
  * The options of a MinimizerPlugin instance read here.
  * @typedef {{ minimizer: { implementation: JsMinify | JsMinify[] } }} MinimizerPluginOptions
@@ -6580,8 +6580,8 @@ describe("optimization.minimize", () => {
 		};
 
 		// webpack's own minifier with or without `futureDefaults`.
-		expect(wiredMinify(false)).toBe(require("../../lib/javascript/jsMinify"));
-		expect(wiredMinify(true)).toBe(require("../../lib/javascript/jsMinify"));
+		expect(wiredMinify(false)).toBe(require("../../lib/javascript/js-minify"));
+		expect(wiredMinify(true)).toBe(require("../../lib/javascript/js-minify"));
 
 		/**
 		 * @param {boolean} futureDefaults whether `experiments.futureDefaults` is on

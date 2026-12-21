@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../");
-const jsMinify = require("../../../../lib/javascript/jsMinify");
+const jsMinify = require("../../../../lib/javascript/js-minify");
 
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
 
@@ -69,7 +69,7 @@ const minimizersWithBanner = (banner) => [
 	}),
 	new MinimizerPlugin({
 		test: /\.css$/,
-		minify: require.resolve("../../../../lib/css/cssMinify"),
+		minify: require.resolve("../../../../lib/css/css-minify"),
 		extractComments: { banner }
 	})
 ];

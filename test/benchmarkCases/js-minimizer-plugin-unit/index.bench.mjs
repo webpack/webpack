@@ -9,7 +9,7 @@ const serialize = require("minimizer-webpack-plugin/dist/serialize-javascript");
 const { jsMinify } = require("../../../lib/index.js").javascript;
 
 const implementationPath = {
-	path: require.resolve("../../../lib/javascript/jsMinify.js")
+	path: require.resolve("../../../lib/javascript/js-minify.js")
 };
 const input = "function add(a, b) { return a + b; } console.log(add(1, 2));";
 const options = {

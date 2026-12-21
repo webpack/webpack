@@ -5,7 +5,7 @@ import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
 
-const jsMinify = require("../../../lib/javascript/jsMinify.js");
+const jsMinify = require("../../../lib/javascript/js-minify.js");
 
 const source = fs.readFileSync(require.resolve("lodash/lodash.js"), "utf8");
 

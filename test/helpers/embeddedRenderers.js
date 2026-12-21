@@ -2,7 +2,7 @@
 
 /** @import { BuiltinEmbeddedRendererOptions } from "../../lib/html/builtinEmbeddedRenderer.js" */
 
-/** @import { AsyncEmbeddedSourceRenderer, EmbeddedSourceResult } from "../../lib/html/htmlMinify.js" */
+/** @import { AsyncEmbeddedSourceRenderer, EmbeddedSourceResult } from "../../lib/html/html-minify.js" */
 
 /**
  * The JSON options a renderer's name comes with: `builtin` reads the CSS

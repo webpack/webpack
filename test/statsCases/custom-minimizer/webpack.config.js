@@ -1,7 +1,7 @@
 "use strict";
 
 const MinimizerPlugin = require("minimizer-webpack-plugin");
-const jsMinify = require("../../../lib/javascript/jsMinify");
+const jsMinify = require("../../../lib/javascript/js-minify");
 
 /** @import { Configuration } from "../../../" */
 

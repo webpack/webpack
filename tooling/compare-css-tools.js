@@ -34,7 +34,7 @@ const fs = require("fs");
 const path = require("path");
 const { promisify } = require("util");
 const zlib = require("zlib");
-const cssMinify = require("../lib/css/cssMinify");
+const cssMinify = require("../lib/css/css-minify");
 const { SourceProcessor } = require("../lib/css/syntax");
 const { Flag, NodeType, Part, isIdentStartCodePoint, unescapeIdentifier } =
 	require("../lib/css/syntax").parser;

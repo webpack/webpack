@@ -4,8 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../");
-const htmlMinify = require("../../../../lib/html/htmlMinify");
-const xmlMinify = require("../../../../lib/html/xmlMinify");
+const htmlMinify = require("../../../../lib/html/html-minify");
+const xmlMinify = require("../../../../lib/html/xml-minify");
 
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
 /** @import { DefinedDefaultMinimizerAndOptions } from "minimizer-webpack-plugin" */

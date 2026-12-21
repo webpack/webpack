@@ -27,7 +27,7 @@ const {
 	PACKED_FIXTURES
 } = require("./compare-css-tools");
 
-/** @import CssMinify from "../lib/css/cssMinify.js" */
+/** @import CssMinify from "../lib/css/css-minify.js" */
 /** @import syntax from "../lib/css/syntax.js" */
 /** @typedef {NonNullable<Parameters<typeof CssMinify>[2]>} CssMinifyOptions */
 
@@ -127,7 +127,7 @@ const main = async (repo) => {
 		};
 
 	/** @type {typeof CssMinify} */
-	const cssMinify = require(path.join(repo, "lib/css/cssMinify.js"));
+	const cssMinify = require(path.join(repo, "lib/css/css-minify.js"));
 
 	/** @type {typeof syntax} */
 	const { SourceProcessor } = require(path.join(repo, "lib/css/syntax.js"));

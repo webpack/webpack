@@ -2144,7 +2144,7 @@ describe("cssMinify export", () => {
 	it("is the minifier itself, reachable from the public entry", () => {
 		const webpack = require("../../..");
 
-		expect(webpack.css.cssMinify).toBe(require("../../../lib/css/cssMinify"));
+		expect(webpack.css.cssMinify).toBe(require("../../../lib/css/css-minify"));
 	});
 
 	it("carries the minimizer contract minimizer-webpack-plugin dispatches on", () => {

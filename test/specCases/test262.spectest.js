@@ -9,7 +9,7 @@ const vm = require("vm");
 const { CachedInputFileSystem } = require("enhanced-resolve");
 const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../..");
-const jsMinify = require("../../lib/javascript/jsMinify");
+const jsMinify = require("../../lib/javascript/js-minify");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 const { isInPart } = require("../helpers/testParts");
 

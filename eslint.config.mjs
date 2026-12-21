@@ -285,7 +285,7 @@ export default defineConfig([
 	},
 	{
 		// The minifiers require webpack itself, resolved again inside the worker
-		files: ["lib/{css,html,javascript}/*Minify.js"],
+		files: ["lib/{css,html,javascript}/*-minify.js"],
 		settings: {
 			"import-x/core-modules": ["webpack"]
 		}

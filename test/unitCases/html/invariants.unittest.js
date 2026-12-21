@@ -147,7 +147,7 @@ const PRINTERS = {
 	Processor: CompressingSourceProcessor,
 	enums: parser,
 	minimizer: "htmlMinify",
-	load: () => require("../../../lib/html/htmlMinify"),
+	load: () => require("../../../lib/html/html-minify"),
 	asset: "index.html"
 };
 

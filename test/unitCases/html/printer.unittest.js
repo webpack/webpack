@@ -805,7 +805,7 @@ describe("SourceProcessor — inline CSS honors the target's abilities", () => {
 });
 
 describe("htmlMinify — embedded code a minifier fails on", () => {
-	const htmlMinify = require("../../../lib/html/htmlMinify");
+	const htmlMinify = require("../../../lib/html/html-minify");
 
 	const page = fixture(
 		"html",
@@ -1056,7 +1056,7 @@ describe("SourceProcessor — reusing work across a print", () => {
 });
 
 describe("htmlMinify — a srcdoc document", () => {
-	const htmlMinify = require("../../../lib/html/htmlMinify");
+	const htmlMinify = require("../../../lib/html/html-minify");
 
 	it("minifies one declaring another encoding, as it is text of its page", async () => {
 		const result = await htmlMinify(
@@ -1075,7 +1075,7 @@ describe("htmlMinify — a srcdoc document", () => {
 });
 
 describe("htmlMinify — a page in another encoding", () => {
-	const htmlMinify = require("../../../lib/html/htmlMinify");
+	const htmlMinify = require("../../../lib/html/html-minify");
 	const util = require("util");
 
 	// Shift_JIS only where the runtime decodes it
@@ -1182,7 +1182,7 @@ describe("htmlMinify export", () => {
 		const webpack = require("../../..");
 
 		expect(webpack.html.htmlMinify).toBe(
-			require("../../../lib/html/htmlMinify")
+			require("../../../lib/html/html-minify")
 		);
 	});
 
@@ -1215,7 +1215,7 @@ describe("htmlMinify export", () => {
 	});
 
 	it("writes the extracted comments' banner as an HTML comment, at the end", () => {
-		const htmlMinify = require("../../../lib/html/htmlMinify");
+		const htmlMinify = require("../../../lib/html/html-minify");
 
 		expect(htmlMinify.formatBanner("see a.LICENSE.txt")).toBe(
 			"<!-- see a.LICENSE.txt -->"

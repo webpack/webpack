@@ -275,7 +275,7 @@ const PRINTERS = {
 	Processor: SourceProcessor,
 	enums: parser,
 	minimizer: "jsMinify",
-	load: () => require("../../lib/javascript/jsMinify"),
+	load: () => require("../../lib/javascript/js-minify"),
 	asset: "index.js"
 };
 
