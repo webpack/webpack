@@ -1070,6 +1070,27 @@ ${details(snapshot)}`)
 		});
 	});
 
+	// `{ hash: null }`, as a missing file was, reads as one that exists, so a
+	// file created with an old modification time went unnoticed.
+	it("should invalidate a snapshot when a missing file is created", (done) => {
+		const fs = createFs();
+		createFsInfo(fs).createSnapshot(
+			Date.now() + 10000,
+			["/path/created.txt"],
+			[],
+			[],
+			{ timestamp: true, hash: true },
+			(err, snapshot) => {
+				if (err) return done(err);
+				expectSnapshotState(fs, snapshot, true, (err) => {
+					if (err) return done(err);
+					fs.writeFileSync("/path/created.txt", "Hello World");
+					expectSnapshotState(fs, snapshot, false, done);
+				});
+			}
+		);
+	});
+
 	describe("unsupported directory entries", () => {
 		// #21482: entries that are neither file, dir nor symlink (FIFO, socket)
 		// reduce to `null`; the hash reduce must skip them like the tsh reduce.
