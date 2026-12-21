@@ -104,3 +104,9 @@ Program[0,226] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+!function(){var wrapper=function(value){try{value.check()}catch(error){}return value.size};console.log(wrapper.name,wrapper({size:3}))}();
+```

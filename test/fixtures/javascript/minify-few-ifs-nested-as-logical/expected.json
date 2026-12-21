@@ -6,10 +6,5 @@
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "source map",
-		"contains": "!a&&!b&&use(",
-		"why": "known bug: asked for a source map, the printer keeps `!a&&!b&&c` where it otherwise writes the shorter `a||b||c`"
 	}
 ]

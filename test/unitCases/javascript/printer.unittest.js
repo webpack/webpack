@@ -522,6 +522,66 @@ describe("syntax-printer", () => {
 		}
 	});
 
+	it("should map nested negated guards printed as one `||` run", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-nested-negated-guards");
+		const options = { compress: {}, mangle: false };
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toContain("first()||second()||third()||effect()");
+		expect(mapped.code).toBe(minifyOnePass(source, options).code);
+		const segments = decodeLine(mapped.map.mappings);
+		const guards = source.split("\n")[1];
+		for (const text of ["first()", "second()", "third()", "effect()"]) {
+			expect(segments.get(mapped.code.indexOf(text))).toEqual([
+				1,
+				guards.indexOf(text)
+			]);
+		}
+		// What follows the guards keeps its place.
+		expect(segments.get(mapped.code.indexOf("for("))).toEqual([3, 0]);
+	});
+
+	it("should map a function printed in place of one forwarding to it", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture(
+			"javascript",
+			"minify-forwarder-keeping-function-names"
+		);
+		const options = { compress: {}, mangle: false };
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toContain("wrapper=function(value){try{");
+		expect(mapped.code).toBe(minifyOnePass(source, options).code);
+		const segments = decodeLine(mapped.map.mappings);
+		const lines = source.split("\n");
+		// The body's text is the declaration's; what follows it keeps its place.
+		for (const [text, line] of /** @type {[string, number][]} */ ([
+			["value.check", 3],
+			["value.size", 5],
+			["wrapper.name", 10]
+		])) {
+			expect(segments.get(mapped.code.indexOf(text))).toEqual([
+				line,
+				lines[line].indexOf(text)
+			]);
+		}
+		// The arguments passed on print nowhere, so nothing maps to them.
+		expect([...segments.values()].filter(([line]) => line === 8)).toEqual([]);
+	});
+
 	it("should settle switch tests without moving its selected argument read", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const options = { ecma: 2020, compress: {}, mangle: false, module: false };
