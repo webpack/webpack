@@ -50,3 +50,16 @@ a{color:red}b{--x:f(g)}
 a{color:red}
 b{--x:f( g)}
 ```
+
+## prints {"mode":"minify","map":true}: code
+
+```
+a{color:red}b{--x:f(g)}
+```
+
+## prints {"mode":"minify","map":true}: map
+
+```
+1:0 a{color:red} <- 1:0
+1:12 b{--x:f(g)} <- 2:0
+```

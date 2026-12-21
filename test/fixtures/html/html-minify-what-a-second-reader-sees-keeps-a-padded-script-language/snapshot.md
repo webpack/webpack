@@ -36,3 +36,9 @@ Document[0,79]
 ```
 <!doctype html><body><script language=" javascript ">console.log("ok")</script></body>
 ```
+
+## prints {"removeRedundantAttributes":true,"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><body><script language=" javascript ">console.log("ok")</script></body>
+```

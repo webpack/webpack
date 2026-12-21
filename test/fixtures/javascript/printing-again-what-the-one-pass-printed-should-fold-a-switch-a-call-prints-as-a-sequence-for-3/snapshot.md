@@ -120,3 +120,9 @@ switch (n()) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g(),y(),z(),h(),w();
+```

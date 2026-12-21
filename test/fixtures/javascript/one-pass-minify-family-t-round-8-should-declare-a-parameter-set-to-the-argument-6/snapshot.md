@@ -60,3 +60,9 @@ function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}
 ```
 function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}
+```

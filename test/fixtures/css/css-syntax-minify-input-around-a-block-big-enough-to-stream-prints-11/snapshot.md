@@ -86,3 +86,12 @@ length 14143, sha256 02d3b49e0f89b432
 …
 argin:420px}.c420>d420{color:red;margin:421px}.c421>d421{color:red;margin:422px}.c422>d422{color:red;margin:423px}.c423>d423{color:red;margin:424px}.c424>d424{color:red;margin:425px}.a{--x:1px (/*!k*}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
+
+```
+length 15418, sha256 ee932c3adb6f40b9
+.p .c0>d0{color:red;margin:1px}.p .c1>d1{color:red;margin:2px}.p .c2>d2{color:red;margin:3px}.p .c3>d3{color:red;margin:4px}.p .c4>d4{color:red;margin:5px}.p .c5>d5{color:red;margin:6px}.p .c6>d6{colo
+…
+20>d420{color:red;margin:421px}.p .c421>d421{color:red;margin:422px}.p .c422>d422{color:red;margin:423px}.p .c423>d423{color:red;margin:424px}.p .c424>d424{color:red;margin:425px}.p .a{--x:1px (/*!k*}
+```

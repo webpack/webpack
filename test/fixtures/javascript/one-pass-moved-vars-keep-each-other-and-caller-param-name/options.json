@@ -8,5 +8,12 @@
 			"toplevel": true
 		},
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"behavior": true
 	}
 ]

@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"mangle": {
+			"nope": 1
+		}
+	},
+	{
+		"mode": "minify",
+		"format": {
+			"nope": 1
+		}
+	}
+]

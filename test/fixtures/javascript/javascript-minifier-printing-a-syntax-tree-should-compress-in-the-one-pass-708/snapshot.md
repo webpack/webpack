@@ -53,3 +53,9 @@ function f(){for(;;)xx||(yy(),zz())}
 ```
 function f(){for(;;){if(xx)continue;yy();zz()}}
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
+
+```
+function f(){for(;;)xx||(yy(),zz())}
+```

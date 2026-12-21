@@ -100,3 +100,12 @@ length 60047, sha256 11c91f294403296e
 </g>
 </svg>
 ```
+
+## prints {"mode":"minify","collapseWhitespace":true}: code
+
+```
+length 42043, sha256 a214f3156dc26fb9
+<svg xmlns="http://www.w3.org/2000/svg"><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><
+…
+g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></svg>
+```

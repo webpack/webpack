@@ -1,5 +1,41 @@
 [
-	{ "mode": "minify", "compress": { "side_effects": false, "directives": false }, "mangle": false, "behavior": true },
-	{ "mode": "minify", "compress": { "side_effects": false, "directives": false, "passes": 2 }, "mangle": true, "behavior": true },
-	{ "mode": "minify", "compress": { "side_effects": false, "directives": false }, "mangle": true, "format": { "ascii_only": true, "semicolons": false }, "behavior": true }
+	{
+		"mode": "minify",
+		"compress": {
+			"side_effects": false,
+			"directives": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"side_effects": false,
+			"directives": false,
+			"passes": 2
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"side_effects": false,
+			"directives": false
+		},
+		"mangle": true,
+		"format": {
+			"ascii_only": true,
+			"semicolons": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"behavior": true
+	}
 ]

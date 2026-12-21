@@ -55,3 +55,26 @@ function f(t,a,b){return!!(t?a|0:b|0)}
 function f(t,a,b){return t?(a|0)!==0:(b|0)!==0}
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+function f(t,a,b){return!!(t?a|0:b|0)}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f( <- 1:9 f
+1:11 t, <- 1:11 t
+1:13 a, <- 1:13 a
+1:15 b){ <- 1:15 b
+1:18 return <- 1:18
+1:24 !!( <- 1:25
+1:27 t? <- 1:25 t
+1:29 a| <- 1:28 a
+1:31 0: <- 1:30
+1:33 b| <- 1:38 b
+1:35 0)} <- 1:40
+```

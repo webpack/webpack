@@ -35,3 +35,19 @@ a{color:red}
 ```
 ﻿a { color: red; }
 ```
+
+## prints {"as":"embedded-stylesheet","print":"cssMinify","minimizer":{"asset":"index.html"}}: code
+
+```
+﻿a{color:red}
+── map
+{"version":3,"file":"index.html","sources":["index.html"],"sourcesContent":["﻿a { color: red; }"],"names":[],"mappings":"AAAA"}
+```
+
+## prints {"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
+
+```
+a{color:red}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["﻿a { color: red; }"],"names":[],"mappings":"AAAC"}
+```

@@ -28,3 +28,15 @@ Program[0,41] sourceType="script"
 ```
 throws: 'with' in strict mode (1:0)
 ```
+
+## parses {"options":{"sourceType":"auto"}}: tree
+
+```
+undefined
+```
+
+## parses {"options":{"sourceType":"auto"}}: errors
+
+```
+error[0,4]:strict-with
+```

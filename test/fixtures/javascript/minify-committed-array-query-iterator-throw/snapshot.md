@@ -147,3 +147,39 @@ try {
 Array.prototype[Symbol.iterator] = saved;
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+var saved=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function(){return{next:function(){console.log("next");throw Error("stop")}}};try{console.log([...[4,5],2][1])}catch(r){console.log(r.name)}Array.prototype[Symbol.iterator]=saved;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":false}: code
+
+```
+var saved=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function(){return{next:function(){console.log("next");throw Error("stop")}}};try{console.log([...[4,5],2][1])}catch(error){console.log(error.name)}Array.prototype[Symbol.iterator]=saved;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":true}: code
+
+```
+var saved=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function(){return{next:function(){console.log("next");throw Error("stop")}}};try{console.log([...[4,5],2][1])}catch(r){console.log(r.name)}Array.prototype[Symbol.iterator]=saved;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":false}: code
+
+```
+var saved=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function(){return{next:function(){console.log("next");throw Error("stop")}}};try{console.log([...[4,5],2][1])}catch(error){console.log(error.name)}Array.prototype[Symbol.iterator]=saved;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":true}: code
+
+```
+var r=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function(){return{next:function(){console.log("next");throw Error("stop")}}};try{console.log([...[4,5],2][1])}catch(r){console.log(r.name)}Array.prototype[Symbol.iterator]=r;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":true,"mangle":false}: code
+
+```
+var saved=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function(){return{next:function(){console.log("next");throw Error("stop")}}};try{console.log([...[4,5],2][1])}catch(error){console.log(error.name)}Array.prototype[Symbol.iterator]=saved;
+```

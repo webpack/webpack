@@ -186,3 +186,11 @@ body {
 }
 
 ```
+
+## prints {"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
+
+```
+@layer base{a{color:green}}@media screen{b{color:red}@supports(display:grid){i{color:blue}}}@container x (width>=1px){u{color:green}}@scope(.a){s{color:green}}@starting-style{q{opacity:0}}p{color:red;&:hover{color:green}@media print{color:blue}}body{background:red}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["@layer base {\n\ta { color: green; }\n}\n@media screen {\n\tb { color: red; }\n\t@supports (display: grid) {\n\t\ti { color: blue; }\n\t}\n}\n@container x (min-width: 1px) {\n\tu { color: green; }\n}\n@scope (.a) {\n\ts { color: green; }\n}\n@starting-style {\n\tq { opacity: 0; }\n}\np {\n\tcolor: red;\n\t&:hover {\n\t\tcolor: green;\n\t}\n\t@media print {\n\t\tcolor: blue;\n\t}\n}\nbody {\n\tbackground: red;\n}\n"],"names":[],"mappings":"AAAA,YACC,eAED,cACC,YACA,wBACC,eAGF,0BACC,eAED,WACC,eAED,gBACC,aAED,YAEC,oBAGA,yBAID"}
+```

@@ -33,3 +33,9 @@ Document[0,286]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L0.1 0.1"/><path d="M1e7 0L0 0"/><path d="M0 0L1e7 0l1 0"/><path d="M0 0C1 1 2 2 3 3S5 5 6 6"/><path d="M0 0c1 1 2 2 3 3s1 1 2 2"/><path d="M0 0Q1 1 2 2t2 2"/><path d="M0 0Q1 1 2 2T4 4"/><path d="M0 0C1 1 2 2 3 3C4 4 5 5 6 6"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgPathData":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/><path d="M1e7 0H0"/><path d="M0 0H1e7h1"/><path d="M0 0c1 1 2 2 3 3s2 2 3 3"/><path d="M0 0c1 1 2 2 3 3s1 1 2 2"/><path d="M0 0q1 1 2 2t2 2"/><path d="M0 0q1 1 2 2t2 2"/><path d="M0 0c1 1 2 2 3 3s2 2 3 3"/></svg>
+```

@@ -18,5 +18,13 @@
 		"mangle": {
 			"toplevel": true
 		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
 	}
 ]

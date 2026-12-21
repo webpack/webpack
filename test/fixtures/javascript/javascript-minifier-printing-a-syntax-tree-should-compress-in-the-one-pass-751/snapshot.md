@@ -64,3 +64,9 @@ function f(e){switch(e){case zero:case one:return g();case two:h()}}
 function f(x){switch(x){case zero:return g();case one:return g();case two:h()}}
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
+
+```
+function f(x){switch(x){case zero:case one:return g();case two:h()}}
+```

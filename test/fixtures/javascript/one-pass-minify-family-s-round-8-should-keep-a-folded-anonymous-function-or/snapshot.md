@@ -35,3 +35,9 @@ x=void 0??(()=>1);
 ```
 x=void 0??(()=>/*! c */1)
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false,"module":true}: code
+
+```
+x=void 0??(()=>/*! c */1);
+```

@@ -46,3 +46,21 @@ Document[0,283]
 ```
 <!doctype html><p><svg viewBox="000 000 0024.0 24"><metadata><rdf:RDF/></metadata><path d="M000,000 l0 80-112 0" transform="translate(+001.00, 002.00)"/><rect width=+001.500px height="&#48;02"></rect></svg><math><mi width="001.00">x</mi></math><div d="M000,000" width="001.00"></div>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgPathData":true,"removeSvgMetadata":true,"xml":false}: code
+
+```
+<!doctype html><p><svg viewBox="0 0 24 24"><path d="M0 0v80h-112" transform="translate(1 2)"/><rect width=1.5 height=2></rect></svg><math><mi width=001.00>x</mi></math><div d=M000,000 width=001.00></div>
+```
+
+## prints {"mode":"minify","xml":false}: code
+
+```
+<!doctype html><p><svg viewBox="000 000 0024.0 24"><metadata><rdf:RDF/></metadata><path d="M000,000 l0 80-112 0" transform="translate(+001.00, 002.00)"/><rect width=+001.500px height=002></rect></svg><math><mi width=001.00>x</mi></math><div d=M000,000 width=001.00></div>
+```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgPathData":true,"removeSvgMetadata":false,"xml":false}: code
+
+```
+<!doctype html><p><svg viewBox="0 0 24 24"><metadata><rdf:RDF/></metadata><path d="M0 0v80h-112" transform="translate(1 2)"/><rect width=1.5 height=2></rect></svg><math><mi width=001.00>x</mi></math><div d=M000,000 width=001.00></div>
+```

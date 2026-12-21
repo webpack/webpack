@@ -4,6 +4,7 @@ const { createHash } = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { diff } = require("jest-diff");
+const { SourceMapSource } = require("webpack-sources");
 const { namedRenderer } = require("./embeddedRenderers");
 
 /** @typedef {Parameters<typeof namedRenderer>[0]} RendererName */
@@ -299,7 +300,7 @@ const snapshotOfPieces = (source, writeAll) => {
 
 /**
  * A print set with what `readPrint` reads off it.
- * @typedef {PrintOptionSet & { print?: string, visit?: true | VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} PrintSet
+ * @typedef {PrintOptionSet & { print?: string, map?: true, visit?: true | VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} PrintSet
  */
 
 /**
@@ -1558,10 +1559,14 @@ const MINIMIZER_KEYS = new Set([
 
 /**
  * @param {PrintOptionSet} set a print set
- * @returns {boolean} whether `readPrint` prints it, as `print`, `visit`, `minimizer` or `check` asks
+ * @returns {boolean} whether `readPrint` prints it, as `print`, `map`, `visit`, `minimizer` or `check` asks
  */
 const declaresPrint = (set) =>
-	"print" in set || "visit" in set || "minimizer" in set || "check" in set;
+	"print" in set ||
+	"map" in set ||
+	"visit" in set ||
+	"minimizer" in set ||
+	"check" in set;
 
 /**
  * A reported error as its text, or only its name where the engine throws it,
@@ -1613,9 +1618,34 @@ const codeText = (result, minimizes) => {
 };
 
 /**
- * What a print set with `print`, `visit`, `minimizer` or `check` snapshots:
- * the code and what the print returned beside it, or what it throws (`code`),
- * then what `check` returns for the printer's result (`check`), then the
+ * A source map as one line per mapping: the printed text it covers, then the
+ * line and column it comes from and the name it carries.
+ * @param {string} code what was printed
+ * @param {SourceMap} map its source map
+ * @returns {string} the `map` entry
+ */
+const mapText = (code, map) => {
+	/** @type {string[]} */
+	const out = [];
+	new SourceMapSource(code, map.file, map).streamChunks(
+		{ columns: true },
+		(chunk, line, column, source, fromLine, fromColumn, name) => {
+			const from = source === -1 ? "nothing" : `${fromLine}:${fromColumn}`;
+			const text = /** @type {string} */ (chunk).replace(/\n/g, "\\n");
+			out.push(
+				`${line}:${column} ${text} <- ${from}${name === -1 ? "" : ` ${map.names[name]}`}`
+			);
+		},
+		() => {},
+		() => {}
+	);
+	return out.join("\n");
+};
+
+/**
+ * What a print set with `print`, `map`, `visit`, `minimizer` or `check`
+ * snapshots: the code and what the print returned beside it, or what it throws
+ * (`code`), its source map (`map`), then what `check` returns for the printer's result (`check`), then the
  * `visit` log (`visits`), then a recording renderer's offers (`offers`).
  * @param {Printers} printers the language's printers
  * @param {string} dir the fixture's directory, which `minimizer.sourceMap` is read from
@@ -1624,7 +1654,14 @@ const codeText = (result, minimizes) => {
  * @returns {Promise<SnapshotEntry[]>} the values to snapshot, in order
  */
 const readPrint = async (printers, dir, source, set) => {
-	const { print = "process", visit, minimizer, check, ...rest } = set;
+	const {
+		print = "process",
+		map: maps,
+		visit,
+		minimizer,
+		check,
+		...rest
+	} = set;
 	const checks = check === undefined ? undefined : checkOf(check);
 	const names = ["process", "processAsync", printers.minimizer];
 	if (!names.includes(print)) {
@@ -1634,10 +1671,17 @@ const readPrint = async (printers, dir, source, set) => {
 	if (visit !== undefined && minimizes) {
 		throw new Error(`"${print}" takes no visitors`);
 	}
+	if (maps !== undefined && minimizes) {
+		throw new Error("\"map\" is for a print that takes no asset");
+	}
 	if (minimizer !== undefined && !minimizes) {
 		throw new Error(`"minimizer" needs print "${printers.minimizer}"`);
 	}
-	const { options: given, log } = printOptions(rest);
+	const { options: given, log } = printOptions(
+		maps === undefined
+			? rest
+			: { source: printers.asset, content: source, ...rest }
+	);
 	const options =
 		printers.prepare === undefined
 			? given
@@ -1654,7 +1698,7 @@ const readPrint = async (printers, dir, source, set) => {
 				: visitorsOf(visit, printers.enums, visits);
 	const call = minimizer || {};
 	checkKeys(call, MINIMIZER_KEYS, "minimizer");
-	const map =
+	const inputMap =
 		call.sourceMap === undefined
 			? undefined
 			: JSON.parse(fs.readFileSync(path.join(dir, call.sourceMap), "utf8"));
@@ -1679,7 +1723,7 @@ const readPrint = async (printers, dir, source, set) => {
 			const asset = call.asset || printers.asset;
 			result = await printers.load()(
 				{ [asset]: call.buffer ? Buffer.from(source, "utf8") : source },
-				map,
+				inputMap,
 				options,
 				extractComments
 			);
@@ -1694,6 +1738,11 @@ const readPrint = async (printers, dir, source, set) => {
 		// A set without `mode` only walks, which prints nothing.
 		if (result !== undefined) {
 			values.push(["code", codeText(result, minimizes)]);
+			if (maps !== undefined) {
+				const { code, map } =
+					/** @type {{ code: string, map: SourceMap }} */ (result);
+				values.push(["map", mapText(code, map)]);
+			}
 		}
 		if (checks !== undefined) {
 			step = "check";

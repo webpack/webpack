@@ -72,3 +72,9 @@ var x = "q";
 console.log(`ab`[5], `ab`[1], `a${x}`[9], `abc`["7"], `é`[1], `ab`.p);
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+console.log(void 0,"b",void 0,void 0,void 0,"ab".p);
+```

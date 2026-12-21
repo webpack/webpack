@@ -119,3 +119,27 @@ function live() {
 console.log(check(), live());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+function check(){var calls=0;if(++calls,0)var unused;return[calls,unused]}function live(){var calls=0;if(++calls,1)if(calls)var used="live";return used}console.log(check(),live());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+function check(){var l=0;if(++l,0)var e;return[l,e]}function live(){var l=0;if(++l,1)if(l)var e="live";return e}console.log(check(),live());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+console.log(function(){var calls=0;if(++calls,0)var unused;return[calls,unused]}(),function(){var calls=0;if(++calls,1)if(calls)var used="live";return used}());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+console.log(function(){var l=0;if(++l,0)var e;return[l,e]}(),function(){var l=0;if(++l,1)if(l)var e="live";return e}());
+```

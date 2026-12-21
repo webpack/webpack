@@ -56,3 +56,9 @@ var a=b,c=d.e;f(a,g,new h);i`x`;
 ```
 var a = (b), c = d.e; f(a, (g), new (h)); (i)`x`
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+var a=b;d.e,f(a,g,new h),i`x`;
+```

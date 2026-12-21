@@ -50,3 +50,15 @@ export const value = (function (r) {
 })(true ? globalThis.a : 0);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+export const value=-globalThis.a;
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":true}: code
+
+```
+export const value=-(1?globalThis.a:0);
+```

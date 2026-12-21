@@ -225,3 +225,9 @@ console.log([1, 2, 3].slice((f(), 1))[0], [...list, 2].slice(1)[0]);
 console.log([1, [2], 3].slice(1)[0], [1, null, 3].slice(1)[0]);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+function l(){return console.log("runs"),1}console.log(3,2),console.log([1,2,3].slice(0,1)[5],[l(),2,3].slice(1)[1]),console.log([1,,3].slice(1)[0]),console.log([1,2,3].slice(1.5)[0],[1,2,3].slice(l())[0]),console.log([1,2,3].slice((l(),1))[0],5),console.log([1,[2],3].slice(1)[0],[1,null,3].slice(1)[0]);
+```

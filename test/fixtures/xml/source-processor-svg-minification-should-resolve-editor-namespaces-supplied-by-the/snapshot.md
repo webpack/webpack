@@ -24,3 +24,9 @@ Document[0,222]
 ```
 <!DOCTYPE svg [<!ENTITY editor "http://www.inkscape.org/namespaces/inkscape"><!ATTLIST svg xmlns CDATA "http://www.w3.org/2000/svg" xmlns:e CDATA "&editor;">]><svg e:version="1"><e:view/><metadata>data</metadata><g/></svg>
 ```
+
+## prints {"mode":"minify","removeSvgMetadata":true,"removeSvgEditorData":true}: code
+
+```
+<!DOCTYPE svg [<!ENTITY editor "http://www.inkscape.org/namespaces/inkscape"><!ATTLIST svg xmlns CDATA "http://www.w3.org/2000/svg" xmlns:e CDATA "&editor;">]><svg><g/></svg>
+```

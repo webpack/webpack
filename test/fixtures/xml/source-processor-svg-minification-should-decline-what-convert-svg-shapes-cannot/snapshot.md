@@ -40,3 +40,9 @@ Document[0,267]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><ellipse rx="5" ry="5"/><rect width="1e9" height="1"/><rect width="0.0000001" height="1"/><line x2="0.3"/><line x2="0.25"/><rect width="1" height="1" style="fill:red"/><rect width="1" height="1" d="M0 0"/><circle r="5%"/></svg>
 ```
+
+## prints {"mode":"minify","convertSvgShapes":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><circle r="5"/><rect width="1e9" height="1"/><rect width="0.0000001" height="1"/><line x2="0.3"/><line x2="0.25"/><rect width="1" height="1" style="fill:red"/><rect width="1" height="1" d="M0 0"/><circle r="5%"/></svg>
+```

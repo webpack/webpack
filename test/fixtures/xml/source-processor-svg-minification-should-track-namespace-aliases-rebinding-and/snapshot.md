@@ -39,3 +39,9 @@ Document[0,180]
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg" xmlns:p="urn:outer" xmlns:é="urn:data"><s:g xmlns:p="urn:inner" value="p:Thing é:Thing"/><s:g xmlns:s="urn:data"><s:item/></s:g></s:svg>
 ```
+
+## prints {"mode":"minify","removeUnusedSvgNamespaces":true}: code
+
+```
+<s:svg xmlns:s="http://www.w3.org/2000/svg" xmlns:é="urn:data"><s:g xmlns:p="urn:inner" value="p:Thing é:Thing"/><s:g xmlns:s="urn:data"><s:item/></s:g></s:svg>
+```

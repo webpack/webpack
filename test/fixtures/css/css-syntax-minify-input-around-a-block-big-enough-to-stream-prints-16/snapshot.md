@@ -84,3 +84,12 @@ length 28743, sha256 3cf1a170f1a3211f
 …
 n:847px}.c847>d847{color:red;margin:848px}.c848>d848{color:red;margin:849px}.c849>d849{color:red;margin:850px}@media print{a{co}lor:color-mix(in srgb,#123,red)}a{co}lor:color-mix(in srgb,#123,blue)}}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15"]},"convertLengthUnits":true}: code
+
+```
+length 28650, sha256 32bad41a5c81c782
+.p{a{inset:calc(1px + 1%)anchor(top)}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin
+…
+lor:red;margin:53pc}.c848>d848{color:red;margin:849px}.c849>d849{color:red;margin:850px}@media print{a{co}lor:#88111a;lor:color-mix(in srgb,#123,red)}a{co}lor:#091199;lor:color-mix(in srgb,#123,blue)}
+```

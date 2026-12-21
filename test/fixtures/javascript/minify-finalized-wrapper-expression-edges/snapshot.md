@@ -230,3 +230,15 @@ delete console.checkWrapperEdges;
 delete console.captureEdge;
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
+
+```
+console.captureEdge=function(e){console.log("capture",e())},console.checkWrapperEdges=function(e){console.log("before"),console.log("try"),console.log("after-try"),console.log(e?"then":"else"),console.log("after-label"),console.log("do"),console.log("after-do");var o=1;console.captureEdge(function(){return o++}),console.log("return"),console.log("after-return")},console.checkWrapperEdges(!0),console.checkWrapperEdges(!1),delete console.checkWrapperEdges,delete console.captureEdge;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true}: code
+
+```
+console.captureEdge=function(callback){console.log("capture",callback())},console.checkWrapperEdges=function(flag){console.log("before"),console.log("try"),console.log("after-try"),console.log(flag?"then":"else"),console.log("after-label"),console.log("do"),console.log("after-do");var count=1;console.captureEdge(function(){return count++}),console.log("return"),console.log("after-return")},console.checkWrapperEdges(!0),console.checkWrapperEdges(!1),delete console.checkWrapperEdges,delete console.captureEdge;
+```

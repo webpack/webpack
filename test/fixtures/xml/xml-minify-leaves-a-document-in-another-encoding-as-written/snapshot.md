@@ -27,3 +27,11 @@ Document[0,118]
 ```
 <?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>
 ```
+
+## prints {"print":"xmlMinify","minimizer":{"asset":"a.svg"}}: code
+
+```
+<?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><!-- \u001b$B --><g/><!-- \u001b(B --></svg>
+── warnings
+Left as written: the document declares an encoding other than UTF-8, which the XML minifier reads only as UTF-8
+```

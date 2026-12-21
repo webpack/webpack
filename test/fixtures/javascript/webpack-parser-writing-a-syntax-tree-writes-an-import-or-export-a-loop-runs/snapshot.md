@@ -21,3 +21,14 @@ error[9,15]:unexpected-import-export
 ```
 throws: 'import' and 'export' may only appear at the top level (1:9)
 ```
+
+## parses {"options":{"allowImportExportEverywhere":true,"sourceType":"module"}}: tree
+
+```
+Program[0,27] sourceType="module"
+  body: ForStatement[0,27]
+    body: ImportDeclaration[9,27]
+      specifiers: ImportDefaultSpecifier[16,17]
+        local: Identifier[16,17] name="a"
+      source: Literal[23,26] value="b" raw="\"b\""
+```

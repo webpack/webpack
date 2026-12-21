@@ -89,3 +89,39 @@ var list = [step(), 5];
 console.log([...list, 2][1], events.join());
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+var events=[];console.log([(events.push("left"),4),5,2][1],events.join());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":false}: code
+
+```
+var events=[];console.log([(events.push("left"),4),5,2][1],events.join());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":true}: code
+
+```
+var events=[];console.log([(events.push("left"),4),5,2][1],events.join());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":false}: code
+
+```
+var events=[];console.log([(events.push("left"),4),5,2][1],events.join());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":true}: code
+
+```
+var e=[];console.log([(e.push("left"),4),5,2][1],e.join());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":true,"mangle":false}: code
+
+```
+var events=[];console.log([(events.push("left"),4),5,2][1],events.join());
+```

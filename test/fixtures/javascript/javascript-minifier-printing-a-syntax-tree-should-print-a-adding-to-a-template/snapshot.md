@@ -52,3 +52,9 @@ f(`a${x}b${y}`,`cd${z}e`);
 ```
 f(`a${x}`+`b${y}`, `c${`d${z}`}e`)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+f(`a${x}b${y}`,`cd${z}e`);
+```

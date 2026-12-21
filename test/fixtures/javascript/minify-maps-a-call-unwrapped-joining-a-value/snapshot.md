@@ -86,3 +86,9 @@ function run() {
 }
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+function run(){var a=first(),live=(function(y){var x=effect(y);log(x),log(x)}(arg),get());return[a,a,live,live]}
+```

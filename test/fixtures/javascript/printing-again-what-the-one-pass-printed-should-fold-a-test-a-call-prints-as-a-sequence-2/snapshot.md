@@ -64,3 +64,9 @@ f(m() ? a : b);
 g(n);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+var n=0;f((n++,a)),g(n);
+```

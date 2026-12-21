@@ -49,3 +49,9 @@ export const value = (function (r) {
 })(1 && globalThis.a);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+export const value=-globalThis.a;
+```

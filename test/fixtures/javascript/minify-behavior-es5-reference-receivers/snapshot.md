@@ -259,3 +259,15 @@ console.log(bound(), bound.call({ value: 20 }));
 console.log(events.join("|"));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"script","module":false,"format":{"comments":"all"}}: code
+
+```
+var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"format":{"comments":"all"}}: code
+
+```
+var events=[],object={value:4,get read(){return events.push("get"),function(other){return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
+```

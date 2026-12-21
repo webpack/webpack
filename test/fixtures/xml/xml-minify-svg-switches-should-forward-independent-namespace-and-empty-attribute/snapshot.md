@@ -22,3 +22,27 @@ Document[0,111]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:unused="urn:unused"><g class="" id="" style="/* empty */"/></svg>
 ```
+
+## prints {"removeUnusedNamespaces":false,"removeEmptyAttributes":false,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:unused="urn:unused"><g class="" id="" style=""/></svg>
+```
+
+## prints {"removeUnusedNamespaces":false,"removeEmptyAttributes":true,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:unused="urn:unused"><g/></svg>
+```
+
+## prints {"removeUnusedNamespaces":true,"removeEmptyAttributes":false,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g class="" id="" style=""/></svg>
+```
+
+## prints {"removeUnusedNamespaces":true,"removeEmptyAttributes":true,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>
+```

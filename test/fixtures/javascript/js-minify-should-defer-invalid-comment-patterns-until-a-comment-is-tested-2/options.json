@@ -1,0 +1,21 @@
+[
+	{
+		"format": {
+			"comments": "["
+		},
+		"print": "jsMinify",
+		"minimizer": {
+			"asset": "commented.js",
+			"extractComments": false
+		}
+	},
+	{
+		"print": "jsMinify",
+		"minimizer": {
+			"asset": "commented.js",
+			"extractComments": {
+				"condition": "["
+			}
+		}
+	}
+]

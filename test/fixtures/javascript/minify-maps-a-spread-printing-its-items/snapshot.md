@@ -71,3 +71,9 @@ function run() {
 }
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+function run(){sink(one(),two()),sink({x:three(),y:4})}
+```

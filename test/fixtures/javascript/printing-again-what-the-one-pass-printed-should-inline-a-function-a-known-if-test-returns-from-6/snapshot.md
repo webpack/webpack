@@ -54,3 +54,9 @@ k(
 );
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+k((g(),f(),1));
+```

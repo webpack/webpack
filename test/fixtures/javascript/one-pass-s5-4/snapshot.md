@@ -73,3 +73,15 @@ var arrow = (() => () => 1)();
 console.log(made.name, arrow.name, [(() => () => 1)()][0].name);
 
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false}: code
+
+```
+var made=function(){return function(){}}(),arrow=(()=>()=>1)();console.log(made.name,arrow.name,[()=>1][0].name);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var made=function(){},arrow=()=>1;console.log(made.name,arrow.name,[()=>1][0].name);
+```

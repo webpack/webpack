@@ -11,5 +11,11 @@
 		"mode": "minify",
 		"compress": {},
 		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"map": true
 	}
 ]

@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"keepFnames": true,
+			"keepClassnames": true
+		},
+		"mangle": false,
+		"module": true,
+		"behavior": true
+	}
+]

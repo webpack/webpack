@@ -89,3 +89,9 @@ function test(a, b) {
 console.log(test(true, "bad"), test(false, "unused"));
 
 ```
+
+## prints {"mode":"minify","module":false,"ecma":2020,"compress":false,"mangle":false}: code
+
+```
+function test(a,b){let wrapper=e=>e;return(wrapper=e=>["not",e],a)?wrapper(b):wrapper(1)}console.log(test(true,"bad"),test(false,"unused"));
+```

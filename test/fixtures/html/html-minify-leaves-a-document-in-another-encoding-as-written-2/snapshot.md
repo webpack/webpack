@@ -36,3 +36,9 @@ Document[0,61]
 ```
 <!DOCTYPE html><meta charset="iso-2022-jp"><!-- c --><b>x</b>
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><meta charset=iso-2022-jp><b>x</b>
+```

@@ -116,3 +116,9 @@ f([][-1], [1, 2, 3]["-1"], "abc"["01"], [1]["1.5"], ["a", "b"]["1"], "abc"[-Infi
 f([g(), 1]["01"], "ab".x, [1, 2].foo, [1, 2][NaN], [1, 2]["length"]);
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+var n=console.log;n([][-1],void 0,void 0,void 0,"b",void 0),n(void 0,"ab".x,void 0,void 0,2);
+```

@@ -6,5 +6,8 @@
 		"visit": {
 			"fixture": "rootOnly"
 		}
+	},
+	{
+		"print": "process"
 	}
 ]

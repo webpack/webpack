@@ -79,7 +79,7 @@ const outcomeOf = (parse, source, options) => {
 	const comments = [];
 	/** @type {K[]} */
 	const tokens = [];
-	/** @type {{ [key: string]: PlainData }} */
+	/** @type {PlainData} */
 	let outcome;
 	try {
 		const ast = parse(source, {
@@ -98,12 +98,7 @@ const outcomeOf = (parse, source, options) => {
 			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
 				err
 			);
-		outcome = {
-			error: message,
-			pos: plain(pos),
-			loc: plain(loc),
-			raisedAt: plain(raisedAt)
-		};
+		outcome = plain({ error: message, pos, loc, raisedAt });
 	}
 	return JSON.stringify(outcome);
 };
@@ -112,15 +107,16 @@ const outcomeOf = (parse, source, options) => {
  * Holds webpack's parser to acorn's tree, comments, tokens and errors for a
  * program, under every option set; a source past `INVARIANT_BUDGET` is skipped.
  * @param {string} source the program text
+ * @param {[string, OptionSet][]=} more named option sets to hold it to besides
  * @returns {{ preset: string, report: Report }[]} where the two part
  */
-const acornFindings = (source) => {
+const acornFindings = (source, more = []) => {
 	/** @type {{ preset: string, report: Report }[]} */
 	const findings = [];
 	if (source.length > INVARIANT_BUDGET || LEGACY_ASSERT.test(source)) {
 		return findings;
 	}
-	for (const [name, options] of OPTION_SETS) {
+	for (const [name, options] of [...OPTION_SETS, ...more]) {
 		const ours = outcomeOf(
 			(
 				code,

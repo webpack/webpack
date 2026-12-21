@@ -1,7 +1,83 @@
 [
-	{"mode":"minify","compress":false,"mangle":false,"behavior":true,"module":false},
-	{"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"behavior":true,"module":false},
-	{"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"behavior":true,"module":false},
-	{"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"behavior":true,"module":false},
-	{"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"behavior":true,"module":false}
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_getters": false,
+			"pure_conversions": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_getters": false,
+			"pure_conversions": false,
+			"passes": 2
+		},
+		"mangle": true,
+		"toplevel": true,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_getters": false,
+			"pure_conversions": false,
+			"side_effects": false,
+			"directives": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_getters": false,
+			"pure_conversions": false,
+			"sequences": false
+		},
+		"mangle": true,
+		"ecma": 2020,
+		"format": {
+			"semicolons": false
+		},
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"sourceType": "module",
+		"module": true,
+		"format": {
+			"comments": "all"
+		}
+	}
 ]

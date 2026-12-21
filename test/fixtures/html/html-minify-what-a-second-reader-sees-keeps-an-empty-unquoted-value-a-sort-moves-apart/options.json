@@ -1,0 +1,17 @@
+[
+	{
+		"sortAttributes": true,
+		"print": "htmlMinify",
+		"minimizer": {
+			"asset": "a.html"
+		}
+	},
+	{
+		"sortAttributes": true,
+		"normalizeAttributeQuotes": false,
+		"print": "htmlMinify",
+		"minimizer": {
+			"asset": "a.html"
+		}
+	}
+]

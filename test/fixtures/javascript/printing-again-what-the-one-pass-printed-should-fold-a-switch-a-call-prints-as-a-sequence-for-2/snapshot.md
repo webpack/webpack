@@ -95,3 +95,9 @@ switch (m()) {
 k();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g(),q(),y(),k();
+```

@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"toplevel": true,
+		"behavior": true
+	}
+]

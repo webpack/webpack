@@ -27,3 +27,9 @@ Document[0,96]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">&lt;&amp;<metadata/>&lt;&amp;</svg>
 ```
+
+## prints {"mode":"minify","removeSvgMetadata":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><![CDATA[<&<&]]></svg>
+```

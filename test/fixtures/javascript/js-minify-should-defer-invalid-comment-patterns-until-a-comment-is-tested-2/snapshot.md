@@ -24,3 +24,15 @@ run();
 ```
 /* comment */ run();
 ```
+
+## prints {"format":{"comments":"["},"print":"jsMinify","minimizer":{"asset":"commented.js","extractComments":false}}: code
+
+```
+throws: Invalid regular expression: /[/: Unterminated character class
+```
+
+## prints {"print":"jsMinify","minimizer":{"asset":"commented.js","extractComments":{"condition":"["}}}: code
+
+```
+throws: Invalid regular expression: /[/: Unterminated character class
+```

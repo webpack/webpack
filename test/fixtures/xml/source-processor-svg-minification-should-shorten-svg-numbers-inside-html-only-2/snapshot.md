@@ -28,3 +28,9 @@ Document[0,90]
 ```
 <svg><path d="M0 0 X" stroke-width="x"/><path d="M0 0 X" stroke-width="x."/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgPathData":true,"xml":false}: code
+
+```
+<svg><path d="M0 0 X" stroke-width=x /><path d="M0 0 X" stroke-width=x. /></svg>
+```

@@ -114,3 +114,58 @@ Program[0,318] sourceType="module"
 (function(){var UNDEFINED="undefined";function check(value){return [typeof value===UNDEFINED,typeof value!==UNDEFINED]}console.log(check(undefined),check({}));console.log(typeof R600_MISSING===UNDEFINED,typeof R600_MISSING!==UNDEFINED,JSON.stringify([undefined,null,0,"",Symbol("s"),function(){},{}].map(check)))})();
 
 ```
+
+## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
+
+```
+!function(){function check(value){return[typeof value>"u",typeof value<"u"]}console.log(check(void 0),check({})),console.log(typeof R600_MISSING>"u",typeof R600_MISSING<"u",JSON.stringify([void 0,null,0,"",Symbol("s"),function(){},{}].map(check)))}();
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false,"module":false}: code
+
+```
+!function(){function check(value){return[typeof value>`u`,typeof value<`u`]}console.log(check(void 0),check({})),console.log(typeof R600_MISSING>`u`,typeof R600_MISSING<`u`,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false,"module":false,"map":true}: code
+
+```
+!function(){function check(value){return[typeof value>`u`,typeof value<`u`]}console.log(check(void 0),check({})),console.log(typeof R600_MISSING>`u`,typeof R600_MISSING<`u`,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 ! <- 1:0
+1:1 function(){ <- 1:1
+1:12 function  <- 1:38
+1:21 check( <- 1:47 check
+1:27 value){ <- 1:53 value
+1:34 return <- 1:60
+1:40 [ <- 1:67
+1:41 typeof  <- 1:68
+1:48 value>`u`, <- 1:75 value
+1:58 typeof  <- 1:93
+1:65 value<`u`]} <- 1:100 value
+1:76 console.log( <- 1:119 console
+1:88 check( <- 1:131 check
+1:94 void 0), <- 1:137 undefined
+1:102 check( <- 1:148 check
+1:108 {})), <- 1:154
+1:113 console.log( <- 1:159 console
+1:125 typeof  <- 1:171
+1:132 R600_MISSING>`u`, <- 1:178 R600_MISSING
+1:149 typeof  <- 1:203
+1:156 R600_MISSING<`u`, <- 1:210 R600_MISSING
+1:173 JSON.stringify( <- 1:235 JSON
+1:188 [ <- 1:250
+1:189 void 0, <- 1:251 undefined
+1:196 null, <- 1:261
+1:201 0, <- 1:266
+1:203 ``, <- 1:268
+1:206 Symbol( <- 1:271 Symbol
+1:213 `s`), <- 1:278
+1:218 function(){}, <- 1:283
+1:231 {}].map( <- 1:296
+1:239 check)))}(); <- 1:304 check
+```

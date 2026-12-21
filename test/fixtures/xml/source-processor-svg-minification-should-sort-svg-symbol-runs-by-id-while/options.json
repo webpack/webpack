@@ -1,0 +1,19 @@
+[
+	{
+		"mode": "minify",
+		"sortSvgSymbols": true
+	},
+	{
+		"mode": "minify",
+		"sortSvgSymbols": true,
+		"print": "processAsync"
+	},
+	{
+		"mode": "minify",
+		"sortSvgSymbols": false
+	},
+	{
+		"mode": "beautify",
+		"sortSvgSymbols": true
+	}
+]

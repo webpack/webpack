@@ -1,4 +1,28 @@
 [
-  { "mode": "minify", "module": false, "mangle": false, "behavior": true },
-  { "mode": "minify", "module": false, "mangle": true, "behavior": true }
+	{
+		"mode": "minify",
+		"module": false,
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": false,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"map": true
+	}
 ]

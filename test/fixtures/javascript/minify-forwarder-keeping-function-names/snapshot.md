@@ -110,3 +110,33 @@ Program[0,226] sourceType="module"
 ```
 !function(){var wrapper=function(value){try{value.check()}catch(error){}return value.size};console.log(wrapper.name,wrapper({size:3}))}();
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+!function(){var wrapper=function(value){try{value.check()}catch(error){}return value.size};console.log(wrapper.name,wrapper({size:3}))}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 ! <- 1:0
+1:1 function(){ <- 1:1
+1:12 var  <- 8:1
+1:16 wrapper= <- 8:5 wrapper
+1:24 function( <- 2:1
+1:33 value){ <- 2:15 value
+1:40 try <- 3:2
+1:43 { <- 3:6
+1:44 value.check()} <- 4:3 value
+1:58 catch( <- 5:4
+1:64 error){} <- 5:11 error
+1:72 return  <- 6:2
+1:79 value.size}; <- 6:9 value
+1:91 console.log( <- 11:1 console
+1:103 wrapper.name, <- 11:13 wrapper
+1:116 wrapper( <- 11:27 wrapper
+1:124 { <- 11:35
+1:125 size: <- 11:37
+1:130 3}))}(); <- 11:43
+```

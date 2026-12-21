@@ -51,3 +51,9 @@ function f(i,a){return 3*(0!==i?Math.abs(i):Math.abs(a))}
 ```
 function f(i,a){return 3*(0!==i?Math.abs(i):Math.abs(a))}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(i,a){return 3*Math.abs(i!==0?i:a)}
+```

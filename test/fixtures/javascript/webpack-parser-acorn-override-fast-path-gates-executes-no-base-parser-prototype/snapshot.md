@@ -219,3 +219,10 @@ let { p, q: [r = /re?g/gu] = [] } = ns, s = 0b101 + 1_000n;
 debugger;
 await ns.ready;
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+#!/usr/bin/env node
+import"m";import*as t from"n";export const answer=42;export default class s extends t.Base{static#e=0;#t;static{s.#e=0}constructor(){super(),this.#t=`w${s.#e++}`}get label(){return this.#t}async*walk([e=1,...t]=[]){for(let s of t)if(s??e)yield(await s)**2}}export{answer as"the answer"};let{p:n,q:[r=/re?g/gu]=[]}=t;5+1000n,await t.ready;
+```

@@ -41,3 +41,10 @@ b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x
 <!doctype html><head><style>.a::before{content:"a\a
 b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x</body>
 ```
+
+## prints {"mergeStyles":true,"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><head><style>.a:before{content:"a\a
+b"}.hint:after{content:"{} p{color:red}"}</style></head><body>x</body>
+```

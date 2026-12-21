@@ -1,13 +1,14 @@
 [
-  {
-    "mode": "minify",
-    "compress": {
-      "defaults": true,
-      "toplevel": true,
-      "unused": false,
-      "dead_code": false,
-      "passes": 10
-    },
-    "mangle": false
-  }
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"unused": false,
+			"dead_code": false,
+			"passes": 10
+		},
+		"mangle": false,
+		"behavior": true
+	}
 ]

@@ -1,0 +1,12 @@
+[
+	{
+		"shortenColors": true,
+		"css": {
+			"shortenColors": false
+		},
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	}
+]

@@ -48,3 +48,9 @@ function f(y,o){y?o.p=function(){}:o.p=2}
 ```
 function f(y,o){y?o.p=function(){}:o.p=2}
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false}: code
+
+```
+function f(y,o){o.p=y?function(){}:2}
+```

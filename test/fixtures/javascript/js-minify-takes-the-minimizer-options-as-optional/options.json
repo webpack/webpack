@@ -1,0 +1,8 @@
+[
+	{
+		"print": "jsMinify",
+		"minimizer": {
+			"asset": "a.js"
+		}
+	}
+]

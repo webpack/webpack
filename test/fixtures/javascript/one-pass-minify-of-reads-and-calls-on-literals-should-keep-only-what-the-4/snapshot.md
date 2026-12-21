@@ -44,3 +44,9 @@ Program[0,34] sourceType="module"
 ```
 (class C{[r(()=>eval("C"))](){}});
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+(class C{[r(()=>eval("C"))](){}});
+```

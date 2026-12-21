@@ -1022,25 +1022,6 @@ describe("SourceProcessor — reusing work across a print", () => {
 	});
 });
 
-describe("htmlMinify — a srcdoc document", () => {
-	const htmlMinify = require("../../../lib/html/html-minify");
-
-	it("minifies one declaring another encoding, as it is text of its page", async () => {
-		const result = await htmlMinify(
-			{
-				"page.html": fixture(
-					"html",
-					"html-minify-reads-a-srcdoc-document-as-the-text-of-its-page"
-				)
-			},
-			undefined,
-			{ as: "srcdoc" }
-		);
-		expect(result.warnings).toBeUndefined();
-		expect(result.code).toContain("<p>a & b");
-	});
-});
-
 describe("htmlMinify — a page in another encoding", () => {
 	const htmlMinify = require("../../../lib/html/html-minify");
 	const util = require("util");
@@ -1110,38 +1091,6 @@ describe("htmlMinify — a page in another encoding", () => {
 			);
 		}
 	);
-
-	it("leaves an ISO-2022-JP page as written", async () => {
-		const source = page("-3");
-		const result = await htmlMinify({ "page.html": source });
-		expect(result.code).toBe(source);
-		expect(result.warnings).toEqual([
-			expect.stringMatching(/^Left as written/)
-		]);
-	});
-
-	it.each([
-		// ASCII, so its bytes read back, but each reference to ESC would be an escape
-		["-5", "an ISO-2022-JP page referring to ESC"],
-		// a NUL is read as U+FFFD, which a script would hold as a reference
-		["-6", "a page holding a NUL"]
-	])("leaves %s, %s, as written", async (name) => {
-		const source = page(name);
-		const result = await htmlMinify({ "page.html": source });
-		expect(result.code).toBe(source);
-		expect(result.warnings).toEqual([
-			expect.stringMatching(/^Left as written/)
-		]);
-	});
-
-	it("leaves text that is not one character per byte as written", async () => {
-		const source = page("-4");
-		const result = await htmlMinify({ "page.html": source });
-		expect(result.code).toBe(source);
-		expect(result.warnings).toEqual([
-			expect.stringMatching(/^Left as written/)
-		]);
-	});
 });
 
 describe("htmlMinify export", () => {
@@ -1477,68 +1426,6 @@ describe("SourceProcessor — the streamed walk", () => {
 	});
 });
 
-describe("htmlMinify — what it reads as written", () => {
-	it("reads a spaced base64 flag in a data URL as base64", async () => {
-		// `; base64` is the flag to a browser, so the payload is bytes, not a page
-		// whose comment could be minified away.
-		const source = fixture(
-			"html",
-			"html-minify-reads-a-spaced-base64-flag-in-a-data-url-as-base64"
-		);
-		const { code } = await require("../../..").html.htmlMinify({
-			"a.html": source
-		});
-		expect(code).toContain("data:text/html; base64,<!-- x -->PGI+aGk8L2I+");
-	});
-
-	it("leaves a document in another encoding as written", async () => {
-		const { htmlMinify } = require("../../..").html;
-		// Read as UTF-8, the escapes inside the comments would not be text.
-		const source = fixture(
-			"html",
-			"html-minify-leaves-a-document-in-another-encoding-as-written"
-		);
-		const result = await htmlMinify({ "a.html": source });
-		expect(result.code).toBe(source);
-		expect(result.warnings).toHaveLength(1);
-		// One that holds only printable ASCII reads alike in either.
-		const ascii = fixture(
-			"html",
-			"html-minify-leaves-a-document-in-another-encoding-as-written-2"
-		);
-		const minified = await htmlMinify({ "a.html": ascii });
-		expect(minified.code).toMatchSnapshot();
-		expect(minified.warnings).toBeUndefined();
-	});
-
-	it("writes a character reference in another encoding as its byte", async () => {
-		const { htmlMinify } = require("../../..").html;
-		// The page is held one character per byte, so `é` stands for its byte.
-		const source = fixture(
-			"html",
-			"html-minify-leaves-a-document-in-another-encoding-as-written-3"
-		);
-		const result = await htmlMinify({ "a.html": source });
-		expect(result.code).toBe(
-			"<!doctype html><meta charset=iso-8859-1><p>é é</p>\n"
-		);
-		expect(result.warnings).toBeUndefined();
-	});
-
-	it("leaves a data: page in another encoding as written", async () => {
-		const { htmlMinify } = require("../../..").html;
-		const source = fixture(
-			"html",
-			"html-minify-leaves-a-document-in-another-encoding-as-written-4"
-		);
-		const { code } = await htmlMinify({ "a.html": source });
-		// The page around it is minified; the nested page keeps its comments.
-		expect(code).toBe(
-			`<!doctype html>${source.slice(15, source.indexOf("<!-- c -->"))}\n`
-		);
-	});
-});
-
 describe("htmlMinify — what a second reader sees", () => {
 	const { htmlMinify } = require("../../..").html;
 
@@ -1556,37 +1443,6 @@ describe("htmlMinify — what a second reader sees", () => {
 	 */
 	const minify = async (name, options) =>
 		(await htmlMinify({ "a.html": source(name) }, undefined, options)).code;
-
-	/**
-	 * @param {string} html a document
-	 * @returns {string} the tree it parses to
-	 */
-	const tree = (html) => serializeHtmlTree(parseHtmlRefs(html));
-
-	it.each([
-		// A third `<h2>` printed under the outer one would close it.
-		["keeps-a-heading-a-form-end-left-under-another", {}],
-		// `a"` then `="`: written as `a" ="`, the second would be the first's value.
-		["keeps-a-name-ending-in-a-quote-apart-from-the-next", {}],
-		[
-			"keeps-an-empty-unquoted-value-a-sort-moves-apart",
-			{ sortAttributes: true }
-		],
-		[
-			"keeps-an-empty-unquoted-value-a-sort-moves-apart",
-			{ sortAttributes: true, normalizeAttributeQuotes: false }
-		]
-	])("prints %s so it parses to the same tree", async (name, options) => {
-		expect(tree(await minify(name, options))).toBe(tree(source(name)));
-	});
-
-	it.each([
-		"merges-a-sheet-ending-in-an-escaped-url",
-		"merges-a-sheet-ending-in-a-hex-escape-before-a-newline"
-	])("%s and keeps the next sheet's rule", async (name) => {
-		const code = await minify(name, { mergeStyles: true });
-		expect(code).toContain('.hint:after{content:"{} p{color:red}"}');
-	});
 
 	it.each([
 		"keeps-a-foreign-style-mixing-template-delimiters-as-written-when-rendered",
@@ -1608,32 +1464,6 @@ describe("htmlMinify — what a second reader sees", () => {
 		expect(code).toBe(source(name));
 	});
 
-	it("keeps a foreign body ending in a lone end-tag opener as text", () => {
-		const name = "keeps-a-foreign-body-ending-in-a-lone-end-tag-opener-as-text";
-		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
-			const { code } = new SourceProcessor().process(source(name), { mode });
-			expect(code).toContain("&lt;/</style></svg>");
-			expect(tree(code)).toBe(tree(source(name)));
-		}
-	});
-
-	it("closes a CDATA section a foreign style leaves open", () => {
-		const name = "closes-a-cdata-section-a-foreign-style-leaves-open";
-		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
-			const { code } = new SourceProcessor().process(source(name), { mode });
-			expect(code).toContain("]]></style></svg>");
-			expect(tree(code)).toBe(tree(source(name)));
-		}
-	});
-
-	it("keeps a script language whose padding names no JavaScript type", async () => {
-		expect(
-			await minify("keeps-a-padded-script-language", {
-				removeRedundantAttributes: true
-			})
-		).toContain('<script language=" javascript ">');
-	});
-
 	it("keeps a template delimiter the source escaped escaped", async () => {
 		const code = await minify("keeps-escaped-template-delimiters-escaped", {
 			renderEmbeddedSource: (
@@ -1643,21 +1473,6 @@ describe("htmlMinify — what a second reader sees", () => {
 		});
 		expect(code).not.toMatch(/<%|\{\{|\{%|\$\{/);
 		expect(code).toContain("&lt;%= 3 %>");
-	});
-
-	it("quotes a value holding a template placeholder", async () => {
-		expect(
-			await minify("quotes-a-value-holding-a-template-placeholder")
-		).toContain('alt="{{name}}" title="${w}" class="[[u]]" id="#{s}"');
-	});
-
-	it("reads a srcdoc document in no-quirks mode", async () => {
-		// In quirks mode `<table>` stays inside the `<p>`, which moves the `</mi>`.
-		expect(
-			await minify("reads-a-srcdoc-document-in-no-quirks-mode", {
-				as: "srcdoc"
-			})
-		).toBe(source("reads-a-srcdoc-document-in-no-quirks-mode"));
 	});
 });
 

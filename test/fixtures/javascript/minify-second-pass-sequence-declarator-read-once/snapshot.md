@@ -76,3 +76,16 @@ console.log((console.log("REQUIRE"),1));
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+console.log((console.log("REQUIRE"),1));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 console.log( <- 3:1 console
+1:12 (console.log("REQUIRE"),1)); <- 2:11
+```

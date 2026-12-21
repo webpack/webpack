@@ -33,6 +33,12 @@ outer: inner: b();
 a();outer:inner:b();
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+a();/*! keep */inner:b();
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

@@ -1,0 +1,8 @@
+[
+	{
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "a.svg"
+		}
+	}
+]

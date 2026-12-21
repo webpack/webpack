@@ -92,3 +92,50 @@ var a=100,b=10;function f22464(){for(var l=5;((b=a)?!a:!~a&&(b+=a))&&--l>0;);}f2
         console.log(a, b);
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true}: code
+
+```
+var a=100,b=10;function f22464(){for(var l=5;((b=a)?!a:!~a&&(b+=a))&&--l>0;);}f22464(),console.log(a,b);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true,"map":true}: code
+
+```
+var a=100,b=10;function f22464(){for(var l=5;((b=a)?!a:!~a&&(b+=a))&&--l>0;);}f22464(),console.log(a,b);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true,"map":true}: map
+
+```
+1:0 var  <- 2:8
+1:4 a= <- 2:12 a
+1:6 100, <- 2:16
+1:10 b= <- 2:21 b
+1:12 10; <- 2:25
+1:15 function  <- 3:8
+1:24 f22464(){ <- 3:17 f22464
+1:33 for( <- 5:12
+1:37 var  <- 4:12
+1:41 l= <- 4:16 brake146670
+1:43 5; <- 4:30
+1:45 ( <- 5:20
+1:46 ( <- 5:21
+1:47 b= <- 5:21 b
+1:49 a)? <- 5:25 a
+1:52 ! <- 5:30
+1:53 a: <- 5:31 a
+1:55 ! <- 5:35
+1:56 ~ <- 5:35
+1:57 a&&( <- 5:36 a
+1:61 b+= <- 5:47 b
+1:64 a))&& <- 5:52 a
+1:69 -- <- 5:58
+1:71 l> <- 5:60 brake146670
+1:73 0;) <- 5:74
+1:76 ;} <- 5:77
+1:78 f22464(), <- 8:8 f22464
+1:87 console.log( <- 9:8 console
+1:99 a, <- 9:20 a
+1:101 b); <- 9:23 b
+```
