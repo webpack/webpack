@@ -256,7 +256,8 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - run: yarn test:basic --ci
+      # `--maxWorkers=100%`: Jest's default leaves one of the runner's cores idle.
+      - run: yarn test:basic --maxWorkers=100% --ci
 
   # every ES module output config case again, with cross-chunk imports forced on
   cross-chunk-imports:
