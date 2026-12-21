@@ -1,6 +1,6 @@
 /*
 	MIT License https://www.opensource.org/licenses/mit-license.php
-	Author sheo13666q @sheo13666q
+	Author Alexander Akait @alexander-akait
 */
 
 "use strict";
@@ -2958,7 +2958,7 @@ const EXPORT_NAMES = [
 
 const source = `/*
 	MIT License https://www.opensource.org/licenses/mit-license.php
-	Author sheo13666q @sheo13666q
+	Author Alexander Akait @alexander-akait
 */
 "use strict";
 
