@@ -56,10 +56,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"mangled-name choice: discounting renamed source identifiers changes webpack's frequency ranking, and the chosen short names gzip worse here",
-		[
-			"swc minifier: benches-full/d3.js",
-			"swc minifier: fixture/next/36127/2/3/input.js"
-		]
+		[]
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
@@ -93,10 +90,7 @@ const OXC_SMALLER_BY_REASON = [
 		"mangled-name choice: oxc reuses the same parameter names across three functions",
 		[]
 	],
-	[
-		"oxc's mangler picks shorter or better-compressing names",
-		["swc minifier: fixture/projects/mootools/8/input.js"]
-	],
+	["oxc's mangler picks shorter or better-compressing names", []],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
 		[]

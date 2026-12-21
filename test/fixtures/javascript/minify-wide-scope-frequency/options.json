@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": true,
+    "behavior": true,
+    "format": {
+      "shorthand": true
+    }
+  }
+]
