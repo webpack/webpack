@@ -1,0 +1,4 @@
+body::after {
+	content: "a'b&amp;</style></noscript>";
+	color: red;
+}
