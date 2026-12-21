@@ -3268,6 +3268,12 @@ declare abstract class ChunkTemplate {
 			) => void;
 		};
 	}>;
+
+	/**
+	 * Returns output options.
+	 * @deprecated Use Compilation.options.output instead
+	 */
+	get outputOptions(): OutputNormalizedWithDefaults;
 }
 
 /**
@@ -27535,6 +27541,12 @@ declare abstract class ModuleTemplate {
 			) => void;
 		};
 	}>;
+
+	/**
+	 * Returns the runtime template.
+	 * @deprecated Use Compilation.runtimeTemplate instead
+	 */
+	get runtimeTemplate(): RuntimeTemplate;
 }
 declare interface ModuleTemplates {
 	javascript: ModuleTemplate;
