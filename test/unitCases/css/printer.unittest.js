@@ -5756,4 +5756,26 @@ describe("CssSyntax minify — work bounded by the input's size", () => {
 		expect(code).toContain("(--m11)");
 		expect(warnings).toEqual([expect.stringContaining("left as written")]);
 	});
+	it("does not insert whitespace between a number and a hyphen in an at-rule prelude", () => {
+		const source = "@import=0-/*";
+		const beautify = (css) =>
+			new SourceProcessor().process(css, {
+				mode: "beautify"
+			}).code;
+
+		expect(beautify(source)).toBe("@import=0-/**/;\n");
+	});
+
+	it("preserves escaped trailing whitespace in an at-rule prelude", () => {
+		const source = "@media@import\\ ";
+		const beautify = (css) =>
+			new SourceProcessor().process(css, {
+				mode: "beautify"
+			}).code;
+
+		const first = beautify(source);
+
+		expect(first).toContain("@media @import\\ ;");
+		expect(beautify(first)).toBe(first);
+	});
 });
