@@ -9,14 +9,30 @@ const path = require("path");
 // run, made by Jest's global setup before it spawns the workers that inherit it.
 const CLAIMS_ENV = "TEST_PARTS_CLAIMS";
 
+// The test files that split their work across `--parts=<n>`; parts 2 to n run
+// only these, part 1 runs every file. A file missing here runs whole in part 1.
+const PARTED_FILES =
+	/[\\/]test[\\/](?:Config(?:Cache)?TestCases\.basictest|specCases[\\/](?:cssParsing-webpack|html5lib|js-fuzz|lazy-barrel-fuzz|minify-corpora|rebuild-fuzz|syntaxEquivalence|test262|test262-parser)\.spectest|unitCases[\\/][a-z]+[\\/]invariants\.unittest)\.js$/;
+
+/**
+ * Tells whether a test file splits its work across `--parts=<n>`.
+ * @param {string} testPath the test file's path
+ * @returns {boolean} true when every part runs the file
+ */
+const isPartedFile = (testPath) => PARTED_FILES.test(testPath);
+
 /**
  * This run's part of a test file `--parts=<n>` splits, as `[part, parts]` from
- * 1; `[1, 1]` without the flag, so the one part runs everything.
+ * 1; `[1, 1]` without the flag or in a file `PARTED_FILES` doesn't list, so the
+ * one part runs everything.
  * @returns {[number, number]} this part and how many there are
  */
-const currentPart = () =>
-	/** @type {{ __TEST_PART__?: [number, number] }} */ (globalThis)
-		.__TEST_PART__ || [1, 1];
+const currentPart = () => {
+	const part = /** @type {{ __TEST_PART__?: [number, number] }} */ (global)
+		.__TEST_PART__;
+	if (!part || !isPartedFile(expect.getState().testPath || "")) return [1, 1];
+	return part;
+};
 
 /**
  * Tells whether this part runs the work named `key`, by a hash of the name, so
@@ -87,5 +103,6 @@ module.exports = {
 	createClaims,
 	currentPart,
 	isInPart,
+	isPartedFile,
 	removeClaims
 };

@@ -57,6 +57,7 @@ const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
+const { isInPart } = require("../helpers/testParts");
 const testTimeout = require("../helpers/testTimeout");
 
 const testRootDirectory = path.join(__dirname, "..");
@@ -132,6 +133,8 @@ const describeCases = (config) => {
 			// eslint-disable-next-line no-loop-func
 			describe(category.name, () => {
 				for (const testName of category.tests) {
+					if (!isInPart(`${category.name}/${testName}`)) continue;
+
 					// eslint-disable-next-line no-loop-func
 					describe(testName, () => {
 						const testDirectory = path.join(casesPath, category.name, testName);

@@ -72,8 +72,8 @@ const config = {
 	}
 };
 
-// `--parts=<n>` runs every matched file in n parallel workers at once, each
-// told its part through `test/helpers/testParts.js`; setup runs once.
+// `--parts=<n>` runs each file `PARTED_FILES` in `test/helpers/testParts.js`
+// lists in n parallel workers at once, each told its part; setup runs once.
 // `--parts=auto` takes one part per core, but no more than the memory feeds.
 const partsArg = process.argv.find((arg) => arg.startsWith("--parts="));
 const partsValue = partsArg ? partsArg.slice("--parts=".length) : "1";
@@ -118,6 +118,7 @@ module.exports =
 		? {
 				// global options (coverage) are read from the top level
 				...config,
+				testSequencer: "<rootDir>/test/harness/partsSequencer.js",
 				projects: Array.from({ length: parts }, (_, index) => ({
 					...projectConfig,
 					rootDir: __dirname,
