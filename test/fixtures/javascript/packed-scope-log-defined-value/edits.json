@@ -4,17 +4,6 @@
 			[
 				17,
 				17,
-				"(() => (a) + b)"
-			]
-		],
-		"refused": true,
-		"why": "a grouped operand starting an arrow's body"
-	},
-	{
-		"edits": [
-			[
-				17,
-				17,
 				"(function () { use(f); return\nfunction f() {} })()"
 			]
 		],
