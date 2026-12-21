@@ -53,7 +53,7 @@ const expectInlined = (srcdoc) => {
 	]);
 	expect(inner.some((element) => element.name === "style")).toBe(true);
 	// a minifier may drop spaces and requote the value
-	expect(srcdoc).toMatch(/"a-b":\s?["`]x'y["`]\s?\}/);
+	expect(srcdoc).toMatch(/"a-b":\s?(["`])x'y\1\s?\}/);
 	expect(srcdoc).toMatch(/content:\s?"a'b";\s*color:\s?red;?\s*\}/);
 	expect(srcdoc).toMatch(/<\/style>$/);
 };
