@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html>
+<head><title>srcdoc inline chunk</title></head>
+<body>
+<iframe id="double" srcdoc="<script src=&quot;./app.js&quot;></script><link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot;>"></iframe>
+<iframe id="single" srcdoc='<script src="./app.js"></script><link rel="stylesheet" href="./style.css">'></iframe>
+<iframe id="nested" srcdoc="<iframe srcdoc=&quot;<script src=&amp;quot;./app.js&amp;quot;></script><link rel=&amp;quot;stylesheet&amp;quot; href=&amp;quot;./style.css&amp;quot;>&quot;></iframe>"></iframe>
+</body>
+</html>
