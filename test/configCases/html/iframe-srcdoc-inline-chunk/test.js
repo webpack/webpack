@@ -52,9 +52,9 @@ const expectInlined = (srcdoc) => {
 		{ name: "script", attributes: {} }
 	]);
 	expect(inner.some((element) => element.name === "style")).toBe(true);
-	expect(srcdoc).toContain('"a-b"');
-	expect(srcdoc).toContain("x'y");
-	expect(srcdoc).toMatch(/content:\s?"a'b";?\s*color:\s?red/);
+	// a minifier may drop spaces and requote the value
+	expect(srcdoc).toMatch(/"a-b":\s?["`]x'y["`]\s?\}/);
+	expect(srcdoc).toMatch(/content:\s?"a'b";\s*color:\s?red;?\s*\}/);
 	expect(srcdoc).toMatch(/<\/style>$/);
 };
 
