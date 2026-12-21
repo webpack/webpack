@@ -1,5 +1,5 @@
 ---
-"webpack": patch
+"webpack": minor
 ---
 
-Preserve Markdown autolink destinations, labels, and edits when printing.
+Preserve Markdown automatic links and align syntax classes and beautify layout.
