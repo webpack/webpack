@@ -1,0 +1,7 @@
+.icon {
+	background: url("./icons.svg#icon");
+}
+
+.plain {
+	background: url("./icons.svg?plain");
+}
