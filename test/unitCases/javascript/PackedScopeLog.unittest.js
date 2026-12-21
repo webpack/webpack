@@ -356,6 +356,11 @@ const mapped = [
 		edits: [[17, 17, "f(() => (g(() => (c))))"]]
 	},
 	{
+		title: "inserted text with a grouped operand starting an arrow's body",
+		source: "packed-scope-log-declared-constant",
+		edits: [[17, 17, "(() => (c) + c)"]]
+	},
+	{
 		title: "inserted text with a conditional expression",
 		source: "packed-scope-log-declared-constant",
 		edits: [[17, 17, "(c ? c : 1)"]]
@@ -747,11 +752,6 @@ const refused = [
 		title: "a line comment running past the edit",
 		source: "packed-scope-log-a-line-comment-running-past-the-edit",
 		edits: [[21, 25, "1 // note"]]
-	},
-	{
-		title: "a grouped operand starting an arrow's body",
-		source: "packed-scope-log-defined-value",
-		edits: [[17, 17, "(() => (a) + b)"]]
 	},
 	{
 		title: "a line break after `return`",
