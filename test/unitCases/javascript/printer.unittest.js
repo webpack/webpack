@@ -3282,8 +3282,26 @@ describe("syntax-printer", () => {
 			`should retain effects when selecting branches in %s (${sourceType})`,
 			(name) => {
 				const source = fixture("javascript", name);
-				const expected = behaviorOf(source, moduleGoal).transcript;
+				// Bun's behavior runner declines promise-making programs; printing
+				// and maps still exercise the complete input on every runtime.
+				const synchronous =
+					process.versions.bun !== undefined &&
+					name === "minify-final-return-undefined-guard";
+				const runtimeSource = synchronous
+					? require("fs").readFileSync(
+							require("path").join(
+								__dirname,
+								"../../fixtures/javascript/minify-final-return-undefined-guard/synchronous.js"
+							),
+							"utf8"
+						)
+					: source;
+				const expected = behaviorOf(runtimeSource, moduleGoal).transcript;
 				expect(typeof expected).toBe("string");
+				if (synchronous)
+					expect(expected).toBe(
+						"get\nget\nundefined 1\nundefined 7\nundefined 4\nchoose\nundefined 4\nchoose\nfallback\n5\nvoid\nsequence\nundefined 7 undefined 9\nTypeError\nkey\nkey\nundefined undefined\nleft\nright\nfinally\nundefined undefined\nundefined"
+					);
 				for (const module of [false, true]) {
 					const options = {
 						compress: {
@@ -3297,10 +3315,17 @@ describe("syntax-printer", () => {
 						sourceType
 					};
 					const { code } = minifyOnePass(source, options);
-					expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
-					expect(
-						behaviorOf(minifyOnePass(code, options).code, moduleGoal).transcript
-					).toBe(expected);
+					const runtimeCode = synchronous
+						? minifyOnePass(runtimeSource, options).code
+						: code;
+					expect(behaviorOf(runtimeCode, moduleGoal).transcript).toBe(expected);
+					const nextCode = minifyOnePass(code, options).code;
+					const runtimeNextCode = synchronous
+						? minifyOnePass(runtimeCode, options).code
+						: nextCode;
+					expect(behaviorOf(runtimeNextCode, moduleGoal).transcript).toBe(
+						expected
+					);
 					expect(
 						minifyOnePass(source, {
 							...options,
@@ -12708,6 +12733,9 @@ describe("returned object primitive reads", () => {
 		"exposed.js":
 			"external-change\nexternal-replacement\nexternal-callee-get\nexternal-call\nexternal-value-get\n219"
 	};
+	const synchronousGuardsExpected =
+		"getter-callee\ncallee-get\n1\ngetter-selected\nvalue-get\n1\ngetter-unselected\n105\ncallee-effects\ncallee\n1\nproperty-initializer-effects\nother\n1\nreturned-effects\nreturned\n1\nprefix-effects\nprefix\n1\ndefault-effect\ndefault\n1\nargument-effect\nargument\n1\narguments-read\n0\narrow-arguments-read\n1\ngenerator\nundefined\nmethod-this\n2\nstrict-directive\n106\nprototype-getter\nprototype-get\n1\nproxy-callee\ncallee-trap p\n1\nproxy-returned\nvalue-trap a\n1\ngetter-throw\ncallee-get\nError stop";
+
 	for (const sourceType of /** @type {const} */ (["script", "module"])) {
 		const moduleGoal = sourceType === "module";
 		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
@@ -12787,7 +12815,17 @@ describe("returned object primitive reads", () => {
 			() => {
 				for (const [name, expected] of Object.entries(expectedGuards)) {
 					const source = read(name);
-					expect(behaviorOf(source, moduleGoal).transcript).toBe(expected);
+					const synchronous =
+						process.versions.bun !== undefined && name === "guards.js";
+					const runtimeSource = synchronous
+						? read("synchronous-guards.js")
+						: source;
+					const runtimeExpected = synchronous
+						? synchronousGuardsExpected
+						: expected;
+					expect(behaviorOf(runtimeSource, moduleGoal).transcript).toBe(
+						runtimeExpected
+					);
 					for (const module of [undefined, false, true]) {
 						for (const mangle of [false, true]) {
 							for (const side_effects of [undefined, false]) {
@@ -12798,13 +12836,25 @@ describe("returned object primitive reads", () => {
 									mangle
 								};
 								const { code } = minifyOnePass(source, options);
-								expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
-								expect(
-									behaviorOf(
-										minifyOnePass(code, { ...options, mangle: false }).code,
-										moduleGoal
-									).transcript
-								).toBe(expected);
+								const runtimeCode = synchronous
+									? minifyOnePass(runtimeSource, options).code
+									: code;
+								expect(behaviorOf(runtimeCode, moduleGoal).transcript).toBe(
+									runtimeExpected
+								);
+								const nextCode = minifyOnePass(code, {
+									...options,
+									mangle: false
+								}).code;
+								const runtimeNextCode = synchronous
+									? minifyOnePass(runtimeCode, {
+											...options,
+											mangle: false
+										}).code
+									: nextCode;
+								expect(behaviorOf(runtimeNextCode, moduleGoal).transcript).toBe(
+									runtimeExpected
+								);
 								const mapped = new SourceProcessor().process(source, {
 									mode: "minify",
 									...options,
