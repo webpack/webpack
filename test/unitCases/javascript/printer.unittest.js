@@ -2895,6 +2895,243 @@ describe("syntax-printer", () => {
 		const moduleGoal = sourceType === "module";
 		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
 		goalTest(
+			`should retain owned product values and effects (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const source = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-products.js"),
+					"utf8"
+				);
+				const invoke = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-products-invoke.js"),
+					"utf8"
+				);
+				const expected = behaviorOf(
+					source + "\n" + invoke,
+					moduleGoal
+				).transcript;
+				expect(expected).toContain("late number number 6");
+				expect(expected).toContain("unary number number -6");
+				expect(expected).toContain("effect before");
+				expect(expected).toContain("receiver true");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							module,
+							mangle,
+							compress: { toplevel: true }
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(
+							behaviorOf(code + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							behaviorOf(next + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(next).toBe(code);
+						expect(
+							minifyOnePass(code, {
+								compress: false,
+								mangle: false,
+								sourceType
+							}).code
+						).toBe(code);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							}).code
+						).toBe(code);
+						if (!mangle) {
+							for (const name of ["late", "erased", "copied"]) {
+								expect(code).toContain(`${name}(value){return value*2}`);
+							}
+							expect(code).toContain("minimum(value){return value*5e-324}");
+						}
+					}
+				}
+			}
+		);
+		goalTest(`should map the retained product input (${sourceType})`, () => {
+			const source = require("fs").readFileSync(
+				require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-products.js"),
+				"utf8"
+			);
+			const options = {
+				sourceType,
+				compress: { toplevel: true },
+				mangle: false
+			};
+			const { code } = minifyOnePass(source, options);
+			const mapped =
+				/** @type {{ code: string, map: { mappings: string } }} */ (
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					})
+				);
+			expect(mapped.code).toBe(code);
+			const generated = code.indexOf("return value*2") + "return ".length;
+			expect(generated).toBeGreaterThanOrEqual("return ".length);
+			const original = source.indexOf("return value * 1 *") + "return ".length;
+			const before = source.slice(0, original).split("\n");
+			expect(decodeLine(mapped.map.mappings).get(generated)).toEqual([
+				before.length - 1,
+				before[before.length - 1].length
+			]);
+		});
+		goalTest(
+			`should preserve comments around product conversions (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const source = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-product-comments.js"),
+					"utf8"
+				);
+				const invoke = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-product-comments-invoke.js"),
+					"utf8"
+				);
+				/** @type {string[]} */
+				const asked = [];
+				const { code } = minifyOnePass(source, {
+					sourceType,
+					compress: { toplevel: true },
+					mangle: false,
+					format: {
+						comments: (_node, comment) => {
+							asked.push(comment.value.trim());
+							return true;
+						}
+					}
+				});
+				expect(asked).toHaveLength(12);
+				for (const label of [
+					"keep-finally",
+					"keep-input",
+					"keep-one",
+					"keep-return"
+				]) {
+					expect(asked.filter((value) => value === label)).toHaveLength(3);
+					expect(code).toContain(label);
+				}
+				expect(behaviorOf(code + "\n" + invoke, moduleGoal).transcript).toBe(
+					behaviorOf(source + "\n" + invoke, moduleGoal).transcript
+				);
+			}
+		);
+		goalTest(
+			`should keep excluded product print modes unchanged (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const source = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-product-comments.js"),
+					"utf8"
+				);
+				const invoke = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/owned-product-comments-invoke.js"),
+					"utf8"
+				);
+				const expected = behaviorOf(
+					source + "\n" + invoke,
+					moduleGoal
+				).transcript;
+				for (const mode of /** @type {const} */ (["minify", "beautify"])) {
+					const options = {
+						mode,
+						sourceType,
+						mangle: false,
+						compress:
+							mode === "minify"
+								? { toplevel: true, global_defs: { OWNED_UNUSED: 0 } }
+								: { toplevel: true },
+						format: { comments: false }
+					};
+					const { code } = minifyOnePass(source, options);
+					expect(code).toMatch(/\*\s*1/);
+					expect(behaviorOf(code + "\n" + invoke, moduleGoal).transcript).toBe(
+						expected
+					);
+					expect(
+						behaviorOf(
+							minifyOnePass(code, options).code + "\n" + invoke,
+							moduleGoal
+						).transcript
+					).toBe(expected);
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "input.js",
+							content: source
+						}).code
+					).toBe(code);
+				}
+			}
+		);
+	}
+
+	it("should retain repeated product spellings within the gzip budget", () => {
+		const source = fixture("javascript", "minify-converted-beside-number");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: true
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("*1*2,2-");
+		expectGzipAtMost(code, 173);
+		expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(code);
+		expect(runProgram(code)).toBe(runProgram(source));
+	});
+
+	it.each([
+		{
+			number: 1,
+			expected:
+				"console.log(x+1+2,x*2,+x+1+2,1+x+2+3,x|3,1+x--+2+3,1+(x*y+2)+3,1+(2+x+3),1+(2+~x+3),-y+(2+~x+3),x&0,1+(2+(x|=0)+3));",
+			gzip: 98
+		},
+		{
+			number: 2,
+			expected:
+				"console.log(x+1+2,x*2,+x+1+2,1+x+2+3,x|3,1+x--+2+3,1+(x*y+2)+3,1+(2+x+3),x&0,1+(2+(x|=0)+3));",
+			gzip: 89
+		}
+	])(
+		"should absorb an identity into the retained product in CI case $number",
+		({ number, expected, gzip }) => {
+			const source = require("fs").readFileSync(
+				require.resolve(
+					`../../fixtures/javascript/minify-numeric-identity-error-guards/evaluate-${number}.js`
+				),
+				"utf8"
+			);
+			const options = {
+				compress: { passes: 2, ecma: 2020 },
+				mangle: true,
+				module: false,
+				sourceType: /** @type {const} */ ("script"),
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(code).toBe(expected);
+			expectGzipAtMost(code, gzip);
+			expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(
+				code
+			);
+		}
+	);
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
 			`should retain numeric identity errors and conversions (${sourceType})`,
 			() => {
 				const source = fixture(
