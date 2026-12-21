@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix invalid minified output for passed-on arguments and `if`s in asm.js code.
+Fix minified inlined arguments, captured names and `if`s in asm.js code.
