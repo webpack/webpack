@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep the value of a `const` inlined into an inlined call's argument.
+Keep the values an inlined call's argument reads from outside it.
