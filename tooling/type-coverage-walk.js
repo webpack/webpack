@@ -8,7 +8,6 @@
 // `tooling/type-coverage.js`'s identifier walk on TypeScript 7.1's API. Each
 // checker call is a round trip to the TypeScript 7.1 process, so a file's
 // queries go out in whole-file batches and the walk reads the answers back.
-// TODO when every tooling script runs on TypeScript 7.1: fold this into `tooling/type-coverage.js`.
 
 const { NodeFlags, SyntaxKind } = require("typescript7/ast");
 const is = require("typescript7/ast/is");
