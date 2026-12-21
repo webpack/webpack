@@ -13,6 +13,7 @@ const testDirectory = path.resolve(__dirname, "..");
 /** @typedef {import("../../lib/serialization/SerializerMiddleware").LazyTarget} LazyTarget */
 /** @typedef {import("../../lib/logging/Logger").Logger} Logger */
 /** @typedef {import("../../lib/errors/WebpackError")} WebpackError */
+/** @typedef {import("../../lib/fs/fs").IntermediateFileSystem} IntermediateFileSystem */
 // The classes the strategy keeps to itself, reached through what it exposes.
 /** @typedef {Awaited<NonNullable<PackFileCacheStrategy["packPromise"]>>} Pack */
 /** @typedef {NonNullable<Pack["content"][number]>} PackContent */
@@ -541,6 +542,110 @@ describe("PackFileCacheStrategy", () => {
 			expect(strategy.newOptionalBuildDependencies.has(reportedLater)).toBe(
 				true
 			);
+		});
+
+		it("keeps the pack when two builds store into one location", async () => {
+			const webpack = require("../../lib/webpack");
+			const fs = require("graceful-fs");
+			const cacheLocation = path.join(tempPath, "shared");
+			const indexFile = `${cacheLocation}/index.pack`;
+			let publishFirst = () => {};
+			const published = /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					publishFirst = () => resolve(undefined);
+				})
+			);
+			let startSecond = () => {};
+			const storing = /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					startSecond = () => resolve(undefined);
+				})
+			);
+			/**
+			 * @param {string} name output directory name
+			 * @param {IntermediateFileSystem["rename"]=} rename rename the store uses
+			 * @returns {Promise<number>} how many modules the build built
+			 */
+			const build = async (name, rename) => {
+				let built = 0;
+				const compiler = webpack({
+					mode: "none",
+					target: "node",
+					context: path.join(testDirectory, "helpers/compiler"),
+					entry: "./c",
+					cache: { type: "filesystem", cacheLocation },
+					output: { path: path.join(tempPath, name) },
+					plugins: [
+						{
+							apply(compiler) {
+								compiler.hooks.thisCompilation.tap("Test", (compilation) =>
+									compilation.hooks.buildModule.tap("Test", () => {
+										built++;
+									})
+								);
+								if (rename) {
+									const gated = /** @type {IntermediateFileSystem} */ (
+										Object.create(fs)
+									);
+									gated.rename = rename;
+									compiler.intermediateFileSystem = gated;
+								}
+							}
+						}
+					]
+				});
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) =>
+						compiler.run((error) =>
+							error ? reject(error) : resolve(undefined)
+						)
+					)
+				);
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) =>
+						compiler.close((error) =>
+							error ? reject(error) : resolve(undefined)
+						)
+					)
+				);
+				return built;
+			};
+
+			let firstPublished = false;
+			const first = build("first", (from, to, callback) => {
+				const rename = () =>
+					fs.rename(from, to, (err) => {
+						callback(err);
+						if (!err && to === indexFile) {
+							firstPublished = true;
+							publishFirst();
+						}
+					});
+				if (from === indexFile) {
+					storing.then(rename);
+				} else {
+					rename();
+				}
+			});
+			const second = build("second", (from, to, callback) => {
+				const rename = () => fs.rename(from, to, callback);
+				if (from !== indexFile) return rename();
+				startSecond();
+				published.then(rename);
+			});
+			const [firstBuilt, secondBuilt] = await Promise.all([
+				first.finally(publishFirst),
+				second.finally(startSecond)
+			]);
+
+			expect(firstPublished).toBe(true);
+			expect(fs.existsSync(indexFile)).toBe(true);
+			expect(firstBuilt).toBeGreaterThan(0);
+			expect(secondBuilt).toBeGreaterThan(0);
+			expect(await build("third")).toBe(0);
+			expect(
+				fs.readdirSync(cacheLocation).filter((file) => file.includes("_"))
+			).toEqual([]);
 		});
 	});
 

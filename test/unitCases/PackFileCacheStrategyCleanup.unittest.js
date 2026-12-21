@@ -196,7 +196,9 @@ describe("PackFileCacheStrategy cleanup", () => {
 		const cacheFiles = [
 			"orphan.pack",
 			"orphan.pack_",
+			"orphan.pack_0a1b2c",
 			"orphan.pack.gz",
+			"orphan.pack.gz_0a1b2c",
 			"orphan.pack.br",
 			"orphan.pack.zst",
 			"index.pack.old"
@@ -207,6 +209,10 @@ describe("PackFileCacheStrategy cleanup", () => {
 			".gitkeep",
 			"pack",
 			"orphan.pack.bak",
+			"orphan.pack_1",
+			"orphan.pack_2026",
+			"orphan.pack_backup",
+			"orphan.pack_cafe",
 			"orphan.packed"
 		];
 		for (const file of [...cacheFiles, ...otherFiles]) {

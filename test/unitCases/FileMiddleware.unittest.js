@@ -3,6 +3,7 @@
 const { Writable } = require("stream");
 const zlib = require("zlib");
 const FileMiddleware = require("../../lib/serialization/FileMiddleware");
+const SerializerMiddleware = require("../../lib/serialization/SerializerMiddleware");
 
 /** @import { IntermediateFileSystem, IStats, NoParamCallback, NumberCallback, BufferCallback, PathLike } from "../../lib/fs/fs" */
 
@@ -18,6 +19,7 @@ const FileMiddleware = require("../../lib/serialization/FileMiddleware");
  * @property {(path: PathLike, callback: NoParamCallback) => void=} mkdir
  * @property {(path: PathLike) => NodeJS.WritableStream=} createWriteStream
  * @property {(from: string, to: string, callback: NoParamCallback) => void=} rename
+ * @property {(file: string, callback: NoParamCallback) => void=} unlink
  */
 
 /**
@@ -179,7 +181,7 @@ describe("FileMiddleware serialize", () => {
 			mkdir: (_path, callback) => callback(null),
 			createWriteStream: () => output,
 			rename: (from, _to, callback) => {
-				if (from.endsWith("_")) {
+				if (from !== filename) {
 					finishedWhenReplaced = output.writableFinished;
 				}
 				callback(null);
@@ -262,6 +264,389 @@ describe("FileMiddleware serialize", () => {
 			})
 		).rejects.toThrow(/disk full/);
 		expect(rename).not.toHaveBeenCalled();
+	});
+
+	it("gives two writers of one file separate temporary files", async () => {
+		const files = /** @type {Map<string, Buffer[]>} */ (new Map());
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: (file) => {
+				const chunks = /** @type {Buffer[]} */ ([]);
+				files.set(String(file), chunks);
+				return new Writable({
+					write(chunk, _encoding, callback) {
+						chunks.push(chunk);
+						callback();
+					}
+				});
+			},
+			rename: (from, to, callback) => {
+				const chunks = files.get(from);
+				if (chunks === undefined) {
+					callback(
+						Object.assign(
+							new Error("ENOENT: no such file or directory, rename"),
+							{ code: "ENOENT" }
+						)
+					);
+					return;
+				}
+				files.set(to, chunks);
+				files.delete(from);
+				callback(null);
+			}
+		});
+		const first = Buffer.from("first writer");
+		const second = Buffer.from("second writer");
+
+		await Promise.all([
+			new FileMiddleware(fs, "xxhash64").serialize([first], {
+				filename: "/cache/index.pack"
+			}),
+			new FileMiddleware(fs, "xxhash64").serialize([second], {
+				filename: "/cache/index.pack"
+			})
+		]);
+
+		const published = /** @type {Buffer[]} */ (files.get("/cache/index.pack"));
+		expect([first, second]).toContain(published[1]);
+		expect(published[0]).toEqual(buildHeader([published[1].length]));
+		expect([...files.keys()].filter((file) => file.includes("_"))).toEqual([]);
+	});
+
+	it("rejects when the index file cannot be replaced", async () => {
+		const output = new Writable({
+			write(_chunk, _encoding, callback) {
+				callback();
+			}
+		});
+		const removed = /** @type {string[]} */ ([]);
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: () => output,
+			rename: (from, _to, callback) =>
+				callback(
+					from === "/cache/index.pack"
+						? null
+						: Object.assign(
+								new Error("ENOENT: no such file or directory, rename"),
+								{ code: "ENOENT" }
+							)
+				),
+			unlink: (file, callback) => {
+				removed.push(file);
+				callback(null);
+			}
+		});
+
+		await expect(
+			new FileMiddleware(fs, "xxhash64").serialize([Buffer.from("content")], {
+				filename: "/cache/index.pack"
+			})
+		).rejects.toThrow(/ENOENT/);
+		expect(removed).toEqual([
+			expect.stringMatching(/^\/cache\/index\.pack_[0-9a-f]{6}$/)
+		]);
+	});
+
+	it.each(["EACCES", "EPERM", "EBUSY"])(
+		"tries a %s rename again when the file system refuses it",
+		async (code) => {
+			const attempts = /** @type {string[]} */ ([]);
+			const fs = fakeFs({
+				mkdir: (_path, callback) => callback(null),
+				createWriteStream: () =>
+					new Writable({
+						write(_chunk, _encoding, callback) {
+							callback();
+						}
+					}),
+				rename: (from, to, callback) => {
+					const final = to === "/cache/index.pack";
+					if (final) attempts.push(from);
+					callback(
+						final && attempts.length < 3
+							? Object.assign(new Error(`${code}: rename refused`), {
+									code
+								})
+							: null
+					);
+				}
+			});
+
+			const clock = jest.spyOn(Date, "now").mockReturnValue(0);
+			try {
+				await new FileMiddleware(fs, "xxhash64").serialize(
+					[Buffer.from("content")],
+					{
+						filename: "/cache/index.pack"
+					}
+				);
+
+				expect(attempts).toHaveLength(3);
+				expect(new Set(attempts).size).toBe(1);
+			} finally {
+				clock.mockRestore();
+			}
+		}
+	);
+
+	it("rejects when the file system keeps refusing the rename", async () => {
+		let attempts = 0;
+		const removed = /** @type {string[]} */ ([]);
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: () =>
+				new Writable({
+					write(_chunk, _encoding, callback) {
+						callback();
+					}
+				}),
+			rename: (_from, to, callback) => {
+				const final = to === "/cache/index.pack";
+				if (final) attempts++;
+				callback(
+					final
+						? Object.assign(new Error("EPERM: operation not permitted"), {
+								code: "EPERM"
+							})
+						: null
+				);
+			},
+			unlink: (file, callback) => {
+				removed.push(file);
+				callback(null);
+			}
+		});
+
+		const clock = jest.spyOn(Date, "now").mockReturnValue(0);
+		try {
+			await expect(
+				new FileMiddleware(fs, "xxhash64").serialize([Buffer.from("content")], {
+					filename: "/cache/index.pack"
+				})
+			).rejects.toThrow(/EPERM/);
+			expect(attempts).toBe(4);
+			expect(removed).toHaveLength(1);
+		} finally {
+			clock.mockRestore();
+		}
+	});
+
+	it("stops trying when the refused renames take too long", async () => {
+		let now = 0;
+		const clock = jest
+			.spyOn(Date, "now")
+			.mockImplementation(() => (now += 600));
+		let attempts = 0;
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: () =>
+				new Writable({
+					write(_chunk, _encoding, callback) {
+						callback();
+					}
+				}),
+			rename: (_from, to, callback) => {
+				const final = to === "/cache/index.pack";
+				if (final) attempts++;
+				callback(
+					final
+						? Object.assign(new Error("EPERM: operation not permitted"), {
+								code: "EPERM"
+							})
+						: null
+				);
+			}
+		});
+
+		try {
+			await expect(
+				new FileMiddleware(fs, "xxhash64").serialize([Buffer.from("content")], {
+					filename: "/cache/index.pack"
+				})
+			).rejects.toThrow(/EPERM/);
+			expect(attempts).toBe(2);
+		} finally {
+			clock.mockRestore();
+		}
+	});
+
+	it("tries a refused rename of a content file again", async () => {
+		const files = /** @type {Map<string, Buffer[]>} */ (new Map());
+		const attempts = /** @type {string[]} */ ([]);
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: (file) => {
+				const chunks = /** @type {Buffer[]} */ ([]);
+				files.set(String(file), chunks);
+				return new Writable({
+					write(chunk, _encoding, callback) {
+						chunks.push(chunk);
+						callback();
+					}
+				});
+			},
+			rename: (from, to, callback) => {
+				if (to === "/cache/0.pack") {
+					attempts.push(from);
+					if (attempts.length < 2) {
+						callback(
+							Object.assign(
+								new Error("EBUSY: resource busy or locked, rename"),
+								{ code: "EBUSY" }
+							)
+						);
+						return;
+					}
+				}
+				if (from !== "/cache/index.pack") {
+					files.set(to, /** @type {Buffer[]} */ (files.get(from)));
+					files.delete(from);
+				}
+				callback(null);
+			}
+		});
+		const segment = Buffer.from("segment");
+		const middleware = new FileMiddleware(fs, "xxhash64");
+
+		const clock = jest.spyOn(Date, "now").mockReturnValue(0);
+		try {
+			await middleware.serialize(
+				[
+					SerializerMiddleware.createLazy(() => [segment], middleware, {
+						name: "0"
+					}),
+					Buffer.from("content")
+				],
+				{
+					filename: "/cache/index.pack",
+					extension: ".pack"
+				}
+			);
+
+			expect(attempts).toHaveLength(2);
+			expect(attempts[0]).toMatch(/^\/cache\/0\.pack_[0-9a-f]{6}$/);
+			expect(attempts[1]).toBe(attempts[0]);
+			expect(files.get("/cache/0.pack")).toEqual([
+				buildHeader([segment.length]),
+				segment
+			]);
+			expect(files.has("/cache/index.pack")).toBe(true);
+		} finally {
+			clock.mockRestore();
+		}
+	});
+
+	it("removes the temporary files when a content file cannot be renamed", async () => {
+		const files = /** @type {Map<string, Buffer[]>} */ (new Map());
+		const removed = /** @type {string[]} */ ([]);
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: (file) => {
+				files.set(String(file), []);
+				return new Writable({
+					write(_chunk, _encoding, callback) {
+						callback();
+					}
+				});
+			},
+			rename: (from, to, callback) => {
+				if (to === "/cache/0.pack") {
+					callback(
+						Object.assign(new Error("EPERM: operation not permitted"), {
+							code: "EPERM"
+						})
+					);
+					return;
+				}
+				const chunks = files.get(from);
+				if (chunks) {
+					files.set(to, chunks);
+					files.delete(from);
+				}
+				callback(null);
+			},
+			unlink: (file, callback) => {
+				removed.push(file);
+				files.delete(file);
+				callback(null);
+			}
+		});
+		const middleware = new FileMiddleware(fs, "xxhash64");
+
+		await expect(
+			middleware.serialize(
+				[
+					SerializerMiddleware.createLazy(
+						() => [Buffer.from("segment")],
+						middleware,
+						{
+							name: "0"
+						}
+					),
+					Buffer.from("content")
+				],
+				{
+					filename: "/cache/index.pack",
+					extension: ".pack"
+				}
+			)
+		).rejects.toThrow(/EPERM/);
+
+		expect(removed).toHaveLength(2);
+		expect(removed[0]).toMatch(/^\/cache\/0\.pack_[0-9a-f]{6}$/);
+		expect(removed[1]).toMatch(/^\/cache\/index\.pack_[0-9a-f]{6}$/);
+		expect([...files.keys()]).toEqual([]);
+	});
+
+	it("writes no file for an item that resolves after the store failed", async () => {
+		const written = /** @type {string[]} */ ([]);
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: (file) => {
+				written.push(String(file));
+				return new Writable({
+					write(_chunk, _encoding, callback) {
+						callback();
+					}
+				});
+			},
+			rename: (_from, _to, callback) => callback(null)
+		});
+		const middleware = new FileMiddleware(fs, "xxhash64");
+		const segment = Buffer.from("segment");
+		let resolveLate = () => {};
+		const lateContent = /** @type {Promise<Buffer[]>} */ (
+			new Promise((resolve) => {
+				resolveLate = () => resolve([segment]);
+			})
+		);
+		await expect(
+			middleware.serialize(
+				[
+					SerializerMiddleware.createLazy(() => lateContent, middleware, {
+						name: "0"
+					}),
+					SerializerMiddleware.createLazy(
+						() => Promise.reject(new Error("item could not be serialized")),
+						middleware,
+						{ name: "1" }
+					)
+				],
+				{
+					filename: "/cache/index.pack",
+					extension: ".pack"
+				}
+			)
+		).rejects.toThrow(/item could not be serialized/);
+
+		resolveLate();
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => setImmediate(resolve))
+		);
+
+		expect(written).toEqual([]);
 	});
 });
 
