@@ -13879,3 +13879,378 @@ describe("rotated bare string publication", () => {
 		}
 	}
 });
+
+describe("reduced calls with an owned sequence pair", () => {
+	const fixtureName =
+		"one-pass-minify-idempotence-should-print-bare-a-sequence-a-returned-read-was-set-to";
+	const setup = fixture("javascript", "minify-unread-literal-miss-runtime");
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should remove only the redundant sequence pair (${sourceType})`,
+			async () => {
+				const source = fixture("javascript", fixtureName);
+				const expected = (await behaviorOf(setup + source, moduleGoal))
+					.transcript;
+				expect(expected).toBe("g\nh\ng\nh\nthrew <number> 0");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const { code } = minifyOnePass(source, options);
+						expect(code).not.toContain("(g(),h())");
+						expect(code).toContain("throw g(),h()");
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(next).toBe(code);
+						for (const printed of [code, next]) {
+							expect(
+								(await behaviorOf(setup + printed, moduleGoal)).transcript
+							).toBe(expected);
+						}
+						const mapped =
+							/** @type {{ code: string, map: { mappings: string, sourcesContent: string[] } }} */ (
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								})
+							);
+						expect(mapped.code).toBe(code);
+						expect(mapped.map.sourcesContent).toEqual([source]);
+						const positions = decodeLine(mapped.map.mappings);
+						expect(positions.size).toBeGreaterThan(0);
+						for (const [generated, [line, column]] of positions) {
+							expect(generated).toBeGreaterThanOrEqual(0);
+							expect(generated).toBeLessThanOrEqual(code.length);
+							expect(line).toBe(0);
+							expect(column).toBeGreaterThanOrEqual(0);
+							expect(column).toBeLessThanOrEqual(source.length);
+						}
+					}
+				}
+			}
+		);
+		goalTest(
+			`should preserve operand grouping and receiver reads (${sourceType})`,
+			async () => {
+				for (const name of [
+					"minify-moved-function-returned-sequence",
+					"minify-behavior-es5-reference-receivers",
+					"minify-wrapper-argument-and-directive",
+					"minify-call-sequence-local-arguments",
+					"minify-repeated-missing-array-read-indirect-eval"
+				]) {
+					const source = fixture("javascript", name);
+					const expected = (await behaviorOf(source, moduleGoal)).transcript;
+					expect(typeof expected).toBe("string");
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const { code } = minifyOnePass(source, options);
+							expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+								expected
+							);
+							const next = minifyOnePass(code, {
+								...options,
+								mangle: false
+							}).code;
+							expect((await behaviorOf(next, moduleGoal)).transcript).toBe(
+								expected
+							);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+						}
+					}
+				}
+			}
+		);
+		goalTest(
+			`should preserve disabled-plan output behavior (${sourceType})`,
+			async () => {
+				const source = fixture("javascript", fixtureName);
+				const expected = (await behaviorOf(setup + source, moduleGoal))
+					.transcript;
+				expect(expected).toBe("g\nh\ng\nh\nthrew <number> 0");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						for (const compress of [
+							false,
+							{ defaults: false },
+							{ inline: false },
+							{ reduce_vars: false },
+							{ side_effects: false },
+							{ sequences: false },
+							{ conditionals: false },
+							{ evaluate: false }
+						]) {
+							const options = { sourceType, module, compress, mangle };
+							const { code } = minifyOnePass(source, options);
+							expect(
+								(await behaviorOf(setup + code, moduleGoal)).transcript
+							).toBe(expected);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+						}
+					}
+				}
+			}
+		);
+		goalTest(`should retain comment ownership (${sourceType})`, async () => {
+			const source = fixture(
+				"javascript",
+				"minify-negated-shared-exit-comment"
+			);
+			const expected = (await behaviorOf(source, moduleGoal)).transcript;
+			expect(typeof expected).toBe("string");
+			for (const module of [false, true]) {
+				/** @type {string[]} */
+				const comments = [];
+				/** @type {ProcessOptions} */
+				const options = {
+					sourceType,
+					module,
+					compress: {},
+					mangle: false,
+					format: {
+						comments: (_node, comment) => {
+							comments.push(comment.value);
+							return true;
+						}
+					}
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(code).toContain("keep");
+				const firstComments = comments.splice(0);
+				expect(firstComments.length).toBeGreaterThan(0);
+				expect((await behaviorOf(code, moduleGoal)).transcript).toBe(expected);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+				expect(comments).toEqual(firstComments);
+			}
+		});
+	}
+	it("should preserve script-only shadowed eval and assignment references", async () => {
+		const source = fixture("javascript", "minify-return-reference-values");
+		const expected = (await behaviorOf(source, false)).transcript;
+		expect(typeof expected).toBe("string");
+		for (const module of [false, true]) {
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("script"),
+					module,
+					compress: {},
+					mangle
+				};
+				const { code } = minifyOnePass(source, options);
+				expect((await behaviorOf(code, false)).transcript).toBe(expected);
+				const next = minifyOnePass(code, { ...options, mangle: false }).code;
+				expect((await behaviorOf(next, false)).transcript).toBe(expected);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	});
+});
+
+describe("owned infinity unary results", () => {
+	/**
+	 * @param {string} name a static guard beside the original fixture
+	 * @returns {string} the input
+	 */
+	const input = (name) =>
+		require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/one-pass-minify-of-statement-sequences-should-print-a-binary-expression-folding",
+				name
+			),
+			"utf8"
+		);
+
+	it("should close the original unary infinity second pass", () => {
+		const name =
+			"one-pass-minify-of-statement-sequences-should-print-a-binary-expression-folding";
+		const source = fixture("javascript", name);
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("f()/0,0,1/0,-1/0,(1/0).toLocaleString()");
+		expect(code).toContain("-2/0,(2/0).toLocaleString()");
+		expect(minifyOnePass(code, { ...options, mangle: false }).code).toBe(code);
+		expectGzipAtMost(code, 92);
+		const { invariantFindings } = require("../../helpers/syntaxInvariants");
+		expect(
+			invariantFindings(require("../../helpers/syntaxInvariants/javascript"), [
+				[name, source]
+			])
+		).toEqual([]);
+	});
+
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should emit the committed infinity result (${sourceType})`,
+			() => {
+				const source = input("unary-infinity-values.js");
+				const invoke = input("unary-infinity-invoke.js");
+				const expected = behaviorOf(
+					source + "\n" + invoke,
+					moduleGoal
+				).transcript;
+				expect(expected).toBe(
+					"-Infinity Infinity -Infinity -Infinity -Infinity"
+				);
+				for (const module of [false, true])
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							module,
+							mangle,
+							compress: { toplevel: true }
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(code).toContain(
+							"globalThis.infinityUnary=function(){return-1/0}"
+						);
+						expect(code).toContain(
+							"globalThis.infinityRawDivision=function(){return-1/0}"
+						);
+						expect(next).toBe(code);
+						expect(
+							behaviorOf(code + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							behaviorOf(next + "\n" + invoke, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							minifyOnePass(code, {
+								sourceType,
+								compress: false,
+								mangle: false
+							}).code
+						).toBe(code);
+					}
+			}
+		);
+		goalTest(
+			`should preserve infinity effects, native writes and options (${sourceType})`,
+			() => {
+				for (const name of [
+					"unary-infinity-effects.js",
+					"unary-infinity-native.js",
+					"unary-infinity-comments.js"
+				]) {
+					const source = input(name);
+					const expected = behaviorOf(source, moduleGoal).transcript;
+					expect(typeof expected).toBe("string");
+					for (const compress of [
+						{},
+						{ evaluate: false },
+						{ defaults: false },
+						{ keepInfinity: true },
+						{ ie8: true },
+						false
+					]) {
+						const options = {
+							sourceType,
+							module: !moduleGoal,
+							mangle: false,
+							compress,
+							format: { comments: /** @type {const} */ ("all") }
+						};
+						const { code } = minifyOnePass(source, options);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+						expect(behaviorOf(next, moduleGoal).transcript).toBe(expected);
+						if (name === "unary-infinity-comments.js")
+							for (const comment of [
+								"infinity-before",
+								"infinity-inner",
+								"infinity-after"
+							])
+								expect(code).toContain(comment);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "infinity.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+		goalTest(`should map the emitted infinity sign (${sourceType})`, () => {
+			const { SourceProcessor } = require("../../../lib/javascript/syntax");
+			const {
+				TraceMap,
+				originalPositionFor
+			} = require("@jridgewell/trace-mapping");
+			const source = input("unary-infinity-values.js");
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				sourceType,
+				module: !moduleGoal,
+				compress: {},
+				mangle: false
+			};
+			const mapped = new SourceProcessor().process(source, {
+				...options,
+				source: "infinity.js",
+				content: source
+			});
+			if (mapped.map === undefined) throw Error("missing infinity map");
+			const at = mapped.code.indexOf("-1/0");
+			expect(at).toBeGreaterThanOrEqual(0);
+			const expected = source
+				.slice(0, source.indexOf("-", source.indexOf("return")))
+				.split("\n");
+			const original = originalPositionFor(new TraceMap(mapped.map), {
+				line: 1,
+				column: at
+			});
+			expect(original.source).toBe("infinity.js");
+			expect(original.line).toBe(expected.length);
+			expect(original.column).toBe(expected[expected.length - 1].length);
+			expect(mapped.map.sourcesContent).toEqual([source]);
+			expect(new SourceProcessor().process(source, options).code).toBe(
+				mapped.code
+			);
+		});
+	}
+});

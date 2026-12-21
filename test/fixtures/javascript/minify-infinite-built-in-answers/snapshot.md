@@ -143,7 +143,7 @@ const a=3;const b=Math.max();console.log(Math.max(),Math.min(),Math.ceil(Infinit
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-const a=3,b=-1/0;console.log(-1/0,1/0,1/0,1/0),console.log(a/(-1/0),1/0,-(-1/0),"number"),console.log("Infinity","-Infinity",0),console.log(b,a/b,-1/0 in{"-Infinity":1});
+const a=3,b=-1/0;console.log(-1/0,1/0,1/0,1/0),console.log(a/(-1/0),1/0,1/0,"number"),console.log("Infinity","-Infinity",0),console.log(b,a/b,-1/0 in{"-Infinity":1});
 ```
 
 ## prints {"mode":"copy"}: code
