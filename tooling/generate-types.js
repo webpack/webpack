@@ -309,11 +309,11 @@ const getFullEscapedName = (symbol) => {
 		current = current.parent;
 		if (
 			current.escapedName === undefined ||
-			current.escapedName.toString() === "__global"
+			current.escapedName === "__global"
 		) {
 			break;
 		}
-		name = `${current.escapedName.toString()}.${name}`;
+		name = `${current.escapedName}.${name}`;
 	}
 	return name;
 };
@@ -945,7 +945,7 @@ const collectTypes = ({ program, checker, options }) => {
 				/** @type {BoundSourceFile} */ (source).symbol
 			);
 			if (!moduleSymbol.exports) throw new Error("Not a module namespace");
-			for (const [name, symbol] of moduleSymbol.exports.entries()) {
+			for (const [name, symbol] of moduleSymbol.exports) {
 				if (name === ts.InternalSymbolName.ExportEquals) continue;
 				const exportName = ts.unescapeLeadingUnderscores(name);
 				if (exportName.startsWith("_")) continue;
@@ -1058,7 +1058,7 @@ const collectTypes = ({ program, checker, options }) => {
 		if (isSourceFileModule(source)) {
 			const moduleSymbol = /** @type {ts.Symbol} */ (bound.symbol);
 			if (moduleSymbol && moduleSymbol.exports) {
-				for (const [name, symbol] of moduleSymbol.exports.entries()) {
+				for (const [name, symbol] of moduleSymbol.exports) {
 					map.set(symbol, ts.unescapeLeadingUnderscores(name));
 				}
 			}
@@ -1942,7 +1942,9 @@ const collectTypes = ({ program, checker, options }) => {
 					// the same declaration sat in the package's entry file.
 					if (verbose) {
 						console.log(
-							`${parseName(type).join(" ")} is exported with \`export =\` from ${
+							`${parseName(type).join(
+								" "
+							)} is exported with \`export =\` from ${
 								/** @type {ts.SourceFile} */ (externalSource).fileName
 							}, inlining it`
 						);
@@ -3194,7 +3196,11 @@ const generateDeclarations = ({
 					const reference = parsedCollectedTypes.get(t);
 					if (reference && reference.type === "reference") {
 						const args = reference.typeArgumentsWithoutDefaults;
-						return `${getCode(reference.target, typeArgs, "with type args")}${args.length === 0 ? "" : `<${args.map(getExtendsString).join(", ")}>`}`;
+						return `${getCode(reference.target, typeArgs, "with type args")}${
+							args.length === 0
+								? ""
+								: `<${args.map(getExtendsString).join(", ")}>`
+						}`;
 					}
 
 					// An object literal is rendered property-wise too, so `infer` in a
@@ -3264,7 +3270,9 @@ const generateDeclarations = ({
 					const augmentable = Boolean(parsed.augmentable && exposedType);
 					if (augmentable) augmentableVariables.add(variable);
 					const name = augmentable
-						? `${typeToVariable.get(/** @type {ts.Type} */ (exposedType))}.${variable}`
+						? `${typeToVariable.get(
+								/** @type {ts.Type} */ (exposedType)
+							)}.${variable}`
 						: variable;
 					queueDeclaration(type, variable, () => {
 						const typeArgs = new Set(parsed.typeParameters);
@@ -3275,9 +3283,15 @@ const generateDeclarations = ({
 											.map((t) => getCode(t, new Set(), "in type args"))
 											.join(", ")}>`
 									: ""
-							} = abstract new ${sigToString(parsed.constructors[0], typeArgs, "arrow")};`;
+							} = abstract new ${sigToString(
+								parsed.constructors[0],
+								typeArgs,
+								"arrow"
+							)};`;
 						}
-						return `${parsed.documentation}${augmentable ? "export" : "declare"} interface ${variable}${
+						return `${parsed.documentation}${
+							augmentable ? "export" : "declare"
+						} interface ${variable}${
 							parsed.typeParameters
 								? `<${parsed.typeParameters
 										.map((t) => getCode(t, new Set(), "in type args"))
@@ -3308,7 +3322,11 @@ const generateDeclarations = ({
 					return `(${sigToString(parsed.calls[0], typeArgs, "arrow")})`;
 				}
 				if (isAbstractConstructor(parsed)) {
-					return `(abstract new ${sigToString(parsed.constructors[0], typeArgs, "arrow")})`;
+					return `(abstract new ${sigToString(
+						parsed.constructors[0],
+						typeArgs,
+						"arrow"
+					)})`;
 				}
 				return `{ ${getInterfaceItems(type, parsed, typeArgs).join("; ")} }`;
 			}
@@ -3544,7 +3562,9 @@ const generateDeclarations = ({
 		const opening = `namespace ${namespace} {\n`;
 		if (!namespaceText || !namespaceText.includes(opening)) {
 			throw new Error(
-				`no namespace ${namespace} to declare ${[...augmentableVariables].join(", ")} in`
+				`no namespace ${namespace} to declare ${[...augmentableVariables].join(
+					", "
+				)} in`
 			);
 		}
 		augmentable.sort((a, b) => {

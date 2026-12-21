@@ -1243,7 +1243,7 @@ const collectBuiltInMembers = () => {
  */
 const oldestSupportedNode = () =>
 	/** @type {RegExpMatchArray} */ (
-		require("../package.json").engines.node.match(/\d+\.\d+\.\d+/)
+		/\d+\.\d+\.\d+/.exec(require("../package.json").engines.node)
 	)[0]
 		.split(".")
 		.map(Number);

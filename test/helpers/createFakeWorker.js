@@ -163,7 +163,7 @@ if (${options.type === "module"}) {
 } else {
 	scopedRequire(${JSON.stringify(
 		// `require` takes a path, not a file URL
-		isFileURL ? fileURLToPath(/** @type {string | URL} */ (file)) : file
+		isFileURL ? fileURLToPath(file) : file
 	)});
 }
 `;

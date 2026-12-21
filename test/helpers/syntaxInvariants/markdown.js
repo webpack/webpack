@@ -6,7 +6,9 @@
 "use strict";
 
 const { markdown } = require("webpack");
+
 const { SourceProcessor, parser } = markdown.syntax;
+
 const {
 	mdastDigest,
 	mdastFirstDiff,
@@ -23,9 +25,8 @@ const {
 	thrownText
 } = require("./relations");
 
-/** @typedef {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} MarkdownParseOptions */
-/** @typedef {import("../../../lib/markdown/syntax-parser").MarkdownPath} MarkdownPath */
-/** @typedef {import("./relations").Report} Report */
+/** @import { MarkdownParseOptions, MarkdownPath } from "../../../lib/markdown/syntax-parser.js" */
+/** @import { Report } from "./relations.js" */
 /** @typedef {MarkdownParseOptions & { mode?: "minify" | "beautify" | "copy" }} PresetOptions */
 
 const { A, Flag, NodeType, Part, checkedOf, parseMarkdown } = parser;
@@ -42,8 +43,9 @@ for (const [name, type] of Object.entries(
 	/** @type {Record<string, (typeof NodeType)[keyof typeof NodeType]>} */ (
 		NodeType
 	)
-))
+)) {
 	NODE_TYPE_NAMES[type] = name;
+}
 
 // Markdown's minify mode currently uses the same printer as beautify.
 /** @type {[string, PresetOptions][]} */
@@ -130,8 +132,9 @@ const markdownSpans = (source, options = {}) =>
 					/** @type {Record<string, (typeof NodeType)[keyof typeof NodeType]>} */ (
 						NodeType
 					)
-				))
+				)) {
 					visitors[type] = { enter, exit };
+				}
 				new SourceProcessor().use(visitors).process(source, options);
 			},
 			name: (path) => NODE_TYPE_NAMES[path.type()],
@@ -157,10 +160,11 @@ const selfContained = (node) => {
 	while (pending.length !== 0) {
 		const current = /** @type {number} */ (pending.pop());
 		const type = A.type(current);
-		if (type === NodeType.Definition) definitions.add(A.name(current));
-		else if (type === NodeType.FootnoteDefinition)
+		if (type === NodeType.Definition) {
+			definitions.add(A.name(current));
+		} else if (type === NodeType.FootnoteDefinition) {
 			footnotes.add(A.name(current));
-		else if (
+		} else if (
 			type === NodeType.LinkReference ||
 			type === NodeType.ImageReference
 		) {
@@ -168,8 +172,9 @@ const selfContained = (node) => {
 		} else if (type === NodeType.FootnoteReference) {
 			references.push([A.name(current), true]);
 		}
-		for (let i = 0; i < A.childCount(current); i++)
+		for (let i = 0; i < A.childCount(current); i++) {
 			pending.push(A.child(i, current));
+		}
 	}
 	return references.every(([name, footnote]) =>
 		(footnote ? footnotes : definitions).has(name)
@@ -248,8 +253,9 @@ const markdownPurityDigest = (source, options = {}) => {
 		/** @type {Record<string, (typeof NodeType)[keyof typeof NodeType]>} */ (
 			NodeType
 		)
-	))
+	)) {
 		visitors[type] = { enter: () => {}, exit: read };
+	}
 	new SourceProcessor().use(visitors).process(source, options);
 	digest.update(printerFor({ ...options, mode: "beautify" })(source));
 	return digest.hex();
@@ -284,8 +290,9 @@ const sweepRespellings = (print, source, printed, options = {}) => {
 		at = end;
 	}
 	mutated += source.slice(at);
-	if (markdownMeaning(mutated, options) !== markdownMeaning(source, options))
+	if (markdownMeaning(mutated, options) !== markdownMeaning(source, options)) {
 		return [];
+	}
 	try {
 		const again = print(mutated);
 		return again === printed

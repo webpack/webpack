@@ -59,34 +59,6 @@ const createTypeScriptProgram = (configName) => {
 	return ts.createProgram(fileNames, options);
 };
 
-/** @type {Map<string, ts.Program>} */
-const sharedPrograms = new Map();
-
-/**
- * Builds a config's program once per process, for checks that only read it.
- * @param {string} configName the config's filename, relative to the root
- * @returns {ts.Program} the program over every file that config includes
- */
-const getSharedTypeScriptProgram = (configName) => {
-	let program = sharedPrograms.get(configName);
-	if (!program) {
-		program = createTypeScriptProgram(configName);
-		sharedPrograms.set(configName, program);
-	}
-	return program;
-};
-
-/**
- * Drops every shared program, so the next check reads files written since.
- * @returns {void}
- */
-const forgetSharedTypeScriptPrograms = () => {
-	sharedPrograms.clear();
-};
-
-createTypeScriptProgram.forgetSharedTypeScriptPrograms =
-	forgetSharedTypeScriptPrograms;
-createTypeScriptProgram.getSharedTypeScriptProgram = getSharedTypeScriptProgram;
 createTypeScriptProgram.printDiagnostic = printDiagnostic;
 
 module.exports = createTypeScriptProgram;

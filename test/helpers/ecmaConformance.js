@@ -285,7 +285,9 @@ const checkEcmaConformance = ({ code, environment, sourceType = "script" }) => {
 		for (const [flag, matches] of SYNTAX) {
 			if (environment[flag] === false && matches(node, inFunction)) {
 				violations.push(
-					`${/** @type {SourceLocation} */ (node.loc).start.line}:${/** @type {SourceLocation} */ (node.loc).start.column} ${node.type} needs output.environment.${flag}`
+					`${/** @type {SourceLocation} */ (node.loc).start.line}:${
+						/** @type {SourceLocation} */ (node.loc).start.column
+					} ${node.type} needs output.environment.${flag}`
 				);
 			}
 		}
@@ -338,7 +340,7 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 							const environment = /** @type {Environment} */ (
 								compilation.options.output.environment
 							);
-							const sourceType = module === true ? "module" : "script";
+							const sourceType = module ? "module" : "script";
 							// Read here rather than from the stats: `name` is a property
 							// of the warning object and the stats factory drops it.
 							const asyncWarned = compilation.warnings.some(

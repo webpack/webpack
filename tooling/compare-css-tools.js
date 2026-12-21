@@ -930,7 +930,7 @@ const TOOLS = withPrintStages([
 		stage: "minify",
 		create: () => {
 			const swc = load("@swc/css");
-			return (css) => swc.minifySync(Buffer.from(css), {}).code.toString();
+			return (css) => swc.minifySync(Buffer.from(css), {}).code;
 		}
 	},
 	{

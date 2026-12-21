@@ -22,10 +22,12 @@ const normalizeNode = (node, bindings, reference) => {
 		node.type === "Atrule" &&
 		lower(node.name) !== "charset" &&
 		!/^(?:value|icss-import|icss-export)$/i.test(node.name)
-	)
+	) {
 		node.name = lower(node.name);
-	if (node.type === "Function" && !node.name.startsWith("--"))
+	}
+	if (node.type === "Function" && !node.name.startsWith("--")) {
 		node.name = lower(node.name);
+	}
 	if (
 		(node.type === "PseudoClassSelector" ||
 			node.type === "PseudoElementSelector") &&
@@ -37,17 +39,17 @@ const normalizeNode = (node, bindings, reference) => {
 			(node.name === "dir" || node.name === "lang") &&
 			node.children !== null
 		) {
-			for (const child of node.children)
+			for (const child of node.children) {
 				if (child.type === "Identifier") child.name = lower(child.name);
+			}
 		}
 	}
 	if (node.type === "Dimension") {
 		node.unit = lower(node.unit);
 		node.value = String(Number(node.value));
-	}
-	if (node.type === "Number" || node.type === "Percentage")
+	} else if (node.type === "Number" || node.type === "Percentage") {
 		node.value = String(Number(node.value));
-	if (node.type === "MediaQuery") {
+	} else if (node.type === "MediaQuery") {
 		const media =
 			/** @type {CssNode & { mediaType: string | null, modifier: string | null }} */ (
 				node
@@ -56,8 +58,9 @@ const normalizeNode = (node, bindings, reference) => {
 			media.mediaType !== null &&
 			!media.mediaType.startsWith("--") &&
 			!bindings.has(reference.ident.decode(media.mediaType))
-		)
+		) {
 			media.mediaType = lower(media.mediaType);
+		}
 		if (media.modifier !== null) media.modifier = lower(media.modifier);
 	}
 	if (node.type === "Feature" && !node.name.startsWith("--")) {
@@ -66,31 +69,37 @@ const normalizeNode = (node, bindings, reference) => {
 			node.value !== null &&
 			node.value.type === "Identifier" &&
 			!bindings.has(reference.ident.decode(node.value.name))
-		)
+		) {
 			node.value.name = lower(node.value.name);
+		}
 	}
 	if (node.type === "FeatureRange") {
-		for (const part of [node.left, node.middle, node.right])
+		for (const part of [node.left, node.middle, node.right]) {
 			if (
 				part !== null &&
 				part.type === "Identifier" &&
 				!part.name.startsWith("--") &&
 				!bindings.has(reference.ident.decode(part.name))
-			)
+			) {
 				part.name = lower(part.name);
-	}
-	if (node.type === "FeatureFunction") node.feature = lower(node.feature);
-	if (node.type === "Condition") {
-		for (const child of node.children)
+			}
+		}
+	} else if (node.type === "FeatureFunction") {
+		node.feature = lower(node.feature);
+	} else if (node.type === "Condition") {
+		for (const child of node.children) {
 			if (
 				child.type === "Identifier" &&
 				!bindings.has(reference.ident.decode(child.name)) &&
 				/^(?:and|or|not)$/i.test(child.name)
-			)
+			) {
 				child.name = lower(child.name);
+			}
+		}
 	}
-	if (node.type === "AttributeSelector" && node.flags !== null)
+	if (node.type === "AttributeSelector" && node.flags !== null) {
 		node.flags = lower(node.flags);
+	}
 };
 
 /**
@@ -106,8 +115,9 @@ const moduleTokens = (reference, source) => {
 		if (
 			type !== reference.tokenTypes.WhiteSpace &&
 			type !== reference.tokenTypes.Comment
-		)
+		) {
 			tokens.push({ type, text: source.slice(start, end) });
+		}
 	});
 	return tokens;
 };
@@ -124,8 +134,9 @@ const moduleRuleName = (reference, node) => {
 		const selectors = node.prelude.children.toArray();
 		if (selectors.length !== 1 || selectors[0].type !== "Selector") return "";
 		const parts = selectors[0].children.toArray();
-		if (parts.length !== 1 || parts[0].type !== "PseudoClassSelector")
+		if (parts.length !== 1 || parts[0].type !== "PseudoClassSelector") {
 			return "";
+		}
 		const pseudo = parts[0];
 		const name = lower(reference.ident.decode(pseudo.name));
 		return (name === "import" && pseudo.children !== null) ||
@@ -141,19 +152,21 @@ const moduleRuleName = (reference, node) => {
 		tokens.length === 2 &&
 		tokens[1].type === tokenTypes.Ident &&
 		lower(reference.ident.decode(tokens[1].text)) === "export"
-	)
+	) {
 		return "export";
+	}
 	if (
 		tokens[1].type !== tokenTypes.Function ||
 		lower(reference.ident.decode(tokens[1].text.slice(0, -1))) !== "import"
-	)
+	) {
 		return "";
+	}
 	let depth = 0;
 	for (let i = 1; i < tokens.length; i++) {
 		const { type } = tokens[i];
-		if (type === tokenTypes.Function || type === tokenTypes.LeftParenthesis)
+		if (type === tokenTypes.Function || type === tokenTypes.LeftParenthesis) {
 			depth++;
-		else if (type === tokenTypes.RightParenthesis) {
+		} else if (type === tokenTypes.RightParenthesis) {
 			depth--;
 			if (depth === 0 && i !== tokens.length - 1) return "";
 		}
@@ -177,16 +190,18 @@ const moduleBindings = (reference, ast) => {
 		if (role !== "") rules.add(node);
 		if (role === "import" && node.type === "Rule") {
 			for (const declaration of node.block.children) {
-				if (declaration.type === "Declaration")
+				if (declaration.type === "Declaration") {
 					bindings.add(reference.ident.decode(declaration.property));
+				}
 			}
 		}
 		if (
 			node.type !== "Atrule" ||
 			lower(node.name) !== "value" ||
 			node.prelude === null
-		)
+		) {
 			return;
+		}
 		const source = reference.generate(node.prelude);
 		const { tokenTypes } = reference;
 		const tokens = moduleTokens(reference, source);
@@ -210,8 +225,9 @@ const moduleBindings = (reference, ast) => {
 			} else if (token.type === tokenTypes.Ident) {
 				const word = lower(reference.ident.decode(token.text));
 				if (depth === 0 && word === "from" && name !== "" && !alias) break;
-				if (word === "as" && name !== "") alias = true;
-				else if (!colon && (name === "" || alias)) {
+				if (word === "as" && name !== "") {
+					alias = true;
+				} else if (!colon && (name === "" || alias)) {
 					name = token.text;
 					alias = false;
 				}
@@ -324,9 +340,10 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 				!inIcss &&
 				!protectedValue &&
 				/^[\da-f]{3,8}$/i.test(node.value) &&
-				!stack.some((parent) => parent.type === "Function")
-			)
+				stack.every((parent) => parent.type !== "Function")
+			) {
 				colors.add(node);
+			}
 			const ruleIndex = stack.map((parent) => parent.type).lastIndexOf("Rule");
 			const atIndex = stack.map((parent) => parent.type).lastIndexOf("Atrule");
 			const atRule = atIndex === -1 ? undefined : stack[atIndex];
@@ -345,8 +362,9 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 				atRule.type === "Atrule" &&
 				/(?:^|-)keyframes$/i.test(atRule.name) &&
 				/^(?:from|to)$/i.test(node.name)
-			)
+			) {
 				keyframes.add(node);
+			}
 			if (
 				node.type === "Declaration" &&
 				!inIcss &&
@@ -363,8 +381,9 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 						if (
 							part.type === "Identifier" &&
 							/^(?:auto|span)$/i.test(part.name)
-						)
+						) {
 							keywords.add(part);
+						}
 					}
 				}
 				if (
@@ -385,8 +404,9 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 				const propertyGrammar =
 					!descriptor ||
 					(match.error !== null && match.error.name === "SyntaxReferenceError");
-				if (descriptor && propertyGrammar)
+				if (descriptor && propertyGrammar) {
 					match = reference.lexer.matchProperty(node.property, node.value);
+				}
 				if (match.matched !== null) {
 					reference.walk(node.value, (value) => {
 						if (
@@ -396,10 +416,12 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 									!reference.ident.decode(value.name).startsWith("--")) ||
 								(!reference.ident.decode(value.name).startsWith("--") &&
 									match.isType(value, "single-transition-property")))
-						)
+						) {
 							keywords.add(value);
-						if (value.type === "Hash" && match.isType(value, "color"))
+						}
+						if (value.type === "Hash" && match.isType(value, "color")) {
 							colors.add(value);
+						}
 					});
 				} else if (
 					propertyGrammar &&
@@ -415,8 +437,9 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 								bindings.has(reference.ident.decode(value.name))) ||
 							(value.type === "Function" &&
 								/^(?:var|env|attr)$/i.test(value.name))
-						)
+						) {
 							raw = true;
+						}
 					});
 					if (!raw) invalid.add(node);
 				}
@@ -428,13 +451,16 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 				reference.lexer.getType(`${lower(node.name)}()`) !== null
 			) {
 				const match = reference.lexer.matchType(`${lower(node.name)}()`, node);
-				if (match.matched !== null)
+				if (match.matched !== null) {
 					reference.walk(node, (value) => {
-						if (value.type === "Identifier" && match.isKeyword(value))
+						if (value.type === "Identifier" && match.isKeyword(value)) {
 							keywords.add(value);
-						if (value.type === "Hash" && match.isType(value, "color"))
+						}
+						if (value.type === "Hash" && match.isType(value, "color")) {
 							colors.add(value);
+						}
 					});
+				}
 			}
 			stack.push(node);
 		},
@@ -459,10 +485,12 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 								part.type === "Declaration" ||
 								part.type === "Rule" ||
 								part.type === "Atrule"
-							)
+							) {
 								structured = true;
-							if (part.type === "Raw" && part.value.trim() === raw)
+							}
+							if (part.type === "Raw" && part.value.trim() === raw) {
 								complete = false;
+							}
 						});
 						if (structured && complete) {
 							node.value = canonicalMeaning(reference, raw, entry);
@@ -476,20 +504,25 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 			if (node.value.trim().replace(/;$/, "") === raw) node.value = raw;
 		}
 		if (opaque.has(node)) return;
-		if (node.type === "Identifier" && keywords.has(node))
+		if (node.type === "Identifier" && keywords.has(node)) {
 			node.name = lower(reference.ident.decode(node.name));
-		if (node.type === "Hash" && colors.has(node))
+		}
+		if (node.type === "Hash" && colors.has(node)) {
 			node.value = lower(node.value);
-		if (node.type === "Declaration" && !node.property.startsWith("--"))
+		}
+		if (node.type === "Declaration" && !node.property.startsWith("--")) {
 			node.property = lower(node.property);
-		if (node.type === "TypeSelector" && keyframes.has(node))
+		}
+		if (node.type === "TypeSelector" && keyframes.has(node)) {
 			node.name = lower(node.name);
+		}
 		if (
 			node.type === "Nth" &&
 			node.nth.type === "Identifier" &&
 			/^(?:odd|even)$/i.test(node.nth.name)
-		)
+		) {
 			node.nth.name = lower(node.nth.name);
+		}
 		if (
 			node.type === "AttributeSelector" &&
 			node.value !== null &&
@@ -502,12 +535,13 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 			};
 		}
 		normalizeNode(node, bindings, reference);
-		if (node.type === "Declaration" && invalid.has(node))
+		if (node.type === "Declaration" && invalid.has(node)) {
 			node.value = {
 				type: "Raw",
 				loc: null,
 				value: "<invalid-known-property>"
 			};
+		}
 		if (node.type === "Declaration" && typeof node.important === "string") {
 			node.important = false;
 			node.value = { type: "Raw", loc: null, value: "<invalid-importance>" };

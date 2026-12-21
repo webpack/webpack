@@ -99,7 +99,9 @@ const checkoutFor = (source) =>
 	path.join(
 		ROOT,
 		"node_modules/.cache",
-		`${source.repository.slice(source.repository.lastIndexOf("/") + 1)}-${source.revision}`
+		`${source.repository.slice(source.repository.lastIndexOf("/") + 1)}-${
+			source.revision
+		}`
 	);
 
 /**
@@ -222,9 +224,8 @@ const renderMarkdownCorpus = (corpus) =>
  * @returns {MarkdownCorpus} every recorded example and its provenance
  */
 const loadMarkdownCorpus = () => {
-	const corpus = /** @type {MarkdownCorpus} */ (
-		JSON.parse(fs.readFileSync(CORPUS_FILE, "utf8"))
-	);
+	/** @type {MarkdownCorpus} */
+	const corpus = JSON.parse(fs.readFileSync(CORPUS_FILE, "utf8"));
 	if (
 		JSON.stringify(corpus.sources) !== JSON.stringify(SOURCES) ||
 		corpus.transform !== TRANSFORM ||

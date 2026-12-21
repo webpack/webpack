@@ -1,3 +1,5 @@
+import crypto from "crypto";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -5,6 +7,8 @@ import config, { monomorphicCache } from "eslint-config-webpack";
 import configs from "eslint-config-webpack/configs.js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Reads one config out of `eslint-config-webpack`, failing with the reason when
@@ -25,6 +29,93 @@ function getSharedConfig(name) {
 	return sharedConfig;
 }
 
+/**
+ * Hashes every source the typed projects can read a type from, and the lockfile for the dependencies' types.
+ * A typed rule's result in one file depends on types in others, which `eslint --cache` alone would not notice.
+ * @returns {string} the hash, which changes whenever any of those files does
+ */
+function hashTypedSources() {
+	const hash = crypto.createHash("sha256");
+	/**
+	 * @param {string} file a file, relative to the root
+	 * @returns {void}
+	 */
+	const add = (file) => {
+		hash.update(`${file}\0`);
+		hash.update(fs.readFileSync(path.join(root, file)));
+	};
+	for (const file of fs.readdirSync(root).sort()) {
+		if (
+			/^(?:tsconfig.*\.json|.*\.d\.ts|package\.json|yarn\.lock)$/.test(file)
+		) {
+			add(file);
+		}
+	}
+	for (const directory of [
+		"bin",
+		"declarations",
+		"examples",
+		"lib",
+		"schemas",
+		"setup",
+		"test/fixtures/markdown/_shared",
+		"test/harness",
+		"test/helpers",
+		"tooling"
+	]) {
+		for (const file of fs
+			.readdirSync(path.join(root, directory), { recursive: true })
+			.map((name) => path.join(directory, String(name)))
+			.sort()) {
+			if (
+				/\.(?:[cm]?js|ts|json)$/.test(file) &&
+				!/(?:^|[/\\])node_modules[/\\]/.test(file) &&
+				// An example's other files are its sources and outputs, which no config types
+				(!file.startsWith("examples") ||
+					/(?:^examples[/\\][^/\\]+|[/\\]internals[/\\].+|[/\\](?:webpack\.config|test\.filter)\.[cm]?js)$/.test(
+						file
+					)) &&
+				fs.statSync(path.join(root, file)).isFile()
+			) {
+				add(file);
+			}
+		}
+	}
+	return hash.digest("hex");
+}
+
+const typedSourcesHash = hashTypedSources();
+
+/**
+ * Lints files with the types of a TypeScript project, for the rules that need them.
+ * @param {string} project the `tsconfig` file that types the files
+ * @param {string[]} files patterns of the files it types
+ * @returns {import("eslint").Linter.Config} the config for those files
+ */
+function typedConfig(project, files) {
+	return {
+		files,
+		// ESLint reuses a cached result only for an unchanged config
+		settings: { typedSourcesHash },
+		languageOptions: {
+			parser: tseslint.parser,
+			parserOptions: {
+				project,
+				tsconfigRootDir: root,
+				// WHY: CommonJS top-level bindings live in the module wrapper's scope;
+				// without it they would shadow globals such as `Cache` and `crypto`
+				ecmaFeatures: { globalReturn: true }
+			}
+		},
+		rules: {
+			"webpack/no-unnecessary-type-assertion": "error",
+			// WORKAROUND(eslint-plugin-unicorn): it types a key as written before its
+			// JSDoc cast, so `[/** @type {number} */ (node)]` reads as an object key
+			"unicorn/no-unsafe-property-key": "off"
+		}
+	};
+}
+
 export default defineConfig([
 	globalIgnores([
 		// Ignore some test files
@@ -41,6 +132,7 @@ export default defineConfig([
 		"!test/**/deprecations.js",
 		"!test/**/infrastructure-log.js",
 		"!test/helpers/*.*",
+		"!test/helpers/syntaxInvariants/*.js",
 		"!test/templates/*.js",
 		"!test/specCases/*.js",
 		"!test/benchmarkCases/**/*.mjs",
@@ -72,9 +164,6 @@ export default defineConfig([
 
 		// Ignore precompiled schemas
 		"schemas/**/*.check.js",
-
-		// Auto generation
-		"lib/sharing/semver.js",
 
 		// Ignore some examples files
 		"examples/**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,md}",
@@ -129,6 +218,46 @@ export default defineConfig([
 	getSharedConfig("webpack/special"),
 	getSharedConfig("webpack/schemas"),
 	getSharedConfig("webpack/comments"),
+	typedConfig("./tsconfig.json", [
+		// The JavaScript it checks, so the cast rules see every file it types
+		"bin/*.js",
+		"lib/**/*.js",
+		"tooling/**/*.js",
+		"setup/**/*.js",
+		"examples/*.js",
+		"examples/**/webpack.config.{js,cjs,mjs}",
+		"examples/**/test.filter.js",
+		"examples/**/internals/*.{js,mjs}"
+	]),
+	typedConfig("./tsconfig.types.test.json", ["test/helpers/**/*.js"]),
+	{
+		files: ["lib/sharing/semver.js"],
+		rules: {
+			// WHY: `tooling/generate-runtime-code.js` minifies these functions into
+			// emitted runtime code, written in ES5 and kept short: `var`, `==`,
+			// `apply` and function expressions. Holey arrays are the range format.
+			"no-var": "off",
+			eqeqeq: "off",
+			"block-scoped-var": "off",
+			"no-redeclare": "off",
+			"no-implicit-coercion": "off",
+			"no-sparse-arrays": "off",
+			"no-lonely-if": "off",
+			"prefer-spread": "off",
+			"prefer-template": "off",
+			"prefer-arrow-callback": "off",
+			"func-style": "off",
+			"func-names": "off",
+			// Each export sits by its function, and each runtime code export in the
+			// `//#region` the generator finds it by
+			"import-x/order": "off",
+			"@stylistic/spaced-comment": [
+				"error",
+				"always",
+				{ line: { markers: ["#region", "#endregion"] } }
+			]
+		}
+	},
 	{
 		files: [
 			"lib/css/data.js",
@@ -306,7 +435,10 @@ export default defineConfig([
 		languageOptions: { ecmaVersion: 2020 }
 	},
 	{
-		files: ["test/helpers/markdownFuzz.js"],
+		files: [
+			"test/helpers/markdownFuzz.js",
+			"test/helpers/syntaxInvariants/markdown.js"
+		],
 		settings: { "import-x/core-modules": ["webpack"] }
 	},
 	{
@@ -315,6 +447,7 @@ export default defineConfig([
 		// `page.evaluate`.
 		files: [
 			"test/helpers/syntaxEquivalence.js",
+			"test/helpers/syntaxInvariants/behavior.js",
 			"tooling/measure-color-agreement.js"
 		],
 		languageOptions: {
@@ -403,5 +536,5 @@ export default defineConfig([
 		}
 	},
 	// Last: `eslint --cache` lints a subclass again when a parent class changes
-	...monomorphicCache({ cwd: path.dirname(fileURLToPath(import.meta.url)) })
+	...monomorphicCache({ cwd: root })
 ]);

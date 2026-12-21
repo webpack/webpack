@@ -308,7 +308,8 @@ const checkAnalyzableConformance = (compilation) => {
 	// Only ESM output claims to be analyzable, and a build that errored emits
 	// whatever it got to rather than what it would have written out.
 	if (!outputOptions.module || compilation.errors.length > 0) return [];
-	const root = /** @type {string} */ (outputOptions.path);
+	/** @type {string} */
+	const root = outputOptions.path;
 	/** @type {Set<string>} */
 	const assets = new Set(Object.keys(compilation.assets));
 	// Only what a chunk was written to: an asset a plugin copied in belongs to no
@@ -400,7 +401,9 @@ const checkAnalyzableConformance = (compilation) => {
 		.sort();
 	if (unexplained.length > 0) {
 		findings.push(
-			`no literal specifier reaches ${unexplained.join(", ")}, and nothing was recorded about why`
+			`no literal specifier reaches ${unexplained.join(
+				", "
+			)}, and nothing was recorded about why`
 		);
 	}
 	return findings;

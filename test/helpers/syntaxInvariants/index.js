@@ -20,8 +20,8 @@ const {
 	scalingRelation
 } = require("./relations");
 
-/** @typedef {import("../fixture").FixtureEntry} FixtureEntry */
-/** @typedef {import("./relations").Report} Report */
+/** @import { FixtureEntry } from "../fixture.js" */
+/** @import { Report } from "./relations.js" */
 
 /**
  * One preset's printer for one source.
@@ -83,7 +83,11 @@ const invariantFindings = (syntax, sources) => {
 		if (reports === null) return;
 		for (const report of reports) {
 			const relation = `cut ${report.relation}`;
-			findings.push({ label, preset: "parse", report: { ...report, relation } });
+			findings.push({
+				label,
+				preset: "parse",
+				report: { ...report, relation }
+			});
 		}
 	};
 	/**
@@ -93,34 +97,38 @@ const invariantFindings = (syntax, sources) => {
 	 * @returns {{ printer: InvariantPrinter, printed: string | null }[]} each preset's output
 	 */
 	const print = (label, source, large = false) =>
-		syntax.printers(source).filter(
-			({ name }, index) => !large || index === 0 || name === "beautify" || name === "copy"
-		).map((printer) => {
-			/** @type {ThrownValue} */
-			let overflow;
-			/**
-			 * @param {(text: string) => string} read a print
-			 * @returns {(text: string) => string} it, noting where it runs out of stack
-			 */
-			const noting = (read) => (text) => {
-				try {
-					return read(text);
-				} catch (err) {
-					if (isStackOverflow(err)) overflow = err;
-					throw err;
-				}
-			};
-			const { printed, reports } = idempotence({
-				...printer,
-				minify: noting(printer.minify),
-				reprint: noting(printer.reprint || printer.minify),
-				source
+		syntax
+			.printers(source)
+			.filter(
+				({ name }, index) =>
+					!large || index === 0 || name === "beautify" || name === "copy"
+			)
+			.map((printer) => {
+				/** @type {ThrownValue} */
+				let overflow;
+				/**
+				 * @param {(text: string) => string} read a print
+				 * @returns {(text: string) => string} it, noting where it runs out of stack
+				 */
+				const noting = (read) => (text) => {
+					try {
+						return read(text);
+					} catch (err) {
+						if (isStackOverflow(err)) overflow = err;
+						throw err;
+					}
+				};
+				const { printed, reports } = idempotence({
+					...printer,
+					minify: noting(printer.minify),
+					reprint: noting(printer.reprint || printer.minify),
+					source
+				});
+				// Not a finding: `unlessOverflow` drops the source's relations.
+				if (overflow !== undefined) throw overflow;
+				add(label, printer.name, reports);
+				return { printer, printed };
 			});
-			// Not a finding: `unlessOverflow` drops the source's relations.
-			if (overflow !== undefined) throw overflow;
-			add(label, printer.name, reports);
-			return { printer, printed };
-		});
 	for (const [label, source] of sources) {
 		const large = source.length > INVARIANT_BUDGET;
 		const before = findings.length;
@@ -128,7 +136,9 @@ const invariantFindings = (syntax, sources) => {
 			add(label, "parse", syntax.spans(source));
 			if (!large) add(label, "parse", syntax.slices(source));
 			const outputs = print(label, source, large);
-			for (const { printer, printed } of large ? outputs.slice(0, 1) : outputs) {
+			for (const { printer, printed } of large
+				? outputs.slice(0, 1)
+				: outputs) {
 				if (printer.keeps !== undefined && printed !== null) {
 					add(label, printer.name, printer.keeps(source, printed));
 				}
@@ -163,7 +173,9 @@ const invariantFindings = (syntax, sources) => {
 				digest: () => unlessOverflow(() => syntax.digest(source))
 			}))
 	);
-	for (const report of reports) findings.push({ label: report.repro.trim(), preset: "parse", report });
+	for (const report of reports) {
+		findings.push({ label: report.repro.trim(), preset: "parse", report });
+	}
 	return findings;
 };
 

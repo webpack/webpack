@@ -105,8 +105,8 @@ const files = ["lib/sharing/semver.js"];
 				`
 //#region runtime code: ${name}
 /**
- * @param {RuntimeTemplate} runtimeTemplate
- * @returns {string}
+ * @param {RuntimeTemplate} runtimeTemplate the runtime template of the output
+ * @returns {string} the runtime code of the function
  */
 module.exports.${name}RuntimeCode = runtimeTemplate => \`var ${name} = \${runtimeTemplate.basicFunction("${args}", [
 	"// see webpack/${file} for original code",

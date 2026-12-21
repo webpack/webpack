@@ -52,7 +52,11 @@ const markdownDifference = (reference, source, options) => {
 		if (actual.html !== expected.html) {
 			return {
 				finding: `HTML in ${mode}`,
-				message: `Printed: ${JSON.stringify(code)}\nExpected HTML: ${JSON.stringify(expected.html)}\nActual HTML: ${JSON.stringify(actual.html)}`
+				message: `Printed: ${JSON.stringify(
+					code
+				)}\nExpected HTML: ${JSON.stringify(
+					expected.html
+				)}\nActual HTML: ${JSON.stringify(actual.html)}`
 			};
 		}
 	}
@@ -117,15 +121,20 @@ const fuzzMarkdown = (reference, dialect) => {
 		named.add(finding);
 		reports.push({
 			finding: `${dialect}: ${finding}`,
-			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} FUZZ_FINDINGS=${most} yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=${dialect}\nShrink path: ${result.counterexamplePath}\n\nOriginal input (JSON):\n${JSON.stringify(originalSource === undefined ? source : originalSource)}\n\nMinimized input (JSON):\n${JSON.stringify(source)}\n\n${message}`
+			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} FUZZ_FINDINGS=${most} yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=${dialect}\nShrink path: ${
+				result.counterexamplePath
+			}\n\nOriginal input (JSON):\n${JSON.stringify(
+				originalSource === undefined ? source : originalSource
+			)}\n\nMinimized input (JSON):\n${JSON.stringify(source)}\n\n${message}`
 		});
 	}
 	if (reports.length === 0) return;
 	if (process.env.FUZZ_REPORT) {
 		const file = process.env.FUZZ_REPORT;
-		const previous = /** @type {MarkdownFuzzReport[]} */ (
-			fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : []
-		);
+		/** @type {MarkdownFuzzReport[]} */
+		const previous = fs.existsSync(file)
+			? JSON.parse(fs.readFileSync(file, "utf8"))
+			: [];
 		fs.writeFileSync(file, JSON.stringify([...previous, ...reports]));
 	}
 	throw new Error(

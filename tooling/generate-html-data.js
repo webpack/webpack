@@ -65,7 +65,7 @@ const svgInheritedInitialValues = () => {
 		"font-weight"
 	].map((name) => {
 		const property = properties[name];
-		if (!property || property.inherited !== true) {
+		if (!property || !property.inherited) {
 			throw new Error(`${name} is no inherited property in mdn-data`);
 		}
 		const initial = name === "stroke" ? "" : String(property.initial);
@@ -2903,7 +2903,15 @@ const parserTable = ([name, kind, doc, items]) => {
 						: kind === "array"
 							? "string[]"
 							: "Record<string, string>";
-	return `/**\n * ${doc}\n * @type {${type}}\n */\n${name === "SVG_EDITOR_NAMESPACES" ? "/* eslint-disable unicorn/prefer-https -- These are literal namespace identifiers. */\n" : ""}const ${name} = ${value};\n${name === "SVG_EDITOR_NAMESPACES" ? "/* eslint-enable unicorn/prefer-https */\n" : ""}`;
+	return `/**\n * ${doc}\n * @type {${type}}\n */\n${
+		name === "SVG_EDITOR_NAMESPACES"
+			? "/* eslint-disable unicorn/prefer-https -- These are literal namespace identifiers. */\n"
+			: ""
+	}const ${name} = ${value};\n${
+		name === "SVG_EDITOR_NAMESPACES"
+			? "/* eslint-enable unicorn/prefer-https */\n"
+			: ""
+	}`;
 };
 
 // WHY: The §13.1.2.4 optional-tag conditions and the value grammars below are prose
@@ -2960,14 +2968,18 @@ const source = `/*
  * Element names defined by the HTML specification, including obsolete ones.
  * @type {Set<string>}
  */
-const HTML_ELEMENTS = ${setLiteral(htmlElements.elements.map((element) => element.name))};
+const HTML_ELEMENTS = ${setLiteral(
+	htmlElements.elements.map((element) => element.name)
+)};
 
 /**
  * Known HTML attribute names and their element scopes, from reflection and
  * the content attributes without a reflecting member.
  * @type {Map<string, Set<string> | null>}
  */
-const HTML_ATTRIBUTES = ${mapLiteral([...attributes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))};
+const HTML_ATTRIBUTES = ${mapLiteral(
+	[...attributes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+)};
 
 /**
  * An "adjust … name" table: each name under the lowercase spelling the tokenizer
@@ -3162,7 +3174,10 @@ const entityLiteral = (map) =>
 	`{${Object.keys(map)
 		.map(
 			(name) =>
-				`${toJsStringLiteral(name)}:${toJsStringLiteral(map[name]).replace(/\u00A0/g, "\\u{A0}")}`
+				`${toJsStringLiteral(name)}:${toJsStringLiteral(map[name]).replace(
+					/\u00A0/g,
+					"\\u{A0}"
+				)}`
 		)
 		.join(",")}}`;
 

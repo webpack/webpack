@@ -7,7 +7,7 @@
 
 const { INVARIANT_BUDGET } = require("../fixture");
 
-/** @typedef {import("./relations").Report} Report */
+/** @import { Report } from "./relations.js" */
 
 /**
  * A browser that renders a source and its print alike, for the `behavior`
@@ -36,8 +36,10 @@ const compareSvgRenders = async ({ before, after, size, tolerance }) => {
 	 * @returns {Element | null} its root where it is an SVG document
 	 */
 	const rootOf = (text) => {
-		const root = new DOMParser().parseFromString(text, "image/svg+xml")
-			.documentElement;
+		const root = new DOMParser().parseFromString(
+			text,
+			"image/svg+xml"
+		).documentElement;
 		return root.namespaceURI === SVG && root.localName === "svg" ? root : null;
 	};
 	/**
@@ -78,10 +80,7 @@ const compareSvgRenders = async ({ before, after, size, tolerance }) => {
 	]);
 	if (drawn === null || redrawn === null) {
 		if (drawn !== redrawn) out.push("one of the two draws nothing");
-	} else if (
-		drawn.width !== redrawn.width ||
-		drawn.height !== redrawn.height
-	) {
+	} else if (drawn.width !== redrawn.width || drawn.height !== redrawn.height) {
 		// Both are scaled onto one canvas, so a size moved alone draws alike there.
 		out.push(
 			`draws at ${drawn.width}x${drawn.height} -> ${redrawn.width}x${redrawn.height}`
@@ -114,7 +113,11 @@ const compareSvgRenders = async ({ before, after, size, tolerance }) => {
 		if (moved > 0) {
 			const pixel = first / 4;
 			out.push(
-				`${moved} pixels draw otherwise, first at ${pixel % size},${Math.floor(pixel / size)}: ${mine.slice(first, first + 4).join(",")} -> ${theirs.slice(first, first + 4).join(",")}`
+				`${moved} pixels draw otherwise, first at ${pixel % size},${Math.floor(
+					pixel / size
+				)}: ${mine.slice(first, first + 4).join(",")} -> ${theirs
+					.slice(first, first + 4)
+					.join(",")}`
 			);
 		}
 	}
@@ -140,6 +143,7 @@ const renderBehavior = (lang) => {
 	/** @returns {Promise<import("playwright-core").Page>} the page the helpers are installed in */
 	const open = async () => {
 		if (page !== undefined) return page;
+
 		const { GENERIC_FONT_FAMILIES } = require("../../../lib/css/data");
 		const { POLICED_PAGE, installHelpers } = require("../syntaxEquivalence");
 
@@ -156,6 +160,7 @@ const renderBehavior = (lang) => {
 			// An XML source owes an SVG root first, so a marked document no browser
 			// draws fails even where its print is unchanged.
 			if (printed === source && lang !== "xml") return [];
+
 			const {
 				RENDER_WIDTHS,
 				cascadeLines,

@@ -5,12 +5,12 @@
 
 "use strict";
 
-const vm = require("vm");
 const { promiseHooks } = require("v8");
+const vm = require("vm");
 const { parse: acornParse } = require("acorn");
+const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
 const { estree } = require("../javascriptParse");
-const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const {
 	cutsAt,
 	firstDifference,
@@ -508,6 +508,7 @@ const PRESETS = [
  */
 const minifyOnePass = (code, options) => {
 	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+
 	const { mode, ...given } = options;
 	const sourceType = options.module ? "module" : "script";
 	if (mode === "copy") {
@@ -518,7 +519,8 @@ const minifyOnePass = (code, options) => {
 		mangle: true,
 		...given,
 		sourceType,
-		mode: mode ||
+		mode:
+			mode ||
 			(options.format && options.format.beautify ? "beautify" : "minify")
 	});
 };
@@ -542,7 +544,12 @@ const printerFor = (minifySync, options, module) => {
 		minifySync(code, { ...JSON.parse(JSON.stringify(given)), module }).code;
 	return {
 		minify: pass(options),
-		reprint: pass({ compress: false, mangle: false, format: options.format, mode: options.mode })
+		reprint: pass({
+			compress: false,
+			mangle: false,
+			format: options.format,
+			mode: options.mode
+		})
 	};
 };
 
@@ -566,9 +573,7 @@ const tokensOf = (code, module) => {
 		return tokens.map((token) => ({
 			label: token.type.label,
 			// acorn's types leave out the `value` every token carries.
-			value: String(
-				/** @type {Token & { value: TokenValue }} */ (token).value
-			),
+			value: String(/** @type {Token & { value: TokenValue }} */ (token).value),
 			start: token.start,
 			end: token.end
 		}));
@@ -686,10 +691,13 @@ const asEscaped = (text) => {
 		const character = text[at];
 		if (character === "\\") {
 			const next = text[at + 1];
-			if (next === "x") at += 3;
-			else if (next === "u") {
+			if (next === "x") {
+				at += 3;
+			} else if (next === "u") {
 				at = text[at + 2] === "{" ? text.indexOf("}", at) : at + 5;
-			} else at++;
+			} else {
+				at++;
+			}
 			continue;
 		}
 		if (/[A-Za-z]/.test(character)) {
@@ -742,8 +750,8 @@ const disjointGroups = (respellings, sites) => {
 	const groups = [];
 	for (const respelling of respellings) {
 		const written = sites.filter((site) => respelling.write(site) !== null);
-		let group = groups.find(
-			(one) => !written.some((site) => one.written.has(site))
+		let group = groups.find((one) =>
+			written.every((site) => !one.written.has(site))
 		);
 		if (group === undefined) {
 			group = { members: [], written: new Set() };
@@ -865,7 +873,9 @@ const sweepRespellings = (minify, code, module, minified) => {
 				return null;
 			}
 		};
-		if (spellingFinding(minify, code, module, minified, sites, every) !== null) {
+		if (
+			spellingFinding(minify, code, module, minified, sites, every) !== null
+		) {
 			moving.push(...group);
 		}
 	}
@@ -1040,28 +1050,30 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		// The printer escapes a NUL the source wrote raw or as `\<NUL>`, and drops
 		// the escape of a `/` in a class or of a non-ASCII character (Annex B's
 		// identity escape), neither of which needs one.
-		const pattern = node.regex.pattern.replace(
-			/\\([\s\S])|\0(?![0-9])/g,
-			/**
-			 * @param {string} written the escape or NUL as written
-			 * @param {string | undefined} escaped what a backslash escapes
-			 * @returns {string} the spelling the printer gives it
-			 */
-			(written, escaped) =>
-				escaped === undefined || escaped === "\0"
-					? "\\0"
-					: escaped === "/" || escaped.charCodeAt(0) > 0x7f
-						? escaped
-						: written
-		).replace(
-			/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g,
-			/**
-			 * A lone surrogate prints as its `\u` escape, which names the same.
-			 * @param {string} lone the surrogate
-			 * @returns {string} its escape
-			 */
-			(lone) => `\\u${lone.charCodeAt(0).toString(16)}`
-		);
+		const pattern = node.regex.pattern
+			.replace(
+				/\\([\s\S])|\0(?![0-9])/g,
+				/**
+				 * @param {string} written the escape or NUL as written
+				 * @param {string | undefined} escaped what a backslash escapes
+				 * @returns {string} the spelling the printer gives it
+				 */
+				(written, escaped) =>
+					escaped === undefined || escaped === "\0"
+						? "\\0"
+						: escaped === "/" || escaped.charCodeAt(0) > 0x7f
+							? escaped
+							: written
+			)
+			.replace(
+				/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g,
+				/**
+				 * A lone surrogate prints as its `\u` escape, which names the same.
+				 * @param {string} lone the surrogate
+				 * @returns {string} its escape
+				 */
+				(lone) => `\\u${lone.charCodeAt(0).toString(16)}`
+			);
 		const flags = node.regex.flags.split("").sort().join("");
 		return `(Literal regex=${JSON.stringify(pattern)} flags=${flags})`;
 	}
@@ -1073,10 +1085,13 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		 * @returns {void}
 		 */
 		const add = (one) => {
-			if (one.type === "SequenceExpression") one.expressions.forEach(add);
-			else flat.push(one);
+			if (one.type === "SequenceExpression") {
+				for (const expression of one.expressions) add(expression);
+			} else {
+				flat.push(one);
+			}
 		};
-		node.expressions.forEach(add);
+		for (const expression of node.expressions) add(expression);
 		return `(SequenceExpression ${flat
 			.map((one) => nodeMeaning(one, node, "expressions", tagged))
 			.join(" ")})`;
@@ -1160,14 +1175,18 @@ const nodeMeaning = (node, parent, key, tagged) => {
 			isNode(value) &&
 			((keyed && field === "key") ||
 				(node.type === "MemberExpression" && field === "property") ||
-				/Specifier$/.test(node.type))
+				node.type.endsWith("Specifier"))
 		) {
 			const name =
 				computed && value.type !== "Literal" && !isOneOverZero(value)
 					? null
 					: nameOf(value);
 			if (name !== null) {
-				out += ` ${field}=${JSON.stringify(name)}${keyMarker(node, parent, name)}`;
+				out += ` ${field}=${JSON.stringify(name)}${keyMarker(
+					node,
+					parent,
+					name
+				)}`;
 				continue;
 			}
 		}
@@ -1588,8 +1607,10 @@ const runBehavior = (code, timeout, module, watch) => {
 			process.versions.bun === undefined &&
 			promiseHooks &&
 			typeof promiseHooks.onInit === "function"
-			? /** @type {() => void} */ (promiseHooks.onInit((promise) => evaluationPromises.add(promise)))
-			: undefined;
+				? /** @type {() => void} */ (
+						promiseHooks.onInit((promise) => evaluationPromises.add(promise))
+					)
+				: undefined;
 		try {
 			// What it awaits at the top level drains inside `evaluate`, and how it
 			// fails is read off `status`.
@@ -1697,6 +1718,7 @@ let behaviorRunner;
  */
 const isBehaviorRunner = () => {
 	const { workerData } = require("worker_threads");
+
 	return (
 		workerData !== null &&
 		typeof workerData === "object" &&
@@ -1726,7 +1748,11 @@ const behaviorRunnerSource = () =>
  * @returns {BehaviorAnswer} what it answers
  */
 const threadBehavior = (code, module, watch) => {
-	const { MessageChannel, Worker, receiveMessageOnPort } = require("worker_threads");
+	const {
+		MessageChannel,
+		Worker,
+		receiveMessageOnPort
+	} = require("worker_threads");
 
 	if (behaviorRunner !== undefined && behaviorRunner.runs >= RUNS_PER_WORKER) {
 		behaviorRunner.worker.terminate();
@@ -1758,7 +1784,10 @@ const threadBehavior = (code, module, watch) => {
 	const until = Date.now() + wait;
 	while (Atomics.load(runner.answered, 0) === 0) {
 		const left = until - Date.now();
-		if (left <= 0 || Atomics.wait(runner.answered, 0, 0, left) === "timed-out") {
+		if (
+			left <= 0 ||
+			Atomics.wait(runner.answered, 0, 0, left) === "timed-out"
+		) {
 			runner.worker.terminate();
 			behaviorRunner = undefined;
 			return { transcript: null, patched: false };
@@ -2038,7 +2067,10 @@ const behaviorDifference = (source, printed, run = {}) => {
 		{
 			relation: "behavior",
 			what: "runs otherwise",
-			repro: `    ${from}${oneLine(said.slice(at).join("\n"), 80)}\n      -> ${from}${oneLine(ran.slice(at).join("\n"), 80)}`
+			repro: `    ${from}${oneLine(
+				said.slice(at).join("\n"),
+				80
+			)}\n      -> ${from}${oneLine(ran.slice(at).join("\n"), 80)}`
 		}
 	];
 };
@@ -2196,7 +2228,10 @@ const renameReport = (printed, again, module) => {
 	const after = tokensOf(withoutLegacyAssert(again, module), module);
 	let at = 0;
 	while (at < printed.length && printed[at] === again[at]) at++;
-	const where = `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(again.slice(at, at + 70), 70)}`;
+	const where = `    ${oneLine(
+		printed.slice(at, at + 70),
+		70
+	)}\n      -> ${oneLine(again.slice(at, at + 70), 70)}`;
 	if (
 		before === null ||
 		after === null ||
@@ -2222,7 +2257,9 @@ const renameReport = (printed, again, module) => {
 	}
 	return {
 		relation: "idempotence",
-		what: `renames only, under mangling, ${moved.size} name${moved.size === 1 ? "" : "s"}`,
+		what: `renames only, under mangling, ${moved.size} name${
+			moved.size === 1 ? "" : "s"
+		}`,
 		repro: `    rename-only: ${[...moved].slice(0, 3).join(", ")}${
 			moved.size > 3 ? ", …" : ""
 		}\n${where}`
@@ -2274,8 +2311,13 @@ const secondPassReports = (minify, mangle, compress, printed, module) => {
 		const delta = compressed.length - printed.length;
 		reports.push({
 			relation: "second pass",
-			what: `${delta < 0 ? "shrinks" : delta > 0 ? "grows" : "changes"}, ${signed(delta)}`,
-			repro: `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(compressed.slice(at, at + 70), 70)}`,
+			what: `${
+				delta < 0 ? "shrinks" : delta > 0 ? "grows" : "changes"
+			}, ${signed(delta)}`,
+			repro: `    ${oneLine(
+				printed.slice(at, at + 70),
+				70
+			)}\n      -> ${oneLine(compressed.slice(at, at + 70), 70)}`,
 			again: { pass: "compressed", text: compressed }
 		});
 	}
@@ -2288,7 +2330,9 @@ const secondPassReports = (minify, mangle, compress, printed, module) => {
 	const [first] = left;
 	reports.push({
 		relation: "residue",
-		what: `keeps ${left.length === 1 ? "an item" : `${left.length} items`} doing nothing`,
+		what: `keeps ${
+			left.length === 1 ? "an item" : `${left.length} items`
+		} doing nothing`,
 		repro: `    ${oneLine(
 			printed.slice(Math.max(0, first.start - 30), first.end + 30),
 			80
@@ -2379,7 +2423,12 @@ const invariants = {
 		return jsPurityDigest(source, goal, minify);
 	},
 	respellings: (printer, source, printed) =>
-		sweepRespellings(printer.minify, source, Boolean(isModule(source)), printed),
+		sweepRespellings(
+			printer.minify,
+			source,
+			Boolean(isModule(source)),
+			printed
+		),
 	cuts: (source) => cutsAt(source, JS_CUTS)
 };
 

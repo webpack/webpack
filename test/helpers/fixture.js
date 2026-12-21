@@ -1442,7 +1442,7 @@ const readRun = (entries, source, run) => {
 	}
 	if (pos !== 0 && !positions) throw new Error(`"${entry}" takes no pos`);
 	/** @type {string[] | undefined} */
-	const log = visit === true ? [] : undefined;
+	const log = visit ? [] : undefined;
 	const values = read(
 		source,
 		/** @type {FixtureOptions} */ (resolveRefs(options)),
@@ -2024,7 +2024,11 @@ const saveFixtureSnapshots = () => {
 	fixtureSnapshots.clear();
 	if (stale.length > 0 && update === "none") {
 		throw new Error(
-			`${stale.length} snapshot entries no test writes; run with -u to remove them:\n${stale.join("\n")}`
+			`${
+				stale.length
+			} snapshot entries no test writes; run with -u to remove them:\n${stale.join(
+				"\n"
+			)}`
 		);
 	}
 };

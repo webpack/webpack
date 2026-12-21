@@ -2355,7 +2355,9 @@ const compareStyles = async ({ pairs, types }) => {
 							for (let i = 0; i < style.length; i++) {
 								const name = style.item(i);
 								out.unobserved.set(
-									`${context}@keyframes ${keyframes.name} ${offset.trim()} ${name}`,
+									`${context}@keyframes ${
+										keyframes.name
+									} ${offset.trim()} ${name}`,
 									computedAs(name, style.getPropertyValue(name))
 								);
 							}
@@ -2724,6 +2726,7 @@ const compareStyles = async ({ pairs, types }) => {
 			const at = oneDescribed.findIndex(
 				(text, i) => text !== otherDescribed[i]
 			);
+			// eslint-disable-next-line unicorn/no-useless-coercion -- the shorter list reads `undefined` past its end
 			const [a, b] = [String(oneDescribed[at]), String(otherDescribed[at])];
 			moved.push({
 				at: "rules no element computes",

@@ -10,10 +10,8 @@
 const MODERN_BROWSERS = require("browserslist")(
 	"last 1 chrome version, last 1 firefox version, last 1 safari version, last 1 edge version"
 );
-const { isStackOverflow } = require("../fixture");
 const { SUBSTITUTION_FUNCTIONS } = require("../../../lib/css/data");
 const { SourceProcessor } = require("../../../lib/css/syntax");
-const { canonicalMeaning } = require("./cssMeaning");
 const {
 	Flag,
 	NodeType,
@@ -28,6 +26,8 @@ const {
 	treeDifferences,
 	wantedRespelling
 } = require("../../../tooling/compare-tools-harness");
+const { isStackOverflow } = require("../fixture");
+const { canonicalMeaning } = require("./cssMeaning");
 const {
 	hasher,
 	meaningRelation,
@@ -41,11 +41,9 @@ const {
 	thrownText
 } = require("./relations");
 
-/** @typedef {import("../../../lib/css/syntax-parser").CssPrintOptions} CssPrintOptions */
-/** @typedef {import("../../../lib/css/syntax-parser").CssPath} CssPath */
-/** @typedef {import("../../../lib/css/syntax-tokenizer").MutableToken} MutableToken */
+/** @import { CssPath, CssPrintOptions, CssTransformOptions } from "../../../lib/css/syntax-parser.js" */
+/** @import { MutableToken } from "../../../lib/css/syntax-tokenizer.js" */
 /** @typedef {import("../../../tooling/compare-tools-harness").PackageLoader<import("../../../tooling/compare-css-tools").CssPackages>} CssPackageLoader */
-/** @typedef {import("../../../lib/css/syntax-parser").CssTransformOptions} CssTransformOptions */
 
 /** @type {CssPrintOptions} */
 const DEFAULT_OPTIONS = {};
@@ -444,8 +442,9 @@ const cssPurityDigest = (css, print) => {
 		digest.update(`${NODE_TYPE_NAMES[type]}[${nodePath.range().join(",")})`);
 		for (const [name, part] of PARTS) {
 			const range = nodePath.rangeOf(part);
-			if (range !== null)
+			if (range !== null) {
 				digest.update(`|${name}:${nodePath.source(...range)}`);
+			}
 		}
 		digest.update(`|${nodePath.name()}`);
 		digest.update("\n");
@@ -547,9 +546,10 @@ const canonicalToken = (type, written, token) => {
 		// A string the input ends in has no closing delimiter to take off, and
 		// a `\\` it ends after escapes nothing (§4.3.5), as one before a newline.
 		let body = text.slice(1);
-		if (body.length > 0 && body.endsWith(text[0]) && !endsEscaped(body)) {
-			body = body.slice(0, -1);
-		} else if (body.endsWith("\\") && !endsEscaped(body)) {
+		if (
+			((body.length > 0 && body.endsWith(text[0])) || body.endsWith("\\")) &&
+			!endsEscaped(body)
+		) {
 			body = body.slice(0, -1);
 		}
 		return unescapeIdentifier(body.replace(/\\\n/g, ""));
@@ -985,9 +985,8 @@ const sweepRespellings = (minify, css, minified) => {
 	/** @type {import("./relations").Report[]} */
 	const reports = [];
 	const sites = cssSites(css);
-	for (const respelling of CSS_RESPELLINGS.filter((one) =>
-		wantedRespelling(one.name)
-	)) {
+	for (const respelling of CSS_RESPELLINGS) {
+		if (!wantedRespelling(respelling.name)) continue;
 		/**
 		 * @param {Site[]} subset the sites to respell
 		 * @returns {Finding | null} what moved
@@ -1077,6 +1076,7 @@ const agreementReports = (css) => {
 			CACHE,
 			TREE_READERS
 		} = require("../../../tooling/compare-css-tools");
+
 		try {
 			/** @type {CssPackageLoader} */
 			const load = loaderFor(CACHE);
@@ -1204,19 +1204,20 @@ const attributeMeaning = (parts) => {
 	const equals = parts.findIndex(
 		(part) => part !== " " && part[0] === "Delim ="
 	);
-	if (equals < 1 || equals + 1 >= parts.length || parts.length > equals + 3)
+	if (equals < 1 || equals + 1 >= parts.length || parts.length > equals + 3) {
 		return parts;
+	}
 	const head = parts.slice(0, equals);
 	const operator = head[head.length - 1];
 	if (operator !== " " && /^Delim [~|^$*]$/.test(operator[0])) head.pop();
 	const validName =
-		head.length === 1 && head[0] !== " " && /^Ident /.test(head[0][0]);
+		head.length === 1 && head[0] !== " " && head[0][0].startsWith("Ident ");
 	const namespaced =
 		(head.length === 2 || head.length === 3) &&
 		head[head.length - 2] !== " " &&
 		head[head.length - 2][0] === "Delim |" &&
 		head[head.length - 1] !== " " &&
-		/^Ident /.test(head[head.length - 1][0]) &&
+		head[head.length - 1][0].startsWith("Ident ") &&
 		(head.length === 2 ||
 			(head[0] !== " " && /^(?:Ident |Delim \*$)/.test(head[0][0])));
 	if (!validName && !namespaced) return parts;
@@ -1225,13 +1226,14 @@ const attributeMeaning = (parts) => {
 		value === " " ||
 		value.length !== 1 ||
 		!/^(?:Ident|String) /.test(value[0])
-	)
+	) {
 		return parts;
+	}
 	if (parts.length === equals + 3) {
 		const flag = parts[equals + 2];
 		if (flag === " " || !/^Ident [iIsS]$/.test(flag[0])) return parts;
 	}
-	const normalized = parts.slice();
+	const normalized = [...parts];
 	normalized[equals + 1] = [
 		`AttributeValue ${value[0].slice(value[0].indexOf(" ") + 1)}`
 	];
@@ -1330,20 +1332,23 @@ const cssMeaning = (css) => {
 				if (
 					kind === NodeType.AtRule &&
 					nodePath.name().toLowerCase() === "font-feature-values"
-				)
+				) {
 					authoredNames = true;
+				}
 				if (kind === NodeType.QualifiedRule) {
 					const parts = nodePath.children();
 					if (
 						parts.length !== 0 &&
 						nodePath.type(parts[0]) === NodeType.Whitespace
-					)
+					) {
 						parts.shift();
+					}
 					if (
 						parts.length !== 0 &&
 						nodePath.type(parts[parts.length - 1]) === NodeType.Whitespace
-					)
+					) {
 						parts.pop();
+					}
 					if (
 						parts.length === 2 &&
 						nodePath.type(parts[0]) === NodeType.Colon &&
@@ -1355,8 +1360,9 @@ const cssMeaning = (css) => {
 										nodePath.source(...nodePath.range(parts[1]))
 									)
 								)))
-					)
+					) {
 						authoredNames = true;
+					}
 				}
 				sensitive.push(authoredNames);
 				lists.push([]);
@@ -1441,7 +1447,9 @@ const cssMeaning = (css) => {
 					!ident.startsWith("--") &&
 					!/^(?:import|export)$/i.test(ident)
 				) {
-					head = `Ident ${ident.replace(/[A-Z]/g, (char) => char.toLowerCase())}`;
+					head = `Ident ${ident.replace(/[A-Z]/g, (char) =>
+						char.toLowerCase()
+					)}`;
 				}
 				siblings.push([head, ...parts]);
 			}
@@ -1467,7 +1475,9 @@ const meaningHead = (nodePath, kind, children, authoredNames) => {
 			written.startsWith("--") || authoredNames
 				? written
 				: written.toLowerCase();
-		return `${name} ${said}${nodePath.flag(Flag.important) ? " !important" : ""}`;
+		return `${name} ${said}${
+			nodePath.flag(Flag.important) ? " !important" : ""
+		}`;
 	}
 	if (kind === NodeType.AtRule || kind === NodeType.Function) {
 		const written = nodePath.name();
@@ -1477,7 +1487,9 @@ const meaningHead = (nodePath, kind, children, authoredNames) => {
 			(kind === NodeType.Function &&
 				!nodePath.within(NodeType.Declaration) &&
 				written.toLowerCase() === "import");
-		return `${name} ${protectedName ? unescapeIdentifier(written) : written.toLowerCase()}`;
+		return `${name} ${
+			protectedName ? unescapeIdentifier(written) : written.toLowerCase()
+		}`;
 	}
 	if (kind === NodeType.SimpleBlock) return `${name} ${nodePath.value()}`;
 	if (children !== 0 || kind === NodeType.QualifiedRule) return name;
@@ -1569,8 +1581,9 @@ const meaningReports = (css, printed, options) => {
 			if (
 				canonicalMeaning(reference, css) ===
 				canonicalMeaning(reference, printed)
-			)
+			) {
 				return [];
+			}
 			// Validate formatting separately before asking the independent grammar
 			// about casing; unsupported raw syntax can otherwise obscure that change.
 			const control = /** @type {{ code: string }} */ (
@@ -1584,8 +1597,9 @@ const meaningReports = (css, printed, options) => {
 				cssMeaning(control) === before &&
 				canonicalMeaning(reference, control) ===
 					canonicalMeaning(reference, printed)
-			)
+			) {
 				return [];
+			}
 		} catch (_error) {
 			// An unsupported reference grammar leaves the original finding intact.
 		}

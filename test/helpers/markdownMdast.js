@@ -230,7 +230,7 @@ const toMdastNode = (n) => {
 			const title = A.textOf(Part.title, n);
 			const raw = A.textOf(Part.url, n) || "";
 			const url =
-				A.flag(Flag.email, n) && raw.indexOf("mailto:") !== 0
+				A.flag(Flag.email, n) && !raw.startsWith("mailto:")
 					? `mailto:${raw}`
 					: raw;
 			return {
@@ -449,7 +449,11 @@ const normalizeMdast = (node) => {
  * @returns {string} the digest
  */
 const mdastDigest = (tree) =>
-	`${JSON.stringify(normalizeMdast(/** @type {MdastNode} */ (stripPositions(tree))), null, 2)}\n`;
+	`${JSON.stringify(
+		normalizeMdast(/** @type {MdastNode} */ (stripPositions(tree))),
+		null,
+		2
+	)}\n`;
 
 /**
  * Deep equality for plain mdast objects after stripping positions.

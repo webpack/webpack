@@ -328,7 +328,6 @@ class FakeElement {
 		return this._textContent;
 	}
 
-	// eslint-disable-next-line unicorn/prefer-default-parameters
 	set textContent(value) {
 		this._textContent = value || "";
 	}
@@ -339,6 +338,7 @@ class FakeElement {
 
 	set innerHTML(value) {
 		this._innerHTML =
+			// eslint-disable-next-line unicorn/no-useless-coercion -- the DOM stringifies what is assigned
 			value === undefined || value === null ? "" : String(value);
 		// Kept verbatim above, since tests read the raw string back, and parsed into
 		// children here for the HMR head reconciliation. Parsing registers nothing
@@ -650,7 +650,7 @@ class FakeElement {
 		// Copy event listeners
 		if (this._eventListeners) {
 			cloned._eventListeners = new Map();
-			for (const [event, handlers] of this._eventListeners.entries()) {
+			for (const [event, handlers] of this._eventListeners) {
 				cloned._eventListeners.set(event, [...handlers]);
 			}
 		}

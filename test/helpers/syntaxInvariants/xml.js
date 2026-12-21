@@ -8,7 +8,6 @@
 const {
 	builtinEmbeddedRenderer
 } = require("../../../lib/html/builtinEmbeddedRenderer");
-const { isStackOverflow } = require("../fixture");
 const { SourceProcessor } = require("../../../lib/html/syntax");
 const {
 	Field,
@@ -19,6 +18,7 @@ const {
 	tokenizeXml
 } = require("../../../lib/html/syntax-parser");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
+const { isStackOverflow } = require("../fixture");
 const {
 	cutsAt,
 	hasher,
@@ -31,8 +31,8 @@ const {
 	spans
 } = require("./relations");
 
-/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
-/** @typedef {import("./relations").Report} Report */
+/** @import { HtmlPath } from "../../../lib/html/syntax-parser.js" */
+/** @import { Report } from "./relations.js" */
 
 /**
  * @param {string} xml a document
@@ -46,7 +46,7 @@ const printXml = (xml, mode) =>
 
 /** @typedef {Pick<import("../../../lib/html/syntax-printer").HtmlProcessOptions, "sortAttributes" | "renderEmbeddedSource" | "collapseWhitespace" | "removeEmptyAttributes" | "removeEmptyElements" | "removeSvgMetadata" | "removeSvgEditorData" | "removeUnusedSvgNamespaces" | "shortenSvgNumbers" | "shortenSvgColors" | "shortenSvgPathData" | "sortSvgSymbols" | "convertSvgShapes" | "cleanupSvgStructure" | "removeSvgScripts" | "removeSvgTitles" | "removeSvgDescriptions" | "removeSvgRasterImages" | "removeSvgXlink" | "removeSvgDimensions" | "removeSvgViewBox" | "removeXmlDoctype" | "cleanupSvgIds" | "removeHiddenSvgElements" | "removeSvgAttributes" | "removeSvgElements" | "inlineSvgStyles" | "svgPrecision" | "mergeSvgPaths" | "reuseSvgPaths" | "sortSvgDefinitions"> & { mode?: "minify" | "beautify" | "copy" }} XmlPrintOptions */
 
-/** @typedef {import("../../../lib/html/builtinEmbeddedRenderer").BuiltinEmbeddedRendererOptions} CssOptions */
+/** @import { BuiltinEmbeddedRendererOptions as CssOptions } from "../../../lib/html/builtinEmbeddedRenderer.js" */
 
 // An XML declaration's data stating only version 1.0, UTF-8 and standalone
 // "no", what a parser assumes without one (XML 1.0 §2.8 and §2.9).
@@ -79,7 +79,11 @@ const PRESETS = [
 	// The SVG switches, added one group at a time in the order a build stacks them.
 	[
 		"svg-data",
-		{ sortAttributes: true, removeSvgMetadata: true, removeSvgEditorData: true },
+		{
+			sortAttributes: true,
+			removeSvgMetadata: true,
+			removeSvgEditorData: true
+		},
 		{}
 	],
 	[
@@ -153,9 +157,11 @@ const PRESETS = [
 const printerFor = (options) => {
 	const { mode = "minify", ...given } = options;
 	if (mode === "copy") {
-		return (xml) => new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
+		return (xml) =>
+			new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
 	}
-	return (xml) => new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
+	return (xml) =>
+		new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
 };
 
 /**
@@ -184,7 +190,9 @@ const STYLE_ELEMENT = /(?:^|:)style$/;
  */
 const canonicalCss = (css, options = {}) => {
 	try {
-		const { SourceProcessor: CssProcessor } = require("../../../lib/css/syntax");
+		const {
+			SourceProcessor: CssProcessor
+		} = require("../../../lib/css/syntax");
 
 		const processor = new CssProcessor();
 		let out = css;
@@ -403,7 +411,9 @@ const RESPELLINGS = [
 				out +=
 					character === " "
 						? " "
-						: `&#x${/** @type {number} */ (character.codePointAt(0)).toString(16)};`;
+						: `&#x${
+								/** @type {number} */ (character.codePointAt(0)).toString(16)
+							};`;
 			}
 			const quote = site.quote === 0x27 ? "'" : '"';
 			return `${quote}${out}${quote}`;
@@ -472,9 +482,8 @@ const sweepRespellings = (xml, minified) => {
 	/** @type {Report[]} */
 	const reports = [];
 	const sites = attributeSites(xml);
-	for (const respelling of RESPELLINGS.filter((one) =>
-		wantedRespelling(one.name)
-	)) {
+	for (const respelling of RESPELLINGS) {
+		if (!wantedRespelling(respelling.name)) continue;
 		/**
 		 * @param {Site[]} subset the sites to respell
 		 * @returns {Finding | null} what moved

@@ -27,7 +27,6 @@ const thrownText = (error) => {
 	return String(said).split("\n", 1)[0];
 };
 
-
 /**
  * A finding: which relation broke, what it did, and the smallest input found
  * that shows it; `again` names the pass a relation ran over the whole output
@@ -77,7 +76,6 @@ const firstDifference = (before, after) => {
 	}
 	return shortest;
 };
-
 
 // Each bisection step prints the whole source twice, so a page carrying
 // thousands of sites stops shrinking rather than holding up the report.
@@ -170,8 +168,14 @@ const idempotence = ({ minify, reprint = minify, source, says, repro }) => {
 				what: `${kind}, ${signed(again.length - printed.length)}`,
 				repro:
 					cut === null
-						? `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(again.slice(at, at + 70), 70)}`
-						: `    ${oneLine(cut.source, 80)}\n      -> ${oneLine(cut.again, 80)}`
+						? `    ${oneLine(
+								printed.slice(at, at + 70),
+								70
+							)}\n      -> ${oneLine(again.slice(at, at + 70), 70)}`
+						: `    ${oneLine(cut.source, 80)}\n      -> ${oneLine(
+								cut.again,
+								80
+							)}`
 			}
 		]
 	};
@@ -242,7 +246,11 @@ const spans = ({ length, walk, contains, siblings, shared }) => {
 		) {
 			report(
 				`escapes parent (${what} in ${parent.what})`,
-				`${_relative(parent.start, start, end)} not inside ${_relative(parent.start, parent.start, parent.end)}`
+				`${_relative(parent.start, start, end)} not inside ${_relative(
+					parent.start,
+					parent.start,
+					parent.end
+				)}`
 			);
 		}
 		if (
@@ -254,7 +262,9 @@ const spans = ({ length, walk, contains, siblings, shared }) => {
 		) {
 			report(
 				`overlaps an earlier sibling (${what})`,
-				`${_relative(start, start, end)} starts ${after - start} before that sibling ended`
+				`${_relative(start, start, end)} starts ${
+					after - start
+				} before that sibling ended`
 			);
 		}
 		if (inner === undefined) return;
@@ -265,7 +275,11 @@ const spans = ({ length, walk, contains, siblings, shared }) => {
 			if (innerStart > innerEnd || innerStart < start || innerEnd > end) {
 				report(
 					`${name} outside its node (${what})`,
-					`${_relative(start, innerStart, innerEnd)} not inside ${_relative(start, start, end)}`
+					`${_relative(start, innerStart, innerEnd)} not inside ${_relative(
+						start,
+						start,
+						end
+					)}`
 				);
 			}
 		}
@@ -476,7 +490,6 @@ const purityRelation = (sources) => {
 	return { reports, read: sources.length };
 };
 
-
 /**
  * Whether a print keeps every notice its source carries: a comment the
  * language's minifier is bound to keep, a license or one a browser or server
@@ -556,7 +569,6 @@ const cutsAt = (source, patterns) => {
 	return cuts;
 };
 
-
 /**
  * One block of code as precise coverage counts it: how often it was entered,
  * where it is, and the function holding it.
@@ -624,6 +636,7 @@ const blockCounter = (dir) => {
 	};
 	try {
 		const { Session } = require("inspector");
+
 		session = new Session();
 		session.connect();
 		session.post("Profiler.enable");
@@ -704,8 +717,12 @@ const scalingRelation = (blocks, size) => {
 		if (known !== undefined && known.growth >= growth) continue;
 		worst.set(owner, {
 			relation: "scaling",
-			what: `a block is entered ${growth.toFixed(1)}× as often for twice the input`,
-			repro: `    ${where}: ${before === undefined ? 0 : before.count} at ${size}, ${count} at ${2 * size}`,
+			what: `a block is entered ${growth.toFixed(
+				1
+			)}× as often for twice the input`,
+			repro: `    ${where}: ${
+				before === undefined ? 0 : before.count
+			} at ${size}, ${count} at ${2 * size}`,
 			growth
 		});
 	}

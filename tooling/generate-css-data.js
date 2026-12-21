@@ -2961,7 +2961,7 @@ const lengthKeywords = new Set();
 for (const production of ["line-width", "absolute-size"]) {
 	const entry = syntaxes[production];
 	if (entry === undefined) continue;
-	for (const branch of String(entry.syntax).split("|")) {
+	for (const branch of entry.syntax.split("|")) {
 		const keyword = branch.trim();
 		if (/^[a-z][a-z-]*$/.test(keyword)) lengthKeywords.add(keyword);
 	}
@@ -6015,7 +6015,7 @@ const encodeVersion = (version) => {
 	if (version === false || version === null || version === undefined) {
 		return null;
 	}
-	const [major, minor] = String(version).replace(/^≤/, "").split(".", 2);
+	const [major, minor] = version.replace(/^≤/, "").split(".", 2);
 	const parsedMajor = Number.parseInt(major, 10);
 	if (Number.isNaN(parsedMajor)) return null;
 	return parsedMajor * 100000 + (Number.parseInt(minor, 10) || 0);
@@ -6174,7 +6174,7 @@ const collectUnitSupport = (types = ["length", "angle"]) => {
 				const listed = /<code>([a-z]+)<\/code>/gi;
 				// A row grouping units is a feature, so it carries a block of its own.
 				const compat = /** @type {BcdCompat} */ (node[name].__compat);
-				const description = String(compat.description || "");
+				const description = compat.description || "";
 				let match;
 				while ((match = listed.exec(description)) !== null) {
 					units.push(match[1]);
@@ -7631,7 +7631,7 @@ const collectData = async () => {
 			([, entry]) =>
 				"__compat" in entry &&
 				entry.__compat !== undefined &&
-				String(entry.__compat.mdn_url || "").includes("/@media/")
+				(entry.__compat.mdn_url || "").includes("/@media/")
 		)
 		.map(([name]) => name);
 	for (const name of SUPPLEMENT.mediaRangeFeatures) {
@@ -8117,8 +8117,14 @@ const KNOWN_UNITS = ${setLiteral(knownUnits)};
 
 // Documented media features and their range-prefix spellings.
 const MEDIA_FEATURES = ${setLiteral([...new Set(mediaFeatures)].sort())};
-const LENGTH_UNITS = ${setLiteral(collectUnitSupport(["length"]).map(([name]) => name.slice(5)))};
-const FONT_KEYWORDS = ${setLiteral([...acceptedValues(/** @type {string} */ (properties.font.syntax)).keywords].sort())};
+const LENGTH_UNITS = ${setLiteral(
+		collectUnitSupport(["length"]).map(([name]) => name.slice(5))
+	)};
+const FONT_KEYWORDS = ${setLiteral(
+		[
+			...acceptedValues(/** @type {string} */ (properties.font.syntax)).keywords
+		].sort()
+	)};
 
 // Each two-keyword \`display\` -> the single keyword naming the same box.
 const DISPLAY_SHORT_FORMS = new Map([
