@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{async p(",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass retains the method whose original final return is await, then joins the earlier enter effect into that return. Reparsing sees a sequence return rather than a direct await return, so the current retention test allows arrow conversion."
+	}
+]

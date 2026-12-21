@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true,
+		"ecma": 2020,
+		"format": {
+			"comments": "all"
+		}
+	}
+]

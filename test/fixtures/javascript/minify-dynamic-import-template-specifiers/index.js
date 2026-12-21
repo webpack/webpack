@@ -1,0 +1,10 @@
+import item from "./entry.js";
+export { item as "public" };
+export * from "./more.js";
+console.log("value");
+require("pkg");
+require.resolve("pkg");
+import.meta.resolve("pkg");
+new URL("./asset", import.meta.url);
+new Worker("./worker.js");
+import(/* webpackChunkName: "chunk" */ "./chunk.json", { with: { type: "json" } });

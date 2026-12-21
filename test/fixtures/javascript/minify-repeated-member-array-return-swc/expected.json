@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The joined arguments store and array return change source frequencies, so the next mangling pass renames the retained parameter."
+	}
+]

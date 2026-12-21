@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the helper calls changes the source frequencies used to rank the remaining helper, object and parameter names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "return e||!t||!r",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass folds direct(false,true,true) to false, leaving only one call to the original multi-use direct helper. Reparsing can inline that now single-use helper and simplify its constant boolean arguments."
+	}
+]

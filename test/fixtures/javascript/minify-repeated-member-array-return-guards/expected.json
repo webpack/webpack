@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Joining the member stores and returns changes source frequencies, so the next mangling pass rotates the object and parameter names."
+	}
+]

@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Merging the nested conditions changes source frequencies, so the next mangling pass rotates the read helper and nested function parameter names."
+	},
+	{
+		"relation": "second pass",
+		"contains": ",\"prefix\")||!(",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass merges the nested if guards while retaining the mixed OR negation. Reparsing sees the combined conditional assignment next to the final result return and prints them as one guarded return sequence."
+	}
+]

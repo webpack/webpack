@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "next:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass retains the original method returning conditional records, then joins its next event effect into the return. Reparsing sees a sequence return rather than a direct conditional-record return, so the current retention test allows arrow conversion."
+	}
+]

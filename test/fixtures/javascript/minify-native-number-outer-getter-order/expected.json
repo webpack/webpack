@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the getter and call sequence changes the frequencies used to rank the trace and sink bindings."
+	}
+]

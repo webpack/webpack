@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "Number.MIN_VALUE",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass preserves MIN_VALUE in an eligible original MAX_VALUE/MIN_VALUE call pair. The emitted calls join into a sequence; the next pass lacks the original statement-pair context and chooses 5e-324."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	}
+]

@@ -92,7 +92,7 @@ Program[0,278] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var exported={};exported.read=()=>read,console.log(typeof exported.read());let labels={title:"Revenue",recordLabel:"review"};function read(){return[labels.title,labels.recordLabel,labels.recordLabel]}console.log(read())}();
+!function(){var exported={};exported.read=()=>read,console.log(typeof exported.read());let labels="Revenue";function read(){return[labels,"review","review"]}console.log(read())}();
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code

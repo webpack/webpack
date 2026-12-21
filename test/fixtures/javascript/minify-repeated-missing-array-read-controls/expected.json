@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Shortening the literal member reads changes the frequencies used to rank the consumer function and parameter names."
+	}
+]

@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{title:\"Profit\",recordLabel:\"final\"}",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass keeps an object whose reads are each a guard, and a name read at the top level that the guarded object sets. The next pass reads the printed guards as plain names and folds the rest."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	}
+]

@@ -1,0 +1,15 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"unsafe_arrows": true,
+			"ecma": 2020
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {
+			"comments": true
+		},
+		"behavior": true
+	}
+]

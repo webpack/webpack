@@ -202,9 +202,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 it(\\"should preserve declarations without redundant export separators\\", () => {
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.declared()).toBe(1);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.exported()).toBe(2);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
 });
 
@@ -418,9 +418,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 it(\\"should preserve declarations without redundant export separators\\", () => {
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.declared()).toBe(1);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.exported()).toBe(2);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
 });
 
@@ -872,9 +872,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 it(\\"should preserve declarations without redundant export separators\\", () => {
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.declared()).toBe(1);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.exported()).toBe(2);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
 });
 
@@ -1207,9 +1207,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 it(\\"should preserve declarations without redundant export separators\\", () => {
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.declared)()).toBe(1);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.declared()).toBe(1);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__.Declared()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__.Declared);
-	expect((0,_declarations__WEBPACK_IMPORTED_MODULE_0__.exported)()).toBe(2);
+	expect(_declarations__WEBPACK_IMPORTED_MODULE_0__.exported()).toBe(2);
 	expect(new _declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]()).toBeInstanceOf(_declarations__WEBPACK_IMPORTED_MODULE_0__[\\"default\\"]);
 });
 

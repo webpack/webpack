@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Constructor aliases become class/function expressions after compression, changing the source character frequencies used to rank their mangled names."
+	}
+]
