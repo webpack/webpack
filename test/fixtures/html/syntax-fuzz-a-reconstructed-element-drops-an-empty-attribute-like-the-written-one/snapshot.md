@@ -32,3 +32,15 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-start
 class
 ><article><nobr>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<nobr class><article><nobr>
+```
+
+## prints {"mode":"minify","removeEmptyAttributes":true}: code
+
+```
+<nobr class><article><nobr>
+```

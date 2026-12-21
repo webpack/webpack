@@ -37,6 +37,5 @@ a="a"><h6><plaintext>\f
 ## prints {"mode":"minify"}: code
 
 ```
-<nextid><NOBR></nextid></><h6
-a=a><h6><plaintext>\f
+<nextid><NOBR></nextid></><h6 a=a><h6><plaintext>\f
 ```
