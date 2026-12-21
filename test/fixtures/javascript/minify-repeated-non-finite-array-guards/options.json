@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "evaluate": false },
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"format": { "keepNumbers": true },
+		"behavior": true
+	}
+]

@@ -9,7 +9,7 @@ module.exports = {
 			path.join(options.output.path, "bundle0.js"),
 			"utf8"
 		);
-		expect(code).toMatch(/"ab"\+x|`ab\$\{x\}`/);
+		expect(code).toMatch(/`ab`\+x|`ab\$\{x\}`/);
 		expect(code).toContain("v-0>>>1");
 		expect(code).not.toContain("String(");
 		expect(code).toContain("/c/g");

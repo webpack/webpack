@@ -1,0 +1,35 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"ie8": true
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"format": {
+			"keepNumbers": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	}
+]

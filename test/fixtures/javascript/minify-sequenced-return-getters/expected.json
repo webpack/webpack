@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "b&&(c=b)",
+		"presets": ["default"],
+		"why": "The first pass prints the intervening if as a logical expression after return candidates were collected. Another pass can join that new expression and the final return into the preceding conditional return while retaining both global reads."
+	}
+]

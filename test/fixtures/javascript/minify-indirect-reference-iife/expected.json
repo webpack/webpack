@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "The next pass ranks names from the already compressed source, changing only local spellings."
+  },
+  {
+    "relation": "second pass",
+    "contains": "(function(o){o(),(0,o.bar)()",
+    "presets": [
+      "default"
+    ],
+    "why": "The default normalization joins the retained calls and then chooses a shorter IIFE delimiter on another pass. The explicit behavior configuration retains the original unbound error site."
+  }
+]

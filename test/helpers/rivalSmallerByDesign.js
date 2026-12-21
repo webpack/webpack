@@ -52,9 +52,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"A callback or parser property can hold document.all. The source tests typeof against undefined; the strict undefined checks change those branches and skip the missing-callback error.",
-		[
-			"swc minifier: fixture/next/33265/static/chunks/pages/index-cb36c1bf7f830e3c/input.js"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -90,18 +88,12 @@ const BY_DESIGN = [
 		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
 	],
 	[
-		"OXC_SMALLER",
-		"A getter for console can throw and enter the catch block, where x() runs and its result converts. Dropping the read and the initializer skips both.",
-		["terser compress: drop-unused/issue_1715_3"]
-	],
-	[
 		"SWC_SMALLER",
 		"swc writes a function at its call by binding each argument to a `var` first, `var option;…(option={…})`, which measured bigger once gzipped across the bundles and closed no case; webpack keeps the call",
 		[
 			"swc minifier: fixture/issues/6279/2/input.js",
 			"swc minifier: fixture/issues/9468/input.js",
 			"swc minifier: fixture/issues/emotion/react/2/input.js",
-			"swc minifier: fixture/projects/react/10/input.js",
 			"swc minifier: fixture/projects/react/7/input.js",
 			"swc minifier: full/issues/8288/input.js",
 			"swc minifier: full/vercel/ms/1/input.js",
@@ -149,11 +141,6 @@ const BY_DESIGN = [
 			"swc exec: terser_reduce_vars_iife_new",
 			"terser compress: reduce_vars/iife_new"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		"Math.pow coerces the imported base before the exponent. Applying unary plus to the exponent first reverses observable valueOf calls.",
-		["swc minifier: fixture/issues/d3-color/1/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -210,35 +197,18 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
-			"terser compress: numbers/unary_binary_parenthesis",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
-			"terser compress: issue-597/beautify_off_1",
-			"terser compress: issue-597/beautify_on_1",
-			"terser compress: harmony/array_literal_with_spread_3b",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb",
-			"terser compress: collapse_vars/collapse_vars_if",
 			"terser compress: functions/hoist_funs",
-			"terser compress: harmony/issue_t80",
 			"terser compress: reduce_vars/var_assign_5",
 			"swc minifier: fixture/issues/8161/input.js",
-			"swc minifier: fixture/next/30498/1/input.js",
+
 			"swc minifier: fixture/projects/react/12/input.js",
-			"swc minifier: full/next-30498/1/input.js",
-			"swc minifier: mangle/issue-9542/input.js",
 			"swc minifier: pass-1/seq/1/input.js",
-			"swc exec: terser_reduce_vars_shorthand_proto_null",
-			"swc exec: terser_harmony_issue_t80",
 			"oxc minifier: peephole/minimize_conditions.rs:test_combine_ifs2:a65c42db",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_esm_minification_edge_cases:f254c905",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5",
-			"swc minifier: fixture/issues/string-from-char-code-uint16/input.js",
-			"terser compress: issue-368/collapse",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
-			"swc exec: issue_11517_class_method",
 			"swc exec: issue_8864_1",
-			"swc minifier: fixture/issues/12188/input.js",
 			"swc minifier: fixture/issues/6636/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
@@ -254,13 +224,9 @@ const BY_DESIGN = [
 		"swc runs a transform the case's own options leave off (`evaluate`, `side_effects`, `unused`, `inline` levels, `keep_fargs`, `if_return`, the target `ecma`, or any when the case sets none), so the gap is the options, not a missing transform",
 		[
 			"swc minifier: fixture/issues/12226/input.js",
-			"swc minifier: fixture/issues/12227/input.js",
 			"swc minifier: fixture/issues/2262/1/input.js",
 			"terser compress: collapse_vars/collapse_vars_self_reference",
 			"terser compress: conditionals/issue_1645_1",
-			"terser compress: dead-code/dead_code_2_should_warn",
-			"terser compress: dead-code/dead_code_2_should_warn_strict",
-			"terser compress: evaluate/Infinity_NaN_undefined_LHS",
 			"terser compress: functions/empty_body",
 			"terser compress: functions/issue_1841_2",
 			"terser compress: functions/issue_2620_1",
@@ -276,55 +242,41 @@ const BY_DESIGN = [
 			"terser compress: reduce_vars/perf_1",
 			"terser compress: reduce_vars/perf_5",
 			"terser compress: reduce_vars/var_assign_3",
-			"terser compress: reduce_vars/var_assign_5",
-			"terser compress: sequences/unsafe_undefined"
+			"terser compress: reduce_vars/var_assign_5"
 		]
 	],
 	[
 		"SWC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
-			"swc minifier: fixture/issues/12669/class-methods/input.js",
-			"swc minifier: fixture/issues/12669/constructor-default/input.js",
 			"terser compress: async/async_function_declaration",
 			"terser compress: drop-unused/issue_3192",
-			"terser compress: numbers/unary_binary_parenthesis",
-			"terser compress: sequences/lift_sequences_4",
+
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/issues/9460/strict-mode/input.js",
 			"swc minifier: fixture/issues/stylis/1/input.js",
 			"swc minifier: fixture/issues/stylis/2/input.js",
 			"swc minifier: pass-default/math-constant-folding/1/input.js",
 			"terser compress: collapse_vars/issue_2858",
-			"terser compress: comparing/keep_comparisons",
-			"terser compress: harmony/object_rest_spread",
-			"terser compress: html_comments/html_comment_after_multiline_comment",
-			"terser compress: issue-281/ref_scope",
 			"terser compress: properties/dot_properties_es5",
-			"terser compress: unicode/check_escape_style",
 			"swc minifier: fixture/issues/3173/1/input.js",
 			"swc minifier: fixture/issues/6628/input.js",
 			"swc minifier: fixture/issues/7634/1/input.js",
 			"swc minifier: fixture/issues/8161/input.js",
 			"swc minifier: fixture/issues/firebase/2/input.js",
 			"swc minifier: fixture/simple/order/fn/1/input.js",
-			"swc minifier: full/next-30498/1/input.js",
-			"terser compress: issue-973/this_binding_side_effects",
-			"swc minifier: fixture/projects/react/2/input.js",
-			"terser compress: switch/if_else2",
-			"terser compress: switch/if_else4",
-			"terser compress: switch/if_else6"
+			"swc minifier: fixture/projects/react/2/input.js"
 		]
 	],
 	[
 		"SWC_SMALLER",
 		"Both forms use 303 bytes. webpack writes the constant last in a comparison, which compresses smaller across the corpora; these sources write it first throughout, which gzips 2 bytes smaller here.",
-		["swc minifier: pass-1/4/input.js", "swc minifier: pass-1/5/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		"webpack joins expression statements into one comma sequence, as long or shorter. These sources gzip one or two bytes smaller with the statements apart.",
-		["swc minifier: fixture/issues/5588/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -462,11 +414,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"A getter on console.log can change the script bindings before the arguments are evaluated. Folding the products assumes their initial values.",
-		[
-			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
-			"terser compress: drop-unused/issue_t161_top_retain_14",
-			"terser compress: drop-unused/issue_t161_top_retain_15"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -565,13 +513,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"A regular expression is not a constructor. The class declaration throws even when the class is unused.",
 		["terser compress: harmony/class_extends_regex"]
-	],
-	[
-		"OXC_SMALLER",
-		"A script can replace decodeURI. Dropping the call loses the replacement's effects.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:252e9263"
-		]
 	],
 	[
 		"OXC_SMALLER",
@@ -869,11 +810,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"The rival folds conversions to other bases outside the safe integer range, where engines can round differently.",
-		["swc minifier: fixture/issues/6957/number-tostring/input.js"]
-	],
-	[
-		"SWC_SMALLER",
 		"The router call or its property getters can change the live useProject import. Nesting the calls reads that import first.",
 		["swc minifier: fixture/issues/react/hooks/1/input.js"]
 	],
@@ -912,7 +848,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Dropping the unused async parameter changes function length. The default keep_fargs setting preserves it.",
-		["terser compress: identity/inline_identity_async"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -935,7 +871,6 @@ const BY_DESIGN = [
 			"swc exec: terser_issue_t292_no_flatten_with_arg_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
-			"swc minifier: pass-1/5/input.js",
 			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
 			"terser compress: harmony/format_methods",
 			"terser compress: inline/dont_inline_funcs_into_default_param_2",
@@ -957,11 +892,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Using parentheses around the call and different local names costs 1 raw byte but saves 1 gzip byte.",
-		[
-			"swc minifier: fixture/issues/10412/input.js",
-			"swc minifier: fixture/issues/12669/class-methods/input.js",
-			"terser compress: reduce_vars/reduce_funcs_in_array_1"
-		]
+		["swc minifier: fixture/issues/10412/input.js"]
 	],
 	[
 		"OXC_SMALLER",
@@ -980,11 +911,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Both forms use 474 bytes. The rival changes local names, quotes and the last guard for two fewer gzip bytes.",
-		["swc minifier: fixture/projects/react/15/input.js"]
-	],
-	[
-		"OXC_SMALLER",
 		"Both forms use 62 bytes. Putting typeof first in the comparison saves one gzip byte here.",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:integration:f6a7c302"
@@ -993,7 +919,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Changing quotes, comparison order, assignment placement and local names saves 1 gzip byte at equal raw size.",
-		["swc minifier: fixture/issues/10473/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1005,19 +931,17 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Negating the function call instead of wrapping the function in parentheses saves 1 raw byte but costs 2 gzip bytes here.",
-		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"Repeating the value of the retained script constant costs 6 raw bytes but saves 1 gzip byte.",
-		["oxc minifier: peephole/inline.rs:small_value:4ea70421"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"Reversing the typeof comparison saves 1 gzip byte at equal raw size.",
-		[
-			"oxc minifier: peephole/minimize_statements.rs:test_for_break_preserves_block_function_scope_in_module:b6a43d73"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1032,12 +956,12 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Separating statements saves 1 gzip byte at equal raw size.",
-		["swc minifier: fixture/issues/11084/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		"Both forms use 250 raw bytes. Repeating 0/0 and -1/0 gzips to 145 bytes versus 148 with NaN and 1/-0.",
-		["swc minifier: fixture/non-finite-number-literals/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1062,7 +986,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Joining declarations and negating function calls saves 8 raw bytes but costs 3 gzip bytes here.",
-		["swc minifier: fixture/issues/12222/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1073,11 +997,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Keeping if statements costs 2 raw bytes but saves 1 gzip byte.",
 		["terser compress: dead-code/throw_assignment"]
-	],
-	[
-		"SWC_SMALLER",
-		"Keeping separate const declarations costs 6 raw bytes but saves 1 gzip byte.",
-		["swc minifier: fixture/issues/11368/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1097,12 +1016,12 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Separating statements saves 3 gzip bytes at equal raw size.",
-		["swc minifier: fixture/terser/issue-2435-1/2/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		"The rival puts the constant first and keeps const. This costs two raw bytes and saves three gzip bytes.",
-		["terser compress: const/issue_1396"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1213,7 +1132,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"The shorter output omits the assignment to i. A later read must see the string bigint.",
-		["terser compress: typeof/typeof_evaluation"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1257,41 +1176,13 @@ const BY_DESIGN = [
 		"Webpack preserves the scope of direct eval even for an empty string. Removing the arrow would move that call into module scope.",
 		["swc minifier: fixture/pr/11987/input.js"]
 	],
-	[
-		"OXC_SMALLER",
-		"Replacing the one read of the unset local with void 0 saves one raw byte. Keeping the declaration and reading its short name saves two gzip bytes.",
-		[
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d4f132e4"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"A global setter can ignore the assignment. Two following reads can invoke a getter twice and return different values.",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab"
-		]
-	],
-	[
-		"SWC_SMALLER",
-		"Reading b[c] converts c to a property key. The conversion can call c.toString even if the property value is unused.",
-		[
-			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
-		]
-	],
+
 	[
 		"SWC_SMALLER",
 		"Function.prototype.toString includes the function source as printed, including whitespace. Returning a fixed string bypasses that read.",
 		["terser compress: evaluate/issue_2919"]
 	],
-	[
-		"SWC_SMALLER",
-		"The object property names the anonymous function f. Moving it to the binding o_f changes the name observed when the function is passed as a value.",
-		[
-			"terser compress: hoist_props/issue_2508_5",
-			"terser compress: hoist_props/issue_2508_6"
-		]
-	],
+
 	[
 		"SWC_SMALLER",
 		"Moving the component assigned to ContextDemo.Provider changes the name visible to the JSX runtime.",
@@ -1305,13 +1196,6 @@ const BY_DESIGN = [
 		]
 	],
 	[
-		"OXC_SMALLER",
-		"Math.pow converts its arguments to numbers. BigInt arguments throw a TypeError during that conversion, so webpack keeps the call.",
-		[
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_math_functions_pow:99383491"
-		]
-	],
-	[
 		"SWC_SMALLER",
 		"Reading a bound console method exposes its name and whether it is constructible. Replacing it with a bound arrow changes those properties.",
 		["swc minifier: fixture/issues/drop-console-es2015/input.js"]
@@ -1321,7 +1205,6 @@ const BY_DESIGN = [
 		"A global setter can ignore the assignment. Reading the binding afterward invokes its getter and can return a different value.",
 		[
 			"terser compress: collapse_vars/cascade_forin",
-			"swc minifier: fixture/issues/10532/input.js",
 			"swc minifier: fixture/issues/12587/top-level/input.js"
 		]
 	],
@@ -1345,13 +1228,7 @@ const BY_DESIGN = [
 		"A global setter can ignore the assignment to a and its getter can return an object. Removing --b then skips the object's valueOf call.",
 		["terser compress: drop-unused/issue_2768"]
 	],
-	[
-		"OXC_SMALLER",
-		"A non-strict callee or getter can observe the arrow as its caller. Inlining the call changes that value.",
-		[
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf"
-		]
-	],
+
 	[
 		"OXC_SMALLER",
 		"The rival uses other mangled names and a parenthesized immediate call. Substituting only its names reduces webpack from 119 to 117 gzip bytes.",
@@ -1366,6 +1243,15 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"A getter for console.log can reenter the returned function. The rival reads console.log before incrementing walkingIndex, so reentry observes a different index.",
 		["swc minifier: fixture/issues/5910/1/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
+		[
+			"oxc minifier: peephole/obscure_edge_cases.rs:test_esm_minification_edge_cases:f254c905",
+			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
+			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5"
+		]
 	]
 ];
 

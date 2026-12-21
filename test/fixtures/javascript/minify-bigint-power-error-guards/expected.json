@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "{pow:function",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass exposes the shadowed Math object as a direct fresh-object method call. A later parse can reduce its parameter and wrapper using the existing call printer."
+  }
+]

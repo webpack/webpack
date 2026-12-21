@@ -1,0 +1,14 @@
+[
+  {
+    "compress": {
+      "defaults": true,
+      "booleans": true,
+      "properties": true,
+      "evaluate": true,
+      "passes": 10
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  }
+]

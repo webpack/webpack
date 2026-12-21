@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "[n.push(\"element\"),2],[1,n.push(\"argument\")],[1].concat(n),c",
+		"contains": "typeof 3n",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "The BigInt call prints as a literal before its surrounding typeof sees literal syntax. Reparsing folds typeof 3n, and the existing second pass also removes the unused array wrappers around effects."
 	}
 ]

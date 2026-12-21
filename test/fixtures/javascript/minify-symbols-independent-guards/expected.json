@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "\"shadowed\"",
+    "presets": [
+      "default"
+    ],
+    "why": "The shadowed call first exposes an identity arrow; a later pass folds the fresh identity call while retaining conversion and constructor effects."
+  }
+]

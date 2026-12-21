@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Removing the wrapper and replacing settled reads changes source-character frequencies, so the next mangle chooses different names for the retained bindings and catch parameters."
+  }
+]

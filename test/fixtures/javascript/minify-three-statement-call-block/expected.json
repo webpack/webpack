@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks source characters before compression, so code removed or rewritten by the first pass can change the ranking and rename bindings on another pass"
+	},
+	{
+		"relation": "second pass",
+		"presets": [
+			"default"
+		],
+		"why": "With mangling enabled, the in-place call heuristic counts the original three body statements. Printing joins the final two expressions, so the next pass sees two statements and accepts the existing in-place body proof.",
+		"contains": "function("
+	}
+]

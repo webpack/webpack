@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "typeof 3n",
+		"presets": [
+			"default"
+		],
+		"why": "The arithmetic child prints as a BigInt literal while its original parent still sees arithmetic syntax. Reparsing exposes that literal to the typeof fold."
+	}
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Folding repeated decimal calls changes source-character frequencies, so the next pass chooses a different parameter name without changing the program."
+  }
+]

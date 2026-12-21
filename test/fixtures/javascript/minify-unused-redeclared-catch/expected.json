@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The default ES5 preset retains the catch binding. Removing the surrounding function and declarations changes source-character frequencies, so another pass gives that surviving binding a different name."
+	}
+]

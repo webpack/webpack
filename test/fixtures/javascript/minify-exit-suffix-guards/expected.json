@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Inlining the local guard controls changes source-character frequencies, so a later mangle gives the surviving binding and catch parameter different names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "console.log(1,1,!1,2,1,",
+    "presets": [
+      "default"
+    ],
+    "why": "Inlining the local function controls leaves a global assignment and a now-redundant declaration. A later parse can propagate the assignment value and remove that declaration."
+  }
+]
