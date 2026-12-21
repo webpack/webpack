@@ -59,3 +59,32 @@ if (globalThis.crossChunkInitEffects) {
 for (var key in { only: 1 }) total += key.length;
 
 export { index, total, nested, key };
+
+// a `var` under any statement reaches the module scope, one in a function doesn't
+let loops = "";
+while (!loops) var whileVar = (loops = "w");
+do var doVar = "d";
+while (!loops);
+labeled: {
+	var labeledVar = "l";
+	break labeled;
+}
+try {
+	var tryVar = "t";
+	throw new Error("c");
+} catch (error) {
+	var catchVar = error.message;
+} finally {
+	var finallyVar = "f";
+}
+switch (loops) {
+	case "w":
+		var caseVar = "s";
+}
+function inner() {
+	var scoped = "i";
+	return scoped;
+}
+
+export const statements = () =>
+	[whileVar, doVar, labeledVar, tryVar, catchVar, finallyVar, caseVar, inner()].join("");

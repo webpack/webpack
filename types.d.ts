@@ -29025,7 +29025,7 @@ declare interface ObjectDeserializerContextObjectMiddlewareObject_2<
 declare interface ObjectDeserializerContextObjectMiddlewareObject_3 {
 	read: () => Buffer;
 	rest: ObjectDeserializerContextObjectMiddlewareObject_2<
-		[string[], undefined | (string | number)[]]
+		[string[], undefined | (string | number)[], undefined | number[]]
 	>;
 	setCircularReference: (value: ReferenceableItem) => void;
 }
@@ -29181,7 +29181,7 @@ declare interface ObjectSerializerContextObjectMiddlewareObject_4 {
 	write: (
 		value: Buffer
 	) => ObjectSerializerContextObjectMiddlewareObject_3<
-		[string[], undefined | (string | number)[]]
+		[string[], undefined | (string | number)[], undefined | number[]]
 	>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
@@ -31722,6 +31722,7 @@ declare abstract class PackedScopeLog {
 	data: string;
 	kinds: string[];
 	names?: (string | number)[];
+	statements?: number[];
 
 	/**
 	 * Writes the data as a buffer: the cache reads a big string slowly.
@@ -37193,12 +37194,19 @@ declare class ScopeLog {
 	paramBoundaries: number[];
 	shorthandCount: number;
 	shorthands: number[];
+	statementCount: number;
+	statements: number[];
 
 	/**
 	 * Empties the log for the next parse; its arrays keep their room, so a log
 	 * reused across parses grows once rather than on every parse.
 	 */
 	reset(): void;
+
+	/**
+	 * Logs a statement an init function moves, while the log knows them all.
+	 */
+	statement(start: number, end: number, info: number): void;
 	shorthand(start: number): void;
 	add(
 		kind: number,

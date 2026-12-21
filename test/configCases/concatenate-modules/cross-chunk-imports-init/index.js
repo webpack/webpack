@@ -31,6 +31,7 @@ it("should run each init function where the registry runs its module", async () 
 		key: "only",
 		separated: 10,
 		unset: "unset",
+		statements: "wdltcfsi",
 		name: "default",
 		expression: "deep 10",
 		both: "ab",
