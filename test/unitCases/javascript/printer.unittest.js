@@ -2880,7 +2880,7 @@ describe("syntax-printer", () => {
 		);
 		const options = { compress: {}, mangle: false };
 		const { code } = minifyOnePass(source, options);
-		expect(code).toContain("console.log(y*(1*c),y*(+a*y),");
+		expect(code).toContain("console.log(y*(1*c/1),y*(+a*y),");
 		expect(minifyOnePass(code, { compress: false, mangle: false }).code).toBe(
 			code
 		);
@@ -2951,8 +2951,58 @@ describe("syntax-printer", () => {
 							Object.keys(compress).length === 0
 						)
 							expect(code).toContain(
-								"function nestedCall(value){return value*1}"
+								"function nestedCall(value){return value*identityOne()*identityOne()}"
 							);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+		goalTest(
+			`should retain numeric identity call contexts (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const source = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/contexts.js"),
+					"utf8"
+				);
+				const invocations = fs.readFileSync(
+					require.resolve("../../fixtures/javascript/minify-numeric-identity-error-guards/contexts-invoke.js"),
+					"utf8"
+				);
+				const expected = behaviorOf(
+					source + "\n" + invocations,
+					moduleGoal
+				).transcript;
+				expect(expected).toContain("mirrored number 3");
+				expect(expected).toContain("constantInput number 1");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType,
+							module,
+							mangle,
+							compress: { toplevel: true }
+						};
+						const { code } = minifyOnePass(source, options);
+						// Recompress the first spelling without renaming its bindings.
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(
+							behaviorOf(code + "\n" + invocations, moduleGoal).transcript
+						).toBe(expected);
+						expect(
+							behaviorOf(next + "\n" + invocations, moduleGoal).transcript
+						).toBe(expected);
+						expect(next).toBe(code);
 						expect(
 							minifyOnePass(source, {
 								...options,
