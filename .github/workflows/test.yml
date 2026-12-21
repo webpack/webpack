@@ -67,6 +67,7 @@ jobs:
             node "$tsc" -p "$project" --noEmit
           done
           WEBPACK_TOOLING_TYPESCRIPT=7 node tooling/generate-js-data.js
+          WEBPACK_TOOLING_TYPESCRIPT=7 node tooling/generate-schemas.js
 
       # `types.d.ts` against the `es2017` and `esnext` libs, on the oldest minor
       # of each supported TypeScript major and the latest release; each step

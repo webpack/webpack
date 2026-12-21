@@ -20,8 +20,9 @@
 const fs = require("fs");
 const path = require("path");
 const prettier = require("prettier");
-const ts = require("typescript");
+const { useTypeScript7 } = require("./typescript-api");
 
+/** @import * as ts from "typescript" */
 /** @import { JSONSchema7, JSONSchema7Object, JSONSchema7Type, JSONSchema7TypeName } from "json-schema" */
 
 /**
@@ -309,6 +310,154 @@ const findDifferences = (expected, actual, at = "") => {
 	];
 };
 
+// #region TypeScript's syntax API
+
+/**
+ * The type guards this script reads nodes with, as TypeScript 6 names them.
+ * @typedef {Pick<typeof import("typescript"), "isArrayTypeNode" | "isBinaryExpression" | "isClassDeclaration" | "isClassExpression" | "isConstructorTypeNode" | "isExportDeclaration" | "isExpressionStatement" | "isFunctionDeclaration" | "isFunctionExpression" | "isFunctionTypeNode" | "isIdentifier" | "isImportTypeNode" | "isIndexSignatureDeclaration" | "isIndexedAccessTypeNode" | "isInterfaceDeclaration" | "isIntersectionTypeNode" | "isJSDocCallbackTag" | "isJSDocImportTag" | "isJSDocOptionalType" | "isJSDocParameterTag" | "isJSDocPropertyTag" | "isJSDocTypeLiteral" | "isJSDocTypedefTag" | "isLiteralTypeNode" | "isNamespaceImport" | "isNumericLiteral" | "isParenthesizedTypeNode" | "isPropertySignature" | "isQualifiedName" | "isStringLiteral" | "isTypeAliasDeclaration" | "isTypeLiteralNode" | "isTypeQueryNode" | "isTypeReferenceNode" | "isUnionTypeNode">} Guards
+ */
+
+/**
+ * The part of a TypeScript API this script parses with: it reads syntax alone.
+ * @typedef {object} SyntaxApi
+ * @property {Guards} is the type guards
+ * @property {typeof ts.SyntaxKind} SyntaxKind the node kinds, whose values differ between versions
+ * @property {(fileName: string, text: string) => ts.SourceFile} parse parses a file, with parent pointers
+ * @property {(node: ts.Node) => boolean} isReparsed whether 7.1 made the node again from a JSDoc block it also keeps, which TypeScript 6 never does
+ * @property {(node: ts.Node, visit: (child: ts.Node) => void) => void} forEachChild calls `visit` on each child that is not reparsed
+ * @property {() => void} close releases the parser
+ */
+
+/**
+ * TypeScript 6's compiler API.
+ * TODO when every tooling script runs on TypeScript 7.1: remove this and its caller's switch.
+ * @returns {SyntaxApi} the API
+ */
+const typeScript6Syntax = () => {
+	const typescript = require("typescript");
+
+	return {
+		is: typescript,
+		SyntaxKind: typescript.SyntaxKind,
+		parse: (fileName, text) =>
+			typescript.createSourceFile(
+				fileName,
+				text,
+				typescript.ScriptTarget.Latest,
+				true
+			),
+		isReparsed: () => false,
+		forEachChild: (node, visit) => {
+			typescript.forEachChild(node, visit);
+		},
+		close: () => {}
+	};
+};
+
+/**
+ * TypeScript 7.1's API, whose nodes are read through TypeScript 6's types:
+ * every field this script reads has the same name and meaning in both, except
+ * those `commentText`, `propertyTagsOf` and `isOptionalMember` read either way.
+ * @returns {SyntaxApi} the API
+ */
+const typeScript7Syntax = () => {
+	const is = require("typescript7/ast/is");
+	const { NodeFlags, SyntaxKind } = require("typescript7/ast");
+
+	const api = new (require("typescript7/sync").API)({ cwd: ROOT });
+	/**
+	 * @param {string} fileName the file's name
+	 * @param {string} text its source
+	 * @returns {import("typescript7/ast").SourceFile} it parsed
+	 */
+	const parse = (fileName, text) =>
+		api.createSourceFile(fileName, text).sourceFile;
+	/**
+	 * WHY: 7.1 also re-parses JSDoc into declarations, each carrying the block it
+	 * came from, so reading them as well would read every block twice.
+	 * @param {import("typescript7/ast").Node} node a node
+	 * @returns {boolean} whether it was made from a JSDoc block
+	 */
+	const isReparsed = (node) => (node.flags & NodeFlags.Reparsed) !== 0;
+	/**
+	 * @param {import("typescript7/ast").Node} node the node to walk
+	 * @param {(child: import("typescript7/ast").Node) => void} visit called on each child
+	 * @returns {void}
+	 */
+	const forEachChild = (node, visit) => {
+		node.forEachChild((child) => {
+			if (!isReparsed(child)) visit(child);
+		});
+	};
+	// WHY: `unknown` bridges two declarations of the same nodes, which TypeScript
+	// cannot compare. TODO when every tooling script runs on TypeScript 7.1: type
+	// the nodes as 7.1's and drop this cast.
+	return /** @type {SyntaxApi} */ (
+		/** @type {unknown} */ ({
+			is: { ...is, isPropertySignature: is.isPropertySignatureDeclaration },
+			SyntaxKind,
+			parse,
+			isReparsed,
+			forEachChild,
+			close: () => api.close()
+		})
+	);
+};
+
+const { is, SyntaxKind, parse, isReparsed, forEachChild, close } =
+	useTypeScript7 ? typeScript7Syntax() : typeScript6Syntax();
+
+/**
+ * A JSDoc comment's text, as TypeScript 6 states it: 6 gives a string unless the
+ * comment holds a link, and 7.1 always gives its parts.
+ * @param {string | ts.NodeArray<ts.JSDocComment> | undefined} comment the comment
+ * @returns {string} its text, or the empty string where it holds a link
+ */
+const commentText = (comment) => {
+	if (typeof comment === "string") return comment;
+	if (!comment) return "";
+	let text = "";
+	for (const part of comment) {
+		if (part.kind !== SyntaxKind.JSDocText) return "";
+		text += part.text;
+	}
+	return text;
+};
+
+/**
+ * A `@typedef`'s `@property` tags, read as its children: 7.1's nodes do not
+ * expose the field TypeScript 6 also holds them in.
+ * @param {ts.JSDocTypeLiteral} literal the type a `@typedef` declares
+ * @returns {ts.JSDocPropertyLikeTag[]} its `@property` tags
+ */
+const propertyTagsOf = (literal) => {
+	/** @type {ts.JSDocPropertyLikeTag[]} */
+	const tags = [];
+	forEachChild(literal, (child) => {
+		if (is.isJSDocPropertyTag(child) || is.isJSDocParameterTag(child)) {
+			tags.push(child);
+		}
+	});
+	return tags;
+};
+
+/**
+ * A property signature, with the field 7.1 holds its `?` in.
+ * @typedef {ts.PropertySignature & { postfixToken?: ts.QuestionToken }} PostfixTokenHolder
+ */
+
+/**
+ * @param {ts.PropertySignature} member a member of an interface or type literal
+ * @returns {boolean} whether it is written with `?`
+ */
+const isOptionalMember = (member) =>
+	Boolean(
+		member.questionToken ||
+		/** @type {PostfixTokenHolder} */ (member).postfixToken
+	);
+
+// #endregion
+
 // #region schema to TypeScript
 
 /**
@@ -349,13 +498,13 @@ const referencedNames = (declared) => {
 	 * @returns {void}
 	 */
 	const walk = (node) => {
-		if (ts.isTypeReferenceNode(node)) names.push(node.typeName.getText());
+		if (is.isTypeReferenceNode(node)) names.push(node.typeName.getText());
 		// WHY: a `tsType` names a type the module itself declares, so what that
 		// type is made of is the schema's too.
-		if (ts.isImportTypeNode(node) && node.qualifier) {
+		if (is.isImportTypeNode(node) && node.qualifier) {
 			names.push(node.qualifier.getText());
 		}
-		ts.forEachChild(node, walk);
+		forEachChild(node, walk);
 	};
 	// WHY: a declaration the schema states as a `tsType` is named as text, so the
 	// types its text is written from are not the schema's to define.
@@ -399,7 +548,7 @@ const implementedMembers = (node, declaredByName) => {
 	/** @type {Set<string>} */
 	const seen = new Set();
 	for (const one of node.types) {
-		if (!ts.isTypeReferenceNode(one)) return undefined;
+		if (!is.isTypeReferenceNode(one)) return undefined;
 		const declared = declaredByName.get(one.typeName.getText());
 		if (!declared || !declared.members) return undefined;
 		for (const member of declared.members) {
@@ -419,15 +568,15 @@ const implementedMembers = (node, declaredByName) => {
  * @returns {boolean} whether it stands for the unknown keys
  */
 const isUnknownKeyRecord = (node) => {
-	if (!ts.isTypeReferenceNode(node)) return false;
+	if (!is.isTypeReferenceNode(node)) return false;
 	if (node.typeName.getText() !== "Record") return false;
 	const args = node.typeArguments || [];
 	if (args.length !== 2) return false;
-	if (args[0].kind !== ts.SyntaxKind.StringKeyword) return false;
+	if (args[0].kind !== SyntaxKind.StringKeyword) return false;
 	const value = args[1].getText();
 	return (
-		args[1].kind === ts.SyntaxKind.AnyKeyword ||
-		args[1].kind === ts.SyntaxKind.UnknownKeyword ||
+		args[1].kind === SyntaxKind.AnyKeyword ||
+		args[1].kind === SyntaxKind.UnknownKeyword ||
 		value === "EXPECTED_ANY"
 	);
 };
@@ -441,7 +590,7 @@ const isUnknownKeyRecord = (node) => {
 const halvedReference = (node, known) => {
 	if (node.types.length !== 2) return "";
 	const [first, second] = node.types.map((one) =>
-		ts.isTypeReferenceNode(one) ? one.typeName.getText() : ""
+		is.isTypeReferenceNode(one) ? one.typeName.getText() : ""
 	);
 	const base = first.replace(/Known$/, "");
 	return first === `${base}Known` &&
@@ -473,16 +622,10 @@ const readJsDoc = (node) => {
 	if (!blocks || blocks.length === 0) return { description: "", tags };
 	const block = blocks[blocks.length - 1];
 	for (const tag of block.tags || []) {
-		tags.set(
-			tag.tagName.text,
-			typeof tag.comment === "string" ? tag.comment.trim() : ""
-		);
+		tags.set(tag.tagName.text, commentText(tag.comment).trim());
 	}
 	return {
-		description:
-			typeof block.comment === "string"
-				? unescapeComment(block.comment.trim())
-				: "",
+		description: unescapeComment(commentText(block.comment).trim()),
 		tags
 	};
 };
@@ -619,7 +762,7 @@ const tagsAreWholeType = (stated) =>
  */
 const describedItems = (node, known) => {
 	const items = fromTypeNode(node, known, 1);
-	const held = ts.isUnionTypeNode(node) ? node.types[0] : node;
+	const held = is.isUnionTypeNode(node) ? node.types[0] : node;
 	const { description, tags } = readLeadingComment(held, 0, node.pos);
 	const stated = omit(fromDocumentationTags(tags), ARRAY_CONSTRAINTS);
 	const carries = description !== "" || Object.keys(stated).length > 0;
@@ -693,12 +836,12 @@ const importedNamesOf = (source) => {
 	const visit = (node) => {
 		for (const block of /** @type {DocumentedNode} */ (node).jsDoc || []) {
 			for (const tag of block.tags || []) {
-				if (!ts.isJSDocImportTag(tag) || !tag.importClause) continue;
+				if (!is.isJSDocImportTag(tag) || !tag.importClause) continue;
 				const specifier = /** @type {ts.StringLiteral} */ (tag.moduleSpecifier)
 					.text;
 				const { name, namedBindings } = tag.importClause;
 				if (name) imported.set(name.text, { specifier });
-				if (namedBindings && ts.isNamespaceImport(namedBindings)) {
+				if (namedBindings && is.isNamespaceImport(namedBindings)) {
 					imported.set(namedBindings.name.text, { specifier });
 				} else if (namedBindings) {
 					for (const element of namedBindings.elements) {
@@ -710,7 +853,7 @@ const importedNamesOf = (source) => {
 				}
 			}
 		}
-		ts.forEachChild(node, visit);
+		forEachChild(node, visit);
 	};
 	visit(source);
 	importedNamesBySource.set(source, imported);
@@ -735,7 +878,7 @@ const schemaSpecifier = (specifier) =>
 const resolveWrittenName = (name, known) => {
 	/** @type {ts.EntityName} */
 	let head = name;
-	while (ts.isQualifiedName(head)) head = head.left;
+	while (is.isQualifiedName(head)) head = head.left;
 	const source = head.getSourceFile();
 	const imported = importedNamesOf(source).get(head.text);
 	if (imported) return imported;
@@ -761,15 +904,15 @@ const expandImportedNames = (node, known) => {
 	 * @returns {void}
 	 */
 	const visit = (child) => {
-		const name = ts.isTypeReferenceNode(child)
+		const name = is.isTypeReferenceNode(child)
 			? child.typeName
-			: ts.isTypeQueryNode(child)
+			: is.isTypeQueryNode(child)
 				? child.exprName
 				: undefined;
 		if (name) {
 			/** @type {ts.EntityName} */
 			let head = name;
-			while (ts.isQualifiedName(head)) head = head.left;
+			while (is.isQualifiedName(head)) head = head.left;
 			const imported = resolveWrittenName(name, known);
 			if (imported) {
 				edits.push([
@@ -779,7 +922,7 @@ const expandImportedNames = (node, known) => {
 				]);
 			}
 		}
-		ts.forEachChild(child, visit);
+		forEachChild(child, visit);
 	};
 	visit(node);
 	let text = node.getText();
@@ -831,12 +974,7 @@ const parseFile = (file) => {
 	/** @type {ts.SourceFile | undefined} */
 	let parsed;
 	try {
-		parsed = ts.createSourceFile(
-			file,
-			fs.readFileSync(file, "utf8"),
-			ts.ScriptTarget.Latest,
-			true
-		);
+		parsed = parse(file, fs.readFileSync(file, "utf8"));
 	} catch (_err) {
 		parsed = undefined;
 	}
@@ -887,14 +1025,14 @@ const declaredTypeIn = (source, name, depth = 0) => {
 				// A function type is written either way round: as the type a
 				// `@typedef` names, or as the signature a `@callback` spells out.
 				if (
-					ts.isJSDocCallbackTag(tag) &&
+					is.isJSDocCallbackTag(tag) &&
 					tag.name &&
 					tag.name.getText() === name
 				) {
 					written = CALLABLE;
 				}
 				if (
-					ts.isJSDocTypedefTag(tag) &&
+					is.isJSDocTypedefTag(tag) &&
 					tag.name &&
 					tag.name.getText() === name &&
 					tag.typeExpression &&
@@ -904,10 +1042,10 @@ const declaredTypeIn = (source, name, depth = 0) => {
 				}
 			}
 		}
-		if (ts.isTypeAliasDeclaration(node) && node.name.getText() === name) {
+		if (is.isTypeAliasDeclaration(node) && node.name.getText() === name) {
 			written = node.type;
 		}
-		ts.forEachChild(node, visit);
+		forEachChild(node, visit);
 	};
 	visit(source);
 	return written;
@@ -922,17 +1060,17 @@ const declaredTypeIn = (source, name, depth = 0) => {
 const isWrittenCallable = (node, source, depth = 0) => {
 	if (!node || depth > 4) return false;
 	if (node === CALLABLE) return true;
-	if (ts.isParenthesizedTypeNode(node)) {
+	if (is.isParenthesizedTypeNode(node)) {
 		return isWrittenCallable(node.type, source, depth);
 	}
-	if (ts.isFunctionTypeNode(node) || ts.isConstructorTypeNode(node)) {
+	if (is.isFunctionTypeNode(node) || is.isConstructorTypeNode(node)) {
 		return true;
 	}
 	// A union is callable where every one of its members is.
-	if (ts.isUnionTypeNode(node)) {
+	if (is.isUnionTypeNode(node)) {
 		return node.types.every((one) => isWrittenCallable(one, source, depth + 1));
 	}
-	if (ts.isTypeReferenceNode(node)) {
+	if (is.isTypeReferenceNode(node)) {
 		const next = declaredTypeIn(source, node.typeName.getText());
 		return isWrittenCallable(next, source, depth + 1);
 	}
@@ -954,25 +1092,25 @@ const exportsSomethingCallable = (source) => {
 	 */
 	const visit = (node) => {
 		if (
-			(ts.isClassDeclaration(node) || ts.isFunctionDeclaration(node)) &&
+			(is.isClassDeclaration(node) || is.isFunctionDeclaration(node)) &&
 			node.name
 		) {
 			names.add(node.name.getText());
 		}
 		if (
-			ts.isExpressionStatement(node) &&
-			ts.isBinaryExpression(node.expression) &&
+			is.isExpressionStatement(node) &&
+			is.isBinaryExpression(node.expression) &&
 			node.expression.left.getText() === "module.exports"
 		) {
 			const value = node.expression.right;
-			if (ts.isClassExpression(value) || ts.isFunctionExpression(value)) {
+			if (is.isClassExpression(value) || is.isFunctionExpression(value)) {
 				exported = "";
 				names.add("");
-			} else if (ts.isIdentifier(value)) {
+			} else if (is.isIdentifier(value)) {
 				exported = value.getText();
 			}
 		}
-		ts.forEachChild(node, visit);
+		forEachChild(node, visit);
 	};
 	visit(source);
 	return exported !== undefined && names.has(exported);
@@ -1001,9 +1139,9 @@ const namesCallableExport = (specifier, member, isTypeOf, from) => {
  * @returns {boolean} whether the schema should call it a function
  */
 const namesCallable = (node) => {
-	if (!ts.isImportTypeNode(node)) return false;
+	if (!is.isImportTypeNode(node)) return false;
 	const literal = node.argument;
-	if (!ts.isLiteralTypeNode(literal) || !ts.isStringLiteral(literal.literal)) {
+	if (!is.isLiteralTypeNode(literal) || !is.isStringLiteral(literal.literal)) {
 		return false;
 	}
 	return namesCallableExport(
@@ -1024,14 +1162,14 @@ const namesCallable = (node) => {
 const fromTypeNode = (node, known, spoken = 0) => {
 	// WHY: a function type written out is a `tsType` like a named one, and the
 	// parentheses around it are part of what the schema states.
-	const callable = ts.isParenthesizedTypeNode(node) ? node.type : node;
-	if (ts.isFunctionTypeNode(callable) || ts.isConstructorTypeNode(callable)) {
+	const callable = is.isParenthesizedTypeNode(node) ? node.type : node;
+	if (is.isFunctionTypeNode(callable) || is.isConstructorTypeNode(callable)) {
 		return { instanceof: "Function", tsType: toTsType(node, known) };
 	}
-	if (ts.isParenthesizedTypeNode(node)) {
+	if (is.isParenthesizedTypeNode(node)) {
 		return fromTypeNode(node.type, known);
 	}
-	if (ts.isUnionTypeNode(node)) {
+	if (is.isUnionTypeNode(node)) {
 		const branches = node.types.map((one) => {
 			const described = fromTypeNode(one, known);
 			// WHY: prettier moves the bar between two comments that meet, so where
@@ -1066,12 +1204,12 @@ const fromTypeNode = (node, known, spoken = 0) => {
 		// WHY: no JSON value is `undefined`, so a union naming it states the one
 		// keyword that stands for it and keeps its own text as the type.
 		const absent = node.types.some(
-			(one) => one.kind === ts.SyntaxKind.UndefinedKeyword
+			(one) => one.kind === SyntaxKind.UndefinedKeyword
 		);
 		const named = absent
 			? branches.filter((branch) => branch.type !== "undefined")
 			: branches;
-		const grouped = node.types.some((one) => ts.isParenthesizedTypeNode(one));
+		const grouped = node.types.some((one) => is.isParenthesizedTypeNode(one));
 		const plain =
 			!grouped &&
 			named.every(
@@ -1112,7 +1250,7 @@ const fromTypeNode = (node, known, spoken = 0) => {
 			tsType: toTsType(node, known)
 		};
 	}
-	if (ts.isArrayTypeNode(node)) {
+	if (is.isArrayTypeNode(node)) {
 		// WHY: an array and its item share one comment position, so what the array
 		// itself states is taken here and left out of the items below.
 		const { tags } = readLeadingComment(node.elementType, 0, node.pos);
@@ -1128,17 +1266,17 @@ const fromTypeNode = (node, known, spoken = 0) => {
 			items: describedItems(node.elementType, known)
 		};
 	}
-	if (ts.isLiteralTypeNode(node)) {
+	if (is.isLiteralTypeNode(node)) {
 		const literal = node.literal;
-		if (literal.kind === ts.SyntaxKind.NullKeyword) return { enum: [null] };
-		if (literal.kind === ts.SyntaxKind.TrueKeyword) return { enum: [true] };
-		if (literal.kind === ts.SyntaxKind.FalseKeyword) return { enum: [false] };
-		if (ts.isStringLiteral(literal)) return { enum: [literal.text] };
-		if (ts.isNumericLiteral(literal)) return { enum: [Number(literal.text)] };
+		if (literal.kind === SyntaxKind.NullKeyword) return { enum: [null] };
+		if (literal.kind === SyntaxKind.TrueKeyword) return { enum: [true] };
+		if (literal.kind === SyntaxKind.FalseKeyword) return { enum: [false] };
+		if (is.isStringLiteral(literal)) return { enum: [literal.text] };
+		if (is.isNumericLiteral(literal)) return { enum: [Number(literal.text)] };
 	}
 	// WHY: an intersection names a value the schema has no vocabulary for, so it
 	// travels as its own text the way a reference to one does.
-	if (ts.isIntersectionTypeNode(node)) {
+	if (is.isIntersectionTypeNode(node)) {
 		const base = halvedReference(node, known);
 		if (base !== "") return { $ref: `#/definitions/${base}` };
 		// WHY: JSDoc has no index signature of its own, so an object that admits
@@ -1149,7 +1287,7 @@ const fromTypeNode = (node, known, spoken = 0) => {
 		if (named.length === 1 && named.length < node.types.length) {
 			return fromTypeNode(named[0], known);
 		}
-		if (node.types.every((one) => ts.isTypeLiteralNode(one))) {
+		if (node.types.every((one) => is.isTypeLiteralNode(one))) {
 			const members = node.types.flatMap((one) => [
 				.../** @type {ts.TypeLiteralNode} */ (one).members
 			]);
@@ -1157,16 +1295,16 @@ const fromTypeNode = (node, known, spoken = 0) => {
 		}
 		return { type: "object", tsType: toTsType(node, known) };
 	}
-	if (ts.isTypeLiteralNode(node)) {
+	if (is.isTypeLiteralNode(node)) {
 		return fromMembers(node.members, known, {});
 	}
-	if (ts.isImportTypeNode(node)) {
+	if (is.isImportTypeNode(node)) {
 		const tsType = toTsType(node, known);
 		return namesCallable(node)
 			? { instanceof: "Function", tsType }
 			: { type: "object", tsType };
 	}
-	if (ts.isTypeReferenceNode(node)) {
+	if (is.isTypeReferenceNode(node)) {
 		const name = node.typeName.getText();
 		if (name === "Array") {
 			const argument = /** @type {ts.NodeArray<ts.TypeNode>} */ (
@@ -1186,7 +1324,7 @@ const fromTypeNode = (node, known, spoken = 0) => {
 		const tsType = toTsType(node, known);
 		// A name from outside the file, which the schema can only carry as text.
 		return imported &&
-			ts.isIdentifier(node.typeName) &&
+			is.isIdentifier(node.typeName) &&
 			namesCallableExport(
 				imported.specifier,
 				imported.member,
@@ -1196,7 +1334,7 @@ const fromTypeNode = (node, known, spoken = 0) => {
 			? { instanceof: "Function", tsType }
 			: { type: "object", tsType };
 	}
-	if (ts.isTypeQueryNode(node) && ts.isIdentifier(node.exprName)) {
+	if (is.isTypeQueryNode(node) && is.isIdentifier(node.exprName)) {
 		const imported = resolveWrittenName(node.exprName, known);
 		if (imported) {
 			const tsType = toTsType(node, known);
@@ -1211,18 +1349,18 @@ const fromTypeNode = (node, known, spoken = 0) => {
 		}
 	}
 	switch (node.kind) {
-		case ts.SyntaxKind.StringKeyword:
+		case SyntaxKind.StringKeyword:
 			return { type: "string" };
-		case ts.SyntaxKind.NumberKeyword:
+		case SyntaxKind.NumberKeyword:
 			return { type: "number" };
-		case ts.SyntaxKind.BooleanKeyword:
+		case SyntaxKind.BooleanKeyword:
 			return { type: "boolean" };
-		case ts.SyntaxKind.NullKeyword:
+		case SyntaxKind.NullKeyword:
 			return { enum: [null] };
-		case ts.SyntaxKind.AnyKeyword:
-		case ts.SyntaxKind.UnknownKeyword:
+		case SyntaxKind.AnyKeyword:
+		case SyntaxKind.UnknownKeyword:
 			return { type: "unknown" };
-		case ts.SyntaxKind.UndefinedKeyword:
+		case SyntaxKind.UndefinedKeyword:
 			return { type: "undefined" };
 		default:
 			return { type: "unknown" };
@@ -1236,14 +1374,14 @@ const fromTypeNode = (node, known, spoken = 0) => {
  */
 const isKnownProperty = (type) => {
 	const accessed =
-		ts.isTypeReferenceNode(type) &&
+		is.isTypeReferenceNode(type) &&
 		type.typeName.getText() === "NonNullable" &&
 		type.typeArguments
 			? type.typeArguments[0]
 			: type;
 	return (
-		ts.isIndexedAccessTypeNode(accessed) &&
-		ts.isTypeReferenceNode(accessed.objectType) &&
+		is.isIndexedAccessTypeNode(accessed) &&
+		is.isTypeReferenceNode(accessed.objectType) &&
 		accessed.objectType.typeName.getText().endsWith("Known")
 	);
 };
@@ -1256,7 +1394,7 @@ const isKnownProperty = (type) => {
  * @returns {ts.TypeNode} the type the other keys hold
  */
 const withoutKnownProperties = (node) => {
-	if (!ts.isUnionTypeNode(node)) return node;
+	if (!is.isUnionTypeNode(node)) return node;
 	const rest = node.types.filter((type) => !isKnownProperty(type));
 	if (rest.length === node.types.length) return node;
 	if (rest.length !== 1) {
@@ -1286,12 +1424,12 @@ const fromMembers = (members, known, head) => {
 	let additionalProperties =
 		head.additionalProperties === true ? undefined : false;
 	for (const member of members) {
-		if (ts.isIndexSignatureDeclaration(member)) {
+		if (is.isIndexSignatureDeclaration(member)) {
 			/** @type {ts.TypeNode} */
 			const valueType = member.type;
 			if (
-				valueType.kind === ts.SyntaxKind.AnyKeyword ||
-				valueType.kind === ts.SyntaxKind.UnknownKeyword ||
+				valueType.kind === SyntaxKind.AnyKeyword ||
+				valueType.kind === SyntaxKind.UnknownKeyword ||
 				// The spelling `lib/` uses for a value no type describes.
 				valueType.getText() === "EXPECTED_ANY"
 			) {
@@ -1307,8 +1445,8 @@ const fromMembers = (members, known, head) => {
 			};
 			continue;
 		}
-		if (!ts.isPropertySignature(member) || !member.type) continue;
-		const name = ts.isIdentifier(member.name)
+		if (!is.isPropertySignature(member) || !member.type) continue;
+		const name = is.isIdentifier(member.name)
 			? member.name.text
 			: /** @type {ts.StringLiteral} */ (member.name).text;
 		const { description: written, tags } = readJsDoc(member);
@@ -1326,7 +1464,7 @@ const fromMembers = (members, known, head) => {
 			...stated,
 			...wrapReference(value, carries)
 		});
-		if (!member.questionToken) required.push(name);
+		if (!isOptionalMember(member)) required.push(name);
 	}
 	return toObjectSchema(head, properties, required, additionalProperties);
 };
@@ -1351,7 +1489,8 @@ const declarationsOf = (source) => {
 	/** @type {Declared[]} */
 	const declared = [];
 	for (const statement of source.statements) {
-		if (ts.isInterfaceDeclaration(statement)) {
+		if (isReparsed(statement)) continue;
+		if (is.isInterfaceDeclaration(statement)) {
 			const { description, tags } = readJsDoc(statement);
 			declared.push({
 				name: statement.name.getText(),
@@ -1359,7 +1498,7 @@ const declarationsOf = (source) => {
 				tags,
 				members: statement.members
 			});
-		} else if (ts.isTypeAliasDeclaration(statement)) {
+		} else if (is.isTypeAliasDeclaration(statement)) {
 			const { description, tags } = readJsDoc(statement);
 			declared.push({
 				name: statement.name.getText(),
@@ -1378,34 +1517,28 @@ const declarationsOf = (source) => {
 		const blocks = /** @type {DocumentedNode} */ (node).jsDoc;
 		for (const block of blocks || []) {
 			const typedef = /** @type {ts.JSDocTypedefTag | undefined} */ (
-				(block.tags || []).find((tag) => ts.isJSDocTypedefTag(tag))
+				(block.tags || []).find((tag) => is.isJSDocTypedefTag(tag))
 			);
 			if (!typedef || !typedef.name) continue;
 			/** @type {Map<string, string>} */
 			const tags = new Map();
 			for (const tag of block.tags || []) {
 				if (tag === typedef || tag.tagName.text === "property") continue;
-				tags.set(
-					tag.tagName.text,
-					typeof tag.comment === "string" ? tag.comment.trim() : ""
-				);
+				tags.set(tag.tagName.text, commentText(tag.comment).trim());
 			}
 			const held = typedef.typeExpression;
 			declared.push({
 				name: typedef.name.getText(),
-				description:
-					typeof block.comment === "string"
-						? unescapeComment(block.comment.trim())
-						: "",
+				description: unescapeComment(commentText(block.comment).trim()),
 				tags,
-				...(held && ts.isJSDocTypeLiteral(held)
-					? { propertyTags: held.jsDocPropertyTags || [] }
+				...(held && is.isJSDocTypeLiteral(held)
+					? { propertyTags: propertyTagsOf(held) }
 					: {
 							type: /** @type {ts.JSDocTypeExpression} */ (held).type
 						})
 			});
 		}
-		ts.forEachChild(node, visit);
+		forEachChild(node, visit);
 	};
 	visit(source);
 	return declared;
@@ -1449,13 +1582,10 @@ const fromPropertyTags = (propertyTags, known, head) => {
 	const required = [];
 	for (const tag of propertyTags) {
 		const held = /** @type {ts.JSDocTypeExpression} */ (tag.typeExpression);
-		const optional = ts.isJSDocOptionalType(held.type);
+		const optional = is.isJSDocOptionalType(held.type);
 		const node = optional ? held.type.type : held.type;
 		const name = tag.name.getText();
-		const written =
-			typeof tag.comment === "string"
-				? unescapeComment(tag.comment.trim())
-				: "";
+		const written = unescapeComment(commentText(tag.comment).trim());
 		const value = fromTypeNode(node, known);
 		// WHY: a member written as a bare reference carries the definition's own
 		// documentation, which the schema states there rather than twice.
@@ -1510,7 +1640,7 @@ const typeScriptToSchema = (source, schemaOf = new Map()) => {
 	// WHY: a schema that is nothing but a reference to another one is written as
 	// a re-export, which is the whole file and carries no title of its own.
 	for (const statement of source.statements) {
-		if (!ts.isExportDeclaration(statement) || !statement.moduleSpecifier) {
+		if (!is.isExportDeclaration(statement) || !statement.moduleSpecifier) {
 			continue;
 		}
 		const { tags } = readJsDoc(statement);
@@ -1580,7 +1710,7 @@ const typeScriptToSchema = (source, schemaOf = new Map()) => {
 		// is the object holding all of their properties, not a type the schema has
 		// no vocabulary for.
 		const implemented =
-			tags.has("implements") && type && ts.isIntersectionTypeNode(type)
+			tags.has("implements") && type && is.isIntersectionTypeNode(type)
 				? implementedMembers(type, declaredByName)
 				: undefined;
 		const body = implemented
@@ -1602,7 +1732,7 @@ const typeScriptToSchema = (source, schemaOf = new Map()) => {
 		});
 		if (
 			type &&
-			ts.isIntersectionTypeNode(type) &&
+			is.isIntersectionTypeNode(type) &&
 			halvedReference(type, known) === name
 		) {
 			continue;
@@ -1988,7 +2118,9 @@ const main = async () => {
 	process.exitCode = failures.length > 0 ? 1 : 0;
 };
 
-main().catch((/** @type {ThrownValue} */ err) => {
-	console.error(err);
-	process.exitCode = 1;
-});
+main()
+	.catch((/** @type {ThrownValue} */ err) => {
+		console.error(err);
+		process.exitCode = 1;
+	})
+	.finally(close);
