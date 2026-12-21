@@ -1,5 +1,7 @@
 "use strict";
 
+const moduleGraphReuse = require("./moduleGraphReuse");
+
 /** @import { Compilation } from "../../" */
 
 /**
@@ -7,13 +9,4 @@
  * @param {Compilation} compilation a build
  * @returns {boolean} true, when the build reused the module graph
  */
-module.exports = (compilation) => {
-	const entries = compilation.logging.get("webpack.Incremental");
-	return Boolean(
-		entries &&
-		entries.some(
-			(entry) =>
-				entry.args !== undefined && entry.args[0] === "Reusing the module graph"
-		)
-	);
-};
+module.exports = (compilation) => moduleGraphReuse(compilation) === true;

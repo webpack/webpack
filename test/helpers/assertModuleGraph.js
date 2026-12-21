@@ -55,6 +55,13 @@ const assertModuleGraph = (compilation) => {
 				assert(modules.has(connection.module), `${identifier}: missing target`);
 			}
 		}
+		// a reused graph can keep the connection of a removed module
+		for (const dependency of dependencies) {
+			const target = moduleGraph.getModule(dependency);
+			if (target) {
+				assert(modules.has(target), `${identifier}: stale dependency target`);
+			}
+		}
 		for (const connection of moduleGraph.getIncomingConnections(module)) {
 			incomingConnections.add(connection);
 			assert(
