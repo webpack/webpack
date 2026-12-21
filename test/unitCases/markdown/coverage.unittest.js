@@ -9,7 +9,7 @@ const {
 } = require("../../../lib/markdown/decode-entities");
 const {
 	normalizeMarkdownOptions
-} = require("../../../lib/markdown/parse-options");
+} = require("../../../lib/markdown/syntax-core");
 const {
 	SourceProcessor,
 	parser,
