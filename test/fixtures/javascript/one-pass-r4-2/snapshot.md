@@ -257,3 +257,9 @@ for (const t of [0, 1, 2, -1, 10]) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function or(t,e){return t===0||e.length}function and(t,e){return t>1&&e.length}function orElse(t,e){return t===0||e.length}function andElse(t,e){return t>1&&e.length}function wrapped(a,b,e){return(a?b<0:b>9)||e.length}function setting(a,b,e){return(b?b<0:b>9)||e.length}function value(t,e){return t?!0:e.length}for(let t of[0,1,2,-1,10])console.log(or(t,"ab"),and(t,"ab"),orElse(t,"ab"),andElse(t,"ab")),console.log(wrapped(t,t,"ab"),setting(t,t,"ab"),value(t,"ab"));
+```

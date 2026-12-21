@@ -45,3 +45,9 @@ function f(a,b){return a}console.log(f.length);
 ```
 function f(a,b){return a}console.log(f.length)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a,b){return a}console.log(2);
+```

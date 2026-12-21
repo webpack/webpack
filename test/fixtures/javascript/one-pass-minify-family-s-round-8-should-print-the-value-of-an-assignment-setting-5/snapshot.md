@@ -53,3 +53,9 @@ export function r(){var i;o=i=a.b;return o()}var o;
 ```
 export function r(){var i;o=i=a.b;return o()}var o;
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+
+```
+export function r(){return(0,a.b)()}
+```

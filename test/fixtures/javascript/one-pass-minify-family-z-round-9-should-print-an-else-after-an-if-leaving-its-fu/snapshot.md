@@ -48,3 +48,9 @@ function f(){if(x)return;else{1;g()}w()}
 ```
 function f(){if(x)return;else{1;g()}w()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){x||(g(),w())}
+```

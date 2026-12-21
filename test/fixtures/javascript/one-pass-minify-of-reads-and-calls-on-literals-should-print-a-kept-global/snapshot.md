@@ -52,3 +52,9 @@ const foo=1;log(foo,{foo:foo});const many=2;log(many,many,many);
 ```
 const foo=1;log(foo,{foo});const many=2;log(many,many,many)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+const foo=1;log(1,{foo:1});const many=2;log(many,many,many);
+```

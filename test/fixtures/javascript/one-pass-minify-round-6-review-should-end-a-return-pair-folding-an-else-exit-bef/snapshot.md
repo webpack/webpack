@@ -116,3 +116,9 @@ function f(a,b){if(a)return g(b);else return a;function g(x){return x+1}h(g,g)}f
 ```
 function f(a,b){if(a)return g(b);else return a;function g(x){return x+1}h(g,g)}function k(a,b){if(a===1)return b(g,g);else return!1;function g(x){return x+1}}function h(){}console.log(f(1,2),f(0,2),k(1,()=>3),k(2));
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function f(a,b){return a&&g(b);function g(x){return x+1}}function k(a,b){return a===1&&b(g,g);function g(x){return x+1}}function h(){}console.log(f(1,2),f(0,2),k(1,()=>3),k(2));
+```

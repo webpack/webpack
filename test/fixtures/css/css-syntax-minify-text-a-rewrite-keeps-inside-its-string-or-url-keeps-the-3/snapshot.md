@@ -42,3 +42,9 @@ Stylesheet[0,22]
 ```
 .s{&.t\\ {color:gray}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+.s.t\\{color:gray}
+```

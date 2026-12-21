@@ -5,5 +5,13 @@
 		"mangle": false,
 		"ecma": 2020,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"module": true,
+		"mangle": false
 	}
 ]

@@ -23,3 +23,9 @@ Document[0,127]
 ```
 <!DOCTYPE svg [<!ATTLIST svg xml:space (default|preserve) "preserve">]><svg xmlns="http://www.w3.org/2000/svg"> <g> </g> </svg>
 ```
+
+## prints {"mode":"minify","collapseWhitespace":true}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST svg xml:space (default|preserve) "preserve">]><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>
+```

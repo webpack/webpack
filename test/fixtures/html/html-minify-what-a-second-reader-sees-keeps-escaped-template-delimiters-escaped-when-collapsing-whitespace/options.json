@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"collapseWhitespace": true
+	},
+	{
+		"mode": "minify",
+		"collapseWhitespace": "all"
+	}
+]

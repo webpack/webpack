@@ -97,3 +97,9 @@ var foo;function w(a){let x=foo;a+=x;return a}function v(a){let x=foo;a||=x;retu
 ```
 var foo;function w(a){let x=foo;a+=x;return a}function v(a){let x=foo;a||=x;return a}function u(a){let x=g();a+=x;return a}w(),v(),u();
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2021}: code
+
+```
+var foo;function w(a){return a+=foo}function v(a){return a||=foo}function u(a){return a+=g()}w(),v(),u();
+```

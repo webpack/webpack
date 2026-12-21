@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"keep_fnames": {
+				"regexp": "keep",
+				"flags": "g"
+			}
+		},
+		"keep_fnames": {
+			"regexp": "keep",
+			"flags": "g"
+		},
+		"toplevel": true
+	}
+]

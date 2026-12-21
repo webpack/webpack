@@ -73,3 +73,9 @@ function f(l){for(const x of l){const a=x;g(()=>a)}}function c(){const a=b,b=a;r
 ```
 function f(l){for(const x of l){const a=x;g(()=>a)}}function c(){const a=b,b=a;return a}h(f,c);
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function f(l){for(let x of l)g(()=>x)}function c(){let a=b,b=a;return a}h(f,c);
+```

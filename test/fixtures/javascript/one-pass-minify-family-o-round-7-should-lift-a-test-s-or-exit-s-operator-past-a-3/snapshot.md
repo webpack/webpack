@@ -41,3 +41,9 @@ function*g(){if(!(a(),yield))c()}
 ```
 function*g(){if(!(a(),yield))c()}
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function*g(){(a(),yield)||c()}
+```

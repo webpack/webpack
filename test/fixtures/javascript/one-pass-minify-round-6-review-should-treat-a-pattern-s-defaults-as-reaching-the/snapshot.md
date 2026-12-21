@@ -88,3 +88,9 @@ function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return r
 ```
 function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return read()}console.log(run({},function(f){console.log(f())}));
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return read()}console.log(run({},function(f){console.log(f())}));
+```

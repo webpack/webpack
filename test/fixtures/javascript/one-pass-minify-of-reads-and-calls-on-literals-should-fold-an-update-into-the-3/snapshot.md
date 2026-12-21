@@ -44,3 +44,9 @@ function f(café){café++;return café}g(f);
 ```
 function f(café){café++;return café}g(f)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"ascii_only":true}}: code
+
+```
+function f(caf\u00e9){return++caf\u00e9}g(f);
+```

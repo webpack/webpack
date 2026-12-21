@@ -74,3 +74,9 @@ function f(l){var o=[];(function(){var n=l.length;l.forEach(function(i){o.push(i
 ```
 function f(l){var o=[];(function(){var n=l.length;l.forEach(function(i){o.push(i+n)})})();return o}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(l){var o=[],n=l.length;l.forEach(function(i){o.push(i+n)});return o}
+```

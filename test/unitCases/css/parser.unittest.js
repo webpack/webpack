@@ -1592,26 +1592,6 @@ describe("CssSyntax — block streaming reads the same tree", () => {
 	});
 });
 
-describe("CssSyntax — what a minifying print reads off the parse", () => {
-	/**
-	 * @param {string} css source
-	 * @param {CssProcessOptions=} options more process options
-	 * @returns {string} minified
-	 */
-	const minify = (css, options) =>
-		/** @type {{ code: string }} */ (
-			new SourceProcessor().process(css, { mode: "minify", ...options })
-		).code;
-
-	it("collects a block of declarations alone for the longhand merge", () => {
-		const css = fixture(
-			"css",
-			"css-syntax-what-a-minifying-print-reads-off-the-parse-collects-a-block-of"
-		);
-		expect(minify(css)).toMatchSnapshot();
-	});
-});
-
 describe("CssSyntax — the node helpers the parser exposes", () => {
 	const {
 		closeAtEof,

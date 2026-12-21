@@ -51,54 +51,12 @@ const minifyForWith = (css, browsers, transforms) =>
 describe("CssSyntax minify — fuzz regressions", () => {
 	const browsers = ["chrome 100", "firefox 100", "safari 15.4"];
 
-	it("does not forgive an invalid pseudo-element when lowering nesting", () => {
-		const source = fixture(
-			"css",
-			"syntax-fuzz-lowering-a-single-colon-slotted-parent-applies-a-nested-rule"
-		);
-		expect(minifyFor(source, browsers)).toBe(
-			`:not(:not(:slotted(a)#\\ ,[a='"'])) *{border-style:solid ridge}`
-		);
-		expect(
-			minifyFor(
-				fixture("css", "nesting-invalid-slotted-with-element"),
-				browsers
-			)
-		).not.toContain(":is(");
-	});
-
-	it.each([
-		"nesting-unknown-pseudo-with-element",
-		"nesting-unknown-pseudo-in-not"
-	])("does not forgive an unknown pseudo in %s", (name) => {
-		expect(minifyFor(fixture("css", name), browsers)).toContain(":not(:not(");
-	});
-
-	it("keeps forgiving selector lists forgiving when lowering nesting", () => {
-		const source = fixture("css", "nesting-forgiving-is");
-		expect(minifyFor(source, browsers)).toContain(":is(.parent,:is(");
-	});
-
-	it("does not forgive a pseudo-element inside :not()", () => {
-		const source = fixture("css", "nesting-pseudo-element-in-not");
-		expect(minifyFor(source, browsers)).toContain(":not(:not(");
-	});
-
 	it.each([
 		"syntax-fuzz-a-lowered-autofill-rule-before-namespace-prints-shorter-again",
 		"syntax-fuzz-an-unclosed-block-in-unclosed-blocks-prints-shorter-again"
 	])("prints %s identically on a second pass", (name) => {
 		const first = minifyFor(fixture("css", name), browsers);
 		expect(minifyFor(first, browsers)).toBe(first);
-	});
-
-	it("lowers rules after an empty preceding rule but not a live one", () => {
-		expect(
-			minifyFor(fixture("css", "nesting-after-empty-rule"), browsers)
-		).toBe("a{color:red}a .y{a:b}");
-		expect(minifyFor(fixture("css", "nesting-after-live-rule"), browsers)).toBe(
-			"a{.x{color:red}color:blue;.y{a:b}}"
-		);
 	});
 });
 
@@ -180,17 +138,6 @@ describe("CssSyntax — block streaming", () => {
 	const minify = (src) =>
 		new SourceProcessor().process(src, { mode: "minify" }).code;
 
-	it("keeps the escape hiding a marker in an identifier when minifying", () => {
-		const code = minify(
-			fixture(
-				"css",
-				"css-syntax-minify-keeps-the-escape-hiding-a-marker-in-an-identifier"
-			)
-		);
-		expect(code).toContain(".\\5F_WEBPACK_CSS_PUBLIC_PATH_AUTO__{");
-		expect(code).toContain(".Abc{");
-	});
-
 	it("streams a block past the threshold and collects one under it", () => {
 		expect(
 			childCount(
@@ -261,69 +208,6 @@ describe("CssSyntax — block streaming", () => {
 		expect(out).toContain(".w{color:teal}");
 		expect(out).toContain(".z{color:teal}");
 		expect(minify(out)).toBe(out);
-	});
-
-	it("leaves the pair at a gathered seam alone where it cannot join", () => {
-		// The gather still runs; only the join at the seam is declined, so each
-		// case reads as the two bodies side by side under one opener.
-		const gathered = (/** @type {string} */ src) => {
-			const out = minify(src);
-			return out.slice(out.indexOf("@layer a{"));
-		};
-		// A control, so a case that stopped gathering reads apart from one that
-		// stopped joining.
-		expect(
-			gathered(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-leaves-the-pair-at-a-gathered-seam-alone-where-it"
-				)
-			)
-		).toMatchSnapshot();
-		// Only a qualified rule lends its selectors.
-		expect(
-			gathered(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-leaves-the-pair-at-a-gathered-seam-alone-where-it-2"
-				)
-			)
-		).toMatchSnapshot();
-		// One selector an engine cannot parse invalidates the list it joins.
-		expect(
-			gathered(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-leaves-the-pair-at-a-gathered-seam-alone-where-it-3"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			gathered(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-leaves-the-pair-at-a-gathered-seam-alone-where-it-4"
-				)
-			)
-		).toMatchSnapshot();
-		// Two rules join on the block they share, which these do not.
-		expect(
-			gathered(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-leaves-the-pair-at-a-gathered-seam-alone-where-it-5"
-				)
-			)
-		).toMatchSnapshot();
-		// A rule whose selectors the grown list already carries says nothing more.
-		expect(
-			gathered(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-leaves-the-pair-at-a-gathered-seam-alone-where-it-6"
-				)
-			)
-		).toMatchSnapshot();
 	});
 
 	it("keeps the `;` a gathered layer block ends a declaration on", () => {
@@ -446,28 +330,6 @@ describe("CssSyntax — block streaming", () => {
 		);
 		expect(streamed[0]).toBe("+AtRule|0|0");
 		expect(streamed[streamed.length - 1]).toBe("-AtRule|0|0");
-	});
-
-	it("keeps a descriptor opaque in a streamed body", () => {
-		// The block outlives the call that entered its rule, so `@property` /
-		// `@function` state is restored per frame rather than around one walk.
-		const value = "rgb(255,0,0)0.50px";
-		expect(
-			minify(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-keeps-a-descriptor-opaque-in-a-streamed-body"
-				)
-			)
-		).toContain(`result:${value}`);
-		expect(
-			minify(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-keeps-a-descriptor-opaque-in-a-streamed-body-2"
-				)
-			)
-		).toContain(`initial-value:${value}`);
 	});
 
 	it("visits a streamed block's children in source order", () => {
@@ -690,23 +552,6 @@ describe("CssSyntax — block streaming", () => {
 		).toBe(`.from{${nested}}`);
 	});
 
-	it("falls back past the depth the frame table holds", () => {
-		// Deeper than `_STREAM_MAX_DEPTH`, where a block is materialized instead of
-		// streamed; the levels above still stream, so the two have to meet. `@media m0`
-		// and not a feature query: the point here is the nesting, not the prelude.
-		const depth = 70;
-		const open = repeat(depth, (i) => `@media m${i}{`);
-		const close = repeat(depth, () => "}");
-		expect(
-			minify(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-falls-back-past-the-depth-the-frame-table-holds-2"
-				)
-			)
-		).toBe(`${open}${BIG}${close}`);
-	});
-
 	it("keeps only the last of a streamed block's identical declarations", () => {
 		// Reached by taking the earlier one back out of the output, since a streamed
 		// block cannot look ahead. The duplicate is 3000 child rules from its match, so
@@ -731,21 +576,6 @@ describe("CssSyntax — block streaming", () => {
 		);
 		expect(childCount(src, NodeType.QualifiedRule)).toBe(0);
 		expect(minify(src)).toBe(`.root{lead:1;${mid}dup:2}`);
-	});
-
-	it("writes a streamed block's children straight through when beautifying", () => {
-		// A streamed block emits each child as it finishes rather than collecting
-		// them, so the order it writes them in is the order they were parsed.
-		const out = new SourceProcessor().process(
-			fixture(
-				"css",
-				"css-syntax-block-streaming-writes-a-streamed-block-s-children-straight-through"
-			),
-			{ mode: "beautify" }
-		).code;
-		expect(out).toContain(
-			"  .z1 {\n    left: 0;\n  }\n  .z2 {\n    left: 0;\n  }"
-		);
 	});
 
 	it("declines to stream a block a longhand family could still merge in", () => {
@@ -776,17 +606,6 @@ describe("CssSyntax — block streaming", () => {
 		// block would report none, and the merge below would be lost with them.
 		expect(declared).toBe(9004);
 		expect(minify(src)).toContain("margin:1px 2px 3px 4px");
-	});
-
-	it("keeps the comments a streamed run carries through", () => {
-		expect(
-			minify(
-				fixture(
-					"css",
-					"css-syntax-block-streaming-keeps-the-comments-a-streamed-run-carries-through"
-				)
-			)
-		).toBe(`/*! keep */@media a{${BIG}}/*! tail */`);
 	});
 
 	it("leaves no state behind for the next parse", () => {
@@ -1191,56 +1010,7 @@ describe("CssSyntax — minify value-safety edge cases", () => {
 	});
 });
 
-describe("CssSyntax — the memo of which properties' order matters", () => {
-	it("starts again once a sheet of made-up names fills it, and still folds", () => {
-		// One longhand walked back past more names than the memo holds.
-		const css = fixture(
-			"css",
-			"css-syntax-the-memo-of-which-properties-order-matters-starts-again-once-a-sheet"
-		);
-		/**
-		 * @param {string} src css source
-		 * @returns {string} the minified serialization
-		 */
-		const min = (src) =>
-			new SourceProcessor().process(src, { mode: "minify" }).code;
-		const first = min(css);
-		expect(first.startsWith("a{margin:1px 0 0;x0:1;")).toBe(true);
-		expect(first.endsWith(";x32999:1}")).toBe(true);
-		expect(min(css)).toBe(first);
-	});
-});
-
 describe("CssSyntax — print modes", () => {
-	it("normalizes generic header strings and preserves opaque values", () => {
-		const source = fixture("css", "beautify-string-quotes-opaque");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toContain("@charset 'windows-1252';");
-		expect(code).toContain('@unknown "authored";');
-		expect(code).toContain('@unknown ("authored");');
-		expect(code).toContain('@import "file.css";');
-		expect(code).toContain('@namespace svg "http://www.w3.org/2000/svg";');
-		expect(code).toContain("initial-value: 'authored';");
-		expect(code).toContain("result: 'authored';");
-		expect(code).toContain("--text: 'authored';");
-		expect(code).toContain("var(--text, 'authored')");
-		expect(code).toContain("token: { 'authored' };");
-		expect(code).toContain('@supports (content: "authored")');
-		expect(code).toContain('a[title="hello"]');
-	});
-
-	it("preserves string continuations while changing their quotes", () => {
-		const source = fixture("css", "beautify-string-quotes-continuations");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		for (const newline of ["\n", "\r\n", "\r", "\f"]) {
-			expect(code).toContain('"a\\' + newline + 'b"');
-		}
-	});
-
 	it("keeps quoted style attribute values identical in kept trees", () => {
 		const source = fixture("css", "beautify-string-quotes-attribute");
 		const options = {
@@ -1265,32 +1035,6 @@ describe("CssSyntax — print modes", () => {
 		}
 	});
 
-	it("preserves numeric token kinds and opaque spelling", () => {
-		const source = fixture("css", "beautify-number-spelling-opaque");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toContain("z-index: 1.0;");
-		expect(code).toContain("grid-row: 1.0;");
-		expect(code).toContain("initial-value: .5000px;");
-		expect(code).toContain("result: .5000px;");
-		expect(code).toContain("--number: .5000 1E+002;");
-		expect(code).toContain("var(--width, .5000px)");
-		expect(code).toContain("token: { .5000 1E+002 };");
-		expect(code).toContain('content: ".5000 1E+002";');
-		expect(code).toContain("calc(-0px + +0.5px)");
-		expect(code).toContain("exponent-unit: 1e0e3 1e0e+1 1e0e3 1e0e+1;");
-		expect(code).toContain("repeat(1.0, 1fr)");
-		expect(code).toContain("@supports (z-index: 1.0) and (width: 1px)");
-		expect(code).toContain("@media (min-width: 0.5em)");
-		expect(code).toContain("@unknown .5000 1E+002;");
-		expect(code).toContain("system: fixed 1.0;");
-		expect(code).toContain('pad: 2.0 "0";');
-		expect(code).toContain("nice: 1.0;");
-		expect(code).toContain("base-palette: 1.0;");
-		expect(code).toContain("override-colors: 1.0 red;");
-	});
-
 	it("preserves grid rows when visitors change track names", () => {
 		const source = fixture("css", "beautify-grid-source-rows");
 		const options = { mode: /** @type {const} */ ("beautify") };
@@ -1303,17 +1047,6 @@ describe("CssSyntax — print modes", () => {
 		expect(processor.process(source, options).code).toBe(
 			ordinary.replace("main-start", "content-start")
 		);
-	});
-
-	it("keeps opaque grid contents and form feeds outside row layout", () => {
-		const source = fixture("css", "beautify-grid-source-rows-opaque");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toContain("grid-template-rows: 10px 20px;");
-		expect(code).toContain('--grid: "a"\n "b";');
-		expect(code).toContain("grid-template-rows: 1fr, 2fr;");
-		expect(code).toContain("/*! first\nsecond */");
 	});
 
 	it("does not borrow source rows for inserted grid tracks", () => {
@@ -1344,19 +1077,6 @@ describe("CssSyntax — print modes", () => {
 		expect(code).toContain(
 			'grid-template-areas: "main   sidebar" "footer footer" "header header";'
 		);
-	});
-
-	it("preserves gaps around a nested streamed block", () => {
-		const source = fixture("css", "beautify-declaration-source-gaps-streamed");
-		for (const tabWidth of [2, 4]) {
-			const { code } = new SourceProcessor().process(source, {
-				mode: "beautify",
-				tabWidth
-			});
-			const indentation = " ".repeat(tabWidth);
-			expect(code).toContain(`\n\n${indentation}@media print {`);
-			expect(code).toContain(`}\n\n${indentation}padding: 0;`);
-		}
 	});
 
 	it("preserves declaration gaps when visitors change value lengths", () => {
@@ -1424,17 +1144,6 @@ describe("CssSyntax — print modes", () => {
 		expect(processor.process(code, options).code).toBe(code);
 	});
 
-	it("keeps simple comma items together without splitting opaque contents", () => {
-		const source = fixture("css", "beautify-declaration-comma-lists");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toContain("  font-family: Arial, sans-serif;\n");
-		expect(code).toContain('  content: "first, quoted", "second, quoted";\n');
-		expect(code).toContain("url(data:image/svg+xml;base64,AAAA),");
-		expect(code).toContain('url("/path/with,comma.svg");');
-	});
-
 	it("prints comma-separated shadow values on separate lines", () => {
 		const source = fixture(
 			"css",
@@ -1447,31 +1156,6 @@ describe("CssSyntax — print modes", () => {
 			".SearchBox {\n  box-shadow:\n    0 1rem 6rem rgba(0, 0, 0, 0.18),\n    0 0.3rem 1rem rgba(0, 0, 0, 0.17);\n}"
 		);
 		expect(processor.process(code, options).code).toBe(code);
-	});
-
-	it("keeps CSS module composes values on one line", () => {
-		const source = fixture(
-			"css",
-			"prettier-tests-format-css-composes-composes-css-cbf503f94b68"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				mode: "beautify",
-				printWidth: 40
-			}).code
-		).toBe(source);
-	});
-
-	it("keeps single-line grid tracks together", () => {
-		const source = fixture(
-			"css",
-			"prettier-tests-format-css-grid-grid-css-e0eac9a9604e"
-		);
-		expect(
-			new SourceProcessor().process(source, { mode: "beautify" }).code
-		).toContain(
-			"grid-template-columns: minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);"
-		);
 	});
 
 	it("fills long declaration values at component boundaries", () => {
@@ -1501,25 +1185,6 @@ describe("CssSyntax — print modes", () => {
 });
 
 describe("CssSyntax minify — the value transforms' rejection paths", () => {
-	/**
-	 * @param {string} css a stylesheet
-	 * @param {CssEnvironment=} environment the target's CSS abilities
-	 * @returns {string} its minified serialization
-	 */
-	const minify = (css, environment) =>
-		new SourceProcessor().process(css, { mode: "minify", environment }).code;
-
-	it("keeps invalid CSS-wide values and substitution token streams", () => {
-		const out = minify(fixture("css", "minify-border-radius-substitution"));
-		expect(out).toContain(".a{border-radius:inherit/inherit}");
-		expect(out).toContain(".b{border-radius:initial/initial}");
-		expect(out).toContain(".c{border-radius:var(--x)var(--x)/1px 1px}");
-		expect(out).toContain(".d{border-radius:1px 1px/var(--x)var(--x)}");
-		expect(out).toContain(
-			".e{border-radius:var(--x)var(--x)/var(--x)var(--x)}"
-		);
-	});
-
 	it.each(["chrome 30", "safari 8"])(
 		"lowers adjacent text-decoration declarations once for %s",
 		(browser) => {
@@ -1564,309 +1229,6 @@ describe("CssSyntax minify — the value transforms' rejection paths", () => {
 		);
 	});
 
-	// Each case below is one a real stylesheet of the comparison corpus wrote,
-	// and each is held to its own output as well: a second minify adds nothing.
-	describe("what a wider corpus found", () => {
-		it("shortens a number the same once the searches it keeps fill up", () => {
-			const widths = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-what-a-wider-corpus-found-104"
-			);
-			const once = minify(widths);
-			expect(once).toContain(".a4999{width:714.2857143em}");
-			expect(minify(widths)).toBe(once);
-		});
-	});
-
-	describe("a rule an identical later sibling makes dead", () => {
-		it("drops it across a streamed block, written straight out", () => {
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-rule-an-identical-later-26"
-				)
-			);
-			expect(out.match(/\.a\{top:0\}/g)).toHaveLength(1);
-			// The surviving copy is the last one: an earlier one would be read where
-			// the later is, which is what a rule between them can override.
-			expect(out.endsWith(".a{top:0}}")).toBe(true);
-		});
-	});
-
-	describe("a named layer block a later sibling opens again", () => {
-		it("gathers past enough nodes to stream the block", () => {
-			let filler = "";
-			for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-24"
-				)
-			);
-			expect(
-				out.startsWith("@media all{@layer x{a{color:red}c{color:lime}}")
-			).toBe(true);
-			expect(out.endsWith(`${filler}}`)).toBe(true);
-		});
-
-		it("gathers past enough nodes to stream, but not past that layer again", () => {
-			const css = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-25"
-			);
-			expect(minify(css)).toBe(css);
-		});
-
-		it("gathers past a string that only looks like it opens the layer", () => {
-			// The gather reads a streamed node's printed text, where a `@layer` inside
-			// a string is a value rather than an at-rule nothing may fold across.
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-26"
-				)
-			);
-			expect(
-				out.startsWith("@media all{@layer x{a{color:red}c{color:lime}}")
-			).toBe(true);
-		});
-
-		it("joins the rules a streamed block writes side by side", () => {
-			// A block over the threshold writes its children straight out rather than
-			// assembling a body, which is where `_mergeAdjacentRules` would join them.
-			let filler = "";
-			for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const block = "{color:red;outline:1px solid blue}";
-			expect(
-				minify(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-27"
-					)
-				)
-			).toBe(`@media all{${filler}a:hover,b:hover${block}}`);
-			// A declaration is read at its own place, so it parts the run — as it does
-			// in a block whose body is assembled in one go.
-			const parted = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-28"
-			);
-			expect(minify(parted)).toBe(parted);
-		});
-
-		it("gathers past a rule that writes a layer of its own", () => {
-			// Only a write into the very same layer fixes where this one's rules go:
-			// two layers that are not one are ordered where each was first named.
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-29"
-				)
-			);
-			expect(
-				out.startsWith("@media all{@layer x{a{color:red}c{color:lime}}")
-			).toBe(true);
-		});
-
-		it("gathers past a rule that writes a layer under it", () => {
-			// A layer's own declarations outrank its sublayers whichever side of them
-			// they are written, so writing into `x.sub` does not pin `x`.
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-30"
-				)
-			);
-			expect(
-				out.startsWith("@media all{@layer x{a{color:red}c{color:lime}}")
-			).toBe(true);
-		});
-
-		it("gathers past a rule that writes the layer above it", () => {
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-31"
-				)
-			);
-			expect(
-				out.startsWith("@media all{@layer x.k{a{color:red}c{color:lime}}")
-			).toBe(true);
-		});
-
-		it("gathers past a streamed block that writes another layer", () => {
-			let filler = "";
-			for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-32"
-				)
-			);
-			expect(
-				out.startsWith("@media all{@layer a{.x{color:red}.y{color:#00f}}")
-			).toBe(true);
-			expect(out.endsWith(`@layer a.b{${filler}}}`)).toBe(true);
-		});
-
-		it("gathers past a streamed block of another layer at the sheet's own level", () => {
-			let filler = "";
-			for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const out = minify(
-				fixture(
-					"css",
-					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-33"
-				)
-			);
-			expect(out.startsWith("@layer a{.x{color:red}.y{color:#00f}}")).toBe(
-				true
-			);
-			expect(out.endsWith(`@layer a.b{${filler}}`)).toBe(true);
-		});
-
-		it("gathers a block big enough to stream into the one before it", () => {
-			// A block whose layer a sibling already opened is held rather than
-			// streamed, so the gather still reads its body whole and all three land
-			// in the block the layer was opened in, in the order they were written.
-			let filler = "";
-			for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const css = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-34"
-			);
-			expect(minify(css)).toBe(
-				`@media all{@layer a{.x{color:red}${filler}.y{color:#00f}}}`
-			);
-		});
-
-		it("holds a block big enough to stream whatever the one before it holds", () => {
-			// Which blocks gather must not turn on what the first of them carries:
-			// an empty block declares where the layer sits and gathers the same.
-			let filler = "";
-			for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-			expect(
-				minify(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-35"
-					)
-				)
-			).toBe(`@layer u{@layer a{${filler}}}`);
-		});
-
-		it("gathers a run of blocks each big enough to stream", () => {
-			let one = "";
-			for (let i = 0; i < 10200; i++) one += `.f${i}{top:${i + 1}px}`;
-			let two = "";
-			for (let i = 0; i < 10200; i++) two += `.g${i}{left:${i + 1}px}`;
-			expect(
-				minify(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-36"
-					)
-				)
-			).toBe(`@layer u{@layer a{${one}${two}}}`);
-		});
-
-		it("reads the name of a block big enough to stream past a comment", () => {
-			// The name is read off the source, where a comment stands wherever a
-			// space may — and the name itself carries no whitespace.
-			let filler = "";
-			for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-			expect(
-				minifyFor(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-37"
-					)
-				)
-			).toBe(`@layer u{@layer a{.q{top:0}${filler}}}`);
-			expect(
-				minifyFor(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-38"
-					)
-				)
-			).toBe(`@layer u{@layer a.b{.q{top:0}${filler}}}`);
-		});
-
-		it("leaves a block big enough to stream where rules are not merged", () => {
-			const css = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-39"
-			);
-			expect(minifyForWith(css, ["chrome 120"], { mergeRules: false })).toBe(
-				css
-			);
-		});
-
-		it("leaves an anonymous block big enough to stream alone", () => {
-			// `@layer {` is a layer of its own, so a second one gathers with nothing.
-			let filler = "";
-			for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-			expect(
-				minify(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-40"
-					)
-				)
-			).toBe(`@layer u{@layer{}@layer{${filler}}}`);
-		});
-
-		it("leaves a block big enough to stream that names another layer", () => {
-			let filler = "";
-			for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-			expect(
-				minify(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-41"
-					)
-				)
-			).toBe(`@layer u{@layer a{.q{top:0}}@layer b{${filler}}}`);
-		});
-
-		it("gathers a dotted layer a block big enough to stream repeats", () => {
-			let filler = "";
-			for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-			expect(
-				minify(
-					fixture(
-						"css",
-						"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-42"
-					)
-				)
-			).toBe(`@layer u{@layer a.b.c{.q{top:0}${filler}}}`);
-		});
-
-		it("gathers into a streamed block that is its layer's first at that depth", () => {
-			// Nothing recorded the layer before the streamed block did, so the record
-			// its `}` opens is the one the later block folds into.
-			let filler = "";
-			for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const css = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-43"
-			);
-			expect(minify(css)).toBe(`@media all{@layer a{${filler}.y{color:#00f}}}`);
-		});
-
-		it("gathers the same way for a block the sheet itself holds", () => {
-			let filler = "";
-			for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-			const css = fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-layer-block-a-44"
-			);
-			expect(minify(css)).toBe(
-				`@layer a{.x{color:red}${filler}.y{color:#00f}}`
-			);
-		});
-	});
-
 	describe("sibling rules printing the same block", () => {
 		it("prints the whole sheet after a parse threw mid-print", () => {
 			// The rule held back for a join is one per process, so a parse that threw
@@ -1891,43 +1253,8 @@ describe("CssSyntax minify — the value transforms' rejection paths", () => {
 	});
 });
 
-describe("CssSyntax minify — vendor prefixes (at-rules)", () => {
-	it("drops a prefixed spelling its twin makes dead past enough nodes to stream", () => {
-		// Once the block streams, its children go straight out, so the twin is held
-		// as the piece written rather than as the node its parent would assemble.
-		let filler = "";
-		for (let i = 0; i < 3400; i++) filler += `.f${i}{top:${i + 1}px}`;
-		const out = minifyFor(
-			fixture(
-				"css",
-				"css-syntax-minify-vendor-prefixes-at-rules-drops-a-prefixed-spelling-its-twin"
-			),
-			["chrome 120"]
-		);
-		// The whole of it, not its ends: a filler rule the stream lost or reordered
-		// in between is what this is here to catch.
-		expect(out).toBe(`@media all{${filler}::placeholder{color:red}}`);
-	});
-});
-
-describe("CssSyntax minify — the list a joined at-rule's seam leaves", () => {
-	it("orders the list a gathered block big enough to stream leaves", () => {
-		let filler = "";
-		for (let i = 0; i < 10200; i++) filler += `.f${i}{top:${i + 1}px}`;
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-the-list-a-joined-at-rule-s-seam-leaves-orders-the-list-a-6"
-				)
-			)
-		).toBe(`@layer a{.a,.b{top:0}${filler}}`);
-	});
-});
-
-// The tokenizer's corpus through the other print mode: beautifying had none of
-// its own, and it is what a consumer reads, so its output is snapshotted.
-describe("CssSyntax — beautifying the parsing corpus", () => {
+// Each file's own prints are its `parsing-*` fixture's snapshot.
+describe("CssSyntax — minifying the beautified parsing corpus", () => {
 	const casesPath = path.resolve(
 		__dirname,
 		"../../configCases/css/parsing/cases"
@@ -1951,15 +1278,6 @@ describe("CssSyntax — beautifying the parsing corpus", () => {
 	it("has a corpus", () => {
 		expect(cases.length).toBeGreaterThan(15);
 	});
-
-	for (const [name, code] of cases) {
-		it(`should beautify "${name}"`, () => {
-			const beautified = print(code, "beautify");
-			expect(beautified).toMatchSnapshot();
-			// The printer has to accept what it wrote: beautifying is a fixed point.
-			expect(print(beautified, "beautify")).toBe(beautified);
-		});
-	}
 
 	// Canonical casing can expose duplicate declarations; equivalent string
 	// quotes can also tie for shortest. Record both spellings in those cases.
@@ -2351,18 +1669,6 @@ describe("SourceProcessor — mergeDistantRules", () => {
 		expect(code).toMatchSnapshot();
 		expect(map).toBeDefined();
 	});
-
-	it("orders a list whose block a neighbor folded into changed", () => {
-		const sheet = fixture(
-			"css",
-			"source-processor-merge-distant-rules-orders-a-list-whose-block-a-neighbor-changed"
-		);
-		const { code } = new SourceProcessor().process(sheet, {
-			mode: "minify",
-			mergeDistantRules: true
-		});
-		expect(code).toMatchSnapshot();
-	});
 });
 
 // Every entry the tables hold has to stay a non-negative integer below 2**31, or
@@ -2504,50 +1810,6 @@ describe("CssSyntax minify — joining rules whose values hold escapes", () => {
 			).code;
 		expect(pieces(minify(false))).toEqual(pieces(css));
 		expect(pieces(minify(true))).toEqual(pieces(css));
-	});
-});
-
-describe("CssSyntax minify — merged and joined text keeps its boundaries", () => {
-	/**
-	 * @param {string} css source text
-	 * @param {import("../../../lib/css/syntax-parser").CssProcessOptions=} options more process options
-	 * @returns {string} the minified output
-	 */
-	const min = (css, options) =>
-		new SourceProcessor().process(css, { mode: "minify", ...options }).code;
-
-	it("parts a slash shorthand's `/` from a slot that starts with `*`", () => {
-		expect(
-			min(
-				fixture(
-					"css",
-					"css-syntax-minify-a-merged-slash-shorthand-parts-a-slot-that-starts-with-an-asterisk"
-				)
-			)
-		).toMatchSnapshot();
-	});
-
-	it("closes a bad url the input ran out in", () => {
-		const name = "css-syntax-minify-a-bad-url-the-input-ran-out-in-is-closed";
-		const nested = fixture("css", name);
-		expect(min(nested)).toMatchSnapshot();
-		// Lowered, the rule hoisted out of `.p` comes after the bad url.
-		expect(
-			min(nested, { environment: { browsers: ["chrome 100"] } })
-		).toMatchSnapshot();
-		expect(min(fixture("css", `${name}-2`))).toMatchSnapshot();
-		expect(min(fixture("css", `${name}-3`))).toMatchSnapshot();
-	});
-
-	it("cuts a dead copy out of a nested joined block where it now stands", () => {
-		expect(
-			min(
-				fixture(
-					"css",
-					"css-syntax-minify-a-nested-joined-block-is-cut-where-its-rules-now-stand"
-				)
-			)
-		).toMatchSnapshot();
 	});
 });
 
@@ -2776,60 +2038,10 @@ describe("CssSyntax — the options a print reads", () => {
 	});
 });
 
-describe("CssSyntax — a value too long for the buffers a parse keeps", () => {
-	it("prints it, and the next stylesheet after it", () => {
-		const value = "x ".repeat(40000).trim();
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-a-value-too-long-for-the-buffers-a-parse-keeps-prints-it-and-the-next"
-				)
-			)
-		).toBe(`a{b:${value}}`);
-	});
-});
-
 describe("CssSyntax minify — a call or a sub-rule named with an escape", () => {
 	it("keeps the space a hex escape needs after an escaped backslash", () => {
 		expect(escapeIdentifier("\\\t")).toBe("\\\\\\9");
 		expect(escapeIdentifier("\\\ta")).toBe("\\\\\\9 a");
-	});
-});
-
-describe("CssSyntax minify — nesting lowered in a block too big to collect", () => {
-	// Past `_STREAM_MIN_NODES` a block streams, its text going out before it
-	// closes — where lowering writes its rules, once their parent is done.
-	const TARGET = ["chrome 100"];
-	const rules = Array.from(
-		{ length: 2000 },
-		(_, i) => `.c${i}>d${i}{color:red;margin:${i + 1}px}`
-	);
-
-	it("writes every rule against its parent", () => {
-		const out = minifyFor(
-			fixture(
-				"css",
-				"css-syntax-minify-nesting-lowered-in-a-block-too-big-to-collect-writes-every"
-			),
-			TARGET
-		);
-		expect(out).toBe(
-			`.p{color:blue}${rules.map((rule) => `.p ${rule}`).join("")}`
-		);
-	});
-
-	it("keeps the rules beside a long at-rule", () => {
-		const prelude = Array.from({ length: 9000 }, (_, i) => `x${i}`).join(" ");
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-nesting-lowered-in-a-block-too-big-to-collect-keeps-the-rules"
-				),
-				TARGET
-			)
-		).toBe(`.p{@st ${prelude}}.p .a{x:1}.p .b{y:1}`);
 	});
 });
 
@@ -3154,63 +2366,6 @@ describe("CssSyntax minify — blocks that stream inside another", () => {
 	});
 });
 
-describe("CssSyntax minify — a declaration list holding a block too big to collect", () => {
-	it("composes the list whole, the big rule in its place", () => {
-		// Streamed, the rule went out before the declarations, and the ids they
-		// were held by were handed to it.
-		const css = fixture(
-			"css",
-			"css-syntax-minify-a-declaration-list-holding-a-block-too-big-to-collect-composes"
-		);
-		expect(
-			new SourceProcessor().process(css, {
-				mode: "minify",
-				as: "block-contents"
-			}).code
-		).toBe(css);
-	});
-});
-
-describe("CssSyntax minify — what a printed rule can still hit", () => {
-	// Each reaches one guard of the printer the rest of the suite leaves alone.
-	const BIG = Array.from(
-		{ length: 2000 },
-		(_, i) => `.c${i}>d${i}{color:red;margin:${i + 1}px}`
-	).join("");
-	it.each([
-		[
-			"css-syntax-minify-what-a-printed-rule-can-still-hit-prints",
-			{},
-			".p{${BIG}a,b{x:1}c:d}"
-		],
-		[
-			"css-syntax-minify-what-a-printed-rule-can-still-hit-prints-2",
-			{ environment: { browsers: ["chrome 80"] } },
-			".p{${BIG}@layer x{d{e:f}}}"
-		],
-		[
-			"css-syntax-minify-what-a-printed-rule-can-still-hit-prints-3",
-			{ environment: { browsers: ["chrome 130"] } },
-			"@-webkit-keyframes a{}.p{${BIG}::placeholder{x:1}}"
-		],
-		[
-			"css-syntax-minify-what-a-printed-rule-can-still-hit-prints-4",
-			{},
-			"@layer x{${BIG}a{b:c}}"
-		]
-	])("prints %j (%j)", (name, options, out) => {
-		expect(
-			new SourceProcessor()
-				.process(fixture("css", name), {
-					...options,
-					mode: "minify"
-				})
-				.code.split(BIG)
-				.join("${BIG}")
-		).toBe(out);
-	});
-});
-
 describe("CssSyntax minify — a gather that once printed a second pass's work", () => {
 	const BIG = Array.from(
 		{ length: 2000 },
@@ -3241,95 +2396,6 @@ describe("CssSyntax minify — a gather that once printed a second pass's work",
 	});
 });
 
-describe("CssSyntax minify — one processor after another", () => {
-	/** @type {[string, CssProcessOptions][]} */
-	const runs = [
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-one-processor-after-another-prints-each-sheet-as-it-prints"
-			),
-			{ environment: { browsers: ["chrome 100"] } }
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-one-processor-after-another-prints-each-sheet-as-it-prints-2"
-			),
-			{}
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-one-processor-after-another-prints-each-sheet-as-it-prints-3"
-			),
-			{ mergeDistantRules: true }
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-one-processor-after-another-prints-each-sheet-as-it-prints-6"
-			),
-			{}
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-gather-that-once-printed-a-second-pass-s-work-prints-in-one"
-			),
-			{}
-		],
-		[
-			fixture(
-				"css",
-				"source-processor-merge-distant-rules-gives-an-earlier-rule-the-selectors-of-a"
-			),
-			{ mergeDistantRules: true }
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-one-processor-after-another-prints-each-sheet-as-it-prints-4"
-			),
-			{ environment: { browsers: ["chrome 100"] } }
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-one-processor-after-another-prints-each-sheet-as-it-prints-5"
-			),
-			{ environment: { browsers: ["chrome 130"] } }
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-what-a-printed-rule-can-still-hit-prints-x-1-2-as-block"
-			),
-			{ as: "block-contents" }
-		]
-	];
-	/**
-	 * @param {[string, CssProcessOptions]} run a stylesheet and its options
-	 * @returns {string} its minified serialization
-	 */
-	const print = ([css, options]) =>
-		new SourceProcessor().process(css, { ...options, mode: "minify" }).code;
-
-	it("prints each sheet as it prints alone, whatever ran before it", () => {
-		const alone = runs.map(print);
-		// Forwards, backwards, and each after every other: a leftover of one parse
-		// would show as a difference in the next.
-		expect(runs.map(print)).toEqual(alone);
-		expect([...runs].reverse().map(print)).toEqual([...alone].reverse());
-		for (let i = 0; i < runs.length; i++) {
-			for (let j = 0; j < runs.length; j++) {
-				print(runs[j]);
-				expect(print(runs[i])).toBe(alone[i]);
-			}
-		}
-	});
-});
-
 describe("CssSyntax — declaration ranks", () => {
 	it("ranks the property every ranked alias stands for", () => {
 		// The printer's order table reads a ranked alias's property by id.
@@ -3342,48 +2408,6 @@ describe("CssSyntax — declaration ranks", () => {
 		expect(
 			[...ranks.keys()].filter((name) => !ranks.has(aliases.get(name) || name))
 		).toEqual([]);
-	});
-
-	it("orders a block alike when a pair of its properties is asked of again", () => {
-		/**
-		 * @param {string} src css source
-		 * @returns {string} the minified serialization
-		 */
-		const min = (src) =>
-			new SourceProcessor().process(src, { mode: "minify" }).code;
-		// `top` leads a pair for the first time, then `left` does, then `top` again.
-		expect(
-			min(
-				fixture(
-					"css",
-					"css-syntax-declaration-ranks-orders-a-block-alike-when-a-pair-of-its-properties"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			min(
-				fixture(
-					"css",
-					"css-syntax-declaration-ranks-orders-a-block-alike-when-a-pair-of-its-properties-2"
-				)
-			)
-		).toMatchSnapshot();
-		// A shorthand and its longhand keep their order, the first time and the next.
-		const kept = min(
-			fixture(
-				"css",
-				"css-syntax-declaration-ranks-orders-a-block-alike-when-a-pair-of-its-properties-3"
-			)
-		);
-		expect(kept).toMatchSnapshot();
-		expect(
-			min(
-				fixture(
-					"css",
-					"css-syntax-declaration-ranks-orders-a-block-alike-when-a-pair-of-its-properties-4"
-				)
-			)
-		).toBe(kept);
 	});
 });
 
@@ -4475,166 +3499,7 @@ describe("SourceProcessor.processAsync — `declareCharset` over embedded answer
 	});
 });
 
-describe("CssSyntax minify — escapes and urls in a value spaced for an old tokenizer", () => {
-	it.each([
-		// `x\)url(` is one function token: its `\)` closes nothing.
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-escapes-and-urls-in-a-value-spaced-for-an-old-tokenizer-keeps"
-			),
-			'.a{background:x\\)url(y ".x{color:red}")}'
-		],
-		// An escaped `)` in a raw url is part of the address.
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-escapes-and-urls-in-a-value-spaced-for-an-old-tokenizer-keeps-2"
-			),
-			".a{background:url(a\\)b) c}"
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-escapes-and-urls-in-a-value-spaced-for-an-old-tokenizer-keeps-3"
-			),
-			".a{background:url(a\\)b) 1px}"
-		]
-	])("keeps %s reading as written", (source, expected) => {
-		expect(minifyFor(source, ["ie 11"])).toBe(expected);
-	});
-});
-
-describe("CssSyntax minify — an escaped `!important` is part of the value", () => {
-	it.each([
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-an-escaped-important-is-part-of-the-value-merges-a-grid-column"
-			),
-			".a{grid-column:x\\!important/y}"
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-an-escaped-important-is-part-of-the-value-merges-a-grid-column-2"
-			),
-			".a{grid-column:x\\\\/y\\\\!important}"
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-an-escaped-important-is-part-of-the-value-merges-a-grid"
-			),
-			".a{grid-template:x\\!important/y}"
-		]
-	])("merges %s", (source, expected) => {
-		expect(minifyFor(source)).toBe(expected);
-	});
-});
-
-describe("CssSyntax minify — a color fallback reads only the value's own calls", () => {
-	it.each([
-		// Text a string, a url or an escape holds names no call.
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a"
-			),
-			'.a{background:url(x oklch(.5 .1 20) ".x{color:red}")}'
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a-2"
-			),
-			'.a{background:url( x oklch(.5 .1 20) "a")}'
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a-3"
-			),
-			".a{background:x\\ oklch(.5 .1 20)}"
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a-4"
-			),
-			".a{background:url(oklch(1 0 0) .png)}"
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a-5"
-			),
-			'.a{color:#7f007f;color:color-mix(in srgb,red,blue);background:url(x color-mix(in srgb,red,blue) "a")}'
-		],
-		// A call beside one still folds, and the text stays as written.
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a-6"
-			),
-			'.a{background:url("oklch(1 0 0)") #944a4b;background:url("oklch(1 0 0)") oklch(.5 .1 20)}'
-		],
-		[
-			fixture(
-				"css",
-				"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-writes-a-7"
-			),
-			'.a{background:"oklch(1 0 0)" #944a4b;background:"oklch(1 0 0)" oklch(.5 .1 20)}'
-		]
-	])("writes %s", (source, expected) => {
-		expect(minifyFor(source, ["ie 11"])).toBe(expected);
-	});
-
-	it("leaves a relative hue that reduces to no degrees as written", () => {
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-leaves-a"
-				),
-				["ie 11"]
-			)
-		).toMatchSnapshot();
-	});
-
-	it("keeps a string as written in the wide-gamut fallback", () => {
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-a-color-fallback-reads-only-the-value-s-own-calls-keeps-a"
-				),
-				["safari 15.0"]
-			)
-		).toMatchSnapshot();
-	});
-});
-
 describe("CssSyntax minify — text a rewrite keeps inside its string or url", () => {
-	it("copies an escaped at-rule name's prelude whole for a vendor prefix", () => {
-		const css = fixture(
-			"css",
-			"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-copies-an"
-		);
-		const rest = ' url-prefix(),x("}.x{color:red}"){.q{color:red}}';
-		expect(minifyFor(css, ["firefox 50"])).toBe(
-			`@-moz-document${rest}@document${rest}`
-		);
-	});
-
-	it("reads an escaped CRLF in a string as one newline when ordering a list", () => {
-		const css = fixture(
-			"css",
-			"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-keeps-an-escaped-crlf"
-		);
-		expect(minifyFor(css)).toBe('.b,[b="x\\\r\n],.z,["]{top:0}');
-	});
-
 	it("does not decode a data url's percent-escape into the half of another", () => {
 		// Read once, `%%32%41` is the text `%2A`, which must not become `*`.
 		const name =
@@ -4683,239 +3548,6 @@ describe("CssSyntax minify — text a rewrite keeps inside its string or url", (
 		expect(code).toContain(
 			"@media (prefers-color-scheme:dark){.a{--webpack-light:;"
 		);
-	});
-
-	it("does not fuse the parent written for `&` with the text around it", () => {
-		const after = '.w{content:"*/}.x{color:red}.z{"}';
-		const lower = (/** @type {string} */ css) => minifyFor(css, ["chrome 100"]);
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-14"
-				)
-			)
-		).toBe(`/:is(*){color:red}${after}`);
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-15"
-				)
-			)
-		).toBe(`:is(.a)url(/*){color:red}${after}`);
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse"
-				)
-			)
-		).toMatchSnapshot();
-		// A type selector after `&` leads the compound the parent joins.
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-2"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-3"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-4"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-5"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-6"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-7"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-8"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-9"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-10"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-11"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-12"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-does-not-fuse-13"
-				)
-			)
-		).toMatchSnapshot();
-		// A parent leading with a type selector cannot follow a simple selector bare.
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-lowering-nesting-keeps-a-type-led-parent-inside-is-after-a-compound"
-				)
-			)
-		).toMatchSnapshot();
-		// A `*` keeps to the default namespace, which a namespaced parent reaches past.
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-lowering-nesting-keeps-a-namespaced-parent-in-is-for-the-universal"
-				)
-			)
-		).toMatchSnapshot();
-	});
-
-	it("keeps the escaped space a lowered nested selector ends in", () => {
-		const lower = (/** @type {string} */ css) => minifyFor(css, ["chrome 100"]);
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-keeps-the"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-keeps-the-2"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-keeps-the-3"
-				)
-			)
-		).toMatchSnapshot();
-	});
-
-	it("splits a gradient's double-position stops outside its strings", () => {
-		const after = ".e{color:blue}";
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-splits-a-2"
-				),
-				["chrome 60"]
-			)
-		).toBe(
-			`.b{background:linear-gradient(red,"x,"red 10%,"x,"red 20%)}${after}`
-		);
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-splits-a-3"
-				),
-				["chrome 60"]
-			)
-		).toBe(`.b{background:linear-gradient(red,'x"y' 10%,'x"y' 20%)}${after}`);
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-splits-a-4"
-				),
-				["chrome 60"]
-			)
-		).toBe(`.b{background:linear-gradient(red,\\,x 10%,\\,x 20%)}${after}`);
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-splits-a"
-				),
-				["chrome 60"]
-			)
-		).toMatchSnapshot();
-	});
-
-	it("drops no zero length unit inside a string a length-only call holds", () => {
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-drops-no-zero"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-drops-no-zero-2"
-				)
-			)
-		).toMatchSnapshot();
 	});
 
 	it("renders a data url whose escapes spell a comment as that comment", () => {
@@ -4967,24 +3599,6 @@ describe("CssSyntax minify — a fallback before a negative amount the property 
 			expect(minifyFor(output)).toBe(output);
 		}
 	);
-	it("should still drop a positive fallback when the property accepts negative amounts", () => {
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-a-fallback-before-a-negative-amount-the-property-refuses-should-7"
-				)
-			)
-		).toMatchSnapshot();
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-a-fallback-before-a-negative-amount-the-property-refuses-should-8"
-				)
-			)
-		).toMatchSnapshot();
-	});
 });
 
 describe("SourceProcessor — a run inside a run", () => {
@@ -5400,141 +4014,6 @@ describe("SourceProcessor — a run inside a run", () => {
 		expect(nested.inner[count]).toBe("i{top:0}");
 		expect(nested.seen).toEqual(alone.seen);
 		expect(alone.seen[alone.seen.length - 1]).toBe(String(count + 1));
-	});
-});
-
-describe("CssSyntax minify — the attribute selectors a lowered parent holds", () => {
-	const lower = (/** @type {string} */ css) =>
-		minifyFor(css, ["chrome 100", "firefox 100", "safari 15.4"]);
-
-	it("keeps the child of a valid attribute selector", () => {
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-lowering-nesting-keeps-a-child-of-an-attribute-named-with-a-hex-escape"
-				)
-			)
-		).toBe("[data\\3a foo] .child{color:red}");
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-lowering-nesting-keeps-a-child-of-a-case-modifier-after-a-quoted-value"
-				)
-			)
-		).toBe('[a="x y"i] .child{color:red}');
-	});
-
-	it("drops the child of a long invalid attribute selector without stalling", () => {
-		expect(
-			lower(
-				fixture(
-					"css",
-					"css-syntax-minify-lowering-nesting-reads-a-long-invalid-attribute-name-in-linear-time"
-				)
-			)
-		).toBe("");
-	});
-});
-
-describe("CssSyntax minify — a namespace after a url or an escaped brace", () => {
-	// The `{` is part of a token, so the `@namespace` after it stays invalid
-	// behind `.a{}`, and dropping `.a{}` would bring it to life.
-	it("keeps the empty rule the namespace follows", () => {
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-keeps-an-empty-rule-before-a-namespace-after-a-url-holding-a-brace"
-				)
-			)
-		).toBe('.a{}@unknown url({);@namespace "urn:x";div{color:red}');
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-keeps-an-empty-rule-before-a-namespace-after-an-escaped-brace"
-				)
-			)
-		).toBe('.a{}@unknown (\\{);@namespace "urn:x";div{color:red}');
-		expect(
-			minifyFor(
-				fixture(
-					"css",
-					"css-syntax-minify-keeps-an-empty-rule-before-a-namespace-after-an-escaped-url-holding-a-brace"
-				)
-			)
-		).toBe('.a{}@import u\\72 l(a{b);@namespace "urn:x";div{color:red}');
-	});
-});
-
-describe("CssSyntax minify — text inside a token stays inside it", () => {
-	/**
-	 * @param {string} name the fixture's name
-	 * @returns {string} its minified serialization
-	 */
-	const minified = (name) => minifyFor(fixture("css", name));
-
-	it.each([
-		["", '.tip{margin:a\\"url(x ")" ";color:red}body{display:none;x:");top:0}'],
-		[
-			"-2",
-			'.tip{margin:a\\(url(x ")" ";color:red}body{display:none;x:");top:0}'
-		],
-		[
-			"-3",
-			'.tip{margin:a\\"url(x ")" ";color:red}body{display:none;x:");top:0}'
-		]
-	])(
-		"reads an escaped code point before `url(` as part of a function's name (%s)",
-		(suffix, out) => {
-			expect(
-				minified(
-					`css-syntax-minify-an-escaped-code-point-before-url-names-a-function${suffix}`
-				)
-			).toBe(out);
-		}
-	);
-
-	it("lets a stray closer in a call close nothing", () => {
-		const name = "css-syntax-minify-a-stray-closer-in-a-call-closes-nothing";
-		expect(minified(name)).toBe(
-			".a{margin:f(];color:red}body{display:none}.c{y:z});top:0}"
-		);
-		expect(minified(`${name}-2`)).toBe(
-			".a{margin:f(];color:red);top:0}.b{top:1}.c{top:2}"
-		);
-	});
-
-	it("ends a selector's string at a newline", () => {
-		expect(
-			minified("css-syntax-minify-a-newline-ends-a-string-in-a-selector-list")
-		).toBe('"a,.a{}body{display:none}.c{",.b,.z"x\n{top:0}.q{top:3}');
-	});
-
-	it("keeps a bad url apart from a folded call before it", () => {
-		expect(
-			minified("css-syntax-minify-a-bad-url-stands-apart-from-a-folded-call")
-		).toBe(
-			".a{margin:1px url(a b}body{display:none)0 1px url(a b}body{display:none)0}"
-		);
-	});
-
-	it("reads no layer name out of a url holding a brace", () => {
-		expect(
-			minified("css-syntax-minify-a-layer-named-by-a-url-holding-a-brace")
-		).toBe(
-			"@layer url(data:,x{y){.a{top:0}}.m{top:1}@layer url(data:,x{z){.b{top:1}}.next{top:2}"
-		);
-	});
-
-	it("keeps the comment parting a unicode range's `/` and `*`", () => {
-		const name = "css-syntax-minify-a-comment-parts-a-unicode-range-s-tokens";
-		expect(minified(name)).toBe(".a{unicode-range:U+0//**/*x}.next{top:0}");
-		expect(minified(`${name}-2`)).toBe(
-			"@font-face{unicode-range:U+0//**/*x}.next{top:0}"
-		);
 	});
 });
 

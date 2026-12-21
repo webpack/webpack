@@ -156,3 +156,9 @@ readParameter();
 readHoisted();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+try{throw 1}catch(error){}try{throw 2}catch(error){console.log(error)}!function(){try{throw 3}catch(error){var error}console.log(typeof error,error)}();
+```

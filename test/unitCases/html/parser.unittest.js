@@ -541,37 +541,6 @@ describe("parseHtml — tree-construction edge cases (SoA columns)", () => {
 	});
 });
 
-describe("SourceProcessor — streamed walk recycling", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
-	it("materializes a streamed implied tag as the walked one does", () => {
-		// The streamed path decides this where the node is known, the walked one on
-		// the first piece emitted, so the two have to agree on the same document.
-		/**
-		 * @param {string} src source
-		 * @returns {string} the minified document
-		 */
-		const minify = (src) =>
-			new SourceProcessor().process(src, {
-				mode: "minify",
-				removeImpliedTags: true
-			}).code;
-		const walked = minify(
-			fixture(
-				"html",
-				"source-processor-streamed-walk-recycling-materializes-a-streamed-implied-tag-as"
-			)
-		);
-		const streamed = minify(
-			fixture(
-				"html",
-				"source-processor-streamed-walk-recycling-materializes-a-streamed-implied-tag-as-2"
-			)
-		);
-		expect(streamed.slice(0, walked.length)).toBe(walked);
-	});
-});
-
 describe("SourceProcessor — streamed walk offsets", () => {
 	const {
 		SourceProcessor,

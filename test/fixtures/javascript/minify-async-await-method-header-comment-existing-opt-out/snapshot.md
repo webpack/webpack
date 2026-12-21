@@ -65,3 +65,21 @@ var object={async p(){return await 3}};object.p().then(value=>console.log(value)
 var object={async p(/* retain */){return await 3}};object.p().then(value=>console.log(value));
 
 ```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var object={async p(){return await 3}};object.p().then(value=>console.log(value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var object={async p(){return await 3}};object.p().then(value=>console.log(value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var object={async p(){return await 3}};object.p().then(value=>console.log(value));
+```

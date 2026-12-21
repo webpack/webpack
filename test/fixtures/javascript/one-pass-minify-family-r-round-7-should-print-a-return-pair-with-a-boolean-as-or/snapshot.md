@@ -64,3 +64,9 @@ function f(t,e){if(t===0)return false;return e.length}function g(t,e){if(t>1)ret
 ```
 function f(t,e){if(t===0)return false;return e.length}function g(t,e){if(t>1)return e.length;return true}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,e){return t!==0&&e.length}function g(t,e){return!(t>1)||e.length}
+```

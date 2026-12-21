@@ -199,3 +199,9 @@ console.log(join(), first, second, counted([1, 2]));
 gather([3, 4, 5]);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var join=function(){},first=1,second=[first];function counted(list){var total=0,seen=list.length;total+=seen;var last=list[seen-1];return[total,last]}function gather(list){var out=list.slice(0,0),limit=list.length-1;list.forEach(function(item,index){index<limit&&out.push(item)}),console.log(out)}console.log(join(),first,second,counted([1,2])),gather([3,4,5]);
+```

@@ -16,19 +16,11 @@ exports[`SourceProcessor — SVG minification should drop container whitespace u
 
 exports[`SourceProcessor — SVG minification should keep joined XML character data well formed after removal 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\">]]&gt;</svg>"`;
 
-exports[`SourceProcessor — SVG minification should preserve DTD constraints and reinitialize cleanup after unread DTDs 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"1\\"/>"`;
-
-exports[`SourceProcessor — SVG minification should preserve a long unsupported numeric value without changing later parses 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"1\\"/>"`;
-
 exports[`SourceProcessor — SVG minification should preserve comment options and render only surviving SVG styles 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"><metadata><style>g{fill:red}</style></metadata><!--keep--><style>g{fill:red}</style></svg>"`;
 
 exports[`SourceProcessor — SVG minification should preserve comment options and render only surviving SVG styles 2`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"><!--keep--><style>g{fill:red}</style></svg>"`;
 
 exports[`SourceProcessor — SVG minification should rank only surviving attributes when removing SVG data 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:e=\\"http://ns.adobe.com/AdobeIllustrator/10.0/\\"><g z=\\"1\\" a=\\"1\\"/><g z=\\"2\\"/></svg>"`;
-
-exports[`SourceProcessor — SVG minification should remove default-namespace editor elements within SVG 1`] = `"<s:svg xmlns:s=\\"http://www.w3.org/2000/svg\\"><s:path/></s:svg>"`;
-
-exports[`SourceProcessor — SVG minification should remove empty-ID metadata and preserve IDs supplied by the DTD 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"/>"`;
 
 exports[`SourceProcessor — SVG minification should remove namespace references only after removing optional SVG data 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"><g/></svg>"`;
 
@@ -46,8 +38,6 @@ exports[`SourceProcessor — SVG minification should remove only unused prefixed
 `;
 
 exports[`SourceProcessor — SVG minification should resolve editor namespaces by URI and respect local declarations 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:e=\\"http://www.inkscape.org/namespaces/inkscape\\" xmlns:inkscape=\\"urn:data\\" inkscape:version=\\"keep\\"><g label=\\"keep\\"><e:view xmlns:e=\\"urn:data\\">keep</e:view></g><e:view xmlns:e=\\"urn:data\\" e:flag=\\"keep\\"/><metadata>keep</metadata></svg>"`;
-
-exports[`SourceProcessor — SVG minification should resolve namespace aliases and preserve generic and foreign XML 1`] = `"<root xmlns:s=\\"http://www.w3.org/2000/svg\\"> <s:svg><s:g/><s:g xmlns:s=\\"urn:foreign\\"> <svg xmlns=\\"http://www.w3.org/2000/svg\\"> <g> </g> </svg> </s:g><g> </g><s:g> </s:g></s:svg> </root>"`;
 
 exports[`SourceProcessor — SVG minification should retain precision, negative zero, units and inexact exponent spellings 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"><rect x=\\"9007199254740993\\" y=\\"-0\\" width=\\".123456789123456789\\" height=\\"0\\"/><path pathLength=\\"001px\\" d=\\"M000.00 000.00L001.00 002.00\\"/><polyline points=\\"100 +002.00E-02\\"/></svg>"`;
 

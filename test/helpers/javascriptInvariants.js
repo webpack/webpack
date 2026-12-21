@@ -30,6 +30,7 @@ const { behaviorDifference } = syntax;
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { ParseEntry, Printers } from "./fixture.js" */
 /** @import { ParserOptions, Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { SourceMapOptions } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
 
 /**
@@ -280,6 +281,9 @@ const PRINTERS = {
 	asset: "index.js"
 };
 
+// `fixtures` puts the beautifying and minifying defaults first.
+const DEFAULT_SETS = 2;
+const MAP_RELATION = "source map";
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
 
 /**
@@ -358,6 +362,49 @@ const describeFixtures = () => {
 					}
 				);
 
+				// A source map keeps parts of the print apart; they must join alike.
+				const declared = options
+					.slice(DEFAULT_SETS)
+					.filter((one) => !declaresPrint(one));
+				const mapped = expected.filter(
+					(entry) => entry.relation === MAP_RELATION
+				);
+				if (declared.length > 0) {
+					it("prints each declared set alike with a source map", () => {
+						/** @type {{ preset: string, report: Report }[]} */
+						const findings = [];
+						for (const one of declared) {
+							/**
+							 * @param {Partial<SourceMapOptions>} map what asks for a map, if anything does
+							 * @returns {string} the printed code
+							 */
+							const print = (map) =>
+								answerOf(
+									() =>
+										/** @type {{ code: string }} */ (
+											new SourceProcessor().process(source, {
+												...printOptions(one).options,
+												...map
+											})
+										).code
+								);
+							const plainly = print({});
+							const withMap = print({ source: "index.js", content: source });
+							if (withMap !== plainly) {
+								findings.push({
+									preset: JSON.stringify(one),
+									report: {
+										relation: MAP_RELATION,
+										what: "prints otherwise",
+										repro: `    ${plainly}\n      -> ${withMap}`
+									}
+								});
+							}
+						}
+						expect(unexplained(findings, mapped, source)).toEqual([]);
+					});
+				}
+
 				it('prints {"mode":"copy"}', () => {
 					const code = answerOf(
 						() => new SourceProcessor().process(source, { mode: "copy" }).code
@@ -414,7 +461,9 @@ const describeFixtures = () => {
 					expect(
 						unexplained(
 							invariantFindings(syntax, [[name, source]]),
-							expected.filter((entry) => !marked.includes(entry)),
+							expected.filter(
+								(entry) => !marked.includes(entry) && !mapped.includes(entry)
+							),
 							source
 						)
 					).toEqual([]);

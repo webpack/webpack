@@ -65,3 +65,9 @@ function h(){var r=4,n=[r];return[n,function(){return r}]}console.log(JSON.strin
 ```
 function h(){var r=4,n=[r];return[n,function(){return r}]}console.log(JSON.stringify(h()))
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function h(){return[[4],function(){return 4}]}console.log(JSON.stringify(h()));
+```

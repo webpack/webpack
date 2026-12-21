@@ -55,3 +55,9 @@ f(a?1:b?1:(c=g())?1:2,a?b?c??d?1:2:2:2);
 ```
 f(a?1:b?1:(c=g())?1:2,a?b?c??d?1:2:2:2)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+f(a||b||(c=g())?1:2,a&&b&&(c??d)?1:2);
+```

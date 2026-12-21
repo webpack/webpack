@@ -36,3 +36,9 @@ for(f(g(),h());a;);
 ```
 for(/*#__PURE__*/f(g(),h());a;);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+for(g(),h();a;);
+```

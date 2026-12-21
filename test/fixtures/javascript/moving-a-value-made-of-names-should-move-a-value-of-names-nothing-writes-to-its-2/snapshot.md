@@ -82,3 +82,9 @@ function o(){function i(){var n=[r];g();return n}var r=g();return[i(),i()]}funct
 ```
 function o(){function i(){var n=[r];g();return n}var r=g();return[i(),i()]}function g(){return{}}console.log(JSON.stringify(o()))
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function o(){function i(){g();return[r]}var r=g();return[i(),i()]}function g(){return{}}console.log(JSON.stringify(o()));
+```

@@ -196,3 +196,15 @@ try {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){log.push("toString");return"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){log.push("toString");return"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+```

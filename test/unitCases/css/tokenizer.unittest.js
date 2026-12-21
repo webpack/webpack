@@ -5,8 +5,6 @@ const { fixture } = require("../../helpers/fixture");
 // Each fixture's tokens are in `invariants.unittest.js`'s snapshot; these hold
 // the token object, the stream, the helpers and what no fixture can hold.
 
-const fs = require("fs");
-const path = require("path");
 const {
 	A,
 	NodeType,
@@ -15,87 +13,6 @@ const {
 	Tokenizer,
 	TokenType
 } = require("../../../lib/css/syntax-parser");
-
-// Snapshot uses the spec-style kebab-case names for multi-word token types;
-// the tokenizer emits numeric `TokenType` values. Map between them so the existing
-// snapshot files stay valid.
-/** @type {Record<number, string>} */
-const TYPE_TO_PRINTED = {
-	[TokenType.Whitespace]: "whitespace",
-	[TokenType.Comment]: "comment",
-	[TokenType.Url]: "url",
-	[TokenType.LeftCurlyBracket]: "left-curly-bracket",
-	[TokenType.RightCurlyBracket]: "right-curly-bracket",
-	[TokenType.LeftParenthesis]: "left-parenthesis",
-	[TokenType.RightParenthesis]: "right-parenthesis",
-	[TokenType.LeftSquareBracket]: "left-square-bracket",
-	[TokenType.RightSquareBracket]: "right-square-bracket",
-	[TokenType.Semicolon]: "semicolon",
-	[TokenType.Comma]: "comma",
-	[TokenType.AtKeyword]: "at-keyword",
-	[TokenType.Colon]: "colon",
-	[TokenType.Delim]: "delim",
-	[TokenType.Number]: "number",
-	[TokenType.Percentage]: "percentage",
-	[TokenType.Dimension]: "dimension",
-	[TokenType.Ident]: "identifier",
-	[TokenType.Hash]: "hash",
-	[TokenType.String]: "string",
-	[TokenType.Function]: "function",
-	[TokenType.CDO]: "cdo",
-	[TokenType.CDC]: "cdc",
-	[TokenType.BadString]: "bad-string-token",
-	[TokenType.BadUrl]: "bad-url-token"
-};
-
-describe("readToken", () => {
-	const casesPath = path.resolve(
-		__dirname,
-		"../../configCases/css/parsing/cases"
-	);
-	const tests = fs
-		.readdirSync(casesPath)
-		.filter((test) => /\.css/.test(test))
-		.map((item) => [
-			item,
-			fs.readFileSync(path.resolve(casesPath, item), "utf8")
-		]);
-
-	for (const [name, code] of tests) {
-		it(`should parse and print "${name}"`, () => {
-			/** @type {[string | number, string, (string | boolean)?][]} */
-			const results = [];
-			// Drive the lexer core directly: a fresh `out` per call collects the
-			// raw token list (comments included); `readToken` returns undefined at EOF.
-			for (let pos = 0; ;) {
-				const t = readToken(
-					code,
-					pos,
-					/** @type {import("../../../lib/css/syntax-tokenizer").MutableToken} */ ({})
-				);
-				if (t === undefined) break;
-				pos = t.end;
-				const printed = TYPE_TO_PRINTED[t.type] || t.type;
-				if (t.type === TokenType.Url) {
-					results.push([
-						printed,
-						code.slice(t.start, t.end),
-						code.slice(t.contentStart, t.contentEnd)
-					]);
-				} else if (t.type === TokenType.Hash) {
-					results.push([printed, code.slice(t.start, t.end), t.isId]);
-				} else {
-					results.push([printed, code.slice(t.start, t.end)]);
-				}
-			}
-
-			expect(
-				results.filter((item) => item[0] !== "whitespace")
-			).toMatchSnapshot();
-			expect(results.map((item) => item[1]).join("")).toBe(code);
-		});
-	}
-});
 
 describe("CssSyntax — a function name that only opens like `url`", () => {
 	/**

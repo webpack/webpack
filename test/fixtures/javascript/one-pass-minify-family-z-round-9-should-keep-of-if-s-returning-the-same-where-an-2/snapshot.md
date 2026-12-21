@@ -49,3 +49,9 @@ function f(a,b){if(a)return!0;if(b)return!0;return c()}
 ```
 function f(a,b){if(a)return!0;if(b)return!0;return c()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a,b){return a||b?!0:c()}
+```

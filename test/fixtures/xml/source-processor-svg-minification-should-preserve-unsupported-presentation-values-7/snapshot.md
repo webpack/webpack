@@ -34,3 +34,9 @@ Document[0,127]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path stroke-width="calc(001px + 002px)" stroke-dasharray="calc(001px + 002px)"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path stroke-width="calc(001px + 002px)" stroke-dasharray="calc(001px + 002px)"/></svg>
+```

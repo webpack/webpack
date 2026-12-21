@@ -43,3 +43,9 @@ function f(){if(x)return;else z();w()}
 ```
 function f(){if(x)return;else z();w();;}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){x||(z(),w())}
+```

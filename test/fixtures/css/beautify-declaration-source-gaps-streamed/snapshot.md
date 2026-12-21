@@ -137,3 +137,43 @@ margin:0;
 
 padding:0}
 ```
+
+## prints {"mode":"beautify","tabWidth":4}: code
+
+```
+length 237861, sha256 edde1a38b58f6fe8
+a {
+    color: red;
+
+    margin: 0;
+
+    @media print {
+        .n0 {
+            x: 0;
+        }
+        .n1 {
+            x: 1;
+        }
+        .n2 {
+            x: 2;
+        }
+        .n3 {
+    
+…
+            x: 4996;
+        }
+        .n4997 {
+            x: 4997;
+        }
+        .n4998 {
+            x: 4998;
+        }
+        .n4999 {
+            x: 4999;
+        }
+    }
+
+    padding: 0;
+}
+
+```

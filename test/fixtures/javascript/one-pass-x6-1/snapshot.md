@@ -271,3 +271,9 @@ check({ flags: 8, name: "n" });
 console.log(value({ flags: 4 }));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function check(node){if(node.flags&4)console.log("flagged");if(node.c&&(node.a||node.b))console.log("either");if(node.c||node.a&&node.b)console.log("listed");if(!node.name)console.log("unnamed");if(!(node.flags&8))console.log("unmarked")}function value(node){return!!(node.flags&4)}check({flags:4,a:1,b:1,c:1}),check({flags:8,name:"n"}),console.log(value({flags:4}));
+```

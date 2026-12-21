@@ -204,3 +204,9 @@ joined(object, target);
 alone(object, target);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+function joined(object,target){let voided=void object.first,equal=object.second===void 0;return target.send({voided:voided,equal:equal})}function alone(object,target){return object.first,target.send(void 0)}var object={get first(){return console.log("first"),1},get second(){return console.log("second"),2}},target={get send(){return console.log("callee"),function(value){console.log(JSON.stringify(value))}}};joined(object,target),alone(object,target);
+```

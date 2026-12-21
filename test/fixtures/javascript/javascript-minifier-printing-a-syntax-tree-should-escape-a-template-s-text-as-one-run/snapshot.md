@@ -61,3 +61,9 @@ Program[0,135] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+console.log("%s",`${globalThis.name} has \${globalThis.flag=1} left`,globalThis.flag);
+```

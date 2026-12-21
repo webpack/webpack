@@ -317,21 +317,9 @@ describe("SourceProcessor — SVG minification", () => {
 			this.use(compressionPlugin);
 		}
 	}
-	const { builtinEmbeddedRenderer, htmlMinify } = webpack.html;
+	const { builtinEmbeddedRenderer } = webpack.html;
 
 	const svg = "http://www.w3.org/2000/svg";
-
-	const structure = {
-		xml: true,
-		mode: /** @type {const} */ ("minify"),
-		cleanupSvgStructure: true,
-		reuseSvgPaths: true,
-		mergeSvgPaths: true,
-		sortSvgDefinitions: true
-	};
-
-	const paint =
-		'fill="none" stroke="red" stroke-width="1" stroke-dasharray="none" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none"';
 
 	const compact = {
 		xml: true,
@@ -340,30 +328,6 @@ describe("SourceProcessor — SVG minification", () => {
 		shortenSvgColors: true,
 		shortenSvgPathData: true,
 		removeEmptyElements: true
-	};
-
-	const {
-		SVG_NUMERIC_ATTRIBUTES,
-		SVG_PRESENTATION_NUMERIC_ATTRIBUTES,
-		SVG_LENGTH_UNITS
-	} = require("../../../lib/html/data");
-
-	const numericExamples = {
-		length: ["+001.500px", "1.5px"],
-		number: ["+001.500", "1.5"],
-		integer: ["+001", "1"],
-		integerPair: ["+001, 002", "1 2"],
-		percentage: ["+001.500%", "1.5%"],
-		lengths: ["+001.500px, 0002.00em 0003.0%", "1.5px 2em 3%"],
-		numbers: ["+001.500, 0002.00 0003.0", "1.5 2 3"],
-		pair: ["+001.500, 0002.00", "1.5 2"],
-		points: ["+001.500, 0002.00 0003.0,+04.000", "1.5 2 3 4"],
-		viewBox: [" +000.00, 000.0, 0010.0, +0020.000 ", "0 0 10 20"],
-		transform: [
-			"translate(+001.00, -000.00) scale(002.00, +002.00) rotate(030.00 000.00 -000.00)",
-			"translate(1) scale(2) rotate(30)"
-		],
-		path: ["M000.00,000.00 L001.00,002.00", "M0 0 1 2"]
 	};
 
 	it("should preserve DTD-declared style values instead of violating fixed defaults", () => {
@@ -381,33 +345,6 @@ describe("SourceProcessor — SVG minification", () => {
 					renderEmbeddedSource: builtinEmbeddedRenderer()
 				}).code
 			).toBe(source);
-	});
-
-	it("should build complete deferred style attributes and omit an empty answer", () => {
-		/** @type {import('../../../lib/html/syntax-parser').DeferredEmbeddedSource[]} */
-		const holes = [];
-		new SourceProcessor().process(
-			fixture(
-				"xml",
-				"source-processor-svg-minification-should-build-complete-deferred-style-attributes"
-			),
-			{
-				xml: true,
-				mode: "minify",
-				removeEmptyAttributes: true,
-				deferEmbeddedSource: holes
-			}
-		);
-		expect(holes).toHaveLength(1);
-		expect(holes[0].source).toBe("/* empty */");
-		expect(holes[0].build("")).toBe("");
-		expect(holes[0].build("fill:red")).toBe(' style="fill:red"');
-		// An answer of only whitespace is the empty attribute the switch drops.
-		const decides = /** @type {(rendered: string) => boolean} */ (
-			holes[0].decides
-		);
-		expect(decides("")).toBe(true);
-		expect(decides(" a ")).toBe(false);
 	});
 
 	it("should resolve deferred CSS before removing empty SVG containers", async () => {
@@ -432,50 +369,6 @@ describe("SourceProcessor — SVG minification", () => {
 				})
 			).code
 		).toBe(expected);
-	});
-
-	it("should preserve XML document roots and DTD-declared namespace attributes", () => {
-		const root = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-xml-document-roots-and-dtd"
-		);
-		expect(new SourceProcessor().process(root, compact).code).toBe(root);
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-xml-document-roots-and-dtd-2"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				...compact,
-				removeUnusedSvgNamespaces: true
-			}).code
-		).toBe(source);
-	});
-
-	it("should preserve empty switch alternatives that suppress visible fallback children", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-empty-switch-alternatives-that"
-		);
-		expect(new SourceProcessor().process(source, compact).code).toBe(source);
-	});
-
-	it("should remove empty containers under a prefixed SVG parent", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-remove-empty-containers-under-a-prefixed"
-		);
-		expect(new SourceProcessor().process(source, compact).code).toBe(
-			`<s:svg xmlns:s="${svg}"/>`
-		);
-	});
-
-	it("should preserve empty children required by a DTD content model", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-empty-children-required-by-a-dtd"
-		);
-		expect(new SourceProcessor().process(source, compact).code).toBe(source);
 	});
 
 	it("should decline missing, failing and malformed color renderer answers", () => {
@@ -533,8 +426,6 @@ describe("SourceProcessor — SVG minification", () => {
 	});
 
 	it("should shorten full transform lists and fold integer exponents every engine reads exactly", () => {
-		const value =
-			" matrix(+001.00, 000.00, 000.00, 001.00, 010.00, -000.00), translate(+001.00e+02, 002.00) scale(001.00) rotate(090.00, 000, 000) skewX(001.00)skewY(-001.00) ";
 		const source = fixture(
 			"xml",
 			"source-processor-svg-minification-should-shorten-full-transform-lists-without"
@@ -615,44 +506,6 @@ describe("SourceProcessor — SVG minification", () => {
 			' d="M0 0s33554432 10 1 0C-33554430-10 0 20 2 0"'
 		]);
 		expect(new SourceProcessor().process(once, options).code).toBe(once);
-	});
-
-	it("should drop an XML declaration that states only the defaults", () => {
-		const name =
-			"source-processor-svg-minification-should-drop-an-xml-declaration-that-states";
-		const options = { xml: true, mode: /** @type {const} */ ("minify") };
-		expect(
-			new SourceProcessor().process(fixture("xml", name), options).code
-		).toBe(`<svg xmlns="${svg}"/>`);
-		// A parser assumes standalone="no" without the declaration (XML 1.0 §2.9).
-		expect(
-			new SourceProcessor().process(fixture("xml", `${name}-8`), options).code
-		).toBe(`<svg xmlns="${svg}"/>`);
-		// Another encoding, version or a standalone="yes" still says something.
-		for (const suffix of ["-2", "-3", "-4"]) {
-			const source = fixture("xml", `${name}${suffix}`);
-			expect(new SourceProcessor().process(source, options).code).toBe(
-				source.trim()
-			);
-		}
-		// What prints before it decides, so a second print agrees with the first.
-		const late = fixture("xml", `${name}-5`);
-		expect(new SourceProcessor().process(late, options).code).toBe(
-			`<svg xmlns="${svg}"/>`
-		);
-		const kept = {
-			...options,
-			transforms: { comments: /** @type {const} */ ("all") }
-		};
-		expect(new SourceProcessor().process(late, kept).code).toBe(
-			late.replace(/\n/g, "").trim()
-		);
-		for (const suffix of ["-6", "-7"]) {
-			const source = fixture("xml", `${name}${suffix}`);
-			expect(new SourceProcessor().process(source, options).code).toBe(
-				source.trim()
-			);
-		}
 	});
 
 	it("should lowercase opaque hex SVG colors at equal length", () => {
@@ -766,79 +619,6 @@ describe("SourceProcessor — SVG minification", () => {
 		);
 	});
 
-	it("should preserve DTDs, duplicate XML IDs and non-SVG symbol order", () => {
-		const processor = new SourceProcessor();
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			sortSvgSymbols: true
-		};
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-2",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-3",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-4",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-5",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-6",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-7",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non-8"
-		]) {
-			const source = fixture("xml", name);
-			expect(processor.process(source, options).code).toBe(source);
-		}
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-document-types-duplicate-xml-ids-and-non"
-		);
-		expect(processor.process(source, options).code).toBe(
-			source.replace(
-				'<s:symbol xml:id="z" id="b"/><s:symbol xml:id="a"/>',
-				'<s:symbol xml:id="a"/><s:symbol xml:id="z" id="b"/>'
-			)
-		);
-	});
-
-	it("should preserve primary IDs, kept comment barriers and HTML structure", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-primary-ids-kept-comment"
-		);
-		const processor = new SourceProcessor();
-		expect(
-			processor.process(source, {
-				xml: true,
-				mode: "minify",
-				sortSvgSymbols: true,
-				transforms: { comments: "all" }
-			}).code
-		).toBe(source);
-		expect(
-			processor.process(source, {
-				mode: "minify",
-				sortSvgSymbols: true,
-				convertSvgShapes: true,
-				transforms: { comments: "all" }
-			}).code
-		).toBe(
-			processor.process(source, {
-				mode: "minify",
-				transforms: { comments: "all" }
-			}).code
-		);
-		const shapes = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-primary-ids-kept-comment-2"
-		);
-		expect(
-			processor.process(shapes, {
-				xml: true,
-				mode: "minify",
-				convertSvgShapes: true
-			}).code
-		).toBe(
-			`<svg xmlns="${svg}"><path d="M10 20V30"/><path d="M20 30V40"/></svg>`
-		);
-	});
-
 	it("should sort after XML subtree cleanup and keep the SVG data URL path shared", () => {
 		const source = fixture(
 			"xml",
@@ -910,22 +690,6 @@ describe("SourceProcessor — SVG minification", () => {
 		expect(processor.process(once, options).code).toBe(once);
 	});
 
-	it("preserves rectangles with inherited strokes and converts the others", () => {
-		const source = fixture("xml", "svg-shapes-preserve-stroked-rectangles");
-		const code = new SourceProcessor().process(source, {
-			xml: true,
-			mode: "minify",
-			convertSvgShapes: true
-		}).code;
-		expect(code).toContain(
-			'<rect x="32" y="0" width="4" height="4" fill="red"/>'
-		);
-		expect(code).toContain(
-			'<path d="M16 0H20V4H16z" fill="red" stroke="none"/>'
-		);
-		expect(code).toContain('<path d="M24 0H28V4H24z" fill="red"/>');
-	});
-
 	it("should merge text exposed by empty containers before scanning namespace references", () => {
 		const source = fixture(
 			"xml",
@@ -978,7 +742,6 @@ describe("SourceProcessor — SVG minification", () => {
 	});
 
 	it("should leave foreign XML, HTML and beautified attributes unchanged", () => {
-		const body = '<path fill="#ff0000" d="M000 000" transform="scale(001)"/>';
 		const source = fixture(
 			"xml",
 			"source-processor-svg-minification-should-leave-foreign-xml-html-and-beautified"
@@ -1000,70 +763,6 @@ describe("SourceProcessor — SVG minification", () => {
 		expect(
 			new SourceProcessor().process(svgSource, { ...options, xml: false }).code
 		).toContain('d="M0 0"');
-	});
-
-	it("should retain text-list positions, units and precision with DTD constraints", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and"
-		);
-		const expected = fixture(
-			"xml",
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and-2"
-		);
-		const processor = new SourceProcessor();
-		expect(processor.process(source, compact).code).toBe(expected);
-		expect(processor.process(expected, compact).code).toBe(expected);
-		const constrained = fixture(
-			"xml",
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and-3"
-		);
-		expect(processor.process(constrained, compact).code).toContain(
-			'x="+001.500px, 0002.00em 0003.0%"'
-		);
-		expect(processor.process(constrained, compact).code).toContain(
-			'stdDeviation="+002.00"'
-		);
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-retain-text-list-positions-units-and-4"
-				),
-				compact
-			).code
-		).toBe('<!DOCTYPE svg SYSTEM "svg.dtd">' + source);
-		const html = processor.process(source, { ...compact, xml: false }).code;
-		expect(html).toContain('x="1.5 2em 3%"');
-		expect(html).toContain("stdDeviation=2");
-		for (const name of [
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and-5",
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and-6",
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and-7",
-			"source-processor-svg-minification-should-retain-text-list-positions-units-and-8"
-		]) {
-			const invalid = fixture("xml", name);
-			expect(processor.process(invalid, compact).code).toBe(invalid);
-		}
-	});
-
-	it("should preserve DTD-declared matrix types and default animation attributes", () => {
-		const body = `<svg xmlns="${svg}"><path transform="matrix(1 0 0 1 10 20)"/></svg>`;
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-dtd-declared-matrix-types-and-2",
-			"source-processor-svg-minification-should-preserve-dtd-declared-matrix-types-and-3"
-		]) {
-			expect(
-				new SourceProcessor().process(fixture("xml", name), compact).code
-			).toBe(fixture("xml", name));
-		}
-		const animated = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-dtd-declared-matrix-types-and"
-		);
-		expect(new SourceProcessor().process(animated, compact).code).toBe(
-			animated
-		);
 	});
 
 	it("should compact redundant inline SVG transform arguments using the HTML printer", async () => {
@@ -1090,69 +789,6 @@ describe("SourceProcessor — SVG minification", () => {
 		).toContain('transform="translate(5 0) scale(2 2) rotate(30 0 0)"');
 	});
 
-	it("should preserve unsupported presentation values, namespaces and DTD defaults", () => {
-		const processor = new SourceProcessor();
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-6",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-7",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-8",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-9",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-10",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-11",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-12",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-13",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values-14"
-		]) {
-			const source = fixture("xml", name);
-			expect(processor.process(source, compact).code).toBe(source);
-		}
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-unsupported-presentation-values"
-		);
-		expect(processor.process(source, compact).code).toBe(
-			source.replace('<custom opacity="+000.50"', '<custom opacity=".5"')
-		);
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-unsupported-presentation-values-2"
-				),
-				{ ...compact, xml: false }
-			).code
-		).toContain("opacity=.5");
-		const body = `<svg xmlns="${svg}"><g/><path stroke-width="0002.00"/></svg>`;
-		const dtd = '<!DOCTYPE svg [<!ATTLIST g stroke-width CDATA "0002.00">]>';
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-unsupported-presentation-values-3"
-				),
-				compact
-			).code
-		).toBe(dtd + body.replace('stroke-width="0002.00"', 'stroke-width="2"'));
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-unsupported-presentation-values-4"
-				),
-				compact
-			).code
-		).toBe('<!DOCTYPE svg SYSTEM "svg.dtd">' + body);
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-unsupported-presentation-values-5"
-				),
-				{ ...compact, xml: false }
-			).code
-		).toContain("opacity=+000.50");
-	});
-
 	it("should retain precision, negative zero, units and inexact exponent spellings", () => {
 		const source = fixture(
 			"xml",
@@ -1166,52 +802,6 @@ describe("SourceProcessor — SVG minification", () => {
 		const once = new SourceProcessor().process(source, options).code;
 		expect(once).toMatchSnapshot();
 		expect(new SourceProcessor().process(once, options).code).toBe(once);
-	});
-
-	it("should preserve foreign namespaces, unknown geometry and qualified attributes", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-foreign-namespaces-unknown"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				xml: true,
-				mode: "minify",
-				shortenSvgNumbers: true
-			}).code
-		).toBe(source.replace('<s:rect x="001.00"', '<s:rect x="1"'));
-	});
-
-	it("should preserve DTD constraints and reinitialize cleanup after unread DTDs", () => {
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			shortenSvgNumbers: true
-		};
-		const processor = new SourceProcessor();
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-dtd-constraints-and-reinitialize"
-		);
-		expect(processor.process(source, options).code).toBe(
-			source.replace('x="001.00"', 'x="1"')
-		);
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-dtd-constraints-and",
-			"source-processor-svg-minification-should-preserve-dtd-constraints-and-2"
-		]) {
-			const document = fixture("xml", name);
-			expect(processor.process(document, options).code).toBe(document);
-		}
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-dtd-constraints-and-reinitialize-2"
-				),
-				options
-			).code
-		).toMatchSnapshot();
 	});
 
 	it("should preserve shorter entity spellings and reuse decoded numeric values", async () => {
@@ -1260,8 +850,6 @@ describe("SourceProcessor — SVG minification", () => {
 	});
 
 	it("should shorten inline SVG geometry in HTML and leave other namespaces alone", () => {
-		const svgPart =
-			'<svg viewBox="000 000 0024.0 24"><metadata><rdf:RDF/></metadata><path d="M000,000 l0 80-112 0" transform="translate(+001.00, 002.00)"/><rect width=+001.500px height="&#48;02"></rect></svg>';
 		const source = fixture(
 			"xml",
 			"source-processor-svg-minification-should-shorten-inline-svg-geometry-in-html-and"
@@ -1283,32 +871,6 @@ describe("SourceProcessor — SVG minification", () => {
 		expect(
 			processor.process(source, { ...options, removeSvgMetadata: false }).code
 		).toContain("<metadata>");
-	});
-
-	it("should preserve a long unsupported numeric value without changing later parses", () => {
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			shortenSvgNumbers: true
-		};
-		// 30000 digits, spaces or zeros, each ending in what no number spells.
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-a-long-unsupported-numeric",
-			"source-processor-svg-minification-should-preserve-a-long-unsupported-numeric-2",
-			"source-processor-svg-minification-should-preserve-a-long-unsupported-numeric-3"
-		]) {
-			const source = fixture("xml", name);
-			expect(new SourceProcessor().process(source, options).code).toBe(source);
-		}
-		expect(
-			new SourceProcessor().process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-a-long-unsupported-numeric-value"
-				),
-				options
-			).code
-		).toMatchSnapshot();
 	});
 
 	it("should drop container whitespace under xml:space but never collapse SVG text", () => {
@@ -1344,42 +906,6 @@ describe("SourceProcessor — SVG minification", () => {
 			`${prefix}${"<g>".repeat(depth - 1)}<g/>${"</g>".repeat(depth - 1)}</svg>`
 		);
 		expect(new SourceProcessor().process(once, options).code).toBe(once);
-	});
-
-	it("should resolve namespace aliases and preserve generic and foreign XML", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-resolve-namespace-aliases-and-preserve"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				xml: true,
-				mode: "minify",
-				collapseWhitespace: true
-			}).code
-		).toMatchSnapshot();
-	});
-
-	it("should drop container whitespace under DTD-defaulted xml:space and keep unread DTD defaults", () => {
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			collapseWhitespace: true
-		};
-		const defaulted = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-dtd-defaulted-xml-space-and"
-		);
-		expect(new SourceProcessor().process(defaulted, options).code).toBe(
-			defaulted.replace(/> <g> <\/g> </, "><g/><")
-		);
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-dtd-defaulted-xml-space-and-2",
-			"source-processor-svg-minification-should-preserve-dtd-defaulted-xml-space-and-3"
-		]) {
-			const source = fixture("xml", name);
-			expect(new SourceProcessor().process(source, options).code).toBe(source);
-		}
 	});
 
 	it("should combine whitespace cleanup with data removal and retained comments", async () => {
@@ -1424,27 +950,6 @@ describe("SourceProcessor — SVG minification", () => {
 		expect(
 			processor.process(source, { ...options, mode: "beautify" }).code
 		).toMatchSnapshot();
-	});
-
-	it("should retain prefixes in kept comments and scan long text without repeated suffix searches", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-retain-prefixes-in-kept-comments-and-scan"
-		);
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			removeUnusedSvgNamespaces: true,
-			transforms: { comments: /** @type {const} */ ("all") }
-		};
-		const processor = new SourceProcessor();
-		expect(processor.process(source, options).code).toBe(source);
-		expect(
-			processor.process(source, { ...options, transforms: { comments: false } })
-				.code
-		).toBe(
-			source.replace(' xmlns:p="urn:data"', "").replace("<!--p:Thing-->", "")
-		);
 	});
 
 	it("should track namespace aliases, rebinding and Unicode prefixes", () => {
@@ -1519,8 +1024,6 @@ describe("SourceProcessor — SVG minification", () => {
 	});
 
 	it("should preserve attributes and namespace bindings declared by the DTD", () => {
-		const dtd =
-			'<!DOCTYPE svg [<!ENTITY ns "http://www.w3.org/2000/svg"><!ATTLIST svg xmlns CDATA "&ns;" xmlns:p CDATA "urn:default" id CDATA "fallback" class CDATA #IMPLIED style CDATA "fill:red">]>';
 		const source = fixture(
 			"xml",
 			"source-processor-svg-minification-should-preserve-attributes-and-namespace"
@@ -1583,27 +1086,6 @@ describe("SourceProcessor — SVG minification", () => {
 		).toMatchSnapshot();
 	});
 
-	it("should remove empty-ID metadata and preserve IDs supplied by the DTD", () => {
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			removeSvgMetadata: true,
-			removeEmptyAttributes: true
-		};
-		const processor = new SourceProcessor();
-		const empty = fixture(
-			"xml",
-			"source-processor-svg-minification-should-remove-empty-id-metadata-and-preserve-ids"
-		);
-		expect(processor.process(empty, options).code).toMatchSnapshot();
-		const dtd = '<!DOCTYPE svg [<!ATTLIST metadata id CDATA "record">]>';
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-remove-empty-id-metadata-and-preserve-ids-2"
-		);
-		expect(processor.process(source, options).code).toBe(source);
-	});
-
 	it("should preserve editor subtrees containing IDs and inherited xml:id values", () => {
 		const source = fixture(
 			"xml",
@@ -1619,44 +1101,6 @@ describe("SourceProcessor — SVG minification", () => {
 		const once = processor.process(source, options).code;
 		expect(once).toBe(source.replace("<e:view>drop</e:view>", ""));
 		expect(processor.process(once, options).code).toBe(once);
-	});
-
-	it("should preserve DTD content models and declared editor attributes", () => {
-		const svg = "http://www.w3.org/2000/svg";
-		const options = {
-			xml: true,
-			mode: /** @type {const} */ ("minify"),
-			removeSvgMetadata: true,
-			removeSvgEditorData: true
-		};
-		const processor = new SourceProcessor();
-		const body = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-dtd-content-models-and-declared-2"
-		);
-		for (const name of [
-			"source-processor-svg-minification-should-preserve-dtd-content-models-and-declared-3",
-			"source-processor-svg-minification-should-preserve-dtd-content-models-and-declared-4",
-			"source-processor-svg-minification-should-preserve-dtd-content-models-and-declared-5"
-		]) {
-			expect(processor.process(fixture("xml", name), options).code).toBe(
-				fixture("xml", name)
-			);
-		}
-		const dtd = '<!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]>';
-		const declared = `<svg xmlns="${svg}" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop"/></svg>`;
-		expect(
-			processor.process(
-				fixture(
-					"xml",
-					"source-processor-svg-minification-should-preserve-dtd-content-models-and-declared"
-				),
-				options
-			).code
-		).toBe(dtd + declared.replace(' e:unused="drop"', ""));
-		expect(processor.process(body, options).code).toBe(
-			`<svg xmlns="${svg}" xmlns:e="http://www.inkscape.org/namespaces/inkscape"/>`
-		);
 	});
 
 	it("should resolve editor namespaces by URI and respect local declarations", () => {
@@ -1683,21 +1127,6 @@ describe("SourceProcessor — SVG minification", () => {
 		expect(processor.process(unrelated, options).code).toBe(unrelated);
 	});
 
-	it("should remove default-namespace editor elements within SVG", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-remove-default-namespace-editor-elements"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				xml: true,
-				mode: "minify",
-				removeSvgMetadata: true,
-				removeSvgEditorData: true
-			}).code
-		).toMatchSnapshot();
-	});
-
 	it("should resolve editor namespaces supplied by the DTD", () => {
 		const dtd =
 			'<!DOCTYPE svg [<!ENTITY editor "http://www.inkscape.org/namespaces/inkscape"><!ATTLIST svg xmlns CDATA "http://www.w3.org/2000/svg" xmlns:e CDATA "&editor;">]>';
@@ -1717,20 +1146,6 @@ describe("SourceProcessor — SVG minification", () => {
 		).code;
 		expect(once).toBe(`${dtd}<svg><g/></svg>`);
 		expect(processor.process(once, options).code).toBe(once);
-	});
-
-	it("should preserve licensing vocabularies when removing editor data", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-licensing-vocabularies-when"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				xml: true,
-				mode: "minify",
-				removeSvgEditorData: true
-			}).code
-		).toBe(source);
 	});
 
 	it("should preserve comment options and render only surviving SVG styles", () => {
@@ -1793,24 +1208,6 @@ describe("SourceProcessor — SVG minification", () => {
 			`${prefix}${"<g>".repeat(depth - 1)}<g/>${"</g>".repeat(depth - 1)}</svg>`
 		);
 		expect(processor.process(once, options).code).toBe(once);
-	});
-
-	it("should preserve the verbatim fallback for XML markup entities", () => {
-		const source = fixture(
-			"xml",
-			"source-processor-svg-minification-should-preserve-the-verbatim-fallback-for-xml"
-		);
-		expect(
-			new SourceProcessor().process(source, {
-				xml: true,
-				mode: "minify",
-				collapseWhitespace: true,
-				removeSvgMetadata: true,
-				removeSvgEditorData: true,
-				removeEmptyAttributes: true,
-				removeUnusedSvgNamespaces: true
-			}).code
-		).toBe(source);
 	});
 
 	it("should rank only surviving attributes when removing SVG data", () => {
@@ -2095,8 +1492,6 @@ describe("SourceProcessor — SVG minification", () => {
 });
 
 describe("xmlMinify — SVG switches", () => {
-	const { htmlMinify } = webpack.html;
-
 	it("should forward resource-wrapper cleanup through SVG data URLs", async () => {
 		const { code } = await webpack.html.htmlMinify(
 			{

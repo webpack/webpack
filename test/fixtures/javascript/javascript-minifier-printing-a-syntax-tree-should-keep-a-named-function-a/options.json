@@ -2,6 +2,7 @@
 	{
 		"mode": "minify",
 		"compress": {},
-		"mangle": {}
+		"mangle": {},
+		"behavior": true
 	}
 ]

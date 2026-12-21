@@ -322,3 +322,9 @@ var unknown = log.length;
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+var log=[],unknown=log.length;log.push(5),log.push("number",6),function(value){unknown&&log.push(value),log.push(value,-value)}(-3),log.push(7),log.push(7),!function(value){log.push(value),log.push(value)}("a longer text"),log.push(2,2),function(other){log.push(1,other),log.push(1,other)}(log.length),console.log(log.join());
+```

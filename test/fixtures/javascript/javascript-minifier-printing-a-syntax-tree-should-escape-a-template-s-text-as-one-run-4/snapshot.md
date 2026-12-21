@@ -59,3 +59,9 @@ console.log(`${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${global
 console.log(`${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${globalThis.name}`}${"e"}`);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+console.log(`${globalThis.name} a${`b${globalThis.name}$`}{z} cd${globalThis.name}e`);
+```

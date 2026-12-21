@@ -397,3 +397,15 @@ Object.defineProperty(Object.prototype, "observed", {
 delete Object.prototype.observed;
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+!function(){function Shared(){}Shared.prototype.disposable=7,console.log(Shared.prototype.disposable)}(),function(){var value={prototype:{}};value.prototype.disposable=8,console.log(value.prototype.disposable)}();!function(Parameter){function Parameter(){}Parameter.prototype.disposable=9,console.log(arguments[0].prototype.disposable)}(function(){console.log("argument")});try{(async function(){}).prototype.disposable=10}catch(error){console.log(error.name)}!function(){function*Generator(){}Generator.prototype.disposable=11,console.log(Generator.prototype.disposable)}(),function(){function Pinned(){}Pinned.prototype.disposable=12,console.log(eval("Pinned.prototype.disposable"))}(),Object.defineProperty(Object.prototype,"observed",{configurable:!0,set(value){console.log("set",value)}});(function(){}).prototype.observed=13;delete Object.prototype.observed;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
+
+```
+!function(){function e(){}e.prototype.disposable=7,console.log(e.prototype.disposable)}(),function(){var o={prototype:{}};o.prototype.disposable=8,console.log(o.prototype.disposable)}();!function(e){function e(){}e.prototype.disposable=9,console.log(arguments[0].prototype.disposable)}(function(){console.log("argument")});try{(async function(){}).prototype.disposable=10}catch(e){console.log(e.name)}!function(){function*e(){}e.prototype.disposable=11,console.log(e.prototype.disposable)}(),function(){function Pinned(){}Pinned.prototype.disposable=12,console.log(eval("Pinned.prototype.disposable"))}(),Object.defineProperty(Object.prototype,"observed",{configurable:!0,set(e){console.log("set",e)}});(function(){}).prototype.observed=13;delete Object.prototype.observed;
+```

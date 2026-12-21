@@ -45,3 +45,9 @@ function f(){if(x)return;else z();w();return 5}
 ```
 function f(){if(x)return;else z();w();return 5}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){if(!x)return z(),w(),5}
+```

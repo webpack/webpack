@@ -416,29 +416,6 @@ describe("SourceProcessor — merging adjacent <style>", () => {
 	});
 });
 
-// Only what a unit test reaches better than a build does: the shapes a run is
-// declined for. A real build is the `minimize-merge-scripts` config case.
-describe("SourceProcessor — merging adjacent <script>", () => {
-	// `output.html.inline` prints a sentinel and swaps the chunk's code in after
-	// the print, so what a guard would read there is not what ends up running.
-	it("declines a run whose bodies the print does not itself write", () => {
-		const html = fixture(
-			"html",
-			"source-processor-merging-adjacent-script-folds-a-run-into-one-element"
-		);
-		/** @type {import("../../../lib/util/dataURL").DeferredEmbeddedSource[]} */
-		const holes = [];
-		const printed = new SourceProcessor().process(html, {
-			mode: "minify",
-			mergeScripts: true,
-			deferEmbeddedSource: holes
-		}).code;
-		expect(holes).toHaveLength(2);
-		expect(holes.map((hole) => hole.source)).toEqual(["a()", "b()"]);
-		expect(printed.match(/<script\b/g)).toHaveLength(2);
-	});
-});
-
 describe("SourceProcessor — enumerated attribute values", () => {
 	const { ENUMERATED_KEYWORDS } = require("../../../lib/html/data");
 
@@ -938,16 +915,6 @@ describe("SourceProcessor — reusing work across a print", () => {
 	const minify = (html, options) =>
 		new SourceProcessor().process(html, { mode: "minify", ...options }).code;
 
-	it("opens no template delimiter across a dropped comment", () => {
-		const html = fixture(
-			"html",
-			"html-minify-opens-no-template-delimiter-across-a-dropped-comment"
-		);
-		expect(minify(html)).toBe(
-			"<p>&#123;{value}}</p>\n<p>&#123;%v%}</p>\n<p>&#36;{v}</p>\n<p>{{a}}{b}</p>\n"
-		);
-	});
-
 	it("does not carry a style attribute's result into a renderer with other options", () => {
 		const html = fixture(
 			"html",
@@ -1269,56 +1236,6 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 	 */
 	const print = (source, options) =>
 		new SourceProcessor().process(source, options).code;
-
-	it("keeps the end tag of a cell or caption last in a template", () => {
-		// `</template>` clears the formatting list back to one marker only, so
-		// the one an open cell or caption pushed is taken and the template's stays.
-		const minify = (/** @type {string} */ name) =>
-			print(
-				fixture(
-					"html",
-					`source-processor-printing-what-re-parses-to-the-same-tree-keeps-the-end-tag-of-a-cell-or-caption-last-in-a-template${name}`
-				),
-				{
-					mode: "minify"
-				}
-			);
-		expect(minify("")).toContain("<td>x</td></template>");
-		expect(minify("-2")).toContain("<caption>x</caption></template>");
-		// An element that pushes no marker still leaves its end tag to it.
-		expect(minify("-3")).toContain("<li>a</template>");
-	});
-
-	it("prints as written where a noscript body leaves a comment open", () => {
-		// With scripting off the comment runs past `</noscript>` into the attribute,
-		// whose value the print would spell another way.
-		const source = fixture(
-			"html",
-			"source-processor-printing-what-re-parses-to-the-same-tree-prints-as-written-where-a-noscript-body-leaves-a-comment-open"
-		);
-		expect(print(source, { mode: "minify" })).toBe(source);
-		// Markup that reads alike either way is still minified.
-		const plain = fixture(
-			"html",
-			"source-processor-printing-what-re-parses-to-the-same-tree-prints-as-written-where-a-noscript-body-leaves-a-comment-open-2"
-		);
-		expect(print(plain, { mode: "minify" })).toMatchSnapshot();
-	});
-
-	it("prints as written where the doctype mode depends on the reader", () => {
-		// An empty system id is given for the standard, missing for some browsers,
-		// and the mode it picks decides whether `<table>` closes the `<p>`.
-		const disputed = fixture(
-			"html",
-			"source-processor-printing-what-re-parses-to-the-same-tree-prints-as-written-where-the-doctype-mode-depends-on-the-reader"
-		);
-		expect(print(disputed, { mode: "minify" })).toBe(disputed);
-		const named = fixture(
-			"html",
-			"source-processor-printing-what-re-parses-to-the-same-tree-prints-as-written-where-the-doctype-mode-depends-on-the-reader-2"
-		);
-		expect(print(named, { mode: "minify" })).toMatchSnapshot();
-	});
 
 	describe("a fragment", () => {
 		it("prints a foreign context as written, reporting nothing twice", () => {
@@ -1671,16 +1588,6 @@ describe("htmlMinify — what a second reader sees", () => {
 		expect(code).toContain('.hint:after{content:"{} p{color:red}"}');
 	});
 
-	it("prints a foreign style's mixed template delimiters as written", () => {
-		const name =
-			"prints-mixed-template-delimiters-in-a-foreign-style-as-written";
-		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
-			expect(new SourceProcessor().process(source(name), { mode }).code).toBe(
-				source(name)
-			);
-		}
-	});
-
 	it.each([
 		"keeps-a-foreign-style-mixing-template-delimiters-as-written-when-rendered",
 		"keeps-a-srcdoc-whose-escaped-template-delimiter-a-render-drops-as-written"
@@ -1699,28 +1606,6 @@ describe("htmlMinify — what a second reader sees", () => {
 						: undefined
 		});
 		expect(code).toBe(source(name));
-	});
-
-	it("keeps overlapping escaped template delimiters in an attribute escaped", () => {
-		const { code } = new SourceProcessor().process(
-			source(
-				"keeps-overlapping-escaped-template-delimiters-in-an-attribute-escaped"
-			),
-			{ mode: "minify" }
-		);
-		expect(code).not.toMatch(/\{[{%]/);
-	});
-
-	it("keeps an escaped template delimiter escaped when collapsing whitespace", () => {
-		const name =
-			"keeps-escaped-template-delimiters-escaped-when-collapsing-whitespace";
-		for (const collapseWhitespace of /** @type {const} */ ([true, "all"])) {
-			const { code } = new SourceProcessor().process(source(name), {
-				mode: "minify",
-				collapseWhitespace
-			});
-			expect(code).toContain("&#123;{ a }} {{ b }}");
-		}
 	});
 
 	it("keeps a foreign body ending in a lone end-tag opener as text", () => {

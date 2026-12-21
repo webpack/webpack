@@ -47,3 +47,9 @@ k[49,61]
 ```
 .b{background:linear-gradient(red,\,x 10% 20%)}.e{color:blue}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
+
+```
+.b{background:linear-gradient(red,\,x 10%,\,x 20%)}.e{color:blue}
+```

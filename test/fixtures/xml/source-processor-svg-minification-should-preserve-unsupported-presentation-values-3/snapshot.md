@@ -22,3 +22,9 @@ Document[0,138]
 ```
 <!DOCTYPE svg [<!ATTLIST g stroke-width CDATA "0002.00">]><svg xmlns="http://www.w3.org/2000/svg"><g/><path stroke-width="0002.00"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST g stroke-width CDATA "0002.00">]><svg xmlns="http://www.w3.org/2000/svg"><g/><path stroke-width="2"/></svg>
+```

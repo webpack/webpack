@@ -70,3 +70,9 @@ take([][[]]);
 take([][[]]);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+(0,eval)("Array.prototype.toString=function(){return 'length'}");function take(t){console.log(t)}take([][[]]),take([][[]]);
+```

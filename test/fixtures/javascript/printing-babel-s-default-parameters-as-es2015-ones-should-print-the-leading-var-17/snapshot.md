@@ -57,3 +57,9 @@ function f(){var a=arguments.length>0&&arguments[0]!==void 0?arguments[0]:g();re
 ```
 function f(){var a=arguments.length>0&&arguments[0]!==void 0?arguments[0]:g();return[a]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a=g()){return[a]}
+```

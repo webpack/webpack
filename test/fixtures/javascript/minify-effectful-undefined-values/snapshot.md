@@ -212,3 +212,9 @@ console.log(sequenceResult(), Object.prototype.hasOwnProperty.call(result, "bar"
 localVar();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+function sequenceResult(){let count=0;count=1+count,count=1+count;return count}function localLet(){let foo={};return foo.bar=void 0,foo}function localVar(){var foo;foo=1,globalThis[console.log(foo)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
+```

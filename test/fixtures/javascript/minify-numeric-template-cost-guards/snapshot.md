@@ -236,3 +236,9 @@ console.log(`dollar \${ ${1 / 0}`, `\u2603 ${1 / 0}`, `line\n${1 / 0}`);
 console.log(`</script>${1 / 0}`, `${-0}`);
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+function tag(o,l){console.log(o.raw[0],l)}tag`${4**14}`,console.log(`prefix ${4**14}`,`4194304`,`${4**12}`,`${4**14}`),console.log(`undefined`,`${1/0}`,`NaN`),console.log(`${{toString:()=>(console.log(`convert`),`object`)}}`),console.log(`${4**14}`),console.log(`quote " Infinity`,"backtick ` Infinity",`slash \\ Infinity`),console.log("dollar ${ Infinity",`☃ Infinity`,`line\nInfinity`),console.log(`<\/script>Infinity`,`0`);
+```
