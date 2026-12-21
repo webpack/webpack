@@ -14254,3 +14254,16 @@ describe("owned infinity unary results", () => {
 		});
 	}
 });
+
+it("should keep repeated infinity member reads within their gzip cost", () => {
+	const source = fixture(
+		"javascript",
+		"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-75"
+	);
+	const { code } = minifyOnePass(source, {
+		compress: {},
+		mangle: { toplevel: false }
+	});
+	expect(code).toContain("c=-[1/0][0]");
+	expectGzipAtMost(code, 65);
+});

@@ -65,7 +65,7 @@ console.log(Infinity,Number.POSITIVE_INFINITY,-Number.NEGATIVE_INFINITY,Infinity
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-console.log(1/0,1/0,-(-1/0),(1/0)(),new(-1/0),delete Number.POSITIVE_INFINITY,Number.POSITIVE_INFINITY(),(1/0)``);
+console.log(1/0,1/0,1/0,(1/0)(),new(-1/0),delete Number.POSITIVE_INFINITY,Number.POSITIVE_INFINITY(),(1/0)``);
 ```
 
 ## prints {"mode":"copy"}: code
