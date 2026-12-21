@@ -36,3 +36,15 @@ switch(0){case 1:x}
 ```
 switch(0){case 1:x;}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"break"}]}}: code
+
+```
+switch(0){case 1:break}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"break"}]}}: visits
+
+```
+ExpressionStatement[17,19] !replace
+```

@@ -40,3 +40,63 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ```
 <div  id='a'   class="b">x</div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["section"]}]}}: code
+
+```
+<section id="a" class="b">x</section>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["section"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,32] !setName
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setValue","args":["z\"q",{"node":"attributes"}]}]}}: code
+
+```
+<div id='z"q' class="b">x</div>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setValue","args":["z\"q",{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,32] !setValue
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["section"]}]}}: code
+
+```
+<section id=a class=b>x</section>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["section"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,32] !setName
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setValue","args":["z\"q",{"node":"attributes"}]}]}}: code
+
+```
+<div id='z"q' class=b>x</div>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"setValue","args":["z\"q",{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,32] !setValue
+```

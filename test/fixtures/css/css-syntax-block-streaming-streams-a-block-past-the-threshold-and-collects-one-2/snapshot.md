@@ -74,3 +74,9 @@ length 74088, sha256 5e5810c55cb67e8b
 …
 er{color:red;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}
 ```
+
+## prints {"visit":{"types":["AtRule"],"exit":false,"at":[{"type":"AtRule","do":"skipChildren"}]}}: visits
+
+```
+AtRule[0,6] !skipChildren
+```

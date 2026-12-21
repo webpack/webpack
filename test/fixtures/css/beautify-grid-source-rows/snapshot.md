@@ -128,3 +128,80 @@ max(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);
 }
 
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"main-start","do":"setValue","args":["content-start"]}]}}: code
+
+```
+length 483, sha256 d4c6e70f46d23c4a
+a {
+  grid-template-areas:
+    "header header"
+    "main   sidebar"
+    "footer footer";
+  grid-template-columns:
+    [full-start] minmax(1em, 1fr)
+    [content-start] 500px
+    [full-end];
+  grid-tem
+…
+-template-columns: minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);
+  grid-template-rows:
+    minmax(1em, 1fr)
+    auto;
+  grid:
+    [top] 1fr
+    [bottom] 2fr;
+  grid-template-rows: 10px 20px;
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"main-start","do":"setValue","args":["content-start"]}]}}: visits
+
+```
+Ident[0,1]
+Ident[94,104]
+Ident[125,135] !setValue
+Ident[145,153]
+Ident[210,214]
+Ident[336,340]
+Ident[347,350]
+Ident[357,363]
+```
+
+## prints {"mode":"beautify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"grid-template-areas","do":"insert","args":[{"Field":"value"},{"node":"value"}]}]}}: code
+
+```
+length 468, sha256 d2c48cad0be36b49
+a {
+  grid-template-areas: "main   sidebar" "footer footer" "header header";
+  grid-template-columns:
+    [full-start] minmax(1em, 1fr)
+    [main-start] 500px
+    [full-end];
+  grid-template:
+    "a a
+…
+-template-columns: minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);
+  grid-template-rows:
+    minmax(1em, 1fr)
+    auto;
+  grid:
+    [top] 1fr
+    [bottom] 2fr;
+  grid-template-rows: 10px 20px;
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"grid-template-areas","do":"insert","args":[{"Field":"value"},{"node":"value"}]}]}}: visits
+
+```
+Declaration[2,70] !insert
+Declaration[71,154]
+Declaration[155,224]
+Declaration[225,298]
+Declaration[299,340]
+Declaration[341,368]
+Declaration[369,398]
+```

@@ -1,0 +1,84 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true,
+			"global_defs": {
+				"OWNED_UNUSED": 0
+			}
+		},
+		"mangle": false,
+		"format": {
+			"comments": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"toplevel": true,
+			"global_defs": {
+				"OWNED_UNUSED": 0
+			}
+		},
+		"mangle": false,
+		"format": {
+			"comments": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"sourceType": "module",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": false
+		},
+		"behavior": true
+	}
+]

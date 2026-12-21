@@ -31,5 +31,252 @@
 		"visit": {
 			"fixture": "leaf"
 		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "declarations"
+						},
+						"d{e:f}"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "value"
+						},
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"do": "setName",
+					"args": [
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "value"
+						},
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"do": "setValue",
+					"args": [
+						1
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "setName",
+					"args": [
+						""
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "important"
+						},
+						true
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "integer"
+						},
+						true
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "rules"
+						},
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "value"
+						},
+						0
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						"after",
+						{
+							"node": "declarations"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "rules"
+						},
+						{
+							"node": "declarations"
+						}
+					]
+				}
+			]
+		}
 	}
 ]

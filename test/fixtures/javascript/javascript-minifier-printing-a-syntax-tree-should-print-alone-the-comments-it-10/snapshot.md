@@ -18,3 +18,9 @@ Program[0,4] sourceType="module"
 ```
 f();
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"format":{"nonsense":1}}: code
+
+```
+throws: `nonsense` is not a supported option
+```

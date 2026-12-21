@@ -140,5 +140,35 @@
 		"sourceType": "script",
 		"module": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "noComment"
+			}
+		},
+		"behavior": true
 	}
 ]

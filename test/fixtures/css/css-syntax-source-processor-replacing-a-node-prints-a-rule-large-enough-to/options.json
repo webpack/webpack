@@ -1,0 +1,36 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "replace",
+					"with": "z{q:1}"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"on": "exit",
+					"source": "a{.c0>d0:hover{color:red;margin:",
+					"do": "replace",
+					"with": "z{q:1}"
+				}
+			]
+		}
+	}
+]

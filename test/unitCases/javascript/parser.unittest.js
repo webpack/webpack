@@ -2298,31 +2298,6 @@ describe("JavaScript SourceProcessor", () => {
 			state: "run"
 		});
 	});
-
-	it("skips a node's children, stops, and fires every visitor on the next run", () => {
-		/** @type {string[]} */
-		const names = [];
-		const processor = new SourceProcessor().use({
-			[NodeType.FunctionDeclaration]: (path) => path.skipChildren(),
-			[NodeType.Identifier]: (path) => {
-				names.push(path.name());
-				if (path.name() === "stop") path.stop();
-			}
-		});
-		processor.process(
-			fixture(
-				"javascript",
-				"javascript-source-processor-skips-a-node-s-children-stops-and-fires-every"
-			)
-		);
-		processor.process(
-			fixture(
-				"javascript",
-				"javascript-source-processor-skips-a-node-s-children-stops-and-fires-every-2"
-			)
-		);
-		expect(names).toEqual(["c", "stop", "e"]);
-	});
 });
 
 describe("WebpackParser writing a SyntaxTree", () => {

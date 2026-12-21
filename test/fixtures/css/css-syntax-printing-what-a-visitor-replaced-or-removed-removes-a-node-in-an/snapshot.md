@@ -37,3 +37,46 @@ a{color:red;top:0}
 ```
 a{color:red;top:0}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"remove"}]}}: code
+
+```
+a{top:0}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"remove"}]}}: visits
+
+```
+Declaration[2,11] !remove
+Declaration[12,17]
+```
+
+## prints {"mode":"beautify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":["before",{"node":"declarations:1"},{"node":"declarations"}]}]}}: code
+
+```
+a {
+  top: 0;
+  color: red;
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":["before",{"node":"declarations:1"},{"node":"declarations"}]}]}}: visits
+
+```
+QualifiedRule[0,18] !insert
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","on":"exit","name":"top","do":"remove"}]}}: code
+
+```
+a{color:red}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","on":"exit","name":"top","do":"remove"}]}}: visits
+
+```
+Declaration[2,11]
+Declaration[12,17]
+/Declaration !remove
+```

@@ -33,3 +33,13 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p>x</div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"childNodes"},{"node":"parent"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,19] source="<div><p>x</p></div>"
+Element[5,13] source="<p>x</p>" !insert: html syntax: an Element cannot be put inside itself
+```

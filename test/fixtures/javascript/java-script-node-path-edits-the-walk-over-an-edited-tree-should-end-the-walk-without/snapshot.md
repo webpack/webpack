@@ -35,3 +35,10 @@ a;b;c;
 ```
 a;b;c;
 ```
+
+## prints {"visit":{"types":["Identifier"],"fields":["source"],"exit":false,"at":[{"type":"Identifier","name":"b","do":"stop"}]}}: visits
+
+```
+Identifier[0,1] source="a"
+Identifier[2,3] source="b" !stop
+```

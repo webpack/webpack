@@ -159,3 +159,51 @@ var o={o:1,zGamma:3,4:"four",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.A
 ```
 var o = { zAlpha: 1, "zGamma": 3, 4: "four", zNested: { zDeep: 5 } }; o.zDelta = o.zAlpha + 1; o["zEpsilon"] = 6; console.log(o.zAlpha, o.zGamma, o[4], o.zNested.zDeep, o.zDelta, o.zEpsilon, "zDelta" in o, "zZeta" in o);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
+
+```
+var o={o:1,D:3,4:"four",i:{m:5}};o.A=o.o+1,o.G=6,console.log(o.o,o.D,o[4],o.i.m,o.A,o.G,"A"in o,"N"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
+
+```
+var o={o:1,zGamma:3,4:"four",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.zGamma,o[4],o.D.i,o.m,o.zEpsilon,"m"in o,"A"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
+
+```
+var o={o:1,zGamma:3,4:"four",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.A,o[4],o.D.i,o.m,o.G,"m"in o,"N"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{}}}}: code
+
+```
+var o={zAlpha:1,o:3,4:"four",D:{i:5}};o.m=o.zAlpha+1,o.A=6,console.log(o.zAlpha,o.o,o[4],o.D.i,o.m,o.A,"m"in o,"G"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
+
+```
+var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1,o.zEpsilon=6,console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,"zDelta"in o,"zZeta"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{}}}}: code
+
+```
+var o={o:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.o+1,o.zEpsilon=6,console.log(o.o,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,"zDelta"in o,"zZeta"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
+
+```
+var o={_$zAlpha$_:1,_$zGamma$_:3,4:"four",_$zNested$_:{_$zDeep$_:5}};o._$zDelta$_=o._$zAlpha$_+1,o._$zEpsilon$_=6,console.log(o._$zAlpha$_,o._$zGamma$_,o[4],o._$zNested$_._$zDeep$_,o._$zDelta$_,o._$zEpsilon$_,"_$zDelta$_"in o,"_$zZeta$_"in o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
+
+```
+var o={_$zAlpha$S_:1,_$zGamma$S_:3,4:"four",_$zNested$S_:{_$zDeep$S_:5}};o._$zDelta$S_=o._$zAlpha$S_+1,o._$zEpsilon$S_=6,console.log(o._$zAlpha$S_,o._$zGamma$S_,o[4],o._$zNested$S_._$zDeep$S_,o._$zDelta$S_,o._$zEpsilon$S_,"_$zDelta$S_"in o,"_$zZeta$S_"in o);
+```

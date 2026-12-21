@@ -33,3 +33,22 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p>a</div>
 ```
+
+## prints {"visit":{"types":["Document","Element"],"fields":["source"],"at":[{"type":"Element","name":"p","do":"insert","args":["after","<q></q>"]}]}}: visits
+
+```
+Document[0,19] source="<div><p>a</p></div>"
+Element[0,0] source=""
+Element[0,0] source=""
+/Element
+Element[0,0] source=""
+Element[0,19] source="<div><p>a</p></div>"
+Element[5,13] source="<p>a</p>" !insert
+/Element
+Element[19,26] source="<q></q>"
+/Element
+/Element
+/Element
+/Element
+/Document
+```

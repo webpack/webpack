@@ -1,0 +1,46 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "remove"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"VariableDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "VariableDeclaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "declarations"
+						},
+						"b"
+					]
+				}
+			]
+		}
+	}
+]

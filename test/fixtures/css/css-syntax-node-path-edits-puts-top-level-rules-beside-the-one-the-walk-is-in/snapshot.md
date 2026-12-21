@@ -41,3 +41,59 @@ a{color:red}b{x:y}
 ```
 a{color:red}b{x:y}
 ```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"insert","args":["after","c{z:1}"]}]}}: code
+
+```
+a{color:red}c{z:1}b{x:y}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"insert","args":["after","c{z:1}"]}]}}: visits
+
+```
+QualifiedRule[0,12] !insert
+QualifiedRule[18,24]
+QualifiedRule[12,18]
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"insert","args":["before","@media print{c{z:1}}"]}]}}: code
+
+```
+@media print{c{z:1}}a{color:red}b{x:y}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"insert","args":["before","@media print{c{z:1}}"]}]}}: visits
+
+```
+QualifiedRule[0,12] !insert
+QualifiedRule[31,37]
+QualifiedRule[12,18]
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"replace","with":"c{z:1}d{w:2}"}]}}: code
+
+```
+c{z:1}d{w:2}b{x:y}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"replace","with":"c{z:1}d{w:2}"}]}}: visits
+
+```
+QualifiedRule[0,12] !replace
+QualifiedRule[18,24]
+QualifiedRule[24,30]
+QualifiedRule[12,18]
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"remove"}]}}: code
+
+```
+b{x:y}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{color:red}","do":"remove"}]}}: visits
+
+```
+QualifiedRule[0,12] !remove
+QualifiedRule[12,18]
+```

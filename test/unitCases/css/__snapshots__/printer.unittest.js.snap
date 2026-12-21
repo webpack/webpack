@@ -16,8 +16,6 @@ exports[`CssSyntax — block streaming keeps the \`;\` a gathered layer block en
 
 exports[`CssSyntax — minify comment preservation ignores \`skip\` while printing (every node is needed for serialization) 1`] = `".a .b{color:red}"`;
 
-exports[`CssSyntax — minify token-boundary safety leaves a custom property's value the input ran out in as written 1`] = `"a{color:red}b{--x:f(g"`;
-
 exports[`CssSyntax — minifying the beautified parsing corpus should minify "urls.css" from either form 1`] = `
 Object {
   "afterBeautify": "body{background:url(https://example\\\\2f4a8f.com\\\\image.png)}--element name.class name#_id{background:url(\\"https://example.com/some url \\\\\\"with\\\\\\" 'spaces'.png\\")url(\\"https://example.com/'\\\\\\"quotes\\\\\\"'.png\\")}div{a200:-webkit-image-set(\\"img.png\\" 1x);a201:url(img.png);color:red;a202:url(img.png)}",
@@ -49,8 +47,6 @@ o very long title\\"],a[title=\\"a not so very long title\\"]{color:red}div{fami
 exports[`SourceProcessor — a run inside a run prints a stylesheet a renderer starts while the outer print runs 1`] = `"a{background:url(\\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>\\")}b{color:#fff;margin:0}.c{padding:10px}"`;
 
 exports[`SourceProcessor — a run inside a run prints the blocks of a stylesheet a renderer starts inside an outer block 1`] = `"@media print{x{color:red}y{color:blue}}z{margin:0}"`;
-
-exports[`SourceProcessor — mergeDistantRules leaves the source map pointing at what each rule came from 1`] = `".a,.c{color:red}.b{margin:0}"`;
 
 exports[`SourceProcessor — renderEmbeddedSource over a data: url offers every language \`EMBEDDED_LANGUAGES\` names, and prints each answer 1`] = `"@import url(data:text/css,/*css*/);.svg{background:url(data:image/svg+xml,/*svg*/)}.html{background:url(data:text/html,/*html*/)}.json{background:url(data:application/json,/*json*/)}.js{background:url(data:text/javascript,/*javascript*/)}"`;
 

@@ -25,3 +25,15 @@ import defer * as a from "b";
 ```
 import defer*as a from"b";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},""]}]}}: code
+
+```
+import*as a from"b";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},""]}]}}: visits
+
+```
+ImportDeclaration[0,29] !setText
+```

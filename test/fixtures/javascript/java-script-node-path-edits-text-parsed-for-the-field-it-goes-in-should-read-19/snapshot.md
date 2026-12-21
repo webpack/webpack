@@ -23,3 +23,15 @@ import "x";
 ```
 import"x";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"d"]}]}}: code
+
+```
+import d from"x";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"d"]}]}}: visits
+
+```
+ImportDeclaration[0,11] !insert
+```

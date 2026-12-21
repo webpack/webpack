@@ -1,0 +1,28 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "s",
+					"do": "insert",
+					"args": [
+						"after",
+						"<u></u>",
+						{
+							"node": "parent childNodes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

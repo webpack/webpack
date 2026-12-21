@@ -296,7 +296,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} why the reason, read by whoever meets the entry later
  */
 
-/** @typedef {{ mode: "minify" | "beautify", xml?: boolean }} PrintOptionSet */
+/** @typedef {{ mode: "minify" | "beautify", xml?: boolean, sourceType?: import("../../lib/javascript/syntax-parser").JavascriptSourceType }} PrintOptionSet */
 
 /**
  * A print set with what `readPrint` reads off it.
@@ -330,8 +330,17 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string=} name only at a node of this name
  * @property {string=} source only at a node whose source starts with this
  * @property {number=} index only at a node at this index among its siblings
- * @property {"skipChildren" | "stop" | "remove" | "replace"} do the path method it calls
+ * @property {number=} nth only at this one of the calls the rest matches, from 0
+ * @property {"skipChildren" | "stop" | "remove" | "replace" | "replaceWith" | "insert" | "setName" | "setValue" | "setFlag" | "setText"} do the path method it calls
  * @property {string=} with the text `replace` writes in the node's place
+ * @property {ActionArgument[]=} args what the method is called with
+ */
+
+/**
+ * An argument of a path method: a JSON value, `{ "Field" }`, `{ "Flag" }` or
+ * `{ "Part" }` naming an enum's member, `{ "node" }` naming a node (see
+ * `nodeOf`), `{ "bigint" }` or `{ "regexp", "flags"? }`.
+ * @typedef {JsonValue} ActionArgument
  */
 
 /**
@@ -381,6 +390,11 @@ const snapshotOfPieces = (source, writeAll) => {
  *   readonly index: number,
  *   skipChildren(): void,
  *   stop(): void,
+ *   insert(where: "before" | "after" | number, nodes: string, n?: number): number[],
+ *   setName(name: string, n?: number): void,
+ *   setValue(value: string, n?: number): void,
+ *   setFlag(flag: number, on: boolean, n?: number): void,
+ *   setText(part: number, text: string, n?: number): void,
  *   remove(n?: number): void,
  *   replaceWith(replacement: string, n?: number): number[],
  *   type(n?: number): number,
@@ -405,9 +419,11 @@ const snapshotOfPieces = (source, writeAll) => {
 
 /** @typedef {(reader: NodeReader, node: number | undefined) => ReadValue} FieldRead */
 
+/** @typedef {NodeReader & { ancestor(depth: number): number }} WalkPath a visitor's path, which knows what it is inside */
+
 /**
- * A visitor map `visitorsOf` builds, each language's path a `NodeReader`.
- * @typedef {Record<number, { enter: (path: NodeReader) => void, exit?: (path: NodeReader) => void }>} Visitors
+ * A visitor map `visitorsOf` builds, each language's path a `WalkPath`.
+ * @typedef {Record<number, { enter: (path: WalkPath) => void, exit?: (path: WalkPath) => void }>} Visitors
  */
 
 /**
@@ -480,6 +496,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} source its input
  * @property {PrintOptionSet[]} options the option sets it is printed under, beautifying and minifying with the defaults first
  * @property {PrintOptionSet[]} behavior those of them whose print runs against the source and must do what it does
+ * @property {{ before: string, after: string }} around what its `setup.js` and `invoke.js` run before and after either program
  * @property {ParseRun[]} parses the calls its `parse.json` asks for
  * @property {KnownDifference[]} expected what its `expected.json` lets it break, but for `scaling` and `BROWSER_RELATIONS`
  * @property {((n?: number) => string) | undefined} sized its `fixture.js` `source(n)`, where that declares the size it builds the input at
@@ -504,6 +521,13 @@ const BROWSER_RELATIONS = new Set([
  */
 const readList = (file) =>
 	fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
+
+/**
+ * @param {string} file a file
+ * @returns {string} its text, or none where the file is absent
+ */
+const readText = (file) =>
+	fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
 
 // A `configCases/` path a README names in backticks, up to the closing one.
 const CONFIG_CASE_RE = /`(test\/configCases\/[^`]+)`/g;
@@ -532,7 +556,8 @@ const checkReadme = (dir) => {
  * minified by default. Its `options.json` lists more print sets; a JavaScript one
  * marked `"behavior": true` (marker left out of what the printer gets) also
  * runs, a CSS, HTML or SVG one also renders, and a mark in another language
- * throws, as does a `README.md` naming a missing `test/configCases/` path.
+ * throws, as does a `README.md` naming a missing `test/configCases/` path. Its
+ * `setup.js` runs before, and its `invoke.js` after, the source and its print.
  * A print set names a renderer and a RegExp in JSON (see `printOptions`), and
  * `print`, `visit`, `minimizer` and `check` in one are read by `readPrint`;
  * `parse.json` lists `ParseRun`s, each read by `readRun`. A `fixture.js`
@@ -606,6 +631,10 @@ const fixtures = (lang) => {
 			source: fixture(lang, name),
 			options: [...options.values()],
 			behavior: [...behavior],
+			around: {
+				before: readText(path.join(dir, name, "setup.js")),
+				after: readText(path.join(dir, name, "invoke.js"))
+			},
 			parses: /** @type {ParseRun[]} */ (
 				withRefs(readList(path.join(dir, name, "parse.json")), code, name)
 			),
@@ -1092,15 +1121,88 @@ const ACTION_KEYS = new Set([
 	"name",
 	"source",
 	"index",
+	"nth",
 	"do",
-	"with"
+	"with",
+	"args"
 ]);
 /** @type {Set<string>} */
-const ACTIONS = new Set(["skipChildren", "stop", "remove", "replace"]);
+const ACTIONS = new Set([
+	"skipChildren",
+	"stop",
+	"remove",
+	"replace",
+	"replaceWith",
+	"insert",
+	"setName",
+	"setValue",
+	"setFlag",
+	"setText"
+]);
+
+/**
+ * The node an action's `{ "node" }` names, seen from the one visited: `self`,
+ * `parent`, `ancestor:<depth>`, `child:<i>` or `<Field>:<i>`, the last two
+ * after any of these and a space, as in `parent params:0`.
+ * @param {WalkPath} path the path
+ * @param {string} name the node's name
+ * @param {SyntaxEnums} enums the language's enums
+ * @returns {number} the node
+ */
+const nodeOf = (path, name, enums) => {
+	/** @type {number | null} */
+	let node = path.node;
+	for (const step of name.split(" ", 9)) {
+		const [what, at = "0"] = step.split(":", 2);
+		if (what === "parent") {
+			node = path.parent;
+		} else if (what === "ancestor") {
+			node = path.ancestor(Number(at));
+		} else if (what === "child") {
+			node = path.children(node)[Number(at)];
+		} else if (what !== "self") {
+			const field = enumValue(enums.Field, what, "Field");
+			node = path.field(Number(at), field, node);
+		}
+		if (typeof node !== "number") throw new Error(`no node "${name}" here`);
+	}
+	return node;
+};
+
+/**
+ * @param {ActionArgument} value an action's argument
+ * @param {WalkPath} path the path it acts through
+ * @param {SyntaxEnums} enums the language's enums
+ * @returns {FixtureExport} what the path method is given
+ */
+const argumentOf = (value, path, enums) => {
+	if (Array.isArray(value)) {
+		return value.map((one) => argumentOf(one, path, enums));
+	}
+	if (value === null || typeof value !== "object") return value;
+	const [[kind, given]] = Object.entries(value);
+	const name = /** @type {string} */ (given);
+	switch (kind) {
+		case "Field":
+			return enumValue(enums.Field, name, kind);
+		case "Flag":
+			return enumValue(enums.Flag, name, kind);
+		case "Part":
+			return enumValue(enums.Part, name, kind);
+		case "node":
+			return nodeOf(path, name, enums);
+		case "bigint":
+			return BigInt(name);
+		case "regexp":
+			return new RegExp(name, /** @type {string | undefined} */ (value.flags));
+		default:
+			throw new Error(`unknown argument "${kind}"`);
+	}
+};
 
 /**
  * @param {VisitAction} action a visit action
- * @returns {"skipChildren" | "stop" | "remove" | "replaceWith"} the path member it calls: `replace` writes text through `replaceWith`
+ * @returns {Exclude<VisitAction["do"], "replace">} the path member it calls: `replace` writes text through `replaceWith`
  */
 const methodOf = (action) =>
 	action.do === "replace" ? "replaceWith" : action.do;
@@ -1108,7 +1210,7 @@ const methodOf = (action) =>
 /**
  * Visitors that log each call `spec` asks for into `log`, one line each:
  * `Type[start,end]` and its `fields` on enter, `/Type` on exit, then `!` and
- * each action of `at` the call took. A `fixture.js` export `spec` names is
+ * each action of `at` the call took, with the error of one it refused. A `fixture.js` export `spec` names is
  * called with `log` and `enums` and returns the visitor map itself.
  * @param {VisitSpec | FixtureRef} spec what to visit, log and do
  * @param {SyntaxEnums} enums the language's enums
@@ -1146,15 +1248,27 @@ const visitorsOf = (spec, enums, log) => {
 			throw new Error('"with" is the text "replace" writes, and only that');
 		}
 	}
+	/** @type {Map<VisitAction, number>} */
+	const seen = new Map();
 	/**
 	 * @param {VisitAction} action an action of `at`
 	 * @param {NodeReader} path the path it is offered
 	 * @returns {boolean} whether the node is the one it names
 	 */
-	const matches = (action, path) =>
-		(action.name === undefined || path.name() === action.name) &&
-		(action.source === undefined || path.source().startsWith(action.source)) &&
-		(action.index === undefined || path.index === action.index);
+	const matches = (action, path) => {
+		if (
+			(action.name !== undefined && path.name() !== action.name) ||
+			(action.source !== undefined &&
+				!path.source().startsWith(action.source)) ||
+			(action.index !== undefined && path.index !== action.index)
+		) {
+			return false;
+		}
+		if (action.nth === undefined) return true;
+		const nth = seen.get(action) || 0;
+		seen.set(action, nth + 1);
+		return nth === action.nth;
+	};
 	/** @type {Visitors} */
 	const visitors = {};
 	// The nodes a replacement put in, by id and start, as a recycled id starts
@@ -1174,28 +1288,38 @@ const visitorsOf = (spec, enums, log) => {
 		const mine = at.filter((action) => action.type === name);
 		/**
 		 * @param {"enter" | "exit"} on which call this is
-		 * @param {NodeReader} path its path
+		 * @param {WalkPath} path its path
 		 * @param {string} line what it logs before its actions
-		 * @param {boolean} logs whether it logs at all
+		 * @param {boolean} logs whether it logs one that takes no action
 		 * @returns {void}
 		 */
 		const call = (on, path, line, logs) => {
 			/** @type {string[]} */
 			const done = [];
 			const own = added.has(`${path.node}:${path.start()}`);
-			for (const action of mine) {
-				if ((action.on || "enter") !== on || own || !matches(action, path)) {
-					continue;
+			// Asked before any of them changes what the others match.
+			const due = mine.filter(
+				(action) =>
+					(action.on || "enter") === on && !own && matches(action, path)
+			);
+			for (const action of due) {
+				let refused = "";
+				try {
+					const args =
+						action.do === "replace"
+							? [/** @type {string} */ (action.with)]
+							: (action.args || []).map((one) => argumentOf(one, path, enums));
+					const put =
+						/** @type {Record<string, (...given: FixtureExport[]) => number[] | void>} */ (
+							/** @type {unknown} */ (path)
+						)[methodOf(action)](...args);
+					if (Array.isArray(put)) for (const node of put) addTree(path, node);
+				} catch (err) {
+					refused = `: ${/** @type {Error} */ (err).message}`;
 				}
-				if (action.do === "replace") {
-					const text = /** @type {string} */ (action.with);
-					for (const node of path.replaceWith(text)) addTree(path, node);
-				} else {
-					path[action.do]();
-				}
-				done.push(`!${action.do}`);
+				done.push(`!${action.do}${refused}`);
 			}
-			if (logs) log.push([line, ...done].join(" "));
+			if (logs || done.length !== 0) log.push([line, ...done].join(" "));
 		};
 		const type = enumValue(enums.NodeType, name, "NodeType");
 		visitors[type] = {
@@ -1672,7 +1796,7 @@ const readPrint = async (printers, dir, source, set) => {
 		throw new Error(`"${print}" takes no visitors`);
 	}
 	if (maps !== undefined && minimizes) {
-		throw new Error("\"map\" is for a print that takes no asset");
+		throw new Error('"map" is for a print that takes no asset');
 	}
 	if (minimizer !== undefined && !minimizes) {
 		throw new Error(`"minimizer" needs print "${printers.minimizer}"`);
@@ -1680,7 +1804,11 @@ const readPrint = async (printers, dir, source, set) => {
 	const { options: given, log } = printOptions(
 		maps === undefined
 			? rest
-			: { source: printers.asset, content: source, ...rest }
+			: /** @type {PrintOptionSet} */ ({
+					source: printers.asset,
+					content: source,
+					...rest
+				})
 	);
 	const options =
 		printers.prepare === undefined
@@ -1739,8 +1867,9 @@ const readPrint = async (printers, dir, source, set) => {
 		if (result !== undefined) {
 			values.push(["code", codeText(result, minimizes)]);
 			if (maps !== undefined) {
-				const { code, map } =
-					/** @type {{ code: string, map: SourceMap }} */ (result);
+				const { code, map } = /** @type {{ code: string, map: SourceMap }} */ (
+					result
+				);
 				values.push(["map", mapText(code, map)]);
 			}
 		}

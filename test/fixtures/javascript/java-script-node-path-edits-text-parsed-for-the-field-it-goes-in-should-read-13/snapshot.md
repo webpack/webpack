@@ -30,3 +30,15 @@ class A{}
 ```
 class A{}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ClassBody"],"exit":false,"at":[{"type":"ClassBody","do":"insert","args":[{"Field":"body"},"#x = 1; static { this.#x; }"]}]}}: code
+
+```
+class A{#x=1;static{this.#x}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ClassBody"],"exit":false,"at":[{"type":"ClassBody","do":"insert","args":[{"Field":"body"},"#x = 1; static { this.#x; }"]}]}}: visits
+
+```
+ClassBody[7,9] !insert
+```

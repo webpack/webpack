@@ -33,3 +33,17 @@ function f(a,b){}
 function f(a, b) {}
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"b","do":"setName","args":["a"]}]}}: code
+
+```
+throws: javascript syntax: the tree the visitors edited prints as code that does not parse: Argument name clash (1:13)
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"b","do":"setName","args":["a"]}]}}: visits
+
+```
+Identifier[9,10]
+Identifier[11,12]
+Identifier[14,15] !setName
+```

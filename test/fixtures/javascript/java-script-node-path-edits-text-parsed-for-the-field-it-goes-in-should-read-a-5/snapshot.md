@@ -38,3 +38,15 @@ a:{for(;;){x}}
 ```
 a:{for(;;){x;}}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"break a"}]}}: code
+
+```
+a:{for(;;){break a}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"break a"}]}}: visits
+
+```
+ExpressionStatement[11,13] !replace
+```

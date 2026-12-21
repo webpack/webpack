@@ -1,0 +1,42 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<hr>"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						"after",
+						"<b>new</b>"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "span",
+					"do": "replace",
+					"with": "<i>x</i>"
+				}
+			]
+		}
+	}
+]

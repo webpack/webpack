@@ -33,3 +33,27 @@ if(a)b;else c;
 ```
 if(a)b;else c;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"remove","args":[{"node":"alternate"}]}]}}: code
+
+```
+if(a)b;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"remove","args":[{"node":"alternate"}]}]}}: visits
+
+```
+IfStatement[0,14] !remove
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"insert","args":["after",{"node":"alternate"}]}]}}: code
+
+```
+if(a)b;c;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"insert","args":["after",{"node":"alternate"}]}]}}: visits
+
+```
+IfStatement[0,14] !insert
+```

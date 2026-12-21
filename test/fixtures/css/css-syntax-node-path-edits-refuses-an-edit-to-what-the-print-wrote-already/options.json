@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "d",
+					"do": "setName",
+					"args": [
+						"x",
+						{
+							"node": "parent declarations"
+						}
+					]
+				}
+			]
+		}
+	}
+]

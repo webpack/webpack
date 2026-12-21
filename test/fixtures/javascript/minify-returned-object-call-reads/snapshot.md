@@ -116,3 +116,28 @@ function o(){var o={p:function(){return{a:108}}};return o.p().a}console.log(o())
 ```
 function o(){return{p:function(){return{a:108}}}.p().a}console.log(o());
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false}: code
+
+```
+console.log(108);
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true},"mangle":false}: code
+
+```
+console.log(108);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"map":true}: code
+
+```
+console.log(108);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"map":true}: map
+
+```
+1:0 console.log( <- 9:0 console
+1:12 108); <- 9:12 moved
+```

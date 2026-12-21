@@ -1,0 +1,76 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Url"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Url",
+					"index": 0,
+					"do": "setValue",
+					"args": [
+						"v"
+					]
+				},
+				{
+					"type": "Url",
+					"index": 2,
+					"do": "setValue",
+					"args": [
+						"a b(c)'\"\\d"
+					]
+				},
+				{
+					"type": "Url",
+					"index": 4,
+					"do": "setValue",
+					"args": [
+						"\n\u0001\té"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Url",
+					"do": "setValue",
+					"args": [
+						"\u0000"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Url",
+					"do": "setValue",
+					"args": [
+						"\udc00"
+					]
+				}
+			]
+		}
+	}
+]

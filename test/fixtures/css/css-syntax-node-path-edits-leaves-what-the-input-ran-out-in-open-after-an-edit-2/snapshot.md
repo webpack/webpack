@@ -38,3 +38,16 @@ a{x:red;--y:f(#f00
 ```
 a{x:#f00;--y:f(#f00
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{x:blue;--y:f(blue
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[4,8] !replace
+Hash[15,19] !replace
+```

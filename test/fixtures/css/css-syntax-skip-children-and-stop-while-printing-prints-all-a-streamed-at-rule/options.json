@@ -1,0 +1,41 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident",
+				"Hash",
+				"AtRule",
+				"Comment"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "AtRule",
+					"do": "skipChildren"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Ident",
+				"Hash",
+				"AtRule",
+				"Comment"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "AtRule",
+					"do": "skipChildren"
+				}
+			]
+		}
+	}
+]

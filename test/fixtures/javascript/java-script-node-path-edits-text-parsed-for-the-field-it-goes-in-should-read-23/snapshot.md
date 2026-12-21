@@ -23,3 +23,15 @@ export {} from "x";
 ```
 export{}from"x";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExportNamedDeclaration"],"exit":false,"at":[{"type":"ExportNamedDeclaration","do":"insert","args":[{"Field":"specifiers"},"default as b"]}]}}: code
+
+```
+export{default as b}from"x";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExportNamedDeclaration"],"exit":false,"at":[{"type":"ExportNamedDeclaration","do":"insert","args":[{"Field":"specifiers"},"default as b"]}]}}: visits
+
+```
+ExportNamedDeclaration[0,19] !insert
+```

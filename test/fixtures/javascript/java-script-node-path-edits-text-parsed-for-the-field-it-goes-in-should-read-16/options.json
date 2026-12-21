@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ForStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ForStatement",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "init"
+						},
+						"let i = 0"
+					]
+				}
+			]
+		}
+	}
+]

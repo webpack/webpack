@@ -31,5 +31,3 @@ exports[`htmlMinify — embedded code a minifier fails on keeps a body the calle
 exports[`htmlMinify — embedded code a minifier fails on keeps a body the caller's minifier fails on, reported once 1`] = `"<style>a { b : c }</style><p style=\\"b : c\\">x</p><script type=application/json>{\\"a\\":1}</script>"`;
 
 exports[`htmlMinify — embedded code a minifier fails on keeps a style element whose CSS answer would close it early 1`] = `"<style>a { b : c }</style><p style=\\"a{b:'</style><b>x</b>'}\\">x"`;
-
-exports[`htmlMinify — what it reads as written leaves a document in another encoding as written 1`] = `"<!doctype html><meta charset=iso-2022-jp><b>x</b>"`;

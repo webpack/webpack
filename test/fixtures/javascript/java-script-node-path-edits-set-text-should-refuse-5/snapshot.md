@@ -31,3 +31,15 @@ let a=1;
 ```
 let a=1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"val"]}]}}: code
+
+```
+let a=1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"val"]}]}}: visits
+
+```
+VariableDeclaration[0,8] !setText: javascript syntax: a VariableDeclaration's kind cannot be "val": no declaration reads so here
+```

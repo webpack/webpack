@@ -1,0 +1,48 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "replaceWith",
+					"args": [
+						"if (b) c;",
+						{
+							"node": "consequent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "x();",
+					"do": "replace",
+					"with": "if (b) {}"
+				}
+			]
+		}
+	}
+]

@@ -17,5 +17,21 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "remove"
+				}
+			]
+		}
 	}
 ]

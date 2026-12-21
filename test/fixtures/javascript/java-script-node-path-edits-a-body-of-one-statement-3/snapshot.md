@@ -32,3 +32,27 @@ for(;;)a();
 for (;;) a();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"const b = 1;"}]}}: code
+
+```
+for(;;)a();
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"const b = 1;"}]}}: visits
+
+```
+ExpressionStatement[9,13] !replace: javascript syntax: "const b = 1;" does not read as a ForStatement's body: Unexpected token (1:7)
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"continue;"}]}}: code
+
+```
+for(;;)continue;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"continue;"}]}}: visits
+
+```
+ExpressionStatement[9,13] !replace
+```

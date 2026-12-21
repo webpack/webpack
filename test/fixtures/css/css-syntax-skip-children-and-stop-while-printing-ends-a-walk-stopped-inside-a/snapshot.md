@@ -78,3 +78,11 @@ length 81294, sha256 766416b59117ad70
 …
 96px}.c1796>d1796:hover{color:#ff0000;margin:1797px}.c1797>d1797:hover{color:#ff0000;margin:1798px}.c1798>d1798:hover{color:#ff0000;margin:1799px}.c1799>d1799:hover{color:#ff0000;margin:1800px}}a{z:1}
 ```
+
+## prints {"visit":{"types":["Declaration"],"fields":["source"],"exit":false,"at":[{"type":"Declaration","nth":2,"do":"stop"}]}}: visits
+
+```
+Declaration[27,40] source="color:#ff0000"
+Declaration[41,51] source="margin:1px"
+Declaration[65,78] source="color:#ff0000" !stop
+```

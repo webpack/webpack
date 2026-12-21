@@ -45,3 +45,9 @@ a{color:red;top:0}b{left:0}
 a{color:red;top:0}b{left:0}
 
 ```
+
+## prints {"visit":{"types":["Declaration"],"fields":["source"],"exit":false,"at":[{"type":"Declaration","do":"stop"}]}}: visits
+
+```
+Declaration[2,11] source="color:red" !stop
+```

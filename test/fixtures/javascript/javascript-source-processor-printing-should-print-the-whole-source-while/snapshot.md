@@ -54,3 +54,18 @@ function f(a){return a+1}g(f);stop();function h(){b}
 ```
 function f(a) { return a + 1 } g(f); stop(); function h() { b }
 ```
+
+## prints {"mode":"minify","visit":{"types":["Identifier","FunctionDeclaration"],"fields":["source"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"skipChildren"},{"type":"Identifier","name":"stop","do":"stop"}]}}: code
+
+```
+function f(a){return a+1}g(f);stop();function h(){b}
+```
+
+## prints {"mode":"minify","visit":{"types":["Identifier","FunctionDeclaration"],"fields":["source"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"skipChildren"},{"type":"Identifier","name":"stop","do":"stop"}]}}: visits
+
+```
+FunctionDeclaration[0,30] source="function f(a) { return a + 1 }" !skipChildren
+Identifier[31,32] source="g"
+Identifier[33,34] source="f"
+Identifier[37,41] source="stop" !stop
+```

@@ -198,3 +198,27 @@ var o={toString(){return"custom"},valueOf(){return 42},length:3,zLen:4,innerHTML
 ```
 var o = { toString() { return "custom"; }, valueOf() { return 42; }, length: 3, zLen: 4, innerHTML: 5 }; var base = { zInherited: 1 }; var p = { __proto__: base, zOwn: 2 }; console.log(String(o), o + 1, o.length, o.zLen, o.innerHTML, [1, 2].map(function (v) { return v * 2; }).join(), p.zInherited, p.zOwn, Object.getPrototypeOf(p) === base);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
+
+```
+var o={toString(){return"custom"},valueOf(){return 42},length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
+
+```
+var o={toString(){return"custom"},valueOf(){return 42},length:3,zLen:4,innerHTML:5},base={zInherited:1},p={__proto__:base,zOwn:2};console.log(String(o),o+1,o.length,o.zLen,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.zInherited,p.zOwn,Object.getPrototypeOf(p)===base);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
+
+```
+var o={toString(){return"custom"},valueOf(){return 42},length:3,_$zLen$_:4,innerHTML:5},base={_$zInherited$_:1},p={__proto__:base,_$zOwn$_:2};console.log(String(o),o+1,o.length,o._$zLen$_,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p._$zInherited$_,p._$zOwn$_,Object.getPrototypeOf(p)===base);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
+
+```
+var o={toString(){return"custom"},valueOf(){return 42},length:3,_$zLen$S_:4,innerHTML:5},base={_$zInherited$S_:1},p={__proto__:base,_$zOwn$S_:2};console.log(String(o),o+1,o.length,o._$zLen$S_,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p._$zInherited$S_,p._$zOwn$S_,Object.getPrototypeOf(p)===base);
+```

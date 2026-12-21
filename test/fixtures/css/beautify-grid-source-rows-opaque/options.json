@@ -1,4 +1,32 @@
 [
-	{ "mode": "beautify", "source": "input.css" },
-	{ "mode": "minify", "source": "input.css" }
+	{
+		"mode": "beautify",
+		"source": "input.css"
+	},
+	{
+		"mode": "minify",
+		"source": "input.css"
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "grid-template-columns",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "value"
+						},
+						"3fr"
+					]
+				}
+			]
+		}
+	}
 ]

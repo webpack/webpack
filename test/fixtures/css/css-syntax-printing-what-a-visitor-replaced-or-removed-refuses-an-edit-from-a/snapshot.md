@@ -42,3 +42,15 @@ b {
 ```
 /*! x */a{color:red}b{top:0}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"replace","with":"/*y*/"}]}}: code
+
+```
+/*! x */a{color:red}b{top:0}
+```
+
+## prints {"mode":"minify","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"replace","with":"/*y*/"}]}}: visits
+
+```
+Comment[0,8] !replace: css syntax: path.replaceWith() cannot edit from a Comment's visitor, which fires as the source is read
+```

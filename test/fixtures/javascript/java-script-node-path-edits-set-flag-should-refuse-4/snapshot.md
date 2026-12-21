@@ -33,3 +33,15 @@ a[1+1];
 ```
 a[1+1];
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"computed"},false]}]}}: code
+
+```
+a[1+1];
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"computed"},false]}]}}: visits
+
+```
+MemberExpression[0,6] !setFlag: javascript syntax: a MemberExpression's computed cannot be cleared: its BinaryExpression key is no name
+```

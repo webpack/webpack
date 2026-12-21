@@ -476,133 +476,6 @@ describe("CssSyntax — SourceProcessor", () => {
 			return result && result.code;
 		};
 
-		it("shortens a media feature to range syntax as a visitor edited it", () => {
-			const css = fixture(
-				"css",
-				"css-syntax-minify-range-feature-after-a-visitor-edit"
-			);
-			expect(print(css, {})).toBe("@media (width>=100px){a{color:red}}");
-			expect(
-				print(css, {
-					[NodeType.Ident]: (path) => {
-						if (path.source() === "min-width") path.replaceWith("max-width");
-					}
-				})
-			).toBe("@media (width<=100px){a{color:red}}");
-			expect(
-				print(css, {
-					[NodeType.Ident]: (path) => {
-						if (path.source() === "min-width") path.setValue("max-width");
-					}
-				})
-			).toBe("@media (width<=100px){a{color:red}}");
-		});
-
-		it("prints a value token, a declaration and a rule as their replacement", () => {
-			const css = fixture(
-				"css",
-				"css-syntax-source-processor-replacing-a-node-prints-a-value-token-a-declaration"
-			);
-			expect(
-				print(css, { [NodeType.Hash]: (path) => path.replaceWith("blue") })
-			).toBe("a{color:blue;margin-top:1px}b{color:red}");
-			expect(
-				print(css, {
-					[NodeType.Declaration]: (path) => {
-						if (path.name() === "margin-top") path.replaceWith("padding:2px");
-					}
-				})
-			).toBe("a{color:red;padding:2px}b{color:red}");
-			expect(
-				print(css, {
-					[NodeType.QualifiedRule]: (path) => {
-						if (path.source().startsWith("b")) path.replaceWith("i{x:y}");
-					}
-				})
-			).toBe("a{color:red;margin-top:1px}i{x:y}");
-			expect(
-				print(
-					css,
-					{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
-					"beautify"
-				)
-			).toBe(
-				"a {\n  color: blue;\n  margin-top: 1px;\n}\nb {\n  color: red;\n}\n"
-			);
-		});
-
-		it("removes a node, in an enter visitor too", () => {
-			expect(
-				print(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-removes-a-node-in-an-enter-visitor"
-					),
-					{
-						[NodeType.Declaration]: {
-							enter: (path) => {
-								if (path.name() === "color") path.remove();
-							}
-						}
-					}
-				)
-			).toBe("a{top:0}");
-		});
-
-		it("minifies what holds a replacement as the source it spells", () => {
-			expect(
-				print(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-minifies-what-holds-a-replacement"
-					),
-					{
-						[NodeType.Hash]: (path) => path.replaceWith("1px")
-					}
-				)
-			).toBe("a,b{margin:1px 0 0}");
-		});
-
-		it("minifies a declaration's lone value token as its replacement spells it", () => {
-			/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
-			const once = {
-				[NodeType.Hash]: (path) => {
-					if (path.value() === "ffffff") path.replaceWith("#ff0000");
-				}
-			};
-			expect(
-				print(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-minifies-a-declaration-s-lone-value"
-					),
-					once
-				)
-			).toBe("a{color:red}");
-			expect(
-				print(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-minifies-a-declaration-s-lone-value-2"
-					),
-					once
-				)
-			).toBe("a{color:red red}");
-			expect(
-				print(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-minifies-a-declaration-s-lone-value-3"
-					),
-					{
-						[NodeType.Dimension]: (path) => {
-							if (path.name() === "px") path.replaceWith("0em");
-						}
-					}
-				)
-			).toBe("a{margin:0}");
-		});
-
 		it("walks and prints every replacement once its node ids outgrow the marks", () => {
 			for (const css of [
 				fixture(
@@ -627,63 +500,6 @@ describe("CssSyntax — SourceProcessor", () => {
 						css.includes(" red") ? "a{color:red red}" : "a{color:red}"
 					);
 				}
-			}
-		});
-
-		it("composes a style attribute's declarations as they printed", () => {
-			const result = new SourceProcessor()
-				.use({
-					[NodeType.Declaration]: (path) => {
-						if (path.name() === "margin-top") path.replaceWith("padding:0");
-					}
-				})
-				.process(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-composes-a-style-attribute-s"
-					),
-					{ mode: "minify", as: "block-contents" }
-				);
-			expect(result && result.code).toBe(
-				"padding:0;margin-bottom:1px;margin-left:2px;margin-right:2px"
-			);
-		});
-
-		it("refuses an edit from a comment's visitor", () => {
-			// A comment is read from the token stream, not walked as a node.
-			expect(() =>
-				print(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-refuses-an-edit-from-a-comment-s"
-					),
-					{
-						[NodeType.Comment]: (path) => path.replaceWith("/*y*/")
-					}
-				)
-			).toThrow(
-				"css syntax: path.replaceWith() cannot edit from a Comment's visitor, which fires as the source is read"
-			);
-		});
-
-		it("refuses an edit in a rule large enough to stream", () => {
-			// Past the streaming threshold the block is walked as it is read.
-			const css = fixture(
-				"css",
-				"css-syntax-source-processor-replacing-a-node-prints-a-rule-large-enough-to"
-			);
-			for (const event of ["enter", "exit"]) {
-				expect(() =>
-					print(css, {
-						[NodeType.QualifiedRule]: {
-							[event]: (
-								/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
-							) => {
-								if (path.start() === 0) path.replaceWith("z{q:1}");
-							}
-						}
-					})
-				).toThrow("not a block of over 16384 nodes, walked as it parses");
 			}
 		});
 
@@ -741,32 +557,6 @@ describe("CssSyntax — SourceProcessor", () => {
 					visitors
 				)
 			).toBe("a{--x:a b;--y:c blue}");
-		});
-
-		it("edits a walk that prints nothing, whose later reads see it", () => {
-			let seen = 0;
-			/** @type {number[]} */
-			const types = [];
-			new SourceProcessor()
-				.use({
-					[NodeType.Hash]: (path) => {
-						seen++;
-						path.replaceWith("blue");
-					},
-					[NodeType.Declaration]: {
-						exit: (path) => {
-							types.push(path.type(path.child(0)));
-						}
-					}
-				})
-				.process(
-					fixture(
-						"css",
-						"css-syntax-source-processor-replacing-a-node-edits-a-walk-that-prints-nothing"
-					)
-				);
-			expect(seen).toBe(1);
-			expect(types).toEqual([NodeType.Ident]);
 		});
 	});
 
@@ -835,28 +625,6 @@ describe("CssSyntax — SourceProcessor", () => {
 				)
 			);
 		expect(log).toEqual(["enter", "decl:color", "decl:width", "exit"]);
-	});
-
-	it("path.skipChildren() stops descent into a node", () => {
-		/** @type {string[]} */
-		const log = [];
-		new SourceProcessor()
-			.use({
-				[NodeType.QualifiedRule]: (
-					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
-				) => {
-					log.push("qr");
-					path.skipChildren();
-				},
-				[NodeType.Declaration]: () => log.push("decl")
-			})
-			.process(
-				fixture(
-					"css",
-					"css-syntax-source-processor-path-skip-children-stops-descent-into-a-node"
-				)
-			);
-		expect(log).toEqual(["qr"]);
 	});
 
 	it("recurseBlocks: false stops at top-level rules", () => {

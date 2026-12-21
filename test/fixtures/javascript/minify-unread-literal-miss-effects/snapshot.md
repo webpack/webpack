@@ -130,3 +130,17 @@ x,g(),x,g(),h();x,g(),h();
 x,void void g(),x,void[g(),,h()][1];x,void[g(),h()][3];
 /*! license1 */x,void void g();console.log(function(){return this===void 0}());
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
+
+```
+"use strict";x,g(),x,g(),h();x,g(),h();
+/*! license1 */x,g();console.log(function(){return this===void 0}());
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
+
+```
+x,g(),x,g(),h();x,g(),h();
+/*! license1 */x,g();console.log(function(){return this===void 0}());
+```

@@ -70,3 +70,21 @@ a?.b.c;({d:1});x={e(){}};function*f(){yield g}a++;h={i:i};
 ```
 a?.b.c;({d:1});x={e(){}};function*f(){yield g}a++;h={i:i};
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression","Property","YieldExpression","UpdateExpression"],"exit":false,"at":[{"type":"MemberExpression","source":"a?.b.c","do":"setFlag","args":[{"Flag":"optional"},true]},{"type":"MemberExpression","nth":1,"do":"setFlag","args":[{"Flag":"computed"},true]},{"type":"Property","source":"e(){}","do":"setFlag","args":[{"Flag":"method"},false]},{"type":"YieldExpression","do":"setFlag","args":[{"Flag":"delegate"},true]},{"type":"UpdateExpression","do":"setFlag","args":[{"Flag":"prefix"},true]},{"type":"Property","source":"i:i","do":"setFlag","args":[{"Flag":"shorthand"},true]}]}}: code
+
+```
+a?.[b]?.c;({d:1});x={e:function(){}};function*f(){yield*g}++a;h={i};
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression","Property","YieldExpression","UpdateExpression"],"exit":false,"at":[{"type":"MemberExpression","source":"a?.b.c","do":"setFlag","args":[{"Flag":"optional"},true]},{"type":"MemberExpression","nth":1,"do":"setFlag","args":[{"Flag":"computed"},true]},{"type":"Property","source":"e(){}","do":"setFlag","args":[{"Flag":"method"},false]},{"type":"YieldExpression","do":"setFlag","args":[{"Flag":"delegate"},true]},{"type":"UpdateExpression","do":"setFlag","args":[{"Flag":"prefix"},true]},{"type":"Property","source":"i:i","do":"setFlag","args":[{"Flag":"shorthand"},true]}]}}: visits
+
+```
+MemberExpression[0,6] !setFlag
+MemberExpression[0,4] !setFlag
+Property[9,12]
+Property[18,23] !setFlag
+YieldExpression[38,45] !setFlag
+UpdateExpression[46,49] !setFlag
+Property[53,56] !setFlag
+```

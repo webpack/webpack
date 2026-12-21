@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "br",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"x"
+					]
+				}
+			]
+		}
+	}
+]

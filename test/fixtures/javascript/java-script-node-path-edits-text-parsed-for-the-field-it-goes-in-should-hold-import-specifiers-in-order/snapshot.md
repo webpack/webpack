@@ -35,3 +35,27 @@ import{a}from"m";a;
 ```
 import {a} from "m";a;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"d"]}]}}: code
+
+```
+import{a,d}from"m";a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"d"]}]}}: visits
+
+```
+ImportDeclaration[0,20] !insert
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"* as ns"]}]}}: code
+
+```
+import{a}from"m";a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"* as ns"]}]}}: visits
+
+```
+ImportDeclaration[0,20] !insert: javascript syntax: an ImportDeclaration's specifiers take a default first, then a namespace or named ones, not both
+```

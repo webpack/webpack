@@ -32,3 +32,15 @@ Program[0,8] sourceType="module"
 ```
 ({a:b});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setFlag","args":[{"Flag":"shorthand"},true]}]}}: code
+
+```
+({a:b});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setFlag","args":[{"Flag":"shorthand"},true]}]}}: visits
+
+```
+Property[2,5] !setFlag: javascript syntax: a Property's shorthand cannot be set: its key and value are not one name
+```

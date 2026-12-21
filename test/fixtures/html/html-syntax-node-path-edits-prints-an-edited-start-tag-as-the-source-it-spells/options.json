@@ -1,0 +1,84 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "setName",
+					"args": [
+						"section"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "setValue",
+					"args": [
+						"z\"q",
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "setName",
+					"args": [
+						"section"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "setValue",
+					"args": [
+						"z\"q",
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

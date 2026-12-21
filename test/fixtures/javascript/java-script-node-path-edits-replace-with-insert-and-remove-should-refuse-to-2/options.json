@@ -1,0 +1,35 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"SequenceExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "SequenceExpression",
+					"do": "remove",
+					"args": [
+						{
+							"node": "expressions:1"
+						}
+					]
+				},
+				{
+					"type": "SequenceExpression",
+					"do": "remove",
+					"args": [
+						{
+							"node": "expressions"
+						}
+					]
+				}
+			]
+		}
+	}
+]

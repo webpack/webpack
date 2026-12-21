@@ -1,0 +1,23 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"AtRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "AtRule",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "declarations"
+						},
+						"a:b"
+					]
+				}
+			]
+		}
+	}
+]

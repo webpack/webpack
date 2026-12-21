@@ -1,0 +1,16 @@
+[
+	{
+		"visit": {
+			"types": [
+				"AtRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "AtRule",
+					"do": "skipChildren"
+				}
+			]
+		}
+	}
+]

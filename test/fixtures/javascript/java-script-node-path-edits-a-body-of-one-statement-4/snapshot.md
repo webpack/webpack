@@ -33,3 +33,39 @@ l:a();
 l: a();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"class C{}"}]}}: code
+
+```
+l:a();
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"class C{}"}]}}: visits
+
+```
+ExpressionStatement[3,7] !replace: javascript syntax: "class C{}" does not read as a LabeledStatement's body: Unexpected token (1:2)
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"b(); c();"}]}}: code
+
+```
+l:a();
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"b(); c();"}]}}: visits
+
+```
+ExpressionStatement[3,7] !replace: javascript syntax: a LabeledStatement's body holds one node, not 2
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"function g(){}"}]}}: code
+
+```
+l:function g(){}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"function g(){}"}]}}: visits
+
+```
+ExpressionStatement[3,7] !replace
+```

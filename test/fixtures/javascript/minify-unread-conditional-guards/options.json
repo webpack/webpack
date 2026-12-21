@@ -1,0 +1,178 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"side_effects": false
+		},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"side_effects": false
+		},
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {},
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"side_effects": false
+		},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"side_effects": false
+		},
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": false,
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": false,
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	}
+]

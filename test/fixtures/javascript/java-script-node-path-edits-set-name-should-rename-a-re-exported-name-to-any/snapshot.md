@@ -32,3 +32,16 @@ export{a as b}from"x";
 ```
 export {a as b} from "x";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"setName","args":["default"]}]}}: code
+
+```
+export{default as b}from"x";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"setName","args":["default"]}]}}: visits
+
+```
+Identifier[8,9] !setName
+Identifier[13,14]
+```

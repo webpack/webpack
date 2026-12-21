@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ClassBody"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ClassBody",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "body"
+						},
+						"#x = 1; static { this.#x; }"
+					]
+				}
+			]
+		}
+	}
+]

@@ -34,3 +34,15 @@ a:{x}
 ```
 a:{x;}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"continue a"}]}}: code
+
+```
+a:{x}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"continue a"}]}}: visits
+
+```
+ExpressionStatement[3,5] !replace: javascript syntax: "continue a" does not read as a BlockStatement's body: Unsyntactic continue (1:3)
+```

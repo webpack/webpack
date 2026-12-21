@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"SwitchStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "SwitchStatement",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "cases"
+						},
+						"default: b()"
+					]
+				}
+			]
+		}
+	}
+]

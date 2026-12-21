@@ -1,0 +1,44 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"ProcessingInstruction"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ProcessingInstruction",
+					"do": "setName",
+					"args": [
+						"a b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"ProcessingInstruction"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ProcessingInstruction",
+					"do": "setValue",
+					"args": [
+						"?>"
+					]
+				}
+			]
+		}
+	}
+]

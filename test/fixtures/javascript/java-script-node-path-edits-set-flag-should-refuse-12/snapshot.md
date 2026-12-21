@@ -33,3 +33,15 @@ Program[0,14] sourceType="module"
 ```
 ({get a(){}});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionExpression"],"exit":false,"at":[{"type":"FunctionExpression","do":"setFlag","args":[{"Flag":"async"},true]}]}}: code
+
+```
+({get a(){}});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionExpression"],"exit":false,"at":[{"type":"FunctionExpression","do":"setFlag","args":[{"Flag":"async"},true]}]}}: visits
+
+```
+FunctionExpression[7,11] !setFlag: javascript syntax: a FunctionExpression's async cannot be set: a get is a plain function
+```

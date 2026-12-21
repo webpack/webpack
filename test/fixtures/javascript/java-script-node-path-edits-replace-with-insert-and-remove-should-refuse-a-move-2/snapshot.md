@@ -21,3 +21,28 @@ Program[0,8] sourceType="module"
 ```
 f(g(a));
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","on":"exit","source":"f(g(a))","do":"insert","args":[{"Field":"arguments"},"z",{"node":"arguments"}]}]}}: visits
+
+```
+CallExpression[0,7]
+CallExpression[2,6]
+/CallExpression !insert: javascript syntax: a CallExpression the walk printed already can no longer be edited; edit it before its exit visitors return
+```
+
+## prints {"visit":{"types":["CallExpression","Identifier"],"fields":["source"],"at":[{"type":"CallExpression","on":"exit","source":"f(g(a))","do":"insert","args":[{"Field":"arguments"},"late",{"node":"arguments"}]}]}}: visits
+
+```
+CallExpression[0,7] source="f(g(a))"
+Identifier[0,1] source="f"
+/Identifier
+CallExpression[2,6] source="g(a)"
+Identifier[2,3] source="g"
+/Identifier
+Identifier[4,5] source="a"
+/Identifier
+/CallExpression
+Identifier[5,5] source=""
+/Identifier
+/CallExpression !insert
+```

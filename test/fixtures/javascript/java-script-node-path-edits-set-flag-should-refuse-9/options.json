@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"UnaryExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "UnaryExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "prefix"
+						},
+						false
+					]
+				}
+			]
+		}
+	}
+]

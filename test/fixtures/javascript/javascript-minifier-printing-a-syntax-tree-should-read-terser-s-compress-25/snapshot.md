@@ -79,3 +79,9 @@ console.log.x.y(g());
 function run(log) { console[log].b.c(); }
 
 ```
+
+## prints {"mode":"minify","compress":{"drop_console":["log"]},"mangle":false}: code
+
+```
+console.a.b.c();function run(log){console[log].b.c()}
+```

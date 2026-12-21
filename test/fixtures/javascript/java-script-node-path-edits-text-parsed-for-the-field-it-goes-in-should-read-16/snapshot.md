@@ -29,3 +29,15 @@ for(;;);
 ```
 for(;;);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ForStatement"],"exit":false,"at":[{"type":"ForStatement","do":"insert","args":[{"Field":"init"},"let i = 0"]}]}}: code
+
+```
+for(let i=0;;);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ForStatement"],"exit":false,"at":[{"type":"ForStatement","do":"insert","args":[{"Field":"init"},"let i = 0"]}]}}: visits
+
+```
+ForStatement[0,8] !insert
+```

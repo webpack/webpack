@@ -55,3 +55,19 @@ Program[0,55] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"o","do":"setName","args":["p"]}]}}: code
+
+```
+g(function(o){o()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"o","do":"setName","args":["p"]}]}}: visits
+
+```
+Identifier[16,17]
+Identifier[18,19]
+Identifier[32,33]
+Identifier[34,35] !setName: javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read
+Identifier[41,42] !setName: javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read
+```

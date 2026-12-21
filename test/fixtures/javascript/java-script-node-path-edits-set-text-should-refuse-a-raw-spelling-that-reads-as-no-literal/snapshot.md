@@ -31,3 +31,15 @@ x=1;
 ```
 x=1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"setText","args":[{"Part":"raw"},"\"open"]}]}}: code
+
+```
+x=1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"setText","args":[{"Part":"raw"},"\"open"]}]}}: visits
+
+```
+Literal[2,3] !setText: javascript syntax: "\"open" is no literal
+```

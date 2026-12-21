@@ -51,3 +51,18 @@ Stylesheet[0,55]
 }
 
 ```
+
+## prints {"mode":"minify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"red","do":"setValue","args":["blue"]}]}}: code
+
+```
+@container style(--a: blue ){a{b:c}}
+```
+
+## prints {"mode":"minify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"red","do":"setValue","args":["blue"]}]}}: visits
+
+```
+Ident[17,20]
+Ident[22,25] !setValue
+Ident[38,39]
+Ident[47,48]
+```

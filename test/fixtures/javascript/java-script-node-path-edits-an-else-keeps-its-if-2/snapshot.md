@@ -38,3 +38,16 @@ if(a)if(b)c;else d;else e;
 if (a) if (b) c; else d; else e;
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","source":"if (b) c; else d;","do":"remove","args":[{"node":"alternate"}]}]}}: code
+
+```
+if(a){if(b)c}else e;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","source":"if (b) c; else d;","do":"remove","args":[{"node":"alternate"}]}]}}: visits
+
+```
+IfStatement[0,32]
+IfStatement[7,24] !remove
+```

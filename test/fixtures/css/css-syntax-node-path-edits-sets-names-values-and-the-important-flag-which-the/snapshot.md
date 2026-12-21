@@ -37,3 +37,15 @@ a{color:red;width:1px}
 ```
 a{color:red;width:1px}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Dimension"],"exit":false,"at":[{"type":"Dimension","do":"setName","args":["e1"]}]}}: code
+
+```
+a{color:red;width:1px}
+```
+
+## prints {"mode":"minify","visit":{"types":["Dimension"],"exit":false,"at":[{"type":"Dimension","do":"setName","args":["e1"]}]}}: visits
+
+```
+Dimension[18,21] !setName: css syntax: "e1" is no unit
+```

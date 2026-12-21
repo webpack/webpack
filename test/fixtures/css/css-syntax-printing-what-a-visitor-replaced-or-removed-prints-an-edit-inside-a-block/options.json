@@ -1,0 +1,21 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"source": "red",
+					"do": "setValue",
+					"args": [
+						"blue"
+					]
+				}
+			]
+		}
+	}
+]

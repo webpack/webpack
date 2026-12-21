@@ -39,3 +39,17 @@ Stylesheet[0,22]
 ```
 @media x{a{color:red}}
 ```
+
+## prints {"mode":"minify","content":"@media x{a{color:red}}","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":["after","b{color:blue}c{color:green}"]}]}}: code
+
+```
+@media x{a{color:red}b{color:blue}c{color:green}}
+```
+
+## prints {"mode":"minify","content":"@media x{a{color:red}}","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":["after","b{color:blue}c{color:green}"]}]}}: visits
+
+```
+QualifiedRule[9,21] !insert
+QualifiedRule[22,35]
+QualifiedRule[35,49]
+```

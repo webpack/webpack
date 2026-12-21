@@ -344,6 +344,7 @@ const describeFixtures = () => {
 			source,
 			options,
 			behavior,
+			around,
 			parses,
 			expected
 		} of fixtures("javascript")) {
@@ -503,7 +504,21 @@ const describeFixtures = () => {
 							const { code } = /** @type {{ code: string }} */ (
 								new SourceProcessor().process(source, printOptions(one).options)
 							);
-							const reports = behaviorDifference(source, code);
+							/**
+							 * @param {string} program the source or its print
+							 * @returns {string} it between what the fixture runs around it
+							 */
+							const run = (program) =>
+								[around.before, program, around.after]
+									.filter(Boolean)
+									.join("\n");
+							const reports = behaviorDifference(
+								run(source),
+								run(code),
+								one.sourceType === "module" && syntax.runsModules()
+									? { module: true }
+									: {}
+							);
 							// A marked fixture that is never run would hold nothing; Bun runs no
 							// program that may make a promise, which Node.js runs instead.
 							if (reports === null && process.versions.bun !== undefined) {

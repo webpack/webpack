@@ -34,3 +34,15 @@ Program[0,10] sourceType="module"
 ```
 ({a} = d);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ObjectPattern"],"exit":false,"at":[{"type":"ObjectPattern","do":"insert","args":[{"Field":"properties"},"b: e.f"]}]}}: code
+
+```
+({a,b:e.f}=d);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ObjectPattern"],"exit":false,"at":[{"type":"ObjectPattern","do":"insert","args":[{"Field":"properties"},"b: e.f"]}]}}: visits
+
+```
+ObjectPattern[1,4] !insert
+```

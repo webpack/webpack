@@ -1,0 +1,20 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "b",
+					"do": "stop"
+				}
+			]
+		}
+	}
+]

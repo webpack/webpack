@@ -246,3 +246,15 @@ f(["</scr", `ipt>${x}` + "!", `${y}`].join(""));
 f([x + "</script", "/"].join(""));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+f(`<D s={${p.s}} />\nOnly ${m}.\n\nEnd.`),f(["a<",`/script>${x}`].join("")),f(["a<!",`-- ${x}`].join("")),f(["a--",`> ${x}`].join("")),f(`a<${x}/script>`),f([`a${x}<`,"/script "].join("")),f(`\x3c!-- ${x}b`),f(`a${x}\x3c!-- b`),f(`a<!${--x}${y}`),f(`a\x3c!--${x}`),f(["a--!",`> ${x}`].join("")),f(["</scr",`ipt>${x}!`,`${y}`].join("")),f([x+"</script","/"].join(""));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"inline_script":false}}: code
+
+```
+f(`<D s={${p.s}} />\nOnly ${m}.\n\nEnd.`),f(`a<${`/script>${x}`}`),f(`a<!${`-- ${x}`}`),f(`a--> ${x}`),f(`a<${x}/script>`),f(`${`a${x}<`}/script `),f(`<!-- ${x}b`),f(`a${x}<!-- b`),f(`a<!${--x}${y}`),f(`a<!--${x}`),f(`a--!> ${x}`),f(`</script>${x}!${y}`),f(x+"</script/");
+```

@@ -1,0 +1,20 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Hash",
+				"Declaration"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Hash",
+					"do": "replace",
+					"with": "blue"
+				}
+			]
+		}
+	}
+]

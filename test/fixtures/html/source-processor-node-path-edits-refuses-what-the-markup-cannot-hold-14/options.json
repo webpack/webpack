@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "td",
+					"do": "setName",
+					"args": [
+						"th"
+					]
+				}
+			]
+		}
+	}
+]

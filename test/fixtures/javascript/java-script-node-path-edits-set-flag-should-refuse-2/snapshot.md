@@ -45,3 +45,15 @@ class A{#a;m(){this.#a}}
 ```
 class A{#a;m(){this.#a}}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"computed"},true]}]}}: code
+
+```
+class A{#a;m(){this.#a}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"computed"},true]}]}}: visits
+
+```
+MemberExpression[15,22] !setFlag: javascript syntax: a MemberExpression's computed cannot be set: a private name is never computed
+```

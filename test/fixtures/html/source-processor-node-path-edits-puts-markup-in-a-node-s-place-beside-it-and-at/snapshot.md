@@ -29,3 +29,23 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p>a</p><span>b</span></div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"insert","args":[{"Field":"childNodes"},"<hr>"]},{"type":"Element","name":"p","do":"insert","args":["after","<b>new</b>"]},{"type":"Element","name":"span","do":"replace","with":"<i>x</i>"}]}}: code
+
+```
+<div><p>a</p><b>new</b><i>x</i><hr /></div>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"insert","args":[{"Field":"childNodes"},"<hr>"]},{"type":"Element","name":"p","do":"insert","args":["after","<b>new</b>"]},{"type":"Element","name":"span","do":"replace","with":"<i>x</i>"}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,33] source="<div><p>a</p><span>b</span></div>" !insert
+Element[5,13] source="<p>a</p>" !insert
+Element[37,47] source="<b>new</b>"
+Element[13,27] source="<span>b</span>" !replace
+Element[47,55] source="<i>x</i>"
+Element[33,37] source="<hr>"
+```

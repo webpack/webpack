@@ -1,0 +1,29 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	}
+]

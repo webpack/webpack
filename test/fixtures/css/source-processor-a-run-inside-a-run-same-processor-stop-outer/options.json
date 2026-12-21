@@ -1,0 +1,19 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "stop"
+				}
+			]
+		}
+	}
+]

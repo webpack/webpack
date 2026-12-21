@@ -41,3 +41,15 @@ Stylesheet[0,22]
 ```
 @media(x:#f00){a{b:c}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+@media (x:blue){a{b:c}}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[9,13] !replace
+```

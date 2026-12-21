@@ -21,3 +21,19 @@ error[65,65]:eof-in-qualified-rule
 ```
 margin-top:1px;margin-bottom:1px;margin-left:2px;margin-right:2px
 ```
+
+## prints {"mode":"minify","as":"block-contents","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"margin-top","do":"replace","with":"padding:0"}]}}: code
+
+```
+padding:0;margin-bottom:1px;margin-left:2px;margin-right:2px
+```
+
+## prints {"mode":"minify","as":"block-contents","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"margin-top","do":"replace","with":"padding:0"}]}}: visits
+
+```
+Declaration[0,14] !replace
+Declaration[65,74]
+Declaration[15,32]
+Declaration[33,48]
+Declaration[49,65]
+```

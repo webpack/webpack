@@ -36,3 +36,17 @@ if(a)for(;;)x();else e;
 if (a) for (;;) x(); else e;
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"x();","do":"replace","with":"if (b) c;"}]}}: code
+
+```
+if(a){for(;;)if(b)c}else e;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"x();","do":"replace","with":"if (b) c;"}]}}: visits
+
+```
+ExpressionStatement[16,20] !replace
+ExpressionStatement[16,16]
+ExpressionStatement[26,28]
+```

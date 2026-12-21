@@ -38,5 +38,16 @@
 			"toplevel": false
 		},
 		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"top_retain": {
+				"regexp": "^f",
+				"flags": "g"
+			}
+		},
+		"mangle": false
 	}
 ]

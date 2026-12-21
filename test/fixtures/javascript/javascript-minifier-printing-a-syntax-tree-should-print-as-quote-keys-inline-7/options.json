@@ -12,5 +12,14 @@
 		"mangle": {
 			"reserved": "a"
 		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"reserved": {
+				"fixture": "reservedSet"
+			}
+		}
 	}
 ]

@@ -56,3 +56,20 @@ Stylesheet[0,60]
 }
 
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Dimension"],"exit":false,"at":[{"type":"Dimension","do":"setValue","args":[2]}]}}: code
+
+```
+@media (min-width: 2px /* k */) and [x] {
+  a {
+    b: c;
+  }
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["Dimension"],"exit":false,"at":[{"type":"Dimension","do":"setValue","args":[2]}]}}: visits
+
+```
+Dimension[19,22] !setValue
+```

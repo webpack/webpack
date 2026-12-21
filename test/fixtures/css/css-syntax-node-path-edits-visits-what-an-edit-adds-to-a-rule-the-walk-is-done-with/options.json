@@ -1,0 +1,46 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Ident",
+				"Declaration",
+				"QualifiedRule"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"on": "exit",
+					"source": "e{f:g}",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "declarations"
+						},
+						"x:y",
+						{
+							"node": "parent rules"
+						}
+					]
+				},
+				{
+					"type": "QualifiedRule",
+					"on": "exit",
+					"source": "e{f:g}",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "value"
+						},
+						"z",
+						{
+							"node": "parent rules declarations"
+						}
+					]
+				}
+			]
+		}
+	}
+]

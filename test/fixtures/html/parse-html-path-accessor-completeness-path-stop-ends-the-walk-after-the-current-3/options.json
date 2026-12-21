@@ -1,0 +1,20 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"on": "exit",
+					"name": "a",
+					"do": "stop"
+				}
+			]
+		}
+	}
+]

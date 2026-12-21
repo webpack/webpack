@@ -31,3 +31,27 @@ a+b;
 ```
 a+b;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BinaryExpression"],"exit":false,"at":[{"type":"BinaryExpression","do":"setText","args":[{"Part":"operator"},"&&"]}]}}: code
+
+```
+a+b;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BinaryExpression"],"exit":false,"at":[{"type":"BinaryExpression","do":"setText","args":[{"Part":"operator"},"&&"]}]}}: visits
+
+```
+BinaryExpression[0,3] !setText: javascript syntax: a BinaryExpression's operator cannot be "&&": it is no such operator
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BinaryExpression"],"exit":false,"at":[{"type":"BinaryExpression","do":"setText","args":[{"Part":"operator"},1]}]}}: code
+
+```
+a+b;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BinaryExpression"],"exit":false,"at":[{"type":"BinaryExpression","do":"setText","args":[{"Part":"operator"},1]}]}}: visits
+
+```
+BinaryExpression[0,3] !setText: javascript syntax: a operator is text
+```

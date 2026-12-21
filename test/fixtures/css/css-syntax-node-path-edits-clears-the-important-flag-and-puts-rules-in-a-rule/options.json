@@ -1,0 +1,34 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule",
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "rules"
+						},
+						"d{e:f}"
+					]
+				},
+				{
+					"type": "Declaration",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "important"
+						},
+						false
+					]
+				}
+			]
+		}
+	}
+]

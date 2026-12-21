@@ -17,3 +17,15 @@ Program[0,4] sourceType="module"
 ```
 "a";
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"insert","args":["after","with(b);"]}]}}: code
+
+```
+"a";with(b);
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"insert","args":["after","with(b);"]}]}}: visits
+
+```
+ExpressionStatement[0,4] !insert
+```

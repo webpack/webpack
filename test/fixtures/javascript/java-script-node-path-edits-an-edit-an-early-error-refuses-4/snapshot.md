@@ -33,3 +33,16 @@ export const a=1;
 export const a = 1;
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExportNamedDeclaration"],"exit":false,"at":[{"type":"ExportNamedDeclaration","do":"insert","args":["after","export const a = 2;"]}]}}: code
+
+```
+throws: javascript syntax: the tree the visitors edited prints as code that does not parse: Identifier 'a' has already been declared (1:30)
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExportNamedDeclaration"],"exit":false,"at":[{"type":"ExportNamedDeclaration","do":"insert","args":["after","export const a = 2;"]}]}}: visits
+
+```
+ExportNamedDeclaration[0,19] !insert
+ExportNamedDeclaration[19,19]
+```

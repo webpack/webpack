@@ -1,0 +1,51 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "remove",
+					"args": [
+						{
+							"node": "alternate"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "insert",
+					"args": [
+						"after",
+						{
+							"node": "alternate"
+						}
+					]
+				}
+			]
+		}
+	}
+]

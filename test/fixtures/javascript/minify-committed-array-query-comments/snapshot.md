@@ -202,3 +202,17 @@ console.log("mapped",5),console.log("comment",[...[
 /*! KEEP initializer */
 4,5],2][1]);
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"noComment"}}}: code
+
+```
+console.log("mapped",5),console.log("comment",5);
+```

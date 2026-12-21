@@ -343,3 +343,45 @@ var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){re
 ```
 var o = { zA: { zB: 1 } }; function* g() { yield o.zA; yield (yield).zA; } var it = g(); var t = function () { return o; }; class P { #zP = 1; static zHas(x) { return #zP in x; } } var x = 0; console.log(o.zA?.zB, (o).zA.zB, it.next().value.zB, typeof o.zA, t`a`.zA.zB, void o.zA, -o.zA.zB, ++x.zN, [o][0].zA.zB, new P().zP, (1, o).zA.zB, /*@__MANGLE_PROP__*/ o.zA.zB, /*@__MANGLE_PROP__*/ t().zA, /*@__MANGLE_PROP__*/ o["zA"], P.zHas(new P()), "zA" in o, o[/*@__KEY__*/ "zA"].zB, typeof globalThis.zG, o.zA["zB"], /* plain */ o.zA.zB, (o?.zA).zB, [, o.zA][1].zB, o[(0, "zA")].zB, Q.zS); switch (x) { case o.zA: break; } class Q { static ["zS" + "t"] = 1; static get zS() { return Q.zSt; } }
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
+
+```
+var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){return o};class P{#z=1;static i(z){return#z in z}}var x=0;console.log(o.o?.A,o.o.A,it.next().value.A,typeof o.o,t`a`.o.A,void o.o,-o.o.A,++x.B,o.o.A,(new P).P,o.o.A,o.o.A,t().o,o.o,P.i(new P),"o"in o,o.o.A,typeof globalThis.zG,o.o.A,o.o.A,(o?.o).A,o.o.A,o.o.A,Q.u),o.o;class Q{static["v"]=1;static get u(){return Q.v}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
+
+```
+var o={zA:{zB:1}};function*g(){yield o.zA,yield(yield).zA}var it=g(),t=function(){return o};class P{#z=1;static o(z){return#z in z}}var x=0;console.log(o.zA?.zB,o.zA.zB,it.next().value.zB,typeof o.zA,t`a`.zA.zB,void o.zA,-o.zA.zB,++x.A,o.zA.zB,(new P).i,o.zA.zB,o.zA.zB,t().zA,o.zA,P.o(new P),"zA"in o,o.zA.zB,typeof globalThis.zG,o.zA.zB,o.zA.zB,(o?.zA).zB,o.zA.zB,o.zA.zB,Q.B),o.zA;class Q{static["P"]=1;static get B(){return Q.P}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
+
+```
+var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){return o};class P{#z=1;static i(z){return#z in z}}var x=0;console.log(o.o?.A,o.o.A,it.next().value.A,typeof o.o,t`a`.o.A,void o.o,-o.o.A,++x.B,o.o.A,(new P).P,o.o.A,o.o.A,t().o,o.zA,P.i(new P),"o"in o,o.o.A,typeof globalThis.zG,o.o.zB,o.o.A,(o?.o).A,o.o.A,o.o.A,Q.u),o.o;class Q{static["v"]=1;static get u(){return Q.v}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
+
+```
+var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){return o};class P{#z=1;static zHas(z){return#z in z}}var x=0;console.log(o.o?.A,o.o.A,it.next().value.A,typeof o.o,t`a`.o.A,void o.o,-o.o.A,++x.zN,o.o.A,(new P).zP,o.o.A,o.o.A,t().o,o.o,P.zHas(new P),"o"in o,o.o.A,typeof globalThis.zG,o.o.A,o.o.A,(o?.o).A,o.o.A,o.o.A,Q.zS),o.o;class Q{static["zSt"]=1;static get zS(){return Q.zSt}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
+
+```
+var o={_$zA$_:{_$zB$_:1}};function*g(){yield o._$zA$_,yield(yield)._$zA$_}var it=g(),t=function(){return o};class P{#z=1;static _$zHas$_(z){return#z in z}}var x=0;console.log(o._$zA$_?._$zB$_,o._$zA$_._$zB$_,it.next().value._$zB$_,typeof o._$zA$_,t`a`._$zA$_._$zB$_,void o._$zA$_,-o._$zA$_._$zB$_,++x._$zN$_,o._$zA$_._$zB$_,(new P)._$zP$_,o._$zA$_._$zB$_,o._$zA$_._$zB$_,t()._$zA$_,o._$zA$_,P._$zHas$_(new P),"_$zA$_"in o,o._$zA$_._$zB$_,typeof globalThis.zG,o._$zA$_._$zB$_,o._$zA$_._$zB$_,(o?._$zA$_)._$zB$_,o._$zA$_._$zB$_,o._$zA$_._$zB$_,Q._$zS$_),o._$zA$_;class Q{static["_$zSt$_"]=1;static get _$zS$_(){return Q._$zSt$_}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
+
+```
+var o={_$zA$S_:{_$zB$S_:1}};function*g(){yield o._$zA$S_,yield(yield)._$zA$S_}var it=g(),t=function(){return o};class P{#z=1;static _$zHas$S_(z){return#z in z}}var x=0;console.log(o._$zA$S_?._$zB$S_,o._$zA$S_._$zB$S_,it.next().value._$zB$S_,typeof o._$zA$S_,t`a`._$zA$S_._$zB$S_,void o._$zA$S_,-o._$zA$S_._$zB$S_,++x._$zN$S_,o._$zA$S_._$zB$S_,(new P)._$zP$S_,o._$zA$S_._$zB$S_,o._$zA$S_._$zB$S_,t()._$zA$S_,o._$zA$S_,P._$zHas$S_(new P),"_$zA$S_"in o,o._$zA$S_._$zB$S_,typeof globalThis.zG,o._$zA$S_._$zB$S_,o._$zA$S_._$zB$S_,(o?._$zA$S_)._$zB$S_,o._$zA$S_._$zB$S_,o._$zA$S_._$zB$S_,Q._$zS$S_),o._$zA$S_;class Q{static["_$zSt$S_"]=1;static get _$zS$S_(){return Q._$zSt$S_}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{}}}}: code
+
+```
+var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){return o};class P{#z=1;static i(z){return#z in z}}var x=0;console.log(o.o?.A,o.o.A,it.next().value.A,typeof o.o,t`a`.o.A,void o.o,-o.o.A,++x.B,o.o.A,(new P).P,o.o.A,o.o.A,t().o,o.o,P.i(new P),"o"in o,o.o.A,typeof globalThis.u,o.o.A,o.o.A,(o?.o).A,o.o.A,o.o.A,Q.v),o.o;class Q{static["S"]=1;static get v(){return Q.S}}
+```

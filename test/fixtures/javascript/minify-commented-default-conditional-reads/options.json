@@ -208,5 +208,25 @@
 			"comments": "all"
 		},
 		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
 	}
 ]

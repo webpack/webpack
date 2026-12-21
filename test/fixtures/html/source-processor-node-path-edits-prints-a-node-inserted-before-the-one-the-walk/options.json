@@ -1,0 +1,22 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						"before",
+						"<hr>"
+					]
+				}
+			]
+		}
+	}
+]

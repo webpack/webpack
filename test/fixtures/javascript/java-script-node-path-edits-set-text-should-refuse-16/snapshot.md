@@ -25,3 +25,15 @@ import * as a from "b";
 ```
 import*as a from"b";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"source"]}]}}: code
+
+```
+import*as a from"b";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"source"]}]}}: visits
+
+```
+ImportDeclaration[0,23] !setText: javascript syntax: an ImportDeclaration's phase cannot be "source": a source import imports a default alone
+```

@@ -37,3 +37,15 @@ a:b:for(;;){x}
 ```
 a:b:for(;;){x;}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"continue a"}]}}: code
+
+```
+a:b:for(;;){continue a}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"continue a"}]}}: visits
+
+```
+ExpressionStatement[12,14] !replace
+```

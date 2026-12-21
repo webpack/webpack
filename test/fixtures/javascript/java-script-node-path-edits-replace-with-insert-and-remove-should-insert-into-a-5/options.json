@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "alternate"
+						},
+						"c"
+					]
+				}
+			]
+		}
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"format": {
+			"nonsense": 1
+		}
+	}
+]

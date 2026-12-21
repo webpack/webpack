@@ -26,3 +26,30 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>a</script>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"script","do":"insert","args":[{"Field":"childNodes"},{"node":"parent"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,18] source="<script>a</script>" !insert: html syntax: an Element cannot be put inside itself
+Element[0,0] source=""
+```
+
+## prints {"mode":"minify","visit":{"types":["Text"],"fields":["source"],"exit":false,"at":[{"type":"Text","do":"setValue","args":["b<!--c"]}]}}: code
+
+```
+<script>b<!--c</script>
+```
+
+## prints {"mode":"minify","visit":{"types":["Text"],"fields":["source"],"exit":false,"at":[{"type":"Text","do":"setValue","args":["b<!--c"]}]}}: visits
+
+```
+Text[8,9] source="a" !setValue
+```
+
+## prints {"mode":"beautify","visit":{"types":["Text"],"fields":["source"],"exit":false,"at":[{"type":"Text","do":"setValue","args":["<!--<script>"]}]}}: visits
+
+```
+Text[8,9] source="a" !setValue: html syntax: a <script>'s text cannot hold "<!--" before "<script": its end tag would no longer end it
+```
