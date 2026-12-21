@@ -157,11 +157,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Reading Browser.version can replace the global setEngine before the branch calls it. Factoring the call reads the old function.",
-		["swc minifier: fixture/projects/mootools/8/input.js"]
-	],
-	[
-		"SWC_SMALLER",
 		"Both forms use 600 bytes. Changing the local names reverses the one-byte gzip difference between the two placements of return and the string literal.",
 		["swc minifier: fixture/projects/jquery/15/input.js"]
 	],
