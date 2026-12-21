@@ -13552,3 +13552,330 @@ describe("numeric initialization in a committed first loop", () => {
 		);
 	}
 });
+describe("settled false else-only statements", () => {
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should emit the selected else without a false logical test (${sourceType})`,
+			async () => {
+				const source = fixture(
+					"javascript",
+					"minify-dead-block-var-declares-alone"
+				);
+				const expected = (await behaviorOf(source, moduleGoal)).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const { code } = minifyOnePass(source, options);
+						expect(code).toContain('console.log("else")');
+						expect(code).not.toContain('0||console.log("else")');
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(next).toBe(code);
+						expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+							expected
+						);
+						expect((await behaviorOf(next, moduleGoal)).transcript).toBe(
+							expected
+						);
+						const mapped =
+							/** @type {{ code: string, map: { mappings: string } }} */ (
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								})
+							);
+						expect(mapped.code).toBe(code);
+						const original = source.indexOf('console.log("else")');
+						const prefix = source.slice(0, original);
+						expect(
+							decodeLine(mapped.map.mappings).get(
+								code.indexOf('console.log("else")')
+							)
+						).toEqual([
+							prefix.split("\n").length - 1,
+							prefix.length - prefix.lastIndexOf("\n") - 1
+						]);
+					}
+				}
+			}
+		);
+		goalTest(
+			`should preserve effects, hoists and reference binding (${sourceType})`,
+			async () => {
+				for (const source of [
+					fixture("javascript", "minify-behavior-es5-reference-receivers"),
+					fixture("javascript", "minify-broken-loop-directive-guards"),
+					fixture("javascript", "minify-unread-tail-lexical-collapse"),
+					fixture("javascript", "minify-dead-sequence-branch"),
+					fixture(
+						"javascript",
+						"minify-false-test-hoisted-vars-destructuring-binding-names"
+					),
+					fixture(
+						"javascript",
+						"minify-false-test-hoisted-vars-initializer-and-inner-read-never-run"
+					),
+					fixture(
+						"javascript",
+						"minify-false-test-hoisted-vars-global-counter-accessor"
+					),
+					fixture(
+						"javascript",
+						"minify-false-test-hoisted-vars-conversion-order"
+					)
+				]) {
+					const expected = (await behaviorOf(source, moduleGoal)).transcript;
+					expect(typeof expected).toBe("string");
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const { code } = minifyOnePass(source, options);
+							expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+								expected
+							);
+							const plain = minifyOnePass(code, {
+								...options,
+								compress: false,
+								mangle: false
+							}).code;
+							expect(plain).toBe(code);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+						}
+					}
+				}
+			}
+		);
+		goalTest(
+			`should respect disabled elimination plans (${sourceType})`,
+			async () => {
+				const source = fixture("javascript", "minify-dead-sequence-branch");
+				const expected = (await behaviorOf(source, moduleGoal)).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true]) {
+					for (const compress of [
+						false,
+						{ defaults: false },
+						{ dead_code: false },
+						{ side_effects: false },
+						{ unused: false },
+						{ conditionals: false },
+						{ evaluate: false }
+					]) {
+						const options = { sourceType, module, compress, mangle: false };
+						const { code } = minifyOnePass(source, options);
+						expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+							expected
+						);
+						expect(
+							minifyOnePass(source, {
+								...options,
+								source: "input.js",
+								content: source
+							}).code
+						).toBe(code);
+					}
+				}
+			}
+		);
+		goalTest(
+			`should retain notices and comment ownership (${sourceType})`,
+			async () => {
+				const source = fixture(
+					"javascript",
+					"minify-negated-shared-exit-comment"
+				);
+				const expected = (await behaviorOf(source, moduleGoal)).transcript;
+				expect(typeof expected).toBe("string");
+				for (const module of [false, true]) {
+					/** @type {string[]} */
+					const calls = [];
+					/** @type {ProcessOptions} */
+					const options = {
+						sourceType,
+						module,
+						compress: {},
+						mangle: false,
+						format: {
+							comments: (_node, comment) => {
+								calls.push(comment.value);
+								return true;
+							}
+						}
+					};
+					const { code } = minifyOnePass(source, options);
+					expect(code).toContain("keep");
+					expect((await behaviorOf(code, moduleGoal)).transcript).toBe(
+						expected
+					);
+					const firstCalls = calls.splice(0);
+					expect(firstCalls.length).toBeGreaterThan(0);
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "input.js",
+							content: source
+						}).code
+					).toBe(code);
+					expect(calls).toEqual(firstCalls);
+				}
+			}
+		);
+	}
+});
+
+describe("rotated bare string publication", () => {
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const moduleGoal = sourceType === "module";
+		const goalTest = moduleGoal && !runsModules() ? it.skip : it;
+		goalTest(
+			`should merge adjacent bare string prefixes (${sourceType})`,
+			() => {
+				const fs = require("fs");
+				const path = require("path");
+				const source = fixture("javascript", "walk-syntax-tree-snippets-21");
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, mangle, compress: {} };
+						const { code } = minifyOnePass(source, options);
+						expect(code).toBe(
+							'fn("a1","1a","ab"+x+"c","p"+x+"s1","p"+x+"q"+y);'
+						);
+						const next = minifyOnePass(code, {
+							...options,
+							mangle: false
+						}).code;
+						expect(next).toBe(code);
+						expect(
+							minifyOnePass(code, {
+								sourceType,
+								compress: false,
+								mangle: false
+							}).code
+						).toBe(code);
+						for (const name of [
+							"rotation-runtime.js",
+							"rotation-symbol-runtime.js"
+						]) {
+							const setup = fs.readFileSync(
+								path.join(
+									__dirname,
+									"../../fixtures/javascript/walk-syntax-tree-snippets-21",
+									name
+								),
+								"utf8"
+							);
+							const expected = behaviorOf(
+								setup + "\n" + source,
+								moduleGoal
+							).transcript;
+							expect(typeof expected).toBe("string");
+							if (name === "rotation-runtime.js")
+								expect(expected).toContain("a1|1a|abXc|pXs1|pXqY");
+							else {
+								expect(expected).toContain("TypeError");
+								expect(expected).not.toContain("unexpected fn");
+							}
+							expect(
+								behaviorOf(setup + "\n" + code, moduleGoal).transcript
+							).toBe(expected);
+							expect(
+								behaviorOf(setup + "\n" + next, moduleGoal).transcript
+							).toBe(expected);
+						}
+						const mapped =
+							/** @type {{ code: string, map: { mappings: string } }} */ (
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								})
+							);
+						expect(mapped.code).toBe(code);
+						expect(
+							decodeLine(mapped.map.mappings).get(code.indexOf('"ab"'))
+						).toEqual([0, source.indexOf('"a" + (')]);
+					}
+				}
+			}
+		);
+		for (const name of [
+			"minify-rotated-bare-string-coercions",
+			"minify-rotated-bare-string-references",
+			"minify-rotated-bare-string-encoding",
+			"minify-rotated-bare-string-comments"
+		]) {
+			goalTest(
+				`should retain rotated bare string behavior for ${name} (${sourceType})`,
+				() => {
+					const source = fixture("javascript", name);
+					const expected = behaviorOf(source, moduleGoal).transcript;
+					expect(typeof expected).toBe("string");
+					expect(expected).not.toBe("");
+					for (const profile of /** @type {ProcessOptions[]} */ ([
+						{ compress: {} },
+						{ compress: { evaluate: false } },
+						{ compress: { collapse_vars: false } },
+						{ compress: { side_effects: false } },
+						{ compress: false },
+						{ compress: {}, format: { ascii_only: true } }
+					])) {
+						for (const mangle of [false, true]) {
+							const options = {
+								...profile,
+								sourceType,
+								module: moduleGoal,
+								mangle,
+								compress:
+									typeof profile.compress === "object"
+										? { ...profile.compress, toplevel: true }
+										: profile.compress,
+								format:
+									name === "minify-rotated-bare-string-comments"
+										? {
+												...profile.format,
+												comments: /** @type {const} */ ("all")
+											}
+										: profile.format
+							};
+							const { code } = minifyOnePass(source, options);
+							const next = minifyOnePass(code, {
+								...options,
+								mangle: false
+							}).code;
+							expect(behaviorOf(code, moduleGoal).transcript).toBe(expected);
+							expect(behaviorOf(next, moduleGoal).transcript).toBe(expected);
+							expect(
+								minifyOnePass(source, {
+									...options,
+									source: "input.js",
+									content: source
+								}).code
+							).toBe(code);
+							if (name === "minify-rotated-bare-string-comments") {
+								for (const notice of [
+									"KEEP left",
+									"KEEP first",
+									"KEEP tail",
+									"ordinary prefix"
+								])
+									expect(code).toContain(notice);
+							}
+						}
+					}
+				}
+			);
+		}
+	}
+});
