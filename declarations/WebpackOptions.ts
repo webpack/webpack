@@ -3952,7 +3952,7 @@ export interface OptimizationSplitChunksCacheGroup {
 	 */
 	automaticNameDelimiter?: NonEmptyString;
 	/**
-	 * Select chunks for determining cache group content (defaults to "initial", "initial" and "all" requires adding these chunks to the HTML).
+	 * Select chunks for determining cache group content (defaults to "async", "initial" and "all" requires adding these chunks to the HTML).
 	 */
 	chunks?:
 		| ("initial" | "async" | "all")
