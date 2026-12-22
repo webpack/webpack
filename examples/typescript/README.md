@@ -79,11 +79,11 @@ const config = (env = "development") => ({
 	experiments: {
 		typescript: true
 	},
-	plugins: [new ForkTsCheckerWebpackPlugin({
-			async: env === "production",
-			// TODO when `fork-ts-checker-webpack-plugin` supports TypeScript 7: drop it.
-			typescript: { typescriptPath: require.resolve("typescript6") }
-		})]
+	plugins: [
+		new ForkTsCheckerWebpackPlugin({
+			async: env === "production"
+		})
+	]
 });
 
 module.exports = config;

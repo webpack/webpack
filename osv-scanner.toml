@@ -2,7 +2,7 @@
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
-reason = "minimatch 9 and 10 have no patched release, and jest, glob and fork-ts-checker-webpack-plugin still require them. Development only; the amplification needs an attacker-written pattern, and every pattern here comes from this repository's own configuration."
+reason = "minimatch 9 and 10 have no patched release, and jest, glob and test-exclude still require them. Development only; the amplification needs an attacker-written pattern, and every pattern here comes from this repository's own configuration."
 
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"

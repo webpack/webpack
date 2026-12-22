@@ -430,8 +430,11 @@ export default defineConfig([
 		}
 	},
 	{
-		files: ["test/helpers/markdownReference.js"],
-		// The reference packages are ESM and only run on modern Node.js.
+		files: [
+			"test/helpers/markdownReference.js",
+			"test/helpers/runMinifiedUpstream.cjs"
+		],
+		// The packages they load are ESM and only run on modern Node.js.
 		languageOptions: { ecmaVersion: 2020 }
 	},
 	{
