@@ -750,6 +750,12 @@ const ACORN_SEQUENTIAL_GROUPS = [
 	"reg-exp-validator-pattern-40"
 ].map((name) => fixture("javascript", name));
 
+// From ES2025 the validator takes V8's verdict, which caps a quantifier bound
+// at 2^31 - 1; acorn compares the bounds as written.
+const V8_CAPPED_BOUNDS = [
+	"reg-exp-validator-quantifier-bounds-past-int32-out-of-order"
+].map((name) => fixture("javascript", name));
+
 /**
  * What a parser makes of a regexp literal: `parsed`, or the error it threw.
  * @template T
@@ -794,11 +800,18 @@ describe("RegExpValidator", () => {
 			}
 			expect(differences).toEqual(
 				ecmaVersion === "latest" || ecmaVersion >= 2025
-					? ACORN_SEQUENTIAL_GROUPS.map((source) => ({
-							source,
-							ours: `Invalid regular expression: ${source.slice(0, source.lastIndexOf("/") + 1)}: Duplicate capture group name (1:1)`,
-							theirs: "parsed"
-						}))
+					? [
+							...ACORN_SEQUENTIAL_GROUPS.map((source) => ({
+								source,
+								ours: `Invalid regular expression: ${source.slice(0, source.lastIndexOf("/") + 1)}: Duplicate capture group name (1:1)`,
+								theirs: "parsed"
+							})),
+							...V8_CAPPED_BOUNDS.map((source) => ({
+								source,
+								ours: "parsed",
+								theirs: `Invalid regular expression: ${source.slice(0, source.lastIndexOf("/") + 1)}: numbers out of order in {} quantifier (1:1)`
+							}))
+						]
 					: []
 			);
 			// the corpus is meant to exercise the error paths, not only the happy ones

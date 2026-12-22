@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "numbers out of order in {} quantifier",
+		"why": "from ES2025 the validator takes V8's verdict, which caps a quantifier bound at 2^31 - 1; acorn compares the bounds as written"
+	}
+]
