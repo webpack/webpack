@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const htmlMinify = require("../../../../../lib/html/htmlMinify");
+const htmlMinify = require("../../../../../lib/html/html-minify");
 
 module.exports = {
 	findBundle(_i, options) {

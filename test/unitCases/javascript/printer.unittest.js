@@ -5875,9 +5875,9 @@ describe("JavaScript minifier mangling a SyntaxTree", () => {
 	});
 });
 
-const jsMinify = require("../../../lib/javascript/jsMinify");
+const jsMinify = require("../../../lib/javascript/js-minify");
 
-/** @typedef {typeof import("../../../lib/javascript/jsMinify")} JsMinify */
+/** @typedef {typeof import("../../../lib/javascript/js-minify")} JsMinify */
 
 const INPUT_MAP = {
 	version: 3,

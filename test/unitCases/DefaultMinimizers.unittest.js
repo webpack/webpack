@@ -48,9 +48,11 @@ describe("default minimizers", () => {
 		const implementations = getImplementations({
 			experiments: { css: true, html: true }
 		});
-		expect(implementations).toContain(require("../../lib/javascript/jsMinify"));
-		expect(implementations).toContain(require("../../lib/css/cssMinify"));
-		expect(implementations).toContain(require("../../lib/html/htmlMinify"));
+		expect(implementations).toContain(
+			require("../../lib/javascript/js-minify")
+		);
+		expect(implementations).toContain(require("../../lib/css/css-minify"));
+		expect(implementations).toContain(require("../../lib/html/html-minify"));
 		for (const implementation of implementations) {
 			expect(typeof implementation).toBe("function");
 		}
@@ -58,13 +60,13 @@ describe("default minimizers", () => {
 
 	it("exposes the default JavaScript minifier as `webpack.javascript.jsMinify`", () => {
 		expect(require("../../").javascript.jsMinify).toBe(
-			require("../../lib/javascript/jsMinify")
+			require("../../lib/javascript/js-minify")
 		);
 	});
 
 	it("passes webpack's own JavaScript minifier as a function by default", () => {
 		expect(getImplementations({})).toContain(
-			require("../../lib/javascript/jsMinify")
+			require("../../lib/javascript/js-minify")
 		);
 	});
 });

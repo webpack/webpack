@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../");
-const jsMinify = require("../../../../lib/javascript/jsMinify");
+const jsMinify = require("../../../../lib/javascript/js-minify");
 
 const { htmlMinify } = webpack.html;
 
@@ -60,7 +60,7 @@ module.exports = {
 			new MinimizerPlugin({ test: /\.js$/, minify: jsMinify }),
 			new MinimizerPlugin({
 				test: /\.css$/,
-				minify: require.resolve("../../../../lib/css/cssMinify")
+				minify: require.resolve("../../../../lib/css/css-minify")
 			}),
 			new MinimizerPlugin({ test: /\.html$/, minify: htmlMinify })
 		],

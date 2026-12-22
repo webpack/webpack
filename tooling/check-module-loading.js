@@ -152,22 +152,22 @@ const LANGUAGE_SCENARIOS = {
 		});
 	},
 	"JavaScript minifier": minify(
-		"javascript/jsMinify",
+		"javascript/js-minify",
 		"a.js",
 		"function add(a, b) { return a + b; } console.log(add(1, 2));"
 	),
-	"CSS minifier": minify("css/cssMinify", "a.css", "a { color: #ff0000; }"),
+	"CSS minifier": minify("css/css-minify", "a.css", "a { color: #ff0000; }"),
 	"HTML minifier": minify(
-		"html/htmlMinify",
+		"html/html-minify",
 		"a.html",
 		"<!doctype html><p class=' a '>text</p><style>a { color: red }</style>"
 	),
 	"XML minifier": minify(
-		"html/xmlMinify",
+		"html/xml-minify",
 		"a.svg",
 		'<svg xmlns="http://www.w3.org/2000/svg"> <g/> </svg>'
 	),
-	"JSON minifier": minify("json/jsonMinify", "a.json", '{ "a": [1, 2] }')
+	"JSON minifier": minify("json/json-minify", "a.json", '{ "a": [1, 2] }')
 };
 
 /** @type {Record<string, () => Promise<void>>} */

@@ -12,8 +12,8 @@ const {
 	parseDataURI,
 	readEmbeddedDataURI
 } = require("../../lib/util/dataURL");
-const cssMinify = require("../../lib/css/cssMinify");
-const htmlMinify = require("../../lib/html/htmlMinify");
+const cssMinify = require("../../lib/css/css-minify");
+const htmlMinify = require("../../lib/html/html-minify");
 
 describe("dataURL", () => {
 	it("should decode base64 payloads", () => {

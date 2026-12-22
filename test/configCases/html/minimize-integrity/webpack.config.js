@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../");
-const htmlMinify = require("../../../../lib/html/htmlMinify");
+const htmlMinify = require("../../../../lib/html/html-minify");
 
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
 

@@ -5,7 +5,7 @@
  * webpack's XML printer and hands each `<style>` to the plugin's renderer.
  * @param {{ [file: string]: string | Buffer }} input a single `{ filename: code }` entry
  * @param {import("webpack-sources").RawSourceMap | undefined} sourceMap the input source map, unused
- * @param {{ renderEmbeddedSource?: import("../../../../lib/css/cssMinify").AsyncEmbeddedSourceRenderer }} options the plugin's options for this minimizer
+ * @param {{ renderEmbeddedSource?: import("../../../../lib/css/css-minify").AsyncEmbeddedSourceRenderer }} options the plugin's options for this minimizer
  * @returns {Promise<{ code: string }>} the minified SVG
  */
 const xmlStyleMinify = async (input, sourceMap, options) => {

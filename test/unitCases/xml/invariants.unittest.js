@@ -115,7 +115,7 @@ const PRINTERS = {
 	Processor: CompressingSourceProcessor,
 	enums: parser,
 	minimizer: "xmlMinify",
-	load: () => require("../../../lib/html/xmlMinify"),
+	load: () => require("../../../lib/html/xml-minify"),
 	asset: "index.xml"
 };
 

@@ -1,7 +1,7 @@
 "use strict";
 
 const { fixture } = require("../../helpers/fixture");
-const jsonMinify = require("../../../lib/json/jsonMinify");
+const jsonMinify = require("../../../lib/json/json-minify");
 
 /** @import { JsonValue } from "../../../lib/fs/fs" */
 

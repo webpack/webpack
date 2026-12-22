@@ -130,7 +130,7 @@ const createOptions = (
 			}
 		: undefined;
 	const minimizerForTesting = new MinimizerPlugin({
-		minify: require("../../lib/javascript/jsMinify"),
+		minify: require("../../lib/javascript/js-minify"),
 		...(minimizerOptions && { minimizerOptions }),
 		parallel: false
 	});

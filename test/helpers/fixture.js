@@ -448,7 +448,7 @@ const snapshotOfPieces = (source, writeAll) => {
 
 /** @import { RawSourceMap } from "webpack-sources" */
 /** @import { TreeValue } from "../../lib/javascript/syntax-parser.js" */
-/** @import { ExtractCommentsOption as ExtractComments } from "../../lib/javascript/jsMinify.js" */
+/** @import { ExtractCommentsOption as ExtractComments } from "../../lib/javascript/js-minify.js" */
 /** @import { SourceMap } from "../../lib/util/SourceProcessor.js" */
 
 /**

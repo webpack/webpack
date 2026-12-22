@@ -30,7 +30,7 @@ const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 
-const htmlMinify = require("../lib/html/htmlMinify");
+const htmlMinify = require("../lib/html/html-minify");
 const {
 	SourceProcessor: HtmlSourceProcessor,
 	compressionPlugin

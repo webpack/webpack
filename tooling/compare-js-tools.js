@@ -626,7 +626,7 @@ const TOOLS = withPrintStages([
 		name: "webpack (format only)",
 		stage: "beautify",
 		create: () => {
-			const jsMinify = require("../lib/javascript/jsMinify");
+			const jsMinify = require("../lib/javascript/js-minify");
 
 			return async (code) =>
 				(
@@ -668,7 +668,7 @@ const TOOLS = withPrintStages([
 		name: "webpack",
 		stage: "minify",
 		create: () => {
-			const jsMinify = require("../lib/javascript/jsMinify");
+			const jsMinify = require("../lib/javascript/js-minify");
 
 			return async (code) =>
 				(

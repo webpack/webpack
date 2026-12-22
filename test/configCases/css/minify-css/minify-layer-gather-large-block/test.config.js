@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const cssMinify = require("../../../../../lib/css/cssMinify");
+const cssMinify = require("../../../../../lib/css/css-minify");
 
 module.exports = {
 	async afterExecute(options) {
