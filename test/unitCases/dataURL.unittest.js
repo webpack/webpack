@@ -3,6 +3,7 @@
 const {
 	EMBEDDED_LANGUAGES,
 	URIRegEx,
+	askEmbeddedRenderer,
 	buildDataURI,
 	decodeDataURI,
 	decodeDataURIPayload,
@@ -319,7 +320,31 @@ describe("readEmbeddedDataURI", () => {
 		expect(readEmbeddedDataURI("data:application/json,")).toBeNull();
 	});
 
-	it("should decline a raw # a browser reads as a fragment", () => {
+	it("should keep a fragment apart from the payload", () => {
+		for (const [uri, rebuilt] of [
+			[
+				"data:image/svg+xml;base64,PHN2Zy8+#a",
+				"data:image/svg+xml;base64,PHN2ZyBpZD0iYSIvPg==#a"
+			],
+			["data:image/svg+xml,%3Csvg/%3E#a", 'data:image/svg+xml,<svg id="a"/>#a'],
+			[
+				"data:image/svg+xml,<svg/>#svgView(viewBox(0,0,1,1))",
+				'data:image/svg+xml,<svg id="a"/>#svgView(viewBox(0,0,1,1))'
+			]
+		]) {
+			const read =
+				/** @type {NonNullable<ReturnType<typeof readEmbeddedDataURI>>} */ (
+					readEmbeddedDataURI(uri)
+				);
+			expect(read.payload).toBe("<svg/>");
+			expect(buildDataURI(read.parsed, '<svg id="a"/>')).toBe(rebuilt);
+		}
+	});
+
+	it("should decline a raw # inside the payload", () => {
+		expect(
+			readEmbeddedDataURI("data:image/svg+xml,%3Csvg%20fill=%22#f00%22/%3E")
+		).toBeNull();
 		expect(
 			readEmbeddedDataURI('data:application/json,{ "b" : "#" }')
 		).toBeNull();
@@ -340,5 +365,36 @@ describe("EMBEDDED_LANGUAGES", () => {
 		const shared = sorted(EMBEDDED_LANGUAGES);
 		expect(sorted(cssMinify.getEmbeddedTypes())).toEqual(shared);
 		expect(sorted(htmlMinify.getEmbeddedTypes())).toEqual(shared);
+	});
+});
+
+describe("askEmbeddedRenderer", () => {
+	it("should tell the renderer the fragment only when there is one", async () => {
+		/** @type {import("../../lib/util/dataURL").EmbeddedPrintInfo[]} */
+		const seen = [];
+		/**
+		 * @param {string} source the offered body
+		 * @param {import("../../lib/util/dataURL").EmbeddedPrintInfo} info what the host says about it
+		 * @returns {string} the body unchanged
+		 */
+		const render = (source, info) => {
+			seen.push(info);
+			return source;
+		};
+		await askEmbeddedRenderer(
+			render,
+			{ source: "x", type: "svg", hostType: "css", fragment: "#a" },
+			[]
+		);
+		await askEmbeddedRenderer(
+			render,
+			{ source: "x", type: "svg", hostType: "css" },
+			[]
+		);
+		expect(seen).toEqual([
+			{ type: "svg", hostType: "css", fragment: "#a" },
+			{ type: "svg", hostType: "css" }
+		]);
+		expect("fragment" in seen[1]).toBe(false);
 	});
 });

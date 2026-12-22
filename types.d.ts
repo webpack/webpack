@@ -7638,7 +7638,7 @@ declare interface CssPrintOptions {
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string }
+		info: { type: string; hostType: string; fragment?: string }
 	) => undefined | string;
 
 	/**
@@ -7785,7 +7785,7 @@ declare interface CssProcessOptions {
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string }
+		info: { type: string; hostType: string; fragment?: string }
 	) => undefined | string;
 
 	/**
@@ -10363,6 +10363,11 @@ declare interface EmbeddedPrintInfo {
 	 * spaces before generated lines inside the host
 	 */
 	initialIndent?: number;
+
+	/**
+	 * the `#...` of the `data:` URL holding the body, whose target a renderer keeps
+	 */
+	fragment?: string;
 }
 
 /**
@@ -31611,13 +31616,15 @@ declare interface ParseResult {
 /**
  * A `data:` URI split into the parts a caller has to put back together.
  * `parameters` is every `;...` after the media type (`;base64` included) and
- * `payload` the text after the comma, both in the form they were written.
+ * `payload` the text after the comma, both in the form they were written;
+ * `fragment` is the `#...` `readEmbeddedDataURI` took off the payload.
  */
 declare interface ParsedDataURI {
 	mediaType: string;
 	parameters: string;
 	base64: boolean;
 	payload: string;
+	fragment?: string;
 }
 declare interface ParsedIdentifier {
 	/**
@@ -45541,7 +45548,7 @@ declare namespace exports {
 				pseudoClasses?: { [index: string]: string };
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string }
+					info: { type: string; hostType: string; fragment?: string }
 				) =>
 					| undefined
 					| string
