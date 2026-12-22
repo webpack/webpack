@@ -87,3 +87,15 @@ css/block-contents:"color:  #ff0000 ;"
 ```
 <p style="color:  #ff0000 ;">x
 ```
+
+## prints {"print":"processAsync","mode":"minify","visit":true,"renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":""},"async":true}}: code
+
+```
+<p style>x
+```
+
+## prints {"print":"processAsync","mode":"minify","visit":true,"renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":""},"async":true}}: visits
+
+```
+Document[0,34] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,34] Text[29,30] /Text /Element /Element /Element /Document
+```

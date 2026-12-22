@@ -4,5 +4,11 @@
 		"visit": {
 			"fixture": "skipRoot"
 		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"fixture": "skipRoot"
+		}
 	}
 ]

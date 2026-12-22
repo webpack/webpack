@@ -1,0 +1,4 @@
+[
+	{ "mode": "beautify", "printWidth": 25 },
+	{ "mode": "beautify", "printWidth": 100 }
+]

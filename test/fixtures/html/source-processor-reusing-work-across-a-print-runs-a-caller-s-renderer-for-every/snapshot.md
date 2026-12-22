@@ -52,3 +52,15 @@ warning[0,22]:expected-doctype-but-got-start-tag warning[44,44]:expected-closing
 ```
 <p style="color: red"><b style="color: red">
 ```
+
+## prints {"mode":"minify","removeEmptyAttributes":true,"renderEmbeddedSource":{"fixture":"numberCalls"},"check":{"fixture":"callsMade"}}: code
+
+```
+<p style=--call:1><b style=--call:2></b>
+```
+
+## prints {"mode":"minify","removeEmptyAttributes":true,"renderEmbeddedSource":{"fixture":"numberCalls"},"check":{"fixture":"callsMade"}}: check
+
+```
+{"asserted":[2,"<p style=--call:1><b style=--call:2></b>"]}
+```

@@ -7,5 +7,15 @@
 		"check": {
 			"fixture": "callsMade"
 		}
+	},
+	{
+		"mode": "minify",
+		"removeEmptyAttributes": true,
+		"renderEmbeddedSource": {
+			"fixture": "numberCalls"
+		},
+		"check": {
+			"fixture": "callsMade"
+		}
 	}
 ]

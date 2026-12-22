@@ -9,7 +9,8 @@ const { fixture } = require("../../helpers/fixture");
 // cspell:ignore noembed noframes optgroup
 // cspell:ignore bgsound doctypehtml iewport abcb axxb viewbox
 
-/** @import { HtmlNodeRef, HtmlAttribute } from "../../../lib/html/syntax-parser" */
+/** @import { HtmlNodeRef, HtmlAttribute, HtmlPath } from "../../../lib/html/syntax-parser" */
+/** @import { HtmlProcessOptions, HtmlPrintOptions } from "../../../lib/html/syntax-printer" */
 
 const { execFileSync } = require("child_process");
 const {
@@ -730,6 +731,102 @@ describe("SourceProcessor — parseError while printing", () => {
 // Prints read back as a browser reads them: with scripting on, as `grammar`
 // parses the source it prints, and in the fragment context it was parsed in.
 describe("SourceProcessor — printing what re-parses to the same tree", () => {
+	it("gives a parent printer a child document it can lay out independently", () => {
+		const {
+			SourceProcessor: Processor
+		} = require("../../../lib/util/SourceProcessor");
+		const { printDoc } = require("../../../lib/util/printDoc");
+		const { printer } = htmlSyntax.printer;
+		const source = fixture(
+			"html",
+			"parse-html-source-processor-walks-template-content-as-a-document-fragment"
+		);
+		/** @typedef {Processor<HtmlPath, HtmlNodeRef, string, HtmlProcessOptions, HtmlPrintOptions>} TestProcessor */
+		let paragraph = "";
+		const processor = /** @type {TestProcessor} */ (
+			new Processor(
+				htmlSyntax.parser.grammar,
+				(path, writer) => {
+					if (path.type() === NodeType.DocumentFragment) {
+						const child = path.child(0);
+						expect(writer.get(child)).toBe("<p>x</p>");
+						paragraph = printDoc(writer.getDocument(child), { printWidth: 2 });
+					}
+					return printer(path, writer);
+				},
+				undefined,
+				A
+			)
+		);
+		expect(processor.process(source, { mode: "beautify" }).code).toBe(source);
+		expect(paragraph).toBe("<p\n  >x</p\n>");
+	});
+
+	it("lays out template and paragraph children and respects replaced text", () => {
+		const {
+			SourceProcessor: Processor
+		} = require("../../../lib/util/SourceProcessor");
+		const { group, label, line } = require("../../../lib/util/printDoc");
+		const { printer } = htmlSyntax.printer;
+		const source = fixture(
+			"html",
+			"parse-html-source-processor-walks-template-content-as-a-document-fragment"
+		);
+		/** @typedef {Processor<HtmlPath, HtmlNodeRef, string, HtmlProcessOptions, HtmlPrintOptions>} TestProcessor */
+		let replaceChild = false;
+		let replaceParent = false;
+		let document = group(["first", line, "second"]);
+		const processor = /** @type {TestProcessor} */ (
+			new Processor(
+				htmlSyntax.parser.grammar,
+				(path, writer) => {
+					const text = printer(path, writer);
+					if (path.type() !== NodeType.Text) {
+						return replaceParent ? text.replace(">x<", ">updated<") : text;
+					}
+					writer.printedDocument(path.node, text, document);
+					return replaceChild ? "replaced" : text;
+				},
+				undefined,
+				A
+			)
+		);
+		expect(processor.process(source, { mode: "beautify" }).code).toContain(
+			"first second"
+		);
+		expect(
+			processor.process(source, { mode: "beautify", printWidth: 13 }).code
+		).toContain("first\n    second");
+		const paragraph = fixture(
+			"html",
+			"source-processor-beautifying-should-beautify-an-implied-paragraph"
+		);
+		expect(processor.process(paragraph, { mode: "beautify" }).code).toContain(
+			"first second"
+		);
+		const grouped = document;
+		document = label(0, "abc");
+		for (const input of [source, paragraph]) {
+			expect(processor.process(input, { mode: "beautify" }).code).toContain(
+				">abc<"
+			);
+		}
+		document = grouped;
+		replaceChild = true;
+		expect(processor.process(source, { mode: "beautify" }).code).toContain(
+			"replaced"
+		);
+		// The enclosing printer must see the serialized child in either layout.
+		replaceChild = false;
+		replaceParent = true;
+		for (const layout of [document, "first second"]) {
+			document = layout;
+			expect(processor.process(source, { mode: "beautify" }).code).toContain(
+				">updated<"
+			);
+		}
+	});
+
 	describe("a fragment", () => {});
 });
 
@@ -888,8 +985,6 @@ describe("htmlMinify — what a second reader sees", () => {
 });
 
 describe("SourceProcessor — node path edits", () => {
-	/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
-
 	/**
 	 * @param {string} source the markup
 	 * @param {Record<number, ((path: HtmlPath) => void) | { enter?: (path: HtmlPath) => void, exit?: (path: HtmlPath) => void }>} visitors the visitors

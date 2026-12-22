@@ -23,7 +23,10 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/html/syntax.js");
+const {
+	SourceProcessor,
+	compressionPlugin
+} = require("../../../lib/html/syntax.js");
 
 // No large real-world HTML ships in the repo, so generate a deterministic
 // document mixing tree construction, entity references, comments, lists/tables
@@ -158,6 +161,31 @@ const FIXTURES = [
  * @returns {void}
  */
 export default (bench) => {
+	// Wide sibling lists and disjoint ranges that must stay as written.
+	for (const [name, source] of [
+		[
+			"sibling comments",
+			`<main>${"<i>x</i><!-- drop -->".repeat(8000)}</main>`
+		],
+		[
+			"table sections",
+			`<table>${"<tbody><tr><td>a</td></tr></tbody>".repeat(5000)}</table>`
+		],
+		[
+			"noscript conflicts",
+			`<body>${'<noscript><!-- </noscript> --><p title="a">x</p></noscript><i id="b">y</i>'.repeat(700)}`
+		]
+	]) {
+		bench.add(
+			`unit benchmark "html-printer-unit", minify with compression (${name})`,
+			() => {
+				new SourceProcessor()
+					.use(compressionPlugin)
+					.process(source, { mode: "minify" });
+			}
+		);
+	}
+
 	for (const [name, source, options] of FIXTURES) {
 		bench.add(`unit benchmark "html-printer-unit", walk (${name})`, () => {
 			new SourceProcessor().process(source, options);
