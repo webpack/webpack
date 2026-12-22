@@ -15,7 +15,7 @@ const {
 } = require("../../lib/javascript/syntax");
 const { decodeMappings } = require("../../lib/util/createMappings");
 const { firstDifference } = require("../../tooling/compare-js-tools");
-const { addFuzzReports } = require("../helpers/fuzzFindings");
+const { addFuzzReports, countFrom } = require("../helpers/fuzzFindings");
 const { estree } = require("../helpers/javascriptParse");
 const {
 	DEPENDENCY,
@@ -35,10 +35,10 @@ const { isInPart } = require("../helpers/testParts");
 /** @typedef {Record<string, EXPECTED_ANY>} MinifyOptions */
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const PROGRAMS_PER_SEED = Number(process.env.JS_FUZZ_PROGRAMS) || 50;
+const PROGRAMS_PER_SEED = countFrom("JS_FUZZ_PROGRAMS", 50);
 // Grows with the programs, for a long search.
 const SEED_TIMEOUT = Math.max(300000, PROGRAMS_PER_SEED * 6000);
-const FINDINGS_PER_SEED = Number(process.env.JS_FUZZ_FINDINGS) || 1;
+const FINDINGS_PER_SEED = countFrom("JS_FUZZ_FINDINGS", 1);
 /** @type {FuzzReport[]} */
 const reports = [];
 const REGEXPS_PER_SEED = 400;
