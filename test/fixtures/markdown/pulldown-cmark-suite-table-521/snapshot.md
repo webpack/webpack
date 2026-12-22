@@ -78,11 +78,11 @@ Root[0,208]
 | Single | `\|` |
 
 | Double | `\\|` |
-|--|--|
+    |--|--|
 | Double | `\\|` |
 
 | Double Twice | `\\|\\|` |
-|--|--|
+    |--|--|
 | Double Twice | `\\|\\|` |
 
 | Triple | `\\\|` |

@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[1].value: \"</t\\n>\" !== \"</t\\n >\"",
+    "why": "A paragraph line drops its whole indent inside inline HTML, as in commonmark.js; micromark keeps one space of it."
+  }
+]

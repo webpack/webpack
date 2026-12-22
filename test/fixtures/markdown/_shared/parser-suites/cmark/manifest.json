@@ -22,6 +22,12 @@
     },
     {
       "path": "test/regression.txt",
+      "line": 131,
+      "fixture": "cmark-suite-regression-131",
+      "sha256": "f4e12bfa2fb1c54a4672a872c4fb7344ac09c2752c09dd77080a2a55fddefa53"
+    },
+    {
+      "path": "test/regression.txt",
       "line": 187,
       "fixture": "cmark-suite-regression-187",
       "sha256": "8a2d03bc27cbecd5894931aa7e2789d3353ccbd68f84b603fb0ffccc80e40f3c"
@@ -61,6 +67,24 @@
       "line": 393,
       "fixture": "cmark-suite-regression-393",
       "sha256": "eea957404259522ef1ef6171b4fa0c74cd6230aa108caaec96ee4475ef790b30"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 178,
+      "fixture": "cmark-suite-regression-178",
+      "sha256": "83427b017780e227b15c08e890669efefc400efe6cc6a66a96facd78cf2b967b"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 381,
+      "fixture": "cmark-suite-regression-381",
+      "sha256": "0cb88e8975cf47124521c27ce3da7d85d5199cae214827f1e28405b00dd0a01f"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 306,
+      "fixture": "cmark-suite-regression-306",
+      "sha256": "5c7205265dacca0bbc974c41e669ab1b541efe82917d7fffd22d4570ce5c1a07"
     }
   ]
 }

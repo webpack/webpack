@@ -766,7 +766,7 @@ describe("Markdown parser instance", () => {
 			String.prototype.indexOf = original;
 		}
 		expect(calls).toBeGreaterThan(0);
-		// One uncached whole-paragraph HTML search may exceed a label's window.
-		expect(longWindows).toBeLessThanOrEqual(1);
+		// The paragraph and the link texts in it each search it once, for all labels.
+		expect(longWindows).toBeLessThanOrEqual(2);
 	});
 });

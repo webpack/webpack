@@ -136,6 +136,12 @@
     },
     {
       "path": "test/io/flow/html.js",
+      "line": 428,
+      "fixture": "micromark-suite-flow-html-428",
+      "sha256": "d2b1c99b046b058631af66de887abfb727c565a9c32215e58020be27577feb39"
+    },
+    {
+      "path": "test/io/flow/html.js",
       "line": 855,
       "fixture": "micromark-suite-flow-html-855",
       "sha256": "148498173f1f52e3ffaaf8a1f792d1df124b1a9b275e865105f536c7335584f4"
@@ -331,6 +337,66 @@
       "line": 395,
       "fixture": "micromark-suite-text-link-resource-395",
       "sha256": "864ef3049b54a5e561f3534d13e8479ae17d5d14f5dff796722a7c3149dde099"
+    },
+    {
+      "path": "test/io/content/definition.js",
+      "line": 304,
+      "fixture": "micromark-suite-content-definition-304",
+      "sha256": "5688a3ce41156b7226b6a270b9888207bd508b9cadbd2e1285e9e5dd67299964"
+    },
+    {
+      "path": "test/io/content/definition.js",
+      "line": 322,
+      "fixture": "micromark-suite-content-definition-322",
+      "sha256": "9283087b32a9fd530b257fe25fadecea4223f86536df8c37285edbafc7964175"
+    },
+    {
+      "path": "test/io/content/definition.js",
+      "line": 373,
+      "fixture": "micromark-suite-content-definition-373",
+      "sha256": "2eb301b604a448118dcb550c17185d36812e44be0f398d92ccd6f99a4c44431c"
+    },
+    {
+      "path": "test/io/flow/heading-setext.js",
+      "line": 113,
+      "fixture": "micromark-suite-flow-heading-setext-113",
+      "sha256": "c0b55cc809d194737cbe17094e850e5c2aa77e1acf8c381df07944032e1f2b81"
+    },
+    {
+      "path": "test/io/flow/html.js",
+      "line": 441,
+      "fixture": "micromark-suite-flow-html-441",
+      "sha256": "73eea6b32b956c8513748a776f83d648bf84a5dde281d05114dcdd0e6d032c75"
+    },
+    {
+      "path": "test/io/misc/tab.js",
+      "line": 124,
+      "fixture": "micromark-suite-misc-tab-124",
+      "sha256": "9bb05d120d8e78a4d13d9e1b3f62ed726f2929440798890580f70aea9c020fa6"
+    },
+    {
+      "path": "test/io/text/autolink.js",
+      "line": 219,
+      "fixture": "micromark-suite-text-autolink-219",
+      "sha256": "f3998db67100f1ef9fad04399c74bd9d5bb5c98a583816ba962895c358b57fe1"
+    },
+    {
+      "path": "test/io/text/emphasis.js",
+      "line": 82,
+      "fixture": "micromark-suite-text-emphasis-82",
+      "sha256": "1158aff48b31c6bf1133b4f2218569bad48e511ce14ecb9ca3502d7f9a97f81e"
+    },
+    {
+      "path": "test/io/text/link-resource.js",
+      "line": 550,
+      "fixture": "micromark-suite-text-link-resource-550",
+      "sha256": "5959bab89c1c379eb6bee28b45d14bcd95c4ecd1ddbe545b7a4de19122b92d69"
+    },
+    {
+      "path": "test/io/text/link-resource.js",
+      "line": 571,
+      "fixture": "micromark-suite-text-link-resource-571",
+      "sha256": "fc90e70c3f165718e731392fdcde88d2ce6a0b3963bab7486b37fb5123c0d144"
     }
   ]
 }

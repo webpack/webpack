@@ -31,7 +31,7 @@ Root[0,71]
 !["](quot.jpg)
 !['](apos.jpg)
 ![<](lt.jpg)
-![\>](gt.jpg)
+![>](gt.jpg)
 ![&](amp.jpg)
 ```
 

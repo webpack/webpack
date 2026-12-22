@@ -202,6 +202,12 @@
     },
     {
       "path": "testdata/extra.txt",
+      "line": 1110,
+      "fixture": "goldmark-suite-extra-1110",
+      "sha256": "eec6c24f96292f922a681809bc48e2075afcba1db154946ba7f8258d56284f62"
+    },
+    {
+      "path": "testdata/extra.txt",
       "line": 1146,
       "fixture": "goldmark-suite-extra-1146",
       "sha256": "52578964e958f5e145c5291eb24812037bd8ba9f043fafd2f51e5d4aee767418"
@@ -274,9 +280,33 @@
     },
     {
       "path": "extension/testdata/linkify.txt",
+      "line": 183,
+      "fixture": "goldmark-suite-linkify-183",
+      "sha256": "8635a4aea64d27f5a46b91a0cf7d6c4f4476bbc1ec46ec2d563783a540a47ce2"
+    },
+    {
+      "path": "extension/testdata/linkify.txt",
       "line": 256,
       "fixture": "goldmark-suite-linkify-256",
       "sha256": "c8860710423bb5615dfcac8782ea228b0b91807e36b70252787789760c22816b"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 30,
+      "fixture": "goldmark-suite-extra-30",
+      "sha256": "d58856a3e00cc8799617c9876e99b1d06cc249b85046fb5c61010d07e1cd20ed"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 903,
+      "fixture": "goldmark-suite-extra-903",
+      "sha256": "b1b49af1d22364e351dfe707b127a66e16a3612d251962aad6e3972e2fda46fb"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 758,
+      "fixture": "goldmark-suite-extra-758",
+      "sha256": "418d808537768557288301953ae6fdc89d645d963c9976bf0f90406254f98f29"
     }
   ]
 }

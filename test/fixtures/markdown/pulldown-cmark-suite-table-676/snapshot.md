@@ -61,7 +61,7 @@ Root[0,191]
 | --- | --- |
 
 | Double | [first\\|second] |
-|--|--|
+    |--|--|
 
 | Triple | [first\\\|second] |
 | --- | --- |

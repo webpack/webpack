@@ -82,6 +82,12 @@
     },
     {
       "path": "test/extensions.txt",
+      "line": 704,
+      "fixture": "cmark-gfm-suite-extensions-704",
+      "sha256": "9346201b75d704ebf92fbb050c98279bfedc7a37798a605f6a79cce9d7529faa"
+    },
+    {
+      "path": "test/extensions.txt",
       "line": 764,
       "fixture": "cmark-gfm-suite-extensions-764",
       "sha256": "1953f878d1a7df9d8b32e36c84addb00e7ed1c585070cc66e31fac02fbcef646"
@@ -97,6 +103,12 @@
       "line": 854,
       "fixture": "cmark-gfm-suite-extensions-854",
       "sha256": "2b6ae28590f63d85014f69e67ffdf25c93652f6d026464329fb829635a74ff2a"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 640,
+      "fixture": "cmark-gfm-suite-extensions-640",
+      "sha256": "4e69afa4079219d41aee67ad163563993e0b1fd5a291ccfa0811dcde26e9bdb8"
     }
   ]
 }

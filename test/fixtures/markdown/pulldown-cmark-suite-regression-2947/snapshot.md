@@ -25,10 +25,10 @@ Root[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-[x](x "first\u0000second")
-[x](x "start\u0000")
-[x](x "\u0000end")
-[x](x "\u0000")
+[x](x "first�second")
+[x](x "start�")
+[x](x "�end")
+[x](x "�")
 ```
 
 ## prints {"mode":"copy"}: code

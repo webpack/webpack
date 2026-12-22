@@ -9,9 +9,13 @@ enter:paragraph[0,17] enter:chunk-text[0,16] enter:data[0,5] exit:data[0,5] ente
 ```
 Root[0,49]
   children[0]: Paragraph[0,17]
-    children: Text[0,16] value="[foo][bar [baz]]"
+    children[0]: LinkReference[0,5] name="foo" value="foo"
+      children: Text[1,4] value="foo"
+    children[1]: Text[5,16] value="[bar [baz]]"
   children[1]: Paragraph[18,36]
-    children: Text[18,35] value="![foo][bar [baz]]"
+    children[0]: ImageReference[18,24] name="foo" value="foo"
+      children: Text[20,23] value="foo"
+    children[1]: Text[24,35] value="[bar [baz]]"
   children[2]: Definition[37,49] name="foo" value="foo" url[44,48]
 ```
 

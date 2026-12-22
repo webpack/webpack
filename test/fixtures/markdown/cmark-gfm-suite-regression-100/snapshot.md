@@ -73,20 +73,20 @@ Root[0,187]
 ## prints {"mode":"beautify"}: code
 
 ```
-~~**_`this`_**~~\
-~~***`this`***~~\
+~~**_`this`_**~~  
+~~***`this`***~~  
 ~~___`this`___~~
 
-**_`this`_**\
-***`this`***\
+**_`this`_**  
+***`this`***  
 ___`this`___
 
-~~**_this_**~~\
-~~***this***~~\
+~~**_this_**~~  
+~~***this***~~  
 ~~___this___~~
 
-**_this_**\
-***this***\
+**_this_**  
+***this***  
 ___this___
 ```
 
