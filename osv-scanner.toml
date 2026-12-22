@@ -7,3 +7,15 @@ reason = "minimatch 9 and 10 have no patched release, and jest, glob and test-ex
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 reason = "glob 10 has no patched release, and babel-plugin-istanbul's test-exclude still requires it. Development only; the bug lets a walk continue after its AbortSignal fires, and test-exclude passes no signal."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch 9 and 10 have no patched release, and glob and test-exclude still require them. Development only; the bug is in minimatch.escape(), which neither calls."
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "glob 13 has no patched release, and jest, nyc and test-exclude still require it. Development only; the slowdown needs an attacker-written ignore pattern, and every pattern here comes from this repository's own configuration."
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+reason = "parse5 7 has no patched release, and html-loader and @webdiscus/pug-loader still require it. Development only; the crash needs input with two consecutive low surrogates, and both loaders only read this repository's own tests and examples."
