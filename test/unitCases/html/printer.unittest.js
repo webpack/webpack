@@ -731,7 +731,38 @@ describe("SourceProcessor — parseError while printing", () => {
 // Prints read back as a browser reads them: with scripting on, as `grammar`
 // parses the source it prints, and in the fragment context it was parsed in.
 describe("SourceProcessor — printing what re-parses to the same tree", () => {
-	it("lays out streamed and composed children and respects replaced text", () => {
+	it("gives a parent printer a child document it can lay out independently", () => {
+		const {
+			SourceProcessor: Processor
+		} = require("../../../lib/util/SourceProcessor");
+		const { printDoc } = require("../../../lib/util/printDoc");
+		const { printer } = htmlSyntax.printer;
+		const source = fixture(
+			"html",
+			"parse-html-source-processor-walks-template-content-as-a-document-fragment"
+		);
+		/** @typedef {Processor<HtmlPath, HtmlNodeRef, string, HtmlProcessOptions, HtmlPrintOptions>} TestProcessor */
+		let paragraph = "";
+		const processor = /** @type {TestProcessor} */ (
+			new Processor(
+				htmlSyntax.parser.grammar,
+				(path, writer) => {
+					if (path.type() === NodeType.DocumentFragment) {
+						const child = path.child(0);
+						expect(writer.get(child)).toBe("<p>x</p>");
+						paragraph = printDoc(writer.getDocument(child), { printWidth: 2 });
+					}
+					return printer(path, writer);
+				},
+				undefined,
+				A
+			)
+		);
+		expect(processor.process(source, { mode: "beautify" }).code).toBe(source);
+		expect(paragraph).toBe("<p\n  >x</p\n>");
+	});
+
+	it("lays out template and paragraph children and respects replaced text", () => {
 		const {
 			SourceProcessor: Processor
 		} = require("../../../lib/util/SourceProcessor");
@@ -766,16 +797,16 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 		expect(
 			processor.process(source, { mode: "beautify", printWidth: 13 }).code
 		).toContain("first\n    second");
-		const streamed = fixture(
+		const paragraph = fixture(
 			"html",
 			"source-processor-beautifying-should-beautify-an-implied-paragraph"
 		);
-		expect(processor.process(streamed, { mode: "beautify" }).code).toContain(
+		expect(processor.process(paragraph, { mode: "beautify" }).code).toContain(
 			"first second"
 		);
 		const grouped = document;
 		document = label(0, "abc");
-		for (const input of [source, streamed]) {
+		for (const input of [source, paragraph]) {
 			expect(processor.process(input, { mode: "beautify" }).code).toContain(
 				">abc<"
 			);
