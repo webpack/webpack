@@ -9519,13 +9519,13 @@ declare interface DotenvPluginOptions {
 }
 type DraftOptions = Omit<
 	ResolvedOptionsSyntaxParser,
-	| "ecmaVersion"
-	| "allowReserved"
 	| "allowAwaitOutsideFunction"
+	| "allowReserved"
 	| "allowSuperOutsideMethod"
+	| "ecmaVersion"
 > & {
 	ecmaVersion: null | number | "latest";
-	allowReserved: null | boolean | "never";
+	allowReserved: null | "never" | boolean;
 	allowAwaitOutsideFunction: null | boolean;
 	allowSuperOutsideMethod: null | boolean;
 };
@@ -16635,9 +16635,7 @@ declare interface InlineSearch {
 	strikethrough?: boolean;
 	delimiters?: Map<number, number>;
 	emphasis?: Map<number, { close: number; width: number }>;
-	definitions?: ReadonlySet<string>;
-	containsLink?: (open: number, close: number) => boolean;
-	ticks?: ReadonlyArray<Readonly<{ start: number; length: number }>>;
+	defines?: (key: string) => boolean;
 	htmlCloses?: Map<string, { from: number; limit: number; close: number }>;
 }
 declare abstract class InlinedUsedName {
@@ -17702,7 +17700,7 @@ declare interface JavascriptParseOptions {
 	 * where comments are reported, as acorn reports them
 	 */
 	onComment?:
-		| CollectedComment[]
+		| ReportedComment[]
 		| ((
 				isBlock: boolean,
 				text: string,
@@ -21039,7 +21037,7 @@ type JavascriptParserTag<
 	T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
 > = symbol & { readonly __tagData?: T };
 type JavascriptProcessOptions = JavascriptReadOptions &
-	Omit<MinifyOptions, "sourceType" | "format" | "output" | "sourceMap">;
+	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
 
 /**
  * what the JavaScript `SourceProcessor` reads its source as, and prints it with
@@ -25514,6 +25512,24 @@ type MergedDefinitionNode =
 	  };
 type Meta = exports.KnownMeta & Record<symbol, string[]> & Record<string, any>;
 type MetaKey = Dependency | Module;
+
+/**
+ * Pre-shaped `MethodDefinition`, filled in acorn's write order (`static`,
+ * `computed`, `key`, `kind`, `value`) and finished via `finishNode`. Also the
+ * scratch an ambiguous class element parses its name into before the
+ * method/field split (see `parseClassElement`) - it carries the superset of
+ * both shapes' fields, so no write transitions it.
+ */
+declare abstract class MethodDefinitionNode extends KeyedLocNode {
+	static: boolean;
+	kind: string;
+	value: null | number | any;
+
+	/**
+	 * Clears the record for the next class element read at its depth.
+	 */
+	reset(start: number): void;
+}
 declare class MinChunkSizePlugin {
 	/**
 	 * Creates an instance of MinChunkSizePlugin.
@@ -30615,7 +30631,7 @@ declare interface OptionsSyntaxParser {
 	 * where comments are reported
 	 */
 	onComment?:
-		| CollectedComment[]
+		| ReportedComment[]
 		| ((
 				isBlock: boolean,
 				text: string,
@@ -34808,7 +34824,7 @@ declare interface ResolvedOptionsSyntaxParser {
 	/**
 	 * where tokens are reported
 	 */
-	onToken: null | ((token: Token) => void) | Token[];
+	onToken: null | Token[] | ((token: Token) => void);
 
 	/**
 	 * the parser itself at each token
@@ -34820,6 +34836,7 @@ declare interface ResolvedOptionsSyntaxParser {
 	 */
 	onComment:
 		| null
+		| ReportedComment[]
 		| ((
 				isBlock: boolean,
 				text: string,
@@ -34827,8 +34844,7 @@ declare interface ResolvedOptionsSyntaxParser {
 				end: number,
 				startLoc?: null | Position,
 				endLoc?: null | Position
-		  ) => void)
-		| ReportedComment[];
+		  ) => void);
 
 	/**
 	 * whether nodes carry `range`
@@ -45753,14 +45769,46 @@ declare namespace exports {
 				export let isLetter: (cc: number) => boolean;
 				export let isSimpleIdentifier: (value: string) => boolean;
 				export let normalizeUrl: (str: string, isString: boolean) => string;
-				export let parseABlocksContents: _functionSyntaxParserFunction_9;
-				export let parseACommaSeparatedListOfComponentValues: _functionSyntaxParserFunction_1;
-				export let parseAComponentValue: _functionSyntaxParserFunction_2;
-				export let parseADeclaration: _functionSyntaxParserFunction_3;
-				export let parseAListOfComponentValues: _functionSyntaxParserFunction_4;
-				export let parseARule: _functionSyntaxParserFunction_5;
-				export let parseAStylesheet: _functionSyntaxParserFunction_6;
-				export let parseAStylesheetsContents: _functionSyntaxParserFunction_7;
+				export let parseABlocksContents: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => { decls: number[]; rules: number[] };
+				export let parseACommaSeparatedListOfComponentValues: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => number[][];
+				export let parseAComponentValue: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => undefined | number;
+				export let parseADeclaration: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => undefined | number;
+				export let parseAListOfComponentValues: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => number[];
+				export let parseARule: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => undefined | number;
+				export let parseAStylesheet: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => number;
+				export let parseAStylesheetsContents: (
+					input: string | CssTokenizer,
+					pos?: number,
+					options?: CssParseOptions
+				) => number[];
 				export let pickTransforms: (
 					options: CssTransformOptions
 				) => undefined | CssTransformOptions;

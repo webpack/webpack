@@ -30,6 +30,17 @@ function getSharedConfig(name) {
 	return sharedConfig;
 }
 
+// The JSDoc tags `eslint-config-webpack` defines, and ironclad's markers
+// (`@drop`, `@unsafe`) and tags, which `tooling/ironclad` reads off the same comments.
+const definedTags = [
+	...config
+		.flat(Infinity)
+		.filter((entry) => entry.rules && entry.rules["jsdoc/check-tag-names"])
+		.flatMap((entry) => entry.rules["jsdoc/check-tag-names"][1].definedTags),
+	...ironcladMarkers.MARKERS,
+	...ironcladMarkers.COMPILER_TAGS
+];
+
 /**
  * Hashes every source the typed projects can read a type from, and the lockfile for the dependencies' types.
  * A typed rule's result in one file depends on types in others, which `eslint --cache` alone would not notice.
@@ -400,6 +411,13 @@ export default defineConfig([
 		files: ["tooling/generate-internal-serializables.js"],
 		rules: {
 			"unicorn/prefer-regexp-exec": "off"
+		}
+	},
+	{
+		// Compiled to WebAssembly, where `Number(x)` turns an `i32` into an `f64`.
+		files: ["tooling/ironclad/numerals.js"],
+		rules: {
+			"unicorn/no-useless-coercion": "off"
 		}
 	},
 	{

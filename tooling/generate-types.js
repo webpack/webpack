@@ -30,6 +30,7 @@ const {
 	getCombinedModifierFlags,
 	unescapeLeadingUnderscores
 } = require("typescript7/ast/utils");
+const { serverFS } = require("typescript7/fs");
 const {
 	API,
 	ElementFlags,
@@ -3958,7 +3959,35 @@ const generateDeclarations = ({
 	};
 };
 
-const api = new API({ cwd: ROOT_PATH });
+/**
+ * @param {string} fileName a file the declarations' project reads
+ * @returns {string | undefined | typeof serverFS.useOS} its text without ownership aliases, or the file as is
+ */
+const readWithoutOwnershipTypes = (fileName) => {
+	/** @type {string} */
+	let text;
+	try {
+		text = fs.readFileSync(fileName, "utf8");
+	} catch (_err) {
+		return undefined;
+	}
+	const rewritten = withoutOwnershipTypes(text);
+	return rewritten === text ? serverFS.useOS : rewritten;
+};
+
+const api = new API({
+	cwd: ROOT_PATH,
+	fs: {
+		readFile: readWithoutOwnershipTypes,
+		fileExists: serverFS.useOS,
+		directoryExists: serverFS.useOS,
+		getAccessibleEntries: serverFS.useOS,
+		realpath: serverFS.useOS,
+		stat: serverFS.useOS,
+		writeFile: serverFS.useOS,
+		removeFile: serverFS.useOS
+	}
+});
 
 (async () => {
 	// Failing until the run says otherwise, so a throw on the way is a failure too
