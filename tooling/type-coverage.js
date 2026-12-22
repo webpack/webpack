@@ -10,12 +10,12 @@
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
-const { NodeFlags, SyntaxKind } = require("typescript7/ast");
-const is = require("typescript7/ast/is");
-const { API } = require("typescript7/sync");
+const { NodeFlags, SyntaxKind } = require("typescript/ast");
+const is = require("typescript/ast/is");
+const { API } = require("typescript/sync");
 const { base, baseCounts: baseCountsFile, root } = require("./argv");
 
-/** @import * as ts from "typescript7/ast" */
+/** @import * as ts from "typescript/ast" */
 
 /**
  * Drops the text of string and template literal types from a printed type,
@@ -295,7 +295,7 @@ const escapeHatchOf = (node) => {
 
 /**
  * Finds the escape-hatch types of a file, in its JSDoc and TypeScript types alike.
- * @param {import("typescript7/sync").API} api a TypeScript API client
+ * @param {import("typescript/sync").API} api a TypeScript API client
  * @param {string} source the file's source
  * @param {string} file the file, whose extension tells TypeScript from JavaScript
  * @returns {WrittenSpot[]} where each stands

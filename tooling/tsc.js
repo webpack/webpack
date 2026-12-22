@@ -5,9 +5,13 @@
 
 "use strict";
 
-// `yarn tsc`: the installed `typescript` package's `tsc`. The `typescript7`
+// `yarn tsc` and `lint:types*`: the installed `typescript` package's `tsc`. The `typescript6`
 // alias installs a `tsc` bin too, so `node_modules/.bin/tsc` may be either.
-// TODO when TypeScript 7.1 is the repository's TypeScript: remove this.
+// TODO when nothing needs TypeScript 6's JavaScript API: remove this.
+
+// WHY: no `--incremental`. After an edit under `lib/`, TypeScript 7.1 grows past
+// 13 GB on `tsconfig.types.test.json` from the last build info and never ends;
+// a full check takes seconds.
 
 const { spawnSync } = require("child_process");
 const path = require("path");

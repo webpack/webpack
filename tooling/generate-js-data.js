@@ -264,10 +264,6 @@ const EDITION_OVERRIDES = {
 		edition: 2020,
 		reason: "TypeScript declares it in no lib file"
 	},
-	"Error.isError": {
-		edition: 2026,
-		reason: "TypeScript lists ES2026's `Error.isError` under esnext"
-	},
 	"Object.keys": {
 		edition: 2015,
 		reason: "ES5's throws on a primitive, which ES2015's converts"
@@ -300,18 +296,18 @@ const interfaceMemberKey = (namespace, name, member) => {
 
 /**
  * Reads a lib file's declarations.
- * @param {import("typescript7/sync").API} api a TypeScript API client
+ * @param {import("typescript/sync").API} api a TypeScript API client
  * @param {string} fileName the lib file's name
  * @param {string} text its source
  * @param {DeclareName} declare called for each declared name
  * @returns {void}
  */
 const readLibFile = (api, fileName, text, declare) => {
-	const is = require("typescript7/ast/is");
-	const { getNameOfDeclaration } = require("typescript7/ast/utils");
+	const is = require("typescript/ast/is");
+	const { getNameOfDeclaration } = require("typescript/ast/utils");
 
 	/**
-	 * @param {import("typescript7/ast").Node} node a node of the file
+	 * @param {import("typescript/ast").Node} node a node of the file
 	 * @param {string} namespace the dotted namespace it is declared in
 	 * @returns {void}
 	 */
@@ -390,10 +386,18 @@ let typeScriptLibs;
 const collectTypeScriptLibs = () => {
 	if (typeScriptLibs) return typeScriptLibs;
 
-	// TypeScript 7 builds its lib files into its binary, so they are read from
-	// TypeScript 6's package. TODO when `typescript` is 7: find another source.
-	const directory = path.dirname(require.resolve("typescript/lib/lib.d.ts"));
-	const api = new (require("typescript7/sync").API)({ cwd: directory });
+	// TypeScript 7 ships its lib files beside its binary, in the package of the
+	// platform it runs on, which only `typescript` depends on.
+	const directory = path.join(
+		path.dirname(
+			require.resolve(
+				`@typescript/typescript-${process.platform}-${process.arch}/package.json`,
+				{ paths: [path.dirname(require.resolve("typescript/package.json"))] }
+			)
+		),
+		"lib"
+	);
+	const api = new (require("typescript/sync").API)({ cwd: directory });
 	/** @type {Set<string>} */
 	const names = new Set();
 	/** @type {Map<string, number>} */
@@ -1861,7 +1865,7 @@ const FIELD_GOAL_SUPPLEMENT = {
  * @returns {{ goals: Record<string, string>, types: string[] }} the goals by node type, and the type sets they index
  */
 const collectFieldGoals = () => {
-	const api = new (require("typescript7/sync").API)({
+	const api = new (require("typescript/sync").API)({
 		cwd: path.resolve(__dirname, "..")
 	});
 	try {
@@ -1873,27 +1877,27 @@ const collectFieldGoals = () => {
 
 /**
  * `collectFieldGoals` with an open API client.
- * @param {import("typescript7/sync").API} api a TypeScript API client
+ * @param {import("typescript/sync").API} api a TypeScript API client
  * @returns {{ goals: Record<string, string>, types: string[] }} the goals by node type, and the type sets they index
  */
 const readFieldGoals = (api) => {
-	const is = require("typescript7/ast/is");
-	const { SyntaxKind } = require("typescript7/ast");
+	const is = require("typescript/ast/is");
+	const { SyntaxKind } = require("typescript/ast");
 
 	/**
 	 * @param {string} fileName the file's name
 	 * @param {string} text its source
-	 * @returns {import("typescript7/ast").SourceFile} it parsed
+	 * @returns {import("typescript/ast").SourceFile} it parsed
 	 */
 	const parse = (fileName, text) =>
 		api.createSourceFile(fileName, text).sourceFile;
 	const file = require.resolve("@types/estree/index.d.ts");
 	const source = parse(file, fs.readFileSync(file, "utf8"));
-	/** @type {Map<string, import("typescript7/ast").InterfaceDeclaration>} */
+	/** @type {Map<string, import("typescript/ast").InterfaceDeclaration>} */
 	const interfaces = new Map();
-	/** @type {Map<string, import("typescript7/ast").InterfaceDeclaration>} */
+	/** @type {Map<string, import("typescript/ast").InterfaceDeclaration>} */
 	const byType = new Map();
-	/** @type {Map<string, import("typescript7/ast").TypeNode>} */
+	/** @type {Map<string, import("typescript/ast").TypeNode>} */
 	const aliases = new Map();
 	for (const statement of source.statements) {
 		if (is.isTypeAliasDeclaration(statement)) {
@@ -1914,9 +1918,9 @@ const readFieldGoals = (api) => {
 		}
 	}
 	/**
-	 * @param {import("typescript7/ast").InterfaceDeclaration | undefined} declaration an interface
-	 * @param {Map<string, import("typescript7/ast").PropertySignatureDeclaration>} properties what it holds so far
-	 * @returns {Map<string, import("typescript7/ast").PropertySignatureDeclaration>} its properties, inherited ones included
+	 * @param {import("typescript/ast").InterfaceDeclaration | undefined} declaration an interface
+	 * @param {Map<string, import("typescript/ast").PropertySignatureDeclaration>} properties what it holds so far
+	 * @returns {Map<string, import("typescript/ast").PropertySignatureDeclaration>} its properties, inherited ones included
 	 */
 	const propertiesOf = (declaration, properties = new Map()) => {
 		if (declaration === undefined) return properties;
@@ -1939,7 +1943,7 @@ const readFieldGoals = (api) => {
 		return properties;
 	};
 	/**
-	 * @param {import("typescript7/ast").TypeNode} type a property's type
+	 * @param {import("typescript/ast").TypeNode} type a property's type
 	 * @param {{ names: string[], nullable: boolean }} into the names read so far
 	 * @returns {{ names: string[], nullable: boolean }} the type names it unites, and whether null is one
 	 */
@@ -1968,7 +1972,7 @@ const readFieldGoals = (api) => {
 		return into;
 	};
 	/**
-	 * @param {import("typescript7/ast").TypeNode} type a type
+	 * @param {import("typescript/ast").TypeNode} type a type
 	 * @param {Set<string>} into the node types read so far
 	 * @returns {Set<string>} the ESTree node types it names, aliases and maps expanded
 	 */
@@ -2013,7 +2017,7 @@ const readFieldGoals = (api) => {
 	const typeSetOf = (key) => {
 		const names = [
 			...nodeTypesOf(
-				/** @type {import("typescript7/ast").TypeAliasDeclaration} */ (
+				/** @type {import("typescript/ast").TypeAliasDeclaration} */ (
 					parse("field.ts", `type T = ${key};`).statements[0]
 				).type,
 				new Set()

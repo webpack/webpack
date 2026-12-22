@@ -91,6 +91,8 @@ const config = (env = "development") => ({
 				test: /\.tsx?$/,
 				loader: "ts-loader",
 				options: {
+					// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
+					compiler: "typescript6",
 					transpileOnly: true
 				}
 			},
@@ -681,6 +683,7 @@ module.exports = __webpack_require__.p + "logo.svg";
 ## Unoptimized
 
 ```
+ts-loader: Using typescript6@6.0.3. This version may or may not be compatible with ts-loader.
 asset output.js 19.6 KiB [emitted] (name: main)
 asset 1.output.js 787 bytes [emitted]
 asset 2.output.js 787 bytes [emitted]
@@ -711,6 +714,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
+ts-loader: Using typescript6@6.0.3. This version may or may not be compatible with ts-loader.
 asset output.js 2.49 KiB [emitted] [minimized] (name: main)
 asset 263.output.js 93 bytes [emitted] [minimized]
 asset 722.output.js 93 bytes [emitted] [minimized]

@@ -14,6 +14,8 @@ module.exports = {
 				test: /[\\/]experiments-auto-and-scoped-ts-loader[\\/].*\.(ts|tsx)$/,
 				loader: "ts-loader",
 				options: {
+					// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
+					compiler: "typescript6",
 					transpileOnly: true
 				}
 			}

@@ -76,6 +76,8 @@ const config = (env = "development") => ({
 				test: /\.tsx?$/,
 				loader: "ts-loader",
 				options: {
+					// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
+					compiler: "typescript6",
 					transpileOnly: true
 				}
 			}
@@ -84,7 +86,11 @@ const config = (env = "development") => ({
 	resolve: {
 		extensions: [".ts", ".js", ".json"]
 	},
-	plugins: [new ForkTsCheckerWebpackPlugin({ async: env === "production" })]
+	plugins: [new ForkTsCheckerWebpackPlugin({
+			async: env === "production",
+			// TODO when `fork-ts-checker-webpack-plugin` supports TypeScript 7: drop it.
+			typescript: { typescriptPath: require.resolve("typescript6") }
+		})]
 });
 
 module.exports = config;
@@ -195,6 +201,7 @@ console.log(__webpack_require__(/*! ./index */ 1));
 ## Unoptimized
 
 ```
+ts-loader: Using typescript6@6.0.3. This version may or may not be compatible with ts-loader.
 asset output.js 2.51 KiB [emitted] (name: main)
 chunk (runtime: main) output.js (main) 939 bytes [entry] [rendered]
   > ./example.js main
@@ -208,6 +215,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
+ts-loader: Using typescript6@6.0.3. This version may or may not be compatible with ts-loader.
 asset output.js 487 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 939 bytes [entry] [rendered]
   > ./example.js main

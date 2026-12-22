@@ -182,7 +182,7 @@ const MODULES = path.join(CACHE, "node_modules");
  * "oxc-parser": typeof import("oxc-parser"),
  * "@babel/parser": typeof import("@babel/parser"),
  * "@swc/core": Swc,
- * typescript: typeof import("typescript"),
+ * typescript: typeof import("typescript6"),
  * astring: AstPrinter,
  * escodegen: AstPrinter,
  * "@babel/generator": BabelGenerator,

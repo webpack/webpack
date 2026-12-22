@@ -11,12 +11,12 @@ const { root } = require("./argv");
 /**
  * Opens, with TypeScript 7.1's API, the projects `tsconfig.json` files of the
  * repository describe.
- * @param {import("typescript7/sync").API} api a TypeScript 7.1 API client
+ * @param {import("typescript/sync").API} api a TypeScript 7.1 API client
  * @param {string[]} configNames the configs' filenames, relative to the root
- * @returns {import("typescript7/sync").Project[]} one project per config, each with its program and checker
+ * @returns {import("typescript/sync").Project[]} one project per config, each with its program and checker
  */
-const openTypeScript7Projects = (api, configNames) => {
-	const { flattenDiagnosticMessage } = require("typescript7/sync");
+const openTypeScriptProjects = (api, configNames) => {
+	const { flattenDiagnosticMessage } = require("typescript/sync");
 
 	const configPaths = configNames.map((configName) =>
 		path.resolve(root, configName)
@@ -46,4 +46,4 @@ const openTypeScript7Projects = (api, configNames) => {
 	});
 };
 
-module.exports.openTypeScript7Projects = openTypeScript7Projects;
+module.exports.openTypeScriptProjects = openTypeScriptProjects;

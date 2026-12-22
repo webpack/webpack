@@ -29,7 +29,7 @@ const readPkgFile = (pkg, rel) =>
 	);
 
 const typescriptSource = fs.readFileSync(
-	require.resolve("typescript/lib/typescript.js"),
+	require.resolve("typescript6/lib/typescript.js"),
 	"utf8"
 );
 // "three" import condition resolves to build/three.module.js

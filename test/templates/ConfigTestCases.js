@@ -442,6 +442,10 @@ const describeCases = (config) => {
 							}
 						};
 						if (config.cache) {
+							// A module that failed is never cached, so the 2nd run would only
+							// say "not cached" and hide why.
+							let firstRunErrors = "";
+
 							it(`${testName} should pre-compile to fill disk cache (1st)`, (done) => {
 								rimraf.sync(outputDirectory);
 								fs.mkdirSync(outputDirectory, { recursive: true });
@@ -451,9 +455,23 @@ const describeCases = (config) => {
 
 								const compiler = require("../..")(options);
 
-								runCompiler(compiler, (err) => {
+								runCompiler(compiler, (err, stats) => {
 									deprecationTracker();
 									if (err) return closeAfterFatalError(compiler, err, done);
+									const firstStats = /** @type {Stats} */ (stats);
+									if (firstStats.hasErrors()) {
+										const errorsOnly = {
+											all: false,
+											errors: true,
+											errorDetails: true
+										};
+										// `children` are the configurations of a multi build, then
+										// the child compilations of each.
+										firstRunErrors = firstStats.toString({
+											...errorsOnly,
+											children: { ...errorsOnly, children: true }
+										});
+									}
 									// Check after close: the disk cache is stored during close,
 									// so store failures (warnings) only surface afterwards.
 									compiler.close((closeErr) => {
@@ -550,6 +568,9 @@ const describeCases = (config) => {
 														logging: false,
 														loggingDebug: [/FileSystemInfo/]
 													})
+												}${
+													firstRunErrors &&
+													`\n\nErrors of the 1st run:\n${firstRunErrors}`
 												}`
 											);
 											// Closed first, as `closeAfterFatalError` explains.

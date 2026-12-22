@@ -9,19 +9,19 @@
 // checker call is a round trip to the TypeScript 7.1 process, so a file's
 // queries go out in whole-file batches and the walk reads the answers back.
 
-const { NodeFlags, SyntaxKind } = require("typescript7/ast");
-const is = require("typescript7/ast/is");
+const { NodeFlags, SyntaxKind } = require("typescript/ast");
+const is = require("typescript/ast/is");
 const {
 	API,
 	ObjectFlags,
 	TypeFlags,
 	TypeFormatFlags
-} = require("typescript7/sync");
+} = require("typescript/sync");
 const { root } = require("./argv");
-const { openTypeScript7Projects } = require("./typescript-program");
+const { openTypeScriptProjects } = require("./typescript-program");
 
-/** @import { Node, Identifier, CallExpression, PropertyAccessExpression, NewExpression, Expression, SourceFile } from "typescript7/ast" */
-/** @import { Checker, NodeHandle, Program, Signature, Symbol as CheckerSymbol, Type, TypeParameter, APIRequestGenerator } from "typescript7/sync" */
+/** @import { Node, Identifier, CallExpression, PropertyAccessExpression, NewExpression, Expression, SourceFile } from "typescript/ast" */
+/** @import { Checker, NodeHandle, Program, Signature, Symbol as CheckerSymbol, Type, TypeParameter, APIRequestGenerator } from "typescript/sync" */
 
 /**
  * @typedef {object} Location
@@ -84,7 +84,7 @@ const batchEach = (api, items, request) => {
  */
 const openTypeCoverage = (configNames, mentionsAny) => {
 	const api = new API({ cwd: root });
-	const projects = openTypeScript7Projects(api, configNames);
+	const projects = openTypeScriptProjects(api, configNames);
 
 	/** @type {string[]} */
 	const fileNames = [];
