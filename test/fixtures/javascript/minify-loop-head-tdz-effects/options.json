@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "minify",
+    "module": false,
+    "ecma": 2020,
+    "behavior": true,
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "ecma": 2020,
+    "behavior": true,
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": true
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "ecma": 2020,
+    "behavior": true,
+    "compress": {
+      "passes": 2,
+      "ecma": 2020,
+      "dead_code": false
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "ecma": 2020,
+    "behavior": true,
+    "compress": {
+      "passes": 2,
+      "ecma": 2020,
+      "loops": false
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "ecma": 2020,
+    "behavior": true,
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": false,
+    "format": {
+      "comments": true
+    }
+  }
+]

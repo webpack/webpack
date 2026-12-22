@@ -1535,8 +1535,8 @@ describe("implicit return tails", () => {
 				}).code
 			).toBe(code);
 			if (options.mangle === false) {
-				expect(code).toContain('if(mark("a"),first)return mark("b"),1');
-				expect(code).toContain('if(mark("c"),second)return mark("d"),2');
+				expect(code).toContain('(mark("a"),first)?(mark("b"),1)');
+				expect(code).toContain('(mark("c"),second)?(mark("d"),2):void 0');
 			}
 		}
 	});
@@ -1575,8 +1575,8 @@ describe("implicit return tails", () => {
 			mangle: false
 		};
 		const { code } = minifyOnePass(source, options);
-		expect(code).toContain("if(a)return b;if(c)return d");
-		expect(code).toContain("if(c)return d;e()");
+		expect(code).toContain("return a?b:c?d:void 0");
+		expect(code).toContain("return a?b:c?d:void e()");
 		expectGzipAtMost(code, 75);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -3818,5 +3818,554 @@ describe("retained private loop frames", () => {
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
 		).toBe(code);
+	});
+});
+
+describe("sole parameter shorthand names", () => {
+	it("should reuse the property spelling without shifting another local", () => {
+		const source = fixture(
+			"javascript",
+			"minify-sole-parameter-zero-shorthand"
+		);
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 110);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("uninitialized loop head assignments", () => {
+	it.each(["minify-loop-head-tdz-for-of", "minify-loop-head-tdz-for-in"])(
+		"should keep the throwing assignment and discard unreachable work in %s",
+		(name) => {
+			const source = fixture("javascript", name);
+			const options = {
+				compress: { passes: 2, ecma: 2020 },
+				mangle: true,
+				module: false,
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expectGzipAtMost(code, 54);
+			expect(code).not.toContain("foo");
+			expect(code).toMatch(/for\((?:let|const) [\w$]+ (?:of|in) [\w$]+=/);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	);
+});
+
+describe("loop head assignment effects", () => {
+	it("should preserve value effects, exceptions, lexical scopes and hoisted bindings", () => {
+		const source = fixture("javascript", "minify-loop-head-tdz-effects");
+		const expected = runProgram(source);
+		for (const mangle of [false, true]) {
+			for (const flags of [{}, { dead_code: false }, { loops: false }]) {
+				const options = {
+					compress: { passes: 2, ecma: 2020, ...flags },
+					mangle,
+					module: false,
+					ecma: 2020
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(runProgram(code)).toBe(expected);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	});
+});
+
+describe("strict direct IIFE receiver facts", () => {
+	(supportsClassFields() ? it : it.skip)(
+		"should know an anonymous class-context IIFE has no receiver",
+		() => {
+			const source = fixture(
+				"javascript",
+				"minify-strict-direct-iife-receiver"
+			);
+			const options = {
+				compress: {
+					defaults: true,
+					unused: true,
+					pure_getters: true,
+					passes: 10
+				},
+				mangle: false,
+				module: false
+			};
+			const { code } = minifyOnePass(source, options);
+			expectGzipAtMost(code, 174);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	);
+	it("should preserve escaped named functions, nested receivers and non-direct calls", () => {
+		const source = fixture("javascript", "minify-strict-direct-iife-guards");
+		for (const mangle of [false, true]) {
+			const options = { compress: { passes: 10 }, mangle, module: false };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+	it("should reset receiver facts when the next program is a module", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const processor = new SourceProcessor();
+		for (let i = 0; i < 2; i++) {
+			const source = fixture(
+				"javascript",
+				"minify-strict-direct-iife-reuse-" + i
+			);
+			const { code } = processor.process(source, {
+				mode: "minify",
+				compress: { defaults: true, passes: 10 },
+				mangle: false,
+				module: i === 1
+			});
+			expect(runProgram(code)).toBe(runProgram(source));
+		}
+	});
+});
+
+describe("sole parameter shorthand boundaries", () => {
+	it("should preserve collisions, other bindings, closures, eval and reserved words", () => {
+		const source = fixture(
+			"javascript",
+			"minify-sole-parameter-shorthand-guards"
+		);
+		for (const mangle of [
+			false,
+			true,
+			{ reserved: ["val"] },
+			{ keep_fnames: true }
+		]) {
+			const options = {
+				compress: { passes: 2, ecma: 2020 },
+				mangle,
+				module: false,
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("strict IIFE class receiver boundaries", () => {
+	(supportsClassFields() ? it : it.skip)(
+		"should preserve the class receiver inside a strict direct call",
+		() => {
+			const source = fixture(
+				"javascript",
+				"minify-strict-direct-iife-class-receiver"
+			);
+			for (const mangle of [false, true]) {
+				const options = { compress: { passes: 10 }, mangle, module: false };
+				const { code } = minifyOnePass(source, options);
+				expect(runProgram(code)).toBe(runProgram(source));
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	);
+});
+
+describe("pattern shorthand spelling hints", () => {
+	it("should use the shorthand supported by a pattern with ordinary shorthand disabled", () => {
+		const source = fixture("javascript", "minify-pattern-shorthand-hints");
+		const options = {
+			compress: { defaults: false },
+			mangle: { toplevel: true }
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 208);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("pattern shorthand ownership boundaries", () => {
+	it("should preserve ordinary objects, collisions, free names, defaults and eval", () => {
+		const source = fixture("javascript", "minify-pattern-shorthand-guards");
+		for (const format of [
+			{ shorthand: false },
+			{ shorthand: true },
+			{ shorthand: false, quoteKeys: true },
+			{ shorthand: false, keepQuotedProps: true }
+		]) {
+			const options = {
+				compress: { defaults: false },
+				mangle: { toplevel: true },
+				format
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("retained implicit return endpoints", () => {
+	it("should retain the frame and supply undefined after two guarded returns", () => {
+		const source = fixture(
+			"javascript",
+			"minify-retained-implicit-return-pair"
+		);
+		const options = {
+			compress: {
+				defaults: false,
+				conditionals: true,
+				if_return: true,
+				sequences: true,
+				side_effects: true,
+				unsafe_undefined: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 74);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("retained implicit return effects", () => {
+	it("should preserve shadowed undefined, call order, tail exceptions and constructor results", () => {
+		const source = fixture(
+			"javascript",
+			"minify-retained-implicit-return-effects"
+		);
+		const expected = runProgram(source);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: {
+					defaults: false,
+					conditionals: true,
+					if_return: true,
+					sequences: true,
+					side_effects: true,
+					unsafe_undefined: true
+				},
+				mangle
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("private literal loop test writes", () => {
+	it("should retain the literal loop and substitute its private constant write", () => {
+		const source = fixture("javascript", "minify-empty-loop-literal-write");
+		const options = {
+			compress: {
+				defaults: false,
+				evaluate: true,
+				reduce_funcs: true,
+				reduce_vars: true,
+				sequences: true,
+				side_effects: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 41);
+		expect(code).toContain("while(2)");
+		expect(code).toContain("console.log(2)");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("private literal loop write boundaries", () => {
+	it("should preserve global setters, TDZ, constants, earlier reads and nonempty or false loops", () => {
+		const source = fixture("javascript", "minify-empty-loop-write-guards");
+		const expected = runProgram(source);
+		for (const mangle of [false, true]) {
+			for (const flags of [
+				{},
+				{ evaluate: false },
+				{ reduce_vars: false },
+				{ unused: false }
+			]) {
+				const options = {
+					compress: {
+						defaults: false,
+						evaluate: true,
+						reduce_funcs: true,
+						reduce_vars: true,
+						sequences: true,
+						side_effects: true,
+						unused: true,
+						...flags
+					},
+					mangle,
+					module: false
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(runProgram(code)).toBe(expected);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "input.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	});
+});
+
+describe("authored function slot handoffs", () => {
+	it("should retain the authored function and replace its private single-slot record", () => {
+		const source = fixture("javascript", "minify-own-function-slot-handoff");
+		const options = {
+			compress: { defaults: true, toplevel: true, inline: 2, passes: 10 },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 449);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("function slot handoff boundaries", () => {
+	it("should preserve identity, captures, shadowing, early calls, keywords and getters", () => {
+		const source = fixture("javascript", "minify-own-function-slot-guards");
+		const expected = runProgram(source);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: { defaults: true, inline: 2, passes: 10 },
+				mangle,
+				module: false
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("retained declaration call joins", () => {
+	it("should join calls across an ordinary retained function without changing receivers", () => {
+		const source = fixture("javascript", "minify-retained-function-call-join");
+		const options = {
+			compress: {
+				defaults: true,
+				hoist_props: true,
+				passes: 10,
+				properties: true,
+				reduce_funcs: false,
+				reduce_vars: false,
+				toplevel: true
+			},
+			mangle: false,
+			module: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 180);
+	});
+});
+
+describe("retained declaration join boundaries", () => {
+	it("should preserve strict directives, duplicate declarations and statement barriers", () => {
+		const source = fixture(
+			"javascript",
+			"minify-retained-function-call-guards"
+		);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: {
+					defaults: true,
+					reduce_funcs: false,
+					reduce_vars: false,
+					toplevel: true
+				},
+				mangle,
+				module: false,
+				format: { comments: true }
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(code).toContain("retained function");
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("retained declaration directive prefix", () => {
+	it("should keep the program strict before the relocated declaration", () => {
+		const source = fixture(
+			"javascript",
+			"minify-retained-function-call-directive"
+		);
+		const options = {
+			compress: {
+				defaults: true,
+				reduce_funcs: false,
+				reduce_vars: false,
+				toplevel: true
+			},
+			mangle: false,
+			module: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code.startsWith('"use strict";function receiver')).toBe(true);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("retained declaration join option gates", () => {
+	it("should honor explicitly disabled hoisting, sequences and inlining", () => {
+		const source = fixture("javascript", "minify-retained-function-call-join");
+		for (const disabled of [
+			{ hoist_funs: false },
+			{ sequences: false },
+			{ inline: false }
+		]) {
+			const options = {
+				compress: {
+					defaults: true,
+					hoist_props: true,
+					properties: true,
+					reduce_funcs: false,
+					reduce_vars: false,
+					toplevel: true,
+					...disabled
+				},
+				mangle: false,
+				module: false
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(code.indexOf("console.log")).toBeLessThan(
+				code.indexOf("function readExplicit")
+			);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
 	});
 });

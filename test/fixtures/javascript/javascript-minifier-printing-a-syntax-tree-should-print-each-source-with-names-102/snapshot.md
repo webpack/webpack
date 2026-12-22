@@ -95,40 +95,39 @@ a.if;a["if"];a["𐊧"];a?.["𐊧"];a.ゟ;a["b"];a[0];a?.[0];this.x;function n(){
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-a.if,a.if,a["𐊧"],a?.["𐊧"],a.ゟ,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
+function n(){}a.if,a.if,a["𐊧"],a?.["𐊧"],a.ゟ,a.b,a[0],a?.[0],this.x,a.b.c.d;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-a.if,a.if,a["𐊧"],a?.["𐊧"],a.ゟ,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
+function n(){}a.if,a.if,a["𐊧"],a?.["𐊧"],a.ゟ,a.b,a[0],a?.[0],this.x,a.b.c.d;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-a.if,a.if,a.\u{102a7},a?.\u{102a7},a.\u309f,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
+function n(){}a.if,a.if,a.\u{102a7},a?.\u{102a7},a.\u309f,a.b,a[0],a?.[0],this.x,a.b.c.d;
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
 /* p */
-a["if"],a["if"],a["𐊧"],a?.["𐊧"],a.ゟ,a.b,a[0],a?.[0],this.x
-function n(){}a.b.c.d
+function n(){}a["if"],a["if"],a["𐊧"],a?.["𐊧"],a.ゟ,a.b,a[0],a?.[0],this.x,a.b.c.d
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-a.if,a.if,a.𐊧,a?.𐊧,a.ゟ,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
+function n(){}a.if,a.if,a.𐊧,a?.𐊧,a.ゟ,a.b,a[0],a?.[0],this.x,a.b.c.d;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-a.if,a.if,a.𐊧,a?.𐊧,a.ゟ,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
+function n(){}a.if,a.if,a.𐊧,a?.𐊧,a.ゟ,a.b,a[0],a?.[0],this.x,a.b.c.d;
 ```
 
 ## prints {"mode":"copy"}: code

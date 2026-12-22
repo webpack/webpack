@@ -1,0 +1,70 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": {
+      "toplevel": true
+    },
+    "behavior": true,
+    "format": {
+      "shorthand": false
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": {
+      "toplevel": true
+    },
+    "behavior": true,
+    "format": {
+      "shorthand": true
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": {
+      "toplevel": true
+    },
+    "behavior": true,
+    "format": {
+      "shorthand": false,
+      "quoteKeys": true
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": {
+      "toplevel": true
+    },
+    "behavior": true,
+    "format": {
+      "shorthand": false,
+      "keepQuotedProps": true
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": {
+      "toplevel": true,
+      "keep_fnames": true
+    },
+    "behavior": true,
+    "format": {
+      "shorthand": false
+    }
+  }
+]

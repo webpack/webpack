@@ -1,0 +1,17 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "hoist_props": true,
+      "passes": 10,
+      "properties": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true
+    },
+    "mangle": false,
+    "module": false,
+    "behavior": true
+  }
+]

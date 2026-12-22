@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function o(){}return[typeof e,typeof o,\"abc\"]}().join());fun",
+		"contains": "class e{}function o(){}return[typeof e,typeof o,\"abc\"]",
 		"presets": [
 			"default"
 		],

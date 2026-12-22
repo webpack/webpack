@@ -230,7 +230,6 @@ const BY_DESIGN = [
 			"terser compress: reduce_vars/issue_3113_5",
 			"terser compress: reduce_vars/perf_1",
 			"terser compress: reduce_vars/perf_5",
-			"terser compress: reduce_vars/var_assign_3",
 			"terser compress: reduce_vars/var_assign_5"
 		]
 	],
@@ -241,7 +240,6 @@ const BY_DESIGN = [
 			"terser compress: async/async_function_declaration",
 			"terser compress: drop-unused/issue_3192",
 			"swc minifier: fixture/issues/9238/input.js",
-			"swc minifier: fixture/issues/9460/strict-mode/input.js",
 			"swc minifier: fixture/issues/stylis/1/input.js",
 			"swc minifier: fixture/issues/stylis/2/input.js",
 			"swc minifier: pass-default/math-constant-folding/1/input.js",
@@ -458,14 +456,6 @@ const BY_DESIGN = [
 		[
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_assignment_optimization_edge_cases:441d72d5",
 			"oxc minifier: peephole/real_world_patterns.rs:test_assignment_optimization:441d72d5"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"The loop binding is uninitialized while the right side runs. Assigning to it throws before iteration.",
-		[
-			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_edge_cases:36b86207",
-			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_edge_cases:67dfa8bc"
 		]
 	],
 	[
@@ -857,7 +847,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
 			"terser compress: harmony/format_methods",
-			"terser compress: inline/dont_inline_funcs_into_default_param_2",
 			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope"
 		]
 	],
@@ -960,11 +949,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Both forms use 63 bytes. Putting zero first in the equality test saves two gzip bytes here.",
 		["swc minifier: fixture/projects/mootools/3/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Hoisting the function to join the log calls saves 2 gzip bytes at equal raw size.",
-		["swc minifier: fixture/issues/12182/receiver-sensitive/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1167,11 +1151,6 @@ const BY_DESIGN = [
 	],
 
 	[
-		"SWC_SMALLER",
-		"Moving the component assigned to ContextDemo.Provider changes the name visible to the JSX runtime.",
-		["swc minifier: fixture/next/54192/1/input.js"]
-	],
-	[
 		"OXC_SMALLER",
 		"The function declaration gives the function the name f. Assigning an anonymous function to r.f leaves its name empty.",
 		[
@@ -1238,16 +1217,10 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"swc runs a transform the case's own options leave off (`evaluate`, `side_effects`, `unused`, `inline` levels, `keep_fargs`, `if_return`, the target `ecma`, or any when the case sets none), so the gap is the options, not a missing transform",
-		["terser compress: sequences/unsafe_undefined"]
-	],
-	[
-		"SWC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
 			"terser compress: sequences/lift_sequences_4",
 			"terser compress: comparing/keep_comparisons",
-			"terser compress: harmony/object_rest_spread",
 			"terser compress: unicode/check_escape_style"
 		]
 	]

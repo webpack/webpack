@@ -158,7 +158,7 @@ globalThis.run=function(flag,register,fallback,loop,text,numerator,denominator){
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-globalThis.run=function(l,e,a,t,r,s,c){if(l)e(()=>{for(;t;)/a?/.test(r)})||a({value:s/c})};function check(l,e){let a=[];globalThis.run(l,()=>(a.push("register"),e),l=>a.push(l),!1,"",8,2),console.log(JSON.stringify(a))}check(!1,!1),check(!0,!1),check(!0,!0);
+function check(l,e){let a=[];globalThis.run(l,()=>(a.push("register"),e),l=>a.push(l),!1,"",8,2),console.log(JSON.stringify(a))}globalThis.run=function(l,e,a,t,r,s,c){if(l)e(()=>{for(;t;)/a?/.test(r)})||a({value:s/c})},check(!1,!1),check(!0,!1),check(!0,!0);
 ```
 
 ## prints {"mode":"copy"}: code

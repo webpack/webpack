@@ -176,7 +176,7 @@ function x(){}function y(){return"foo"}console.log(x()||true||y());console.log((
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!0),console.log(void 0),console.log("foo"),console.log(!1),console.log(void 0,"undefined",["foo"],3);function held(){return"held"}console.log("held","held",held());function written(){return"w"}console.log(written(),written()),written=1,console.log("a long string","a long string","a long string","a long string");
+function held(){return"held"}function written(){return"w"}console.log(!0),console.log(void 0),console.log("foo"),console.log(!1),console.log(void 0,"undefined",["foo"],3),console.log("held","held",held()),console.log(written(),written()),written=1,console.log("a long string","a long string","a long string","a long string");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -77,13 +77,13 @@ const options={key:42};console.log(options?.[null||"key"]);function read(object)
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
 
 ```
-console.log(42);function read(object){return object?.[console.log("key"),"key"]}console.log(read(null),read({key:7}));
+function read(object){return object?.[console.log("key"),"key"]}console.log(42),console.log(read(null),read({key:7}));
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":true}: code
 
 ```
-console.log(42);function read(o){return o?.[console.log("key"),"key"]}console.log(read(null),read({key:7}));
+function read(o){return o?.[console.log("key"),"key"]}console.log(42),console.log(read(null),read({key:7}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -109,7 +109,7 @@ Infinity=0;console.log(Infinity);NaN=0;console.log(NaN);undefined=0;console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-Infinity=0,console.log(Infinity),NaN=0,console.log(NaN),undefined=0,console.log(undefined);function parameter(Infinity){console.log(0)}parameter();function local(){return 0}console.log(local());
+function parameter(Infinity){console.log(0)}function local(){return 0}Infinity=0,console.log(Infinity),NaN=0,console.log(NaN),undefined=0,console.log(undefined),parameter(),console.log(local());
 ```
 
 ## prints {"mode":"copy"}: code

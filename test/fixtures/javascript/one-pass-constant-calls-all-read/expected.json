@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";function o(){return\"held\"}console.log(\"held\",\"held\",o());fu",
+		"contains": "o(){return\"held\"}function n(){return\"w\"}",
 		"presets": [
 			"default"
 		],

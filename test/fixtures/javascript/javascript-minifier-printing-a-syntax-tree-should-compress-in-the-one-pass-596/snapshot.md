@@ -119,7 +119,7 @@ console.log(function(x,y,z){return 123}());console.log(function(x,y,z){return z}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-console.log(123),console.log(void 0),console.log((a,6));function q(n){console.log(n)}console.log(function(n){return arguments.length}());
+function q(n){console.log(n)}console.log(123),console.log(void 0),console.log((a,6)),console.log(function(n){return arguments.length}());
 ```
 
 ## prints {"mode":"copy"}: code

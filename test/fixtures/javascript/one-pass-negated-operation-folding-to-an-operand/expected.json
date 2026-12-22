@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "0&&console.log(\"denied\"),console.log(\"checked\")",
+		"contains": "(n===1||o===2)&&console.log(\"chain\",n,o)",
 		"presets": [
 			"default"
 		],

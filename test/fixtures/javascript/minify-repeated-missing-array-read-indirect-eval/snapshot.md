@@ -58,7 +58,7 @@ take([][[]]);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(0,eval)("Array.prototype.toString=function(){return 'length'}");function take(value){console.log(value)}take([][[]]),take([][[]]);
+function take(value){console.log(value)}(0,eval)("Array.prototype.toString=function(){return 'length'}"),take([][[]]),take([][[]]);
 ```
 
 ## prints {"mode":"copy"}: code

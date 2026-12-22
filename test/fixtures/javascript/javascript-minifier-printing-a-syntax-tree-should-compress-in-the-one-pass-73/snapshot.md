@@ -102,7 +102,7 @@ function f(){g(this);return 1}x=f();function h(){g(arguments);return 1}y=h();fun
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":false}}: code
 
 ```
-x=function(){return g(this),1}(),y=function(){return g(arguments),1}(),z=function(){return g(new.target),1}();function m(){return g(m),1}w=m();
+function m(){return g(m),1}x=function(){return g(this),1}(),y=function(){return g(arguments),1}(),z=function(){return g(new.target),1}(),w=m();
 ```
 
 ## prints {"mode":"copy"}: code
