@@ -73,19 +73,19 @@ Array.prototype.__proto__={get answer(){console.log("prototype getter");return 1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function key(){console.log("key");return"answer"}Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}},[1,2][key()];
+Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}};function key(){console.log("key");return"answer"}[1,2][key()];
 ```
 
 ## prints {"mode":"minify","compress":{"pureGetters":false},"mangle":false}: code
 
 ```
-function key(){console.log("key");return"answer"}Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}},[1,2][key()];
+Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}};function key(){console.log("key");return"answer"}[1,2][key()];
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false}: code
 
 ```
-function key(){console.log("key");return"answer"}Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}},[1,2][key()];
+Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}};function key(){console.log("key");return"answer"}[1,2][key()];
 ```
 
 ## prints {"mode":"copy"}: code

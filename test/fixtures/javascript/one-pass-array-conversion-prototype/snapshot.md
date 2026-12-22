@@ -86,19 +86,19 @@ Array.prototype.__proto__={valueOf(){return 7}};function convert(flag){return[+[
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}Array.prototype.__proto__={valueOf:()=>7},console.log(JSON.stringify(convert(1)));
+Array.prototype.__proto__={valueOf:()=>7};function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function convert(l){return[+[l===1,null],-[l===1,null],+[0,l===1,1]]}Array.prototype.__proto__={valueOf:()=>7},console.log(JSON.stringify(convert(1)));
+Array.prototype.__proto__={valueOf:()=>7};function convert(l){return[+[l===1,null],-[l===1,null],+[0,l===1,1]]}console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"minify","compress":{"pureConversions":false},"mangle":false}: code
 
 ```
-function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}Array.prototype.__proto__={valueOf:()=>7},console.log(JSON.stringify(convert(1)));
+Array.prototype.__proto__={valueOf:()=>7};function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -63,7 +63,7 @@ Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].jo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x){return[+x,"a"].join("")}Array.prototype.join=function(){return"patched"},console.log(f(1));
+Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -114,7 +114,7 @@ function moved(){return x}function keep(){return x}function read(){return y}var 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-function n(){return 1}console.log(2,2,3),console.log(4,4),n=function(){return 5},console.log(n());
+console.log(2,2,3),console.log(4,4);function n(){return 1}n=function(){return 5},console.log(n());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

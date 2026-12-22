@@ -74,7 +74,7 @@ a=""*(x="s");b=""-(x+="s");function f(){var t=import("x");return new t}console.l
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){return new(import("x"))}a=""*(x="s"),b=""-(x+="s"),console.log(void g());
+a=""*(x="s"),b=""-(x+="s");function f(){return new(import("x"))}console.log(void g());
 ```
 
 ## prints {"mode":"copy"}: code

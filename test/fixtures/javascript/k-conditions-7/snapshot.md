@@ -188,13 +188,13 @@ x=[Math.pow(a,3),Math.pow(2,b),Math.pow(a,b),Math.pow(a+b,2)];x=-Math.pow(a,2);x
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-function f(Math){return Math.pow(a,2)}x=[a**3,2**b,Math.pow(a,b),(a+b)**2],x=-(a**2),x=(a**2).toFixed(),x=(-a)**2+2**-a+(a**2)**2,x=y*a**.5+a**1e-7,({valueOf:f})**2,x=Math.pow(2n,b),x=[8,2**.5,(-2)**3];
+x=[a**3,2**b,Math.pow(a,b),(a+b)**2],x=-(a**2),x=(a**2).toFixed(),x=(-a)**2+2**-a+(a**2)**2,x=y*a**.5+a**1e-7,({valueOf:f})**2,x=Math.pow(2n,b);function f(Math){return Math.pow(a,2)}x=[8,2**.5,(-2)**3];
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(Math){return Math.pow(a,2)}x=[Math.pow(a,3),Math.pow(2,b),Math.pow(a,b),Math.pow(a+b,2)],x=-Math.pow(a,2),x=Math.pow(a,2).toFixed(),x=Math.pow(-a,2)+Math.pow(2,-a)+Math.pow(Math.pow(a,2),2),x=y*Math.pow(a,.5)+Math.pow(a,1e-7),Math.pow({valueOf:f},2),x=Math.pow(2n,b),x=[Math.pow(2,3),Math.pow(2,.5),Math.pow(-2,3)];
+x=[Math.pow(a,3),Math.pow(2,b),Math.pow(a,b),Math.pow(a+b,2)],x=-Math.pow(a,2),x=Math.pow(a,2).toFixed(),x=Math.pow(-a,2)+Math.pow(2,-a)+Math.pow(Math.pow(a,2),2),x=y*Math.pow(a,.5)+Math.pow(a,1e-7),Math.pow({valueOf:f},2),x=Math.pow(2n,b);function f(Math){return Math.pow(a,2)}x=[Math.pow(2,3),Math.pow(2,.5),Math.pow(-2,3)];
 ```
 
 ## prints {"mode":"copy"}: code
