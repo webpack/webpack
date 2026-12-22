@@ -1,0 +1,40 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Paragraph"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Paragraph",
+					"nth": 0,
+					"do": "replaceWith",
+					"args": [
+						"changed"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Paragraph"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Paragraph",
+					"nth": 0,
+					"do": "replaceWith",
+					"args": [
+						"changed"
+					]
+				}
+			]
+		}
+	}
+]

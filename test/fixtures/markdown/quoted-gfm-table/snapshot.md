@@ -33,6 +33,38 @@ Root[0,24]
 > | 1 | 2 |
 ```
 
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["TableCell"],"exit":false,"at":[{"type":"TableCell","do":"insert","args":[{"Field":"children"}," a|b"]}]}}: code
+
+```
+> | a a\|b | b a\|b |
+> | --- | --- |
+> | 1 a\|b | 2 a\|b |
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["TableCell"],"exit":false,"at":[{"type":"TableCell","do":"insert","args":[{"Field":"children"}," a|b"]}]}}: visits
+
+```
+TableCell[3,4] !insert
+TableCell[5,6] !insert
+TableCell[19,20] !insert
+TableCell[21,22] !insert
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["TableRow"],"exit":false,"at":[{"type":"TableRow","do":"insert","args":[{"Field":"children"},"bad"]}]}}: code
+
+```
+> | a | b |
+> | --- | --- |
+> | 1 | 2 |
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["TableRow"],"exit":false,"at":[{"type":"TableRow","do":"insert","args":[{"Field":"children"},"bad"]}]}}: visits
+
+```
+TableRow[2,8] !insert: markdown syntax: replace the table to change its rows or cells
+TableRow[18,24] !insert: markdown syntax: replace the table to change its rows or cells
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -40,4 +72,22 @@ Root[0,24]
 > |-|-|
 > |1|2|
 
+```
+
+## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
+
+```
+Root[0,24]
+  children: Blockquote[0,24]
+    children: Table[2,24] value=","
+      children[0]: TableRow[2,8]
+        children[0]: TableCell[3,4]
+          children: Text[3,4] value="a"
+        children[1]: TableCell[5,6]
+          children: Text[5,6] value="b"
+      children[1]: TableRow[18,24]
+        children[0]: TableCell[19,20]
+          children: Text[19,20] value="1"
+        children[1]: TableCell[21,22]
+          children: Text[21,22] value="2"
 ```

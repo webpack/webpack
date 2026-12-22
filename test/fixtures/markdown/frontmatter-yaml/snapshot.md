@@ -36,13 +36,34 @@ title: hi
 # After
 ```
 
-## parses {"entry":"parseMarkdown","options":{"frontmatter":true}}: tree
+## prints {"mode":"beautify","frontmatter":true,"visit":{"types":["Frontmatter"],"exit":false,"at":[{"type":"Frontmatter","do":"setValue","args":[""]}]}}: code
 
 ```
-Root[0,27]
-  children[0]: Frontmatter[0,18] name="yaml" value="title: hi"
-  children[1]: Heading[19,27] value=1
-    children: Text[21,26] value="After"
+---
+---
+
+# After
+```
+
+## prints {"mode":"beautify","frontmatter":true,"visit":{"types":["Frontmatter"],"exit":false,"at":[{"type":"Frontmatter","do":"setValue","args":[""]}]}}: visits
+
+```
+Frontmatter[0,18] !setValue
+```
+
+## prints {"mode":"minify","frontmatter":true,"visit":{"types":["Frontmatter"],"exit":false,"at":[{"type":"Frontmatter","do":"setValue","args":[""]}]}}: code
+
+```
+---
+---
+
+# After
+```
+
+## prints {"mode":"minify","frontmatter":true,"visit":{"types":["Frontmatter"],"exit":false,"at":[{"type":"Frontmatter","do":"setValue","args":[""]}]}}: visits
+
+```
+Frontmatter[0,18] !setValue
 ```
 
 ## prints {"mode":"copy"}: code
@@ -54,4 +75,22 @@ title: hi
 
 # After
 
+```
+
+## parses {"entry":"parseMarkdown","options":{"frontmatter":true}}: tree
+
+```
+Root[0,27]
+  children[0]: Frontmatter[0,18] name="yaml" value="title: hi"
+  children[1]: Heading[19,27] value=1
+    children: Text[21,26] value="After"
+```
+
+## parses {"entry":"parseMarkdown","options":{"frontmatter":["yaml","toml","yaml"]}}: tree
+
+```
+Root[0,27]
+  children[0]: Frontmatter[0,18] name="yaml" value="title: hi"
+  children[1]: Heading[19,27] value=1
+    children: Text[21,26] value="After"
 ```

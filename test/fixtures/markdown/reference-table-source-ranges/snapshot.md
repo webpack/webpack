@@ -33,6 +33,23 @@ Root[0,77]
 > | [two](/second) | x |
 ```
 
+## prints {"mode":"copy","dialect":"gfm","visit":{"types":["Link","InlineCode"],"fields":["source"],"exit":false,"at":[{"type":"Link","do":"replaceText","args":["[changed](/next)"]}]}}: code
+
+```
+> | [changed](/next) | `a\\|b` |\r
+> | - | - |\r
+> | [changed](/next) | x |\r
+
+```
+
+## prints {"mode":"copy","dialect":"gfm","visit":{"types":["Link","InlineCode"],"fields":["source"],"exit":false,"at":[{"type":"Link","do":"replaceText","args":["[changed](/next)"]}]}}: visits
+
+```
+Link[4,25] source="[one](/first \"title\")" !replaceText
+InlineCode[28,34] source="`a\\|b`"
+Link[55,69] source="[two](/second)" !replaceText
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

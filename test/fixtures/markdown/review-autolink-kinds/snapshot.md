@@ -40,6 +40,206 @@ www.example.com
 WwW.example.com
 ```
 
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","index":0,"nth":0,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":1,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":2,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":3,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":4,"do":"setText","args":[{"Part":"url"},"www.example.com"]},{"type":"Link","index":0,"nth":5,"do":"setText","args":[{"Part":"url"},"WwW.example.com"]}]}}: code
+
+```
+[https://example.com/plain](http://https://example.com/plain)
+
+<a@example.com>
+
+[https://example.com/plain](http://https://example.com/plain)
+
+[a@example.com](a@example.com)
+
+[www.example.com](www.example.com)
+
+[WwW.example.com](WwW.example.com)
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","index":0,"nth":0,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":1,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":2,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":3,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":4,"do":"setText","args":[{"Part":"url"},"www.example.com"]},{"type":"Link","index":0,"nth":5,"do":"setText","args":[{"Part":"url"},"WwW.example.com"]}]}}: visits
+
+```
+Link[0,27] textOf:url="https://example.com/plain" !setText
+Link[29,44] textOf:url="a@example.com" !setText
+Link[46,71] textOf:url="https://example.com/plain" !setText
+Link[73,86] textOf:url="mailto:a@example.com" !setText
+Link[88,103] textOf:url="http://www.example.com" !setText
+Link[105,120] textOf:url="http://WwW.example.com" !setText
+```
+
+## prints {"mode":"beautify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"title"},"title"]}]}}: code
+
+```
+<https://example.com/plain>
+
+[a@example.com](mailto:a@example.com "title")
+
+https://example.com/plain
+
+a@example.com
+
+www.example.com
+
+WwW.example.com
+```
+
+## prints {"mode":"beautify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"title"},"title"]}]}}: visits
+
+```
+Link[0,27]
+Link[29,44] !setText
+```
+
+## prints {"mode":"beautify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"url"},"/next"]}]}}: code
+
+```
+<https://example.com/plain>
+
+[a@example.com](/next)
+
+https://example.com/plain
+
+a@example.com
+
+www.example.com
+
+WwW.example.com
+```
+
+## prints {"mode":"beautify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"url"},"/next"]}]}}: visits
+
+```
+Link[0,27]
+Link[29,44] !setText
+```
+
+## prints {"mode":"beautify","visit":{"types":["Text"],"exit":false,"at":[{"type":"Text","source":"a@","do":"setValue","args":["changed"]}]}}: code
+
+```
+<https://example.com/plain>
+
+[changed](mailto:a@example.com)
+
+https://example.com/plain
+
+changed
+
+www.example.com
+
+WwW.example.com
+```
+
+## prints {"mode":"beautify","visit":{"types":["Text"],"exit":false,"at":[{"type":"Text","source":"a@","do":"setValue","args":["changed"]}]}}: visits
+
+```
+Text[1,26]
+Text[30,43] !setValue
+Text[46,71]
+Text[73,86] !setValue
+Text[88,103]
+Text[105,120]
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","index":0,"nth":0,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":1,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":2,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":3,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":4,"do":"setText","args":[{"Part":"url"},"www.example.com"]},{"type":"Link","index":0,"nth":5,"do":"setText","args":[{"Part":"url"},"WwW.example.com"]}]}}: code
+
+```
+[https://example.com/plain](http://https://example.com/plain)
+
+<a@example.com>
+
+[https://example.com/plain](http://https://example.com/plain)
+
+[a@example.com](a@example.com)
+
+[www.example.com](www.example.com)
+
+[WwW.example.com](WwW.example.com)
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","index":0,"nth":0,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":1,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":2,"do":"setText","args":[{"Part":"url"},"http://https://example.com/plain"]},{"type":"Link","index":0,"nth":3,"do":"setText","args":[{"Part":"url"},"a@example.com"]},{"type":"Link","index":0,"nth":4,"do":"setText","args":[{"Part":"url"},"www.example.com"]},{"type":"Link","index":0,"nth":5,"do":"setText","args":[{"Part":"url"},"WwW.example.com"]}]}}: visits
+
+```
+Link[0,27] textOf:url="https://example.com/plain" !setText
+Link[29,44] textOf:url="a@example.com" !setText
+Link[46,71] textOf:url="https://example.com/plain" !setText
+Link[73,86] textOf:url="mailto:a@example.com" !setText
+Link[88,103] textOf:url="http://www.example.com" !setText
+Link[105,120] textOf:url="http://WwW.example.com" !setText
+```
+
+## prints {"mode":"minify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"title"},"title"]}]}}: code
+
+```
+<https://example.com/plain>
+
+[a@example.com](mailto:a@example.com "title")
+
+https://example.com/plain
+
+a@example.com
+
+www.example.com
+
+WwW.example.com
+```
+
+## prints {"mode":"minify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"title"},"title"]}]}}: visits
+
+```
+Link[0,27]
+Link[29,44] !setText
+```
+
+## prints {"mode":"minify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"url"},"/next"]}]}}: code
+
+```
+<https://example.com/plain>
+
+[a@example.com](/next)
+
+https://example.com/plain
+
+a@example.com
+
+www.example.com
+
+WwW.example.com
+```
+
+## prints {"mode":"minify","visit":{"types":["Link"],"exit":false,"at":[{"type":"Link","source":"<a@","do":"setText","args":[{"Part":"url"},"/next"]}]}}: visits
+
+```
+Link[0,27]
+Link[29,44] !setText
+```
+
+## prints {"mode":"minify","visit":{"types":["Text"],"exit":false,"at":[{"type":"Text","source":"a@","do":"setValue","args":["changed"]}]}}: code
+
+```
+<https://example.com/plain>
+
+[changed](mailto:a@example.com)
+
+https://example.com/plain
+
+changed
+
+www.example.com
+
+WwW.example.com
+```
+
+## prints {"mode":"minify","visit":{"types":["Text"],"exit":false,"at":[{"type":"Text","source":"a@","do":"setValue","args":["changed"]}]}}: visits
+
+```
+Text[1,26]
+Text[30,43] !setValue
+Text[46,71]
+Text[73,86] !setValue
+Text[88,103]
+Text[105,120]
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

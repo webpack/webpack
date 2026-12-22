@@ -22,6 +22,21 @@ Root[0,22]
 [old]: /target
 ```
 
+## prints {"mode":"beautify","visit":{"types":["LinkReference","Text"],"exit":false,"at":[{"type":"Text","source":"old","do":"setValue","args":["new"]}]}}: code
+
+```
+[new][old]
+
+[old]: /target
+```
+
+## prints {"mode":"beautify","visit":{"types":["LinkReference","Text"],"exit":false,"at":[{"type":"Text","source":"old","do":"setValue","args":["new"]}]}}: visits
+
+```
+LinkReference[0,5]
+Text[1,4] !setValue
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

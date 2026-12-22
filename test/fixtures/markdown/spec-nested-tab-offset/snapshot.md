@@ -45,3 +45,12 @@ BEFORE
 	 - baz
 
 ```
+
+## parses {"entry":"tokenize","pos":7}: tokens
+
+```
+length 894, sha256 d36dfd05cbacf11d
+enter:list-unordered[7,31] enter:list-item[7,31] enter:list-item-prefix[8,9] enter:list-item-marker[8,9] exit:list-item-marker[8,9] exit:list-item-prefix[8,9] enter:chunk-text[10,13] enter:data[10,13]
+…
+a[27,30] exit:data[27,30] exit:chunk-text[27,30] exit:list-item[25,31] exit:list-unordered[25,31] exit:list-item[17,31] exit:list-unordered[17,31] exit:list-item[7,31] exit:list-unordered[7,31] end=31
+```

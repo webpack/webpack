@@ -224,18 +224,39 @@ describe("Markdown syntax — invariants", () => {
 				}, 60000);
 			}
 			if (entry.sized !== undefined) {
-				it("does work in proportion to its size", () => {
-					const left = unexplainedScaling(() => {
-						/** @type {typeof invariantsFor | undefined} */
-						let fresh;
-						jest.isolateModules(() => {
-							fresh =
-								require("../../helpers/syntaxInvariants/markdown").invariantsFor;
-						});
-						return /** @type {typeof invariantsFor} */ (fresh)(parseOptions);
-					}, [entry]);
-					if (left !== null) expect(left).toEqual([]);
-				});
+				it.each(["print", "tokenize"])(
+					"does work in proportion to its size (%s)",
+					(work) => {
+						const left = unexplainedScaling(() => {
+							/** @type {typeof invariantsFor | undefined} */
+							let fresh;
+							/** @type {typeof parser | undefined} */
+							let own;
+							jest.isolateModules(() => {
+								fresh =
+									require("../../helpers/syntaxInvariants/markdown").invariantsFor;
+								own = require("webpack").markdown.syntax.parser;
+							});
+							const syntaxOf = /** @type {typeof invariantsFor} */ (fresh);
+							const loaded = syntaxOf(parseOptions);
+							if (work === "print") return loaded;
+							const { tokenize } = /** @type {typeof parser} */ (own);
+							// No print reads the tokens, so they are counted on their own.
+							return {
+								...loaded,
+								printers: (input) => [
+									{
+										...loaded.printers(input)[0],
+										name: "tokenize",
+										minify: (text) =>
+											String(tokenize(text, 0, { enter: () => {} }))
+									}
+								]
+							};
+						}, [entry]);
+						if (left !== null) expect(left).toEqual([]);
+					}
+				);
 			}
 			it("tokenizes", () => {
 				snapshotEntries(dir, [

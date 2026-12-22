@@ -24,6 +24,43 @@ Root[0,18]
 a`*x*`` ```y```
 ````
 
+## prints {"mode":"beautify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: code
+
+`````
+a``` ````y````
+`````
+
+## prints {"mode":"beautify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: visits
+
+```
+Emphasis[2,5] !remove
+```
+
+## prints {"mode":"minify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: code
+
+`````
+a``` ````y````
+`````
+
+## prints {"mode":"minify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: visits
+
+```
+Emphasis[2,5] !remove
+```
+
+## prints {"mode":"copy","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"replaceText","args":[""]}]}}: code
+
+`````
+a``` ````y````
+
+`````
+
+## prints {"mode":"copy","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"replaceText","args":[""]}]}}: visits
+
+```
+Emphasis[2,5] !replaceText
+```
+
 ## prints {"mode":"copy"}: code
 
 `````

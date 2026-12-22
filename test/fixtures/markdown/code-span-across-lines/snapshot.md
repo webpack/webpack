@@ -18,6 +18,13 @@ Root[0,10]
 `one two`
 ```
 
+## prints {"mode":"beautify","visit":{"types":["Root","InlineCode"],"exit":false,"at":[{"type":"Root","do":"setValue","args":["bad"]},{"type":"InlineCode","do":"setValue","args":[""]}]}}: visits
+
+```
+Root[0,10] !setValue: markdown syntax: this node has no editable value
+InlineCode[0,9] !setValue: markdown syntax: inline code needs a nonempty single line value
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

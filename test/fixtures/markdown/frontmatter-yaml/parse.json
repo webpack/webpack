@@ -1,1 +1,32 @@
-[{ "entry": "parseMarkdown", "options": { "frontmatter": true } }]
+[
+	{
+		"entry": "parseMarkdown",
+		"options": {
+			"frontmatter": true
+		}
+	},
+	{
+		"entry": "parseMarkdown",
+		"options": {
+			"frontmatter": [
+				"yaml",
+				"toml",
+				"yaml"
+			]
+		}
+	},
+	{
+		"entry": "parseMarkdown",
+		"options": {
+			"frontmatter": [
+				"nope"
+			]
+		}
+	},
+	{
+		"entry": "parseMarkdown",
+		"options": {
+			"frontmatter": "toml"
+		}
+	}
+]

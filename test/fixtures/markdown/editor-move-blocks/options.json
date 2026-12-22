@@ -1,0 +1,54 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Root",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						{
+							"node": "child:0"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "first",
+					"do": "replaceWith",
+					"args": [
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	}
+]

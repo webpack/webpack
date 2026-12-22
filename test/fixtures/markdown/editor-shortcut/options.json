@@ -6,5 +6,25 @@
 	{
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"LinkReference",
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"new"
+					]
+				}
+			]
+		}
 	}
 ]

@@ -1,0 +1,92 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Heading"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Heading",
+					"do": "setValue",
+					"args": [
+						7
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "setName",
+					"args": [
+						"bad"
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "insert",
+					"args": [
+						999,
+						"bad"
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						{
+							"node": "parent"
+						}
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "setValue",
+					"args": [
+						2
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Heading"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Heading",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "setext"
+						},
+						true
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "setValue",
+					"args": [
+						3
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "setext"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

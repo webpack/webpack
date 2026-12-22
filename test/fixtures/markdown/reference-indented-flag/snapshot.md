@@ -19,6 +19,18 @@ body
 ```
 ````
 
+## prints {"mode":"beautify","visit":{"types":["Code"],"exit":false,"at":[{"type":"Code","do":"setFlag","args":[{"Flag":"indented"},true]}]}}: code
+
+```
+    body
+```
+
+## prints {"mode":"beautify","visit":{"types":["Code"],"exit":false,"at":[{"type":"Code","do":"setFlag","args":[{"Flag":"indented"},true]}]}}: visits
+
+```
+Code[0,13] !setFlag
+```
+
 ## prints {"mode":"copy"}: code
 
 ````

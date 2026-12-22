@@ -32,3 +32,19 @@ Root[0,41]
 > [x]\r
 
 ```
+
+## prints {"mode":"copy","visit":{"types":["Definition"],"fields":["textOf:title","startOf:title","endOf:title"],"exit":false}}: code
+
+```
+> [x]: /url "first\r
+> second"\r
+>\r
+> [x]\r
+
+```
+
+## prints {"mode":"copy","visit":{"types":["Definition"],"fields":["textOf:title","startOf:title","endOf:title"],"exit":false}}: visits
+
+```
+Definition[2,31] textOf:title="first\r\nsecond" startOf:title=13 endOf:title=28
+```

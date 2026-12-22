@@ -1,0 +1,86 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Paragraph",
+				"Text"
+			],
+			"fields": [
+				"value",
+				"parent"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Paragraph",
+					"on": "exit",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						" **tail**"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Paragraph",
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Paragraph",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						" **tail**"
+					]
+				},
+				{
+					"type": "Paragraph",
+					"do": "skipChildren"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Paragraph",
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Paragraph",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						" **tail**"
+					]
+				},
+				{
+					"type": "Paragraph",
+					"do": "skipChildren"
+				}
+			]
+		}
+	}
+]

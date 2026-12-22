@@ -6,5 +6,55 @@
 	{
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"List",
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "List",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						"plain"
+					]
+				},
+				{
+					"type": "List",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						"- new"
+					]
+				},
+				{
+					"type": "Text",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"bad"
+					]
+				},
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"added"
+					]
+				}
+			]
+		}
 	}
 ]
