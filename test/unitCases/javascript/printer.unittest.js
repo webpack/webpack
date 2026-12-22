@@ -10,6 +10,11 @@ const supportsClassFields = require("../../helpers/supportsClassFields");
 // cspell:ignore AAAWA MAAH EAAI EAAIA EAAGC ACAA IAAYC EAAWC IAAIC CAAI IAAK EAAE
 // cspell:ignore endline, endcol, endpos, nlb, thedef, ymgsid, dgimsy, elta
 
+const {
+	behaviorOf,
+	runsModules
+} = require("../../helpers/syntaxInvariants/javascript");
+
 const vm = require("vm");
 const acorn = require("acorn");
 const { estree } = require("../../helpers/javascriptParse");
@@ -605,6 +610,9 @@ const expectGzipAtMost = (code, limit) => {
 	).toBeLessThanOrEqual(limit);
 };
 
+const BASE64 =
+	"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
 /**
  * Decodes the first generated line of a source map's mappings.
  * @param {string} mappings the map's `mappings`
@@ -633,7 +641,6 @@ const decodeLine = (mappings) => {
 	}
 	return segments;
 };
-
 
 describe("numeric results of retained helpers", () => {
 	it("should shorten comparisons without removing the retained helper call", () => {
@@ -5329,4 +5336,102 @@ describe("unread class names with retained frames", () => {
 			]);
 		}
 	);
+});
+
+describe("mangled-name frequency without property shorthand", () => {
+	(runsModules() ? it : it.skip)(
+		"should preserve exported arity and argument positions",
+		async () => {
+			const source = fixture(
+				"javascript",
+				"minify-frequency-without-shorthand"
+			);
+			const options = {
+				compress: { toplevel: true },
+				mangle: { reserved: ["$"] }
+			};
+			/**
+			 * @param {string} input a module exporting the logger
+			 * @returns {Promise<string>} the values its exported function logs
+			 */
+			const execute = async (input) => {
+				/** @type {string[]} */
+				const lines = [];
+				const context = vm.createContext({
+					console: {
+						/** @param {...number} values the logged arguments */
+						log(...values) {
+							lines.push(values.join(","));
+						}
+					}
+				});
+				const compiled = new vm.SourceTextModule(input, { context });
+				await compiled.link((specifier) => {
+					throw new Error(`Unexpected import: ${specifier}`);
+				});
+				await compiled.evaluate();
+				const namespace =
+					/** @type {{ logVariables: (...values: number[]) => void }} */ (
+						compiled.namespace
+					);
+				expect(namespace.logVariables.length).toBe(60);
+				namespace.logVariables(...Array.from({ length: 60 }, (_, i) => i));
+				return lines.join("\n");
+			};
+			const expected = Array.from({ length: 30 }, (_, i) => i).join(",");
+			expect(await execute(source)).toBe(expected);
+			const { code } = minifyOnePass(source, options);
+			expect(await execute(code)).toBe(expected);
+			expect(await execute(minifyOnePass(code, options).code)).toBe(expected);
+		}
+	);
+	it("should exclude original parameter spellings when shorthand is disabled", () => {
+		const source = fixture("javascript", "minify-frequency-without-shorthand");
+		const options = {
+			compress: { toplevel: true },
+			mangle: { reserved: ["$"] }
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 153);
+		expect(
+			minifyOnePass(source, {
+				...options,
+				source: "parameters.js",
+				content: source
+			}).code
+		).toBe(code);
+	});
+	it("should retain shorthand property keys, defaults, rest and proto data properties", () => {
+		const source = fixture(
+			"javascript",
+			"minify-frequency-without-shorthand-guards"
+		);
+		const expected = runProgram(source);
+		expect(expected).toContain("property,__proto__|3|true|7|3|7|9");
+		expect(expected).toContain("originalValue 4");
+		expect(expected).toContain("wide property,__proto__ 7");
+		for (const shorthand of [false, true]) {
+			const options = {
+				compress: { ecma: 2020 },
+				mangle: true,
+				ecma: 2020,
+				format: { shorthand }
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "properties.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
 });

@@ -964,11 +964,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Only the short names differ. At equal raw size, the rival saves 1 gzip byte.",
-		["swc minifier: fixture/issues/9650/input.js"]
-	],
-	[
-		"SWC_SMALLER",
 		"Reversing the strict comparisons with false saves 1 gzip byte at equal raw size.",
 		["swc minifier: fixture/projects/jquery/5/input.js"]
 	],
