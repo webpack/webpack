@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix minified inlined arguments, functions, captured names, labels, `?.`, `if`s.
+Fix minified inlined arguments, functions, names, labels, `?.`, `||` and `if`s.
