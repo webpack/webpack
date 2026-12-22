@@ -10,10 +10,10 @@ const path = require("path");
 
 /**
  * A syntax core's step object, `const parseSteps = {`, holds the functions the
- * parser installs into it as it loads, `parseSteps.setEnd = setEnd;`, so the
+ * parser installs into it as it loads, `parseSteps.makeAttr = makeAttr;`, so the
  * core never requires the parser. Compiled, as Rust links a function by name:
- * the installing file exports each step as `parseSteps$setEnd`, a file reading
- * `parseSteps.setEnd` requires that export instead, and the install is blanked.
+ * the installing file exports each step as `parseSteps$makeAttr`, a file reading
+ * `parseSteps.makeAttr` requires that export instead, and the install is blanked.
  * Each rewrite keeps every offset and line: what it adds goes after the code.
  */
 
@@ -21,7 +21,7 @@ const path = require("path");
 // editing and walking steps are installed by files a parse never runs.
 const STEP_OBJECT_REGEXP = /^const (parseSteps) = \{$/gm;
 
-// An install, alone on its line: `parseSteps.setEnd = setEnd;`.
+// An install, alone on its line: `parseSteps.makeAttr = makeAttr;`.
 const INSTALL_REGEXP =
 	/^[ \t]*([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*) = ([A-Za-z_$][\w$]*);[ \t]*$/gm;
 
