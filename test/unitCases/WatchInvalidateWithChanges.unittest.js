@@ -664,4 +664,44 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 		});
 		compiler.watch({ aggregateTimeout: 50 }, () => {});
 	}, 10000);
+
+	it("should keep a report the error handler makes for its own build", (done) => {
+		const { compiler, context, readMain } = createCompiler(
+			"invalidate-report-from-error-handler",
+			{
+				"index.js": 'module.exports = require("./a");',
+				"a.js": 'module.exports = "a-before";'
+			}
+		);
+		let failed = false;
+		compiler.hooks.done.tapAsync("Test", (stats, callback) => {
+			if (failed) return callback();
+			failed = true;
+			callback(new Error("done hook failed"));
+		});
+		// a slow cache start keeps the handler's report waiting
+		compiler.cache.hooks.endIdle.tapAsync("Test", (callback) => {
+			setTimeout(callback, 100);
+		});
+		let reported = false;
+		compiler.watch({ aggregateTimeout: 50 }, (err) => {
+			if (!err || reported) return;
+			reported = true;
+			const file = path.join(context, "a.js");
+			fs.writeFileSync(file, 'module.exports = "a-after";');
+			watchingOf(compiler).invalidateWithChangesAndRemovals(
+				new Set([file]),
+				undefined,
+				(err) => {
+					try {
+						expect(err).toBeFalsy();
+						expect(readMain()).toContain("a-after");
+					} catch (error) {
+						return compiler.close(() => done(/** @type {Error} */ (error)));
+					}
+					compiler.close(done);
+				}
+			);
+		});
+	}, 10000);
 });
