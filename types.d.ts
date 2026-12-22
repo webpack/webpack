@@ -26315,7 +26315,8 @@ declare class ModuleExternalInitFragment extends InitFragment<ChunkRenderContext
 		imported: Imported,
 		ident?: string,
 		dependencyMeta?: ImportDependencyMeta,
-		hashFunction?: string | typeof Hash
+		hashFunction?: string | typeof Hash,
+		position?: number
 	);
 
 	/**

@@ -1,8 +1,8 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`ConfigCacheTestCases library render-order-issue render-order-issue should compile 1`] = `
-"import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
-import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+"import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
 /******/ var __webpack_modules__ = ({
 
 /***/ \\"./bar.js\\"
@@ -115,8 +115,8 @@ __WEBPACK_EXTERNAL_MODULE_externals1_v__;
 `;
 
 exports[`ConfigCacheTestCases library render-order-issue render-order-issue should compile 2`] = `
-"import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
-import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+"import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
 /******/ var __webpack_modules__ = ({
 
 /***/ \\"./bar.js\\"
@@ -229,8 +229,8 @@ __WEBPACK_EXTERNAL_MODULE_externals1_v__;
 `;
 
 exports[`ConfigCacheTestCases library render-order-issue render-order-issue should pre-compile to fill disk cache (1st) 1`] = `
-"import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
-import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+"import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
 /******/ var __webpack_modules__ = ({
 
 /***/ \\"./bar.js\\"
@@ -343,8 +343,8 @@ __WEBPACK_EXTERNAL_MODULE_externals1_v__;
 `;
 
 exports[`ConfigCacheTestCases library render-order-issue render-order-issue should pre-compile to fill disk cache (2nd) 1`] = `
-"import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
-import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+"import { v as __WEBPACK_EXTERNAL_MODULE_externals1_v__ } from \\"externals1\\";
+import { v as __WEBPACK_EXTERNAL_MODULE_externals0_v__ } from \\"externals0\\";
 /******/ var __webpack_modules__ = ({
 
 /***/ \\"./bar.js\\"
