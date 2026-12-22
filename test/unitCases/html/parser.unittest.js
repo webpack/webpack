@@ -276,6 +276,36 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		compressionPlugin
 	} = require("../../../lib/html/syntax");
 
+	it("keeps ordinals stable across id reuse and the next print", () => {
+		const input = fixture(
+			"html",
+			"source-processor-a-run-inside-a-run-streamed-outer"
+		);
+		/** @type {number[]} */
+		const ordinals = [];
+		// The div is entered before the first flush and exits after it.
+		// The following em can reuse its id but must have its own ordinal.
+		const processor = new SourceProcessor().use({
+			[NodeType.Element]: {
+				enter: (path) => {
+					if (path.name() === "div" || path.name() === "em") {
+						ordinals.push(path.ordinal());
+					}
+				},
+				exit: (path) => {
+					if (path.name() === "div") ordinals.push(path.ordinal());
+				}
+			}
+		});
+		processor.process(input);
+		const streamed = ordinals.splice(0);
+		expect(streamed).toHaveLength(3);
+		expect(streamed[1]).toBe(streamed[0]);
+		expect(streamed[2]).toBeGreaterThan(streamed[0]);
+		processor.process(input, { mode: "minify" });
+		expect(ordinals).toEqual(streamed);
+	});
+
 	it("runs a walk a visitor starts on a tree of its own, and the outer walk goes on", () => {
 		/** @type {string[]} */
 		const outer = [];

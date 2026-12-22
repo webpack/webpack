@@ -161,16 +161,30 @@ const FIXTURES = [
  * @returns {void}
  */
 export default (bench) => {
-	// The compression visitor removes alternating siblings from one wide parent.
-	const comments = `<main>${"<i>x</i><!-- drop -->".repeat(8000)}</main>`;
-	bench.add(
-		'unit benchmark "html-printer-unit", minify with compression (sibling comments)',
-		() => {
-			new SourceProcessor()
-				.use(compressionPlugin)
-				.process(comments, { mode: "minify" });
-		}
-	);
+	// Wide sibling lists and disjoint ranges that must stay as written.
+	for (const [name, source] of [
+		[
+			"sibling comments",
+			`<main>${"<i>x</i><!-- drop -->".repeat(8000)}</main>`
+		],
+		[
+			"table sections",
+			`<table>${"<tbody><tr><td>a</td></tr></tbody>".repeat(5000)}</table>`
+		],
+		[
+			"noscript conflicts",
+			`<body>${'<noscript><!-- </noscript> --><p title="a">x</p></noscript><i id="b">y</i>'.repeat(700)}`
+		]
+	]) {
+		bench.add(
+			`unit benchmark "html-printer-unit", minify with compression (${name})`,
+			() => {
+				new SourceProcessor()
+					.use(compressionPlugin)
+					.process(source, { mode: "minify" });
+			}
+		);
+	}
 
 	for (const [name, source, options] of FIXTURES) {
 		bench.add(`unit benchmark "html-printer-unit", walk (${name})`, () => {
