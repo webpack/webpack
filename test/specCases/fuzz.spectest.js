@@ -295,14 +295,6 @@ const MARKDOWN_PIECES = [
 ];
 
 /**
- * @param {string} source a generated document
- * @returns {boolean} whether blank lines inside an unclosed HTML comment end it
- */
-const endsInOpenComment = (source) =>
-	/[\r\n][ \t]*$/.test(source) &&
-	source.lastIndexOf("<!--") > source.lastIndexOf("-->");
-
-/**
  * Whether printing a stylesheet keeps input both productions reject as a
  * `NodeType.Raw` node, which exists only while printing.
  * @param {string} source a generated stylesheet
@@ -346,6 +338,12 @@ describe("fuzz css", () => {
 					presets: ["default"],
 					when: holdsRaw,
 					why: "input both productions reject is kept as a `NodeType.Raw` node and printed as authored, escape included (lib/css/syntax-parser.js:3517-3522), as the fixtures/css/css-syntax-minify-keeps-input-the-grammar-rejects-* fixtures file; this skips escape respellings for a whole source holding a Raw node, and a source without one stays fully checked"
+				},
+				{
+					relation: "meaning",
+					contains: '["Semicolon ;"]]',
+					presets: ["beautify"],
+					why: "laying out a `{}` value writes a terminator after its last declaration, as fixtures/css/css-syntax-minify-input-that-once-threw-prints-a-rule-whose-value-holds-a-block files"
 				}
 			]
 		});
@@ -372,17 +370,6 @@ describe("fuzz markdown", () => {
 					relation,
 					contains: '"type": "html"',
 					why: "an HTML block ending the document keeps its final newline, which an open element can hold as text (docs/syntax.md), and cut out on its own every block ends one"
-				})),
-				{
-					relation: "idempotence",
-					contains: "\\=",
-					why: "printing its own output escapes a `=` after an escape, which says the same"
-				},
-				...["idempotence", "meaning"].map((relation) => ({
-					relation,
-					contains: "",
-					when: endsInOpenComment,
-					why: "an open defect: the print of `- <!--` drops one of the blank lines ending the document; remove this entry with its fix"
 				}))
 			]
 		});

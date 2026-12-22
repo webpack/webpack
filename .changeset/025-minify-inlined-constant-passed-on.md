@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep a minified call that passes on an argument already inlined as a constant.
+Fix invalid, changed or unstable JavaScript, CSS, HTML and Markdown output that fuzzing found.

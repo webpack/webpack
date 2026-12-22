@@ -15,7 +15,7 @@ Root[0,32]
 ## prints {"mode":"beautify"}: code
 
 ````
-    foo	baz		bim\r
+    foo	baz		bim
 
 ```js
 x\r

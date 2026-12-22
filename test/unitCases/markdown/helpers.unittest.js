@@ -83,9 +83,10 @@ const unusedReference = () => {
 /**
  * Provide parser and HTML differences without loading ESM reference packages.
  * @param {(source: string) => boolean} parserMismatch which inputs fail parsing
+ * @param {boolean=} confirmed whether commonmark.js reads each input as webpack does
  * @returns {MarkdownReference} the complete controlled reference
  */
-const controlledReference = (parserMismatch) => {
+const controlledReference = (parserMismatch, confirmed = false) => {
 	/** @type {import("mdast").Root} */
 	const tree = { type: "root", children: [] };
 	/** @type {MarkdownReference} */
@@ -96,6 +97,7 @@ const controlledReference = (parserMismatch) => {
 		renderProfile: unusedReference,
 		renderPublished: unusedReference,
 		canonicalHtml: unusedReference,
+		confirms: () => confirmed,
 		compare: (source) => ({
 			tree,
 			html: source,
@@ -239,6 +241,15 @@ testFuzz("Markdown fuzz-control helpers", () => {
 						"Replay: FUZZ_SEED=7 FUZZ_RUNS=50 FUZZ_FINDINGS=2 yarn test:fuzz --testNamePattern=commonmark"
 					);
 				}
+			});
+		});
+	});
+
+	it("reports no parser difference commonmark.js confirms", () => {
+		withFuzzEnvironment(() => {
+			withTinyCorpus(({ fuzzMarkdown }) => {
+				const reference = controlledReference(() => true, true);
+				expect(() => fuzzMarkdown(reference, "commonmark")).not.toThrow();
 			});
 		});
 	});

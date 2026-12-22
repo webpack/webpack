@@ -19,7 +19,7 @@ Root[0,149]
 ## prints {"mode":"beautify"}: code
 
 ```
-    code\r
+    code
 
 paragraph
 ```
