@@ -1213,6 +1213,31 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it("keeps a synchronous RPC call waiting past the last answer's late wake-up", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const notify = jest.spyOn(Atomics, "notify");
+			const pause = new Int32Array(new SharedArrayBuffer(4));
+			try {
+				const result = await pool.runJob(TARGET, "rpcSync", [2, 3], {
+					rpc: (method, args) => {
+						if (notify.mock.calls.length !== 0) {
+							// by now the thread waits for this answer on the same buffer
+							Atomics.wait(pause, 0, 0, 100);
+							Atomics.notify(notify.mock.calls[0][0], 0);
+							Atomics.wait(pause, 0, 0, 100);
+						}
+						return (
+							/** @type {number} */ (args[0]) + /** @type {number} */ (args[1])
+						);
+					}
+				});
+				expect(result).toEqual([5, 6]);
+			} finally {
+				notify.mockRestore();
+				await pool.end();
+			}
+		});
+
 		it("answers synchronous RPC calls inline", async () => {
 			const pool = createPool({ max: 0 });
 			expect(
