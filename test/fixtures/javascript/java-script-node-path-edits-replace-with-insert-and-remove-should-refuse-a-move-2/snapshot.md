@@ -46,3 +46,10 @@ Identifier[5,5] source=""
 /Identifier
 /CallExpression !insert
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","source":"f(g(a))","do":"insert","args":[{"Field":"arguments"},{"node":"self"},{"node":"arguments"}]}]}}: visits
+
+```
+CallExpression[0,7] !insert: javascript syntax: a CallExpression cannot be put inside itself
+CallExpression[2,6]
+```

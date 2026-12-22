@@ -1,0 +1,33 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"AssignmentExpression",
+				"Identifier"
+			],
+			"fields": [
+				"name"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "AssignmentExpression",
+					"do": "replaceWith",
+					"args": [
+						{
+							"node": "ancestor:1 body:1 expression elements:0"
+						},
+						{
+							"node": "left"
+						}
+					]
+				}
+			]
+		}
+	}
+]

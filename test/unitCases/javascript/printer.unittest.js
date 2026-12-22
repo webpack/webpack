@@ -1,8 +1,36 @@
 "use strict";
 
+const vm = require("vm");
+const acorn = require("acorn");
+const {
+	analyzeMinifierTree
+} = require("../../../lib/javascript/ScopeAnalyzer");
+const jsMinify = require("../../../lib/javascript/js-minify");
+const {
+	SourceProcessor,
+	printer: { createUnicode }
+} = require("../../../lib/javascript/syntax");
+const {
+	Field,
+	NodeType,
+	SyntaxTree,
+	isWalkingSyntaxTree,
+	parseProgram,
+	parsedTree,
+	readParsedTree,
+	walkSyntaxTree
+} = require("../../../lib/javascript/syntax-parser");
+const {
+	distinct
+} = require("../../fixtures/javascript/minify-number-spelling-reuse/fixture");
 const { fixture } = require("../../helpers/fixture");
-const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining");
+const { estree } = require("../../helpers/javascriptParse");
 const supportsClassFields = require("../../helpers/supportsClassFields");
+const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining");
+const {
+	behaviorOf,
+	runsModules
+} = require("../../helpers/syntaxInvariants/javascript");
 
 // cspell:ignore binop, fnames, propmangle, fargs, domprops, argnames, nondeferred, loopcontrol, Defun, defun, NOINLINE, Funarg, unmangleable, Unmangleable, thedef, funs
 // cspell:ignore fnames effectful microfront bazbaz unshadowed
@@ -10,17 +38,29 @@ const supportsClassFields = require("../../helpers/supportsClassFields");
 // cspell:ignore AAAWA MAAH EAAI EAAIA EAAGC ACAA IAAYC EAAWC IAAIC CAAI IAAK EAAE
 // cspell:ignore endline, endcol, endpos, nlb, thedef, ymgsid, dgimsy, elta
 
-const {
-	behaviorOf,
-	runsModules
-} = require("../../helpers/syntaxInvariants/javascript");
+/** @import { EstreeInput, JavascriptProcessOptions, SyntaxTree as Tree } from "../../../lib/javascript/syntax-parser.js" */
+/** @typedef {JavascriptProcessOptions} ProcessOptions */
 
-const vm = require("vm");
-const acorn = require("acorn");
-const { estree } = require("../../helpers/javascriptParse");
-const { createUnicode } = require("../../../lib/javascript/syntax").printer;
-/** @typedef {import("../../../lib/javascript/syntax-parser").JavascriptProcessOptions} ProcessOptions */
-/** @typedef {import("../../../lib/javascript/syntax-parser").EstreeInput} EstreeInput */
+const TREE = "javascript-minifier-printing-a-syntax-tree-should-";
+const MANGLING = "javascript-minifier-mangling-a-syntax-tree-should-";
+const PRINTING = "javascript-source-processor-printing-should-";
+
+/**
+ * @param {string} name a JavaScript fixture
+ * @returns {string} its source
+ */
+const js = (name) => fixture("javascript", name);
+
+/**
+ * @param {string} source the source
+ * @param {JavascriptProcessOptions=} options its process options
+ * @param {InstanceType<typeof SourceProcessor>=} processor the processor printing it
+ * @returns {string} the minified code
+ */
+const minify = (source, options, processor = new SourceProcessor()) =>
+	/** @type {string} */ (
+		processor.process(source, { ...options, mode: "minify" }).code
+	);
 
 /**
  * The one-pass minify: one JavaScript `SourceProcessor` run.
@@ -28,12 +68,10 @@ const { createUnicode } = require("../../../lib/javascript/syntax").printer;
  * @param {ProcessOptions & { mode?: "minify" | "beautify" } & Partial<import("../../../lib/util/SourceProcessor").SourceMapOptions>} options its process options and optional source map input
  * @returns {{ code: string }} the minified code
  */
-const minifyOnePass = (source, options) => {
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
-	return /** @type {{ code: string }} */ (
+const minifyOnePass = (source, options) =>
+	/** @type {{ code: string }} */ (
 		new SourceProcessor().process(source, { mode: "minify", ...options })
 	);
-};
 
 /**
  * @param {string} code a program
@@ -58,19 +96,6 @@ const runProgram = (code) => {
 };
 
 describe("syntax-printer", () => {
-	it("should preserve numeric spellings after many distinct literals", () => {
-		const {
-			distinct
-		} = require("../../fixtures/javascript/minify-number-spelling-reuse/fixture");
-		const options = { compress: false, mangle: false };
-		const source = fixture("javascript", "minify-number-spelling-reuse");
-		const before = minifyOnePass(source, options).code;
-		const large = distinct(17000);
-		const printed = minifyOnePass(large, options).code;
-		expect(runProgram(printed)).toBe(runProgram(large));
-		expect(minifyOnePass(source, options).code).toBe(before);
-	});
-
 	it("should take time in proportion to the length of a number list", () => {
 		const {
 			list
@@ -115,12 +140,13 @@ describe("syntax-printer", () => {
 		expect(disagreements).toEqual([]);
 		for (const text of ["a\u{1F600}b", "\uD83D", "\uDE00x", "x\uD83D\uDE00"]) {
 			for (let i = 0; i < text.length; i++) {
-				expect(ours.getFullChar(text, i)).toBe(
-					terserUnicode.get_full_char(text, i)
-				);
-				expect(ours.getFullCharCode(text, i)).toBe(
+				expect([
+					ours.getFullChar(text, i),
+					ours.getFullCharCode(text, i)
+				]).toEqual([
+					terserUnicode.get_full_char(text, i),
 					terserUnicode.get_full_char_code(text, i)
-				);
+				]);
 			}
 		}
 		for (const name of ["a", "$_9", "9a", "a-b", "é", ""]) {
@@ -128,44 +154,37 @@ describe("syntax-printer", () => {
 				terserUnicode.is_basic_identifier_string(name)
 			);
 		}
-		// What the printer asks of a name: any engine's, or Unicode 8's alone.
-		expect(
-			["a", "$", "\u200c", "é", "-", "\u{1E900}", "😀"].map(
-				ours.isIdentifierCharacter
-			)
-		).toEqual([true, true, true, true, false, true, false]);
-		expect(
-			[
-				["a", false],
-				["", false],
-				["9a", false],
-				["a\uD800", false],
-				["a\uD800", true],
-				["\u{1E900}x", true],
-				["é\u{1D7CE}", true],
-				["\u{10000}\u{1E900}", true],
-				["a-b", true]
-			].map(([name, allowSurrogates]) =>
-				ours.isIdentifierString(
-					/** @type {string} */ (name),
-					/** @type {boolean} */ (allowSurrogates)
-				)
-			)
-		).toEqual([true, false, false, false, false, false, true, false, false]);
 	});
-});
 
-const {
-	analyzeMinifierTree
-} = require("../../../lib/javascript/ScopeAnalyzer");
-const {
-	Field,
-	NodeType,
-	SyntaxTree,
-	readParsedTree
-} = require("../../../lib/javascript/syntax-parser");
+	// What the printer asks of a name: any engine's, or Unicode 8's alone.
+	it("should read a name as any engine's, or Unicode 8's alone", () => {
+		const { isIdentifierCharacter, isIdentifierString } = createUnicode();
+		const characters = ["a", "$", "\u200c", "é", "-", "\u{1E900}", "😀"];
+		expect(
+			characters.filter((character) => !isIdentifierCharacter(character))
+		).toEqual(["-", "😀"]);
+		for (const [
+			name,
+			allowSurrogates,
+			expected
+		] of /** @type {[string, boolean, boolean][]} */ ([
+			["a", false, true],
+			["", false, false],
+			["9a", false, false],
+			["a\uD800", false, false],
+			["a\uD800", true, false],
+			["\u{1E900}x", true, false],
+			["é\u{1D7CE}", true, true],
+			["\u{10000}\u{1E900}", true, false],
+			["a-b", true, false]
+		])) {
+			expect([name, isIdentifierString(name, allowSurrogates)]).toEqual([
+				name,
+				expected
+			]);
+		}
+	});
 
-describe("JavaScript minifier printing a SyntaxTree", () => {
 	/**
 	 * @param {string} source a regexp's source
 	 * @returns {boolean} whether this engine compiles it, which decides what the minifier folds
@@ -185,276 +204,176 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	it.each([
 		[
 			"a source with duplicate group names",
-			"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-706",
+			"compress-in-the-one-pass-706",
 			reads(duplicated) ? `"${duplicated}"` : `/${duplicated}/.source`
 		],
 		[
 			"a regexp with duplicate group names",
-			"javascript-minifier-printing-a-syntax-tree-should-fold-literals-26",
+			"fold-literals-26",
 			reads(duplicated) ? `"/${duplicated}/"` : `""+/${duplicated}/`
 		],
 		[
 			"a source with 32768 groups",
-			"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-748",
+			"compress-in-the-one-pass-748",
 			reads(groups)
 				? `"${groups}/${groups}/"`
 				: `/${groups}/.source+/${groups}/`
 		]
 	])("folds %s only where this engine reads it", (_, name, folded) => {
-		const { code } = minifyOnePass(fixture("javascript", name), {
-			compress: { toplevel: false },
-			mangle: { toplevel: false }
-		});
-		expect(code).toBe(`function f(){return${folded}}`);
-	});
-
-	it("should forget what the last one-pass print found", () => {
-		const source = fixture(
-			"javascript",
-			"javascript-minifier-printing-a-syntax-tree-should-forget-what-the-last-one-pass"
-		);
-		const unmangled = () =>
-			minifyOnePass(source, { compress: {}, mangle: false }).code;
-		const first = unmangled();
-		minifyOnePass(source, {
-			compress: { side_effects: false },
-			mangle: {}
-		});
-		expect(unmangled()).toBe(first);
-		expect(first).toMatchSnapshot();
-	});
-
-	it("should forget the labels the last one-pass print dropped", () => {
-		const options = {
-			compress: {},
-			mangle: false,
-			format: { comments: "some" }
-		};
-		minifyOnePass(
-			fixture(
-				"javascript",
-				"javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped"
-			),
-			options
-		);
-		// The same nodes again, the comment keeping the inner label this time.
 		expect(
-			minifyOnePass(
-				fixture(
-					"javascript",
-					"javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped-2"
-				),
-				options
-			).code
-		).toBe("a();/*! keep */inner:b();");
+			minify(js(TREE + name), {
+				compress: { toplevel: false },
+				mangle: { toplevel: false }
+			})
+		).toBe(`function f(){return${folded}}`);
 	});
 });
 
-describe("JavaScript SourceProcessor printing", () => {
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+describe("a print after another", () => {
+	it("should preserve numeric spellings after many distinct literals", () => {
+		const options = { compress: false, mangle: false };
+		const source = js("minify-number-spelling-reuse");
+		const before = minify(source, options);
+		const large = distinct(17000);
+		expect(runProgram(minify(large, options))).toBe(runProgram(large));
+		expect(minify(source, options)).toBe(before);
+	});
 
+	it("should forget what the last one found, and the labels it dropped", () => {
+		const source = js(`${TREE}forget-what-the-last-one-pass`);
+		const options = { compress: {}, mangle: false };
+		const first = minify(source, options);
+		minify(source, { compress: { side_effects: false }, mangle: {} });
+		expect(minify(source, options)).toBe(first);
+
+		const labels = `${TREE}forget-the-labels-the-last-print-dropped`;
+		const commented = { ...options, format: { comments: "some" } };
+		minify(js(labels), commented);
+		// The same nodes again, the comment keeping the inner label this time.
+		expect(minify(js(`${labels}-2`), commented)).toBe(
+			"a();/*! keep */inner:b();"
+		);
+	});
+
+	it("should print anew with a processor whose last source did not parse", () => {
+		const name = `${PRINTING}print-one-source-after-another-and`;
+		const processor = new SourceProcessor();
+		expect(minify(js(name), {}, processor)).toBe("a(1);");
+		expect(() => minify(js(`${name}-a`), {}, processor)).toThrow(
+			/Unexpected token/
+		);
+		expect(minify(js(`${name}-2`), {}, processor)).toBe("let x=[1,2];");
+	});
+
+	it("should print anew after a print a name counter ended", () => {
+		const source = js("minify-committed-aggregate-calls");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const nthIdentifier = {
+			get() {
+				throw new Error("pending trim counter failure");
+			},
+			reset() {},
+			consider() {},
+			sort() {}
+		};
+		const pending = js("minify-committed-aggregate-calls-pending");
+		// What the ended print found is reset by the next one, compressing or not.
+		for (const next of [options, { compress: false, mangle: {} }]) {
+			const expected = minify(source, next);
+			const processor = new SourceProcessor();
+			expect(() =>
+				minify(pending, { ...options, mangle: { nthIdentifier } }, processor)
+			).toThrow("pending trim counter failure");
+			expect(minify(source, next, processor)).toBe(expected);
+		}
+	});
+});
+
+describe("a print something else reads", () => {
 	it("should refuse a walk a visitor starts while another runs", () => {
-		const {
-			parsedTree,
-			walkSyntaxTree
-		} = require("../../../lib/javascript/syntax-parser");
+		const source = js(`${PRINTING}refuse-a-walk-a-visitor-starts`);
 		expect(() =>
 			new SourceProcessor()
-				.use({
-					[NodeType.CallExpression]: (path) => {
-						walkSyntaxTree(
-							/** @type {import("../../../lib/javascript/syntax-parser").SyntaxTree} */ (
-								parsedTree()
-							),
-							path.node,
-							fixture(
-								"javascript",
-								"javascript-source-processor-printing-should-refuse-a-walk-a-visitor-starts"
-							),
-							[],
-							undefined
-						);
-					}
+				.use([NodeType.CallExpression], (path) => {
+					const tree = /** @type {Tree} */ (parsedTree());
+					walkSyntaxTree(tree, path.node, source, [], undefined);
 				})
-				.process(
-					fixture(
-						"javascript",
-						"javascript-source-processor-printing-should-refuse-a-walk-a-visitor-starts"
-					),
-					{}
-				)
+				.process(source, {})
 		).toThrow("process() is already running");
 	});
 
-	it("should print one source after another, and a source anew after a parse error", () => {
-		const processor = new SourceProcessor();
-		expect(
-			processor.process(
-				fixture(
-					"javascript",
-					"javascript-source-processor-printing-should-print-one-source-after-another-and"
-				),
-				{ mode: "minify" }
-			).code
-		).toMatchSnapshot();
-		expect(() =>
-			processor.process(
-				fixture(
-					"javascript",
-					"javascript-source-processor-printing-should-print-one-source-after-another-and-a"
-				),
-				{ mode: "minify" }
-			)
-		).toThrow(/Unexpected token/);
-		expect(
-			processor.process(
-				fixture(
-					"javascript",
-					"javascript-source-processor-printing-should-print-one-source-after-another-and-2"
-				),
-				{ mode: "minify" }
-			).code
-		).toMatchSnapshot();
-	});
-});
-
-describe("JavaScript minifier mangling a SyntaxTree", () => {
-	it("should read its own tree after a name counter starts another parse", () => {
-		const { parseProgram } = require("../../../lib/javascript/syntax").parser;
-		const letters = "abcdefghij";
-		let resets = 0;
-		const { code } = minifyOnePass(
-			fixture(
-				"javascript",
-				"javascript-minifier-mangling-a-syntax-tree-should-read-its-own-tree-after-a-name"
-			),
+	it("should read its own tree after a name counter or source starts another parse", () => {
+		const name = `${MANGLING}read-its-own-tree-after-a-name`;
+		const get = (/** @type {number} */ n) => "abcdefghij"[n];
+		/** @type {jest.Mock<void, [], void>} */
+		const parseAgain = jest.fn(() => {
+			parseProgram(js(`${name}-2`), 0, {});
+		});
+		for (const nthIdentifier of [
+			{ get, reset: parseAgain, consider: () => {}, sort: () => {} },
 			{
-				sourceType: "script",
-				mangle: {
-					nthIdentifier: {
-						get: (n) => letters[n],
-						reset: () => {
-							resets++;
-							parseProgram(
-								fixture(
-									"javascript",
-									"javascript-minifier-mangling-a-syntax-tree-should-read-its-own-tree-after-a-name-2"
-								),
-								0,
-								{}
-							);
-						},
-						consider: () => {},
-						sort: () => {}
-					}
+				get: (/** @type {number} */ n) => {
+					if (!isWalkingSyntaxTree()) parseAgain();
+					return get(n);
 				}
 			}
-		);
-		expect(resets).toBe(1);
-		expect(code).toMatchSnapshot();
-	});
-
-	it("should name every private name after a name source starts another parse", () => {
-		const {
-			isWalkingSyntaxTree
-		} = require("../../../lib/javascript/syntax-parser");
-		const { parseProgram } = require("../../../lib/javascript/syntax").parser;
-		const letters = "abcdefghij";
-		const { code } = minifyOnePass(
-			fixture(
-				"javascript",
-				"javascript-minifier-mangling-a-syntax-tree-should-read-its-own-tree-after-a-name"
-			),
-			{
-				sourceType: "script",
-				mangle: {
-					nthIdentifier: {
-						get: (n) => {
-							if (!isWalkingSyntaxTree()) {
-								parseProgram(
-									fixture(
-										"javascript",
-										"javascript-minifier-mangling-a-syntax-tree-should-read-its-own-tree-after-a-name-2"
-									),
-									0,
-									{}
-								);
-							}
-							return letters[n];
-						}
-					}
-				}
+		]) {
+			parseAgain.mockClear();
+			expect(
+				minify(js(name), { sourceType: "script", mangle: { nthIdentifier } })
+			).toBe(
+				"class K{#a=1;#b=2;get(){return this.#a+this.#b}}console.log((new K).get());"
+			);
+			expect(parseAgain).toHaveBeenCalled();
+			if ("reset" in nthIdentifier) {
+				expect(parseAgain).toHaveBeenCalledTimes(1);
 			}
-		);
-		expect(code).toMatchSnapshot();
+		}
 	});
 
-	it("should refuse a node its scope analysis cannot read", () => {
+	/**
+	 * @param {string} name a fixture
+	 * @param {(types: Uint8Array, tree: Tree, program: number) => void=} edit changes the node types it analyzes
+	 * @returns {ReturnType<typeof analyzeMinifierTree>} the minifier's scope analysis of its tree
+	 */
+	const analyze = (name, edit) => {
+		const source = js(MANGLING + name);
 		const tree = new SyntaxTree();
-		const program = tree.addEstree(
-			/** @type {EstreeInput} */ (
-				estree(
-					fixture(
-						"javascript",
-						"javascript-minifier-mangling-a-syntax-tree-should-refuse-a-node-its-scope"
-					)
-				)
-			)
-		);
+		const program = tree.addEstree(/** @type {EstreeInput} */ (estree(source)));
 		const types = Uint8Array.from(tree._types);
-		types[tree.field(0, Field.body, program)] = 255;
-		readParsedTree(
-			tree,
-			fixture(
-				"javascript",
-				"javascript-minifier-mangling-a-syntax-tree-should-refuse-a-node-its-scope"
-			)
-		);
+		if (edit !== undefined) edit(types, tree, program);
+		readParsedTree(tree, source);
+		return analyzeMinifierTree(program, types, {}, () => {
+			throw new Error("unreachable");
+		});
+	};
+
+	it("should refuse a node the scope analysis cannot read", () => {
 		expect(() =>
-			analyzeMinifierTree(program, types, {}, () => {
-				throw new Error("unreachable");
+			analyze("refuse-a-node-its-scope", (types, tree, program) => {
+				types[tree.field(0, Field.body, program)] = 255;
 			})
 		).toThrow("The minifier's scope analysis cannot read a node of type 255");
 	});
 
-	it("should read a `with`, a loop and a catch where no option asks for more", () => {
-		const tree = new SyntaxTree();
-		const source = fixture(
-			"javascript",
-			"javascript-minifier-mangling-a-syntax-tree-should-read-a-with-a-loop-and-a"
-		);
-		const program = tree.addEstree(/** @type {EstreeInput} */ (estree(source)));
-		readParsedTree(tree, source);
-		const analysis = analyzeMinifierTree(
-			program,
-			Uint8Array.from(tree._types),
-			{},
-			() => {
-				throw new Error("unreachable");
-			}
-		);
-		expect(analysis.aliases).toBeNull();
-		expect(analysis.spelledNames).toBeNull();
+	it("should analyze a `with`, a loop and a catch where no option asks for more", () => {
+		const analysis = analyze("read-a-with-a-loop-and-a");
+		expect([analysis.aliases, analysis.spelledNames]).toEqual([null, null]);
 		expect([...analysis.globals.keys()]).toEqual(["o", "a"]);
 	});
 });
 
-const jsMinify = require("../../../lib/javascript/js-minify");
-
-/** @typedef {typeof import("../../../lib/javascript/js-minify")} JsMinify */
-
-const INPUT_MAP = {
-	version: 3,
-	sources: ["input.js"],
-	names: [],
-	mappings: ""
-};
-
 describe("jsMinify", () => {
+	const INPUT_MAP = {
+		version: 3,
+		sources: ["input.js"],
+		names: [],
+		mappings: ""
+	};
+
 	it("refuses an invalid comment pattern once a comment is tested", async () => {
 		const input = {
-			"commented.js": fixture(
-				"javascript",
+			"commented.js": js(
 				"js-minify-should-defer-invalid-comment-patterns-until-a-comment-is-tested-2"
 			)
 		};
@@ -469,145 +388,74 @@ describe("jsMinify", () => {
 
 	it("takes the minimizer options as optional", async () => {
 		const { code } = await jsMinify(
-			{
-				"a.js": fixture(
-					"javascript",
-					"js-minify-takes-the-minimizer-options-as-optional"
-				)
-			},
+			{ "a.js": js("js-minify-takes-the-minimizer-options-as-optional") },
 			undefined
 		);
-		expect(code).toMatchSnapshot();
+		expect(code).toBe("var a=1;");
 	});
 
 	it("should cache the names it hands out across assets", async () => {
-		const nameCache = {};
-		const result = await jsMinify(
-			{
-				"cached.js": fixture(
-					"javascript",
-					"js-minify-should-cache-the-names-it-hands-out-across-assets"
-				)
-			},
+		const name = "js-minify-should-cache-the-names-it-hands-out-across-assets";
+		const unused = {};
+		const { code } = await jsMinify(
+			{ "cached.js": js(name) },
 			INPUT_MAP,
-			{ toplevel: true, nameCache },
+			{ toplevel: true, nameCache: unused },
 			false
 		);
-		expect(result.code).toMatchSnapshot();
-		expect(typeof result.map).toBe("object");
-		expect(nameCache).toEqual({ vars: { props: {} } });
-		const shared = {};
-		const options = { compress: false, toplevel: true, nameCache: shared };
-		const first = await jsMinify(
-			{
-				"first.js": fixture(
-					"javascript",
-					"js-minify-should-cache-the-names-it-hands-out-across-assets-2"
-				)
-			},
-			undefined,
-			{ ...options },
-			false
-		);
-		const second = await jsMinify(
-			{
-				"second.js": fixture(
-					"javascript",
-					"js-minify-should-cache-the-names-it-hands-out-across-assets-3"
-				)
-			},
-			undefined,
-			{ ...options },
-			false
-		);
-		expect([first.code, second.code]).toEqual([
-			'var a="cached";sink(a);',
-			"sink(a);"
-		]);
-		expect(shared).toEqual({ vars: { props: { $shared: "a" } } });
+		expect(code).toBe("sink(1);");
+		expect(unused).toEqual({ vars: { props: {} } });
+		const nameCache = {};
+		/** @type {(string | undefined)[]} */
+		const printed = [];
+		for (const suffix of ["-2", "-3"]) {
+			const result = await jsMinify(
+				{ [`asset${suffix}.js`]: js(name + suffix) },
+				undefined,
+				{ compress: false, toplevel: true, nameCache },
+				false
+			);
+			printed.push(result.code);
+		}
+		expect(printed).toEqual(['var a="cached";sink(a);', "sink(a);"]);
+		expect(nameCache).toEqual({ vars: { props: { $shared: "a" } } });
 	});
 
-	it("should claim JavaScript assets only", () => {
-		expect(jsMinify.filter("app.js")).toBe(true);
-		expect(jsMinify.filter("app.mjs?v=1")).toBe(true);
-		expect(jsMinify.filter("app.cjs")).toBe(true);
-		expect(jsMinify.filter("styles.css")).toBe(false);
+	it("should claim JavaScript assets only, under webpack's own version", () => {
+		expect(
+			["app.js", "app.mjs?v=1", "app.cjs", "styles.css"].map(jsMinify.filter)
+		).toEqual([true, true, true, false]);
 		expect(jsMinify.getTypes()).toEqual(["javascript"]);
 		expect(jsMinify.supportsWorkerThreads()).toBe(true);
-	});
-
-	it("should report webpack's version, so a cache entry follows it", () => {
-		// The printer ships inside webpack, so webpack's own version is what an
-		// upgrade of it moves.
+		// The printer ships inside webpack, so an upgrade moves a cache entry.
 		expect(jsMinify.getMinimizerVersion()).toBe(
 			require("../../../package.json").version
 		);
 	});
-});
 
-describe("jsMinify source maps", () => {
-	const SOURCE = fixture("javascript", "js-minify-source-maps");
-
-	it("writes a map when the asset has one, the input named in it", async () => {
-		const { map } = await jsMinify({ "a.js": SOURCE }, INPUT_MAP, {}, false);
-		expect(map).toMatchObject({
-			version: 3,
-			file: "a.js",
-			sources: ["a.js"],
-			sourcesContent: [SOURCE]
-		});
+	it("writes a map where the asset has one, whatever a `sourceMap` option says", async () => {
+		const source = js("js-minify-source-maps");
+		for (const sourceMap of [true, false]) {
+			const [withMap, withoutMap] = await Promise.all(
+				[INPUT_MAP, undefined].map((map) =>
+					jsMinify(
+						{ "a.js": source },
+						map,
+						// @ts-expect-error a map comes from the asset, not from an option
+						{ sourceMap },
+						false
+					)
+				)
+			);
+			expect(withMap.map).toMatchObject({
+				version: 3,
+				file: "a.js",
+				sources: ["a.js"],
+				sourcesContent: [source]
+			});
+			expect(withoutMap.map).toBeUndefined();
+		}
 	});
-
-	it("takes no `sourceMap` option, which the asset's map decides", async () => {
-		const withoutMap = await jsMinify(
-			{ "a.js": SOURCE },
-			undefined,
-			// @ts-expect-error a map comes from the asset, not from an option
-			{ sourceMap: true },
-			false
-		);
-		const withMap = await jsMinify(
-			{ "a.js": SOURCE },
-			INPUT_MAP,
-			// @ts-expect-error a map comes from the asset, not from an option
-			{ sourceMap: false },
-			false
-		);
-		expect(withoutMap.map).toBeUndefined();
-		expect(typeof withMap.map).toBe("object");
-	});
-});
-
-it("should print anew after a print a name counter ended", () => {
-	const source = fixture("javascript", "minify-committed-aggregate-calls");
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
-	const options = /** @type {const} */ ({
-		mode: "minify",
-		compress: { toplevel: true },
-		mangle: false
-	});
-	const processor = new SourceProcessor();
-	expect(() =>
-		processor.process(
-			fixture("javascript", "minify-committed-aggregate-calls-pending"),
-			{
-				...options,
-				mangle: {
-					nthIdentifier: {
-						get() {
-							throw new Error("pending trim counter failure");
-						},
-						reset() {},
-						consider() {},
-						sort() {}
-					}
-				}
-			}
-		)
-	).toThrow("pending trim counter failure");
-	expect(processor.process(source, options).code).toBe(
-		new SourceProcessor().process(source, options).code
-	);
 });
 
 /**

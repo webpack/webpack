@@ -71,3 +71,53 @@ Identifier[32,33]
 Identifier[34,35] !setName: javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read
 Identifier[41,42] !setName: javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
+
+```
+g(function(o){o()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["FunctionDeclaration"],"exit":false}}: code
+
+```
+g(function(o){o()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["FunctionDeclaration"],"exit":false}}: visits
+
+```
+FunctionDeclaration[23,48]
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"h","nth":0,"do":"setName","args":["p",{"node":"ancestor:2 body:1 body body:0 expression callee"}]}]}}: code
+
+```
+g(function(o){o()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"h","nth":0,"do":"setName","args":["p",{"node":"ancestor:2 body:1 body body:0 expression callee"}]}]}}: visits
+
+```
+Identifier[16,17]
+Identifier[18,19] !setName: javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read
+Identifier[32,33]
+Identifier[34,35]
+Identifier[41,42]
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"h","nth":0,"do":"insert","args":["after",{"node":"ancestor:2 body:1 body body:0"},{"node":"ancestor:1"}]}]}}: code
+
+```
+g(function(o){o()});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"h","nth":0,"do":"insert","args":["after",{"node":"ancestor:2 body:1 body body:0"},{"node":"ancestor:1"}]}]}}: visits
+
+```
+Identifier[16,17]
+Identifier[18,19] !insert: javascript syntax: path.insert() edits a node the print already wrote, inside a function moved to where it is read
+Identifier[32,33]
+Identifier[34,35]
+Identifier[41,42]
+```

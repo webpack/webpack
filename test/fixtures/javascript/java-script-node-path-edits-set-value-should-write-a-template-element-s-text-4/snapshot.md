@@ -18,3 +18,9 @@ Program[0,4] sourceType="module"
 ```
 `a`;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TemplateElement"],"exit":false,"at":[{"type":"TemplateElement","do":"setValue","args":[1]}]}}: visits
+
+```
+TemplateElement[1,2] !setValue: javascript syntax: a TemplateElement's value is its text, or `{ raw, cooked }`
+```

@@ -20,3 +20,16 @@ Program[0,9] sourceType="module"
 ```
 `a${b}c`;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TemplateElement"],"exit":false,"at":[{"type":"TemplateElement","index":0,"do":"setValue","args":["x`${y}\\"]}]}}: code
+
+```
+`x\`\${y}\\${b}c`;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TemplateElement"],"exit":false,"at":[{"type":"TemplateElement","index":0,"do":"setValue","args":["x`${y}\\"]}]}}: visits
+
+```
+TemplateElement[1,2] !setValue
+TemplateElement[6,7]
+```

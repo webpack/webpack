@@ -35,3 +35,17 @@ x=y;[z];
 ```
 x = y; [z];
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["AssignmentExpression","Identifier"],"fields":["name"],"exit":false,"at":[{"type":"AssignmentExpression","do":"replaceWith","args":[{"node":"ancestor:1 body:1 expression elements:0"},{"node":"left"}]}]}}: code
+
+```
+z=y;[];
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["AssignmentExpression","Identifier"],"fields":["name"],"exit":false,"at":[{"type":"AssignmentExpression","do":"replaceWith","args":[{"node":"ancestor:1 body:1 expression elements:0"},{"node":"left"}]}]}}: visits
+
+```
+AssignmentExpression[0,5] name="" !replaceWith
+Identifier[8,9] name="z"
+Identifier[4,5] name="y"
+```

@@ -36,3 +36,27 @@ x=[a];g();
 ```
 x=[a];g();
 ```
+
+## prints {"visit":{"types":["CallExpression","Identifier"],"fields":["name"],"exit":false,"at":[{"type":"CallExpression","on":"exit","do":"insert","args":[{"Field":"elements"},[0,"late"],{"node":"ancestor:1 body:0 expression right"}]}]}}: visits
+
+```
+Identifier[0,1] name="x"
+Identifier[3,4] name="a"
+CallExpression[6,9] name=""
+Identifier[6,7] name="g"
+Identifier[4,4] name="late"
+/CallExpression !insert
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","on":"exit","do":"insert","args":[{"Field":"elements"},[0,"late"],{"node":"ancestor:1 body:0 expression right"}]}]}}: code
+
+```
+x=[a];g();
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","on":"exit","do":"insert","args":[{"Field":"elements"},[0,"late"],{"node":"ancestor:1 body:0 expression right"}]}]}}: visits
+
+```
+CallExpression[6,9]
+/CallExpression !insert: javascript syntax: an ArrayExpression the walk printed already can no longer be edited; edit it before its exit visitors return
+```

@@ -1,0 +1,33 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"source": "f(a)",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						{
+							"node": "callee"
+						},
+						{
+							"node": "ancestor:1 body:1 expression"
+						}
+					]
+				}
+			]
+		}
+	}
+]

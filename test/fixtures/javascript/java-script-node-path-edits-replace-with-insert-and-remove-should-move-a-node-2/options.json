@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"fixture": "moveConsequent"
+		}
+	}
+]

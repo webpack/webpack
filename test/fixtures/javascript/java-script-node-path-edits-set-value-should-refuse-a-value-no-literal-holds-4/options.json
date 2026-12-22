@@ -1,0 +1,22 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": []
+				}
+			]
+		}
+	}
+]
