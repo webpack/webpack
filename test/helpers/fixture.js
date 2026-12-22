@@ -331,7 +331,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string=} source only at a node whose source starts with this
  * @property {number=} index only at a node at this index among its siblings
  * @property {number=} nth only at this one of the calls the rest matches, from 0
- * @property {"skipChildren" | "stop" | "remove" | "replace" | "replaceWith" | "insert" | "setName" | "setValue" | "setFlag" | "setText"} do the path method it calls
+ * @property {"skipChildren" | "stop" | "remove" | "replace" | "replaceWith" | "insert" | "setName" | "setValue" | "setFlag" | "setText" | "replaceText"} do the path method it calls
  * @property {string=} with the text `replace` writes in the node's place
  * @property {ActionArgument[]=} args what the method is called with
  */
@@ -396,6 +396,7 @@ const snapshotOfPieces = (source, writeAll) => {
  *   setFlag(flag: number, on: boolean, n?: number): void,
  *   setText(part: number, text: string, n?: number): void,
  *   remove(n?: number): void,
+ *   replaceText?(text: string, n?: number): void,
  *   replaceWith(replacement: string, n?: number): number[],
  *   type(n?: number): number,
  *   range(n?: number): [number, number],
@@ -1137,7 +1138,8 @@ const ACTIONS = new Set([
 	"setName",
 	"setValue",
 	"setFlag",
-	"setText"
+	"setText",
+	"replaceText"
 ]);
 
 /**
@@ -1236,9 +1238,11 @@ const visitorsOf = (spec, enums, log) => {
 	for (const action of at) {
 		checkKeys(action, ACTION_KEYS, "visit action");
 		enumValue(enums.NodeType, action.type, "NodeType");
+		const method = methodOf(action);
 		if (
 			!ACTIONS.has(action.do) ||
-			typeof enums.A[methodOf(action)] !== "function"
+			// Only a path writes into a copy print, so `A` has no such member.
+			(method !== "replaceText" && typeof enums.A[method] !== "function")
 		) {
 			throw new Error(`a path here cannot "${action.do}"`);
 		}

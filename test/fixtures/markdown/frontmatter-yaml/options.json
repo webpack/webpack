@@ -1,1 +1,44 @@
-[{ "mode": "minify", "frontmatter": true }]
+[
+	{
+		"mode": "minify",
+		"frontmatter": true
+	},
+	{
+		"mode": "beautify",
+		"frontmatter": true,
+		"visit": {
+			"types": [
+				"Frontmatter"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Frontmatter",
+					"do": "setValue",
+					"args": [
+						""
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"frontmatter": true,
+		"visit": {
+			"types": [
+				"Frontmatter"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Frontmatter",
+					"do": "setValue",
+					"args": [
+						""
+					]
+				}
+			]
+		}
+	}
+]

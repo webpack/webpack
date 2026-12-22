@@ -29,6 +29,172 @@ Root[0,35]
 ****x**** and ***y*** and __*z*__.
 ```
 
+## prints {"mode":"beautify","visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index","parent"],"exit":true}}: visits
+
+```
+Root[0,35] index=0 parent=null
+Paragraph[0,35] index=0 parent="Root"
+Strong[0,9] index=0 parent="Paragraph"
+Strong[2,7] index=0 parent="Strong"
+Text[4,5] index=0 parent="Strong"
+/Text
+/Strong
+/Strong
+Text[9,14] index=1 parent="Paragraph"
+/Text
+Emphasis[14,21] index=2 parent="Paragraph"
+Strong[15,20] index=0 parent="Emphasis"
+Text[17,18] index=0 parent="Strong"
+/Text
+/Strong
+/Emphasis
+Text[21,26] index=3 parent="Paragraph"
+/Text
+Strong[26,33] index=4 parent="Paragraph"
+Emphasis[28,31] index=0 parent="Strong"
+Text[29,30] index=0 parent="Emphasis"
+/Text
+/Emphasis
+/Strong
+Text[33,34] index=5 parent="Paragraph"
+/Text
+/Paragraph
+/Root
+```
+
+## prints {"mode":"beautify","visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index"],"exit":true,"at":[{"type":"Strong","nth":0,"do":"skipChildren"}]}}: visits
+
+```
+Root[0,35] index=0
+Paragraph[0,35] index=0
+Strong[0,9] index=0 !skipChildren
+/Strong
+Text[9,14] index=1
+/Text
+Emphasis[14,21] index=2
+Strong[15,20] index=0
+Text[17,18] index=0
+/Text
+/Strong
+/Emphasis
+Text[21,26] index=3
+/Text
+Strong[26,33] index=4
+Emphasis[28,31] index=0
+Text[29,30] index=0
+/Text
+/Emphasis
+/Strong
+Text[33,34] index=5
+/Text
+/Paragraph
+/Root
+```
+
+## prints {"mode":"beautify","visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index"],"exit":true,"at":[{"type":"Strong","nth":0,"do":"stop"}]}}: visits
+
+```
+Root[0,35] index=0
+Paragraph[0,35] index=0
+Strong[0,9] index=0 !stop
+```
+
+## prints {"mode":"beautify","visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index"],"exit":true,"at":[{"type":"Strong","nth":1,"on":"exit","do":"stop"}]}}: visits
+
+```
+Root[0,35] index=0
+Paragraph[0,35] index=0
+Strong[0,9] index=0
+Strong[2,7] index=0
+Text[4,5] index=0
+/Text
+/Strong
+/Strong !stop
+```
+
+## prints {"visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index","parent"],"exit":true}}: visits
+
+```
+Root[0,35] index=0 parent=null
+Paragraph[0,35] index=0 parent="Root"
+Strong[0,9] index=0 parent="Paragraph"
+Strong[2,7] index=0 parent="Strong"
+Text[4,5] index=0 parent="Strong"
+/Text
+/Strong
+/Strong
+Text[9,14] index=1 parent="Paragraph"
+/Text
+Emphasis[14,21] index=2 parent="Paragraph"
+Strong[15,20] index=0 parent="Emphasis"
+Text[17,18] index=0 parent="Strong"
+/Text
+/Strong
+/Emphasis
+Text[21,26] index=3 parent="Paragraph"
+/Text
+Strong[26,33] index=4 parent="Paragraph"
+Emphasis[28,31] index=0 parent="Strong"
+Text[29,30] index=0 parent="Emphasis"
+/Text
+/Emphasis
+/Strong
+Text[33,34] index=5 parent="Paragraph"
+/Text
+/Paragraph
+/Root
+```
+
+## prints {"visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index"],"exit":true,"at":[{"type":"Strong","nth":0,"do":"skipChildren"}]}}: visits
+
+```
+Root[0,35] index=0
+Paragraph[0,35] index=0
+Strong[0,9] index=0 !skipChildren
+/Strong
+Text[9,14] index=1
+/Text
+Emphasis[14,21] index=2
+Strong[15,20] index=0
+Text[17,18] index=0
+/Text
+/Strong
+/Emphasis
+Text[21,26] index=3
+/Text
+Strong[26,33] index=4
+Emphasis[28,31] index=0
+Text[29,30] index=0
+/Text
+/Emphasis
+/Strong
+Text[33,34] index=5
+/Text
+/Paragraph
+/Root
+```
+
+## prints {"visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index"],"exit":true,"at":[{"type":"Strong","nth":0,"do":"stop"}]}}: visits
+
+```
+Root[0,35] index=0
+Paragraph[0,35] index=0
+Strong[0,9] index=0 !stop
+```
+
+## prints {"visit":{"types":["Root","Paragraph","Strong","Emphasis","Text"],"fields":["index"],"exit":true,"at":[{"type":"Strong","nth":1,"on":"exit","do":"stop"}]}}: visits
+
+```
+Root[0,35] index=0
+Paragraph[0,35] index=0
+Strong[0,9] index=0
+Strong[2,7] index=0
+Text[4,5] index=0
+/Text
+/Strong
+/Strong !stop
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

@@ -1,0 +1,23 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Code"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Code",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "indented"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

@@ -24,6 +24,21 @@ Root[0,61]
 <https://example.test/?a=&copy;>
 ```
 
+## prints {"mode":"beautify","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","source":"<https://example.test/old","do":"setText","args":[{"Part":"url"},"https://example.test/?a=1&b=2"]},{"type":"Link","source":"<https://example.test/?","do":"setText","args":[{"Part":"title"},"title"]}]}}: code
+
+```
+[https://example.test/old](https://example.test/?a=1&amp;b=2)
+
+[https\:\/\/example\.test\/\?a\=&amp;copy;](https://example.test/?a=&amp;copy; "title")
+```
+
+## prints {"mode":"beautify","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","source":"<https://example.test/old","do":"setText","args":[{"Part":"url"},"https://example.test/?a=1&b=2"]},{"type":"Link","source":"<https://example.test/?","do":"setText","args":[{"Part":"title"},"title"]}]}}: visits
+
+```
+Link[0,26] textOf:url="https://example.test/old" !setText
+Link[28,60] textOf:url="https://example.test/?a=&copy;" !setText
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

@@ -22,6 +22,30 @@ first
 second
 ```
 
+## prints {"mode":"beautify","visit":{"types":["Root","Text"],"fields":["value"],"exit":false,"at":[{"type":"Root","do":"insert","args":[{"Field":"children"},{"node":"child:0"}]}]}}: code
+
+```
+second
+
+first
+```
+
+## prints {"mode":"beautify","visit":{"types":["Root","Text"],"fields":["value"],"exit":false,"at":[{"type":"Root","do":"insert","args":[{"Field":"children"},{"node":"child:0"}]}]}}: visits
+
+```
+Root[0,14] value="" !insert
+Text[7,13] value="second"
+Text[0,5] value="first"
+```
+
+## prints {"mode":"beautify","visit":{"types":["Root","Text"],"fields":["value"],"exit":false,"at":[{"type":"Text","source":"first","do":"replaceWith","args":[{"node":"parent"}]}]}}: visits
+
+```
+Root[0,14] value=""
+Text[0,5] value="first" !replaceWith: markdown syntax: a Paragraph cannot be put inside itself
+Text[7,13] value="second"
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

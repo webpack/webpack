@@ -28,15 +28,6 @@ title = "hi"
 # After
 ```
 
-## parses {"entry":"parseMarkdown","options":{"frontmatter":"toml"}}: tree
-
-```
-Root[0,30]
-  children[0]: Frontmatter[0,21] name="toml" value="title = \"hi\""
-  children[1]: Heading[22,30] value=1
-    children: Text[24,29] value="After"
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -46,4 +37,22 @@ title = "hi"
 
 # After
 
+```
+
+## parses {"entry":"parseMarkdown","options":{"frontmatter":"toml"}}: tree
+
+```
+Root[0,30]
+  children[0]: Frontmatter[0,21] name="toml" value="title = \"hi\""
+  children[1]: Heading[22,30] value=1
+    children: Text[24,29] value="After"
+```
+
+## parses {"entry":"parseMarkdown","options":{"frontmatter":["yaml","toml","yaml"]}}: tree
+
+```
+Root[0,30]
+  children[0]: Frontmatter[0,21] name="toml" value="title = \"hi\""
+  children[1]: Heading[22,30] value=1
+    children: Text[24,29] value="After"
 ```

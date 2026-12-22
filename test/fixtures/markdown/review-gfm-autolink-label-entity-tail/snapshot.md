@@ -51,6 +51,150 @@ https://example.com/a[b
 https://example.com/a[b
 ```
 
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","nth":2,"do":"setText","args":[{"Part":"url"},"/next"]}]}}: code
+
+```
+[https://example.com/a\[b](https://example.com/a[b)&amp;
+
+[https://example.com/a\*b\*c](https://example.com/a*b*c)&amp;
+
+[https://example.com/a\[b](/next)
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","nth":2,"do":"setText","args":[{"Part":"url"},"/next"]}]}}: visits
+
+```
+Link[0,23] textOf:url="https://example.com/a[b"
+Link[30,55] textOf:url="https://example.com/a*b*c"
+Link[62,85] textOf:url="https://example.com/a[b" !setText
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"setValue","args":["***a**b*"]}]}}: code
+
+```
+[\*\*\*a\*\*b\*](https://example.com/a[b)&amp;
+
+[https://example.com/a\*b\*c](https://example.com/a*b*c)&amp;
+
+[\*\*\*a\*\*b\*](https://example.com/a[b)
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"setValue","args":["***a**b*"]}]}}: visits
+
+```
+Link[0,23] source="https://example.com/a[b"
+Text[0,23] source="https://example.com/a[b" !setValue
+Text[23,28] source="&amp;"
+Link[30,55] source="https://example.com/a*b*c"
+Text[30,55] source="https://example.com/a*b*c"
+Text[55,60] source="&amp;"
+Link[62,85] source="https://example.com/a[b"
+Text[62,85] source="https://example.com/a[b" !setValue
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"replaceWith","args":["***a**b*"]}]}}: code
+
+```
+[***a**b*](https://example.com/a[b)&amp;
+
+[https://example.com/a\*b\*c](https://example.com/a*b*c)&amp;
+
+[***a**b*](https://example.com/a[b)
+```
+
+## prints {"mode":"beautify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"replaceWith","args":["***a**b*"]}]}}: visits
+
+```
+Link[0,23] source="https://example.com/a[b"
+Text[0,23] source="https://example.com/a[b" !replaceWith
+Emphasis[86,94] source="***a**b*"
+Strong[87,92] source="**a**"
+Text[89,90] source="a"
+Text[92,93] source="b"
+Text[23,28] source="&amp;"
+Link[30,55] source="https://example.com/a*b*c"
+Text[30,55] source="https://example.com/a*b*c"
+Text[55,60] source="&amp;"
+Link[62,85] source="https://example.com/a[b"
+Text[62,85] source="https://example.com/a[b" !replaceWith
+Emphasis[95,103] source="***a**b*"
+Strong[96,101] source="**a**"
+Text[98,99] source="a"
+Text[101,102] source="b"
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","nth":2,"do":"setText","args":[{"Part":"url"},"/next"]}]}}: code
+
+```
+[https://example.com/a\[b](https://example.com/a[b)&amp;
+
+[https://example.com/a\*b\*c](https://example.com/a*b*c)&amp;
+
+[https://example.com/a\[b](/next)
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link"],"fields":["textOf:url"],"exit":false,"at":[{"type":"Link","nth":2,"do":"setText","args":[{"Part":"url"},"/next"]}]}}: visits
+
+```
+Link[0,23] textOf:url="https://example.com/a[b"
+Link[30,55] textOf:url="https://example.com/a*b*c"
+Link[62,85] textOf:url="https://example.com/a[b" !setText
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"setValue","args":["***a**b*"]}]}}: code
+
+```
+[\*\*\*a\*\*b\*](https://example.com/a[b)&amp;
+
+[https://example.com/a\*b\*c](https://example.com/a*b*c)&amp;
+
+[\*\*\*a\*\*b\*](https://example.com/a[b)
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"setValue","args":["***a**b*"]}]}}: visits
+
+```
+Link[0,23] source="https://example.com/a[b"
+Text[0,23] source="https://example.com/a[b" !setValue
+Text[23,28] source="&amp;"
+Link[30,55] source="https://example.com/a*b*c"
+Text[30,55] source="https://example.com/a*b*c"
+Text[55,60] source="&amp;"
+Link[62,85] source="https://example.com/a[b"
+Text[62,85] source="https://example.com/a[b" !setValue
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"replaceWith","args":["***a**b*"]}]}}: code
+
+```
+[***a**b*](https://example.com/a[b)&amp;
+
+[https://example.com/a\*b\*c](https://example.com/a*b*c)&amp;
+
+[***a**b*](https://example.com/a[b)
+```
+
+## prints {"mode":"minify","dialect":"gfm","visit":{"types":["Link","Text","Emphasis","Strong"],"fields":["source"],"exit":false,"at":[{"type":"Text","source":"https://example.com/a[b","do":"replaceWith","args":["***a**b*"]}]}}: visits
+
+```
+Link[0,23] source="https://example.com/a[b"
+Text[0,23] source="https://example.com/a[b" !replaceWith
+Emphasis[86,94] source="***a**b*"
+Strong[87,92] source="**a**"
+Text[89,90] source="a"
+Text[92,93] source="b"
+Text[23,28] source="&amp;"
+Link[30,55] source="https://example.com/a*b*c"
+Text[30,55] source="https://example.com/a*b*c"
+Text[55,60] source="&amp;"
+Link[62,85] source="https://example.com/a[b"
+Text[62,85] source="https://example.com/a[b" !replaceWith
+Emphasis[95,103] source="***a**b*"
+Strong[96,101] source="**a**"
+Text[98,99] source="a"
+Text[101,102] source="b"
+```
+
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
 
 ```

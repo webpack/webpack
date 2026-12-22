@@ -1,0 +1,94 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Heading",
+				"Code",
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Heading",
+					"do": "setValue",
+					"args": [
+						3
+					]
+				},
+				{
+					"type": "Code",
+					"do": "setName",
+					"args": [
+						"js"
+					]
+				},
+				{
+					"type": "Code",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "meta"
+						},
+						"title"
+					]
+				},
+				{
+					"type": "Code",
+					"do": "setValue",
+					"args": [
+						"body\n"
+					]
+				},
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"a b&c"
+					]
+				},
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						"a\"b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Code"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Code",
+					"do": "setName",
+					"args": [
+						"a&copy;"
+					]
+				},
+				{
+					"type": "Code",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "meta"
+						},
+						"b&copy;"
+					]
+				}
+			]
+		}
+	}
+]

@@ -22,6 +22,22 @@ Root[0,10]
 > b
 ```
 
+## prints {"mode":"copy","visit":{"types":["Text"],"fields":["value","source"],"exit":false,"at":[{"type":"Text","source":"\r\n","do":"replaceText","args":["\r\n"]}]}}: code
+
+```
+> a\r
+> b\r
+
+```
+
+## prints {"mode":"copy","visit":{"types":["Text"],"fields":["value","source"],"exit":false,"at":[{"type":"Text","source":"\r\n","do":"replaceText","args":["\r\n"]}]}}: visits
+
+```
+Text[2,3] value="a" source="a"
+Text[3,5] value="\n" source="\r\n" !replaceText
+Text[7,8] value="b" source="b"
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

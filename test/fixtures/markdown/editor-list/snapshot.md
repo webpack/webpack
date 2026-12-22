@@ -20,6 +20,21 @@ Root[0,6]
 - old
 ```
 
+## prints {"mode":"beautify","visit":{"types":["List","Text"],"exit":false,"at":[{"type":"List","do":"insert","args":[{"Field":"children"},"plain"]},{"type":"List","do":"insert","args":[{"Field":"children"},"- new"]},{"type":"Text","do":"setText","args":[{"Part":"url"},"bad"]},{"type":"Text","source":"old","do":"setValue","args":["added"]}]}}: code
+
+```
+- added
+- new
+```
+
+## prints {"mode":"beautify","visit":{"types":["List","Text"],"exit":false,"at":[{"type":"List","do":"insert","args":[{"Field":"children"},"plain"]},{"type":"List","do":"insert","args":[{"Field":"children"},"- new"]},{"type":"Text","do":"setText","args":[{"Part":"url"},"bad"]},{"type":"Text","source":"old","do":"setValue","args":["added"]}]}}: visits
+
+```
+List[0,6] !insert: markdown syntax: list children must read as a list !insert
+Text[2,5] !setText: markdown syntax: invalid text part !setValue
+Text[15,18]
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

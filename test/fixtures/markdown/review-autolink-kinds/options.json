@@ -1,4 +1,310 @@
 [
-  { "mode": "beautify", "dialect": "gfm" },
-  { "mode": "minify", "dialect": "gfm" }
+	{
+		"mode": "beautify",
+		"dialect": "gfm"
+	},
+	{
+		"mode": "minify",
+		"dialect": "gfm"
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"fields": [
+				"textOf:url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 0,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"http://https://example.com/plain"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 1,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"a@example.com"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 2,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"http://https://example.com/plain"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 3,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"a@example.com"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 4,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"www.example.com"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 5,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"WwW.example.com"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"source": "<a@",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						"title"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"source": "<a@",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "a@",
+					"do": "setValue",
+					"args": [
+						"changed"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"fields": [
+				"textOf:url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 0,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"http://https://example.com/plain"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 1,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"a@example.com"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 2,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"http://https://example.com/plain"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 3,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"a@example.com"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 4,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"www.example.com"
+					]
+				},
+				{
+					"type": "Link",
+					"index": 0,
+					"nth": 5,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"WwW.example.com"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"source": "<a@",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						"title"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"source": "<a@",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "a@",
+					"do": "setValue",
+					"args": [
+						"changed"
+					]
+				}
+			]
+		}
+	}
 ]

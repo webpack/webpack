@@ -1,0 +1,144 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "replaceWith",
+					"args": [
+						"https://example.com/*a*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				},
+				{
+					"type": "Text",
+					"do": "replaceWith",
+					"args": [
+						"https://example.com/*a*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "replaceWith",
+					"args": [
+						"https://example.com/*a*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				},
+				{
+					"type": "Text",
+					"do": "replaceWith",
+					"args": [
+						"https://example.com/*a*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	}
+]

@@ -22,6 +22,25 @@ Root[0,15]
 body
 ```
 
+## prints {"mode":"beautify","visit":{"types":["Heading","Paragraph"],"exit":false,"at":[{"type":"Heading","do":"remove"},{"type":"Paragraph","source":"body","do":"insert","args":["before","# before"]},{"type":"Paragraph","source":"body","do":"insert","args":["after","after"]},{"type":"Paragraph","source":"body","do":"insert","args":[{"Field":"children"}," **end**"]}]}}: code
+
+```
+# before
+
+body **end**
+
+after
+```
+
+## prints {"mode":"beautify","visit":{"types":["Heading","Paragraph"],"exit":false,"at":[{"type":"Heading","do":"remove"},{"type":"Paragraph","source":"body","do":"insert","args":["before","# before"]},{"type":"Paragraph","source":"body","do":"insert","args":["after","after"]},{"type":"Paragraph","source":"body","do":"insert","args":[{"Field":"children"}," **end**"]}]}}: visits
+
+```
+Heading[0,9] !remove
+Paragraph[10,15] !insert !insert !insert
+Heading[16,24]
+Paragraph[25,30]
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

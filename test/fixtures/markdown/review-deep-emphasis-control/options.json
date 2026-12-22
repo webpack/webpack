@@ -6,5 +6,175 @@
 	{
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index",
+				"parent"
+			],
+			"exit": true
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "Strong",
+					"nth": 0,
+					"do": "skipChildren"
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "Strong",
+					"nth": 0,
+					"do": "stop"
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "Strong",
+					"nth": 1,
+					"on": "exit",
+					"do": "stop"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index",
+				"parent"
+			],
+			"exit": true
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "Strong",
+					"nth": 0,
+					"do": "skipChildren"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "Strong",
+					"nth": 0,
+					"do": "stop"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Root",
+				"Paragraph",
+				"Strong",
+				"Emphasis",
+				"Text"
+			],
+			"fields": [
+				"index"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "Strong",
+					"nth": 1,
+					"on": "exit",
+					"do": "stop"
+				}
+			]
+		}
 	}
 ]

@@ -1,0 +1,25 @@
+[
+	{
+		"mode": "copy",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"value",
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "\r\n",
+					"do": "replaceText",
+					"args": [
+						"\r\n"
+					]
+				}
+			]
+		}
+	}
+]

@@ -1,4 +1,166 @@
 [
-  { "mode": "beautify", "dialect": "gfm" },
-  { "mode": "minify", "dialect": "gfm" }
+	{
+		"mode": "beautify",
+		"dialect": "gfm"
+	},
+	{
+		"mode": "minify",
+		"dialect": "gfm"
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"fields": [
+				"textOf:url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"nth": 2,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis",
+				"Strong"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "https://example.com/a[b",
+					"do": "setValue",
+					"args": [
+						"***a**b*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis",
+				"Strong"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "https://example.com/a[b",
+					"do": "replaceWith",
+					"args": [
+						"***a**b*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"fields": [
+				"textOf:url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"nth": 2,
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis",
+				"Strong"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "https://example.com/a[b",
+					"do": "setValue",
+					"args": [
+						"***a**b*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Link",
+				"Text",
+				"Emphasis",
+				"Strong"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "https://example.com/a[b",
+					"do": "replaceWith",
+					"args": [
+						"***a**b*"
+					]
+				}
+			]
+		}
+	}
 ]

@@ -1,6 +1,39 @@
 [
-  {
-    "mode": "beautify",
-    "dialect": "gfm"
-  }
+	{
+		"mode": "beautify",
+		"dialect": "gfm"
+	},
+	{
+		"mode": "copy",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"FootnoteDefinition",
+				"Text"
+			],
+			"fields": [
+				"value",
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "x",
+					"do": "replaceText",
+					"args": [
+						"z"
+					]
+				},
+				{
+					"type": "Text",
+					"source": "y",
+					"do": "replaceText",
+					"args": [
+						"z"
+					]
+				}
+			]
+		}
+	}
 ]

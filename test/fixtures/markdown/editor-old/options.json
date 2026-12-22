@@ -1,0 +1,379 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text",
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"[x](/url \"first\n\nsecond\")"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text",
+				"Emphasis",
+				"Strong"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"***a**b*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text",
+				"Link"
+			],
+			"fields": [
+				"textOf:url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"[a [b](c)](d)"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Text",
+				"Delete",
+				"Emphasis"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"~~*a~~b*c*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Text",
+				"Delete",
+				"Emphasis"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"a* ~~*b~~ c*d*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Text",
+				"Delete",
+				"Emphasis"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"a_ ~~_b~~ c_d_"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Text",
+				"Delete",
+				"Emphasis"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"~x *~a* b~"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"Text",
+				"Delete",
+				"Emphasis"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"a* ~~*b~~ c*"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text",
+				"InlineCode"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						[
+							"`",
+							"`bar`"
+						]
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text",
+				"InlineCode"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						[
+							"`bar`",
+							"`"
+						]
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "replaceWith",
+					"args": [
+						"**new**"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"*literal* &amp;"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"    code"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"text  \nnext"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"\n\nnext"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"text   "
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"source": "old",
+					"do": "setValue",
+					"args": [
+						"\ttext\r\n"
+					]
+				}
+			]
+		}
+	}
+]

@@ -6,5 +6,217 @@
 	{
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						"title"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						""
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"mailto:https://example.com/a&copy;b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"index": 0,
+					"do": "setValue",
+					"args": [
+						"changed"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						"title"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						""
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"/next"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"mailto:https://example.com/a&copy;b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"index": 0,
+					"do": "setValue",
+					"args": [
+						"changed"
+					]
+				}
+			]
+		}
 	}
 ]

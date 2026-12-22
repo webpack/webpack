@@ -1,0 +1,47 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Heading",
+				"Paragraph"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Heading",
+					"do": "remove"
+				},
+				{
+					"type": "Paragraph",
+					"source": "body",
+					"do": "insert",
+					"args": [
+						"before",
+						"# before"
+					]
+				},
+				{
+					"type": "Paragraph",
+					"source": "body",
+					"do": "insert",
+					"args": [
+						"after",
+						"after"
+					]
+				},
+				{
+					"type": "Paragraph",
+					"source": "body",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						" **end**"
+					]
+				}
+			]
+		}
+	}
+]

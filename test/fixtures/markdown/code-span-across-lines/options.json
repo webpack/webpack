@@ -1,0 +1,28 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Root",
+				"InlineCode"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Root",
+					"do": "setValue",
+					"args": [
+						"bad"
+					]
+				},
+				{
+					"type": "InlineCode",
+					"do": "setValue",
+					"args": [
+						""
+					]
+				}
+			]
+		}
+	}
+]
