@@ -704,4 +704,40 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 			);
 		});
 	}, 10000);
+
+	it("should keep a report the error handler makes after a watchRun error for its own build", (done) => {
+		const { compiler, context, readMain } = createCompiler(
+			"invalidate-report-after-watch-run-error",
+			{
+				"index.js": 'module.exports = require("./a");',
+				"a.js": 'module.exports = "a-before";'
+			}
+		);
+		let failed = false;
+		compiler.hooks.watchRun.tapAsync("Test", (compiler, callback) => {
+			if (failed) return callback();
+			failed = true;
+			callback(new Error("watchRun failed"));
+		});
+		let reported = false;
+		compiler.watch({ aggregateTimeout: 50 }, (err) => {
+			if (!err || reported) return;
+			reported = true;
+			const file = path.join(context, "a.js");
+			fs.writeFileSync(file, 'module.exports = "a-after";');
+			watchingOf(compiler).invalidateWithChangesAndRemovals(
+				new Set([file]),
+				undefined,
+				(err) => {
+					try {
+						expect(err).toBeFalsy();
+						expect(readMain()).toContain("a-after");
+					} catch (error) {
+						return compiler.close(() => done(/** @type {Error} */ (error)));
+					}
+					compiler.close(done);
+				}
+			);
+		});
+	}, 10000);
 });
