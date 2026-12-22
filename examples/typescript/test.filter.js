@@ -1,3 +1,6 @@
 "use strict";
 
-module.exports = () => "stripTypeScriptTypes" in require("module");
+const supportsForkTsChecker = require("../../test/helpers/supportsForkTsChecker");
+
+module.exports = () =>
+	"stripTypeScriptTypes" in require("module") && supportsForkTsChecker();
