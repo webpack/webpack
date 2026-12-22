@@ -452,9 +452,9 @@ file, and two files of a program may not declare classes of the same name;
 yet.
 
 A syntax core's `parseSteps` object, which its parser fills as it loads,
-`parseSteps.setEnd = setEnd;`, so the core never requires the parser, is
-linked the same way (`steps.js`): a read of `parseSteps.setEnd` calls the
-parser's `setEnd` by name, as Rust links a function, and the install compiles
+`parseSteps.makeAttr = makeAttr;`, so the core never requires the parser, is
+linked the same way (`steps.js`): a read of `parseSteps.makeAttr` calls the
+parser's `makeAttr` by name, as Rust links a function, and the install compiles
 to nothing. A class given its file's other exports as statics,
 `SourceProcessor.TextEdits = TextEdits;`, compiles without them. A function
 another file exports is a function value here too, as one of this file is.
