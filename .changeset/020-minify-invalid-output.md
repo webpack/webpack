@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix minified inlined arguments, functions, names, labels, `?.`, `||` and `if`s.
+Fix minified JavaScript, HTML and Markdown output, and slow Markdown space runs.

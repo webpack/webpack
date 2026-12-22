@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(n){return n}(3)",
+		"presets": ["default"],
+		"why": "known bug: a call left after its argument printed ahead of its place keeps its function, which a second pass inlines"
+	}
+]

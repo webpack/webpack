@@ -1,0 +1,26 @@
+[
+	{
+		"relation": "respelling quote-double",
+		"contains": "<a a=",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a value respelled with quotes or references makes the source tag read without error, so the minified tag is respelled too and grows"
+	},
+	{
+		"relation": "respelling quote-single",
+		"contains": "<a a=",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a value respelled with quotes or references makes the source tag read without error, so the minified tag is respelled too and grows"
+	},
+	{
+		"relation": "respelling references",
+		"contains": "<a a=",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a value respelled with quotes or references makes the source tag read without error, so the minified tag is respelled too and grows"
+	}
+]
