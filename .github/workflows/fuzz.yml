@@ -90,7 +90,7 @@ jobs:
         id: seed
         run: |
           seed="${INPUT_SEED:-$((RANDOM * 32768 + RANDOM))}"
-          echo "Seed: $seed (replay with FUZZ_SEED=$seed)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Seed: $seed (run this workflow with it to replay)" >> "$GITHUB_STEP_SUMMARY"
           echo "seed=$seed" >> "$GITHUB_OUTPUT"
         env:
           INPUT_SEED: ${{ inputs.seed }}
