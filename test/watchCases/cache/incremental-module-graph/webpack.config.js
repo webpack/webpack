@@ -92,7 +92,6 @@ module.exports = [
 					const { modifiedFiles } = compiler;
 					const reusesGraph =
 						cacheType !== "dynamic" &&
-						cacheType !== "optimized" &&
 						(currentWatchStep.step !== "4" ||
 							(modifiedFiles !== undefined && modifiedFiles.size === 1));
 					expect(graphId(compilation) === previousGraphId).toBe(reusesGraph);
