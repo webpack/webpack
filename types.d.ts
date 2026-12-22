@@ -26316,8 +26316,13 @@ declare class ModuleExternalInitFragment extends InitFragment<ChunkRenderContext
 		ident?: string,
 		dependencyMeta?: ImportDependencyMeta,
 		hashFunction?: string | typeof Hash,
-		position?: number
+		moduleIdentifier?: string
 	);
+
+	/**
+	 * Returns the identifier of the external module this imports.
+	 */
+	getModuleIdentifier(): undefined | string;
 
 	/**
 	 * Returns imported.
