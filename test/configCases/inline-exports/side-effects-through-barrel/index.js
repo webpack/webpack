@@ -9,8 +9,10 @@ it("should inline the exports imported through the barrel", () => {
 	expect(imported).toBe("a");
 	expect(reexported).toBe("b");
 	expect(unlisted).toBe("c");
-	expect(generated).toContain('/* inlined export .imported */"a"');
-	expect(generated).toContain('/* inlined export .unlisted */"c"');
+	// escaped, so the patterns don't match their own source in the bundle
+	expect(generated).toMatch(/\/\* inlined export \.imported \*\/"a"/);
+	expect(generated).toMatch(/\/\* inlined export \.reexported \*\/"b"/);
+	expect(generated).toMatch(/\/\* inlined export \.unlisted \*\/"c"/);
 });
 
 it("should evaluate only the modules listed in sideEffects", () => {
