@@ -2174,8 +2174,242 @@ const createRequireSourceGenerator = (seed) => {
 	};
 };
 
+// What a helper program calls: `_log` prints what it is passed and returns the
+// first, `_get` hands its argument out as a property, `_call` calls back.
+const HELPER_PRELUDE = `function _log(...values) { _print(...values); return values[0]; }
+function _get(v) { return { a: v }; }
+function _call(f) { return f(1); }
+`;
+// Few names, so every scope reuses and shadows the ones around it.
+const HELPER_NAMES = ["x", "y", "item", "key", "value", "e"];
+
+/**
+ * A generator of programs built of small helpers: no function opens with a
+ * guard, each is called once or twice, from before or after where it is
+ * declared, and few names are shared by all. Those are the functions a
+ * minifier moves, inlines and folds. Each calls only the ones numbered after
+ * it, so every program ends.
+ * @param {number} seed the seed
+ * @returns {() => Program} the next program per call
+ */
+const createHelperProgramGenerator = (seed) => {
+	const random = createRandom(seed);
+	/**
+	 * @param {number} n how many choices
+	 * @returns {number} one of `0` to `n - 1`
+	 */
+	const below = (n) => Math.floor(random() * n);
+	/**
+	 * @template T
+	 * @param {T[]} list the choices
+	 * @returns {T} one of them
+	 */
+	const pick = (list) => list[below(list.length)];
+	/**
+	 * @param {number} probability chance of `true`
+	 * @returns {boolean} whether the chance came up
+	 */
+	const chance = (probability) => random() < probability;
+
+	return () => {
+		const count = 3 + below(5);
+		/** @type {number[]} */
+		const callsLeft = [];
+		/** @type {number[]} */
+		const arity = [];
+		for (let i = 0; i < count; i++) {
+			callsLeft.push(chance(0.2) ? 2 : 1);
+			arity.push(1 + below(3));
+		}
+
+		/**
+		 * @param {string[]} names the names in scope
+		 * @returns {string} a name or a literal
+		 */
+		const atom = (names) =>
+			names.length !== 0 && chance(0.75)
+				? pick(names)
+				: pick(["1", "0", '"s"', "null", "_log", '"a"']);
+
+		/**
+		 * @param {string[]} names the names in scope
+		 * @param {number} depth how much more it may nest
+		 * @param {number} caller the helper it is in
+		 * @returns {string} a call of a later helper with calls left, else of `_log`
+		 */
+		const helperCall = (names, depth, caller) => {
+			/** @type {number[]} */
+			const callable = [];
+			for (let i = caller + 1; i < count; i++) {
+				if (callsLeft[i] > 0) callable.push(i);
+			}
+			if (callable.length === 0) {
+				return `_log(${expression(names, depth - 1, caller)})`;
+			}
+			const helper = pick(callable);
+			callsLeft[helper]--;
+			/** @type {string[]} */
+			const list = [];
+			for (let i = 0; i < arity[helper]; i++) {
+				list.push(expression(names, depth - 1, caller));
+			}
+			return `h${helper}(${list.join(", ")})`;
+		};
+
+		/**
+		 * @param {string[]} names the names in scope
+		 * @param {number} depth how much more it may nest
+		 * @param {number} caller the helper it is in
+		 * @returns {string} an expression
+		 */
+		const expression = (names, depth, caller) => {
+			if (depth <= 0) return atom(names);
+			const part = () => expression(names, depth - 1, caller);
+			switch (below(13)) {
+				case 0:
+				case 1:
+				case 2:
+					return helperCall(names, depth, caller);
+				case 3:
+					return `_get(${part()}).a`;
+				case 4:
+					return `({ a: ${part()}, b: ${part()} })`;
+				case 5:
+					return `(${part()} || ${part()})`;
+				case 6:
+					return `(${part()} === ${part()} ? ${part()} : ${part()})`;
+				case 7: {
+					const name = pick(HELPER_NAMES);
+					return `_call((${name}) => ${expression(
+						[...names, name],
+						depth - 1,
+						caller
+					)})`;
+				}
+				case 8: {
+					const name = pick(HELPER_NAMES);
+					return `_call((${name}) => { ${body(
+						[...names.filter((other) => other !== name), name],
+						depth - 1,
+						caller,
+						new Set([name]),
+						true
+					)} })`;
+				}
+				case 9:
+					return `String(${part()}).replace(/s/g, "y")`;
+				case 10:
+					return `[${part()}, ${part()}]`;
+				default:
+					return atom(names);
+			}
+		};
+
+		/**
+		 * @param {string[]} names the names in scope, which a declaration joins
+		 * @param {number} depth how much more it may nest
+		 * @param {number} caller the helper it is in
+		 * @param {Set<string>} own the names its function declares
+		 * @param {boolean} topLevel whether its function lists it: a `var` in a block would clash with a later `let`
+		 * @returns {string} a statement
+		 */
+		const statement = (names, depth, caller, own, topLevel) => {
+			const part = () => expression(names, depth - 1, caller);
+			const nested = () =>
+				body([...names], depth - 1, caller, new Set([...own, ...names]), false);
+			switch (below(7)) {
+				case 0:
+				case 1: {
+					// One read outside it stays readable: a local never hides it late.
+					const free = HELPER_NAMES.filter(
+						(name) => !own.has(name) && !names.includes(name)
+					);
+					if (free.length === 0) return `_log(${part()});`;
+					const name = pick(free);
+					const declared = `${pick(topLevel ? ["const", "let", "var"] : ["const", "let"])} ${name} = ${expression(names, depth, caller)};`;
+					own.add(name);
+					names.push(name);
+					return declared;
+				}
+				case 2:
+					return `if (${part()}) { ${nested()} } else { ${nested()} }`;
+				case 3:
+					return `if (${part()}) return ${part()};`;
+				case 4:
+					return `for (let i = 0; i < 2; i++) { _log(i, ${part()}); }`;
+				case 5:
+					return `${helperCall(names, depth, caller)};`;
+				default:
+					return `_log(${expression(names, depth, caller)});`;
+			}
+		};
+
+		/**
+		 * @param {string[]} names the names in scope, which its declarations join
+		 * @param {number} depth how much more it may nest
+		 * @param {number} caller the helper it is in
+		 * @param {Set<string>} own the names its function declares
+		 * @param {boolean} returns whether it is a function's own body, which may end returning a value
+		 * @returns {string} statements
+		 */
+		const body = (names, depth, caller, own, returns) => {
+			/** @type {string[]} */
+			const statements = [];
+			for (let i = below(3); i > 0; i--) {
+				statements.push(
+					statement(names, Math.max(depth, 1), caller, own, returns)
+				);
+			}
+			if (returns && chance(0.8)) {
+				statements.push(`return ${expression(names, depth, caller)};`);
+			}
+			return statements.join(" ");
+		};
+
+		/** @type {string[]} */
+		const helpers = [];
+		for (let i = 0; i < count; i++) {
+			/** @type {string[]} */
+			const params = [];
+			while (params.length < arity[i]) {
+				const name = pick(HELPER_NAMES);
+				if (!params.includes(name)) params.push(name);
+			}
+			helpers.push(
+				`function h${i}(${params.join(", ")}) { ${body(
+					[...params],
+					2,
+					i,
+					new Set(params),
+					true
+				)} }`
+			);
+		}
+		// Declared in any order, a helper is called from before it and after it.
+		for (let i = count - 1; i > 0; i--) {
+			const other = below(i + 1);
+			[helpers[i], helpers[other]] = [helpers[other], helpers[i]];
+		}
+		/** @type {string[]} */
+		const passed = [];
+		for (let i = 0; i < arity[0]; i++) {
+			passed.push(pick(["1", '"s"', "null", "_get(0)"]));
+		}
+		const isModule = chance(0.5);
+		const code = `${helpers.join("\n")}\n_print(h0(${passed.join(", ")}));`;
+		return {
+			// A script's own top level stays: its helpers go in a function.
+			code: `${PRELUDE}${HELPER_PRELUDE}${
+				isModule ? code : `(function () {\n${code}\n})();`
+			}`,
+			module: isModule
+		};
+	};
+};
+
 module.exports = {
 	DEPENDENCY,
+	createHelperProgramGenerator,
 	createProgramGenerator,
 	createRandom,
 	createRegExpGenerator,

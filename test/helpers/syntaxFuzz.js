@@ -216,7 +216,8 @@ const fuzzReport = (syntax, source, error, seed) => {
  * Joins random sequences of a syntax's pieces into sources and holds each to
  * the invariants its fixtures are held to; a failure shrinks to the shortest.
  * `FUZZ_FINDINGS` searches on past a failure for that many distinct ones, each
- * a relation and preset or a crash no earlier one named.
+ * a relation and preset or a crash no earlier one named, and `FUZZ_SIZE=max`
+ * joins up to `maxLength` pieces where fast-check stops at ten.
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {readonly string[]} pieces what a source is joined from
  * @param {FuzzOptions=} options the known findings and source length
@@ -227,6 +228,8 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 	const seed = numberFrom(process.env.FUZZ_SEED, SEED);
 	const numRuns = numberFrom(process.env.FUZZ_RUNS, RUNS);
 	const most = numberFrom(process.env.FUZZ_FINDINGS, 1);
+	// fast-check joins at most ten pieces unless asked for the whole length.
+	const size = process.env.FUZZ_SIZE === "max" ? "max" : undefined;
 	/** @type {Set<string>} */
 	const named = new Set();
 	/** @type {FuzzReport[]} */
@@ -235,7 +238,7 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 		const details = fc.check(
 			fc.property(
 				fc
-					.array(fc.constantFrom(...pieces), { maxLength })
+					.array(fc.constantFrom(...pieces), { maxLength, size })
 					.map((parts) => parts.join("")),
 				(source) => {
 					/** @type {InvariantFinding[]} */

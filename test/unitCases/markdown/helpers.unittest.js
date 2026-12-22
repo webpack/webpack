@@ -236,7 +236,7 @@ testFuzz("Markdown fuzz-control helpers", () => {
 				]);
 				for (const report of reports) {
 					expect(report.body.split("\n", 1)[0]).toBe(
-						"Replay: FUZZ_SEED=7 FUZZ_RUNS=50 FUZZ_FINDINGS=2 yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=commonmark"
+						"Replay: FUZZ_SEED=7 FUZZ_RUNS=50 FUZZ_FINDINGS=2 yarn test:fuzz --testNamePattern=commonmark"
 					);
 				}
 			});

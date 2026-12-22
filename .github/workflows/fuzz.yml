@@ -1,11 +1,10 @@
 name: Fuzz
 
-# The unit suite replays one fixed seed; this searches new seeds at length, so
-# a red run here is a new syntax bug, reproducible from the seed it prints.
+# The `spec` job replays fixed seeds; this searches new seeds at length, so a
+# red run here is a new syntax bug, reproducible from the seed it prints.
 on:
   schedule:
-    # Days 1, 4, …, 31 of each month: a month's end shortens one gap.
-    - cron: "23 3 */3 * *"
+    - cron: "23 3 * * *"
   workflow_dispatch:
     inputs:
       seed:
@@ -15,6 +14,10 @@ on:
         description: Generated sources per syntax
         required: false
         default: "20000"
+      programs:
+        description: Generated JavaScript programs of each kind
+        required: false
+        default: "2000"
       findings:
         description: Distinct findings to search for per syntax
         required: false
@@ -35,7 +38,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        syntax: [css, html, javascript, markdown, xml]
+        syntax: [css, html, javascript, javascript-programs, markdown, xml]
+        include:
+          # Any text parses in these two, so longer sources only reach more.
+          - syntax: css
+            size: max
+          - syntax: html
+            size: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -64,11 +73,22 @@ jobs:
 
       - name: Fuzz ${{ matrix.syntax }}
         id: fuzz
-        run: yarn test:base --testPathPatterns="unitCases/${{ matrix.syntax }}/fuzz" --testTimeout=3000000
+        # `javascript` joins tokens; `javascript-programs` runs whole programs
+        # before and after minifying, so what it finds is broken output.
+        run: |
+          if [ "$SYNTAX" = "javascript-programs" ]; then
+            export JS_FUZZ_SEED="$FUZZ_SEED" JS_FUZZ_FINDINGS="$FUZZ_FINDINGS"
+            yarn test:js-fuzz --runInBand
+          else
+            yarn test:fuzz --testNamePattern="^fuzz $SYNTAX " --testTimeout=3000000
+          fi
         env:
+          SYNTAX: ${{ matrix.syntax }}
           FUZZ_SEED: ${{ steps.seed.outputs.seed }}
           FUZZ_RUNS: ${{ inputs.runs || '20000' }}
           FUZZ_FINDINGS: ${{ inputs.findings || '5' }}
+          FUZZ_SIZE: ${{ matrix.size }}
+          JS_FUZZ_PROGRAMS: ${{ inputs.programs || '2000' }}
           FUZZ_REPORT: ${{ runner.temp }}/fuzz-report.json
 
       # The `report` job files every syntax's findings in one issue.
@@ -80,9 +100,11 @@ jobs:
             echo '[{"finding":"no report","body":"The run wrote no report: it timed out or crashed outside a generated source."}]' > "$REPORT"
           fi
           jq --arg syntax "$SYNTAX" --arg seed "$SEED" \
-            '{syntax: $syntax, seed: $seed, findings: .}' "$REPORT" > "${RUNNER_TEMP}/fuzz-${SYNTAX}.json"
+            --arg size "$SIZE" \
+            '{syntax: $syntax, seed: $seed, size: $size, findings: .}' "$REPORT" > "${RUNNER_TEMP}/fuzz-${SYNTAX}.json"
         env:
           SYNTAX: ${{ matrix.syntax }}
+          SIZE: ${{ matrix.size }}
           REPORT: ${{ runner.temp }}/fuzz-report.json
           SEED: ${{ steps.seed.outputs.seed }}
 
@@ -128,7 +150,14 @@ jobs:
               echo
               echo "## ${syntax}"
               echo
-              echo "Replay: \`FUZZ_SEED=${seed} FUZZ_RUNS=${RUNS} FUZZ_FINDINGS=${FINDINGS} yarn test:base --testPathPatterns=\"unitCases/${syntax}/fuzz\" --testTimeout=3000000\`"
+              if [ "$syntax" = "javascript-programs" ]; then
+                echo "These programs print something else once minified, or their output does not parse."
+                echo
+                echo "Replay: \`JS_FUZZ_SEED=${seed} JS_FUZZ_PROGRAMS=${PROGRAMS} JS_FUZZ_FINDINGS=${FINDINGS} yarn test:js-fuzz\`"
+              else
+                size="$(jq -r .size "$report")"
+                echo "Replay: \`FUZZ_SEED=${seed} FUZZ_RUNS=${RUNS} FUZZ_FINDINGS=${FINDINGS}${size:+ FUZZ_SIZE=$size} yarn test:fuzz --testNamePattern=\"^fuzz ${syntax} \" --testTimeout=3000000\`"
+              fi
               count="$(jq '.findings | length' "$report")"
               for index in $(seq 0 $((count - 1))); do
                 echo
@@ -160,4 +189,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUNS: ${{ inputs.runs || '20000' }}
           FINDINGS: ${{ inputs.findings || '5' }}
+          PROGRAMS: ${{ inputs.programs || '2000' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

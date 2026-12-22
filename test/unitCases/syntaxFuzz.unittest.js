@@ -46,6 +46,7 @@ describe("syntaxFuzz", () => {
 			"FUZZ_SEED",
 			"FUZZ_RUNS",
 			"FUZZ_FINDINGS",
+			"FUZZ_SIZE",
 			"FUZZ_REPORT"
 		]) {
 			saved[name] = process.env[name];
@@ -64,5 +65,28 @@ describe("syntaxFuzz", () => {
 		expect(() => fuzzSyntax(syntax, ["a"], { maxLength: 1 })).toThrow(
 			/then compressed again, as JSON strings:\n\n```\nsource: {2}"a"\nprinted: "a"\nagain: {3}""\n```\n\nThe two prints part at offset 0: "a" became ""\./
 		);
+	});
+
+	it("joins up to the whole length only where asked", () => {
+		const longest = () => {
+			let length = 0;
+			fuzzSyntax(
+				{
+					...syntax,
+					printers: (source) => {
+						length = Math.max(length, source.length);
+						return [];
+					}
+				},
+				["a"]
+			);
+			return length;
+		};
+
+		expect(longest()).toBe(10);
+
+		process.env.FUZZ_SIZE = "max";
+
+		expect(longest()).toBe(32);
 	});
 });

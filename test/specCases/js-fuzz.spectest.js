@@ -7,6 +7,7 @@
 // own output, and its minifier to what each program prints and exports, to a
 // source map fitting its output, and to what its output prints minified again.
 
+const fs = require("fs");
 const vm = require("vm");
 const acorn = require("acorn");
 const {
@@ -18,6 +19,7 @@ const { firstDifference } = require("../../tooling/compare-js-tools");
 const { estree } = require("../helpers/javascriptParse");
 const {
 	DEPENDENCY,
+	createHelperProgramGenerator,
 	createProgramGenerator,
 	createRandom,
 	createRegExpGenerator,
@@ -33,7 +35,11 @@ const { isInPart } = require("../helpers/testParts");
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const PROGRAMS_PER_SEED = Number(process.env.JS_FUZZ_PROGRAMS) || 50;
-const SEED_TIMEOUT = 300000;
+// Grows with the programs, for a long search.
+const SEED_TIMEOUT = Math.max(300000, PROGRAMS_PER_SEED * 6000);
+const FINDINGS_PER_SEED = Number(process.env.JS_FUZZ_FINDINGS) || 1;
+/** @type {{ finding: string, body: string }[]} */
+const reports = [];
 const REGEXPS_PER_SEED = 400;
 const REQUIRE_SOURCES_PER_SEED = 200;
 /**
@@ -565,6 +571,17 @@ const normalize = (node, tagged) => {
 		);
 		delete out.shorthand;
 	}
+	// An arrow returning at once prints as its value, `() => { return a }` as `() => a`.
+	if (
+		source.type === "ArrowFunctionExpression" &&
+		source.body.type === "BlockStatement" &&
+		source.body.body.length === 1 &&
+		source.body.body[0].type === "ReturnStatement" &&
+		source.body.body[0].argument !== null
+	) {
+		out.body = normalize(source.body.body[0].argument);
+		out.expression = true;
+	}
 	// An anonymous function or class exported as a value, printed bare as the printer
 	// prints it, reads back as the declaration it can only differ from in hoisting.
 	if (
@@ -928,7 +945,57 @@ const requiredSpecifiers = (code) => {
 	return [...found].sort();
 };
 
+/**
+ * Checks a seed's programs, up to `JS_FUZZ_FINDINGS` failing ones.
+ * @param {string} name what the programs are
+ * @param {number} seed the seed
+ * @param {() => Program} next the next program per call
+ * @returns {Promise<string[]>} each failing program and what it failed
+ */
+const checkPrograms = async (name, seed, next) => {
+	const random = createRandom(seed);
+	/** @type {string[]} */
+	const failures = [];
+	for (let round = 1; round <= PROGRAMS_PER_SEED; round++) {
+		const program = next();
+		const optionSets = [...OPTION_SETS];
+		for (let i = 0; i < RANDOM_OPTION_SETS_PER_PROGRAM; i++) {
+			optionSets.push(randomOptions(random));
+		}
+		// Each part generates every program, so the seed's stream stays
+		// the same, and checks only its own rounds.
+		if (!checksInPart(`${seed}/${round}`)) continue;
+		/** @type {string | undefined} */
+		let failure;
+		try {
+			failure = await checkProgram(program, optionSets);
+		} catch (err) {
+			failure = `throws ${/** @type {Error} */ (err).stack}`;
+		}
+		if (failure === undefined) continue;
+		failures.push(
+			`round ${round}${
+				program.module ? " (module)" : ""
+			}: ${failure}\n\tprogram:\n${program.code}`
+		);
+		reports.push({
+			finding: `${name}, seed ${seed}, round ${round}`,
+			body: `\`\`\`\`\n${failures[failures.length - 1]}\n\`\`\`\``
+		});
+		// A failing program is the finding: the rest of the seed waits on it.
+		if (failures.length >= FINDINGS_PER_SEED) break;
+	}
+	return failures;
+};
+
 describe("JavaScript fuzzer", () => {
+	// The `Fuzz` workflow files each failing program.
+	afterAll(() => {
+		if (process.env.FUZZ_REPORT && reports.length !== 0) {
+			fs.writeFileSync(process.env.FUZZ_REPORT, JSON.stringify(reports));
+		}
+	});
+
 	it("evaluates a dependency imported only dynamically", async () => {
 		await expect(
 			run('console.log((await import("dep")).bump());', true)
@@ -985,44 +1052,20 @@ describe("JavaScript fuzzer", () => {
 		});
 	}
 
-	for (const seed of seedsToRun()) {
-		it(
-			`should parse, print and minify what each program means: seed ${seed}`,
-			async () => {
-				const next = createProgramGenerator(seed);
-				const random = createRandom(seed);
-				/** @type {string[]} */
-				const failures = [];
-				for (let round = 1; round <= PROGRAMS_PER_SEED; round++) {
-					const program = next();
-					const optionSets = [...OPTION_SETS];
-					for (let i = 0; i < RANDOM_OPTION_SETS_PER_PROGRAM; i++) {
-						optionSets.push(randomOptions(random));
-					}
-					// Each part generates every program, so the seed's stream stays
-					// the same, and checks only its own rounds.
-					if (!checksInPart(`${seed}/${round}`)) continue;
-					/** @type {string | undefined} */
-					let failure;
-					try {
-						failure = await checkProgram(program, optionSets);
-					} catch (err) {
-						failure = `throws ${/** @type {Error} */ (err).stack}`;
-					}
-					// A failing program is the finding: the rest of the seed waits on it.
-					if (failure !== undefined) {
-						failures.push(
-							`round ${round}${
-								program.module ? " (module)" : ""
-							}: ${failure}\n\tprogram:\n${program.code}`
-						);
-						break;
-					}
-				}
-
-				expect(failures).toEqual([]);
-			},
-			SEED_TIMEOUT
-		);
+	for (const [name, createGenerator] of /** @type {const} */ ([
+		["program", createProgramGenerator],
+		["program of small helpers", createHelperProgramGenerator]
+	])) {
+		for (const seed of seedsToRun()) {
+			it(
+				`should parse, print and minify what each ${name} means: seed ${seed}`,
+				async () => {
+					expect(
+						await checkPrograms(name, seed, createGenerator(seed))
+					).toEqual([]);
+				},
+				SEED_TIMEOUT
+			);
+		}
 	}
 });

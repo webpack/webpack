@@ -121,7 +121,7 @@ const fuzzMarkdown = (reference, dialect) => {
 		named.add(finding);
 		reports.push({
 			finding: `${dialect}: ${finding}`,
-			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} FUZZ_FINDINGS=${most} yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=${dialect}\nShrink path: ${
+			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} FUZZ_FINDINGS=${most} yarn test:fuzz --testNamePattern=${dialect}\nShrink path: ${
 				result.counterexamplePath
 			}\n\nOriginal input (JSON):\n${JSON.stringify(
 				originalSource === undefined ? source : originalSource
