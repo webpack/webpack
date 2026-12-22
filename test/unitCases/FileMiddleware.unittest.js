@@ -263,6 +263,28 @@ describe("FileMiddleware serialize", () => {
 		).rejects.toThrow(/disk full/);
 		expect(rename).not.toHaveBeenCalled();
 	});
+
+	it("rejects when the index file cannot be replaced", async () => {
+		const output = new Writable({
+			write(_chunk, _encoding, callback) {
+				callback();
+			}
+		});
+		const fs = fakeFs({
+			mkdir: (_path, callback) => callback(null),
+			createWriteStream: () => output,
+			rename: (_from, to, callback) =>
+				callback(
+					to === "/cache/index.pack" ? new Error("rename refused") : null
+				)
+		});
+
+		await expect(
+			new FileMiddleware(fs, "xxhash64").serialize([Buffer.from("content")], {
+				filename: "/cache/index.pack"
+			})
+		).rejects.toThrow(/rename refused/);
+	});
 });
 
 describe("FileMiddleware getReferencedFilenames", () => {
