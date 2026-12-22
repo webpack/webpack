@@ -43,8 +43,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - A module the rebuild dropped requested exports of side-effect-free modules.
 - A module requests exports a kept side-effect-free module still defers: a new
   or cached importer, or one an entry added in `finishMake` reaches.
-- A kept side-effect-free module is built again, as a file its loader reads
-  changed.
+- A kept side-effect-free module is built again: a file its loader reads
+  changed, or a plugin forced the build.
 - A `stillValidModule` tap changed what a kept module requests (a resource or an
   export), its context or its resolve options.
 
