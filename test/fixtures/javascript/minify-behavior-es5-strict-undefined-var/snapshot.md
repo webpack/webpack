@@ -38,19 +38,19 @@ throws: Unexpected token (2:0)
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-"use strict";var undefined=1;console.log("ran",undefined);
+"use strict";var undefined=1;console.log("ran",void 0);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-"use strict";var undefined=1;console.log("ran",undefined);
+"use strict";var undefined=1;console.log("ran",void 0);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-"use strict";var undefined=1;console.log("ran",undefined);
+"use strict";var undefined=1;console.log("ran",void 0);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
@@ -58,6 +58,6 @@ throws: Unexpected token (2:0)
 ```
 "use strict"
 var undefined=1
-console.log("ran",undefined)
+console.log("ran",void 0)
 
 ```
