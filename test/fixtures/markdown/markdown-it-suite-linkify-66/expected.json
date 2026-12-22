@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].children[0].value: \"https://example.com/foo[123](456)bar\" !== \"https://example.com/foo[123\"",
+    "why": "The autolink keeps the bracketed part of its path, as in the upstream suite; micromark ends it at the closing bracket."
+  }
+]

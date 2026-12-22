@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].children[1].children[0].children[0].children[0].checked: null !== undefined",
+    "why": "The list in the new container is read as the upstream suite and commonmark.js read it; micromark carries the outer paragraph's interruption state into it."
+  }
+]

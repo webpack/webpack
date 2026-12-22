@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[4].children[0].value: \"a**a𝜵**a\" !== \"a\"",
+    "why": "A symbol outside the Basic Multilingual Plane is punctuation to the upstream suite; micromark classifies its UTF-16 units."
+  }
+]

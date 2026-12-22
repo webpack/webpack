@@ -1,0 +1,102 @@
+{
+  "repository": "https://github.com/github/cmark-gfm",
+  "commit": "7fe8904ee31fa24b772ae565c4908b1394850de6",
+  "fixtures": [
+    {
+      "path": "test/regression.txt",
+      "line": 100,
+      "fixture": "cmark-gfm-suite-regression-100",
+      "sha256": "02a268c844c0c03574b5893e4629bb58c4f9006e3ea0c1de3c5ed590893c50d9"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 275,
+      "fixture": "cmark-gfm-suite-regression-275",
+      "sha256": "0140cffbf8899f6dffdb264095f6c774c00bda7ee5daf62c13fc291ed1b90665"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 297,
+      "fixture": "cmark-gfm-suite-regression-297",
+      "sha256": "0b23b562c5c47fbdd59bf06cdc60251c4dd5d8438855db0218281962219bb082"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 319,
+      "fixture": "cmark-gfm-suite-regression-319",
+      "sha256": "fdcd7d1c2dab74be266713acdf0fc2a09977424a20b33d9b16d060ff11b0fd10"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 344,
+      "fixture": "cmark-gfm-suite-regression-344",
+      "sha256": "c6a63ad43c3752cfc88c3f98da67d82c708a7fe76ef31cde822ad9e13b4c7e18"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 360,
+      "fixture": "cmark-gfm-suite-regression-360",
+      "sha256": "831e29c46075c877cb924a773749483d222912f8633e02e6f0e64e862eeae956"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 43,
+      "fixture": "cmark-gfm-suite-extensions-43",
+      "sha256": "ec5ccde89018588cae50291d96c9b86d5fde640712cd66bf4da130d834841961"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 265,
+      "fixture": "cmark-gfm-suite-extensions-265",
+      "sha256": "13bafdcc7c61ffd5cd68d248a6c6ddf97762582b9b38a06630458cd637531cfe"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 320,
+      "fixture": "cmark-gfm-suite-extensions-320",
+      "sha256": "a052f746bd69870b3d5d98339ce7b9df333acc2ea21de85b65e18b14c8084a66"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 378,
+      "fixture": "cmark-gfm-suite-extensions-378",
+      "sha256": "102eb7104e94e979475ee11f1278f5387f8c78b7db91ff81bd6932870b7a947f"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 403,
+      "fixture": "cmark-gfm-suite-extensions-403",
+      "sha256": "fd120311b235013670c9530b8a5829dbf009b312ed63d6fc4b46d76b8b9f72c8"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 646,
+      "fixture": "cmark-gfm-suite-extensions-646",
+      "sha256": "0a7fd1b7efd42f4d766b908ba6c67ee008bd7c29173bb11fe21e1a4253648607"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 662,
+      "fixture": "cmark-gfm-suite-extensions-662",
+      "sha256": "5c02ea8bdb82a9cd6014d05df4990dfe009787cf16278039a290df4d60c8f581"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 764,
+      "fixture": "cmark-gfm-suite-extensions-764",
+      "sha256": "1953f878d1a7df9d8b32e36c84addb00e7ed1c585070cc66e31fac02fbcef646"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 784,
+      "fixture": "cmark-gfm-suite-extensions-784",
+      "sha256": "69c7670474302a27c5723deb5ea217d58bf5a4090c135a7aaaaa9cd0b689674d"
+    },
+    {
+      "path": "test/extensions.txt",
+      "line": 854,
+      "fixture": "cmark-gfm-suite-extensions-854",
+      "sha256": "2b6ae28590f63d85014f69e67ffdf25c93652f6d026464329fb829635a74ff2a"
+    }
+  ]
+}

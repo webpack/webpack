@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].children[2]: {\"children\":[{\"children\":[{\"type\":\"text\",\"value\":\"ha\"}],\"type\":\"strong\"}],\"type\":\"emphasis\"} !== undefined",
+    "why": "Overlapping delimiter runs pair as the upstream suite and commonmark.js pair them; micromark pairs them otherwise."
+  }
+]

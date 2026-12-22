@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[4].children[0].value: \")*.\" !== \")\"",
+    "why": "Overlapping delimiter runs pair as the upstream suite and commonmark.js pair them; micromark pairs them otherwise."
+  }
+]

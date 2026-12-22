@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].identifier: \"a > b\" !== undefined",
+    "why": "known bug: a definition label runs across a line that starts another block."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].value: \"first\\u0000second\" !== \"first�second\"",
+    "why": "known bug: U+0000 is kept where CommonMark replaces it with U+FFFD."
+  }
+]
