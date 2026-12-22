@@ -1,12 +1,14 @@
 "use strict";
 
 const {
+	addFuzzReports,
 	countFrom,
 	searchFindings,
 	seedsFrom
 } = require("../helpers/fuzzFindings");
 const { createRandom } = require("../helpers/jsFuzzProgram");
 const { invariantFindings } = require("../helpers/syntaxInvariants");
+const { purityRelation } = require("../helpers/syntaxInvariants/relations");
 const xmlInvariants = require("../helpers/syntaxInvariants/xml");
 const { createXmlDocumentGenerator } = require("../helpers/xmlFuzzDocument");
 
@@ -56,6 +58,30 @@ describe("XML fuzzer", () => {
 						{ sources: INPUTS_PER_SEED, findings: FINDINGS_PER_SEED }
 					)
 				).toEqual([]);
+			},
+			SEED_TIMEOUT
+		);
+
+		it(
+			`should read each document alike after all the others: seed ${seed}`,
+			() => {
+				const next = createXmlDocumentGenerator(seed, createRandom);
+				const { reports } = purityRelation(
+					Array.from({ length: INPUTS_PER_SEED }, () => {
+						const source = next();
+						return {
+							what: JSON.stringify(source),
+							digest: () => xmlInvariants.digest(source)
+						};
+					})
+				);
+				addFuzzReports(
+					reports.map(({ relation, what, repro }) => ({
+						finding: relation,
+						body: `Seed ${seed}: ${what}\n\n${repro}`
+					}))
+				);
+				expect(reports).toEqual([]);
 			},
 			SEED_TIMEOUT
 		);

@@ -1028,6 +1028,9 @@ describe("JavaScript fuzzer", () => {
 				}
 			}
 
+			reports.push(
+				...failures.map((body) => ({ finding: "require calls", body }))
+			);
 			expect(failures).toEqual([]);
 		});
 	}
@@ -1045,6 +1048,9 @@ describe("JavaScript fuzzer", () => {
 				if (difference !== undefined) failures.push(`${code}: ${difference}`);
 			}
 
+			reports.push(
+				...failures.map((body) => ({ finding: "regular expressions", body }))
+			);
 			expect(failures).toEqual([]);
 		});
 	}

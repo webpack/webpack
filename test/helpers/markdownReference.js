@@ -96,7 +96,7 @@ const normalizeHtml = (html) => {
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
- * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string, confirms: (source: string, actual: MdastNode) => boolean }>} the reference parsers and renderer
+ * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string, confirms: (source: string, actual: MdastNode, options: MarkdownParseOptions) => boolean }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
 	const [
@@ -322,9 +322,15 @@ const loadMarkdownReference = async () => {
 		/**
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
-		 * @returns {boolean} whether commonmark.js reads it so too
+		 * @param {MarkdownParseOptions} options fixture options
+		 * @returns {boolean} whether commonmark.js reads it so too, a source holding GFM syntax being none it can judge
 		 */
-		confirms: (source, actual) =>
+		confirms: (source, actual, options) =>
+			(options.dialect !== "gfm" ||
+				mdastFirstDiff(
+					parse(source, options),
+					parse(source, { ...options, dialect: "commonmark" })
+				) === null) &&
 			mdastFirstDiff(
 				withLineFeeds(semanticTree(actual)),
 				parseCommonmark(source)

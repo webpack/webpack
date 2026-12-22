@@ -37,7 +37,7 @@ const markdownDifference = (reference, source, options) => {
 	const expected = reference.compare(source, actualTree, options);
 	if (expected.difference !== null) {
 		// Where commonmark.js agrees with webpack, micromark is what deviates.
-		if (reference.confirms(source, actualTree)) return null;
+		if (reference.confirms(source, actualTree, options)) return null;
 		return { finding: "parser", message: expected.difference };
 	}
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
