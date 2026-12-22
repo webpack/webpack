@@ -735,7 +735,7 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 		const {
 			SourceProcessor: Processor
 		} = require("../../../lib/util/SourceProcessor");
-		const { group, line } = require("../../../lib/util/printDoc");
+		const { group, label, line } = require("../../../lib/util/printDoc");
 		const { printer } = htmlSyntax.printer;
 		const source = fixture(
 			"html",
@@ -773,6 +773,14 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 		expect(processor.process(streamed, { mode: "beautify" }).code).toContain(
 			"first second"
 		);
+		const grouped = document;
+		document = label(0, "abc");
+		for (const input of [source, streamed]) {
+			expect(processor.process(input, { mode: "beautify" }).code).toContain(
+				">abc<"
+			);
+		}
+		document = grouped;
 		replaceChild = true;
 		expect(processor.process(source, { mode: "beautify" }).code).toContain(
 			"replaced"
