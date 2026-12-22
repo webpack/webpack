@@ -25,5 +25,8 @@
 var calls = 0, cell;
 Object.defineProperty(this, 'factory', { configurable: true, get: function() { return function() { calls++; return 'substitute'; }; }, set: function(value) { cell = value; } });
 var factory = function(value) { return function() { return value; }; };
-for (var count = 0; count < 2; count++) console.log(factory(count));
+for (var count = 0; count < 2; count++) {
+  var result = factory(count);
+  console.log(typeof result, typeof result === 'function' ? result() : result);
+}
 console.log(calls, typeof cell);

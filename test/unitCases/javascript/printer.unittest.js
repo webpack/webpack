@@ -782,22 +782,32 @@ describe("numeric results of retained helpers", () => {
 			compress: { inline: false, reduce_funcs: false, toplevel: false },
 			mangle: false
 		});
-		/** @type {boolean[]} */
-		const results = [];
-		/** @type {{ replaceable: (value: number) => number | string, replace: () => void, console: { log: (value: boolean) => void } }} */
-		const context = {
-			replaceable: (value) => value,
-			replace: () => {
-				context.replaceable = () => "0";
-			},
-			console: {
-				log: (value) => {
-					results.push(value);
+		const replacement = require("fs").readFileSync(
+			require.resolve("../../fixtures/javascript/minify-number-return-call-callee-boundaries/external-replace.js"),
+			"utf8"
+		);
+		/**
+		 * @param {string} input a script
+		 * @returns {boolean[]} its comparison results
+		 */
+		const execute = (input) => {
+			/** @type {boolean[]} */
+			const results = [];
+			const context = vm.createContext({
+				console: {
+					/** @param {boolean} value the comparison result */
+					log(value) {
+						results.push(value);
+					}
 				}
-			}
+			});
+			// The replacement remains outside the program the minifier sees.
+			vm.runInContext(replacement, context);
+			vm.runInContext(input, context);
+			return results;
 		};
-		vm.runInNewContext(code, context);
-		expect(results).toEqual([false]);
+		expect(execute(source)).toEqual([false]);
+		expect(execute(code)).toEqual([false]);
 	});
 
 	it("should preserve optional calls", () => {
@@ -3395,12 +3405,14 @@ describe("retained authored boundaries and dead hoists", () => {
 		};
 		const { code } = minifyOnePass(source, options);
 		expectGzipAtMost(code, 94);
-		/** @param {string} input the program @returns {string} its thrown message */
+		/** @param {string} input the program @returns {string} its error kind and message */
 		const message = (input) => {
 			try {
 				vm.runInNewContext(input);
 			} catch (error) {
-				return /** @type {Error} */ (error).message;
+				const thrown = /** @type {Error} */ (error);
+				// Some engines quote the authored spacing of this callee.
+				return `${thrown.name}: ${thrown.message.replace(/\(0, foo\)/g, "(0,foo)")}`;
 			}
 			return "";
 		};
