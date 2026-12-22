@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:html-flow[0,11] exit:html-flow[0,11] end=11
+enter:html-flow[0,6] exit:html-flow[0,6] enter:paragraph[6,11] enter:chunk-text[6,10] enter:data[6,10] exit:data[6,10] exit:chunk-text[6,10] exit:paragraph[6,11] end=11
 ```
 
 ## parses: tree

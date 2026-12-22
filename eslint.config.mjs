@@ -437,7 +437,8 @@ export default defineConfig([
 	{
 		files: [
 			"test/helpers/markdownFuzz.js",
-			"test/helpers/syntaxInvariants/markdown.js"
+			"test/helpers/syntaxInvariants/markdown.js",
+			"test/specCases/fuzz.spectest.js"
 		],
 		settings: { "import-x/core-modules": ["webpack"] }
 	},

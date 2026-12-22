@@ -1,8 +1,8 @@
 "use strict";
 
-const fs = require("fs");
 const { markdown } = require("webpack");
 const fc = require("fast-check");
+const { addFuzzReports } = require("./fuzzFindings");
 const { loadMarkdownCorpus } = require("./markdownCorpus");
 const { toMdast } = require("./markdownMdast");
 
@@ -36,6 +36,8 @@ const markdownDifference = (reference, source, options) => {
 	const actualTree = toMdast(source, options);
 	const expected = reference.compare(source, actualTree, options);
 	if (expected.difference !== null) {
+		// Where commonmark.js agrees with webpack, micromark is what deviates.
+		if (reference.confirms(source, actualTree, options)) return null;
 		return { finding: "parser", message: expected.difference };
 	}
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
@@ -121,7 +123,7 @@ const fuzzMarkdown = (reference, dialect) => {
 		named.add(finding);
 		reports.push({
 			finding: `${dialect}: ${finding}`,
-			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} FUZZ_FINDINGS=${most} yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=${dialect}\nShrink path: ${
+			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} FUZZ_FINDINGS=${most} yarn test:fuzz --testNamePattern=${dialect}\nShrink path: ${
 				result.counterexamplePath
 			}\n\nOriginal input (JSON):\n${JSON.stringify(
 				originalSource === undefined ? source : originalSource
@@ -129,14 +131,7 @@ const fuzzMarkdown = (reference, dialect) => {
 		});
 	}
 	if (reports.length === 0) return;
-	if (process.env.FUZZ_REPORT) {
-		const file = process.env.FUZZ_REPORT;
-		/** @type {MarkdownFuzzReport[]} */
-		const previous = fs.existsSync(file)
-			? JSON.parse(fs.readFileSync(file, "utf8"))
-			: [];
-		fs.writeFileSync(file, JSON.stringify([...previous, ...reports]));
-	}
+	addFuzzReports(reports);
 	throw new Error(
 		reports.map((report) => `${report.finding}\n${report.body}`).join("\n\n")
 	);

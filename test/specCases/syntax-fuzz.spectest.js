@@ -42,6 +42,13 @@ const {
 	fixtures,
 	unexplained
 } = require("../helpers/fixture");
+const {
+	addFuzzReports,
+	countFrom,
+	reportOf,
+	seedsFrom,
+	shrink
+} = require("../helpers/fuzzFindings");
 const { createDocumentGenerator } = require("../helpers/htmlFuzzDocument");
 const { createRandom } = require("../helpers/jsFuzzProgram");
 const launchBrowser = require("../helpers/launchBrowser");
@@ -71,6 +78,7 @@ const UNREACHED_FILE = path.join(__dirname, "syntax-fuzz.unreached.json");
 /** @type {Record<string, Record<string, number>>} */
 const UNREACHED = JSON.parse(fs.readFileSync(UNREACHED_FILE, "utf8"));
 
+/** @import { FuzzReport } from "../helpers/fuzzFindings.js" */
 /** @import { Facets, PageHelpers, Relaxation, RenderReport, StyleReport } from "../helpers/syntaxEquivalence.js" */
 
 /** @import { KnownDifference } from "../helpers/fixture.js" */
@@ -88,31 +96,11 @@ const UNREACHED = JSON.parse(fs.readFileSync(UNREACHED_FILE, "utf8"));
  * @property {{ relation: string, preset: string, what: string }[]} broken every relation the cut input breaks
  */
 
-const SEEDS = process.env.SYNTAX_FUZZ_SEED
-	? [
-			process.env.SYNTAX_FUZZ_SEED === "random"
-				? Math.floor(Math.random() * 2 ** 31)
-				: Number(process.env.SYNTAX_FUZZ_SEED)
-		]
-	: [1, 2, 3, 4, 5, 6, 7, 8];
-/**
- * @param {string | undefined} raw what `SYNTAX_FUZZ_INPUTS` is set to
- * @returns {number} the inputs each seed generates
- */
-const inputsPerSeed = (raw) => {
-	if (raw === undefined || raw === "") return 100;
-	const count = Number(raw);
-	if (!Number.isSafeInteger(count) || count < 1) {
-		throw new Error(
-			`SYNTAX_FUZZ_INPUTS must be a positive integer, not ${raw}`
-		);
-	}
-	return count;
-};
-const INPUTS_PER_SEED = inputsPerSeed(process.env.SYNTAX_FUZZ_INPUTS);
-const SEED_TIMEOUT = 600000;
-// How many times a finding's input is tried smaller before it stands as found.
-const SHRINK_BUDGET = 400;
+const SEEDS = seedsFrom("SYNTAX_FUZZ_SEED", [1, 2, 3, 4, 5, 6, 7, 8]);
+const INPUTS_PER_SEED = countFrom("SYNTAX_FUZZ_INPUTS", 100);
+const FINDINGS_PER_SEED = countFrom("SYNTAX_FUZZ_FINDINGS", Infinity);
+// Grows with the inputs, for a long search.
+const SEED_TIMEOUT = Math.max(600000, INPUTS_PER_SEED * 3000);
 
 // The pre-nesting target the lowerings run for, as the CSS invariants name it.
 const LEGACY_BROWSERS = ["chrome 100", "firefox 100", "safari 15.4"];
@@ -182,43 +170,6 @@ const HTML_SETS = [
 	},
 	{ name: "beautify", print: htmlPrinter({ mode: "beautify" }), relax: [] }
 ];
-
-/**
- * Cut an input down while it still breaks: drop chunks from half its length
- * down to one character, then spell each letter `a` and each digit `0`, keeping
- * each change that still breaks it, so one defect cuts down to one input.
- * @param {string} source the input
- * @param {(source: string) => Promise<boolean>} breaks whether a cut still breaks
- * @returns {Promise<string>} the smallest cut found within the budget
- */
-const shrink = async (source, breaks) => {
-	let current = source;
-	let budget = SHRINK_BUDGET;
-	for (
-		let size = Math.ceil(current.length / 2);
-		size >= 1 && budget > 0;
-		size = size === 1 ? 0 : Math.ceil(size / 2)
-	) {
-		for (let at = 0; at < current.length && budget > 0;) {
-			const cut = current.slice(0, at) + current.slice(at + size);
-			budget--;
-			if (cut !== current && (await breaks(cut))) {
-				current = cut;
-			} else {
-				at += size;
-			}
-		}
-	}
-	for (let at = 0; at < current.length && budget > 0; at++) {
-		const char = current[at];
-		const plain = /[a-z]/i.test(char) ? "a" : /\d/.test(char) ? "0" : char;
-		if (plain === char) continue;
-		const respelled = current.slice(0, at) + plain + current.slice(at + 1);
-		budget--;
-		if (await breaks(respelled)) current = respelled;
-	}
-	return current;
-};
 
 /**
  * A finding is known where some fixture files its relation under its preset:
@@ -754,6 +705,8 @@ describe("syntax fuzz in real chrome", () => {
 	// leaves them filled, so only a run that cut nothing down counts lines.
 	let shrank = false;
 	let seedsDone = 0;
+	/** @type {FuzzReport[]} */
+	const reports = [];
 
 	beforeAll(async () => {
 		browser = await launchBrowser({ browser: "chrome" });
@@ -771,6 +724,7 @@ describe("syntax fuzz in real chrome", () => {
 
 	afterAll(async () => {
 		session.disconnect();
+		addFuzzReports(reports);
 		if (browser) await browser.close();
 	});
 
@@ -928,14 +882,16 @@ describe("syntax fuzz in real chrome", () => {
 	};
 
 	/**
-	 * Every relation each input breaks, each cut down to what still breaks it.
+	 * Every relation each input breaks, each cut down to what still breaks it, up
+	 * to `SYNTAX_FUZZ_FINDINGS` of them.
+	 * @param {number} seed the seed the inputs come from
 	 * @param {string[]} sources the inputs
 	 * @param {SyntaxInvariants} invariants the syntax's invariants
 	 * @param {(source: string) => Promise<{ relation: string, preset: string, what: string }[]>} inBrowser the browser's relations
 	 * @param {KnownDifference[]} known the differences fixtures file
 	 * @returns {Promise<Finding[]>} what broke
 	 */
-	const findingsOf = async (sources, invariants, inBrowser, known) => {
+	const findingsOf = async (seed, sources, invariants, inBrowser, known) => {
 		/**
 		 * @param {string} source an input
 		 * @returns {Promise<{ relation: string, preset: string, what: string }[]>} every relation it breaks
@@ -957,7 +913,9 @@ describe("syntax fuzz in real chrome", () => {
 		/** @type {Set<string>} */
 		const seen = new Set();
 		for (const source of sources) {
+			if (out.length >= FINDINGS_PER_SEED) break;
 			for (const found of await broken(source)) {
+				if (out.length >= FINDINGS_PER_SEED) break;
 				const key = `${found.relation} ${found.preset}`;
 				if (seen.has(key) || knownEntry(found, known) !== undefined) continue;
 				seen.add(key);
@@ -981,13 +939,12 @@ describe("syntax fuzz in real chrome", () => {
 				} finally {
 					takeCoverage(false);
 				}
-				out.push({
-					.../** @type {{ relation: string, preset: string, what: string }} */ (
+				const smallest =
+					/** @type {{ relation: string, preset: string, what: string }} */ (
 						all.find(same)
-					),
-					source: cut,
-					broken: all
-				});
+					);
+				out.push({ ...smallest, source: cut, broken: all });
+				reports.push(reportOf(`Seed ${seed}`, cut, smallest));
 			}
 		}
 		takeCoverage(true);
@@ -1006,6 +963,7 @@ describe("syntax fuzz in real chrome", () => {
 				const { stylesheet } = createStylesheetGenerator(seed, createRandom);
 				const sources = Array.from({ length: INPUTS_PER_SEED }, stylesheet);
 				const findings = await findingsOf(
+					seed,
 					sources,
 					cssInvariants,
 					cssBrowserFindings,
@@ -1022,6 +980,7 @@ describe("syntax fuzz in real chrome", () => {
 				const next = createDocumentGenerator(seed, createRandom);
 				const sources = Array.from({ length: INPUTS_PER_SEED }, next);
 				const findings = await findingsOf(
+					seed,
 					sources,
 					htmlInvariants,
 					htmlBrowserFindings,

@@ -5,10 +5,11 @@
 
 "use strict";
 
-const fs = require("fs");
 const fc = require("fast-check");
+const { addFuzzReports, codeBlock, crashName } = require("./fuzzFindings");
 const { invariantFindings } = require("./syntaxInvariants");
 
+/** @import { FuzzReport } from "./fuzzFindings.js" */
 /** @import { InvariantFinding, SyntaxInvariants } from "./syntaxInvariants/index.js" */
 
 /**
@@ -26,13 +27,6 @@ const { invariantFindings } = require("./syntaxInvariants");
  * @typedef {object} FuzzOptions
  * @property {readonly KnownFinding[]=} known findings that are no bug
  * @property {number=} maxLength the most pieces one source joins
- */
-
-/**
- * One distinct bug a run found: what the Fuzz workflow files as one issue.
- * @typedef {object} FuzzReport
- * @property {string} finding what broke, as `<relation> [<preset>]`, or `crash: <message>`
- * @property {string} body a Markdown report showing the source and what broke
  */
 
 /**
@@ -60,15 +54,6 @@ const numberFrom = (value, fallback) => {
  * @returns {string} the relation and preset it broke, which one issue files
  */
 const findingName = ({ preset, report }) => `${report.relation} [${preset}]`;
-
-/**
- * @param {ThrownValue} error what a source threw outside any relation
- * @returns {string} the first line of its message, which one issue files
- */
-const crashName = (error) => {
-	const message = error instanceof Error ? error.message : String(error);
-	return `crash: ${message.split("\n", 1)[0].slice(0, 80)}`;
-};
 
 /**
  * @param {string} source the generated source the findings are for
@@ -110,17 +95,6 @@ class FindingsError extends Error {
 		this.findings = findings;
 	}
 }
-
-/**
- * @param {string} text what a Markdown code block shows
- * @returns {string} the block, its fence longer than any backtick run inside
- */
-const codeBlock = (text) => {
-	const runs = text.match(/`+/g) || [];
-	const longest = Math.max(2, ...runs.map((run) => run.length));
-	const fence = "`".repeat(longest + 1);
-	return `${fence}\n${text}\n${fence}`;
-};
 
 /**
  * @param {() => string} read prints something
@@ -216,7 +190,8 @@ const fuzzReport = (syntax, source, error, seed) => {
  * Joins random sequences of a syntax's pieces into sources and holds each to
  * the invariants its fixtures are held to; a failure shrinks to the shortest.
  * `FUZZ_FINDINGS` searches on past a failure for that many distinct ones, each
- * a relation and preset or a crash no earlier one named.
+ * a relation and preset or a crash no earlier one named, and `FUZZ_SIZE=max`
+ * joins up to `maxLength` pieces where fast-check stops at ten.
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {readonly string[]} pieces what a source is joined from
  * @param {FuzzOptions=} options the known findings and source length
@@ -227,6 +202,8 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 	const seed = numberFrom(process.env.FUZZ_SEED, SEED);
 	const numRuns = numberFrom(process.env.FUZZ_RUNS, RUNS);
 	const most = numberFrom(process.env.FUZZ_FINDINGS, 1);
+	// fast-check joins at most ten pieces unless asked for the whole length.
+	const size = process.env.FUZZ_SIZE === "max" ? "max" : undefined;
 	/** @type {Set<string>} */
 	const named = new Set();
 	/** @type {FuzzReport[]} */
@@ -235,7 +212,7 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 		const details = fc.check(
 			fc.property(
 				fc
-					.array(fc.constantFrom(...pieces), { maxLength })
+					.array(fc.constantFrom(...pieces), { maxLength, size })
 					.map((parts) => parts.join("")),
 				(source) => {
 					/** @type {InvariantFinding[]} */
@@ -285,10 +262,7 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 		}
 	}
 	if (reports.length === 0) return;
-	// The Fuzz workflow files each one as an issue of its own.
-	if (process.env.FUZZ_REPORT) {
-		fs.writeFileSync(process.env.FUZZ_REPORT, JSON.stringify(reports));
-	}
+	addFuzzReports(reports);
 	throw new Error(
 		reports.map(({ finding, body }) => `${finding}\n\n${body}`).join("\n\n")
 	);

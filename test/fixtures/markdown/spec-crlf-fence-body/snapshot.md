@@ -20,7 +20,7 @@ aaa\r
 ```\r
 ````
 
-    foo	baz		bim\r
+    foo	baz		bim
 `````
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 name: Fuzz
 
-# The unit suite replays one fixed seed; this searches new seeds at length, so
-# a red run here is a new syntax bug, reproducible from the seed it prints.
+# The `spec` job replays fixed seeds; this searches new seeds at length, so a
+# red run here is a new syntax bug, reproducible from the seed it prints.
 on:
   schedule:
     # Days 1, 4, …, 31 of each month: a month's end shortens one gap.
@@ -15,6 +15,14 @@ on:
         description: Generated sources per syntax
         required: false
         default: "20000"
+      programs:
+        description: Generated JavaScript programs of each kind
+        required: false
+        default: "2000"
+      documents:
+        description: Generated stylesheets and documents per syntax
+        required: false
+        default: "1000"
       findings:
         description: Distinct findings to search for per syntax
         required: false
@@ -35,7 +43,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        syntax: [css, html, javascript, markdown, xml]
+        syntax:
+          - css
+          - css-programs
+          - html
+          - html-programs
+          - javascript
+          - javascript-programs
+          - markdown
+          - markdown-programs
+          - xml
+          - xml-programs
+        include:
+          # Any text parses in these, so longer sources only reach more.
+          - syntax: css
+            size: max
+          - syntax: html
+            size: max
+          - syntax: markdown
+            size: max
+          - syntax: xml
+            size: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,22 +81,54 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
+      # The two compared in a real browser.
+      - name: Install the pinned browser
+        if: matrix.syntax == 'css-programs' || matrix.syntax == 'html-programs'
+        run: node tooling/retry.js yarn setup:browsers chrome
+
       - name: Pick the seed
         id: seed
         run: |
           seed="${INPUT_SEED:-$((RANDOM * 32768 + RANDOM))}"
-          echo "Seed: $seed (replay with FUZZ_SEED=$seed)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Seed: $seed (run this workflow with it to replay)" >> "$GITHUB_STEP_SUMMARY"
           echo "seed=$seed" >> "$GITHUB_OUTPUT"
         env:
           INPUT_SEED: ${{ inputs.seed }}
 
       - name: Fuzz ${{ matrix.syntax }}
         id: fuzz
-        run: yarn test:base --testPathPatterns="unitCases/${{ matrix.syntax }}/fuzz" --testTimeout=3000000
+        # A language's own job joins pieces of it; its `-programs` job writes
+        # whole programs or documents and checks what each output does or shows.
+        run: |
+          case "$SYNTAX" in
+            css-programs | html-programs)
+              export SYNTAX_FUZZ_SEED="$FUZZ_SEED" SYNTAX_FUZZ_INPUTS="$DOCUMENTS" SYNTAX_FUZZ_FINDINGS="$FUZZ_FINDINGS"
+              yarn test:syntax-fuzz --testNamePattern="${SYNTAX%-programs} seed"
+              ;;
+            javascript-programs)
+              export JS_FUZZ_SEED="$FUZZ_SEED" JS_FUZZ_FINDINGS="$FUZZ_FINDINGS"
+              yarn test:js-fuzz --runInBand
+              ;;
+            markdown-programs)
+              export MARKDOWN_FUZZ_SEED="$FUZZ_SEED" MARKDOWN_FUZZ_INPUTS="$DOCUMENTS" MARKDOWN_FUZZ_FINDINGS="$FUZZ_FINDINGS"
+              yarn test:markdown-fuzz
+              ;;
+            xml-programs)
+              export XML_FUZZ_SEED="$FUZZ_SEED" XML_FUZZ_INPUTS="$DOCUMENTS" XML_FUZZ_FINDINGS="$FUZZ_FINDINGS"
+              yarn test:xml-fuzz
+              ;;
+            *)
+              yarn test:fuzz --testNamePattern="^fuzz $SYNTAX " --testTimeout=3000000
+              ;;
+          esac
         env:
+          SYNTAX: ${{ matrix.syntax }}
           FUZZ_SEED: ${{ steps.seed.outputs.seed }}
           FUZZ_RUNS: ${{ inputs.runs || '20000' }}
           FUZZ_FINDINGS: ${{ inputs.findings || '5' }}
+          FUZZ_SIZE: ${{ matrix.size }}
+          JS_FUZZ_PROGRAMS: ${{ inputs.programs || '2000' }}
+          DOCUMENTS: ${{ inputs.documents || '1000' }}
           FUZZ_REPORT: ${{ runner.temp }}/fuzz-report.json
 
       # The `report` job files every syntax's findings in one issue.
@@ -80,9 +140,11 @@ jobs:
             echo '[{"finding":"no report","body":"The run wrote no report: it timed out or crashed outside a generated source."}]' > "$REPORT"
           fi
           jq --arg syntax "$SYNTAX" --arg seed "$SEED" \
-            '{syntax: $syntax, seed: $seed, findings: .}' "$REPORT" > "${RUNNER_TEMP}/fuzz-${SYNTAX}.json"
+            --arg size "$SIZE" \
+            '{syntax: $syntax, seed: $seed, size: $size, findings: .}' "$REPORT" > "${RUNNER_TEMP}/fuzz-${SYNTAX}.json"
         env:
           SYNTAX: ${{ matrix.syntax }}
+          SIZE: ${{ matrix.size }}
           REPORT: ${{ runner.temp }}/fuzz-report.json
           SEED: ${{ steps.seed.outputs.seed }}
 
@@ -128,7 +190,27 @@ jobs:
               echo
               echo "## ${syntax}"
               echo
-              echo "Replay: \`FUZZ_SEED=${seed} FUZZ_RUNS=${RUNS} FUZZ_FINDINGS=${FINDINGS} yarn test:base --testPathPatterns=\"unitCases/${syntax}/fuzz\" --testTimeout=3000000\`"
+              case "$syntax" in
+                css-programs | html-programs)
+                  replay="SYNTAX_FUZZ_SEED=${seed} SYNTAX_FUZZ_INPUTS=${DOCUMENTS} SYNTAX_FUZZ_FINDINGS=${FINDINGS} yarn test:syntax-fuzz --testNamePattern=\"${syntax%-programs} seed\""
+                  ;;
+                javascript-programs)
+                  echo "These programs print something else once minified, or their output does not parse."
+                  echo
+                  replay="JS_FUZZ_SEED=${seed} JS_FUZZ_PROGRAMS=${PROGRAMS} JS_FUZZ_FINDINGS=${FINDINGS} yarn test:js-fuzz"
+                  ;;
+                markdown-programs)
+                  replay="MARKDOWN_FUZZ_SEED=${seed} MARKDOWN_FUZZ_INPUTS=${DOCUMENTS} MARKDOWN_FUZZ_FINDINGS=${FINDINGS} yarn test:markdown-fuzz"
+                  ;;
+                xml-programs)
+                  replay="XML_FUZZ_SEED=${seed} XML_FUZZ_INPUTS=${DOCUMENTS} XML_FUZZ_FINDINGS=${FINDINGS} yarn test:xml-fuzz"
+                  ;;
+                *)
+                  size="$(jq -r .size "$report")"
+                  replay="FUZZ_SEED=${seed} FUZZ_RUNS=${RUNS} FUZZ_FINDINGS=${FINDINGS}${size:+ FUZZ_SIZE=$size} yarn test:fuzz --testNamePattern=\"^fuzz ${syntax} \" --testTimeout=3000000"
+                  ;;
+              esac
+              echo "Replay: \`${replay}\`"
               count="$(jq '.findings | length' "$report")"
               for index in $(seq 0 $((count - 1))); do
                 echo
@@ -160,4 +242,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUNS: ${{ inputs.runs || '20000' }}
           FINDINGS: ${{ inputs.findings || '5' }}
+          PROGRAMS: ${{ inputs.programs || '2000' }}
+          DOCUMENTS: ${{ inputs.documents || '1000' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
