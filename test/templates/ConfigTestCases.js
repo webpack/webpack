@@ -460,10 +460,16 @@ const describeCases = (config) => {
 									if (err) return closeAfterFatalError(compiler, err, done);
 									const firstStats = /** @type {Stats} */ (stats);
 									if (firstStats.hasErrors()) {
-										firstRunErrors = firstStats.toString({
+										const errorsOnly = {
 											all: false,
 											errors: true,
 											errorDetails: true
+										};
+										// `children` are the configurations of a multi build, then
+										// the child compilations of each.
+										firstRunErrors = firstStats.toString({
+											...errorsOnly,
+											children: { ...errorsOnly, children: true }
 										});
 									}
 									// Check after close: the disk cache is stored during close,
