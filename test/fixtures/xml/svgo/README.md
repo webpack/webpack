@@ -1,4 +1,4 @@
-The `svgo-*` fixtures are svgo's plugin tests (https://github.com/svg/svgo/tree/31194fb4b3b592d7a65956f8f3b343b9fd6b80a6/test/plugins), copied by `tooling/import-svgo-fixtures.js`: `index.xml` is the input, `svgo.xml` svgo's expected output and `svgo.json` the plugin's parameters. They are used under svgo's license:
+The `svgo-*` fixtures are svgo's plugin tests (https://github.com/svg/svgo/tree/31194fb4b3b592d7a65956f8f3b343b9fd6b80a6/test/plugins): `index.xml` is the input, `svgo.xml` svgo's expected output and `svgo.json` the plugin's parameters. They are used under svgo's license:
 
 MIT License
 
