@@ -18,12 +18,14 @@ const node = (ordinal, start) => ({
 	ordinal: () => ordinal
 });
 
+const OVERFLOW_ERROR = new RangeError("Maximum call stack size exceeded");
+
 /**
  * Overflows the stack as a deeply nested source does.
  * @returns {never} nothing, as it throws
  */
 const overflow = () => {
-	throw new RangeError("Maximum call stack size exceeded");
+	throw OVERFLOW_ERROR;
 };
 
 describe("the numbering relation", () => {
@@ -54,7 +56,10 @@ describe("the numbering relation", () => {
 			types: { Node: 1 },
 			walks: []
 		});
-		expect(reports).toHaveLength(2);
+		expect(reports.map(({ repro }) => repro)).toEqual([
+			"    1 is 1:0-1 and 1:1-2",
+			"    1 is 1:0-1 and 1:1-2"
+		]);
 	});
 
 	it("should pass on an overflow where nothing was found", () => {
@@ -65,6 +70,6 @@ describe("the numbering relation", () => {
 				types: { Node: 1 },
 				walks: [{}]
 			})
-		).toThrow(RangeError);
+		).toThrow(OVERFLOW_ERROR);
 	});
 });
