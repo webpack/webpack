@@ -102,6 +102,7 @@
     "test:minify-corpora": "yarn test:base --testMatch \"<rootDir>/test/specCases/minify-corpora.spectest.js\"",
     "test:fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/fuzz.spectest.js\"",
     "test:js-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/js-fuzz.spectest.js\"",
+    "test:markdown-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/markdown-fuzz.spectest.js\"",
     "test:xml-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/xml-fuzz.spectest.js\"",
     "test:syntax-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/syntax-fuzz.spectest.js\"",
     "test:rebuild-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/rebuild-fuzz.spectest.js\"",

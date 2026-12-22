@@ -1,8 +1,8 @@
 "use strict";
 
-const fs = require("fs");
 const { markdown } = require("webpack");
 const fc = require("fast-check");
+const { addFuzzReports } = require("./fuzzFindings");
 const { loadMarkdownCorpus } = require("./markdownCorpus");
 const { toMdast } = require("./markdownMdast");
 
@@ -129,14 +129,7 @@ const fuzzMarkdown = (reference, dialect) => {
 		});
 	}
 	if (reports.length === 0) return;
-	if (process.env.FUZZ_REPORT) {
-		const file = process.env.FUZZ_REPORT;
-		/** @type {MarkdownFuzzReport[]} */
-		const previous = fs.existsSync(file)
-			? JSON.parse(fs.readFileSync(file, "utf8"))
-			: [];
-		fs.writeFileSync(file, JSON.stringify([...previous, ...reports]));
-	}
+	addFuzzReports(reports);
 	throw new Error(
 		reports.map((report) => `${report.finding}\n${report.body}`).join("\n\n")
 	);

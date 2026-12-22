@@ -7,7 +7,6 @@
 // own output, and its minifier to what each program prints and exports, to a
 // source map fitting its output, and to what its output prints minified again.
 
-const fs = require("fs");
 const vm = require("vm");
 const acorn = require("acorn");
 const {
@@ -16,6 +15,7 @@ const {
 } = require("../../lib/javascript/syntax");
 const { decodeMappings } = require("../../lib/util/createMappings");
 const { firstDifference } = require("../../tooling/compare-js-tools");
+const { addFuzzReports } = require("../helpers/fuzzFindings");
 const { estree } = require("../helpers/javascriptParse");
 const {
 	DEPENDENCY,
@@ -28,6 +28,7 @@ const {
 const { isInPart } = require("../helpers/testParts");
 
 /** @typedef {(code: string, options: MinifyOptions) => Promise<{ code: string, map: string | undefined }>} Minify */
+/** @import { FuzzReport } from "../helpers/fuzzFindings.js" */
 /** @import { Program } from "../helpers/jsFuzzProgram.js" */
 /** @import { Program as AcornProgram, Comment as AcornComment, Options } from "acorn" */
 /** @import { Program as EstreeProgram } from "estree" */
@@ -38,7 +39,7 @@ const PROGRAMS_PER_SEED = Number(process.env.JS_FUZZ_PROGRAMS) || 50;
 // Grows with the programs, for a long search.
 const SEED_TIMEOUT = Math.max(300000, PROGRAMS_PER_SEED * 6000);
 const FINDINGS_PER_SEED = Number(process.env.JS_FUZZ_FINDINGS) || 1;
-/** @type {{ finding: string, body: string }[]} */
+/** @type {FuzzReport[]} */
 const reports = [];
 const REGEXPS_PER_SEED = 400;
 const REQUIRE_SOURCES_PER_SEED = 200;
@@ -990,11 +991,7 @@ const checkPrograms = async (name, seed, next) => {
 
 describe("JavaScript fuzzer", () => {
 	// The `Fuzz` workflow files each failing program.
-	afterAll(() => {
-		if (process.env.FUZZ_REPORT && reports.length !== 0) {
-			fs.writeFileSync(process.env.FUZZ_REPORT, JSON.stringify(reports));
-		}
-	});
+	afterAll(() => addFuzzReports(reports));
 
 	it("evaluates a dependency imported only dynamically", async () => {
 		await expect(

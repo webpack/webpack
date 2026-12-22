@@ -11,6 +11,7 @@ const { fuzzSyntax } = require("../helpers/syntaxFuzz");
 const cssInvariants = require("../helpers/syntaxInvariants/css");
 const htmlInvariants = require("../helpers/syntaxInvariants/html");
 const javascriptInvariants = require("../helpers/syntaxInvariants/javascript");
+const { invariantsFor } = require("../helpers/syntaxInvariants/markdown");
 const xmlInvariants = require("../helpers/syntaxInvariants/xml");
 const { isInPart } = require("../helpers/testParts");
 
@@ -224,6 +225,83 @@ const XML_PIECES = [
 	"<?pi x?>"
 ];
 
+const MARKDOWN_PIECES = [
+	"a",
+	"b",
+	" ",
+	"  ",
+	" ".repeat(4),
+	"\n",
+	"\n",
+	"\n\n",
+	"\r\n",
+	"\t",
+	"\\",
+	"#",
+	"# ",
+	"=",
+	"===",
+	"-",
+	"---",
+	"- ",
+	"* ",
+	"+ ",
+	"1. ",
+	"2) ",
+	">",
+	"> ",
+	"*",
+	"**",
+	"***",
+	"_",
+	"__",
+	"~~",
+	"`",
+	"``",
+	"```",
+	"```\n",
+	"~~~",
+	"[",
+	"]",
+	"](",
+	"(",
+	")",
+	"!",
+	"![",
+	"[a]",
+	"[a]: b",
+	"[^a]",
+	"[^a]: ",
+	"<",
+	"<b>",
+	"</b>",
+	"<div>",
+	"<!--",
+	"-->",
+	"<a:b>",
+	"&amp;",
+	"&#42;",
+	"|",
+	"| - |",
+	":-",
+	"[ ] ",
+	"[x] ",
+	"http://a.b",
+	"www.a.b",
+	"a@b.c",
+	'"',
+	"é",
+	"😀"
+];
+
+/**
+ * @param {string} source a generated document
+ * @returns {boolean} whether blank lines inside an unclosed HTML comment end it
+ */
+const endsInOpenComment = (source) =>
+	/[\r\n][ \t]*$/.test(source) &&
+	source.lastIndexOf("<!--") > source.lastIndexOf("-->");
+
 /**
  * Whether printing a stylesheet keeps input both productions reject as a
  * `NodeType.Raw` node, which exists only while printing.
@@ -287,6 +365,29 @@ describe("fuzz javascript", () => {
 });
 
 describe("fuzz markdown", () => {
+	itInPart("markdown")("holds its invariants on generated documents", () => {
+		fuzzSyntax(invariantsFor({ dialect: "gfm" }), MARKDOWN_PIECES, {
+			known: [
+				...["slices", "cut slices"].map((relation) => ({
+					relation,
+					contains: '"type": "html"',
+					why: "an HTML block ending the document keeps its final newline, which an open element can hold as text (docs/syntax.md), and cut out on its own every block ends one"
+				})),
+				{
+					relation: "idempotence",
+					contains: "\\=",
+					why: "printing its own output escapes a `=` after an escape, which says the same"
+				},
+				...["idempotence", "meaning"].map((relation) => ({
+					relation,
+					contains: "",
+					when: endsInOpenComment,
+					why: "an open defect: the print of `- <!--` drops one of the blank lines ending the document; remove this entry with its fix"
+				}))
+			]
+		});
+	});
+
 	for (const dialect of /** @type {const} */ (["commonmark", "gfm"])) {
 		(hasReference ? itInPart(dialect) : it.skip)(
 			`preserves micromark trees and HTML for ${dialect}`,
