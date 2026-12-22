@@ -33,6 +33,7 @@ const {
 	withoutOwnership
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
+const { withLinkedSteps } = require("./steps");
 const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
@@ -1304,7 +1305,10 @@ const moduleFactsOf = (filename) => {
 	/** @type {string} */
 	let code;
 	try {
-		code = withImplBlocks(fs.readFileSync(filename, "utf8"));
+		code = withLinkedSteps(
+			withImplBlocks(fs.readFileSync(filename, "utf8")),
+			filename
+		);
 	} catch (_err) {
 		return null;
 	}
@@ -2552,7 +2556,7 @@ const checkNumbers = (code, filename, facts) => {
 		const fieldsText =
 			fieldsNamed === null
 				? ""
-				: String(types.recordType(fieldsNamed[2], filename) || "")
+				: (types.recordType(fieldsNamed[2], filename) || "")
 						.replace(/\n\s*\*/g, "\n")
 						.trim();
 		const widened = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(
