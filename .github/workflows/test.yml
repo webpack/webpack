@@ -42,7 +42,6 @@ jobs:
             ./node_modules/.cache/prettier/.prettier-cache
             .eslintcache
             .cspellcache
-            ./node_modules/.cache/tsc
           key: lint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js', '**/eslint.config.mjs', '**/cspell.json', '**/tsconfig*.json') }}-${{ github.sha }}
           restore-keys: |
             lint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js', '**/eslint.config.mjs', '**/cspell.json', '**/tsconfig*.json') }}-
