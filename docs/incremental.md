@@ -24,8 +24,23 @@ again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
   `buildQueue` hook, kept modules pass the queue alongside the rebuild instead.
 - Watches again what resolving each kept module's and kept entry's dependencies
   read in the previous build; what a removed module resolved is dropped.
+- Keeps what lazy barrels (side-effect-free modules) deferred in the previous
+  build, so their deferred requests stay deferred.
+- Assumes module factory callbacks (a rule's `use` function, a
+  `NormalModuleReplacementPlugin` callback) depend only on their inputs and on
+  files, as `module.unsafeCache` already does: a callback answering differently
+  for the same request and files isn't asked again for kept dependencies.
 
 ## When a rebuild builds a fresh graph
+
+Most reasons are known before `make`. Some show only once the changed module is
+rebuilt; webpack then drops that compilation and starts a fresh one, so plugins
+see `thisCompilation`, `compilation` and `make` twice for that rebuild:
+
+- The changed module requests other exports of side-effect-free modules.
+- A module the rebuild dropped requested exports of side-effect-free modules.
+- A `stillValidModule` tap changed what a kept module requests, its context or
+  its resolve options.
 
 - More than one file changed, a file was removed, the changed file isn't a
   module resource, the changed files are unknown, or resolving a request of
@@ -35,9 +50,9 @@ again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 - The previous build had errors or child compilations, executed modules while
   building (`importModule`), did not finish sealing, or a plugin changed module
   connections after `make`.
-- A module isn't a normal or external module, isn't cacheable, or is
-  side-effect-free (lazy barrels defer its imports), or a description file of a
-  module changed.
+- A module isn't a normal or external module or isn't cacheable, the changed
+  module is side-effect-free (a lazy barrel), or a description file of a module
+  changed.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
   `module.unsafeCache` function (only the default one is allowed),
   `experiments.deferImport` or a function `entry` is in use.
