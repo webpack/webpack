@@ -32,6 +32,7 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 		// old enough that the starting watcher does not report them as changed
 		const past = new Date(Date.now() - 60000);
 		for (const file of Object.keys(files)) {
+			fs.mkdirSync(path.dirname(path.join(context, file)), { recursive: true });
 			fs.writeFileSync(path.join(context, file), files[file]);
 			fs.utimesSync(path.join(context, file), past, past);
 		}
@@ -113,6 +114,28 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 		);
 	}, 10000);
 
+	it("should list a file created in new directories of a context", (done) => {
+		runInvalidate(
+			"invalidate-context-new-directories",
+			{
+				"index.js":
+					'module.exports = require.context("./items", true, /\\.js$/).keys();',
+				"items/a.js": "module.exports = 1;"
+			},
+			(context) => {
+				const file = path.join(context, "items/new/deep/added.js");
+				fs.mkdirSync(path.dirname(file), { recursive: true });
+				fs.writeFileSync(file, "module.exports = 2;");
+				return [new Set([file]), new Set()];
+			},
+			(stats, main) => {
+				expect(stats.compilation.errors).toHaveLength(0);
+				expect(main).toContain("./new/deep/added.js");
+			},
+			done
+		);
+	}, 10000);
+
 	it("should miss a file removed right before the call", (done) => {
 		runInvalidate(
 			"invalidate-removed-file",
@@ -133,5 +156,186 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 			},
 			done
 		);
+	}, 10000);
+
+	/**
+	 * @param {string} name case directory under test/js/WatchInvalidateWithChanges
+	 * @param {Record<string, string>} files files of the first build
+	 * @returns {{ compiler: import("../../").Compiler, context: string, readMain: () => string }} compiler with an in-memory output
+	 */
+	const createCompiler = (name, files) => {
+		const context = path.join(
+			testDirectory,
+			"js",
+			"WatchInvalidateWithChanges",
+			name
+		);
+		fs.rmSync(context, { recursive: true, force: true });
+		fs.mkdirSync(context, { recursive: true });
+		const past = new Date(Date.now() - 60000);
+		for (const file of Object.keys(files)) {
+			fs.writeFileSync(path.join(context, file), files[file]);
+			fs.utimesSync(path.join(context, file), past, past);
+		}
+		const compiler = webpack({
+			mode: "development",
+			context,
+			entry: "./index.js",
+			output: { path: path.join(context, "dist") }
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (outputFileSystem);
+		const readMain = () =>
+			outputFileSystem
+				.readFileSync(path.join(context, "dist/main.js"))
+				.toString();
+		return { compiler, context, readMain };
+	};
+
+	/**
+	 * @param {import("../../").Compiler} compiler compiler
+	 * @returns {import("../../").Watching} its watching
+	 */
+	const watchingOf = (compiler) =>
+		/** @type {import("../../").Watching} */ (compiler.watching);
+
+	it("should not acknowledge a report made while the build waits on the cache with a build that missed it", (done) => {
+		const { compiler, context, readMain } = createCompiler(
+			"invalidate-during-startup",
+			{
+				"index.js": 'module.exports = [require("./a"), require("./b")];',
+				"a.js": 'module.exports = "a-before";',
+				"b.js": 'module.exports = "b-before";'
+			}
+		);
+		let reportDuringStartup = false;
+		compiler.cache.hooks.endIdle.tapAsync("Test", (callback) => {
+			if (!reportDuringStartup) return callback();
+			reportDuringStartup = false;
+			const file = path.join(context, "b.js");
+			fs.writeFileSync(file, 'module.exports = "b-after";');
+			watchingOf(compiler).invalidateWithChangesAndRemovals(
+				new Set([file]),
+				undefined,
+				(err) => {
+					if (err) return compiler.close(() => done(err));
+					try {
+						expect(readMain()).toContain("b-after");
+					} catch (error) {
+						return compiler.close(() => done(/** @type {Error} */ (error)));
+					}
+					compiler.close(done);
+				}
+			);
+			setTimeout(callback, 100);
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, (err) => {
+			if (err) return done(err);
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				reportDuringStartup = true;
+				const file = path.join(context, "a.js");
+				fs.writeFileSync(file, 'module.exports = "a-after";');
+				watchingOf(compiler).invalidateWithChangesAndRemovals(new Set([file]));
+			}, 300);
+		});
+	}, 10000);
+
+	it("should not acknowledge a report made while suspended with the build that was running", (done) => {
+		const { compiler, context, readMain } = createCompiler(
+			"invalidate-while-suspended",
+			{
+				"index.js": 'module.exports = require("./a");',
+				"a.js": 'module.exports = "a-before";'
+			}
+		);
+		let reportWhileBuilding = false;
+		let resumed = false;
+		compiler.hooks.afterCompile.tapAsync("Test", (_compilation, callback) => {
+			if (!reportWhileBuilding) return callback();
+			reportWhileBuilding = false;
+			const watching = watchingOf(compiler);
+			watching.suspend();
+			const file = path.join(context, "a.js");
+			fs.writeFileSync(file, 'module.exports = "a-after";');
+			watching.invalidateWithChangesAndRemovals(
+				new Set([file]),
+				undefined,
+				(err) => {
+					if (err) return compiler.close(() => done(err));
+					try {
+						expect(resumed).toBe(true);
+						expect(readMain()).toContain("a-after");
+					} catch (error) {
+						return compiler.close(() => done(/** @type {Error} */ (error)));
+					}
+					compiler.close(done);
+				}
+			);
+			callback();
+			setTimeout(() => {
+				resumed = true;
+				watching.resume();
+			}, 500);
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, (err) => {
+			if (err) return done(err);
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				reportWhileBuilding = true;
+				watchingOf(compiler).invalidate();
+			}, 300);
+		});
+	}, 10000);
+
+	it("should keep a reported change over an older removal from the watcher", (done) => {
+		const { compiler, context } = createCompiler("invalidate-over-removal", {
+			"index.js": 'module.exports = require("./a");',
+			"a.js": "module.exports = 1;"
+		});
+		const file = path.join(context, "a.js");
+		compiler.watchFileSystem = {
+			watch: () => ({
+				close: () => {},
+				pause: () => {},
+				getFileTimeInfoEntries: () => new Map(),
+				getContextTimeInfoEntries: () => new Map(),
+				getInfo: () => ({
+					changes: new Set(),
+					removals: new Set([file]),
+					fileTimeInfoEntries: new Map(),
+					contextTimeInfoEntries: new Map()
+				})
+			})
+		};
+		let builds = 0;
+		compiler.hooks.watchRun.tap("Test", () => {
+			builds++;
+			if (builds !== 2) return;
+			try {
+				expect(compiler.modifiedFiles && compiler.modifiedFiles.has(file)).toBe(
+					true
+				);
+				expect(compiler.removedFiles && compiler.removedFiles.has(file)).toBe(
+					false
+				);
+			} catch (error) {
+				return compiler.close(() => done(/** @type {Error} */ (error)));
+			}
+			compiler.close(done);
+		});
+		compiler.watch({}, (err) => {
+			if (err) return done(err);
+			if (builds !== 1) return;
+			// the watcher is created on the tick after this handler
+			setTimeout(() => {
+				watchingOf(compiler).invalidateWithChangesAndRemovals(new Set([file]));
+			}, 100);
+		});
 	}, 10000);
 });
