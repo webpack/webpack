@@ -509,13 +509,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Beyond 20 significant digits, engines may round parseFloat differently. Folding fixes the result to the build engine.",
-		[
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_parse_numbers:624d93e7"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		"Destructuring opens and closes the arguments iterator. A return method on the iterator prototype can run even for an empty pattern.",
 		[
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73"

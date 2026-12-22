@@ -5435,3 +5435,81 @@ describe("mangled-name frequency without property shorthand", () => {
 		}
 	});
 });
+
+describe("portable decimal parse tails", () => {
+	it("should fold when both permitted twenty-digit endpoints round alike", () => {
+		const source = fixture("javascript", "minify-parsefloat-portable-tail");
+		const options = {
+			compress: { ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		expectGzipAtMost(code, 28);
+		for (const input of [source, code, minifyOnePass(code, options).code]) {
+			const context = { x: NaN };
+			vm.runInNewContext(input, context);
+			expect(context.x).toBe(3.3333333333333335);
+		}
+		expect(
+			minifyOnePass(source, {
+				...options,
+				source: "decimal.js",
+				content: source
+			}).code
+		).toBe(code);
+	});
+	it("should retain divergent endpoints, unsupported spellings and conversions", () => {
+		const source = fixture(
+			"javascript",
+			"minify-parsefloat-portable-tail-guards"
+		);
+		const options = { compress: { ecma: 2020 }, mangle: true, ecma: 2020 };
+		const expected = runProgram(source);
+		expect(expected).toContain("convert\n3.3333333333333335\n42");
+		const { code } = minifyOnePass(source, options);
+		for (const value of [
+			"1.000000000000000111001",
+			"9.999999999999999999999999",
+			"123456789012345678901.1234",
+			"0.000000000000000000000000000000000000001",
+			"-0.000000000000000000000000",
+			"3.333333333333333333333333e1",
+			"3.333333333333333333333333tail",
+			"-3.333333333333333333333333"
+		]) {
+			expect(code).toContain(value);
+		}
+		expect(runProgram(code)).toBe(expected);
+		expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+		expect(
+			minifyOnePass(source, {
+				...options,
+				source: "decimal-guards.js",
+				content: source
+			}).code
+		).toBe(code);
+		expect(code).not.toContain("1.999999999999999999999999");
+	});
+	it("should retain native calls when evaluation is disabled or the builtin is written", () => {
+		const source = fixture("javascript", "minify-parsefloat-portable-tail");
+		for (const compress of [
+			{ evaluate: false },
+			{ defaults: false },
+			{ pristineGlobals: false }
+		]) {
+			expect(minifyOnePass(source, { compress }).code).toContain("parseFloat");
+		}
+		const overridden = require("fs").readFileSync(
+			require.resolve("../../fixtures/javascript/minify-parsefloat-portable-tail-guards/overridden.js"),
+			"utf8"
+		);
+		const expected = runProgram(overridden);
+		expect(expected).toContain("override 3.333333333333333333333333\n41");
+		const options = { compress: { ecma: 2020 }, mangle: true, ecma: 2020 };
+		const { code } = minifyOnePass(overridden, options);
+		expect(runProgram(code)).toBe(expected);
+		expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+	});
+});
