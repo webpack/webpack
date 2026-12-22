@@ -338,4 +338,40 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 			}, 100);
 		});
 	}, 10000);
+
+	it("should pass a startup error to the callback of a pending report", (done) => {
+		const { compiler, context } = createCompiler("invalidate-startup-error", {
+			"index.js": 'module.exports = require("./a");',
+			"a.js": 'module.exports = "a-before";'
+		});
+		const startupError = new Error("cache failed to start");
+		let failNextStart = false;
+		compiler.cache.hooks.endIdle.tapAsync("Test", (callback) => {
+			if (!failNextStart) return callback();
+			failNextStart = false;
+			callback(startupError);
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, () => {
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				failNextStart = true;
+				const file = path.join(context, "a.js");
+				fs.writeFileSync(file, 'module.exports = "a-after";');
+				watchingOf(compiler).invalidateWithChangesAndRemovals(
+					new Set([file]),
+					undefined,
+					(err) => {
+						try {
+							expect(err && err.message).toBe("cache failed to start");
+						} catch (error) {
+							return compiler.close(() => done(/** @type {Error} */ (error)));
+						}
+						compiler.close(done);
+					}
+				);
+			}, 300);
+		});
+	}, 10000);
 });
