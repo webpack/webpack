@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "void 0||!",
+		"presets": ["default"],
+		"why": "known bug: negation exposes the strict nullish comparisons and the next pass joins them"
+	}
+]
