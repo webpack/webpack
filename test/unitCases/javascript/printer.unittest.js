@@ -14633,48 +14633,39 @@ describe("known unread conditional branch openers", () => {
 describe("merged exits inside braced if block", () => {
 	it("should keep block braces when merging consecutive returns after var", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const source = [
-			"function f(a, b) {",
-			"\tif (!a) {",
-			"\t\tvar n = b.p;",
-			"\t\tif (!n) return true;",
-			"\t\tif (n.x) return true;",
-			"\t\treturn n.y;",
-			"\t}",
-			"\treturn 7;",
-			"}"
-		].join("\n");
+		const source = fixture("javascript", "minify-merged-exits-in-braced-if");
 		const { code } = new SourceProcessor().process(source, {
 			mode: "minify",
 			compress: {},
 			mangle: true
 		});
-		expect(code).toMatch(/if\(!\w+\)\{var /);
+		expect(code).toMatchSnapshot();
 		// eslint-disable-next-line no-new-func
-		expect(new Function(`${code}\nreturn f({}, { p: null });`)()).toBe(7);
+		const f = new Function(`${code}\nreturn f;`)();
+		expect(f({}, { p: null })).toBe(7);
+		expect(f(false, { p: null })).toBe(true);
+		expect(f(false, { p: { x: true, y: 3 } })).toBe(true);
+		expect(f(false, { p: { x: false, y: 3 } })).toBe(3);
 	});
 
 	it("should keep block braces when merging three consecutive returns after var", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const source = [
-			"function f(a, b) {",
-			"\tif (!a) {",
-			"\t\tvar n = b.p;",
-			"\t\tif (!n) return true;",
-			"\t\tif (n.x) return true;",
-			"\t\tif (n.z) return true;",
-			"\t\treturn n.y;",
-			"\t}",
-			"\treturn 7;",
-			"}"
-		].join("\n");
+		const source = fixture(
+			"javascript",
+			"minify-merged-three-exits-in-braced-if"
+		);
 		const { code } = new SourceProcessor().process(source, {
 			mode: "minify",
 			compress: {},
 			mangle: true
 		});
-		expect(code).toMatch(/if\(!\w+\)\{var /);
+		expect(code).toMatchSnapshot();
 		// eslint-disable-next-line no-new-func
-		expect(new Function(`${code}\nreturn f({}, { p: null });`)()).toBe(7);
+		const f = new Function(`${code}\nreturn f;`)();
+		expect(f({}, { p: null })).toBe(7);
+		expect(f(false, { p: null })).toBe(true);
+		expect(f(false, { p: { x: true, z: false, y: 3 } })).toBe(true);
+		expect(f(false, { p: { x: false, z: true, y: 3 } })).toBe(true);
+		expect(f(false, { p: { x: false, z: false, y: 3 } })).toBe(3);
 	});
 });
