@@ -323,12 +323,12 @@ describe("readEmbeddedDataURI", () => {
 		for (const [uri, rebuilt] of [
 			[
 				"data:image/svg+xml;base64,PHN2Zy8+#a",
-				"data:image/svg+xml;base64,eA==#a"
+				"data:image/svg+xml;base64,PHN2ZyBpZD0iYSIvPg==#a"
 			],
-			["data:image/svg+xml,%3Csvg/%3E#a", "data:image/svg+xml,x#a"],
+			["data:image/svg+xml,%3Csvg/%3E#a", 'data:image/svg+xml,<svg id="a"/>#a'],
 			[
 				"data:image/svg+xml,<svg/>#svgView(viewBox(0,0,1,1))",
-				"data:image/svg+xml,x#svgView(viewBox(0,0,1,1))"
+				'data:image/svg+xml,<svg id="a"/>#svgView(viewBox(0,0,1,1))'
 			]
 		]) {
 			const read =
@@ -336,11 +336,33 @@ describe("readEmbeddedDataURI", () => {
 					readEmbeddedDataURI(uri)
 				);
 			expect(read.payload).toBe("<svg/>");
-			expect(buildDataURI(read.parsed, "x")).toBe(rebuilt);
+			expect(buildDataURI(read.parsed, '<svg id="a"/>')).toBe(rebuilt);
 		}
 	});
 
+	it("should keep the payload a fragment names an id of", () => {
+		const uri = 'data:image/svg+xml,<svg><g id="icon"/></svg>#icon';
+		const read =
+			/** @type {NonNullable<ReturnType<typeof readEmbeddedDataURI>>} */ (
+				readEmbeddedDataURI(uri)
+			);
+		expect(buildDataURI(read.parsed, "<svg><g/></svg>")).toBe(uri);
+		expect(buildDataURI(read.parsed, "<svg><g data-x id='icon'/></svg>")).toBe(
+			"data:image/svg+xml,<svg><g data-x id='icon'/></svg>#icon"
+		);
+		const base64 =
+			/** @type {NonNullable<ReturnType<typeof readEmbeddedDataURI>>} */ (
+				readEmbeddedDataURI("data:image/svg+xml;base64,PHN2Zy8+#icon")
+			);
+		expect(buildDataURI(base64.parsed, "<svg data-id='icon'/>")).toBe(
+			"data:image/svg+xml;base64,PHN2Zy8+#icon"
+		);
+	});
+
 	it("should decline a raw # inside the payload", () => {
+		expect(
+			readEmbeddedDataURI("data:image/svg+xml,%3Csvg%20fill=%22#f00%22/%3E")
+		).toBeNull();
 		expect(
 			readEmbeddedDataURI('data:application/json,{ "b" : "#" }')
 		).toBeNull();
