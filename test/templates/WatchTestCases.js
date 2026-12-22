@@ -23,6 +23,7 @@ require("../helpers/warmup-webpack");
  * @property {string=} skipFreshAssetContent reason asset contents depend on build history
  * @property {string=} skipFreshWarnings reason warnings depend on build history
  * @property {string=} skipFreshCompilation reason an independent compilation cannot reproduce this case
+ * @property {Record<string, true | string>=} moduleGraphReuse per step, true to require a reused module graph or the fallback reason a rebuild must log
  */
 
 const path = require("path");
@@ -41,6 +42,7 @@ const deprecationTracking = require("../helpers/deprecationTracking");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
+const moduleGraphReuse = require("../helpers/moduleGraphReuse");
 const prepareOptions = require("../helpers/prepareOptions");
 const recordWatchBuilds = require("../helpers/recordWatchBuilds");
 const { remove } = require("../helpers/remove");
@@ -914,6 +916,18 @@ const describeCases = (config) => {
 													);
 												}
 												if (failed) return;
+												moduleGraphReuse.assert(
+													builds.filter(({ compilation }) =>
+														builtThisStep(compilation.compiler)
+													),
+													testName,
+													run.name,
+													testConfig.moduleGraphReuse,
+													({ compilation }) =>
+														(childBuilds.get(compilation.compiler) || 0) -
+															(childBuildsBeforeStep.get(compilation.compiler) || 0) ===
+														1
+												);
 												run.stats = stats;
 												lastFileDependencies.clear();
 												lastContextDependencies = [];

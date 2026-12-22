@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"sourceType": "script",
+		"behavior": true
+	}
+]

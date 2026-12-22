@@ -134,13 +134,13 @@ function missing(value){return typeof value==="undefined"||value===null}function
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function missing(value){return typeof value>"u"||value===null}function present(value){return value!==null&&typeof value<"u"}function guarded(value){return typeof value<"u"&&value!==null?value.length:-1}function undeclared(){return typeof notDeclaredAnywhere>"u"||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
+function missing(value){return typeof value>"u"||value===null}function present(value){return value!=null}function guarded(value){return typeof value<"u"&&value!==null?value.length:-1}function undeclared(){return typeof notDeclaredAnywhere>"u"||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function missing(e){return typeof e>"u"||e===null}function present(e){return e!==null&&typeof e<"u"}function guarded(e){return typeof e<"u"&&e!==null?e.length:-1}function undeclared(){return typeof notDeclaredAnywhere>"u"||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
+function missing(e){return typeof e>"u"||e===null}function present(e){return e!=null}function guarded(e){return typeof e<"u"&&e!==null?e.length:-1}function undeclared(){return typeof notDeclaredAnywhere>"u"||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
 ```
 
 ## prints {"mode":"copy"}: code
