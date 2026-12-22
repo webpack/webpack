@@ -4636,7 +4636,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkIds": "natural",
 			+     "chunkIds": "named",
@@ -4719,7 +4719,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkIds": "natural",
 			+     "chunkIds": "named",
@@ -4827,7 +4827,7 @@ describe("snapshots", () => {
 			+         "exportsDepth": 1,
 			@@ ... @@
 			-     "unsafeCache": false,
-			+     "unsafeCache": [Function anonymous],
+			+     "unsafeCache": [Function defaultUnsafeCache],
 			@@ ... @@
 			-     "chunkIds": "natural",
 			+     "chunkIds": "named",
