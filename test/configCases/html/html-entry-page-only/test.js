@@ -12,3 +12,7 @@ it("should emit only the page for an HTML entry with nothing to bundle", () => {
 	expect(html).toContain("<p>Hello</p>");
 	expect(html).not.toContain("<script");
 });
+
+it("should run an interceptor even when no page hook has taps", () => {
+	expect(fs.readFileSync(path.resolve(__dirname, "intercepted.txt"), "utf-8")).toBe("page.html");
+});

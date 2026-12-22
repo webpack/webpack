@@ -30,6 +30,18 @@ module.exports = {
 				// The entry emits no JavaScript, so the assertions ride in on an
 				// asset of their own.
 				compiler.hooks.compilation.tap("Test", (compilation) => {
+					const hooks =
+						compiler.webpack.html.HtmlModulesPlugin.getCompilationHooks(
+							compilation
+						);
+					hooks.injectTags.intercept({
+						call: (tags, context) => {
+							compilation.emitAsset(
+								"intercepted.txt",
+								new webpack.sources.RawSource(context.outputName)
+							);
+						}
+					});
 					compilation.hooks.processAssets.tap(
 						{
 							name: "copy-test",

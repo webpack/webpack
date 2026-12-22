@@ -49,5 +49,17 @@
 			"name": "decline",
 			"async": true
 		}
+	},
+	{
+		"print": "processAsync",
+		"mode": "minify",
+		"visit": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css/block-contents": ""
+			},
+			"async": true
+		}
 	}
 ]

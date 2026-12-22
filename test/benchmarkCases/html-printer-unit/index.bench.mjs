@@ -23,7 +23,10 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/html/syntax.js");
+const {
+	SourceProcessor,
+	compressionPlugin
+} = require("../../../lib/html/syntax.js");
 
 // No large real-world HTML ships in the repo, so generate a deterministic
 // document mixing tree construction, entity references, comments, lists/tables
@@ -158,6 +161,17 @@ const FIXTURES = [
  * @returns {void}
  */
 export default (bench) => {
+	// The compression visitor removes alternating siblings from one wide parent.
+	const comments = `<main>${"<i>x</i><!-- drop -->".repeat(8000)}</main>`;
+	bench.add(
+		'unit benchmark "html-printer-unit", minify with compression (sibling comments)',
+		() => {
+			new SourceProcessor()
+				.use(compressionPlugin)
+				.process(comments, { mode: "minify" });
+		}
+	);
+
 	for (const [name, source, options] of FIXTURES) {
 		bench.add(`unit benchmark "html-printer-unit", walk (${name})`, () => {
 			new SourceProcessor().process(source, options);

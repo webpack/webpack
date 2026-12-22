@@ -53,3 +53,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><b>x</b></div><p>y
 ```
+
+## prints {"mode":"beautify","visit":{"fixture":"skipRoot"}}: visits
+
+```
+-doc
+```
