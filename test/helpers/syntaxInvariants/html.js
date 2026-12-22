@@ -1243,6 +1243,7 @@ const elementsOf = (html, skip) => {
 		const node = /** @type {number} */ (pending.pop());
 		const children = A.children(node);
 		if (A.type(node) === NodeType.Element) {
+			/** @type {string[]} */
 			const attributes = [];
 			for (let i = 0; i < A.fieldCount(Field.attributes, node); i++) {
 				const attribute = A.field(i, Field.attributes, node);

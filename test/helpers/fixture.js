@@ -1309,11 +1309,11 @@ const visitorsOf = (spec, enums, log) => {
 						action.do === "replace"
 							? [/** @type {string} */ (action.with)]
 							: (action.args || []).map((one) => argumentOf(one, path, enums));
-					// `unknown`: the method is named in JSON, on any language's path
-					const put =
-						/** @type {Record<string, (...given: FixtureExport[]) => number[] | void>} */ (
-							/** @type {unknown} */ (path)
-						)[methodOf(action)](...args);
+					const edit =
+						/** @type {(...given: FixtureExport[]) => number[] | void} */ (
+							path[methodOf(action)]
+						);
+					const put = edit.apply(path, args);
 					if (Array.isArray(put)) for (const node of put) addTree(path, node);
 				} catch (err) {
 					refused = `: ${/** @type {Error} */ (err).message}`;
