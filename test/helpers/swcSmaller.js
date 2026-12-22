@@ -58,7 +58,8 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/8173/input.js",
 			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
-			"swc minifier: fixture/next/46887/input.js"
+			"swc minifier: fixture/next/46887/input.js",
+			"swc minifier: fixture/issues/7568/1/input.js"
 		]
 	],
 	[

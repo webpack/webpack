@@ -14,7 +14,9 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack keeps typeof for an uninitialized lexical read; both typeof x and a direct x read throw ReferenceError here, so the shorter strict comparison is safe",
-		[]
+		[
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:145c5325"
+		]
 	],
 	["oxc removes the else after a returning branch inside a nested if", []],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
