@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "console.log(3)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the default ES5 pass leaves the call around the sequence after folding the object property. The second pass inlines the sequence."
+	}
+]
