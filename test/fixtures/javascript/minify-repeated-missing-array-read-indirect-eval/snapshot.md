@@ -74,11 +74,11 @@ take([][[]]);
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-(0,eval)("Array.prototype.toString=function(){return 'length'}");function take(t){console.log(t)}take([][[]]),take([][[]]);
+function take(t){console.log(t)}(0,eval)("Array.prototype.toString=function(){return 'length'}"),take([][[]]),take([][[]]);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-(0,eval)("Array.prototype.toString=function(){return 'length'}");function t(t){console.log(t)}t([][[]]),t([][[]]);
+function t(t){console.log(t)}(0,eval)("Array.prototype.toString=function(){return 'length'}"),t([][[]]),t([][[]]);
 ```
