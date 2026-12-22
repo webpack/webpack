@@ -1,7 +1,6 @@
 "use strict";
 
-const { DefinePlugin } = require("../../../../");
-const PlatformPlugin = require("../../../../lib/config/PlatformPlugin");
+const { DefinePlugin, config } = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -9,7 +8,7 @@ const PlatformPlugin = require("../../../../lib/config/PlatformPlugin");
 module.exports = {
 	target: "web",
 	plugins: [
-		new PlatformPlugin({ node: true }),
+		new config.PlatformPlugin({ node: true }),
 		(compiler) => {
 			compiler.hooks.afterEnvironment.tap("Test", () => {
 				new DefinePlugin({
