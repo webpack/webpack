@@ -319,7 +319,28 @@ describe("readEmbeddedDataURI", () => {
 		expect(readEmbeddedDataURI("data:application/json,")).toBeNull();
 	});
 
-	it("should decline a raw # a browser reads as a fragment", () => {
+	it("should keep a fragment apart from the payload", () => {
+		for (const [uri, rebuilt] of [
+			[
+				"data:image/svg+xml;base64,PHN2Zy8+#a",
+				"data:image/svg+xml;base64,eA==#a"
+			],
+			["data:image/svg+xml,%3Csvg/%3E#a", "data:image/svg+xml,x#a"],
+			[
+				"data:image/svg+xml,<svg/>#svgView(viewBox(0,0,1,1))",
+				"data:image/svg+xml,x#svgView(viewBox(0,0,1,1))"
+			]
+		]) {
+			const read =
+				/** @type {NonNullable<ReturnType<typeof readEmbeddedDataURI>>} */ (
+					readEmbeddedDataURI(uri)
+				);
+			expect(read.payload).toBe("<svg/>");
+			expect(buildDataURI(read.parsed, "x")).toBe(rebuilt);
+		}
+	});
+
+	it("should decline a raw # inside the payload", () => {
 		expect(
 			readEmbeddedDataURI('data:application/json,{ "b" : "#" }')
 		).toBeNull();

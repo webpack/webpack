@@ -31611,13 +31611,15 @@ declare interface ParseResult {
 /**
  * A `data:` URI split into the parts a caller has to put back together.
  * `parameters` is every `;...` after the media type (`;base64` included) and
- * `payload` the text after the comma, both in the form they were written.
+ * `payload` the text after the comma, both in the form they were written;
+ * `fragment` is the `#...` `readEmbeddedDataURI` took off the payload.
  */
 declare interface ParsedDataURI {
 	mediaType: string;
 	parameters: string;
 	base64: boolean;
 	payload: string;
+	fragment?: string;
 }
 declare interface ParsedIdentifier {
 	/**
