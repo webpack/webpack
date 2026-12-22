@@ -115,13 +115,13 @@ function foo(node){var traverse=function(obj){var i=obj.data;return i&&i.a!=i.b}
 ## prints {"compress":{"defaults":false,"collapse_vars":true,"evaluate":true,"inline":3,"join_vars":true,"loops":true,"reduce_vars":true,"sequences":true,"side_effects":true,"unused":true},"mangle":false,"mode":"minify"}: code
 
 ```
-function foo(node){for(;function(obj){var i=obj.data;return i&&i.a!=i.b}(node);)node=node.data;return node}var x={a:1,b:2,data:{a:"hello"}};console.log(foo(x).a,foo({a:"world"}).a);
+function foo(node){for(var traverse;(traverse=node.data)&&traverse.a!=traverse.b;)node=node.data;return node}var x={a:1,b:2,data:{a:"hello"}};console.log(foo(x).a,foo({a:"world"}).a);
 ```
 
 ## prints {"compress":{"defaults":false,"collapse_vars":true,"evaluate":true,"inline":3,"join_vars":true,"loops":true,"passes":3,"reduce_vars":true,"sequences":true,"side_effects":true,"unused":true},"mangle":false,"mode":"minify"}: code
 
 ```
-function foo(node){for(;function(obj){var i=obj.data;return i&&i.a!=i.b}(node);)node=node.data;return node}var x={a:1,b:2,data:{a:"hello"}};console.log(foo(x).a,foo({a:"world"}).a);
+function foo(node){for(var traverse;(traverse=node.data)&&traverse.a!=traverse.b;)node=node.data;return node}var x={a:1,b:2,data:{a:"hello"}};console.log(foo(x).a,foo({a:"world"}).a);
 ```
 
 ## prints {"mode":"copy"}: code

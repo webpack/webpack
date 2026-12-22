@@ -1,10 +1,18 @@
 [
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "Compression changes character frequencies, so reparsing selects different mangled names without changing the program structure."
-	}
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Compression changes character frequencies, so reparsing selects different mangled names without changing the program structure."
+  },
+  {
+    "relation": "second pass",
+    "contains": "if(currentExtraStackFrame)",
+    "presets": [
+      "default"
+    ],
+    "why": "The paired accumulator fold is limited to unmangled output. The default preset mangles names, so its compression-only reread changes the first guard to a logical expression."
+  }
 ]

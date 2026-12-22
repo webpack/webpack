@@ -44,7 +44,7 @@ let undefinedVar;export let value;export function reset(){value=undefinedVar}
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-export let value;export function reset(){value=void 0}
+let e;export let value;export function reset(){value=e}
 ```
 
 ## prints {"mode":"copy"}: code

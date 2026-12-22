@@ -3508,7 +3508,7 @@ describe("returned call own argument projection", () => {
 		};
 		const { code } = minifyOnePass(source, options);
 		expect(code).not.toContain("option.");
-		expectGzipAtMost(code, 103);
+		expectGzipAtMost(code, 47);
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
@@ -3756,7 +3756,7 @@ describe("native naming source facts", () => {
 
 describe("retained private loop frames", () => {
 	it.each([undefined, 3])(
-		"should move a traverser while retaining its call frame, passes=%s",
+		"should inline a loop predicate before retaining a frame, passes=%s",
 		(passes) => {
 			const source = fixture(
 				"javascript",
@@ -3779,7 +3779,7 @@ describe("retained private loop frames", () => {
 				mangle: false
 			};
 			const { code } = minifyOnePass(source, options);
-			expectGzipAtMost(code, 150);
+			expectGzipAtMost(code, 145);
 			expect(runProgram(code)).toBe(runProgram(source));
 			expect(
 				minifyOnePass(source, {

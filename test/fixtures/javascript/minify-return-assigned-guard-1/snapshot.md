@@ -110,7 +110,7 @@ Program[0,807] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":10},"mangle":false,"mode":"minify"}: code
 
 ```
-ReactDebugCurrentFrame.setExtraStackFrame=function(stack){currentExtraStackFrame=stack},ReactDebugCurrentFrame.getCurrentStack=null,ReactDebugCurrentFrame.getStackAddendum=function(){var stack="";if(currentExtraStackFrame)stack+=currentExtraStackFrame;var impl=ReactDebugCurrentFrame.getCurrentStack;if(impl)stack+=impl()||"";return stack};
+ReactDebugCurrentFrame.setExtraStackFrame=function(stack){currentExtraStackFrame=stack},ReactDebugCurrentFrame.getCurrentStack=null,ReactDebugCurrentFrame.getStackAddendum=function(){var stack="";currentExtraStackFrame&&(stack+=currentExtraStackFrame);var impl=ReactDebugCurrentFrame.getCurrentStack;return impl&&(stack+=impl()||""),stack};
 ```
 
 ## prints {"mode":"copy"}: code

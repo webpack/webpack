@@ -92,7 +92,7 @@ function getDescription(option,parentGroup){return[parentGroup&&parentGroup.labe
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"mode":"minify"}: code
 
 ```
-console.log([null,"test"].concat([]));
+console.log([null,"test"]);
 ```
 
 ## prints {"mode":"copy"}: code
