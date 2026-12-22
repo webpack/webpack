@@ -51,7 +51,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2737_1",
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/12177/input.js",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
 			"swc minifier: fixture/issues/7784/1/input.js",
@@ -160,10 +159,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"a second pass sees the reduced switch cases after the immediate-call placement decision, and still keeps more than swc",
 		["swc minifier: fixture/issues/8813/input.js"]
-	],
-	[
-		"a second pass removes more calls after callee reduction, and still keeps calls that swc folds",
-		["swc minifier: fixture/issues/pure-callee-call/input.js"]
 	]
 ];
 
