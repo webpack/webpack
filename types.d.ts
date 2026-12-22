@@ -24916,6 +24916,11 @@ declare interface MarkdownPrintOptions {
 	 * print mode
 	 */
 	mode?: "beautify" | "minify";
+
+	/**
+	 * dialect of the tree being printed, commonmark by default
+	 */
+	dialect?: "commonmark" | "gfm";
 }
 declare interface MarkdownProcessOptions {
 	/**
@@ -25030,6 +25035,18 @@ declare abstract class MarkdownSyntaxPath {
 	field(i: number, field: number, n?: number): number;
 	fieldNamed(field: number, name: string, n?: number): number;
 	flag(flag: number, n?: number): boolean;
+
+	/**
+	 * exposed on Markdown syntax paths; unstable API
+	 * @experimental
+	 */
+	checked(n?: number): null | boolean;
+
+	/**
+	 * exposed on Markdown syntax paths; unstable API
+	 * @experimental
+	 */
+	referenceType(n?: number): "full" | "collapsed" | "shortcut";
 	rangeOf(part: number, n?: number): null | [number, number];
 	startOf(part: number, n?: number): number;
 	endOf(part: number, n?: number): number;
@@ -32690,6 +32707,55 @@ declare interface PrintOptions {
 	 * spaces before generated lines when embedding a beautify print (default 0)
 	 */
 	initialIndent?: number;
+}
+declare interface PrintPath {
+	name: (n?: number) => string;
+	source: (n?: number, end?: number) => string;
+	flag: (flag: number, n?: number) => boolean;
+	type: (n?: number) => number;
+	loc: (n?: number) => [number, number, number, number];
+	node: number;
+	range: (n?: number) => [number, number];
+	value: (n?: number) => string | number;
+	fieldCount: (field: number, n?: number) => number;
+	field: (i: number, field: number, n?: number) => number;
+	textOf: (part: number, n?: number) => null | string;
+	index: number;
+
+	/**
+	 * exposed on Markdown syntax paths; unstable API
+	 * @experimental
+	 */
+	checked: (n?: number) => null | boolean;
+	child: (i: number, n?: number) => number;
+	childCount: (n?: number) => number;
+	parent: null | number;
+
+	/**
+	 * exposed on Markdown syntax paths; unstable API
+	 * @experimental
+	 */
+	referenceType: (n?: number) => "full" | "collapsed" | "shortcut";
+}
+declare interface PrintWriter {
+	options: PrintOptions & MarkdownPrintOptions;
+	get: (node: number) => string;
+
+	/**
+	 * Read a node's layout, preserving opaque text for nodes without one.
+	 */
+	getDocument: (node: number) => Doc;
+
+	/**
+	 * Store `text` as what `node` printed, where the grammar already knows what
+	 * the node printer would return and so does not call it.
+	 */
+	printedAs: (node: number, text: string) => void;
+
+	/**
+	 * Keep a structured beautify document alongside a node's serialized text.
+	 */
+	printedDocument: (node: number, text: string, document: Doc) => void;
 }
 
 /**
@@ -46109,10 +46175,7 @@ declare namespace exports {
 				};
 			}
 			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
-				export let printer: (
-					path: MarkdownSyntaxPath,
-					writer: PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>
-				) => string;
+				export let printer: (path: PrintPath, writer: PrintWriter) => string;
 			}
 			export { MarkdownSourceProcessor as SourceProcessor };
 		}

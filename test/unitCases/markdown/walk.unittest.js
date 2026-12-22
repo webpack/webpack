@@ -100,6 +100,28 @@ const controls = [
 ];
 
 describe("Markdown iterative walk", () => {
+	it("preserves the root path and kept trees when no visitors or printer are registered", () => {
+		const source = fixture("markdown", "editor-unrelated");
+		const processor = new SourceProcessor();
+		processor.process(source);
+		expect(A.type()).toBe(NodeType.Root);
+		expect(A.range()).toEqual([0, source.length]);
+
+		const { tree } = processor.process(source, { tree: true });
+		try {
+			processor.process(tree);
+			const options = /** @type {const} */ ({
+				mode: "beautify",
+				source: "input.md"
+			});
+			expect(processor.process(tree, options)).toEqual(
+				processor.process(source, options)
+			);
+		} finally {
+			tree.release();
+		}
+	});
+
 	it.each(deepCases)(
 		"walks and prints every Strong in %s content",
 		(_name, build, expectedText) => {
