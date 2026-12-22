@@ -24,12 +24,12 @@ const {
 	getJSDocCommentsAndTags,
 	getJSDocTags,
 	getTextOfJSDocComment
-} = require("typescript7/ast");
-const is = require("typescript7/ast/is");
+} = require("typescript/ast");
+const is = require("typescript/ast/is");
 const {
 	getCombinedModifierFlags,
 	unescapeLeadingUnderscores
-} = require("typescript7/ast/utils");
+} = require("typescript/ast/utils");
 const {
 	API,
 	ElementFlags,
@@ -37,12 +37,12 @@ const {
 	Signature,
 	SymbolFlags,
 	TypeFlags
-} = require("typescript7/sync");
+} = require("typescript/sync");
 const argv = require("./argv");
-const { openTypeScript7Projects } = require("./typescript-program");
+const { openTypeScriptProjects } = require("./typescript-program");
 
-/** @import * as ts from "typescript7/ast" */
-/** @import * as sync from "typescript7/sync" */
+/** @import * as ts from "typescript/ast" */
+/** @import * as sync from "typescript/sync" */
 
 /** @type {sync.Project | undefined} */
 let openProject;
@@ -3911,7 +3911,7 @@ const api = new API({ cwd: ROOT_PATH });
 
 	const options = readGeneratorOptions();
 
-	[openProject] = openTypeScript7Projects(api, ["tsconfig.types.json"]);
+	[openProject] = openTypeScriptProjects(api, ["tsconfig.types.json"]);
 	const { program, checker } = openProject;
 	openChecker = checker;
 

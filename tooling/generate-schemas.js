@@ -21,7 +21,7 @@ const fs = require("fs");
 const path = require("path");
 const prettier = require("prettier");
 
-/** @import * as ts from "typescript7/ast" */
+/** @import * as ts from "typescript/ast" */
 /** @import { JSONSchema7, JSONSchema7Object, JSONSchema7Type, JSONSchema7TypeName } from "json-schema" */
 
 /**
@@ -311,11 +311,11 @@ const findDifferences = (expected, actual, at = "") => {
 
 // #region TypeScript's syntax API
 
-const { NodeFlags, SyntaxKind } = require("typescript7/ast");
-const is = require("typescript7/ast/is");
-const { getNameOfDeclaration } = require("typescript7/ast/utils");
+const { NodeFlags, SyntaxKind } = require("typescript/ast");
+const is = require("typescript/ast/is");
+const { getNameOfDeclaration } = require("typescript/ast/utils");
 
-const api = new (require("typescript7/sync").API)({ cwd: ROOT });
+const api = new (require("typescript/sync").API)({ cwd: ROOT });
 
 /**
  * @param {string} fileName the file's name

@@ -59,7 +59,8 @@ Module._load = function _load(request, parent, isMain) {
 if (name === "events") {
 	require(path.join(path.dirname(library), "tests/index.js"));
 } else if (name === "zod") {
-	const ts = require("typescript");
+	// TypeScript 7 has no JavaScript API to transpile with.
+	const ts = require("typescript6");
 
 	const root = path.dirname(require.resolve("zod/package.json"));
 	// These upstream files use runtime matchers shared by Vitest and Jest.

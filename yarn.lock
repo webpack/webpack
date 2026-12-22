@@ -5129,10 +5129,10 @@ eslint-config-prettier@^10.1.8:
   resolved "https://registry.yarnpkg.com/eslint-config-prettier/-/eslint-config-prettier-10.1.8.tgz#15734ce4af8c2778cc32f0b01b37b0b5cd1ecb97"
   integrity sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==
 
-eslint-config-webpack@^5.4.0:
-  version "5.4.0"
-  resolved "https://registry.yarnpkg.com/eslint-config-webpack/-/eslint-config-webpack-5.4.0.tgz#8fe3d5c56eec2ac271e27ad64770e191496832e6"
-  integrity sha512-g3jHO10HKGyGpJiC1sFULIqjD0ObleO/IHV2xVoLIxE4yccqd3vVWzTVU9oc7NbyS27JRam+ijKcwdfUsHD+3g==
+eslint-config-webpack@^5.5.0:
+  version "5.5.0"
+  resolved "https://registry.yarnpkg.com/eslint-config-webpack/-/eslint-config-webpack-5.5.0.tgz#9a4f09aa74c3704d49b0cdd29454874f89eaa8b1"
+  integrity sha512-/uUJhhbSdE9BdG8bdem/0ofTKZ8ADi16NKoAfNYAd7GNCtxfKcS51Y8SlsYSvk8V/UHJuzrHDd/p59eU/iJb0Q==
   dependencies:
     "@eslint-community/eslint-utils" "^4.10.1"
     "@eslint-community/regexpp" "^4.12.2"
@@ -5157,6 +5157,7 @@ eslint-config-webpack@^5.4.0:
     semver "^7.8.0"
     sort-package-json "^4.0.0"
     typescript-eslint "^8.72.1"
+    typescript6 "npm:typescript@~6.0.3"
 
 eslint-import-context@^0.1.9:
   version "0.1.9"
@@ -10444,7 +10445,12 @@ typescript-eslint@^8.70.0, typescript-eslint@^8.72.1:
     "@typescript-eslint/typescript-estree" "8.75.0"
     "@typescript-eslint/utils" "8.75.0"
 
-"typescript7@npm:typescript@^7.1.2":
+"typescript6@npm:typescript@~6.0.3":
+  version "6.0.3"
+  resolved "https://registry.yarnpkg.com/typescript/-/typescript-6.0.3.tgz#90251dc007916e972786cb94d74d15b185577d21"
+  integrity sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==
+
+typescript@^7.1.2:
   version "7.1.2"
   resolved "https://registry.yarnpkg.com/typescript/-/typescript-7.1.2.tgz#b78526b9895c0c21b4853a4c2ac5330f970b5867"
   integrity sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==
@@ -10470,11 +10476,6 @@ typescript-eslint@^8.70.0, typescript-eslint@^8.72.1:
     "@typescript/typescript-sunos-x64" "7.1.2"
     "@typescript/typescript-win32-arm64" "7.1.2"
     "@typescript/typescript-win32-x64" "7.1.2"
-
-typescript@^6.0.3:
-  version "6.0.3"
-  resolved "https://registry.yarnpkg.com/typescript/-/typescript-6.0.3.tgz#90251dc007916e972786cb94d74d15b185577d21"
-  integrity sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==
 
 uglify-js@^3.1.4:
   version "3.19.3"

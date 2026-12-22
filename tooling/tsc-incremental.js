@@ -7,7 +7,6 @@
 
 // `lint:types*`: `tsc --incremental`, with one build-info file per installed
 // dependency set. Usage: node tooling/tsc-incremental.js <name> [tsc args...]
-// TODO when TypeScript 7.1 is the repository's TypeScript: use `typescript`.
 
 const { spawn } = require("child_process");
 const crypto = require("crypto");
@@ -25,7 +24,7 @@ const cacheDir = path.join(root, "node_modules/.cache/tsc");
 
 // Resolved through the manifest: the package doesn't export its `bin`.
 const tsc = path.join(
-	path.dirname(require.resolve("typescript7/package.json")),
+	path.dirname(require.resolve("typescript/package.json")),
 	"bin/tsc"
 );
 

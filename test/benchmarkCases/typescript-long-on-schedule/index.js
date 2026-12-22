@@ -1,2 +1,2 @@
-import * as mod from "typescript";
+import * as mod from "typescript6";
 export { mod };
