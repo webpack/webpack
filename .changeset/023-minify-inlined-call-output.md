@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix invalid or wrong code the JavaScript minifier printed for functions called where they are written.
+Fix wrong JavaScript minifier output for functions called where written.
