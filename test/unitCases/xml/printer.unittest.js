@@ -312,6 +312,28 @@ describe("xmlMinify — what it reads as written", () => {
 		expect(result.warnings).toBeUndefined();
 	});
 
+	it("keeps the original bytes if minifying a script introduces non-ASCII text", async () => {
+		const bytes = Buffer.from(fixture("xml", "xml-minify-ascii-script"));
+		const result = await xmlMinify({ "a.svg": bytes }, undefined, {
+			javascript: {}
+		});
+		expect(result.code).toBe(bytes);
+		expect(result.warnings).toHaveLength(1);
+	});
+
+	it("keeps renderer diagnostics when an ASCII document cannot use the output", async () => {
+		const source = fixture("xml", "xml-minify-ascii-script");
+		const result = await xmlMinify({ "a.svg": source }, undefined, {
+			javascript: {},
+			renderEmbeddedSource: async () => ({ warnings: ["declined"] })
+		});
+		expect(result.code).toBe(source);
+		expect(result.warnings).toEqual([
+			"declined",
+			expect.stringContaining("ASCII")
+		]);
+	});
+
 	it("minifies ASCII bytes with another encoding declared", async () => {
 		const source = fixture(
 			"xml",
