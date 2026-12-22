@@ -781,15 +781,7 @@ declare class BannerPlugin {
 	 */
 	constructor(options: BannerPluginArgument);
 	options: BannerPluginOptions;
-	banner: (data: {
-		hash?: string;
-		/**
-		 * Wraps banner text in a JavaScript block comment, preserving multi-line
-		 * formatting and escaping accidental comment terminators.
-		 */
-		chunk: Chunk;
-		filename: string;
-	}) => string;
+	banner: (data: { hash?: string; chunk: Chunk; filename: string }) => string;
 
 	/**
 	 * Validates the configured options and injects rendered banner comments into
@@ -800,30 +792,14 @@ declare class BannerPlugin {
 type BannerPluginArgument =
 	| string
 	| BannerPluginOptions
-	| ((data: {
-			hash?: string;
-			/**
-			 * Wraps banner text in a JavaScript block comment, preserving multi-line
-			 * formatting and escaping accidental comment terminators.
-			 */
-			chunk: Chunk;
-			filename: string;
-	  }) => string);
+	| ((data: { hash?: string; chunk: Chunk; filename: string }) => string);
 declare interface BannerPluginOptions {
 	/**
 	 * Specifies the banner.
 	 */
 	banner:
 		| string
-		| ((data: {
-				hash?: string;
-				/**
-				 * Wraps banner text in a JavaScript block comment, preserving multi-line
-				 * formatting and escaping accidental comment terminators.
-				 */
-				chunk: Chunk;
-				filename: string;
-		  }) => string);
+		| ((data: { hash?: string; chunk: Chunk; filename: string }) => string);
 
 	/**
 	 * If true, the banner will only be added to the entry chunks.
@@ -27760,10 +27736,6 @@ declare interface Output {
 	 * @since 5.113.0
 	 */
 	allowOutside?: boolean | string[];
-
-	/**
-	 * Add a container for define/require functions in the AMD module.
-	 */
 	amdContainer?: string;
 
 	/**
@@ -27775,10 +27747,6 @@ declare interface Output {
 	 * Enable/disable creating async chunks that are loaded on demand.
 	 */
 	asyncChunks?: boolean;
-
-	/**
-	 * Add a comment in the UMD wrapper.
-	 */
 	auxiliaryComment?: string | LibraryCustomUmdCommentObject;
 
 	/**
@@ -27963,15 +27931,7 @@ declare interface Output {
 	 * Make the output files a library, exporting the exports of the entry point.
 	 */
 	library?: string | LibraryOptions | string[] | LibraryCustomUmdObject;
-
-	/**
-	 * Specify which export should be exposed as library.
-	 */
 	libraryExport?: string | string[];
-
-	/**
-	 * Type of library (types included by default are 'var', 'module', 'assign', 'assign-properties', 'this', 'window', 'self', 'global', 'commonjs', 'commonjs2', 'commonjs-module', 'commonjs-static', 'amd', 'amd-require', 'umd', 'umd2', 'jsonp', 'system', but others might be added by plugins).
-	 */
 	libraryTarget?: string;
 
 	/**
@@ -28050,10 +28010,6 @@ declare interface Output {
 	 * Use a Trusted Types policy to create urls for chunks. 'output.uniqueName' is used a default policy name. Passing a string sets a custom policy name.
 	 */
 	trustedTypes?: string | true | TrustedTypes;
-
-	/**
-	 * If `output.libraryTarget` is set to umd and `output.library` is set, setting this to true will name the AMD module.
-	 */
 	umdNamedDefine?: boolean;
 
 	/**
