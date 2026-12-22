@@ -14,6 +14,7 @@ const { fixture } = require("../../helpers/fixture");
 const { execFileSync } = require("child_process");
 const {
 	A,
+	Field,
 	NodeType,
 	parseHtml: parseHtmlRefs
 } = require("../../../lib/html/syntax-parser");
@@ -883,5 +884,163 @@ describe("htmlMinify — what a second reader sees", () => {
 		});
 		expect(code).not.toMatch(/<%|\{\{|\{%|\$\{/);
 		expect(code).toContain("&lt;%= 3 %>");
+	});
+});
+
+describe("SourceProcessor — node path edits", () => {
+	/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
+
+	/**
+	 * @param {string} source the markup
+	 * @param {Record<number, ((path: HtmlPath) => void) | { enter?: (path: HtmlPath) => void, exit?: (path: HtmlPath) => void }>} visitors the visitors
+	 * @param {"minify" | "beautify"=} mode the print
+	 * @param {{ xml?: boolean, transforms?: { comments?: boolean } }=} options process options
+	 * @returns {string} what it prints as
+	 */
+	const edited = (source, visitors, mode = "beautify", options = {}) =>
+		new SourceProcessor().use(visitors).process(source, { mode, ...options })
+			.code;
+
+	/**
+	 * @param {HtmlPath} path the path
+	 * @param {string} name an element's name
+	 * @returns {boolean} whether the path is on such an element
+	 */
+	const on = (path, name) =>
+		path.type() === NodeType.Element && path.name() === name;
+
+	it("edits attributes, which keep their ids", () => {
+		expect(
+			edited(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-edits-attributes-which-keep-their-ids"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (!on(path, "p")) return;
+						const id = path.fieldNamed(Field.attributes, "id");
+						const kept = path.fieldNamed(Field.attributes, "class");
+						path.remove(id);
+						const [added] = path.insert(Field.attributes, "title=t");
+						expect(path.fieldCount(Field.attributes)).toBe(2);
+						expect(path.field(0, Field.attributes)).toBe(kept);
+						expect(path.name(added)).toBe("title");
+						path.insert("before", added, kept);
+					}
+				},
+				"minify"
+			)
+		).toBe("<p title=t class=b>x");
+		expect(
+			edited(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-edits-attributes-which-keep-their-ids-2"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "path")) {
+							path.insert(Field.attributes, 'viewbox="0 0 1 1"');
+						}
+					}
+				}
+			)
+		).toBe(
+			edited(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-edits-attributes-which-keep-their-ids-3"
+				),
+				{}
+			)
+		);
+	});
+
+	it("writes a processing instruction and an XML attribute anew", () => {
+		expect(
+			edited(
+				fixture(
+					"xml",
+					"source-processor-node-path-edits-writes-a-processing-instruction-and-an-xml-attribute-anew"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						const x = path.fieldNamed(Field.attributes, "x");
+						path.setValue('2&"', x);
+						expect(path.value(x)).toBe('2&"');
+					},
+					[NodeType.ProcessingInstruction]: (path) => {
+						path.setName("q");
+						path.setValue("new");
+						expect([path.name(), path.value()]).toEqual(["q", "new"]);
+					}
+				},
+				"minify",
+				{ xml: true }
+			)
+		).toBe("<a x='2&amp;\"'><?q new?></a>");
+	});
+
+	it("visits what an edit adds to an element the walk is done with, printing nothing", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Element]: (path) => {
+					seen.push(path.name());
+					if (on(path, "i")) {
+						const done = path.child(0, path.parent || 0);
+						path.insert(Field.childNodes, "<b>c</b>", done);
+						expect(path.childCount(done)).toBe(2);
+					}
+				}
+			})
+			.process(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-moves-nodes-and-takes-them-out-2"
+				)
+			);
+		expect(seen).toEqual(["html", "head", "body", "div", "p", "i", "b"]);
+	});
+
+	it("reads an edited node's children and place", () => {
+		/** @type {string[]} */
+		const seen = [];
+		const processor = new SourceProcessor();
+		processor.use({
+			[NodeType.Element]: (path) => {
+				if (!on(path, "div")) return;
+				expect(path.field(-1, Field.childNodes)).toBe(0);
+				const [added] = path.insert(Field.childNodes, "<b>c</b>");
+				expect(path.fieldNamed(Field.childNodes, "b")).toBe(added);
+				expect(path.fieldNamed(Field.childNodes, "u")).toBe(0);
+				// where it stood before the edit wrote its start tag anew
+				const loc = path.loc();
+				path.setName("section");
+				expect(path.source()).toContain("<section");
+				expect(path.loc()).toEqual(loc);
+				path.stop();
+				path.stop();
+				// a run on the same processor fires what the stopped one no longer does
+				processor.process(
+					fixture(
+						"html",
+						"source-processor-node-path-edits-reads-an-edited-node-s-children-and-place-2"
+					)
+				);
+			},
+			[NodeType.Comment]: (path) => {
+				seen.push(path.value());
+			}
+		});
+		processor.process(
+			fixture(
+				"html",
+				"source-processor-node-path-edits-reads-an-edited-node-s-children-and-place"
+			)
+		);
+		expect(seen).toEqual(["nested"]);
 	});
 });

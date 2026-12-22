@@ -40,7 +40,8 @@ const syntax = require("../../../lib/javascript/syntax");
 const { fixture } = require("../../helpers/fixture");
 const { scopeFindings } = require("../../helpers/scopeAgreement");
 
-const { fromEstreeObject, parseProgram, toEstreeObject } = syntax.parser;
+const { toEstreeObject } = syntax;
+const { fromEstreeObject, parseProgram } = syntax.parser;
 
 /**
  * @import {
@@ -126,6 +127,15 @@ const assignmentOf = (program) =>
 	);
 
 describe("ScopeAnalyzer", () => {
+	it("answers a reference's offsets as its deprecated `range`", () => {
+		const { unresolvedReferences } = analyze(
+			"scope-analyzer-assignment-targets-a-parser-may-report-as-expressions-visits-a",
+			true
+		);
+		const { identifier } = unresolvedReferences[0];
+		expect(identifier.range).toEqual([identifier.start, identifier.end]);
+	});
+
 	describe("unknown node types", () => {
 		it("keeps walking a node type it does not know", () => {
 			const analysis = analyze(

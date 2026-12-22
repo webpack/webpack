@@ -65,3 +65,21 @@ Ident[39,42] name="" value="red" !setValue
 Declaration[12,21] name="width" value=""
 Dimension[18,21] name="px" value=1 !setValue !setName
 ```
+
+## prints {"mode":"minify","map":true,"visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"declarations"},"top:1px"]}]}}: code
+
+```
+a{color:red;width:1px;top:1px}
+```
+
+## prints {"mode":"minify","map":true,"visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"declarations"},"top:1px"]}]}}: map
+
+```
+1:0 a{color:red;width:1px;top:1px} <- 1:0
+```
+
+## prints {"mode":"minify","map":true,"visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"declarations"},"top:1px"]}]}}: visits
+
+```
+QualifiedRule[0,22] !insert
+```

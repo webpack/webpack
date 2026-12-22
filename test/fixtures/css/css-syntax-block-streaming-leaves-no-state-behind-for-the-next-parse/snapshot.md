@@ -46,3 +46,24 @@ Stylesheet[0,22]
 ```
 @media x{a{c:1}b{d:2}}
 ```
+
+## prints {"mode":"minify","map":true,"visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","nth":1,"do":"insert","args":["before","b{top:0;left:0}"]}]}}: code
+
+```
+@media x{a{c:1}b{d:2;top:0;left:0}}
+```
+
+## prints {"mode":"minify","map":true,"visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","nth":1,"do":"insert","args":["before","b{top:0;left:0}"]}]}}: map
+
+```
+1:0 @media x{ <- 1:0
+1:9 a{c:1}b{d:2;top:0;left:0}} <- 1:9
+```
+
+## prints {"mode":"minify","map":true,"visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","nth":1,"do":"insert","args":["before","b{top:0;left:0}"]}]}}: visits
+
+```
+QualifiedRule[9,15]
+QualifiedRule[15,21] !insert
+QualifiedRule[22,37]
+```

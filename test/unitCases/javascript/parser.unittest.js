@@ -1611,6 +1611,16 @@ describe("SyntaxTree", () => {
 		expect(tree.name(copied)).toBe("");
 	});
 
+	it("sets a list holding a hole", () => {
+		const tree = new SyntaxTree();
+		const item = tree.addValueNode(NodeType.Identifier, 1, 2, "a");
+		const array = tree.addNode(NodeType.ArrayExpression, 0, 4, 0, 0);
+		tree.set(array, "elements", [item, null]);
+		expect(plain(tree.estree(array))).toMatchObject({
+			elements: [{ type: "Identifier", name: "a" }, null]
+		});
+	});
+
 	it("writes a list of nodes written first", () => {
 		const tree = new SyntaxTree();
 		const items = [
@@ -2536,6 +2546,60 @@ describe("parseProgram", () => {
 				)
 			)
 		).toBe("number");
+	});
+
+	it("reports comments it collects, and tokens located as acorn's", () => {
+		const source = fixture(
+			"javascript",
+			"parse-program-collects-comments-and-reports-them-to-on-comment-in-one-parse"
+		);
+		/** @type {CollectedComment[]} */
+		const lazyComments = [];
+		/** @type {string[]} */
+		const reported = [];
+		/** @type {import("../../../lib/javascript/syntax-parser").Token[]} */
+		const tokens = [];
+		let tokensRead = 0;
+		new WebpackParser(
+			{
+				ecmaVersion: "latest",
+				locations: true,
+				lazyComments,
+				onToken: tokens,
+				onTokenRead: () => {
+					tokensRead++;
+				},
+				onComment: (block, text) => reported.push(text)
+			},
+			source
+		).parse();
+		expect(tokensRead).toBe(tokens.length);
+		expect(reported).toEqual(["x", " a ", " c"]);
+		expect(lazyComments.map((comment) => comment.value)).toEqual(reported);
+		/** @type {import("acorn").Token[]} */
+		const expected = [];
+		acorn.parse(source, {
+			ecmaVersion: "latest",
+			locations: true,
+			onToken: expected
+		});
+		expect(plain(tokens.map((token) => token.loc))).toEqual(
+			plain(expected.map((token) => token.loc))
+		);
+	});
+
+	it("refuses a walk a visitor starts", () => {
+		const source = fixture(
+			"javascript",
+			"parse-program-lets-the-last-tree-go-once-an-estree-parse-starts"
+		);
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], () => {
+					new SourceProcessor().process(source, { sourceType: "script" });
+				})
+				.process(source, { sourceType: "script" })
+		).toThrow("a visitor cannot start another JavaScript walk");
 	});
 
 	it("refuses a parse a visitor starts", () => {
