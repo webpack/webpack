@@ -34,13 +34,15 @@ again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 ## When a rebuild builds a fresh graph
 
 Most reasons are known before `make`. Some show only once the changed module is
-rebuilt; webpack then drops that compilation and starts a fresh one, so plugins
-see `thisCompilation`, `compilation` and `make` twice for that rebuild:
+rebuilt; webpack then drops that compilation and starts a fresh one. Plugins
+see `beforeCompile`, `compile`, `thisCompilation`, `compilation` and `make`
+twice for that rebuild, and `finishMake` too when the reason shows only there:
 
 - The changed module requests other exports of side-effect-free modules.
 - A module the rebuild dropped requested exports of side-effect-free modules.
-- A `stillValidModule` tap changed what a kept module requests, its context or
-  its resolve options.
+- A module the rebuild built first imports a kept side-effect-free module.
+- A `stillValidModule` tap changed what a kept module requests (a resource or an
+  export), its context or its resolve options.
 
 - More than one file changed, a file was removed, the changed file isn't a
   module resource, the changed files are unknown, or resolving a request of
