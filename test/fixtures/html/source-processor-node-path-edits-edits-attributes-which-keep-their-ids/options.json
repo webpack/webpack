@@ -1,0 +1,51 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"fields": [
+				"fieldCount:attributes"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "remove",
+					"args": [
+						{
+							"node": "attributes:0"
+						}
+					]
+				},
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"title=t"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						"before",
+						{
+							"node": "attributes:1"
+						},
+						{
+							"node": "attributes:0"
+						}
+					]
+				}
+			]
+		}
+	}
+]

@@ -26,3 +26,11 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a { b : c }</style>
 ```
+
+## prints {"print":"htmlMinify","renderEmbeddedSource":{"fixture":"codeAndError"}}: code
+
+```
+<style>a { b : c }</style>
+── errors
+Error: failing CSS minifier
+```

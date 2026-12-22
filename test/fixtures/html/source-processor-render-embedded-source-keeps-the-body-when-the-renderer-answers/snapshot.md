@@ -34,3 +34,27 @@ warning[0,38]:expected-doctype-but-got-start-tag
 ```
 <iframe srcdoc="<p>x</p>"></iframe><style>.a{color:red}</style>
 ```
+
+## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
+
+```
+<iframe srcdoc="<p>x</p>"></iframe><style>.a{color:red}</style>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"nothing"}}: code
+
+```
+<iframe srcdoc="<p>x</p>"></iframe><style>.a{color:red}</style>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"number"}}: code
+
+```
+<iframe srcdoc="<p>x</p>"></iframe><style>.a{color:red}</style>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"object"}}: code
+
+```
+<iframe srcdoc="<p>x</p>"></iframe><style>.a{color:red}</style>
+```

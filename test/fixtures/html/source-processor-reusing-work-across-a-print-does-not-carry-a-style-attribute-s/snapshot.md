@@ -50,3 +50,9 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ```
 <p style=width:1pc>
 ```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin"}}: code
+
+```
+<p style=width:16px>
+```

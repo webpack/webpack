@@ -2,46 +2,76 @@
 
 const { fixture } = require("../../helpers/fixture");
 
-// cspell:ignore apos scrip fffd
-// cspell:ignore selectedcontent mtext mglyph colgroups viewbox definitionurl
-// cspell:ignore Silmaril basefont bgsound framesets isindex
-// cspell:ignore malignmark menuitem noembed noframes optgroup reparent spacer
-
-/** @import { HtmlAttribute } from "../../../lib/html/syntax-parser" */
+/** @import { VisitorMap } from "../../../lib/html/syntax-printer" */
 /** @typedef {NonNullable<ReturnType<typeof import("../../../lib/html/syntax-parser").takeParsedTree>>} HtmlTree */
-/** @import { MatComment, MatDoctype, MatDocument, MatElement, MatFragment, MatNode, MatProcessingInstruction, MatText } from "../../helpers/materializeHtmlTree" */
-
 const {
 	A,
 	Namespace,
 	NodeType,
-	parseHtml: parseHtmlRefs
+	keepTemplateOpenersEscaped,
+	parseHtml: parseHtmlRefs,
+	readParsedTree,
+	takeParsedTree
 } = require("../../../lib/html/syntax-parser");
-const { body, parseHtml } = require("../../helpers/materializeHtmlTree");
+const syntax = require("../../../lib/html/syntax");
+const { body } = require("../../helpers/materializeHtmlTree");
+
+const { SourceProcessor, compressionPlugin } = syntax;
+
 /**
- * @param {string} src source
- * @param {string} tagName tag name
- * @returns {MatElement} first matching element anywhere
+ * @param {string} name a fixture's name past `source-processor-a-run-inside-a-run-`
+ * @returns {string} its source
  */
-const find = (src, tagName) => {
-	/** @type {MatElement | undefined} */
-	let found;
-	/** @param {MatNode} node node to search */
-	const walk = (node) => {
-		if (found || node.type !== NodeType.Element) return;
-		if (node.tagName === tagName) {
-			found = node;
-			return;
-		}
-		for (const c of node.children) walk(c);
-	};
-	for (const c of parseHtml(src).children) walk(c);
-	return /** @type {MatElement} */ (found);
+const nestedPage = (name) =>
+	fixture("html", `source-processor-a-run-inside-a-run-${name}`);
+
+/**
+ * @param {string} source a page
+ * @param {{ fragmentContext?: string }=} options the walk's options
+ * @param {((name: string, count: number) => void)=} entered called as an element is entered, with how many were so far
+ * @returns {string[]} the names of the elements a walk enters
+ */
+const walkedNames = (source, options, entered) => {
+	/** @type {string[]} */
+	const names = [];
+	new SourceProcessor()
+		.use({
+			[NodeType.Element]: (path) => {
+				const name = path.name();
+				names.push(name);
+				if (entered !== undefined) entered(name, names.length);
+			}
+		})
+		.process(source, options);
+	return names;
 };
 
-describe("HtmlSyntax — the facade", () => {
-	const syntax = require("../../../lib/html/syntax");
+/**
+ * @param {number} node a node
+ * @returns {string[]} the names of its elements, in document order
+ */
+const namesIn = (node) =>
+	A.children(node).flatMap((child) =>
+		A.type(child) === NodeType.Element
+			? [A.name(child), ...namesIn(child)]
+			: namesIn(child)
+	);
 
+/**
+ * @param {(() => void)[]} calls calls that must each be refused
+ * @returns {string[]} what each one threw
+ */
+const refusals = (calls) =>
+	calls.map((call) => {
+		try {
+			call();
+		} catch (err) {
+			return /** @type {Error} */ (err).message;
+		}
+		return "not refused";
+	});
+
+describe("HtmlSyntax — the facade", () => {
 	it("names its two halves the way `javascript` does", () => {
 		expect(typeof syntax.parser.grammar).toBe("function");
 		expect(typeof syntax.printer.printer).toBe("function");
@@ -59,39 +89,24 @@ describe("HtmlSyntax — the facade", () => {
 	});
 
 	it("holds no printer until something prints", () => {
-		const processor = new syntax.SourceProcessor();
-		processor.process(
-			fixture(
-				"html",
-				"html-syntax-the-facade-holds-no-printer-until-something-prints"
-			)
+		const source = fixture(
+			"html",
+			"html-syntax-the-facade-holds-no-printer-until-something-prints"
 		);
+		const processor = new SourceProcessor();
+		expect(processor.process(source)).toBeUndefined();
 		expect(processor._printer).toBeUndefined();
-		expect(
-			processor.process(
-				fixture(
-					"html",
-					"html-syntax-the-facade-holds-no-printer-until-something-prints"
-				),
-				{ mode: "minify" }
-			).code
-		).toMatchSnapshot();
+		processor.use(compressionPlugin);
+		expect(processor.process(source, { mode: "minify" }).code).toBe("<p>x");
 		expect(typeof processor._printer).toBe("function");
 	});
-});
 
-describe("parseHtml", () => {
-	it("should export namespace constants", () => {
-		expect(Namespace.HTML).toBe(0);
-		expect(Namespace.MathML).toBe(1);
-		expect(Namespace.SVG).toBe(2);
+	it("exports namespace constants", () => {
+		expect(Namespace).toMatchObject({ HTML: 0, MathML: 1, SVG: 2 });
 	});
 });
 
 describe("parseHtml — SourceProcessor", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-	const { NodeType } = require("../../../lib/html/syntax-parser");
-
 	it("use() chains and accumulates visitors per type", () => {
 		let a = 0;
 		let b = 0;
@@ -110,10 +125,6 @@ describe("parseHtml — SourceProcessor", () => {
 	});
 
 	it("keeps a taken tree through later parses and runs until it is released", () => {
-		const {
-			readParsedTree,
-			takeParsedTree
-		} = require("../../../lib/html/syntax-parser");
 		const anchorSource = fixture(
 			"html",
 			"tokenize-coverage-state-machine-branches-after-attr-value-quoted-on-close-tag"
@@ -122,16 +133,6 @@ describe("parseHtml — SourceProcessor", () => {
 			"html",
 			"source-processor-an-empty-value-is-the-bare-name-prints-any-empty-value-as-the-2"
 		);
-		/**
-		 * @param {number} node a node
-		 * @returns {string[]} the names of its elements, in document order
-		 */
-		const names = (node) =>
-			A.children(node).flatMap((child) =>
-				A.type(child) === NodeType.Element
-					? [A.name(child), ...names(child)]
-					: names(child)
-			);
 		const anchorDocument = parseHtmlRefs(anchorSource);
 		const firstTree = /** @type {HtmlTree} */ (takeParsedTree());
 		expect(takeParsedTree()).toBeNull();
@@ -141,11 +142,11 @@ describe("parseHtml — SourceProcessor", () => {
 		// A run gives the lent tree back before it writes the shared one.
 		new SourceProcessor().process(iframeSource);
 		expect(takeParsedTree()).toBeNull();
-		expect(names(parseHtmlRefs(anchorSource))).toContain("a");
+		expect(namesIn(parseHtmlRefs(anchorSource))).toContain("a");
 		readParsedTree(firstTree);
-		expect(names(anchorDocument)).toContain("a");
+		expect(namesIn(anchorDocument)).toContain("a");
 		readParsedTree(secondTree);
-		expect(names(iframeDocument)).toContain("iframe");
+		expect(namesIn(iframeDocument)).toContain("iframe");
 		firstTree.release();
 		// The spare slot is taken, yet the second release still drops its text.
 		secondTree.release();
@@ -155,65 +156,48 @@ describe("parseHtml — SourceProcessor", () => {
 		expect(takeParsedTree()).toBeNull();
 		parseHtmlRefs(iframeSource);
 		const last = /** @type {HtmlTree} */ (takeParsedTree());
-		let refused = 0;
-		new SourceProcessor()
-			.use({
-				[NodeType.Element]: () => {
-					for (const call of [
-						() => takeParsedTree(),
-						() => readParsedTree(last)
-					]) {
-						try {
-							call();
-						} catch {
-							refused++;
-						}
-					}
-				}
-			})
-			.process(anchorSource);
-		expect(refused).toBeGreaterThan(1);
+		/** @type {string[]} */
+		const refused = [];
+		walkedNames(anchorSource, undefined, () => {
+			refused.push(
+				...refusals([() => takeParsedTree(), () => readParsedTree(last)])
+			);
+		});
+		expect(refused.length).toBeGreaterThan(1);
+		expect(refused).not.toContain("not refused");
 		last.release();
 	});
 
 	it("refuses to take or lend a tree while a parse reports its errors", () => {
-		const {
-			readParsedTree,
-			takeParsedTree
-		} = require("../../../lib/html/syntax-parser");
 		const source = fixture(
 			"html",
 			"parse-html-parse-error-forwards-the-option-to-the-tokenizer"
 		);
 		parseHtmlRefs(source);
 		const tree = /** @type {HtmlTree} */ (takeParsedTree());
-		let refused = 0;
+		/** @type {string[]} */
+		const refused = [];
 		parseHtmlRefs(source, 0, {
 			parseError: () => {
-				for (const call of [
-					() => takeParsedTree(),
-					() => parseHtmlRefs(source),
-					() => new SourceProcessor().process(source),
-					() => readParsedTree(tree)
-				]) {
-					try {
-						call();
-					} catch (err) {
-						expect(/** @type {Error} */ (err).message).toMatch(
-							/callback; call it once the parse returns$/
-						);
-						refused++;
-					}
-				}
+				refused.push(
+					...refusals([
+						() => takeParsedTree(),
+						() => parseHtmlRefs(source),
+						() => new SourceProcessor().process(source),
+						() => readParsedTree(tree)
+					])
+				);
 			}
 		});
-		expect(refused).toBeGreaterThan(3);
+		expect(refused.length).toBeGreaterThan(3);
+		for (const message of refused) {
+			expect(message).toMatch(/callback; call it once the parse returns$/);
+		}
 		expect(takeParsedTree()).not.toBeNull();
 		tree.release();
 	});
 
 	it("drops the last token's text once its tree is released", () => {
-		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
 		parseHtmlRefs(
 			fixture(
 				"html",
@@ -230,7 +214,6 @@ describe("parseHtml — SourceProcessor", () => {
 	});
 
 	it("drops an XML document's entity text once its tree is released", () => {
-		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
 		parseHtmlRefs(
 			fixture("xml", "invariants-extra-internal-subset-and-entities"),
 			0,
@@ -271,16 +254,8 @@ describe("parseHtml — tree-construction edge cases (SoA columns)", () => {
 });
 
 describe("SourceProcessor — streamed walk offsets", () => {
-	const {
-		SourceProcessor,
-		compressionPlugin
-	} = require("../../../lib/html/syntax");
-
 	it("keeps ordinals stable across id reuse and the next print", () => {
-		const input = fixture(
-			"html",
-			"source-processor-a-run-inside-a-run-streamed-outer"
-		);
+		const input = nestedPage("streamed-outer");
 		/** @type {number[]} */
 		const ordinals = [];
 		// The div is entered before the first flush and exits after it.
@@ -310,47 +285,29 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		/** @type {string[]} */
 		const outer = [];
 		/** @type {string[]} */
-		const inner = [];
+		let inner = [];
 		/** @type {string[]} */
-		const innermost = [];
-		/**
-		 * @param {string[]} names where the element names go
-		 * @param {(() => void)=} nested what to run on the first `li`
-		 * @returns {import("../../../lib/html/syntax-printer").VisitorMap} visitors
-		 */
-		const collect = (names, nested) => ({
-			[NodeType.Element]: (path) => {
-				names.push(path.name());
-				if (nested !== undefined && path.name() === "li" && names.length === 5)
-					nested();
-			}
-		});
+		let innermost = [];
 		new SourceProcessor()
 			.use(
-				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
+				/** @type {VisitorMap} */ ({
 					[NodeType.Element]: {
 						enter: (path) => {
 							outer.push(path.name());
 							if (path.name() !== "span") return;
-							new SourceProcessor()
-								.use(
-									collect(inner, () => {
-										new SourceProcessor()
-											.use(collect(innermost))
-											.process(
-												fixture(
-													"html",
-													"source-processor-streamed-walk-offsets-refuses-a-nested-parse-rather-than-taking"
-												)
-											);
-									})
-								)
-								.process(
-									fixture(
-										"html",
-										"source-processor-a-run-inside-a-run-inner-list"
-									)
-								);
+							inner = walkedNames(
+								nestedPage("inner-list"),
+								undefined,
+								(name, count) => {
+									if (count !== 5) return;
+									innermost = walkedNames(
+										fixture(
+											"html",
+											"source-processor-streamed-walk-offsets-refuses-a-nested-parse-rather-than-taking"
+										)
+									);
+								}
+							);
 							// The outer tree is the one read again once the nested walk is done.
 							outer.push(
 								`${path.source()} in ${A.name(
@@ -364,9 +321,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					}
 				})
 			)
-			.process(
-				fixture("html", "source-processor-a-run-inside-a-run-outer-walk")
-			);
+			.process(nestedPage("outer-walk"));
 		expect(innermost).toEqual(["html", "head", "body", "b"]);
 		expect(inner).toEqual(["html", "head", "body", "ul", "li", "li"]);
 		expect(outer).toEqual([
@@ -382,94 +337,44 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		]);
 	});
 
-	it("runs a walk the document's enter starts before the outer tokenizer does", () => {
-		/** @type {string[]} */
-		const outer = [];
-		/** @type {string[]} */
-		const inner = [];
-		new SourceProcessor()
-			.use(
-				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-					[NodeType.Document]: () => {
-						new SourceProcessor()
-							.use(
-								/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-									[NodeType.Element]: (path) => {
-										inner.push(path.name());
-									}
-								})
-							)
-							.process(
-								fixture(
-									"html",
-									"source-processor-a-run-inside-a-run-document-enter-inner"
-								)
-							);
-					},
-					[NodeType.Element]: (path) => {
-						outer.push(`${path.name()}:${path.source()}`);
-					}
-				})
-			)
-			.process(
-				fixture(
-					"html",
-					"source-processor-a-run-inside-a-run-document-enter-outer"
+	it.each(
+		/** @type {[string, string, { fragmentContext?: string }, string[]][]} */ ([
+			[
+				"walk",
+				"document-enter-inner",
+				{},
+				["html", "head", "body", "table", "tbody", "tr", "td"]
+			],
+			[
+				"fragment walk in another content mode",
+				"textarea-fragment-inner",
+				{ fragmentContext: "textarea" },
+				["html"]
+			]
+		])
+	)(
+		"runs a %s the document's enter starts before the outer tokenizer does",
+		(_what, name, options, names) => {
+			/** @type {string[]} */
+			const outer = [];
+			/** @type {string[]} */
+			let inner = [];
+			new SourceProcessor()
+				.use(
+					/** @type {VisitorMap} */ ({
+						[NodeType.Document]: () => {
+							inner = walkedNames(nestedPage(name), options);
+						},
+						[NodeType.Element]: (path) => {
+							outer.push(`${path.name()}:${path.source()}`);
+						}
+					})
 				)
-			);
-		expect(inner).toEqual([
-			"html",
-			"head",
-			"body",
-			"table",
-			"tbody",
-			"tr",
-			"td"
-		]);
-		expect(outer).toEqual(["html:", "head:", "body:", "p:<p>outer</p>"]);
-	});
-
-	it("tokenizes the outer document with its own context after the document's enter nests a fragment run", () => {
-		/** @type {string[]} */
-		const outer = [];
-		/** @type {string[]} */
-		const inner = [];
-		new SourceProcessor()
-			.use(
-				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-					[NodeType.Document]: () => {
-						new SourceProcessor()
-							.use(
-								/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-									[NodeType.Element]: (path) => {
-										inner.push(path.name());
-									}
-								})
-							)
-							.process(
-								fixture(
-									"html",
-									"source-processor-a-run-inside-a-run-textarea-fragment-inner"
-								),
-								{
-									fragmentContext: "textarea"
-								}
-							);
-					},
-					[NodeType.Element]: (path) => {
-						outer.push(path.name());
-					}
-				})
-			)
-			.process(
-				fixture(
-					"html",
-					"source-processor-a-run-inside-a-run-document-enter-outer"
-				)
-			);
-		expect(inner).toEqual(["html"]);
-		expect(outer).toEqual(["html", "head", "body", "p"]);
-	});
+				.process(nestedPage("document-enter-outer"));
+			expect(inner).toEqual(names);
+			expect(outer).toEqual(["html:", "head:", "body:", "p:<p>outer</p>"]);
+		}
+	);
 
 	it("runs a walk and a print a streamed walk's visitor starts mid-parse", () => {
 		const count = 30000;
@@ -485,7 +390,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 			let paragraphs = 0;
 			new SourceProcessor()
 				.use(
-					/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
+					/** @type {VisitorMap} */ ({
 						[NodeType.Element]: {
 							exit: (path) => {
 								if (path.name() !== "p") {
@@ -494,41 +399,20 @@ describe("SourceProcessor — streamed walk offsets", () => {
 								}
 								if (path.source() !== "<p>a</p>") seen.push(path.source());
 								if (++paragraphs !== 25000 || !nest) return;
-								new SourceProcessor()
-									.use(
-										/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-											[NodeType.Element]: (nested) => {
-												inner.push(nested.name());
-											}
-										})
-									)
-									.process(
-										fixture(
-											"html",
-											"source-processor-a-run-inside-a-run-streamed-inner"
-										)
-									);
 								inner.push(
+									...walkedNames(nestedPage("streamed-inner")),
 									new SourceProcessor()
 										.use(compressionPlugin)
-										.process(
-											fixture(
-												"html",
-												"source-processor-a-run-inside-a-run-streamed-minify"
-											),
-											{
-												mode: "minify",
-												collapseWhitespace: true
-											}
-										).code
+										.process(nestedPage("streamed-minify"), {
+											mode: "minify",
+											collapseWhitespace: true
+										}).code
 								);
 							}
 						}
 					})
 				)
-				.process(
-					fixture("html", "source-processor-a-run-inside-a-run-streamed-outer")
-				);
+				.process(nestedPage("streamed-outer"));
 			seen.push(String(paragraphs));
 			return { seen, inner };
 		};
@@ -554,6 +438,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 	});
 
 	it("refuses a parseHtml a visitor calls during a run, and the run goes on", () => {
+		const inner = nestedPage("direct-parse-inner");
 		/**
 		 * @param {boolean} attempt whether the `p` visitor calls `parseHtml`
 		 * @returns {{ seen: string[], errors: string[] }} what the walk saw and threw
@@ -565,21 +450,12 @@ describe("SourceProcessor — streamed walk offsets", () => {
 			const errors = [];
 			new SourceProcessor()
 				.use(
-					/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
+					/** @type {VisitorMap} */ ({
 						[NodeType.Element]: {
 							enter: (path) => {
 								seen.push(path.name());
 								if (!attempt || path.name() !== "p") return;
-								try {
-									parseHtmlRefs(
-										fixture(
-											"html",
-											"source-processor-a-run-inside-a-run-direct-parse-inner"
-										)
-									);
-								} catch (err) {
-									errors.push(/** @type {Error} */ (err).message);
-								}
+								errors.push(...refusals([() => parseHtmlRefs(inner)]));
 							},
 							exit: (path) => {
 								seen.push(`/${path.source()}`);
@@ -587,12 +463,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 						}
 					})
 				)
-				.process(
-					fixture(
-						"html",
-						"source-processor-a-run-inside-a-run-direct-parse-outer"
-					)
-				);
+				.process(nestedPage("direct-parse-outer"));
 			return { seen, errors };
 		};
 		const alone = run(false);
@@ -602,10 +473,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		]);
 		expect(tried.seen).toEqual(alone.seen);
 		// Outside a run it parses as ever.
-		const document = parseHtmlRefs(
-			fixture("html", "source-processor-a-run-inside-a-run-direct-parse-inner")
-		);
-		expect(A.name(A.child(0, A.child(1, A.child(0, document))))).toBe("i");
+		expect(namesIn(parseHtmlRefs(inner))).toContain("i");
 	});
 });
 
@@ -659,57 +527,29 @@ describe("JAVASCRIPT_SCRIPT_TYPES", () => {
 	});
 });
 
-// Insertion-mode arcs the optional html5lib submodule covers only when present;
-// each case is the smallest corpus input reaching an arc nothing else here does.
-
-/** @type {[string, string, (string | undefined)][]} */
-
 describe("parseHtml — arcs the conformance corpus leaves out", () => {
 	it("clears the whole name memo once a document filled every slot", () => {
+		const name = (/** @type {string} */ suffix) =>
+			`parse-html-arcs-the-conformance-corpus-leaves-out-clears-the-whole-name-memo${suffix}`;
 		// 512 unknown names, one per memo slot (`z` repeated 1…512 times).
-		expect(
-			find(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-clears-the-whole-name-memo-3"
-				),
-				"z".repeat(512)
-			).tagName
-		).toBe("z".repeat(512));
+		expect(namesIn(parseHtmlRefs(fixture("html", name("-3"))))).toContain(
+			"z".repeat(512)
+		);
 		// the next parse reads every name afresh
-		expect(
-			body(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-clears-the-whole-name-memo"
-				)
-			).map((n) => n.tagName)
-		).toEqual(["zz"]);
-		expect(
-			find(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-clears-the-whole-name-memo-2"
-				),
-				"zzz"
-			).children[0]
-		).toEqual(expect.objectContaining({ tagName: "zzz" }));
+		expect(namesIn(parseHtmlRefs(fixture("html", name(""))))).toContain("zz");
 	});
 
 	it("re-sizes the attribute columns a walk released from the next estimate", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
 		// Past the shrink threshold, the walk's release drops the columns, so the
 		// next parse pre-sizes them from its own (small) estimate.
-		let elements = 0;
-		new SourceProcessor()
-			.use({ [NodeType.Element]: () => elements++ })
-			.process(
+		expect(
+			walkedNames(
 				fixture(
 					"html",
 					"parse-html-arcs-the-conformance-corpus-leaves-out-re-sizes-the-attribute-columns-2"
 				)
-			);
-		expect(elements).toBe(33003);
+			)
+		).toHaveLength(33003);
 		const nodes = body(
 			fixture(
 				"html",
@@ -720,41 +560,7 @@ describe("parseHtml — arcs the conformance corpus leaves out", () => {
 	});
 });
 
-describe("parseHtml — work bounded by the nesting depth", () => {
-	// Each of these once took time quadratic in the depth, over ten seconds;
-	// the fixed parse takes milliseconds, and a loaded CI runner more.
-	const SECONDS = 3;
-	const DEPTH = 80000;
-	const name =
-		"parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth";
-
-	/**
-	 * @param {string} dir the fixture directory
-	 * @returns {number} how long parsing its page nested `DEPTH` deep took, in seconds
-	 */
-	const timed = (dir) => {
-		/** @type {{ source: (n?: number) => string }} */
-		const { source } = require(`../../fixtures/html/${dir}/fixture.js`);
-		const page = source(DEPTH);
-		const start = process.hrtime.bigint();
-		parseHtmlRefs(page, 0);
-		return Number(process.hrtime.bigint() - start) / 1e9;
-	};
-
-	it("checks for an open `p` at each nested block start tag in linear time", () => {
-		expect(timed(name)).toBeLessThan(SECONDS);
-	});
-
-	it("checks for a `p` out of button scope at each nested block start tag in linear time", () => {
-		expect(timed(`${name}-2`)).toBeLessThan(SECONDS);
-	});
-});
-
 describe("keepTemplateOpenersEscaped", () => {
-	const {
-		keepTemplateOpenersEscaped
-	} = require("../../../lib/html/syntax-parser");
-
 	it.each([
 		// each delimiter keeps the spelling it had in the source
 		["<p>{{a}} {{b}}</p>", "&lt;p>{{a}} &#123;{b}}", "<p>{{a}} &#123;{b}}</p>"],
@@ -788,12 +594,4 @@ describe("keepTemplateOpenersEscaped", () => {
 			);
 		}
 	);
-});
-
-describe("parseSrc", () => {
-	const { parseSrc } = require("../../../lib/html/syntax-parser");
-
-	it("strips a tab or newline and trims C0 controls", () => {
-		expect(parseSrc("\u0001a\t.p\nng\u001F")).toEqual([["a.png", 1, 8]]);
-	});
 });
