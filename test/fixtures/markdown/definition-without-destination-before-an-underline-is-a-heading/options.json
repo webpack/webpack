@@ -1,0 +1,4 @@
+[
+	{ "mode": "beautify", "dialect": "gfm", "behavior": true },
+	{ "mode": "minify", "dialect": "gfm", "behavior": true }
+]
