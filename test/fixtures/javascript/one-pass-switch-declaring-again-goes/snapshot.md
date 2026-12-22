@@ -111,7 +111,7 @@ var a=1,b=2;switch(a){case a:var b;break;case b:break}console.log(a,b);function 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1,2);function inner(x){var y=x;return console.log("log"),y}console.log(inner(1),inner(2));
+function inner(x){var y=x;return console.log("log"),y}console.log(1,2),console.log(inner(1),inner(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -90,7 +90,7 @@ Object.defineProperty(Object.prototype,"b",{get(){this.x=2;return 5},configurabl
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-Object.defineProperty(Object.prototype,"b",{get(){return this.x=2,5},configurable:!0});function f(){let o={x:1};return[o.b,o.x]}console.log(f());
+function f(){let o={x:1};return[o.b,o.x]}Object.defineProperty(Object.prototype,"b",{get(){return this.x=2,5},configurable:!0}),console.log(f());
 ```
 
 ## prints {"mode":"copy"}: code

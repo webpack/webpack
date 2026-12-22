@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The default preset renames private bindings. Rereading the shorter source changes only those names."
+  }
+]

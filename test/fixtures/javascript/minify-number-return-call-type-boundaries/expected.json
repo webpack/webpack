@@ -1,0 +1,14 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": ["default"],
+    "why": "Compression changes the source character frequencies, so mangling the printed output chooses different names without changing its structure."
+  },
+  {
+    "relation": "second pass",
+    "contains": "return 1n|",
+    "presets": ["default"],
+    "why": "The first pass moves the single-use helpers to their calls. A later parse can then bind the remaining BigInt formal and recognize the now-empty fallthrough helper."
+  }
+]

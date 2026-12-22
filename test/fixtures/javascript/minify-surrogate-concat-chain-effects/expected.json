@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The invariant confirms that only local names change. The first frequency count precedes compression, while rereading counts the shortened source."
+  }
+]

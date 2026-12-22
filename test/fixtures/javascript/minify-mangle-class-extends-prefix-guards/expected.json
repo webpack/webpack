@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass keeps the authored outer class binding and its computed key effects while choosing the nested heritage prefix. A reread starts with the shortened class layout and changes only the private outer variable name."
+  }
+]

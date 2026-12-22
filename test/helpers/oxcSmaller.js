@@ -28,7 +28,6 @@ const OXC_SMALLER_BY_REASON = [
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
 			"swc minifier: benches-full/three.js",
-			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"terser compress: transform/if_return"
 		]

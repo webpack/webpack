@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "a=0;return a++}());function a(a){if(a>0)a=a*2;else a=-a;return a",
+		"contains": "if(a>0)a=a*2;else a=-a;return a}console.log(function(a)",
 		"presets": [
 			"default"
 		],

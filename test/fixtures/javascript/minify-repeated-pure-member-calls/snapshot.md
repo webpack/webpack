@@ -155,7 +155,7 @@ globalThis.runPureCalls=function(values){const api={method(){}};var first=api.me
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-globalThis.runPureCalls=function(values){[...values],[...values]},globalThis.runRealCall=function(values){let api={method:iterator=>iterator};return[...values],api.method(...values)};const values={*[Symbol.iterator](){console.log("spread"),yield 7}};globalThis.runPureCalls(values),console.log(globalThis.runRealCall(values));
+globalThis.runPureCalls=function(values){[...values],[...values]},globalThis.runRealCall=function(values){let api={method:iterator=>iterator}.method;return[...values],api(...values)};const values={*[Symbol.iterator](){console.log("spread"),yield 7}};globalThis.runPureCalls(values),console.log(globalThis.runRealCall(values));
 ```
 
 ## prints {"mode":"copy"}: code

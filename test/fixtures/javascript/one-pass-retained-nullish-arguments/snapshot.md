@@ -65,13 +65,13 @@ function log(value){console.log(value)}const foo=undefined;log(foo),log(foo);con
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function log(value){console.log(value)}const foo=void 0;log(foo),log(foo);const bar=null;log(null),log(null);
+function log(value){console.log(value)}const foo=void 0;log(void 0),log(void 0);const bar=null;log(null),log(null);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function log(o){console.log(o)}const foo=void 0;log(foo),log(foo);const bar=null;log(null),log(null);
+function log(o){console.log(o)}const foo=void 0;log(void 0),log(void 0);const bar=null;log(null),log(null);
 ```
 
 ## prints {"mode":"copy"}: code

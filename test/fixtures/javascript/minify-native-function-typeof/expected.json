@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "The first print changes identifier frequencies, so the next mangling pass chooses different names without changing behavior."
+  },
+  {
+    "relation": "second pass",
+    "contains": "Symbol.toPrimitive",
+    "presets": [
+      "default"
+    ],
+    "why": "Collapsing the Babel helper arguments exposes a newly unused helper parameter that another walk can remove."
+  }
+]

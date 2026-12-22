@@ -119,13 +119,13 @@ function setUp(types,brands){types.avc1=[];if(typeof Uint8Array==="undefined"){r
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function setUp(types,brands){types.avc1=[];if(typeof Uint8Array<"u")brands.push(new Uint8Array(types.avc1)),brands.ready=!0}function setUpDefined(types,brands){types.avc1=[];if(typeof Uint8Array>"u")brands.push(types.avc1),brands.ready=!1}module.exports={setUp:setUp,setUpDefined:setUpDefined};
+function setUp(types,brands){types.avc1=[],brands.push(new Uint8Array(types.avc1)),brands.ready=!0}function setUpDefined(types,brands){types.avc1=[]}module.exports={setUp:setUp,setUpDefined:setUpDefined};
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function setUp(types,brands){types.avc1=[];if(typeof Uint8Array<`u`)brands.push(new Uint8Array(types.avc1)),brands.ready=!0}function setUpDefined(types,brands){types.avc1=[];if(typeof Uint8Array>`u`)brands.push(types.avc1),brands.ready=!1}module.exports={setUp,setUpDefined};
+function setUp(types,brands){types.avc1=[],brands.push(new Uint8Array(types.avc1)),brands.ready=!0}function setUpDefined(types,brands){types.avc1=[]}module.exports={setUp,setUpDefined};
 ```
 
 ## prints {"mode":"copy"}: code

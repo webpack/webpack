@@ -40719,7 +40719,7 @@ declare interface TreeNames {
 	deadFunctionReads: null | number[];
 
 	/**
-	 * the moved declarations whose retained own binding keeps their name and frame
+	 * the moved function nodes retaining invocation frames and any live self binding
 	 */
 	selfMovedFunctions: null | number[];
 
@@ -40732,7 +40732,10 @@ declare interface TreeNames {
 				unprinted: null | Set<MinifierVariable>,
 				readsGone: null | Map<TreeDefinition, number>,
 				keptGlobals: null | Set<string>,
-				placements?: null | Map<MinifierVariable, MinifierScope>
+				placements?: null | Map<MinifierVariable, MinifierScope>,
+				absent?: null | Uint8Array,
+				absenceMask?: number,
+				captureBarriers?: null | Set<MinifierScope>
 		  ) => void);
 
 	/**
@@ -40759,6 +40762,11 @@ declare interface TreeNames {
 	 * whether mangling renames the definitions, false where every name prints as written
 	 */
 	renames?: boolean;
+
+	/**
+	 * applies committed const-to-let keyword differences before naming
+	 */
+	countConstLets?: null | ((count: number) => void);
 }
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
 

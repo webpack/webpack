@@ -1,0 +1,39 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"hoist_props": true,
+			"reduce_vars": true,
+			"toplevel": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"hoist_props": true,
+			"reduce_vars": true,
+			"toplevel": true,
+			"unused": true
+		},
+		"mangle": {
+			"properties": {
+				"builtins": true,
+				"reserved": [
+					"log"
+				],
+				"debug": "-x"
+			}
+		},
+		"module": false,
+		"behavior": true,
+		"ecma": 2020
+	}
+]

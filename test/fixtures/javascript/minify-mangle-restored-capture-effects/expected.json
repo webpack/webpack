@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass removes dead references and unused declarations while retaining the initializer calls and live captures. A reread counts the shortened source and changes only four private names."
+  }
+]

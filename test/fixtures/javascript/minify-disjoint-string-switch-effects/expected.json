@@ -1,0 +1,14 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": ["default"],
+    "why": "Compression changes the source character frequencies, so reparsing chooses different short names without changing the structure."
+  },
+  {
+    "relation": "second pass",
+    "contains": "?missing:",
+    "presets": ["default"],
+    "why": "The first pass spells switch returns as if statements. A later parse can join them with the following fallback returns as conditional expressions, keeping the complete comparisons and conversions."
+  }
+]

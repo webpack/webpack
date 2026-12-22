@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Collapsing the private arrows in the default invariant preset changes identifier frequencies and the next pass chooses different names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "get value()",
+    "presets": [
+      "default"
+    ],
+    "why": "After the member-returning arrow collapses, the getter record becomes single-use and can move into its read on the next pass."
+  }
+]

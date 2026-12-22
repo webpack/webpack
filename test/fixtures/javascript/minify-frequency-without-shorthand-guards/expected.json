@@ -1,0 +1,8 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": ["default"],
+    "why": "The first pass removes constant locals and shortens property tests. Re-reading those changed fixed tokens changes character frequencies; the invariant confirms that only mangled names change."
+  }
+]

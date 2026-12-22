@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The invariant confirms every non-name token is unchanged. Identifier frequencies are ranked before compression; rereading the shortened output changes only the mangler's chosen local names."
+  }
+]

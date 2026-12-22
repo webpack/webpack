@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": ";var foobar;",
+    "presets": [
+      "default"
+    ],
+    "why": "The original HTML comment blocks early declaration joining. The first print keeps the two original statements for gzip; reparsing removes that comment boundary and lets the existing early join combine them."
+  }
+]

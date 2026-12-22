@@ -9,11 +9,11 @@ module.exports = {
 			path.join(options.output.path, "bundle0.js"),
 			"utf8"
 		);
-		expect(code).not.toContain('declared("declared")');
-		expect(code).not.toContain('expression("expression")');
-		expect(code).not.toContain('statement("statement")');
-		expect(code).not.toContain('"nested"');
-		expect(code).toContain('late("early")');
-		expect(code).toContain('reassigned("reassigned")');
+		expect(code).not.toContain("declared(`declared`)");
+		expect(code).not.toContain("expression(`expression`)");
+		expect(code).not.toContain("statement(`statement`)");
+		expect(code).not.toContain("`nested`");
+		expect(code).toContain("late(`early`)");
+		expect(code).toContain("reassigned(`reassigned`)");
 	}
 };

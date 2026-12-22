@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "same_name();return",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass exposes a direct call to the retained indirection helper after folding the outer call; the next parse moves the helper loop into that call."
+	}
+]

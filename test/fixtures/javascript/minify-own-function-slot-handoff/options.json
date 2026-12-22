@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "toplevel": true,
+      "inline": 2,
+      "passes": 10
+    },
+    "mangle": false,
+    "behavior": false
+  }
+]

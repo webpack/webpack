@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "(3),new(g(1))];",
+    "presets": [
+      "default"
+    ],
+    "why": "The constructor callee folds to a number during printing, after its arguments were analyzed. Another pass can remove the pure argument while preserving the constructor TypeError."
+  }
+]

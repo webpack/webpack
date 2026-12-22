@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ",console.log",
+		"presets": ["default"],
+		"why": "The statement planner sees class declarations before their names are removed. Reparsing joins each anonymous class expression with the following log at equal raw size."
+	}
+]

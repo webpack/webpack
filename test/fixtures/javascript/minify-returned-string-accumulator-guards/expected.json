@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The invariant confirms every non-name token is unchanged. Identifier frequencies are ranked before compression; rereading the shortened output changes only the mangler's chosen local names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "if(currentExtraStackFrame)t+=currentExtraStackFrame;",
+    "presets": [
+      "default"
+    ],
+    "why": "The paired accumulator layout is deliberately disabled while names are renamed. The compression-only reread uses mangle:false and changes the two existing if updates to logical expressions with the existing explicit return; it preserves each getter, call and string conversion."
+  }
+]

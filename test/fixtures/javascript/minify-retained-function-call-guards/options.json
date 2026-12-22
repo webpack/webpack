@@ -1,0 +1,51 @@
+[
+  {
+    "mode": "minify",
+    "module": false,
+    "behavior": true,
+    "compress": {
+      "defaults": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "behavior": true,
+    "compress": {
+      "defaults": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true
+    },
+    "mangle": true
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "behavior": true,
+    "compress": {
+      "defaults": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true
+    },
+    "mangle": false,
+    "format": {
+      "comments": true
+    }
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "behavior": true,
+    "compress": {
+      "defaults": false,
+      "sequences": true
+    },
+    "mangle": false
+  }
+]

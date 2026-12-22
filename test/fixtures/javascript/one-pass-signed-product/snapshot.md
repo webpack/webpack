@@ -295,13 +295,13 @@ var values=[0,1,-0,NaN,Infinity,null,undefined,true,"","3","foo",[2]];values.for
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var values=[0,1,-0,NaN,1/0,null,void 0,!0,"","3","foo",[2]];values.forEach(function(a){values.forEach(function(b){console.log(+(a*b),+(a/b),+(a%b),-a*b,-a/b,-a%b),console.log(1+-a*b,"s"+-a/b,-a%b<1)})});var log=[];function read(){return log.push("right"),2}console.log(-({valueOf:function(){return log.push("left"),3}}*read()),log.join()),log=[],console.log(-2*read(),log.join());function kept(a,b){console.log(-(-a*b),+(+a*b),-(a**2*b),3**-(a*b)),console.log(!-(a*b),3*-(a*b),-(a*b)*b,typeof-(a*b));return-(a*b)}console.log(kept(2,3),kept("4","5"));
+var values=[0,1,-0,NaN,1/0,null,void 0,!0,"","3","foo",[2]];values.forEach(function(a){values.forEach(function(b){console.log(+(a*b),+(a/b),+(a%b),-(a*b),-(a/b),-(a%b)),console.log(1+-a*b,"s"+-a/b,-a%b<1)})});var log=[];function read(){return log.push("right"),2}console.log(-({valueOf:function(){return log.push("left"),3}}*read()),log.join()),log=[],console.log(-2*read(),log.join());function kept(a,b){console.log(-(-a*b),+(+a*b),-(a**2*b),3**-(a*b)),console.log(!-(a*b),3*-(a*b),-(a*b)*b,typeof-(a*b));return-(a*b)}console.log(kept(2,3),kept("4","5"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var values=[0,1,-0,NaN,1/0,null,void 0,!0,"","3","foo",[2]];values.forEach(function(a){values.forEach(function(b){console.log(+(a*b),+(a/b),+(a%b),-a*b,-a/b,-a%b),console.log(1+-a*b,"s"+-a/b,-a%b<1)})});var log=[],counted={valueOf:function(){return log.push("left"),3}};function read(){return log.push("right"),2}console.log(-(counted*read()),log.join()),log=[],console.log(-2*read(),log.join());function kept(a,b){console.log(-(-a*b),+(+a*b),-(a**2*b),3**-(a*b)),console.log(!-(a*b),3*-(a*b),-(a*b)*b,typeof-(a*b));return-(a*b)}console.log(kept(2,3),kept("4","5"));
+var values=[0,1,-0,NaN,1/0,null,void 0,!0,"","3","foo",[2]];values.forEach(function(a){values.forEach(function(b){console.log(+(a*b),+(a/b),+(a%b),-(a*b),-(a/b),-(a%b)),console.log(1+-a*b,"s"+-a/b,-a%b<1)})});var log=[],counted={valueOf:function(){return log.push("left"),3}};function read(){return log.push("right"),2}console.log(-(counted*read()),log.join()),log=[],console.log(-2*read(),log.join());function kept(a,b){console.log(-(-a*b),+(+a*b),-(a**2*b),3**-(a*b)),console.log(!-(a*b),3*-(a*b),-(a*b)*b,typeof-(a*b));return-(a*b)}console.log(kept(2,3),kept("4","5"));
 ```
 
 ## prints {"mode":"copy"}: code

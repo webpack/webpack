@@ -1,0 +1,30 @@
+[
+  {
+    "compress": true,
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": true,
+    "mangle": true,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": {
+      "inline": false
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "compress": {
+      "properties": false
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  }
+]

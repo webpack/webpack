@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The mangler ranks source characters before compression. Removed wrappers change the ranking and rename the surviving shared binding on another pass."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(n){return{x:n.a,y:n.b}}({a:4,b:2})",
+		"presets": [
+			"default"
+		],
+		"why": "The shorthand argument stays in this pass. Printing its constant binding as a literal creates a plain primitive property that the next pass can project."
+	}
+]

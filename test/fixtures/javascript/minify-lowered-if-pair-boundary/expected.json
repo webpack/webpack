@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "x()&&y()",
+    "presets": [
+      "default"
+    ],
+    "why": "The first print keeps the matching authored if-statement boundary for gzip; after reparsing, only expression statements remain."
+  }
+]

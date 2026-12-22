@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "let e;export let value;export function reset(){value=e}",
+    "presets": [
+      "default"
+    ],
+    "why": "Mangling intentionally retains the short private unset source for gzip. The invariant's compression-only reread uses mangle:false, so the retention gate does not apply: it replaces the same undefined value with void 0 and removes the declaration."
+  }
+]

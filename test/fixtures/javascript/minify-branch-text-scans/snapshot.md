@@ -433,7 +433,7 @@ a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();a?b("object",e):f(),a?b(++x,e):f(),a?b("s,t"+c):f(),a?b(c,e):f(),a?b(c,e):f(),x??y("a,b","c]"),x??(y(`t`)),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b("it's",e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f(),a?(b(),c()):f(),x=(a(),!b)?c:d,x=(a("p,q"),e,f,!b)?c:d,x=(a(`p`),!b)?c:d,x=(a(),!--b)?c:d,a(),b?d():c();function r(){return a("p,q"),e,f,b?d:c}function s(){return a(),--b?d:c}x??y("${p}",'"');
+a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();a?b(`object`,e):f(),a?b(++x,e):f(),a?b(`s,t`+c):f(),a?b(c,e):f(),a?b(c,e):f(),x??(y(`a,b`,`c]`)),x??(y(`t`)),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b(`it's`,e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f(),a?(b(),c()):f(),x=(a(),!b)?c:d,x=(a(`p,q`),e,f,!b)?c:d,x=(a(`p`),!b)?c:d,x=(a(),!--b)?c:d,a(),b?d():c();function r(){return a(`p,q`),e,f,b?d:c}function s(){return a(),--b?d:c}x??(y("${p}",`"`));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"format":{"comments":"all"}}: code
@@ -441,12 +441,12 @@ a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e
 ```
 // A branch printed into `?:` is scanned for a comma outside brackets, past
 // strings, templates, regular expressions and comments.
-if(a)b(`x${c}y${d}`,e);else f();a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();a?b("object",e):f(),a?b(++x,e):f(),a?b("s,t"+c):f(),a?b(/* c */c,e):f();if(a)b(c,// d
+if(a)b(`x${c}y${d}`,e);else f();a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();a?b(`object`,e):f(),a?b(++x,e):f(),a?b(`s,t`+c):f(),a?b(/* c */c,e):f();if(a)b(c,// d
 e);else f();
 // The nullish form parenthesizes what may bind looser than `??`.
-if(x==null)y("a,b","c]");x??(y(`t`)),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b("it's",e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f();if(a)b(),c();else f();
+if(x==null)y(`a,b`,`c]`);x??(y(`t`)),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b(`it's`,e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f();if(a)b(),c();else f();
 // A sequence test whose last value negates prints bare, its `!` dropped.
-x=(a(),!b)?c:d;x=(a("p,q"),e,f,!b)?c:d,x=(a(`p`),!b)?c:d,x=(a(),!--b)?c:d,a(),b?d():c();function r(){return a("p,q"),e,f,b?d:c}function s(){return a(),--b?d:c}x??y("${p}",'"');
+x=(a(),!b)?c:d;x=(a(`p,q`),e,f,!b)?c:d,x=(a(`p`),!b)?c:d,x=(a(),!--b)?c:d,a(),b?d():c();function r(){return a(`p,q`),e,f,b?d:c}function s(){return a(),--b?d:c}x??(y("${p}",`"`));
 ```
 
 ## prints {"mode":"copy"}: code

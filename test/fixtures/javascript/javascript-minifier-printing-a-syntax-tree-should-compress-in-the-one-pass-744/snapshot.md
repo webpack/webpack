@@ -81,7 +81,7 @@ Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("
 ## prints {"mode":"minify","compress":{"toplevel":false,"unsafeSymbols":true},"mangle":{"toplevel":false}}: code
 
 ```
-Symbol("kDog"),x=[Symbol("a"),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol("a"),Symbol(1)];
+Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol("a"),Symbol(1)];
 ```
 
 ## prints {"mode":"copy"}: code

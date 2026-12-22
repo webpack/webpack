@@ -1,0 +1,12 @@
+[
+  {
+    "compress": {
+      "defaults": true,
+      "passes": 10
+    },
+    "mangle": false,
+    "module": true,
+    "mode": "minify",
+    "behavior": true
+  }
+]

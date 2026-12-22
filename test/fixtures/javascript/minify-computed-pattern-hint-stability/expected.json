@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(()=>{let",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass moves the callback through the run helper; the next parse sees the resulting parameterless arrow call and replaces its frame with a lexical block."
+	}
+]

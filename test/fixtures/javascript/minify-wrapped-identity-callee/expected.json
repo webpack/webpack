@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "e))()",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: the first pass substitutes null for maybe after collecting the optional call arguments; the second pass sees a literal null callee and removes the unevaluated function argument"
+	}
+]

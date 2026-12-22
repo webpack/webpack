@@ -1,0 +1,13 @@
+[
+  {
+    "compress": {
+      "defaults": false,
+      "dead_code": true,
+      "switches": true,
+      "evaluate": true
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true
+  }
+]

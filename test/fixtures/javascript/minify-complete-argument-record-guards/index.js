@@ -1,0 +1,18 @@
+var count = 0;
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }({ a: 1, b: 2 })));
+console.log(JSON.stringify(function(c) { return { x: c.__proto__, y: c.a }; }({ __proto__: null, a: 1 })));
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.a }; }({ get a() { return ++count; } })));
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }({ a: 1, a: 3, b: 2 })));
+var a = 4;
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }({ a, b: 2 })));
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }({ [++count]: 1, a: 4, b: 2 })));
+console.log(JSON.stringify(function(c) { return { x: c.a.name, y: c.b }; }({ a: function() {}, b: 2 })));
+var shared = { a: 1, b: 2 };
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }(shared)));
+shared.a = 9;
+console.log(JSON.stringify(shared));
+console.log(JSON.stringify(function(c, d = (c.a = 8)) { return { x: c.a, y: c.b }; }({ a: 1, b: 2 })));
+console.log(JSON.stringify(function(c) { return { x: c, y: c.a }; }({ a: 1, b: 2 })));
+console.log(JSON.stringify(function(c) { c.a++; return { x: c.a, y: c.b }; }({ a: 1, b: 2 })));
+console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }({ a: 1, b: 2 }, ++count)));
+console.log(count);

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The invariant confirms every non-name token is unchanged. Identifier frequencies are ranked before compression; rereading the shortened output changes only the mangler's chosen local names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "var c=[];function e(c){return function(){return c}}",
+    "presets": [
+      "default"
+    ],
+    "why": "The initial default pass mangles names, so it does not collect the ordinary-callee flag used by the private closure-factory exception. The compression-only reread uses mangle:false, enabling that existing call placement while retaining each invocation's fresh parameter frame."
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "The first print changes identifier frequencies, so the next mangling pass chooses different names without changing behavior."
+  }
+]

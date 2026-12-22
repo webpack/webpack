@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false
+		},
+		"mangle": true,
+		"ecma": 2020,
+		"behavior": true
+	}
+]

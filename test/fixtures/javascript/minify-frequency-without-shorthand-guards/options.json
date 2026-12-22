@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "minify",
+    "sourceType": "script",
+    "module": false,
+    "compress": { "ecma": 2020 },
+    "mangle": true,
+    "ecma": 2020,
+    "format": { "shorthand": false },
+    "behavior": true
+  }
+]
