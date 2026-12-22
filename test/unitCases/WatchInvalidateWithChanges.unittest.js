@@ -559,4 +559,109 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 			}, 300);
 		});
 	}, 10000);
+
+	it("should pass an error to a report made after the watching closed without building", (done) => {
+		const { compiler, context } = createCompiler("invalidate-after-close", {
+			"index.js": 'module.exports = require("./a");',
+			"a.js": 'module.exports = "a-before";'
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, () => {
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				const watching = watchingOf(compiler);
+				watching.close(() => {
+					let built = false;
+					compiler.hooks.compile.tap("Test", () => {
+						built = true;
+					});
+					watching.invalidateWithChangesAndRemovals(
+						new Set([path.join(context, "a.js")]),
+						undefined,
+						(err) => {
+							setTimeout(() => {
+								try {
+									expect(err && err.message).toBe("Watching is closed");
+									expect(built).toBe(false);
+								} catch (error) {
+									return done(/** @type {Error} */ (error));
+								}
+								done();
+							}, 200);
+						}
+					);
+				});
+			}, 300);
+		});
+	}, 10000);
+
+	it("should not pass the close error to a plain invalidate callback used for an earlier report", (done) => {
+		const { compiler, context } = createCompiler("invalidate-reused-callback", {
+			"index.js": 'module.exports = require("./a");',
+			"a.js": 'module.exports = "a-before";'
+		});
+		/** @type {(Error | null | undefined)[]} */
+		const calls = [];
+		/**
+		 * @param {Error | null=} err error
+		 */
+		const callback = (err) => {
+			calls.push(err);
+			if (calls.length > 1) return;
+			const watching = watchingOf(compiler);
+			watching.suspend();
+			watching.invalidate(callback);
+			watching.close(() => {
+				try {
+					expect(calls).toEqual([null]);
+				} catch (error) {
+					return done(/** @type {Error} */ (error));
+				}
+				done();
+			});
+		};
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, () => {
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				const file = path.join(context, "a.js");
+				fs.writeFileSync(file, 'module.exports = "a-after";');
+				watchingOf(compiler).invalidateWithChangesAndRemovals(
+					new Set([file]),
+					undefined,
+					callback
+				);
+			}, 300);
+		});
+	}, 10000);
+
+	it("should pass a done hook error to a report made while the hook runs", (done) => {
+		const { compiler, context } = createCompiler("invalidate-done-hook-error", {
+			"index.js": 'module.exports = require("./a");',
+			"a.js": 'module.exports = "a-before";'
+		});
+		let failed = false;
+		compiler.hooks.done.tapAsync("Test", (stats, callback) => {
+			if (failed) return callback();
+			failed = true;
+			const file = path.join(context, "a.js");
+			fs.writeFileSync(file, 'module.exports = "a-after";');
+			watchingOf(compiler).invalidateWithChangesAndRemovals(
+				new Set([file]),
+				undefined,
+				(err) => {
+					try {
+						expect(err && err.message).toBe("done hook failed");
+					} catch (error) {
+						return compiler.close(() => done(/** @type {Error} */ (error)));
+					}
+					compiler.close(done);
+				}
+			);
+			callback(new Error("done hook failed"));
+		});
+		compiler.watch({ aggregateTimeout: 50 }, () => {});
+	}, 10000);
 });
