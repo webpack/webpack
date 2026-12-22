@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add `watching.invalidateWithChangesAndRemovals()` to rebuild with files changed on disk.
+Add `watching.invalidateWithChangesAndRemovals()` for files changed on disk.
