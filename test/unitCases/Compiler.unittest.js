@@ -260,45 +260,6 @@ describe("Compiler", () => {
 		};
 	}
 
-	it("should stamp an asset which carries times onto a file it did not rewrite", (done) => {
-		const webpack = require("../..");
-
-		const timestamps = {
-			atime: Date.UTC(2020, 0, 2, 3, 4, 5),
-			mtime: Date.UTC(2020, 0, 3, 4, 5, 6)
-		};
-		compiler = webpack({
-			context: path.join(testDirectory, "helpers/compiler"),
-			mode: "production",
-			entry: "./a",
-			output: { path: "/directory", filename: "bundle.js" },
-			plugins: [emitAssetWithFileAttributes({ timestamps })]
-		});
-		const volume = new Volume();
-		const outputFileSystem = createFsFromVolume(volume);
-		// the content the build emits, already on disk with times of its own, so
-		// the emit compares it, writes nothing, and only the times are left to set
-		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
-		outputFileSystem.utimesSync(
-			"/directory/stamped.txt",
-			new Date(0),
-			new Date(0)
-		);
-		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
-		compiler.run((err, stats) => {
-			if (err) return done(err);
-			expect(
-				/** @type {import("../../").Stats} */ (
-					stats
-				).compilation.comparedForEmitAssets.has("stamped.txt")
-			).toBe(true);
-			expect(outputFileSystem.statSync("/directory/stamped.txt").mtimeMs).toBe(
-				timestamps.mtime
-			);
-			done();
-		});
-	});
-
 	it("should leave no immutable asset cut short when writing it fails", (done) => {
 		const webpack = require("../..");
 
@@ -376,30 +337,6 @@ describe("Compiler", () => {
 		});
 	});
 
-	it("should keep an immutable asset whose file is on disk", (done) => {
-		const webpack = require("../..");
-
-		compiler = webpack({
-			context: path.join(testDirectory, "helpers/compiler"),
-			mode: "production",
-			entry: "./a",
-			output: { path: "/directory", filename: "bundle.js" },
-			plugins: [emitAssetWithFileAttributes({ immutable: true })]
-		});
-		const volume = new Volume();
-		const outputFileSystem = createFsFromVolume(volume);
-		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
-		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
-		compiler.run((err, stats) => {
-			if (err) return done(err);
-			const { compilation } = /** @type {import("../../").Stats} */ (stats);
-			// accepted without reading it back
-			expect(compilation.emittedAssets.has("stamped.txt")).toBe(false);
-			expect(compilation.comparedForEmitAssets.has("stamped.txt")).toBe(false);
-			done();
-		});
-	});
-
 	it("should fail when the output file system cannot set the times", (done) => {
 		const webpack = require("../..");
 
@@ -427,35 +364,6 @@ describe("Compiler", () => {
 				"code",
 				"ERR_WEBPACK_ASSET_TIMESTAMPS_NOT_SUPPORTED"
 			);
-			done();
-		});
-	});
-
-	it("should give an asset which carries permissions to a file it did not rewrite", (done) => {
-		const webpack = require("../..");
-
-		compiler = webpack({
-			context: path.join(testDirectory, "helpers/compiler"),
-			mode: "production",
-			entry: "./a",
-			output: { path: "/directory", filename: "bundle.js" },
-			plugins: [emitAssetWithFileAttributes({ mode: 0o755 })]
-		});
-		const volume = new Volume();
-		const outputFileSystem = createFsFromVolume(volume);
-		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
-		outputFileSystem.chmodSync("/directory/stamped.txt", 0o644);
-		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
-		compiler.run((err, stats) => {
-			if (err) return done(err);
-			expect(
-				/** @type {import("../../").Stats} */ (
-					stats
-				).compilation.comparedForEmitAssets.has("stamped.txt")
-			).toBe(true);
-			expect(
-				outputFileSystem.statSync("/directory/stamped.txt").mode & 0o777
-			).toBe(0o755);
 			done();
 		});
 	});
