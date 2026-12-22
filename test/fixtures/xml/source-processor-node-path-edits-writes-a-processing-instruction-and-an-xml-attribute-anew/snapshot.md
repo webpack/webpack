@@ -30,3 +30,15 @@ Document[0,24]
 ```
 ProcessingInstruction[9,20] name="pi" value="data" !setName !setValue
 ```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","do":"setValue","args":["2&\"",{"node":"attributes:0"}]}]}}: code
+
+```
+<a x='2&amp;"'><?pi data?></a>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","do":"setValue","args":["2&\"",{"node":"attributes:0"}]}]}}: visits
+
+```
+Element[0,24] !setValue
+```

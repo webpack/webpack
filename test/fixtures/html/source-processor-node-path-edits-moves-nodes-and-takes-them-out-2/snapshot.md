@@ -69,3 +69,15 @@ Element[0,27]
 Element[5,13]
 Element[13,21] !insert: html syntax: an Element the walk printed already can no longer be edited; edit it before its exit visitors return
 ```
+
+## prints {"visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"i","do":"insert","args":[{"Field":"childNodes"},"<b>c</b>",{"node":"parent childNodes:0"}]}],"fields":["name"]}}: visits
+
+```
+Element[0,0] name="html"
+Element[0,0] name="head"
+Element[0,0] name="body"
+Element[0,27] name="div"
+Element[5,13] name="p"
+Element[27,35] name="b"
+Element[13,21] name="i" !insert
+```

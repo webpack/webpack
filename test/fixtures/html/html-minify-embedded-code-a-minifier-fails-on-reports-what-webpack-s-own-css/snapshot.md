@@ -46,3 +46,12 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a { b : c }</style><p style="b : c">x</p><script type=application/json>{ "a" : 1 }</script>
 ```
+
+## prints {"print":"htmlMinify","renderEmbeddedSource":{"fixture":"failsOnCss"}}: code
+
+```
+<style>a { b : c }</style><p style="b : c">x</p><script type=application/json>{"a":1}</script>
+── errors
+Error: failing CSS minifier
+Error: failing CSS minifier
+```

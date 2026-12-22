@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": "decline"
+	},
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"fixture": "nothing"
+		}
+	},
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"fixture": "number"
+		}
+	},
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"fixture": "object"
+		}
+	}
+]

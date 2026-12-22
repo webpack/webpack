@@ -40,3 +40,18 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ```
 <p id=a class=b>x</p>
 ```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"fields":["fieldCount:attributes"],"at":[{"type":"Element","name":"p","do":"remove","args":[{"node":"attributes:0"}]},{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},"title=t"]},{"type":"Element","name":"p","do":"insert","args":["before",{"node":"attributes:1"},{"node":"attributes:0"}]}]}}: code
+
+```
+<p title=t class=b>x
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"fields":["fieldCount:attributes"],"at":[{"type":"Element","name":"p","do":"remove","args":[{"node":"attributes:0"}]},{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},"title=t"]},{"type":"Element","name":"p","do":"insert","args":["before",{"node":"attributes:1"},{"node":"attributes:0"}]}]}}: visits
+
+```
+Element[0,0] fieldCount:attributes=0
+Element[0,0] fieldCount:attributes=0
+Element[0,0] fieldCount:attributes=0
+Element[0,21] fieldCount:attributes=2 !remove !insert !insert
+```
