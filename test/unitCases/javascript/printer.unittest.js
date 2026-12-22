@@ -5173,3 +5173,148 @@ describe("disjoint string switch returns", () => {
 		}
 	});
 });
+
+describe("unread class names with retained frames", () => {
+	it("should retain all class checks without spelling an unobservable declaration name", () => {
+		const source = fixture("javascript", "minify-unused-class-retained-name");
+		const options = {
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 176);
+		expect(code).toContain("#value in getObject()");
+		expect(code).toContain("getObject().#value");
+		for (const name of [
+			"KeepThis",
+			"KeepSuper",
+			"KeepSelfValue",
+			"KeepSelfBlock"
+		]) {
+			expect(code).toContain(name);
+		}
+		expect(
+			minifyOnePass(source, { ...options, source: "class.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it.each([
+		false,
+		{ defaults: false, toplevel: true },
+		{ toplevel: true, keepClassnames: true },
+		{ toplevel: true, unused: false },
+		{ toplevel: false }
+	])("should honor class name and unused-binding guards: %j", (compress) => {
+		const source = fixture("javascript", "minify-unused-class-retained-name");
+		const { code } = minifyOnePass(source, { compress, mangle: false });
+		expect(code).toContain("class KeepPrivateInBlock");
+		expect(code).toContain("class KeepPrivateAccessInBlock");
+	});
+
+	it("should retain a class holding a notice", () => {
+		const source = require("fs").readFileSync(
+			require.resolve("../../fixtures/javascript/minify-unused-class-retained-name/notice.js"),
+			"utf8"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { toplevel: true },
+			mangle: false,
+			format: { comments: "all" }
+		});
+		expect(code).toContain("@license KeepClassNotice");
+		expect(code).toContain("class KeepClassNotice");
+	});
+
+	it("should retain exported class declarations", () => {
+		const source = require("fs").readFileSync(
+			require.resolve("../../fixtures/javascript/minify-unused-class-retained-name/exports.js"),
+			"utf8"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { toplevel: true },
+			mangle: false,
+			module: true
+		});
+		expect(code).toContain("export class NamedClass");
+		expect(code).toContain("export default class DefaultClass");
+	});
+
+	(require("../../helpers/supportsClassStaticBlock")() ? it : it.skip)(
+		"should separate an anonymous class from its following statement with either semicolon option",
+		() => {
+			const source = require("fs").readFileSync(
+				require.resolve("../../fixtures/javascript/minify-unused-class-name-behavior/boundaries.js"),
+				"utf8"
+			);
+			for (const semicolons of [true, false]) {
+				const options = {
+					compress: { toplevel: true },
+					mangle: false,
+					format: { semicolons }
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(code).toContain("!class{");
+				expect(runProgram(code)).toBe("object");
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "class.js",
+						content: source
+					}).code
+				).toBe(code);
+			}
+		}
+	);
+
+	(require("../../helpers/supportsClassStaticBlock")() ? it : it.skip)(
+		"should preserve private checks, observable names and throwing heritage on both parses",
+		() => {
+			const source = fixture("javascript", "minify-unused-class-name-behavior");
+			const options = { compress: { toplevel: true }, mangle: false };
+			const { code } = minifyOnePass(source, options);
+			expect(code).toContain(
+				"!class{static#value;static{#value in getObject()}}"
+			);
+			expect(code).toContain("getObject().#value");
+			const expected = [
+				"in:TypeError:read",
+				"access:TypeError:read",
+				"in:TypeError:read",
+				"access:TypeError:read",
+				"in:ok:read",
+				"access:TypeError:read",
+				"in:ok:read",
+				"access:TypeError:read",
+				"ThroughThis,ThroughSuper,ThroughName,ThroughClosure,ThroughEval,NestedName",
+				"heritage:TypeError",
+				"after"
+			].join("\n");
+			expect(runProgram(source)).toBe(expected);
+			expect(runProgram(code)).toBe(expected);
+			expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+			const mapped =
+				/** @type {{ code: string, map: { mappings: string } }} */ (
+					minifyOnePass(source, {
+						...options,
+						source: "class.js",
+						content: source
+					})
+				);
+			expect(mapped.code).toBe(code);
+			const segments = decodeLine(mapped.map.mappings);
+			const original = source.indexOf("#value in getObject()");
+			const line = source.slice(0, original).split("\n").length - 1;
+			const column = original - source.lastIndexOf("\n", original) - 1;
+			expect(segments.get(code.indexOf("#value in getObject()"))).toEqual([
+				line,
+				column
+			]);
+		}
+	);
+});

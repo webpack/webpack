@@ -769,11 +769,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"The private brand check throws when getObject() returns a primitive. Keeping just the call loses that error.",
-		["swc minifier: fixture/pr/11814_class_effect_guards/input.js"]
-	],
-	[
-		"SWC_SMALLER",
 		"The property can hold an object. Comparing it with 1 can invoke valueOf even when the result is discarded.",
 		["terser compress: reduce_vars/side_effects_assign"]
 	],
