@@ -4,7 +4,8 @@ name: Fuzz
 # red run here is a new syntax bug, reproducible from the seed it prints.
 on:
   schedule:
-    - cron: "23 3 * * *"
+    # Days 1, 4, …, 31 of each month: a month's end shortens one gap.
+    - cron: "23 3 */3 * *"
   workflow_dispatch:
     inputs:
       seed:
