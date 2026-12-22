@@ -133,45 +133,46 @@ const {
 } = require("../../../lib/javascript/syntax-parser");
 
 describe("JavaScript minifier printing a SyntaxTree", () => {
-	it("folds a regexp only where this engine reads its source", () => {
-		// An older engine rejects duplicate group names, so no snapshot holds both.
-		let reads = true;
+	/**
+	 * @param {string} source a regexp's source
+	 * @returns {boolean} whether this engine compiles it, which decides what the minifier folds
+	 */
+	const reads = (source) => {
 		try {
-			// eslint-disable-next-line prefer-regex-literals
-			new RegExp("(?<a>x)|(?<a>y)");
+			return new RegExp(source) !== null;
 		} catch (_err) {
-			reads = false;
+			return false;
 		}
-		const options = {
+	};
+	const duplicated = "(?<a>x)|(?<a>y)";
+	const groups = "()".repeat(32768);
+
+	// No snapshot holds both answers: an older engine rejects duplicate group
+	// names, and V8, unlike JavaScriptCore, more than 32767 groups.
+	it.each([
+		[
+			"a source with duplicate group names",
+			"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-706",
+			reads(duplicated) ? `"${duplicated}"` : `/${duplicated}/.source`
+		],
+		[
+			"a regexp with duplicate group names",
+			"javascript-minifier-printing-a-syntax-tree-should-fold-literals-26",
+			reads(duplicated) ? `"/${duplicated}/"` : `""+/${duplicated}/`
+		],
+		[
+			"a source with 32768 groups",
+			"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-748",
+			reads(groups)
+				? `"${groups}/${groups}/"`
+				: `/${groups}/.source+/${groups}/`
+		]
+	])("folds %s only where this engine reads it", (_, name, folded) => {
+		const { code } = minifyOnePass(fixture("javascript", name), {
 			compress: { toplevel: false },
 			mangle: { toplevel: false }
-		};
-		expect(
-			minifyOnePass(
-				fixture(
-					"javascript",
-					"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-706"
-				),
-				options
-			).code
-		).toBe(
-			reads
-				? 'function f(){return"(?<a>x)|(?<a>y)"}'
-				: "function f(){return/(?<a>x)|(?<a>y)/.source}"
-		);
-		expect(
-			minifyOnePass(
-				fixture(
-					"javascript",
-					"javascript-minifier-printing-a-syntax-tree-should-fold-literals-26"
-				),
-				options
-			).code
-		).toBe(
-			reads
-				? 'function f(){return"/(?<a>x)|(?<a>y)/"}'
-				: 'function f(){return""+/(?<a>x)|(?<a>y)/}'
-		);
+		});
+		expect(code).toBe(`function f(){return${folded}}`);
 	});
 
 	it("should forget what the last one-pass print found", () => {
@@ -417,6 +418,22 @@ const INPUT_MAP = {
 };
 
 describe("jsMinify", () => {
+	it("refuses an invalid comment pattern once a comment is tested", async () => {
+		const input = {
+			"commented.js": fixture(
+				"javascript",
+				"js-minify-should-defer-invalid-comment-patterns-until-a-comment-is-tested-2"
+			)
+		};
+		// Only the error's type: each engine words its message its own way.
+		await expect(
+			jsMinify(input, undefined, { format: { comments: "[" } }, false)
+		).rejects.toThrow(SyntaxError);
+		await expect(
+			jsMinify(input, undefined, {}, { condition: "[" })
+		).rejects.toThrow(SyntaxError);
+	});
+
 	it("takes the minimizer options as optional", async () => {
 		const { code } = await jsMinify(
 			{
