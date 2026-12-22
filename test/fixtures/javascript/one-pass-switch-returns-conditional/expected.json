@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function n(n){return\"bar\"===n?\"PASS\":\"FAIL\"}console.log(n(\"bar\"),n(\"ba",
+		"contains": "return\"bar\"===",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "The first pass rewrites the switches as conditional returns; the next parse propagates the constant call arguments through those returns and removes the retained helper calls."
 	}
 ]

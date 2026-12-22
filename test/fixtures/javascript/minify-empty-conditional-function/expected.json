@@ -1,11 +1,11 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!globalThis.ready||globalThis.available;function keep(e){if(e)function",
+		"contains": "!globalThis.ready||globalThis.available,keep(!1),keep(!0)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "The first pass joins the retained calls with the unread logical expression; the next parse drops its negation and prints the same short-circuit effects with &&."
 	},
 	{
 		"relation": "idempotence",

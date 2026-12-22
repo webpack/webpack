@@ -4667,3 +4667,93 @@ describe("retained declaration join option gates", () => {
 		}
 	});
 });
+
+describe("CI mangling gzip regressions", () => {
+	it.each([
+		{ name: "minify-ci-arrow-binding-pattern", limit: 204 },
+		{ name: "minify-ci-destructuring-parameters-get-set", limit: 133 },
+		{ name: "minify-ci-inline-identity-regression", limit: 85 },
+		{ name: "minify-ci-inline-into-scope-conflict-enclosed-2", limit: 161 }
+	])("should keep $name within its reference gzip size", ({ name, limit }) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, limit);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("computed pattern hint stability", () => {
+	it("should not gain shorthand preferences after folding a computed key", () => {
+		const {
+			secondPassRelation
+		} = require("../../helpers/syntaxInvariants/javascript");
+		const source = fixture(
+			"javascript",
+			"minify-computed-pattern-hint-stability"
+		);
+		const options = { module: true, compress: {}, mangle: true };
+		const { code } = minifyOnePass(source, options);
+		expect(
+			secondPassRelation(
+				{},
+				true
+			)(code).filter(
+				(report) =>
+					report.relation === "idempotence" &&
+					!report.what.startsWith("renames only")
+			)
+		).toEqual([]);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("module reflection during mangling alone", () => {
+	it("should rename module locals without reserving script global properties", () => {
+		const source = fixture(
+			"javascript",
+			"minify-module-reflection-mangle-only"
+		);
+		const options = { module: true, compress: false, mangle: true };
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("cache");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const script = require("fs").readFileSync(
+			require.resolve("../../fixtures/javascript/minify-module-reflection-mangle-only/script.js"),
+			"utf8"
+		);
+		expect(
+			minifyOnePass(script, {
+				sourceType: "module",
+				compress: false,
+				mangle: true
+			}).code
+		).not.toContain("cache");
+		expect(
+			minifyOnePass(script, {
+				sourceType: "script",
+				compress: false,
+				mangle: { toplevel: true }
+			}).code
+		).toContain("cache");
+	});
+});
