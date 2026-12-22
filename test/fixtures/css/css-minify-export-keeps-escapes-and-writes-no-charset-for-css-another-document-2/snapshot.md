@@ -36,3 +36,17 @@ Stylesheet[0,42]
 ```
 .c{background:url("data:text/css,a{b:c}")}
 ```
+
+## prints {"print":"cssMinify","renderEmbeddedSource":"offers"}: code
+
+```
+.c{background:url(data:text/css,a{b:c})}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".c{background:url(\"data:text/css,a{b:c}\")}"],"names":[],"mappings":"AAAA"}
+```
+
+## prints {"print":"cssMinify","renderEmbeddedSource":"offers"}: offers
+
+```
+css:"a{b:c}"
+```

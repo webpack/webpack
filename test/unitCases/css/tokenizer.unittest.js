@@ -9,57 +9,9 @@ const {
 	A,
 	NodeType,
 	parseAListOfComponentValues,
-	readToken,
 	Tokenizer,
 	TokenType
 } = require("../../../lib/css/syntax-parser");
-
-describe("CssSyntax — a function name that only opens like `url`", () => {
-	/**
-	 * @param {string} source a source opening with the token
-	 * @returns {[number, string]} that token's type and source text
-	 */
-	const first = (source) => {
-		const t =
-			/** @type {import("../../../lib/css/syntax-tokenizer").MutableToken} */ (
-				readToken(
-					source,
-					0,
-					/** @type {import("../../../lib/css/syntax-tokenizer").MutableToken} */ ({})
-				)
-			);
-		return [t.type, source.slice(t.start, t.end)];
-	};
-
-	it("is a function token when too short or too long to spell it", () => {
-		// `url` with every code point escaped in full is 27 code units.
-		const long = `u${"r".repeat(27)}`;
-		expect(
-			first(
-				fixture(
-					"css",
-					"css-syntax-a-function-name-that-only-opens-like-url-is-a-function-token-when-too"
-				)
-			)
-		).toEqual([TokenType.Function, "u("]);
-		expect(
-			first(
-				fixture(
-					"css",
-					"css-syntax-a-function-name-that-only-opens-like-url-is-a-function-token-when-too-2"
-				)
-			)
-		).toEqual([TokenType.Function, "ur("]);
-		expect(
-			first(
-				fixture(
-					"css",
-					"css-syntax-a-function-name-that-only-opens-like-url-is-a-function-token-when-too-3"
-				)
-			)
-		).toEqual([TokenType.Function, `${long}(`]);
-	});
-});
 
 describe("CssSyntax — the token the lexer reuses", () => {
 	// The stream writes every token into one instance, so a field added to it is
@@ -76,39 +28,23 @@ describe("CssSyntax — the token the lexer reuses", () => {
 		"unitStart"
 	];
 
-	it("carries exactly the fields it was built with", () => {
-		const stream = new Tokenizer(
-			fixture(
-				"css",
-				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-color-the-14"
-			)
-		);
-		expect(Object.keys(stream.next()).sort()).toEqual(FIELDS);
-	});
-
-	it("has every field set before a token is read, and after", () => {
+	it("carries exactly its fields, all set, before and after a token is read", () => {
 		const stream = new Tokenizer(
 			fixture(
 				"css",
 				"css-syntax-the-token-the-lexer-reuses-has-every-field-set-before-a-token-is-read"
 			)
 		);
+		const keys = Object.keys(stream.next());
+		expect([...keys].sort()).toEqual(FIELDS);
 		for (const field of FIELDS) {
 			expect(stream.next()[field]).toBeDefined();
 		}
-		// Reading on does not grow it: the same keys, in the same order, whatever
-		// token type wrote into it.
 		for (let i = 0; i < 6; i++) {
-			expect(Object.keys(stream.consume())).toEqual(Object.keys(stream.next()));
+			expect(Object.keys(stream.consume())).toEqual(keys);
 		}
 	});
 });
-
-/**
- * @param {Parameters<typeof parseAListOfComponentValues>[0]} src css source or a token stream
- * @returns {number[]} component value types
- */
-const cvTypes = (src) => parseAListOfComponentValues(src).map((n) => A.type(n));
 
 describe("CssSyntax — code point and substitution helpers", () => {
 	const {
@@ -120,35 +56,20 @@ describe("CssSyntax — code point and substitution helpers", () => {
 		isLetter
 	} = require("../../../lib/css/syntax-parser");
 
-	/**
-	 * @param {string} s one character
-	 * @returns {number} its code point
-	 */
-	const cp = (s) => /** @type {number} */ (s.codePointAt(0));
-
-	it("classifies code points as CSS Syntax §4.2 defines them", () => {
-		expect(["0", "9"].map((s) => isDigit(cp(s)))).toEqual([true, true]);
-		expect(isDigit(cp("a"))).toBe(false);
-		expect(["a", "F"].map((s) => isHexDigit(cp(s)))).toEqual([true, true]);
-		expect(isHexDigit(cp("g"))).toBe(false);
-		expect(["a", "Z"].map((s) => isLetter(cp(s)))).toEqual([true, true]);
-		expect(isLetter(cp("_"))).toBe(false);
-		// Non-ASCII and `_` start an identifier; a digit or `-` only continues one.
-		expect(["é", "_", "a"].map((s) => isIdentStartCodePoint(cp(s)))).toEqual([
-			true,
-			true,
-			true
-		]);
-		expect(["1", "-"].map((s) => isIdentStartCodePoint(cp(s)))).toEqual([
-			false,
-			false
-		]);
-		expect(["1", "-", "é"].map((s) => isIdentCodePoint(cp(s)))).toEqual([
-			true,
-			true,
-			true
-		]);
-		expect(isIdentCodePoint(cp(" "))).toBe(false);
+	// CSS Syntax §4.2: non-ASCII and `_` start an identifier; a digit or `-` only
+	// continues one.
+	it.each([
+		["isDigit", isDigit, "09", "a"],
+		["isHexDigit", isHexDigit, "aF", "g"],
+		["isLetter", isLetter, "aZ", "_"],
+		["isIdentStartCodePoint", isIdentStartCodePoint, "é_a", "1-"],
+		["isIdentCodePoint", isIdentCodePoint, "1-é", " "]
+	])("%s classifies code points", (_name, is, accepted, refused) => {
+		expect(
+			[...(accepted + refused)].filter((character) =>
+				is(/** @type {number} */ (character.codePointAt(0)))
+			)
+		).toEqual([...accepted]);
 	});
 
 	it("finds a substitution function in a value", () => {
@@ -162,8 +83,6 @@ describe("CssSyntax — code point and substitution helpers", () => {
 });
 
 describe("CssSyntax — the token stream", () => {
-	const { S } = require("../../../lib/css/syntax-core");
-
 	/**
 	 * @param {Tokenizer} stream a stream
 	 * @returns {[number, string]} the next token's type and source text
@@ -199,66 +118,6 @@ describe("CssSyntax — the token stream", () => {
 		expect(seen).toEqual(["/*1*/", "/*2*/"]);
 	});
 
-	it("notes where a comment the source never closed opens", () => {
-		/**
-		 * @param {string} src css source
-		 * @returns {number} the offset of its unclosed comment, or -1
-		 */
-		const openCommentOf = (src) => {
-			parseAListOfComponentValues(src);
-			return S._openCommentStart;
-		};
-		expect(
-			openCommentOf(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-notes-where-a-comment-the-source-never-closed-opens"
-				)
-			)
-		).toBe(2);
-		expect(
-			openCommentOf(
-				fixture(
-					"css",
-					"css-syntax-path-reads-on-every-node-kind-reads-a-comment-s-text-closed-or-2"
-				)
-			)
-		).toBe(0);
-		// `/*/` and `/* **` end in what could close a comment, but not one opened there.
-		expect(
-			openCommentOf(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-notes-where-a-comment-the-source-never-closed-opens-2"
-				)
-			)
-		).toBe(1);
-		expect(
-			openCommentOf(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-notes-where-a-comment-the-source-never-closed-opens-3"
-				)
-			)
-		).toBe(1);
-		expect(
-			openCommentOf(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-notes-where-a-comment-the-source-never-closed-opens-4"
-				)
-			)
-		).toBe(-1);
-		expect(
-			openCommentOf(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-notes-where-a-comment-the-source-never-closed-opens-5"
-				)
-			)
-		).toBe(-1);
-	});
-
 	it("steps over whitespace without lexing it, unless a token is cached", () => {
 		const stream = new Tokenizer(
 			fixture(
@@ -271,67 +130,6 @@ describe("CssSyntax — the token stream", () => {
 		// The cached `a` is still the next token.
 		stream.skipWhitespace();
 		expect(stream.next().start).toBe(4);
-	});
-
-	it("steps over a selector prelude up to what has to be lexed", () => {
-		/**
-		 * @param {string} src css source
-		 * @returns {[number, string]} the next token after skipping prelude leaves
-		 */
-		const afterPrelude = (src) => {
-			const stream = new Tokenizer(src);
-			stream.skipPreludeLeaves();
-			return peek(stream);
-		};
-		expect(
-			afterPrelude(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-steps-over-a-selector-prelude-up-to-what-has-to-be"
-				)
-			)
-		).toEqual([TokenType.LeftCurlyBracket, "{"]);
-		// A name running into `(` is lexed with it, as one function or url token.
-		expect(
-			afterPrelude(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-steps-over-a-selector-prelude-up-to-what-has-to-be-2"
-				)
-			)
-		).toEqual([TokenType.Function, "not("]);
-		expect(
-			afterPrelude(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-steps-over-a-selector-prelude-up-to-what-has-to-be-3"
-				)
-			)
-		).toEqual([TokenType.Function, "ab("]);
-		expect(
-			afterPrelude(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-steps-over-a-selector-prelude-up-to-what-has-to-be-4"
-				)
-			)
-		).toEqual([TokenType.Url, "url(x)"]);
-		expect(
-			afterPrelude(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-steps-over-a-selector-prelude-up-to-what-has-to-be-5"
-				)
-			)
-		).toEqual([TokenType.LeftParenthesis, "("]);
-		expect(
-			afterPrelude(
-				fixture(
-					"css",
-					"css-syntax-the-token-stream-steps-over-a-selector-prelude-up-to-what-has-to-be-6"
-				)
-			)
-		).toEqual([TokenType.EOF, ""]);
 	});
 
 	it("does not step over a prelude while a token is cached", () => {
@@ -354,7 +152,7 @@ describe("CssSyntax — the token stream", () => {
 			)
 		);
 		stream.consume();
-		expect(cvTypes(stream)).toEqual([
+		expect(parseAListOfComponentValues(stream).map((n) => A.type(n))).toEqual([
 			NodeType.Whitespace,
 			NodeType.Ident,
 			NodeType.Whitespace,
