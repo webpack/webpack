@@ -374,4 +374,100 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 			}, 300);
 		});
 	}, 10000);
+
+	it("should pass a startup error to every pending report even when another report restarts the build", (done) => {
+		const { compiler, context } = createCompiler(
+			"invalidate-startup-error-restart",
+			{
+				"index.js": 'module.exports = [require("./a"), require("./b")];',
+				"a.js": 'module.exports = "a-before";',
+				"b.js": 'module.exports = "b-before";'
+			}
+		);
+		let failNextStart = false;
+		/** @type {string[]} */
+		const results = [];
+		/**
+		 * @param {string} name report name
+		 * @returns {(err?: Error | null) => void} callback recording the result
+		 */
+		const record = (name) => (err) => {
+			results.push(`${name}: ${err ? err.message : "ok"}`);
+			if (results.length < 2) return;
+			try {
+				expect(results.sort()).toEqual([
+					"a: cache failed to start",
+					"b: cache failed to start"
+				]);
+			} catch (error) {
+				return compiler.close(() => done(/** @type {Error} */ (error)));
+			}
+			compiler.close(done);
+		};
+		compiler.cache.hooks.endIdle.tapAsync("Test", (callback) => {
+			if (!failNextStart) return callback();
+			failNextStart = false;
+			// a second report while the build waits on the cache makes it restart
+			const file = path.join(context, "b.js");
+			fs.writeFileSync(file, 'module.exports = "b-after";');
+			watchingOf(compiler).invalidateWithChangesAndRemovals(
+				new Set([file]),
+				undefined,
+				record("b")
+			);
+			callback(new Error("cache failed to start"));
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, () => {
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				failNextStart = true;
+				const file = path.join(context, "a.js");
+				fs.writeFileSync(file, 'module.exports = "a-after";');
+				watchingOf(compiler).invalidateWithChangesAndRemovals(
+					new Set([file]),
+					undefined,
+					record("a")
+				);
+			}, 300);
+		});
+	}, 10000);
+
+	it("should pass an error to a pending report when the watching closes", (done) => {
+		const { compiler, context } = createCompiler("invalidate-close", {
+			"index.js": 'module.exports = require("./a");',
+			"a.js": 'module.exports = "a-before";'
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, () => {
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				const watching = watchingOf(compiler);
+				watching.suspend();
+				const file = path.join(context, "a.js");
+				fs.writeFileSync(file, 'module.exports = "a-after";');
+				/** @type {Error | null | undefined} */
+				let reportError;
+				watching.invalidateWithChangesAndRemovals(
+					new Set([file]),
+					undefined,
+					(err) => {
+						reportError = err;
+					}
+				);
+				watching.close(() => {
+					try {
+						expect(reportError && reportError.message).toBe(
+							"Watching was closed before the reported files were built"
+						);
+					} catch (error) {
+						return done(/** @type {Error} */ (error));
+					}
+					done();
+				});
+			}, 300);
+		});
+	}, 10000);
 });
