@@ -72,3 +72,9 @@ var saved=Number;Number={MAX_VALUE:9,MIN_VALUE:2},console.log(Number.MAX_VALUE),
 var saved=Number;Number={MAX_VALUE:9,MIN_VALUE:2};console.log(Number.MAX_VALUE);console.log(Number.MIN_VALUE);Number=saved;
 
 ```
+
+## prints {"mode":"minify","compress":{"inline":false},"mangle":false,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
+
+```
+var saved=Number;Number={MAX_VALUE:9,MIN_VALUE:2},console.log(Number.MAX_VALUE),console.log(Number.MIN_VALUE),Number=saved;
+```

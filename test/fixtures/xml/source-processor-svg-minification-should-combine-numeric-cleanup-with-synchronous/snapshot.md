@@ -24,3 +24,21 @@ Document[0,160]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:unused" width="001.00"><style>rect { fill: #ff0000 }</style><rect x="000.500" style="fill: #ff0000"/></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","shortenSvgNumbers":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="1"><style>rect{fill:red}</style><rect x=".5" style="fill:red"/></svg>
+```
+
+## prints {"print":"processAsync","xml":true,"mode":"minify","shortenSvgNumbers":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="1"><style>rect{fill:red}</style><rect x=".5" style="fill:red"/></svg>
+```
+
+## prints {"xml":false,"mode":"minify","shortenSvgNumbers":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns=http://www.w3.org/2000/svg xmlns:p=urn:unused width=1><style>rect{fill:red}</style><rect x=.5 style=fill:red /></svg>
+```

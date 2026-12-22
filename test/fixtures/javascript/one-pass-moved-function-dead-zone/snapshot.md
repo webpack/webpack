@@ -309,3 +309,9 @@ late();
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+var log=[];try{early()}catch(error){log.push(error.name)}let first=function(){log.push("first")};function early(){first()}early();try{arrow()}catch(error){log.push(error.name)}let second=()=>{log.push("second")};function arrow(){second()}arrow();function chosen(key){switch(key){case 0:let third=function(){log.push("third")};function inCase(){third()}case 1:try{inCase()}catch(error){log.push(error.name)}}}chosen(1);chosen(0);log.push("fourth");console.log(log.join());
+```

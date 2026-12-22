@@ -39,3 +39,10 @@ Document[0,183]
 <svg xmlns="http://www.w3.org/2000/svg"><defs> <linearGradient id="g"/></defs><defs> text<linearGradient id="h"/></defs><defs><x:y xmlns:x="urn:x"/></defs><defs>
 </defs></svg>
 ```
+
+## prints {"mode":"minify","cleanupSvgStructure":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"> <linearGradient id="g"/><defs> text<linearGradient id="h"/></defs><defs><x:y xmlns:x="urn:x"/></defs><defs>
+</defs></svg>
+```

@@ -159,3 +159,9 @@ if (nested.length) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function x(){console.log("x")}function y(){console.log("y")}function nested(a,b,c){a&&(b||c)?x():y()}nested(1,0,1),nested(0,1,1),3||nested?x():y();
+```

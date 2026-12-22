@@ -26,3 +26,9 @@ Document[0,66]
 <svg xmlns=" http://www.w3.org/2000/svg "><unknown/><rect/></svg>
 
 ```
+
+## prints {"collapseAttributeWhitespace":true,"removeUnknownElements":true,"print":"xmlMinify","minimizer":{"asset":"a.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><rect/></svg>
+```

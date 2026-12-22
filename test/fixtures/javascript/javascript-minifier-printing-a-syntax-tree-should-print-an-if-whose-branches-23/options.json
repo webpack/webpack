@@ -12,5 +12,10 @@
 		"compress": {},
 		"mangle": false,
 		"source": "a.js"
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false
 	}
 ]

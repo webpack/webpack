@@ -32,3 +32,15 @@ import{a}from"x";
 ```
 import {a} from "x";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"\"b-c\" as b"]}]}}: code
+
+```
+import{a,"b-c"as b}from"x";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"\"b-c\" as b"]}]}}: visits
+
+```
+ImportDeclaration[0,20] !insert
+```

@@ -170,3 +170,27 @@ function sequence(flag,object){return(flag?object.method:object.method)()}functi
 ```
 function sequence(e,t){return(e?t.method:t.method)()}function assignment(e,t){return(e?t.method:t.method)()}function indirect(local,eval,flag){function pick(e,t){return t}return pick(flag,eval)("typeof local")}var object={method:function(){"use strict";return this===void 0}};console.log(sequence(!0,object),sequence(!1,object)),console.log(assignment(!0,object),assignment(!1,object)),console.log(indirect(1,eval,!0),indirect(2,eval,!1));
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+function sequence(flag,object){return(flag?object.method:object.method)()}function assignment(flag,object){return(flag?object.method:object.method)()}function indirect(local,eval,flag){function pick(test,callback){return callback}return pick(flag,eval)("typeof local")}var object={method:function(){"use strict";return this===void 0}};console.log(sequence(!0,object),sequence(!1,object)),console.log(assignment(!0,object),assignment(!1,object)),console.log(indirect(1,eval,!0),indirect(2,eval,!1));
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
+
+```
+function sequence(e,t){return(e?t.method:t.method)()}function assignment(e,t){return(e?t.method:t.method)()}function indirect(local,eval,flag){function pick(e,t){return t}return pick(flag,eval)("typeof local")}var object={method:function(){"use strict";return this===void 0}};console.log(sequence(!0,object),sequence(!1,object)),console.log(assignment(!0,object),assignment(!1,object)),console.log(indirect(1,eval,!0),indirect(2,eval,!1));
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false}: code
+
+```
+function sequence(flag,object){return(flag?object.method:object.method)()}function assignment(flag,object){return(flag?object.method:object.method)()}function indirect(local,eval,flag){function pick(test,callback){return callback}return pick(flag,eval)("typeof local")}var object={method:function(){"use strict";return this===void 0}};console.log(sequence(!0,object),sequence(!1,object)),console.log(assignment(!0,object),assignment(!1,object)),console.log(indirect(1,eval,!0),indirect(2,eval,!1));
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":true}: code
+
+```
+function sequence(e,t){return(e?t.method:t.method)()}function assignment(e,t){return(e?t.method:t.method)()}function indirect(local,eval,flag){function pick(e,t){return t}return pick(flag,eval)("typeof local")}var object={method:function(){"use strict";return this===void 0}};console.log(sequence(!0,object),sequence(!1,object)),console.log(assignment(!0,object),assignment(!1,object)),console.log(indirect(1,eval,!0),indirect(2,eval,!1));
+```

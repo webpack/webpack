@@ -42,3 +42,9 @@ Stylesheet[0,50]
 ```
 .b{background:linear-gradient(red,"x\\," 10% 20%)}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
+
+```
+.b{background:linear-gradient(red,"x\\," 10%,"x\\," 20%)}
+```

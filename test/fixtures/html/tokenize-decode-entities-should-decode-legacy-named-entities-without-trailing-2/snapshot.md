@@ -31,3 +31,15 @@ warning[5,6]:missing-semicolon-after-character-reference warning[0,5]:expected-d
 ```
 &copy
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"©","map":[0,5]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"©","map":[0,5]}
+```

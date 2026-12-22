@@ -89,3 +89,15 @@ console.log({
         }.p());
 
 ```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+console.log({*p(){return x()}}.p()),console.log((async()=>await x())());
+```
+
+## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"ecma":2020}: code
+
+```
+console.log({*p(){return x()}}.p()),console.log({async p(){return await x()}}.p());
+```

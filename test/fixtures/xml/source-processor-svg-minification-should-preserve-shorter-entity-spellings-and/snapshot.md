@@ -22,3 +22,9 @@ Document[0,173]
 ```
 <!DOCTYPE svg [<!ENTITY n "000001.50"><!ENTITY p "0001.00 0002.00 0003.00 0004.00">]><svg xmlns="http://www.w3.org/2000/svg"><rect width="&n;"/><polygon points="&p;"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true}: code
+
+```
+<!DOCTYPE svg [<!ENTITY n "000001.50"><!ENTITY p "0001.00 0002.00 0003.00 0004.00">]><svg xmlns="http://www.w3.org/2000/svg"><rect width="1.5"/><polygon points="&p;"/></svg>
+```

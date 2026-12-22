@@ -49,3 +49,9 @@ a();
 }());
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+a(),work();
+```

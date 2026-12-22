@@ -35,3 +35,17 @@ class A{x=a}
 ```
 class A{x=a}
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"010"}]}}: code
+
+```
+class A{x=a}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"010"}]}}: visits
+
+```
+Identifier[6,7]
+Identifier[8,9]
+Identifier[10,11] !replace: javascript syntax: "010" does not read as a PropertyDefinition's value: Invalid number (1:14)
+```

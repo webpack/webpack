@@ -1,0 +1,18 @@
+[
+	{
+		"edits": [
+			[
+				29,
+				28,
+				"(null && ("
+			],
+			[
+				46,
+				45,
+				"))"
+			]
+		],
+		"refused": true,
+		"why": "a field's value made an operand"
+	}
+]

@@ -74,3 +74,9 @@ Program[0,120] sourceType="module"
 (function(){init(function(){});var LONG_NAME=7;function g(a){return a===LONG_NAME?1:LONG_NAME}window.g=g;window.h=g})()
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+!function(){init(function(){});function n(n){return n===7?1:7}window.g=n,window.h=n}();
+```

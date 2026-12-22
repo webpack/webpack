@@ -26,3 +26,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a</style>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Text"],"fields":["source"],"exit":false,"at":[{"type":"Text","do":"setValue","args":["b</style>"]}]}}: visits
+
+```
+Text[7,8] source="a" !setValue: html syntax: a <style>'s text cannot hold "</style"
+```

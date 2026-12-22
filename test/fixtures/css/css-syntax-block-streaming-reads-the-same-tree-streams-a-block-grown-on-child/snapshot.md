@@ -113,3 +113,29 @@ a{b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c
 …
 }b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}d:1}
 ```
+
+## prints {"visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["name"]}}: visits
+
+```
+length 295648, sha256 7307d11f3425fe96
+QualifiedRule[0,0] name=""
+QualifiedRule[2,7] name=""
+/QualifiedRule
+QualifiedRule[7,12] name=""
+/QualifiedRule
+QualifiedRule[12,17] name=""
+/QualifiedRule
+QualifiedRule[17,22] name=""
+/QualifiedRule
+
+…
+le[29987,29992] name=""
+/QualifiedRule
+QualifiedRule[29992,29997] name=""
+/QualifiedRule
+QualifiedRule[29997,30002] name=""
+/QualifiedRule
+Declaration[30002,30005] name="d"
+/Declaration
+/QualifiedRule
+```

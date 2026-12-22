@@ -1,0 +1,35 @@
+[
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(() => (a) + b)"
+			]
+		],
+		"refused": true,
+		"why": "a grouped operand starting an arrow's body"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(function () { use(f); return\nfunction f() {} })()"
+			]
+		],
+		"refused": true,
+		"why": "a line break after `return`"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(function () { x?.y; lbl: f(); })()"
+			]
+		],
+		"refused": true,
+		"why": "a label after an optional chain"
+	}
+]

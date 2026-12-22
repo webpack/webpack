@@ -38,3 +38,9 @@ f();g();h();
 ```
 /* keep */ f(); /* drop */ g(); /* keep2 */ h();
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"format":{"comments":{"fixture":"keepComment"}}}: code
+
+```
+/* keep */f();g();/* keep2 */h();
+```

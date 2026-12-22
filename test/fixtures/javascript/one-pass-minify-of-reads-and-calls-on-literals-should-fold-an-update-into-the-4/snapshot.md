@@ -90,3 +90,9 @@ function h(i){i++;return i}function l(i){var x=i++;return x**2}function f(a){a+=
 ```
 function h(i){i++;return i}function l(i){var x=i++;return x**2}function f(a){a+=1;a+=2;return a}console.log(h(1),l(3),f(1))
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function h(i){return++i}function l(i){return i++**2}function f(a){return a+=1,a+=2}console.log(h(1),l(3),f(1));
+```

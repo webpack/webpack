@@ -53,3 +53,9 @@ function f(e,t,g){x=new(e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
 ```
 function f(e,t,g){x=new (e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(e,t,g){x=new(e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
+```

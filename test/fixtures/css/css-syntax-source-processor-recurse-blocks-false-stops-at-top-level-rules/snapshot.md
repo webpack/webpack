@@ -60,3 +60,21 @@ AtRule(media)[0,24] Whitespace[6,7] /Whitespace Ident[7,8] /Ident QualifiedRule[
 ```
 @media x{.a{c:1}.b{d:2}}
 ```
+
+## prints {"visit":{"types":["AtRule","QualifiedRule"]},"recurseBlocks":false}: visits
+
+```
+AtRule[0,24]
+/AtRule
+```
+
+## prints {"visit":{"types":["AtRule","QualifiedRule"]},"recurseBlocks":true}: visits
+
+```
+AtRule[0,24]
+QualifiedRule[9,16]
+/QualifiedRule
+QualifiedRule[16,23]
+/QualifiedRule
+/AtRule
+```

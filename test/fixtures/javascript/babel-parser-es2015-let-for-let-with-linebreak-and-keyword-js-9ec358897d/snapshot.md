@@ -13,11 +13,11 @@ undefined
 ## parses: errors
 
 ```
-error[9,11]:unexpected-keyword
+warning[5,8]:unexpected-reserved-word error[9,11]:unexpected-token
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Unexpected keyword 'if' (2:0)
+throws: The keyword 'let' is reserved (1:5)
 ```

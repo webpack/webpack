@@ -1,0 +1,23 @@
+[
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"f("
+			],
+			[
+				23,
+				23,
+				"w"
+			],
+			[
+				28,
+				27,
+				", b = 2"
+			]
+		],
+		"refused": true,
+		"why": "a comma after a renamed read and kept text closed what an edit opened"
+	}
+]

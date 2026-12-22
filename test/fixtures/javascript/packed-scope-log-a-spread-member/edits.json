@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				29,
+				35,
+				"__WEBPACK_MODULE_REFERENCE__1_ns__._"
+			]
+		],
+		"why": "a module reference spread"
+	}
+]

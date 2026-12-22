@@ -37,3 +37,15 @@ function f(){let[a]=b}
 ```
 function f(){let [a]=b;}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"using"]}]}}: code
+
+```
+function f(){let[a]=b}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"using"]}]}}: visits
+
+```
+VariableDeclaration[13,23] !setText: javascript syntax: a VariableDeclaration's kind cannot be "using": a using declaration binds names only
+```

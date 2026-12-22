@@ -19,3 +19,15 @@ Program[0,4] sourceType="module"
 ```
 a.b;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"async"},true]}]}}: visits
+
+```
+MemberExpression[0,3] !setFlag: javascript syntax: a MemberExpression has no flag async
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"optional"},true]}]}}: visits
+
+```
+MemberExpression[0,3] !setFlag: javascript syntax: a MemberExpression's optional cannot be set: no ChainExpression holds it; replace it with one
+```

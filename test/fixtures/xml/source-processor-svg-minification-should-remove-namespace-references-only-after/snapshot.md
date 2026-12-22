@@ -40,3 +40,9 @@ Document[0,195]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" xmlns:data="urn:optional"><metadata><data:record/></metadata><e:view/><g e:label="data:Thing"/></svg>
 ```
+
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"removeSvgMetadata":true,"removeSvgEditorData":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>
+```

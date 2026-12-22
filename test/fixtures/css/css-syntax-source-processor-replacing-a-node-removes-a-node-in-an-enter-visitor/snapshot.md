@@ -50,3 +50,16 @@ Declaration[12,17] name="top"
 ```
 a{color:red;top:0}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"remove"}]}}: code
+
+```
+a{top:0}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"remove"}]}}: visits
+
+```
+Declaration[2,11] !remove
+Declaration[12,17]
+```

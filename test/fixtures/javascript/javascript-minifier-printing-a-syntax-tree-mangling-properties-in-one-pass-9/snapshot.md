@@ -180,3 +180,39 @@ var o={};Object.defineProperty(o,"o",{value:1}),Object.defineProperty(o,"i",{val
 ```
 var o = {}; Object.defineProperty(o, "zDef", { value: 1 }); Object["defineProperty"](o, "zIdx", { value: 2 }); console.defineProperty = function () {}; console.defineProperty(o, "zNot"); Object?.defineProperty(o, "zOpt", { value: 3 }); (async function () { return (await o).zDef; })(); console.log(o.zDef, o.zIdx, o.zOpt, o["zIdx"], o?.zIdx, o[0 ? "zDef" : "zIdx"]);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
+
+```
+var o={};Object.defineProperty(o,"o",{value:1}),Object.defineProperty(o,"i",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"u",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.i,o?.i,o.i);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
+
+```
+var o={};Object.defineProperty(o,"zDef",{value:1}),Object.defineProperty(o,"zIdx",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"o",{value:3}),async function(){return(await o).zDef}(),console.log(o.zDef,o.zIdx,o.o,o.zIdx,o?.zIdx,o.zIdx);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
+
+```
+var o={};Object.defineProperty(o,"o",{value:1}),Object.defineProperty(o,"i",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"u",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.zIdx,o?.i,o.i);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
+
+```
+var o={};Object.defineProperty(o,"zDef",{value:1}),Object.defineProperty(o,"zIdx",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"zOpt",{value:3}),async function(){return(await o).zDef}(),console.log(o.zDef,o.zIdx,o.zOpt,o.zIdx,o?.zIdx,o.zIdx);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
+
+```
+var o={};Object.defineProperty(o,"_$zDef$_",{value:1}),Object.defineProperty(o,"_$zIdx$_",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"_$zOpt$_",{value:3}),async function(){return(await o)._$zDef$_}(),console.log(o._$zDef$_,o._$zIdx$_,o._$zOpt$_,o._$zIdx$_,o?._$zIdx$_,o._$zIdx$_);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
+
+```
+var o={};Object.defineProperty(o,"_$zDef$S_",{value:1}),Object.defineProperty(o,"_$zIdx$S_",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"_$zOpt$S_",{value:3}),async function(){return(await o)._$zDef$S_}(),console.log(o._$zDef$S_,o._$zIdx$S_,o._$zOpt$S_,o._$zIdx$S_,o?._$zIdx$S_,o._$zIdx$S_);
+```

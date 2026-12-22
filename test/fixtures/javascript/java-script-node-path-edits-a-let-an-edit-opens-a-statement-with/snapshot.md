@@ -34,3 +34,28 @@ a[0]=1;
 a[0] = 1;
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"replace","with":"let"}]}}: code
+
+```
+(let)[0]=1;
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"replace","with":"let"}]}}: visits
+
+```
+Identifier[0,1] !replace
+Identifier[0,0]
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"setName","args":["let"]}]}}: code
+
+```
+(let)[0]=1;
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"setName","args":["let"]}]}}: visits
+
+```
+Identifier[0,1] !setName
+```

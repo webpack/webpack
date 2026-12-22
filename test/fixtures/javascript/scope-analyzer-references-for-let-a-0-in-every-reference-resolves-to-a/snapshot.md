@@ -36,3 +36,12 @@ for(let[a=0]in[]);
 ```
 for (let [a = 0] in []);
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 for ForInStatement@0
+      a [10,11] <- 10#2 10#2
+```

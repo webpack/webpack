@@ -43,3 +43,9 @@ function f(o,i){return(o=i=[1]).length}
 ```
 function f(o,i){return(o=i=[1]).length}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(o,i){return[1].length}
+```

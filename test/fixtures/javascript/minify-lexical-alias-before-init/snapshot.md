@@ -78,3 +78,27 @@ console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch
 ```
 console.checkLexicalAlias=function(e){try{console.log(typeof l,!1)}catch(e){console.log(e.name)}let l=e;return l},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.checkLexicalAlias=function(e){try{console.log(typeof l,!1)}catch(e){console.log(e.name)}let l=e;return l},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.checkLexicalAlias=function(e){try{console.log(typeof l,!1)}catch(e){console.log(e.name)}let l=e;return l},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+```

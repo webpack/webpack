@@ -34,3 +34,57 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <template><p>a</template>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":["after","<i>b</i>"]}]}}: code
+
+```
+<template><p>a</p><i>b</i></template>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":["after","<i>b</i>"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,29]
+Element[10,18] !insert
+Element[29,37]
+Element[0,0]
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"template","do":"insert","args":[{"Field":"childNodes"},"<i>b</i>",{"node":"content"}]}]}}: code
+
+```
+<template><p>a</p><i>b</i></template>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"template","do":"insert","args":[{"Field":"childNodes"},"<i>b</i>",{"node":"content"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,29] !insert
+Element[10,18]
+Element[29,37]
+Element[0,0]
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"template","do":"remove","args":[{"node":"content"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,29] source="<template><p>a</p></template>" !remove: html syntax: a template's content follows from it; edit what the content holds
+Element[10,18] source="<p>a</p>"
+Element[0,0] source=""
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"template","do":"insert","args":["after",{"node":"content"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,29] source="<template><p>a</p></template>" !insert: html syntax: moving the DocumentFragment would leave an Element's content empty
+Element[10,18] source="<p>a</p>"
+Element[0,0] source=""
+```

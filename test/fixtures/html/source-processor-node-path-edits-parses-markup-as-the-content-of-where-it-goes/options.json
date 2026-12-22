@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "tr",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<td>b</td>"
+					]
+				}
+			]
+		}
+	}
+]

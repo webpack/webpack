@@ -1,3 +1,71 @@
 [
-  { "mode": "minify", "compress": {}, "mangle": false, "ecma": 2015, "behavior": true }
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"ecma": 2015,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": false,
+		"mangle": true,
+		"behavior": true
+	}
 ]

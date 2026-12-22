@@ -36,3 +36,11 @@ switch(x){case 1:y}
 ```
 switch (x) { case 1: y; }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: x 8#1, y 21#1
+```

@@ -40,3 +40,10 @@ Document[0,124]
 <!DOCTYPE html><iframe src="data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->"></iframe><!-- c -->
 
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><iframe src="data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->"></iframe>
+
+```

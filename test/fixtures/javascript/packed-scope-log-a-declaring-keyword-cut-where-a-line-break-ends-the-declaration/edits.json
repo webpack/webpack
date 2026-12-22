@@ -1,0 +1,18 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				10,
+				""
+			],
+			[
+				11,
+				11,
+				"b"
+			]
+		],
+		"refused": true,
+		"why": "a declaring keyword cut where a line break ends the declaration"
+	}
+]

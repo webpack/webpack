@@ -49,3 +49,9 @@ relude[1]: Ident[86,91] value="other"
 ```
 @media (--n\u0000ame) { .notice { color: red } } @c\\75 stom-media --n\u0000ame (width < 30em); .other { color: blue }
 ```
+
+## prints {"mode":"minify","transforms":{"customMedia":true}}: code
+
+```
+@media (width<30em){.notice{color:red}}@custom-media --n�ame (width<30em);.other{color:blue}
+```

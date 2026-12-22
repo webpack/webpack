@@ -70,3 +70,19 @@ Program[0,113] sourceType="module"
 				}());
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+      i [29,30] <- 29#2
+      #3 for ForInStatement@42
+        i [53,54] <- 53#3 66#3 89#3
+        j [56,57] <- 56#3
+        k [59,60] <- 59#3
+free: console 77#3
+shorthands: 53 56 59
+```

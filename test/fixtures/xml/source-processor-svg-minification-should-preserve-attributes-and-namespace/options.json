@@ -1,0 +1,7 @@
+[
+	{
+		"mode": "minify",
+		"removeUnusedSvgNamespaces": true,
+		"removeEmptyAttributes": true
+	}
+]

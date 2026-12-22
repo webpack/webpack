@@ -7,7 +7,7 @@ name[0,3] comment[4,11|6,9|4,6]/* ++/--[12,14] </>/<=/>=[14,15] name[16,17] name
 ## parses: tree
 
 ```
-Program[0,25] sourceType="module"
+Program[0,25] sourceType="script"
   body[0]: ExpressionStatement[0,17]
     expression: BinaryExpression[0,17] operator=">"
       left: UpdateExpression[0,14] operator="--"
@@ -17,12 +17,6 @@ Program[0,25] sourceType="module"
     expression: AssignmentExpression[18,23] operator="="
       left: Identifier[18,19] name="x"
       right: Literal[22,23] value=1 raw="1"
-```
-
-## parses: errors
-
-```
-warning[0,3]:unexpected-reserved-word warning[0,3]:strict-eval-arguments
 ```
 
 ## prints {"mode":"beautify"}: code

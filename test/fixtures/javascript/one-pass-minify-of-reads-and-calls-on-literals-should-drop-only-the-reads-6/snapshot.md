@@ -192,3 +192,9 @@ var log=[],empty=null,unset,held,flag=log.length>5;function record(){log.push("r
 var log = [], empty = null, unset, held, flag = log.length > 5; function record() { log.push("record"); } try { (record(), empty).a; } catch (e) { log.push(e.name); } try { (flag ? record() : empty).b; } catch (e) { log.push(e.name); } try { (flag || empty).c; } catch (e) { log.push(e.name); } try { (record(), unset).d; } catch (e) { log.push(e.name); } try { (held = empty).e; } catch (e) { log.push(e.name); } console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{"pure_getters":true,"toplevel":true},"mangle":false}: code
+
+```
+var log=[],unset,held,flag=log.length>5;function record(){log.push("record")}try{(record(),null).a}catch(e){log.push(e.name)}try{(flag?record():null).b}catch(e){log.push(e.name)}try{(flag||null).c}catch(e){log.push(e.name)}try{(record(),unset).d}catch(e){log.push(e.name)}try{(held=null).e}catch(e){log.push(e.name)}console.log(log.join());
+```

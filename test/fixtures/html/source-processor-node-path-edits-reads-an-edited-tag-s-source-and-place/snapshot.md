@@ -44,3 +44,25 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>
 <b id=x>t</b></p>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"at":[{"type":"Element","name":"b","do":"setValue","args":["y",{"node":"attributes"}]}]}}: code
+
+```
+<p>
+<b id="y">t</b></p>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"at":[{"type":"Element","name":"b","do":"setValue","args":["y",{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+/Element
+Element[0,0] source=""
+Element[0,21] source="<p>\n<b id=x>t</b></p>"
+Element[4,17] source="<b id=x>t</b>" !setValue
+/Element
+/Element
+/Element
+/Element
+```

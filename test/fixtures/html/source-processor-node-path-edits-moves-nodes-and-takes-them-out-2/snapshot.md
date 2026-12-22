@@ -29,3 +29,43 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p>a</p><i>b</i></div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","on":"exit","name":"p","do":"remove"}]}}: code
+
+```
+<div><i>b</i></div>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","on":"exit","name":"p","do":"remove"}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,27]
+Element[5,13]
+/Element !remove
+Element[13,21]
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"i","do":"remove","args":[{"node":"parent"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,27]
+Element[5,13]
+Element[13,21] !remove: html syntax: an Element the walk printed already can no longer be edited; edit it before its enter visitors return
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"i","do":"insert","args":["before","<b>c</b>",{"node":"parent childNodes"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,27]
+Element[5,13]
+Element[13,21] !insert: html syntax: an Element the walk printed already can no longer be edited; edit it before its exit visitors return
+```

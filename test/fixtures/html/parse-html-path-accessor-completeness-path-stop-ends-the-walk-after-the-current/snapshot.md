@@ -27,3 +27,13 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <a></a><b></b><i></i>
 ```
+
+## prints {"visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"b","do":"stop"}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,7] source="<a></a>"
+Element[7,14] source="<b></b>" !stop
+```

@@ -151,3 +151,9 @@ effects();
 read();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+function unused(){}function repeated(){}function effects(){console.log("first"),console.log("last")}function read(){function value(){return"kept"}console.log(eval("value()"))}unused(),repeated(),effects(),read();
+```

@@ -76,3 +76,9 @@ class Outer extends P { constructor() {
         } }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+class Outer extends P{constructor(){use(()=>{super(),this.k=f()?1:2})}}
+```

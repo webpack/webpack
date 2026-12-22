@@ -49,3 +49,18 @@ function f(){}()=>1;class A{static m(){}}for(a of b);
 ```
 function f(){}(()=>1);class A{static m(){}}for(a of b);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration","ArrowFunctionExpression","MethodDefinition","ForOfStatement"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"generator"},true]},{"type":"ArrowFunctionExpression","do":"setFlag","args":[{"Flag":"async"},true]},{"type":"MethodDefinition","do":"setFlag","args":[{"Flag":"static"},false]},{"type":"ForOfStatement","do":"setFlag","args":[{"Flag":"await"},true]}]}}: code
+
+```
+function*f(){}async()=>1;class A{m(){}}for await(a of b);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration","ArrowFunctionExpression","MethodDefinition","ForOfStatement"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"generator"},true]},{"type":"ArrowFunctionExpression","do":"setFlag","args":[{"Flag":"async"},true]},{"type":"MethodDefinition","do":"setFlag","args":[{"Flag":"static"},false]},{"type":"ForOfStatement","do":"setFlag","args":[{"Flag":"await"},true]}]}}: visits
+
+```
+FunctionDeclaration[0,14] !setFlag
+ArrowFunctionExpression[15,20] !setFlag
+MethodDefinition[30,42] !setFlag
+ForOfStatement[43,55] !setFlag
+```

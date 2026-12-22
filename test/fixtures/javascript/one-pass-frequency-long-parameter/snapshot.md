@@ -58,3 +58,9 @@ function calculate(zzzzzzzz) {
 console.log(calculate(3));
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":{"nthIdentifier":{"fixture":"customNames"}}}: code
+
+```
+function calculate(custom0){return custom0+custom0+2}console.log(calculate(3));
+```

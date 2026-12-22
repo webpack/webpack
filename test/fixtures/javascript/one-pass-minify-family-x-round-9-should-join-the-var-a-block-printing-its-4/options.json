@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	}
+]

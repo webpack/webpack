@@ -83,3 +83,20 @@ Program[0,154] sourceType="module"
 				}());
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+      i [29,30] <- 29#2
+      obj [46,49] <- 46#2 84#3
+      #3 for ForStatement@61
+        i [72,73] <- 72#3 89#3 101#3 124#3
+        j [75,76] <- 75#3 127#3
+        k [78,79] <- 78#3 130#3
+free: okok 93#3, console 112#3
+shorthands: 72 75 78
+```

@@ -1,0 +1,24 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"removeUnusedSvgNamespaces": true,
+		"renderEmbeddedSource": "builtin"
+	},
+	{
+		"print": "processAsync",
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"removeUnusedSvgNamespaces": true,
+		"renderEmbeddedSource": "builtin"
+	},
+	{
+		"xml": false,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"removeUnusedSvgNamespaces": true,
+		"renderEmbeddedSource": "builtin"
+	}
+]

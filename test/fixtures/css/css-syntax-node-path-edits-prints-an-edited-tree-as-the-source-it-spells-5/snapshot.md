@@ -47,3 +47,15 @@ a{--x:a /*! k */ b;y:red}b{c:d}
 ```
 a{--x: a /*! k */ b;y:#f00}b{c:d}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{--x:a /*! k */ b;y:blue}b{c:d}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[22,26] !replace
+```

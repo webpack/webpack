@@ -39,3 +39,14 @@ function f(a){var a;return a}
 ```
 function f(a) { var a; return a; }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    f [9,10]
+    #2 function FunctionDeclaration@0
+      arguments
+      a [11,12] [20,21] <- 30#2
+```

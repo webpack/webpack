@@ -1,0 +1,26 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration"
+			],
+			"fields": [
+				"index",
+				"rangeOf:block",
+				"fieldCount:declarations",
+				"fieldCount:rules"
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"firefox 120"
+			]
+		}
+	}
+]

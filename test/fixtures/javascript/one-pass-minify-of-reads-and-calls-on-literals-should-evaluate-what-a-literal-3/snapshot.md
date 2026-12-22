@@ -88,3 +88,9 @@ function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0
 ```
 function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f([g(),1]["01"],"ab".x,[1,2].foo,[1,2][NaN],2);
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+var o=console.log;o([][-1],void 0,void 0,void 0,"b",void 0),o(void 0,"ab".x,void 0,void 0,2);
+```

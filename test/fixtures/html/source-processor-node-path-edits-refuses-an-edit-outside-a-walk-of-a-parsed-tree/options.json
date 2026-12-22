@@ -1,0 +1,22 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Document"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Document",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<!--a-->"
+					]
+				}
+			]
+		}
+	}
+]

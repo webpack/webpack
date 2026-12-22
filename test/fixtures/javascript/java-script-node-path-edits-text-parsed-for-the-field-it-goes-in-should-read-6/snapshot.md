@@ -30,3 +30,15 @@ Program[0,8] sourceType="module"
 ```
 (()=>a);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"replace","with":"{}"}]}}: code
+
+```
+()=>{};
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"replace","with":"{}"}]}}: visits
+
+```
+Identifier[5,6] !replace
+```

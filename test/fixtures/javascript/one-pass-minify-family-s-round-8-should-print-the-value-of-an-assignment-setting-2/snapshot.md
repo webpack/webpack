@@ -45,3 +45,9 @@ function f(o,i){(o=i=function(){}).x=1}
 ```
 function f(o,i){(o=i=function(){}).x=1}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(o,i){(function(){}).x=1}
+```

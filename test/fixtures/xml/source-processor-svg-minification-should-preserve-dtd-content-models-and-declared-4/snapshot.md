@@ -37,3 +37,9 @@ Document[0,169]
 ```
 <!DOCTYPE svg SYSTEM "svg.dtd"><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
 ```
+
+## prints {"mode":"minify","removeSvgMetadata":true,"removeSvgEditorData":true}: code
+
+```
+<!DOCTYPE svg SYSTEM "svg.dtd"><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
+```

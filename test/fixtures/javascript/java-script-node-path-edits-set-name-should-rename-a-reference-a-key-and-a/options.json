@@ -1,0 +1,49 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier",
+				"PrivateIdentifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "setName",
+					"args": [
+						"$x"
+					]
+				},
+				{
+					"type": "Identifier",
+					"name": "b",
+					"do": "setName",
+					"args": [
+						"class"
+					]
+				},
+				{
+					"type": "Identifier",
+					"name": "c",
+					"do": "setName",
+					"args": [
+						"if"
+					]
+				},
+				{
+					"type": "PrivateIdentifier",
+					"do": "setName",
+					"args": [
+						"e"
+					]
+				}
+			]
+		}
+	}
+]

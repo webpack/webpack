@@ -5,5 +5,11 @@
 		"mangle": {},
 		"wrap": "lib",
 		"source": "a.js"
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"wrap": "lib"
 	}
 ]

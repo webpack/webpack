@@ -98,3 +98,10 @@ length 60002, sha256 d3a02ed95db7cd66
 …
 ;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;}
 ```
+
+## prints {"visit":{"types":["QualifiedRule"],"fields":["fieldCount:declarations"]}}: visits
+
+```
+QualifiedRule[0,0] fieldCount:declarations=0
+/QualifiedRule
+```

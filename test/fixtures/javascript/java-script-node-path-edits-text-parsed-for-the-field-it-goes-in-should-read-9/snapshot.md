@@ -26,3 +26,18 @@ Program[0,8] sourceType="module"
 ```
 [a]=d;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"insert","args":["after","e.f"]}]}}: code
+
+```
+[a,e.f]=d;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"insert","args":["after","e.f"]}]}}: visits
+
+```
+Identifier[1,2] !insert
+Identifier[2,2]
+Identifier[2,2]
+Identifier[6,7]
+```

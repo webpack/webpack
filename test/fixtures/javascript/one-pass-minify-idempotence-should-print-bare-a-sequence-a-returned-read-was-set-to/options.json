@@ -1,0 +1,100 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"compress": {},
+		"mangle": true,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": true,
+		"compress": {},
+		"mangle": false,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": true,
+		"compress": {},
+		"mangle": true,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {},
+		"mangle": false,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {},
+		"mangle": true,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": true,
+		"compress": {},
+		"mangle": false,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": true,
+		"compress": {},
+		"mangle": true,
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": false,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {
+			"inline": false
+		},
+		"mangle": true,
+		"behavior": true
+	}
+]

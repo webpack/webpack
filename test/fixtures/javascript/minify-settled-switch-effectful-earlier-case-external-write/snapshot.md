@@ -83,3 +83,9 @@ let i=1;switch(!0){case change(),!1:console.log(`bad`);break;case i==9:console.l
 let i=1;switch(true){case (change(),false):console.log("bad");break;case i==9:console.log(i);break;case i==1:console.log("old")}
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false}: code
+
+```
+let i=1;switch(!0){case change(),!1:console.log(`bad`);break;case i==9:console.log(i);break;case i==1:console.log(`old`)}
+```

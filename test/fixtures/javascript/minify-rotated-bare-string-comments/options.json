@@ -18,5 +18,77 @@
 		"sourceType": "module",
 		"module": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"sourceType": "script",
+		"module": false,
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"sourceType": "script",
+		"module": false,
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"sourceType": "module",
+		"module": true,
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"sourceType": "module",
+		"module": true,
+		"mangle": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
 	}
 ]

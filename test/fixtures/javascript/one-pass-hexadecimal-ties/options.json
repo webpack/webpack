@@ -1,4 +1,23 @@
 [
-	{ "mode": "minify", "ecma": 2021, "compress": {}, "mangle": false, "behavior": true },
-	{ "mode": "minify", "ecma": 2021, "compress": {}, "mangle": true, "behavior": true }
+	{
+		"mode": "minify",
+		"ecma": 2021,
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2021,
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"ecma": 2021,
+		"compress": false,
+		"mangle": false,
+		"behavior": true
+	}
 ]

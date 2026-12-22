@@ -39,3 +39,9 @@ warning[0,30]:unknown-doctype
 ```
 <!DOCTYPE html PUBLIC "p" "s"><p>x
 ```
+
+## prints {"visit":{"types":["Doctype"],"exit":false,"fields":["rangeOf:publicId","rangeOf:systemId","rangeOf:content"]}}: visits
+
+```
+Doctype[0,30] rangeOf:publicId=[23,24] rangeOf:systemId=[27,28] rangeOf:content=null
+```

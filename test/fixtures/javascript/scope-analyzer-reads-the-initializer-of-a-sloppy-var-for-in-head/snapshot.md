@@ -22,3 +22,12 @@ Program[0,21] sourceType="script"
 ```
 throws: for-in loop variable declaration may not have an initializer (1:5)
 ```
+
+## parses {"entry":"analyzeScope","options":{"sourceType":"script"}}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [9,10] <- 9#1 9#1
+free: b 13#1, c 18#1
+```

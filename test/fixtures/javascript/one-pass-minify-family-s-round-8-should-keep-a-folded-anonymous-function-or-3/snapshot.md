@@ -33,3 +33,9 @@ export default 1?class{}:null;
 ```
 export default 1?class{}:null
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+
+```
+export default class{}
+```

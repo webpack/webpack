@@ -82,3 +82,12 @@ length 59684, sha256 e324e356eff6a845
 …
 r:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{b:c}a{border-radius:1pxa{b:c}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 17"]}}: code
+
+```
+length 66465, sha256 b12dddea6b30c464
+@layer x{A{border-radius:1px;BORDER-RAD}A A{-webkit-border-radius:1px;BORDER-RAD}A A .c0>d0{color:red;margin:1px}A A .c1>d1{color:red;margin:2px}A A .c2>d2{color:red;margin:3px}A A .c3>d3{color:red;ma
+…
+{color:red;margin:1696px}A A .c1696>d1696{color:red;margin:1697px}A A .c1697>d1697{color:red;margin:1698px}A A .c1698>d1698{color:red;margin:1699px}A A .c1699>d1699{color:red;margin:1700px}A A a{b:c}}
+```

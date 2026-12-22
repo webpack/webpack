@@ -35,3 +35,9 @@ delete`x${f()}`;
 delete`x${f()}`
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+`${f()}`;
+```

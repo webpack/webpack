@@ -51,3 +51,15 @@ Program[0,50] sourceType="module"
 ```
 ({[a]:x(),[b()]:1,get[c()](){},set d(v){},e:f()});
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+a,x(),b(),c(),f();
+```
+
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
+
+```
+({[a]:x(),[b()]:1,get[c()](){},set d(v){},e:f()});
+```

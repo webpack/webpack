@@ -306,3 +306,21 @@ console.rotationEmptyNumeric = function (value) {
 console.log(JSON.stringify(console.rotationEmptyNumeric(2)));
 
 ```
+
+## prints {"mode":"minify","compress":false,"sourceType":"script","module":false,"mangle":true}: code
+
+```
+console.rotationEmpty=function(o){return""+(""+o+"c")};console.rotationQuotes=function(o){return"a'"+('b"'+o+"c")};console.rotationEscapes=function(o){return"a\\\n"+("b\t"+o+"c")};console.rotationUnicode=function(o){return"α\u2028"+("😀"+o+"c")};console.rotationSurrogate=function(o){return"\ud800"+("\udfff"+o+"c")};console.rotationTemplateText=function(o){return"${x}"+("`"+o+"c")};console.log(JSON.stringify(console.rotationEmpty("X")));console.log(JSON.stringify(console.rotationQuotes("X")));console.log(JSON.stringify(console.rotationEscapes("X")));console.log(JSON.stringify(console.rotationUnicode("X")));console.log(JSON.stringify(console.rotationSurrogate("X")));console.log(JSON.stringify(console.rotationTemplateText("X")));console.rotationEmptyNumeric=function(o){return""+(""+o+3)};console.log(JSON.stringify(console.rotationEmptyNumeric(2)));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"format":{"ascii_only":true},"sourceType":"script","module":false,"mangle":false}: code
+
+```
+console.rotationEmpty=function(value){return""+(value+"c")},console.rotationQuotes=function(value){return"a'b\""+value+"c"},console.rotationEscapes=function(value){return"a\\\nb\t"+value+"c"},console.rotationUnicode=function(value){return"\u03b1\u2028\ud83d\ude00"+value+"c"},console.rotationSurrogate=function(value){return"\ud800\udfff"+value+"c"},console.rotationTemplateText=function(value){return"${x}`"+value+"c"},console.log(JSON.stringify(console.rotationEmpty("X"))),console.log(JSON.stringify(console.rotationQuotes("X"))),console.log(JSON.stringify(console.rotationEscapes("X"))),console.log(JSON.stringify(console.rotationUnicode("X"))),console.log(JSON.stringify(console.rotationSurrogate("X"))),console.log(JSON.stringify(console.rotationTemplateText("X"))),console.rotationEmptyNumeric=function(value){return""+value+3},console.log(JSON.stringify(console.rotationEmptyNumeric(2)));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"format":{"ascii_only":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+console.rotationEmpty=function(o){return""+(o+"c")},console.rotationQuotes=function(o){return"a'b\""+o+"c"},console.rotationEscapes=function(o){return"a\\\nb\t"+o+"c"},console.rotationUnicode=function(o){return"\u03b1\u2028\ud83d\ude00"+o+"c"},console.rotationSurrogate=function(o){return"\ud800\udfff"+o+"c"},console.rotationTemplateText=function(o){return"${x}`"+o+"c"},console.log(JSON.stringify(console.rotationEmpty("X"))),console.log(JSON.stringify(console.rotationQuotes("X"))),console.log(JSON.stringify(console.rotationEscapes("X"))),console.log(JSON.stringify(console.rotationUnicode("X"))),console.log(JSON.stringify(console.rotationSurrogate("X"))),console.log(JSON.stringify(console.rotationTemplateText("X"))),console.rotationEmptyNumeric=function(o){return""+o+3},console.log(JSON.stringify(console.rotationEmptyNumeric(2)));
+```

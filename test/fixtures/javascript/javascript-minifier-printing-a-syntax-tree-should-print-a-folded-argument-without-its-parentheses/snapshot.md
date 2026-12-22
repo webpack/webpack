@@ -52,3 +52,9 @@ export const value=function(r){return r===URL}(true?URL:await Promise.resolve(0)
 export const value = (function (r) { return r === URL; })(true ? URL : await Promise.resolve(0));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+export const value=URL===URL;
+```

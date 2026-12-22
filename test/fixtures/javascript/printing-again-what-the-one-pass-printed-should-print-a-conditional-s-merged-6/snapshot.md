@@ -52,3 +52,9 @@ const flag=typeof Promise==="function";export const picked=await(flag?Promise.re
 ```
 const flag=typeof Promise==="function";export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
+
+```
+let flag="function"==typeof Promise;export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
+```

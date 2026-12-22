@@ -29,3 +29,15 @@ Document[0,163]
 <svg xmlns="http://www.w3.org/2000/svg"><rect onclick=" declared ( ) " onmouseover=" offered ( ) "/></svg>
 
 ```
+
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:" offered ( ) "
+```
+
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"renderEmbeddedSource":{"name":"answers","options":{"javascript":"JS"}}}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST rect onclick CDATA #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><rect onclick=" declared ( ) " onmouseover="JS"/></svg>
+```

@@ -39,3 +39,19 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><path d=m /></svg>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"path","do":"insert","args":[{"Field":"attributes"},"viewbox=\"0 0 1 1\""]}]}}: code
+
+```
+<svg><path d="m" viewbox="0 0 1 1" /></svg>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"path","do":"insert","args":[{"Field":"attributes"},"viewbox=\"0 0 1 1\""]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,23]
+Element[5,17] !insert
+```

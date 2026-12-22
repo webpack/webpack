@@ -19,3 +19,9 @@ Document[0,70]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g style="/* empty */"/></svg>
 ```
+
+## prints {"mode":"minify","removeEmptyAttributes":true,"deferEmbeddedSource":[]}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g\u00000:0\u0000/></svg>
+```

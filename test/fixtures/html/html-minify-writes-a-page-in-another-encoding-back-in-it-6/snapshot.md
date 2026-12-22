@@ -44,3 +44,12 @@ warning[0,27]:expected-doctype-but-got-start-tag warning[69,70]:unexpected-null-
 <meta charset="iso-8859-1">
 <p   title="a" >café</p><script>var a = "\u0000"</script>
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"}}: code
+
+```
+<meta charset="iso-8859-1">
+<p   title="a" >café</p><script>var a = "\u0000"</script>
+── warnings
+Left as written: the document declares an encoding other than UTF-8 that its bytes cannot be read in and written back from
+```

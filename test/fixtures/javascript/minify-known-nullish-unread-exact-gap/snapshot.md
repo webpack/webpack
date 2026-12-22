@@ -41,3 +41,9 @@ foo,bar1,bar2;
 (void foo) ?? (bar1 !== bar2)
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+foo,bar1,bar2;
+```

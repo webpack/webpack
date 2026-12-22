@@ -6,5 +6,31 @@
 		},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"reduce_vars": false,
+			"sequences": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"reduce_vars": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"reduce_vars": false,
+			"sequences": false
+		},
+		"mangle": true,
+		"behavior": true
 	}
 ]

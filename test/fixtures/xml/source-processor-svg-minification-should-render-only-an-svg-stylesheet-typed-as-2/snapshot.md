@@ -24,3 +24,9 @@ Document[0,59]
 ```
 a<svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:p"/>b
 ```
+
+## prints {"xml":true,"mode":"minify","removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"/>
+```

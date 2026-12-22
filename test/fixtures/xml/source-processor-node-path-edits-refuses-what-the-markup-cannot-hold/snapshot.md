@@ -17,3 +17,15 @@ Document[0,18]
 ```
 <a><?pi data?></a>
 ```
+
+## prints {"mode":"minify","visit":{"types":["ProcessingInstruction"],"fields":["source"],"exit":false,"at":[{"type":"ProcessingInstruction","do":"setName","args":["a b"]}]}}: visits
+
+```
+ProcessingInstruction[3,14] source="<?pi data?>" !setName: xml syntax: "a b" is no processing instruction target
+```
+
+## prints {"mode":"minify","visit":{"types":["ProcessingInstruction"],"fields":["source"],"exit":false,"at":[{"type":"ProcessingInstruction","do":"setValue","args":["?>"]}]}}: visits
+
+```
+ProcessingInstruction[3,14] source="<?pi data?>" !setValue: xml syntax: "?>" cannot stand in a processing instruction
+```

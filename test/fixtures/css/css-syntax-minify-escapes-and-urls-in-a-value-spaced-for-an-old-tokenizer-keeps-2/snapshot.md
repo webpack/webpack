@@ -36,3 +36,9 @@ Stylesheet[0,25]
 ```
 .a{background:url(a\)b)c}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+.a{background:url(a\)b) c}
+```

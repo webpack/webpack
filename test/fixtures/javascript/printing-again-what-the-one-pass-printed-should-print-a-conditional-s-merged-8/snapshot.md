@@ -52,3 +52,9 @@ function w(a){x=y*function(b){return b}(a||g())}
 ```
 function w(a){x=y*(function(b){return b})(a||g())}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function w(a){x=y*(a||g())}
+```

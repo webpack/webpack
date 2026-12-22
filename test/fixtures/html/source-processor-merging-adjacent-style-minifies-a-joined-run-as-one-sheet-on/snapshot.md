@@ -30,3 +30,21 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a{color:red}</style><style> </style><style>b{color:red}</style>
 ```
+
+## prints {"print":"processAsync","mode":"minify","mergeStyles":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<style>a,b{color:red}</style>
+```
+
+## prints {"mode":"minify","mergeStyles":true,"renderEmbeddedSource":"offers"}: code
+
+```
+<style>a{color:red} b{color:red}</style>
+```
+
+## prints {"mode":"minify","mergeStyles":true,"renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"a{color:red} b{color:red}"
+```

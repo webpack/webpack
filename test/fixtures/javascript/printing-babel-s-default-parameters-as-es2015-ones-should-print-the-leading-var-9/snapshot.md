@@ -65,3 +65,9 @@ function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:funct
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:function(){return a};return typeof b}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a){return typeof(arguments.length>1&&arguments[1]!==void 0?arguments[1]:function(){return a})}
+```

@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"safari 15"
+			]
+		},
+		"convertLengthUnits": true
+	}
+]

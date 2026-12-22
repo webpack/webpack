@@ -10,5 +10,33 @@
 		"compress": {},
 		"mangle": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"conditionals": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
 	}
 ]

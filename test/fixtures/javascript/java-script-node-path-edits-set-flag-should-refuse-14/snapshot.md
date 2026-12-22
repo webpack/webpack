@@ -36,3 +36,15 @@ function f(){for(a of b);}
 ```
 function f(){for(a of b);}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ForOfStatement"],"exit":false,"at":[{"type":"ForOfStatement","do":"setFlag","args":[{"Flag":"await"},true]}]}}: code
+
+```
+function f(){for(a of b);}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ForOfStatement"],"exit":false,"at":[{"type":"ForOfStatement","do":"setFlag","args":[{"Flag":"await"},true]}]}}: visits
+
+```
+ForOfStatement[13,25] !setFlag: javascript syntax: a ForOfStatement's await cannot be set: no async function or module holds it
+```

@@ -70,5 +70,39 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "margin-top",
+					"do": "replace",
+					"with": "padding:2px"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"source": "b{color:red}",
+					"do": "replace",
+					"with": "i{x:y}"
+				}
+			]
+		}
 	}
 ]

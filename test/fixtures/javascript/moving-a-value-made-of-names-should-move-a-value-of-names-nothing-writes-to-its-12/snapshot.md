@@ -58,3 +58,9 @@ function f(){var value=true;middle();return value.toString()}function middle(){}
 ```
 function f(){var value=true;middle();return value.toString()}function middle(){}console.log(f())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){middle();return"true"}function middle(){}console.log(f());
+```

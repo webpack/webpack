@@ -56,3 +56,21 @@ a.b;({c:1});class A{#d;m(){this.#d}}
 ```
 a.b;({c:1});class A{#d;m(){this.#d}}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier","PrivateIdentifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"setName","args":["$x"]},{"type":"Identifier","name":"b","do":"setName","args":["class"]},{"type":"Identifier","name":"c","do":"setName","args":["if"]},{"type":"PrivateIdentifier","do":"setName","args":["e"]}]}}: code
+
+```
+$x.class;({if:1});class A{#e;m(){this.#e}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier","PrivateIdentifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"setName","args":["$x"]},{"type":"Identifier","name":"b","do":"setName","args":["class"]},{"type":"Identifier","name":"c","do":"setName","args":["if"]},{"type":"PrivateIdentifier","do":"setName","args":["e"]}]}}: visits
+
+```
+Identifier[0,1] !setName
+Identifier[2,3] !setName
+Identifier[6,7] !setName
+Identifier[18,19]
+PrivateIdentifier[20,22] !setName
+Identifier[23,24]
+PrivateIdentifier[32,34] !setName
+```

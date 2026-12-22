@@ -55,3 +55,9 @@ Stylesheet[0,52]
 .parent,:is(.other,:bad){.target{color:rgb(1,2,3)}}
 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+:is(.parent,:is(.other,:bad)) .target{color:#010203}
+```

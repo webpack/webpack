@@ -20,3 +20,16 @@ Program[0,16] sourceType="script"
 ```
 throws: 'with' in strict mode (1:0)
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"x","do":"setName","args":["y"]}]}}: code
+
+```
+with(obj)y();
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"x","do":"setName","args":["y"]}]}}: visits
+
+```
+Identifier[6,9]
+Identifier[11,12] !setName
+```

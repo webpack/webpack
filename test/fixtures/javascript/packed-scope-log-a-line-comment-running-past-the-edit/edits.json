@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				21,
+				25,
+				"1 // note"
+			]
+		],
+		"refused": true,
+		"why": "a line comment running past the edit"
+	}
+]

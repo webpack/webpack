@@ -141,3 +141,9 @@ console.log(strict(0).join());
 console.log(typeof strictThis());
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+function sloppy(t){return arguments[0]=1,[t,arguments[0]]}function strict(t){"use strict";return arguments[0]=1,[t,arguments[0]]}function strictThis(){"use strict";return this}console.log(sloppy(0).join()),console.log(strict(0).join()),console.log(typeof strictThis());
+```

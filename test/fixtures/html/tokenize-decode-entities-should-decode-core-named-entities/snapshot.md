@@ -31,3 +31,15 @@ warning[0,31]:expected-doctype-but-got-chars
 ```
 &<>"' 
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&<>\"' ","map":[0,5,9,13,19,25,31]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&<>\"' ","map":[0,5,9,13,19,25,31]}
+```

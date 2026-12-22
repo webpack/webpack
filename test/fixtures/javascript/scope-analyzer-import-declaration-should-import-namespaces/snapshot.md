@@ -25,3 +25,11 @@ import * as ns from "mod";
 ```
 import*as ns from"mod";
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    ns [12,14]
+```

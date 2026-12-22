@@ -89,3 +89,30 @@ let a=1;if(a==2)b&&c;d+=1;!e;f++;g=0;({get h(){return 1}});class I{j(k){}}import
 ```
 let a=1;if(a==2)b&&c;d+=1;!e;f++;g=0;({get h(){return 1}});class I{j(k){}}import * as l from "m";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration","BinaryExpression","LogicalExpression","AssignmentExpression","UnaryExpression","UpdateExpression","Literal","Property","MethodDefinition","ImportDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"const"]},{"type":"BinaryExpression","do":"setText","args":[{"Part":"operator"},"!=="]},{"type":"LogicalExpression","do":"setText","args":[{"Part":"operator"},"??"]},{"type":"AssignmentExpression","source":"d+=1","do":"setText","args":[{"Part":"operator"},"**="]},{"type":"UnaryExpression","do":"setText","args":[{"Part":"operator"},"typeof"]},{"type":"UpdateExpression","do":"setText","args":[{"Part":"operator"},"--"]},{"type":"Literal","source":"0","do":"setText","args":[{"Part":"raw"},"0x10"]},{"type":"Property","do":"setText","args":[{"Part":"kind"},"init"]},{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"set"]},{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"defer"]}]}}: code
+
+```
+const a=1;if(a!==2)b??c;d**=1;typeof e;f--;g=16;({h:function(){return 1}});class I{set j(k){}}import defer*as l from"m";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration","BinaryExpression","LogicalExpression","AssignmentExpression","UnaryExpression","UpdateExpression","Literal","Property","MethodDefinition","ImportDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"const"]},{"type":"BinaryExpression","do":"setText","args":[{"Part":"operator"},"!=="]},{"type":"LogicalExpression","do":"setText","args":[{"Part":"operator"},"??"]},{"type":"AssignmentExpression","source":"d+=1","do":"setText","args":[{"Part":"operator"},"**="]},{"type":"UnaryExpression","do":"setText","args":[{"Part":"operator"},"typeof"]},{"type":"UpdateExpression","do":"setText","args":[{"Part":"operator"},"--"]},{"type":"Literal","source":"0","do":"setText","args":[{"Part":"raw"},"0x10"]},{"type":"Property","do":"setText","args":[{"Part":"kind"},"init"]},{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"set"]},{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"defer"]}]}}: visits
+
+```
+VariableDeclaration[0,8] !setText
+Literal[6,7]
+BinaryExpression[11,15] !setText
+Literal[14,15]
+LogicalExpression[16,20] !setText
+AssignmentExpression[21,25] !setText
+Literal[24,25]
+UnaryExpression[26,28] !setText
+UpdateExpression[29,32] !setText
+AssignmentExpression[33,36]
+Literal[35,36] !setText
+Property[39,56] !setText
+Literal[54,55]
+MethodDefinition[67,73] !setText
+ImportDeclaration[74,97] !setText
+Literal[93,96]
+```

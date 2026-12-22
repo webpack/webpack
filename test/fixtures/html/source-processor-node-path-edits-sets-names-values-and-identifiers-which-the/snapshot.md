@@ -42,3 +42,22 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <i>a</i><a href=x>t</a><!--c-->
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element","Comment","Text"],"exit":false,"fields":["name","value"],"at":[{"type":"Element","name":"i","do":"setName","args":["EM"]},{"type":"Comment","do":"setValue","args":["new"]},{"type":"Text","source":"t","do":"setValue","args":["<T>"]}]}}: code
+
+```
+<em>a</em><a href="x">&lt;T&gt;</a><!--new-->
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element","Comment","Text"],"exit":false,"fields":["name","value"],"at":[{"type":"Element","name":"i","do":"setName","args":["EM"]},{"type":"Comment","do":"setValue","args":["new"]},{"type":"Text","source":"t","do":"setValue","args":["<T>"]}]}}: visits
+
+```
+Element[0,0] name="html" value=""
+Element[0,0] name="head" value=""
+Element[0,0] name="body" value=""
+Element[0,8] name="i" value="" !setName
+Text[3,4] name="" value="a"
+Element[8,23] name="a" value=""
+Text[18,19] name="" value="t" !setValue
+Comment[23,31] name="" value="c" !setValue
+```

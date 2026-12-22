@@ -13,5 +13,18 @@
 		"sourceType": "script",
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"conditionals": true,
+			"if_return": true,
+			"reduce_vars": true,
+			"unused": true
+		},
+		"mangle": false,
+		"behavior": true
 	}
 ]

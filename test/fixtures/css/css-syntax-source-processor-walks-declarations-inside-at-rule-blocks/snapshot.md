@@ -42,3 +42,12 @@ AtRule(font-face)[0,36] Declaration(font-family)[11,24] Ident[23,24] /Ident /Dec
 ```
 @font-face{font-family:x;src:url(y)}
 ```
+
+## prints {"visit":{"types":["Declaration"],"fields":["name"]}}: visits
+
+```
+Declaration[11,24] name="font-family"
+/Declaration
+Declaration[25,35] name="src"
+/Declaration
+```

@@ -86,3 +86,9 @@ else z();
 for (; n() ? a : b; ) x();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+for(g(),t()?(x(),y()):z();h(),t()?a:b;)x();
+```

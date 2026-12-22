@@ -31,3 +31,15 @@ Ab
 ```
 &#65b
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"Ab","map":[0,4,5]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"Ab","map":[0,4,5]}
+```

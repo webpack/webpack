@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "css-tree unparsed \\, tool nothing",
+		"why": "a lone `\\` opens no `{}` block, so the spec drops it as a rule without one; css-tree keeps it as raw text"
+	}
+]

@@ -5,11 +5,16 @@ const {
 	compressionPlugin,
 	parser
 } = require("../../../lib/html/syntax");
-const { parseHtml } = require("../../../lib/html/syntax-parser");
 const {
+	decodeXmlEntities,
+	parseHtml
+} = require("../../../lib/html/syntax-parser");
+const {
+	OVERFLOW,
 	declaresPrint,
 	fixtures,
 	markupTokenLine,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -28,7 +33,10 @@ const {
 	unexplainedScaling
 } = require("../../helpers/syntaxInvariants");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
-const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/xml");
 
 /** @typedef {import("../../../lib/html/syntax-parser").ParseErrorSeverity} ParseErrorSeverity */
@@ -84,6 +92,9 @@ const ENTRIES = {
 			];
 		}
 	},
+	decodeXmlEntities: {
+		read: (source) => [["answer", JSON.stringify(decodeXmlEntities(source))]]
+	},
 	tokenizeXml: {
 		records: true,
 		positions: true,
@@ -120,6 +131,18 @@ const PRINTERS = {
 	asset: "index.xml"
 };
 
+/**
+ * @returns {import("../../helpers/fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
+ */
+const processorOf = () => {
+	const processor = new CompressingSourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
+};
+
 // Every input the XML tests read is a fixture, and each one is read, printed
 // and held to the parser's and printer's own relations; a new fixture needs no
 // code.
@@ -148,6 +171,26 @@ describe("XML syntax — invariants", () => {
 				]);
 			});
 
+			it("numbers every node once, alike in every run", () => {
+				const reports = unlessOverflow(() =>
+					numberingRelation({
+						walk: (types, visit, given) => {
+							new SourceProcessor()
+								.use(types, visit)
+								.process(source, { ...given, xml: true });
+						},
+						print: (types, visit, given) => {
+							new SourceProcessor()
+								.use(types, visit)
+								.process(source, { ...given, xml: true });
+						},
+						types: parser.NodeType,
+						walks: [{}]
+					})
+				);
+				if (reports !== OVERFLOW) expect(reports).toEqual([]);
+			});
+
 			it("parses", () => {
 				/** @type {string[]} */
 				const errors = [];
@@ -171,17 +214,19 @@ describe("XML syntax — invariants", () => {
 						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, set));
 						return;
 					}
-					const { options: given, log } = printOptions(set);
-					const { code } = /** @type {{ code: string }} */ (
-						new CompressingSourceProcessor().process(source, given)
-					);
+					const print = printFixture(processorOf, source, set);
+					const code = print.code();
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
-							log === undefined ? "" : snapshotOf(source, log.join(" "))
+							print.log === undefined
+								? ""
+								: snapshotOf(source, print.log.join(" "))
 						]
 					]);
+					// A kept tree owes the print its source has.
+					expect(print.kept).toBe(print.direct);
 				}
 			);
 

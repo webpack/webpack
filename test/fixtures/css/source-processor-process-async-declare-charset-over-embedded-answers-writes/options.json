@@ -1,0 +1,1 @@
+[{"print": "processAsync", "mode": "minify", "declareCharset": true, "renderEmbeddedSource": {"name": "answers", "options": {"svg": "<svg>é</svg>"}}}, {"print": "processAsync", "mode": "minify", "declareCharset": true, "renderEmbeddedSource": {"fixture": "lateNonAscii"}}]

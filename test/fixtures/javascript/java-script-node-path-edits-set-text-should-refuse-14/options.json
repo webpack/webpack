@@ -1,0 +1,52 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ImportDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ImportDeclaration",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "phase"
+						},
+						"now"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ImportDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ImportDeclaration",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "phase"
+						},
+						"defer"
+					]
+				}
+			]
+		}
+	}
+]

@@ -52,3 +52,9 @@ function f(a,b){if(a)return o.value;if(b)return o.value;return o.value}
 ```
 function f(a,b){if(a)return o.value;if(b)return o.value;return o.value}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a,b){return o.value}
+```

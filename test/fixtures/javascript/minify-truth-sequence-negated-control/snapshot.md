@@ -79,3 +79,9 @@ if (((() => console.log('effect'))(), true)) {
          console.log(c, d);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+if(console.log("effect"),0)var c,c,d;console.log(c,d);
+```

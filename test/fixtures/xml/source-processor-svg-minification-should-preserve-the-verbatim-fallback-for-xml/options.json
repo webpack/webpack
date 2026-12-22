@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"collapseWhitespace": true,
+		"removeSvgMetadata": true,
+		"removeSvgEditorData": true,
+		"removeEmptyAttributes": true,
+		"removeUnusedSvgNamespaces": true
+	}
+]

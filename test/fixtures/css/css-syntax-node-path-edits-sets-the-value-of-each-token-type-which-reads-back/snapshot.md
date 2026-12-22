@@ -46,3 +46,28 @@ a{b:x"s"#h 1 50%2px+}
 ```
 a{b:x "s" #h 1 50% 2px +}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash","String","Delim","Number","Percentage","Dimension","Declaration"],"fields":["source"],"at":[{"type":"String","do":"setValue","args":["q\"\n"]},{"type":"Hash","do":"setValue","args":["k"]},{"type":"Number","do":"setValue","args":[7]},{"type":"Percentage","do":"setValue","args":[25]},{"type":"Dimension","do":"setValue","args":[3]},{"type":"Delim","do":"setValue","args":["-"]}]}}: code
+
+```
+a{b:x'q"\a '#k 7 25%3px -}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash","String","Delim","Number","Percentage","Dimension","Declaration"],"fields":["source"],"at":[{"type":"String","do":"setValue","args":["q\"\n"]},{"type":"Hash","do":"setValue","args":["k"]},{"type":"Number","do":"setValue","args":[7]},{"type":"Percentage","do":"setValue","args":[25]},{"type":"Dimension","do":"setValue","args":[3]},{"type":"Delim","do":"setValue","args":["-"]}]}}: visits
+
+```
+Declaration[2,24] source="b:x \"s\" #h 1 50% 2px +"
+String[6,9] source="\"s\"" !setValue
+/String
+Hash[10,12] source="#h" !setValue
+/Hash
+Number[13,14] source="1" !setValue
+/Number
+Percentage[15,18] source="50%" !setValue
+/Percentage
+Dimension[19,22] source="2px" !setValue
+/Dimension
+Delim[23,24] source="+" !setValue
+/Delim
+/Declaration
+```

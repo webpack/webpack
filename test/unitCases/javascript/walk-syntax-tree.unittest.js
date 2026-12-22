@@ -322,39 +322,12 @@ const evaluations = (source, preparsed, strictOutput) => {
 };
 
 // expressions the evaluation reads by id, each passed to a tapped call
-const SNIPPETS = [
-	fixture("javascript", "walk-syntax-tree-snippets"),
-	fixture("javascript", "walk-syntax-tree-snippets-2"),
-	fixture("javascript", "walk-syntax-tree-snippets-3"),
-	fixture("javascript", "walk-syntax-tree-snippets-4"),
-	fixture("javascript", "walk-syntax-tree-snippets-5"),
-	fixture("javascript", "walk-syntax-tree-snippets-6"),
-	fixture("javascript", "walk-syntax-tree-snippets-7"),
-	fixture("javascript", "walk-syntax-tree-snippets-8"),
-	fixture("javascript", "walk-syntax-tree-snippets-9"),
-	fixture("javascript", "walk-syntax-tree-snippets-10"),
-	fixture("javascript", "walk-syntax-tree-snippets-11"),
-	fixture("javascript", "walk-syntax-tree-snippets-12"),
-	fixture("javascript", "walk-syntax-tree-snippets-13"),
-	fixture("javascript", "walk-syntax-tree-snippets-14"),
-	fixture("javascript", "walk-syntax-tree-snippets-15"),
-	fixture("javascript", "walk-syntax-tree-snippets-16"),
-	fixture("javascript", "walk-syntax-tree-snippets-17"),
-	fixture("javascript", "walk-syntax-tree-snippets-18"),
-	fixture("javascript", "walk-syntax-tree-snippets-19"),
-	fixture("javascript", "walk-syntax-tree-snippets-20"),
-	fixture("javascript", "walk-syntax-tree-snippets-21"),
-	fixture("javascript", "walk-syntax-tree-snippets-22"),
-	fixture("javascript", "walk-syntax-tree-snippets-23"),
-	fixture("javascript", "walk-syntax-tree-snippets-24"),
-	fixture("javascript", "walk-syntax-tree-snippets-25"),
-	fixture("javascript", "walk-syntax-tree-snippets-26"),
-	fixture("javascript", "walk-syntax-tree-snippets-27"),
-	fixture("javascript", "walk-syntax-tree-snippets-28"),
-	fixture("javascript", "walk-syntax-tree-snippets-29"),
-	fixture("javascript", "walk-syntax-tree-snippets-30"),
-	fixture("javascript", "walk-syntax-tree-snippets-31")
-];
+const SNIPPETS = Array.from({ length: 31 }, (_, i) =>
+	fixture(
+		"javascript",
+		`walk-syntax-tree-snippets${i === 0 ? "" : `-${i + 1}`}`
+	)
+);
 
 /**
  * @param {string} directory a directory under the repository

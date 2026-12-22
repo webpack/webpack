@@ -37,3 +37,12 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>one<p>two</p>
 
 ```
+
+## prints {"visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"stop"}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,10] source="<p>one</p>" !stop
+```

@@ -37,3 +37,16 @@ function f() {
 ```
 "use strict";function f(){a;}
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"a;","do":"insert","args":["after","with(b);"]}]}}: code
+
+```
+"use strict";function f(){a}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"a;","do":"insert","args":["after","with(b);"]}]}}: visits
+
+```
+ExpressionStatement[0,13]
+ExpressionStatement[26,28] !insert: javascript syntax: "with(b);" does not read as a BlockStatement's body: 'with' in strict mode (1:26)
+```

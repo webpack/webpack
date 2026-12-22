@@ -66,3 +66,9 @@ Program[0,74] sourceType="module"
 ```
 (function(){init();var A=4,B=5;function f(x){return x&(A|B)}window.f=f})()
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+init(),window.f=function(x){return x&5};
+```

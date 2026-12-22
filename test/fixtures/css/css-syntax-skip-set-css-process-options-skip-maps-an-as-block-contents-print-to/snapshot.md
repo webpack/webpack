@@ -27,3 +27,9 @@ color:red
 ```
 color:  #ff0000
 ```
+
+## prints {"mode":"minify","as":"block-contents","map":true}: map
+
+```
+1:0 color:red <- 1:0
+```

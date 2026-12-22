@@ -54,3 +54,9 @@ for (var i = 0, j = 0; 0; j++) x(i, j);
 b();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+a(),b();
+```

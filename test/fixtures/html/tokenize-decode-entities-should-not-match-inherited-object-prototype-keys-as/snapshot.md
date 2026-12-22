@@ -25,3 +25,15 @@ warning[9,10]:unknown-named-character-reference warning[0,10]:expected-doctype-b
 ```
 &toString;
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&toString;"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&toString;"}
+```

@@ -45,3 +45,9 @@ switch(a){case 1:f(b);break;default:b}
 ```
 switch(a){case 1:f(b);break;default:b}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+if(a===1)f(b);else b;
+```

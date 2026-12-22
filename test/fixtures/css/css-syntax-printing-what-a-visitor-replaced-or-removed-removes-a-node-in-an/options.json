@@ -1,0 +1,59 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "remove"
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						"before",
+						{
+							"node": "declarations:1"
+						},
+						{
+							"node": "declarations"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"on": "exit",
+					"name": "top",
+					"do": "remove"
+				}
+			]
+		}
+	}
+]

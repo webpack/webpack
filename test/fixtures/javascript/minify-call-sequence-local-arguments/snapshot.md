@@ -83,3 +83,21 @@ var log = console.log;
         f(true, 2);
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+var log=console.log;function f(b,c){var a=b<<=c;if(b)return b;log(a)}f(!1,1),f(!0,2);
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
+
+```
+var log=console.log;function f(f,o){var a=f<<=o;if(f)return f;log(a)}f(!1,1),f(!0,2);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var f=console.log;function o(o,a){var l=o<<=a;if(o)return o;f(l)}o(!1,1),o(!0,2);
+```

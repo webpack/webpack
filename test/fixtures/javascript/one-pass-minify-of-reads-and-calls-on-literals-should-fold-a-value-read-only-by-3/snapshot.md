@@ -131,3 +131,9 @@ function i(){var s="a";var x=s;return x!=null?x.y:void 0}function j(){const o={p
 ```
 function i(){var s="a";var x=s;return x!=null?x.y:void 0}function j(){const o={p:-1};let x=o.p;return x!=null?x.y:void 0}function q(){let x=(()=>-1)();return x!=null?x.y:void 0}function r(){let x=String(1);return x!=null?x.y:void 0}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function i(){return`a`.y}function j(){let x=-1;return x?.y}function q(){return(!0)?.y}function r(){return`1`.y}
+```

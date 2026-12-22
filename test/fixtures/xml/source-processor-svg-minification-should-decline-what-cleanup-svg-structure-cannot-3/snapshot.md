@@ -35,3 +35,9 @@ Document[0,292]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0" style="fill:red"/><path d="M0 0" style="fill:inherit;stroke-width:2"/><path d="M0 0" style="visibility:bogus"/><path d="M0 0" style="fill-rule:evenodd"/></g><g stroke-miterlimit="0.5"><path d="M0 0" stroke-miterlimit="0.5"/></g></svg>
 ```
+
+## prints {"mode":"minify","cleanupSvgStructure":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" fill="red"/><path d="M0 0" style="fill:inherit;stroke-width:2"/><path d="M0 0" style="visibility:bogus"/><path d="M0 0" fill-rule="evenodd"/><g stroke-miterlimit="0.5"><path d="M0 0"/></g></svg>
+```

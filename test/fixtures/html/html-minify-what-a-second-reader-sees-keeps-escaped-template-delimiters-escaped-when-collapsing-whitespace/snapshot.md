@@ -28,3 +28,15 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>&#123;{  a  }} {{  b }}</p>
 
 ```
+
+## prints {"mode":"minify","collapseWhitespace":true}: code
+
+```
+<p>&#123;{ a }} {{ b }}</p> 
+```
+
+## prints {"mode":"minify","collapseWhitespace":"all"}: code
+
+```
+<p>&#123;{ a }} {{ b }}
+```

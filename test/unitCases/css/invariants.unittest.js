@@ -16,12 +16,14 @@ const {
 	parseAStylesheetsContents
 } = require("../../../lib/css/syntax-parser");
 const {
+	OVERFLOW,
 	checkReadme,
 	commentText,
 	declaresPrint,
 	enumValue,
 	fixtures,
 	isStackOverflow,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -40,7 +42,10 @@ const {
 	unexplainedScaling
 } = require("../../helpers/syntaxInvariants");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
-const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/css");
 
 /** @typedef {import("../../../lib/css/syntax-parser").CssParseOptions} CssParseOptions */
@@ -360,6 +365,22 @@ const PRINTERS = {
 		)
 };
 
+/**
+ * @returns {import("../../helpers/fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
+ */
+const processorOf = () => {
+	const processor = new SourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
+};
+
+const SKIPPED = {
+	types: buildSkipSet([parser.NodeType.Ident, parser.NodeType.Whitespace])
+};
+
 // Every input the CSS tests read is a fixture, and each one is read, printed and
 // held to the parser's and printer's own relations; a new fixture needs no code.
 describe("CSS syntax — invariants", () => {
@@ -409,6 +430,22 @@ describe("CSS syntax — invariants", () => {
 				]);
 			});
 
+			it("numbers every node once, alike in every run", () => {
+				const reports = unlessOverflow(() =>
+					numberingRelation({
+						walk: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						print: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						types: parser.NodeType,
+						walks: [{}, { skip: SKIPPED }]
+					})
+				);
+				if (reports !== OVERFLOW) expect(reports).toEqual([]);
+			});
+
 			it("parses", () => {
 				/** @type {string[]} */
 				const errors = [];
@@ -433,20 +470,19 @@ describe("CSS syntax — invariants", () => {
 						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
-					const { options: given, log } = printOptions(one);
-					const code = unlessOverflow(
-						() =>
-							/** @type {{ code: string }} */ (
-								new SourceProcessor().process(source, given)
-							).code
-					);
+					const print = printFixture(processorOf, source, one);
+					const code = unlessOverflow(print.code);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
-							log === undefined ? "" : snapshotOf(source, log.join(" "))
+							print.log === undefined
+								? ""
+								: snapshotOf(source, print.log.join(" "))
 						]
 					]);
+					// A kept tree owes the print its source has.
+					expect(print.kept).toBe(print.direct);
 				}
 			);
 
@@ -497,6 +533,10 @@ describe("CSS syntax — invariants", () => {
 				const findings = invariantFindings(syntax, [[name, source]]);
 				const agreed = syntax.agreementReports(source);
 				for (const report of agreed || []) {
+					findings.push({ label: name, preset: "parse", report });
+				}
+				const skipped = unlessOverflow(() => syntax.skipReports(source));
+				for (const report of Array.isArray(skipped) ? skipped : []) {
 					findings.push({ label: name, preset: "parse", report });
 				}
 				// Without css-tree nothing is compared, so no difference is excused; a

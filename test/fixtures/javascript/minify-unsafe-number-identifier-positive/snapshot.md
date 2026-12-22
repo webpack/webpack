@@ -76,3 +76,9 @@ function show(x){console.log(+x)}console.keep=show;show(` 2 `);show(null);show(!
 function show(x){console.log(Number(x))}console.keep=show;show(' 2 ');show(null);show(true);show(void 0)
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"unsafe":true,"unsafe_math":true},"mangle":false,"ecma":2020}: code
+
+```
+function show(x){console.log(+x)}console.keep=show;show(` 2 `);show(null);show(!0);show(void 0);
+```

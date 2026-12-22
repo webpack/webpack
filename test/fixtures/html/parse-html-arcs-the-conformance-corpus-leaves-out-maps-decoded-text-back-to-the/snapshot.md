@@ -31,3 +31,9 @@ x&lt;&gt;
 ```
 x<>
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"x<>","map":[0,1,5,9]}
+```

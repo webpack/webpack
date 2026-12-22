@@ -1,0 +1,9 @@
+[
+	{
+		"print": "jsMinify",
+		"minimizer": {
+			"asset": "a.js",
+			"extractComments": false
+		}
+	}
+]

@@ -96,3 +96,41 @@ padding:0;\f\fdisplay:block;\r\rposition:relative;
 
 margin:0}}
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"red","do":"setValue","args":["rebeccapurple"]}]}}: code
+
+```
+.sample {
+  color: rebeccapurple;
+
+  margin: 0;
+
+  padding: 0;
+  display: block;
+
+  position: relative;
+
+  .a {
+    x: 1;
+  }
+
+  @media print {
+    color: rebeccapurple;
+
+    margin: 0;
+  }
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"red","do":"setValue","args":["rebeccapurple"]}]}}: visits
+
+```
+Ident[1,7]
+Ident[14,17] !setValue
+Ident[53,58]
+Ident[70,78]
+Ident[84,85]
+Ident[99,104]
+Ident[111,114] !setValue
+```

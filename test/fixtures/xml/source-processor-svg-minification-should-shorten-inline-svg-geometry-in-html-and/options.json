@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgPathData": true,
+		"removeSvgMetadata": true,
+		"xml": false
+	},
+	{
+		"mode": "minify",
+		"xml": false
+	},
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgPathData": true,
+		"removeSvgMetadata": false,
+		"xml": false
+	}
+]

@@ -1,0 +1,18 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				14,
+				"const d = c <= "
+			],
+			[
+				29,
+				28,
+				";"
+			]
+		],
+		"refused": true,
+		"why": "a default export of function () {} made an operand"
+	}
+]

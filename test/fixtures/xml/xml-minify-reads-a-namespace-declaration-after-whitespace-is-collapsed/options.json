@@ -1,0 +1,10 @@
+[
+	{
+		"collapseAttributeWhitespace": true,
+		"removeUnknownElements": true,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "a.svg"
+		}
+	}
+]

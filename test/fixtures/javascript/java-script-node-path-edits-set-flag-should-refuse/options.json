@@ -1,0 +1,52 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"MemberExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "MemberExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "async"
+						},
+						true
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"MemberExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "MemberExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "optional"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

@@ -76,3 +76,36 @@ length 60750, sha256 2eebb110c95ff7d6
 …
 1485:hover{color:red;margin:1486px}.c1486>d1486:hover{color:red;margin:1487px}.c1487>d1487:hover{color:red;margin:1488px}.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+length 60750, sha256 2eebb110c95ff7d6
+@media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{col
+…
+1485:hover{color:red;margin:1486px}.c1486>d1486:hover{color:red;margin:1487px}.c1487>d1487:hover{color:red;margin:1488px}.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+length 512004, sha256 63a98ebb90c78a19
+AtRule[0,6] index=0 rangeOf:block=[13,6] fieldCount:declarations=0 fieldCount:rules=0
+QualifiedRule[14,48] index=0 rangeOf:block=[26,48] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[27,36]
+…
+Of:block=[60738,60749] fieldCount:declarations=1 fieldCount:rules=0
+Declaration[60739,60748] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+/AtRule
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 120"]}}: code
+
+```
+length 60750, sha256 2eebb110c95ff7d6
+@media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{col
+…
+1485:hover{color:red;margin:1486px}.c1486>d1486:hover{color:red;margin:1487px}.c1487>d1487:hover{color:red;margin:1488px}.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}}
+```

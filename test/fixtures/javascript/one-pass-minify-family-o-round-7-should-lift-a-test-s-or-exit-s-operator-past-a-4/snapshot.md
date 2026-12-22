@@ -35,3 +35,9 @@ if(!(0,x))y();
 ```
 if(!(0,x))y()
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+x||y();
+```

@@ -34,3 +34,27 @@ function*f(){yield}
 ```
 function*f(){yield}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"generator"},false]}]}}: code
+
+```
+function*f(){yield}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"generator"},false]}]}}: visits
+
+```
+FunctionDeclaration[0,19] !setFlag: javascript syntax: a FunctionDeclaration's generator cannot be cleared: its code holds yield
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["YieldExpression"],"exit":false,"at":[{"type":"YieldExpression","do":"setFlag","args":[{"Flag":"delegate"},true]}]}}: code
+
+```
+function*f(){yield}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["YieldExpression"],"exit":false,"at":[{"type":"YieldExpression","do":"setFlag","args":[{"Flag":"delegate"},true]}]}}: visits
+
+```
+YieldExpression[13,18] !setFlag: javascript syntax: a YieldExpression's delegate cannot be set: it yields nothing
+```

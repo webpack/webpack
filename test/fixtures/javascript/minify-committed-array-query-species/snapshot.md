@@ -121,3 +121,39 @@ var e=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.definePropert
 var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){console.log("species");return Array},configurable:true});var list=[4,5];console.log([...list,2].slice(1)[0]);Object.defineProperty(Array,Symbol.species,saved);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){return console.log("species"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array,Symbol.species,saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"script"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){return console.log("species"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array,Symbol.species,saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":true,"sourceType":"script"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){return console.log("species"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array,Symbol.species,saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){return console.log("species"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array,Symbol.species,saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"module"}: code
+
+```
+var e=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){return console.log("species"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array,Symbol.species,e);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array,Symbol.species);Object.defineProperty(Array,Symbol.species,{get:function(){return console.log("species"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array,Symbol.species,saved);
+```

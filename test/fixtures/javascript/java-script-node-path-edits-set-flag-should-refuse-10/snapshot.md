@@ -30,3 +30,27 @@ Program[0,8] sourceType="module"
 ```
 (()=>1);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ArrowFunctionExpression"],"exit":false,"at":[{"type":"ArrowFunctionExpression","do":"setFlag","args":[{"Flag":"expression"},false]}]}}: code
+
+```
+()=>1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ArrowFunctionExpression"],"exit":false,"at":[{"type":"ArrowFunctionExpression","do":"setFlag","args":[{"Flag":"expression"},false]}]}}: visits
+
+```
+ArrowFunctionExpression[1,6] !setFlag: javascript syntax: an ArrowFunctionExpression's expression cannot be cleared: it follows from where the node stands
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ArrowFunctionExpression"],"exit":false,"at":[{"type":"ArrowFunctionExpression","do":"setFlag","args":[{"Flag":"generator"},true]}]}}: code
+
+```
+()=>1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ArrowFunctionExpression"],"exit":false,"at":[{"type":"ArrowFunctionExpression","do":"setFlag","args":[{"Flag":"generator"},true]}]}}: visits
+
+```
+ArrowFunctionExpression[1,6] !setFlag: javascript syntax: an ArrowFunctionExpression's generator cannot be set: an arrow function is never a generator
+```

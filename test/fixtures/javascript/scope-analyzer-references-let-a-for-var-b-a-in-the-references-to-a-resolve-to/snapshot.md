@@ -40,3 +40,12 @@ let a;for(var[b=a]in[]);
 ```
 let a; for (var [b = a] in []);
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 21#1
+    b [17,18] <- 17#1 17#1
+```

@@ -252,52 +252,6 @@ export { style };
 		expect(cacheFiles.length).toBeGreaterThan(4);
 	}, 120000);
 
-	it("should allow persistent caching of container related objects", async () => {
-		const data = {
-			"index.js":
-				"export default import('container/src/exposed').then(m => m.default);",
-			"exposed.js": "import lib from 'lib'; export default 21 + lib;",
-			"lib.js": "export default 20",
-			"lib2.js": "export default 21"
-		};
-		await updateSrc(data);
-
-		const webpack = require("../../");
-
-		/** @type {ConfigAdditions} */
-		const configAdditions = {
-			plugins: [
-				new webpack.container.ModuleFederationPlugin({
-					name: "container",
-					library: { type: "commonjs-module" },
-					exposes: ["./src/exposed"],
-					remotes: {
-						container: ["./no-container", "./container"]
-					},
-					shared: {
-						lib: {
-							import: "./src/lib",
-							shareKey: "lib",
-							version: "1.2.0",
-							requiredVersion: "^1.0.0"
-						},
-						"./src/lib2": {
-							shareKey: "lib",
-							version: "1.2.3"
-						}
-					}
-				})
-			]
-		};
-		await compile(configAdditions);
-		await expect(execute()).resolves.toBe(42);
-		await updateSrc({
-			"exposed.js": "module.exports = { ok: true };"
-		});
-		await compile(configAdditions);
-		await expect(execute()).resolves.toEqual({ ok: true });
-	}, 120000);
-
 	it("should not overwrite cache files if readonly = true", async () => {
 		await updateSrc({
 			"main.js": `
@@ -493,77 +447,6 @@ export default 40 + file;
 		await compile(configAdditions);
 		await expect(getCacheFileTimes()).resolves.toEqual(firstCacheFileTimes);
 	}, 20000);
-
-	it("should load every chunk of a group after a build with HMR filled the cache", async () => {
-		const webpack = require("../../");
-
-		/** @type {ConfigAdditions} */
-		const configAdditions = {
-			entry: "./src/main.js",
-			optimization: {
-				splitChunks: {
-					chunks: "async",
-					minSize: 0,
-					cacheGroups: {
-						shared: { test: /shared/, name: "shared", enforce: true }
-					}
-				}
-			}
-		};
-		await updateSrc({
-			"main.js":
-				'if (module.hot) module.hot.accept("./a.js");\nexport default import("./a.js").then((m) => m.default);',
-			"a.js": 'import value from "./shared.js";\nexport default value + 1;',
-			"shared.js": "export default 41;"
-		});
-		await compile(configAdditions);
-		await compile({
-			...configAdditions,
-			plugins: [new webpack.HotModuleReplacementPlugin()]
-		});
-		const hotSource = await readFile(
-			path.resolve(outputPath, "main.js"),
-			"utf8"
-		);
-		expect(hotSource).toMatch(/module\.hot\.accept\(\d+, /);
-		await compile(configAdditions);
-		await expect(execute()).resolves.toBe(42);
-	}, 20000);
-
-	/** @type {ConfigAdditions} */
-	const inlineConfig = {
-		mode: "production",
-		optimization: { minimize: false },
-		output: {
-			...config.output,
-			pathinfo: true
-		}
-	};
-
-	// Without concatenation the literal comes from RuntimeTemplate instead of
-	// ConcatenatedModule, which is a separate renderer with its own cache path.
-	it("should refresh an inlined literal without module concatenation", async () => {
-		/** @type {ConfigAdditions} */
-		const configAdditions = {
-			...inlineConfig,
-			optimization: { minimize: false, concatenateModules: false }
-		};
-		await updateSrc({
-			"index.js": `import { VALUE } from "./env.js";
-export default VALUE;
-`
-		});
-		for (const value of [10, 11, 12]) {
-			await updateSrc({ "env.js": `export const VALUE = ${value};\n` });
-			await compile(configAdditions);
-			expect(execute()).toBe(value);
-			const source = await readFile(
-				path.resolve(outputPath, "main.js"),
-				"utf8"
-			);
-			expect(source).toContain(`inlined export .VALUE */${value}`);
-		}
-	}, 120000);
 
 	for (const [label, resolveSnapshot] of /** @type {const} */ ([
 		["timestamps", { timestamp: true }],

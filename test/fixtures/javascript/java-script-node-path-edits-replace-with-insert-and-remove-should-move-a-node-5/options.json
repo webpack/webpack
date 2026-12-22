@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"VariableDeclarator"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "VariableDeclarator",
+					"do": "replaceWith",
+					"args": [
+						"[b]",
+						{
+							"node": "id"
+						}
+					]
+				}
+			]
+		}
+	}
+]

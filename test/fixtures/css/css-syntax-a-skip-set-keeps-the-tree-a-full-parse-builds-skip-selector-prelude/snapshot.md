@@ -25,3 +25,10 @@ b {
 ```
 --a:{x:1}b{}
 ```
+
+## prints {"visit":{"types":["QualifiedRule"],"fields":["source"]},"skip":{"selectorPrelude":true}}: visits
+
+```
+QualifiedRule[9,12] source="b{}"
+/QualifiedRule
+```

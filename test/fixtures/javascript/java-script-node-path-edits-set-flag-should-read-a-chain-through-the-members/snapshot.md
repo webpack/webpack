@@ -24,3 +24,17 @@ Program[0,9] sourceType="module"
 ```
 a?.b.c.d;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","nth":1,"do":"setFlag","args":[{"Flag":"optional"},true]}]}}: code
+
+```
+a?.b?.c.d;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MemberExpression"],"exit":false,"at":[{"type":"MemberExpression","nth":1,"do":"setFlag","args":[{"Flag":"optional"},true]}]}}: visits
+
+```
+MemberExpression[0,8]
+MemberExpression[0,6] !setFlag
+MemberExpression[0,4]
+```

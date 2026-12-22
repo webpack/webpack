@@ -12,5 +12,31 @@
 		"module": false,
 		"sourceType": "script",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"evaluate": true,
+			"side_effects": true
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"evaluate": true,
+			"side_effects": true
+		},
+		"mangle": false,
+		"module": false,
+		"map": true
 	}
 ]

@@ -50,3 +50,9 @@ function f(a,other){if(a)return o.value;if(other)return o.value;return other}
 ```
 function f(a,other){if(a)return o.value;if(other)return o.value;return other}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a,other){return a?o.value:other&&o.value}
+```

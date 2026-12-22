@@ -25,3 +25,9 @@ var a = 1;
 ```
 var a=1;
 ```
+
+## prints {"print":"jsMinify","minimizer":{"asset":"a.js"}}: code
+
+```
+var a=1;
+```

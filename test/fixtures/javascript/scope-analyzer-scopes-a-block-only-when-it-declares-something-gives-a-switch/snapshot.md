@@ -40,3 +40,13 @@ switch(x){case 1:let a;a}
 ```
 switch (x) { case 1: let a; a; }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 switch SwitchStatement@0
+      a [25,26] <- 28#2
+free: x 8#1
+```

@@ -32,3 +32,15 @@ Program[0,6] sourceType="module"
 ```
 [a]=b;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["AssignmentExpression"],"exit":false,"at":[{"type":"AssignmentExpression","do":"setText","args":[{"Part":"operator"},"+="]}]}}: code
+
+```
+[a]=b;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["AssignmentExpression"],"exit":false,"at":[{"type":"AssignmentExpression","do":"setText","args":[{"Part":"operator"},"+="]}]}}: visits
+
+```
+AssignmentExpression[0,5] !setText: javascript syntax: an AssignmentExpression's operator cannot be "+=": a pattern is only assigned with =
+```

@@ -31,3 +31,15 @@ warning[0,8]:surrogate-character-reference warning[0,8]:expected-doctype-but-got
 ```
 �
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"�","map":[0,8]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"�","map":[0,8]}
+```

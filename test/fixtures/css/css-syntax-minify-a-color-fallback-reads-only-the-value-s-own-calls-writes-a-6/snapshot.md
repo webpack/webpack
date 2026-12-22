@@ -43,3 +43,9 @@ Stylesheet[0,50]
 ```
 .a{background:url("oklch(1 0 0)") oklch(.5 .1 20)}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+.a{background:url("oklch(1 0 0)") #944a4b;background:url("oklch(1 0 0)") oklch(.5 .1 20)}
+```

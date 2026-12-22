@@ -69,3 +69,9 @@ Program[0,78] sourceType="module"
 ```
 (function(){class C{m(){return A}}init(C);var A=4;console.log(new C().m())})()
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+!function(){class C{m(){return A}}init(C);var A=4;console.log((new C).m())}();
+```

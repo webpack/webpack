@@ -48,3 +48,9 @@ switch(a){case 1:f(),g();break;default:h()}
 ```
 switch(a){case 1:f(),g();break;default:h()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+a===1?(f(),g()):h();
+```

@@ -37,3 +37,30 @@ function f(){"use strict";a}
 ```
 function f(){"use strict";a;}
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"a;","do":"insert","args":["after","with(b);"]}]}}: code
+
+```
+function f(){"use strict";a}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"a;","do":"insert","args":["after","with(b);"]}]}}: visits
+
+```
+ExpressionStatement[13,26]
+ExpressionStatement[26,28] !insert: javascript syntax: "with(b);" does not read as a BlockStatement's body: 'with' in strict mode (1:26)
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"a;","do":"insert","args":["after","b;"]}]}}: code
+
+```
+function f(){"use strict";a;b}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"a;","do":"insert","args":["after","b;"]}]}}: visits
+
+```
+ExpressionStatement[13,26]
+ExpressionStatement[26,28] !insert
+ExpressionStatement[28,28]
+```

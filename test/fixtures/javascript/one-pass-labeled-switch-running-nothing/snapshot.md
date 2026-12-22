@@ -384,3 +384,9 @@ a(1);b(1);c(1);d(1);d(0);e(1);f(1);g();h(1);k(1);
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+var c=[];function o(o){c.push("d")}function s(){return c.push("g"),1}c.push("a"),c.push("b1"),c.push("b"),c.push("cd"),c.push("c");o();o();c.push("e"),s()===2&&1(),c.push("f"),s();for(var n=0;n<2;n++)c.push("h"+n);c.push("undefined"),console.log(c.join());
+```

@@ -1,5 +1,69 @@
 [
-	{ "mode": "minify", "compress": {}, "mangle": false, "ecma": 2020, "behavior": true },
-	{ "mode": "minify", "compress": { "pristineGlobals": false }, "mangle": false, "ecma": 2020, "behavior": true },
-	{ "mode": "minify", "compress": false, "mangle": false, "ecma": 2020, "behavior": true }
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"mangle": true,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pure_getters": false
+		},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pure_getters": false
+		},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
+	}
 ]

@@ -39,3 +39,9 @@ for(;(g(),0)?0:1;)x();
 for (; (g(), 0) ? 0 : 1; ) x();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+for(;g(),1;)x();
+```

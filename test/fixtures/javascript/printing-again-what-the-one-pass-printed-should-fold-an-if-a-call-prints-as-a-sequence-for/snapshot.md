@@ -120,3 +120,9 @@ if (n()) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g(),x(),y(),h(),z(),w();
+```

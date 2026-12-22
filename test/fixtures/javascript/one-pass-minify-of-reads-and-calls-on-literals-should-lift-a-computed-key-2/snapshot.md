@@ -47,3 +47,9 @@ const prop="_foo",x="FOO";console.log({[prop]:1,[x]:2});
 ```
 const prop="_foo",x="FOO";console.log({[prop]:1,[x]:2})
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"toplevel":false}: code
+
+```
+const prop="_foo",x="FOO";console.log({_foo:1,[x]:2});
+```

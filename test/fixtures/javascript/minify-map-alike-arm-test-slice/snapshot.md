@@ -58,3 +58,23 @@ function f(o){return side(o),other(o),1}
 function f(o){return(function(){side(o);return other(o)})()?1:1}
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+function f(o){return side(o),other(o),1}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f( <- 1:9 f
+1:11 o){ <- 1:11 o
+1:14 return  <- 1:14
+1:21 side( <- 1:32 side
+1:26 o), <- 1:37 o
+1:29 other( <- 1:47 other
+1:35 o), <- 1:53 o
+1:38 1} <- 1:60
+```

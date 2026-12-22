@@ -1,24 +1,47 @@
 [
-  {
-    "mode": "minify",
-    "module": false,
-    "compress": {
-      "toplevel": true,
-      "side_effects": false,
-      "directives": false
-    },
-    "mangle": true,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "module": true,
-    "compress": {
-      "toplevel": true,
-      "side_effects": false,
-      "directives": false
-    },
-    "mangle": true,
-    "behavior": true
-  }
+	{
+		"mode": "minify",
+		"module": false,
+		"compress": {
+			"toplevel": true,
+			"side_effects": false,
+			"directives": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": true,
+		"compress": {
+			"toplevel": true,
+			"side_effects": false,
+			"directives": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pure_getters": false,
+			"pure_conversions": false,
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	}
 ]

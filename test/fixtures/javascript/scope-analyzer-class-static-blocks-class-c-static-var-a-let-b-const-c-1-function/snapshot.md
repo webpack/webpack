@@ -55,3 +55,23 @@ class C{static{var a;let b;const c=1;function d(){}class e{}}}
 ```
 class C { static { var a; let b; const c = 1; function d(){} class e {} } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    C [6,7]
+    #2 class ClassDeclaration@0
+      C [6,7]
+      #3 class-static-block StaticBlock@10
+        a [23,24]
+        b [30,31]
+        c [39,40] <- 39#3
+        d [55,56]
+        e [67,68]
+        #4 function FunctionDeclaration@46
+          arguments
+        #5 class ClassDeclaration@61
+          e [67,68]
+```

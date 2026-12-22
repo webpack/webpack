@@ -1,0 +1,13 @@
+[
+	{
+		"print": "processAsync",
+		"mode": "minify",
+		"mergeStyles": true,
+		"renderEmbeddedSource": "builtin"
+	},
+	{
+		"mode": "minify",
+		"mergeStyles": true,
+		"renderEmbeddedSource": "offers"
+	}
+]

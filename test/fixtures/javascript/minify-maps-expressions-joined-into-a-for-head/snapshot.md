@@ -76,3 +76,9 @@ function f(o) {
 f();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false,"negateIife":true},"mangle":false}: code
+
+```
+function f(o){for(h(),function(){a(arguments)}(),k();o.x;)o.y()}f();
+```

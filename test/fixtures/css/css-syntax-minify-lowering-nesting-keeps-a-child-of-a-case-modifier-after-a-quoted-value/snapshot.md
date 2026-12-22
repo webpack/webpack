@@ -46,3 +46,9 @@ Stylesheet[0,32]
 [a="x y"i]{& .child{color:red}}
 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+[a="x y"i] .child{color:red}
+```

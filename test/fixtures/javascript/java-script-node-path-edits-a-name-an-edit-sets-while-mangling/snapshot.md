@@ -25,3 +25,27 @@ x();
 x();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"setName","args":["z"]}]}}: code
+
+```
+z();
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"setName","args":["z"]}]}}: visits
+
+```
+Identifier[0,1] !setName
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"setName","args":["z"]}]}}: code
+
+```
+z();
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"setName","args":["z"]}]}}: visits
+
+```
+Identifier[0,1] !setName
+```

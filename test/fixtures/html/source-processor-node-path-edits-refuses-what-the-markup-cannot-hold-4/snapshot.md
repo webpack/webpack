@@ -39,3 +39,72 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <p a=1>x</p>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},"b=2"]},{"type":"Element","name":"p","do":"setName","args":["a",{"node":"attributes:1"}]}]}}: code
+
+```
+<p a="1" b="2">x</p>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},"b=2"]},{"type":"Element","name":"p","do":"setName","args":["a",{"node":"attributes:1"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !insert !setName: html syntax: an Element holds one attribute named a
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"setName","args":["a=",{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !setName: html syntax: "a=" is no attribute name
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"setFlag","args":[{"Flag":"svg"},true,{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !setFlag: html syntax: an Attribute has no flag 2
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},0]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !insert: html syntax: an Element's attributes hold no hole
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},{"node":"childNodes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !insert: html syntax: an Element's attributes hold no Text
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"attributes"},"a=2"]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !insert: html syntax: an Element holds one attribute named a
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"childNodes"},{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<p a=1>x</p>" !insert: html syntax: an Element's childNodes hold no Attribute
+```

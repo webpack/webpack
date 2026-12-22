@@ -38,3 +38,12 @@ let a;({a}={});
 ```
 let a; ({a} = {});
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 9#1
+shorthands: 9
+```

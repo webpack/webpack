@@ -101,3 +101,9 @@ function bar(cond) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"reserved":["reserved"]}}: code
+
+```
+export function foo(e){let reserved=1;if(e)reserved=2;return[reserved,function(e){let reserved=1;if(e)reserved=2;return reserved}(e)]}
+```

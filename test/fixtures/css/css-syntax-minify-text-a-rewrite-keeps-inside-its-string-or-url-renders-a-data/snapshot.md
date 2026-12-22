@@ -32,3 +32,21 @@ Stylesheet[0,61]
 ```
 @import url("data:text/css,/* %%32%41/ .x{color:red} /* */");
 ```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+@import url("data:text/css,/* %%32A/ .x{color:red} /* */");
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css:"/* %2A/ .x{color:red} /* */"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"empty"}: code
+
+```
+@import url(data:text/css,);
+```

@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"mergeStyles": true,
+		"removeEmptyAttributes": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": "builtin"
+	},
+	{
+		"print": "processAsync",
+		"mode": "minify",
+		"mergeStyles": true,
+		"removeEmptyAttributes": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": "builtin"
+	}
+]

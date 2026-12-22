@@ -70,3 +70,9 @@ function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;fun
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;function k(){return arguments.length}return[b,k(1)]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a,b=5){return[b,function(){return arguments.length}(1)]}
+```

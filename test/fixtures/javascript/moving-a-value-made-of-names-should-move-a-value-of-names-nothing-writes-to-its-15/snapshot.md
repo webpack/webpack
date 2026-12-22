@@ -107,3 +107,9 @@ function*o(g,a){g(function(){var n=!r;a();return n});yield 0;var r=1}let i,t=o(f
 ```
 function*o(g,a){g(function(){var n=!r;a();return n});yield 0;var r=1}let i,t=o(function(f){i=f},function(){t.next()});t.next();console.log(i())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function*o(g,a){g(function(){var n=!r;return a(),n}),yield 0;var r=1}let i,t=o(function(f){i=f},function(){t.next()});t.next(),console.log(i());
+```

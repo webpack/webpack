@@ -55,3 +55,9 @@ function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}
 ```
 function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}
+```

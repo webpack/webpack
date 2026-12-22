@@ -31,3 +31,14 @@ const { a, b: c } = x;
 ```
 const{a,b:c}=x;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [8,9] <- 8#1
+    c [14,15] <- 14#1
+free: x 20#1
+shorthands: 8
+```

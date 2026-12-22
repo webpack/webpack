@@ -34,3 +34,21 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>x<p>y
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":["before","<hr>"]}]}}: code
+
+```
+<hr /><p>x</p><hr /><p>y</p>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":["before","<hr>"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,8] !insert
+Element[16,20]
+Element[8,16] !insert
+Element[20,24]
+```

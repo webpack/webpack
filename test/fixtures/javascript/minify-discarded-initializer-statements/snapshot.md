@@ -158,3 +158,9 @@ function folded(value) {
 console.log("done", folded(1), folded(2));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"toplevel":true}: code
+
+```
+for(let o in{value:1})console.log("body",o);try{console.log("try")}catch(o){console.log(o.name)}function o(o){console.log("first"),console.log("second");return o}console.log("done",o(1),o(2));
+```

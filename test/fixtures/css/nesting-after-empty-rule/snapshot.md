@@ -48,3 +48,9 @@ a{color:red;.y{a:b}}
 a{.x{}color:red;.y{a:b}}
 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{color:red}a .y{a:b}
+```

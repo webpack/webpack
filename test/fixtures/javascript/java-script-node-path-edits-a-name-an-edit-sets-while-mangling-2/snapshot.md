@@ -48,3 +48,18 @@ Program[0,46] sourceType="module"
 })(1);
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"b","do":"setName","args":["z"]}]}}: code
+
+```
+(function(a){var z=a;return z})(1);
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"b","do":"setName","args":["z"]}]}}: visits
+
+```
+Identifier[11,12]
+Identifier[21,22] !setName
+Identifier[25,26]
+Identifier[36,37] !setName
+```

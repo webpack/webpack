@@ -70,3 +70,35 @@ b"
 "c d"}
 b{x:y}
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"grid-template-columns","do":"insert","args":[{"Field":"value"},"3fr"]}]}}: code
+
+```
+a {
+  grid-template-columns: 1fr 2fr 3fr;
+  grid-template-rows: 10px 20px;
+  --grid: "a"
+ "b";
+  grid-template-rows: 1fr, 2fr;
+  grid-template-rows: 1fr /*! first
+second */ 2fr;
+  grid-template-areas: "a\
+b" "c d";
+}
+b {
+  x: y;
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"grid-template-columns","do":"insert","args":[{"Field":"value"},"3fr"]}]}}: visits
+
+```
+Declaration[2,31] !insert
+Declaration[32,60]
+Declaration[61,76]
+Declaration[77,104]
+Declaration[105,151]
+Declaration[152,184]
+Declaration[188,191]
+```

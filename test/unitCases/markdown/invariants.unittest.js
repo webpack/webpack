@@ -12,11 +12,16 @@ const {
 const { loadMarkdownReference } = require("../../helpers/markdownReference");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
 const { invariantsFor } = require("../../helpers/syntaxInvariants/markdown");
-const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("../../helpers/syntaxInvariants/relations");
 const { parseMarkdown, tokenize } = parser;
 const {
+	OVERFLOW,
 	declaresPrint,
 	fixtures,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -110,6 +115,18 @@ const PRINTERS = {
 		throw new Error("markdown has no minifier yet");
 	},
 	asset: "index.md"
+};
+
+/**
+ * @returns {import("../../helpers/fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
+ */
+const processorOf = () => {
+	const processor = new SourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
 };
 
 // The reference renderer is ESM and needs a modern Node VM module loader.
@@ -226,6 +243,22 @@ describe("Markdown syntax — invariants", () => {
 				]);
 			});
 
+			it("numbers every node once, alike in every run", () => {
+				const reports = unlessOverflow(() =>
+					numberingRelation({
+						walk: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						print: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						types: parser.NodeType,
+						walks: [{}]
+					})
+				);
+				if (reports !== OVERFLOW) expect(reports).toEqual([]);
+			});
+
 			it("parses", () => {
 				const document = parseMarkdown(source);
 				snapshotEntries(dir, [
@@ -245,17 +278,19 @@ describe("Markdown syntax — invariants", () => {
 						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
-					const { options: given, log } = printOptions(one);
-					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().process(source, given)
-					);
+					const print = printFixture(processorOf, source, one);
+					const code = print.code();
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
-							log === undefined ? "" : snapshotOf(source, log.join(" "))
+							print.log === undefined
+								? ""
+								: snapshotOf(source, print.log.join(" "))
 						]
 					]);
+					// A kept tree owes the print its source has.
+					expect(print.kept).toBe(print.direct);
 				}
 			);
 

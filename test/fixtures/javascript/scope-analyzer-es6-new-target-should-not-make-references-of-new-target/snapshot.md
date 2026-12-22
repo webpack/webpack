@@ -48,3 +48,15 @@ class A{constructor(){new.target}}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    A [11,12]
+    #2 class ClassDeclaration@5
+      A [11,12]
+      #3 function FunctionExpression@31
+        arguments
+```

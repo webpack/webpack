@@ -91,3 +91,9 @@ console.log(!((!(true == 5)) != (typeof absent !== "undefined")));
 console.log(!(typeof absent != "undefined"));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+console.log(!((typeof absent>"u"))),console.log(!((typeof absent>"u"))),console.log(typeof absent>"u");
+```

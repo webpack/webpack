@@ -39,3 +39,11 @@ x=300;x=300;
 				x = 300;
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: x 5#1, x 18#1
+```

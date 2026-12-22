@@ -189,3 +189,331 @@ Document[0,1019]
 </svg>
 
 ```
+
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeSvgEditorData":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeEmptyAttributes":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeEmptyElements":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g> </g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"collapseWhitespace":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g><g fill="red"><path fill="green" d="M0 0h10"/></g><g fill="red"><path fill="inherit" d="M0 0h10"/></g><g fill="red"><path d="M0 0h10" style="fill:blue"/></g><g fill="red" opacity="0.5"><rect height="10" width="10"/></g><g fill="var(--x)"><circle r="5"/></g><g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g><g fill="red" id="named"><path d="M0 0h1"/></g><g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g><g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g><g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g><a href="#x"><g fill="red"><path d="M0 0h1"/></g></a><switch><g fill="red"><path d="M0 0h1"/></g></switch><g fill="red" mask="url(#m)"><path d="M0 0h1"/></g><g fill="red" class="c"><path d="M0 0h1"/></g><g/><g/><g><g/></g></svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"shortenSvgNumbers":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity=".5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"shortenSvgColors":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"shortenSvgPathData":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0"/><path d="M0 2"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0"/></g><path d="M0 4"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0"/></g></a>
+  <switch><g fill="red"><path d="M0 0"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"sortSvgSymbols":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"convertSvgShapes":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><path d="M0 0H10V10H0z"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"cleanupSvgStructure":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0h10v10z" fill="red" stroke="blue" stroke-width="2"/>
+  <path d="M0 0h10" fill="green"/>
+  <path d="M0 0h10" fill="red"/>
+  <path d="M0 0h10" fill="blue"/>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <path d="M1 1h5" fill="red" stroke="blue"/>
+  <path d="M0 0h1" transform="translate(10 10) scale(2)"/>
+  <g fill="red" stroke-linecap="round"><path d="M0 0h1" fill="blue"/><path d="M0 4h1"/></g>
+  <a href="#x"><path d="M0 0h1" fill="red"/></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+   
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"mergeSvgPaths":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"reuseSvgPaths":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"sortSvgDefinitions":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="red" stroke="blue" stroke-width="2"><path d="M0 0h10v10z"/></g>
+  <g fill="red"><path fill="green" d="M0 0h10"/></g>
+  <g fill="red"><path fill="inherit" d="M0 0h10"/></g>
+  <g fill="red"><path d="M0 0h10" style="fill:blue"/></g>
+  <g fill="red" opacity="0.5"><rect height="10" width="10"/></g>
+  <g fill="var(--x)"><circle r="5"/></g>
+  <g fill="red"><path d="M0 0h1"/><path d="M0 2h1"/></g>
+  <g fill="red" id="named"><path d="M0 0h1"/></g>
+  <g><g fill="red"><g stroke="blue"><path d="M1 1h5"/></g></g></g>
+  <g transform="translate(10 10)"><g transform="scale(2)"><path d="M0 0h1"/></g></g>
+  <g fill="red" stroke-linecap="round"><g fill="blue"><path d="M0 0h1"/></g><path d="M0 4h1"/></g>
+  <a href="#x"><g fill="red"><path d="M0 0h1"/></g></a>
+  <switch><g fill="red"><path d="M0 0h1"/></g></switch>
+  <g fill="red" mask="url(#m)"><path d="M0 0h1"/></g>
+  <g fill="red" class="c"><path d="M0 0h1"/></g>
+  <g/><g> </g><g><g/></g>
+</svg>
+```

@@ -80,3 +80,9 @@ while (m() && t()) x();
 while (n() || t()) y();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+for(g();h(),1;)y();
+```

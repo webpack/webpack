@@ -67,3 +67,9 @@ function f(p){async function i(){var n=!r;await p;return n}var t=i(),r=1;return 
 ```
 function f(p){async function i(){var n=!r;await p;return n}var t=i(),r=1;return t}f(0)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(p){var t=async function(){var n=!r;return await p,n}(),r=1;return t}f(0);
+```

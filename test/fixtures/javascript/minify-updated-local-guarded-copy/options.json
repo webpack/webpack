@@ -11,5 +11,16 @@
 		"sourceType": "script",
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"if_return": true,
+			"sequences": true
+		},
+		"mangle": false,
+		"behavior": true
 	}
 ]

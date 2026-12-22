@@ -122,3 +122,15 @@ function strictness() {
 console.log("function", strictness());
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log("top",function(){return this===void 0}()),console.log("function",function(){return this===void 0}());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false,"pure_conversions":false,"pristineGlobals":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+"use strict".split("").join(""),console.log("top",function(){return this===void 0}()),console.log("function",function(){return"use strict".split("").join(""),this===void 0}());
+```

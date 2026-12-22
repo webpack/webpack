@@ -1,0 +1,46 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setName",
+					"args": [
+						"alt",
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setName",
+					"args": [
+						"alt",
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

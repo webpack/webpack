@@ -133,3 +133,9 @@ function leading(n) {
 console.log(guarded(0), leading(0));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function guarded(n){for(;n++<4&&n!==2;);return n}function leading(n){for(;console.log(`visit`,n),++n!==3;);return n}console.log(guarded(0),leading(0));
+```

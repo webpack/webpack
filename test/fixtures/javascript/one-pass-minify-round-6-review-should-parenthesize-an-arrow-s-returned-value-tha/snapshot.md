@@ -52,3 +52,9 @@ g(()=>[{value:1}][0].missing,()=>[{value:1}][0]);
 ```
 g(()=>{return[{value:1}][0].missing},()=>{return[{value:1}][0]});
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+g(()=>({value:1}.missing),()=>({value:1}));
+```

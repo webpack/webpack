@@ -83,3 +83,57 @@ try {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+try{let b=b}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"unused":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+function c(){let a=b,b=a}try{c()}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+try{let a=b,b=a}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+function c(){let a=b,b=a;return a}try{c()}catch(e){console.log(e.name);console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"toplevel":true,"unused":true,"side_effects":true,"collapse_vars":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+try{let b=b}catch(e){console.log(e.name);console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+try{let a=b,b=a}catch(e){console.log(e.name);console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+function c(){let a=b,b=a;return a}try{c()}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
+
+```
+function c(){let e=a,a=e;return e}try{c()}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+try{let e=e}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```

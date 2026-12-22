@@ -1,0 +1,23 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Comment"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Comment",
+					"do": "setValue",
+					"args": [
+						"b-->"
+					]
+				}
+			]
+		}
+	}
+]

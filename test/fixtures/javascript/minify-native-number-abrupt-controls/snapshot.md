@@ -354,3 +354,21 @@ try {
 } catch (error) { console.log("radix", error.name); }
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log("fraction","1"),console.log("negative-zero","1"),console.log("non-finite","Infinity","NaN"),console.log("after-optional"),console.log("after-logical"),console.log("after-delayed","function"),console.log("receiver",function(){return"custom"}(-1));var trace=[];console.log("converted",1.23.toFixed({valueOf:function(){return trace.push("digits"),0}}));try{1.23.toFixed(-1,trace.push("extra")),trace.push("unreached-extra")}catch(error){trace.push(error.name)}console.log(trace.join(","));try{1.5.unknownMethod(-1),console.log("unreached-unknown")}catch(error){console.log("unknown",error.name)}try{console.log(15..toString(-2))}catch(error){console.log("radix",error.name)}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log("fraction","1"),console.log("negative-zero","1"),console.log("non-finite","Infinity","NaN"),console.log("after-optional"),console.log("after-logical"),console.log("after-delayed","function"),console.log("receiver",function(){return"custom"}(-1));var trace=[];console.log("converted",1.23.toFixed({valueOf:function(){return trace.push("digits"),0}}));try{1.23.toFixed(-1,trace.push("extra")),trace.push("unreached-extra")}catch(o){trace.push(o.name)}console.log(trace.join(","));try{1.5.unknownMethod(-1),console.log("unreached-unknown")}catch(o){console.log("unknown",o.name)}try{console.log(15..toString(-2))}catch(o){console.log("radix",o.name)}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+console.log("fraction","1"),console.log("negative-zero","1"),console.log("non-finite","Infinity","NaN"),console.log("after-optional"),console.log("after-logical"),console.log("after-delayed","function"),console.log("receiver",function(){return"custom"}(-1));var o=[];console.log("converted",1.23.toFixed({valueOf:function(){return o.push("digits"),0}}));try{1.23.toFixed(-1,o.push("extra")),o.push("unreached-extra")}catch(e){o.push(e.name)}console.log(o.join(","));try{1.5.unknownMethod(-1),console.log("unreached-unknown")}catch(o){console.log("unknown",o.name)}try{console.log(15..toString(-2))}catch(o){console.log("radix",o.name)}
+```

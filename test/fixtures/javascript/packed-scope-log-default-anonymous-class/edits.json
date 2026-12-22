@@ -1,0 +1,18 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				14,
+				"const d = 1 + "
+			],
+			[
+				23,
+				22,
+				";"
+			]
+		],
+		"refused": true,
+		"why": "a default export of class {} made an operand"
+	}
+]

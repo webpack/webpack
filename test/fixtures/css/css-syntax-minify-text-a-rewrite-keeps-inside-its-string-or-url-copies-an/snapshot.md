@@ -43,3 +43,9 @@ Stylesheet[0,75]
 ```
 @d\00006f\000063\000075ment url-prefix(),x("}.x{color:red}"){.q{color:red}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 50"]}}: code
+
+```
+@-moz-document url-prefix(),x("}.x{color:red}"){.q{color:red}}@document url-prefix(),x("}.x{color:red}"){.q{color:red}}
+```

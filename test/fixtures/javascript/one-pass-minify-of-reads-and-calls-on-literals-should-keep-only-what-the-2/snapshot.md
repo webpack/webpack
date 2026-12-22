@@ -72,3 +72,15 @@ x =
 ```
 (class{[a](){}static["b"]=1;#p;get[c](){}static{}static d=1}),x=(class{[e]},1);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+(class{[a](){}static b=1;get[c](){}static d=1}),x=(class{[e]},1);
+```
+
+## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
+
+```
+a,c,x=(e,1);
+```

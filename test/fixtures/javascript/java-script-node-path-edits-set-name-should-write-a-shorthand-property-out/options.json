@@ -1,0 +1,34 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"index": 1,
+					"do": "setName",
+					"args": [
+						"e"
+					]
+				},
+				{
+					"type": "Identifier",
+					"nth": 3,
+					"do": "setName",
+					"args": [
+						"d"
+					]
+				}
+			]
+		}
+	}
+]

@@ -6,17 +6,22 @@ const {
 	parser
 } = require("../../../lib/html/syntax");
 const {
+	declaresUtf8,
+	decodeEntities,
 	parseCssUrls,
 	parseHtml,
 	parseMsapplicationTask,
 	parseSrc,
-	parseSrcset
+	parseSrcset,
+	sheetClosing
 } = require("../../../lib/html/syntax-parser");
 const {
+	OVERFLOW,
 	answerOf,
 	declaresPrint,
 	fixtures,
 	markupTokenLine,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -37,7 +42,10 @@ const {
 	unexplainedScaling
 } = require("../../helpers/syntaxInvariants");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
-const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/html");
 
 /** @typedef {import("../../../lib/html/syntax-parser").HtmlTokenCallbacks} HtmlTokenCallbacks */
@@ -126,6 +134,20 @@ const ENTRIES = {
 			return [["tokens", tokenLine(source, given, pos)]];
 		}
 	},
+	declaresUtf8: valueEntry(declaresUtf8),
+	decodeEntities: {
+		read: (source, options) => [
+			[
+				"answer",
+				answerOf(() =>
+					JSON.stringify(
+						decodeEntities(source, options.isAttribute === true, true)
+					)
+				)
+			]
+		]
+	},
+	sheetClosing: valueEntry(sheetClosing),
 	parseSrcset: valueEntry(parseSrcset),
 	parseSrc: valueEntry(parseSrc),
 	parseCssUrls: valueEntry(parseCssUrls),
@@ -150,6 +172,18 @@ const PRINTERS = {
 	minimizer: "htmlMinify",
 	load: () => require("../../../lib/html/html-minify"),
 	asset: "index.html"
+};
+
+/**
+ * @returns {import("../../helpers/fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
+ */
+const processorOf = () => {
+	const processor = new CompressingSourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
 };
 
 // Every input the HTML tests read is a fixture, and each one is read, printed
@@ -180,6 +214,22 @@ describe("HTML syntax — invariants", () => {
 				]);
 			});
 
+			it("numbers every node once, alike in every run", () => {
+				const reports = unlessOverflow(() =>
+					numberingRelation({
+						walk: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						print: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						types: parser.NodeType,
+						walks: [{}]
+					})
+				);
+				if (reports !== OVERFLOW) expect(reports).toEqual([]);
+			});
+
 			it("parses", () => {
 				/** @type {string[]} */
 				const errors = [];
@@ -206,17 +256,19 @@ describe("HTML syntax — invariants", () => {
 						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
-					const { options: given, log } = printOptions(one);
-					const { code } = /** @type {{ code: string }} */ (
-						new CompressingSourceProcessor().process(source, given)
-					);
+					const print = printFixture(processorOf, source, one);
+					const code = print.code();
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
-							log === undefined ? "" : snapshotOf(source, log.join(" "))
+							print.log === undefined
+								? ""
+								: snapshotOf(source, print.log.join(" "))
 						]
 					]);
+					// A kept tree owes the print its source has.
+					expect(print.kept).toBe(print.direct);
 				}
 			);
 
@@ -267,9 +319,17 @@ describe("HTML syntax — invariants", () => {
 			}
 
 			it("holds its invariants", () => {
+				const skipped = unlessOverflow(() => syntax.skipReports(source));
 				expect(
 					unexplained(
-						invariantFindings(syntax, [[name, source]]),
+						[
+							...invariantFindings(syntax, [[name, source]]),
+							...(Array.isArray(skipped) ? skipped : []).map((report) => ({
+								label: name,
+								preset: "parse",
+								report
+							}))
+						],
 						// A fixture marking no set answers no `behavior` entry, so its
 						// entries are stale here.
 						behavior.length > 0

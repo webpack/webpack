@@ -63,3 +63,9 @@ function c(){const a=b,b=a;return a}try{c()}catch(e){console.log(e.name)}
 ```
 function c(){const a=b,b=a;return a}try{c()}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function c(){let a=b,b=a;return a}try{c()}catch(e){console.log(e.name)}
+```

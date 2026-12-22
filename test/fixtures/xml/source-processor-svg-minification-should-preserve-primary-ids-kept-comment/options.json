@@ -1,0 +1,25 @@
+[
+	{
+		"mode": "minify",
+		"sortSvgSymbols": true,
+		"transforms": {
+			"comments": "all"
+		}
+	},
+	{
+		"mode": "minify",
+		"sortSvgSymbols": true,
+		"convertSvgShapes": true,
+		"transforms": {
+			"comments": "all"
+		},
+		"xml": false
+	},
+	{
+		"mode": "minify",
+		"transforms": {
+			"comments": "all"
+		},
+		"xml": false
+	}
+]

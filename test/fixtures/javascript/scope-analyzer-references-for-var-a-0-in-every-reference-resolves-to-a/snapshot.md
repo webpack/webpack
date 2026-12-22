@@ -36,3 +36,11 @@ for(var[a=0]in[]);
 ```
 for (var [a = 0] in []);
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [10,11] <- 10#1 10#1
+```

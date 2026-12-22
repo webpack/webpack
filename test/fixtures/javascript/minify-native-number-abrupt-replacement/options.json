@@ -16,5 +16,27 @@
 		"mangle": true,
 		"ecma": 2020,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pure_getters": false
+		},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
 	}
 ]

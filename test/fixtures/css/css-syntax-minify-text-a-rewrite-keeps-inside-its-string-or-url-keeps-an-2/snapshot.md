@@ -41,3 +41,9 @@ Stylesheet[0,100]
 ```
 .a{color-scheme:light dark;color:light-dark(red,blue);background:url(data:image/svg+xml,%3Csvg/%3E)}
 ```
+
+## prints {"print":"processAsync","mode":"minify","environment":{"browsers":["chrome 100"]},"renderEmbeddedSource":"as-written"}: code
+
+```
+.a{color-scheme:light dark;color:var(--webpack-light,red)var(--webpack-dark,blue);--webpack-light:initial;--webpack-dark:;background:url(data:image/svg+xml,<svg/>)}@media (prefers-color-scheme:dark){.a{--webpack-light:;--webpack-dark:initial}}:where(:root){--webpack-light:initial;--webpack-dark:}
+```

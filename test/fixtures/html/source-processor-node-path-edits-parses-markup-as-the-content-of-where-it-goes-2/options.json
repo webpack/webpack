@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "script",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						";<b>"
+					]
+				}
+			]
+		}
+	}
+]

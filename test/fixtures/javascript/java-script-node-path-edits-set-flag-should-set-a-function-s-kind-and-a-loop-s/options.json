@@ -1,0 +1,60 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"FunctionDeclaration",
+				"ArrowFunctionExpression",
+				"MethodDefinition",
+				"ForOfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "FunctionDeclaration",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "generator"
+						},
+						true
+					]
+				},
+				{
+					"type": "ArrowFunctionExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "async"
+						},
+						true
+					]
+				},
+				{
+					"type": "MethodDefinition",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "static"
+						},
+						false
+					]
+				},
+				{
+					"type": "ForOfStatement",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "await"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

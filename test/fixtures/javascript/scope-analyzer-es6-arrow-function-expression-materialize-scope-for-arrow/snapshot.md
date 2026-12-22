@@ -56,3 +56,15 @@ var arrow=()=>{let i=0;var j=20;console.log(i)};
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    arrow [9,14] <- 9#1
+    #2 function ArrowFunctionExpression@17
+      i [34,35] <- 34#2 75#2
+      j [50,51] <- 50#2
+free: console 63#2
+```

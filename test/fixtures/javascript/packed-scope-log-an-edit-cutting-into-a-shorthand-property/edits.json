@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				37,
+				37,
+				"L"
+			]
+		],
+		"refused": true,
+		"why": "an edit cutting into a shorthand property"
+	}
+]

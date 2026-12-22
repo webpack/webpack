@@ -51,3 +51,22 @@ a{x:1}
 b{y:#f00}
 /*! k */c{z:#f00}
 ```
+
+## prints {"mode":"minify","content":"a{x:1}\nb{y:#f00}\n/*! k */c{z:#f00}","visit":{"types":["Hash","QualifiedRule"],"fields":["source"],"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{x:1}b{y:blue}/*! k */c{z:blue}
+```
+
+## prints {"mode":"minify","content":"a{x:1}\nb{y:#f00}\n/*! k */c{z:#f00}","visit":{"types":["Hash","QualifiedRule"],"fields":["source"],"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+QualifiedRule[0,6] source="a{x:1}"
+/QualifiedRule
+QualifiedRule[7,16] source="b{y:#f00}"
+Hash[11,15] source="#f00" !replace
+/QualifiedRule
+QualifiedRule[25,34] source="c{z:#f00}"
+Hash[29,33] source="#f00" !replace
+/QualifiedRule
+```

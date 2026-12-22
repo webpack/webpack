@@ -34,3 +34,39 @@ import a from"m";a;
 ```
 import a from "m";a;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"b as c"]}]}}: code
+
+```
+import a,{b as c}from"m";a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"b as c"]}]}}: visits
+
+```
+ImportDeclaration[0,18] !insert
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"* as ns"]}]}}: code
+
+```
+import a,*as ns from"m";a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"* as ns"]}]}}: visits
+
+```
+ImportDeclaration[0,18] !insert
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"* as ns"]},{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"b"]}]}}: code
+
+```
+import a,*as ns from"m";a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"* as ns"]},{"type":"ImportDeclaration","do":"insert","args":[{"Field":"specifiers"},"b"]}]}}: visits
+
+```
+ImportDeclaration[0,18] !insert !insert: javascript syntax: an ImportDeclaration's specifiers take a default first, then a namespace or named ones, not both
+```

@@ -63,3 +63,9 @@ function f(r){{using a=function(o){return o.x+o.y}(r(1));use(a,a)}}
 ```
 function f(r){{using a=function(o){return o.x+o.y}(r(1));use(a,a)}}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(r){{using a=function(o){return o.x+o.y}(r(1));use(a,a)}}
+```

@@ -325,3 +325,9 @@ for (const node of [{ bad: true, type: "q" }, {}, { type: "r" }]) {
 console.log(pick(null, 0, 1), pick(null, null, 2), pick(null, null, null));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function label(node){return node.type==="a"||node.type==="b"&&node.flag?node.value.name:node.type?"other":node.value.name}function check(node){throw node.bad||node.type==null?Error("invalid "+node.type):TypeError("unknown "+node.type)}function pick(a,b,c){return(a??b)||(b??c)||(a=b)?String(c):String(a)}const nodes=[{type:"a",value:{name:"x"}},{type:"b",flag:!0,value:{name:"y"}},{type:"b",value:{name:"z"}},{value:{name:"w"}}];for(let node of nodes)console.log(label(node));for(let node of[{bad:!0,type:"q"},{},{type:"r"}])try{check(node)}catch(error){console.log(error.message)}console.log(pick(null,0,1),pick(null,null,2),pick(null,null,null));
+```

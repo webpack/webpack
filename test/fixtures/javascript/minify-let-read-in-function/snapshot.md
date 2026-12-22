@@ -250,3 +250,33 @@ log.push(late(), early(), nested(false), nested(true));
 console.log(JSON.stringify(log));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+
+```
+var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(12,function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+var e=[];function r(r){function t(){return o()+o()}if(r)try{t()}catch(r){e.push(r.name)}let n=3;function o(){return n*2}return t()}e.push(12,function(){try{t()}catch(r){e.push(r.name)}let r=3;function t(){return r*2}return t()+t()}(),r(!1),r(!0)),console.log(JSON.stringify(e));
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":true}: code
+
+```
+var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(function(){function read(){return 6}return read()+read()}(),function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
+```
+
+## prints {"mode":"minify","compress":{"reduce_vars":false},"mangle":false,"module":true}: code
+
+```
+var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(function(){function read(){return 6}return read()+read()}(),function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":true}: code
+
+```
+var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(function(){function read(){return 6}return read()+read()}(),function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0));console.log(JSON.stringify(log));
+```

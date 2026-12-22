@@ -24,5 +24,28 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration",
+				"Hash"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "replace",
+					"with": "fill:red"
+				},
+				{
+					"type": "Hash",
+					"do": "replace",
+					"with": "blue"
+				}
+			]
+		}
 	}
 ]

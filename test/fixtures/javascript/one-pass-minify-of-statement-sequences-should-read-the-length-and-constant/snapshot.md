@@ -137,3 +137,9 @@ var a=[1];function y(){return 7}console.log(5,40,20,"s",void 0,[10,...a][1],[y()
 ```
 var a=[1];function y(){return 7}console.log([10,...[],20,...[30,40],50]["length"],[10,...[],20,...[30,40],50][3],[...[],10,20][1],[...[10,...["s"]]][1],[...[10,20]][5],[10,...a][1],[...[y()],2][1],[...[y()]][0],[...[10,20]].length)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+console.log(5,40,20,"s",void 0,1,2,7,2);
+```

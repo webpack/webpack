@@ -1,0 +1,37 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "stop"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "stop"
+				}
+			]
+		}
+	}
+]

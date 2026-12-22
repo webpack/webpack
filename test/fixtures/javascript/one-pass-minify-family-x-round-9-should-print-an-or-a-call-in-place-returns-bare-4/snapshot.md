@@ -54,3 +54,9 @@ function f(e){function h(e){return e.a+e.b}return c+h(e)}
 ```
 function f(e){function h(e){return e.a+e.b}return c+h(e)}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(e){return c+(e.a+e.b)}
+```

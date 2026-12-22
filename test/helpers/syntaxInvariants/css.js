@@ -18,6 +18,7 @@ const {
 	Part,
 	Tokenizer,
 	TokenType,
+	buildSkipSet,
 	pickTransforms,
 	unescapeIdentifier
 } = require("../../../lib/css/syntax").parser;
@@ -1607,6 +1608,85 @@ const meaningReports = (css, printed, options) => {
 	return meaningRelation(before, after);
 };
 
+/** @type {[string, import("../../../lib/css/syntax-parser").SkipOptions][]} */
+const SKIPS = [
+	["prelude", { selectorPrelude: true }],
+	...["Ident", "Number", "Whitespace", "Function"].map(
+		(name) =>
+			/** @type {[string, import("../../../lib/css/syntax-parser").SkipOptions]} */ ([
+				name,
+				{
+					types: buildSkipSet([
+						NodeType[/** @type {keyof typeof NodeType} */ (name)]
+					])
+				}
+			])
+	)
+];
+
+/**
+ * What a walk sees of a stylesheet's structure, sorted: how soon a block
+ * streams, and so the order it is walked in, follows the nodes kept.
+ * @param {string} css a stylesheet
+ * @param {import("../../../lib/css/syntax-parser").SkipOptions=} skip what the parse leaves out
+ * @returns {{ rules: string[], values: string[] }} each rule, and each declaration and the urls in it, by where it starts
+ */
+const structureOf = (css, skip) => {
+	/** @type {string[]} */
+	const rules = [];
+	/** @type {string[]} */
+	const values = [];
+	new SourceProcessor()
+		.use({
+			[NodeType.AtRule]: (path) => {
+				rules.push(`@${path.name()}[${path.start()}]`);
+			},
+			[NodeType.QualifiedRule]: (path) => {
+				rules.push(`rule[${path.start()}]`);
+			},
+			[NodeType.Declaration]: (path) => {
+				values.push(`${path.name()}[${path.start()}]`);
+			},
+			[NodeType.Url]: (path) => {
+				if (path.within(NodeType.Declaration)) {
+					values.push(`url[${path.start()}] ${path.value()}`);
+				}
+			}
+		})
+		.process(css, { skip });
+	return { rules: rules.sort(), values: values.sort() };
+};
+
+/**
+ * Whether a parse told to skip selector preludes, or leaves of one type, still
+ * reads the rules a full one does, and under the first their declarations.
+ * @param {string} css a stylesheet
+ * @returns {import("./relations").Report[]} the first difference under each skip
+ */
+const skipReports = (css) => {
+	const full = structureOf(css);
+	/** @type {import("./relations").Report[]} */
+	const reports = [];
+	for (const [name, skip] of SKIPS) {
+		const got = structureOf(css, skip);
+		/** @type {("rules" | "values")[]} */
+		const parts = name === "prelude" ? ["rules", "values"] : ["rules"];
+		for (const part of parts) {
+			const length = Math.max(full[part].length, got[part].length);
+			for (let i = 0; i < length; i++) {
+				if (full[part][i] === got[part][i]) continue;
+				reports.push({
+					relation: "skip",
+					what: `${name} moves ${part}`,
+					repro: `    ${full[part][i]}\n      -> ${got[part][i]}`
+				});
+				break;
+			}
+		}
+	}
+	return reports;
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const invariants = {
 	printers: () =>
@@ -1645,6 +1725,7 @@ module.exports = {
 	meaningReports,
 	noticeReports,
 	printerFor,
+	skipReports,
 	sweepRespellings,
 	tokenStream
 };

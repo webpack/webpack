@@ -36,3 +36,16 @@ a{color:#fff red}
 ```
 a{color:#ffffff red}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"#ff0000"}]}}: code
+
+```
+a{color:red red}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"#ff0000"}]}}: visits
+
+```
+Hash[8,15] !replace
+Hash[20,27]
+```

@@ -24,3 +24,9 @@ error[23,23]:eof-in-processing-instruction warning[23,23]:expected-doctype-but-g
 ```
 <?x <meta charset=utf-8
 ```
+
+## parses {"entry":"declaresUtf8"}: answer
+
+```
+false
+```

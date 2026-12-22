@@ -37,3 +37,15 @@ class C{static{a}}
 ```
 class C { static { a; } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    C [6,7]
+    #2 class ClassDeclaration@0
+      C [6,7]
+      #3 class-static-block StaticBlock@10
+free: a 19#3
+```

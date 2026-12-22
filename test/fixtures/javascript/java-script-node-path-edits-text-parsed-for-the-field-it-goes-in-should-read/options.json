@@ -1,0 +1,174 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "insert",
+					"args": [
+						"after",
+						"c()",
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "remove"
+				},
+				{
+					"type": "ExpressionStatement",
+					"do": "remove",
+					"args": [
+						{
+							"node": "self"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "a;",
+					"do": "replaceWith",
+					"args": [
+						[
+							"c;",
+							"d;"
+						]
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "insert",
+					"args": [
+						"after",
+						"c",
+						{
+							"node": "parent"
+						}
+					]
+				},
+				{
+					"type": "Identifier",
+					"name": "b",
+					"do": "insert",
+					"args": [
+						"before",
+						"d",
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"on": "exit",
+					"source": "a;",
+					"do": "remove"
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "insert",
+					"args": [
+						"after",
+						"c",
+						{
+							"node": "parent"
+						}
+					]
+				},
+				{
+					"type": "Identifier",
+					"do": "stop"
+				}
+			]
+		}
+	}
+]

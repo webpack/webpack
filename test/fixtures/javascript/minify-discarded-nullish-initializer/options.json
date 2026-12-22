@@ -1,5 +1,33 @@
 [
-	{ "mode": "minify", "compress": {}, "mangle": false, "module": true, "behavior": true },
-	{ "mode": "minify", "compress": { "passes": 2 }, "mangle": true, "module": true, "behavior": true },
-	{ "mode": "minify", "compress": {}, "mangle": true, "module": true, "format": { "semicolons": false }, "behavior": true }
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"passes": 2
+		},
+		"mangle": true,
+		"module": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"format": {
+			"semicolons": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": true,
+		"mangle": false
+	}
 ]

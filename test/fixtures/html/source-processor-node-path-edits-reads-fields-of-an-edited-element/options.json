@@ -1,0 +1,30 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"t=1",
+						{
+							"node": "childNodes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

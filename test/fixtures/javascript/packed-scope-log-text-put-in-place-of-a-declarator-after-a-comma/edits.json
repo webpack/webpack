@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				11,
+				15,
+				"c"
+			]
+		],
+		"refused": true,
+		"why": "text put in place of a declarator after a comma"
+	}
+]

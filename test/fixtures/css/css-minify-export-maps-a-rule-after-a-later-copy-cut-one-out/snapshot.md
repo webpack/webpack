@@ -88,3 +88,11 @@ z { padding: 0 }
 }
 
 ```
+
+## prints {"mergeRules":false,"removeDeadRules":true,"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
+
+```
+@media screen{b{color:blue}c{margin:0}}z{padding:0}@media screen{a{color:red}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["@media screen {\n\ta { color: red }\n\tb { color: blue }\n\tc { margin: 0 }\n}\nz { padding: 0 }\n@media screen {\n\ta { color: red }\n}\n"],"names":[],"mappings":"AAAA,cAEC,aACA,YAED,YACA,cACC"}
+```

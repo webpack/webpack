@@ -4,5 +4,13 @@
 		"compress": {},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"module": true,
+		"mangle": false
 	}
 ]

@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true
+	},
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"collapseWhitespace": true
+	},
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": false
+	}
+]

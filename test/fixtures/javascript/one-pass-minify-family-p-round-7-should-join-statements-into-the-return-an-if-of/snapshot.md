@@ -44,3 +44,9 @@ function f(o){g(o);if(1)returnValue(o)}
 ```
 function f(o){g(o);if(1)returnValue(o)}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(o){g(o),returnValue(o)}
+```

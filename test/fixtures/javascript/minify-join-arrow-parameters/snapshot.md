@@ -84,3 +84,15 @@ function join(x) {
 console.log(join(2));
 
 ```
+
+## prints {"mode":"minify","compress":{"inline":false,"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+function join(x){let one=value=>"a"+ +x+"b",none=()=>"c"+ +x+"d";return one()+none()}console.log(join(2));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log("a2bc2d");
+```

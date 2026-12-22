@@ -7,8 +7,26 @@
 	},
 	{
 		"mode": "minify",
-		"compress": { "unsafe": true, "pureConversions": false },
+		"compress": {
+			"unsafe": true,
+			"pureConversions": false
+		},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pureConversions": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"unsafe": true
+		},
+		"mangle": false
 	}
 ]

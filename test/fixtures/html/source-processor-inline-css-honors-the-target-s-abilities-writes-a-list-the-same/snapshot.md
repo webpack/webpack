@@ -45,3 +45,9 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 <p style="content:'\'';color:red">x
 ```
+
+## prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false},"renderEmbeddedSource":{"name":"answers","options":{"css":"content:\"'\""}}}: code
+
+```
+<p style="content:&quot;'&quot;">x
+```

@@ -157,3 +157,9 @@ try {
 }
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
+
+```
+for(var r=[3,"4",{valueOf:function(){return 5}},null,void 0],o=0;o<r.length;o++){var e=r[o];console.log(e*1*2,2-e*1,e/1%3,e*1+2,(e*1)**2)}try{console.log(2n*1*2)}catch(r){console.log(r.constructor.name)}
+```

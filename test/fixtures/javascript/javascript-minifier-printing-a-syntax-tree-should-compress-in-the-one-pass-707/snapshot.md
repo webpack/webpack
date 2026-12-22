@@ -61,3 +61,9 @@ function f(a,b){a==b||g(c?2:1,a!==b||x)}
 ```
 function f(a, b){ if (a == b) return; g(!c ? 1 : 2, a === b ? x : !0) }
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
+
+```
+function f(a,b){a==b||g(c?2:1,a!==b||x)}
+```

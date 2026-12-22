@@ -22,3 +22,15 @@ Program[0,22] sourceType="script"
 ```
 throws: for-in loop variable declaration may not have an initializer (1:5)
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"let"]}]}}: code
+
+```
+for(var a=1 in b);
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"let"]}]}}: visits
+
+```
+VariableDeclaration[5,14] !setText: javascript syntax: a VariableDeclaration's kind cannot be "let": only a var declaration gives a value in a for-in head
+```

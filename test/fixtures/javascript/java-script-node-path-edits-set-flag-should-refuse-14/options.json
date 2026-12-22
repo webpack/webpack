@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ForOfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ForOfStatement",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "await"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

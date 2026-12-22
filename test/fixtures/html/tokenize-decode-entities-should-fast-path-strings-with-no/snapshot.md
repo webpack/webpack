@@ -25,3 +25,15 @@ warning[0,10]:expected-doctype-but-got-chars
 ```
 plain text
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"plain text"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"plain text"}
+```

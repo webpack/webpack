@@ -1,0 +1,84 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"MemberExpression",
+				"Property",
+				"YieldExpression",
+				"UpdateExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "MemberExpression",
+					"source": "a?.b.c",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "optional"
+						},
+						true
+					]
+				},
+				{
+					"type": "MemberExpression",
+					"nth": 1,
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "computed"
+						},
+						true
+					]
+				},
+				{
+					"type": "Property",
+					"source": "e(){}",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "method"
+						},
+						false
+					]
+				},
+				{
+					"type": "YieldExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "delegate"
+						},
+						true
+					]
+				},
+				{
+					"type": "UpdateExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "prefix"
+						},
+						true
+					]
+				},
+				{
+					"type": "Property",
+					"source": "i:i",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "shorthand"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

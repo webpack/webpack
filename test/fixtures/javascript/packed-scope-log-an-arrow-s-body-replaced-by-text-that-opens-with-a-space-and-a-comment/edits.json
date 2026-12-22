@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				27,
+				32,
+				" /* evaluated */ false && 0"
+			]
+		],
+		"why": "an arrow's body replaced by text that opens with a space and a comment"
+	}
+]

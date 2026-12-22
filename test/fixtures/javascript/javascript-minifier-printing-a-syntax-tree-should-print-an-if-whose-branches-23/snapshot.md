@@ -65,3 +65,9 @@ function f(c){g(),h()}
 ```
 function f(c){if(c){g(),h()}else{g(),h()}}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(c){g(),h()}
+```

@@ -327,3 +327,9 @@ empty.member = "later";
 console.log(read());
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"conditionals":true,"if_return":true,"reduce_vars":true,"unused":true},"mangle":false}: code
+
+```
+function selected(value){return value.member||value}let reads=0;const truthy={get member(){reads++;return"hit"}},falsy={get member(){reads++;return 0}};console.log(selected(truthy),selected(falsy)===falsy,reads);let observed;function shadowed(value,result){result=value.member;return result||value}const aliasing={get member(){observed=shadowed.arguments;return"after"}};console.log(shadowed(aliasing,"before"),observed[1]);function separated(value){var result=value.member;value.member="changed";return result||value}const changed={member:"before"};console.log(separated(changed),changed.member);function captured(value){var result=value.member;return result||function(){return result}}const empty={member:0},read=captured(empty);empty.member="later";console.log(read());
+```

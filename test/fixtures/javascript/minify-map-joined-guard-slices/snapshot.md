@@ -59,3 +59,25 @@ function f(o){for(;;)if(a=o.x,b=o.y)throw a}
 function f(o){for(;;){a=o.x;if(b=o.y)throw a}}
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+function f(o){for(;;)if(a=o.x,b=o.y)throw a}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f( <- 1:9 f
+1:11 o){ <- 1:11 o
+1:14 for(;;) <- 1:14
+1:21 if( <- 1:21
+1:24 a= <- 1:22 a
+1:26 o.x, <- 1:24 o
+1:30 b= <- 1:31 b
+1:32 o.y) <- 1:33 o
+1:36 throw  <- 1:37
+1:42 a} <- 1:43 a
+```

@@ -43,3 +43,14 @@ QualifiedRule[0,22] Ident[0,1] /Ident Declaration(color)[2,11] Ident[8,11] /Iden
 ```
 a{color:red;width:1px}
 ```
+
+## prints {"visit":{"types":["QualifiedRule","Declaration"],"fields":["name"]}}: visits
+
+```
+QualifiedRule[0,22] name=""
+Declaration[2,11] name="color"
+/Declaration
+Declaration[12,21] name="width"
+/Declaration
+/QualifiedRule
+```

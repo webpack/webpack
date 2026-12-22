@@ -50,3 +50,15 @@ let a;class C{static{lbl:{this.b=a}}}
 ```
 let a; class C { static { lbl: { this.b = a } } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 42#3
+    C [13,14]
+    #2 class ClassDeclaration@7
+      C [13,14]
+      #3 class-static-block StaticBlock@17
+```

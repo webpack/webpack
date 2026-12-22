@@ -18,3 +18,15 @@ Document[0,24]
 ```
 <a x="1"><?pi data?></a>
 ```
+
+## prints {"xml":true,"mode":"minify","visit":{"types":["ProcessingInstruction"],"exit":false,"fields":["name","value"],"at":[{"type":"ProcessingInstruction","do":"setName","args":["q"]},{"type":"ProcessingInstruction","do":"setValue","args":["new"]}]}}: code
+
+```
+<a x="1"><?q new?></a>
+```
+
+## prints {"xml":true,"mode":"minify","visit":{"types":["ProcessingInstruction"],"exit":false,"fields":["name","value"],"at":[{"type":"ProcessingInstruction","do":"setName","args":["q"]},{"type":"ProcessingInstruction","do":"setValue","args":["new"]}]}}: visits
+
+```
+ProcessingInstruction[9,20] name="pi" value="data" !setName !setValue
+```

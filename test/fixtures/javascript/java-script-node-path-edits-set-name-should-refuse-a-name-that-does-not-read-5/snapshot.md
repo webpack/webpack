@@ -36,3 +36,17 @@ function f(){new.target}
 ```
 function f(){new.target}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"target","do":"setName","args":["x"]}]}}: code
+
+```
+function f(){new.target}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"target","do":"setName","args":["x"]}]}}: visits
+
+```
+Identifier[9,10]
+Identifier[13,16]
+Identifier[17,23] !setName: javascript syntax: a MetaProperty's names are its syntax; replace it instead
+```

@@ -109,3 +109,9 @@ function argument() {
 console.log(forward(alias).call(0, argument()));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+console.log(function(value){return value}(value=>value+value).call(0,(console.log("argument"),1)));
+```

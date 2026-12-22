@@ -48,3 +48,13 @@ warning[0,28]:expected-doctype-but-got-start-tag warning[45,50]:control-characte
 <p   title="a" >&#27;$BF|K\&#27;(B</p>
 
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"}}: code
+
+```
+<meta charset="iso-2022-jp">
+<p   title="a" >&#27;$BF|K\&#27;(B</p>
+
+── warnings
+Left as written: the document declares an encoding other than UTF-8 that its bytes cannot be read in and written back from
+```

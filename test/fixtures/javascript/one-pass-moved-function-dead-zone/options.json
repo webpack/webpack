@@ -23,5 +23,15 @@
 			"toplevel": true
 		},
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "module",
+		"behavior": true
 	}
 ]

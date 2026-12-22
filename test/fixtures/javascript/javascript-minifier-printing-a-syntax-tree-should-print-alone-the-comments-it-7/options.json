@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"format": {
+			"comments": {
+				"regexp": "keep",
+				"flags": "g"
+			}
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"format": {
+			"comments": {
+				"regexp": "keep",
+				"flags": "y"
+			}
+		}
+	}
+]

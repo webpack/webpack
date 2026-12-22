@@ -38,3 +38,21 @@ Document[0,160]
 ```
 <svg><g transform="translate(5 0) scale(2 2) rotate(30 0 0)"><animateTransform attributeName="transform" type="scale" by="3" dur="2s" additive="sum"/></g></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"xml":false}: code
+
+```
+<svg><g transform="translate(5) scale(2) rotate(30)"><animateTransform attributeName=transform type=scale by=3 dur=2s additive=sum /></g></svg>
+```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"xml":false,"print":"processAsync"}: code
+
+```
+<svg><g transform="translate(5) scale(2) rotate(30)"><animateTransform attributeName=transform type=scale by=3 dur=2s additive=sum /></g></svg>
+```
+
+## prints {"mode":"minify","shortenSvgNumbers":false,"xml":false}: code
+
+```
+<svg><g transform="translate(5 0) scale(2 2) rotate(30 0 0)"><animateTransform attributeName=transform type=scale by=3 dur=2s additive=sum /></g></svg>
+```

@@ -34,3 +34,57 @@ a{b:1}
 ```
 a{b:1}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Number"],"exit":false,"at":[{"type":"Number","do":"setValue","args":["x"]}]}}: code
+
+```
+a{b:1}
+```
+
+## prints {"mode":"minify","visit":{"types":["Number"],"exit":false,"at":[{"type":"Number","do":"setValue","args":["x"]}]}}: visits
+
+```
+Number[4,5] !setValue: css syntax: a Number holds no "x"
+```
+
+## prints {"mode":"minify","visit":{"types":["Number"],"exit":false,"at":[{"type":"Number","do":"setFlag","args":[{"Flag":"integer"},false]}]}}: code
+
+```
+a{b:1}
+```
+
+## prints {"mode":"minify","visit":{"types":["Number"],"exit":false,"at":[{"type":"Number","do":"setFlag","args":[{"Flag":"integer"},false]}]}}: visits
+
+```
+Number[4,5] !setFlag: css syntax: a Number's type flag follows from its text; set its value instead
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","do":"setValue","args":["x"]}]}}: code
+
+```
+a{b:1}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","do":"setValue","args":["x"]}]}}: visits
+
+```
+Declaration[2,5] !setValue: css syntax: a Declaration has no value an edit sets
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","do":"remove"},{"type":"Declaration","do":"remove","args":[{"node":"self"}]}]}}: visits
+
+```
+Declaration[2,5] !remove !remove: css syntax: the Declaration is not in the tree
+```
+
+## prints {"mode":"minify","visit":{"types":["Number"],"exit":false,"at":[{"type":"Number","do":"setFlag","args":[{"Flag":"integer"},true]}]}}: code
+
+```
+a{b:1}
+```
+
+## prints {"mode":"minify","visit":{"types":["Number"],"exit":false,"at":[{"type":"Number","do":"setFlag","args":[{"Flag":"integer"},true]}]}}: visits
+
+```
+Number[4,5] !setFlag
+```

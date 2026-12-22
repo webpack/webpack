@@ -12,5 +12,45 @@
 		"compress": {},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"ie8": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"computedProps": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"globalDefs": {
+				"undefined": "undefined"
+			}
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"globalDefs": {
+				"other": 1
+			}
+		},
+		"mangle": false,
+		"behavior": true
 	}
 ]

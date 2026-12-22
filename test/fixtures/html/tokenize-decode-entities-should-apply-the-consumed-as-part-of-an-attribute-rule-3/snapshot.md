@@ -37,3 +37,15 @@ warning[4,5]:missing-semicolon-after-character-reference warning[0,5]:expected-d
 ```
 &ampX
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&X","map":[0,0,5]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&ampX"}
+```

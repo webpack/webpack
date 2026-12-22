@@ -37,3 +37,12 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <br>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"br","do":"insert","args":[{"Field":"childNodes"},"x"]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,4] source="<br>" !insert: html syntax: an Element <br> holds no children
+```

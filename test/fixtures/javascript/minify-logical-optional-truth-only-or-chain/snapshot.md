@@ -100,3 +100,9 @@ function test(o){o.ref?.run()||console.log(`fallback`)}test({ref:null}),test({re
 function test(o){let t;0||(t=o.ref)!=null&&t.run()||console.log('fallback')}test({ref:null});test({ref:{run(){console.log('run');return false}}});
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function test(o){o.ref?.run()||console.log(`fallback`)}test({ref:null}),test({ref:{run:()=>(console.log(`run`),!1)}});
+```

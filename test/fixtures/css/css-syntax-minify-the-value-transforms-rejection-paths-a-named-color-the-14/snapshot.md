@@ -52,3 +52,29 @@ a{color:red}
 ```
 a{color:red}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"fields":["source"],"exit":false,"at":[{"type":"Declaration","do":"insert","args":["before","x:1"]}]}}: code
+
+```
+a{x:1;color:red}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"fields":["source"],"exit":false,"at":[{"type":"Declaration","do":"insert","args":["before","x:1"]}]}}: visits
+
+```
+Declaration[2,11] source="color:red" !insert
+Declaration[12,15] source="x:1"
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","on":"exit","do":"remove"}]}}: visits
+
+```
+QualifiedRule[0,12]
+/QualifiedRule !remove
+```
+
+## prints {"visit":{"types":["Declaration","QualifiedRule"],"fields":["source"],"exit":false,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: visits
+
+```
+QualifiedRule[0,12] source="a{color:red}" !skipChildren
+```

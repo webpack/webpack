@@ -1,0 +1,23 @@
+[
+	{
+		"edits": [
+			[
+				23,
+				23,
+				"REF._"
+			]
+		],
+		"why": "a reference put in place of an arrow's body"
+	},
+	{
+		"edits": [
+			[
+				15,
+				17,
+				"= ("
+			]
+		],
+		"refused": true,
+		"why": "a scope opening inside an edit's text"
+	}
+]

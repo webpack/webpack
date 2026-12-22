@@ -25,3 +25,10 @@ a(b);
 ```
 a ( b )
 ```
+
+## prints {"mode":"minify","inlinesNames":true,"map":true}: map
+
+```
+1:0 a( <- 1:0 a
+1:2 b); <- 1:4 b
+```

@@ -31,3 +31,21 @@ Document[0,177]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><metadata><link xmlns="http://www.w3.org/1999/xhtml" rel="help" href="a.html"/></metadata><style>g { fill: red }</style></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","removeSvgMetadata":true,"transforms":{"comments":"all"},"renderEmbeddedSource":{"name":"answers","options":{"css":"g{fill:red}"}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><!--keep--><style>g{fill:red}</style></svg>
+```
+
+## prints {"xml":true,"mode":"minify","removeSvgMetadata":true,"transforms":{"comments":"all"},"renderEmbeddedSource":"offers"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><!--keep--><style>g { fill: red }</style></svg>
+```
+
+## prints {"xml":true,"mode":"minify","removeSvgMetadata":true,"transforms":{"comments":"all"},"renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"g { fill: red }"
+```

@@ -39,3 +39,9 @@ var x=1;console.log(x);
 var x = 1; console.log(x);
 
 ```
+
+## prints {"print":"jsMinify","minimizer":{"asset":"a.js","extractComments":false}}: code
+
+```
+var x=1;console.log(x);
+```

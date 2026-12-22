@@ -52,3 +52,9 @@ while (
 	work();
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+for(;tick(),ready();)work();
+```

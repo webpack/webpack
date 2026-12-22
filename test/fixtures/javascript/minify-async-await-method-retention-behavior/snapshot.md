@@ -160,3 +160,27 @@ promise.then(function (result) {
 });
 
 ```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var events=[],value={then(resolve){events.push(`then`),resolve(7)}};events.push(`before`);var promise={async p(input){return events.push(`enter`),await input}}.p(value);events.push(`after`),promise.then(function(result){events.push(`resolve:`+result),console.log(events.join(`,`))});
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var events=[],value={then(resolve){events.push(`then`),resolve(7)}};events.push(`before`);var promise={async p(input){return events.push(`enter`),await input}}.p(value);events.push(`after`),promise.then(function(result){events.push(`resolve:`+result),console.log(events.join(`,`))});
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var events=[],value={then(resolve){events.push(`then`),resolve(7)}};events.push(`before`);var promise=(async input=>(events.push(`enter`),await input))(value);events.push(`after`),promise.then(result=>{events.push(`resolve:`+result),console.log(events.join(`,`))});
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var events=[],value={then(resolve){events.push(`then`),resolve(7)}};events.push(`before`);var promise=(async input=>(events.push(`enter`),await input))(value);events.push(`after`),promise.then(result=>{events.push(`resolve:`+result),console.log(events.join(`,`))});
+```

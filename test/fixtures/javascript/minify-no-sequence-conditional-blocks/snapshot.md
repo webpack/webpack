@@ -175,3 +175,15 @@ try {
 guarded(false);
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"sequences":false,"pure_conversions":false},"mangle":false,"format":{"braces":true,"ecma":2020}}: code
+
+```
+function run(test){if(test)console.log(`then`),console.log(`tail`);else console.log(`else`)}run(!0);run(!1);function guarded(test){if(test){console.log(`before class`);(class extends missingConstructor{static value})}else console.log(`after class`)}try{guarded(!0)}catch(error){console.log(error.name)}guarded(!1);
+```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"sequences":false,"pure_conversions":false},"mangle":true,"format":{"braces":true,"ecma":2020}}: code
+
+```
+function e(e){if(e)console.log(`then`),console.log(`tail`);else console.log(`else`)}e(!0);e(!1);function o(e){if(e){console.log(`before class`);(class extends missingConstructor{static value})}else console.log(`after class`)}try{o(!0)}catch(e){console.log(e.name)}o(!1);
+```

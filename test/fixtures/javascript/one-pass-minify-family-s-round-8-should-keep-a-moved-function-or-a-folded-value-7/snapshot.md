@@ -46,3 +46,9 @@ function g(a,b){var r=a+b;throw[r][0]}
 ```
 function g(a,b){var r=a+b;throw[r][0]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function g(a,b){throw a+b}
+```

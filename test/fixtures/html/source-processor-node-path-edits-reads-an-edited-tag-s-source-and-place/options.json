@@ -1,0 +1,26 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"name": "b",
+					"do": "setValue",
+					"args": [
+						"y",
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

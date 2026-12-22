@@ -31,3 +31,15 @@ warning[3,4]:missing-semicolon-after-character-reference warning[0,3]:control-ch
 ```
 &#1f
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"\u0001f","map":[0,3,4]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"\u0001f","map":[0,3,4]}
+```

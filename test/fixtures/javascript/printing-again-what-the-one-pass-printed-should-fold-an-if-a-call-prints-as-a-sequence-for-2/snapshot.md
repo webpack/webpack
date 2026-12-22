@@ -62,3 +62,9 @@ else if ((h(), 1)) x(), y();
 else z();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g(),x(),y(),a?k():(h(),x(),y());
+```

@@ -1,0 +1,27 @@
+[
+	{
+		"edits": [
+			[
+				29,
+				28,
+				"(/* unused pure expression or super */ null && ("
+			],
+			[
+				36,
+				35,
+				"))"
+			],
+			[
+				43,
+				42,
+				"(/* unused pure expression or super */ null && ("
+			],
+			[
+				44,
+				43,
+				"))"
+			]
+		],
+		"why": "an unused pure field value wrapped"
+	}
+]

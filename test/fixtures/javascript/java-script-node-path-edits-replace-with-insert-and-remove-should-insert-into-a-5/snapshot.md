@@ -31,3 +31,15 @@ if(a)b;
 ```
 if(a)b;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"insert","args":[{"Field":"alternate"},"c"]}]}}: code
+
+```
+if(a)b;else c;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"insert","args":[{"Field":"alternate"},"c"]}]}}: visits
+
+```
+IfStatement[0,7] !insert
+```

@@ -82,3 +82,15 @@ var events=[];if(events.push(`test`),0)var a,c;console.log(typeof a,typeof c,eve
 var events=[];if((events.push("test"),false)){if(unknown()){var{a,b:c}=bad()}}console.log(typeof a,typeof c,events.join("|"));
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+var events=[];if(events.push("test"),0)var a,c;console.log(typeof a,typeof c,events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var e=[];if(e.push("test"),0)var n,o;console.log(typeof n,typeof o,e.join("|"));
+```

@@ -74,3 +74,35 @@ function f10(x){return 8}function f11(x){var b=3;return 5+--b}
         function f11(x) { var a = 5, b = 3; return a += --b; }
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"dead_code":true,"unused":true},"mangle":false,"module":false}: code
+
+```
+function f10(x){return 8}function f11(x){var b=3;return 5+--b}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"dead_code":true,"unused":true},"mangle":false,"module":false,"map":true}: code
+
+```
+function f10(x){return 8}function f11(x){var b=3;return 5+--b}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"dead_code":true,"unused":true},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 function  <- 2:8
+1:9 f10( <- 2:17 f10
+1:13 x){ <- 2:21 x
+1:16 return  <- 2:44
+1:23 8} <- 2:51
+1:25 function  <- 3:8
+1:34 f11( <- 3:17 f11
+1:38 x){ <- 3:21 x
+1:41 var  <- 3:26
+1:45 b= <- 3:37 b
+1:47 3; <- 3:41
+1:49 return  <- 3:44
+1:56 5+ <- 3:34
+1:58 -- <- 3:56
+1:60 b} <- 3:58 b
+```

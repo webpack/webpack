@@ -40,3 +40,9 @@ f(`${(g(),1)&&c}`);
 f(`${(g(), 1) && c}`);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+f(`${g(),c}`);
+```

@@ -32,3 +32,15 @@ a:for(;;)break a;
 ```
 a:for(;;)break a;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BreakStatement"],"exit":false,"at":[{"type":"BreakStatement","do":"replace","with":"continue a"}]}}: code
+
+```
+a:for(;;)continue a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BreakStatement"],"exit":false,"at":[{"type":"BreakStatement","do":"replace","with":"continue a"}]}}: visits
+
+```
+BreakStatement[9,17] !replace
+```

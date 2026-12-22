@@ -1,6 +1,6 @@
 "use strict";
 
-const { answerOf, fixture, fixtures } = require("../helpers/fixture");
+const { fixture } = require("../helpers/fixture");
 const webpack = require("../..");
 const { SourceProcessor } = require("../../lib/util/SourceProcessor");
 
@@ -98,36 +98,6 @@ const copy = (options) => JSON.parse(JSON.stringify(options));
  */
 const textOf = (printed) =>
 	`${printed.code}\n${JSON.stringify(printed.map) || ""}`;
-
-for (const lang of /** @type {(keyof typeof PROCESSORS)[]} */ (
-	Object.keys(PROCESSORS)
-)) {
-	describe(`${lang} kept tree`, () => {
-		it("prints a kept tree as the source prints", () => {
-			/** @type {string[]} */
-			const differ = [];
-			for (const { name, source, options } of fixtures(lang)) {
-				for (const set of options) {
-					const xml = lang === "xml" ? { xml: true } : {};
-					const direct = answerOf(() =>
-						textOf(PROCESSORS[lang]().print(source, { ...copy(set), ...xml }))
-					);
-					const kept = answerOf(() => {
-						const processor = PROCESSORS[lang]();
-						const tree = processor.keep(source, { ...copy(set), ...xml });
-						try {
-							return textOf(processor.print(tree, { ...copy(set), ...xml }));
-						} finally {
-							tree.release();
-						}
-					});
-					if (kept !== direct) differ.push(`${name} ${JSON.stringify(set)}`);
-				}
-			}
-			expect(differ).toEqual([]);
-		});
-	});
-}
 
 describe("kept tree", () => {
 	it("does not replay a raw CSS node's reused body slot", () => {

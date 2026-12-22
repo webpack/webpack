@@ -104,3 +104,15 @@ for (var flag of [false, true]) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true},"mangle":false,"ecma":2020,"format":{"comments":false}}: code
+
+```
+function*values(flag){return flag?void(yield`left`):void(yield`right`)}for(var flag of[!1,!0]){var iterator=values(flag);console.log(JSON.stringify(iterator.next()));console.log(JSON.stringify(iterator.next(`resume`)))}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true},"mangle":false,"ecma":2020,"format":{"comments":false,"ecma":2020}}: code
+
+```
+function*values(flag){return flag?void(yield`left`):void(yield`right`)}for(var flag of[!1,!0]){var iterator=values(flag);console.log(JSON.stringify(iterator.next()));console.log(JSON.stringify(iterator.next(`resume`)))}
+```
