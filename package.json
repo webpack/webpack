@@ -291,7 +291,7 @@
     "three": "^0.187.0",
     "tinybench": "^6.0.1",
     "toml": "^5.0.0",
-    "ts-loader": "^9.6.0",
+    "ts-loader": "^10.0.0",
     "typescript": "^7.1.2",
     "typescript-eslint": "^8.70.0",
     "typescript6": "npm:typescript@~6.0.3",

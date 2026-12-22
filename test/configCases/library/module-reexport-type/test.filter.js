@@ -1,5 +1,5 @@
 "use strict";
 
-const supportsOptionalChaining = require("../../../helpers/supportsOptionalChaining");
+const supportsTsLoader = require("../../../helpers/supportsTsLoader");
 
-module.exports = () => supportsOptionalChaining();
+module.exports = () => supportsTsLoader();

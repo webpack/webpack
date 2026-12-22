@@ -52,6 +52,10 @@ const config = {
 		"<rootDir>/.eslintcache"
 	],
 	transformIgnorePatterns: ["<rootDir>"],
+	// ES modules `ts-loader` loads with `require`
+	moduleNameMapper: {
+		"^typescript/(sync|fs)$": "<rootDir>/test/harness/typescript/$1.js"
+	},
 	coverageDirectory: "<rootDir>/coverage",
 	coveragePathIgnorePatterns: [
 		"\\.runtime\\.js$",

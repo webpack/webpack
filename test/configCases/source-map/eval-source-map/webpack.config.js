@@ -1,8 +1,30 @@
 "use strict";
 
+const supportsTsLoader = require("../../../helpers/supportsTsLoader");
+
 /** @import { Configuration } from "../../../../" */
 
 const devtool = "eval-source-map";
+
+/** @type {Configuration} */
+const typescriptConfig = {
+	entry: "./index.ts?foo=bar",
+	devtool,
+	optimization: {
+		moduleIds: "named"
+	},
+	module: {
+		rules: [
+			{
+				test: /\.ts$/,
+				loader: "ts-loader",
+				options: {
+					transpileOnly: true
+				}
+			}
+		]
+	}
+};
 
 /** @type {Configuration[]} */
 module.exports = [
@@ -66,24 +88,5 @@ module.exports = [
 			moduleIds: "named"
 		}
 	},
-	{
-		entry: "./index.ts?foo=bar",
-		devtool,
-		optimization: {
-			moduleIds: "named"
-		},
-		module: {
-			rules: [
-				{
-					test: /\.ts$/,
-					loader: "ts-loader",
-					options: {
-						// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
-						compiler: "typescript6",
-						transpileOnly: true
-					}
-				}
-			]
-		}
-	}
+	...(supportsTsLoader() ? [typescriptConfig] : [])
 ];

@@ -22,6 +22,9 @@ class CustomEnvironment extends NodeEnvironment {
 		if (typeof this.global.gc !== "function" && Bun) {
 			this.global.gc = () => Bun.gc(true);
 		}
+		// `ts-loader` loads TypeScript's ES modules with `require`, which Jest can't
+		// before Node.js 24.9: `test/harness/typescript/` calls this one instead.
+		this.global.__REQUIRE_TYPESCRIPT__ = (request) => require(request);
 	}
 
 	// Workaround for `Symbol('JEST_STATE_SYMBOL')`
