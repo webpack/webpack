@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce JavaScript minifier allocations and speed up analysis and printing.
+Reduce JavaScript minifier allocations, tree walks and repeated type checks.
