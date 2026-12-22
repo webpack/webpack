@@ -515,4 +515,48 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 			}, 300);
 		});
 	}, 10000);
+
+	it("should pass an error to a report whose build the watching closes", (done) => {
+		const { compiler, context } = createCompiler(
+			"invalidate-close-during-build",
+			{
+				"index.js": 'module.exports = require("./a");',
+				"a.js": 'module.exports = "a-before";'
+			}
+		);
+		let reported = false;
+		/** @type {Error | null | undefined} */
+		let reportError;
+		compiler.hooks.afterCompile.tap("Test", () => {
+			if (!reported) return;
+			reported = false;
+			watchingOf(compiler).close(() => {
+				try {
+					expect(reportError && reportError.message).toBe(
+						"Watching was closed before the reported files were built"
+					);
+				} catch (error) {
+					return done(/** @type {Error} */ (error));
+				}
+				done();
+			});
+		});
+		let started = false;
+		compiler.watch({ aggregateTimeout: 50 }, () => {
+			if (started) return;
+			started = true;
+			setTimeout(() => {
+				const file = path.join(context, "a.js");
+				fs.writeFileSync(file, 'module.exports = "a-after";');
+				reported = true;
+				watchingOf(compiler).invalidateWithChangesAndRemovals(
+					new Set([file]),
+					undefined,
+					(err) => {
+						reportError = err;
+					}
+				);
+			}, 300);
+		});
+	}, 10000);
 });
