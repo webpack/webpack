@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reuse the module graph on watch rebuilds of builds with side-effect-free modules.
+Reuse the module graph in watch rebuilds with side-effect-free modules.
