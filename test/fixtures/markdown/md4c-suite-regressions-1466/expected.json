@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].type: \"text\" !== \"link\"",
+    "why": "known bug: an opening bracket in a nested image's destination or title breaks the outer link or image."
+  }
+]

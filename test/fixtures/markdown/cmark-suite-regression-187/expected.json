@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].children[0].value: \"<script>\" !== \"<script>\\n\"",
+    "why": "HTML ended by its container has no trailing line ending, as in commonmark.js; micromark keeps one."
+  }
+]
