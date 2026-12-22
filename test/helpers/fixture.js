@@ -466,7 +466,7 @@ const snapshotOfPieces = (source, writeAll) => {
 /** @import { RawSourceMap } from "webpack-sources" */
 /** @import { TreeValue } from "../../lib/javascript/syntax-parser.js" */
 /** @import { ExtractCommentsOption as ExtractComments } from "../../lib/javascript/js-minify.js" */
-/** @import { SourceMap } from "../../lib/util/SourceProcessor.js" */
+/** @import { KeptTree, SourceMap } from "../../lib/util/SourceProcessor.js" */
 
 /**
  * What a print set's `minimizer` hands the minimizer beside the source.
@@ -1671,6 +1671,76 @@ const printOptions = (given) => {
 	return { options, log: records ? log : undefined };
 };
 
+/** @typedef {{ code: string, map: SourceMap | undefined }} PrintedFixture */
+
+/**
+ * A language's `SourceProcessor` as `printFixture` calls it.
+ * @typedef {object} FixtureProcessor
+ * @property {(source: string, options: PrintOptions) => PrintedFixture} print prints the source
+ * @property {(source: string, options: PrintOptions & { tree: true }) => { tree: KeptTree }} keep keeps the source's tree
+ * @property {(tree: KeptTree, options: PrintOptions) => PrintedFixture} reprint prints a kept tree
+ */
+
+/**
+ * Prints a fixture from its source and again from its kept tree, which owes
+ * the same code and source map.
+ * @param {() => FixtureProcessor} create makes a fresh processor
+ * @param {string} source the fixture's source
+ * @param {PrintOptionSet} set the option set
+ * @returns {{ code: () => string, log: string[] | undefined, direct: string, kept: string }} the source's print, thrown again where it threw, what its renderer was offered, and both prints as text
+ */
+const printFixture = (create, source, set) => {
+	const { options, log } = printOptions(set);
+	/** @type {PrintedFixture | undefined} */
+	let printed;
+	/** @type {ThrownValue} */
+	let error;
+	/**
+	 * @param {PrintedFixture} result a print
+	 * @returns {string} its code and source map
+	 */
+	const textOf = ({ code, map }) => `${code}\n${JSON.stringify(map) || ""}`;
+	const direct = answerOf(() => {
+		try {
+			printed = create().print(source, options);
+		} catch (err) {
+			error = err;
+			throw err;
+		}
+		return textOf(printed);
+	});
+	// A copy print reads the source's own text, so it takes no kept tree. A
+	// fixture's `compile.json` can ask for one, which `PrintOptionSet` leaves out.
+	/** @type {string} */
+	const mode = set.mode;
+	const kept =
+		mode === "copy"
+			? direct
+			: answerOf(() => {
+					const processor = create();
+					// Fresh options each time: a compressing print writes to its `format`, and
+					// a renderer's offers must stay out of the first print's log.
+					const { tree } = processor.keep(source, {
+						...printOptions(set).options,
+						tree: true
+					});
+					try {
+						return textOf(processor.reprint(tree, printOptions(set).options));
+					} finally {
+						tree.release();
+					}
+				});
+	return {
+		code: () => {
+			if (printed === undefined) throw error;
+			return printed.code;
+		},
+		log,
+		direct,
+		kept
+	};
+};
+
 /** @type {["warnings", "errors", "extractedComments"]} */
 const REPORTED = ["warnings", "errors", "extractedComments"];
 
@@ -2226,6 +2296,7 @@ module.exports = {
 	isStackOverflow,
 	markupTokenLine,
 	parseSnapshotFile,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,

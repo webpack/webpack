@@ -6,9 +6,9 @@
 "use strict";
 
 // The relations every syntax's parser and printer are held to with no other
-// tool to compare against: idempotence, spans, slices, purity, cut inputs,
-// notices, meaning and scaling. The unit tests and the comparison sweeps
-// read them here.
+// tool to compare against: idempotence, spans, slices, purity, numbering, cut
+// inputs, notices, meaning and scaling. The unit tests and the comparison
+// sweeps read them here.
 
 const { createHash } = require("crypto");
 const fs = require("fs");
@@ -491,6 +491,121 @@ const purityRelation = (sources) => {
 };
 
 /**
+ * The part of a node's accessor its numbering is read from.
+ * @typedef {{ type: () => number, start: () => number, end: () => number, ordinal: () => number }} NumberedPath
+ */
+
+/**
+ * One run of a syntax's processor, handing `visit` every node of the `types`.
+ * @template {object} T
+ * @typedef {(types: number[], visit: (path: NumberedPath) => void, options: T) => void} NumberedRun
+ */
+
+/**
+ * Whether `ordinal()` names one node, and the same one in every run: no two
+ * nodes of a walk or a print share a number, and a second walk that leaves the
+ * comments out, or skips the same types, numbers what it visits alike.
+ * @template {object} T
+ * @param {object} options what to hold to the relation
+ * @param {NumberedRun<T>} options.walk walks the source
+ * @param {NumberedRun<{ mode: "beautify" | "minify" }>} options.print prints the source
+ * @param {Record<string, number | string>} options.types the syntax's node types by name
+ * @param {T[]} options.walks the options of each walk to repeat
+ * @returns {Report[]} what is numbered twice or differently
+ */
+const numberingRelation = ({ walk, print, types, walks }) => {
+	/** @type {Report[]} */
+	const reports = [];
+	/** @type {Set<number>} */
+	const every = new Set();
+	/** @type {Set<number>} */
+	const comments = new Set();
+	for (const [name, type] of Object.entries(types)) {
+		if (typeof type !== "number") continue;
+		every.add(type);
+		if (/Comment/.test(name)) comments.add(type);
+	}
+	/**
+	 * @template {object} O
+	 * @param {NumberedRun<O>} run the walk or the print
+	 * @param {O} options the run's options
+	 * @param {number[]} visited the node types it visits
+	 * @returns {Map<number, { type: number, text: string }> | null} its nodes by number, null where the parser refuses the source
+	 */
+	const nodesOf = (run, options, visited) => {
+		/** @type {Map<number, { type: number, text: string }>} */
+		const nodes = new Map();
+		/** @type {string[]} */
+		const twice = [];
+		try {
+			run(
+				visited,
+				(path) => {
+					const ordinal = path.ordinal();
+					const type = path.type();
+					const text = `${type}:${path.start()}-${path.end()}`;
+					const other = nodes.get(ordinal);
+					if (other !== undefined) {
+						twice.push(`${ordinal} is ${other.text} and ${text}`);
+					}
+					nodes.set(ordinal, { type, text });
+				},
+				options
+			);
+		} catch (err) {
+			if (err instanceof SyntaxError) return null;
+			throw err;
+		}
+		if (twice.length > 0) {
+			reports.push({
+				relation: "numbering",
+				what: `numbers ${twice.length} nodes twice under ${JSON.stringify(options)}`,
+				repro: `    ${twice[0]}`
+			});
+		}
+		return nodes;
+	};
+	for (const options of walks) {
+		const first = nodesOf(walk, options, [...every]);
+		const second = nodesOf(
+			walk,
+			options,
+			[...every].filter((type) => !comments.has(type))
+		);
+		/** @type {string | undefined} */
+		let differ;
+		if (first === null || second === null) {
+			if (first !== second) differ = "only one of two walks is refused";
+		} else {
+			let left = second.size;
+			for (const [ordinal, { type, text }] of first) {
+				if (comments.has(type)) continue;
+				left--;
+				const other = second.get(ordinal);
+				if (other !== undefined && other.text === text) continue;
+				differ = `${ordinal} is ${text}, then ${other && other.text}`;
+				break;
+			}
+			if (differ === undefined && left !== 0) {
+				differ = `the second walk visits ${left} more`;
+			}
+		}
+		if (differ !== undefined) {
+			reports.push({
+				relation: "numbering",
+				what: `numbers a node differently without comments under ${JSON.stringify(options)}`,
+				repro: `    ${differ}`
+			});
+		}
+	}
+	// A print builds nodes to print that a walk drops, so each mode is run too.
+	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+		nodesOf(print, { mode }, [...every]);
+	}
+	return reports;
+};
+
+/**
  * Whether a print keeps every notice its source carries: a comment the
  * language's minifier is bound to keep, a license or one a browser or server
  * reads. They are counted, as a print may move one.
@@ -739,6 +854,7 @@ module.exports = {
 	idempotence,
 	meaningRelation,
 	noticeRelation,
+	numberingRelation,
 	oneLine,
 	pathSpanWalk,
 	purityRelation,
