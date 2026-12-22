@@ -9,7 +9,8 @@ const { fixture } = require("../../helpers/fixture");
 // cspell:ignore noembed noframes optgroup
 // cspell:ignore bgsound doctypehtml iewport abcb axxb viewbox
 
-/** @import { HtmlNodeRef, HtmlAttribute } from "../../../lib/html/syntax-parser" */
+/** @import { HtmlNodeRef, HtmlAttribute, HtmlPath } from "../../../lib/html/syntax-parser" */
+/** @import { HtmlProcessOptions, HtmlPrintOptions } from "../../../lib/html/syntax-printer" */
 
 const { execFileSync } = require("child_process");
 const {
@@ -740,21 +741,24 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 			"html",
 			"parse-html-source-processor-walks-template-content-as-a-document-fragment"
 		);
-		let replace = false;
-		const processor = new Processor(
-			htmlSyntax.parser.grammar,
-			(path, writer) => {
-				const text = printer(path, writer);
-				if (path.type() !== NodeType.Text) return text;
-				writer.printedDocument(
-					path.node,
-					text,
-					group(["first", line, "second"])
-				);
-				return replace ? "replaced" : text;
-			},
-			undefined,
-			A
+		/** @typedef {Processor<HtmlPath, HtmlNodeRef, string, HtmlProcessOptions, HtmlPrintOptions>} TestProcessor */
+		let replaceChild = false;
+		let replaceParent = false;
+		let document = group(["first", line, "second"]);
+		const processor = /** @type {TestProcessor} */ (
+			new Processor(
+				htmlSyntax.parser.grammar,
+				(path, writer) => {
+					const text = printer(path, writer);
+					if (path.type() !== NodeType.Text) {
+						return replaceParent ? text.replace(">x<", ">updated<") : text;
+					}
+					writer.printedDocument(path.node, text, document);
+					return replaceChild ? "replaced" : text;
+				},
+				undefined,
+				A
+			)
 		);
 		expect(processor.process(source, { mode: "beautify" }).code).toContain(
 			"first second"
@@ -769,10 +773,19 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 		expect(processor.process(streamed, { mode: "beautify" }).code).toContain(
 			"first second"
 		);
-		replace = true;
+		replaceChild = true;
 		expect(processor.process(source, { mode: "beautify" }).code).toContain(
 			"replaced"
 		);
+		// The enclosing printer must see the serialized child in either layout.
+		replaceChild = false;
+		replaceParent = true;
+		for (const layout of [document, "first second"]) {
+			document = layout;
+			expect(processor.process(source, { mode: "beautify" }).code).toContain(
+				">updated<"
+			);
+		}
 	});
 
 	describe("a fragment", () => {});
@@ -933,8 +946,6 @@ describe("htmlMinify — what a second reader sees", () => {
 });
 
 describe("SourceProcessor — node path edits", () => {
-	/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
-
 	/**
 	 * @param {string} source the markup
 	 * @param {Record<number, ((path: HtmlPath) => void) | { enter?: (path: HtmlPath) => void, exit?: (path: HtmlPath) => void }>} visitors the visitors
