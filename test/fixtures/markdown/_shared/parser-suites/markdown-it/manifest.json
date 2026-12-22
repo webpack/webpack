@@ -1,0 +1,426 @@
+{
+  "repository": "https://github.com/markdown-it/markdown-it",
+  "commit": "eafcdc02e8ec3a3078164285a2e47d66465206c3",
+  "fixtures": [
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 2,
+      "fixture": "markdown-it-suite-commonmark-extras-2",
+      "sha256": "9e71dbf76207ae2935578daaf06eaf38f2b196a1abe8626a7508795f646352fc"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 16,
+      "fixture": "markdown-it-suite-commonmark-extras-16",
+      "sha256": "62ef9c749a15b675525db9030ba1843c319bcc3e31b8289508ffda8027a1e726"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 53,
+      "fixture": "markdown-it-suite-commonmark-extras-53",
+      "sha256": "4701c58ac37d6d4fcb377892b3ff35a4cb8acbdb46849d66c8ba96cdc786d9f8"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 67,
+      "fixture": "markdown-it-suite-commonmark-extras-67",
+      "sha256": "37351e323760f670bd95e3644f0b572d412fe9dcc93e18b291f87355707d0a81"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 88,
+      "fixture": "markdown-it-suite-commonmark-extras-88",
+      "sha256": "fca477a2d0d6db2b021a536c74da82b7788ff71b55e662042334952a61c46950"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 96,
+      "fixture": "markdown-it-suite-commonmark-extras-96",
+      "sha256": "f0c9c07c09b5a01f49602ac1df51e07152c3e7d8ebf1f296bbceea9c55f757c4"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 116,
+      "fixture": "markdown-it-suite-commonmark-extras-116",
+      "sha256": "e510df63ee3cb523acb5fcf7f27f9076b7de087883d5ecc21ac059c94d170bee"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 148,
+      "fixture": "markdown-it-suite-commonmark-extras-148",
+      "sha256": "3fec1a3e0c5551e0730f13ac88810e0c37bf1dd909ad687db16705ea0e0e232d"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 155,
+      "fixture": "markdown-it-suite-commonmark-extras-155",
+      "sha256": "6532cbc591736637e8b4f2a51d32a4ef23344c1d30dcd367bcf18c460670ed6a"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 172,
+      "fixture": "markdown-it-suite-commonmark-extras-172",
+      "sha256": "741a0ab1c0b46ac7630a3022323820f1876bf738c74aa03db470f25da42d8220"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 204,
+      "fixture": "markdown-it-suite-commonmark-extras-204",
+      "sha256": "d747d205076fff2f7c8be80ec17fb1ba1c60b2ff7886c2dea5ea7252bce79f10"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 305,
+      "fixture": "markdown-it-suite-commonmark-extras-305",
+      "sha256": "e2e1f560de848285f2b7427e38a842a887c4e753b713e19e461d57193b5331c9"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 333,
+      "fixture": "markdown-it-suite-commonmark-extras-333",
+      "sha256": "3c696397208905fbf85fa2ac1e3eb5f34b33c335051847d8705560752a13d5bb"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 370,
+      "fixture": "markdown-it-suite-commonmark-extras-370",
+      "sha256": "ce222c9f78b0db9d54da74c963252c6c24290af47bd96fb2b360da3dca9c8b2e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 378,
+      "fixture": "markdown-it-suite-commonmark-extras-378",
+      "sha256": "c348f379e30f961f6ef2bd444f8d2955b8ddc6526300a3f9dfe73ff6ee2806ea"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 402,
+      "fixture": "markdown-it-suite-commonmark-extras-402",
+      "sha256": "19ec48bede16cb44b495d340c96d4bfdcbbae2765cba879a5241aeb8bb811f51"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 410,
+      "fixture": "markdown-it-suite-commonmark-extras-410",
+      "sha256": "95d05d6146599afa48642ec825ad3e889a91f9bdc6d33d667c253250b8168122"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 426,
+      "fixture": "markdown-it-suite-commonmark-extras-426",
+      "sha256": "eacdb027a35c3bf78a8436cf071576ab3334910655371148af19aac91d5a337a"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 461,
+      "fixture": "markdown-it-suite-commonmark-extras-461",
+      "sha256": "c8586c991d307af5fb47c95aad5ae48bd4d18dbbe267291e5ef749eb1c862dd3"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 486,
+      "fixture": "markdown-it-suite-commonmark-extras-486",
+      "sha256": "354286a43e257ce6037792824f8cb7a6468b8ad3ffb4c3314f86502fdd54743f"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 538,
+      "fixture": "markdown-it-suite-commonmark-extras-538",
+      "sha256": "3a4abb91ed5f2389a626874590512f5bac42b1b4b0d0a3746dbb1286e105cb17"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 550,
+      "fixture": "markdown-it-suite-commonmark-extras-550",
+      "sha256": "2a1b56245b8fa6abb8c325d6b14652898aa6fbb430cf69edd55063f51106e155"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 561,
+      "fixture": "markdown-it-suite-commonmark-extras-561",
+      "sha256": "1e1d69cf9bb224cf0092dffb709002c12e52c1371470f6d7042f2e21f60df80e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 571,
+      "fixture": "markdown-it-suite-commonmark-extras-571",
+      "sha256": "bde0537c9dff9a6ee36456f21afbe2d1169fce350d5b0967b00d09f1440c1801"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 583,
+      "fixture": "markdown-it-suite-commonmark-extras-583",
+      "sha256": "05228a4213b51d8b58f57d2b85575ccc6ba4ce06e29f2f5926e1ef69f5bfa09c"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 595,
+      "fixture": "markdown-it-suite-commonmark-extras-595",
+      "sha256": "62fb676cc8a279fdd1fc2502bc3e99f97338976469dfcf85779f97701a9fcf93"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 618,
+      "fixture": "markdown-it-suite-commonmark-extras-618",
+      "sha256": "b05119d562cc961eec9cb6fa4ddf6a89ece03ae99346eb7c199e5e69ef25f14f"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 627,
+      "fixture": "markdown-it-suite-commonmark-extras-627",
+      "sha256": "22a59db7165c0268bce16881c013603d5f1383047ba2d0820ee07b0316f5bc0e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 730,
+      "fixture": "markdown-it-suite-commonmark-extras-730",
+      "sha256": "b4e4856e23b090a3e517488a985d25efe5048013a46cdadbf7f50143a5f7d6f6"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 770,
+      "fixture": "markdown-it-suite-commonmark-extras-770",
+      "sha256": "413231df091ed8aecad807c65d35ba87ade3c0315dd249c9ae6a117eb671a291"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 809,
+      "fixture": "markdown-it-suite-commonmark-extras-809",
+      "sha256": "65f46cf016677931c4fdc362cd6bb614eda19723488aca24afccd32b2aca0008"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 842,
+      "fixture": "markdown-it-suite-commonmark-extras-842",
+      "sha256": "1a8e89e13c44421be7b9ba16248b3e8c222e87512a89e82cd40598181543d232"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 860,
+      "fixture": "markdown-it-suite-commonmark-extras-860",
+      "sha256": "d3deb6a4a818319b550986fefc5ef9f0c22e0a2facdbabd94f39de8db6df36f8"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 869,
+      "fixture": "markdown-it-suite-commonmark-extras-869",
+      "sha256": "204bf24f19f41c40e28da442f3ad3deeca18cc5a815dd6d931b7c101dc4d6a25"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 878,
+      "fixture": "markdown-it-suite-commonmark-extras-878",
+      "sha256": "9b374a1aa8f6c5111aa32d9e30f9012f90f1401f1d92b0468c221f98fe353938"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 886,
+      "fixture": "markdown-it-suite-commonmark-extras-886",
+      "sha256": "8edfbc78b592e4fd3e369f150661266268fe7ae46e96a9faf57c5f38a5829c6e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 908,
+      "fixture": "markdown-it-suite-commonmark-extras-908",
+      "sha256": "f8d780d0dc864860ae0db10b96f07e2e6f275411b01ed418b6a3a6f22a25f169"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 922,
+      "fixture": "markdown-it-suite-commonmark-extras-922",
+      "sha256": "a94d993c5888684cde7b0a90a2a8fc3150302b47bb9d1ebe2dd93806644e1422"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 944,
+      "fixture": "markdown-it-suite-commonmark-extras-944",
+      "sha256": "9abc59333ceff3986ecd83c8303cff8416174f6bdef83823a55170ba32403970"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 968,
+      "fixture": "markdown-it-suite-commonmark-extras-968",
+      "sha256": "5c001b50889ddaef5fed6576f63a256877f48d87fca0a6dc463e97e4c1a44f0e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1023,
+      "fixture": "markdown-it-suite-commonmark-extras-1023",
+      "sha256": "c421127a478413c32daa0963ff17cbd69bab257231df01ef72cab2148ae54cf2"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1030,
+      "fixture": "markdown-it-suite-commonmark-extras-1030",
+      "sha256": "bbc06e1904161b72d5f8f12a44243bb4eef460bfe9c51969684c7f3b4dcac6cd"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1046,
+      "fixture": "markdown-it-suite-commonmark-extras-1046",
+      "sha256": "be7c045ff6ab14cc8791eaecb8fa3b8d15a7b79f64ffae998812a2d3fed68850"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1069,
+      "fixture": "markdown-it-suite-commonmark-extras-1069",
+      "sha256": "3237e722623abd80613e26449c862af96a6513e0ec6b91ca4545a948d08841d0"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1096,
+      "fixture": "markdown-it-suite-commonmark-extras-1096",
+      "sha256": "c4e6bc125e3f0dbd53148d3e964245d252b9202cf9107ebe1483ecbe053b753e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1108,
+      "fixture": "markdown-it-suite-commonmark-extras-1108",
+      "sha256": "c16bf72d86deee6ac4a74aba68312582f17e445e2345c3848f11ca93efa7c206"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1135,
+      "fixture": "markdown-it-suite-commonmark-extras-1135",
+      "sha256": "3931a7742eafb736558a0e6aad899bcc2ca9b6d45c1d72c669e5e21f10497456"
+    },
+    {
+      "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+      "line": 1145,
+      "fixture": "markdown-it-suite-commonmark-extras-1145",
+      "sha256": "637b1c4b14a63557fe29c8ffe984713e24c983d2d14527e9a1d3b51cb9e543f9"
+    },
+    {
+      "path": "test/fixtures/markdown-it/strikethrough.txt",
+      "line": 36,
+      "fixture": "markdown-it-suite-strikethrough-36",
+      "sha256": "a5b7b50335987f26a285c856196bb6bdf5f70ee4e9fb4287a74346852da981a0"
+    },
+    {
+      "path": "test/fixtures/markdown-it/strikethrough.txt",
+      "line": 47,
+      "fixture": "markdown-it-suite-strikethrough-47",
+      "sha256": "712b979d15569ac96c8aba0f7c7f7d9b5c4ecaf27ddd996918cc3d2d0ceed3d3"
+    },
+    {
+      "path": "test/fixtures/markdown-it/strikethrough.txt",
+      "line": 58,
+      "fixture": "markdown-it-suite-strikethrough-58",
+      "sha256": "c3ebae28ba57e8e160e7031a7920b4118e17a3eb6b401e354087d1b47fc2712b"
+    },
+    {
+      "path": "test/fixtures/markdown-it/strikethrough.txt",
+      "line": 69,
+      "fixture": "markdown-it-suite-strikethrough-69",
+      "sha256": "257573dea2773873a92fef7fc7fee525b8c64b76a24fec2f3919489d2d0712a3"
+    },
+    {
+      "path": "test/fixtures/markdown-it/tables.txt",
+      "line": 277,
+      "fixture": "markdown-it-suite-tables-277",
+      "sha256": "5815e2aa9a91f6cba637323364c68cd61bf5b49e7055d36aef259d00c18aff94"
+    },
+    {
+      "path": "test/fixtures/markdown-it/tables.txt",
+      "line": 304,
+      "fixture": "markdown-it-suite-tables-304",
+      "sha256": "4ebfd85980adc57f550f59476df253cb0db1e1ef4ff4bc4f256749e1494e873a"
+    },
+    {
+      "path": "test/fixtures/markdown-it/tables.txt",
+      "line": 328,
+      "fixture": "markdown-it-suite-tables-328",
+      "sha256": "dbfaf56ef8b223a4107e33ed2d68a45aeedce047295e3cfe0439f38916968a91"
+    },
+    {
+      "path": "test/fixtures/markdown-it/tables.txt",
+      "line": 572,
+      "fixture": "markdown-it-suite-tables-572",
+      "sha256": "03a185e82324b4026126d3a28a7e01e7be32d07cd0072a781081237b2471981f"
+    },
+    {
+      "path": "test/fixtures/markdown-it/linkify.txt",
+      "line": 26,
+      "fixture": "markdown-it-suite-linkify-26",
+      "sha256": "12ba6e6e265436aa198430ccefc29f46e5f1078686c59aaf1452b3d010198110"
+    },
+    {
+      "path": "test/fixtures/markdown-it/linkify.txt",
+      "line": 66,
+      "fixture": "markdown-it-suite-linkify-66",
+      "sha256": "5b37d8193c2b16ebe915e755343c561ec07543665984b7d6cf2024e015e1c4f8"
+    },
+    {
+      "path": "test/fixtures/markdown-it/linkify.txt",
+      "line": 133,
+      "fixture": "markdown-it-suite-linkify-133",
+      "sha256": "3cb004c2927aaab8221c8b80a65cf3239194c2b14ab5abe1c0f499d6d1d12d20"
+    },
+    {
+      "path": "test/fixtures/markdown-it/proto.txt",
+      "line": 1,
+      "fixture": "markdown-it-suite-proto-1",
+      "sha256": "015b2e64da6543cdf5a436b43f674588bc49ea0a5f166179085cbdb22abeda75"
+    },
+    {
+      "path": "test/fixtures/markdown-it/smartquotes.txt",
+      "line": 41,
+      "fixture": "markdown-it-suite-smartquotes-41",
+      "sha256": "dd0c21913d5008b8f6e348a5b565cfe2633fe38f10f8059ed0a0e0ad4e937632"
+    },
+    {
+      "path": "test/fixtures/markdown-it/smartquotes.txt",
+      "line": 101,
+      "fixture": "markdown-it-suite-smartquotes-101",
+      "sha256": "6f1c45ac834c73eae29dd3e32c8d41022d6ffb611058994855adfc075b3bee9c"
+    },
+    {
+      "path": "test/fixtures/markdown-it/smartquotes.txt",
+      "line": 128,
+      "fixture": "markdown-it-suite-smartquotes-128",
+      "sha256": "cf7604af94456ede01ed1855b5aeb896b616a5fa31845d711e1e660acf78759b"
+    },
+    {
+      "path": "test/fixtures/markdown-it/smartquotes.txt",
+      "line": 149,
+      "fixture": "markdown-it-suite-smartquotes-149",
+      "sha256": "2758cba315ae6ed8a19b471490e501254f821c1622470f8f7a3cc9ecd17d3eb4"
+    },
+    {
+      "path": "test/fixtures/markdown-it/smartquotes.txt",
+      "line": 169,
+      "fixture": "markdown-it-suite-smartquotes-169",
+      "sha256": "1b4dae51bd4d2bee4d2e104d27e5df531793833d6b774e40d95df9c8e101c2b2"
+    },
+    {
+      "path": "test/fixtures/markdown-it/xss.txt",
+      "line": 9,
+      "fixture": "markdown-it-suite-xss-9",
+      "sha256": "88cfd5ee0309cb986792cf38b1363f5b8dcc5d133a172f23b4c4f2bbbe853c5e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/xss.txt",
+      "line": 28,
+      "fixture": "markdown-it-suite-xss-28",
+      "sha256": "858200f8620b63e7ab7d2cc83ddc216c2fc93c74d963ee61ed6c962460ebc03b"
+    },
+    {
+      "path": "test/fixtures/markdown-it/xss.txt",
+      "line": 85,
+      "fixture": "markdown-it-suite-xss-85",
+      "sha256": "012835a4fbf3b2b8545b1c0f05e0580dec0c23e461e33588f98e569a74be4e6e"
+    },
+    {
+      "path": "test/fixtures/markdown-it/fatal.txt",
+      "line": 26,
+      "fixture": "markdown-it-suite-fatal-26",
+      "sha256": "15bc0e1781efa70468dd0e6d2b4ff413ad536e511e480ce3098a5407579c61b0"
+    },
+    {
+      "path": "test/fixtures/markdown-it/fatal.txt",
+      "line": 37,
+      "fixture": "markdown-it-suite-fatal-37",
+      "sha256": "f702e11b32a60d4121edda11b1e2e0e24dda683cb05083ac5ea7336c14314322"
+    }
+  ]
+}

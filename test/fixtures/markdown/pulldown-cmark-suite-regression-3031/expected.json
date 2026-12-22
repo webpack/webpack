@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[1].value: \"<span title=\\\"\\u0000\\\">\" !== \"<span title=\\\"�\\\">\"",
+    "why": "known bug: U+0000 is kept where CommonMark replaces it with U+FFFD."
+  }
+]

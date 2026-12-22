@@ -1,0 +1,282 @@
+{
+  "repository": "https://github.com/yuin/goldmark",
+  "commit": "f882e9566eae7e6a4919d028eefe8a1c676d626f",
+  "fixtures": [
+    {
+      "path": "testdata/extra.txt",
+      "line": 15,
+      "fixture": "goldmark-suite-extra-15",
+      "sha256": "968cc2a218db120a66bd813ecf9619657b19b9daf368312b0ea0cbc736e93dc5"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 61,
+      "fixture": "goldmark-suite-extra-61",
+      "sha256": "544fca8f2d787570eaa706b3b160224d175796f04435b29b1c390bee9df3c646"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 112,
+      "fixture": "goldmark-suite-extra-112",
+      "sha256": "cb95a896530d9e15fdedad567e547820c9a0e03833f5b16b248e90bba636db4a"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 140,
+      "fixture": "goldmark-suite-extra-140",
+      "sha256": "a0eeb7de348cfd3ec291a353bb51575f1a63a6e6a284fa95e603ef3f4c59e0d6"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 149,
+      "fixture": "goldmark-suite-extra-149",
+      "sha256": "17ac5d9e3f55ba0d175e0914f1772b5e52089117ad76373124cd756915cdb64b"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 165,
+      "fixture": "goldmark-suite-extra-165",
+      "sha256": "83cc6ea54454c20f0010b988b4b482abf93c76dbf900a1a11c476f929f997664"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 200,
+      "fixture": "goldmark-suite-extra-200",
+      "sha256": "d80d0fcaaab7014580f4a2164532aea6261bc3ded2113616595477716f329176"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 222,
+      "fixture": "goldmark-suite-extra-222",
+      "sha256": "d236f746e373853adbfdc3473574a3987c5fc84b737151a31f3ec36d10805128"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 240,
+      "fixture": "goldmark-suite-extra-240",
+      "sha256": "1c8f0e88f5d9e8abb019a84b37538767dfe5c5beae13974f8d042a70604c7350"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 279,
+      "fixture": "goldmark-suite-extra-279",
+      "sha256": "d8e45f7acacc19efdcb36a2663de5df04f5f6ea86becd4c9134b542ec16500a1"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 328,
+      "fixture": "goldmark-suite-extra-328",
+      "sha256": "8821ebb593351c75294bc6e5c87826ac9b0202c48b267013ab330eee969e0e60"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 349,
+      "fixture": "goldmark-suite-extra-349",
+      "sha256": "4bf8369380c2fe19309c6e4a2d85d679d7379a392b06a2e50af523bf4bc80efd"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 561,
+      "fixture": "goldmark-suite-extra-561",
+      "sha256": "1054bff4ac4169e234db804b3b97a61a0271c4716caa03564249ff7a491effd7"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 577,
+      "fixture": "goldmark-suite-extra-577",
+      "sha256": "0dabec1e117df4a5c5c82ce9378a2284f80720a90b1176e4f0a86f4dcc4d97a4"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 597,
+      "fixture": "goldmark-suite-extra-597",
+      "sha256": "e3a790341a84ad062734e3d5686bf334ea79d01444560a22f7af556b322ee1ee"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 621,
+      "fixture": "goldmark-suite-extra-621",
+      "sha256": "e4fc3aa3c34390bf9d809dc1e5882df984a1f3e956e5ed92a76ddd1f735099fc"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 656,
+      "fixture": "goldmark-suite-extra-656",
+      "sha256": "f60fe68bfc5c3a83238f27a0f115a1023c4b40538f9b41b64370d1ca1176a000"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 679,
+      "fixture": "goldmark-suite-extra-679",
+      "sha256": "7f8b4ab28854dd4618aad45e42a83c707e815b1d80efb2c1ace4d06b7db2fdfb"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 702,
+      "fixture": "goldmark-suite-extra-702",
+      "sha256": "1241bac505df75f46a24b0796965c8a402a49fc3bfa0b8e4b4922d5bc56ba821"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 710,
+      "fixture": "goldmark-suite-extra-710",
+      "sha256": "b062da3d989377fe76c49ef1a168c7ad3e20e1c02594c7e8b8f94eeb72f34e4a"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 721,
+      "fixture": "goldmark-suite-extra-721",
+      "sha256": "43998ffd9c93db24e9dedbee8d1c44477f329b042b038e86a6202b5fb67b57d7"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 786,
+      "fixture": "goldmark-suite-extra-786",
+      "sha256": "314c99ddcdf887d157a67c5c69dd586c09538f4939e3818b5023fb697d00c3af"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 793,
+      "fixture": "goldmark-suite-extra-793",
+      "sha256": "328a6b3a4bf607f922076781f8ff8a0ff0709dcdc720d3f6226e146089c35241"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 800,
+      "fixture": "goldmark-suite-extra-800",
+      "sha256": "577094a74dde9bb1f18782eb252682a44ca1bbd71bd8cd44dde34ad62905fe82"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 848,
+      "fixture": "goldmark-suite-extra-848",
+      "sha256": "72b2bb84612213d8830076982886bfbcd6c46adcde35595ed93ef97ac8eec363"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 867,
+      "fixture": "goldmark-suite-extra-867",
+      "sha256": "80ddb71dd0925d215978cfbfb36b740f5f9a7eb749144a8eda9368a990e6acdb"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 920,
+      "fixture": "goldmark-suite-extra-920",
+      "sha256": "3482c1d917f78e38dac74b02a37241e53ccb4be6eaac5955d636c4f19c143e4a"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1016,
+      "fixture": "goldmark-suite-extra-1016",
+      "sha256": "7c9660d6ad14cbc71e49e9f4762c86c516b5c5c53097214f4fada48bf256dfd7"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1023,
+      "fixture": "goldmark-suite-extra-1023",
+      "sha256": "93b81aefa5d7d856298d29de0ad137abb2b6a9980c8908a2fe5f8d075584b1b3"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1051,
+      "fixture": "goldmark-suite-extra-1051",
+      "sha256": "8c680e9a811920d2b5b3c681c427280c9a22c7e72c87ebc64594cef48930706a"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1079,
+      "fixture": "goldmark-suite-extra-1079",
+      "sha256": "249f26330dcb80486b3cef405f5adf4c6069e7df8e57667274f2f2a23898b40e"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1096,
+      "fixture": "goldmark-suite-extra-1096",
+      "sha256": "980667cbf740b182e6530101f32c6c5ee9091408b39d2d88d9b4dbbec9aad624"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1103,
+      "fixture": "goldmark-suite-extra-1103",
+      "sha256": "a60cccc93c18868b92711360de5557cfa3d832b3c22ecde7cd212b4ea36febb0"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1146,
+      "fixture": "goldmark-suite-extra-1146",
+      "sha256": "52578964e958f5e145c5291eb24812037bd8ba9f043fafd2f51e5d4aee767418"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1183,
+      "fixture": "goldmark-suite-extra-1183",
+      "sha256": "f0610066ca27977ca0cd56762c8ea2aaf23c1c2429f830c6cd4139950b63ff4b"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1219,
+      "fixture": "goldmark-suite-extra-1219",
+      "sha256": "3df52d87297f797ada5a818875a0cef940353810fb233f257b2270e86e3454aa"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1261,
+      "fixture": "goldmark-suite-extra-1261",
+      "sha256": "7f8f6f0eb3b0cc57e0eea7cff6e16432d04c8ff4a452a2c7189e9201bb9f68fa"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1307,
+      "fixture": "goldmark-suite-extra-1307",
+      "sha256": "ae35124c1ad49d91b49264ececefa7bfb353f95204befa4981e50a30470e11b7"
+    },
+    {
+      "path": "testdata/extra.txt",
+      "line": 1388,
+      "fixture": "goldmark-suite-extra-1388",
+      "sha256": "e6eaa2a5c86ecdabbb92398973bb97f352d1b5a8ae97654529dbd6f9d3772069"
+    },
+    {
+      "path": "extension/testdata/table.txt",
+      "line": 268,
+      "fixture": "goldmark-suite-table-268",
+      "sha256": "969b8040ad7e6eccee914fe0b34e2aa3efd304b5bc5d49bebe0b16f1ba55f5b8"
+    },
+    {
+      "path": "extension/testdata/table.txt",
+      "line": 284,
+      "fixture": "goldmark-suite-table-284",
+      "sha256": "b1cc8cd68f84ce165510c99d226029fc42f0bcfd2dc49631f6168ebae2dffdc4"
+    },
+    {
+      "path": "extension/testdata/footnote.txt",
+      "line": 71,
+      "fixture": "goldmark-suite-footnote-71",
+      "sha256": "062fe38b3b750c838af1a3398f4ee66f29d0d3ba67fe1ac1e40f0d782079410b"
+    },
+    {
+      "path": "extension/testdata/footnote.txt",
+      "line": 94,
+      "fixture": "goldmark-suite-footnote-94",
+      "sha256": "c9d1268cd75671bfbb0c00350312c9836a5acac19e88dd12b28ff748618285f8"
+    },
+    {
+      "path": "extension/testdata/tasklist.txt",
+      "line": 35,
+      "fixture": "goldmark-suite-tasklist-35",
+      "sha256": "88c1ad7b1b1ab1187c8e10f7216dc36f9fb64e9b0e4fe051f7fcbf18ada550ce"
+    },
+    {
+      "path": "extension/testdata/tasklist.txt",
+      "line": 45,
+      "fixture": "goldmark-suite-tasklist-45",
+      "sha256": "91233395b64b7ee4b88264cb3b51d9b9a1a86fc5091ec50e2fb2940abe79acda"
+    },
+    {
+      "path": "extension/testdata/linkify.txt",
+      "line": 256,
+      "fixture": "goldmark-suite-linkify-256",
+      "sha256": "c8860710423bb5615dfcac8782ea228b0b91807e36b70252787789760c22816b"
+    }
+  ]
+}

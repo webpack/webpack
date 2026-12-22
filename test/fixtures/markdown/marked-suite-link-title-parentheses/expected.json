@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].type: \"text\" !== \"link\"",
+    "why": "A parenthesized title refuses an unescaped opening parenthesis, as the upstream suite and commonmark.js do; micromark accepts it."
+  }
+]
