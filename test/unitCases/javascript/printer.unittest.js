@@ -133,6 +133,47 @@ const {
 } = require("../../../lib/javascript/syntax-parser");
 
 describe("JavaScript minifier printing a SyntaxTree", () => {
+	it("folds a regexp only where this engine reads its source", () => {
+		// An older engine rejects duplicate group names, so no snapshot holds both.
+		let reads = true;
+		try {
+			// eslint-disable-next-line prefer-regex-literals
+			new RegExp("(?<a>x)|(?<a>y)");
+		} catch (_err) {
+			reads = false;
+		}
+		const options = {
+			compress: { toplevel: false },
+			mangle: { toplevel: false }
+		};
+		expect(
+			minifyOnePass(
+				fixture(
+					"javascript",
+					"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-706"
+				),
+				options
+			).code
+		).toBe(
+			reads
+				? 'function f(){return"(?<a>x)|(?<a>y)"}'
+				: "function f(){return/(?<a>x)|(?<a>y)/.source}"
+		);
+		expect(
+			minifyOnePass(
+				fixture(
+					"javascript",
+					"javascript-minifier-printing-a-syntax-tree-should-fold-literals-26"
+				),
+				options
+			).code
+		).toBe(
+			reads
+				? 'function f(){return"/(?<a>x)|(?<a>y)/"}'
+				: 'function f(){return""+/(?<a>x)|(?<a>y)/}'
+		);
+	});
+
 	it("should forget what the last one-pass print found", () => {
 		const source = fixture(
 			"javascript",

@@ -36,9 +36,3 @@ function f(){return/(?<a>x)|(?<a>y)/.source}
 ```
 function f(){return/(?<a>x)|(?<a>y)/.source}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){return/(?<a>x)|(?<a>y)/.source}
-```

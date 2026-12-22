@@ -37,9 +37,3 @@ function f(){return""+/(?<a>x)|(?<a>y)/}
 function f(){return""+/(?<a>x)|(?<a>y)/}
 
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){return""+/(?<a>x)|(?<a>y)/}
-```
