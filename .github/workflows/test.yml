@@ -63,17 +63,6 @@ jobs:
           node tooling/generate-schemas.js --write
           git diff --exit-code -- schemas
 
-      # `typescript7` is TypeScript 7.1 under an alias, beside the repository's
-      # TypeScript 6; this runs before the steps below swap the latter.
-      # TODO when TypeScript 7.1 is the repository's TypeScript: remove this step
-      - name: Lint types using TypeScript 7.1
-        run: |
-          tsc=node_modules/typescript7/bin/tsc
-          node "$tsc" --version
-          for project in tsconfig.json tsconfig.types.test.json tsconfig.types.benchmark.json tsconfig.module.test.json tsconfig.hot.json; do
-            node "$tsc" -p "$project" --noEmit
-          done
-
       # `types.d.ts` against the `es2017` and `esnext` libs, on the oldest minor
       # of each supported TypeScript major and the latest release; each step
       # swaps the installed TypeScript, so 5.0 and its older `@types/node` go last

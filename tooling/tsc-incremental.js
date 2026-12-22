@@ -7,6 +7,7 @@
 
 // `lint:types*`: `tsc --incremental`, with one build-info file per installed
 // dependency set. Usage: node tooling/tsc-incremental.js <name> [tsc args...]
+// TODO when TypeScript 7.1 is the repository's TypeScript: use `typescript`.
 
 const { spawn } = require("child_process");
 const crypto = require("crypto");
@@ -21,6 +22,12 @@ const unlink = promisify(fs.unlink);
 
 const root = path.resolve(__dirname, "..");
 const cacheDir = path.join(root, "node_modules/.cache/tsc");
+
+// Resolved through the manifest: the package doesn't export its `bin`.
+const tsc = path.join(
+	path.dirname(require.resolve("typescript7/package.json")),
+	"bin/tsc"
+);
 
 // WHY: an incremental build never retries a package import it once failed to
 // resolve, nor re-resolves one after an install, so a build-info file is only
@@ -70,7 +77,7 @@ const run = async (name, tscArgs) => {
 		const child = spawn(
 			process.execPath,
 			[
-				require.resolve("typescript/bin/tsc"),
+				tsc,
 				"--incremental",
 				"--tsBuildInfoFile",
 				path.join(cacheDir, buildInfoFile),
