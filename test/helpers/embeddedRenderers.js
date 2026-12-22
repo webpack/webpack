@@ -2,11 +2,13 @@
 
 /** @import { BuiltinEmbeddedRendererOptions } from "../../lib/html/builtinEmbeddedRenderer.js" */
 
-/** @import { AsyncEmbeddedSourceRenderer, EmbeddedSourceResult } from "../../lib/html/html-minify.js" */
+/** @import { AsyncEmbeddedSourceRenderer } from "../../lib/html/html-minify.js" */
+
+/** @import { EmbeddedSourceResult } from "../../lib/util/dataURL.js" */
 
 /**
- * The JSON options a renderer's name comes with: `builtin` reads the CSS
- * minifier's options, `answers` an answer by `type/as` or `type`.
+ * The JSON options a renderer's name comes with: `builtin` reads embedded
+ * language settings, `answers` an answer by `type/as` or `type`.
  * @typedef {BuiltinEmbeddedRendererOptions & Record<string, string | EmbeddedSourceResult>} RendererOptions
  */
 
@@ -23,7 +25,7 @@
  * @type {Record<string, NamedRenderer>}
  */
 const RENDERERS = {
-	// webpack's own: its CSS minifier, JSON whitespace and, with `svg`, SVG.
+	// webpack's own: CSS, JSON and optional JavaScript and SVG minification.
 	builtin: {
 		make: (options) =>
 			require("../../lib/html/builtinEmbeddedRenderer").builtinEmbeddedRenderer(

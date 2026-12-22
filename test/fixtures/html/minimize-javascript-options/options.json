@@ -1,0 +1,33 @@
+[
+	{
+		"print": "htmlMinify",
+		"javascript": {
+			"compress": { "drop_console": true },
+			"mangle": false,
+			"format": { "quote_style": 1 }
+		},
+		"css": { "convertLengthUnits": true }
+	},
+	{
+		"print": "htmlMinify",
+		"javascript": false
+	},
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"javascript": { "compress": false, "mangle": false, "format": { "quoteStyle": 1 } }
+			}
+		}
+	},
+	{
+		"mode": "beautify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"javascript": { "compress": { "drop_console": true }, "format": { "quote_style": 1 } }
+			}
+		}
+	}
+]

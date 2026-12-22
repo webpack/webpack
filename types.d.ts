@@ -1478,26 +1478,18 @@ type Built<T extends Module = Module> = T & {
 	buildInfo: Exclude<T["buildInfo"], undefined>;
 	buildMeta: Exclude<T["buildMeta"], undefined>;
 };
-type BuiltinEmbeddedRendererOptions = Pick<
-	CssProcessOptions,
-	| "convertApproximateColors"
-	| "convertLengthUnits"
-	| "dropOverriddenDeclarations"
-	| "environment"
-	| "pseudoClasses"
-	| "rewriteCustomProperties"
-	| "transforms"
-	| "unusedSymbols"
-> &
+type BuiltinEmbeddedRendererOptions = EmbeddedLanguageOptions &
+	InlineCssOptions &
+	Pick<CssProcessOptions, "transforms"> &
 	BuiltinSvgOptions;
 declare interface BuiltinSvgOptions {
 	/**
-	 * minify an SVG `data:` URL as the `.svg` assets are, with their `optimization.minimize.xml` switches when given, wherever that is shorter (default false)
+	 * minify an SVG `data:` URL with the XML asset options when shorter
 	 */
 	svg?: boolean | OptimizationMinimizeXml;
 
 	/**
-	 * called with what a language processor throws on a body, which is then left as written
+	 * called when a language processor throws, leaving the body as written
 	 */
 	reportError?: (error: Error) => void;
 }
@@ -10325,6 +10317,26 @@ declare class ElectronTargetPlugin {
 }
 
 /**
+ * Options shared by the HTML and XML minifiers.
+ */
+declare interface EmbeddedLanguageOptions {
+	/**
+	 * target browsers for inline CSS
+	 */
+	environment?: CssEnvironment;
+
+	/**
+	 * options for stylesheets and style attributes
+	 */
+	css?: InlineCssOptions & CssTransformOptions;
+
+	/**
+	 * options for classic and module script tags. An object enables minification. Beautify reads only the format settings.
+	 */
+	javascript?: false | MinifyOptions;
+}
+
+/**
  * The language, grammar and layout of an embedded body. Older callers omit
  * layout settings; their renderer continues to minify.
  */
@@ -14241,6 +14253,47 @@ declare interface HtmlInjectTagsContext {
 	outputName: string;
 	html: string;
 }
+declare interface HtmlMinifierSettings {
+	/**
+	 * `document`, `srcdoc` or the name of a fragment's context element
+	 */
+	as?: string;
+
+	/**
+	 * minify the contents of hidden conditional comments
+	 */
+	minifyConditionalComments?: boolean;
+
+	/**
+	 * which comments to extract
+	 */
+	extractComments?:
+		| string
+		| boolean
+		| ((comment: { value: string; line: number; col: number }) => boolean)
+		| RegExp;
+
+	/**
+	 * options for inline SVG and SVG data URLs
+	 */
+	svg?: boolean | OptimizationMinimizeXml;
+}
+type HtmlMinifyOptions = Omit<
+	HtmlPrintOptions,
+	"deferEmbeddedSource" | "renderEmbeddedSource"
+> &
+	HtmlTransformOptions &
+	HtmlMinifierSettings &
+	EmbeddedLanguageOptions & {
+		renderEmbeddedSource?: (
+			source: string,
+			info: EmbeddedPrintInfo
+		) =>
+			| undefined
+			| string
+			| EmbeddedSourceResult
+			| Promise<undefined | string | EmbeddedSourceResult>;
+	};
 type HtmlModuleBuildInfo = exports.KnownBuildInfo &
 	Record<string, any> &
 	exports.KnownNormalModuleBuildInfo &
@@ -15081,7 +15134,7 @@ declare interface HtmlProcessOptions {
 	deferEmbeddedSource?: DeferredEmbeddedSource[];
 
 	/**
-	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The hook receives the containing mode and layout settings in both print modes. `builtinEmbeddedRenderer` handles CSS and JSON in both modes and JavaScript in beautify mode; returning anything but text leaves a body as written
+	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The hook receives the containing mode and layout settings in both print modes. `builtinEmbeddedRenderer` handles CSS and JSON in both modes and JavaScript in beautify mode or when configured with `javascript`; returning anything but text leaves a body as written
 	 */
 	renderEmbeddedSource?: (
 		source: string,
@@ -16621,6 +16674,37 @@ declare interface InitLayout {
 	 * where each top-level class declaration starts and ends, and the name it declares
 	 */
 	classes: [number, number, string][];
+}
+declare interface InlineCssOptions {
+	/**
+	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
+	 */
+	convertLengthUnits?: boolean;
+
+	/**
+	 * write a polar or Lab color as the nearest hex even where that hex only approximates it: a channel too near a `.5` boundary for two engines to round it alike, and a color outside the sRGB gamut, which hex can only clip. Off by default, and only read while printing; a space engines read through transfers of their own (`a98-rgb`, `prophoto-rgb`) is left alone either way
+	 */
+	convertApproximateColors?: boolean;
+
+	/**
+	 * drop a declaration a later one in the same block overrides even where no target is selected, wherever Chromium, Gecko and WebKit each read the later value; off by default, and only read while printing. With a `browserslist` selection the drop is already made wherever every browser it names is known to read the later value, so this widens the case where no target is selected - a selection naming a browser the tables do not cover still answers for the whole of it
+	 */
+	dropOverriddenDeclarations?: boolean;
+
+	/**
+	 * shorten a custom property's value the way any other value is shortened (`--x:#ffffff` -> `#fff`); off by default because `getPropertyValue()` hands that text back, and only read while printing. What it may rewrite is what any other value's tokens may be, a color in a substitution's fallback included - that being the property's value rather than the function's own argument
+	 */
+	rewriteCustomProperties?: boolean;
+
+	/**
+	 * each pseudo-class to write as a class instead (`{ "focus-visible": "focus-visible" }`), so a script can apply it where the engine does not. Only read while printing
+	 */
+	pseudoClasses?: { [index: string]: string };
+
+	/**
+	 * names a whole-project analysis found unused, which the print takes out: a bare name is a class, an id and an `@keyframes` name, and a `--`-prefixed one is a custom property. Only read while printing
+	 */
+	unusedSymbols?: string[];
 }
 
 /**
@@ -45819,36 +45903,7 @@ declare namespace exports {
 		export function htmlMinify(
 			input: { [index: string]: string | Buffer },
 			sourceMap?: RawSourceMap,
-			minimizerOptions?: Omit<
-				HtmlPrintOptions,
-				"deferEmbeddedSource" | "renderEmbeddedSource"
-			> & {
-				as?: string;
-				environment?: CssEnvironment;
-				css?: {
-					convertLengthUnits?: boolean;
-					convertApproximateColors?: boolean;
-					dropOverriddenDeclarations?: boolean;
-					rewriteCustomProperties?: boolean;
-					unusedSymbols?: string[];
-					pseudoClasses?: { [index: string]: string };
-				} & CssTransformOptions;
-				minifyConditionalComments?: boolean;
-				extractComments?:
-					| string
-					| boolean
-					| ((comment: { value: string; line: number; col: number }) => boolean)
-					| RegExp;
-				renderEmbeddedSource?: (
-					source: string,
-					info: EmbeddedPrintInfo
-				) =>
-					| undefined
-					| string
-					| EmbeddedSourceResult
-					| Promise<undefined | string | EmbeddedSourceResult>;
-				svg?: boolean | OptimizationMinimizeXml;
-			} & HtmlTransformOptions,
+			minimizerOptions?: HtmlMinifyOptions,
 			extractComments?:
 				| string
 				| boolean
@@ -45872,8 +45927,40 @@ declare namespace exports {
 			export let filter: (name: string) => boolean;
 			export let formatBanner: (banner: string) => string;
 			export let getBannerPosition: () => "end";
+			export namespace pageEncoding {
+				export let decodePage: (
+					text: string
+				) => undefined | { encoding: string; text: string };
+				export let encodePage: (text: string, encoding: string) => string;
+				export let lacksCharacter: (text: string, encoding: string) => boolean;
+			}
 		}
 		export namespace syntax {
+			/** exposed as `webpack.html.syntax.documentEncoding`; unstable API @experimental */ export namespace documentEncoding {
+				export let decodeDocument: (buffer: Buffer, encoding: string) => string;
+				export let encodeDocument: (text: string, encoding: string) => Buffer;
+				export let escapeCssCodePoint: (codePoint: number) => string;
+				export let escapeHtmlCodePoint: (codePoint: number) => string;
+				export let fromDocument: (text: string, encoding: string) => string;
+				export let fromDocumentWithMap: (
+					text: string,
+					encoding: string
+				) => { text: string; map?: number[] };
+				export let getCharacterEncoder: (
+					encoding: string
+				) => (char: string) => undefined | string;
+				export let getDocumentEncoding: (buffer: Buffer) => undefined | string;
+				export let toDocument: (
+					text: string,
+					encoding: string,
+					escape: (codePoint: number) => string
+				) => string;
+				export let toPage: (
+					page: Module,
+					text: string,
+					escape: (codePoint: number) => string
+				) => string;
+			}
 			/** exposed as `webpack.html.syntax.parser`; unstable API @experimental */ export namespace parser {
 				export let A: HtmlSyntaxPath;
 				export let EMBEDDED_STYLESHEET: "embedded-stylesheet";
@@ -46023,25 +46110,17 @@ declare namespace exports {
 		export function xmlMinify<T extends string | Buffer>(
 			input: { [index: string]: T },
 			sourceMap?: RawSourceMap,
-			minimizerOptions?: OptimizationMinimizeXml & {
-				environment?: CssEnvironment;
-				css?: {
-					convertLengthUnits?: boolean;
-					convertApproximateColors?: boolean;
-					dropOverriddenDeclarations?: boolean;
-					rewriteCustomProperties?: boolean;
-					unusedSymbols?: string[];
-					pseudoClasses?: { [index: string]: string };
-				} & CssTransformOptions;
-				renderEmbeddedSource?: (
-					source: string,
-					info: EmbeddedPrintInfo
-				) =>
-					| undefined
-					| string
-					| EmbeddedSourceResult
-					| Promise<undefined | string | EmbeddedSourceResult>;
-			}
+			minimizerOptions?: OptimizationMinimizeXml &
+				EmbeddedLanguageOptions & {
+					renderEmbeddedSource?: (
+						source: string,
+						info: EmbeddedPrintInfo
+					) =>
+						| undefined
+						| string
+						| EmbeddedSourceResult
+						| Promise<undefined | string | EmbeddedSourceResult>;
+				}
 		): Promise<{
 			code: string | T;
 			warnings?: (string | Error)[];

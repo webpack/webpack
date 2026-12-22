@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+	<script><![CDATA[var message = "hello"; console.log(message); window.result = 1 + 2;]]></script>
+	<script type="module">export const answer = 3 + 4; console.log(answer);</script>
+	<script type="text/template">console.log( 123 );</script>
+	<script href="external.js">console.log( 456 );</script>
+	<style>.test { width: 16px }</style>
+</svg>

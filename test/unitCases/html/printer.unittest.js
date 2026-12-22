@@ -312,6 +312,35 @@ describe("SourceProcessor — the leading newline of `<pre>`", () => {
 	});
 });
 
+describe("htmlMinify — inline JavaScript options", () => {
+	const { htmlMinify } = require("webpack").html;
+	const input = { "page.html": fixture("html", "minimize-javascript-options") };
+	const javascript = { compress: { drop_console: true }, mangle: false };
+
+	it("uses the script type and keeps the other languages independent", async () => {
+		const { code, errors } = await htmlMinify(input, undefined, {
+			javascript,
+			css: { convertLengthUnits: true }
+		});
+		expect(errors).toBeUndefined();
+		expect(code).toContain("window.result=3");
+		expect(code).toContain("export const answer=7");
+		expect(code).not.toContain("console.log(message)");
+		expect(code).toContain("console.log( 123 )");
+		expect(code).toContain("width:1pc");
+	});
+
+	it("uses the built-in renderer only when the caller declines", async () => {
+		const { code } = await htmlMinify(input, undefined, {
+			javascript,
+			renderEmbeddedSource: (source, info) =>
+				info.as === "script" ? source : undefined
+		});
+		expect(code).toContain("console.log(message)");
+		expect(code).toContain("export const answer=7");
+	});
+});
+
 describe("htmlMinify — a page in another encoding", () => {
 	const htmlMinify = require("../../../lib/html/html-minify");
 	const util = require("util");
@@ -363,6 +392,25 @@ describe("htmlMinify — a page in another encoding", () => {
 			// a character Shift_JIS lacks is written as a reference
 			expect(result.code).toBe(
 				sjis("<meta charset=shift_jis><p title=日本>ぜひ & &#xa9; A")
+			);
+		}
+	);
+
+	itShiftJis(
+		"checks each built-in JavaScript answer against the page encoding",
+		async () => {
+			const result = await htmlMinify(
+				{ "page.html": encoded("-2") },
+				undefined,
+				{
+					javascript: { compress: false, mangle: false }
+				}
+			);
+			expect(result.errors).toBeUndefined();
+			expect(result.code).toBe(
+				sjis(
+					'<meta charset=shift_jis><script>var a = "\\u00e9", b = "日本"</script><script>var c="ぜひ";</script>'
+				)
 			);
 		}
 	);

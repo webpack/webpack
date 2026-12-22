@@ -27,6 +27,32 @@ describe("xmlMinify", () => {
 		expect(xmlMinify.getEmbeddedTypes()).toContain("javascript");
 	});
 
+	it("applies JavaScript options to SVG scripts independently of CSS", async () => {
+		const input = { "a.svg": fixture("xml", "minimize-javascript-options") };
+		const { code, errors } = await xmlMinify(input, undefined, {
+			javascript: { compress: { drop_console: true }, mangle: false },
+			css: { convertLengthUnits: true }
+		});
+		expect(errors).toBeUndefined();
+		expect(code).toContain("window.result=3");
+		expect(code).toContain("export const answer=7");
+		expect(code).not.toContain("console.log(message)");
+		expect(code).toContain("console.log( 123 )");
+		expect(code).toContain("console.log( 456 )");
+		expect(code).toContain("width:1pc");
+	});
+
+	it("only minifies scripts the caller declines", async () => {
+		const input = { "a.svg": fixture("xml", "minimize-javascript-options") };
+		const { code } = await xmlMinify(input, undefined, {
+			javascript: { compress: { drop_console: true }, mangle: false },
+			renderEmbeddedSource: (source, info) =>
+				info.as === "script" ? source : undefined
+		});
+		expect(code).toContain("console.log(message)");
+		expect(code).toContain("export const answer=7");
+	});
+
 	it("should offer scripts and event handlers to the caller's renderer first", async () => {
 		const source = fixture("xml", "xml-minify-offers-scripts-and-handlers");
 		/** @type {string[]} */
