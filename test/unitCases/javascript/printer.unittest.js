@@ -635,6 +635,304 @@ const decodeLine = (mappings) => {
 };
 
 
+describe("call prefixes in retained guards", () => {
+	it("should join a call into the next call test without moving block functions", () => {
+		const source = fixture("javascript", "minify-call-prefix-guard");
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			module: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 99);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "calls.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve call order, abrupt completion and disabled sequences", () => {
+		const source = fixture("javascript", "minify-call-prefix-guard-effects");
+		for (const sourceType of /** @type {const} */ ([
+			"script",
+			"module",
+			"commonjs",
+			"event-handler"
+		])) {
+			for (const sequences of [false, true]) {
+				const options = {
+					sourceType,
+					compress: { conditionals: false, sequences },
+					mangle: false
+				};
+				const { code } = minifyOnePass(source, options);
+				expect(code.startsWith("if(prefix(),")).toBe(
+					sequences && (sourceType === "script" || sourceType === "module")
+				);
+				expect(
+					minifyOnePass(source, {
+						...options,
+						source: "calls.js",
+						content: source
+					}).code
+				).toBe(code);
+				for (const branch of [false, true]) {
+					for (const abrupt of [false, true]) {
+						/** @type {string[]} */
+						const calls = [];
+						/** @returns {void} runs the callbacks in fresh globals */
+						const execute = () => {
+							vm.runInNewContext(code, {
+								prefix: () => {
+									calls.push("prefix");
+									if (abrupt) throw Error("prefix");
+								},
+								test: () => {
+									calls.push("test");
+									return branch;
+								},
+								body: () => calls.push("body"),
+								fallback: () => calls.push("fallback")
+							});
+						};
+						if (abrupt) expect(execute).toThrow("prefix");
+						else execute();
+						expect(calls).toEqual(
+							abrupt
+								? ["prefix"]
+								: ["prefix", "test", branch ? "body" : "fallback"]
+						);
+					}
+				}
+			}
+		}
+	});
+
+	it("should map the prefix and each retained call", () => {
+		const source = fixture("javascript", "minify-call-prefix-guard-effects");
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const mapped = new SourceProcessor().process(source, {
+			mode: "minify",
+			compress: { conditionals: false },
+			mangle: false,
+			source: "calls.js",
+			content: source
+		});
+		if (mapped.map === undefined) throw Error("missing guard call map");
+		const positions = decodeLine(mapped.map.mappings);
+		for (const name of ["prefix", "test", "body", "fallback"]) {
+			const original = source.slice(0, source.indexOf(name)).split("\n");
+			expect(positions.get(mapped.code.indexOf(name))).toEqual([
+				original.length - 1,
+				original[original.length - 1].length
+			]);
+		}
+	});
+});
+
+describe("legal-comment lexical joins", () => {
+	it("should join declarations while retaining each legal notice", () => {
+		const source = fixture("javascript", "minify-legal-comment-lexical-join");
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			module: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 46);
+		expect(code.split("//! A")).toHaveLength(2);
+		expect(code.split("//! B")).toHaveLength(2);
+		expect(code.indexOf("//! A")).toBeLessThan(code.indexOf("a="));
+		expect(code.indexOf("a=")).toBeLessThan(code.indexOf("//! B"));
+		expect(code.indexOf("//! B")).toBeLessThan(code.indexOf("b="));
+		expect(
+			minifyOnePass(source, {
+				...options,
+				source: "legal.js",
+				content: source
+			}).code
+		).toBe(code);
+	});
+
+	it.each([
+		["minify-legal-comment-lexical-effects", "a,b,c 2 5 9"],
+		["minify-legal-comment-lexical-tdz", "throws ReferenceError"],
+		["minify-legal-comment-lexical-inner", "a\n2 5"],
+		["minify-legal-comment-lexical-boundaries", "second 1\n1"],
+		["minify-legal-comment-lexical-let", "a\nb\nc\n1 2 3"]
+	])(
+		"should preserve initialization order and notices in %s",
+		(name, expected) => {
+			const source = fixture("javascript", name);
+			expect(runProgram(source)).toBe(expected);
+			for (const compress of [
+				{ directives: false },
+				{ join_vars: false },
+				false
+			]) {
+				for (const mangle of [false, true]) {
+					const options = { compress, mangle, module: false };
+					const { code } = minifyOnePass(source, options);
+					expect(runProgram(code)).toBe(expected);
+					expect(
+						minifyOnePass(source, {
+							...options,
+							source: "notices.js",
+							content: source
+						}).code
+					).toBe(code);
+					const notices = /\/\/![^\n]*|\/\*![\s\S]*?\*\//g;
+					expect(code.match(notices)).toEqual(source.match(notices));
+					if (
+						name.endsWith("effects") &&
+						typeof compress === "object" &&
+						"directives" in compress
+					) {
+						expect(code).toMatch(/^"use strict";/);
+					}
+				}
+			}
+		}
+	);
+
+	it("should preserve custom comment callback counts and order", () => {
+		const source = fixture("javascript", "minify-legal-comment-lexical-join");
+		for (const keep of [false, true]) {
+			/** @type {string[]} */
+			const asked = [];
+			const { code } = minifyOnePass(source, {
+				compress: {},
+				mangle: false,
+				module: false,
+				format: {
+					comments: (_node, comment) => {
+						asked.push(comment.value);
+						return keep;
+					}
+				}
+			});
+			expect(asked).toEqual(
+				keep
+					? ["! A", "! B", "! B", "! B", "! A"]
+					: ["! A", "! B", "! B", "! A"]
+			);
+			expect(code.split("//! B")).toHaveLength(keep ? 2 : 1);
+		}
+	});
+
+	it("should retain the notice of a following dropped declaration", () => {
+		const source = fixture(
+			"javascript",
+			"minify-legal-comment-lexical-dropped"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: {
+				defaults: false,
+				unused: true,
+				toplevel: true,
+				join_vars: true
+			},
+			mangle: false,
+			module: false
+		});
+		expect(code.split("//! B")).toHaveLength(2);
+		expect(code).toContain("source()");
+		expect(code).toContain("consume(a)");
+	});
+
+	it("should preserve stateful regular expression comment filters", () => {
+		const source = fixture("javascript", "minify-legal-comment-lexical-join");
+		for (const flags of ["g", "y"]) {
+			for (const literal of [false, true]) {
+				for (const mapped of [false, true]) {
+					const { code } = minifyOnePass(source, {
+						compress: {},
+						mangle: false,
+						module: false,
+						format: {
+							comments: literal ? `/./${flags}` : new RegExp(".", flags)
+						},
+						...(mapped ? { source: "notices.js", content: source } : {})
+					});
+					expect(code.match(/\/\/![^\n]*/g)).toEqual(["//! A"]);
+				}
+			}
+		}
+	});
+
+	it("should map each joined declarator after its notice and reset comment ownership", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const processor = new SourceProcessor();
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			compress: {},
+			mangle: false,
+			module: false
+		};
+		for (const name of [
+			"minify-legal-comment-lexical-join",
+			"minify-legal-comment-lexical-let",
+			"minify-legal-comment-lexical-join"
+		]) {
+			const source = fixture("javascript", name);
+			const mapped = processor.process(source, {
+				...options,
+				source: "notices.js",
+				content: source
+			});
+			expect(mapped.code).toBe(processor.process(source, options).code);
+			if (mapped.map === undefined) throw Error("missing lexical notice map");
+			const anchors = name.endsWith("join")
+				? [
+						["a=", "a ="],
+						["b=", "b ="],
+						['"x"', "'x'"],
+						['"y"', "'y'"]
+					]
+				: [
+						["a=", "a ="],
+						["b=", "b ="],
+						['console.log("b")', 'console.log("b")']
+					];
+			for (const [anchor, originalAnchor] of anchors) {
+				const offset = mapped.code.indexOf(anchor);
+				expect(offset).toBeGreaterThanOrEqual(0);
+				const generated = mapped.code.slice(0, offset).split("\n");
+				const originalOffset = source.indexOf(originalAnchor);
+				const original = source.slice(0, originalOffset).split("\n");
+				expect(
+					originalPositionFor(new TraceMap(mapped.map), {
+						line: generated.length,
+						column: generated[generated.length - 1].length
+					})
+				).toMatchObject({
+					source: "notices.js",
+					line: original.length,
+					column: original[original.length - 1].length
+				});
+			}
+		}
+	});
+});
+
 describe("by-design assignment choice gaps", () => {
 	it.each([
 		{

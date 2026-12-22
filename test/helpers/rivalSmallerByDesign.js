@@ -190,7 +190,6 @@ const BY_DESIGN = [
 		[
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
-			"terser compress: functions/hoist_funs",
 			"terser compress: reduce_vars/var_assign_5",
 			"swc minifier: fixture/issues/8161/input.js",
 			"swc minifier: fixture/projects/react/12/input.js",
@@ -1115,13 +1114,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"The asm.js body keeps the double initializer 0.0 and separate integer coercions. Rewriting them like the ordinary function makes the two bodies compress better together.",
 		["terser compress: asm/asm_mixed"]
-	],
-	[
-		"OXC_SMALLER",
-		"The two license comments each stay with their own declaration. Removing the comments for the size comparison still leaves two declarations.",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:f30f12bc"
-		]
 	],
 	[
 		"OXC_SMALLER",
