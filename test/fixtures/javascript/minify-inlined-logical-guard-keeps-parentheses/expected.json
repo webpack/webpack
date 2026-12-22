@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "&&i())n()",
+		"presets": ["default"],
+		"why": "known bug: a guard joined into an `if` test prints as `if(t&&u)x`, which a second pass prints as `t&&u&&x`"
+	}
+]
