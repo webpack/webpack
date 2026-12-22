@@ -104,7 +104,7 @@ Not enough table
 Not enough table
 
 |
-|-
+    |-
 
 Table
 

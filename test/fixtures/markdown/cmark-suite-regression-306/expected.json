@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].value: \"(￾￿)\" !== \"(��)\"",
+    "why": "A noncharacter from a numeric reference is kept, as in the upstream suite and commonmark.js; micromark replaces it with U+FFFD."
+  }
+]

@@ -20,11 +20,11 @@ Root[0,70]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a]: https://example.com/a "\u0000"
+[a]: https://example.com/a "�"
 
 [a][]
 
-[b](https://example.com/b "\u0000")
+[b](https://example.com/b "�")
 ```
 
 ## prints {"mode":"copy"}: code

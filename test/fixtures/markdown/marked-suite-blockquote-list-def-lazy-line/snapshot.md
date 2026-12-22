@@ -18,7 +18,7 @@ Root[0,71]
     children: List[17,31]
       children: ListItem[17,31]
         children[0]: Definition[19,27] name="x" value="x" url[24,26]
-        children[1]: Paragraph[29,31]
+        children[1]: Paragraph[27,31]
           children: Text[29,30] value="b"
   children[2]: Blockquote[32,54]
     children: List[34,54]

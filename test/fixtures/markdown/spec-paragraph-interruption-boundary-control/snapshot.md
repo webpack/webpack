@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:paragraph[0,5] enter:chunk-text[0,4] enter:code-text[0,4] enter:code-text-sequence[0,1] exit:code-text-sequence[0,1] enter:code-text-data[1,3] exit:code-text-data[1,3] enter:code-text-sequence[3,4] exit:code-text-sequence[3,4] exit:code-text[0,4] exit:chunk-text[0,4] exit:paragraph[0,5] enter:list-ordered[5,24] enter:list-item[5,12] enter:list-item-prefix[5,7] enter:list-item-value[5,6] exit:list-item-value[5,6] enter:list-item-marker[6,7] exit:list-item-marker[6,7] exit:list-item-prefix[5,7] enter:chunk-text[8,11] enter:data[8,11] exit:data[8,11] exit:chunk-text[8,11] exit:list-item[5,12] enter:list-item[12,24] enter:list-item-prefix[12,14] enter:list-item-value[12,13] exit:list-item-value[12,13] enter:list-item-marker[13,14] exit:list-item-marker[13,14] exit:list-item-prefix[12,14] enter:chunk-text[15,23] enter:data[15,23] exit:data[15,23] exit:chunk-text[15,23] exit:list-item[12,24] exit:list-ordered[5,24] end=24
+enter:paragraph[0,12] enter:chunk-text[0,11] enter:code-text[0,4] enter:code-text-sequence[0,1] exit:code-text-sequence[0,1] enter:code-text-data[1,3] exit:code-text-data[1,3] enter:code-text-sequence[3,4] exit:code-text-sequence[3,4] exit:code-text[0,4] enter:data[4,11] exit:data[4,11] exit:chunk-text[0,11] exit:paragraph[0,12] enter:list-ordered[12,24] enter:list-item[12,24] enter:list-item-prefix[12,14] enter:list-item-value[12,13] exit:list-item-value[12,13] enter:list-item-marker[13,14] exit:list-item-marker[13,14] exit:list-item-prefix[12,14] enter:chunk-text[15,23] enter:data[15,23] exit:data[15,23] exit:chunk-text[15,23] exit:list-item[12,24] exit:list-ordered[12,24] end=24
 ```
 
 ## parses: tree

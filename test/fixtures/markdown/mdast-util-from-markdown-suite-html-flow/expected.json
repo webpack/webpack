@@ -1,7 +1,0 @@
-[
-  {
-    "relation": "reference",
-    "contains": "$.children[3].children: [{\"type\":\"html\",\"value\":\"<!d>\"}] !== undefined",
-    "why": "known bug: an HTML declaration block needs an uppercase letter after <!, where CommonMark takes any ASCII letter."
-  }
-]

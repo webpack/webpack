@@ -1,7 +1,0 @@
-[
-  {
-    "relation": "reference",
-    "contains": "$.children[0].title: \"\\u0000\" !== \"�\"",
-    "why": "known bug: U+0000 is kept where CommonMark replaces it with U+FFFD."
-  }
-]

@@ -1,7 +1,0 @@
-[
-  {
-    "relation": "reference",
-    "contains": "$.children[3].type: \"html\" !== \"code\"",
-    "why": "known bug: a tab-indented HTML block start after a blank line is read as HTML where it is indented code."
-  }
-]

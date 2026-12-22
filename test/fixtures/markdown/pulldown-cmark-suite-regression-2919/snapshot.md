@@ -9,22 +9,22 @@ enter:paragraph[0,35] enter:chunk-text[0,34] enter:code-text[0,14] enter:code-te
 ```
 Root[0,35]
   children: Paragraph[0,35]
-    children[0]: InlineCode[0,14] value="first\u0000second"
+    children[0]: InlineCode[0,14] value="first�second"
     children[1]: Text[14,15] value="\n"
-    children[2]: InlineCode[15,23] value="start\u0000"
+    children[2]: InlineCode[15,23] value="start�"
     children[3]: Text[23,24] value="\n"
-    children[4]: InlineCode[24,30] value="\u0000end"
+    children[4]: InlineCode[24,30] value="�end"
     children[5]: Text[30,31] value="\n"
-    children[6]: InlineCode[31,34] value="\u0000"
+    children[6]: InlineCode[31,34] value="�"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-`first\u0000second`
-`start\u0000`
-`\u0000end`
-`\u0000`
+`first�second`
+`start�`
+`�end`
+`�`
 ```
 
 ## prints {"mode":"copy"}: code

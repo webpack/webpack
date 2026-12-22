@@ -28,6 +28,11 @@
       "sha256": "e53a9a2b17d36f913b37ea23c5cd5af9ab60d9df1a4a9fdadcbe44cce7038a7e"
     },
     {
+      "path": "test/specs/new/atx_heading_closing_sequence_tab.md",
+      "fixture": "marked-suite-atx-heading-closing-sequence-tab",
+      "sha256": "5ed30d186c01376086f7665c1db77d60c24ea6375ffe2e9feb04225368528a3a"
+    },
+    {
       "path": "test/specs/new/autolink_after_image_in_link.md",
       "fixture": "marked-suite-autolink-after-image-in-link",
       "sha256": "1282d1583a383546653bf905ab2716004fc1bb94ceac8d6cfc709890dd65a7ac"
@@ -41,6 +46,21 @@
       "path": "test/specs/new/autolink_masked_closer.md",
       "fixture": "marked-suite-autolink-masked-closer",
       "sha256": "ef476566a204bfb942bba9bf28f9fb018d939b5a9a86b45cb7deac9d248884c3"
+    },
+    {
+      "path": "test/specs/new/autolink_protocol_word_start.md",
+      "fixture": "marked-suite-autolink-protocol-word-start",
+      "sha256": "c3d7a86be1c199bf0ee323ea1f549e203414ee5878e48e14540c594e29497072"
+    },
+    {
+      "path": "test/specs/new/autolink_www_word_start.md",
+      "fixture": "marked-suite-autolink-www-word-start",
+      "sha256": "b79fba7aac05b4a00d83abb862f812681e9f97b7275478d4eafa0c95b0f2f072"
+    },
+    {
+      "path": "test/specs/new/autolinks.md",
+      "fixture": "marked-suite-autolinks",
+      "sha256": "ab68953d75152ad161533038b63805272ab80d1a08721ffb470b8fc09b7002bf"
     },
     {
       "path": "test/specs/new/backtick_fence_eof_interrupts_paragraph.md",
@@ -86,6 +106,11 @@
       "path": "test/specs/new/blockquote_lazy_after_non_paragraph.md",
       "fixture": "marked-suite-blockquote-lazy-after-non-paragraph",
       "sha256": "549c3b9ec0aca5566051e9b1c8c0e54f2ec5404a86762f4001d8999037ca9aa2"
+    },
+    {
+      "path": "test/specs/new/blockquote_lazy_after_table.md",
+      "fixture": "marked-suite-blockquote-lazy-after-table",
+      "sha256": "88682e5a615bdcc0cf617be7a14b0ca8d65539f608273079461499984560a56c"
     },
     {
       "path": "test/specs/new/blockquote_list_blank_line_lazy_line.md",
@@ -196,6 +221,11 @@
       "path": "test/specs/new/def_title_blank_line.md",
       "fixture": "marked-suite-def-title-blank-line",
       "sha256": "d947d686f905b241c14d0cd51a190d0f0fe5dfc73a4672209da934dfc9b4fb16"
+    },
+    {
+      "path": "test/specs/new/def_unbalanced_paren.md",
+      "fixture": "marked-suite-def-unbalanced-paren",
+      "sha256": "ddcd6d358492aa2c3fdd8979a63f3953f8bfc9660bc26c661edcaad221b70a2f"
     },
     {
       "path": "test/specs/new/definition_indented_paragraph.md",
@@ -578,6 +608,21 @@
       "sha256": "4e5c93d00ed816d4929ef3ba6ae5f3809e1e5003888b9bce78c53a5c3862b1ce"
     },
     {
+      "path": "test/specs/new/indented_details.md",
+      "fixture": "marked-suite-indented-details",
+      "sha256": "c790c37d5f1f93288576b5c9847f2759678253e11f0a9761a20123ba112736f3"
+    },
+    {
+      "path": "test/specs/new/link_destination_angle_brackets.md",
+      "fixture": "marked-suite-link-destination-angle-brackets",
+      "sha256": "5256f8905edd1367b815e389a6edef12119563a7eb1d2ff8173965eb36766500"
+    },
+    {
+      "path": "test/specs/new/link_destination_character_references.md",
+      "fixture": "marked-suite-link-destination-character-references",
+      "sha256": "fa81201fd9286e3a6bc4e1abc3da04a108b2a9740886dede6727b21df24567c4"
+    },
+    {
       "path": "test/specs/new/link_destination_unicode_whitespace.md",
       "fixture": "marked-suite-link-destination-unicode-whitespace",
       "sha256": "06dac274a3d5a4517aff639e04975ef278c7b95d12f3d0490900174eff823b79"
@@ -596,6 +641,11 @@
       "path": "test/specs/new/link_in_link_text.md",
       "fixture": "marked-suite-link-in-link-text",
       "sha256": "c6b32fccc818687ccab952e865fe7783d1f37906dceb7caf7392741a65a6ccc5"
+    },
+    {
+      "path": "test/specs/new/link_label_autolink_comment_pi.md",
+      "fixture": "marked-suite-link-label-autolink-comment-pi",
+      "sha256": "d64c269c7fe4e50c0d50e5720fb8ebae16ce7375959575c44a53e22dc851a866"
     },
     {
       "path": "test/specs/new/link_label_inline_html.md",
@@ -658,6 +708,11 @@
       "sha256": "c43f3cbd1dfd82cd40b12d57ad5ef562120b16ff50c4e17a2e76cbd08a0d34b1"
     },
     {
+      "path": "test/specs/new/list_content_tabs_blockquote_fence_commonmark.md",
+      "fixture": "marked-suite-list-content-tabs-blockquote-fence-commonmark",
+      "sha256": "6b3336807a2b99d5e4b0669fa4a46b0dfeff471360ad3dce455efb3086fc5155"
+    },
+    {
       "path": "test/specs/new/list_content_tabs_continuation_code_span_commonmark.md",
       "fixture": "marked-suite-list-content-tabs-continuation-code-span-commonmark",
       "sha256": "bd9b481812fd06292f398e2903005158c69434624c3b00eeb884057276b1f75d"
@@ -673,6 +728,11 @@
       "sha256": "cf3234c3692e738041261ab2767c27995df7b344a92932fc6264ffc6dcee6568"
     },
     {
+      "path": "test/specs/new/list_content_tabs_fence_list_marker_line_commonmark.md",
+      "fixture": "marked-suite-list-content-tabs-fence-list-marker-line-commonmark",
+      "sha256": "f4e05d5c80084e37d161b5c276012e4f6efc35521f8df544ea94aa4e282f4fa1"
+    },
+    {
       "path": "test/specs/new/list_content_tabs_first_line_code_span_commonmark.md",
       "fixture": "marked-suite-list-content-tabs-first-line-code-span-commonmark",
       "sha256": "30a8dd9e37659f9e96738a2df727a072fe1e05e3322a28afe1df3fcb4d087f1e"
@@ -683,9 +743,19 @@
       "sha256": "5e9529a6ab03449d5486c1914aab61a49458654b9234bceae85a3a8d4d373fcb"
     },
     {
+      "path": "test/specs/new/list_content_tabs_html_fence_commonmark.md",
+      "fixture": "marked-suite-list-content-tabs-html-fence-commonmark",
+      "sha256": "19b1b1b2080c2ba78f555d726a4d2135d7f91efde9ce1e36823b2631832c2f38"
+    },
+    {
       "path": "test/specs/new/list_content_tabs_nested_fence_commonmark.md",
       "fixture": "marked-suite-list-content-tabs-nested-fence-commonmark",
       "sha256": "854e815088868e118be9e0512680db97d11e1171ee69efee9abd8c4ca6f55c1f"
+    },
+    {
+      "path": "test/specs/new/list_content_tabs_nested_list_tab_commonmark.md",
+      "fixture": "marked-suite-list-content-tabs-nested-list-tab-commonmark",
+      "sha256": "05a2badc136040c7df7f0ac02a886daafd664bb290247f87eca5752cf767a6c9"
     },
     {
       "path": "test/specs/new/list_content_tabs_ordered_fence_commonmark.md",
@@ -718,6 +788,11 @@
       "sha256": "8dd0fcf7a445677fcf9ad1a41a9e0503cca3e6c2272d21f9c2fa7928aa98b7d7"
     },
     {
+      "path": "test/specs/new/list_item_fence_lazy_html.md",
+      "fixture": "marked-suite-list-item-fence-lazy-html",
+      "sha256": "ef05b26076926ed8ef6ae568e27b2abd65560c9cd0d0f1d3f502020485e2a734"
+    },
+    {
       "path": "test/specs/new/list_item_four_spaces_after_marker_lazy.md",
       "fixture": "marked-suite-list-item-four-spaces-after-marker-lazy",
       "sha256": "e946abd556067f2f4e529a153968ffb6ccbabf3147ac74e1575ef75632c2e698"
@@ -743,6 +818,11 @@
       "sha256": "19dd77382b2a477ae50cee220683afc39189d1bffcb4e0850fbb709074058033"
     },
     {
+      "path": "test/specs/new/list_item_outdented_nested_bullet.md",
+      "fixture": "marked-suite-list-item-outdented-nested-bullet",
+      "sha256": "cb1174d125179de770a80f0c13a078004e51bb43888f45357397658f7d57f534"
+    },
+    {
       "path": "test/specs/new/list_item_paragraph_interrupt.md",
       "fixture": "marked-suite-list-item-paragraph-interrupt",
       "sha256": "5b21357136569f1a2ea083375fbf4114b1fbaec3d65febb37e627c83e6e6b227"
@@ -766,6 +846,11 @@
       "path": "test/specs/new/list_lazy_after_empty_or_non_paragraph_block.md",
       "fixture": "marked-suite-list-lazy-after-empty-or-non-paragraph-block",
       "sha256": "0e4a63acc5b84fbc5599d96ca965e08aa5f353d22ec5cafab9b4dc3838f4eb84"
+    },
+    {
+      "path": "test/specs/new/list_lazy_after_indented_paragraph.md",
+      "fixture": "marked-suite-list-lazy-after-indented-paragraph",
+      "sha256": "7b31ba14dbbdc0b6b7aae9a6c071506e7228f1045bedafaaeadb60e3b6c197a6"
     },
     {
       "path": "test/specs/new/list_lazy_after_indented_paragraph_setext_tab.md",
@@ -873,6 +958,11 @@
       "sha256": "8734183bddaa6d510a3be3af28595b4360dcd4036afaec4715fa9404dc51e18c"
     },
     {
+      "path": "test/specs/new/ordered_list_following_table.md",
+      "fixture": "marked-suite-ordered-list-following-table",
+      "sha256": "5e54f9df352511438fc0953f0e07b8a8cfa44c34baa8a93f3b6962fb94f86179"
+    },
+    {
       "path": "test/specs/new/paragraph-after-list-item.md",
       "fixture": "marked-suite-paragraph-after-list-item",
       "sha256": "5bdebcb520924ce6be9f21360efe0b329278b8f628dfbb1d0b1ce7d0559872d9"
@@ -968,6 +1058,11 @@
       "sha256": "6d7dc391b7ab4b7c366a78fe87940211d6a8a85481368998e8cbddbe30272a1a"
     },
     {
+      "path": "test/specs/new/strikethrough_in_em_strong.md",
+      "fixture": "marked-suite-strikethrough-in-em-strong",
+      "sha256": "5a2c479c7e50c26d9b334e758088982c25a767d698da41509f4f87902974dac3"
+    },
+    {
       "path": "test/specs/new/tab_newline.md",
       "fixture": "marked-suite-tab-newline",
       "sha256": "3e6293f052d5134649d81f17275bdca026530c124767adf6f8e1368e1e699afa"
@@ -976,6 +1071,11 @@
       "path": "test/specs/new/table_cells.md",
       "fixture": "marked-suite-table-cells",
       "sha256": "3a2a52d29dad665b3cdebd7bf62f8326d50bc057a4f6f0cc862aeb434dd5069a"
+    },
+    {
+      "path": "test/specs/new/table_delimiter_tabs.md",
+      "fixture": "marked-suite-table-delimiter-tabs",
+      "sha256": "07d889ace471d07b0f590e22d4223fd3a373c374c9336226c9c5722c2fec89ab"
     },
     {
       "path": "test/specs/new/table_vs_setext.md",
@@ -1078,6 +1178,11 @@
       "sha256": "97628341c985286db4980402655bb9d71b364a8cadd820ac091dc72e3de68988"
     },
     {
+      "path": "test/specs/original/horizontal_rules.md",
+      "fixture": "marked-suite-original-horizontal-rules",
+      "sha256": "fce249461a73876115ae5e63d3bde2921dfb6e36069340d96f3cb6f276a227d4"
+    },
+    {
       "path": "test/specs/original/inline_html_advanced.md",
       "fixture": "marked-suite-original-inline-html-advanced",
       "sha256": "db1574691261beaaab3a4ab353c961fd8ff7d9bc69fc768c8ebdb38075aa0b36"
@@ -1171,6 +1276,21 @@
       "path": "test/specs/redos/reflink_redos.md",
       "fixture": "marked-suite-redos-reflink-redos",
       "sha256": "909f5dc4147afecf572b9532a9065e605b4b2b4876106066bc14771d8b9f0847"
+    },
+    {
+      "path": "test/specs/new/blockquote_tab_after_space.md",
+      "fixture": "marked-suite-blockquote-tab-after-space",
+      "sha256": "8a2bd831661e172f802346bd1f5b286a77fd20f49b987523239fc94ffd2eb7a2"
+    },
+    {
+      "path": "test/specs/new/list-tab-stops-blank-commonmark.md",
+      "fixture": "marked-suite-list-tab-stops-blank-commonmark",
+      "sha256": "e51da4e35ff5cbf79588316aeb2b7c4455a202181097a915e95c3ecaa979eaf4"
+    },
+    {
+      "path": "test/specs/new/list-tab-stops-internal-commonmark.md",
+      "fixture": "marked-suite-list-tab-stops-internal-commonmark",
+      "sha256": "7c4ded5f0fb33ad02ce6359ca229eb85c56885c272a5a3408279da74d33c4108"
     }
   ]
 }

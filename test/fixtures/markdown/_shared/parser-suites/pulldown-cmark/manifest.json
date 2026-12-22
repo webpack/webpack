@@ -226,6 +226,12 @@
     },
     {
       "path": "pulldown-cmark/specs/regression.txt",
+      "line": 964,
+      "fixture": "pulldown-cmark-suite-regression-964",
+      "sha256": "3e0f46b2b7755866d710a7e834cd7324d34151a15e337238750b5b3f8aa3c815"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
       "line": 1056,
       "fixture": "pulldown-cmark-suite-regression-1056",
       "sha256": "7add3d155ce63f480b0c5e21f7a4a858813c1ddd48c2be28d7444d88c9ab6d8d"
@@ -361,6 +367,18 @@
       "line": 1871,
       "fixture": "pulldown-cmark-suite-regression-1871",
       "sha256": "8bc3aff38c7811c971e2df89551031b54933e6130db5060468136f005eb501b4"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1900,
+      "fixture": "pulldown-cmark-suite-regression-1900",
+      "sha256": "7f6182d68802a5cf36797e1bcca5a30f59224d414c4ba9a85c000a02599ca648"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1926,
+      "fixture": "pulldown-cmark-suite-regression-1926",
+      "sha256": "f310500a8b948bfdcda8c990638af2ce96553ab5dfcd097246c6e364eabf2096"
     },
     {
       "path": "pulldown-cmark/specs/regression.txt",
@@ -610,6 +628,12 @@
     },
     {
       "path": "pulldown-cmark/specs/table.txt",
+      "line": 271,
+      "fixture": "pulldown-cmark-suite-table-271",
+      "sha256": "cc2a8080551fac844d9fb110d1ad9d8dd94856092c3ee951ead68931d3e47448"
+    },
+    {
+      "path": "pulldown-cmark/specs/table.txt",
       "line": 472,
       "fixture": "pulldown-cmark-suite-table-472",
       "sha256": "a02d8ee0cac5062edf3c3dbce640189061e4974d30b9f23638fceb1f5ce71bb1"
@@ -652,6 +676,12 @@
     },
     {
       "path": "pulldown-cmark/specs/table.txt",
+      "line": 758,
+      "fixture": "pulldown-cmark-suite-table-758",
+      "sha256": "118900d6b4afca4f85ee7a8babeca229bf780e3b941aa4d585d4f43b1027bf9e"
+    },
+    {
+      "path": "pulldown-cmark/specs/table.txt",
       "line": 774,
       "fixture": "pulldown-cmark-suite-table-774",
       "sha256": "1c32fed6db1d11f3c58e3c1d558b2c2689f215030faa125954ec69589743f532"
@@ -667,6 +697,18 @@
       "line": 48,
       "fixture": "pulldown-cmark-suite-footnotes-48",
       "sha256": "5f67f2a6eeddcbcb85a6356d2ad99e3bff8fb05e386c3111aa621aeaadb6d108"
+    },
+    {
+      "path": "pulldown-cmark/specs/footnotes.txt",
+      "line": 68,
+      "fixture": "pulldown-cmark-suite-footnotes-68",
+      "sha256": "0802ba9c11df1fcbc1e951cc4a5544a7bec01deee5d343dbf80edce3d5947a31"
+    },
+    {
+      "path": "pulldown-cmark/specs/footnotes.txt",
+      "line": 89,
+      "fixture": "pulldown-cmark-suite-footnotes-89",
+      "sha256": "267ca91d4876bdd4af640e4f6f7b50bff396b9addc7225f08ed1aee441c196ec"
     },
     {
       "path": "pulldown-cmark/specs/footnotes.txt",
@@ -799,6 +841,96 @@
       "line": 441,
       "fixture": "pulldown-cmark-suite-cjk-friendly-emphasis-441",
       "sha256": "b080b8ba4b9867dfd1aa03c3f4a743c1d3a61eebbb12e16fc79849c61d5f9000"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 399,
+      "fixture": "pulldown-cmark-suite-regression-399",
+      "sha256": "dd688011056ca236ff4b326b9101bccb3e3986c0692a9c3b181675b05f52f302"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1660,
+      "fixture": "pulldown-cmark-suite-regression-1660",
+      "sha256": "b65eaafd6da2c29c990c3a6a98467c1b8220fa8e3bacc108a5cb60af53cbfae3"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1702,
+      "fixture": "pulldown-cmark-suite-regression-1702",
+      "sha256": "31ba349b3cdda6961e88562fa4e419a40656a7af157701b1c1490e10964e4d2e"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1825,
+      "fixture": "pulldown-cmark-suite-regression-1825",
+      "sha256": "a83ea37370b1fea26332ea184519c260762d58b076c9222a71c1fdade9572680"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1839,
+      "fixture": "pulldown-cmark-suite-regression-1839",
+      "sha256": "16df7b35a3e0dbbf325c2a8469d846d661b5c1e5cf6b8a829278496a46eda541"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1913,
+      "fixture": "pulldown-cmark-suite-regression-1913",
+      "sha256": "e14aa8d0ba56ab01218e2af11f0d143f2d045e01df59802867ba995f288c0537"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 1958,
+      "fixture": "pulldown-cmark-suite-regression-1958",
+      "sha256": "ee61500ccfb3c93eec3455d8ae8188477658d3a83f6e3a2f0048392e3693cc9e"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 2303,
+      "fixture": "pulldown-cmark-suite-regression-2303",
+      "sha256": "f742d17a314684e4d15abc9d9f881d6a67e3e2e2afe97afad0145f30bebb70f4"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 2327,
+      "fixture": "pulldown-cmark-suite-regression-2327",
+      "sha256": "763482a401cdb79a8032b20089d6ee308544650ab2a433ce8e04ec736d9f5487"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 2604,
+      "fixture": "pulldown-cmark-suite-regression-2604",
+      "sha256": "8cf2282c721b5491f93ee54787487d2a4f85087421d7f260453c4fbecd5c1193"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 3043,
+      "fixture": "pulldown-cmark-suite-regression-3043",
+      "sha256": "1f3a9d7454d34c01f61ccdf7166066efd6f8b5ca80ac9a707a5a29976df377a5"
+    },
+    {
+      "path": "pulldown-cmark/specs/table.txt",
+      "line": 427,
+      "fixture": "pulldown-cmark-suite-table-427",
+      "sha256": "e69c6f2524e3410004a339cd65fd46b21b52cab7b7c78d13c1de226d1bafb1b4"
+    },
+    {
+      "path": "pulldown-cmark/specs/table.txt",
+      "line": 600,
+      "fixture": "pulldown-cmark-suite-table-600",
+      "sha256": "6e96ecb2662360fbc8fe20e0195069d86113facbc9d9fbff0056f55b51fa42e6"
+    },
+    {
+      "path": "pulldown-cmark/specs/table.txt",
+      "line": 744,
+      "fixture": "pulldown-cmark-suite-table-744",
+      "sha256": "ac7b9611bc97f33ff007b552386158afa628f5eac95df40a5dc331e092f45b32"
+    },
+    {
+      "path": "pulldown-cmark/specs/regression.txt",
+      "line": 3582,
+      "fixture": "pulldown-cmark-suite-regression-3582",
+      "sha256": "671a93791d882cd10e867734310efb3be2c76cbbf5d47af92a01eab8a45f1590"
     }
   ]
 }

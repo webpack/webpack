@@ -38,6 +38,11 @@
       "sha256": "2752c8c5eec5d477c5f38bcde69c7895677badb5b0db3062c64ed18a548b63e2"
     },
     {
+      "path": "test/fixtures/definition.md",
+      "fixture": "mdast-util-from-markdown-suite-definition",
+      "sha256": "2bb17d3613d889c01bc6ad14611fc00769e2743b485648c1ca31e9b723c86a5c"
+    },
+    {
       "path": "test/fixtures/hard-break-escape.md",
       "fixture": "mdast-util-from-markdown-suite-hard-break-escape",
       "sha256": "847cbace3fbc7f5eaa52a1fe2456010785e239cc6a082b58eede4b1bf7ebda91"
