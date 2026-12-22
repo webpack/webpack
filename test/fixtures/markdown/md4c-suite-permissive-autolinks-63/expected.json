@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].value: \"[\" !== \"[john.doe@example.com\\n(https://www.example.com\\n{www.example.com\"",
+    "why": "An email address after an open bracket is linked, as in the upstream suite; micromark leaves it as text."
+  }
+]

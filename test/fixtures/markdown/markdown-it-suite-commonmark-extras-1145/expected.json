@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].children: [{\"type\":\"text\",\"value\":\"foo\"}] !== undefined",
+    "why": "A label that nests a bracket is no label, so the shortcut reference before it is a link, as in the upstream suite; micromark leaves both as text."
+  }
+]

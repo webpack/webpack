@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].type: \"text\" !== \"link\"",
+    "why": "An angle autolink that opens with !-- or ? binds tighter than the code span and the link around it, as in the upstream suite and cmark; micromark reads the code span first."
+  }
+]

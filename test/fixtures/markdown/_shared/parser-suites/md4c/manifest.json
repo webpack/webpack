@@ -22,6 +22,12 @@
     },
     {
       "path": "test/regressions.txt",
+      "line": 164,
+      "fixture": "md4c-suite-regressions-164",
+      "sha256": "c724494bf0d35b26fc19fc537b1fd3f735766eb8bd7b6e849573ea9ed89bf1b7"
+    },
+    {
+      "path": "test/regressions.txt",
       "line": 182,
       "fixture": "md4c-suite-regressions-182",
       "sha256": "dc8ccd874256820a2b26ec36436b1c4e7737f30a6b33429776d1716baf7a7d39"
@@ -49,6 +55,12 @@
       "line": 294,
       "fixture": "md4c-suite-regressions-294",
       "sha256": "b555767afe98837edc8223fe17677e1f954f8a9e80fa6107b2c6a2c2ce13807a"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 377,
+      "fixture": "md4c-suite-regressions-377",
+      "sha256": "0795551f6803bc34e9f2fcf67f296f836ac969387b4ffb15e491ff1341fc88a8"
     },
     {
       "path": "test/regressions.txt",
@@ -295,6 +307,48 @@
       "line": 467,
       "fixture": "md4c-suite-permissive-autolinks-467",
       "sha256": "64947e88d09efc6f5e5e762da6e80a1a277cbdc7504e6809111d3716ccb71424"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 254,
+      "fixture": "md4c-suite-regressions-254",
+      "sha256": "4b8d0698543ce89a53347ccaba42224c07bc4d07c0107baf5338b05c63514f6f"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 268,
+      "fixture": "md4c-suite-regressions-268",
+      "sha256": "c7e71c31f9047f135688d524f6eae989360a950827f2f6638f1f5b663728968c"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1452,
+      "fixture": "md4c-suite-regressions-1452",
+      "sha256": "4fc3e4981059eed9c618f357d0fba03f15786e3a5663372b72969d9b73d55d2e"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1617,
+      "fixture": "md4c-suite-regressions-1617",
+      "sha256": "db15cf11016a2baabff9e791036d6ea318f5afbcabb55f3ddf2d54def1b21678"
+    },
+    {
+      "path": "test/spec-footnotes.txt",
+      "line": 525,
+      "fixture": "md4c-suite-footnotes-525",
+      "sha256": "09fc39a28645a955979ad569536d040c0359664dcbd17b544a8da42c139fed10"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 344,
+      "fixture": "md4c-suite-permissive-autolinks-344",
+      "sha256": "00378c4975751b1f0b35e5c5724aae35e20d361b010edd5715d443e959b35fca"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 63,
+      "fixture": "md4c-suite-permissive-autolinks-63",
+      "sha256": "ababf0febc34f4aea422041ce1b21d304da65a81b0f18b56ca00f8b4c9ba26a2"
     }
   ]
 }

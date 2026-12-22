@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce repeated work in Markdown parsing and printing.
+Fix Markdown parsing and printing bugs, and reduce repeated work.

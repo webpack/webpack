@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[3].children[0].value: \"<!-- c\\n\" !== \"<!-- c\"",
+    "why": "Open HTML at the end of the input keeps the final line ending; micromark drops it from a quote and keeps it in a list item."
+  }
+]

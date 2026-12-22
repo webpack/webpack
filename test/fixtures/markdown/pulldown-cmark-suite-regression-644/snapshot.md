@@ -8,17 +8,20 @@ enter:paragraph[0,3] enter:chunk-text[0,2] enter:data[0,2] exit:data[0,2] exit:c
 
 ```
 Root[0,29]
-  children[0]: Definition[0,14] name="a > b" value="a\n> b" url[9,13]
-  children[1]: Paragraph[15,29]
-    children[0]: Text[15,21] value="[a b] "
-    children[1]: LinkReference[21,28] name="a > b" value="a > b"
-      children: Text[22,27] value="a > b"
+  children[0]: Paragraph[0,3]
+    children: Text[0,2] value="[a"
+  children[1]: Blockquote[3,14]
+    children: Paragraph[5,14]
+      children: Text[5,13] value="b]: /foo"
+  children[2]: Paragraph[15,29]
+    children: Text[15,28] value="[a b] [a > b]"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
 [a
+
 > b]: /foo
 
 [a b] [a > b]

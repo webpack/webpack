@@ -8,10 +8,13 @@ enter:setext-heading[0,9] enter:chunk-text[0,6] enter:data[0,6] exit:data[0,6] e
 
 ```
 Root[0,56]
-  children[0]: Definition[0,38] name="first - second" value="first\n-\nsecond" url[18,37]
-  children[1]: Heading[39,48] value=2 setext
+  children[0]: Heading[0,9] value=2 setext
+    children: Text[0,6] value="[first"
+  children[1]: Paragraph[9,38]
+    children: Text[9,37] value="second]: https://example.com"
+  children[2]: Heading[39,48] value=2 setext
     children: Text[39,45] value="[first"
-  children[2]: Paragraph[48,56]
+  children[3]: Paragraph[48,56]
     children: Text[48,55] value="second]"
 ```
 
@@ -19,7 +22,8 @@ Root[0,56]
 
 ```
 [first
--
+---
+
 second]: https://example.com
 
 [first

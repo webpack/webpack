@@ -51,7 +51,7 @@ Root[0,134]
 | --- | --- |
 
 | Double | [test](first\\|second) |
-|--|--|
+    |--|--|
 
 | Triple | [test](first\\\|second) |
 | --- | --- |

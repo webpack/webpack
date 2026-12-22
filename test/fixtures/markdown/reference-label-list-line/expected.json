@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].label: \"a\\n- b\" !== \"a\\n    - b\"",
+    "why": "The raw label drops the continuation indent, as paragraph text does; micromark keeps it. Both match the same definition."
+  }
+]
