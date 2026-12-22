@@ -1,6 +1,7 @@
 "use strict";
 
 const { spawnSync } = require("child_process");
+const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const {
@@ -23,6 +24,12 @@ const OTHER = path.resolve(__dirname, "./WorkerPool/other.js");
 const BROKEN = path.resolve(__dirname, "./WorkerPool/broken.js");
 const SLOW = path.resolve(__dirname, "./WorkerPool/slow.js");
 const THEN = path.resolve(__dirname, "./WorkerPool/then.js");
+const FLAKY = path.resolve(__dirname, "./WorkerPool/flaky.js");
+const FLAKY_MARKER = path.join(
+	os.tmpdir(),
+	`webpack-worker-pool-flaky-${process.pid}`
+);
+const FLAKY_LOADS = `${FLAKY_MARKER}.log`;
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
 /** @typedef {import("../../lib/worker/WorkerFarm")} WorkerFarm */
@@ -364,6 +371,80 @@ describe("WorkerPool", () => {
 			expect(/** @type {{ message?: string }} */ (resultError).message).toMatch(
 				/clone/i
 			);
+		});
+	});
+
+	describe("a failed module load", () => {
+		const removeFlakyFiles = () => {
+			for (const file of [FLAKY_MARKER, FLAKY_LOADS]) {
+				if (fs.existsSync(file)) fs.unlinkSync(file);
+			}
+		};
+
+		beforeEach(removeFlakyFiles);
+		afterEach(removeFlakyFiles);
+
+		it("is tried again by the next inline call and kept once it loads", async () => {
+			const pool = createPool({ max: 0 });
+			fs.writeFileSync(FLAKY_MARKER, "");
+			try {
+				const messages = await Promise.all(
+					[pool.run(FLAKY, "hello"), pool.run(FLAKY, "hello")].map((call) =>
+						call.catch((/** @type {Error} */ error) => error.message)
+					)
+				);
+				expect(messages).toEqual(["broken module", "broken module"]);
+				expect(fs.readFileSync(FLAKY_LOADS, "utf8")).toBe("load\n");
+				await expect(pool.run(FLAKY, "hello")).rejects.toThrow("broken module");
+				expect(fs.readFileSync(FLAKY_LOADS, "utf8")).toBe("load\nload\n");
+				fs.unlinkSync(FLAKY_MARKER);
+				expect(await pool.run(FLAKY, "hello")).toBe("ok");
+				expect(await pool.run(FLAKY, "hello")).toBe("ok");
+				expect(fs.readFileSync(FLAKY_LOADS, "utf8")).toBe("load\nload\nload\n");
+			} finally {
+				await pool.end();
+			}
+		});
+
+		describeThreads("on a thread", () => {
+			it("is tried again by the next call and kept once it loads", async () => {
+				const pool = createPool({ max: 1, idleTimeout: 60000 });
+				fs.writeFileSync(FLAKY_MARKER, "");
+				try {
+					await expect(pool.run(FLAKY, "hello")).rejects.toThrow(
+						"broken module"
+					);
+					await expect(pool.run(FLAKY, "hello")).rejects.toThrow(
+						"broken module"
+					);
+					expect(fs.readFileSync(FLAKY_LOADS, "utf8")).toBe("load\nload\n");
+					fs.unlinkSync(FLAKY_MARKER);
+					expect(await pool.run(FLAKY, "hello")).toBe("ok");
+					expect(await pool.run(FLAKY, "hello")).toBe("ok");
+					expect(fs.readFileSync(FLAKY_LOADS, "utf8")).toBe(
+						"load\nload\nload\n"
+					);
+					expect(pool.stats.spawned).toBe(1);
+				} finally {
+					await pool.end();
+				}
+			});
+
+			it("is tried again by a call after its warmup failed", async () => {
+				const pool = createPool({ max: 1, idleTimeout: 60000 });
+				fs.writeFileSync(FLAKY_MARKER, "");
+				try {
+					await expect(pool.warmup([FLAKY], 1)).rejects.toThrow(
+						"broken module"
+					);
+					fs.unlinkSync(FLAKY_MARKER);
+					expect(await pool.run(FLAKY, "hello")).toBe("ok");
+					expect(fs.readFileSync(FLAKY_LOADS, "utf8")).toBe("load\nload\n");
+					expect(pool.stats.spawned).toBe(1);
+				} finally {
+					await pool.end();
+				}
+			});
 		});
 	});
 

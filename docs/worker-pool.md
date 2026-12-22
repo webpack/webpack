@@ -84,7 +84,7 @@ The remaining jest-worker options either have a counterpart here or are delibera
 
 | jest-worker                                    | Here                                                                                                                                                                                                                                                |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `setupArgs`                                    | A module is loaded once per thread and stays cached: keep setup in module scope, keyed by the options it needs.                                                                                                                                     |
+| `setupArgs`                                    | A module that loads is loaded once per thread and stays cached: keep setup in module scope, keyed by the options it needs.                                                                                                                          |
 | `maxRetries`                                   | Pool and per-call option (default 3), then the main thread; a compute call's out-of-memory exit rejects instead, a call with a nonempty input `transferList` rejects on any exit, and every call rejects while the pool ends. Not a webpack option. |
 | `idleMemoryLimit`                              | Available as `experiments.threads.idleMemoryLimit`; off by default. `0` retires after each call, values up to `1` are a per-thread share of total system memory and larger values are bytes.                                                        |
 | `enableWorkerThreads: false` (child processes) | Threads only. Code that can crash natively belongs on the main thread.                                                                                                                                                                              |
@@ -239,7 +239,7 @@ An export named `then` is an ordinary method; loading or preloading the module d
 - `this.webpack` is the webpack that owns the pool. Use `this.webpack.sources`, not `require("webpack")`, which may find another copy or none. Arrow functions don't get `this`.
 - Arguments and results cross by structured clone: no functions, no class prototypes, no symbols.
 - Each thread caches the module with `require`. Module-level caches may exist, but a result must not depend on which calls ran before it.
-- A failed load stays failed on that thread for the pool's lifetime; a transient filesystem error is not retried.
+- A failed load is not kept: the next call that needs the module loads it again, both on a thread and inline, the way `require` does.
 - A call whose arguments cannot be cloned rejects with `WorkerJobCloneError` before its thread runs.
 - Any call may run on any thread.
 - Errors cross as `[constructorName, message, stack, fields?]`; the constructor name is rebuilt into a built-in `Error` subclass where possible, and `error.type` keeps the constructor name. Own enumerable fields are copied when they survive structured clone; a prototype `name` such as a `DOMException`'s `AbortError` is not preserved, matching jest-worker.
