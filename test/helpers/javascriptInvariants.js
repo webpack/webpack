@@ -23,6 +23,7 @@ const { parse, plain } = require("./javascriptParse");
 const { invariantFindings, unexplainedScaling } = require("./syntaxInvariants");
 const syntax = require("./syntaxInvariants/javascript");
 const { purityRelation } = require("./syntaxInvariants/relations");
+const { currentPart, isInPart } = require("./testParts");
 
 const { behaviorDifference } = syntax;
 
@@ -279,31 +280,15 @@ const PRINTERS = {
 	asset: "index.js"
 };
 
-// The files the per-fixture tests are split into, so Jest runs them on as
-// many workers and Bun's `--smol` heap holds each; a fixture's file follows
-// from its name alone, so adding one moves no other fixture's snapshots.
-const SHARDS = 8;
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
 
 /**
- * @param {string} name a fixture's directory name
- * @returns {number} the shard its tests run in, from 1 to `SHARDS`
- */
-const shardOf = (name) => {
-	let hash = 0;
-	for (let i = 0; i < name.length; i++) {
-		hash = (Math.imul(hash, 31) + name.charCodeAt(i)) | 0;
-	}
-	return ((hash >>> 0) % SHARDS) + 1;
-};
-
-/**
- * Snapshots each fixture of one shard and holds it to the invariants; each
- * `invariants-shard-<n>.unittest.js` calls it with its own number.
- * @param {number} shard the shard's number, from 1 to `SHARDS`
+ * Snapshots each fixture of this part and holds it to the invariants. CI runs
+ * `--parts=<n>`, so Jest takes the fixtures on n workers and Bun's `--smol`
+ * heap holds each part; a fixture's part follows from its name alone.
  * @returns {void}
  */
-const describeFixtures = (shard) => {
+const describeFixtures = () => {
 	// Every input the JavaScript tests read is a fixture, and each one is read,
 	// printed and held to the parser's and printer's own relations; a new fixture
 	// needs no code.
@@ -318,7 +303,7 @@ const describeFixtures = (shard) => {
 			parses,
 			expected
 		} of fixtures("javascript")) {
-			if (shardOf(name) !== shard) continue;
+			if (!isInPart(name)) continue;
 			// Babel's corpus runs the same parser and printer code on every runtime;
 			// Deno skips it, as its runs there take the runtimes job past its timeout.
 			const register =
@@ -440,10 +425,12 @@ const describeFixtures = (shard) => {
 };
 
 /**
- * Holds every fixture together to the relations no single one can show.
+ * Holds every fixture together to the relations no single one can show, in
+ * part 1 alone.
  * @returns {void}
  */
 const describeAcrossFixtures = () => {
+	if (currentPart()[0] !== 1) return;
 	describe("JavaScript syntax — invariants", () => {
 		const all = fixtures("javascript");
 
@@ -476,4 +463,4 @@ const describeAcrossFixtures = () => {
 	});
 };
 
-module.exports = { SHARDS, describeAcrossFixtures, describeFixtures, shardOf };
+module.exports = { describeAcrossFixtures, describeFixtures };

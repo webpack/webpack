@@ -72,11 +72,13 @@ const config = {
 	}
 };
 
-// `--parts=<n>` runs every matched file in n parallel workers at once, each
-// told its part through `test/helpers/testParts.js`; setup runs once.
-// `--parts=auto` takes one part per core, but no more than the memory feeds.
-const partsArg = process.argv.find((arg) => arg.startsWith("--parts="));
-const partsValue = partsArg ? partsArg.slice("--parts=".length) : "1";
+// `--parts=<n>` splits each file `PARTED_FILES` in `test/helpers/testParts.js`
+// lists across n parallel workers; setup runs once. `auto` takes one part per
+// core that memory allows. The last flag wins, so a caller overrides a script.
+let partsValue = "1";
+for (const arg of process.argv) {
+	if (arg.startsWith("--parts=")) partsValue = arg.slice("--parts=".length);
+}
 
 // What one part of test262 takes at its peak with coverage on Node.js 26: about
 // 4.3 GB resident. More parts than this fits swap, then die.
@@ -118,6 +120,7 @@ module.exports =
 		? {
 				// global options (coverage) are read from the top level
 				...config,
+				testSequencer: "<rootDir>/test/harness/partsSequencer.js",
 				projects: Array.from({ length: parts }, (_, index) => ({
 					...projectConfig,
 					rootDir: __dirname,

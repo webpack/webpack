@@ -31,6 +31,7 @@ const {
 	unlessOverflow,
 	writeSyntaxTree
 } = require("../../helpers/fixture");
+const { currentPart, isInPart } = require("../../helpers/testParts");
 
 /** @typedef {import("../../../lib/markdown/syntax-tokenizer").MarkdownTokenCallbacks} MarkdownTokenCallbacks */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
@@ -140,6 +141,7 @@ describe("Markdown syntax — invariants", () => {
 	afterAll(() => renders.close());
 
 	for (const entry of all) {
+		if (!isInPart(entry.name)) continue;
 		const {
 			name,
 			dir,
@@ -273,14 +275,16 @@ describe("Markdown syntax — invariants", () => {
 			}
 		});
 	}
-	it("reads each fixture alike between all the others", () => {
-		const { reports } = purityRelation(
-			all.map(({ name, source, parseOptions }) => ({
-				what: name,
-				digest: () =>
-					unlessOverflow(() => invariantsFor(parseOptions).digest(source))
-			}))
-		);
-		expect(reports).toEqual([]);
-	});
+	if (currentPart()[0] === 1) {
+		it("reads each fixture alike between all the others", () => {
+			const { reports } = purityRelation(
+				all.map(({ name, source, parseOptions }) => ({
+					what: name,
+					digest: () =>
+						unlessOverflow(() => invariantsFor(parseOptions).digest(source))
+				}))
+			);
+			expect(reports).toEqual([]);
+		});
+	}
 });

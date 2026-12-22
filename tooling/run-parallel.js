@@ -6,7 +6,8 @@
 "use strict";
 
 // Runs package scripts at the same time and fails when any of them fails.
-// Usage: node tooling/run-parallel.js <script> [<script>...]
+// Usage: node tooling/run-parallel.js <script> [<script>...], where a script
+// may carry arguments after a space: "test:invariants:css --require-corpus".
 
 const { spawn } = require("child_process");
 const path = require("path");
@@ -14,17 +15,16 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 
 /**
- * @param {string} script package script to run
+ * @param {string} script package script to run, with its arguments after spaces
  * @returns {Promise<number>} exit code of the script
  */
 const runScript = (script) =>
 	new Promise((resolve, reject) => {
 		const yarn = process.env.npm_execpath;
+		const args = ["run", "--silent", ...script.split(" ")];
 		const child = yarn
-			? spawn(process.execPath, [yarn, "run", "--silent", script], {
-					cwd: root
-				})
-			: spawn("yarn", ["run", "--silent", script], { cwd: root, shell: true });
+			? spawn(process.execPath, [yarn, ...args], { cwd: root })
+			: spawn("yarn", args, { cwd: root, shell: true });
 		/** @type {Buffer[]} */
 		const output = [];
 		child.stdout.on("data", (chunk) => {

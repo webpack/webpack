@@ -31,6 +31,7 @@ const {
 	unlessOverflow,
 	writeSyntaxTree
 } = require("../../helpers/fixture");
+const { currentPart, isInPart } = require("../../helpers/testParts");
 const {
 	invariantFindings,
 	unexplainedScaling
@@ -171,6 +172,7 @@ describe("HTML syntax — invariants", () => {
 		parses,
 		expected
 	} of all) {
+		if (!isInPart(name)) continue;
 		describe(name, () => {
 			it("tokenizes", () => {
 				snapshotEntries(dir, [
@@ -280,30 +282,32 @@ describe("HTML syntax — invariants", () => {
 		});
 	}
 
-	// Every fixture is read once before any is read again, so state one parse
-	// leaves behind shows as a different answer for the next.
-	it("reads each fixture alike between all the others", () => {
-		const { reports } = purityRelation(
-			all.map(({ name, source }) => ({
-				what: name,
-				digest: () => unlessOverflow(() => syntax.digest(source))
-			}))
-		);
-		expect(reports.map((report) => report.repro)).toEqual([]);
-	});
+	if (currentPart()[0] === 1) {
+		// Every fixture is read once before any is read again, so state one parse
+		// leaves behind shows as a different answer for the next.
+		it("reads each fixture alike between all the others", () => {
+			const { reports } = purityRelation(
+				all.map(({ name, source }) => ({
+					what: name,
+					digest: () => unlessOverflow(() => syntax.digest(source))
+				}))
+			);
+			expect(reports.map((report) => report.repro)).toEqual([]);
+		});
 
-	// Only code compiled once counting starts is counted, so the fixtures a
-	// `source(n)` builds are minified by a copy of the syntax loaded for them.
-	it("does work in proportion to each fixture's size", () => {
-		const left = unexplainedScaling(() => {
-			/** @type {typeof syntax | undefined} */
-			let fresh;
-			jest.isolateModules(() => {
-				fresh = require("../../helpers/syntaxInvariants/html");
-			});
-			return /** @type {typeof syntax} */ (fresh);
-		}, all);
-		// A runtime without V8's inspector has nothing to count with.
-		if (left !== null) expect(left).toEqual([]);
-	});
+		// Only code compiled once counting starts is counted, so the fixtures a
+		// `source(n)` builds are minified by a copy of the syntax loaded for them.
+		it("does work in proportion to each fixture's size", () => {
+			const left = unexplainedScaling(() => {
+				/** @type {typeof syntax | undefined} */
+				let fresh;
+				jest.isolateModules(() => {
+					fresh = require("../../helpers/syntaxInvariants/html");
+				});
+				return /** @type {typeof syntax} */ (fresh);
+			}, all);
+			// A runtime without V8's inspector has nothing to count with.
+			if (left !== null) expect(left).toEqual([]);
+		});
+	}
 });
