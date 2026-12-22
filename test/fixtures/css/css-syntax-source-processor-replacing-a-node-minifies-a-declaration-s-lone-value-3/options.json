@@ -1,0 +1,18 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Dimension"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Dimension",
+					"do": "replace",
+					"with": "0em"
+				}
+			]
+		}
+	}
+]

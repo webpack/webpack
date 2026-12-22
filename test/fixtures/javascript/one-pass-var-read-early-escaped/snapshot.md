@@ -71,3 +71,9 @@ function register(f){console.log(f())}(function(){register(function(){return A})
 function register(f){console.log(f())}(function(){register(function(){return A});var A=4;console.log(A)})();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+console.log(A);var A=4;console.log(A);
+```

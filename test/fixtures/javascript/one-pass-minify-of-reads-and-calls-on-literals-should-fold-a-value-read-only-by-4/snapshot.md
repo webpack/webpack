@@ -97,3 +97,9 @@ var o={m(){return this===o}};function l(){let a=o.m;return a!=null?a():void 0}fu
 ```
 var o={m(){return this===o}};function l(){let a=o.m;return a!=null?a():void 0}function p(){let a=o;return a!=null?a.m():void 0}console.log(l(),p())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+var o={m(){return this===o}};function l(){let a=o.m;return a?.()}function p(){let a=o;return a?.m()}console.log(l(),p());
+```

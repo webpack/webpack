@@ -30,3 +30,24 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><g></g></svg><math><mrow><mi>x</mi></mrow></math>
 ```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"g","do":"insert","args":[{"Field":"childNodes"},"<rect/>"]},{"type":"Element","name":"mrow","do":"insert","args":[{"Field":"childNodes"},"<mn>1</mn>"]},{"type":"Element","name":"mi","do":"insert","args":[{"Field":"attributes"},"class=b"]}]}}: code
+
+```
+<svg><g><rect/></g></svg><math><mrow><mi class=b>x</mi><mn>1</mn></mrow></math>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"g","do":"insert","args":[{"Field":"childNodes"},"<rect/>"]},{"type":"Element","name":"mrow","do":"insert","args":[{"Field":"childNodes"},"<mn>1</mn>"]},{"type":"Element","name":"mi","do":"insert","args":[{"Field":"attributes"},"class=b"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,18]
+Element[5,12] !insert
+Element[54,61]
+Element[18,54]
+Element[24,47] !insert
+Element[30,40] !insert
+Element[61,71]
+```

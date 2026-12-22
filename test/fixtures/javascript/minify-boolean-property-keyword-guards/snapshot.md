@@ -162,3 +162,9 @@ console.log(computed.true, computed.false, events.join(","));
 console.log(methods.true, methods.false());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^(true|false)$"}}},"module":false,"ecma":2020}: code
+
+```
+let events=[];globalThis.nonmatching={right:!0,false:1,true:!1},globalThis.computed={[`true`]:!0,[(events.push(`key`),`false`)]:!1},globalThis.methods={get true(){return!0},false(){return!1}},console.log(nonmatching.right,nonmatching.false,nonmatching.true),console.log(computed.true,computed.false,events.join(`,`)),console.log(methods.true,methods.false());
+```

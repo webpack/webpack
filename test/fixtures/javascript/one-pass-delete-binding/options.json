@@ -12,5 +12,25 @@
 		"compress": {},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
 	}
 ]

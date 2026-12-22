@@ -45,3 +45,15 @@ Stylesheet[0,108]
 ```
 .a{background:url("data:image/svg+xml,<svg></svg>")}.b{background:url("data:image/svg+xml,<svg><g/></svg>")}
 ```
+
+## prints {"print":"processAsync","mode":"minify","declareCharset":true,"renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg>é</svg>"}}}: code
+
+```
+@charset "UTF-8";.a{background:url(data:image/svg+xml,<svg>é</svg>)}.b{background:url(data:image/svg+xml,<svg>é</svg>)}
+```
+
+## prints {"print":"processAsync","mode":"minify","declareCharset":true,"renderEmbeddedSource":{"fixture":"lateNonAscii"}}: code
+
+```
+@charset "UTF-8";.a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url(data:image/svg+xml,<svg><g>é</g></svg>)}
+```

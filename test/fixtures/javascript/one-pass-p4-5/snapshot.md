@@ -109,3 +109,9 @@ function escaped() {
 console.log(escaped());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function typeOf(value){return typeof value}console.log(typeOf(1));function strict(){"use strict";return this}console.log(strict());function escaped(){"\x75se custom";return 2}console.log(escaped());
+```

@@ -31,3 +31,15 @@ warning[4,5]:missing-semicolon-after-character-reference warning[0,6]:expected-d
 ```
 &=1
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&=1","map":[0,4,5,6]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&amp=1"}
+```

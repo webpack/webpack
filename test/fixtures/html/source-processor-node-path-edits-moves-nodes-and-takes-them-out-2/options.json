@@ -1,0 +1,63 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"on": "exit",
+					"name": "p",
+					"do": "remove"
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "i",
+					"do": "remove",
+					"args": [
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "i",
+					"do": "insert",
+					"args": [
+						"before",
+						"<b>c</b>",
+						{
+							"node": "parent childNodes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

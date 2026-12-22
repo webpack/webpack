@@ -112,3 +112,53 @@ for (let mask = 0; mask < 8; mask++) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+function visit(first,second,third,effect){first()||second()||third()||effect()}for(let mask=0;mask<8;mask++){let read=bit=>()=>(console.log(bit),mask&bit);visit(read(1),read(2),read(4),()=>console.log("effect"))}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 visit( <- 1:9 visit
+1:15 first, <- 1:15 first
+1:21 second, <- 1:22 second
+1:28 third, <- 1:30 third
+1:34 effect){ <- 1:37 effect
+1:42 first() <- 2:6 first
+1:49 || <- 2:15
+1:51 second() <- 2:20 second
+1:59 || <- 2:30
+1:61 third()|| <- 2:35 third
+1:70 effect()} <- 2:44 effect
+1:79 for( <- 4:0
+1:83 let  <- 4:5
+1:87 mask= <- 4:9 mask
+1:92 0; <- 4:16
+1:94 mask< <- 4:19 mask
+1:99 8; <- 4:26
+1:101 mask++) <- 4:29 mask
+1:108 { <- 4:37
+1:109 let  <- 5:1
+1:113 read= <- 5:7 read
+1:118 bit=> <- 5:14 bit
+1:123 ()=> <- 5:21
+1:127 ( <- 5:28
+1:128 console.log( <- 5:28 console
+1:140 bit), <- 5:40 bit
+1:145 mask& <- 5:46 mask
+1:150 bit); <- 5:53 bit
+1:155 visit( <- 6:1 visit
+1:161 read( <- 6:7 read
+1:166 1), <- 6:12
+1:169 read( <- 6:16 read
+1:174 2), <- 6:21
+1:177 read( <- 6:25 read
+1:182 4), <- 6:30
+1:185 ()=> <- 6:34
+1:189 console.log( <- 6:40 console
+1:201 "effect"))} <- 6:52
+```

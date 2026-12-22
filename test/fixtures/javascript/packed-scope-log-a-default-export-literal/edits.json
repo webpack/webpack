@@ -1,0 +1,40 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				14,
+				"/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (",
+				[
+					[
+						"const",
+						"__WEBPACK_DEFAULT_EXPORT__",
+						true
+					]
+				]
+			],
+			[
+				16,
+				15,
+				")"
+			]
+		],
+		"why": "a logged default export declaration"
+	},
+	{
+		"edits": [
+			[
+				0,
+				14,
+				"/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("
+			],
+			[
+				16,
+				15,
+				")"
+			]
+		],
+		"refused": true,
+		"why": "a default export declaration no generator logged"
+	}
+]

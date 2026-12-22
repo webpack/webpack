@@ -25,3 +25,15 @@ warning[12,13]:unknown-named-character-reference warning[0,13]:expected-doctype-
 ```
 &constructor;
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&constructor;"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&constructor;"}
+```

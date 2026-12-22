@@ -114,3 +114,9 @@ if (typeof String.prototype.replaceAll === "function") {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true}: code
+
+```
+if(`function`==typeof String.prototype.replaceAll)console.log(JSON.stringify(`-\ud83d-\ude00-\ud83d-\ude00-`)),console.log(JSON.stringify(`-\ud83d-\ude00-`)),console.log(JSON.stringify(`--`)),console.log(JSON.stringify(`😀😀`));
+```

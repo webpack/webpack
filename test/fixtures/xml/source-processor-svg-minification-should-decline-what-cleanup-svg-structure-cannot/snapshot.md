@@ -64,3 +64,9 @@ Document[0,471]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g style="stroke-width:-1"><path d="M0 0"/></g><g style="stroke-miterlimit:0.5"><path d="M0 0"/></g><g style="letter-spacing:5%"><path d="M0 0"/></g><g style="stroke-width:1e2"><path d="M0 0"/></g><g style="stroke-width:2.50"><path d="M0 0"/></g><g style="fill:var(--a)"><path d="M0 0"/></g><defs><g><path d="M0 0"/>text</g><g><path d="M0 0"/> </g></defs><g fill="red"><path d="M0 0" fill="blue"/><path d="M0 1"/></g></svg>
 ```
+
+## prints {"mode":"minify","cleanupSvgStructure":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g style="stroke-width:-1"><path d="M0 0"/></g><g style="stroke-miterlimit:0.5"><path d="M0 0"/></g><g style="letter-spacing:5%"><path d="M0 0"/></g><g style="stroke-width:1e2"><path d="M0 0"/></g><path d="M0 0" stroke-width="2.50"/><g style="fill:var(--a)"><path d="M0 0"/></g><defs>text</defs><g fill="red"><path d="M0 0" fill="blue"/><path d="M0 1"/></g></svg>
+```

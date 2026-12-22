@@ -18,5 +18,21 @@
 				}
 			}
 		}
+	},
+	{
+		"mode": "minify",
+		"nameCache": {
+			"props": {
+				"props": {
+					"$zFooBar": "x"
+				}
+			}
+		},
+		"compress": {},
+		"mangle": {
+			"cache": null,
+			"properties": {}
+		},
+		"behavior": true
 	}
 ]

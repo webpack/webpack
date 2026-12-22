@@ -43,3 +43,21 @@ Document[0,246]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><g/><defs/></g><g xmlns:p="urn:unused"/><g id="keep"/><use href="#keep"/><g class="keep"/><defs><title>keep</title></defs><g> </g><foreignObject><g xmlns="urn:foreign"/></foreignObject></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g id="keep"/><use href="#keep"/><g class="keep"/><defs><title>keep</title></defs><g> </g><foreignObject><g xmlns="urn:foreign"/></foreignObject></svg>
+```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"collapseWhitespace":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g id="keep"/><use href="#keep"/><g class="keep"/><defs><title>keep</title></defs><foreignObject><g xmlns="urn:foreign"/></foreignObject></svg>
+```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":false}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g><g/><defs/></g><g xmlns:p="urn:unused"/><g id="keep"/><use href="#keep"/><g class="keep"/><defs><title>keep</title></defs><g> </g><foreignObject><g xmlns="urn:foreign"/></foreignObject></svg>
+```

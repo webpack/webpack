@@ -86,3 +86,28 @@ length 55184, sha256 5b8de354be613760
 …
 d}.f3299{color:red}@layer a{.p{color:red}.q{color:blue}}@layer a{.p{color:red}.q{color:blue}}@layer a{.victim{opacity:1;background:red;border-radius:0;align-items:flex-start}}@layer a{.q{color:blue}}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+length 22123, sha256 434e05c6e39432aa
+@layer outer{.f0,.f1,.f10,.f100,.f1000,.f1001,.f1002,.f1003,.f1004,.f1005,.f1006,.f1007,.f1008,.f1009,.f101,.f1010,.f1011,.f1012,.f1013,.f1014,.f1015,.f1016,.f1017,.f1018,.f1019,.f102,.f1020,.f1021,.f
+…
+87,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{color:red}@layer a{.p{color:red}.victim{opacity:1;background:red;border-radius:0;align-items:flex-start}.q{color:blue}}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+length 775736, sha256 edb90671d0c242a3
+AtRule[0,6] index=0 rangeOf:block=[12,6] fieldCount:declarations=0 fieldCount:rules=0
+QualifiedRule[13,27] index=0 rangeOf:block=[16,27] fieldCount:declarations=1 fieldCount:rules=0
+Declaration[17,26]
+…
+=[55170,55182] fieldCount:declarations=1 fieldCount:rules=0
+Declaration[55171,55181] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+/AtRule
+/AtRule
+```

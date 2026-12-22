@@ -54,3 +54,15 @@ var a=function(o){return o.x+o.y}(r(1));use(a,a);
 ```
 var a=function(o){return o.x+o.y}(r(1));use(a,a)
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+var o=r(1),a=o.x+o.y;use(a,a);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var a=function(o){return o.x+o.y}(r(1));use(a,a);
+```

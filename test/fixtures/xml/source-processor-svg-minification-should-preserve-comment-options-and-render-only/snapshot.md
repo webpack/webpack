@@ -29,3 +29,15 @@ Document[0,129]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><metadata><style>drop{}</style></metadata><style>g { fill: red }</style></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","removeSvgMetadata":true,"transforms":{"comments":"all"},"renderEmbeddedSource":{"name":"answers","options":{"css":"g{fill:red}"}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><metadata><style>g{fill:red}</style></metadata><!--keep--><style>g{fill:red}</style></svg>
+```
+
+## prints {"xml":true,"mode":"minify","removeSvgMetadata":true,"transforms":{"comments":"all"},"renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"drop{}" css/embedded-stylesheet:"g { fill: red }"
+```

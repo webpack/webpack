@@ -35,3 +35,29 @@ if(a)x();else e;
 if (a) x(); else e;
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"replaceWith","args":["if (b) c;",{"node":"consequent"}]}]}}: code
+
+```
+if(a){if(b)c}else e;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["IfStatement"],"exit":false,"at":[{"type":"IfStatement","do":"replaceWith","args":["if (b) c;",{"node":"consequent"}]}]}}: visits
+
+```
+IfStatement[0,19] !replaceWith
+IfStatement[7,7]
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"x();","do":"replace","with":"if (b) {}"}]}}: code
+
+```
+if(a){if(b){}}else e;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","source":"x();","do":"replace","with":"if (b) {}"}]}}: visits
+
+```
+ExpressionStatement[7,11] !replace
+ExpressionStatement[17,19]
+```

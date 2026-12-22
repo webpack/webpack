@@ -20,3 +20,9 @@ Program[0,9] sourceType="module"
 ```
 `a${b}c`;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","do":"remove"}]}}: visits
+
+```
+Identifier[4,5] !remove: javascript syntax: a TemplateLiteral keeps one more quasi than expressions; replace them one by one
+```

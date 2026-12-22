@@ -9,5 +9,12 @@
 		"ecma": 2020,
 		"mode": "minify",
 		"behavior": false
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
 	}
 ]

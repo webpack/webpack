@@ -56,3 +56,9 @@ function f(){var x;if(x=g())return o.value;if(c)return o.value;return d()}
 ```
 function f(){var x;if(x=g())return o.value;if(c)return o.value;return d()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){return g()||c?o.value:d()}
+```

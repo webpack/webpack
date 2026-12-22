@@ -31,3 +31,15 @@ a,b;
 ```
 (a, b);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["SequenceExpression"],"exit":false,"at":[{"type":"SequenceExpression","do":"remove","args":[{"node":"expressions:1"}]},{"type":"SequenceExpression","do":"remove","args":[{"node":"expressions"}]}]}}: code
+
+```
+a;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["SequenceExpression"],"exit":false,"at":[{"type":"SequenceExpression","do":"remove","args":[{"node":"expressions:1"}]},{"type":"SequenceExpression","do":"remove","args":[{"node":"expressions"}]}]}}: visits
+
+```
+SequenceExpression[1,5] !remove !remove: javascript syntax: a SequenceExpression's expressions cannot be empty; remove the SequenceExpression
+```

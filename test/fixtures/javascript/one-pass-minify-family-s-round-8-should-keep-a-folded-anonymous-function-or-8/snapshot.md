@@ -61,3 +61,9 @@ function f(y){var x;switch(y){case 1:x=function(){};break;default:x=2}return x}
 ```
 function f(y){var x;switch(y){case 1:x=function(){};break;default:x=2}return x}
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false}: code
+
+```
+function f(y){var x;return y===1?x=function(){}:x=2,x}
+```

@@ -1,0 +1,46 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "g",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<rect/>"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "mrow",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<mn>1</mn>"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "mi",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"class=b"
+					]
+				}
+			]
+		}
+	}
+]

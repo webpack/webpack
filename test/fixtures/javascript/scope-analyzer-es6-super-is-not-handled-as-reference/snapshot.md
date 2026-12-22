@@ -64,3 +64,18 @@ class Foo extends Bar{constructor(){super()}method(){super.method()}}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    Foo [11,14]
+    #2 class ClassDeclaration@5
+      Foo [11,14]
+      #3 function FunctionExpression@45
+        arguments
+      #4 function FunctionExpression@84
+        arguments
+free: Bar 23#2
+```

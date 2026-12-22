@@ -51,3 +51,9 @@ function f(t,o){if(t())o.a=x();else o.a=y()}
 ```
 function f(t,o){if(t())o.a=x();else o.a=y()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,o){o.a=t()?x():y()}
+```

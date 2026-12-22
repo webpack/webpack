@@ -1,0 +1,11 @@
+[
+	{
+		"print": "htmlMinify",
+		"svg": {
+			"cleanupStructure": true,
+			"reusePaths": true,
+			"sortDefinitions": true,
+			"mergePaths": true
+		}
+	}
+]

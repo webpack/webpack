@@ -60,3 +60,9 @@ k(h());
 k(h());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+function n(){return g(),1}k(n()),k(n());
+```

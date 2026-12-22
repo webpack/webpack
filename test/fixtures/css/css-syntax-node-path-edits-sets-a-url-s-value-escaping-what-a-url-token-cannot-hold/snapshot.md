@@ -38,3 +38,45 @@ a{b:url(u)url(u)url(u)}
 ```
 a{b:url(u) url(u) url(u)}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Url"],"fields":["source"],"exit":false,"at":[{"type":"Url","index":0,"do":"setValue","args":["v"]},{"type":"Url","index":2,"do":"setValue","args":["a b(c)'\"\\d"]},{"type":"Url","index":4,"do":"setValue","args":["\n\u0001\té"]}]}}: code
+
+```
+a{b:url(v)url(a\ b\(c\)\'\"\\d)url(\a \1 \	\7f é)}
+```
+
+## prints {"mode":"minify","visit":{"types":["Url"],"fields":["source"],"exit":false,"at":[{"type":"Url","index":0,"do":"setValue","args":["v"]},{"type":"Url","index":2,"do":"setValue","args":["a b(c)'\"\\d"]},{"type":"Url","index":4,"do":"setValue","args":["\n\u0001\té"]}]}}: visits
+
+```
+Url[4,10] source="url(u)" !setValue
+Url[11,17] source="url(u)" !setValue
+Url[18,24] source="url(u)" !setValue
+```
+
+## prints {"mode":"minify","visit":{"types":["Url"],"exit":false,"at":[{"type":"Url","do":"setValue","args":["\u0000"]}]}}: code
+
+```
+a{b:url(u)url(u)url(u)}
+```
+
+## prints {"mode":"minify","visit":{"types":["Url"],"exit":false,"at":[{"type":"Url","do":"setValue","args":["\u0000"]}]}}: visits
+
+```
+Url[4,10] !setValue: css syntax: an Url holds no "\u0000"
+Url[11,17] !setValue: css syntax: an Url holds no "\u0000"
+Url[18,24] !setValue: css syntax: an Url holds no "\u0000"
+```
+
+## prints {"mode":"minify","visit":{"types":["Url"],"exit":false,"at":[{"type":"Url","do":"setValue","args":["\udc00"]}]}}: code
+
+```
+a{b:url(u)url(u)url(u)}
+```
+
+## prints {"mode":"minify","visit":{"types":["Url"],"exit":false,"at":[{"type":"Url","do":"setValue","args":["\udc00"]}]}}: visits
+
+```
+Url[4,10] !setValue: css syntax: an Url holds no "\udc00"
+Url[11,17] !setValue: css syntax: an Url holds no "\udc00"
+Url[18,24] !setValue: css syntax: an Url holds no "\udc00"
+```

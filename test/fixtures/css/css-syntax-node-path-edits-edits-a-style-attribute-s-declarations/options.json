@@ -1,0 +1,28 @@
+[
+	{
+		"mode": "minify",
+		"as": "block-contents",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "insert",
+					"args": [
+						"after",
+						"top:1"
+					]
+				},
+				{
+					"type": "Declaration",
+					"name": "margin",
+					"do": "remove"
+				}
+			]
+		}
+	}
+]

@@ -20,3 +20,9 @@ Program[0,8] sourceType="module"
 ```
 `a${b}`;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TemplateLiteral"],"exit":false,"at":[{"type":"TemplateLiteral","do":"insert","args":[{"Field":"quasis"},"c"]}]}}: visits
+
+```
+TemplateLiteral[0,7] !insert: javascript syntax: a TemplateLiteral's quasis takes no text
+```

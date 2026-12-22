@@ -32,3 +32,27 @@ Program[0,8] sourceType="module"
 ```
 ({a:1});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setFlag","args":[{"Flag":"method"},true]}]}}: code
+
+```
+({a:1});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setFlag","args":[{"Flag":"method"},true]}]}}: visits
+
+```
+Property[2,5] !setFlag: javascript syntax: a Property's method cannot be set: its value is no plain function
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setText","args":[{"Part":"kind"},"method"]}]}}: code
+
+```
+({a:1});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setText","args":[{"Part":"kind"},"method"]}]}}: visits
+
+```
+Property[2,5] !setText: javascript syntax: a Property's kind cannot be "method": a property is init, get or set
+```

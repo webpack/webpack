@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"removeUnusedSvgNamespaces": true
+	},
+	{
+		"mode": "minify",
+		"removeUnusedSvgNamespaces": false
+	},
+	{
+		"mode": "beautify",
+		"removeUnusedSvgNamespaces": true
+	}
+]

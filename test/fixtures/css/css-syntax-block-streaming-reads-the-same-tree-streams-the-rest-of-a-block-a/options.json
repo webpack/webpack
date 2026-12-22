@@ -1,0 +1,14 @@
+[
+	{
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration"
+			],
+			"fields": [
+				"name"
+			]
+		}
+	}
+]

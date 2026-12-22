@@ -75,3 +75,9 @@ function a(){var x=y;var g=function(){return x};const y=1;return g}try{a()}catch
 ```
 function a(){var x=y;var g=function(){return x};const y=1;return g}try{a()}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function a(){var x=y;let y=1;return function(){return x}}try{a()}catch(e){console.log(e.name)}
+```

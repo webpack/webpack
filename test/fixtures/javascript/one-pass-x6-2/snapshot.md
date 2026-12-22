@@ -252,3 +252,9 @@ apart("a", "b");
 console.log(copied.value, copied.other);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var copied={};function Shape(){this.points=null}Shape.prototype.copy=function(source){return console.log("copy"),this.points=source.points!==void 0?source.n:source.s,this};function store(key,value){copied.value=value||key}function apart(key,value){value?copied.value=value:copied.other=key,value?copied.value+=value:copied.value+=key}var shape=(new Shape).copy({points:[1,2],n:2});console.log(shape.points,(new Shape).copy({s:3}).points),store("key",0),console.log(copied.value),store("key","value"),apart("a","b"),console.log(copied.value,copied.other);
+```

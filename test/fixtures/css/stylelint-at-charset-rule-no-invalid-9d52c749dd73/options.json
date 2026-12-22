@@ -1,0 +1,15 @@
+[
+	{
+		"as": "embedded-stylesheet",
+		"print": "cssMinify",
+		"minimizer": {
+			"asset": "index.html"
+		}
+	},
+	{
+		"print": "cssMinify",
+		"minimizer": {
+			"asset": "a.css"
+		}
+	}
+]

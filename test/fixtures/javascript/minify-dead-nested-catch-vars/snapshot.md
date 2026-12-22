@@ -122,3 +122,9 @@ try {} catch (e) {
 console.log(nested(), e === undefined);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+function nested(){var a;return a}var e;console.log(nested(),e===void 0);
+```

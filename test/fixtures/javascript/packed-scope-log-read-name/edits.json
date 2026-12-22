@@ -1,0 +1,24 @@
+[
+	{
+		"edits": [
+			[
+				18,
+				17,
+				"d"
+			]
+		],
+		"refused": true,
+		"why": "a name glued before inserted text"
+	},
+	{
+		"edits": [
+			[
+				7,
+				6,
+				"d"
+			]
+		],
+		"refused": true,
+		"why": "a name glued after inserted text"
+	}
+]

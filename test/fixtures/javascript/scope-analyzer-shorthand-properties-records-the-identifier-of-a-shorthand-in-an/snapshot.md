@@ -43,3 +43,12 @@ const a=1;({a:a,b:a,[a]:a});
 ```
 const a = 1; ({ a, b: a, [a]: a });
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [6,7] <- 6#1 16#1 22#1 26#1 30#1
+shorthands: 16
+```

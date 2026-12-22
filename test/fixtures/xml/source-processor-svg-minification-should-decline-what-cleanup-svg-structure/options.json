@@ -1,0 +1,7 @@
+[
+	{
+		"mode": "minify",
+		"cleanupSvgStructure": true,
+		"shortenSvgNumbers": true
+	}
+]

@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn refuses it: `let` before a line break and a reserved word is a name, as V8 reads it"
+	}
+]

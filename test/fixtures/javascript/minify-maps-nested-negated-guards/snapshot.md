@@ -40,3 +40,9 @@ if(!a)if(!b)if(!c)hit();
 if (!a) if (!b) if (!c) hit();
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+a||b||c||hit();
+```

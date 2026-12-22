@@ -49,3 +49,26 @@ var se=[1,2],a;
 for (var se = [1, 2]; false;) { var a = 0; }
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"module":false}: code
+
+```
+var se=[1,2],a;
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"module":false,"map":true}: code
+
+```
+var se=[1,2],a;
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"module":false,"map":true}: map
+
+```
+1:0 var  <- 1:5
+1:4 se= <- 1:9 se
+1:7 [ <- 1:14
+1:8 1, <- 1:15
+1:10 2], <- 1:18
+1:13 a; <- 1:36 a
+```

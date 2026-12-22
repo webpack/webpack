@@ -36,3 +36,15 @@ async function f(){async()=>await a}
 ```
 async function f(){(async()=>await a)}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},false]}]}}: code
+
+```
+function f(){async()=>await a}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},false]}]}}: visits
+
+```
+FunctionDeclaration[0,38] !setFlag
+```

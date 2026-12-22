@@ -1,0 +1,44 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "setName",
+					"args": [
+						"z"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": {},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "setName",
+					"args": [
+						"z"
+					]
+				}
+			]
+		}
+	}
+]

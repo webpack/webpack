@@ -26,3 +26,9 @@ Document[0,104]
 ```
 <?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>
 ```
+
+## prints {"print":"xmlMinify","minimizer":{"asset":"a.svg"}}: code
+
+```
+<?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>
+```

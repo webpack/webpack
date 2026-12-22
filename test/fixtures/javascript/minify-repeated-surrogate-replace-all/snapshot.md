@@ -43,3 +43,9 @@ x=`-\ud83d-\ude00-\ud83d-\ude00-`;
 x = '😀😀'.replaceAll('', '-')
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true}: code
+
+```
+x=`-\ud83d-\ude00-\ud83d-\ude00-`;
+```

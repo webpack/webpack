@@ -1,0 +1,15 @@
+[
+	{
+		"options": {
+			"allowImportExportEverywhere": true,
+			"sourceType": "module"
+		}
+	},
+	{
+		"options": {
+			"sourceType": "module",
+			"preserveParens": true,
+			"allowImportExportEverywhere": true
+		}
+	}
+]

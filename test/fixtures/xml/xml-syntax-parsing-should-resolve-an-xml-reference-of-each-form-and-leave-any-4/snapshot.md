@@ -15,3 +15,9 @@ Document[0,53]
 ```
 &#X41; &#x; &#; &#65 &#x41 &#xG; &#6x; & &; &a b; &a&
 ```
+
+## parses {"entry":"decodeXmlEntities"}: answer
+
+```
+"&#X41; &#x; &#; &#65 &#x41 &#xG; &#6x; & &; &a b; &a&"
+```

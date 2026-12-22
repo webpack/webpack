@@ -47,3 +47,15 @@ a{margin:0;margin-top:red}b{margin:1px 0 0}
 ```
 a{margin:0;margin-top:#f00}b{margin:0;margin-top:1px}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"1px"}]}}: code
+
+```
+a,b{margin:1px 0 0}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"1px"}]}}: visits
+
+```
+Hash[22,26] !replace
+```

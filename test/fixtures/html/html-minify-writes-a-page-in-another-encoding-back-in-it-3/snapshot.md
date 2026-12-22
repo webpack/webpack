@@ -44,3 +44,12 @@ warning[0,28]:expected-doctype-but-got-start-tag
 <meta charset="iso-2022-jp">
 <p   title="a" >\u001b$BF|K\\\u001b(B &amp;</p>
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"}}: code
+
+```
+<meta charset="iso-2022-jp">
+<p   title="a" >\u001b$BF|K\\\u001b(B &amp;</p>
+── warnings
+Left as written: the document declares an encoding other than UTF-8 that its bytes cannot be read in and written back from
+```

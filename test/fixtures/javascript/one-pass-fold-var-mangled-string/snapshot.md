@@ -81,3 +81,9 @@ Program[0,149] sourceType="module"
 (function(){init(function(){});var LONG_NAME="transition";function g(a){return a===LONG_NAME?1:a===LONG_NAME+1?2:LONG_NAME}window.g=g;window.h=g})()
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+!function(){init(function(){});var n="transition";function i(i){return i===n?1:i===n+1?2:n}window.g=i,window.h=i}();
+```

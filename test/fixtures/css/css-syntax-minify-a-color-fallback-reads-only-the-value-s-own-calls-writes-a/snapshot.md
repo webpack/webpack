@@ -38,3 +38,9 @@ Stylesheet[0,53]
 ```
 .a{background:url(x oklch(.5 .1 20) ".x{color:red}")}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+.a{background:url(x oklch(.5 .1 20) ".x{color:red}")}
+```

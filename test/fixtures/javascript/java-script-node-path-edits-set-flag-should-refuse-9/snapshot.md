@@ -18,3 +18,9 @@ Program[0,3] sourceType="module"
 ```
 !a;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["UnaryExpression"],"exit":false,"at":[{"type":"UnaryExpression","do":"setFlag","args":[{"Flag":"prefix"},false]}]}}: visits
+
+```
+UnaryExpression[0,2] !setFlag: javascript syntax: an UnaryExpression's prefix cannot be cleared: a unary operator is always a prefix
+```

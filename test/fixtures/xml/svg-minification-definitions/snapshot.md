@@ -242,3 +242,457 @@ Document[0,1562]
 </svg>
 
 ```
+
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeSvgEditorData":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeEmptyAttributes":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"removeEmptyElements":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"collapseWhitespace":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient><linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient><radialGradient id="inherited" xlink:href="#usedGradient"/><clipPath id="unusedClip"><rect height="1" width="1"/></clipPath><clipPath id="usedClip"><circle r="3"/></clipPath><mask id="m"><rect height="5" width="5" fill="white"/></mask><pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern><symbol id="unusedSymbol"><path d="M0 0h1"/></symbol><symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol><filter id="f"><feGaussianBlur stdDeviation="1"/></filter><marker id="mk"><path d="M0 0h1"/></marker><path d="M0 0h3v3z" id="reused"/><style>.c { fill: url(#p) }</style></defs><rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/><rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/><rect height="5" width="5" class="c" filter="url(#f)"/><path d="M0 0h5" marker-end="url(#mk)"/><use height="5" width="5" href="#usedSymbol"/><use xlink:href="#reused"/><path d="M0 0h3v3z"/><path d="M0 0h3v3z"/><path d="M1 1h2"/><path d="M1 1h2" fill="red"/><path d="M5 5L10 10"/><path d="M10 10L20 20"/><text>unused <tspan fill="url(#unusedGradient)">x</tspan></text></svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"shortenSvgNumbers":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"shortenSvgColors":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"shortenSvgPathData":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5l5 5"/><path d="M10 10l10 10"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"sortSvgSymbols":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"convertSvgShapes":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"cleanupSvgStructure":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"mergeSvgPaths":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"reuseSvgPaths":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true,"sortSvgDefinitions":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="unusedGradient"><stop offset="0" stop-color="red"/></linearGradient>
+    <linearGradient id="usedGradient"><stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="rgb(0,0,255)"/></linearGradient>
+    <radialGradient id="inherited" xlink:href="#usedGradient"/>
+    <clipPath id="unusedClip"><rect height="1" width="1"/></clipPath>
+    <clipPath id="usedClip"><circle r="3"/></clipPath>
+    <mask id="m"><rect height="5" width="5" fill="white"/></mask>
+    <pattern id="p" height="2" width="2"><path d="M0 0h1"/></pattern>
+    <symbol id="unusedSymbol"><path d="M0 0h1"/></symbol>
+    <symbol id="usedSymbol" viewBox="0 0 2 2"><path d="M0 0h1"/></symbol>
+    <filter id="f"><feGaussianBlur stdDeviation="1"/></filter>
+    <marker id="mk"><path d="M0 0h1"/></marker>
+    <path d="M0 0h3v3z" id="reused"/>
+    <style>.c { fill: url(#p) }</style>
+  </defs>
+  <rect height="10" width="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"/>
+  <rect height="10" width="10" style="fill:url(#inherited);mask:url(#m)"/>
+  <rect height="5" width="5" class="c" filter="url(#f)"/>
+  <path d="M0 0h5" marker-end="url(#mk)"/>
+  <use height="5" width="5" href="#usedSymbol"/>
+  <use xlink:href="#reused"/>
+  <path d="M0 0h3v3z"/><path d="M0 0h3v3z"/>
+  <path d="M1 1h2"/><path d="M1 1h2" fill="red"/>
+  <path d="M5 5L10 10"/><path d="M10 10L20 20"/>
+  <text>unused <tspan fill="url(#unusedGradient)">x</tspan></text>
+</svg>
+```

@@ -1,0 +1,25 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				14,
+				"/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (",
+				[
+					[
+						"const",
+						"__WEBPACK_DEFAULT_EXPORT__",
+						true
+					]
+				]
+			],
+			[
+				34,
+				33,
+				");"
+			]
+		],
+		"refused": true,
+		"why": "a default export of class A {\n\tm() {}\n} made an operand"
+	}
+]

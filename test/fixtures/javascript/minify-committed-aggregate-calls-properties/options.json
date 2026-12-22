@@ -1,0 +1,26 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"mangle": false,
+		"compress": {
+			"toplevel": true,
+			"keep_fargs": true,
+			"keep_fnames": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"mangle": false,
+		"compress": {
+			"toplevel": true,
+			"keep_fargs": true,
+			"keep_fnames": true
+		},
+		"behavior": true
+	}
+]

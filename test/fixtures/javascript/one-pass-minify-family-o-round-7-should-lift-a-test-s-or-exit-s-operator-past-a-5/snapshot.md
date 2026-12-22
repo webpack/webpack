@@ -39,3 +39,9 @@ if(!(a(),!(b+c)))d();
 ```
 if(!(a(),!(b+c)))d()
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+(a(),!(b+c))||d();
+```

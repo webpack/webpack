@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"removeSvgMetadata": true
+	},
+	{
+		"mode": "minify",
+		"removeSvgMetadata": false
+	},
+	{
+		"mode": "beautify",
+		"removeSvgMetadata": true
+	}
+]

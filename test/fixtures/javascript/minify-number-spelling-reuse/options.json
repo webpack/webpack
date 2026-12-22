@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"format": {
+			"keepNumbers": true
+		},
+		"behavior": true
+	}
+]

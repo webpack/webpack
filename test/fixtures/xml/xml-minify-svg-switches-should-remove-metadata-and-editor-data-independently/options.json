@@ -1,0 +1,34 @@
+[
+	{
+		"removeMetadata": false,
+		"removeEditorData": false,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"removeMetadata": false,
+		"removeEditorData": true,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"removeMetadata": true,
+		"removeEditorData": false,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"removeMetadata": true,
+		"removeEditorData": true,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	}
+]

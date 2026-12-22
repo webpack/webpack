@@ -247,3 +247,9 @@ try {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+console.log(1.5),console.log(4);function t(){return 3/2}var n=function*(){return yield 1,2}();console.log(t(),t(),function(){var e=2;try{return e=3}finally{console.log(e)}}(),n.next().value,n.next().value);try{throw 6}catch(e){console.log(e)}
+```

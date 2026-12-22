@@ -17,3 +17,15 @@ Program[0,17] sourceType="module"
 ```
 export default 1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"replace","with":"class {}"}]}}: code
+
+```
+export default class{}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"replace","with":"class {}"}]}}: visits
+
+```
+Literal[15,16] !replace
+```

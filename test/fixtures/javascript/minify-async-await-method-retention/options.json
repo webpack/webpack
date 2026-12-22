@@ -7,5 +7,22 @@
 		},
 		"mangle": true,
 		"ecma": 2020
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"unsafe_arrows": true,
+			"ecma": 2020
+		},
+		"mangle": false,
+		"ecma": 2020
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"arrows": false
+		},
+		"mangle": false,
+		"ecma": 2020
 	}
 ]

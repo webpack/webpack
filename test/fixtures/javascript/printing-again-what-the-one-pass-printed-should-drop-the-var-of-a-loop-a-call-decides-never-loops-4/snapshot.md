@@ -48,3 +48,9 @@ for (var i = 0; (g(), 0); i++) x(i);
 k();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g(),k();
+```

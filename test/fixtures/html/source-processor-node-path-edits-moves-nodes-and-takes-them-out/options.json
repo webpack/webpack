@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "div",
+					"do": "insert",
+					"args": [
+						"before",
+						{
+							"node": "childNodes:1"
+						},
+						{
+							"node": "childNodes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

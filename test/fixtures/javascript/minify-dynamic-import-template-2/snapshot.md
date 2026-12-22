@@ -47,3 +47,34 @@ await import("./data.json",{assert:{type:`json`}});
 const data = await import('./data.json', { assert: { type: 'json' } });
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"format":{"quoteStyle":1}}: code
+
+```
+await import('./data.json',{assert:{type:'json'}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"format":{"quoteStyle":2}}: code
+
+```
+await import("./data.json",{assert:{type:"json"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"format":{"quoteStyle":3}}: code
+
+```
+await import('./data.json',{assert:{type:'json'}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"format":{"templateLiteral":false}}: code
+
+```
+await import("./data.json",{assert:{type:"json"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"format":{"semicolons":false}}: code
+
+```
+await import("./data.json",{assert:{type:"json"}})
+
+```

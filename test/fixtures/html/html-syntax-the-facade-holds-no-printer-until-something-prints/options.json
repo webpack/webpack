@@ -6,5 +6,287 @@
 		"visit": {
 			"fixture": "rootOnly"
 		}
+	},
+	{
+		"print": "process"
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"on": "exit",
+					"name": "p",
+					"do": "replace",
+					"with": "<div>y</div>"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"transforms": {
+			"comments": true
+		},
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "html",
+					"do": "insert",
+					"args": [
+						"before",
+						"<!--a--><!DOCTYPE html>"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"xml": false,
+		"visit": {
+			"types": [
+				"Document"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Document",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<p>y"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"xml": false,
+		"visit": {
+			"types": [
+				"Document"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Document",
+					"on": "exit",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<!--c-->"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"a=1><b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "svg"
+						},
+						true
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setValue",
+					"args": [
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"do": "setName",
+					"args": [
+						1
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "setValue",
+					"args": [
+						1
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "setName",
+					"args": [
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"a=1"
+					]
+				}
+			]
+		}
 	}
 ]

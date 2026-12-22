@@ -1,0 +1,17 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				24,
+				""
+			],
+			[
+				61,
+				61,
+				"REF._"
+			]
+		],
+		"why": "a property reference after a comment ending in a dot"
+	}
+]

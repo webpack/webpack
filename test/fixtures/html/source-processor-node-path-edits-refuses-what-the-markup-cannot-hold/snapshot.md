@@ -26,3 +26,30 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div>a</div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["br"]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<div>a</div>" !setName: html syntax: a <div> cannot be renamed to "br", whose content reads otherwise; replace it instead
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["a b"]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<div>a</div>" !setName: html syntax: "a b" is no element name
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"setName","args":["template"]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,12] source="<div>a</div>" !setName: html syntax: a <div> cannot be renamed to "template", whose content reads otherwise; replace it instead
+```

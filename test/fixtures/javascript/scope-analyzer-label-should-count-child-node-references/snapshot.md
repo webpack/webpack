@@ -55,3 +55,12 @@ var foo=5;label:while(true){console.log(foo);break}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    foo [9,12] <- 9#1 63#1
+free: console 51#1
+```

@@ -41,3 +41,15 @@ a{--x:a b;--y:c #f00}
 ```
 a{--x: a  b;--y: c  #f00}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{--x:a b;--y:c blue}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[20,24] !replace
+```

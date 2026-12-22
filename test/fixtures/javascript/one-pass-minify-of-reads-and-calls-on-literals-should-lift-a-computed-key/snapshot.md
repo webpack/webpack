@@ -81,3 +81,9 @@ const key="FOO",p="__proto__",c="constructor",n=12;class X{[key]=1;static get[ke
 ```
 const key="FOO",p="__proto__",c="constructor",n=12;class X{[key]=1;static get[key](){return 2}[c](){}}console.log(new X,{[key]:1,[p]:2,[n]:3})
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"toplevel":true}: code
+
+```
+class X{FOO=1;static get FOO(){return 2}["constructor"](){}}console.log(new X,{FOO:1,["__proto__"]:2,12:3});
+```

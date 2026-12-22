@@ -30,3 +30,15 @@ try{}finally{}
 ```
 try{}finally{}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TryStatement"],"exit":false,"at":[{"type":"TryStatement","do":"insert","args":[{"Field":"handler"},"catch{}"]}]}}: code
+
+```
+try{}catch{}finally{}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TryStatement"],"exit":false,"at":[{"type":"TryStatement","do":"insert","args":[{"Field":"handler"},"catch{}"]}]}}: visits
+
+```
+TryStatement[0,14] !insert
+```

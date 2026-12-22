@@ -17,5 +17,38 @@
 		},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"unsafe": false,
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "module",
+		"behavior": true
 	}
 ]

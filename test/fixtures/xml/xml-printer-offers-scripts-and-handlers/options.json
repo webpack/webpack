@@ -1,0 +1,19 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"collapseWhitespace": true,
+		"renderEmbeddedSource": "offers"
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"collapseWhitespace": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"javascript": "JS"
+			}
+		}
+	}
+]

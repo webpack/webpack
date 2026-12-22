@@ -32,3 +32,11 @@ import{x as v}from"mod";
 ```
 import {x as v} from "mod";
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    v [13,14]
+```

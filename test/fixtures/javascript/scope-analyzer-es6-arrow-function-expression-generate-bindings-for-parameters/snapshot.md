@@ -36,3 +36,16 @@ var arrow=(a,b,c,d)=>{};
 ```
 var arrow = (a, b, c, d) => {}
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    arrow [4,9] <- 4#1
+    #2 function ArrowFunctionExpression@12
+      a [13,14]
+      b [16,17]
+      c [19,20]
+      d [22,23]
+```

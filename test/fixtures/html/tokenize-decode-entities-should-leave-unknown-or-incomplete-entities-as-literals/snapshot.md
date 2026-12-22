@@ -25,3 +25,15 @@ warning[11,12]:unknown-named-character-reference warning[0,12]:expected-doctype-
 ```
 &zzzunknown;
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&zzzunknown;"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&zzzunknown;"}
+```

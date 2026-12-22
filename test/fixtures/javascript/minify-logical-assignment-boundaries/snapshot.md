@@ -268,3 +268,9 @@ for (const flag of [false, true]) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+function scoped(flag){if(flag){console.log(typeof item);let item=1;console.log(1)}}function assigned(flag){let target={};if(flag)target[{toString:()=>(console.log(`key`),`value`)}]=(console.log(`right`),3);console.log(target.value)}function sequence(flag){if(flag)console.log(`first`),console.log(`second`)}function heritage(flag){let value;if(flag)value=class extends(void 0){};return value}for(let flag of[!1,!0]){try{scoped(flag)}catch(error){console.log(error.name)}assigned(flag),sequence(flag);try{console.log(heritage(flag))}catch(error){console.log(error.name)}}
+```

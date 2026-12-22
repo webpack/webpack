@@ -143,3 +143,9 @@ f().g.h;
 function fd() {}
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+"use asm";a?b():c(),a;try{t()}catch({message:a}){m()}var{x:s}=y;({x:s}=y),a+b,a?.b,import("./m"),f().g,f().g.h;
+```

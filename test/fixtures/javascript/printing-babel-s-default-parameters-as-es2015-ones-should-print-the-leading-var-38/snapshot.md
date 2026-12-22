@@ -62,3 +62,9 @@ function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;let
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;let c=b;return[c]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a,b=5){return[b]}
+```

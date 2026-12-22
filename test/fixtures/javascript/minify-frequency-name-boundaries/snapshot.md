@@ -153,3 +153,21 @@ console.log(
 );
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":{"keepFnames":true}}: code
+
+```
+function retained(a){return{aaaaaaaa:a,value:a,[`__proto__`]:a}}function pinned(zzzzzzzz){return eval(`zzzzzzzz`)}function holder(a){return function(){return a}}class ClassToKeep{constructor(a){this.value=a}}console.log(JSON.stringify(retained(3)),pinned(4),holder(5)(),new ClassToKeep(6).value);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":{"keepClassnames":true}}: code
+
+```
+function retained(a){return{aaaaaaaa:a,value:a,[`__proto__`]:a}}function pinned(zzzzzzzz){return eval(`zzzzzzzz`)}function holder(a){return function(){return a}}class ClassToKeep{constructor(a){this.value=a}}console.log(JSON.stringify(retained(3)),pinned(4),holder(5)(),new ClassToKeep(6).value);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":{"reserved":["aaaa"]}}: code
+
+```
+function retained(a){return{aaaaaaaa:a,value:a,[`__proto__`]:a}}function pinned(zzzzzzzz){return eval(`zzzzzzzz`)}function holder(a){return function(){return a}}class ClassToKeep{constructor(aaaa){this.value=aaaa}}console.log(JSON.stringify(retained(3)),pinned(4),holder(5)(),new ClassToKeep(6).value);
+```

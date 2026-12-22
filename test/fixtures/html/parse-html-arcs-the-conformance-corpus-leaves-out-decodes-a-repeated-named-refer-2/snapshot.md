@@ -37,3 +37,15 @@ warning[9,10]:missing-semicolon-after-character-reference warning[14,15]:missing
 ```
 &amp;&amp=&amp
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"&&=&","map":[0,5,9,10,14]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"&&amp=&","map":[0,5,6,7,8,9,10,14]}
+```

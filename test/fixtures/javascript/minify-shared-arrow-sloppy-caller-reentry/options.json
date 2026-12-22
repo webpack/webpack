@@ -8,6 +8,6 @@
 		"sourceType": "script",
 		"ecma": 2020,
 		"mode": "minify",
-		"behavior": false
+		"behavior": true
 	}
 ]

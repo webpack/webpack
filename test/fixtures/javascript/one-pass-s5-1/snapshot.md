@@ -294,3 +294,15 @@ function staticName() {
 console.log(declared(), classes(), arrows(), properties(), called(), tagged(), callee(), staticName());
 
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false}: code
+
+```
+function show(value){return value.name}function declared(){var made=function(){};return show(made)}function classes(){var made=class{};return made.name}function arrows(){var made=()=>1;return made.name}function properties(){var made=function(){};return made.name}function called(){return"called"}function tagged(){return(parts=>parts[0])`tagged`}function callee(){var made=function(){return arguments.callee.name};return made()}function staticName(){var made=class{static{console.log("static",this.name)}};try{made()}catch(error){return error.constructor.name}}console.log(declared(),classes(),arrows(),properties(),called(),tagged(),callee(),staticName());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function show(value){return value.name}function declared(){return show(function(){})}function classes(){return class{}.name}function arrows(){return[()=>1][0].name}function properties(){return{other:function(){}}.other.name}function called(){return"called"}function tagged(){return(parts=>parts[0])`tagged`}function callee(){return function(){return arguments.callee.name}()}function staticName(){var made=class{static{console.log("static",this.name)}};try{made()}catch(error){return error.constructor.name}}console.log(declared(),classes(),arrows(),properties(),called(),tagged(),callee(),staticName());
+```

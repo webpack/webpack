@@ -46,3 +46,9 @@ Stylesheet[0,49]
 ```
 *{/&{color:red}}.w{content:"*/}.x{color:red}.z{"}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+/:is(*){color:red}.w{content:"*/}.x{color:red}.z{"}
+```

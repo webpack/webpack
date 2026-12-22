@@ -85,3 +85,9 @@ function f(n){switch(n){case 0:const x=1;case 1:const a=x;return()=>a}}try{f(1);
 ```
 function f(n){switch(n){case 0:const x=1;case 1:const a=x;return()=>a}}try{f(1);console.log("no")}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function f(n){switch(n){case 0:let x=1;case 1:let a=x;return()=>a}}try{f(1),console.log(`no`)}catch(e){console.log(e.name)}
+```

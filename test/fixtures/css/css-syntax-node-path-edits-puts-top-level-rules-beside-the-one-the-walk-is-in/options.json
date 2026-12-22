@@ -1,0 +1,75 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"source": "a{color:red}",
+					"do": "insert",
+					"args": [
+						"after",
+						"c{z:1}"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"source": "a{color:red}",
+					"do": "insert",
+					"args": [
+						"before",
+						"@media print{c{z:1}}"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"source": "a{color:red}",
+					"do": "replace",
+					"with": "c{z:1}d{w:2}"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"source": "a{color:red}",
+					"do": "remove"
+				}
+			]
+		}
+	}
+]

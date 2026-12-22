@@ -14,5 +14,19 @@
 		"sourceType": "script",
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": false,
+		"behavior": true
 	}
 ]

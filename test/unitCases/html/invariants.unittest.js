@@ -6,17 +6,22 @@ const {
 	parser
 } = require("../../../lib/html/syntax");
 const {
+	declaresUtf8,
+	decodeEntities,
 	parseCssUrls,
 	parseHtml,
 	parseMsapplicationTask,
 	parseSrc,
-	parseSrcset
+	parseSrcset,
+	sheetClosing
 } = require("../../../lib/html/syntax-parser");
 const {
+	OVERFLOW,
 	answerOf,
 	declaresPrint,
 	fixtures,
 	markupTokenLine,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -31,12 +36,16 @@ const {
 	unlessOverflow,
 	writeSyntaxTree
 } = require("../../helpers/fixture");
+const { currentPart, isInPart } = require("../../helpers/testParts");
 const {
 	invariantFindings,
 	unexplainedScaling
 } = require("../../helpers/syntaxInvariants");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
-const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/html");
 
 /** @typedef {import("../../../lib/html/syntax-parser").HtmlTokenCallbacks} HtmlTokenCallbacks */
@@ -125,6 +134,20 @@ const ENTRIES = {
 			return [["tokens", tokenLine(source, given, pos)]];
 		}
 	},
+	declaresUtf8: valueEntry(declaresUtf8),
+	decodeEntities: {
+		read: (source, options) => [
+			[
+				"answer",
+				answerOf(() =>
+					JSON.stringify(
+						decodeEntities(source, options.isAttribute === true, true)
+					)
+				)
+			]
+		]
+	},
+	sheetClosing: valueEntry(sheetClosing),
 	parseSrcset: valueEntry(parseSrcset),
 	parseSrc: valueEntry(parseSrc),
 	parseCssUrls: valueEntry(parseCssUrls),
@@ -151,6 +174,18 @@ const PRINTERS = {
 	asset: "index.html"
 };
 
+/**
+ * @returns {import("../../helpers/fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
+ */
+const processorOf = () => {
+	const processor = new CompressingSourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
+};
+
 // Every input the HTML tests read is a fixture, and each one is read, printed
 // and held to the parser's and printer's own relations; a new fixture needs no
 // code.
@@ -171,11 +206,28 @@ describe("HTML syntax — invariants", () => {
 		parses,
 		expected
 	} of all) {
+		if (!isInPart(name)) continue;
 		describe(name, () => {
 			it("tokenizes", () => {
 				snapshotEntries(dir, [
 					["tokens", snapshotOf(source, tokenLine(source))]
 				]);
+			});
+
+			it("numbers every node once, alike in every run", () => {
+				const reports = unlessOverflow(() =>
+					numberingRelation({
+						walk: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						print: (types, visit, given) => {
+							new SourceProcessor().use(types, visit).process(source, given);
+						},
+						types: parser.NodeType,
+						walks: [{}]
+					})
+				);
+				if (reports !== OVERFLOW) expect(reports).toEqual([]);
 			});
 
 			it("parses", () => {
@@ -204,17 +256,19 @@ describe("HTML syntax — invariants", () => {
 						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
-					const { options: given, log } = printOptions(one);
-					const { code } = /** @type {{ code: string }} */ (
-						new CompressingSourceProcessor().process(source, given)
-					);
+					const print = printFixture(processorOf, source, one);
+					const code = print.code();
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
-							log === undefined ? "" : snapshotOf(source, log.join(" "))
+							print.log === undefined
+								? ""
+								: snapshotOf(source, print.log.join(" "))
 						]
 					]);
+					// A kept tree owes the print its source has.
+					expect(print.kept).toBe(print.direct);
 				}
 			);
 
@@ -265,9 +319,17 @@ describe("HTML syntax — invariants", () => {
 			}
 
 			it("holds its invariants", () => {
+				const skipped = unlessOverflow(() => syntax.skipReports(source));
 				expect(
 					unexplained(
-						invariantFindings(syntax, [[name, source]]),
+						[
+							...invariantFindings(syntax, [[name, source]]),
+							...(Array.isArray(skipped) ? skipped : []).map((report) => ({
+								label: name,
+								preset: "parse",
+								report
+							}))
+						],
 						// A fixture marking no set answers no `behavior` entry, so its
 						// entries are stale here.
 						behavior.length > 0
@@ -280,30 +342,32 @@ describe("HTML syntax — invariants", () => {
 		});
 	}
 
-	// Every fixture is read once before any is read again, so state one parse
-	// leaves behind shows as a different answer for the next.
-	it("reads each fixture alike between all the others", () => {
-		const { reports } = purityRelation(
-			all.map(({ name, source }) => ({
-				what: name,
-				digest: () => unlessOverflow(() => syntax.digest(source))
-			}))
-		);
-		expect(reports.map((report) => report.repro)).toEqual([]);
-	});
+	if (currentPart()[0] === 1) {
+		// Every fixture is read once before any is read again, so state one parse
+		// leaves behind shows as a different answer for the next.
+		it("reads each fixture alike between all the others", () => {
+			const { reports } = purityRelation(
+				all.map(({ name, source }) => ({
+					what: name,
+					digest: () => unlessOverflow(() => syntax.digest(source))
+				}))
+			);
+			expect(reports.map((report) => report.repro)).toEqual([]);
+		});
 
-	// Only code compiled once counting starts is counted, so the fixtures a
-	// `source(n)` builds are minified by a copy of the syntax loaded for them.
-	it("does work in proportion to each fixture's size", () => {
-		const left = unexplainedScaling(() => {
-			/** @type {typeof syntax | undefined} */
-			let fresh;
-			jest.isolateModules(() => {
-				fresh = require("../../helpers/syntaxInvariants/html");
-			});
-			return /** @type {typeof syntax} */ (fresh);
-		}, all);
-		// A runtime without V8's inspector has nothing to count with.
-		if (left !== null) expect(left).toEqual([]);
-	});
+		// Only code compiled once counting starts is counted, so the fixtures a
+		// `source(n)` builds are minified by a copy of the syntax loaded for them.
+		it("does work in proportion to each fixture's size", () => {
+			const left = unexplainedScaling(() => {
+				/** @type {typeof syntax | undefined} */
+				let fresh;
+				jest.isolateModules(() => {
+					fresh = require("../../helpers/syntaxInvariants/html");
+				});
+				return /** @type {typeof syntax} */ (fresh);
+			}, all);
+			// A runtime without V8's inspector has nothing to count with.
+			if (left !== null) expect(left).toEqual([]);
+		});
+	}
 });

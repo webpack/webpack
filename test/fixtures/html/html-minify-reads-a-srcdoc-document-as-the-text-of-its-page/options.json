@@ -1,0 +1,9 @@
+[
+	{
+		"as": "srcdoc",
+		"print": "htmlMinify",
+		"minimizer": {
+			"asset": "page.html"
+		}
+	}
+]

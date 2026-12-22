@@ -1,0 +1,195 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"b=2"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setName",
+					"args": [
+						"a",
+						{
+							"node": "attributes:1"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setName",
+					"args": [
+						"a=",
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "svg"
+						},
+						true,
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						0
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						{
+							"node": "childNodes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"a=2"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						{
+							"node": "attributes"
+						}
+					]
+				}
+			]
+		}
+	}
+]

@@ -153,3 +153,27 @@ function missingType() {
 console.log(missingType());
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":false,"format":{"braces":true}}: code
+
+```
+console.log((!0).length);function relation(left,value){return(left??16)!==typeof value>`u`}console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(!(typeof notDeclared>`u`));
+```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":false,"format":{"braces":true,"ecma":2020}}: code
+
+```
+console.log((!0).length);function relation(left,value){return(left??16)!==typeof value>`u`}console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(!(typeof notDeclared>`u`));
+```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true,"format":{"braces":true}}: code
+
+```
+console.log((!0).length);function e(e,n){return(e??16)!==typeof n>`u`}console.log(e(16),e(!1),e(!0),!1,!0),console.log(!(typeof notDeclared>`u`));
+```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true,"format":{"braces":true,"ecma":2020}}: code
+
+```
+console.log((!0).length);function e(e,n){return(e??16)!==typeof n>`u`}console.log(e(16),e(!1),e(!0),!1,!0),console.log(!(typeof notDeclared>`u`));
+```

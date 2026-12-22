@@ -39,3 +39,33 @@ warning[0,28]:expected-doctype-but-got-start-tag
 ```
 <input type=text disabled>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"input","do":"insert","args":[{"Field":"attributes"},"name=n"]}]}}: code
+
+```
+<input type="text" disabled name="n" />
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"input","do":"insert","args":[{"Field":"attributes"},"name=n"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,28] !insert
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"input","do":"insert","args":[{"Field":"attributes"},"name=n"]}]}}: code
+
+```
+<input type=text disabled name=n>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"input","do":"insert","args":[{"Field":"attributes"},"name=n"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,28] !insert
+```

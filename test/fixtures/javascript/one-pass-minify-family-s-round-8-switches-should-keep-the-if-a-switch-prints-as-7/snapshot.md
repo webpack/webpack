@@ -64,3 +64,9 @@ function f(a){var y=g();switch(a){case 1:y=b;break;default:y=y+1}return y}
 ```
 function f(a){var y=g();switch(a){case 1:y=b;break;default:y=y+1}return y}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a){var y=g();return a===1?y=b:y+=1,y}
+```

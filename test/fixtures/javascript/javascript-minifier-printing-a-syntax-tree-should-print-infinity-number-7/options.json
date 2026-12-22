@@ -4,5 +4,15 @@
 		"compress": {},
 		"mangle": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"behavior": true
 	}
 ]

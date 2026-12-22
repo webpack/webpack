@@ -1,0 +1,50 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "a;",
+					"do": "insert",
+					"args": [
+						"after",
+						"with(b);"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "a;",
+					"do": "insert",
+					"args": [
+						"after",
+						"b;"
+					]
+				}
+			]
+		}
+	}
+]

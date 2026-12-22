@@ -1,0 +1,25 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Identifier",
+				"FunctionDeclaration"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "FunctionDeclaration",
+					"do": "skipChildren"
+				},
+				{
+					"type": "Identifier",
+					"name": "stop",
+					"do": "stop"
+				}
+			]
+		}
+	}
+]

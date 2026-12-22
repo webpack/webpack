@@ -40,3 +40,9 @@ x<meta charset=utf-8>
 ```
 <!-->x<meta charset="utf-8">
 ```
+
+## parses {"entry":"declaresUtf8"}: answer
+
+```
+true
+```

@@ -43,3 +43,9 @@ Stylesheet[0,35]
 [data\3a foo]{& .child{color:red}}
 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+[data\3a foo] .child{color:red}
+```

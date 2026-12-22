@@ -71,3 +71,18 @@ try{}catch({a,b,c,d}){let e=20;a;b;c;d}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 catch CatchClause@17
+      a [26,27] <- 64#3
+      b [29,30] <- 72#3
+      c [32,33] <- 80#3
+      d [35,36] <- 88#3
+      #3 block BlockStatement@40
+        e [51,52] <- 51#3
+shorthands: 26 29 32 35
+```

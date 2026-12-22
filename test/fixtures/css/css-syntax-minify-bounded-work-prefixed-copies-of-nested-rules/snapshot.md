@@ -65,3 +65,14 @@ a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:a
 ```
 a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{top:0}}}}}}}}}}}}}}}}}}}}
 ```
+
+## prints {"print":"cssMinify","environment":{"browsers":["chrome 100","firefox 60"]}}: code
+
+```
+length 606774, sha256 63534c23221829f5
+a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a
+…
+}}"],"names":[],"mappings":"AAAA,WAAW,WAAW,WAAW,WAAW,WAAW,WAAW"}
+── warnings
+CSS minification: writing every vendor-prefixed copy would grow the stylesheet past its size bound, so some are not written
+```

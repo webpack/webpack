@@ -36,3 +36,11 @@ var{b:a=0}={};
 ```
 var {b: a = 0} = {};
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [8,9] <- 8#1 8#1
+```

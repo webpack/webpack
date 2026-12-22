@@ -39,3 +39,9 @@ a{b&{color:red}}
 ```
 a{b&{color:red}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+b:is(a){color:red}
+```

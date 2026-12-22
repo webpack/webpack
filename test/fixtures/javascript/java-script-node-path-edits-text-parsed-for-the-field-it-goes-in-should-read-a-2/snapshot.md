@@ -50,3 +50,22 @@ class A extends B{constructor(){a}m(){a}}
 ```
 class A extends B{constructor(){a}m(){a}}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"super.m()"}]}}: code
+
+```
+class A extends B{constructor(){super.m()}m(){super.m()}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"super.m()"}]}}: visits
+
+```
+Identifier[6,7]
+Identifier[16,17]
+Identifier[18,29]
+Identifier[32,33] !replace
+Identifier[32,32]
+Identifier[34,35]
+Identifier[38,39] !replace
+Identifier[38,38]
+```

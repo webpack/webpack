@@ -31,3 +31,18 @@ function f(a){}
 ```
 function f(a){}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"insert","args":["after","b = 1, ...c"]}]}}: code
+
+```
+function f(a,b=1,...c){}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"insert","args":["after","b = 1, ...c"]}]}}: visits
+
+```
+Identifier[9,10]
+Identifier[11,12] !insert
+Identifier[12,12]
+Identifier[12,12]
+```

@@ -1,0 +1,15 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"rangeOf:publicId",
+				"rangeOf:systemId",
+				"rangeOf:content"
+			]
+		}
+	}
+]

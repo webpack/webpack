@@ -159,3 +159,15 @@ var outer;
 console.log(assigned(), inPlace(), chained(), calledAssigned());
 
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false}: code
+
+```
+function show(value){return value.name}function assigned(){var made=function(){};return show(made)}function inPlace(made){return(made=function(){}).name}function chained(){var inner;return outer=inner=function(){},outer.name}function calledAssigned(){return"called"}var outer;console.log(assigned(),inPlace(),chained(),calledAssigned());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function show(value){return value.name}function assigned(){return show(function(){})}function inPlace(made){return function(){}.name}function chained(){return outer=function(){},outer.name}function calledAssigned(){return"called"}var outer;console.log(assigned(),inPlace(),chained(),calledAssigned());
+```

@@ -32,3 +32,13 @@ Program[0,33] sourceType="module"
 ```
 (class extends function () {} {})
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 class ClassExpression@1
+      #3 function FunctionExpression@15
+        arguments
+```

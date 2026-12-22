@@ -1,0 +1,17 @@
+[
+	{
+		"edits": [
+			[
+				48,
+				78,
+				"// removed by dead control flow\n{}"
+			],
+			[
+				95,
+				117,
+				"// removed by dead control flow\n"
+			]
+		],
+		"why": "statements after a comment and `else` removed as dead code"
+	}
+]

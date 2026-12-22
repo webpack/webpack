@@ -38,3 +38,18 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ```
 <input disabled>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"input","do":"insert","args":[{"Field":"attributes"},"readonly"]}]}}: code
+
+```
+<input disabled readonly />
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"input","do":"insert","args":[{"Field":"attributes"},"readonly"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,16] !insert
+```

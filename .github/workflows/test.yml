@@ -205,31 +205,19 @@ jobs:
       - name: Install the Markdown comparison corpus
         run: node tooling/retry.js yarn benchmark:markdown-tools:setup
 
-      # `--require-corpus`: without it a sweep that lost a fixture reports the
-      # findings of the ones it kept and passes, which is coverage lost with
-      # nothing to read it off.
-      - name: CSS printer invariants
-        run: yarn test:invariants:css --require-corpus
-
-      # One language's finding must not hide another's: each names a repro of
-      # its own and all five are read in the same sitting. `!cancelled()`
-      # rather than `always()`, so a cancelled run stops here instead of
-      # sweeping again.
-      - name: HTML printer invariants
-        if: ${{ !cancelled() }}
-        run: yarn test:invariants:html --require-corpus
-
-      - name: JavaScript parser and printer invariants
-        if: ${{ !cancelled() }}
-        run: yarn test:invariants:js --require-corpus
-
-      - name: XML parser and printer invariants
-        if: ${{ !cancelled() }}
-        run: yarn test:invariants:xml --require-corpus
-
-      - name: Markdown parser and printer invariants
-        if: ${{ !cancelled() }}
-        run: yarn test:invariants:markdown --require-corpus
+      # WHY: `--require-corpus`, or a sweep that lost a fixture reports the
+      # findings of the ones it kept and passes, coverage lost with nothing to
+      # read it off. Each sweep runs on one core, so all five run at once; each
+      # prints its output whole and any finding fails the step, so none hides
+      # another's.
+      - name: Parser and printer invariants
+        run: >-
+          node tooling/run-parallel.js
+          "test:invariants:css --require-corpus"
+          "test:invariants:html --require-corpus"
+          "test:invariants:js --require-corpus"
+          "test:invariants:xml --require-corpus"
+          "test:invariants:markdown --require-corpus"
 
   validate-legacy-node:
     runs-on: ubuntu-latest
@@ -268,7 +256,8 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - run: yarn test:basic --ci
+      # `--maxWorkers=100%`: Jest's default leaves one of the runner's cores idle.
+      - run: yarn test:basic --maxWorkers=100% --ci
 
   # every ES module output config case again, with cross-chunk imports forced on
   cross-chunk-imports:
@@ -408,7 +397,8 @@ jobs:
       - name: Run Node.js reference tests
         run: yarn test:node --ci --cacheDirectory .jest-cache
 
-      - run: yarn cover:unit --ci --cacheDirectory .jest-cache
+      # `--maxWorkers=100%`: Jest's default leaves one of the runner's cores idle.
+      - run: yarn cover:unit --maxWorkers=100% --ci --cacheDirectory .jest-cache
 
       - name: Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1

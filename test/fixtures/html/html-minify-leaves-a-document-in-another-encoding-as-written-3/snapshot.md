@@ -40,3 +40,10 @@ Document[0,75]
 <!DOCTYPE html><meta charset="iso-8859-1"><!-- c --><p>&#233; &eacute;</p>
 
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><meta charset=iso-8859-1><p>é é</p>
+
+```

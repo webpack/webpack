@@ -178,3 +178,27 @@ function f({zFirst:z,zSecond:r,zThird:e=3,...t}){return[z,r,e,t.zFourth]}const{z
 ```
 function f({ zFirst, zSecond: renamed, zThird = 3, ...rest }) { return [zFirst, renamed, zThird, rest.zFourth]; } const { zFirst, zSecond } = { zFirst: 1, zSecond: 2 }; let a, b; ({ zA: a, zB: b = 5 } = { zA: 7 }); console.log(f({ zFirst: 1, zSecond: 2, zFourth: 4 }).join(), zFirst, zSecond, a, b);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
+
+```
+function f({o:z,i:r,F:e=3,...t}){return[z,r,e,t.S]}const{o:zFirst,i:zSecond}={o:1,i:2};let a,b;({u:a,m:b=5}={u:7}),console.log(f({o:1,i:2,S:4}).join(),zFirst,zSecond,a,b);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
+
+```
+function f({zFirst:z,zSecond:r,zThird:e=3,...t}){return[z,r,e,t.zFourth]}const{zFirst,zSecond}={zFirst:1,zSecond:2};let a,b;({zA:a,zB:b=5}={zA:7}),console.log(f({zFirst:1,zSecond:2,zFourth:4}).join(),zFirst,zSecond,a,b);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
+
+```
+function f({_$zFirst$_:z,_$zSecond$_:r,_$zThird$_:e=3,...t}){return[z,r,e,t._$zFourth$_]}const{_$zFirst$_:zFirst,_$zSecond$_:zSecond}={_$zFirst$_:1,_$zSecond$_:2};let a,b;({_$zA$_:a,_$zB$_:b=5}={_$zA$_:7}),console.log(f({_$zFirst$_:1,_$zSecond$_:2,_$zFourth$_:4}).join(),zFirst,zSecond,a,b);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
+
+```
+function f({_$zFirst$S_:z,_$zSecond$S_:r,_$zThird$S_:e=3,...t}){return[z,r,e,t._$zFourth$S_]}const{_$zFirst$S_:zFirst,_$zSecond$S_:zSecond}={_$zFirst$S_:1,_$zSecond$S_:2};let a,b;({_$zA$S_:a,_$zB$S_:b=5}={_$zA$S_:7}),console.log(f({_$zFirst$S_:1,_$zSecond$S_:2,_$zFourth$S_:4}).join(),zFirst,zSecond,a,b);
+```

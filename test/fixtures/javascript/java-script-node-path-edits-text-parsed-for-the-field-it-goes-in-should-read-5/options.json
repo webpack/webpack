@@ -1,0 +1,43 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"BlockStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "BlockStatement",
+					"do": "replace",
+					"with": "{return 1}"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "replace",
+					"with": "await b"
+				}
+			]
+		}
+	}
+]

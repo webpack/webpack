@@ -158,3 +158,9 @@ console.log("outer", 1 + (typeof value > "u"));
 console.log("undeclared", true === (typeof absent > "u"));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+console.log("defined",!0),console.log("undefined",!0),console.log("reversed",!0),console.log("before",!0),console.log("negated",!0),console.log("outer",1),console.log("undeclared",typeof absent>"u");
+```

@@ -35,3 +35,15 @@ class C{#f=g}
 ```
 class C { #f = g }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    C [6,7]
+    #2 class ClassDeclaration@0
+      C [6,7]
+      #3 class-field-initializer Identifier@15
+free: g 15#3
+```

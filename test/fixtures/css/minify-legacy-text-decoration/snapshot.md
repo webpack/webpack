@@ -217,3 +217,21 @@ Stylesheet[0,850]
 .k { -webkit-text-decoration-color: green; text-decoration: underline red; text-decoration-color: red }
 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 30"]}}: code
+
+```
+.a{text-decoration:underline;text-decoration-color:red}.b{text-decoration:underline;text-decoration-color:#d4896e;text-decoration-color:oklch(70% .1 40)}.c{text-decoration:underline!important;text-decoration-color:red!important}.d{text-decoration:underline!important;text-decoration-color:red}.e{text-decoration:underline;text-decoration-color:blue}.f{text-decoration:underline;text-decoration-color:red}.g{text-decoration:underline;text-decoration-color:oklch(70% .1 40);text-decoration-color:red}.h{text-decoration:underline;text-decoration-color:red;text-decoration-color:oklch(70% .1 40)}.i{text-decoration:underline;text-decoration-color:red}.j{text-decoration:underline;text-decoration-color:#d4896e;text-decoration-color:oklch(70% .1 40)}.k{text-decoration:underline;text-decoration-color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 8"]}}: code
+
+```
+.a{text-decoration:underline;-webkit-text-decoration-color:red;text-decoration-color:red}.b{text-decoration:underline;text-decoration-color:#d4896e;-webkit-text-decoration-color:#d4896e;-webkit-text-decoration-color:oklch(70% .1 40);text-decoration-color:oklch(70% .1 40)}.c{text-decoration:underline!important;-webkit-text-decoration-color:red!important;text-decoration-color:red!important}.d{text-decoration:underline!important;-webkit-text-decoration-color:red;text-decoration-color:red}.e{text-decoration:underline;-webkit-text-decoration-color:blue;text-decoration-color:blue}.f{text-decoration:underline;-webkit-text-decoration-color:green;text-decoration-color:red}.g{text-decoration:underline;-webkit-text-decoration-color:oklch(70% .1 40);text-decoration-color:oklch(70% .1 40);-webkit-text-decoration-color:red;text-decoration-color:red}.h{text-decoration:underline;-webkit-text-decoration-color:red;text-decoration-color:red;-webkit-text-decoration-color:oklch(70% .1 40);text-decoration-color:oklch(70% .1 40)}.i{text-decoration:underline;-webkit-text-decoration-color:red;text-decoration-color:red}.j{text-decoration:underline;-webkit-text-decoration-color:#d4896e;text-decoration-color:#d4896e;-webkit-text-decoration-color:oklch(70% .1 40);text-decoration-color:oklch(70% .1 40)}.k{text-decoration:underline;-webkit-text-decoration-color:red;text-decoration-color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 30"]},"transforms":{"removeDeadRules":false}}: code
+
+```
+.a{text-decoration:underline;text-decoration-color:red;text-decoration-color:red}.b{text-decoration:underline;text-decoration-color:#d4896e;text-decoration-color:oklch(70% .1 40);text-decoration-color:#d4896e;text-decoration-color:oklch(70% .1 40)}.c{text-decoration:underline!important;text-decoration-color:red!important;text-decoration-color:red!important}.d{text-decoration:underline!important;text-decoration-color:red!important;text-decoration-color:red}.e{text-decoration:underline;text-decoration-color:red;text-decoration-color:blue}.f{text-decoration:underline;text-decoration-color:red;text-decoration-color:red}.g{text-decoration:underline;text-decoration-color:#d4896e;text-decoration-color:oklch(70% .1 40);text-decoration-color:red}.h{text-decoration:underline;text-decoration-color:red;text-decoration-color:oklch(70% .1 40)}.i{text-decoration:underline;text-decoration-color:red}.j{text-decoration:underline;text-decoration-color:#d4896e;text-decoration-color:oklch(70% .1 40)}.k{text-decoration:underline;text-decoration-color:red;text-decoration-color:red}
+```

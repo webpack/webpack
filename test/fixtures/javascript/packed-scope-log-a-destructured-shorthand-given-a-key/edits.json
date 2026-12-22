@@ -1,0 +1,17 @@
+[
+	{
+		"edits": [
+			[
+				8,
+				12,
+				"/* value */ \"U\": value"
+			],
+			[
+				15,
+				19,
+				"/* other */ b: other"
+			]
+		],
+		"why": "a destructured shorthand given a key"
+	}
+]

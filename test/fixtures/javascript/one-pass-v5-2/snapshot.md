@@ -286,3 +286,9 @@ function commentedValue(value, other) {
 console.log(commentedValue(1, 2), commentedValue(0, 2));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function first(value,fallback){return value||fallback()}console.log(first("given",String),first("",()=>"fallback"));function withElse(value){return value||"else"}console.log(withElse(1),withElse(0));function joined(value,other){return value||other||"none"}console.log(joined(1,2),joined(0,2),joined(0,0));function conditional(value,other){return value?value:other?"yes":"no"}console.log(conditional(1,0),conditional(0,1),conditional(0,0));function nullish(value,other){return value?value:other??"nullish"}console.log(nullish(1,2),nullish(0,null));function differs(value,other){return value?other:"differs"}console.log(differs(1,2),differs(0,2));function commentedValue(value,other){return value?/*! value */value:other}console.log(commentedValue(1,2),commentedValue(0,2));
+```

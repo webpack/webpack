@@ -1,12 +1,19 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../lib/javascript/syntax");
 const {
+	SourceProcessor,
+	parser,
+	scopes
+} = require("../../lib/javascript/syntax");
+const { ACORN_RELATION, acornFindings } = require("./acornAgreement");
+const {
+	INVARIANT_BUDGET,
 	OVERFLOW,
 	answerOf,
 	commentText,
 	declaresPrint,
 	fixtures,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -20,15 +27,26 @@ const {
 	unlessOverflow
 } = require("./fixture");
 const { parse, plain } = require("./javascriptParse");
+const {
+	SCOPE_RELATION,
+	scopeFindings,
+	scopesText
+} = require("./scopeAgreement");
+const supportsEslintScope = require("./supportsEslintScope");
 const { invariantFindings, unexplainedScaling } = require("./syntaxInvariants");
 const syntax = require("./syntaxInvariants/javascript");
-const { purityRelation } = require("./syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("./syntaxInvariants/relations");
+const { currentPart, isInPart } = require("./testParts");
 
 const { behaviorDifference } = syntax;
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { ParseEntry, Printers } from "./fixture.js" */
 /** @import { ParserOptions, Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { SourceMapOptions } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
 
 /**
@@ -262,6 +280,34 @@ const ENTRIES = {
 			]
 		]
 	},
+	// As a module concatenated with others is analysed, every reference recorded.
+	analyzeScope: {
+		read: (source, options) => [
+			[
+				"scopes",
+				answerOf(() => {
+					const { analyzeScope } = scopes;
+					const analysis = analyzeScope(
+						/** @type {number} */ (
+							parser.parseProgram(source, 0, {
+								sourceType: "module",
+								...options,
+								scopes: true
+							})
+						),
+						true
+					);
+					const shorthands = [...analysis.shorthandIdentifierStarts];
+					return [
+						scopesText(analysis),
+						...(shorthands.length === 0
+							? []
+							: [`shorthands: ${shorthands.join(" ")}`])
+					].join("\n");
+				})
+			]
+		]
+	},
 	tokenizer: {
 		read: (source, options) => [["tokens", tokenLine(source, options)]]
 	}
@@ -279,171 +325,293 @@ const PRINTERS = {
 	asset: "index.js"
 };
 
-// The files the per-fixture tests are split into, so Jest runs them on as
-// many workers and Bun's `--smol` heap holds each; a fixture's file follows
-// from its name alone, so adding one moves no other fixture's snapshots.
-const SHARDS = 8;
+// `fixtures` puts the beautifying and minifying defaults first.
+const DEFAULT_SETS = 2;
+// Jest passes a block's tests as one call's arguments, which overflow the stack
+// where one block holds every fixture.
+const FIXTURES_PER_BLOCK = 4000;
+const MAP_RELATION = "source map";
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
 
 /**
- * @param {string} name a fixture's directory name
- * @returns {number} the shard its tests run in, from 1 to `SHARDS`
+ * @returns {import("./fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
  */
-const shardOf = (name) => {
-	let hash = 0;
-	for (let i = 0; i < name.length; i++) {
-		hash = (Math.imul(hash, 31) + name.charCodeAt(i)) | 0;
-	}
-	return ((hash >>> 0) % SHARDS) + 1;
+const processorOf = () => {
+	const processor = new SourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
 };
 
 /**
- * Snapshots each fixture of one shard and holds it to the invariants; each
- * `invariants-shard-<n>.unittest.js` calls it with its own number.
- * @param {number} shard the shard's number, from 1 to `SHARDS`
+ * Snapshots each fixture of this part and holds it to the invariants. CI runs
+ * `--parts=<n>`, so Jest takes the fixtures on n workers and Bun's `--smol`
+ * heap holds each part; a fixture's part follows from its name alone.
  * @returns {void}
  */
-const describeFixtures = (shard) => {
+const describeFixtures = () => {
 	// Every input the JavaScript tests read is a fixture, and each one is read,
 	// printed and held to the parser's and printer's own relations; a new fixture
 	// needs no code.
-	describe("JavaScript syntax — invariants", () => {
-		afterAll(saveFixtureSnapshots);
-		for (const {
-			name,
-			dir,
-			source,
-			options,
-			behavior,
-			parses,
-			expected
-		} of fixtures("javascript")) {
-			if (shardOf(name) !== shard) continue;
-			// Babel's corpus runs the same parser and printer code on every runtime;
-			// Deno skips it, as its runs there take the runtimes job past its timeout.
-			const register =
-				SKIPS_BABEL_CORPUS && name.startsWith("babel-parser-")
-					? describe.skip
-					: describe;
-			register(name, () => {
-				it("tokenizes", () => {
-					snapshotEntries(dir, [
-						[
-							"tokens",
-							snapshotOf(
-								source,
-								tokenLine(source, { sourceType: sourceTypeOf(source) })
-							)
-						]
-					]);
-				});
-
-				it("parses", () => {
-					snapshotEntries(
-						dir,
-						ENTRIES.parseProgram
-							.read(source, { sourceType: sourceTypeOf(source) }, undefined, {
-								pos: 0
-							})
-							.map(([label, value]) => [label, snapshotOf(source, value)])
-					);
-				});
-
-				it.each(options.map((one) => [JSON.stringify(one), one]))(
-					"prints %s",
-					async (_title, one) => {
-						if (declaresPrint(one)) {
-							snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
-							return;
-						}
-						const { options: given, log } = printOptions(one);
-						const code = answerOf(
-							() =>
-								/** @type {{ code: string }} */ (
-									new SourceProcessor().process(source, given)
-								).code
-						);
+	afterAll(saveFixtureSnapshots);
+	const all = fixtures("javascript").filter(({ name }) => isInPart(name));
+	for (let start = 0; start < all.length; start += FIXTURES_PER_BLOCK) {
+		describe("JavaScript syntax — invariants", () => {
+			for (const {
+				name,
+				dir,
+				source,
+				options,
+				behavior,
+				around,
+				parses,
+				expected
+			} of all.slice(start, start + FIXTURES_PER_BLOCK)) {
+				// Babel's corpus runs the same parser and printer code on every runtime;
+				// Deno skips it, as its runs there take the runtimes job past its timeout.
+				const register =
+					SKIPS_BABEL_CORPUS && name.startsWith("babel-parser-")
+						? describe.skip
+						: describe;
+				register(name, () => {
+					it("tokenizes", () => {
 						snapshotEntries(dir, [
-							["code", snapshotOf(source, snapshotText(code))],
 							[
-								"offers",
-								log === undefined ? "" : snapshotOf(source, log.join(" "))
+								"tokens",
+								snapshotOf(
+									source,
+									tokenLine(source, { sourceType: sourceTypeOf(source) })
+								)
 							]
 						]);
-					}
-				);
-
-				it('prints {"mode":"copy"}', () => {
-					const code = answerOf(
-						() => new SourceProcessor().process(source, { mode: "copy" }).code
-					);
-					snapshotEntries(dir, [
-						["code", snapshotOf(source, snapshotText(code))]
-					]);
-				});
-
-				for (const run of parses) {
-					it(`parses ${JSON.stringify(run)}`, () => {
-						snapshotEntries(dir, readRun(ENTRIES, source, run));
 					});
-				}
 
-				// A `behavior` entry naming no preset answers for a marked set; one
-				// naming `format` or `beautify` answers for the invariants' own run.
-				const marked = expected.filter(
-					(entry) =>
-						entry.relation === "behavior" && entry.presets === undefined
-				);
+					it("numbers every node once, alike in every run", () => {
+						const reports = unlessOverflow(() =>
+							numberingRelation({
+								walk: (types, visit, given) => {
+									new SourceProcessor()
+										.use(types, visit)
+										.process(source, given);
+								},
+								print: (types, visit, given) => {
+									new SourceProcessor()
+										.use(types, visit)
+										.process(source, given);
+								},
+								types: parser.NodeType,
+								walks: [{}]
+							})
+						);
+						if (reports !== OVERFLOW) expect(reports).toEqual([]);
+					});
 
-				// Opt-in for the compressing sets, as running costs a fresh context per
-				// run; the invariants run every script under the presets printing alone.
-				if (behavior.length > 0) {
-					it.each(behavior.map((one) => [JSON.stringify(one), one]))(
-						"runs as its source when printed %s",
-						(title, one) => {
-							const { code } = /** @type {{ code: string }} */ (
-								new SourceProcessor().process(source, printOptions(one).options)
-							);
-							const reports = behaviorDifference(source, code);
-							// A marked fixture that is never run would hold nothing; Bun runs no
-							// program that may make a promise, which Node.js runs instead.
-							if (reports === null && process.versions.bun !== undefined) {
+					it("parses", () => {
+						snapshotEntries(
+							dir,
+							ENTRIES.parseProgram
+								.read(source, { sourceType: sourceTypeOf(source) }, undefined, {
+									pos: 0
+								})
+								.map(([label, value]) => [label, snapshotOf(source, value)])
+						);
+					});
+
+					const parsed = expected.filter(
+						(entry) => entry.relation === ACORN_RELATION
+					);
+					it("parses as acorn does", () => {
+						expect(unexplained(acornFindings(source), parsed, source)).toEqual(
+							[]
+						);
+					});
+
+					const scoped = expected.filter(
+						(entry) => entry.relation === SCOPE_RELATION
+					);
+					it("scopes as eslint-scope does", () => {
+						const goal = syntax.goalFor(source);
+						if (goal === null || source.length > INVARIANT_BUDGET) return;
+						expect(
+							unexplained(
+								scopeFindings(source, goal.sourceType).map((report) => ({
+									preset: "",
+									report
+								})),
+								supportsEslintScope() ? scoped : [],
+								source
+							)
+						).toEqual([]);
+					});
+
+					it.each(options.map((one) => [JSON.stringify(one), one]))(
+						"prints %s",
+						async (_title, one) => {
+							if (declaresPrint(one)) {
+								snapshotEntries(
+									dir,
+									await readPrint(PRINTERS, dir, source, one)
+								);
 								return;
 							}
-							expect(reports).not.toBeNull();
-							expect(
-								unexplained(
-									/** @type {Report[]} */ (reports).map((report) => ({
-										preset: title,
-										report
-									})),
-									marked,
-									source
-								)
-							).toEqual([]);
+							const print = printFixture(processorOf, source, one);
+							const code = answerOf(print.code);
+							snapshotEntries(dir, [
+								["code", snapshotOf(source, snapshotText(code))],
+								[
+									"offers",
+									print.log === undefined
+										? ""
+										: snapshotOf(source, print.log.join(" "))
+								]
+							]);
+							// A kept tree owes the print its source has.
+							expect(print.kept).toBe(print.direct);
 						}
 					);
-				}
 
-				it("holds its invariants", () => {
-					expect(
-						unexplained(
-							invariantFindings(syntax, [[name, source]]),
-							expected.filter((entry) => !marked.includes(entry)),
-							source
-						)
-					).toEqual([]);
+					// A source map keeps parts of the print apart; they must join alike.
+					const declared = options
+						.slice(DEFAULT_SETS)
+						.filter((one) => !declaresPrint(one));
+					const mapped = expected.filter(
+						(entry) => entry.relation === MAP_RELATION
+					);
+					if (declared.length > 0) {
+						it("prints each declared set alike with a source map", () => {
+							/** @type {{ preset: string, report: Report }[]} */
+							const findings = [];
+							for (const one of declared) {
+								/**
+								 * @param {Partial<SourceMapOptions>} map what asks for a map, if anything does
+								 * @returns {string} the printed code
+								 */
+								const print = (map) =>
+									answerOf(
+										() =>
+											/** @type {{ code: string }} */ (
+												new SourceProcessor().process(source, {
+													...printOptions(one).options,
+													...map
+												})
+											).code
+									);
+								const plainly = print({});
+								const withMap = print({ source: "index.js", content: source });
+								if (withMap !== plainly) {
+									findings.push({
+										preset: JSON.stringify(one),
+										report: {
+											relation: MAP_RELATION,
+											what: "prints otherwise",
+											repro: `    ${plainly}\n      -> ${withMap}`
+										}
+									});
+								}
+							}
+							expect(unexplained(findings, mapped, source)).toEqual([]);
+						});
+					}
+
+					it('prints {"mode":"copy"}', () => {
+						const code = answerOf(
+							() => new SourceProcessor().process(source, { mode: "copy" }).code
+						);
+						snapshotEntries(dir, [
+							["code", snapshotOf(source, snapshotText(code))]
+						]);
+					});
+
+					for (const run of parses) {
+						it(`parses ${JSON.stringify(run)}`, () => {
+							snapshotEntries(dir, readRun(ENTRIES, source, run));
+						});
+					}
+
+					// A `behavior` entry naming no preset answers for a marked set; one
+					// naming `format` or `beautify` answers for the invariants' own run.
+					const marked = expected.filter(
+						(entry) =>
+							entry.relation === "behavior" && entry.presets === undefined
+					);
+
+					// Opt-in for the compressing sets, as running costs a fresh context per
+					// run; the invariants run every script under the presets printing alone.
+					if (behavior.length > 0) {
+						it.each(behavior.map((one) => [JSON.stringify(one), one]))(
+							"runs as its source when printed %s",
+							(title, one) => {
+								const { code } = /** @type {{ code: string }} */ (
+									new SourceProcessor().process(
+										source,
+										printOptions(one).options
+									)
+								);
+								/**
+								 * @param {string} program the source or its print
+								 * @returns {string} it between what the fixture runs around it
+								 */
+								const run = (program) =>
+									[around.before, program, around.after]
+										.filter(Boolean)
+										.join("\n");
+								const reports = behaviorDifference(
+									run(source),
+									run(code),
+									one.sourceType === "module" && syntax.runsModules()
+										? { module: true }
+										: {}
+								);
+								// A marked fixture that is never run would hold nothing; Bun runs no
+								// program that may make a promise, which Node.js runs instead.
+								if (reports === null && process.versions.bun !== undefined) {
+									return;
+								}
+								expect(reports).not.toBeNull();
+								expect(
+									unexplained(
+										/** @type {Report[]} */ (reports).map((report) => ({
+											preset: title,
+											report
+										})),
+										marked,
+										source
+									)
+								).toEqual([]);
+							}
+						);
+					}
+
+					it("holds its invariants", () => {
+						expect(
+							unexplained(
+								invariantFindings(syntax, [[name, source]]),
+								expected.filter(
+									(entry) =>
+										!marked.includes(entry) &&
+										!mapped.includes(entry) &&
+										!parsed.includes(entry) &&
+										!scoped.includes(entry)
+								),
+								source
+							)
+						).toEqual([]);
+					});
 				});
-			});
-		}
-	});
+			}
+		});
+	}
 };
 
 /**
- * Holds every fixture together to the relations no single one can show.
+ * Holds every fixture together to the relations no single one can show, in
+ * part 1 alone.
  * @returns {void}
  */
 const describeAcrossFixtures = () => {
+	if (currentPart()[0] !== 1) return;
 	describe("JavaScript syntax — invariants", () => {
 		const all = fixtures("javascript");
 
@@ -476,4 +644,4 @@ const describeAcrossFixtures = () => {
 	});
 };
 
-module.exports = { SHARDS, describeAcrossFixtures, describeFixtures, shardOf };
+module.exports = { describeAcrossFixtures, describeFixtures };

@@ -60,3 +60,16 @@ Stylesheet[0,41]
 .c{color:red}
 
 ```
+
+## prints {"mode":"minify","mergeDistantRules":true,"map":true}: code
+
+```
+.a,.c{color:red}.b{margin:0}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true,"map":true}: map
+
+```
+1:0 .a,.c{color:red} <- 1:0
+1:16 .b{margin:0} <- 2:0
+```

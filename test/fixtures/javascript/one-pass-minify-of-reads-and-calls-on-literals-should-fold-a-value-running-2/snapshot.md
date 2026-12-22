@@ -53,3 +53,9 @@ var foo;function w(a){let x=foo;slot+=x;return a}w();
 ```
 var foo;function w(a){let x=foo;slot+=x;return a}w();
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var foo;function w(a){let x=foo;return slot+=x,a}w();
+```

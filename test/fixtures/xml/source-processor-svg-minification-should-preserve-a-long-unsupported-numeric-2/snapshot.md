@@ -43,3 +43,12 @@ length 30064, sha256 aa8e301fbc7bcde9
 …
                                                                                                                                                                                               x"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true}: code
+
+```
+length 30064, sha256 aa8e301fbc7bcde9
+<svg xmlns="http://www.w3.org/2000/svg"><rect width="1                                                                                                                                                  
+…
+                                                                                                                                                                                              x"/></svg>
+```

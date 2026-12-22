@@ -76,3 +76,9 @@ function f(report){class C{static{report(value)}}var value=1;report(C)}f(functio
 ```
 function f(report){class C{static{report(value)}}var value=1;report(C)}f(function(v){console.log(typeof v==="function"?"fn":v)})
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(report){class C{static{report(value)}}var value=1;report(C)}f(function(v){console.log("function"==typeof v?"fn":v)});
+```

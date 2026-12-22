@@ -65,3 +65,19 @@ Program[0,144] sourceType="module"
 				}());
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+      default_id [31,41] <- 31#2 88#3
+      #3 catch CatchClause@65
+        message [74,81]
+        id [83,85] <- 83#3
+        arg1 [107,111]
+        arg2 [113,117]
+shorthands: 74 83
+```

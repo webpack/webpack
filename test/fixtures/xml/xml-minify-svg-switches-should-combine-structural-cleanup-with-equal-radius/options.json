@@ -1,0 +1,13 @@
+[
+	{
+		"cleanupStructure": true,
+		"convertShapes": true,
+		"sortDefinitions": true,
+		"reusePaths": true,
+		"mergePaths": true,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "structure.svg"
+		}
+	}
+]

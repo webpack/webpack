@@ -63,3 +63,33 @@ fn("a"+1,1+"a","a"+("b"+x+"c"),"p"+x+"s"+1,"p"+x+("q"+y));
 ```
 fn("a" + 1, 1 + "a", "a" + ("b" + x + "c"), ("p" + x + "s") + 1, ("p" + x) + ("q" + y));
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{}}: code
+
+```
+fn("a1","1a","ab"+x+"c","p"+x+"s1","p"+x+"q"+y);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{}}: code
+
+```
+fn("a1","1a","ab"+x+"c","p"+x+"s1","p"+x+"q"+y);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+fn("a1","1a","ab"+x+"c","p"+x+"s1","p"+x+"q"+y);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 fn( <- 1:0 fn
+1:3 "a1", <- 1:3
+1:8 "1a", <- 1:12
+1:13 "ab"+x+"c", <- 1:21
+1:24 "p"+ <- 1:45
+1:28 x+"s1", <- 1:51 x
+1:35 "p"+x+"q"+y); <- 1:65
+```

@@ -26,3 +26,12 @@ warning[2,3]:unexpected-null-character warning[0,5]:expected-doctype-but-got-sta
 ```
 <x\u0000y>t</x\u0000y>
 ```
+
+## prints {"visit":{"types":["Element"],"exit":false,"fields":["name","rangeOf:endTag"]}}: visits
+
+```
+Element[0,0] name="html" rangeOf:endTag=null
+Element[0,0] name="head" rangeOf:endTag=null
+Element[0,0] name="body" rangeOf:endTag=null
+Element[0,12] name="x�y" rangeOf:endTag=[6,12]
+```

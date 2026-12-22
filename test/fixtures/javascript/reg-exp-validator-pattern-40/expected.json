@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn 8 bug: it takes groups in sequential disjunctions for alternatives, though both captures can take part"
+	}
+]

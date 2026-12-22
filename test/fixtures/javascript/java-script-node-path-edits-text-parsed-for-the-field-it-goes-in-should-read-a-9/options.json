@@ -1,0 +1,23 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "commonjs",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "x",
+					"do": "replace",
+					"with": "new.target"
+				}
+			]
+		}
+	}
+]

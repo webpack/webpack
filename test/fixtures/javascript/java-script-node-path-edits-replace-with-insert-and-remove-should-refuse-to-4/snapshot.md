@@ -25,3 +25,27 @@ const a = 1;
 ```
 const a=1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"remove"}]}}: code
+
+```
+const a=1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"remove"}]}}: visits
+
+```
+Literal[10,11] !remove: javascript syntax: a const declaration gives each declarator a value
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"insert","args":[{"Field":"declarations"},"b"]}]}}: code
+
+```
+const a=1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"insert","args":[{"Field":"declarations"},"b"]}]}}: visits
+
+```
+VariableDeclaration[0,12] !insert: javascript syntax: a const declaration gives each declarator a value
+```

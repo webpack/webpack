@@ -75,3 +75,29 @@ a{b{c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 
 …
 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;c:1 2 3 4;}e{}d:1}
 ```
+
+## prints {"visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["name"]}}: visits
+
+```
+length 138962, sha256 53ef37abcba67059
+QualifiedRule[0,0] name=""
+QualifiedRule[2,2] name=""
+Declaration[4,13] name="c"
+/Declaration
+Declaration[14,23] name="c"
+/Declaration
+Declaration[24,33] name="c"
+/Declaration
+Declaration[34,43] name=
+…
+993] name="c"
+/Declaration
+Declaration[29994,30003] name="c"
+/Declaration
+/QualifiedRule
+QualifiedRule[30005,30008] name=""
+/QualifiedRule
+Declaration[30008,30011] name="d"
+/Declaration
+/QualifiedRule
+```

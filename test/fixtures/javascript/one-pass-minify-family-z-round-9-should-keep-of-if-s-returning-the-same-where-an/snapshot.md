@@ -51,3 +51,9 @@ function f(a,b){if(a)return x.y;if(b)return x.y;return g()}
 ```
 function f(a,b){if(a)return x.y;if(b)return x.y;return g()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a,b){return a||b?x.y:g()}
+```

@@ -194,3 +194,51 @@ console.log("earlier", function (b = 1, a = b + n()) {
 });
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
+
+```
+function n(){return console.log("number prefix"),2}function s(){console.log("string prefix");return"tail"}console.log("later",function(a=b+n(),b=0){return a}),console.log("self",function(a=a+s()){return a}),console.log("nested",function(a=b+n(),b=0){return a}),console.log("right",function(a=s()+b,b=0){return a}),console.log("earlier",function(b=1,a=b+n()){return a});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":false}: code
+
+```
+function n(){console.log("number prefix");return 2}function s(){console.log("string prefix");return"tail"}console.log("later",function(a=b+n(),b=0){return a});console.log("self",function(a=a+s()){return a});console.log("nested",function(a=b+n(),b=0){return a});console.log("right",function(a=s()+b,b=0){return a});console.log("earlier",function(b=1,a=b+n()){return a});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
+
+```
+function n(){return console.log("number prefix"),2}function s(){console.log("string prefix");return"tail"}console.log("later",function(o=e+n(),e=0){return o}),console.log("self",function(n=n+s()){return n}),console.log("nested",function(o=e+n(),e=0){return o}),console.log("right",function(n=s()+o,o=0){return n}),console.log("earlier",function(o=1,e=o+n()){return e});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":true}: code
+
+```
+function n(){console.log("number prefix");return 2}function s(){console.log("string prefix");return"tail"}console.log("later",function(o=e+n(),e=0){return o});console.log("self",function(n=n+s()){return n});console.log("nested",function(o=e+n(),e=0){return o});console.log("right",function(n=s()+o,o=0){return n});console.log("earlier",function(o=1,e=o+n()){return e});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":true}: code
+
+```
+function n(){console.log("number prefix");return 2}function s(){console.log("string prefix");return"tail"}console.log("later",function(o=e+n(),e=0){return o});console.log("self",function(n=n+s()){return n});console.log("nested",function(o=(()=>e)()+n(),e=0){return o});console.log("right",function(n=s()+o,o=0){return n});console.log("earlier",function(o=1,e=o+n()){return e});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
+
+```
+function n(){return console.log("number prefix"),2}function o(){console.log("string prefix");return"tail"}console.log("later",function(o=e+n(),e=0){return o}),console.log("self",function(n=n+o()){return n}),console.log("nested",function(o=e+n(),e=0){return o}),console.log("right",function(n=o()+e,e=0){return n}),console.log("earlier",function(o=1,e=o+n()){return e});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code
+
+```
+function n(){console.log("number prefix");return 2}function o(){console.log("string prefix");return"tail"}console.log("later",function(o=e+n(),e=0){return o});console.log("self",function(n=n+o()){return n});console.log("nested",function(o=e+n(),e=0){return o});console.log("right",function(n=o()+e,e=0){return n});console.log("earlier",function(o=1,e=o+n()){return e});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
+
+```
+function n(){console.log("number prefix");return 2}function o(){console.log("string prefix");return"tail"}console.log("later",function(o=e+n(),e=0){return o});console.log("self",function(n=n+o()){return n});console.log("nested",function(o=(()=>e)()+n(),e=0){return o});console.log("right",function(n=o()+e,e=0){return n});console.log("earlier",function(o=1,e=o+n()){return e});
+```

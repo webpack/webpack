@@ -67,3 +67,27 @@ console.log(g(1, 7), g(2, []));
 console.log("tail");
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true},"mangle":false}: code
+
+```
+console.log(2,3),console.log("tail");
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true,"unused":false},"mangle":false}: code
+
+```
+let g=function(x,y){return x+1};console.log(g(1),g(2)),console.log("tail");
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"defaults":false},"mangle":false}: code
+
+```
+const g=function(x,y){return x+1};console.log(g(1),g(2));console.log("tail");
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"defaults":false},"mangle":false}: code
+
+```
+console.log(2,3);console.log("tail");
+```

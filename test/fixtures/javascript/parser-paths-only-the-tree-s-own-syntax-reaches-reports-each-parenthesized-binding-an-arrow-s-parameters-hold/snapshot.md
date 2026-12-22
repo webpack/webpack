@@ -27,3 +27,23 @@ warning[2,3]:invalid-parenthesized-assignment
 ```
 throws: Parenthesized pattern (1:2)
 ```
+
+## parses {"options":{"preserveParens":true}}: tree
+
+```
+Program[0,17] sourceType="module"
+  body: ExpressionStatement[0,17]
+    expression: ArrowFunctionExpression[0,17] expression
+      params: ArrayPattern[1,11]
+        elements[0]: ParenthesizedExpression[2,5]
+          expression: Identifier[3,4] name="a"
+        elements[1]: ParenthesizedExpression[7,10]
+          expression: Identifier[8,9] name="b"
+      body: Literal[16,17] value=1 raw="1"
+```
+
+## parses {"options":{"preserveParens":true}}: errors
+
+```
+warning[2,3]:invalid-parenthesized-assignment warning[7,8]:invalid-parenthesized-assignment
+```

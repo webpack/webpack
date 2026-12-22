@@ -24,3 +24,15 @@ Program[0,35] sourceType="script"
 ```
 throws: Cannot use keyword 'await' outside an async function (1:17)
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},true]}]}}: code
+
+```
+function f(){var await;()=>await}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},true]}]}}: visits
+
+```
+FunctionDeclaration[0,35] !setFlag: javascript syntax: a FunctionDeclaration's async cannot be set: its code names something await
+```

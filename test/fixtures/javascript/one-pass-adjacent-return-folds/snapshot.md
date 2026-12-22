@@ -403,3 +403,39 @@ comments(console.test, console.other, callback);
 commentsElse(console.test, callback);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":true}}: code
+
+```
+"use strict";function choose(test,callback,first,second){return callback(test?first:second)}function shared(test,effect){return test||effect(),this}function chain(test,other,effect,alternate){return test||other?effect():alternate()}function elseShared(test,effect){return test||effect(),this}function comments(test,other,callback){if(test){
+/*! @license return choice branch */
+return callback(1)}
+/*! @license return choice middle */
+return callback(other?2:3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
+/*! @preserve return choice tail */
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
+```
+
+## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false}: code
+
+```
+"use strict";function choose(test,callback,first,second){if(test)return callback(first);return callback(second)}function shared(test,effect){if(test)return this;return effect(),this}function chain(test,other,effect,alternate){if(test||other)return effect();return alternate()}function elseShared(test,effect){if(test)return this;return effect(),this}function comments(test,other,callback){if(test){
+/*! @license return choice branch */
+return callback(1)}
+/*! @license return choice middle */
+if(other)return callback(2);return callback(3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
+/*! @preserve return choice tail */
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
+
+```
+"use strict";function choose(test,callback,first,second){return test?callback(first):callback(second)}function shared(test,effect){return test?this:(effect(),this)}function chain(test,other,effect,alternate){return test||other?effect():alternate()}function elseShared(test,effect){return test?this:(effect(),this)}function comments(test,other,callback){if(test){
+/*! @license return choice branch */
+return callback(1)}
+/*! @license return choice middle */
+if(other)return callback(2);return callback(3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
+/*! @preserve return choice tail */
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
+```

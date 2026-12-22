@@ -18,3 +18,9 @@ Document[0,55]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="0001."/>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="1"/>
+```

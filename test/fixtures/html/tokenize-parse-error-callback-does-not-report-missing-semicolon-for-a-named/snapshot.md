@@ -31,3 +31,15 @@ a&amp;b
 ```
 a&b
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"a&b","map":[0,1,6,7]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"a&b","map":[0,1,6,7]}
+```

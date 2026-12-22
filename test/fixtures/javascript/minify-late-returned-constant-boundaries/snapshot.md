@@ -268,3 +268,9 @@ console.log(`initializer`),console.log(2,function(){try{console.log(e)}catch(e){
 ```
 console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch(error){console.log(error.name)}let value=1;return value}(),function(){function read(){return value}try{console.log(read())}catch(error){console.log(error.name)}let value=1;return read()}());try{let throwing=(missingArgument,3);console.log(throwing)}catch(error){console.log(error.name)}console.log((console.log(`callee`),()=>4)()),console.log(function(){let value=1;return delete/* keep */value}());try{let value=(console.log(value),1)}catch(error){console.log(error.name)}
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch(error){console.log(error.name)}let value=1;return value}(),function(){function read(){return value}try{console.log(read())}catch(error){console.log(error.name)}let value=1;return read()}());try{let throwing=(missingArgument,3);console.log(throwing)}catch(error){console.log(error.name)}console.log((console.log(`callee`),()=>4)()),console.log(function(){let value=1;return delete/* keep */value}());try{let value=(console.log(value),1)}catch(error){console.log(error.name)}
+```

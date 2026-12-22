@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn refuses or misreads it: an HTML-style comment after `let` is skipped before asking whether `let` declares, as V8 reads it"
+	}
+]

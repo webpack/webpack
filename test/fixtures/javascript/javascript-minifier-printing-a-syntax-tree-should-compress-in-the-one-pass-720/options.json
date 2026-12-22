@@ -5,5 +5,22 @@
 		"mangle": {
 			"toplevel": false
 		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"toplevel": false
+		},
+		"format": {
+			"semicolons": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
 	}
 ]

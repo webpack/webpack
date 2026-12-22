@@ -13,5 +13,54 @@
 		"ecma": 2020,
 		"sourceType": "script",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"booleans": true,
+			"conditionals": true,
+			"side_effects": true,
+			"dead_code": true
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true,
+		"sourceType": "module",
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"module": true,
+		"sourceType": "module",
+		"ecma": 2020,
+		"behavior": true
 	}
 ]

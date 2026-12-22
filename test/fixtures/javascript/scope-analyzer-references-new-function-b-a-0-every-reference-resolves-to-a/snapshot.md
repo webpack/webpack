@@ -39,3 +39,13 @@ new function({b:a=0}={}){};
 ```
 new function({b: a = 0} = {}) {}
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@4
+      arguments
+      a [17,18] <- 17#2 17#2
+```

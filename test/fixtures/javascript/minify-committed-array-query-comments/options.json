@@ -18,5 +18,157 @@
 		"sourceType": "module",
 		"module": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": true,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": true,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": true,
+		"module": true,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": true,
+		"module": false,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": true,
+		"sourceType": "module",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "module",
+		"map": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"unused": false
+		},
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"evaluate": false
+		},
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"properties": false
+		},
+		"mangle": false,
+		"sourceType": "script",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": {
+				"fixture": "noComment"
+			}
+		},
+		"behavior": true
 	}
 ]

@@ -42,3 +42,9 @@ Program[0,88] sourceType="script"
 ```
 throws: Argument name clash (1:13)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a,a){return arguments.length>2&&arguments[2]!==void 0?arguments[2]:5}
+```

@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"source": "a{b:c;&:hover{d:e}f:g}",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "declarations"
+						},
+						"z:1"
+					]
+				}
+			]
+		}
+	}
+]

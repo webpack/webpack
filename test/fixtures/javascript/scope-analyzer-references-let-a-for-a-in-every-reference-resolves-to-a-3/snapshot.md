@@ -38,3 +38,12 @@ let a;for({a}in[]);
 ```
 let a; for ({a} in []);
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 13#1
+shorthands: 13
+```

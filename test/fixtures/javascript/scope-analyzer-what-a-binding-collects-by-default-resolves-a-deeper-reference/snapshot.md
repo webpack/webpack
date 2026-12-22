@@ -57,3 +57,17 @@ function f(){function g(){let b=0;return b+b}return g}
 			}
 		
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    f [13,14]
+    #2 function FunctionDeclaration@4
+      arguments
+      g [32,33] <- 90#2
+      #3 function FunctionDeclaration@23
+        arguments
+        b [47,48] <- 47#3 66#3 70#3
+```

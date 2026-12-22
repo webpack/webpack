@@ -149,3 +149,9 @@ Program[0,373] sourceType="module"
 (function(){var UNDEFINED="undefined",seen=[],value={valueOf(){seen.push("bad valueOf");return 0}},holder={get item(){seen.push("get");return value}};console.log(typeof holder.item===UNDEFINED,typeof holder.item!==UNDEFINED,seen.join(","));if(typeof document!=="undefined"&&"all"in document)console.log(typeof document.all===UNDEFINED,typeof document.all!==UNDEFINED)})();
 
 ```
+
+## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
+
+```
+!function(){var seen=[],value={valueOf:()=>(seen.push("bad valueOf"),0)},holder={get item(){return seen.push("get"),value}};console.log(typeof holder.item>"u",typeof holder.item<"u",seen.join(",")),typeof document<"u"&&"all"in document&&console.log(typeof document.all>"u",typeof document.all<"u")}();
+```

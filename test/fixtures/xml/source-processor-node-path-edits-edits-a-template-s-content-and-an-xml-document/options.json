@@ -1,0 +1,30 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "b",
+					"do": "insert",
+					"args": [
+						"after",
+						"<c x='1'/>"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "b",
+					"do": "setName",
+					"args": [
+						"d"
+					]
+				}
+			]
+		}
+	}
+]

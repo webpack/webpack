@@ -68,3 +68,33 @@ foo <= bar;
 foo >= bar;
 
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false}: code
+
+```
+foo<=bar;foo>=bar;
+```
+
+## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false}: code
+
+```
+foo<=bar,foo>=bar;
+```
+
+## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
+
+```
+foo<=bar,foo>=bar;
+```
+
+## prints {"mode":"minify","compress":{"expression":true},"mangle":false}: code
+
+```
+foo<=bar,foo>=bar;
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"side_effects":true},"mangle":false}: code
+
+```
+foo<=bar;foo>=bar;
+```

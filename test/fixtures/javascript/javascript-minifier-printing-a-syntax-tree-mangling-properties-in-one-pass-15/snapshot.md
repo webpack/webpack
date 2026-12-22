@@ -55,3 +55,9 @@ var o={o:1,B:2};console.log(o.o,o.B);
 ```
 var o = { zFooBar: 1, zBazQux: 2 }; console.log(o.zFooBar, o.zBazQux);
 ```
+
+## prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x"}}},"compress":{},"mangle":{"cache":null,"properties":{}}}: code
+
+```
+var o={x:1,o:2};console.log(o.x,o.o);
+```

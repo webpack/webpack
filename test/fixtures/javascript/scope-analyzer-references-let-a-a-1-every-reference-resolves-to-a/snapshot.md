@@ -38,3 +38,11 @@ let a;[a=1]=[];
 ```
 let a; [a = 1] = [];
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 8#1 8#1
+```

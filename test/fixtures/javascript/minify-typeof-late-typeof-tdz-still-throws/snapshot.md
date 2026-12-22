@@ -77,3 +77,9 @@ try{console.log(typeof value>`u`);let value}catch(error){console.log(error.name)
 (function(){var U="undefined";try{console.log(typeof value===U);let value}catch(error){console.log(error.name)}})();
 
 ```
+
+## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
+
+```
+try{console.log(typeof value>"u");let value}catch(error){console.log(error.name)}
+```

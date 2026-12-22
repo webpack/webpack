@@ -1,0 +1,91 @@
+[
+	{
+		"shortenColors": true,
+		"css": {
+			"shortenColors": false
+		},
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": "decline"
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": "empty"
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css": "stroke:red"
+			}
+		}
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css": "fill:red;stroke:blue"
+			}
+		}
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": "throws"
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"transforms": {
+					"shortenColors": false
+				}
+			}
+		}
+	}
+]

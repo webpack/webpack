@@ -65,3 +65,27 @@ var object={async __proto__(){return await 3}};object.__proto__().then(value=>co
 var object={async __proto__(){return await 3}};object.__proto__().then(value=>console.log(value));
 
 ```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var object={async __proto__(){return await 3}};object.__proto__().then(value=>console.log(value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var object={async __proto__(){return await 3}};object.__proto__().then(value=>console.log(value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var object={async __proto__(){return await 3}};object.__proto__().then(value=>console.log(value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var object={async __proto__(){return await 3}};object.__proto__().then(value=>console.log(value));
+```

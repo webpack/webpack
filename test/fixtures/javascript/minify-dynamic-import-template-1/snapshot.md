@@ -46,3 +46,34 @@ import("./styles.css",{with:{type:`css`}});
 import('./styles.css', { with: { type: 'cs' + 's' } })
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"quoteStyle":1}}: code
+
+```
+import('./styles.css',{with:{type:'css'}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"quoteStyle":2}}: code
+
+```
+import("./styles.css",{with:{type:"css"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"quoteStyle":3}}: code
+
+```
+import('./styles.css',{with:{type:"css"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"templateLiteral":false}}: code
+
+```
+import("./styles.css",{with:{type:"css"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"semicolons":false}}: code
+
+```
+import("./styles.css",{with:{type:"css"}})
+
+```

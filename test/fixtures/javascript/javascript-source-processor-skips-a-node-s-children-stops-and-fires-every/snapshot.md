@@ -44,3 +44,11 @@ function f(a){b}c;stop;d;
 ```
 function f(a) { b; } c; stop; d;
 ```
+
+## prints {"visit":{"types":["Identifier","FunctionDeclaration"],"fields":["source"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"skipChildren"},{"type":"Identifier","name":"stop","do":"stop"}]}}: visits
+
+```
+FunctionDeclaration[0,20] source="function f(a) { b; }" !skipChildren
+Identifier[21,22] source="c"
+Identifier[24,28] source="stop" !stop
+```

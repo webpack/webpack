@@ -61,3 +61,9 @@ init();var A=4;export default function(){return A}function g(){return A}console.
 ```
 init();var A=4;export default function(){return A}function g(){return A}console.log(g(),g())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
+
+```
+init();var A=4;export default function(){return A}function g(){return A}console.log(g(),g());
+```

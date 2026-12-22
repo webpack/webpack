@@ -52,3 +52,9 @@ function keepMe(){}function keepToo(){}function dropMe(){}g(keepMe,keepToo,dropM
 ```
 function keepMe(){} function keepToo(){} function dropMe(){} g(keepMe, keepToo, dropMe); g(keepMe, keepToo, dropMe)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"keep_fnames":{"regexp":"keep","flags":"g"}},"keep_fnames":{"regexp":"keep","flags":"g"},"toplevel":true}: code
+
+```
+function keepMe(){}function keepToo(){}function e(){}g(keepMe,keepToo,e);g(keepMe,keepToo,e);
+```

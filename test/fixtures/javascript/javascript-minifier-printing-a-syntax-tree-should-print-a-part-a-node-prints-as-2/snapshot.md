@@ -51,3 +51,9 @@ Program[0,26] sourceType="module"
 ```
 1,!!(function(){g()}()==x)
 ```
+
+## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
+
+```
+g(),x;
+```

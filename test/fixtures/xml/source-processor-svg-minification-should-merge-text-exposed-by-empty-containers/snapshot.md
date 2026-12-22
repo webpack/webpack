@@ -27,3 +27,9 @@ Document[0,139]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:used" xmlns:q="urn:unused">p<g/>:Thing<g class=""/><g xml:space="preserve"> </g></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"removeUnusedSvgNamespaces":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:used">p:Thing<g xml:space="preserve"/></svg>
+```

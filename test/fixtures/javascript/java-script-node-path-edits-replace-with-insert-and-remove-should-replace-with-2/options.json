@@ -1,0 +1,80 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "replaceWith",
+					"args": [
+						[]
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"do": "replaceWith",
+					"args": [
+						{
+							"node": "arguments:1"
+						},
+						{
+							"node": "arguments"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						"c"
+					]
+				}
+			]
+		}
+	}
+]

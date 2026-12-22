@@ -40,3 +40,14 @@ function outer(){x=20}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    outer [14,19]
+    #2 function FunctionDeclaration@5
+      arguments
+free: x 29#2
+```

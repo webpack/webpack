@@ -58,3 +58,9 @@ function f(){g();{var a=1}{var b=g(a)}return[a,b]}
 ```
 function f(){g();{var a=1}{var b=g(a)}return[a,b]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){g();return[1,g(1)]}
+```

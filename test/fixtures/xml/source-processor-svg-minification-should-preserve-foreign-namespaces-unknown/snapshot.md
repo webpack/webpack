@@ -32,3 +32,9 @@ Document[0,236]
 ```
 <root xmlns:s="http://www.w3.org/2000/svg" xmlns:q="urn:data"><rect x="001.00"/><s:rect x="001.00" q:x="001.00"/><s:g x="001.00"/><s:unknown width="001.00"/><s:svg viewbox="0 0 001 002"/><s:rect xmlns:s="urn:foreign" x="001.00"/></root>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true}: code
+
+```
+<root xmlns:s="http://www.w3.org/2000/svg" xmlns:q="urn:data"><rect x="001.00"/><s:rect x="1" q:x="001.00"/><s:g x="001.00"/><s:unknown width="001.00"/><s:svg viewbox="0 0 001 002"/><s:rect xmlns:s="urn:foreign" x="001.00"/></root>
+```

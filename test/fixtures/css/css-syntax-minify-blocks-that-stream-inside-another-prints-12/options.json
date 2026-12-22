@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"chrome 140",
+				"firefox 140",
+				"safari 26.2"
+			]
+		},
+		"transforms": {
+			"customSelectors": false,
+			"rewriteEscapes": false,
+			"mergeRules": false
+		}
+	}
+]

@@ -36,3 +36,27 @@ class A{constructor(){}}
 ```
 class A{constructor(){}}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setFlag","args":[{"Flag":"static"},true]}]}}: code
+
+```
+class A{constructor(){}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setFlag","args":[{"Flag":"static"},true]}]}}: visits
+
+```
+MethodDefinition[8,23] !setFlag: javascript syntax: a MethodDefinition's static cannot be set: a constructor is never static
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"method"]},{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"constructor"]}]}}: code
+
+```
+class A{constructor(){}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"method"]},{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"constructor"]}]}}: visits
+
+```
+MethodDefinition[8,23] !setText !setText
+```

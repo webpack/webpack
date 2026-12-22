@@ -37,3 +37,16 @@ console.log(1);a();
 ```
 console.log(1);a();
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"console","do":"remove","args":[{"node":"ancestor:2"}]}]}}: code
+
+```
+a();
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"console","do":"remove","args":[{"node":"ancestor:2"}]}]}}: visits
+
+```
+Identifier[0,7] !remove
+Identifier[15,16]
+```

@@ -42,3 +42,20 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p a=1>a</p><i>b</i></div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"insert","args":[{"Field":"attributes"},"t=1",{"node":"childNodes"}]}]}}: code
+
+```
+<div><p a="1" t="1">a</p><i>b</i></div>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"div","do":"insert","args":[{"Field":"attributes"},"t=1",{"node":"childNodes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,31] source="<div><p a=1>a</p><i>b</i></div>" !insert
+Element[5,17] source="<p a=1 t=1>a</p>"
+Element[17,25] source="<i>b</i>"
+```

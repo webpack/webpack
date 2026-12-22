@@ -73,3 +73,9 @@ function f(a){return[...h(a)]}function*h(a){var b=arguments.length>1&&arguments[
 ```
 function f(a){return[...h(a)]}function*h(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:g();yield a+b}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a){return[...h(a)]}function*h(a){yield a+(arguments.length>1&&arguments[1]!==void 0?arguments[1]:g())}
+```

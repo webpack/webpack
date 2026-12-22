@@ -112,3 +112,39 @@ console.log([...list, 2][1]);
 delete Array.prototype[1];
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+Object.defineProperty(Array.prototype,"1",{get:function(){return console.log("get"),9},configurable:!0}),console.log([...[4,,5],2][1]),delete Array.prototype[1];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":false}: code
+
+```
+Object.defineProperty(Array.prototype,"1",{get:function(){return console.log("get"),9},configurable:!0}),console.log([...[4,,5],2][1]),delete Array.prototype[1];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":true}: code
+
+```
+Object.defineProperty(Array.prototype,"1",{get:function(){return console.log("get"),9},configurable:!0}),console.log([...[4,,5],2][1]),delete Array.prototype[1];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":false}: code
+
+```
+Object.defineProperty(Array.prototype,"1",{get:function(){return console.log("get"),9},configurable:!0}),console.log([...[4,,5],2][1]),delete Array.prototype[1];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":true}: code
+
+```
+Object.defineProperty(Array.prototype,"1",{get:function(){return console.log("get"),9},configurable:!0}),console.log([...[4,,5],2][1]),delete Array.prototype[1];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":true,"mangle":false}: code
+
+```
+Object.defineProperty(Array.prototype,"1",{get:function(){return console.log("get"),9},configurable:!0}),console.log([...[4,,5],2][1]),delete Array.prototype[1];
+```

@@ -33,3 +33,15 @@ l:var a;
 l: var a;
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"let"]}]}}: code
+
+```
+l:var a;
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"setText","args":[{"Part":"kind"},"let"]}]}}: visits
+
+```
+VariableDeclaration[3,9] !setText: javascript syntax: a VariableDeclaration's kind cannot be "let": no declaration reads so here
+```

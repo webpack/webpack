@@ -47,3 +47,26 @@ var a;(a=_a)??b;
 var a; (a = _a) != null ? a : b
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true,"module":false}: code
+
+```
+var a;(a=_a)??b;
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true,"module":false,"map":true}: code
+
+```
+var a;(a=_a)??b;
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true,"module":false,"map":true}: map
+
+```
+1:0 var  <- 1:0
+1:4 a; <- 1:4 a
+1:6 ( <- 1:8
+1:7 a= <- 1:8 a
+1:9 _a)?? <- 1:12 _a
+1:14 b; <- 1:30 b
+```

@@ -1,0 +1,142 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "let y = 1;"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "function g(){}"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "class C{}"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "b(); c();"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "b(); else c();"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "var y = 1;"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "function g(){}"
+				}
+			]
+		}
+	}
+]

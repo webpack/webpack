@@ -57,3 +57,27 @@ var object = { [undefined]: 1 };
 console.log(object[undefined]);
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"ie8":true},"mangle":false}: code
+
+```
+var object={undefined:1};console.log(object[undefined]);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"computedProps":false},"mangle":false}: code
+
+```
+var object={[undefined]:1};console.log(object[void 0]);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"globalDefs":{"undefined":"undefined"}},"mangle":false}: code
+
+```
+var object={undefined:1};console.log(object[void 0]);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"globalDefs":{"other":1}},"mangle":false}: code
+
+```
+var object={[void 0]:1};console.log(object[void 0]);
+```

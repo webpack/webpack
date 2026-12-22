@@ -37,3 +37,13 @@ function a(){}a();
 				a();
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [14,15] <- 25#1
+    #2 function FunctionDeclaration@5
+      arguments
+```

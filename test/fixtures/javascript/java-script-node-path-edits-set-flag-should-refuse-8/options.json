@@ -1,0 +1,52 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"FunctionDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "FunctionDeclaration",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "generator"
+						},
+						false
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"YieldExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "YieldExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "delegate"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

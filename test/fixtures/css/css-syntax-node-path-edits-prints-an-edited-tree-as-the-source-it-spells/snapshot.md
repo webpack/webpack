@@ -34,3 +34,15 @@ a{color:red}
 ```
 a{color:#ff0000}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","do":"setName","args":["--c"]}]}}: code
+
+```
+a{--c:#ff0000}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","do":"setName","args":["--c"]}]}}: visits
+
+```
+Declaration[2,15] !setName
+```

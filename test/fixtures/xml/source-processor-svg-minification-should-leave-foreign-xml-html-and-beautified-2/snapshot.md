@@ -21,3 +21,9 @@ Document[0,104]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path fill="#ff0000" d="M000 000" transform="scale(001)"/></svg>
 ```
+
+## prints {"xml":false,"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns=http://www.w3.org/2000/svg><path fill=#ff0000 d="M0 0" transform=scale(1) /></svg>
+```

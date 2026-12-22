@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"safari 9"
+			]
+		},
+		"transforms": {
+			"removeDeadRules": false,
+			"mergeLonghands": false,
+			"foldCase": false,
+			"customMedia": true,
+			"customSelectors": true
+		}
+	}
+]

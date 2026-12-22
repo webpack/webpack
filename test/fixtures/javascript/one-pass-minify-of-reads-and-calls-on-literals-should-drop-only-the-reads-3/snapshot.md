@@ -90,3 +90,9 @@ var log=[],o={p:{}};function f(){log.push("f");return o}f().p;f().p.q;(log.lengt
 var log = [], o = { p: {} }; function f() { log.push("f"); return o; } f().p; f().p.q; (log.length > 1 ? f() : null).p; console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{"pure_getters":true},"mangle":false}: code
+
+```
+var log=[],o={p:{}};function f(){return log.push("f"),o}f(),f(),(log.length>1?f():null).p,console.log(log.join());
+```

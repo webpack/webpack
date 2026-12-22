@@ -34,3 +34,15 @@ Program[0,11] sourceType="module"
 ```
 ({a(b){}});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setText","args":[{"Part":"kind"},"get"]}]}}: code
+
+```
+({a(b){}});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setText","args":[{"Part":"kind"},"get"]}]}}: visits
+
+```
+Property[2,8] !setText: javascript syntax: a Property's kind cannot be "get": a getter is a plain function of no parameters
+```

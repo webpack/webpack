@@ -22,3 +22,9 @@ Document[0,155]
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg"><view xmlns="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"><s:path/></view><s:metadata/><s:path/></s:svg>
 ```
+
+## prints {"mode":"minify","removeSvgMetadata":true,"removeSvgEditorData":true}: code
+
+```
+<s:svg xmlns:s="http://www.w3.org/2000/svg"><s:path/></s:svg>
+```

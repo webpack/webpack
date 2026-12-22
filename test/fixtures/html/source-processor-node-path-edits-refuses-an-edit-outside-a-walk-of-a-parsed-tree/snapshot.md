@@ -38,3 +38,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>x
 ```
+
+## prints {"visit":{"types":["Document"],"exit":false,"at":[{"type":"Document","do":"insert","args":[{"Field":"childNodes"},"<!--a-->"]}]}}: visits
+
+```
+Document[0,4] !insert: html syntax: path.insert() edits only a tree a SourceProcessor run walks, once it is parsed
+```

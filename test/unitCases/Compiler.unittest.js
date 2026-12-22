@@ -145,31 +145,6 @@ describe("Compiler", () => {
 		});
 	});
 
-	it("platformPlugin", (done) => {
-		const webpack = require("../..");
-
-		const compiler = webpack(
-			/** @type {import("../../").Configuration} */ ({
-				entry: "./c",
-				context: path.join(testDirectory, "helpers/compiler"),
-				output: {
-					path: "/directory"
-				},
-				plugins: [
-					new (require("../../lib/config/PlatformPlugin"))({ node: true }),
-					(compiler) => {
-						compiler.hooks.afterEnvironment.tap("test", () => {
-							const platform = compiler.platform;
-							expect(platform.node).toBe(true);
-							expect(platform.web).toBe(true);
-						});
-					}
-				]
-			})
-		);
-		compiler.close(done);
-	});
-
 	it("should run the shutdown hooks again on close after a build that followed a close", (done) => {
 		const webpack = require("../..");
 

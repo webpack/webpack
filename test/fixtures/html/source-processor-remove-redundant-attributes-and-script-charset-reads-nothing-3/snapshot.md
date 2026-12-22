@@ -25,3 +25,9 @@ warning[16,17]:invalid-character-sequence-after-doctype-name warning[0,30]:unkno
 ```
 <!doctype <meta charset=utf-8>
 ```
+
+## parses {"entry":"declaresUtf8"}: answer
+
+```
+false
+```

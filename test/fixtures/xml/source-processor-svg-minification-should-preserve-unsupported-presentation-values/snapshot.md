@@ -25,3 +25,9 @@ Document[0,169]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:foreign"><custom opacity="+000.50"/><g xmlns="urn:foreign" opacity="+000.50"/><path p:stroke-width="0002.00"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:foreign"><custom opacity=".5"/><g xmlns="urn:foreign" opacity="+000.50"/><path p:stroke-width="0002.00"/></svg>
+```

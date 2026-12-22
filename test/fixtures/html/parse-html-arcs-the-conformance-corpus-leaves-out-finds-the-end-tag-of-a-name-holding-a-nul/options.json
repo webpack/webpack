@@ -1,0 +1,14 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"fields": [
+				"name",
+				"rangeOf:endTag"
+			]
+		}
+	}
+]

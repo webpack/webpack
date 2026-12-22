@@ -14,7 +14,9 @@
 		},
 		"mangle": false,
 		"module": false,
-		"format": { "comments": "some" },
+		"format": {
+			"comments": "some"
+		},
 		"behavior": true
 	},
 	{
@@ -34,7 +36,31 @@
 		},
 		"mangle": false,
 		"module": false,
-		"format": { "comments": "some" },
+		"format": {
+			"comments": "some"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": false,
+			"evaluate": true,
+			"inline": true,
+			"keep_fargs": false,
+			"reduce_funcs": true,
+			"reduce_vars": true,
+			"sequences": false,
+			"side_effects": true,
+			"toplevel": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false,
+		"format": {
+			"comments": "some"
+		},
 		"behavior": true
 	}
 ]

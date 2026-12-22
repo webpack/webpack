@@ -232,3 +232,119 @@ for (var values of [
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+function check(a,b,c,d,e,f){if(a!=b&&c!=d||e!=f)throw"miss";return"match"}function relational(a,b,c,d,e,f){if(!((a<b||c<d)&&e<f))throw"miss";return"match"}for(var values of[[1,1,2,3,4,4],[1,2,3,3,4,5],[NaN,0,2,3,4,4],[{valueOf:()=>(console.log("convert"),1)},1,2,3,4,4]]){try{console.log(check(...values))}catch(error){console.log(error)}try{console.log(relational(...values))}catch(error){console.log(error)}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"map":true}: code
+
+```
+function check(a,b,c,d,e,f){if(a!=b&&c!=d||e!=f)throw"miss";return"match"}function relational(a,b,c,d,e,f){if(!((a<b||c<d)&&e<f))throw"miss";return"match"}for(var values of[[1,1,2,3,4,4],[1,2,3,3,4,5],[NaN,0,2,3,4,4],[{valueOf:()=>(console.log("convert"),1)},1,2,3,4,4]]){try{console.log(check(...values))}catch(error){console.log(error)}try{console.log(relational(...values))}catch(error){console.log(error)}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 check( <- 1:9 check
+1:15 a, <- 1:15 a
+1:17 b, <- 1:18 b
+1:19 c, <- 1:21 c
+1:21 d, <- 1:24 d
+1:23 e, <- 1:27 e
+1:25 f){ <- 1:30 f
+1:28 if( <- 2:1
+1:31 a!= <- 2:8 a
+1:34 b&& <- 2:13 b
+1:37 c!= <- 2:18 c
+1:40 d|| <- 2:23 d
+1:43 e!= <- 2:29 e
+1:46 f) <- 2:34 f
+1:48 throw <- 2:38
+1:53 "miss"; <- 2:44
+1:60 return <- 3:1
+1:66 "match"} <- 3:8
+1:74 function  <- 5:0
+1:83 relational( <- 5:9 relational
+1:94 a, <- 5:20 a
+1:96 b, <- 5:23 b
+1:98 c, <- 5:26 c
+1:100 d, <- 5:29 d
+1:102 e, <- 5:32 e
+1:104 f){ <- 5:35 f
+1:107 if( <- 6:1
+1:110 ! <- 6:5
+1:111 ( <- 6:7
+1:112 ( <- 6:8
+1:113 a< <- 6:8 a
+1:115 b|| <- 6:12 b
+1:118 c< <- 6:17 c
+1:120 d)&& <- 6:21 d
+1:124 e< <- 6:27 e
+1:126 f)) <- 6:31 f
+1:129 throw <- 6:35
+1:134 "miss"; <- 6:41
+1:141 return <- 7:1
+1:147 "match"} <- 7:8
+1:155 for( <- 9:0
+1:159 var  <- 9:5
+1:163 values of <- 9:9 values
+1:172 [ <- 9:19
+1:173 [ <- 10:1
+1:174 1, <- 10:2
+1:176 1, <- 10:5
+1:178 2, <- 10:8
+1:180 3, <- 10:11
+1:182 4, <- 10:14
+1:184 4], <- 10:17
+1:187 [ <- 11:1
+1:188 1, <- 11:2
+1:190 2, <- 11:5
+1:192 3, <- 11:8
+1:194 3, <- 11:11
+1:196 4, <- 11:14
+1:198 5], <- 11:17
+1:201 [ <- 12:1
+1:202 NaN, <- 12:2 NaN
+1:206 0, <- 12:7
+1:208 2, <- 12:10
+1:210 3, <- 12:13
+1:212 4, <- 12:16
+1:214 4], <- 12:19
+1:217 [ <- 13:1
+1:218 { <- 13:2
+1:219 valueOf: <- 13:4
+1:227 ()=>( <- 13:11
+1:232 console.log( <- 13:16 console
+1:244 "convert"), <- 13:28
+1:255 1)}, <- 13:47
+1:259 1, <- 13:55
+1:261 2, <- 13:58
+1:263 3, <- 13:61
+1:265 4, <- 13:64
+1:267 4]]) <- 13:67
+1:271 { <- 14:3
+1:272 try <- 15:1
+1:275 { <- 15:5
+1:276 console.log( <- 15:7 console
+1:288 check( <- 15:19 check
+1:294 ... <- 15:25
+1:297 values))} <- 15:28 values
+1:306 catch( <- 15:40
+1:312 error){ <- 15:47 error
+1:319 console.log( <- 15:56 console
+1:331 error)} <- 15:68 error
+1:338 try <- 16:1
+1:341 { <- 16:5
+1:342 console.log( <- 16:7 console
+1:354 relational( <- 16:19 relational
+1:365 ... <- 16:30
+1:368 values))} <- 16:33 values
+1:377 catch( <- 16:45
+1:383 error){ <- 16:52 error
+1:390 console.log( <- 16:61 console
+1:402 error)}} <- 16:73 error
+```

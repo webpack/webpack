@@ -277,3 +277,9 @@ function lets(require) {
 console.log(lets(make("lets")));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function make(name){return function(value){return console.log(name,value),function(next){return console.log(name,value,next),next}}}function joins(require){var first=require(1),second=first(2),third=(first(3),first(4));return[second,second,third,third]}console.log(joins(make("joins")));function opensApart(require){var first=require(1);first(2);var second=first(3);return[second,second]}console.log(opensApart(make("opensApart")));function opensNew(require){var first=require(1);new first(2);var[second]=[first(3)];return[second,second]}console.log(opensNew(make("opensNew")));function lets(require){let first=require(1),second=first(2);first(3);return[second,second]}console.log(lets(make("lets")));
+```

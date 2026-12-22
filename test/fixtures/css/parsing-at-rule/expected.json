@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "css-tree unparsed color: red;, tool color: red",
+		"why": "an unknown at-rule's block holds declarations and rules, as any block does; css-tree reads it as rules alone"
+	}
+]

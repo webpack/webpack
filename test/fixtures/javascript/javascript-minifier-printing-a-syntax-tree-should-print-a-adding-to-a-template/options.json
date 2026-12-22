@@ -4,5 +4,10 @@
 		"compress": {},
 		"mangle": false,
 		"source": "in.js"
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false
 	}
 ]

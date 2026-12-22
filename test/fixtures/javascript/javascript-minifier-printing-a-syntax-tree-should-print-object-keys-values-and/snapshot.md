@@ -59,3 +59,15 @@ console.log(Object.keys(/*c*/{a:1}).join(),Object.keys({a:1}/*d*/).length);
 ```
 console.log(Object.keys(/*c*/{a:1}).join(), Object.keys({a:1}/*d*/).length)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+console.log("a",1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"all"}}: code
+
+```
+console.log(Object.keys(/*c*/{a:1}).join(),Object.keys({a:1}/*d*/).length);
+```

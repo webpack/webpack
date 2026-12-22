@@ -23,3 +23,9 @@ Document[0,29]
 ```
 <div opacity="+000.50"/>
 ```
+
+## prints {"mode":"minify","xml":false,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<div opacity=+000.50></div>
+```

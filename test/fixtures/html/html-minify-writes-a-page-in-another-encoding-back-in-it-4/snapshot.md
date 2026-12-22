@@ -48,3 +48,13 @@ warning[0,26]:expected-doctype-but-got-start-tag
 <p   title="a" >日本</p>
 
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"}}: code
+
+```
+<meta charset="shift_jis">
+<p   title="a" >日本</p>
+
+── warnings
+Left as written: the document declares an encoding other than UTF-8 that its bytes cannot be read in and written back from
+```

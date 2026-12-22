@@ -35,7 +35,7 @@ const {
 } = require("../lib/javascript/syntax");
 const ACORN_CORPUS = require("../test/fixtures/javascript/_shared/acorn-corpus.json");
 const { estree: webpackParse } = require("../test/helpers/javascriptParse");
-// Acorn's own suite, recorded case by case: what `javascript/parser.unittest.js`
+// Acorn's own suite, recorded case by case: what `javascript/acorn-corpus.unittest.js`
 // replays, read here for the ranges rather than for the trees.
 const {
 	JS_CUTS,

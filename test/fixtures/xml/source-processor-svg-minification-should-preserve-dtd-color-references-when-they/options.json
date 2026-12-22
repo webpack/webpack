@@ -1,0 +1,23 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"xmlQuote": "'",
+		"renderEmbeddedSource": "builtin"
+	},
+	{
+		"print": "processAsync",
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"xmlQuote": "'",
+		"renderEmbeddedSource": "builtin"
+	}
+]

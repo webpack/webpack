@@ -7,5 +7,13 @@
 		"module": false,
 		"sourceType": "script",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true
 	}
 ]

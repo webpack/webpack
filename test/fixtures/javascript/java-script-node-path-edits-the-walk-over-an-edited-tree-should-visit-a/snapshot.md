@@ -36,3 +36,26 @@ f(a);g(h);
 ```
 f(a);g(h);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression","Identifier"],"fields":["source"],"at":[{"type":"Identifier","name":"a","do":"replace","with":"x(y)"},{"type":"CallExpression","source":"g(h)","do":"remove","args":[{"node":"parent"}]}]}}: code
+
+```
+f(x(y));
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression","Identifier"],"fields":["source"],"at":[{"type":"Identifier","name":"a","do":"replace","with":"x(y)"},{"type":"CallExpression","source":"g(h)","do":"remove","args":[{"node":"parent"}]}]}}: visits
+
+```
+CallExpression[0,4] source="f(a)"
+Identifier[0,1] source="f"
+/Identifier
+Identifier[2,3] source="a" !replace
+CallExpression[2,2] source=""
+Identifier[2,2] source=""
+/Identifier
+Identifier[2,2] source=""
+/Identifier
+/CallExpression
+/CallExpression
+CallExpression[5,9] source="g(h)" !remove
+```

@@ -18,5 +18,31 @@
 		"sourceType": "module",
 		"module": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"sourceType": "module",
+		"module": true,
+		"mangle": true,
+		"behavior": true
 	}
 ]

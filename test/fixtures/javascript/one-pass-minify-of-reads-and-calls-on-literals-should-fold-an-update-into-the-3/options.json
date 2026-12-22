@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"ascii_only": true
+		},
+		"behavior": true
+	}
+]

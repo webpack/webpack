@@ -86,3 +86,15 @@ console.log(Object.keys({a:1}).join(),"a","a");
 ```
 console.log(Object.keys({...{a:1}}).join(), Object.keys({get a(){return 1}}).join(), Object.keys({a(){}}).join())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+console.log(Object.keys({a:1}).join(),"a","a");
+```
+
+## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false}: code
+
+```
+console.log(Object.keys({a:1}).join(),Object.keys({get a(){return 1}}).join(),Object.keys({a(){}}).join());
+```

@@ -2,5 +2,18 @@
 	{
 		"mode": "minify",
 		"inlinesNames": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"format": {
+			"inline_script": false
+		}
 	}
 ]

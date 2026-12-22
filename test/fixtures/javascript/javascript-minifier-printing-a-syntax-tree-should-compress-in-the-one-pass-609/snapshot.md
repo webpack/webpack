@@ -103,3 +103,9 @@ f(void g()),x=+{}/2,+function(){},a(),b(),x||c(),g();
 ```
 ({1:{toString(){}}/2});/*@__PURE__*/f({a:g()}.b);x=+{}/2;+function(){}/3;do{}while(0);a();do;while(0);b();if(x)do{}while(0);else c();do g();while(0)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+f(void g()),x=+{}/2,+function(){},a(),b(),x||c(),g();
+```

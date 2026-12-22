@@ -173,3 +173,15 @@ var getter = {
 console.log("done");
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
+
+```
+try{[...later]}catch(e){console.log("unset")}var later=[1];({...{get a(){return console.log("getter"),1}}});console.log("done");
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+try{[...e]}catch(e){console.log("unset")}var e=[1];({...{get a(){return console.log("getter"),1}}});console.log("done");
+```

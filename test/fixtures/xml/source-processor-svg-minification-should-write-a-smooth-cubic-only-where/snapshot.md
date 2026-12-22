@@ -72,3 +72,9 @@ Document[0,409]
 </svg>
 
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"collapseWhitespace":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M1.3 1.7S2 3 4 5"/><path d="M.5.5C1.1 1.2 1.3 1.4 2 2s1 1 2 2"/><path d="M.5.5C1.1 1.2 1.3 1.4 2 2s1 1 2 2"/><path d="M.5.5C1.1 1.2 1.3 1.4 2 2s.7.6 1 1 1 1 2 2"/><path d="M199.8 408.3C193.3 394.1 192.9 390 207.2 385.2 221.5 380.4 232.8 377.2 250 400"/><path d="M0 0s33554432 10 1 0C-33554430-10 0 20 2 0"/></svg>
+```

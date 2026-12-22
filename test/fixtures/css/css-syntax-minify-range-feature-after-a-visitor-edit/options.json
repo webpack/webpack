@@ -2,8 +2,12 @@
 	{
 		"mode": "minify",
 		"visit": {
-			"types": ["Ident"],
-			"fields": ["source"],
+			"types": [
+				"Ident"
+			],
+			"fields": [
+				"source"
+			],
 			"exit": false,
 			"at": [
 				{
@@ -11,6 +15,42 @@
 					"source": "min-width",
 					"do": "replace",
 					"with": "max-width"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"source": "min-width",
+					"do": "replace",
+					"with": "max-width"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"source": "min-width",
+					"do": "setValue",
+					"args": [
+						"max-width"
+					]
 				}
 			]
 		}

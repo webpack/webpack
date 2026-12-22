@@ -344,3 +344,15 @@ ok&&function(){(()=>c++)()}();
 console.log(Object.keys(r),c,i,o.needDrain);
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true},"mangle":true}: code
+
+```
+var r={},i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;["a","b"].forEach(function(n){r[n]||(r[n]=function(){return n})}),i||o.length===0&&o.needDrain&&(o.needDrain=!1,o.emit("drain")),c++,c=c||1,i&&c++,c+=1,c>>=1,c>=1&&i++,c++,c++,console.log(Object.keys(r),c,i,o.needDrain);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"toplevel":true},"mangle":true}: code
+
+```
+var n={},o=0,c={length:0,needDrain:1,emit(){console.log("d")}},i=0;["a","b"].forEach(function(o){n[o]||(n[o]=function(){return o})}),o||c.length===0&&c.needDrain&&(c.needDrain=!1,c.emit("drain")),i++,i=i||1,o&&i++,i+=1,i>>=1,i>=1&&o++,i++,i++,console.log(Object.keys(n),i,o,c.needDrain);
+```

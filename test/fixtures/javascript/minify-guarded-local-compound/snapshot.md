@@ -284,3 +284,119 @@ for (const value of [Symbol("operand"), { valueOf() { throw Error("stop"); } }])
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false}: code
+
+```
+function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log),logical(value,step,console.log),chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log),logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false,"map":true}: code
+
+```
+function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log),logical(value,step,console.log),chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log),logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 guarded( <- 1:9 guarded
+1:17 value, <- 1:17 value
+1:23 step, <- 1:24 step
+1:28 report){ <- 1:30 report
+1:36 value&&( <- 2:1
+1:44 value+= <- 2:12 value
+1:51 step), <- 2:21 step
+1:57 report( <- 3:1 report
+1:64 value)} <- 3:8 value
+1:71 function  <- 6:0
+1:80 logical( <- 6:9 logical
+1:88 value, <- 6:17 value
+1:94 step, <- 6:24 step
+1:99 report){ <- 6:30 report
+1:107 value&& <- 7:1 value
+1:114 ( <- 7:11
+1:115 value+= <- 7:11 value
+1:122 step), <- 7:20 step
+1:128 report( <- 8:1 report
+1:135 value)} <- 8:8 value
+1:142 function  <- 11:0
+1:151 chosen( <- 11:9 chosen
+1:158 value, <- 11:16 value
+1:164 step, <- 11:23 step
+1:169 report){ <- 11:29 report
+1:177 value? <- 12:1 value
+1:183 value+= <- 12:9 value
+1:190 step: <- 12:18 step
+1:195 value--, <- 12:25 value
+1:203 report( <- 13:1 report
+1:210 value)} <- 13:8 value
+1:217 for( <- 16:0
+1:221 let  <- 16:5
+1:225 value of <- 16:11 value
+1:233 [ <- 16:20
+1:234 0, <- 16:21
+1:236 2, <- 16:24
+1:238 "", <- 16:27
+1:241 "x", <- 16:31
+1:245 0n, <- 16:36
+1:248 2n]) <- 16:40
+1:252 { <- 16:45
+1:253 let  <- 17:1
+1:257 step= <- 17:7 step
+1:262 "bigint"== <- 17:31
+1:272 typeof  <- 17:14
+1:279 value? <- 17:21 value
+1:285 3n: <- 17:42
+1:288 3; <- 17:47
+1:290 guarded( <- 18:1 guarded
+1:298 value, <- 18:9 value
+1:304 step, <- 18:16 step
+1:309 console.log), <- 18:22 console
+1:322 logical( <- 19:1 logical
+1:330 value, <- 19:9 value
+1:336 step, <- 19:16 step
+1:341 console.log), <- 19:22 console
+1:354 chosen( <- 20:1 chosen
+1:361 value, <- 20:8 value
+1:367 step, <- 20:15 step
+1:372 console.log)} <- 20:21 console
+1:385 const  <- 23:0
+1:391 converted= <- 23:6 converted
+1:401 { <- 23:18
+1:402 valueOf: <- 24:1
+1:410 ()=>( <- 24:8
+1:415 console.log( <- 25:2 console
+1:427 "convert"), <- 25:14
+1:438 4)}; <- 26:9
+1:442 guarded( <- 29:0 guarded
+1:450 converted, <- 29:8 converted
+1:460 3, <- 29:19
+1:462 console.log), <- 29:22 console
+1:475 logical( <- 30:0 logical
+1:483 converted, <- 30:8 converted
+1:493 3, <- 30:19
+1:495 console.log); <- 30:22 console
+1:508 for( <- 32:0
+1:512 let  <- 32:5
+1:516 value of <- 32:11 value
+1:524 [ <- 32:20
+1:525 Symbol( <- 32:21 Symbol
+1:532 "operand"), <- 32:28
+1:543 { <- 32:40
+1:544 valueOf(){ <- 32:42
+1:554 throw  <- 32:54
+1:560 Error( <- 32:60 Error
+1:566 "stop")}}]) <- 32:66
+1:577 try <- 33:1
+1:580 { <- 33:5
+1:581 guarded( <- 34:2 guarded
+1:589 value, <- 34:10 value
+1:595 1, <- 34:17
+1:597 console.log)} <- 34:20 console
+1:610 catch( <- 35:3
+1:616 error){ <- 35:10 error
+1:623 console.log( <- 36:2 console
+1:635 error.name)} <- 36:14 error
+```

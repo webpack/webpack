@@ -35,3 +35,9 @@ var r=function(){};export default r;
 ```
 var r=function(){};export default r
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false,"module":true}: code
+
+```
+var r=function(){};export default r;
+```

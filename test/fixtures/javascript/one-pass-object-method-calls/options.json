@@ -28,5 +28,14 @@
 		"ecma": 2015,
 		"compress": {},
 		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"behavior": true
 	}
 ]

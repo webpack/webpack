@@ -42,3 +42,9 @@ Document[0,191]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g> <defs><path id="b"/><path id="a"/></defs></g><g><defs><path id="d"/></defs>text</g><g><defs><path id="f"/></defs><path d="M0 0"/></g></svg>
 ```
+
+## prints {"mode":"minify","sortSvgDefinitions":true,"cleanupSvgStructure":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"> <defs><path id="b"/><path id="a"/></defs><defs><path id="d"/></defs>text<defs><path id="f"/></defs><path d="M0 0"/></svg>
+```

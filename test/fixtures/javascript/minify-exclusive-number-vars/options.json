@@ -6,5 +6,56 @@
 		"sourceType": "script",
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"reduce_vars": false
+		},
+		"mangle": false,
+		"module": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"dead_code": true,
+			"evaluate": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"dead_code": true,
+			"reduce_vars": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"dead_code": true,
+			"reduce_vars": true,
+			"evaluate": true
+		},
+		"mangle": false,
+		"module": false
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true
 	}
 ]

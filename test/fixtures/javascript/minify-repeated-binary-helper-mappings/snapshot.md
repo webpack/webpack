@@ -56,3 +56,19 @@ console.log(300/a,300/b);
 function divide(value){return 300/value}console.log(divide(a),divide(b));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"map":true}: code
+
+```
+console.log(300/a,300/b);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"map":true}: map
+
+```
+1:0 console.log( <- 1:40 console
+1:12 300/ <- 1:30
+1:16 a, <- 1:59 a
+1:18 300/ <- 1:30
+1:22 b); <- 1:69 b
+```

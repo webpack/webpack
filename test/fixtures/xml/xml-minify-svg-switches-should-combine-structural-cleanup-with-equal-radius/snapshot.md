@@ -25,3 +25,9 @@ Document[0,114]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><ellipse id="shape" rx="10" ry="10"/></g><ellipse rx="5" ry="5"/></svg>
 ```
+
+## prints {"cleanupStructure":true,"convertShapes":true,"sortDefinitions":true,"reusePaths":true,"mergePaths":true,"print":"xmlMinify","minimizer":{"asset":"structure.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><circle id="shape" r="10"/><circle r="5"/></svg>
+```

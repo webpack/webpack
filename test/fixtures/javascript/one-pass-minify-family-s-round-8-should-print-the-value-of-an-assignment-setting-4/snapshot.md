@@ -52,3 +52,9 @@ export function r(){var i;o=i=(1,2);return o}var o;
 ```
 export function r(){var i;o=i=(1,2);return o}var o;
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+
+```
+export function r(){return 2}
+```

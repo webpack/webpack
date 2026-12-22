@@ -80,3 +80,53 @@ a{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hov
 …
 ;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}b{color:red}
 ```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"replace","with":"z{q:1}"}]}}: code
+
+```
+length 74082, sha256 84bcfa84de92c118
+a{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{color:red;margi
+…
+or:red;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}z{q:1}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"replace","with":"z{q:1}"}]}}: visits
+
+```
+length 309248, sha256 19fea706c334c7dd
+QualifiedRule[0,0] !replace: css syntax: path.replaceWith() edits only a tree a SourceProcessor run walks, and not a block of over 16384 nodes, walked as it parses
+QualifiedRule[2,36] !replace: css sy
+…
+e: css syntax: path.replaceWith() edits only a tree a SourceProcessor run walks, and not a block of over 16384 nodes, walked as it parses
+QualifiedRule[74076,74088] !replace
+QualifiedRule[74088,74094]
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","on":"exit","source":"a{.c0>d0:hover{color:red;margin:","do":"replace","with":"z{q:1}"}]}}: code
+
+```
+length 74088, sha256 97f26e913d429d36
+a{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{color:red;margi
+…
+;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}b{color:red}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","on":"exit","source":"a{.c0>d0:hover{color:red;margin:","do":"replace","with":"z{q:1}"}]}}: visits
+
+```
+length 48227, sha256 0db8229a8b36aca0
+QualifiedRule[0,0]
+QualifiedRule[2,36]
+QualifiedRule[36,70]
+QualifiedRule[70,104]
+QualifiedRule[104,138]
+QualifiedRule[138,172]
+QualifiedRule[172,206]
+QualifiedRule[206,240]
+QualifiedRule[240,274]
+Qua
+…
+[74032,74075]
+/QualifiedRule !replace: css syntax: path.replaceWith() edits only a tree a SourceProcessor run walks, and not a block of over 16384 nodes, walked as it parses
+QualifiedRule[74076,74088]
+```

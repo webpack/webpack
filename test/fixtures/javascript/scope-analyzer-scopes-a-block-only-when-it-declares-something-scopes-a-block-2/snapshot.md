@@ -34,3 +34,12 @@ Program[0,13] sourceType="module"
 ```
 { label: x; }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 block BlockStatement@0
+free: x 9#2
+```

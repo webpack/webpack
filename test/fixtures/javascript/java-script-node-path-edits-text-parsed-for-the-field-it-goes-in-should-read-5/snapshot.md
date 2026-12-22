@@ -34,3 +34,29 @@ function f(){a}
 ```
 function f(){a}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BlockStatement"],"exit":false,"at":[{"type":"BlockStatement","do":"replace","with":"{return 1}"}]}}: code
+
+```
+function f(){return 1}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["BlockStatement"],"exit":false,"at":[{"type":"BlockStatement","do":"replace","with":"{return 1}"}]}}: visits
+
+```
+BlockStatement[12,15] !replace
+BlockStatement[12,12]
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"await b"}]}}: code
+
+```
+function f(){a}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"await b"}]}}: visits
+
+```
+Identifier[9,10]
+Identifier[13,14] !replace: javascript syntax: "await b" does not read as an ExpressionStatement's expression: Cannot use keyword 'await' outside an async function (1:14)
+```

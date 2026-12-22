@@ -27,3 +27,9 @@ Document[0,124]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="20" x2="10" y2="30"/><line x1="20" y1="30" x2="20" y2="40"/></svg>
 ```
+
+## prints {"mode":"minify","convertSvgShapes":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M10 20V30"/><path d="M20 30V40"/></svg>
+```

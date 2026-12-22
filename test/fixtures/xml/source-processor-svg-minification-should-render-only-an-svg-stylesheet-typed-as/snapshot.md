@@ -34,3 +34,9 @@ Document[0,236]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:p"><text>a</text><style type="text/less">a{}</style><style type=" TEXT/CSS ">a{fill:red}</style><style type="">b{}</style><p:style>c{}</p:style><style id="s">d{fill:red}</style></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:p"><text>a</text><style type="text/less">a{}</style><style type=" TEXT/CSS ">a{fill:red}</style><style type=""/><p:style>c{}</p:style><style id="s">d{fill:red}</style></svg>
+```

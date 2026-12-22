@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn 8 bug: it reads `/` after `await` or `yield` as a division, where V8 and the grammar read a regular expression"
+	}
+]

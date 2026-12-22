@@ -56,3 +56,9 @@ f(a?b?1:c?d?1:2:2:2,a?1:b?c?1:d?1:2:2);
 ```
 f(a?b?1:c?d?1:2:2:2,a?1:b?c?1:d?1:2:2)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+f(a&&(b||c&&d)?1:2,a||b&&(c||d)?1:2);
+```

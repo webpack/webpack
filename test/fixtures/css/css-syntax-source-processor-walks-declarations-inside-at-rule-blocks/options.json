@@ -1,5 +1,15 @@
 [
 	{
 		"visit": true
+	},
+	{
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"fields": [
+				"name"
+			]
+		}
 	}
 ]

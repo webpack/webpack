@@ -53,3 +53,9 @@ console.log?.(Number.MAX_VALUE),console.log?.(5e-324);
 console.log?.(Number.MAX_VALUE);console.log?.(Number.MIN_VALUE);
 
 ```
+
+## prints {"mode":"minify","compress":{"inline":false},"mangle":false,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
+
+```
+console.log?.(Number.MAX_VALUE),console.log?.(5e-324);
+```

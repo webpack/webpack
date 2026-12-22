@@ -288,3 +288,9 @@ other(1, 1);
 console.log(calls);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+function o(o,l){if(o==l)return"B"}console.log(o(1,2),o(1,1));function l(o,l){if(o===l)return"B"}console.log(l(1,2),l(1,1));function e(o,l){if(o!=l)return"B"}console.log(e(1,2),e(1,1));function t(o,l){if(o!==l)return"B"}console.log(t(1,2),t(1,1));var s=0;function c(o,l){if(o==l)return"B";s++}console.log(c(1,2),c(1,1),s);function n(o,l){o!=l?s++:s--}n(1,2),n(1,1),console.log(s);
+```

@@ -1,0 +1,11 @@
+[
+	{
+		"print": "htmlMinify",
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css": "a{b:'</style><b>x</b>'}"
+			}
+		}
+	}
+]

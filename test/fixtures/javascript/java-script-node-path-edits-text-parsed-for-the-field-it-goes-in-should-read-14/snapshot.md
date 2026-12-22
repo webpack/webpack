@@ -33,3 +33,15 @@ switch(a){case 1:}
 ```
 switch(a){case 1:}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["SwitchStatement"],"exit":false,"at":[{"type":"SwitchStatement","do":"insert","args":[{"Field":"cases"},"default: b()"]}]}}: code
+
+```
+switch(a){case 1:default:b()}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["SwitchStatement"],"exit":false,"at":[{"type":"SwitchStatement","do":"insert","args":[{"Field":"cases"},"default: b()"]}]}}: visits
+
+```
+SwitchStatement[0,18] !insert
+```

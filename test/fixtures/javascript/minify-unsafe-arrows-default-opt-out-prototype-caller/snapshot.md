@@ -107,3 +107,21 @@ function inspect(){var f=inspect.caller;return typeof f.prototype+`:`+f.argument
 function inspect(){var f=inspect.caller;return typeof f.prototype+":"+f.arguments[0]}var f=function(x){return inspect()},C=function(){};console.log(f(7),new C() instanceof C)
 
 ```
+
+## prints {"mode":"minify","module":false,"compress":{"defaults":false},"mangle":false}: code
+
+```
+function inspect(){var f=inspect.caller;return typeof f.prototype+":"+f.arguments[0]}var f=function(x){return inspect()},C=function(){};console.log(f(7),new C instanceof C);
+```
+
+## prints {"mode":"minify","module":false,"compress":{"defaults":false,"unsafe_arrows":false},"mangle":false}: code
+
+```
+function inspect(){var f=inspect.caller;return typeof f.prototype+":"+f.arguments[0]}var f=function(x){return inspect()},C=function(){};console.log(f(7),new C instanceof C);
+```
+
+## prints {"mode":"minify","module":false,"compress":{"defaults":false,"unsafe":true},"mangle":false}: code
+
+```
+function inspect(){var f=inspect.caller;return typeof f.prototype+":"+f.arguments[0]}var f=function(x){return inspect()},C=function(){};console.log(f(7),new C instanceof C);
+```

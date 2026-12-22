@@ -58,3 +58,16 @@ a{content:"\1F600"}
 ```
 a{content:"\1F600"}
 ```
+
+## prints {"mode":"minify","declareCharset":true,"map":true}: code
+
+```
+@charset "UTF-8";a{content:"😀"}
+```
+
+## prints {"mode":"minify","declareCharset":true,"map":true}: map
+
+```
+1:0 @charset "UTF-8"; <- nothing
+1:17 a{content:"😀"} <- 1:0
+```

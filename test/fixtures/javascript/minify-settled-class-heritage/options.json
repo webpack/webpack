@@ -5,5 +5,30 @@
 		"mangle": false,
 		"module": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"mangle": false,
+		"compress": {
+			"pureConversions": false,
+			"pure_getters": false,
+			"keepFnames": true,
+			"keepClassnames": true
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"mangle": false,
+		"compress": {
+			"pureConversions": false,
+			"pure_getters": false,
+			"keepFnames": true,
+			"keepClassnames": true
+		},
+		"behavior": true
 	}
 ]

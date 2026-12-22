@@ -30,3 +30,9 @@ Document[0,126]
 <!--! keep --><metadata> data </metadata><g> 
 </g><text>]]<metadata/>></text> </svg>
 ```
+
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgMetadata":true,"transforms":{"comments":"all"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><!--! keep --><g/><text>]]&gt;</text></svg>
+```

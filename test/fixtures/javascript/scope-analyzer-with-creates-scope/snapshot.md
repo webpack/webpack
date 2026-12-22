@@ -24,3 +24,14 @@ Program[0,73] sourceType="script"
 ```
 throws: 'with' in strict mode (3:5)
 ```
+
+## parses {"entry":"analyzeScope","options":{"sourceType":"script"}}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+      #3 with WithStatement@25
+free: obj 31#2, testing 44#3
+```

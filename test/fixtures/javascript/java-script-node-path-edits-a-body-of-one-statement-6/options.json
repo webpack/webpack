@@ -1,0 +1,43 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "replace",
+					"with": "const y = 1;"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "a();",
+					"do": "replace",
+					"with": "if (b) c();"
+				}
+			]
+		}
+	}
+]

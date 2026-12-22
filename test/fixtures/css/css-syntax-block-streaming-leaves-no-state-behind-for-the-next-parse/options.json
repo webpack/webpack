@@ -1,5 +1,1 @@
-[
-	{
-		"mode": "minify"
-	}
-]
+[{"mode": "minify"}, {"mode": "minify", "map": true, "visit": {"types": ["QualifiedRule"], "exit": false, "at": [{"type": "QualifiedRule", "nth": 1, "do": "insert", "args": ["before", "b{top:0;left:0}"]}]}}]

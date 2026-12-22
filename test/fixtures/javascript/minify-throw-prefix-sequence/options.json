@@ -5,7 +5,8 @@
 			"defaults": false,
 			"sequences": true
 		},
-		"mangle": false
+		"mangle": false,
+		"behavior": true
 	},
 	{
 		"mode": "minify",

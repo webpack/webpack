@@ -116,3 +116,75 @@ f([][-1], [1, 2, 3]["-1"], "abc"["01"], [1]["1.5"], ["a", "b"]["1"], "abc"[-Infi
 f([g(), 1]["01"], "ab".x, [1, 2].foo, [1, 2][NaN], [1, 2]["length"]);
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+var n=console.log;n([][-1],void 0,void 0,void 0,"b",void 0),n(void 0,"ab".x,void 0,void 0,2);
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false,"map":true}: code
+
+```
+function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f(void g(),"ab".x,void 0,void 0,2);
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 g(){ <- 1:9 g
+1:13 return  <- 1:15
+1:20 1} <- 1:22
+1:22 var  <- 2:0
+1:26 f= <- 2:4 f
+1:28 console.log; <- 2:8 console
+1:40 f( <- 3:0 f
+1:42 [][ <- 3:2
+1:45 -1], <- 3:5
+1:49 void 0, <- 3:10
+1:56 void 0, <- 3:27
+1:63 void 0, <- 3:40
+1:70 "b", <- 3:58
+1:74 void 0), <- 3:69
+1:82 f( <- 4:0 f
+1:84 void g(), <- 4:2
+1:93 "ab".x, <- 4:18
+1:100 void 0, <- 4:26
+1:107 void 0, <- 4:38
+1:114 2); <- 4:51
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: code
+
+```
+var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f(void 0,"ab".x,void 0,void 0,2);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 var  <- 2:0
+1:4 f= <- 2:4 f
+1:6 console.log; <- 2:8 console
+1:18 f( <- 3:0 f
+1:20 [][ <- 3:2
+1:23 -1], <- 3:5
+1:27 void 0, <- 3:10
+1:34 void 0, <- 3:27
+1:41 void 0, <- 3:40
+1:48 "b", <- 3:58
+1:52 void 0), <- 3:69
+1:60 f( <- 4:0 f
+1:62 void 0, <- 4:2
+1:69 "ab".x, <- 4:18
+1:76 void 0, <- 4:26
+1:83 void 0, <- 4:38
+1:90 2); <- 4:51
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
+
+```
+var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f(void 0,"ab".x,void 0,void 0,2);
+```

@@ -11,5 +11,29 @@
 		"sourceType": "script",
 		"module": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"dead_code": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"dead_code": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false,
+		"map": true
 	}
 ]

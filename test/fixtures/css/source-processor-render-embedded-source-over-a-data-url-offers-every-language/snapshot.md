@@ -68,3 +68,21 @@ Stylesheet[0,290]
 ```
 @import url("data:text/css,.inner {  color : red  }");.svg{background:url("data:image/svg+xml,<svg>   <rect/>   </svg>")}.html{background:url("data:text/html,<p>   x   </p>")}.json{background:url('data:application/json,{ "a" :  1 }')}.js{background:url("data:text/javascript,var  a  =  1")}
 ```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+@import url("data:text/css,.inner {  color : red  }");.svg{background:url("data:image/svg+xml,<svg>   <rect/>   </svg>")}.html{background:url("data:text/html,<p>   x   </p>")}.json{background:url('data:application/json,{ "a" :  1 }')}.js{background:url("data:text/javascript,var  a  =  1")}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css:".inner {  color : red  }" svg:"<svg>   <rect/>   </svg>" html:"<p>   x   </p>" json:"{ \"a\" :  1 }" javascript:"var  a  =  1"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css":"/*css*/","svg":"/*svg*/","html":"/*html*/","json":"/*json*/","javascript":"/*javascript*/"}}}: code
+
+```
+@import url(data:text/css,/*css*/);.svg{background:url(data:image/svg+xml,/*svg*/)}.html{background:url(data:text/html,/*html*/)}.json{background:url(data:application/json,/*json*/)}.js{background:url(data:text/javascript,/*javascript*/)}
+```

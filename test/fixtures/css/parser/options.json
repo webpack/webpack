@@ -138,5 +138,99 @@
 		"visit": {
 			"exit": false
 		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents"
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Ident"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Number"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Dimension"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Percentage"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Hash"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Delim"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"String"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Colon"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Comma"
+			]
+		}
+	},
+	{
+		"visit": {},
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"Whitespace"
+			]
+		}
 	}
 ]

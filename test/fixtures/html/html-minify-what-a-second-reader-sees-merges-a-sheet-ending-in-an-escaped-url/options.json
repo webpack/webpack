@@ -1,0 +1,9 @@
+[
+	{
+		"mergeStyles": true,
+		"print": "htmlMinify",
+		"minimizer": {
+			"asset": "a.html"
+		}
+	}
+]

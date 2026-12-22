@@ -1,0 +1,46 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "input",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"name=n"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "input",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "attributes"
+						},
+						"name=n"
+					]
+				}
+			]
+		}
+	}
+]

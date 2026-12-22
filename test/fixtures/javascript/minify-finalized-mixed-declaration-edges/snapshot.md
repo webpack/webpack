@@ -144,3 +144,55 @@ console.checkMixedEdges(function () {
 delete console.checkMixedEdges;
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
+
+```
+console.checkMixedEdges=function(e){console.log("before");var o=e();console.log("var-tail"),console.log(o,o),console.log("between"),console.log("let-head");let l=e();console.log(l,l)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true}: code
+
+```
+console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"map":true}: code
+
+```
+console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"map":true}: map
+
+```
+1:0 console.checkMixedEdges= <- 1:0 console
+1:24 function( <- 1:26
+1:33 read){ <- 1:36 read
+1:39 console.log( <- 2:1 console
+1:51 "before"); <- 2:13
+1:61 var  <- 3:1
+1:65 kept= <- 3:5 kept
+1:70 read(); <- 3:12 read
+1:77 console.log( <- 4:11 console
+1:89 "var-tail"), <- 4:23
+1:101 console.log( <- 5:1 console
+1:113 kept, <- 5:13 kept
+1:118 kept), <- 5:19 kept
+1:124 console.log( <- 6:1 console
+1:136 "between"), <- 6:13
+1:147 console.log( <- 7:15 console
+1:159 "let-head");let  <- 7:27
+1:175 held= <- 8:2 held
+1:180 read(); <- 8:9 read
+1:187 console.log( <- 9:1 console
+1:199 held, <- 9:13 held
+1:204 held)}, <- 9:19 held
+1:211 console.checkMixedEdges( <- 11:0 console
+1:235 function(){return  <- 11:24
+1:253 console.log( <- 12:1 console
+1:265 "read"), <- 12:13
+1:273 7}), <- 13:8
+1:277 delete  <- 15:0
+1:284 console.checkMixedEdges; <- 15:7 console
+```

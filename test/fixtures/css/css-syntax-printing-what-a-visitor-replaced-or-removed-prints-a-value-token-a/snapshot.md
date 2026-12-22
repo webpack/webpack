@@ -44,3 +44,63 @@ a{color:red;margin-top:1px}b{color:red}
 ```
 a{color:#ff0000;margin-top:1px}b{color:red}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{color:blue;margin-top:1px}b{color:red}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[8,15] !replace
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"margin-top","do":"replace","with":"padding:2px"}]}}: code
+
+```
+a{color:red;padding:2px}b{color:red}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"margin-top","do":"replace","with":"padding:2px"}]}}: visits
+
+```
+Declaration[2,15]
+Declaration[16,30] !replace
+Declaration[43,54]
+Declaration[33,42]
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"b{color:red}","do":"replace","with":"i{x:y}"}]}}: code
+
+```
+a{color:red;margin-top:1px}i{x:y}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"b{color:red}","do":"replace","with":"i{x:y}"}]}}: visits
+
+```
+QualifiedRule[0,31]
+QualifiedRule[31,43] !replace
+QualifiedRule[43,49]
+```
+
+## prints {"mode":"beautify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a {
+  color: blue;
+  margin-top: 1px;
+}
+b {
+  color: red;
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[8,15] !replace
+```

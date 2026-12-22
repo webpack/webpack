@@ -1,0 +1,96 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "a;",
+					"do": "insert",
+					"args": [
+						"after",
+						"b;"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "insert",
+					"args": [
+						"after",
+						"with(b);",
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						"use asm"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						1
+					]
+				}
+			]
+		}
+	}
+]

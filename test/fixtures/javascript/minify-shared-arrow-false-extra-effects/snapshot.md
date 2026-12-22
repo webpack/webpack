@@ -180,3 +180,9 @@ console.log(JSON.stringify(globalThis.result, (key, value) => typeof value === "
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"ecma":2020}: code
+
+```
+"use strict";{let jobs=[],seen=[],f=m=>(jobs.push(()=>seen.push(!1)),seen.length),a=f(!1,(seen.push("arg1"),9)),b=f(!1,(seen.push("arg2"),8));jobs.forEach(fn=>fn()),globalThis.result=[a,b,seen],console.log(JSON.stringify(globalThis.result,(key,value)=>"number"==typeof value?Object.is(value,-0)?"-0":String(value):value))}
+```

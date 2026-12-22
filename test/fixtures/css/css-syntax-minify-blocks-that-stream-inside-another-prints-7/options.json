@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"ie 9"
+			]
+		},
+		"convertApproximateColors": true
+	}
+]

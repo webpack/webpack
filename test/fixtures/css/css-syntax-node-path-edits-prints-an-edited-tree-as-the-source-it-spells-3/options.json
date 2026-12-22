@@ -1,0 +1,26 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"AtRule",
+				"Hash"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "AtRule",
+					"do": "setName",
+					"args": [
+						"supports"
+					]
+				},
+				{
+					"type": "Hash",
+					"do": "replace",
+					"with": "blue"
+				}
+			]
+		}
+	}
+]

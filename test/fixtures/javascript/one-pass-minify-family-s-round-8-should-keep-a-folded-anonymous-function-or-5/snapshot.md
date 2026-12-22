@@ -50,3 +50,15 @@ function f(y){var x;y?x=function(){}:x=2;return x}
 ```
 function f(y){var x;y?x=function(){}:x=2;return x}
 ```
+
+## prints {"mode":"minify","compress":{"keepFnames":true,"keepClassnames":true},"mangle":false}: code
+
+```
+function f(y){var x;return y?x=function(){}:x=2,x}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(y){var x;return x=y?function(){}:2,x}
+```

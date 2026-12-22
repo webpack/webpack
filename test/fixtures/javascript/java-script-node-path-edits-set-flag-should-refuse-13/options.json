@@ -1,0 +1,62 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"MethodDefinition"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "MethodDefinition",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "static"
+						},
+						true
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"MethodDefinition"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "MethodDefinition",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "kind"
+						},
+						"method"
+					]
+				},
+				{
+					"type": "MethodDefinition",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "kind"
+						},
+						"constructor"
+					]
+				}
+			]
+		}
+	}
+]

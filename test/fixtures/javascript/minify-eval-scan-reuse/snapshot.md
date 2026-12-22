@@ -92,3 +92,9 @@ console.log("eval");
 console.log("eval");
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+!function(value){return console.log(eval("value")),arguments.length}(1,2),function(value){return console.log(String("value")),arguments.length}(1,2),console.log("eval");
+```

@@ -1,0 +1,1 @@
+[{"mode": "minify", "module": false, "sourceType": "script", "compress": {"toplevel": true, "topRetain": {"fixture": "keeps"}}, "mangle": false}]

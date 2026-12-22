@@ -25,3 +25,15 @@ warning[0,12]:expected-doctype-but-got-chars
 ```
 bare & alone
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"bare & alone"}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"bare & alone"}
+```

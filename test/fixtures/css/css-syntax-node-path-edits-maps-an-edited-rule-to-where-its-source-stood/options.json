@@ -1,0 +1,22 @@
+[
+	{
+		"mode": "minify",
+		"content": "a{x:1}\nb{y:#f00}\n/*! k */c{z:#f00}",
+		"visit": {
+			"types": [
+				"Hash",
+				"QualifiedRule"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Hash",
+					"do": "replace",
+					"with": "blue"
+				}
+			]
+		}
+	}
+]

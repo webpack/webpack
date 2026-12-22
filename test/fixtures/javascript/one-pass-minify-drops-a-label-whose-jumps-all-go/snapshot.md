@@ -321,3 +321,11 @@ kept(0);
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+var e=[];e.push("dead",1),e.push("last",1),function(a){a:for(;;)for(;;){if(a)break a;e.push("prefixed"),a=1}e.push("after",a)}(0),e.push("break a"),e.push("quoted",1);e:{
+/*! kept */
+if(0)break e;e.push("commented",1)}e.push("kept",0),console.log(e.join());
+```

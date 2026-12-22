@@ -53,3 +53,9 @@ function f(o,t){var w=-o;g();t.w=w;return t}
 ```
 function f(o,t){var w=-o;g();t.w=w;return t}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(o,t){var w=-o;return g(),t.w=w,t}
+```

@@ -17,3 +17,15 @@ Program[0,5] sourceType="script"
 ```
 throws: Invalid number (1:0)
 ```
+
+## parses {"options":{"sourceType":"module"}}: tree
+
+```
+undefined
+```
+
+## parses {"options":{"sourceType":"module"}}: errors
+
+```
+error[0,3]:strict-octal-literal
+```

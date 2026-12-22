@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"FunctionDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "FunctionDeclaration",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "async"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

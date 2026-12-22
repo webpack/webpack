@@ -36,3 +36,15 @@ async function f(){for await(a of b);}
 ```
 async function f(){for await(a of b);}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},false]}]}}: code
+
+```
+async function f(){for await(a of b);}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},false]}]}}: visits
+
+```
+FunctionDeclaration[0,38] !setFlag: javascript syntax: a FunctionDeclaration's async cannot be cleared: its code holds await
+```

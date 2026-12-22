@@ -41,3 +41,9 @@ var longName=1;exports.a=longName+g();
 ```
 !function(e){e.a=1+g()}(typeof lib>"u"?lib={}:lib);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"wrap":"lib"}: code
+
+```
+!function(e){e.a=1+g()}(typeof lib>"u"?lib={}:lib);
+```

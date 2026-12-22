@@ -1,0 +1,64 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Document"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Document",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<b/>"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "b",
+					"do": "setName",
+					"args": [
+						"c"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "b",
+					"do": "setName",
+					"args": [
+						"c"
+					]
+				}
+			]
+		}
+	}
+]

@@ -1,0 +1,23 @@
+[
+	{
+		"edits": [
+			[
+				36,
+				42,
+				"0"
+			]
+		],
+		"why": "an object with a shorthand removed as dead code"
+	},
+	{
+		"edits": [
+			[
+				38,
+				40,
+				"0, b"
+			]
+		],
+		"refused": true,
+		"why": "a shorthand replaced by a list"
+	}
+]

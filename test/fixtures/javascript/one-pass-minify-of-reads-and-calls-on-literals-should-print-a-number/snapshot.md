@@ -138,3 +138,9 @@ function before(){return early.toFixed(1)}var one=1,half=.5,zero=0,early=0,big=1
 function before() { return early.toFixed(1); } var one = 1, half = 0.5, zero = 0, early = 0, big = 1e21, log = []; one.foo += ""; log.push(one.foo, one.bar, half.toFixed(1), zero.toFixed(1), zero.valueOf(), big.foo, before()); function count(n) { n.foo; return n; } log.push(count(one)); console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+var zero=0,early=0,log=[];1..foo+="",log.push(1..foo,1..bar,"0.5","0.0",0,1e21.foo,early.toFixed(1)),log.push((1..foo,1)),console.log(log.join());
+```

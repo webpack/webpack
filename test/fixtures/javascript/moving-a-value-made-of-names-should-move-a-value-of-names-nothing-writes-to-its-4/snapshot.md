@@ -60,3 +60,9 @@ function f(o,t){var w=typeof o==="string"?!o:void 0;g();t.w=w;return t}
 ```
 function f(o,t){var w=typeof o==="string"?!o:void 0;g();t.w=w;return t}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(o,t){return g(),t.w="string"==typeof o?!o:void 0,t}
+```

@@ -34,3 +34,18 @@ function f(){x}
 ```
 function f(){x}
 ```
+
+## prints {"mode":"minify","sourceType":"commonjs","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"x","do":"replace","with":"new.target"}]}}: code
+
+```
+function f(){new.target}
+```
+
+## prints {"mode":"minify","sourceType":"commonjs","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"x","do":"replace","with":"new.target"}]}}: visits
+
+```
+Identifier[9,10]
+Identifier[13,14] !replace
+Identifier[13,13]
+Identifier[13,13]
+```

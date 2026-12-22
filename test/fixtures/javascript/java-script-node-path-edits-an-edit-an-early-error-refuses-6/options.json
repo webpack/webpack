@@ -1,0 +1,25 @@
+[
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"parse": {
+			"bare_returns": true
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "setName",
+					"args": [
+						"y"
+					]
+				}
+			]
+		}
+	}
+]

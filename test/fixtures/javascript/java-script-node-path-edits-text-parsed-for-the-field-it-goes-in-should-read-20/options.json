@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ImportDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ImportDeclaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "specifiers"
+						},
+						"\"b-c\" as b"
+					]
+				}
+			]
+		}
+	}
+]

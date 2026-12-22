@@ -24,3 +24,9 @@ error[32,32]:eof-in-tag warning[32,32]:expected-doctype-but-got-eof
 ```
 <div title="<meta charset=utf-8>
 ```
+
+## parses {"entry":"declaresUtf8"}: answer
+
+```
+false
+```

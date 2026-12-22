@@ -52,3 +52,9 @@ function m() {
 f(m() ? a : b);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+f((g(),a));
+```

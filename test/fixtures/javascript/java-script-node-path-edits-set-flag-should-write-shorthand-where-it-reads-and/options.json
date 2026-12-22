@@ -1,0 +1,50 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Property",
+				"MemberExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Property",
+					"source": "a",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "shorthand"
+						},
+						false
+					]
+				},
+				{
+					"type": "Property",
+					"source": "b:b=1",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "shorthand"
+						},
+						true
+					]
+				},
+				{
+					"type": "MemberExpression",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "computed"
+						},
+						false
+					]
+				}
+			]
+		}
+	}
+]

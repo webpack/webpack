@@ -7,7 +7,7 @@
 
 // Generate every table the HTML parser and minifier look a name up in:
 // `lib/html/data.js`, the entity region inside `lib/html/syntax-tokenizer.js`,
-// and `lib/markdown/named-entities.js` from the same WHATWG source.
+// and `lib/markdown/data.js` from the same WHATWG source.
 //
 //   node tooling/generate-html-data.js --write
 //
@@ -77,10 +77,7 @@ const SYNTAX_TARGET = path.resolve(
 	__dirname,
 	"../lib/html/syntax-tokenizer.js"
 );
-const MARKDOWN_ENTITIES_TARGET = path.resolve(
-	__dirname,
-	"../lib/markdown/named-entities.js"
-);
+const MARKDOWN_TARGET = path.resolve(__dirname, "../lib/markdown/data.js");
 // Vendored because the table is frozen — the spec says it "will not be expanded
 // or changed in the future" — and no package carries it faithfully: the ones
 // that exist drop the semicolon, losing the 106 names that match without one.
@@ -3242,7 +3239,9 @@ const renderMarkdownEntities = (entities) => {
 // CommonMark requires the trailing \`;\` on every named reference.
 
 /** @type {Readonly<Record<string, string>>} */
-module.exports = Object.freeze(Object.assign(Object.create(null), ${entityLiteral(map)}));
+const NAMED_ENTITIES = Object.freeze(Object.assign(Object.create(null), ${entityLiteral(map)}));
+
+module.exports.NAMED_ENTITIES = NAMED_ENTITIES;
 `;
 };
 
@@ -3313,7 +3312,7 @@ const main = async () => {
 	);
 	const markdown = await prettier.format(
 		toLatin1Source(renderMarkdownEntities(entities)),
-		{ ...config, filepath: MARKDOWN_ENTITIES_TARGET }
+		{ ...config, filepath: MARKDOWN_TARGET }
 	);
 
 	const ok = [
@@ -3324,7 +3323,7 @@ const main = async () => {
 			"lib/html/syntax-tokenizer.js entities",
 			`${Object.keys(entities).length} entities`
 		),
-		settle(MARKDOWN_ENTITIES_TARGET, markdown, "lib/markdown/named-entities.js")
+		settle(MARKDOWN_TARGET, markdown, "lib/markdown/data.js")
 	];
 	if (ok.includes(false)) process.exitCode = 1;
 };

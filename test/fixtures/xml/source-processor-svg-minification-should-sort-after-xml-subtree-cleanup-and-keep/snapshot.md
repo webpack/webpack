@@ -27,3 +27,9 @@ Document[0,175]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><symbol id="z"/><metadata><link xmlns="http://www.w3.org/1999/xhtml" rel="help" href="a.html"/></metadata><symbol id="a"/><defs/></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","sortSvgSymbols":true,"removeSvgMetadata":true,"removeEmptyElements":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><symbol id="a"/><symbol id="z"/></svg>
+```

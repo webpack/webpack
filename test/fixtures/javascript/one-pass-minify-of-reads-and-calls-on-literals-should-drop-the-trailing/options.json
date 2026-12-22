@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"keep_fargs": false
+		},
+		"mangle": false
+	}
+]

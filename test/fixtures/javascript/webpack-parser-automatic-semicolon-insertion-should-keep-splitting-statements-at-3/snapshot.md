@@ -23,3 +23,15 @@ x;
 ```
 x
 ```
+
+## prints {"mode":"minify","mangle":{"nope":1}}: code
+
+```
+throws: `nope` is not a supported option
+```
+
+## prints {"mode":"minify","format":{"nope":1}}: code
+
+```
+throws: `nope` is not a supported option
+```

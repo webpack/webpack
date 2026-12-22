@@ -42,3 +42,19 @@ Program[0,16] sourceType="module"
 ```
 ({a});({b=1}=c);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","index":1,"do":"setName","args":["e"]},{"type":"Identifier","nth":3,"do":"setName","args":["d"]}]}}: code
+
+```
+({a:e});({b:d=1}=c);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","index":1,"do":"setName","args":["e"]},{"type":"Identifier","nth":3,"do":"setName","args":["d"]}]}}: visits
+
+```
+Identifier[2,3]
+Identifier[2,3] !setName
+Identifier[8,9]
+Identifier[8,9] !setName
+Identifier[13,14]
+```

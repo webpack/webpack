@@ -33,3 +33,9 @@ Document[0,164]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M000.00,000.00 0001.00,0002.00L000.500.500A001.00 002.00 0 0110.00 20.00l+09007199254740993.00 -000.00e+03"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0l1 2-.5-1.5A1 2 0 0110 20h9007199254740993"/></svg>
+```

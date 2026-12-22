@@ -1392,3 +1392,182 @@ const StyledDiv = styled.div`
 `;
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+styled.li``,styled.li` `,styled.div`position: relative;`;let o=styled.button`
+	  color:   palevioletred ;
+
+	font-size : 1em   ;
+`;o.extend`
+	color  : tomato  ;
+
+border-color : tomato
+    ;
+
+`,o.extend.attr({})`
+border-color : black;
+`,styled(ExistingComponent)`
+       color : papayawhip ; background-color: firebrick`,styled.button.attr({})`
+border : rebeccapurple`,styled(ExistingComponent).attr({})`
+border : rebeccapurple`,styled.div`
+  color: ${o=>o.theme.colors.paragraph};
+  /* prettier-ignore */
+  ${o=>o.small?"font-size: 0.8em;":""};
+`,styled.div`
+  color: ${o=>o.theme.colors.paragraph};
+  /* prettier-ignore */
+  ${o=>o.small?"font-size: 0.8em;":""}
+`,styled.div`
+   /* prettier-ignore */
+  color: ${o=>o.theme.colors.paragraph};
+  ${o=>o.small?"font-size: 0.8em;":""};
+`,styled.div`
+  color: ${o=>o.theme.colors.paragraph};
+  /* prettier-ignore */
+  ${o=>o.small?"font-size: 0.8em;":""};
+  /* prettier-ignore */
+  ${o=>o.red?"color: red;":""};
+`,styled.div`
+  /* prettier-ignore */
+  color: ${o=>o.theme.colors.paragraph};
+  /* prettier-ignore */
+  ${o=>o.small?"font-size: 0.8em;":""};
+  /* prettier-ignore */
+  ${o=>o.red?"color: red;":""};
+  /* prettier-ignore */
+`,styled.div`
+ ${sanitize} ${fonts}
+  html {
+    margin: 0;
+  }
+`,styled.div`
+  ${p}
+  baz
+`,styled.span`
+  foo
+  ${p}
+  baz
+`,styled.div`
+  foo
+  ${p}
+  ${baz}
+`,styled.span`
+  ${e}
+  ${p}
+`,styled.div`
+  ${e} bar
+`,styled.span`
+  ${e} ${p}
+  baz: ${e}
+`,styled.span`
+${e};
+${p};
+`,styled.span`
+${e}: ${p};
+`,styled.span`
+${e}: ${p}
+`,styled.span`
+${e}:
+${p}
+`,styled.span`
+${e}:
+${p};
+`,styled.a`
+  ${feedbackCountBlockCss}
+  text-decoration: none;
+
+  ${FeedbackCount} {
+    margin: 0;
+  }
+`,styled.div`
+  ${anInterpolation}
+  /* a comment */
+
+  .aRule {
+    color: red
+  }
+`,styled.div`
+  ${anInterpolation}
+
+  /* a comment */
+
+  .aRule {
+    color: red
+  }
+`,styled.span`
+  ${({up:o})=>o&&`color: ${color.positive};`}
+  ${({down:o})=>o&&`color: ${color.negative};`}
+`,styled.span`
+  ${({up:o})=>o&&`color: ${color.positive}`};
+  ${({down:o})=>o&&`color: ${color.negative}`};
+`;let r=css`
+  color: ${o=>o.color};
+  ${o=>o.otherProperty}: ${o=>o.otherValue};
+`,e=styled.div`
+  display: flex;
+  ${o=>o.useMixin&&r}
+`,p=(styled.div`
+  color: red
+`,styled.div`
+  color: red;
+`,styled.div`
+  /* A comment to avoid the prettier issue: https://github.com/prettier/prettier/issues/2291 */
+  position: relative;
+`,styled.div`
+  border-radius: 50%;
+  border: 5px solid rgba(var(--green-rgb), 0);
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+
+  ${o=>(o.complete||o.inProgress)&&css`
+      border-color: rgba(var(--green-rgb), 0.15);
+    `}
+
+  div {
+    background-color: var(--purpleTT);
+    border-radius: 50%;
+    border: 4px solid rgba(var(--purple-rgb), 0.2);
+    color: var(--purpleTT);
+    display: inline-flex;
+
+    ${o=>o.complete&&css`
+        background-color: var(--green);
+        border-width: 7px;
+      `}
+
+    ${o=>(o.complete||o.inProgress)&&css`
+        border-color: var(--green);
+      `}
+  }
+`),s=styled.a`
+  display: inline-block;
+  color: #fff;
+  ${o=>o.a&&css`
+    display: none;
+  `}
+   height: 30px;
+`;styled.p`
+  max-width: 980px;
+  ${mediaBreakpointOnlyXs`
+    && {
+      font-size: 0.8rem;
+    }
+  `}
+
+  &.bottom {
+    margin-top: 3rem;
+  }
+`,styled(s)`
+  // prettier-ignore
+  @media (aaaaaaaaaaaaa) {
+	z-index: ${o=>o.isComplete?"1":"0"};
+  }
+`,styled.div`
+  ${o=>getSize(o.$size.xs)}
+  ${o=>getSize(o.$size.sm,"sm")}
+  ${o=>getSize(o.$size.md,"md")}
+`;
+```

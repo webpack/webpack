@@ -13,11 +13,11 @@ undefined
 ## parses: errors
 
 ```
-error[11,13]:unexpected-keyword
+error[7,10]:unexpected-token
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Unexpected keyword 'if' (2:0)
+throws: Unexpected token (1:7)
 ```

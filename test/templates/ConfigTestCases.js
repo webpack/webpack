@@ -57,6 +57,7 @@ const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
+const { isInPart } = require("../helpers/testParts");
 const testTimeout = require("../helpers/testTimeout");
 
 const testRootDirectory = path.join(__dirname, "..");
@@ -131,7 +132,16 @@ const describeCases = (config) => {
 		for (const category of categories) {
 			// eslint-disable-next-line no-loop-func
 			describe(category.name, () => {
+				// Numbered cases (`0-create-dll`, `1-use-dll`) load what an earlier one
+				// built, so their whole category runs in order in one part.
+				const isOrdered = category.tests.some((name) => /^\d+-/.test(name));
+
 				for (const testName of category.tests) {
+					const key = isOrdered
+						? category.name
+						: `${category.name}/${testName}`;
+					if (!isInPart(key)) continue;
+
 					// eslint-disable-next-line no-loop-func
 					describe(testName, () => {
 						const testDirectory = path.join(casesPath, category.name, testName);

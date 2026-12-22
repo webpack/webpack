@@ -1,0 +1,104 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Number"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Number",
+					"do": "setValue",
+					"args": [
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Number"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Number",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "integer"
+						},
+						false
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "setValue",
+					"args": [
+						"x"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "remove"
+				},
+				{
+					"type": "Declaration",
+					"do": "remove",
+					"args": [
+						{
+							"node": "self"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Number"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Number",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "integer"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

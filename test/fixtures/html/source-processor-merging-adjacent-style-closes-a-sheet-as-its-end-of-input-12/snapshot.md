@@ -25,3 +25,9 @@ warning[0,15]:expected-doctype-but-got-chars
 ```
 a{b:image-url(x
 ```
+
+## parses {"entry":"sheetClosing"}: answer
+
+```
+")}"
+```

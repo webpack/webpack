@@ -25,3 +25,9 @@ warning[0,8]:expected-doctype-but-got-chars
 ```
 a{b:1;/*
 ```
+
+## parses {"entry":"sheetClosing"}: answer
+
+```
+"*/}"
+```

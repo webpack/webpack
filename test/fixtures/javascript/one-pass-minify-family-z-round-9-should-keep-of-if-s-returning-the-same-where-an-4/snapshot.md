@@ -47,3 +47,9 @@ function f(a,value){if(a)return value;if(value)return value;return g()}
 ```
 function f(a,value){if(a)return value;if(value)return value;return g()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a,value){return a?value:value||g()}
+```

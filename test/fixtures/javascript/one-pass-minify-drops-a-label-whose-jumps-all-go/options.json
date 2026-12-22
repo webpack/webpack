@@ -11,5 +11,12 @@
 		"mode": "minify",
 		"compress": {},
 		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"sourceType": "module",
+		"module": true
 	}
 ]

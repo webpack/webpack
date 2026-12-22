@@ -83,3 +83,9 @@ else y();
 if (n()) x();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g(),h(),x(),k();
+```

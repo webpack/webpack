@@ -67,3 +67,9 @@ for (var i = 0; m(); i++) x(i);
 b();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+a(),g(),b();
+```

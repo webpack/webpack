@@ -67,3 +67,15 @@ console.log(Object.keys({2:1,"-1":2,[f()]:3}).join());function f(){return"q"}
 ```
 console.log(Object.keys({[1+1]:1, [-1]:2, [f()]:3}).join());function f(){return 'q'}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+console.log(Object.keys({2:1,"-1":2,[f()]:3}).join());function f(){return"q"}
+```
+
+## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false}: code
+
+```
+console.log(Object.keys({2:1,"-1":2,[f()]:3}).join());function f(){return"q"}
+```

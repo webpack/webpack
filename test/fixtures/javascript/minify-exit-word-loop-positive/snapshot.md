@@ -64,3 +64,29 @@ function run(){var events=[];return events.push(`continue`),events.join(`|`)}
 function run(){var events=[];do{events.push("continue");continue}while(false);return events.join("|")}
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false}: code
+
+```
+function run(){var events=[];return events.push(`continue`),events.join(`|`)}
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: code
+
+```
+function run(){var events=[];return events.push(`continue`),events.join(`|`)}
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 run(){ <- 1:9 run
+1:15 var  <- 1:15
+1:19 events= <- 1:19 events
+1:26 [];return  <- 1:26
+1:36 events.push( <- 1:32 events
+1:48 `continue`), <- 1:44
+1:60 events.join( <- 1:85 events
+1:72 `|`)} <- 1:97
+```

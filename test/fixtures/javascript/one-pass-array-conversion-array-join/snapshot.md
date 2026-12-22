@@ -112,3 +112,21 @@ function convert(flag) {
 console.log(JSON.stringify(convert(1)));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"unsafe":false,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+Array.prototype.join=function(){return"7"},console.log(JSON.stringify([+[!0,null],-[!0,null],+[0,!0,1]]));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pristineGlobals":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+Array.prototype.join=function(){return"7"},console.log(JSON.stringify([+[!0,null],-[!0,null],+[0,...[!0],1]]));
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+Array.prototype.join=function(){return"7"};console.log(JSON.stringify([+[!0,null],-[!0,null],+[0,!0,1]]));
+```

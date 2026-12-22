@@ -90,3 +90,39 @@ list[Symbol.iterator] = function* () {
 console.log([...list, 2][1]);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+var list=[4,5];list[Symbol.iterator]=function*(){console.log("own-iterator"),yield 9,yield 8},console.log([...list,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":false}: code
+
+```
+var list=[4,5];list[Symbol.iterator]=function*(){console.log("own-iterator"),yield 9,yield 8},console.log([...list,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":true,"mangle":true}: code
+
+```
+var list=[4,5];list[Symbol.iterator]=function*(){console.log("own-iterator"),yield 9,yield 8},console.log([...list,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":false}: code
+
+```
+var list=[4,5];list[Symbol.iterator]=function*(){console.log("own-iterator"),yield 9,yield 8},console.log([...list,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":false,"mangle":true}: code
+
+```
+var o=[4,5];o[Symbol.iterator]=function*(){console.log("own-iterator"),yield 9,yield 8},console.log([...o,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":true,"mangle":false}: code
+
+```
+var list=[4,5];list[Symbol.iterator]=function*(){console.log("own-iterator"),yield 9,yield 8},console.log([...list,2][1]);
+```

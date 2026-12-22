@@ -42,3 +42,15 @@ let a=0;function foo(b=a){}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [9,10] <- 9#1 37#2
+    foo [29,32]
+    #2 function FunctionDeclaration@20
+      arguments
+      b [33,34] <- 33#2
+```

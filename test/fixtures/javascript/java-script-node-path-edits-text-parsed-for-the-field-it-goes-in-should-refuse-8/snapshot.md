@@ -32,3 +32,15 @@ export{default}from"x";
 ```
 export {default} from "x";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"remove"}]}}: code
+
+```
+export{default}from"x";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"remove"}]}}: visits
+
+```
+Literal[22,25] !remove: javascript syntax: an export with no source exports a binding, not "default"
+```

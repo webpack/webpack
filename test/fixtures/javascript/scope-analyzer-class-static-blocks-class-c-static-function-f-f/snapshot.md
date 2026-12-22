@@ -42,3 +42,17 @@ class C{static{function f(){}f()}}
 ```
 class C { static { function f(){} f(); } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    C [6,7]
+    #2 class ClassDeclaration@0
+      C [6,7]
+      #3 class-static-block StaticBlock@10
+        f [28,29] <- 34#3
+        #4 function FunctionDeclaration@19
+          arguments
+```
