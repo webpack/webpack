@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: compression changes the character frequencies, so a second mangling pass renames bindings"
+	},
+	{
+		"relation": "second pass",
+		"contains": "=>globalThis.note(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

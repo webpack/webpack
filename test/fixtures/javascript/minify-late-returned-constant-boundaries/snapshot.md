@@ -254,17 +254,17 @@ throws: Deleting local variable in strict mode (56:8)
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch(error){console.log(error.name)}let value=1;return value}(),function(){function read(){return value}try{console.log(read())}catch(error){console.log(error.name)}let value=1;return read()}());try{let throwing=(missingArgument,3);console.log(throwing)}catch(error){console.log(error.name)}console.log((console.log(`callee`),()=>4)()),console.log(!1);try{let value=console.log(value)}catch(error){console.log(error.name)}
+console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch(error){console.log(error.name)}let value=1;return value}(),function(){function read(){return value}try{console.log(read())}catch(error){console.log(error.name)}let value=1;return read()}());try{let throwing=(missingArgument,3);console.log(throwing)}catch(error){console.log(error.name)}console.log((console.log(`callee`),()=>4)()),console.log(!1);try{let value=(console.log(value),1)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":true}: code
 
 ```
-console.log(`initializer`),console.log(2,function(){try{console.log(e)}catch(e){console.log(e.name)}let e=1;return e}(),function(){function e(){return n}try{console.log(e())}catch(e){console.log(e.name)}let n=1;return e()}());try{let e=(missingArgument,3);console.log(e)}catch(e){console.log(e.name)}console.log((console.log(`callee`),()=>4)()),console.log(!1);try{let e=console.log(e)}catch(e){console.log(e.name)}
+console.log(`initializer`),console.log(2,function(){try{console.log(e)}catch(e){console.log(e.name)}let e=1;return e}(),function(){function e(){return n}try{console.log(e())}catch(e){console.log(e.name)}let n=1;return e()}());try{let e=(missingArgument,3);console.log(e)}catch(e){console.log(e.name)}console.log((console.log(`callee`),()=>4)()),console.log(!1);try{let e=(console.log(e),1)}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":false,"format":{"comments":true}}: code
 
 ```
-console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch(error){console.log(error.name)}let value=1;return value}(),function(){function read(){return value}try{console.log(read())}catch(error){console.log(error.name)}let value=1;return read()}());try{let throwing=(missingArgument,3);console.log(throwing)}catch(error){console.log(error.name)}console.log((console.log(`callee`),()=>4)()),console.log(function(){let value=1;return delete/* keep */value}());try{let value=console.log(value)}catch(error){console.log(error.name)}
+console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch(error){console.log(error.name)}let value=1;return value}(),function(){function read(){return value}try{console.log(read())}catch(error){console.log(error.name)}let value=1;return read()}());try{let throwing=(missingArgument,3);console.log(throwing)}catch(error){console.log(error.name)}console.log((console.log(`callee`),()=>4)()),console.log(function(){let value=1;return delete/* keep */value}());try{let value=(console.log(value),1)}catch(error){console.log(error.name)}
 ```
