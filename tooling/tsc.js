@@ -12,6 +12,7 @@
 // WHY: no `--incremental`. After an edit under `lib/`, TypeScript 7.1 grows past
 // 13 GB on `tsconfig.types.test.json` from the last build info and never ends;
 // a full check takes seconds.
+// TODO when https://github.com/microsoft/TypeScript/issues/66040 is fixed: try it again.
 
 const { spawnSync } = require("child_process");
 const path = require("path");
