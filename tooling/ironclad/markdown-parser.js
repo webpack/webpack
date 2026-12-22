@@ -20,7 +20,7 @@ const { compile, instantiate } = require("./compile");
 
 /** @import { CompiledModule } from "./compile.js" */
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
-/** @import { MarkdownFrontmatterKind } from "../../lib/markdown/parse-options.js" */
+/** @import { MarkdownFrontmatterKind } from "../../lib/markdown/syntax-core.js" */
 /** @typedef {typeof import("../../lib/markdown/syntax-parser")} MarkdownParserExports */
 
 const ENTRY = path.join(__dirname, "markdown-parser-entry.js");
