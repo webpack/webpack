@@ -71,6 +71,25 @@ describe("syntax-printer", () => {
 		expect(minifyOnePass(source, options).code).toBe(before);
 	});
 
+	it("should take time in proportion to the length of a number list", () => {
+		const {
+			list
+		} = require("../../fixtures/javascript/minify-long-list/fixture");
+		/**
+		 * @param {string} item what each item of the list reads
+		 * @returns {number} the milliseconds minifying the list took
+		 */
+		const time = (item) => {
+			const source = list(item, 160000);
+			const start = Date.now();
+			minifyOnePass(source, { compress: {}, mangle: {} });
+			return Date.now() - start;
+		};
+		time("7");
+		// Strings never read the printed list back per item, as numbers once did.
+		expect(time("7")).toBeLessThan(10 * Math.max(time('"7"'), 50));
+	});
+
 	it("should read characters as terser's unicode helpers do", async () => {
 		const terserUnicode = await import(
 			require
