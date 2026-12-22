@@ -64,7 +64,7 @@ var NaN;console.log(null,undefined,Infinity,NaN,Infinity*undefined,Infinity.toSt
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-var NaN;console.log(null,void 0,1/0,0/0,0/0,"Infinity","NaN","NaN");
+var NaN;console.log(null,void 0,1/0,NaN,1/0*void 0,"Infinity",NaN.toString(),"NaN");
 ```
 
 ## prints {"mode":"copy"}: code

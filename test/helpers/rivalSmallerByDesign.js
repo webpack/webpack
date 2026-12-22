@@ -1077,6 +1077,14 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
+		"The var declaration can shadow NaN inside a script wrapper. Its value then starts as undefined, so calling toString throws.",
+		[
+			"terser compress: issue-597/beautify_off_1",
+			"terser compress: issue-597/beautify_on_1"
+		]
+	],
+	[
+		"SWC_SMALLER",
 		"The empty object can inherit bar from Object.prototype. Replacing the read with undefined always throws before the optional call.",
 		["swc minifier: fixture/member_expr/callee/input.js"]
 	],

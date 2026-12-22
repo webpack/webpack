@@ -34,7 +34,7 @@ var undefined=1;new Set(undefined);
 ## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
 
 ```
-var undefined=1;
+var undefined=1;new Set(undefined);
 ```
 
 ## prints {"mode":"copy"}: code
