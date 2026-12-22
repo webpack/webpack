@@ -12,6 +12,8 @@ it("should build every module whose loader misbehaves", function () {
 		require("./raw-throw-loader!./file.js");
 		require("./missing-loader!./file.js");
 		require("json-loader!./not-json.js");
+		require("./object-export-loader!./file.js");
+		require("./string-export-loader!./file.js");
 	}
 });
 

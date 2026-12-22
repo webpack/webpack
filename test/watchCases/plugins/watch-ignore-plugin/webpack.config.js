@@ -8,7 +8,14 @@ const webpack = require("../../../../");
 module.exports = {
 	plugins: [
 		new webpack.WatchIgnorePlugin({
-			paths: [/file\.js$/, /foo$/, "glob-ignored.js"]
+			// a regexp with the `g` or `y` flag keeps its last index between tests
+			paths: [
+				/file\.js$/,
+				/foo$/,
+				"glob-ignored.js",
+				/.*global-.\.js$/g,
+				/.*sticky-.\.js$/y
+			]
 		})
 	]
 };
