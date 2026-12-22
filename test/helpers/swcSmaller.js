@@ -21,8 +21,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/issues/quagga2/1.4.2/1/input.js",
-			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.error-in-gip-bd210c03b443f903b86d/input.js",
-			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.style-stateful-component-6cd7bdfa37b75acb9d04/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/.hmr-ce649615cbc9a3b4c1ce/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/266-aee26c928109d49d6151/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/.development-logs-2ac9e724502f3ba1f1de/input.js",
@@ -54,7 +52,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/12177/input.js",
-			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
 			"swc minifier: fixture/issues/7784/1/input.js",
@@ -62,9 +59,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/8173/input.js",
 			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
-			"swc minifier: fixture/next/46887/input.js",
-			"swc minifier: fixture/projects/next/archive-2/pages/._app-b4bcb0e52cac90b0d2d8/input.js",
-			"swc minifier: fixture/issues/7568/1/input.js"
+			"swc minifier: fixture/next/46887/input.js"
 		]
 	],
 	[
@@ -145,7 +140,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/2/input.js",
 			"swc minifier: fixture/projects/mootools/6/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/issues/8643/input.js",
 			"swc minifier: fixture/projects/backbone/19/input.js",
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
 			"swc minifier: fixture/issues/vercel/006/input.js"
