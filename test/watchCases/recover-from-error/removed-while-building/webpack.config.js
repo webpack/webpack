@@ -47,9 +47,11 @@ module.exports = {
 						const { removals } = watcher.getInfo();
 						if (removals && removals.has(file)) return;
 						if (Date.now() > deadline) throw new Error("removal not observed");
-						await new Promise((resolve) => {
-							setTimeout(resolve, 10);
-						});
+						await /** @type {Promise<void>} */ (
+							new Promise((resolve) => {
+								setTimeout(resolve, 10);
+							})
+						);
 					}
 				}
 			);
