@@ -24,6 +24,7 @@ const { MAXIMUM_PAGES } = require("./memory");
 const { mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
 const { loadTimeClasses } = require("./statics");
+const { linkedStepFiles, withLinkedSteps } = require("./steps");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
@@ -1201,15 +1202,24 @@ const withCompiledBodies = (written) => {
 	if (!written.includes("@ironclad ") && !written.includes("CompiledAs<")) {
 		return written;
 	}
-	let source = written;
+	// `/** @type {Slots} */ (/** @type {Class} */ (this))[kText]`, a cast only
+	// TypeScript needs to see a slot, reads `this[kText]`: blanked, lines kept.
+	let source = written.replace(
+		/\/\*\*\s*@type\s*\{[^}]*\}\s*\*\/\s*\(\s*\/\*\*\s*@type\s*\{[^}]*\}\s*\*\/\s*\(this\)\s*\)(?=\[)/g,
+		(cast) => `${cast.slice(0, -4).replace(/[^\n]/g, " ")}this`
+	);
 	// `obj[kText]` of a module's `const kText = Symbol("text")` reads the field
 	// `$kText`: one character for another, so offsets and lines stay.
 	for (const [, name] of source.matchAll(
 		/^const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/gm
 	)) {
+		// Prettier may wrap the key, `[\n kText\n]`: the spaces move after it.
 		source = source.replace(
-			new RegExp(`(?<=[\\w$)\\]])\\[${name.replace(/\$/g, "\\$")}\\]`, "g"),
-			`.$${name}`
+			new RegExp(
+				`(?<=[\\w$)\\]])\\[(\\s*)${name.replace(/\$/g, "\\$")}(\\s*)\\]`,
+				"g"
+			),
+			(_match, before, after) => `.$${name}${before}${after}`
 		);
 	}
 	// Where each tagged function's declaration starts, and what it returns there.
@@ -1350,29 +1360,57 @@ const programFiles = (code, filename) => {
 	 * @param {string} source a file's source
 	 * @param {string} at its absolute path
 	 */
+	// The parsers whose steps a syntax core links: each runs after the core, as
+	// it does in Node.js, so it is reached last unless another file requires it.
+	/** @type {string[]} */
+	const installers = [];
+	/**
+	 * @param {string} source a file's source
+	 * @param {string} at its absolute path
+	 */
 	const visit = (source, at) => {
 		/** @type {string[]} */
 		const edges = [];
 		eagerEdges.set(at, edges);
+		const linked = linkedStepFiles(source, at);
 		for (const { filename: required, lazy } of requiredFiles(source, at)) {
 			if (!lazy) edges.push(required);
 			if (seen.has(required)) continue;
-			seen.add(required);
-			const text = withCompiledBodies(
-				withImplBlocks(fs.readFileSync(required, "utf8"))
-			);
-			visit(text, required);
-			files.push({
-				code: text,
-				filename: required,
-				file: "",
-				prefix: "",
-				lazy: true
-			});
+			if (linked.has(required)) {
+				installers.push(required);
+				continue;
+			}
+			add(required);
 		}
 	};
-	const entry = withCompiledBodies(withImplBlocks(code));
+	/**
+	 * @param {string} required a file of the program, not yet read
+	 */
+	const add = (required) => {
+		seen.add(required);
+		const text = withCompiledBodies(
+			withLinkedSteps(
+				withImplBlocks(fs.readFileSync(required, "utf8")),
+				required
+			)
+		);
+		visit(text, required);
+		files.push({
+			code: text,
+			filename: required,
+			file: "",
+			prefix: "",
+			lazy: true
+		});
+	};
+	const entry = withCompiledBodies(
+		withLinkedSteps(withImplBlocks(code), filename)
+	);
 	visit(entry, filename);
+	while (installers.length > 0) {
+		const installer = /** @type {string} */ (installers.shift());
+		if (!seen.has(installer)) add(installer);
+	}
 	const queue = [filename];
 	while (queue.length > 0) {
 		for (const next of eagerEdges.get(/** @type {string} */ (queue.pop())) ||
@@ -6084,7 +6122,9 @@ const compile = async (
 						site.type(node) === NodeType.Identifier &&
 						(lookupLocal(site.name(node))
 							? lookup(site.name(node), node).closure !== undefined
-							: functions.has(site.name(node)))
+							: functions.has(site.name(node)) ||
+								(runtimeImports.has(site.name(node)) &&
+									facts.signatures.has(site.name(node))))
 					) {
 						return lowerFunctionValue(node, type);
 					}
@@ -12209,7 +12249,7 @@ const compile = async (
 					// A field of `&self` is lent back shared, Rust's `&T` from `fn f(&self)`.
 					const shared =
 						site.type(root) === NodeType.ThisExpression &&
-						signature.mutatesThis !== true;
+						!signature.mutatesThis;
 					return lendValue(node, type, shared ? "borrow" : "borrowMut", []);
 				};
 
@@ -15024,7 +15064,16 @@ const compile = async (
 							lifted = binding.closure;
 						} else if (binding !== null && functionOf(binding.type) !== null) {
 							return module.local.get(binding.index, binaryen.i64);
-						} else if (binding === null && functions.has(valueName)) {
+						} else if (
+							binding === null &&
+							(functions.has(valueName) ||
+								(runtimeImports.has(valueName) &&
+									facts.signatures.has(valueName)))
+						) {
+							// Another file's function, `require`d by name, is called by its name there.
+							const imported = functions.has(valueName)
+								? undefined
+								: runtimeImports.get(valueName);
 							const passed = /** @type {Signature} */ (
 								facts.signatures.get(valueName)
 							);
@@ -15046,7 +15095,8 @@ const compile = async (
 									trampolineOf(
 										valueName,
 										passed,
-										taken === null ? [] : taken.parameters.slice(own)
+										taken === null ? [] : taken.parameters.slice(own),
+										imported
 									)
 								),
 								module.i32.const(0)
@@ -18965,9 +19015,8 @@ const instantiate = (compiled) => {
 		}
 	);
 	raw = instance.exports;
-	const tag = /** @type {WebAssembly.Tag | undefined} */ (
-		raw["ironclad.error"]
-	);
+	/** @type {WebAssembly.Tag | undefined} */
+	const tag = raw["ironclad.error"];
 	/**
 	 * Calls an export: an error it throws becomes JavaScript's, of the class
 	 * its name gives, and its instance is released.

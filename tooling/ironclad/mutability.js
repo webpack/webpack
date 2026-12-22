@@ -16,6 +16,7 @@ const {
 	namedMarkers,
 	typeMarker
 } = require("./markers");
+const { withLinkedSteps } = require("./steps");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
@@ -588,7 +589,10 @@ const mutatingMethodsOf = (code, filename) => {
 			try {
 				queue.push([
 					required,
-					withImplBlocks(fs.readFileSync(required, "utf8"))
+					withLinkedSteps(
+						withImplBlocks(fs.readFileSync(required, "utf8")),
+						required
+					)
 				]);
 			} catch (_err) {
 				// One that cannot be read declares nothing here.

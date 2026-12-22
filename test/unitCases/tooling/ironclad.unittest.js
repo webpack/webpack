@@ -6478,10 +6478,13 @@ describe("ironclad/regexps", () => {
 
 	it("runs on Node.js as RegExp does: every regular expression of the syntax layers, captures included", () => {
 		const root = path.join(__dirname, "../../../lib");
+		// Each language's syntax layer, its plugins too.
 		const files = ["css", "html", "javascript"].flatMap((lang) =>
-			["tokenizer", "core", "parser", "printer"].map((part) =>
-				path.join(root, lang, `syntax-${part}.js`)
-			)
+			fs
+				.readdirSync(path.join(root, lang))
+				.filter((name) => /^syntax-.+\.js$/.test(name))
+				.sort()
+				.map((name) => path.join(root, lang, name))
 		);
 		/** @type {RegExp[]} */
 		const regexps = [];
@@ -6618,11 +6621,10 @@ describe("ironclad/regexps", () => {
 		const root = path.join(__dirname, "../../../lib");
 		/** @type {RegExp[]} */
 		const regexps = [];
-		for (const lang of ["css", "html"]) {
-			const source = fs.readFileSync(
-				path.join(root, lang, "syntax-parser.js"),
-				"utf8"
-			);
+		for (const file of ["css", "html"].flatMap((lang) =>
+			["core", "parser"].map((part) => path.join(lang, `syntax-${part}.js`))
+		)) {
+			const source = fs.readFileSync(path.join(root, file), "utf8");
 			new javascript.SourceProcessor()
 				.use({
 					[javascript.parser.NodeType.Literal]: (site) => {

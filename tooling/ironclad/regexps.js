@@ -530,16 +530,28 @@ function regexpMatch(program, text, start, sticky) {
 	const registers = new Int32Array(word(program, REGISTER_COUNT));
 	/** @type {Mutable<i32[]>} */
 	const stack = [];
+	const unicode = word(program, UNICODE) === 1;
+	// Under the `u` flag a start between a surrogate pair's halves reads from
+	// the pair, as V8 does.
+	const first =
+		unicode &&
+		start > 0 &&
+		start < text.length &&
+		text.charCodeAt(start) >= 0xdc00 &&
+		text.charCodeAt(start) <= 0xdfff &&
+		text.charCodeAt(start - 1) >= 0xd800 &&
+		text.charCodeAt(start - 1) <= 0xdbff
+			? start - 1
+			: start;
 	// An anchored pattern matches at the start or nowhere.
 	const last =
 		sticky || word(program, ANCHORED) === 1
-			? Math.min(start, text.length)
+			? Math.min(first, text.length)
 			: text.length;
-	const unicode = word(program, UNICODE) === 1;
 	// A match must start with the unit or class that opens the program: the
 	// positions that cannot are skipped without running it.
 	const op = unicode || last < text.length ? -1 : word(program, HEADER);
-	for (let from = start; from <= last; from += step(text, from, unicode)) {
+	for (let from = first; from <= last; from += step(text, from, unicode)) {
 		if (op === OP_CHAR) {
 			const unit = word(program, HEADER + 1);
 			while (from < text.length && text.charCodeAt(from) !== unit) from++;
