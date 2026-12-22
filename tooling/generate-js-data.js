@@ -264,10 +264,6 @@ const EDITION_OVERRIDES = {
 		edition: 2020,
 		reason: "TypeScript declares it in no lib file"
 	},
-	"Error.isError": {
-		edition: 2026,
-		reason: "TypeScript lists ES2026's `Error.isError` under esnext"
-	},
 	"Object.keys": {
 		edition: 2015,
 		reason: "ES5's throws on a primitive, which ES2015's converts"
@@ -390,9 +386,17 @@ let typeScriptLibs;
 const collectTypeScriptLibs = () => {
 	if (typeScriptLibs) return typeScriptLibs;
 
-	// TypeScript 7 builds its lib files into its binary, so they are read from
-	// TypeScript 6's package. TODO when `typescript` is 7: find another source.
-	const directory = path.dirname(require.resolve("typescript/lib/lib.d.ts"));
+	// TypeScript 7 ships its lib files beside its binary, in the package of the
+	// platform it runs on, which only `typescript7` depends on.
+	const directory = path.join(
+		path.dirname(
+			require.resolve(
+				`@typescript/typescript-${process.platform}-${process.arch}/package.json`,
+				{ paths: [path.dirname(require.resolve("typescript7/package.json"))] }
+			)
+		),
+		"lib"
+	);
 	const api = new (require("typescript7/sync").API)({ cwd: directory });
 	/** @type {Set<string>} */
 	const names = new Set();
@@ -2960,7 +2964,8 @@ module.exports.UNICODE_SCRIPT_VALUES = UNICODE_SCRIPT_VALUES;
  */
 const renderPrinterData = () => `${renderHeader(
 	[
-		...["typescript", "@webref/idl", "globals"].map(
+		`typescript ${require("typescript7/package.json").version}`,
+		...["@webref/idl", "globals"].map(
 			(name) => `${name} ${require(`${name}/package.json`).version}`
 		),
 		`@mdn/browser-compat-data ${bcd.__meta.version}`
