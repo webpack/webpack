@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "class n{}class e{}var[s]=[],o}();",
+		"contains": "!class{};!class{};var[s]=[],o}();",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "After the discarded return array is reduced, the first pass still retains two empty class frames and an unread local declarator. Reparsing drops them."
 	}
 ]
