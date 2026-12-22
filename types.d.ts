@@ -43105,6 +43105,11 @@ declare namespace exports {
 		receiverFreeExports?: Set<string>;
 
 		/**
+		 * the CommonJS exports bound to a local function reading its own `this`, the exports object when called as its method
+		 */
+		receiverReadingExports?: Set<string>;
+
+		/**
 		 * true when the module is in a synchronous circular dependency chain
 		 */
 		isCircular?: boolean;
