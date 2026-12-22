@@ -1,5 +1,5 @@
 "use strict";
 
-const [major] = process.versions.node.split(".").map(Number);
+const supportsTsLoader = require("../../../helpers/supportsTsLoader");
 
-module.exports = () => major >= 14;
+module.exports = () => supportsTsLoader();

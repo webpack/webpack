@@ -34,8 +34,6 @@ module.exports = {
 				test: /\.ts$/,
 				loader: "ts-loader",
 				options: {
-					// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
-					compiler: "typescript6",
 					transpileOnly: true
 				}
 			},

@@ -22,11 +22,7 @@ module.exports = {
 		rules: [
 			{
 				test: /\.[mc]?tsx?$/,
-				loader: "ts-loader",
-				options: {
-					// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
-					compiler: "typescript6"
-				}
+				loader: "ts-loader"
 			}
 		]
 	},
