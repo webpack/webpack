@@ -14629,3 +14629,52 @@ describe("known unread conditional branch openers", () => {
 		});
 	}
 });
+
+describe("merged exits inside braced if block", () => {
+	it("should keep block braces when merging consecutive returns after var", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = [
+			"function f(a, b) {",
+			"\tif (!a) {",
+			"\t\tvar n = b.p;",
+			"\t\tif (!n) return true;",
+			"\t\tif (n.x) return true;",
+			"\t\treturn n.y;",
+			"\t}",
+			"\treturn 7;",
+			"}"
+		].join("\n");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "minify",
+			compress: {},
+			mangle: true
+		});
+		expect(code).toMatch(/if\(!\w+\)\{var /);
+		// eslint-disable-next-line no-new-func
+		expect(new Function(`${code}\nreturn f({}, { p: null });`)()).toBe(7);
+	});
+
+	it("should keep block braces when merging three consecutive returns after var", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = [
+			"function f(a, b) {",
+			"\tif (!a) {",
+			"\t\tvar n = b.p;",
+			"\t\tif (!n) return true;",
+			"\t\tif (n.x) return true;",
+			"\t\tif (n.z) return true;",
+			"\t\treturn n.y;",
+			"\t}",
+			"\treturn 7;",
+			"}"
+		].join("\n");
+		const { code } = new SourceProcessor().process(source, {
+			mode: "minify",
+			compress: {},
+			mangle: true
+		});
+		expect(code).toMatch(/if\(!\w+\)\{var /);
+		// eslint-disable-next-line no-new-func
+		expect(new Function(`${code}\nreturn f({}, { p: null });`)()).toBe(7);
+	});
+});
