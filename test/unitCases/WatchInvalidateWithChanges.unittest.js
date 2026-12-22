@@ -434,6 +434,51 @@ describe("Watching.invalidateWithChangesAndRemovals()", () => {
 		});
 	}, 10000);
 
+	it("should pass a records error to every pending report even when another report restarts the build", (done) => {
+		const { compiler, context } = createCompiler(
+			"invalidate-records-error-restart",
+			{
+				"index.js": 'module.exports = [require("./a"), require("./b")];',
+				"a.js": 'module.exports = "a-before";',
+				"b.js": 'module.exports = "b-before";'
+			}
+		);
+		const recordsPath = path.join(context, "records.json");
+		fs.writeFileSync(recordsPath, "not json");
+		compiler.options.recordsInputPath = recordsPath;
+		/** @type {string[]} */
+		const results = [];
+		/**
+		 * @param {string} name report name
+		 * @returns {(err?: Error | null) => void} callback recording the result
+		 */
+		const record = (name) => (err) => {
+			// a valid file lets the retried build start
+			fs.writeFileSync(recordsPath, "{}");
+			results.push(`${name}: ${err ? "error" : "ok"}`);
+			if (results.length < 2) return;
+			try {
+				expect(results.sort()).toEqual(["a: error", "b: error"]);
+			} catch (error) {
+				return compiler.close(() => done(/** @type {Error} */ (error)));
+			}
+			compiler.close(done);
+		};
+		compiler.watch({ aggregateTimeout: 50 }, () => {});
+		const watching = watchingOf(compiler);
+		// the first report starts the build, the second arrives while it reads records
+		watching.invalidateWithChangesAndRemovals(
+			new Set([path.join(context, "a.js")]),
+			undefined,
+			record("a")
+		);
+		watching.invalidateWithChangesAndRemovals(
+			new Set([path.join(context, "b.js")]),
+			undefined,
+			record("b")
+		);
+	}, 10000);
+
 	it("should pass an error to a pending report when the watching closes", (done) => {
 		const { compiler, context } = createCompiler("invalidate-close", {
 			"index.js": 'module.exports = require("./a");',
