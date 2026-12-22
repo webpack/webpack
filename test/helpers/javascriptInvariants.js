@@ -13,6 +13,7 @@ const {
 	commentText,
 	declaresPrint,
 	fixtures,
+	printFixture,
 	printOptions,
 	readPrint,
 	readRun,
@@ -34,7 +35,10 @@ const {
 const supportsEslintScope = require("./supportsEslintScope");
 const { invariantFindings, unexplainedScaling } = require("./syntaxInvariants");
 const syntax = require("./syntaxInvariants/javascript");
-const { purityRelation } = require("./syntaxInvariants/relations");
+const {
+	numberingRelation,
+	purityRelation
+} = require("./syntaxInvariants/relations");
 const { currentPart, isInPart } = require("./testParts");
 
 const { behaviorDifference } = syntax;
@@ -330,6 +334,18 @@ const MAP_RELATION = "source map";
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
 
 /**
+ * @returns {import("./fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
+ */
+const processorOf = () => {
+	const processor = new SourceProcessor();
+	return {
+		print: (source, options) => processor.process(source, options),
+		keep: (source, options) => processor.process(source, options),
+		reprint: (tree, options) => processor.process(tree, options)
+	};
+};
+
+/**
  * Snapshots each fixture of this part and holds it to the invariants. CI runs
  * `--parts=<n>`, so Jest takes the fixtures on n workers and Bun's `--smol`
  * heap holds each part; a fixture's part follows from its name alone.
@@ -370,6 +386,26 @@ const describeFixtures = () => {
 								)
 							]
 						]);
+					});
+
+					it("numbers every node once, alike in every run", () => {
+						const reports = unlessOverflow(() =>
+							numberingRelation({
+								walk: (types, visit, given) => {
+									new SourceProcessor()
+										.use(types, visit)
+										.process(source, given);
+								},
+								print: (types, visit, given) => {
+									new SourceProcessor()
+										.use(types, visit)
+										.process(source, given);
+								},
+								types: parser.NodeType,
+								walks: [{}]
+							})
+						);
+						if (reports !== OVERFLOW) expect(reports).toEqual([]);
 					});
 
 					it("parses", () => {
@@ -420,20 +456,19 @@ const describeFixtures = () => {
 								);
 								return;
 							}
-							const { options: given, log } = printOptions(one);
-							const code = answerOf(
-								() =>
-									/** @type {{ code: string }} */ (
-										new SourceProcessor().process(source, given)
-									).code
-							);
+							const print = printFixture(processorOf, source, one);
+							const code = answerOf(print.code);
 							snapshotEntries(dir, [
 								["code", snapshotOf(source, snapshotText(code))],
 								[
 									"offers",
-									log === undefined ? "" : snapshotOf(source, log.join(" "))
+									print.log === undefined
+										? ""
+										: snapshotOf(source, print.log.join(" "))
 								]
 							]);
+							// A kept tree owes the print its source has.
+							expect(print.kept).toBe(print.direct);
 						}
 					);
 
