@@ -7638,7 +7638,7 @@ declare interface CssPrintOptions {
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string }
+		info: { type: string; hostType: string; fragment?: string }
 	) => undefined | string;
 
 	/**
@@ -7785,7 +7785,7 @@ declare interface CssProcessOptions {
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string }
+		info: { type: string; hostType: string; fragment?: string }
 	) => undefined | string;
 
 	/**
@@ -10363,6 +10363,11 @@ declare interface EmbeddedPrintInfo {
 	 * spaces before generated lines inside the host
 	 */
 	initialIndent?: number;
+
+	/**
+	 * the `#...` of the `data:` URL holding the body, whose target a renderer keeps
+	 */
+	fragment?: string;
 }
 
 /**
@@ -45535,7 +45540,7 @@ declare namespace exports {
 				pseudoClasses?: { [index: string]: string };
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string }
+					info: { type: string; hostType: string; fragment?: string }
 				) =>
 					| undefined
 					| string
