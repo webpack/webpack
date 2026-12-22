@@ -1,0 +1,28 @@
+[
+	{
+		"print": "cssMinify",
+		"minimizer": {
+			"asset": "a.css"
+		}
+	},
+	{
+		"print": "cssMinify",
+		"minimizer": {
+			"asset": "a.style"
+		}
+	},
+	{
+		"print": "cssMinify",
+		"as": "embedded-stylesheet",
+		"minimizer": {
+			"asset": "index.html"
+		}
+	},
+	{
+		"print": "cssMinify",
+		"as": "embedded-stylesheet",
+		"minimizer": {
+			"asset": "a.css"
+		}
+	}
+]
