@@ -5487,6 +5487,30 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 describe("JavaScript SourceProcessor printing", () => {
 	const { SourceProcessor } = require("../../../lib/javascript/syntax");
 
+	it("should keep a merged exit inside a block with a preceding var", () => {
+		const source = `
+			function choose(skip, payload) {
+				if (!skip) {
+					var option = payload.option;
+					if (!option) return "present";
+					if (option.enabled) return "present";
+					return option.value;
+				}
+				return "skipped";
+			}
+			console.log(choose(true, { option: null }));
+			console.log(choose(false, { option: null }));
+			console.log(choose(false, { option: { enabled: true } }));
+			console.log(choose(false, { option: { enabled: false, value: "other" } }));
+		`;
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2 },
+			format: { comments: () => false }
+		});
+		expect(runProgram(source)).toBe("skipped\npresent\npresent\nother");
+		expect(runProgram(code)).toBe(runProgram(source));
+	});
+
 	it("should print the whole source while visitors skip and stop", () => {
 		/** @type {string[]} */
 		const seen = [];
