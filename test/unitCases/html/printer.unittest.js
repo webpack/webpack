@@ -730,6 +730,51 @@ describe("SourceProcessor — parseError while printing", () => {
 // Prints read back as a browser reads them: with scripting on, as `grammar`
 // parses the source it prints, and in the fragment context it was parsed in.
 describe("SourceProcessor — printing what re-parses to the same tree", () => {
+	it("lays out streamed and composed children and respects replaced text", () => {
+		const {
+			SourceProcessor: Processor
+		} = require("../../../lib/util/SourceProcessor");
+		const { group, line } = require("../../../lib/util/printDoc");
+		const { printer } = htmlSyntax.printer;
+		const source = fixture(
+			"html",
+			"parse-html-source-processor-walks-template-content-as-a-document-fragment"
+		);
+		let replace = false;
+		const processor = new Processor(
+			htmlSyntax.parser.grammar,
+			(path, writer) => {
+				const text = printer(path, writer);
+				if (path.type() !== NodeType.Text) return text;
+				writer.printedDocument(
+					path.node,
+					text,
+					group(["first", line, "second"])
+				);
+				return replace ? "replaced" : text;
+			},
+			undefined,
+			A
+		);
+		expect(processor.process(source, { mode: "beautify" }).code).toContain(
+			"first second"
+		);
+		expect(
+			processor.process(source, { mode: "beautify", printWidth: 13 }).code
+		).toContain("first\n    second");
+		const streamed = fixture(
+			"html",
+			"source-processor-beautifying-should-beautify-an-implied-paragraph"
+		);
+		expect(processor.process(streamed, { mode: "beautify" }).code).toContain(
+			"first second"
+		);
+		replace = true;
+		expect(processor.process(source, { mode: "beautify" }).code).toContain(
+			"replaced"
+		);
+	});
+
 	describe("a fragment", () => {});
 });
 
