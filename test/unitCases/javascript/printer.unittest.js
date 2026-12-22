@@ -635,6 +635,258 @@ const decodeLine = (mappings) => {
 };
 
 
+describe("numeric results of retained helpers", () => {
+	it("should shorten comparisons without removing the retained helper call", () => {
+		const source = fixture(
+			"javascript",
+			"minify-numeric-helper-call-comparison"
+		);
+		const options = {
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			module: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 1034);
+		expect(normalized).toContain("charat(value,14)==45");
+		expect(
+			minifyOnePass(source, {
+				...options,
+				source: "numeric.js",
+				content: source
+			}).code
+		).toBe(code);
+	});
+
+	it.each([
+		[
+			"minify-number-return-call-coercion-order",
+			"true get,convert,right\ntrue default,right\nTypeError bigint\nTypeError symbol"
+		],
+		[
+			"minify-number-return-call-type-boundaries",
+			"plus false\nbigint false\nfallthrough false\nread-nan\nread-nan\nnan false true\nread-zero\nread-zero\nzero true true\narrow true"
+		],
+		[
+			"minify-number-return-call-callee-boundaries",
+			"mutable false\neval false\ncallee\ncall\nmember false"
+		],
+		[
+			"minify-number-return-call-frame-boundaries",
+			"new false\nasync false\ngenerator false\nnumber true"
+		]
+	])("should preserve numeric return boundaries in %s", (name, expected) => {
+		const source = fixture("javascript", name);
+		expect(runProgram(source)).toBe(expected);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: { inline: false, collapse_vars: false, reduce_funcs: false },
+				mangle,
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "numbers.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should respect comparison option boundaries for retained numeric calls", () => {
+		const source = fixture(
+			"javascript",
+			"minify-number-return-call-frame-boundaries"
+		);
+		for (const compress of [
+			{ defaults: false },
+			{ defaults: false, comparisons: false },
+			{ comparisons: false }
+		]) {
+			const { code } = minifyOnePass(source, {
+				compress: {
+					inline: false,
+					reduce_funcs: false,
+					collapse_vars: false,
+					...compress
+				},
+				mangle: false,
+				ecma: 2020
+			});
+			expect(code).toMatch(/numeric\(["`]0["`]\)===0/);
+			expect(runProgram(code)).toBe(runProgram(source));
+		}
+	});
+
+	it("should reset numeric return facts between identical call positions", () => {
+		const fs = require("fs");
+		const path = require("path");
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const processor = new SourceProcessor();
+		for (const file of [
+			"reuse-number.js",
+			"reuse-string.js",
+			"reuse-number.js"
+		]) {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../../fixtures/javascript/minify-number-return-call-callee-boundaries",
+					file
+				),
+				"utf8"
+			);
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				compress: { inline: false, reduce_vars: false, reduce_funcs: false },
+				mangle: false
+			};
+			const { code } = processor.process(source, options);
+			/** @type {boolean[]} */
+			const results = [];
+			vm.runInNewContext(code, {
+				input: () => "1",
+				console: {
+					log: /** @type {(value: boolean) => number} */ (
+						(value) => results.push(value)
+					)
+				}
+			});
+			expect(results).toEqual([false]);
+			expect(
+				processor.process(source, { ...options, source: file, content: source })
+					.code
+			).toBe(code);
+		}
+	});
+
+	it("should preserve externally replaceable script callees", () => {
+		const source = require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/minify-number-return-call-callee-boundaries/public.js"
+			),
+			"utf8"
+		);
+		const { code } = minifyOnePass(source, {
+			sourceType: "script",
+			module: false,
+			compress: { inline: false, reduce_funcs: false, toplevel: false },
+			mangle: false
+		});
+		/** @type {boolean[]} */
+		const results = [];
+		/** @type {{ replaceable: (value: number) => number | string, replace: () => void, console: { log: (value: boolean) => void } }} */
+		const context = {
+			replaceable: (value) => value,
+			replace: () => {
+				context.replaceable = () => "0";
+			},
+			console: {
+				log: (value) => {
+					results.push(value);
+				}
+			}
+		};
+		vm.runInNewContext(code, context);
+		expect(results).toEqual([false]);
+	});
+
+	it("should preserve optional calls", () => {
+		if (!supportsOptionalChaining()) return;
+		const source = require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/minify-number-return-call-callee-boundaries/optional.js"
+			),
+			"utf8"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { inline: false },
+			mangle: false,
+			ecma: 2020
+		});
+		expect(runProgram(code)).toBe("optional false");
+	});
+
+	it("should retain dynamic callee lookup in a with body", () => {
+		const source = require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/minify-number-return-call-callee-boundaries/with.js"
+			),
+			"utf8"
+		);
+		const { code } = minifyOnePass(source, {
+			sourceType: "script",
+			module: false,
+			compress: { inline: false, reduce_funcs: false },
+			mangle: true
+		});
+		expect(runProgram(source)).toBe("false");
+		expect(runProgram(code)).toBe("false");
+	});
+
+	it("should retain NaN and signed-zero comparisons across unknown arguments", () => {
+		const source = require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/minify-number-return-call-callee-boundaries/nan.js"
+			),
+			"utf8"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { inline: false, reduce_funcs: false, reduce_vars: false },
+			mangle: false
+		});
+		for (const value of [NaN, -0, 0, Infinity]) {
+			/** @type {boolean[]} */
+			const results = [];
+			vm.runInNewContext(code, {
+				input: () => value,
+				console: {
+					log: /** @type {(...values: boolean[]) => number} */ (
+						(...values) => results.push(...values)
+					)
+				}
+			});
+			expect(results).toEqual([value === 0, value !== 0]);
+		}
+	});
+
+	it("should map the literal after a shortened numeric-call comparison", () => {
+		const source = require("fs").readFileSync(
+			require("path").join(
+				__dirname,
+				"../../fixtures/javascript/minify-number-return-call-callee-boundaries/reuse-number.js"
+			),
+			"utf8"
+		);
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const mapped = new SourceProcessor().process(source, {
+			mode: "minify",
+			compress: { inline: false, reduce_vars: false, reduce_funcs: false },
+			mangle: false,
+			source: "numeric.js",
+			content: source
+		});
+		if (mapped.map === undefined) throw Error("missing numeric helper map");
+		expect(mapped.code).toContain("==10");
+		const before = source.slice(0, source.indexOf("10")).split("\n");
+		expect(
+			decodeLine(mapped.map.mappings).get(mapped.code.indexOf("==10") + 2)
+		).toEqual([before.length - 1, before[before.length - 1].length]);
+	});
+});
+
 describe("call prefixes in retained guards", () => {
 	it("should join a call into the next call test without moving block functions", () => {
 		const source = fixture("javascript", "minify-call-prefix-guard");
@@ -4755,5 +5007,169 @@ describe("module reflection during mangling alone", () => {
 				mangle: { toplevel: true }
 			}).code
 		).toContain("cache");
+	});
+});
+
+describe("disjoint string switch returns", () => {
+	it("should join initializer effects into a retained switch comparison", () => {
+		const source = fixture(
+			"javascript",
+			"minify-disjoint-string-switch-return"
+		);
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, 117);
+		expect(code.match(/return g9/g)).toHaveLength(2);
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const name of ["sideeffect", "g9"]) {
+			for (const last of [false, true]) {
+				const original = last ? source.lastIndexOf(name) : source.indexOf(name);
+				const generated = last ? code.lastIndexOf(name) : code.indexOf(name);
+				expect(segments.get(generated)).toEqual([
+					source.slice(0, original).split("\n").length - 1,
+					original - source.lastIndexOf("\n", original) - 1
+				]);
+			}
+		}
+		for (const name of ["g1", "g2"]) {
+			const original = source.lastIndexOf(name);
+			expect(segments.get(code.lastIndexOf(name))).toEqual([
+				source.slice(0, original).split("\n").length - 1,
+				original - source.lastIndexOf("\n", original) - 1
+			]);
+		}
+	});
+
+	it("should keep initializer and coercion order around retained declarators", () => {
+		const source = fixture("javascript", "minify-var-effect-switch-prefix");
+		const expected = "first effect,left,right\nsecond left,right,effect";
+		expect(runProgram(source)).toBe(expected);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: { inline: false, reduce_funcs: false },
+				mangle,
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "switch.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should preserve throws, lexical boundaries and dangling else ownership", () => {
+		const source = require("fs").readFileSync(
+			require.resolve("../../fixtures/javascript/minify-var-effect-switch-prefix/boundaries.js"),
+			"utf8"
+		);
+		const expected =
+			"after:effect,convert\nTypeError:effect\nTypeError:effect\nelse:\nafter:effect\nelse:\nafter:effect\nlexical:effect\nmultiple:effect,effect";
+		expect(runProgram(source)).toBe(expected);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: { inline: false, reduce_funcs: false },
+				mangle,
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(code).toMatch(/function converted\([^)]*\)\{if\(effect\(\),/);
+			expect(runProgram(code)).toBe(expected);
+			expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "switch.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should reset initializer offsets before printing a live binding at the same position", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const processor = new SourceProcessor();
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		for (const file of [
+			"reuse-unused.js",
+			"reuse-live.js",
+			"reuse-unused.js"
+		]) {
+			const source = require("fs").readFileSync(
+				require.resolve(
+					`../../fixtures/javascript/minify-var-effect-switch-prefix/${file}`
+				),
+				"utf8"
+			);
+			const { code } = processor.process(source, {
+				mode: "minify",
+				...options
+			});
+			expect(code).toBe(minifyOnePass(source, options).code);
+			if (file === "reuse-unused.js") expect(code).toContain("if(effect(),");
+		}
+	});
+
+	it("should preserve conversions, case tests, declarations and matching cases", () => {
+		const source = fixture(
+			"javascript",
+			"minify-disjoint-string-switch-effects"
+		);
+		const expected =
+			"after convert\nTypeError\nTypeError\nmatch\nconvert,test\ndefault\nundefined\nnumber\nlabel\ncomment";
+		expect(runProgram(source)).toBe(expected);
+		for (const mangle of [false, true]) {
+			const options = {
+				compress: { inline: false, reduce_funcs: false },
+				mangle,
+				ecma: 2020
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(code).toContain("keep unreachable");
+			expect(runProgram(minifyOnePass(code, options).code)).toBe(expected);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "switch.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should respect dead-code option boundaries", () => {
+		const source = fixture(
+			"javascript",
+			"minify-disjoint-string-switch-return"
+		);
+		for (const compress of [
+			false,
+			{ defaults: false },
+			{ dead_code: false },
+			{ deadCode: false },
+			{ switches: false }
+		]) {
+			const { code } = minifyOnePass(source, { compress, mangle: false });
+			expect(code).toContain("return g9");
+		}
 	});
 });

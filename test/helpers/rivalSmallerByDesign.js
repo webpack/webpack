@@ -203,8 +203,7 @@ const BY_DESIGN = [
 			"terser compress: async/for_await_of",
 			"terser compress: async/for_await_of_2",
 			"terser compress: collapse_vars/collapse_vars_side_effects_2",
-			"terser compress: reduce_vars/issue_3140_1",
-			"terser compress: collapse_vars/collapse_vars_switch"
+			"terser compress: reduce_vars/issue_3140_1"
 		]
 	],
 	[
@@ -240,7 +239,6 @@ const BY_DESIGN = [
 			"terser compress: drop-unused/issue_3192",
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/issues/stylis/1/input.js",
-			"swc minifier: fixture/issues/stylis/2/input.js",
 			"swc minifier: pass-default/math-constant-folding/1/input.js",
 			"terser compress: collapse_vars/issue_2858",
 			"terser compress: properties/dot_properties_es5",
