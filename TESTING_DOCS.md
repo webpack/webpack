@@ -331,6 +331,8 @@ fixture whose dependencies do not depend on build history. Keep runtime assertio
 `test.config.js`. See [the watch dependency fixture](./test/watchCases/cache/watch-dependencies/)
 for examples.
 
+A watch rebuild either reuses the previous module graph or logs why it rebuilt it. Pin that per step with `moduleGraphReuse` in `test.config.js`: `{ 1: true, 2: "a file was removed" }` requires a reused graph in step 1 and that fallback reason in step 2. A step the watcher split across two builds is not checked. Run with `WATCH_GRAPH_REUSE_REPORT=<file>` to append every build's outcome to that file and see which fallback reasons the suite reaches. A case applying each step as an HMR update to one runtime takes its `test.config.js` from `test/helpers/hmrWatchTestConfig` ([example](./test/watchCases/cache/incremental-hmr-edits/)).
+
 **Snapshot printed code; assert everything else.** When the thing tested _is_ generated output — bundles, minified CSS/HTML, serialized ASTs, stats text — use `toMatchSnapshot()`, not `expect(...).toBe(...)` on fragments (which pins one substring and ignores every other byte). For behavior, invariants, equivalences and error paths use explicit `expect`s; a snapshot there only records what happened to be true. Never snapshot a value some machine can't produce (a snapshot skipped without an optional browser or native binary is reported obsolete and fails the run there), and keep control characters out of snapshots (one NUL makes git treat the file as binary and hide its diff).
 
 ## Example Test Case Structure
