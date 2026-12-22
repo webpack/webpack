@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "===void 0||!",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a negated pair of null checks prints apart, as `===null||===void 0`, which a second pass joins as `==null`"
+	}
+]
