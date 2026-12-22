@@ -16,9 +16,126 @@
 const fs = require("fs");
 const path = require("path");
 const prettier = require("prettier");
-const ts = require("typescript");
+const {
+	InternalSymbolName,
+	ModifierFlags,
+	NodeFlags,
+	SyntaxKind,
+	getJSDocCommentsAndTags,
+	getJSDocTags,
+	getTextOfJSDocComment
+} = require("typescript7/ast");
+const is = require("typescript7/ast/is");
+const {
+	getCombinedModifierFlags,
+	unescapeLeadingUnderscores
+} = require("typescript7/ast/utils");
+const {
+	API,
+	ElementFlags,
+	ObjectFlags,
+	Signature,
+	SymbolFlags,
+	TypeFlags
+} = require("typescript7/sync");
 const argv = require("./argv");
-const createTypeScriptProgram = require("./typescript-program");
+const { openTypeScript7Projects } = require("./typescript-program");
+
+/** @import * as ts from "typescript7/ast" */
+/** @import * as sync from "typescript7/sync" */
+
+/** @type {sync.Project | undefined} */
+let openProject;
+/** @type {sync.Checker | undefined} */
+let openChecker;
+
+/**
+ * @template {ts.Node} T
+ * @param {sync.NodeHandle<T> | undefined} handle a node the checker names
+ * @returns {T | undefined} the node, read from the open project
+ */
+const resolveNode = (handle) => handle && handle.resolve(openProject);
+
+/**
+ * @param {sync.Symbol} symbol the symbol to look up
+ * @returns {ts.Declaration[]} every node declaring it
+ */
+const getDeclarations = (symbol) => {
+	/** @type {ts.Declaration[]} */
+	const declarations = [];
+	for (const handle of symbol.declarations) {
+		const node = resolveNode(handle);
+		if (node) declarations.push(node);
+	}
+	return declarations;
+};
+
+// The type an export of the entry file names, which the checker gives the
+// declared type of the symbol without
+/** @type {Map<sync.Type, sync.Symbol>} */
+const exportAliasSymbols = new Map();
+
+/**
+ * @param {sync.Type} type the type
+ * @returns {sync.Symbol | undefined} the alias it was named by
+ */
+const getAliasSymbol = (type) =>
+	exportAliasSymbols.get(type) || type.getAliasSymbol();
+
+/**
+ * @param {sync.Type} type the type
+ * @returns {readonly sync.Type[] | undefined} the arguments its alias was given
+ */
+const getAliasTypeArguments = (type) => {
+	const typeArguments = type.getAliasTypeArguments();
+	return typeArguments.length > 0 ? typeArguments : undefined;
+};
+
+/**
+ * The checker can hand back a type parameter used inside its own declaration as
+ * a copy, so two type parameters are the same when they share their symbol.
+ * @param {sync.Type} type a type
+ * @param {sync.Type} parameter a type parameter
+ * @returns {boolean} whether `type` is that type parameter
+ */
+const isSameTypeParameter = (type, parameter) =>
+	type === parameter ||
+	((type.flags & TypeFlags.TypeParameter) !== 0 &&
+		type.getSymbol() !== undefined &&
+		type.getSymbol() === parameter.getSymbol());
+
+/**
+ * @param {sync.Type} type a type
+ * @returns {readonly sync.Type[] | undefined} the type parameters a generic class or interface declares
+ */
+const getClassOrInterfaceTypeParameters = (type) => {
+	if (!type.isClassOrInterface()) return undefined;
+	const typeParameters = type.getTypeParameters();
+	return typeParameters.length > 0 ? typeParameters : undefined;
+};
+
+/**
+ * @param {sync.Type} type a type
+ * @returns {boolean} whether it is a class's instance type
+ */
+const isClassType = (type) =>
+	type.isObjectType() && (type.objectFlags & ObjectFlags.Class) !== 0;
+
+// A `typeMapping` option renames the `symbol` type wherever it is printed
+/** @type {Map<sync.Type, string>} */
+const mappedIntrinsicNames = new Map();
+
+/**
+ * @param {sync.Type} type the type
+ * @returns {string | undefined} the name of a built-in type, `error` for one the checker could not resolve
+ */
+const getIntrinsicName = (type) =>
+	mappedIntrinsicNames.get(type) ||
+	/** @type {sync.IntrinsicType} */ (type).intrinsicName;
+
+// The node a type was written as, recorded by `getTypeOfSymbol` and `parseType`
+/** @type {Map<sync.Type, ts.TypeNode>} */
+const typeNodes = new Map();
 
 /** @type {Set<string> | undefined} */
 let wellKnownSymbols;
@@ -26,7 +143,7 @@ let wellKnownSymbols;
 /**
  * Returns the `Symbol.*` keys a declaration file can name: the unique symbols
  * the `SymbolConstructor` of TypeScript's own lib declares.
- * @param {ts.TypeChecker} checker the type checker
+ * @param {sync.Checker} checker the type checker
  * @param {ts.Node} location any node of the program
  * @returns {Set<string>} their names, such as `iterator`
  */
@@ -34,12 +151,12 @@ const getWellKnownSymbols = (checker, location) => {
 	if (wellKnownSymbols) return wellKnownSymbols;
 	wellKnownSymbols = new Set();
 	const symbol = checker
-		.getSymbolsInScope(location, ts.SymbolFlags.Variable)
+		.getSymbolsInScope(location, SymbolFlags.Variable)
 		.find((s) => s.name === "Symbol");
 	if (!symbol) return wellKnownSymbols;
 	for (const property of checker.getTypeOfSymbol(symbol).getProperties()) {
 		const type = checker.getTypeOfSymbol(property);
-		if (type.flags & ts.TypeFlags.UniqueESSymbol) {
+		if (type.flags & TypeFlags.UniqueESSymbol) {
 			wellKnownSymbols.add(property.name);
 		}
 	}
@@ -101,38 +218,28 @@ const declaringModules = () => {
 let exitCode = 0;
 let hasUnresolvableTypes = false;
 
-// The checker hands back nodes carrying more than the public typings admit.
-/** @typedef {ts.Symbol & { parent?: SymbolWithParent }} SymbolWithParent */
-/** @typedef {ts.Type & { intrinsicName?: string }} TypeWithIntrinsicName */
 /** @typedef {ts.Declaration & { expression?: ts.Node }} DeclarationWithExpression */
-/** @typedef {ts.Declaration & { symbol: ts.Symbol }} DeclarationWithSymbol the symbol the binder gave it */
-/** @typedef {ts.Type & { _typeNode?: ts.TypeNode }} TypeWithTypeNode the node it was written as, recorded by `getTypeOfSymbol` and `parseType` */
-/** @typedef {ts.SourceFile & { symbol?: ts.Symbol, locals: ts.SymbolTable, externalModuleIndicator?: ts.Node | true, commonJsModuleIndicator?: ts.Node }} BoundSourceFile a module has a `symbol`, a script declares its globals in `locals` */
-/** @typedef {typeof ts & { signatureHasRestParameter: (signature: ts.Signature) => boolean }} TypeScriptInternals */
 /** @typedef {{ types?: string }} PackageJson the fields of a dependency's `package.json` read here */
 
 const AnonymousType = "__Type";
 
 /** @type {Record<number, string>} */
 const SYNTAX_KIND_TO_NAME = {
-	[ts.SyntaxKind.ObjectLiteralExpression]: "Object",
-	[ts.SyntaxKind.TypeLiteral]: "TypeLiteral",
-	[ts.SyntaxKind.SourceFile]: "Module",
-	[ts.SyntaxKind.JSDocTypedefTag]: "Object",
-	[ts.SyntaxKind.JSDocTypeLiteral]: "Object",
-	[ts.SyntaxKind.TypeAliasDeclaration]: "Alias",
-	[ts.SyntaxKind.FunctionDeclaration]: "Function",
-	[ts.SyntaxKind.FunctionExpression]: "Function",
-	[ts.SyntaxKind.ArrowFunction]: "Function",
-	[ts.SyntaxKind.FunctionType]: "Function",
-	[ts.SyntaxKind.JSDocSignature]: "Function",
-	[ts.SyntaxKind.JSDocCallbackTag]: "Function",
-	[ts.SyntaxKind.MethodDeclaration]: "Method",
-	[ts.SyntaxKind.MethodSignature]: "Method",
-	[ts.SyntaxKind.EnumDeclaration]: "Enum",
-	[ts.SyntaxKind.ClassDeclaration]: "Class",
-	[ts.SyntaxKind.ClassExpression]: "Class",
-	[ts.SyntaxKind.InterfaceDeclaration]: "Interface"
+	[SyntaxKind.ObjectLiteralExpression]: "Object",
+	[SyntaxKind.TypeLiteral]: "TypeLiteral",
+	[SyntaxKind.SourceFile]: "Module",
+	[SyntaxKind.JSTypeAliasDeclaration]: "Object",
+	[SyntaxKind.TypeAliasDeclaration]: "Alias",
+	[SyntaxKind.FunctionDeclaration]: "Function",
+	[SyntaxKind.FunctionExpression]: "Function",
+	[SyntaxKind.ArrowFunction]: "Function",
+	[SyntaxKind.FunctionType]: "Function",
+	[SyntaxKind.MethodDeclaration]: "Method",
+	[SyntaxKind.MethodSignature]: "Method",
+	[SyntaxKind.EnumDeclaration]: "Enum",
+	[SyntaxKind.ClassDeclaration]: "Class",
+	[SyntaxKind.ClassExpression]: "Class",
+	[SyntaxKind.InterfaceDeclaration]: "Interface"
 };
 
 const IDENTIFIER_NAME_REPLACE_REGEX = /^([^a-zA-Z$_])/;
@@ -184,7 +291,7 @@ const flatten = (iterable) => {
  */
 const quoteMeta = (str) => str.replace(/[-[\]\\/{}()*+?.^$|]/g, "\\$&");
 
-/** @typedef {string | number | boolean | ts.Type | undefined} HashPart */
+/** @typedef {string | number | boolean | sync.Type | undefined} HashPart */
 /** @typedef {HashPart | MergedType} TupleElement */
 
 /**
@@ -195,19 +302,27 @@ const quoteMeta = (str) => str.replace(/[-[\]\\/{}()*+?.^$|]/g, "\\$&");
 const tupleElements = new Map();
 
 /**
+ * @param {TupleElement} element a tuple element
+ * @returns {number} its number, the same for the same element
+ */
+const tupleElementId = (element) => {
+	let id = tupleElements.get(element);
+	if (id === undefined) {
+		id = tupleElements.size;
+		tupleElements.set(element, id);
+	}
+	return id;
+};
+
+/**
  * @param {TupleElement[]} tuple the key tuple
  * @returns {string} a key equal for equal elements in equal order
  */
 const tupleKey = (tuple) => {
 	let key = "";
 	for (const element of tuple) {
-		let id = tupleElements.get(element);
-		if (id === undefined) {
-			id = tupleElements.size;
-			tupleElements.set(element, id);
-		}
 		// An id holds no comma, so no two tuples share a key
-		key += `${id},`;
+		key += `${tupleElementId(element)},`;
 	}
 	return key;
 };
@@ -264,49 +379,73 @@ class TupleMap {
 	}
 }
 
-/** @typedef {{ name: string, optional: boolean, spread: boolean, documentation: string, type: ts.Type }} ParsedParameter */
-/** @typedef {{ documentation: string, typeParameters?: readonly ts.Type[], args: ParsedParameter[], thisType?: ts.Type, returnType: ts.Type, abstract: boolean }} ParsedSignature */
+/** @typedef {{ name: string, optional: boolean, spread: boolean, documentation: string, type: sync.Type }} ParsedParameter */
+/** @typedef {{ documentation: string, typeParameters?: readonly sync.Type[], args: ParsedParameter[], thisType?: sync.Type, returnType: sync.Type, abstract: boolean }} ParsedSignature */
 /** @typedef {string[]} SymbolName */
-/** @typedef {Map<string, { type: ts.Type, method: boolean, optional: boolean, readonly: boolean, getter: boolean, documentation: string }>} PropertiesMap */
+/** @typedef {Map<string, { type: sync.Type, method: boolean, optional: boolean, readonly: boolean, getter: boolean, documentation: string }>} PropertiesMap */
 
 /** @typedef {{ type: "primitive", name: string }} ParsedPrimitiveType */
-/** @typedef {{ type: "typeParameter", name: string, constraint?: ts.Type, defaultValue?: ts.Type }} ParsedTypeParameterType */
-/** @typedef {{ type: "tuple", typeArguments: readonly ts.Type[] }} ParsedTupleType */
-/** @typedef {{ type: "interface", symbolName: SymbolName, subtype: "class" | "module" | "literal" | undefined, properties: PropertiesMap, constructors: ParsedSignature[], calls: ParsedSignature[], numberIndex?: ts.Type, stringIndex?: ts.Type, typeParameters?: readonly ts.Type[], baseTypes: readonly ts.Type[], documentation: string, augmentable?: boolean }} ParsedInterfaceType */
-/** @typedef {{ type: "class" | "typeof class", symbolName: SymbolName, properties: PropertiesMap, staticProperties: PropertiesMap, constructors: ParsedSignature[], numberIndex?: ts.Type, stringIndex?: ts.Type, typeParameters?: readonly ts.Type[], baseType: ts.Type, correspondingType: ts.Type | undefined, documentation: string }} MergedClassType */
+/** @typedef {{ type: "typeParameter", name: string, constraint?: sync.Type, defaultValue?: sync.Type }} ParsedTypeParameterType */
+/** @typedef {{ type: "tuple", typeArguments: readonly sync.Type[] }} ParsedTupleType */
+/** @typedef {{ type: "interface", symbolName: SymbolName, subtype: "class" | "module" | "literal" | undefined, properties: PropertiesMap, constructors: ParsedSignature[], calls: ParsedSignature[], numberIndex?: sync.Type, stringIndex?: sync.Type, typeParameters?: readonly sync.Type[], baseTypes: readonly sync.Type[], documentation: string, augmentable?: boolean }} ParsedInterfaceType */
+/** @typedef {{ type: "class" | "typeof class", symbolName: SymbolName, properties: PropertiesMap, staticProperties: PropertiesMap, constructors: ParsedSignature[], numberIndex?: sync.Type, stringIndex?: sync.Type, typeParameters?: readonly sync.Type[], baseType: sync.Type, correspondingType: sync.Type | undefined, documentation: string }} MergedClassType */
 /** @typedef {{ type: "namespace", symbolName: SymbolName, calls: ParsedSignature[], exports: PropertiesMap }} MergedNamespaceType */
-/** @typedef {{ type: "reference", target: ts.Type, typeArguments: readonly ts.Type[], typeArgumentsWithoutDefaults: readonly ts.Type[] }} ParsedReferenceType */
-/** @typedef {{ type: "union", symbolName: SymbolName, types: ts.Type[], typeParameters?: readonly ts.Type[] }} ParsedUnionType */
-/** @typedef {{ type: "intersection", symbolName: SymbolName, types: ts.Type[], typeParameters?: readonly ts.Type[] }} ParsedIntersectionType */
-/** @typedef {{ type: "index", symbolName: SymbolName, objectType: ts.Type, indexType: ts.Type }} ParsedIndexType */
-/** @typedef {{ type: "template", texts: readonly string[], types: readonly ts.Type[] }} ParsedTemplateType */
+/** @typedef {{ type: "reference", target: sync.Type, typeArguments: readonly sync.Type[], typeArgumentsWithoutDefaults: readonly sync.Type[] }} ParsedReferenceType */
+/** @typedef {{ type: "union", symbolName: SymbolName, types: sync.Type[], typeParameters?: readonly sync.Type[] }} ParsedUnionType */
+/** @typedef {{ type: "intersection", symbolName: SymbolName, types: sync.Type[], typeParameters?: readonly sync.Type[] }} ParsedIntersectionType */
+/** @typedef {{ type: "index", symbolName: SymbolName, objectType: sync.Type, indexType: sync.Type }} ParsedIndexType */
+/** @typedef {{ type: "template", texts: readonly string[], types: readonly sync.Type[] }} ParsedTemplateType */
 /** @typedef {{ type: "import", symbolName: SymbolName, exportName: string, from: string, isValue: boolean }} ParsedImportType */
 /** @typedef {{ type: "symbol", symbolName: SymbolName }} ParsedSymbolType */
-/** @typedef {{ type: "keyof", target: ts.Type }} ParsedKeyofType */
-/** @typedef {{ type: "conditional", symbolName: SymbolName, checkType: ts.Type, extendsType: ts.Type, trueType: ts.Type, falseType: ts.Type, typeParameters?: readonly ts.Type[] }} ParsedConditionalType */
+/** @typedef {{ type: "keyof", target: sync.Type }} ParsedKeyofType */
+/** @typedef {{ type: "conditional", symbolName: SymbolName, checkType: sync.Type, extendsType: sync.Type, trueType: sync.Type, falseType: sync.Type, typeParameters?: readonly sync.Type[] }} ParsedConditionalType */
 /** @typedef {ParsedPrimitiveType | ParsedTypeParameterType | ParsedTupleType | ParsedInterfaceType | ParsedReferenceType | ParsedUnionType | ParsedIntersectionType | ParsedIndexType | ParsedTemplateType | ParsedImportType | ParsedSymbolType | ParsedConditionalType | ParsedKeyofType} ParsedType */
 /** @typedef {ParsedType | MergedClassType | MergedNamespaceType} MergedType */
 
 /**
  * @param {ts.SourceFile | undefined} source the file to test
+ * @returns {sync.Symbol | undefined} its module's symbol, none for a script
+ */
+const getModuleSymbol = (source) =>
+	source && /** @type {sync.Checker} */ (openChecker).getSymbolOfNode(source);
+
+/**
+ * @param {ts.SourceFile | undefined} source the file to test
  * @returns {boolean} true when the file is a module
  */
-const isSourceFileModule = (source) => {
-	const bound = /** @type {BoundSourceFile | undefined} */ (source);
-	return Boolean(
-		bound && (bound.externalModuleIndicator || bound.commonJsModuleIndicator)
-	);
+const isSourceFileModule = (source) => Boolean(getModuleSymbol(source));
+
+/**
+ * @param {ts.SourceFile} source a script, which declares into the global scope
+ * @returns {Set<sync.Symbol>} the symbols its statements declare there
+ */
+const getScriptDeclarations = (source) => {
+	const checker = /** @type {sync.Checker} */ (openChecker);
+	/** @type {Set<sync.Symbol>} */
+	const symbols = new Set();
+	for (const statement of source.statements) {
+		const declarations = is.isVariableStatement(statement)
+			? statement.declarationList.declarations
+			: [statement];
+		for (const declaration of declarations) {
+			const symbol = checker.getSymbolOfNode(declaration);
+			if (symbol) symbols.add(symbol);
+		}
+	}
+	return symbols;
 };
 
 /**
- * @param {SymbolWithParent} symbol the symbol to name
+ * @param {sync.Symbol} symbol the symbol to name
  * @returns {string} the symbol's name, prefixed by every enclosing one
  */
 const getFullEscapedName = (symbol) => {
 	let current = symbol;
-	let name = current.escapedName.toString();
-	while (current.parent) {
-		current = current.parent;
+	/** @type {string} */
+	let name = current.escapedName;
+	let parent = current.getParent();
+	while (parent) {
+		current = parent;
 		if (
 			current.escapedName === undefined ||
 			current.escapedName === "__global"
@@ -314,21 +453,20 @@ const getFullEscapedName = (symbol) => {
 			break;
 		}
 		name = `${current.escapedName}.${name}`;
+		parent = current.getParent();
 	}
 	return name;
 };
 
 /**
- * @param {ts.Symbol} symbol symbol
+ * @param {sync.Symbol} symbol symbol
  * @returns {string} location of the symbol for error messages
  */
 const getSymbolLocation = (symbol) => {
-	const decls = symbol.getDeclarations();
-	const decl = decls && decls[0];
+	const decl = getDeclarations(symbol)[0];
 	if (!decl) return "<unknown location>";
 	const source = decl.getSourceFile();
-	const { line, character } = ts.getLineAndCharacterOfPosition(
-		source,
+	const { line, character } = source.getLineAndCharacterOfPosition(
 		decl.getStart()
 	);
 	return `${source.fileName} (${line + 1},${character + 1})`;
@@ -358,7 +496,7 @@ const isNodeModulesSource = (sourceFile) =>
 	sourceFile.fileName.slice(ROOT_PATH.length + 1).startsWith("node_modules/");
 
 /**
- * @param {ts.Program} program the program the file was read into
+ * @param {sync.Program} program the program the file was read into
  * @param {ts.SourceFile} sourceFile the file to look up
  * @returns {ts.SourceFile | undefined} the package's own type declarations
  */
@@ -615,91 +753,105 @@ const FORWARDED_TAG_REGEXP = new RegExp(
 );
 
 /**
- * @param {ts.Symbol | undefined} symbol the symbol to look up
+ * @param {sync.Symbol | undefined} symbol the symbol to look up
  * @returns {ts.Declaration | undefined} the declaration it was declared by
  */
 const getDeclaration = (symbol) => {
 	if (!symbol) return undefined;
-	/** @type {ts.Declaration | undefined} */
-	let decl;
-	if (symbol.valueDeclaration) {
-		decl = symbol.valueDeclaration;
-	} else {
-		const decls = symbol.getDeclarations();
-		if (decls) decl = decls[0];
+	const decl =
+		resolveNode(symbol.valueDeclaration) || getDeclarations(symbol)[0];
+	// An object type a typedef or type alias names is declared by that alias
+	if (
+		decl &&
+		symbol.name === InternalSymbolName.Type &&
+		decl.parent &&
+		is.isTypeAliasDeclaration(decl.parent)
+	) {
+		return decl.parent;
 	}
-	if (decl) {
-		const symbol = /** @type {DeclarationWithSymbol} */ (decl).symbol;
-		if (symbol && symbol.name === ts.InternalSymbolName.Type && decl.parent) {
-			const parent = decl.parent;
-			if (parent.kind === ts.SyntaxKind.TypeAliasDeclaration) {
-				decl = /** @type {ts.Declaration} */ (parent);
-			}
-			if (
-				parent.kind === ts.SyntaxKind.JSDocTypeExpression &&
-				parent.parent &&
-				parent.parent.kind === ts.SyntaxKind.JSDocTypedefTag
-			) {
-				decl = /** @type {ts.Declaration} */ (parent.parent);
-			}
+	return decl;
+};
+
+/**
+ * `Class.member = function …` declares a method, though the checker flags it a
+ * property as it does any other value assigned there.
+ * @param {ts.Declaration | undefined} decl a member's declaration
+ * @returns {boolean} whether it assigns a function to a member of a class or namespace
+ */
+const isAssignedFunction = (decl) => {
+	if (!decl || !is.isBinaryExpression(decl)) return false;
+	const { left } = decl;
+	let { right } = decl;
+	while (is.isParenthesizedExpression(right)) right = right.expression;
+	return (
+		is.isPropertyAccessExpression(left) &&
+		left.expression.kind !== SyntaxKind.ThisKeyword &&
+		(is.isFunctionExpression(right) || is.isArrowFunction(right))
+	);
+};
+
+/**
+ * The node a JavaScript parameter's `@param` tag writes its type as. The type
+ * TypeScript reads stands for it, unless the tag wraps that type in a form only
+ * JSDoc has, such as `{T=}`, which is then kept.
+ * @param {ts.ParameterDeclaration} decl a parameter typed by JSDoc
+ * @param {ts.TypeNode} written the type TypeScript reads from its tag
+ * @returns {ts.TypeNode | undefined} the node, none without a typed tag
+ */
+const getParameterTypeNode = (decl, written) => {
+	/** @type {ts.TypeNode | undefined} */
+	let tagged;
+	for (const tag of getJSDocTags(decl)) {
+		if (
+			is.isJSDocParameterTag(tag) &&
+			tag.typeExpression &&
+			is.isJSDocTypeExpression(tag.typeExpression)
+		) {
+			tagged = tag.typeExpression.type;
 		}
 	}
-
-	return decl;
+	if (!tagged) return undefined;
+	return tagged.kind === written.kind ? written : tagged;
 };
 
 /**
  * An alias whose typedef carries `@internal` is written as `any`, so a module
  * can type its internals precisely without publishing those types.
- * @param {ts.Symbol} symbol the alias symbol
+ * @param {sync.Symbol} symbol the alias symbol
  * @returns {boolean} whether its declaration is tagged `@internal`
  */
 const isInternalAlias = (symbol) => {
 	const decl = getDeclaration(symbol);
 	if (!decl) return false;
-	const tags =
-		ts.isJSDocTypedefTag(decl) && ts.isJSDoc(decl.parent)
-			? decl.parent.tags || []
-			: ts.getJSDocTags(decl);
-	return tags.some((tag) => tag.tagName.text === "internal");
+	return getJSDocTags(decl).some((tag) => tag.tagName.text === "internal");
 };
 
 /**
  * A type whose typedef carries `@augmentable` is declared as an exported
  * interface of the entry namespace, so users can extend it by declaration merging.
- * @param {ts.Symbol | undefined} symbol the type's symbol or alias symbol
+ * @param {sync.Symbol | undefined} symbol the type's symbol or alias symbol
  * @returns {boolean} whether its declaring JSDoc block is tagged `@augmentable`
  */
 const isAugmentable = (symbol) => {
 	const decl = getDeclaration(symbol);
 	if (!decl) return false;
-	// a typedef's tag is in its JSDoc block, an interface's on the interface
-	const block = ts.findAncestor(decl, ts.isJSDoc);
-	const tags = block ? block.tags || [] : ts.getJSDocTags(decl);
-	return tags.some((tag) => tag.tagName.text === "augmentable");
+	return getJSDocTags(decl).some((tag) => tag.tagName.text === "augmentable");
 };
 
 /**
- * @param {ts.Symbol | undefined} symbol a type's alias symbol
+ * @param {sync.Symbol | undefined} symbol a type's alias symbol
  * @returns {ts.IndexedAccessTypeNode | undefined} the `T[keyof T]` its typedef names, `T` being augmentable
  */
 const getAugmentableIndexedAccess = (symbol) => {
 	const decl = getDeclaration(symbol);
-	if (
-		!decl ||
-		!ts.isJSDocTypedefTag(decl) ||
-		!decl.typeExpression ||
-		!ts.isJSDocTypeExpression(decl.typeExpression)
-	) {
-		return;
-	}
-	const node = decl.typeExpression.type;
-	if (!ts.isIndexedAccessTypeNode(node)) return;
+	if (!decl || decl.kind !== SyntaxKind.JSTypeAliasDeclaration) return;
+	const node = /** @type {ts.TypeAliasDeclaration} */ (decl).type;
+	if (!is.isIndexedAccessTypeNode(node)) return;
 	const { objectType, indexType } = node;
 	if (
-		!ts.isTypeReferenceNode(objectType) ||
-		!ts.isTypeOperatorNode(indexType) ||
-		indexType.operator !== ts.SyntaxKind.KeyOfKeyword
+		!is.isTypeReferenceNode(objectType) ||
+		!is.isTypeOperatorNode(indexType) ||
+		indexType.operator !== SyntaxKind.KeyOfKeyword
 	) {
 		return;
 	}
@@ -707,21 +859,23 @@ const getAugmentableIndexedAccess = (symbol) => {
 };
 
 /**
- * @param {ts.Type} type a member of a union as written
+ * @param {sync.Type} type a member of a union as written
  * @returns {boolean} whether it is, or is a union naming, an alias of `T[keyof T]` over an augmentable `T`
  */
 const namesAugmentableIndex = (type) => {
-	if (getAugmentableIndexedAccess(type.aliasSymbol)) return true;
-	const { origin } = /** @type {ts.Type & { origin?: ts.UnionType }} */ (type);
+	if (getAugmentableIndexedAccess(getAliasSymbol(type))) return true;
+	const origin = type.isUnionType() ? type.getOrigin() : undefined;
 	return Boolean(
-		origin && origin.types && origin.types.some(namesAugmentableIndex)
+		origin &&
+		origin.isUnionType() &&
+		origin.getTypes().some(namesAugmentableIndex)
 	);
 };
 
 /**
- * @param {ts.TypeChecker} checker the type checker
- * @param {readonly ts.Type[] | undefined} typeParameters a signature's type parameters
- * @returns {readonly ts.Type[] | undefined} those a declaration still names, the internal ones being erased
+ * @param {sync.Checker} checker the type checker
+ * @param {readonly sync.Type[] | undefined} typeParameters a signature's type parameters
+ * @returns {readonly sync.Type[] | undefined} those a declaration still names, the internal ones being erased
  */
 const publicTypeParameters = (checker, typeParameters) => {
 	if (!typeParameters) return undefined;
@@ -732,36 +886,36 @@ const publicTypeParameters = (checker, typeParameters) => {
 };
 
 /**
- * @param {ts.TypeChecker} checker the type checker
+ * @param {sync.Checker} checker the type checker
  * @param {ts.TypeNode | undefined} node a written type
  * @returns {boolean} whether it names only `@internal` aliases, `null`, `undefined` and arrays of them
  */
 const isInternalTypeNode = (checker, node) => {
 	if (!node) return false;
 	if (
-		ts.isParenthesizedTypeNode(node) ||
-		ts.isJSDocOptionalType(node) ||
-		ts.isJSDocNullableType(node)
+		is.isParenthesizedTypeNode(node) ||
+		is.isJSDocOptionalType(node) ||
+		is.isJSDocNullableType(node)
 	) {
 		return isInternalTypeNode(checker, node.type);
 	}
-	if (ts.isArrayTypeNode(node)) {
+	if (is.isArrayTypeNode(node)) {
 		return isInternalTypeNode(checker, node.elementType);
 	}
-	if (ts.isUnionTypeNode(node)) {
+	if (is.isUnionTypeNode(node)) {
 		const named = node.types.filter(
 			(member) =>
 				!(
-					ts.isLiteralTypeNode(member) &&
-					member.literal.kind === ts.SyntaxKind.NullKeyword
-				) && member.kind !== ts.SyntaxKind.UndefinedKeyword
+					is.isLiteralTypeNode(member) &&
+					member.literal.kind === SyntaxKind.NullKeyword
+				) && member.kind !== SyntaxKind.UndefinedKeyword
 		);
 		return (
 			named.length > 0 &&
 			named.every((member) => isInternalTypeNode(checker, member))
 		);
 	}
-	if (ts.isTypeReferenceNode(node)) {
+	if (is.isTypeReferenceNode(node)) {
 		const symbol = checker.getSymbolAtLocation(node.typeName);
 		return Boolean(symbol && isInternalAlias(symbol));
 	}
@@ -769,21 +923,21 @@ const isInternalTypeNode = (checker, node) => {
 };
 
 /**
- * @param {ts.TypeChecker} checker the type checker
- * @param {ts.Type} type a type
+ * @param {sync.Checker} checker the type checker
+ * @param {sync.Type} type a type
  * @returns {boolean} whether it is a type parameter bound by an `@internal` type, which declarations drop
  */
 const isInternalTypeParameter = (checker, type) => {
-	if ((type.getFlags() & ts.TypeFlags.TypeParameter) === 0) return false;
-	const constraint = type.getConstraint();
+	if ((type.flags & TypeFlags.TypeParameter) === 0) return false;
+	const constraint = checker.getBaseConstraintOfType(type);
 	if (constraint && isInternalType(checker, constraint)) return true;
-	const decl = getDeclaration(type.symbol);
-	if (!decl || !ts.isTypeParameterDeclaration(decl)) return false;
+	const decl = getDeclaration(type.getSymbol());
+	if (!decl || !is.isTypeParameterDeclaration(decl)) return false;
 	const tag = decl.parent;
 	return isInternalTypeNode(
 		checker,
-		ts.isJSDocTemplateTag(tag) && tag.constraint
-			? tag.constraint.type
+		is.isJSDocTemplateTag(tag) && tag.constraint
+			? /** @type {ts.JSDocTypeExpression} */ (tag.constraint).type
 			: decl.constraint
 	);
 };
@@ -792,21 +946,19 @@ const isInternalTypeParameter = (checker, type) => {
  * A type parameter's constraint. `getConstraint` gives the base one, none for
  * `R extends C` where `C` has none, so `C` is then taken as declared; else its
  * constraint is kept, instantiated where the declaration is used as another.
- * @param {ts.TypeChecker} checker the type checker
- * @param {ts.Type} type a type parameter
- * @returns {ts.Type | undefined} its constraint
+ * @param {sync.Checker} checker the type checker
+ * @param {sync.Type} type a type parameter
+ * @returns {sync.Type | undefined} its constraint
  */
 const declaredConstraint = (checker, type) => {
-	const constraint = type.getConstraint();
+	const constraint = checker.getBaseConstraintOfType(type);
 	if (constraint) return constraint;
-	const decl = getDeclaration(type.symbol);
+	const decl = getDeclaration(type.getSymbol());
 	const node =
-		decl && ts.isTypeParameterDeclaration(decl)
-			? ts.getEffectiveConstraintOfTypeParameter(decl)
-			: undefined;
+		decl && is.isTypeParameterDeclaration(decl) ? decl.constraint : undefined;
 	if (node) {
 		const declared = checker.getTypeFromTypeNode(node);
-		if (declared.getFlags() & ts.TypeFlags.TypeParameter) return declared;
+		if (declared.flags & TypeFlags.TypeParameter) return declared;
 	}
 	return undefined;
 };
@@ -814,33 +966,36 @@ const declaredConstraint = (checker, type) => {
 /**
  * A dropped type parameter is written as its constraint, widened from
  * literals, so `T extends "a" | "b"` reads `string`.
- * @param {ts.TypeChecker} checker the type checker
- * @param {ts.Type} type a type parameter `isInternalTypeParameter` accepts
- * @returns {ts.Type} the type written in its place
+ * @param {sync.Checker} checker the type checker
+ * @param {sync.Type} type a type parameter `isInternalTypeParameter` accepts
+ * @returns {sync.Type} the type written in its place
  */
 const eraseTypeParameter = (checker, type) =>
 	checker.getBaseTypeOfLiteralType(
-		/** @type {ts.Type} */ (type.getConstraint())
+		/** @type {sync.Type} */ (checker.getBaseConstraintOfType(type))
 	);
 
 /**
- * @param {ts.TypeChecker} checker the type checker
- * @param {ts.Type} type a type
+ * @param {sync.Checker} checker the type checker
+ * @param {sync.Type} type a type
  * @returns {boolean} whether it is written as `any` for being internal: an `@internal` alias, a union of them with `null` or `undefined`, or a dropped type parameter whose constraint is one
  */
 const isInternalType = (checker, type) => {
-	if (type.aliasSymbol && isInternalAlias(type.aliasSymbol)) return true;
-	if ((type.getFlags() & ts.TypeFlags.TypeParameter) !== 0) {
+	const aliasSymbol = getAliasSymbol(type);
+	if (aliasSymbol && isInternalAlias(aliasSymbol)) return true;
+	if ((type.flags & TypeFlags.TypeParameter) !== 0) {
 		return (
 			isInternalTypeParameter(checker, type) &&
 			isInternalType(checker, eraseTypeParameter(checker, type))
 		);
 	}
-	if (type.isUnion()) {
-		const named = type.types.filter(
-			(member) =>
-				(member.getFlags() & (ts.TypeFlags.Null | ts.TypeFlags.Undefined)) === 0
-		);
+	if (type.isUnionType()) {
+		const named = type
+			.getTypes()
+			.filter(
+				(member) =>
+					(member.flags & (TypeFlags.Null | TypeFlags.Undefined)) === 0
+			);
 		return (
 			named.length > 0 &&
 			named.every((member) => isInternalType(checker, member))
@@ -877,26 +1032,26 @@ const readGeneratorOptions = () => {
  * Reads every type the entry file exposes, and everything those reach, into the
  * shape the passes after this one work on.
  * @param {object} context the program to read
- * @param {ts.Program} context.program the program holding the sources
- * @param {ts.TypeChecker} context.checker the program's type checker
+ * @param {sync.Program} context.program the program holding the sources
+ * @param {sync.Checker} context.checker the program's type checker
  * @param {GeneratorOptions} context.options the generator's own options
- * @returns {{ typeReferencedBy: Map<ts.Type, Set<ts.Type>>, exposedType: ts.Type | undefined, typeExports: Map<string, ts.Type>, parsedCollectedTypes: Map<ts.Type, MergedType>, typeUsedAsArgument: Set<ts.Type>, typeUsedAsBaseType: Set<ts.Type>, typeUsedAsConstructedValue: Set<ts.Type>, typeUsedAsReturnValue: Set<ts.Type>, typeUsedAsTypeArgument: Set<ts.Type> }} every type, parsed, and how each is used
+ * @returns {{ typeReferencedBy: Map<sync.Type, Set<sync.Type>>, exposedType: sync.Type | undefined, typeExports: Map<string, sync.Type>, parsedCollectedTypes: Map<sync.Type, MergedType>, typeUsedAsArgument: Set<sync.Type>, typeUsedAsBaseType: Set<sync.Type>, typeUsedAsConstructedValue: Set<sync.Type>, typeUsedAsReturnValue: Set<sync.Type>, typeUsedAsTypeArgument: Set<sync.Type> }} every type, parsed, and how each is used
  */
 const collectTypes = ({ program, checker, options }) => {
 	const exposedFiles = ["lib/index.js"];
 
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const collectedTypes = new Set();
-	/** @type {Map<ts.Type, { source: ts.SourceFile, symbol?: ts.Symbol, name?: string }>} */
+	/** @type {Map<sync.Type, { source: ts.SourceFile, symbol?: sync.Symbol, name?: string }>} */
 	const typeNameHints = new Map();
-	/** @type {Map<ts.Type, Set<ts.Type>>} */
+	/** @type {Map<sync.Type, Set<sync.Type>>} */
 	const typeReferencedBy = new Map();
 
 	/**
-	 * @param {ts.Type | undefined} from source type
-	 * @param {ts.Type} type type
+	 * @param {sync.Type | undefined} from source type
+	 * @param {sync.Type} type type
 	 * @param {ts.SourceFile=} source source file
-	 * @param {ts.Symbol=} symbol declaration symbol
+	 * @param {sync.Symbol=} symbol declaration symbol
 	 * @param {string=} name name hint
 	 * @returns {void}
 	 */
@@ -922,12 +1077,11 @@ const collectTypes = ({ program, checker, options }) => {
 
 	/**
 	 * @param {ts.SourceFile} source source file
-	 * @returns {ts.Type} the type
+	 * @returns {sync.Type} the type
 	 */
 	const getTypeOfSourceFile = (source) => {
-		const bound = /** @type {BoundSourceFile} */ (source);
-		if (bound.externalModuleIndicator || bound.commonJsModuleIndicator) {
-			const moduleSymbol = /** @type {ts.Symbol} */ (bound.symbol);
+		const moduleSymbol = getModuleSymbol(source);
+		if (moduleSymbol) {
 			return checker.getTypeOfSymbolAtLocation(moduleSymbol, source);
 		}
 		throw new Error("Not a module");
@@ -935,23 +1089,20 @@ const collectTypes = ({ program, checker, options }) => {
 
 	/**
 	 * @param {ts.SourceFile} source source file
-	 * @returns {Map<string, ts.Type>} type exports
+	 * @returns {Map<string, sync.Type>} type exports
 	 */
 	const getTypeExportsOfSourceFile = (source) => {
-		/** @type {Map<string, ts.Type>} */
+		/** @type {Map<string, sync.Type>} */
 		const map = new Map();
-		if (isSourceFileModule(source)) {
-			const moduleSymbol = /** @type {ts.Symbol} */ (
-				/** @type {BoundSourceFile} */ (source).symbol
-			);
-			if (!moduleSymbol.exports) throw new Error("Not a module namespace");
-			for (const [name, symbol] of moduleSymbol.exports) {
-				if (name === ts.InternalSymbolName.ExportEquals) continue;
-				const exportName = ts.unescapeLeadingUnderscores(name);
+		const moduleSymbol = getModuleSymbol(source);
+		if (moduleSymbol) {
+			for (const [name, symbol] of moduleSymbol.getExports()) {
+				if (name === InternalSymbolName.ExportEquals) continue;
+				const exportName = unescapeLeadingUnderscores(name);
 				if (exportName.startsWith("_")) continue;
 				const type = checker.getDeclaredTypeOfSymbol(symbol);
-				if (type.getFlags() & ts.TypeFlags.Any) continue;
-				type.aliasSymbol = symbol;
+				if (type.flags & TypeFlags.Any) continue;
+				exportAliasSymbols.set(type, symbol);
 				map.set(exportName, type);
 			}
 			return map;
@@ -960,53 +1111,50 @@ const collectTypes = ({ program, checker, options }) => {
 	};
 
 	/**
-	 * @param {ts.Symbol} symbol the symbol to resolve
+	 * Records the node a type was written as, unless the type is an instantiation of it.
+	 * @param {sync.Type} type the type
+	 * @param {ts.TypeNode} node the node it was written as
+	 */
+	const setTypeNode = (type, node) => {
+		// WHY: a parameter of an instantiated signature keeps the generic
+		// declaration, so its `Head<T>` would print in place of the `Buffer` it
+		// resolved to, and on every other place `Buffer` appears.
+		if (checker.getTypeAtLocation(node) === type) typeNodes.set(type, node);
+	};
+
+	/**
+	 * @param {sync.Symbol} symbol the symbol to resolve
 	 * @param {boolean} isValue whether the value side is wanted
 	 * @param {boolean=} reportUnresolvable whether to report a failure
-	 * @returns {ts.Type | undefined} the resolved type
+	 * @returns {sync.Type | undefined} the resolved type
 	 */
 	const getTypeOfSymbol = (symbol, isValue, reportUnresolvable = true) => {
+		/** @type {ts.Declaration | undefined} */
 		let decl;
-		/** @type {ts.Type | undefined} */
+		/** @type {sync.Type | undefined} */
 		let errorType;
 		const type = (() => {
 			let type;
 			if (!isValue) {
 				type = checker.getDeclaredTypeOfSymbol(symbol);
-				if (
-					type &&
-					/** @type {TypeWithIntrinsicName} */ (type).intrinsicName !== "error"
-				) {
+				if (type && getIntrinsicName(type) !== "error") {
 					return type;
 				}
 				errorType = errorType || type;
 			}
-			const symbolType = /** @type {ts.Symbol & { type?: ts.Type }} */ (symbol)
-				.type;
-
-			if (symbolType) return symbolType;
-			const decls = symbol.getDeclarations();
+			decl = getDeclarations(symbol)[0];
 			// A mapped type's property has no declaration to read a type at.
-			if (!decls || decls.length === 0) return checker.getTypeOfSymbol(symbol);
-			decl = decls && decls[0];
-			if (decl) {
-				type = checker.getTypeOfSymbolAtLocation(symbol, decl);
-				if (
-					type &&
-					/** @type {TypeWithIntrinsicName} */ (type).intrinsicName !== "error"
-				) {
-					return type;
-				}
-				errorType = errorType || type;
-				type = checker.getTypeAtLocation(decl);
-				if (
-					type &&
-					/** @type {TypeWithIntrinsicName} */ (type).intrinsicName !== "error"
-				) {
-					return type;
-				}
-				errorType = errorType || type;
+			if (!decl) return checker.getTypeOfSymbol(symbol);
+			type = checker.getTypeOfSymbol(symbol);
+			if (type && getIntrinsicName(type) !== "error") {
+				return type;
 			}
+			errorType = errorType || type;
+			type = checker.getTypeAtLocation(decl);
+			if (type && getIntrinsicName(type) !== "error") {
+				return type;
+			}
+			errorType = errorType || type;
 		})();
 		if (!type) {
 			if (reportUnresolvable) {
@@ -1023,63 +1171,57 @@ const collectTypes = ({ program, checker, options }) => {
 		}
 		if (type && decl) {
 			// Learn about type nodes
+			const written = /** @type {{ type?: ts.TypeNode }} */ (decl).type;
+			const fromJSDoc =
+				written !== undefined && (written.flags & NodeFlags.Reparsed) !== 0;
 			if (
-				((ts.isTypeAliasDeclaration(decl) && !decl.typeParameters) ||
-					(ts.isParameter(decl) && !decl.questionToken)) &&
-				decl.type
+				written &&
+				!fromJSDoc &&
+				((decl.kind === SyntaxKind.TypeAliasDeclaration &&
+					!(/** @type {ts.TypeAliasDeclaration} */ (decl).typeParameters)) ||
+					(is.isParameterDeclaration(decl) && !decl.questionToken))
 			) {
-				/** @type {TypeWithTypeNode} */ (type)._typeNode = decl.type;
+				setTypeNode(type, written);
 			}
-			if (ts.isParameter(decl)) {
-				for (const tag of ts.getJSDocTags(decl)) {
-					if (
-						ts.isJSDocParameterTag(tag) &&
-						tag.typeExpression &&
-						ts.isJSDocTypeExpression(tag.typeExpression)
-					) {
-						/** @type {TypeWithTypeNode} */ (type)._typeNode =
-							tag.typeExpression.type;
-					}
-				}
-			}
+			const tagged =
+				written && fromJSDoc && is.isParameterDeclaration(decl)
+					? getParameterTypeNode(decl, written)
+					: undefined;
+			if (tagged) setTypeNode(type, tagged);
 		}
 		return type;
 	};
 
 	/**
 	 * @param {ts.SourceFile} source source file
-	 * @returns {Map<ts.Symbol, string>} exposed symbols with their names
+	 * @returns {Map<sync.Symbol, string>} exposed symbols with their names
 	 */
 	const getExportsOfSourceFile = (source) => {
 		// TODO caching
-		/** @type Map<ts.Symbol, string> */
+		/** @type Map<sync.Symbol, string> */
 		const map = new Map();
-		const bound = /** @type {BoundSourceFile} */ (source);
-		if (isSourceFileModule(source)) {
-			const moduleSymbol = /** @type {ts.Symbol} */ (bound.symbol);
-			if (moduleSymbol && moduleSymbol.exports) {
-				for (const [name, symbol] of moduleSymbol.exports) {
-					map.set(symbol, ts.unescapeLeadingUnderscores(name));
-				}
+		const moduleSymbol = getModuleSymbol(source);
+		if (moduleSymbol) {
+			for (const [name, symbol] of moduleSymbol.getExports()) {
+				map.set(symbol, unescapeLeadingUnderscores(name));
 			}
 		} else {
-			for (const [name, symbol] of bound.locals) {
-				// An escaped name is a string at runtime; it is kept escaped here
-				map.set(symbol, /** @type {string} */ (name));
+			for (const symbol of getScriptDeclarations(source)) {
+				// An escaped name is kept escaped here, as a script's own names are
+				map.set(symbol, symbol.escapedName);
 			}
 		}
 		// Expand namespaces
 		for (const [symbol, namespaceName] of map) {
-			const flags = symbol.getFlags();
+			const flags = symbol.flags;
 			if (
-				(flags & ts.SymbolFlags.NamespaceModule ||
-					flags & ts.SymbolFlags.ValueModule) &&
-				symbol.exports
+				flags & SymbolFlags.NamespaceModule ||
+				flags & SymbolFlags.ValueModule
 			) {
-				for (const [name, exportedSymbol] of symbol.exports) {
+				for (const [name, exportedSymbol] of symbol.getExports()) {
 					map.set(
 						exportedSymbol,
-						`${namespaceName}.${ts.unescapeLeadingUnderscores(name)}`
+						`${namespaceName}.${unescapeLeadingUnderscores(name)}`
 					);
 				}
 			}
@@ -1090,17 +1232,18 @@ const collectTypes = ({ program, checker, options }) => {
 			const decl = getDeclaration(symbol);
 			if (decl && decl.expression) {
 				const type = checker.getTypeAtLocation(decl.expression);
-				if (type && type.symbol && !map.has(type.symbol)) {
-					map.set(type.symbol, name);
+				const typeSymbol = type && type.getSymbol();
+				if (typeSymbol && !map.has(typeSymbol)) {
+					map.set(typeSymbol, name);
 				}
 			}
 		}
 		return map;
 	};
 
-	/** @type {ts.Type | undefined} */
+	/** @type {sync.Type | undefined} */
 	let exposedType;
-	/** @type {Map<string, ts.Type>} */
+	/** @type {Map<string, sync.Type>} */
 	const typeExports = new Map();
 
 	for (const exposedFile of exposedFiles) {
@@ -1111,8 +1254,8 @@ const collectTypes = ({ program, checker, options }) => {
 			console.error(
 				`No source found for ${exposedFile}. These files are available:`
 			);
-			for (const source of program.getSourceFiles()) {
-				console.error(` - ${source.fileName}`);
+			for (const fileName of program.getSourceFileNames()) {
+				console.error(` - ${fileName}`);
 			}
 			continue;
 		}
@@ -1143,25 +1286,25 @@ const collectTypes = ({ program, checker, options }) => {
 		options.include.some((/** @type {RegExp} */ e) => e.test(name));
 
 	/**
-	 * @param {ts.Type} type the type
+	 * @param {sync.Type} type the type
 	 * @param {string[]=} suffix additional suffix
 	 * @returns {string[]} name of the symbol
 	 */
 	const parseName = (type, suffix = []) => {
 		if (type === exposedType) return ["exports"];
-		const symbol = type.symbol;
-		const aliasSymbol = type.aliasSymbol;
+		const symbol = type.getSymbol();
+		const aliasSymbol = getAliasSymbol(type);
 		/**
-		 * @param {ts.Symbol | undefined} symbol the symbol to name
+		 * @param {sync.Symbol | undefined} symbol the symbol to name
 		 * @returns {string | undefined} its identifier, when it has one
 		 */
 		const getName = (symbol) => {
 			if (!symbol) return undefined;
-			if (symbol.getFlags() & ts.SymbolFlags.ValueModule) return sourceFile;
+			if (symbol.flags & SymbolFlags.ValueModule) return sourceFile;
 			const name = symbol.name;
 			return name &&
-				name !== ts.InternalSymbolName.Type &&
-				name !== ts.InternalSymbolName.Object
+				name !== InternalSymbolName.Type &&
+				name !== InternalSymbolName.Object
 				? toIdentifier(name)
 				: undefined;
 		};
@@ -1191,7 +1334,7 @@ const collectTypes = ({ program, checker, options }) => {
 		if (
 			name1 &&
 			valueDeclaration &&
-			valueDeclaration.kind === ts.SyntaxKind.ClassDeclaration
+			valueDeclaration.kind === SyntaxKind.ClassDeclaration
 		) {
 			const parts = path
 				.relative(ROOT_PATH, valueDeclaration.getSourceFile().fileName)
@@ -1217,19 +1360,19 @@ const collectTypes = ({ program, checker, options }) => {
 	]);
 
 	/**
-	 * @param {ts.Symbol} prop the property to read the written type of
-	 * @returns {ts.Symbol | undefined} the schema type it names, when it names one
+	 * @param {sync.Symbol} prop the property to read the written type of
+	 * @returns {sync.Symbol | undefined} the schema type it names, when it names one
 	 */
 	const schemaAlias = (prop) => {
-		const declaration = (prop.declarations || [])[0];
+		const declaration = getDeclarations(prop)[0];
 		const written =
 			declaration &&
-			(ts.isPropertySignature(declaration) ||
-				ts.isPropertyDeclaration(declaration)) &&
+			(is.isPropertySignatureDeclaration(declaration) ||
+				is.isPropertyDeclaration(declaration)) &&
 			declaration.type;
-		if (!written || !ts.isTypeReferenceNode(written)) return undefined;
+		if (!written || !is.isTypeReferenceNode(written)) return undefined;
 		const alias = checker.getSymbolAtLocation(written.typeName);
-		const declared = alias && (alias.declarations || [])[0];
+		const declared = alias && getDeclarations(alias)[0];
 		if (!declared) return undefined;
 		const file = declared.getSourceFile().fileName;
 		const fromSchemaSource = [...schemaSources].some(
@@ -1239,59 +1382,245 @@ const collectTypes = ({ program, checker, options }) => {
 	};
 
 	/**
-	 * A `@typedef {object}` declares its type as a `JSDocTypeLiteral`, and a JSDoc
+	 * A `@typedef {object}` declares its type with `@property` tags, and a JSDoc
 	 * block attaches to the statement after it — so TypeScript documents that
 	 * symbol with the next statement's comment, which says nothing about the type.
 	 * The block the typedef is written in is the one that describes it.
-	 * @param {ts.Symbol | ts.Signature} symbol the symbol a type was read from
+	 * @param {sync.Symbol} symbol the symbol a type was read from
 	 * @returns {ts.JSDoc | undefined} the block it was declared in, when it is one
 	 */
 	const declaringJsDoc = (symbol) => {
-		const declarations = /** @type {ts.Symbol} */ (symbol).declarations;
-		const declaration = declarations && declarations[0];
-		if (!declaration || !ts.isJSDocTypeLiteral(declaration)) return undefined;
-		return ts.findAncestor(declaration, ts.isJSDoc);
+		const declaration = getDeclarations(symbol)[0];
+		if (
+			!declaration ||
+			declaration.kind !== SyntaxKind.TypeLiteral ||
+			(declaration.flags & NodeFlags.Reparsed) === 0
+		) {
+			return undefined;
+		}
+		const host = declaration.parent;
+		const name = /** @type {{ name?: ts.Node }} */ (host).name;
+		const hostName = name && is.isIdentifier(name) ? name.text : undefined;
+		for (const tag of getJSDocTags(host)) {
+			const tagName = /** @type {{ name?: ts.Node }} */ (tag).name;
+			const typeExpression = /** @type {{ typeExpression?: ts.Node }} */ (tag)
+				.typeExpression;
+			if (
+				(is.isJSDocTypedefTag(tag) || is.isJSDocParameterTag(tag)) &&
+				tagName &&
+				is.isIdentifier(tagName) &&
+				tagName.text === hostName &&
+				typeExpression &&
+				is.isJSDocTypeLiteral(typeExpression) &&
+				is.isJSDoc(tag.parent)
+			) {
+				return tag.parent;
+			}
+		}
+		return undefined;
 	};
 
 	/**
-	 * @param {ts.Symbol | ts.Signature | undefined} symbol symbol
+	 * Reads the `@property` tag a reparsed property signature came from.
+	 * @param {ts.Node | undefined} declaration the declaration
+	 * @returns {string} the tag's text, links kept as written
+	 */
+	const getPropertyTagComment = (declaration) => {
+		if (
+			!declaration ||
+			declaration.kind !== SyntaxKind.PropertySignature ||
+			(declaration.flags & NodeFlags.Reparsed) === 0
+		) {
+			return "";
+		}
+		/** @type {readonly ts.Node[]} */
+		let tags = [];
+		for (let node = declaration.parent; node && tags.length === 0;) {
+			tags = getJSDocTags(node);
+			node = node.parent;
+		}
+		while (tags.length > 0) {
+			/** @type {ts.Node[]} */
+			const nested = [];
+			for (const tag of tags) {
+				if (tag.pos > declaration.pos || declaration.end > tag.end) continue;
+				if (tag.kind === SyntaxKind.JSDocPropertyTag) {
+					return (
+						getTextOfJSDocComment(
+							/** @type {ts.JSDocPropertyTag} */ (tag).comment
+						) || ""
+					);
+				}
+				const typeExpression = /** @type {{ typeExpression?: ts.Node }} */ (tag)
+					.typeExpression;
+				// WHY: the `jsdocPropertyTags` getter of this API version returns
+				// the first tag alone rather than the list, so the tags are walked.
+				if (typeExpression && is.isJSDocTypeLiteral(typeExpression)) {
+					typeExpression.forEachChild((child) => {
+						nested.push(child);
+					});
+				}
+			}
+			tags = nested;
+		}
+		return "";
+	};
+
+	/**
+	 * Reads the `@typedef` or `@callback` tag declaring an alias: its own text, then its block's.
+	 * @param {sync.Symbol} symbol the alias symbol
+	 * @returns {string | undefined} the description, undefined when no such tag declares it
+	 */
+	const getAliasTagComment = (symbol) => {
+		const declaration = getDeclarations(symbol)[0];
+		if (
+			!declaration ||
+			declaration.kind !== SyntaxKind.JSTypeAliasDeclaration ||
+			(declaration.flags & NodeFlags.Reparsed) === 0
+		) {
+			return undefined;
+		}
+		for (const tag of getJSDocTags(declaration)) {
+			if (!is.isJSDocTypedefTag(tag) && !is.isJSDocCallbackTag(tag)) continue;
+			const tagName = tag.name;
+			if (tagName && is.isIdentifier(tagName) && tagName.text === symbol.name) {
+				return [tag.comment, /** @type {ts.JSDoc} */ (tag.parent).comment]
+					.map((comment) => getTextOfJSDocComment(comment))
+					.filter(Boolean)
+					.join("\n");
+			}
+		}
+		return undefined;
+	};
+
+	/**
+	 * @param {readonly ts.Node[]} declarations the nodes declaring something
+	 * @returns {string} the descriptions of the JSDoc blocks they carry
+	 */
+	const getDeclarationsComment = (declarations) => {
+		/** @type {string[]} */
+		const comments = [];
+		for (const declaration of declarations) {
+			for (const node of getJSDocCommentsAndTags(declaration)) {
+				if (!is.isJSDoc(node)) continue;
+				// A block declaring a `@typedef` or `@callback` documents that alias,
+				// unless its `@param` or `@returns` say it documents this node too.
+				const tags = node.tags || [];
+				if (
+					tags.some(
+						(tag) =>
+							tag.kind === SyntaxKind.JSDocTypedefTag ||
+							tag.kind === SyntaxKind.JSDocCallbackTag
+					) &&
+					tags.every(
+						(tag) =>
+							tag.kind !== SyntaxKind.JSDocParameterTag &&
+							tag.kind !== SyntaxKind.JSDocReturnTag
+					)
+				) {
+					continue;
+				}
+				const text = getTextOfJSDocComment(node.comment);
+				if (text && !comments.includes(text)) comments.push(text);
+			}
+		}
+		return comments.join("\n");
+	};
+
+	/**
+	 * Reads the block holding the `@overload` tag a reparsed declaration came from.
+	 * @param {ts.Node} declaration the reparsed overload declaration
+	 * @returns {string} the block's description
+	 */
+	const getOverloadComment = (declaration) => {
+		if ((declaration.flags & NodeFlags.Reparsed) === 0) return "";
+		const { parent } = declaration;
+		const siblings =
+			/** @type {{ members?: readonly ts.Node[], statements?: readonly ts.Node[] }} */ (
+				parent
+			);
+		for (const sibling of siblings.members || siblings.statements || []) {
+			if ((sibling.flags & NodeFlags.Reparsed) !== 0) continue;
+			for (const node of getJSDocCommentsAndTags(sibling)) {
+				if (
+					node.kind === SyntaxKind.JSDocOverloadTag &&
+					node.pos <= declaration.pos &&
+					declaration.end <= node.end
+				) {
+					return (
+						getTextOfJSDocComment(
+							/** @type {ts.JSDoc} */ (node.parent).comment
+						) || ""
+					);
+				}
+			}
+		}
+		return "";
+	};
+
+	/**
+	 * What a signature's declaration says, as `getDocumentation` reads a symbol.
+	 * @param {sync.Signature} signature the signature
+	 * @returns {{ comment: string, tags: { name: string, text?: string }[] }} its description and tags
+	 */
+	const getSignatureDocumentation = (signature) => {
+		const declaration = resolveNode(signature.declaration);
+		if (!declaration) return { comment: "", tags: [] };
+		return {
+			comment:
+				getDeclarationsComment([declaration]) ||
+				getOverloadComment(declaration),
+			tags: getJSDocTags(declaration).map((tag) => ({
+				name: tag.tagName.text,
+				text: getTextOfJSDocComment(tag.comment)
+			}))
+		};
+	};
+
+	/**
+	 * @param {sync.Symbol | sync.Signature | undefined} symbol symbol
 	 * @returns {string} documentation comment
 	 */
 	const getDocumentation = (symbol) => {
 		if (!symbol) return "";
 		/**
-		 * @param {ts.SymbolDisplayPart[] | undefined} parts the doc parts
-		 * @returns {string} the parts as one normalized string
+		 * @param {string | undefined} text the doc text
+		 * @returns {string} the text normalized
 		 */
-		const normalizeText = (parts) =>
-			ts
-				.displayPartsToString(parts || [])
-				.replace(/\r\n?/g, "\n")
-				.replace(/\n+/g, "\n")
-				.trim();
+		const normalizeText = (text) =>
+			(text || "").replace(/\r\n?/g, "\n").replace(/\n+/g, "\n").trim();
 
-		const block = declaringJsDoc(symbol);
-		const commentText = normalizeText(
-			block
-				? [
-						{
-							kind: "text",
-							text: ts.getTextOfJSDocComment(block.comment) || ""
-						}
-					]
-				: symbol.getDocumentationComment(checker)
-		);
-		const jsDocTags = block
-			? (block.tags || []).map((tag) => ({
-					name: tag.tagName.text,
-					text: [
-						{
-							kind: "text",
-							text: ts.getTextOfJSDocComment(tag.comment) || ""
-						}
-					]
-				}))
-			: symbol.getJsDocTags(checker);
+		/** @type {string} */
+		let comment;
+		/** @type {readonly { name: string, text?: string }[]} */
+		let jsDocTags;
+		if (symbol instanceof Signature) {
+			({ comment, tags: jsDocTags } = getSignatureDocumentation(symbol));
+		} else {
+			const block = declaringJsDoc(symbol);
+			// WHY: the checker flattens `{@link x}` to `x` and describes no member
+			// assigned outside its declaration (`Class.member = …`), so a node's own
+			// JSDoc is read first; the checker's covers JSDoc rewritten into nodes
+			// (a typedef's `@property`) and what a member inherits.
+			comment = block
+				? getTextOfJSDocComment(block.comment) || ""
+				: getDeclarationsComment(
+						getDeclarations(symbol).filter(
+							(declaration) => (declaration.flags & NodeFlags.Reparsed) === 0
+						)
+					) ||
+					getPropertyTagComment(getDeclarations(symbol)[0]) ||
+					symbol.getDocumentationComment(checker);
+			const aliasComment = getAliasTagComment(symbol);
+			if (aliasComment !== undefined) comment = aliasComment;
+			jsDocTags = block
+				? (block.tags || []).map((tag) => ({
+						name: tag.tagName.text,
+						text: getTextOfJSDocComment(tag.comment)
+					}))
+				: symbol.getJsDocTags(checker);
+		}
+		const commentText = normalizeText(comment);
 		const forwardedTags = FORWARDED_TAG_NAMES.flatMap((name) =>
 			jsDocTags.filter((tag) => tag.name === name)
 		);
@@ -1322,41 +1651,30 @@ const collectTypes = ({ program, checker, options }) => {
 	};
 
 	/**
-	 * @param {ts.Signature} signature signature
+	 * @param {sync.Signature} signature signature
 	 * @returns {ParsedSignature} parsed signature
 	 */
 	const parseSignature = (signature) => {
 		let canBeOptional = true;
-		let rest = /** @type {TypeScriptInternals} */ (
-			ts
-		).signatureHasRestParameter(signature);
+		let rest = signature.hasRestParameter;
 		/**
-		 * @param {ts.Symbol} p parameter
+		 * @param {sync.Symbol} p parameter
 		 * @returns {ParsedParameter} parsed
 		 */
 		const parseParameter = (p) => {
 			const decl = getDeclaration(p);
-			const paramDeclaration = decl && ts.isParameter(decl) ? decl : undefined;
-			let jsdocParamDeclaration =
-				decl && ts.isJSDocParameterTag(decl) ? decl : undefined;
-			if (!jsdocParamDeclaration && decl) {
-				const jsdoc = ts.getJSDocTags(decl);
-				if (
-					jsdoc.length > 0 &&
-					jsdoc[0].kind === ts.SyntaxKind.JSDocParameterTag
-				) {
-					jsdocParamDeclaration = /** @type {ts.JSDocParameterTag} */ (
-						jsdoc[0]
-					);
+			const paramDeclaration =
+				decl && is.isParameterDeclaration(decl) ? decl : undefined;
+			/** @type {ts.JSDocParameterTag | undefined} */
+			let jsdocParamDeclaration;
+			if (decl) {
+				const jsdoc = getJSDocTags(decl);
+				if (jsdoc.length > 0 && is.isJSDocParameterTag(jsdoc[0])) {
+					jsdocParamDeclaration = jsdoc[0];
 				}
 			}
-			const writtenType = paramDeclaration
-				? paramDeclaration.type || ts.getJSDocType(paramDeclaration)
-				: jsdocParamDeclaration && jsdocParamDeclaration === decl
-					? jsdocParamDeclaration.typeExpression &&
-						jsdocParamDeclaration.typeExpression.type
-					: undefined;
-			let type = /** @type {ts.Type} */ (getTypeOfSymbol(p, false));
+			const writtenType = paramDeclaration && paramDeclaration.type;
+			let type = /** @type {sync.Type} */ (getTypeOfSymbol(p, false));
 			// An array keeps its brackets: its `@internal` elements print as `any`.
 			if (
 				!checker.isArrayType(type) &&
@@ -1366,16 +1684,17 @@ const collectTypes = ({ program, checker, options }) => {
 			}
 			const optional = Boolean(
 				canBeOptional &&
-				((type.getFlags() & ts.TypeFlags.Any) !== 0 ||
+				((type.flags & TypeFlags.Any) !== 0 ||
 					isInternalType(checker, type) ||
-					(p.getFlags() & ts.SymbolFlags.Optional) !== 0 ||
+					(p.flags & SymbolFlags.Optional) !== 0 ||
 					(paramDeclaration &&
 						(Boolean(paramDeclaration.initializer) ||
 							Boolean(paramDeclaration.questionToken))) ||
 					(jsdocParamDeclaration &&
 						jsdocParamDeclaration.typeExpression &&
-						jsdocParamDeclaration.typeExpression.type.kind ===
-							ts.SyntaxKind.JSDocOptionalType))
+						/** @type {ts.JSDocTypeExpression} */ (
+							jsdocParamDeclaration.typeExpression
+						).type.kind === SyntaxKind.JSDocOptionalType))
 			);
 			canBeOptional = canBeOptional && optional;
 			const spread = rest;
@@ -1396,40 +1715,42 @@ const collectTypes = ({ program, checker, options }) => {
 			params[params.length - 1].name === "args"
 		) {
 			const p = params[params.length - 1];
-			const type = /** @type {TypeWithIntrinsicName} */ (
-				getTypeOfSymbol(p, false)
-			);
-			if (type.intrinsicName === "error") {
+			const type = /** @type {sync.Type} */ (getTypeOfSymbol(p, false));
+			if (getIntrinsicName(type) === "error") {
 				// This fixes a problem that typescript adds `...args: any[]` to a signature when `arguments` as text is used in body
 				params.pop();
 				rest = false;
 			}
 		}
-		const declaration = signature.getDeclaration();
+		const declaration = resolveNode(signature.declaration);
 		let returnType = signature.getReturnType();
+		const thisParameter = signature.getThisParameter();
 		if (
 			!checker.isArrayType(returnType) &&
 			isInternalTypeNode(
 				checker,
-				declaration && (declaration.type || ts.getJSDocReturnType(declaration))
+				declaration && /** @type {{ type?: ts.TypeNode }} */ (declaration).type
 			)
 		) {
 			returnType = checker.getAnyType();
 		}
 		return {
 			documentation: getDocumentation(signature),
-			typeParameters: publicTypeParameters(checker, signature.typeParameters),
+			typeParameters: publicTypeParameters(
+				checker,
+				signature.getTypeParameters()
+			),
 			args: params.reverse().map(parseParameter).reverse(),
 			returnType,
-			thisType: signature.thisParameter
-				? getTypeOfSymbol(signature.thisParameter, false)
+			thisType: thisParameter
+				? getTypeOfSymbol(thisParameter, false)
 				: undefined,
 			abstract: Boolean(
 				declaration &&
-				ts.isConstructorTypeNode(declaration) &&
+				is.isConstructorTypeNode(declaration) &&
 				declaration.modifiers &&
 				declaration.modifiers.some(
-					(modifier) => modifier.kind === ts.SyntaxKind.AbstractKeyword
+					(modifier) => modifier.kind === SyntaxKind.AbstractKeyword
 				)
 			)
 		};
@@ -1438,13 +1759,13 @@ const collectTypes = ({ program, checker, options }) => {
 	const { typeMapping } = options;
 
 	/**
-	 * @param {ts.Type} type type
+	 * @param {sync.Type} type type
 	 * @returns {ParsedType | undefined} parsed type
 	 */
 	const parseType = (type) => {
 		/**
-		 * @param {ts.Symbol[]} symbols list of symbols
-		 * @param {ts.Type[]=} baseTypes base types from which properties should be omitted
+		 * @param {readonly sync.Symbol[]} symbols list of symbols
+		 * @param {readonly sync.Type[]=} baseTypes base types from which properties should be omitted
 		 * @param {SymbolName} symbolName name
 		 * @returns {PropertiesMap} map of types
 		 */
@@ -1463,24 +1784,23 @@ const collectTypes = ({ program, checker, options }) => {
 				) {
 					continue;
 				}
-				if (
-					name.startsWith("__@") &&
-					(prop.flags & ts.SymbolFlags.Method) === 0
-				) {
+				if (name.startsWith("__@") && (prop.flags & SymbolFlags.Method) === 0) {
 					continue;
 				}
 				if (baseTypes.some((t) => t.getProperty(name))) continue;
-				let modifierFlags = ts.ModifierFlags.None;
+				let modifierFlags = ModifierFlags.None;
 				const innerType = getTypeOfSymbol(prop, true);
 				const decl = getDeclaration(prop);
 				if (decl) {
-					modifierFlags = ts.getCombinedModifierFlags(decl);
+					modifierFlags = getCombinedModifierFlags(decl);
 				}
 				if (!innerType) continue;
-				if (modifierFlags & ts.ModifierFlags.Private) {
+				if (modifierFlags & ModifierFlags.Private) {
 					continue;
 				}
-				const flags = prop.getFlags();
+				const flags = isAssignedFunction(decl)
+					? prop.flags | SymbolFlags.Method
+					: prop.flags;
 				if (name.startsWith("__@")) {
 					const description = name.slice(3, name.lastIndexOf("@"));
 					// Only `Symbol.*` keys can be written here; a module's own
@@ -1498,16 +1818,15 @@ const collectTypes = ({ program, checker, options }) => {
 				for (const [regExp, newName] of Object.entries(typeMapping)) {
 					if (new RegExp(regExp).test(nameForFilter)) {
 						const newType = checker.getESSymbolType();
-						/** @type {TypeWithIntrinsicName} */
-						(newType).intrinsicName = newName;
+						mappedIntrinsicNames.set(newType, newName);
 						properties.set(name, {
 							type: newType,
-							method: (flags & ts.SymbolFlags.Method) !== 0,
-							optional: (flags & ts.SymbolFlags.Optional) !== 0,
-							readonly: (modifierFlags & ts.ModifierFlags.Readonly) !== 0,
+							method: (flags & SymbolFlags.Method) !== 0,
+							optional: (flags & SymbolFlags.Optional) !== 0,
+							readonly: (modifierFlags & ModifierFlags.Readonly) !== 0,
 							getter:
-								(flags & ts.SymbolFlags.GetAccessor) !== 0 &&
-								(flags & ts.SymbolFlags.SetAccessor) === 0,
+								(flags & SymbolFlags.GetAccessor) !== 0 &&
+								(flags & SymbolFlags.SetAccessor) === 0,
 							documentation: getDocumentation(prop)
 						});
 						needContinue = true;
@@ -1521,12 +1840,12 @@ const collectTypes = ({ program, checker, options }) => {
 
 				properties.set(name, {
 					type: innerType,
-					method: (flags & ts.SymbolFlags.Method) !== 0,
-					optional: (flags & ts.SymbolFlags.Optional) !== 0,
-					readonly: (modifierFlags & ts.ModifierFlags.Readonly) !== 0,
+					method: (flags & SymbolFlags.Method) !== 0,
+					optional: (flags & SymbolFlags.Optional) !== 0,
+					readonly: (modifierFlags & ModifierFlags.Readonly) !== 0,
 					getter:
-						(flags & ts.SymbolFlags.GetAccessor) !== 0 &&
-						(flags & ts.SymbolFlags.SetAccessor) === 0,
+						(flags & SymbolFlags.GetAccessor) !== 0 &&
+						(flags & SymbolFlags.SetAccessor) === 0,
 					documentation:
 						getDocumentation(prop) || getDocumentation(schemaAlias(prop))
 				});
@@ -1535,9 +1854,9 @@ const collectTypes = ({ program, checker, options }) => {
 		};
 
 		/**
-		 * @param {readonly ts.Type[]} args the type arguments
-		 * @param {readonly ts.Type[] | undefined} parameters the type parameters
-		 * @returns {readonly ts.Type[]} the arguments with trailing defaults dropped
+		 * @param {readonly sync.Type[]} args the type arguments
+		 * @param {readonly sync.Type[] | undefined} parameters the type parameters
+		 * @returns {readonly sync.Type[]} the arguments with trailing defaults dropped
 		 */
 		const omitDefaults = (args, parameters) => {
 			if (!parameters) return args;
@@ -1548,18 +1867,22 @@ const collectTypes = ({ program, checker, options }) => {
 					argsWithoutDefaults.length--;
 					continue;
 				}
-				const defaultValue = parameter.getDefault();
+				const defaultValue = checker.getDefaultFromTypeParameter(
+					/** @type {sync.TypeParameter} */ (parameter)
+				);
+				const defaultAlias = defaultValue && getAliasSymbol(defaultValue);
 				// An alias default can come back as a fresh instantiation of the alias
 				const sameAlias =
 					defaultValue !== undefined &&
-					defaultValue.aliasSymbol !== undefined &&
-					args[i].aliasSymbol === defaultValue.aliasSymbol &&
-					!defaultValue.aliasTypeArguments &&
-					!args[i].aliasTypeArguments;
+					defaultAlias !== undefined &&
+					getAliasSymbol(args[i]) === defaultAlias &&
+					!getAliasTypeArguments(defaultValue) &&
+					!getAliasTypeArguments(args[i]);
 				if (
 					args[i] === defaultValue ||
 					sameAlias ||
-					(defaultValue !== undefined && args[i] === parameter)
+					(defaultValue !== undefined &&
+						isSameTypeParameter(args[i], parameter))
 				) {
 					argsWithoutDefaults.length--;
 				} else {
@@ -1569,7 +1892,9 @@ const collectTypes = ({ program, checker, options }) => {
 			return argsWithoutDefaults;
 		};
 
-		const symbol = type.aliasSymbol || type.getSymbol();
+		const aliasSymbol = getAliasSymbol(type);
+		const aliasTypeArguments = getAliasTypeArguments(type);
+		const symbol = aliasSymbol || type.getSymbol();
 
 		if (isInternalTypeParameter(checker, type)) {
 			return parseType(eraseTypeParameter(checker, type));
@@ -1578,12 +1903,14 @@ const collectTypes = ({ program, checker, options }) => {
 			return { type: "primitive", name: "any" };
 		}
 
-		if ((type.getFlags() & ts.TypeFlags.TypeParameter) !== 0) {
+		if ((type.flags & TypeFlags.TypeParameter) !== 0) {
 			return {
 				type: "typeParameter",
-				name: type.symbol.name,
+				name: /** @type {sync.Symbol} */ (type.getSymbol()).name,
 				constraint: declaredConstraint(checker, type),
-				defaultValue: type.getDefault()
+				defaultValue: checker.getDefaultFromTypeParameter(
+					/** @type {sync.TypeParameter} */ (type)
+				)
 			};
 		}
 
@@ -1591,28 +1918,25 @@ const collectTypes = ({ program, checker, options }) => {
 		// node stamped on it last is some other place's, such as a generic
 		// `Head<T>` that came out `any`, and would print there in its stead.
 		const typeNode =
-			type.getFlags() & ts.TypeFlags.Any
-				? undefined
-				: /** @type {TypeWithTypeNode} */ (type)._typeNode;
-		if (type.aliasSymbol) {
-			const fullEscapedName = getFullEscapedName(type.aliasSymbol);
+			type.flags & TypeFlags.Any ? undefined : typeNodes.get(type);
+		if (aliasSymbol) {
+			const fullEscapedName = getFullEscapedName(aliasSymbol);
 			if (fullEscapedName.includes("NodeJS.")) {
 				return {
 					type: "primitive",
 					name: fullEscapedName
 				};
 			}
-			const aliasType = checker.getDeclaredTypeOfSymbol(type.aliasSymbol);
+			const aliasType = checker.getDeclaredTypeOfSymbol(aliasSymbol);
 			if (aliasType && aliasType !== type) {
-				const typeArguments = type.aliasTypeArguments || [];
+				const typeArguments = aliasTypeArguments || [];
 				return {
 					type: "reference",
 					target: aliasType,
 					typeArguments,
 					typeArgumentsWithoutDefaults: omitDefaults(
 						typeArguments,
-						(aliasType.isClassOrInterface() && aliasType.typeParameters) ||
-							undefined
+						getClassOrInterfaceTypeParameters(aliasType)
 					)
 				};
 			}
@@ -1620,14 +1944,13 @@ const collectTypes = ({ program, checker, options }) => {
 
 		if (typeNode && !isNodeModulesSource(typeNode.getSourceFile())) {
 			switch (typeNode.kind) {
-				case ts.SyntaxKind.IndexedAccessType: {
+				case SyntaxKind.IndexedAccessType: {
 					const { objectType, indexType } =
 						/** @type {ts.IndexedAccessTypeNode} */ (typeNode);
 					const objectTypeType = checker.getTypeAtLocation(objectType);
-					/** @type {TypeWithTypeNode} */ (objectTypeType)._typeNode =
-						objectType;
+					typeNodes.set(objectTypeType, objectType);
 					const indexTypeType = checker.getTypeAtLocation(indexType);
-					/** @type {TypeWithTypeNode} */ (indexTypeType)._typeNode = indexType;
+					typeNodes.set(indexTypeType, indexType);
 					if (objectTypeType && indexTypeType) {
 						return {
 							type: "index",
@@ -1638,19 +1961,17 @@ const collectTypes = ({ program, checker, options }) => {
 					}
 					break;
 				}
-				case ts.SyntaxKind.TypeReference: {
+				case SyntaxKind.TypeReference: {
 					const { typeArguments, typeName } =
 						/** @type {ts.TypeReferenceNode} */ (typeNode);
 					const typeArgumentsTypes = typeArguments
 						? typeArguments.map((node) => {
 								const type = checker.getTypeAtLocation(node);
-								if (type) {
-									/** @type {TypeWithTypeNode} */ (type)._typeNode = node;
-								}
+								if (type) typeNodes.set(type, node);
 								return type;
 							})
 						: [];
-					const targetSymbol = /** @type {ts.Symbol} */ (
+					const targetSymbol = /** @type {sync.Symbol} */ (
 						checker.getSymbolAtLocation(typeName)
 					);
 					const targetType = getTypeOfSymbol(targetSymbol, false);
@@ -1658,7 +1979,8 @@ const collectTypes = ({ program, checker, options }) => {
 					// defaults; the declared type would print its own type parameters.
 					const bareGenericReference =
 						typeArgumentsTypes.length === 0 &&
-						/** @type {ts.TypeReference} */ (type).target === targetType;
+						type.isTypeReference() &&
+						type.getTarget() === targetType;
 					if (
 						!bareGenericReference &&
 						typeArgumentsTypes.every(Boolean) &&
@@ -1671,9 +1993,7 @@ const collectTypes = ({ program, checker, options }) => {
 							typeArguments: typeArgumentsTypes,
 							typeArgumentsWithoutDefaults: omitDefaults(
 								typeArgumentsTypes,
-								(targetType.isClassOrInterface() &&
-									targetType.typeParameters) ||
-									undefined
+								getClassOrInterfaceTypeParameters(targetType)
 							)
 						};
 					}
@@ -1682,11 +2002,11 @@ const collectTypes = ({ program, checker, options }) => {
 			}
 		}
 
-		if (type.isUnion()) {
-			let types = type.types;
+		if (type.isUnionType()) {
+			let types = [...type.getTypes()];
 
 			// `T[keyof T]` over an augmentable `T` stays indexed, so it takes merged entries
-			const indexedAccess = getAugmentableIndexedAccess(type.aliasSymbol);
+			const indexedAccess = getAugmentableIndexedAccess(aliasSymbol);
 			if (indexedAccess) {
 				const objectType = checker.getTypeAtLocation(indexedAccess.objectType);
 				if (isAugmentable(objectType.getSymbol())) {
@@ -1699,44 +2019,43 @@ const collectTypes = ({ program, checker, options }) => {
 				}
 			}
 
-			const origin =
-				/** @type {ts.UnionType & { origin?: ts.UnionType }} */
-				(type).origin;
+			const origin = type.getOrigin();
+			const originTypes =
+				origin && origin.isUnionType() ? origin.getTypes() : undefined;
 			// a union naming such an alias keeps naming it, which flattening would lose
-			if (origin && origin.types && origin.types.some(namesAugmentableIndex)) {
-				types = origin.types;
+			if (originTypes && originTypes.some(namesAugmentableIndex)) {
+				types = [...originTypes];
 			}
 			const nodeJSOriginTypes =
-				origin &&
-				origin.types &&
-				origin.types.filter((item) => {
-					if (!item.aliasSymbol) {
+				originTypes &&
+				originTypes.filter((item) => {
+					const itemAliasSymbol = getAliasSymbol(item);
+					if (!itemAliasSymbol) {
 						return false;
 					}
 
-					const fullEscapedName = getFullEscapedName(item.aliasSymbol);
+					const fullEscapedName = getFullEscapedName(itemAliasSymbol);
 
 					return fullEscapedName.includes("NodeJS.");
 				});
 
 			if (nodeJSOriginTypes && nodeJSOriginTypes.length > 0) {
 				types = types.filter((item) => {
-					if (!item.symbol) {
+					const itemSymbol = item.getSymbol();
+					if (!itemSymbol) {
 						return true;
 					}
 
-					return !isArrayBufferLike(getFullEscapedName(item.symbol));
+					return !isArrayBufferLike(getFullEscapedName(itemSymbol));
 				});
 
 				types.push(...nodeJSOriginTypes);
 			}
 
 			// `keyof` an augmentable interface stays `keyof`, so it takes merged keys
-			/** @type {ts.Type | undefined} */
-			const keyofOrigin = origin;
-			if (keyofOrigin && keyofOrigin.flags & ts.TypeFlags.Index) {
-				const target = /** @type {ts.IndexType} */ (keyofOrigin).type;
-				if (isAugmentable(target.getSymbol() || target.aliasSymbol)) {
+			if (origin && origin.isIndexType()) {
+				const target = origin.getTarget();
+				if (isAugmentable(target.getSymbol() || getAliasSymbol(target))) {
 					return { type: "keyof", target };
 				}
 			}
@@ -1745,26 +2064,20 @@ const collectTypes = ({ program, checker, options }) => {
 				type: "union",
 				symbolName: parseName(type),
 				types,
-				typeParameters:
-					type.aliasTypeArguments && type.aliasTypeArguments.length > 0
-						? type.aliasTypeArguments
-						: undefined
+				typeParameters: aliasTypeArguments
 			};
 		}
 
-		if (type.isIntersection()) {
+		if (type.isIntersectionType()) {
 			return {
 				type: "intersection",
 				symbolName: parseName(type),
-				types: type.types,
-				typeParameters:
-					type.aliasTypeArguments && type.aliasTypeArguments.length > 0
-						? type.aliasTypeArguments
-						: undefined
+				types: [...type.getTypes()],
+				typeParameters: aliasTypeArguments
 			};
 		}
 
-		const { intrinsicName } = /** @type {TypeWithIntrinsicName} */ (type);
+		const intrinsicName = getIntrinsicName(type);
 
 		if (intrinsicName) {
 			return {
@@ -1773,49 +2086,49 @@ const collectTypes = ({ program, checker, options }) => {
 			};
 		}
 
-		const flags = type.getFlags();
+		const flags = type.flags;
 
-		if (flags & ts.TypeFlags.Literal) {
+		if (flags & TypeFlags.Literal) {
 			return { type: "primitive", name: checker.typeToString(type) };
 		}
-		if (flags & ts.TypeFlags.TemplateLiteral) {
+		if (flags & TypeFlags.TemplateLiteral) {
 			if (!templateLiterals) return { type: "primitive", name: "string" };
-			const templateType = /** @type {ts.TemplateLiteralType} */ (type);
+			const templateType = /** @type {sync.TemplateLiteralType} */ (type);
 			return {
 				type: "template",
 				texts: templateType.texts,
-				types: templateType.types
+				types: templateType.getTypes()
 			};
 		}
-		if (flags & ts.TypeFlags.Any) return { type: "primitive", name: "any" };
-		if (flags & ts.TypeFlags.Unknown) {
+		if (flags & TypeFlags.Any) return { type: "primitive", name: "any" };
+		if (flags & TypeFlags.Unknown) {
 			return { type: "primitive", name: "unknown" };
 		}
-		if (flags & ts.TypeFlags.String) {
+		if (flags & TypeFlags.String) {
 			return { type: "primitive", name: "string" };
 		}
-		if (flags & ts.TypeFlags.Number) {
+		if (flags & TypeFlags.Number) {
 			return { type: "primitive", name: "number" };
 		}
-		if (flags & ts.TypeFlags.Boolean) {
+		if (flags & TypeFlags.Boolean) {
 			return { type: "primitive", name: "boolean" };
 		}
-		if (flags & ts.TypeFlags.BigInt) {
+		if (flags & TypeFlags.BigInt) {
 			return { type: "primitive", name: "bigint" };
 		}
-		if (flags & ts.TypeFlags.Void) return { type: "primitive", name: "void" };
-		if (flags & ts.TypeFlags.Undefined) {
+		if (flags & TypeFlags.Void) return { type: "primitive", name: "void" };
+		if (flags & TypeFlags.Undefined) {
 			return { type: "primitive", name: "undefined" };
 		}
-		if (flags & ts.TypeFlags.Null) return { type: "primitive", name: "null" };
-		if (flags & ts.TypeFlags.Never) return { type: "primitive", name: "never" };
-		if (flags & ts.TypeFlags.Void) return { type: "primitive", name: "void" };
+		if (flags & TypeFlags.Null) return { type: "primitive", name: "null" };
+		if (flags & TypeFlags.Never) return { type: "primitive", name: "never" };
+		if (flags & TypeFlags.Void) return { type: "primitive", name: "void" };
 
 		const objectFlags =
-			flags & ts.TypeFlags.Object
-				? /** @type {ts.ObjectType} */ (type).objectFlags
+			flags & TypeFlags.Object
+				? /** @type {sync.ObjectType} */ (type).objectFlags
 				: 0;
-		if (objectFlags & ts.ObjectFlags.JSLiteral) {
+		if (objectFlags & ObjectFlags.JSLiteral) {
 			const props = type.getProperties();
 			if (props.length === 0) {
 				return {
@@ -1834,29 +2147,33 @@ const collectTypes = ({ program, checker, options }) => {
 				// WHY: a type alias to an anonymous object holds the description, where
 				// the type it names has none of its own.
 				documentation:
-					getDocumentation(type.getSymbol()) ||
-					getDocumentation(type.aliasSymbol)
+					getDocumentation(type.getSymbol()) || getDocumentation(aliasSymbol)
 			};
 		}
 
-		if (objectFlags & ts.ObjectFlags.Reference) {
-			const typeRef = /** @type {ts.TypeReference} */ (type);
+		if (objectFlags & ObjectFlags.Reference) {
+			const typeRef = /** @type {sync.TypeReference} */ (type);
 			const typeArguments = checker.getTypeArguments(typeRef);
-			if (objectFlags & ts.ObjectFlags.Tuple) {
-				const tupleType = /** @type {ts.TupleType} */ (type);
+			if (objectFlags & ObjectFlags.Tuple) {
+				const { elementFlags } = /** @type {sync.TupleType} */ (type);
+				const hasRestElement = elementFlags.some(
+					(flag) => (flag & (ElementFlags.Rest | ElementFlags.Variadic)) !== 0
+				);
 				return {
 					type: "primitive",
-					name: tupleType.hasRestElement ? "[...]" : "[]"
+					name: hasRestElement ? "[...]" : "[]"
 				};
 			}
-			if (typeRef !== typeRef.target) {
+			const target = typeRef.getTarget();
+			if (typeRef !== target) {
+				const typeParameters = target.getTypeParameters();
 				return {
 					type: "reference",
-					target: typeRef.target,
+					target,
 					typeArguments,
 					typeArgumentsWithoutDefaults: omitDefaults(
 						typeArguments,
-						typeRef.target.typeParameters
+						typeParameters.length > 0 ? typeParameters : undefined
 					)
 				};
 			}
@@ -1877,12 +2194,12 @@ const collectTypes = ({ program, checker, options }) => {
 
 			const decl = getDeclaration(symbol);
 			if (decl && isNodeModulesSource(decl.getSourceFile())) {
-				const symbol = /** @type {DeclarationWithSymbol} */ (decl).symbol;
+				const symbol = checker.getSymbolOfDeclaration(decl);
 				const isValue = Boolean(
 					symbol &&
 					symbol.valueDeclaration &&
-					(symbol.flags & ts.SymbolFlags.Function ||
-						symbol.flags & ts.SymbolFlags.Class)
+					(symbol.flags & SymbolFlags.Function ||
+						symbol.flags & SymbolFlags.Class)
 				);
 				const potentialSources = /** @type {ts.SourceFile[]} */ (
 					[
@@ -1896,7 +2213,7 @@ const collectTypes = ({ program, checker, options }) => {
 				// Several exports can alias one type, so prefer the one named like the
 				// symbol instead of whichever is declared first.
 				const preferredName = symbol
-					? ts.unescapeLeadingUnderscores(symbol.escapedName)
+					? unescapeLeadingUnderscores(symbol.escapedName)
 					: undefined;
 				outer: for (const source of potentialSources) {
 					externalSource = source;
@@ -1936,7 +2253,7 @@ const collectTypes = ({ program, checker, options }) => {
 							)}`
 						);
 					}
-				} else if (exportName === ts.InternalSymbolName.ExportEquals) {
+				} else if (exportName === InternalSymbolName.ExportEquals) {
 					// A module written as `export = X` exports no name an import can
 					// carry, so the type it declares is inlined below, as it was while
 					// the same declaration sat in the package's entry file.
@@ -2005,42 +2322,38 @@ const collectTypes = ({ program, checker, options }) => {
 
 		const symbolName = parseName(type);
 
-		if (flags & ts.TypeFlags.UniqueESSymbol) {
+		if (flags & TypeFlags.UniqueESSymbol) {
 			return {
 				type: "symbol",
 				symbolName
 			};
 		}
 
-		if (flags & ts.TypeFlags.Conditional) {
-			const { checkType, extendsType, root } =
-				/** @type {ts.ConditionalType} */ (type);
+		if (flags & TypeFlags.Conditional) {
+			const conditional = /** @type {sync.ConditionalType} */ (type);
+			const root = /** @type {ts.ConditionalTypeNode} */ (
+				resolveNode(conditional.getRoot().node)
+			);
 
 			return {
 				type: "conditional",
 				symbolName,
-				checkType,
-				extendsType,
-				trueType: checker.getTypeAtLocation(root.node.trueType),
-				falseType: checker.getTypeAtLocation(root.node.falseType),
-				typeParameters:
-					type.aliasTypeArguments && type.aliasTypeArguments.length > 0
-						? type.aliasTypeArguments
-						: undefined
-				// skip: true,
+				checkType: conditional.getCheckType(),
+				extendsType: conditional.getExtendsType(),
+				trueType: checker.getTypeAtLocation(root.trueType),
+				falseType: checker.getTypeAtLocation(root.falseType),
+				typeParameters: aliasTypeArguments
 			};
 		}
 
-		if (flags & ts.TypeFlags.IndexedAccess) {
-			const { objectType, indexType } = /** @type {ts.IndexedAccessType} */ (
-				type
-			);
+		if (flags & TypeFlags.IndexedAccess) {
+			const indexedAccess = /** @type {sync.IndexedAccessType} */ (type);
 
 			return {
 				type: "index",
 				symbolName: parseName(type),
-				objectType,
-				indexType
+				objectType: indexedAccess.getObjectType(),
+				indexType: indexedAccess.getIndexType()
 			};
 		}
 
@@ -2049,11 +2362,12 @@ const collectTypes = ({ program, checker, options }) => {
 		return {
 			type: "interface",
 			symbolName,
-			subtype: type.isClass()
-				? "class"
-				: declaration && declaration.kind === ts.SyntaxKind.SourceFile
-					? "module"
-					: undefined,
+			subtype:
+				objectFlags & ObjectFlags.Class
+					? "class"
+					: declaration && declaration.kind === SyntaxKind.SourceFile
+						? "module"
+						: undefined,
 			properties: toPropMap(
 				type.getProperties(),
 				type.getBaseTypes(),
@@ -2065,39 +2379,30 @@ const collectTypes = ({ program, checker, options }) => {
 			stringIndex: type.getStringIndexType(),
 			baseTypes: type.getBaseTypes() || [],
 			typeParameters:
-				type.isClassOrInterface() &&
-				type.typeParameters &&
-				type.typeParameters.length > 0
-					? type.typeParameters
-					: type.aliasSymbol &&
-						  type.aliasTypeArguments &&
-						  type.aliasTypeArguments.length > 0
-						? type.aliasTypeArguments
-						: undefined,
+				getClassOrInterfaceTypeParameters(type) ||
+				(aliasSymbol ? aliasTypeArguments : undefined),
 			// WHY: a type alias to an anonymous object holds the description, where
 			// the type it names has none of its own.
 			documentation:
-				getDocumentation(type.getSymbol()) ||
-				getDocumentation(type.aliasSymbol),
-			augmentable:
-				isAugmentable(type.getSymbol()) || isAugmentable(type.aliasSymbol)
+				getDocumentation(type.getSymbol()) || getDocumentation(aliasSymbol),
+			augmentable: isAugmentable(type.getSymbol()) || isAugmentable(aliasSymbol)
 		};
 	};
 
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const typeUsedAsArgument = new Set();
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const typeUsedAsReturnValue = new Set();
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const typeUsedAsConstructedValue = new Set();
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const typeUsedAsBaseType = new Set();
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const typeUsedAsTypeArgument = new Set();
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const typeUsedInUnion = new Set();
 
-	/** @type {Map<ts.Type, MergedType>} */
+	/** @type {Map<sync.Type, MergedType>} */
 	const parsedCollectedTypes = new Map();
 
 	for (const type of collectedTypes) {
@@ -2145,6 +2450,9 @@ const collectTypes = ({ program, checker, options }) => {
 				captureType(type, parsed.extendsType);
 				captureType(type, parsed.trueType);
 				captureType(type, parsed.falseType);
+				// The checker can hand back the check type as a copy of the alias's
+				// own type parameter, which is then printed from the alias's one
+				for (const prop of parsed.typeParameters || []) captureType(type, prop);
 				break;
 			case "interface":
 				for (const prop of parsed.baseTypes) {
@@ -2197,13 +2505,13 @@ const collectTypes = ({ program, checker, options }) => {
 /**
  * Writes as a class every interface that is only ever used as one.
  * @param {object} context what the passes before this one worked out
- * @param {ts.TypeChecker} context.checker the program's type checker
- * @param {Map<ts.Type, MergedType>} context.parsedCollectedTypes every type, parsed
+ * @param {sync.Checker} context.checker the program's type checker
+ * @param {Map<sync.Type, MergedType>} context.parsedCollectedTypes every type, parsed
  * @returns {void}
  */
 const classifyInterfaces = ({ checker, parsedCollectedTypes }) => {
 	/**
-	 * @param {ts.Type} type the type
+	 * @param {sync.Type} type the type
 	 * @param {ParsedType | MergedType} parsed the parsed variant
 	 * @returns {boolean} true, when it can be classified
 	 */
@@ -2227,7 +2535,7 @@ const classifyInterfaces = ({ checker, parsedCollectedTypes }) => {
 	};
 
 	/**
-	 * @param {ts.Type} type the type
+	 * @param {sync.Type} type the type
 	 * @returns {boolean} true, when it can be a base class
 	 */
 	const canBeBaseClass = (type) => {
@@ -2240,7 +2548,7 @@ const classifyInterfaces = ({ checker, parsedCollectedTypes }) => {
 		);
 	};
 
-	/** @type {Set<ts.Type>} */
+	/** @type {Set<sync.Type>} */
 	const toBeClassified = new Set();
 
 	for (const [type, parsed] of parsedCollectedTypes) {
@@ -2328,11 +2636,11 @@ const classifyInterfaces = ({ checker, parsedCollectedTypes }) => {
 /**
  * Reads what each union and intersection is made of.
  * @param {object} context what the passes before this one worked out
- * @param {Map<ts.Type, MergedType>} context.parsedCollectedTypes every type, parsed
- * @param {Map<ts.Type, Set<ts.Type>>} context.typeReferencedBy what refers to each type
- * @param {Set<ts.Type>} context.typeUsedAsConstructedValue the types a constructor returns
- * @param {Set<ts.Type>} context.typeUsedAsReturnValue the types a call returns
- * @param {Set<ts.Type>} context.typeUsedAsTypeArgument the types passed as a type argument
+ * @param {Map<sync.Type, MergedType>} context.parsedCollectedTypes every type, parsed
+ * @param {Map<sync.Type, Set<sync.Type>>} context.typeReferencedBy what refers to each type
+ * @param {Set<sync.Type>} context.typeUsedAsConstructedValue the types a constructor returns
+ * @param {Set<sync.Type>} context.typeUsedAsReturnValue the types a call returns
+ * @param {Set<sync.Type>} context.typeUsedAsTypeArgument the types passed as a type argument
  * @returns {void}
  */
 const analyseUnionsAndIntersections = ({
@@ -2372,7 +2680,7 @@ const analyseUnionsAndIntersections = ({
 					);
 					if (parsed.type !== "interface") return false;
 					subtypes.push(parsed);
-					const referencedBy = /** @type {Set<ts.Type>} */ (
+					const referencedBy = /** @type {Set<sync.Type>} */ (
 						typeReferencedBy.get(type)
 					);
 
@@ -2394,13 +2702,13 @@ const analyseUnionsAndIntersections = ({
 				})
 			) {
 				const interfaceSubtypes = subtypes;
-				const symbol = type.symbol;
+				const symbol = type.getSymbol();
 				const declaration = symbol && getDeclaration(symbol);
 				/** @type {ParsedInterfaceType} */
 				const newParsed = {
 					type: "interface",
 					subtype:
-						declaration && declaration.kind === ts.SyntaxKind.SourceFile
+						declaration && declaration.kind === SyntaxKind.SourceFile
 							? "module"
 							: undefined,
 					symbolName: parsed.symbolName,
@@ -2425,14 +2733,14 @@ const analyseUnionsAndIntersections = ({
 /**
  * Writes as a namespace every interface only ever used to reach its members.
  * @param {object} context what the passes before this one worked out
- * @param {ts.Type | undefined} context.exposedType the type the entry file exports
- * @param {Map<ts.Type, MergedType>} context.parsedCollectedTypes every type, parsed
- * @param {Map<ts.Type, Set<ts.Type>>} context.typeReferencedBy what refers to each type
- * @param {Set<ts.Type>} context.typeUsedAsArgument the types taken by a parameter
- * @param {Set<ts.Type>} context.typeUsedAsBaseType the types something extends
- * @param {Set<ts.Type>} context.typeUsedAsConstructedValue the types a constructor returns
- * @param {Set<ts.Type>} context.typeUsedAsReturnValue the types a call returns
- * @param {Set<ts.Type>} context.typeUsedAsTypeArgument the types passed as a type argument
+ * @param {sync.Type | undefined} context.exposedType the type the entry file exports
+ * @param {Map<sync.Type, MergedType>} context.parsedCollectedTypes every type, parsed
+ * @param {Map<sync.Type, Set<sync.Type>>} context.typeReferencedBy what refers to each type
+ * @param {Set<sync.Type>} context.typeUsedAsArgument the types taken by a parameter
+ * @param {Set<sync.Type>} context.typeUsedAsBaseType the types something extends
+ * @param {Set<sync.Type>} context.typeUsedAsConstructedValue the types a constructor returns
+ * @param {Set<sync.Type>} context.typeUsedAsReturnValue the types a call returns
+ * @param {Set<sync.Type>} context.typeUsedAsTypeArgument the types passed as a type argument
  * @returns {void}
  */
 const convertInterfacesToNamespaces = ({
@@ -2495,11 +2803,11 @@ const convertInterfacesToNamespaces = ({
 /**
  * Points every type that says what another says at that one.
  * @param {object} context what the passes before this one worked out
- * @param {Map<ts.Type, MergedType>} context.parsedCollectedTypes every type, parsed
+ * @param {Map<sync.Type, MergedType>} context.parsedCollectedTypes every type, parsed
  * @returns {void}
  */
 const mergeIdenticalTypes = ({ parsedCollectedTypes }) => {
-	/** @type {TupleMap<ts.Type>} */
+	/** @type {TupleMap<sync.Type>} */
 	const knownTypes = new TupleMap();
 	let updates = true;
 	while (updates) {
@@ -2521,6 +2829,14 @@ const mergeIdenticalTypes = ({ parsedCollectedTypes }) => {
 				}
 				return parsed;
 			});
+			// WHY: the checker orders a union's members by no rule two equal unions
+			// share, so members compare as a set; the first three parts are the
+			// kind, the name and the count of type parameters.
+			if (parsed.type === "union" || parsed.type === "intersection") {
+				const members = mappedHash.splice(3);
+				members.sort((a, b) => tupleElementId(a) - tupleElementId(b));
+				mappedHash.push(...members);
+			}
 			const otherType = knownTypes.get(mappedHash);
 			if (otherType && otherType !== type) {
 				const otherParsed = /** @type {MergedType} */ (
@@ -2555,14 +2871,14 @@ const mergeIdenticalTypes = ({ parsedCollectedTypes }) => {
  * Gives every type that needs one a name no other type has taken.
  * @param {object} context what the passes before this one worked out
  * @param {GeneratorOptions} context.options the generator's own options
- * @param {Map<ts.Type, MergedType>} context.parsedCollectedTypes every type, parsed
- * @param {ts.Type | undefined} context.exposedType the type the entry file exports
- * @returns {{ usedNames: Set<string>, findName: (symbolName: string[], requeueOnConflict?: boolean) => string, typeToVariable: Map<ts.Type, string | undefined> }} the names given
+ * @param {Map<sync.Type, MergedType>} context.parsedCollectedTypes every type, parsed
+ * @param {sync.Type | undefined} context.exposedType the type the entry file exports
+ * @returns {{ usedNames: Set<string>, findName: (symbolName: string[], requeueOnConflict?: boolean) => string, typeToVariable: Map<sync.Type, string | undefined> }} the names given
  */
 const nameTypes = ({ options, parsedCollectedTypes, exposedType }) => {
 	const usedNames = new Set([AnonymousType]);
 
-	/** @type {[ts.Type, { symbolName: SymbolName }][]} */
+	/** @type {[sync.Type, { symbolName: SymbolName }][]} */
 	const needName = [];
 	for (const [type, parsed] of parsedCollectedTypes) {
 		switch (parsed.type) {
@@ -2606,7 +2922,7 @@ const nameTypes = ({ options, parsedCollectedTypes, exposedType }) => {
 
 	const { nameMapping } = options;
 
-	/** @type {Map<string, [ts.Type, { symbolName: SymbolName }] | undefined>} */
+	/** @type {Map<string, [sync.Type, { symbolName: SymbolName }] | undefined>} */
 	const nameToQueueEntry = new Map();
 	/**
 	 * @param {string[]} symbolName the name parts to pick from
@@ -2652,7 +2968,7 @@ const nameTypes = ({ options, parsedCollectedTypes, exposedType }) => {
 		return `${name}_${i}`;
 	};
 
-	/** @type {Map<ts.Type, string | undefined>} */
+	/** @type {Map<sync.Type, string | undefined>} */
 	const typeToVariable = new Map();
 	for (const entry of needName) {
 		const [type, item] = entry;
@@ -2669,13 +2985,13 @@ const nameTypes = ({ options, parsedCollectedTypes, exposedType }) => {
  * Writes each collected type as TypeScript, naming what it references.
  * @param {object} context what the passes before this one worked out
  * @param {GeneratorOptions} context.options the generator's own options
- * @param {ts.TypeChecker} context.checker the program's type checker
- * @param {Map<ts.Type, MergedType>} context.parsedCollectedTypes every type, parsed
- * @param {Map<ts.Type, string | undefined>} context.typeToVariable the name given to each type
+ * @param {sync.Checker} context.checker the program's type checker
+ * @param {Map<sync.Type, MergedType>} context.parsedCollectedTypes every type, parsed
+ * @param {Map<sync.Type, string | undefined>} context.typeToVariable the name given to each type
  * @param {Set<string>} context.usedNames every name already taken
  * @param {(symbolName: string[], requeueOnConflict?: boolean) => string} context.findName takes the next free name
- * @param {ts.Type | undefined} context.exposedType the type the entry file exports
- * @param {Map<string, ts.Type>} context.typeExports what each exposed file exports
+ * @param {sync.Type | undefined} context.exposedType the type the entry file exports
+ * @param {Map<string, sync.Type>} context.typeExports what each exposed file exports
  * @returns {{ declarations: Set<string>, declarationKeys: Map<string, string | string[]>, imports: Map<string, Set<string>>, importDeclarations: Set<string>, exports: string[] }} the file's parts
  */
 const generateDeclarations = ({
@@ -2696,7 +3012,7 @@ const generateDeclarations = ({
 	const imports = new Map();
 	/** @type {Set<string>} */
 	const importDeclarations = new Set();
-	/** @type {Map<ts.Type, () => void>} */
+	/** @type {Map<sync.Type, () => void>} */
 	const emitDeclarations = new Map();
 	/** @type {Set<string>} */
 	const augmentableVariables = new Set();
@@ -2716,7 +3032,7 @@ const generateDeclarations = ({
 	};
 
 	/**
-	 * @param {ts.Type} type the type being declared
+	 * @param {sync.Type} type the type being declared
 	 * @param {string | undefined} variable the name to declare it under
 	 * @param {() => string} fn renders the declaration
 	 * @returns {void}
@@ -2760,7 +3076,7 @@ const generateDeclarations = ({
 
 	/**
 	 * @param {ParsedSignature} sig the signature
-	 * @param {Set<ts.Type>} typeArgs type args specified in context
+	 * @param {Set<sync.Type>} typeArgs type args specified in context
 	 * @param {"arrow" | "constructor" | "class-constructor" | "method" | undefined} type type of generated code
 	 * @returns {string} code
 	 */
@@ -2824,9 +3140,9 @@ const generateDeclarations = ({
 	};
 
 	/**
-	 * @param {ts.Type} type the type
+	 * @param {sync.Type} type the type
 	 * @param {ParsedInterfaceType | MergedClassType} parsed parsed type
-	 * @param {Set<ts.Type>} typeArgs type args specified in context
+	 * @param {Set<sync.Type>} typeArgs type args specified in context
 	 * @returns {string[]} code items for interface
 	 */
 	const getInterfaceItems = (type, parsed, typeArgs) => {
@@ -2853,7 +3169,7 @@ const generateDeclarations = ({
 		}
 
 		/**
-		 * @param {ts.Type} type the type to test
+		 * @param {sync.Type} type the type to test
 		 * @returns {boolean} true when a base type declares an iterator
 		 */
 		const hasIteratorInBaseType = (type) => {
@@ -2970,8 +3286,8 @@ const generateDeclarations = ({
 	};
 
 	/**
-	 * @param {ts.Type} type the type
-	 * @param {Set<ts.Type>} typeArgs type args specified in context
+	 * @param {sync.Type} type the type
+	 * @param {Set<sync.Type>} typeArgs type args specified in context
 	 * @param {string} state generation state
 	 * @returns {string} code
 	 */
@@ -3015,11 +3331,13 @@ const generateDeclarations = ({
 			case "index": {
 				const { objectType, indexType } = parsed;
 				const getIndexTypeCode = () => {
-					if (indexType.flags & ts.TypeFlags.Substitution) {
-						const { baseType } = /** @type {ts.SubstitutionType} */ (indexType);
+					if (indexType.flags & TypeFlags.Substitution) {
+						const baseType = /** @type {sync.SubstitutionType} */ (
+							indexType
+						).getBaseType();
 						const symbol = baseType.getSymbol();
 						if (symbol) {
-							const name = symbol.getName();
+							const name = symbol.name;
 							if (name !== "__type" && name !== "unknown") return name;
 						}
 					}
@@ -3032,7 +3350,7 @@ const generateDeclarations = ({
 			case "union":
 			case "intersection": {
 				/**
-				 * @param {Set<ts.Type>} typeArgs type args specified in context
+				 * @param {Set<sync.Type>} typeArgs type args specified in context
 				 * @returns {string} code
 				 */
 				const code = (typeArgs) =>
@@ -3082,15 +3400,15 @@ const generateDeclarations = ({
 							.join(", ")}]`;
 					} else if (parsedTarget.name === "[...]") {
 						// The rest element may sit anywhere, so each element prints by its own flag.
-						const { elementFlags } = /** @type {ts.TupleType} */ (
+						const { elementFlags } = /** @type {sync.TupleType} */ (
 							parsed.target
 						);
 						const items = parsed.typeArgumentsWithoutDefaults.map((t, i) => {
 							const item = getCode(t, typeArgs);
 							const flag = elementFlags[i];
-							if (flag & ts.ElementFlags.Rest) return `...(${item})[]`;
-							if (flag & ts.ElementFlags.Variadic) return `...${item}`;
-							if (flag & ts.ElementFlags.Optional) return `${item}?`;
+							if (flag & ElementFlags.Rest) return `...(${item})[]`;
+							if (flag & ElementFlags.Variadic) return `...${item}`;
+							if (flag & ElementFlags.Optional) return `${item}?`;
 							return item;
 						});
 						return `[${items.join(", ")}]`;
@@ -3121,54 +3439,46 @@ const generateDeclarations = ({
 			}
 			case "conditional": {
 				/**
-				 * @param {ts.Type} t the type to render
+				 * @param {sync.Type} t the type to render
 				 * @returns {string} the `extends` clause for it
 				 */
 				const getExtendsString = (t) => {
-					if (t.flags & ts.TypeFlags.TypeParameter) {
+					if (t.flags & TypeFlags.TypeParameter) {
 						const symbol = t.getSymbol();
+						const decl = symbol && getDeclarations(symbol)[0];
 						if (
 							symbol &&
-							symbol.declarations &&
-							symbol.declarations.length > 0
+							decl &&
+							is.isTypeParameterDeclaration(decl) &&
+							decl.parent &&
+							is.isInferTypeNode(decl.parent)
 						) {
-							const decl = symbol.declarations[0];
-							if (
-								ts.isTypeParameterDeclaration(decl) &&
-								decl.parent &&
-								ts.isInferTypeNode(decl.parent)
-							) {
-								return `infer ${symbol.getName()}`;
-							}
+							return `infer ${symbol.name}`;
 						}
-						return symbol ? symbol.getName() : getCode(t, typeArgs, state);
+						return symbol ? symbol.name : getCode(t, typeArgs, state);
 					}
 
 					// Tuples in `extends` position must be rendered element-wise so that
 					// `infer` in an element/rest slot survives (getCode collapses it).
 					const objectFlags =
-						t.flags & ts.TypeFlags.Object
-							? /** @type {ts.ObjectType} */ (t).objectFlags
+						t.flags & TypeFlags.Object
+							? /** @type {sync.ObjectType} */ (t).objectFlags
 							: 0;
-					if (objectFlags & ts.ObjectFlags.Reference) {
-						const target = /** @type {ts.TypeReference} */ (t).target;
-						if (
-							target &&
-							/** @type {ts.ObjectType} */ (target).objectFlags &
-								ts.ObjectFlags.Tuple
-						) {
-							const tupleTarget = /** @type {ts.TupleType} */ (target);
+					if (objectFlags & ObjectFlags.Reference) {
+						const target = /** @type {sync.TypeReference} */ (t).getTarget();
+						if (target && target.objectFlags & ObjectFlags.Tuple) {
+							const tupleTarget = /** @type {sync.TupleType} */ (target);
 							const elements = checker.getTypeArguments(
-								/** @type {ts.TypeReference} */ (t)
+								/** @type {sync.TypeReference} */ (t)
 							);
 							const parts = elements.map((el, i) => {
 								const flag = tupleTarget.elementFlags[i];
 								const inner = getExtendsString(el);
 								// Rest `...x[]` carries the element type; Variadic `...x`
 								// (incl. `...infer R`) carries the whole spread type.
-								if (flag & ts.ElementFlags.Rest) return `...(${inner})[]`;
-								if (flag & ts.ElementFlags.Variadic) return `...${inner}`;
-								if (flag & ts.ElementFlags.Optional) return `${inner}?`;
+								if (flag & ElementFlags.Rest) return `...(${inner})[]`;
+								if (flag & ElementFlags.Variadic) return `...${inner}`;
+								if (flag & ElementFlags.Optional) return `${inner}?`;
 								return inner;
 							});
 							return `${tupleTarget.readonly ? "readonly " : ""}[${parts.join(
@@ -3178,15 +3488,18 @@ const generateDeclarations = ({
 					}
 
 					if (checker.isArrayType(t)) {
-						const target = /** @type {ts.TypeReference} */ (t).target;
+						const targetSymbol = /** @type {sync.TypeReference} */ (t)
+							.getTarget()
+							.getSymbol();
 						// `isArrayType` covers both `T[]` and `readonly T[]`; only the
 						// latter's target is the global `ReadonlyArray`.
 						const readonly =
-							Boolean(target.symbol) &&
-							ts.unescapeLeadingUnderscores(target.symbol.escapedName) ===
-								"ReadonlyArray";
+							Boolean(targetSymbol) &&
+							unescapeLeadingUnderscores(
+								/** @type {sync.Symbol} */ (targetSymbol).escapedName
+							) === "ReadonlyArray";
 						const elementType = checker.getTypeArguments(
-							/** @type {ts.TypeReference} */ (t)
+							/** @type {sync.TypeReference} */ (t)
 						)[0];
 						return `${readonly ? "readonly " : ""}(${getExtendsString(
 							elementType
@@ -3206,29 +3519,27 @@ const generateDeclarations = ({
 					// An object literal is rendered property-wise too, so `infer` in a
 					// property's type survives, e.g. `{ readonly key?: infer V }`.
 					if (
-						objectFlags & ts.ObjectFlags.Anonymous &&
-						!t.aliasSymbol &&
+						objectFlags & ObjectFlags.Anonymous &&
+						!getAliasSymbol(t) &&
 						t.getCallSignatures().length === 0 &&
 						t.getConstructSignatures().length === 0 &&
 						!checker.getIndexInfosOfType(t).length
 					) {
 						const members = checker.getPropertiesOfType(t).map((property) => {
-							const declaration =
-								property.declarations && property.declarations[0];
+							const declaration = getDeclarations(property)[0];
 							const readonly =
 								declaration &&
-								ts.getCombinedModifierFlags(declaration) &
-									ts.ModifierFlags.Readonly;
-							const optional = property.flags & ts.SymbolFlags.Optional;
+								getCombinedModifierFlags(declaration) & ModifierFlags.Readonly;
+							const optional = property.flags & SymbolFlags.Optional;
 							let propertyType = checker.getTypeOfSymbol(property);
 							// An optional property's type includes the `undefined` its `?` adds.
-							if (optional && propertyType.isUnion()) {
-								const kept = propertyType.types.filter(
-									(member) => !(member.flags & ts.TypeFlags.Undefined)
-								);
+							if (optional && propertyType.isUnionType()) {
+								const kept = propertyType
+									.getTypes()
+									.filter((member) => !(member.flags & TypeFlags.Undefined));
 								if (kept.length === 1) propertyType = kept[0];
 							}
-							return `${readonly ? "readonly " : ""}${property.getName()}${
+							return `${readonly ? "readonly " : ""}${property.name}${
 								optional ? "?" : ""
 							}: ${getExtendsString(propertyType)}`;
 						});
@@ -3271,7 +3582,7 @@ const generateDeclarations = ({
 					if (augmentable) augmentableVariables.add(variable);
 					const name = augmentable
 						? `${typeToVariable.get(
-								/** @type {ts.Type} */ (exposedType)
+								/** @type {sync.Type} */ (exposedType)
 							)}.${variable}`
 						: variable;
 					queueDeclaration(type, variable, () => {
@@ -3334,10 +3645,12 @@ const generateDeclarations = ({
 			case "class": {
 				const classType =
 					parsed.type === "typeof class" ? parsed.correspondingType : type;
-				const variable = typeToVariable.get(/** @type {ts.Type} */ (classType));
-				queueDeclaration(/** @type {ts.Type} */ (classType), variable, () => {
+				const variable = typeToVariable.get(
+					/** @type {sync.Type} */ (classType)
+				);
+				queueDeclaration(/** @type {sync.Type} */ (classType), variable, () => {
 					const parsed = /** @type {MergedClassType} */ (
-						parsedCollectedTypes.get(/** @type {ts.Type} */ (classType))
+						parsedCollectedTypes.get(/** @type {sync.Type} */ (classType))
 					);
 					const typeArgs = new Set(parsed.typeParameters);
 					return `${parsed.documentation}declare ${
@@ -3353,7 +3666,7 @@ const generateDeclarations = ({
 							? ` extends ${getCode(parsed.baseType, typeArgs)}`
 							: ""
 					} {\n${getInterfaceItems(
-						/** @type {ts.Type} */ (classType),
+						/** @type {sync.Type} */ (classType),
 						parsed,
 						typeArgs
 					)
@@ -3482,7 +3795,7 @@ const generateDeclarations = ({
 					parsed.from
 				);
 				return (
-					(parsed.isValue && !type.isClass() && state !== "with type args"
+					(parsed.isValue && !isClassType(type) && state !== "with type args"
 						? "typeof "
 						: "") + variable
 				);
@@ -3497,8 +3810,8 @@ const generateDeclarations = ({
 	const unusedTempNames = new TupleMap();
 
 	/**
-	 * @param {ts.Type} type the type
-	 * @param {Set<ts.Type>} typeArgs type args specified in context
+	 * @param {sync.Type} type the type
+	 * @param {Set<sync.Type>} typeArgs type args specified in context
 	 * @param {string} state generation state
 	 * @returns {string} code
 	 */
@@ -3545,7 +3858,9 @@ const generateDeclarations = ({
 	}
 
 	if (augmentableVariables.size > 0) {
-		const namespace = typeToVariable.get(/** @type {ts.Type} */ (exposedType));
+		const namespace = typeToVariable.get(
+			/** @type {sync.Type} */ (exposedType)
+		);
 		/** @type {string[]} */
 		const augmentable = [];
 		/** @type {string | undefined} */
@@ -3588,15 +3903,17 @@ const generateDeclarations = ({
 	};
 };
 
+const api = new API({ cwd: ROOT_PATH });
+
 (async () => {
 	// Failing until the run says otherwise, so a throw on the way is a failure too
 	process.exitCode = 1;
 
 	const options = readGeneratorOptions();
 
-	const program = createTypeScriptProgram("tsconfig.types.json");
-
-	const checker = program.getTypeChecker();
+	[openProject] = openTypeScript7Projects(api, ["tsconfig.types.json"]);
+	const { program, checker } = openProject;
+	openChecker = checker;
 
 	const {
 		typeReferencedBy,
@@ -3736,4 +4053,4 @@ const generateDeclarations = ({
 	}
 
 	process.exitCode = exitCode;
-})();
+})().finally(() => api.close());
