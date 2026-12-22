@@ -537,6 +537,7 @@ const numberingRelation = ({ walk, print, types, walks }) => {
 		const nodes = new Map();
 		/** @type {string[]} */
 		const twice = [];
+		let refused = false;
 		try {
 			run(
 				visited,
@@ -553,8 +554,15 @@ const numberingRelation = ({ walk, print, types, walks }) => {
 				options
 			);
 		} catch (err) {
-			if (err instanceof SyntaxError) return null;
-			throw err;
+			// What was found before a run stopped still counts.
+			if (
+				!(err instanceof SyntaxError) &&
+				twice.length === 0 &&
+				reports.length === 0
+			) {
+				throw err;
+			}
+			refused = true;
 		}
 		if (twice.length > 0) {
 			reports.push({
@@ -563,7 +571,7 @@ const numberingRelation = ({ walk, print, types, walks }) => {
 				repro: `    ${twice[0]}`
 			});
 		}
-		return nodes;
+		return refused ? null : nodes;
 	};
 	for (const options of walks) {
 		const first = nodesOf(walk, options, [...every]);
