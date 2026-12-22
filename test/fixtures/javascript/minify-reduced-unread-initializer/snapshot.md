@@ -83,13 +83,13 @@ function f(){const value=(()=>{read();return 1})();function read(){console.log(v
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function f(){let value=console.log(value);return value}try{f()}catch(error){console.log(error.name)}
+function f(){let value=(console.log(value),1);return value}try{f()}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function f(){let n=console.log(n);return n}try{f()}catch(n){console.log(n.name)}
+function f(){let n=(console.log(n),1);return n}try{f()}catch(n){console.log(n.name)}
 ```
 
 ## prints {"mode":"copy"}: code

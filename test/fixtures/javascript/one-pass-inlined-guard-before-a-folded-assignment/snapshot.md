@@ -70,13 +70,13 @@ var x={y:1};var z=0;function f(b){if(z)return;b&&(x.y=2)}f(4);console.log(x.y);
 ## prints {"mode":"minify","compress":{},"mangle":false,"toplevel":true}: code
 
 ```
-var x={y:1};0||(x.y=2),console.log(x.y);
+var x={y:1};x.y=2,console.log(x.y);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"toplevel":true}: code
 
 ```
-var f={y:1};0||(f.y=2),console.log(f.y);
+var f={y:1};f.y=2,console.log(f.y);
 ```
 
 ## prints {"mode":"copy"}: code

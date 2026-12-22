@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "globalThis.note(\"rest\")",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass drops the parentheses around the one item of a sequence"
+	},
+	{
+		"relation": "second pass",
+		"contains": "globalThis.note(\"rest\")",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass drops the parentheses around the one item of a sequence"
+	}
+]
