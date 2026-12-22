@@ -101,3 +101,9 @@ do z();
 while (o());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+for(;g(),1;)x();h();do{z()}while(k(),0);
+```

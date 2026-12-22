@@ -199,3 +199,15 @@ if (value) /a/.test("a") && values.push("regexp");
 console.log(values.join("|"), /[/]/.test("/"));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"script","module":false,"format":{"comments":"all"}}: code
+
+```
+var value=1;value+=2,/x/.test("x")&&value++;var copy=value;++value,console.log(void 0,copy,value);var values=[];values.push(2),value&&/a/.test("a")&&values.push("regexp"),console.log(values.join("|"),/[/]/.test("/"));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"format":{"comments":"all"}}: code
+
+```
+var value=1;value+=2,/x/.test("x")&&value++;var copy=value;++value,console.log(void 0,copy,value);var values=[];values.push(2),value&&/a/.test("a")&&values.push("regexp"),console.log(values.join("|"),/[/]/.test("/"));
+```

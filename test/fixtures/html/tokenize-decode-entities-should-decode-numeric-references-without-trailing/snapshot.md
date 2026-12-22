@@ -31,3 +31,15 @@ A
 ```
 &#65
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"A","map":[0,4]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"A","map":[0,4]}
+```

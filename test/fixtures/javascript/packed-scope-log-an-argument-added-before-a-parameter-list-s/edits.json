@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				19,
+				18,
+				", b"
+			]
+		],
+		"refused": true,
+		"why": "an argument added before a parameter list's `)`"
+	}
+]

@@ -89,3 +89,130 @@ var values = [
 console.log("comment", [...values, 2][1]);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"script"}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":true,"sourceType":"script"}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"module"}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"module","map":true}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"module","map":true}: map
+
+```
+1:0 console.log( <- 2:0 console
+1:12 "mapped", <- 2:12
+1:21 5), <- 2:22
+1:24 console.log( <- 7:0 console
+1:36 "comment", <- 7:12
+1:46 [ <- 7:23
+1:47 ... <- 7:24
+1:50 [\n <- 3:13
+2:0 /*! KEEP initializer */\n <- nothing
+3:0 4,5], <- nothing
+3:5 2][ <- 7:35
+3:8 1]); <- 7:38
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"sourceType":"script","module":false}: code
+
+```
+var direct=[4,5];console.log("mapped",[...direct,2][1]);var values=[
+/*! KEEP initializer */
+4,5];console.log("comment",[...values,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pristineGlobals":false},"mangle":false,"sourceType":"script","module":false}: code
+
+```
+console.log("mapped",[...[4,5],2][1]),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"unused":false},"mangle":false,"sourceType":"script","module":false}: code
+
+```
+var direct=[4,5];console.log("mapped",[...direct,2][1]);var values=[
+/*! KEEP initializer */
+4,5];console.log("comment",[...values,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"evaluate":false},"mangle":false,"sourceType":"script","module":false}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"properties":false},"mangle":false,"sourceType":"script","module":false}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
+
+```
+console.log("mapped",5),console.log("comment",[...[
+/*! KEEP initializer */
+4,5],2][1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"noComment"}}}: code
+
+```
+console.log("mapped",5),console.log("comment",5);
+```

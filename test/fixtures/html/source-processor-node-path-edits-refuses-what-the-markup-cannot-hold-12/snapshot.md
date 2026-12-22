@@ -28,3 +28,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><i></i><b></b><s></s></div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"s","do":"insert","args":["after","<u></u>",{"node":"parent childNodes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,32] source="<div><i></i><b></b><s></s></div>"
+Element[5,12] source="<i></i>"
+Element[12,19] source="<b></b>"
+Element[19,26] source="<s></s>" !insert: html syntax: the walk printed the Element after where the nodes would go already
+```

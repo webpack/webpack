@@ -34,3 +34,16 @@ a{color:#fff}
 ```
 a{color:#ffffff}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"#ff0000"}]}}: code
+
+```
+a{color:red}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"#ff0000"}]}}: visits
+
+```
+Hash[8,15] !replace
+Hash[16,23]
+```

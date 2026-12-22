@@ -418,3 +418,21 @@ console.log(console.rotationUpdate(value));
 console.log(console.rotationNumeric(2), console.rotationUnknown(2));
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+console.rotationMember=function(o){return("ab"+o+"c").length},console.rotationCall=function(o){try{return("ab"+o+"c")()}catch(o){return o.name}},console.rotationTag=function(o){try{return("ab"+o+"c")`value`}catch(o){return o.name}},console.rotationNew=function(o){try{return new("ab"+o+"c")}catch(o){return o.name}},console.rotationKey=function(o){return{abXc:7}["ab"+o+"c"]},console.rotationUpdate=function(o){try{return++("ab"+o+"c").length}catch(o){return o.name}},console.rotationNumeric=function(o){return"a"+(1+o+"c")},console.rotationUnknown=function(o){return"a"+(o+"bc")};var value={[Symbol.toPrimitive]:o=>(console.log("coerce",o),"X")};console.log(console.rotationMember(value)),console.log(console.rotationCall(value)),console.log(console.rotationTag(value)),console.log(console.rotationNew(value)),console.log(console.rotationKey(value)),console.log(console.rotationUpdate(value)),console.log(console.rotationNumeric(2),console.rotationUnknown(2));
+```
+
+## prints {"mode":"minify","compress":false,"sourceType":"script","module":false,"mangle":true}: code
+
+```
+console.rotationMember=function(o){return("a"+("b"+o+"c")).length};console.rotationCall=function(o){try{return("a"+("b"+o+"c"))()}catch(o){return o.name}};console.rotationTag=function(o){try{return("a"+("b"+o+"c"))`value`}catch(o){return o.name}};console.rotationNew=function(o){try{return new("a"+("b"+o+"c"))}catch(o){return o.name}};console.rotationKey=function(o){return{abXc:7}["a"+("b"+o+"c")]};console.rotationUpdate=function(o){try{return++("a"+("b"+o+"c")).length}catch(o){return o.name}};console.rotationNumeric=function(o){return"a"+(1+o+"c")};console.rotationUnknown=function(o){return"a"+(o+"b"+"c")};var value={[Symbol.toPrimitive](o){console.log("coerce",o);return"X"}};console.log(console.rotationMember(value));console.log(console.rotationCall(value));console.log(console.rotationTag(value));console.log(console.rotationNew(value));console.log(console.rotationKey(value));console.log(console.rotationUpdate(value));console.log(console.rotationNumeric(2),console.rotationUnknown(2));
+```
+
+## prints {"mode":"minify","compress":false,"sourceType":"module","module":true,"mangle":true}: code
+
+```
+console.rotationMember=function(o){return("a"+("b"+o+"c")).length};console.rotationCall=function(o){try{return("a"+("b"+o+"c"))()}catch(o){return o.name}};console.rotationTag=function(o){try{return("a"+("b"+o+"c"))`value`}catch(o){return o.name}};console.rotationNew=function(o){try{return new("a"+("b"+o+"c"))}catch(o){return o.name}};console.rotationKey=function(o){return{abXc:7}["a"+("b"+o+"c")]};console.rotationUpdate=function(o){try{return++("a"+("b"+o+"c")).length}catch(o){return o.name}};console.rotationNumeric=function(o){return"a"+(1+o+"c")};console.rotationUnknown=function(o){return"a"+(o+"b"+"c")};var o={[Symbol.toPrimitive](o){console.log("coerce",o);return"X"}};console.log(console.rotationMember(o));console.log(console.rotationCall(o));console.log(console.rotationTag(o));console.log(console.rotationNew(o));console.log(console.rotationKey(o));console.log(console.rotationUpdate(o));console.log(console.rotationNumeric(2),console.rotationUnknown(2));
+```

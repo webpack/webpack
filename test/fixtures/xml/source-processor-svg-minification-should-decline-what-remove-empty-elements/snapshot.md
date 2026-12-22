@@ -26,3 +26,9 @@ Document[0,122]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g xmlns:x="urn:x"><path d="M0 0"/></g><g class="a"><path d="M0 0"/></g><g/></svg>
 ```
+
+## prints {"mode":"minify","removeEmptyElements":true,"cleanupSvgStructure":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g xmlns:x="urn:x"><path d="M0 0"/></g><g class="a"><path d="M0 0"/></g></svg>
+```

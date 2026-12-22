@@ -7,17 +7,34 @@
 ## parses: tree
 
 ```
-undefined
-```
-
-## parses: errors
-
-```
-error[10,12]:unexpected-keyword
+Program[0,104] sourceType="script"
+  body[0]: BlockStatement[0,21]
+    body[0]: ExpressionStatement[4,7]
+      expression: Identifier[4,7] name="let"
+    body[1]: IfStatement[10,19]
+      test: Identifier[14,15] name="x"
+      consequent: BlockStatement[17,19]
+  body[1]: FunctionDeclaration[22,54]
+    id: Identifier[31,32] name="f"
+    body: BlockStatement[35,54]
+      body[0]: ExpressionStatement[39,42]
+        expression: Identifier[39,42] name="let"
+      body[1]: ReturnStatement[45,52]
+  body[2]: SwitchStatement[55,103]
+    discriminant: Identifier[63,64] name="a"
+    cases: SwitchCase[70,101]
+      test: Literal[75,76] value=1 raw="1"
+      consequent[0]: ExpressionStatement[82,85]
+        expression: Identifier[82,85] name="let"
+      consequent[1]: ExpressionStatement[90,101]
+        expression: UnaryExpression[90,100] prefix operator="delete"
+          argument: MemberExpression[97,100]
+            object: Identifier[97,98] name="x"
+            property: Identifier[99,100] name="y"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Unexpected keyword 'if' (3:2)
+throws: The keyword 'let' is reserved (2:2)
 ```

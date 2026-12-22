@@ -35,3 +35,11 @@ let x=0;x++;
 ```
 let x = 0; x++;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    x [4,5] <- 4#1 11#1
+```

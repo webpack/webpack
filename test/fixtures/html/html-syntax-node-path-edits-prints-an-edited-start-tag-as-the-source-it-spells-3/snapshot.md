@@ -40,3 +40,33 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <p title='x' hidden>y</p>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"setName","args":["alt",{"node":"attributes"}]}]}}: code
+
+```
+<p alt="x" hidden>y</p>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"setName","args":["alt",{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,25] !setName
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"setName","args":["alt",{"node":"attributes"}]}]}}: code
+
+```
+<p alt=x hidden>y
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"p","do":"setName","args":["alt",{"node":"attributes"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,25] !setName
+```

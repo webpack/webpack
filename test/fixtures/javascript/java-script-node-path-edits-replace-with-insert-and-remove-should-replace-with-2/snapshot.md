@@ -32,3 +32,41 @@ f(a,b);
 ```
 f(a,b);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replaceWith","args":[[]]}]}}: code
+
+```
+f(b);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replaceWith","args":[[]]}]}}: visits
+
+```
+Identifier[0,1]
+Identifier[2,3] !replaceWith
+Identifier[4,5]
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","do":"replaceWith","args":[{"node":"arguments:1"},{"node":"arguments"}]}]}}: code
+
+```
+f(b);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","do":"replaceWith","args":[{"node":"arguments:1"},{"node":"arguments"}]}]}}: visits
+
+```
+CallExpression[0,6] !replaceWith
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"fields":["source"],"exit":false,"at":[{"type":"CallExpression","do":"insert","args":[{"Field":"arguments"},"c"]}]}}: code
+
+```
+f(a,b,c);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"fields":["source"],"exit":false,"at":[{"type":"CallExpression","do":"insert","args":[{"Field":"arguments"},"c"]}]}}: visits
+
+```
+CallExpression[0,6] source="f(a,b)" !insert
+```

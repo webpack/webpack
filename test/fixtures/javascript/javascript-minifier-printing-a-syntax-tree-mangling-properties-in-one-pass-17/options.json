@@ -50,7 +50,8 @@
 					"_$zFoo$_"
 				]
 			}
-		}
+		},
+		"behavior": true
 	},
 	{
 		"mode": "minify",
@@ -91,5 +92,63 @@
 				}
 			}
 		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {}
+		},
+		"nameCache": {
+			"props": {
+				"props": {
+					"$zFoo": "zQux"
+				}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {
+				"only_cache": true
+			}
+		},
+		"nameCache": {
+			"props": {
+				"props": {
+					"$zFoo": "q"
+				}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {}
+		},
+		"nameCache": {
+			"props": {
+				"props": {
+					"zFoo": "x"
+				}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": true
+		},
+		"nameCache": {
+			"vars": {}
+		},
+		"behavior": true
 	}
 ]

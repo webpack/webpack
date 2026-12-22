@@ -36,3 +36,17 @@ class C{x=y}
 class C { x = y; }
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"y","do":"setName","args":["arguments"]}]}}: code
+
+```
+throws: javascript syntax: the tree the visitors edited prints as code that does not parse: Cannot use 'arguments' in class field initializer (1:10)
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"y","do":"setName","args":["arguments"]}]}}: visits
+
+```
+Identifier[6,7]
+Identifier[10,11]
+Identifier[14,15] !setName
+```

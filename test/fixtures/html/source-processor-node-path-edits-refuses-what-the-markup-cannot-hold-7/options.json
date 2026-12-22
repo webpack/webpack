@@ -1,0 +1,71 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "script",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						{
+							"node": "parent"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "setValue",
+					"args": [
+						"b<!--c"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "setValue",
+					"args": [
+						"<!--<script>"
+					]
+				}
+			]
+		}
+	}
+]

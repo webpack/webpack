@@ -34,3 +34,18 @@ a{b:c!important}
 ```
 a{b:c!important}
 ```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule","Declaration"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"rules"},"d{e:f}"]},{"type":"Declaration","do":"setFlag","args":[{"Flag":"important"},false]}]}}: code
+
+```
+a{b:c;d{e:f}}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule","Declaration"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"rules"},"d{e:f}"]},{"type":"Declaration","do":"setFlag","args":[{"Flag":"important"},false]}]}}: visits
+
+```
+QualifiedRule[0,16] !insert
+Declaration[2,15] !setFlag
+QualifiedRule[16,22]
+Declaration[18,21] !setFlag
+```

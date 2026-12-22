@@ -10,5 +10,12 @@
 			"keep_infinity": true
 		},
 		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"drop_console": true
+		},
+		"mangle": false
 	}
 ]

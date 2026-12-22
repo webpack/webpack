@@ -31,3 +31,22 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[26,37]:unexpected-start-
 ```
 <table><tr><td>a</td></tr><plaintext>b</table>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"td","do":"setName","args":["th"]}]}}: code
+
+```
+throws: html syntax: this document prints as written, which would drop the edits a visitor made
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"td","do":"setName","args":["th"]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[26,46] source="<plaintext>b</table>"
+Element[0,46] source="<table><tr><td>a</td></tr><plaintext>b</table>"
+Element[7,46] source="<tr><td>a</td></tr><plaintext>b</table>"
+Element[7,21] source="<tr><td>a</td>"
+Element[11,21] source="<td>a</td>" !setName
+```

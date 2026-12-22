@@ -39,3 +39,12 @@ const type="json";import pkg from"./package.json"with{type:"json"};
 ```
 const type = "json"; import pkg from "./package.json" with { type: "json" };
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    type [6,10] <- 6#1
+    pkg [28,31]
+```

@@ -79,3 +79,27 @@ var o={o:1,l:2};console.log(o.o,o.l);
 ```
 var o={zFoo:1,zQux:2};console.log(o.zFoo,o.zQux)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{}},"nameCache":{"props":{"props":{"$zFoo":"zQux"}}}}: code
+
+```
+var o={zQux:1,o:2};console.log(o.zQux,o.o);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_cache":true}},"nameCache":{"props":{"props":{"$zFoo":"q"}}}}: code
+
+```
+var o={q:1,zQux:2};console.log(o.q,o.zQux);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{}},"nameCache":{"props":{"props":{"zFoo":"x"}}}}: code
+
+```
+var o={o:1,u:2};console.log(o.o,o.u);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":true},"nameCache":{"vars":{}}}: code
+
+```
+var o={o:1,u:2};console.log(o.o,o.u);
+```

@@ -182,3 +182,20 @@ truthy();
 console.log(keepOrValue(), keepAndValue());
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: code
+
+```
+console.log((console.log("zero"),"unset")),console.log("truthy"),console.log("kept"),console.log((console.log("or"),7),(console.log("and"),!1));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 console.log( <- 17:0 console
+1:12 (console.log("zero"),"unset")), <- 17:12
+1:43 console.log("truthy"),console.log("kept"), <- 18:0 truthy
+1:85 console.log( <- 19:0 console
+1:97 (console.log("or"),7), <- 19:12
+1:119 (console.log("and"),!1)); <- 19:27
+```

@@ -51,3 +51,9 @@ function f(e,t){t&&(e?console.error("a",e):console.error("b",e))}
 ```
 function f(e,t){t&&(e?console.error("a",e):console.error("b",e))}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(e,t){t&&console.error(e?"a":"b",e)}
+```

@@ -64,3 +64,14 @@ switch(ok){case hello:let i=20;i;break;default:let test=30;test}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 switch SwitchStatement@5
+      i [46,47] <- 46#2 60#2
+      test [101,105] <- 101#2 118#2
+free: ok 13#1, hello 29#2
+```

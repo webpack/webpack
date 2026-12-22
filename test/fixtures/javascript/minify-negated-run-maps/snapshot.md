@@ -64,3 +64,25 @@ function g(a, b, c) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"map":true}: code
+
+```
+function g(a,b,c){if(a&&b&&c)throw 0}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 g( <- 1:9 g
+1:11 a, <- 1:11 a
+1:13 b, <- 1:14 b
+1:15 c){ <- 1:17 c
+1:18 if( <- 2:4
+1:21 a&& <- 2:9 a
+1:24 b&& <- 2:15 b
+1:27 c) <- 2:21 c
+1:29 throw  <- 3:4
+1:35 0} <- 3:10
+```

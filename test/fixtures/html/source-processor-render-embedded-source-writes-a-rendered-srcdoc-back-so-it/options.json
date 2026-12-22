@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"html": "<p class=\"a\" data-x='y'>a & b < c > d</p>"
+			}
+		}
+	}
+]

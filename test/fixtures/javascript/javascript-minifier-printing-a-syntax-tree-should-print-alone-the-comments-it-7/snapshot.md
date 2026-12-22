@@ -34,3 +34,15 @@ f();g();
 ```
 /* keep */ f(); /* keep */ g();
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"format":{"comments":{"regexp":"keep","flags":"g"}}}: code
+
+```
+f();/* keep */g();
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"format":{"comments":{"regexp":"keep","flags":"y"}}}: code
+
+```
+f();g();
+```

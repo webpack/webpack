@@ -1,0 +1,37 @@
+[
+	{
+		"edits": [
+			[
+				17,
+				16,
+				"Object.assign({}, ["
+			],
+			[
+				24,
+				23,
+				"], { d: c })"
+			]
+		],
+		"why": "a list one edit opens and another ends"
+	},
+	{
+		"edits": [
+			[
+				19,
+				22,
+				"/* list */ x.p + y, z"
+			]
+		],
+		"why": "a call's arguments replaced by a list"
+	},
+	{
+		"edits": [
+			[
+				22,
+				23,
+				"d).bind(null, e)"
+			]
+		],
+		"why": "a call closed by text that opens another call with arguments"
+	}
+]

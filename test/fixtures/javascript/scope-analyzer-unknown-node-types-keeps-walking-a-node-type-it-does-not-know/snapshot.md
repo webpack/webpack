@@ -27,3 +27,12 @@ var foo = bar(baz);
 ```
 var foo=bar(baz);
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    foo [4,7] <- 4#1
+free: bar 10#1, baz 14#1
+```

@@ -35,3 +35,15 @@ a{--y:{#f00
 ```
 a{--y:{#f00
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{--y:{blue
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[7,11] !replace
+```

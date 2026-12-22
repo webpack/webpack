@@ -38,3 +38,27 @@ Document[0,157]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" e:version="1"><metadata>editor</metadata><e:view/><path/></svg>
 ```
+
+## prints {"removeMetadata":false,"removeEditorData":false,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" e:version="1"><metadata>editor</metadata><e:view/><path/></svg>
+```
+
+## prints {"removeMetadata":false,"removeEditorData":true,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>editor</metadata><path/></svg>
+```
+
+## prints {"removeMetadata":true,"removeEditorData":false,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" e:version="1"><e:view/><path/></svg>
+```
+
+## prints {"removeMetadata":true,"removeEditorData":true,"print":"xmlMinify","minimizer":{"asset":"image.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><path/></svg>
+```

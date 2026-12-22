@@ -47,3 +47,17 @@ x.y;
 ```
 ({a});({b:b=1}=c);x.y;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property","MemberExpression"],"exit":false,"at":[{"type":"Property","source":"a","do":"setFlag","args":[{"Flag":"shorthand"},false]},{"type":"Property","source":"b:b=1","do":"setFlag","args":[{"Flag":"shorthand"},true]},{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"computed"},false]}]}}: code
+
+```
+({a});({b=1}=c);x.y;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property","MemberExpression"],"exit":false,"at":[{"type":"Property","source":"a","do":"setFlag","args":[{"Flag":"shorthand"},false]},{"type":"Property","source":"b:b=1","do":"setFlag","args":[{"Flag":"shorthand"},true]},{"type":"MemberExpression","do":"setFlag","args":[{"Flag":"computed"},false]}]}}: visits
+
+```
+Property[2,3] !setFlag
+Property[8,13] !setFlag
+MemberExpression[18,21] !setFlag
+```

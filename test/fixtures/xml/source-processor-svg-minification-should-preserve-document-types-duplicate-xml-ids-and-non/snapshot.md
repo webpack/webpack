@@ -24,3 +24,9 @@ Document[0,137]
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg" xml:space="default"><?other data?><s:symbol xml:id="z" id="b"/><s:symbol xml:id="a"/></s:svg>
 ```
+
+## prints {"mode":"minify","sortSvgSymbols":true}: code
+
+```
+<s:svg xmlns:s="http://www.w3.org/2000/svg" xml:space="default"><?other data?><s:symbol xml:id="a"/><s:symbol xml:id="z" id="b"/></s:svg>
+```

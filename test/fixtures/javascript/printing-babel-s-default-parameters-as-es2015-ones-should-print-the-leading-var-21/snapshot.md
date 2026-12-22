@@ -69,3 +69,9 @@ function f(){var a=arguments.length>0&&arguments[0]!==undefined?arguments[0]:1;v
 ```
 function f(){var a=arguments.length>0&&arguments[0]!==undefined?arguments[0]:1;var b=arguments.length>1?arguments[1]:undefined;return[b]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(){arguments.length>0&&arguments[0]!==void 0&&arguments[0];var b=arguments.length>1?arguments[1]:void 0;return[b]}
+```

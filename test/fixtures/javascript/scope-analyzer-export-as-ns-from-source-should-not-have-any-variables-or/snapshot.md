@@ -30,3 +30,10 @@ export*as ns from"source";
 ```
 export * as ns from 'source'
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+```

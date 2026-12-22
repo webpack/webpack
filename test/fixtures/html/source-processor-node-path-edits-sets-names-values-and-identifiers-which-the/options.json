@@ -1,0 +1,42 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element",
+				"Comment",
+				"Text"
+			],
+			"exit": false,
+			"fields": [
+				"name",
+				"value"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"name": "i",
+					"do": "setName",
+					"args": [
+						"EM"
+					]
+				},
+				{
+					"type": "Comment",
+					"do": "setValue",
+					"args": [
+						"new"
+					]
+				},
+				{
+					"type": "Text",
+					"source": "t",
+					"do": "setValue",
+					"args": [
+						"<T>"
+					]
+				}
+			]
+		}
+	}
+]

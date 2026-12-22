@@ -7,5 +7,20 @@
 			"comments": "all"
 		},
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
 	}
 ]

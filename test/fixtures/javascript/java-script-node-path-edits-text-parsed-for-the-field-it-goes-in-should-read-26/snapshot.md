@@ -20,3 +20,16 @@ Program[0,5] sourceType="module"
 ```
 t`a`;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TemplateLiteral"],"exit":false,"at":[{"type":"TemplateLiteral","do":"replace","with":"`b${c}`"}]}}: code
+
+```
+t`b${c}`;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["TemplateLiteral"],"exit":false,"at":[{"type":"TemplateLiteral","do":"replace","with":"`b${c}`"}]}}: visits
+
+```
+TemplateLiteral[1,4] !replace
+TemplateLiteral[1,1]
+```

@@ -1,6 +1,12 @@
 [
-  {
-    "mode": "minify",
-    "compress": true
-  }
+	{
+		"mode": "minify",
+		"compress": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	}
 ]

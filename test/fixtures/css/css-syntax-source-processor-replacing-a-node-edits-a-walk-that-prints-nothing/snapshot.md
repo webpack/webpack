@@ -34,3 +34,11 @@ a{color:red}
 ```
 a{color:#f00}
 ```
+
+## prints {"visit":{"types":["Hash","Declaration"],"fields":["source"],"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Declaration[2,12] source="color:#f00"
+Hash[8,12] source="#f00" !replace
+/Declaration
+```

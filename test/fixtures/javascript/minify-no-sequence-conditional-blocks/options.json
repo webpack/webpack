@@ -26,5 +26,35 @@
 		},
 		"behavior": true,
 		"module": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"module": true,
+		"compress": {
+			"sequences": false,
+			"pure_conversions": false
+		},
+		"mangle": false,
+		"format": {
+			"braces": true,
+			"ecma": 2020
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"module": true,
+		"compress": {
+			"sequences": false,
+			"pure_conversions": false
+		},
+		"mangle": true,
+		"format": {
+			"braces": true,
+			"ecma": 2020
+		},
+		"behavior": true
 	}
 ]

@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Dimension"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Dimension",
+					"do": "setValue",
+					"args": [
+						2
+					]
+				}
+			]
+		}
+	}
+]

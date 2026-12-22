@@ -42,3 +42,17 @@ a{--x:foo #f00 bar(#f00);color:red}
 ```
 a{--x: foo  #f00 bar(#f00) ;color:#f00}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{--x:foo blue bar(blue);color:blue}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[12,16] !replace
+Hash[21,25] !replace
+Hash[34,38] !replace
+```

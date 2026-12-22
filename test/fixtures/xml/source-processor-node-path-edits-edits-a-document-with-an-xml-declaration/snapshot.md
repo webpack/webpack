@@ -24,3 +24,41 @@ Document[0,32]
 ```
 <a><b/></a>
 ```
+
+## prints {"mode":"minify","visit":{"types":["Document"],"fields":["source"],"exit":false,"at":[{"type":"Document","do":"insert","args":[{"Field":"childNodes"},"<b/>"]}]}}: code
+
+```
+<a><b/></a>
+```
+
+## prints {"mode":"minify","visit":{"types":["Document"],"fields":["source"],"exit":false,"at":[{"type":"Document","do":"insert","args":[{"Field":"childNodes"},"<b/>"]}]}}: visits
+
+```
+Document[0,32] source="<?xml version=\"1.0\"?><a><b/></a>" !insert: xml syntax: a Document holds one element
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"b","do":"setName","args":["c"]}]}}: code
+
+```
+<a><c/></a>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"b","do":"setName","args":["c"]}]}}: visits
+
+```
+Element[21,32]
+Element[24,28] !setName
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"b","do":"setName","args":["c"]}]}}: code
+
+```
+<?xml version="1.0"?><a><c/></a>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"b","do":"setName","args":["c"]}]}}: visits
+
+```
+Element[21,32]
+Element[24,28] !setName
+```

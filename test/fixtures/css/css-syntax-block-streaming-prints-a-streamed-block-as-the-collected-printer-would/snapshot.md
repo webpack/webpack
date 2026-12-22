@@ -87,3 +87,28 @@ length 43386, sha256 b04e5b4c3bc14cb5
 …
 olor:red}& .n2331{color:red}& .n2332{color:red}& .n2333{color:red}& .n2334{color:red}& .n2335{color:red}& .n2336{color:red}& .n2337{color:red}& .n2338{color:red}& .n2339{color:red}& .n2340{color:red}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+length 19986, sha256 14c7326d7ffc21b3
+.root{color:red;& .n0,& .n1,& .n10,& .n100,& .n1000,& .n1001,& .n1002,& .n1003,& .n1004,& .n1005,& .n1006,& .n1007,& .n1008,& .n1009,& .n101,& .n1010,& .n1011,& .n1012,& .n1013,& .n1014,& .n1015,& .n1
+…
+ .n978,& .n979,& .n98,& .n980,& .n981,& .n982,& .n983,& .n984,& .n985,& .n986,& .n987,& .n988,& .n989,& .n99,& .n990,& .n991,& .n992,& .n993,& .n994,& .n995,& .n996,& .n997,& .n998,& .n999{color:red}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+length 547830, sha256 54304d2bd54529dc
+QualifiedRule[0,0] index=0 rangeOf:block=[5,0] fieldCount:declarations=0 fieldCount:rules=0
+Declaration[6,15] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+Quali
+…
+k=[43374,43385] fieldCount:declarations=1 fieldCount:rules=0
+Declaration[43375,43384] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+/QualifiedRule
+```

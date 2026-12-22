@@ -92,3 +92,40 @@ Stylesheet[0,151]
 ```
 @media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+@media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+AtRule[0,151] index=0 rangeOf:block=[13,151] fieldCount:declarations=0 fieldCount:rules=4
+QualifiedRule[14,48] index=0 rangeOf:block=[26,48] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[27,36] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+Declaration[37,47] index=1 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+QualifiedRule[48,82] index=1 rangeOf:block=[60,82] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[61,70] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+Declaration[71,81] index=1 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+QualifiedRule[82,116] index=2 rangeOf:block=[94,116] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[95,104] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+Declaration[105,115] index=1 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+QualifiedRule[116,150] index=3 rangeOf:block=[128,150] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[129,138] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+Declaration[139,149] index=1 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+/AtRule
+```

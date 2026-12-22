@@ -25,3 +25,11 @@ const a = 0;
 ```
 const a=0;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [6,7] <- 6#1
+```

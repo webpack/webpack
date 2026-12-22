@@ -62,3 +62,21 @@ if(--counter,0)var ignore;console.log(typeof ignore,events.join(`|`));
 if((--counter,false)){if(counter)var ignore=bad()}console.log(typeof ignore,events.join("|"));
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+if(--counter,0)var ignore;console.log(typeof ignore,events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
+
+```
+if(--counter,0)var ignore;console.log("undefined",events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+if(--counter,0)var e;console.log("undefined",events.join("|"));
+```

@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"firefox 120"
+			]
+		},
+		"transforms": {
+			"removeDeadRules": false,
+			"lowerUnsupported": false,
+			"customMedia": true,
+			"customSelectors": true
+		},
+		"rewriteCustomProperties": true
+	}
+]

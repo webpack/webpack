@@ -67,3 +67,14 @@ length 584, sha256 687d9137a913724c
 …
 efix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){a{top:0}}}}}}}}}}}}}}}}}}}}}}}}}
 ```
+
+## prints {"print":"cssMinify","environment":{"browsers":["chrome 100","firefox 60"]}}: code
+
+```
+length 1000516, sha256 e146d23074a466e1
+@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-pr
+…
+uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB"}
+── warnings
+CSS minification: writing every vendor-prefixed copy would grow the stylesheet past its size bound, so some are not written
+```

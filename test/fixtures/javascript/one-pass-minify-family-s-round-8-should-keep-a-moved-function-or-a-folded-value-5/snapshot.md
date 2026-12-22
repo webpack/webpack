@@ -58,3 +58,9 @@ function g(a,b){var r=a+b;h([r][0]),k({p:[r][0]})}
 ```
 function g(a,b){var r=a+b;h([r][0]),k({p:[r][0]})}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function g(a,b){var r=a+b;h(r),k({p:r})}
+```

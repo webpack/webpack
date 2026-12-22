@@ -1,0 +1,34 @@
+[
+	{
+		"removeUnusedNamespaces": false,
+		"removeEmptyAttributes": false,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"removeUnusedNamespaces": false,
+		"removeEmptyAttributes": true,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"removeUnusedNamespaces": true,
+		"removeEmptyAttributes": false,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	},
+	{
+		"removeUnusedNamespaces": true,
+		"removeEmptyAttributes": true,
+		"print": "xmlMinify",
+		"minimizer": {
+			"asset": "image.svg"
+		}
+	}
+]

@@ -36,3 +36,9 @@ Stylesheet[0,23]
 ```
 :autofill {}@namespace 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+:autofill{}@namespace;
+```

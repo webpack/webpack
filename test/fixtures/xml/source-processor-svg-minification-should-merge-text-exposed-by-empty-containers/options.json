@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"removeEmptyAttributes": true,
+		"collapseWhitespace": true,
+		"removeUnusedSvgNamespaces": true
+	}
+]

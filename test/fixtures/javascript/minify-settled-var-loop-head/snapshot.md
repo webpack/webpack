@@ -289,3 +289,9 @@ function shadowed() {
 console.log(shadowed());
 
 ```
+
+## prints {"mode":"minify","compress":{"inline":false,"join_vars":false},"mangle":false}: code
+
+```
+function wrapper(){var i;for(i=1;i<3;i++)console.log(i)}wrapper();var outside=0;function sequence(){var i;for(i=1,outside=2;i<3;i++)console.log(i,outside)}sequence(),console.log(outside);function retained(){var i,other=7;for(i=1;i<3;i++)console.log(i,other++)}retained();function caught(){try{throw 9}catch(i){for(i=1;i<3;i++)console.log(i)}}console.log(caught());function shadowed(){{let i;for(i=1;i<3;i++)console.log(i)}}console.log(shadowed());
+```

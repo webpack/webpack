@@ -1,0 +1,63 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Hash",
+				"String",
+				"Delim",
+				"Number",
+				"Percentage",
+				"Dimension",
+				"Declaration"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "String",
+					"do": "setValue",
+					"args": [
+						"q\"\n"
+					]
+				},
+				{
+					"type": "Hash",
+					"do": "setValue",
+					"args": [
+						"k"
+					]
+				},
+				{
+					"type": "Number",
+					"do": "setValue",
+					"args": [
+						7
+					]
+				},
+				{
+					"type": "Percentage",
+					"do": "setValue",
+					"args": [
+						25
+					]
+				},
+				{
+					"type": "Dimension",
+					"do": "setValue",
+					"args": [
+						3
+					]
+				},
+				{
+					"type": "Delim",
+					"do": "setValue",
+					"args": [
+						"-"
+					]
+				}
+			]
+		}
+	}
+]

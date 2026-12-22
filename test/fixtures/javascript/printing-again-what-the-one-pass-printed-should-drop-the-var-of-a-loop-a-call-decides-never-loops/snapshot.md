@@ -55,3 +55,9 @@ function m() {
 for (var i = 0; m(); ) x(i);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+g();
+```

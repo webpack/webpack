@@ -21,3 +21,9 @@ error[16,22]:unexpected-import-export
 ```
 throws: 'import' and 'export' may only appear at the top level (2:2)
 ```
+
+## prints {"mode":"minify","mangle":true}: code
+
+```
+throws: "Import" statement may only appear at the top level
+```

@@ -164,3 +164,9 @@ console.log("optional", ((value) => value)(true)?.length);
 console.log("exponent", ((value) => value)(true) ** 2);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+console.log("identity",(!0).length),console.log("identity false",(!1).length),console.log("constant",(!0).length),console.log("constant false",(!1).length),console.log("negative",(-1).length),console.log("negative zero",(-0).length),console.log("optional",(!0)?.length),console.log("exponent",1);
+```

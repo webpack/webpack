@@ -1,0 +1,8 @@
+[
+	{
+		"print": "htmlMinify",
+		"svg": {
+			"cleanupStructure": true
+		}
+	}
+]

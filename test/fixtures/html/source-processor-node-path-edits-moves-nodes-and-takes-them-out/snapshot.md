@@ -35,3 +35,20 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p>a<p>b</div>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"insert","args":["before",{"node":"childNodes:1"},{"node":"childNodes"}]}]}}: code
+
+```
+<div><p>b</p><p>a</p></div>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"div","do":"insert","args":["before",{"node":"childNodes:1"},{"node":"childNodes"}]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,27] !insert
+Element[13,21]
+Element[5,13]
+```

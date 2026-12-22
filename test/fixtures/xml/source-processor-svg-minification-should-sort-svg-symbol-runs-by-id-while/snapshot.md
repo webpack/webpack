@@ -50,3 +50,24 @@ Document[0,271]
 <svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="z"><path d="M0 0L1 1"/></symbol> 
 <symbol id="a"><circle r="2"/></symbol><symbol id="m"/></defs><use href="#z"/><symbol id="c"/><symbol id="b"/><text>keep</text><symbol id="e"/><symbol id="d"/></svg>
 ```
+
+## prints {"mode":"minify","sortSvgSymbols":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="a"><circle r="2"/></symbol> 
+<symbol id="m"/><symbol id="z"><path d="M0 0L1 1"/></symbol></defs><use href="#z"/><symbol id="b"/><symbol id="c"/><text>keep</text><symbol id="d"/><symbol id="e"/></svg>
+```
+
+## prints {"mode":"minify","sortSvgSymbols":true,"print":"processAsync"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="a"><circle r="2"/></symbol> 
+<symbol id="m"/><symbol id="z"><path d="M0 0L1 1"/></symbol></defs><use href="#z"/><symbol id="b"/><symbol id="c"/><text>keep</text><symbol id="d"/><symbol id="e"/></svg>
+```
+
+## prints {"mode":"minify","sortSvgSymbols":false}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="z"><path d="M0 0L1 1"/></symbol> 
+<symbol id="a"><circle r="2"/></symbol><symbol id="m"/></defs><use href="#z"/><symbol id="c"/><symbol id="b"/><text>keep</text><symbol id="e"/><symbol id="d"/></svg>
+```

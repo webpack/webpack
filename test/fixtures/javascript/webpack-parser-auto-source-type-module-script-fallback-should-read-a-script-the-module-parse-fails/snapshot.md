@@ -19,3 +19,15 @@ Program[0,28] sourceType="script"
 ```
 throws: Unexpected token (1:0)
 ```
+
+## parses {"options":{"sourceType":"auto"}}: tree
+
+```
+undefined
+```
+
+## parses {"options":{"sourceType":"auto"}}: errors
+
+```
+error[0,1]:unexpected-token
+```

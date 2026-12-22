@@ -282,3 +282,65 @@ function j(v) { switch (v) { case E: { if (v) break; g(); break; } } }
 function k(v) { switch (v) { case E: { g(); break; } default: m(); } }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false},"format":{"semicolons":false}}: code
+
+```
+function a(c){if(c===E){let{data:a}=c
+call(a)}}function b(c){if(c===E){function a(){}call(a)}}function c(c,a){if(c===E)call(c)
+else a()}function d(c){c===E&&call(c)}function e(c){switch(c){case E:{let c=h()
+g(c,c)
+break}}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break
+g()}}function k(c){c===E?g():m()}
+```
+
+## prints {"mode":"beautify","compress":{},"mangle":false}: code
+
+```
+function a(v) {
+  if (v === E) {
+    let { data } = v;
+    call(data);
+  }
+}
+function b(v) {
+  if (v === E) {
+    function d() {}
+    call(d);
+  }
+}
+function c(v, o) {
+  if (v === E) 
+  call(v); else o();
+}
+function d(v) {
+  if (v === E) call(v);
+}
+function e(v) {
+  switch (v) {
+    case E:
+    {
+      let d = h();
+      g(d, d);
+      break;
+    }
+  }
+}
+function f(v) {
+  if (v === E) g(), h();
+  return 1;
+}
+function i(v) {
+  E;
+}
+function j(v) {
+  switch (v) {
+    case E:
+    if (v) break;
+    g();
+  }
+}
+function k(v) {
+  v === E ? g() : m();
+}
+```

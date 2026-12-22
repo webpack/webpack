@@ -376,3 +376,15 @@ var unread = quiet.a;
 console.log("end");
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"pureConversions":false,"pure_getters":false,"keepFnames":true,"keepClassnames":true}}: code
+
+```
+function log(name){console.log("got",name)}const defined={};Object.defineProperty(defined,"x",{get:function(){log("defined")}}),defined.x;const listed={};Object.defineProperties(listed,{x:{get:function(){log("listed")}}}),listed.x;const reflected={};Reflect.defineProperty(reflected,"x",{get:function(){log("reflected")}}),reflected.x;const legacy={};legacy.__defineGetter__("x",function(){log("legacy")}),legacy.x;function define(target){Object.defineProperty(target,"x",{get:function(){log("handed")}})}const handed={};define(handed),handed.x;const aliased={};var alias=aliased;define(alias),aliased.x;const method={m:function(){define(this)}};method.m(),method.x;function fn(){}define(fn),fn.x;const quiet={a:1};var unread=quiet.a;console.log("end");
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{"pureConversions":false,"pure_getters":false,"keepFnames":true,"keepClassnames":true}}: code
+
+```
+function log(name){console.log("got",name)}let defined={};Object.defineProperty(defined,"x",{get:function(){log("defined")}}),defined.x;let listed={};Object.defineProperties(listed,{x:{get:function(){log("listed")}}}),listed.x;let reflected={};Reflect.defineProperty(reflected,"x",{get:function(){log("reflected")}}),reflected.x;let legacy={};legacy.__defineGetter__("x",function(){log("legacy")}),legacy.x;function define(target){Object.defineProperty(target,"x",{get:function(){log("handed")}})}let handed={};define(handed),handed.x;let aliased={};define(aliased),aliased.x;let method={m:function(){define(this)}};method.m(),method.x;function fn(){}define(fn),fn.x,console.log("end");
+```

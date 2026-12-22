@@ -77,3 +77,36 @@ length 74299, sha256 c3aba14b58b21a8f
 …
 ceholder,.b::-moz-placeholder{opacity:1}.c::-moz-placeholder,.d::-moz-placeholder{opacity:0}.a::placeholder{color:red}.b::placeholder{color:#00f}.c::placeholder{color:#0f0}.d::placeholder{color:#ff0}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+length 74299, sha256 c3aba14b58b21a8f
+@media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{col
+…
+ceholder,.b::-moz-placeholder{opacity:1}.c::-moz-placeholder,.d::-moz-placeholder{opacity:0}.a::placeholder{color:red}.b::placeholder{color:#00f}.c::placeholder{color:#0f0}.d::placeholder{color:#ff0}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+length 620900, sha256 050c6c0c3542dc62
+AtRule[0,6] index=0 rangeOf:block=[13,6] fieldCount:declarations=0 fieldCount:rules=0
+QualifiedRule[14,48] index=0 rangeOf:block=[26,48] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[27,36]
+…
+Of:block=[74286,74298] fieldCount:declarations=1 fieldCount:rules=0
+Declaration[74287,74297] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+/AtRule
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 120"]}}: code
+
+```
+length 74195, sha256 640bc153aade7dab
+@media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{col
+…
+798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}.a::placeholder{color:red}.b::placeholder{color:#00f}.c::placeholder{color:#0f0}.d::placeholder{color:#ff0}}
+```

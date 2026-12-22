@@ -68,3 +68,17 @@ Program[0,141] sourceType="module"
 				}());
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+      yuyushiki [29,38] <- 29#2 60#2 92#2
+      #3 function FunctionExpression@70
+        arguments
+      #4 function FunctionExpression@107
+        arguments
+```

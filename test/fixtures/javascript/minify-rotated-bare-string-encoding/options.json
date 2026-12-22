@@ -18,5 +18,39 @@
 		"sourceType": "module",
 		"module": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"format": {
+			"ascii_only": true
+		},
+		"sourceType": "script",
+		"module": false,
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"format": {
+			"ascii_only": true
+		},
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"behavior": true
 	}
 ]

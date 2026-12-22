@@ -67,3 +67,9 @@ function h() {
 k(h());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+k((g(),1));
+```

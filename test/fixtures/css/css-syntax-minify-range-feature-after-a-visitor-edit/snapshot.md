@@ -58,3 +58,32 @@ Ident[34,37] source="red"
 ```
 @media (min-width: 100px){a{color:red}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"min-width","do":"replace","with":"max-width"}]}}: code
+
+```
+@media (width<=100px){a{color:red}}
+```
+
+## prints {"mode":"minify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"min-width","do":"replace","with":"max-width"}]}}: visits
+
+```
+Ident[8,17] !replace
+Ident[39,48]
+Ident[26,27]
+Ident[34,37]
+```
+
+## prints {"mode":"minify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"min-width","do":"setValue","args":["max-width"]}]}}: code
+
+```
+@media (width<=100px){a{color:red}}
+```
+
+## prints {"mode":"minify","visit":{"types":["Ident"],"exit":false,"at":[{"type":"Ident","source":"min-width","do":"setValue","args":["max-width"]}]}}: visits
+
+```
+Ident[8,17] !setValue
+Ident[26,27]
+Ident[34,37]
+```

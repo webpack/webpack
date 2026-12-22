@@ -52,3 +52,28 @@ function choose(flag,effect){return flag||effect(),`same`}
 function choose(flag,effect){return flag?"same":effect()?"sa"+"me":"same"}
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"defaults":false,"conditionals":true,"evaluate":true,"side_effects":true},"mangle":false,"module":false}: code
+
+```
+function choose(flag,effect){return flag||effect(),`same`}
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"defaults":false,"conditionals":true,"evaluate":true,"side_effects":true},"mangle":false,"module":false,"map":true}: code
+
+```
+function choose(flag,effect){return flag||effect(),`same`}
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{"defaults":false,"conditionals":true,"evaluate":true,"side_effects":true},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 choose( <- 1:9 choose
+1:16 flag, <- 1:16 flag
+1:21 effect){ <- 1:21 effect
+1:29 return  <- 1:29
+1:36 flag|| <- 1:36 flag
+1:42 effect(), <- 1:48 effect
+1:51 `same`} <- 1:41
+```

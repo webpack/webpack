@@ -41,3 +41,9 @@ async function f(){if(await(a(),b))c()}
 ```
 async function f(){if(await(a(),b))c()}
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+async function f(){await(a(),b)&&c()}
+```

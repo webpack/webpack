@@ -1,0 +1,10 @@
+[
+	{
+		"print": "cssMinify",
+		"environment": {
+			"browsers": [
+				"chrome 100"
+			]
+		}
+	}
+]

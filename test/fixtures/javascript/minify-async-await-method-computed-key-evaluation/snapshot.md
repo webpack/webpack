@@ -88,3 +88,27 @@ var events=[],object={[events.push(`key`)&&`p`]:async()=>await 3};events.push(`c
 var events=[];var object={async [events.push("key")&&"p"](){return await 3}};events.push("created");object.p().then(value=>console.log(events.join(","),value));
 
 ```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var events=[],object={[events.push(`key`)&&`p`]:async()=>await 3};events.push(`created`),object.p().then(value=>console.log(events.join(`,`),value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":false,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var events=[],object={[events.push(`key`)&&`p`]:async()=>await 3};events.push(`created`),object.p().then(value=>console.log(events.join(`,`),value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
+
+```
+var events=[],object={[events.push(`key`)&&`p`]:async()=>await 3};events.push(`created`),object.p().then(value=>console.log(events.join(`,`),value));
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020,"format":{"comments":true,"ecma":2020}}: code
+
+```
+var events=[],object={[events.push(`key`)&&`p`]:async()=>await 3};events.push(`created`),object.p().then(value=>console.log(events.join(`,`),value));
+```

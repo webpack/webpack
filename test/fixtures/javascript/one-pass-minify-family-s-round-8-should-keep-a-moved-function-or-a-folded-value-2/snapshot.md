@@ -48,3 +48,9 @@ function g(a,b){var r=a+b;return[r][0].x}
 ```
 function g(a,b){var r=a+b;return[r][0].x}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function g(a,b){return[a+b][0].x}
+```

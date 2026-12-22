@@ -116,3 +116,9 @@ globalThis.Object.defineProperty(Object.prototype, "qualified", {
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+!function(){eval("")}(),globalThis.Object.defineProperty(Object.prototype,"qualified",{configurable:!0,set(value){console.log("qualified",value)}});(function(){}).prototype.qualified=14;
+```

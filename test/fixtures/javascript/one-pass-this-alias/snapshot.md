@@ -231,3 +231,9 @@ function run(){this.count++?this.foo():this.bar()}function arrows(){var that=thi
 ```
 function l(){this.count++?this.foo():this.bar()}function o(){var l=this;return[1,2].map(function(){return l.base})}function e(){return[1,2].map(l=>this.base+l)}function n(){return{self:this,again:{self:this}}}function a(){return[!1,this.base]}function t(){return function(){return this}()}var s={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};l.call(s),l.call(s),console.log(o.call(s),e.call(s)),console.log(n.call(s).again.self===s,a.call(s)),console.log(t.call(s)===s);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+function run(){this.count++?this.foo():this.bar()}function arrows(){var l=this;return[1,2].map(function(){return l.base})}function lexical(){return[1,2].map(l=>this.base+l)}function shorthand(){return{self:this,again:{self:this}}}function deleted(){return[!1,this.base]}function called(){return function(){return this}()}var o={count:0,base:10,foo:function(){console.log("foo")},bar:function(){console.log("bar")}};run.call(o),run.call(o),console.log(arrows.call(o),lexical.call(o)),console.log(shorthand.call(o).again.self===o,deleted.call(o)),console.log(called.call(o)===o);
+```

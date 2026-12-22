@@ -1,0 +1,25 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"removeSvgMetadata": true,
+		"transforms": {
+			"comments": "all"
+		},
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css": "g{fill:red}"
+			}
+		}
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"removeSvgMetadata": true,
+		"transforms": {
+			"comments": "all"
+		},
+		"renderEmbeddedSource": "offers"
+	}
+]

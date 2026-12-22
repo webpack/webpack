@@ -365,3 +365,9 @@ function constructed(n) {
 console.log(new constructed().self.name);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"keep_fnames":true,"ecma":2020}: code
+
+```
+function escape(e,r){return e?escape(e-1):escape}console.log(escape(2).length);function recursive(e){function helper(){return e}return e?[helper,recursive(0)[0]]:[helper,recursive]}var helpers=recursive(1);console.log(helpers[0](),helpers[1](),helpers[0]===helpers[1]);function changed(e){return e&&(changed=function(){return 7}),changed(0)}console.log(changed(1));function evaluated(n){return n?evaluated(n-1):eval(`evaluated.length`)}console.log(evaluated(1));function*generator(e){e?yield*generator(e-1):yield generator.name}console.log(generator(1).next().value);function length(e,r=1,...t){return e?length(e-1):[1,r,t.length].join()}console.log(length(2));function repeated(e){return e?repeated(e-1):1}for(var index=0;index<2;index++)console.log(repeated(index));function constructed(e){this.self=constructed}console.log((new constructed).self.name);
+```

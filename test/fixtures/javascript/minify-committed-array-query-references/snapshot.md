@@ -148,3 +148,39 @@ var deleted = [4, 5];
 console.log(delete [...deleted, 2][1]);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log([function(){return this.length},2][0]()),console.log([function(){return Array.isArray(this)},2][0]`value`),console.log(++[4,5,2][1]),console.log(delete[4,5,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"script"}: code
+
+```
+console.log([function(){return this.length},2][0]()),console.log([function(){return Array.isArray(this)},2][0]`value`),console.log(++[4,5,2][1]),console.log(delete[4,5,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":true,"sourceType":"script"}: code
+
+```
+console.log([function(){return this.length},2][0]()),console.log([function(){return Array.isArray(this)},2][0]`value`),console.log(++[4,5,2][1]),console.log(delete[4,5,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+console.log([function(){return this.length},2][0]()),console.log([function(){return Array.isArray(this)},2][0]`value`),console.log(++[4,5,2][1]),console.log(delete[4,5,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"module"}: code
+
+```
+console.log([function(){return this.length},2][0]()),console.log([function(){return Array.isArray(this)},2][0]`value`),console.log(++[4,5,2][1]),console.log(delete[4,5,2][1]);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+console.log([function(){return this.length},2][0]()),console.log([function(){return Array.isArray(this)},2][0]`value`),console.log(++[4,5,2][1]),console.log(delete[4,5,2][1]);
+```

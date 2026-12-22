@@ -38,3 +38,11 @@ Document[0,76]
 ```
 <!DOCTYPE html><meta charset="iso-2022-jp"><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!DOCTYPE html><meta charset="iso-2022-jp"><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->
+── warnings
+Left as written: the document declares an encoding other than UTF-8 that its bytes cannot be read in and written back from
+```

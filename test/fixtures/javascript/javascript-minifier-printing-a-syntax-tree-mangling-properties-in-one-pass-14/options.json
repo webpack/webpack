@@ -6,6 +6,7 @@
 			"properties": {
 				"keep_quoted": true
 			}
-		}
+		},
+		"behavior": true
 	}
 ]

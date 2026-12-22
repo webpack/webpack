@@ -59,3 +59,9 @@ function f(t,s){t&&(s?this.v=g(1,t,s,"aa"):this.v=g(2,t,s,"aa"))}
 ```
 function f(t,s){t&&(s?this.v=g(1,t,s,"aa"):this.v=g(2,t,s,"aa"))}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,s){t&&(s?this.v=g(1,t,s,"aa"):this.v=g(2,t,s,"aa"))}
+```

@@ -17,3 +17,10 @@ Program[0,18] sourceType="module"
 ```
 export default 42;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+```

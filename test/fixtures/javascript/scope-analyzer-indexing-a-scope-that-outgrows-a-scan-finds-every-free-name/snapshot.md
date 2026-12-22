@@ -59,3 +59,11 @@ n0;n1;n2;n3;n4;n5;n6;n7;n8;n9;n10;
 ```
 n0;n1;n2;n3;n4;n5;n6;n7;n8;n9;n10
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: n0 0#1, n1 3#1, n2 6#1, n3 9#1, n4 12#1, n5 15#1, n6 18#1, n7 21#1, n8 24#1, n9 27#1, n10 30#1
+```

@@ -41,3 +41,17 @@ Program[0,15] sourceType="module"
 ```
 ({get m(){a}});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"super.x"}]}}: code
+
+```
+({get m(){super.x}});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"super.x"}]}}: visits
+
+```
+Identifier[6,7]
+Identifier[10,11] !replace
+Identifier[10,10]
+```

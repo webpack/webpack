@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"removeSvgEditorData": true
+	},
+	{
+		"mode": "minify",
+		"removeSvgEditorData": false
+	}
+]

@@ -25046,7 +25046,7 @@ declare abstract class MarkdownSyntaxPath {
 	 * exposed on Markdown syntax paths; unstable API
 	 * @experimental
 	 */
-	referenceType(n?: number): "full" | "collapsed" | "shortcut";
+	referenceType(n?: number): "collapsed" | "full" | "shortcut";
 	rangeOf(part: number, n?: number): null | [number, number];
 	startOf(part: number, n?: number): number;
 	endOf(part: number, n?: number): number;
@@ -32709,37 +32709,41 @@ declare interface PrintOptions {
 	initialIndent?: number;
 }
 declare interface PrintPath {
-	name: (n?: number) => string;
-	source: (n?: number, end?: number) => string;
-	flag: (flag: number, n?: number) => boolean;
-	type: (n?: number) => number;
-	loc: (n?: number) => [number, number, number, number];
 	node: number;
+	parent: null | number;
+	index: number;
+	type: (n?: number) => number;
 	range: (n?: number) => [number, number];
+	loc: (n?: number) => [number, number, number, number];
+	source: (n?: number, end?: number) => string;
+	name: (n?: number) => string;
 	value: (n?: number) => string | number;
+	childCount: (n?: number) => number;
+	child: (i: number, n?: number) => number;
 	fieldCount: (field: number, n?: number) => number;
 	field: (i: number, field: number, n?: number) => number;
-	textOf: (part: number, n?: number) => null | string;
-	index: number;
+	flag: (flag: number, n?: number) => boolean;
 
 	/**
 	 * exposed on Markdown syntax paths; unstable API
 	 * @experimental
 	 */
 	checked: (n?: number) => null | boolean;
-	child: (i: number, n?: number) => number;
-	childCount: (n?: number) => number;
-	parent: null | number;
 
 	/**
 	 * exposed on Markdown syntax paths; unstable API
 	 * @experimental
 	 */
-	referenceType: (n?: number) => "full" | "collapsed" | "shortcut";
+	referenceType: (n?: number) => "collapsed" | "full" | "shortcut";
+	textOf: (part: number, n?: number) => null | string;
 }
 declare interface PrintWriter {
 	options: PrintOptions & MarkdownPrintOptions;
-	get: (node: number) => string;
+
+	/**
+	 * Keep a structured beautify document alongside a node's serialized text.
+	 */
+	printedDocument: (node: number, text: string, document: Doc) => void;
 
 	/**
 	 * Read a node's layout, preserving opaque text for nodes without one.
@@ -32751,11 +32755,7 @@ declare interface PrintWriter {
 	 * the node printer would return and so does not call it.
 	 */
 	printedAs: (node: number, text: string) => void;
-
-	/**
-	 * Keep a structured beautify document alongside a node's serialized text.
-	 */
-	printedDocument: (node: number, text: string, document: Doc) => void;
+	get: (node: number) => string;
 }
 
 /**

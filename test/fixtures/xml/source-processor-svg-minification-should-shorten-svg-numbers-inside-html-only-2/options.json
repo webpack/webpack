@@ -1,0 +1,8 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgPathData": true,
+		"xml": false
+	}
+]

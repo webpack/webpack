@@ -82,3 +82,25 @@ let i=1;console.log(i);
 let i=1;switch(true){case i==3:console.log(i);break;case i==5:console.log(5);break;case i==1:console.log(i)}
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false}: code
+
+```
+let i=1;console.log(i);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: code
+
+```
+let i=1;console.log(i);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 let  <- 1:0
+1:4 i= <- 1:4 i
+1:6 1; <- 1:6
+1:8 console.log( <- 1:93 console
+1:20 i); <- 1:105 i
+```

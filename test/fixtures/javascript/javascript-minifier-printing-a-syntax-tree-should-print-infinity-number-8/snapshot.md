@@ -66,3 +66,9 @@ function f(f,l,n){return f!=0}console.log(f(1),f(0),f("1"));
 ```
 function f(b,c,d){return b != false}console.log(f(1,2,3),f(0,'',null),f('1',[],{}))
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true},"mangle":false}: code
+
+```
+console.log(!0,!1,!0);
+```

@@ -1,0 +1,17 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				24,
+				""
+			],
+			[
+				44,
+				44,
+				"A_ref"
+			]
+		],
+		"why": "a shorthand property kept or renamed"
+	}
+]

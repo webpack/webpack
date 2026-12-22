@@ -169,3 +169,9 @@ Document[0,960]
 </svg>
 
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"collapseWhitespace":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#000"><path d="M320 64c-106 0-192 84.4-192 188.6C128 371.9 248.2 514.9 298.4 569.4 310.2 582.2 329.8 582.2 341.6 569.4 391.8 514.9 512 371.9 512 252.6 512 148.4 426 64 320 64z"/><path d="M.001 0H.015"/><path d="M.001 0H.036"/><path d="m.3.1.2.1h.2"/><path d="m.3.1.1.2v.2"/><path d="M.3.1A1 1 0 01.7.4"/><path d="M.3.1A1 1 0 01.3.1"/><path d="M.3.1a1 1 0 010 0"/><path d="M.3.1l10 .2"/><path d="M10 .1.3.2"/><path d="M.1 0H12345678901234567.5"/><path d="M1.000000059604645 0H.3"/><path d="M0 0H999999999999999999999999999999999999999 .3"/><path d="M-.3.1-.1.4zL.6.7"/><path d="m.123.1.2.1H9"/><path d="m.1.123.1.2V9"/><path d="M.5 0h123456788.75"/><path d="M.3 0Q.4 1 .5 0"/><path d="M10.3 0Q10.4 1 10.5 0T10.9 0"/><path d="M100 0q.5 1 1 0t1 0"/><path d="M100 0Q100.3 1 101 0T102 0"/><path d="M123456.7 5A1 1 0 01123456.701 5"/></svg>
+```

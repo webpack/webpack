@@ -101,3 +101,9 @@ f(n() || b);
 f(p() ?? c);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+f((g(),a)),f((h(),b)),f((k(),c));
+```

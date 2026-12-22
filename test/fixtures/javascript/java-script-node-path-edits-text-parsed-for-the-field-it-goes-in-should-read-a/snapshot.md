@@ -34,3 +34,17 @@ async function*f(){a}
 ```
 async function*f(){a}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"await (yield b)"}]}}: code
+
+```
+async function*f(){await(yield b)}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"await (yield b)"}]}}: visits
+
+```
+Identifier[15,16]
+Identifier[19,20] !replace
+Identifier[19,19]
+```

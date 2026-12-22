@@ -45,3 +45,9 @@ function g(){var m=()=>1;return[m][0].name}
 ```
 function g(){var m=()=>1;return[m][0].name}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function g(){return[()=>1][0].name}
+```

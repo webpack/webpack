@@ -57,3 +57,9 @@ Stylesheet[0,55]
 .parent,:unknown,.z::before{.target{color:rgb(1,2,3)}}
 
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+:not(:not(.parent,.z:before,:unknown)) .target{color:#010203}
+```

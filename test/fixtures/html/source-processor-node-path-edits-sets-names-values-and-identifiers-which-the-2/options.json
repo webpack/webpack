@@ -1,0 +1,317 @@
+[
+	{
+		"mode": "minify",
+		"transforms": {
+			"comments": true
+		},
+		"visit": {
+			"types": [
+				"Document",
+				"Element",
+				"Doctype"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Document",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<!--d-->"
+					]
+				},
+				{
+					"type": "Doctype",
+					"do": "insert",
+					"args": [
+						"after",
+						"<!--a-->"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "html",
+					"do": "insert",
+					"args": [
+						"before",
+						"<!--b-->"
+					]
+				},
+				{
+					"type": "Element",
+					"name": "html",
+					"do": "insert",
+					"args": [
+						"after",
+						"<!--c-->"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"xml": false,
+		"visit": {
+			"types": [
+				"Document"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Document",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<!DOCTYPE html>"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setName",
+					"args": [
+						"a b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"a>"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						1
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element",
+				"Doctype"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						{
+							"node": "ancestor:2 childNodes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text",
+				"Doctype"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "insert",
+					"args": [
+						"after",
+						{
+							"node": "self"
+						},
+						{
+							"node": "ancestor:3 childNodes"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"textOf:publicId"
+			],
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"-//W3C//DTD"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"textOf:publicId"
+			],
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"-//W3C//DTD"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"fields": [
+				"textOf:systemId"
+			],
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setName",
+					"args": [
+						"HTML"
+					]
+				},
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "systemId"
+						},
+						"about:legacy-compat"
+					]
+				},
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "publicId"
+						},
+						"a\"b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Doctype"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Doctype",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "systemId"
+						},
+						"s"
+					]
+				}
+			]
+		}
+	}
+]

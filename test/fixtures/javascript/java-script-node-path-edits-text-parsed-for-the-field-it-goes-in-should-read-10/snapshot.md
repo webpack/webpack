@@ -34,3 +34,15 @@ var{a}=d;
 ```
 var {a} = d;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ObjectPattern"],"exit":false,"at":[{"type":"ObjectPattern","do":"insert","args":[{"Field":"properties"},"b, ...c"]}]}}: code
+
+```
+var{a,b,...c}=d;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ObjectPattern"],"exit":false,"at":[{"type":"ObjectPattern","do":"insert","args":[{"Field":"properties"},"b, ...c"]}]}}: visits
+
+```
+ObjectPattern[4,7] !insert
+```

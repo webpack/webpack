@@ -70,3 +70,9 @@ div{[x]&{color:red}}p{:not(.a)&{color:red}}a{b>[y]&{color:red}}
 ```
 div{[x]&{color:red}}p{:not(.a)&{color:red}}a{b>[y]&{color:red}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+[x]:is(div){color:red}:not(.a):is(p){color:red}b>[y]:is(a){color:red}
+```

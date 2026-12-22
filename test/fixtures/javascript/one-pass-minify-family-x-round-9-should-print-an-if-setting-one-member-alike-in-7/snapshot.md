@@ -47,3 +47,9 @@ function f(t,a){if(t)a=1;else a=2;return a}
 ```
 function f(t,a){if(t)a=1;else a=2;return a}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,a){return t?1:2}
+```

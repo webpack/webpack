@@ -37,3 +37,16 @@ a{b:c;d:e}
 ```
 a{b:c;d:e}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"d","do":"setName","args":["x",{"node":"parent declarations"}]}]}}: code
+
+```
+a{b:c;d:e}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"d","do":"setName","args":["x",{"node":"parent declarations"}]}]}}: visits
+
+```
+Declaration[2,5]
+Declaration[6,9] !setName: css syntax: a Declaration the walk printed already can no longer be edited; edit it before its exit visitors return
+```

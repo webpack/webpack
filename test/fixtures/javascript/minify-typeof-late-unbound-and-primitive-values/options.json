@@ -10,5 +10,34 @@
 		"ecma": 2020,
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"pure_getters": false
+		},
+		"mangle": false,
+		"module": false,
+		"map": true
 	}
 ]

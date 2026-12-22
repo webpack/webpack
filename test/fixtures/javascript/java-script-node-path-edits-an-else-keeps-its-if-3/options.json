@@ -1,0 +1,23 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "x();",
+					"do": "replace",
+					"with": "if (b) c;"
+				}
+			]
+		}
+	}
+]

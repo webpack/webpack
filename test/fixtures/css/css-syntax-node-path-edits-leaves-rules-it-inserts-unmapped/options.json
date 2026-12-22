@@ -1,0 +1,22 @@
+[
+	{
+		"mode": "minify",
+		"content": "@media x{a{color:red}}",
+		"visit": {
+			"types": [
+				"QualifiedRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						"after",
+						"b{color:blue}c{color:green}"
+					]
+				}
+			]
+		}
+	}
+]

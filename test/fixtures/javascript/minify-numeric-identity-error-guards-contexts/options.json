@@ -1,0 +1,42 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"mangle": false,
+		"compress": {
+			"toplevel": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"module": false,
+		"mangle": true,
+		"compress": {
+			"toplevel": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"mangle": false,
+		"compress": {
+			"toplevel": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": false,
+		"mangle": true,
+		"compress": {
+			"toplevel": true
+		},
+		"behavior": true
+	}
+]

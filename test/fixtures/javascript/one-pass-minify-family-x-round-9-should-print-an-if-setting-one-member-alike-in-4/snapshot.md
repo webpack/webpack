@@ -55,3 +55,9 @@ function f(t,o){if(t){o.a=1;g()}else o.a=2}
 ```
 function f(t,o){if(t){o.a=1;g()}else o.a=2}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,o){t?(o.a=1,g()):o.a=2}
+```

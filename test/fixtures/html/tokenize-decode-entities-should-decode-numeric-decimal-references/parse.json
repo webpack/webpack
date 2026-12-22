@@ -1,0 +1,11 @@
+[
+	{
+		"entry": "decodeEntities"
+	},
+	{
+		"entry": "decodeEntities",
+		"options": {
+			"isAttribute": true
+		}
+	}
+]

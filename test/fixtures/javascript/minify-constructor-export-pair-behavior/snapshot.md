@@ -211,3 +211,21 @@ out.instance = new Alias(effect("first"), effect("extra"));
 console.log(events.join(","), result.value, result instanceof Replacement);
 
 ```
+
+## prints {"mode":"minify","compress":{"reduce_vars":false,"sequences":false},"mangle":false}: code
+
+```
+var events=[];function Target(value){events.push("target:"+value);this.value=value}function Replacement(value){events.push("replacement:"+value);this.value=value}function effect(value){events.push(value);return value}var Alias=Target,result,out={set Constructor(value){events.push(value===Target);Alias=Replacement},set instance(value){result=value;events.push("instance")}};events.push("before");out.Constructor=Alias;out.instance=new Alias(effect("first"),effect("extra"));console.log(events.join(","),result.value,result instanceof Replacement);
+```
+
+## prints {"mode":"minify","compress":{"reduce_vars":false},"mangle":true}: code
+
+```
+var events=[];function Target(e){events.push("target:"+e),this.value=e}function Replacement(e){events.push("replacement:"+e),this.value=e}function effect(e){return events.push(e),e}var Alias=Target,result,out={set Constructor(e){events.push(e===Target),Alias=Replacement},set instance(e){result=e,events.push("instance")}};events.push("before"),out.Constructor=Alias;out.instance=new Alias(effect("first"),effect("extra")),console.log(events.join(","),result.value,result instanceof Replacement);
+```
+
+## prints {"mode":"minify","compress":{"reduce_vars":false,"sequences":false},"mangle":true}: code
+
+```
+var events=[];function Target(e){events.push("target:"+e);this.value=e}function Replacement(e){events.push("replacement:"+e);this.value=e}function effect(e){events.push(e);return e}var Alias=Target,result,out={set Constructor(e){events.push(e===Target);Alias=Replacement},set instance(e){result=e;events.push("instance")}};events.push("before");out.Constructor=Alias;out.instance=new Alias(effect("first"),effect("extra"));console.log(events.join(","),result.value,result instanceof Replacement);
+```

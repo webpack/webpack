@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"removeEmptyAttributes": true
+	},
+	{
+		"mode": "beautify",
+		"removeEmptyAttributes": true
+	}
+]

@@ -60,3 +60,9 @@ function f(t){function h(t){return!!(t.a?t.b:t.c)}return h(t)?1:2}
 ```
 function f(t){function h(t){return !!(t.a?t.b:t.c)}return h(t)?1:2}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t){return(t.a?t.b:t.c)?1:2}
+```

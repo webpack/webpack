@@ -68,3 +68,9 @@ console.log((new function(){this.x=2}).x);
 const id=x=>x;console.log(new (id(function C(){this.x=2}))().x);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"ecma":2020}: code
+
+```
+console.log((new function(){this.x=2}).x);
+```

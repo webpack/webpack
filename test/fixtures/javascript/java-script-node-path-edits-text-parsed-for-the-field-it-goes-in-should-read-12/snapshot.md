@@ -32,3 +32,27 @@ Program[0,6] sourceType="module"
 ```
 ({a});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ObjectExpression"],"exit":false,"at":[{"type":"ObjectExpression","do":"insert","args":[{"Field":"properties"},"b: 1, ...c"]}]}}: code
+
+```
+({a,b:1,...c});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ObjectExpression"],"exit":false,"at":[{"type":"ObjectExpression","do":"insert","args":[{"Field":"properties"},"b: 1, ...c"]}]}}: visits
+
+```
+ObjectExpression[1,4] !insert
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setFlag","args":[{"Flag":"computed"},true]}]}}: code
+
+```
+({a});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setFlag","args":[{"Flag":"computed"},true]}]}}: visits
+
+```
+Property[2,3] !setFlag: javascript syntax: a Property's computed cannot be set: it is shorthand
+```

@@ -1,16 +1,27 @@
 [
-  {
-    "mode": "minify",
-    "compress": {
-      "defaults": true,
-      "toplevel": true,
-      "passes": 10
-    },
-    "mangle": {
-      "reserved": [
-        "reserved"
-      ]
-    },
-    "behavior": false
-  }
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"passes": 10
+		},
+		"mangle": {
+			"reserved": [
+				"reserved"
+			]
+		},
+		"behavior": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"reserved": [
+				"reserved"
+			]
+		}
+	}
 ]

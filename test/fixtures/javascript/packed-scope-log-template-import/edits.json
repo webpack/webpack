@@ -1,0 +1,44 @@
+[
+	{
+		"edits": [
+			[
+				31,
+				37,
+				"`./"
+			]
+		],
+		"why": "a template's head replaced"
+	},
+	{
+		"edits": [
+			[
+				42,
+				45,
+				"`"
+			]
+		],
+		"why": "a template's tail replaced"
+	},
+	{
+		"edits": [
+			[
+				31,
+				37,
+				"`${c}/"
+			]
+		],
+		"refused": true,
+		"why": "a template's head replaced by one reading a name"
+	},
+	{
+		"edits": [
+			[
+				42,
+				45,
+				"${c}`"
+			]
+		],
+		"refused": true,
+		"why": "a template's tail replaced by one with a substitution"
+	}
+]

@@ -88,3 +88,9 @@ f(
 );
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+f((g(),h(),b)),f((g(),b));
+```

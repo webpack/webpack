@@ -39,3 +39,9 @@ Document[0,84]
 ```
 <!doctype html><body><img alt="{{name}}" title="${w}" class="[[u]]" id="#{s}" src=x></body>
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><body><img alt="{{name}}" title="${w}" class="[[u]]" id="#{s}" src=x></body>
+```

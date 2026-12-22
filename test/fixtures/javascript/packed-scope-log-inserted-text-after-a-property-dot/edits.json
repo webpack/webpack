@@ -1,0 +1,13 @@
+[
+	{
+		"edits": [
+			[
+				22,
+				21,
+				"min || "
+			]
+		],
+		"refused": true,
+		"why": "inserted text after a property dot"
+	}
+]

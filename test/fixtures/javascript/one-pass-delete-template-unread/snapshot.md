@@ -34,3 +34,9 @@ delete`x${a}`;
 delete`x${a}`
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+`${a}`;
+```

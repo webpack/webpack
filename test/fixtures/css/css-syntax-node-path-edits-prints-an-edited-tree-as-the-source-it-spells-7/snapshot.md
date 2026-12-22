@@ -46,3 +46,24 @@ a{b:c;&:hover{d:e}f:g}
 ```
 a{b:c;&:hover{d:e}f:g}
 ```
+
+## prints {"mode":"beautify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{b:c;&:hover{d:e}f:g}","do":"insert","args":[{"Field":"declarations"},"z:1"]}]}}: code
+
+```
+a {
+  b: c;
+  &:hover {
+    d: e;
+  }
+  f: g;
+  z: 1;
+}
+
+```
+
+## prints {"mode":"beautify","visit":{"types":["QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","source":"a{b:c;&:hover{d:e}f:g}","do":"insert","args":[{"Field":"declarations"},"z:1"]}]}}: visits
+
+```
+QualifiedRule[0,22] !insert
+QualifiedRule[6,18]
+```

@@ -1,0 +1,98 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"mangle": false,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"mangle": false,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "noComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"mangle": true,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"mangle": true,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "noComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"mangle": false,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"mangle": false,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "noComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"mangle": true,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "everyComment"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"mangle": true,
+		"compress": {},
+		"format": {
+			"comments": {
+				"fixture": "noComment"
+			}
+		},
+		"behavior": true
+	}
+]

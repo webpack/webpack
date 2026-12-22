@@ -42,3 +42,15 @@ Document[0,209]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:unused"><g style="/* p:Thing */"/><g id="keep" style="/* empty */"/><path fill="#ff0000" style="stroke: #ff0000" d="M000 000" transform="scale(001)"/></svg>
 ```
+
+## prints {"xml":true,"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"removeEmptyAttributes":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g id="keep"/><path fill="red" style="stroke:red" d="M0 0" transform="scale(1)"/></svg>
+```
+
+## prints {"print":"processAsync","xml":true,"mode":"minify","shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"removeEmptyAttributes":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g id="keep"/><path fill="red" style="stroke:red" d="M0 0" transform="scale(1)"/></svg>
+```

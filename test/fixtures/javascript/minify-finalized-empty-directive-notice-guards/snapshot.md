@@ -162,3 +162,17 @@ console.log("before");
 console.log("after");
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"script","module":false,"format":{"comments":"all"}}: code
+
+```
+console.log(function(){return eval("this")===undefined}()),console.log(function(){return eval("this")===undefined}()),console.log(function(){"use strict";return eval("this")===undefined}()),console.log("before");if(1){/*! @license retained-empty-branch */}console.log("after");console.log("before");
+/*! @license retained-empty-semicolon */console.log("after");
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"format":{"comments":"all"}}: code
+
+```
+console.log(function(){return eval("this")===undefined}()),console.log(function(){return eval("this")===undefined}()),console.log(function(){return eval("this")===undefined}()),console.log("before");if(1){/*! @license retained-empty-branch */}console.log("after");console.log("before");
+/*! @license retained-empty-semicolon */console.log("after");
+```

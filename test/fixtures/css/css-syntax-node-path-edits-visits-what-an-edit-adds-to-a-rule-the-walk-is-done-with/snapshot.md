@@ -45,3 +45,34 @@ a{b{c:d}e{f:g}}
 ```
 a{b{c:d}e{f:g}}
 ```
+
+## prints {"visit":{"types":["Ident","Declaration","QualifiedRule"],"fields":["source"],"at":[{"type":"QualifiedRule","on":"exit","source":"e{f:g}","do":"insert","args":[{"Field":"declarations"},"x:y",{"node":"parent rules"}]},{"type":"QualifiedRule","on":"exit","source":"e{f:g}","do":"insert","args":[{"Field":"value"},"z",{"node":"parent rules declarations"}]}]}}: visits
+
+```
+QualifiedRule[0,15] source="a{b{c:d}e{f:g}}"
+Ident[0,1] source="a"
+/Ident
+QualifiedRule[2,8] source="b{c:d}"
+Ident[2,3] source="b"
+/Ident
+Declaration[4,7] source="c:d"
+Ident[6,7] source="d"
+/Ident
+/Declaration
+/QualifiedRule
+QualifiedRule[8,14] source="e{f:g}"
+Ident[8,9] source="e"
+/Ident
+Declaration[10,13] source="f:g"
+Ident[12,13] source="g"
+/Ident
+/Declaration
+Declaration[15,18] source="x:y"
+Ident[17,18] source="y"
+/Ident
+/Declaration
+Ident[18,19] source="z"
+/Ident
+/QualifiedRule !insert !insert
+/QualifiedRule
+```

@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn 8 bug: it reads the `/` after this operand as the start of a regular expression, where V8 and the grammar read a division"
+	}
+]

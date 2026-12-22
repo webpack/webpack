@@ -33,3 +33,39 @@ while(x)a();
 while (x) a();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"function f(){}"}]}}: code
+
+```
+while(x)a();
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"function f(){}"}]}}: visits
+
+```
+ExpressionStatement[10,14] !replace: javascript syntax: "function f(){}" does not read as a WhileStatement's body: Unexpected token (1:7)
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"b(); c();"}]}}: code
+
+```
+while(x)a();
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"b(); c();"}]}}: visits
+
+```
+ExpressionStatement[10,14] !replace: javascript syntax: a WhileStatement's body holds one node, not 2
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"if (b) break;"}]}}: code
+
+```
+while(x)if(b)break;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"replace","with":"if (b) break;"}]}}: visits
+
+```
+ExpressionStatement[10,14] !replace
+```

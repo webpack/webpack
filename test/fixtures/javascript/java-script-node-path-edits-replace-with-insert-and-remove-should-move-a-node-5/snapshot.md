@@ -25,3 +25,15 @@ let a = 1;
 ```
 let a=1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclarator"],"exit":false,"at":[{"type":"VariableDeclarator","do":"replaceWith","args":["[b]",{"node":"id"}]}]}}: code
+
+```
+let[b]=1;
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclarator"],"exit":false,"at":[{"type":"VariableDeclarator","do":"replaceWith","args":["[b]",{"node":"id"}]}]}}: visits
+
+```
+VariableDeclarator[4,9] !replaceWith
+```

@@ -1,0 +1,18 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"xml": false
+	},
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"xml": false,
+		"print": "processAsync"
+	},
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": false,
+		"xml": false
+	}
+]

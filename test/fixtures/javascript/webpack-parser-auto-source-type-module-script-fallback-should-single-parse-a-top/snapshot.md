@@ -21,3 +21,19 @@ error[40,46]:illegal-return
 ```
 throws: 'return' outside of function (2:8)
 ```
+
+## parses {"options":{"sourceType":"auto"}}: tree
+
+```
+Program[0,47] sourceType="script"
+  body[0]: FunctionDeclaration[0,31] async
+    id: Identifier[15,16] name="g"
+    body: BlockStatement[19,31]
+      body: ExpressionStatement[21,29]
+        expression: AwaitExpression[21,28]
+          argument: Identifier[27,28] name="x"
+  body[1]: IfStatement[32,47]
+    test: UnaryExpression[36,38] prefix operator="!"
+      argument: Identifier[37,38] name="y"
+    consequent: ReturnStatement[40,47]
+```

@@ -1,7 +1,71 @@
 [
-	{ "mode": "beautify", "source": "input.css" },
-	{ "mode": "beautify", "printWidth": 40, "tabWidth": 4, "source": "input.css" },
-	{ "mode": "beautify", "printWidth": 120, "tabWidth": 2, "source": "input.css" },
-	{ "mode": "beautify", "printWidth": 120, "tabWidth": 4, "source": "input.css" },
-	{ "mode": "minify", "source": "input.css" }
+	{
+		"mode": "beautify",
+		"source": "input.css"
+	},
+	{
+		"mode": "beautify",
+		"printWidth": 40,
+		"tabWidth": 4,
+		"source": "input.css"
+	},
+	{
+		"mode": "beautify",
+		"printWidth": 120,
+		"tabWidth": 2,
+		"source": "input.css"
+	},
+	{
+		"mode": "beautify",
+		"printWidth": 120,
+		"tabWidth": 4,
+		"source": "input.css"
+	},
+	{
+		"mode": "minify",
+		"source": "input.css"
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Ident",
+					"source": "main-start",
+					"do": "setValue",
+					"args": [
+						"content-start"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Declaration",
+					"name": "grid-template-areas",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "value"
+						},
+						{
+							"node": "value"
+						}
+					]
+				}
+			]
+		}
+	}
 ]

@@ -26,3 +26,11 @@ a ? b : c;
 ```
 a?b:c;
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: a 0#1, b 4#1, c 8#1
+```

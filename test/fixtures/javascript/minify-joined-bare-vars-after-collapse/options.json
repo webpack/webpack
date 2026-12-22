@@ -1,6 +1,9 @@
 [
 	{
-		"compress": { "defaults": true, "toplevel": true },
+		"compress": {
+			"defaults": true,
+			"toplevel": true
+		},
 		"mangle": false,
 		"module": false,
 		"sourceType": "script",
@@ -8,11 +11,36 @@
 		"behavior": true
 	},
 	{
-		"compress": { "defaults": true, "toplevel": true, "join_vars": false },
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"join_vars": false
+		},
 		"mangle": false,
 		"module": false,
 		"sourceType": "script",
 		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"join_vars": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true
+		},
+		"mangle": false,
+		"module": false,
 		"behavior": true
 	}
 ]

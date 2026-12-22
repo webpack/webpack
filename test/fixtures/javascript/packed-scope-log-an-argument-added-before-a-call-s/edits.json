@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				45,
+				44,
+				", { type: \"module\" }"
+			]
+		],
+		"why": "an argument added before a call's `)`"
+	}
+]

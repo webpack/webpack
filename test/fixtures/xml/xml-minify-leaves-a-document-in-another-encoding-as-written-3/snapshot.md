@@ -34,3 +34,12 @@ Document[0,119]
 <?xml version="1.0" encoding="ISO-8859-1"?><svg xmlns="http://www.w3.org/2000/svg"><!-- c --><text>&#233;</text></svg>
 
 ```
+
+## prints {"print":"xmlMinify","minimizer":{"asset":"a.svg"}}: code
+
+```
+<?xml version="1.0" encoding="ISO-8859-1"?><svg xmlns="http://www.w3.org/2000/svg"><!-- c --><text>&#233;</text></svg>
+
+── warnings
+Left as written: the document declares an encoding other than UTF-8, which the XML minifier reads only as UTF-8
+```

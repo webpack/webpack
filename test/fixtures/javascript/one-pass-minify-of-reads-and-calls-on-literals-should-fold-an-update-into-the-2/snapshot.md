@@ -37,3 +37,15 @@ var x;x++;throw x;
 ```
 var x;x++;throw x
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var x;x++;throw x;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+
+```
+var x;throw++x;
+```

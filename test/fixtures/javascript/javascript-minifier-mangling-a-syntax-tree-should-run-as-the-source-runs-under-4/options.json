@@ -3,13 +3,15 @@
 		"mode": "minify",
 		"compress": {},
 		"mangle": {},
-		"ie8": true
+		"ie8": true,
+		"behavior": true
 	},
 	{
 		"mode": "minify",
 		"compress": {},
 		"mangle": {},
-		"safari10": true
+		"safari10": true,
+		"behavior": true
 	},
 	{
 		"mode": "minify",
@@ -17,6 +19,7 @@
 		"mangle": {
 			"ie8": true,
 			"safari10": true
-		}
+		},
+		"behavior": true
 	}
 ]

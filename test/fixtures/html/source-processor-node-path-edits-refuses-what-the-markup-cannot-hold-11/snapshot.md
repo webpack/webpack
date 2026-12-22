@@ -25,3 +25,9 @@ warning[8,8]:expected-doctype-but-got-eof
 ```
 <!--a-->
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Comment"],"fields":["source"],"exit":false,"at":[{"type":"Comment","do":"setValue","args":["b-->"]}]}}: visits
+
+```
+Comment[0,8] source="<!--a-->" !setValue: html syntax: "b-->" cannot stand in a comment
+```

@@ -70,3 +70,9 @@ function unreadImportEval() {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{"topRetain":["unreadImportEval"]},"mangle":false,"module":true,"ecma":2020}: code
+
+```
+import{value}from"external";function unreadImportEval(){eval(`value`)}
+```

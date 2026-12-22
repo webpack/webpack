@@ -55,3 +55,13 @@ var i=42;1;{i;let i=20;i}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    i [9,10] <- 9#1
+    #2 block BlockStatement@25
+      i [79,80] <- 32#2 79#2 100#2
+```

@@ -34,3 +34,16 @@ a{margin:0}
 ```
 a{margin:0px}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Dimension"],"exit":false,"at":[{"type":"Dimension","do":"replace","with":"0em"}]}}: code
+
+```
+a{margin:0}
+```
+
+## prints {"mode":"minify","visit":{"types":["Dimension"],"exit":false,"at":[{"type":"Dimension","do":"replace","with":"0em"}]}}: visits
+
+```
+Dimension[9,12] !replace
+Dimension[13,16]
+```

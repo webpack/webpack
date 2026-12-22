@@ -43,3 +43,9 @@ function f(t,o){return(o.a=t)?1:2}
 ```
 function f(t,o){return(o.a=t)?1:2}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,o){return(o.a=t)?1:2}
+```

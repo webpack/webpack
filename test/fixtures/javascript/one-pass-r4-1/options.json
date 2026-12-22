@@ -1,0 +1,34 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"ecma": 2022
+		},
+		"ecma": 2022,
+		"module": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"ecma": 2022,
+			"computed_props": false
+		},
+		"ecma": 2022,
+		"module": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"ecma": 2022
+		},
+		"ecma": 2022,
+		"module": true,
+		"mangle": {
+			"properties": {
+				"regex": {
+					"regexp": "^_"
+				}
+			}
+		}
+	}
+]

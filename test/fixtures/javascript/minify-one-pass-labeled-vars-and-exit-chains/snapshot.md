@@ -420,3 +420,9 @@ split();
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+var n=[];function a(a){n.push(a)}function i(a){return n.push("h"+a),a}function r(){return n.push("side"),2}function e(n,r){a(1),i(n)||i(r)||(a(2),a(3))}function u(n,i){n<i||i>1||(a(4),a(5))}function o(n,r){if(!i(n)&&!i(r)){a(7);for(var e=0;e<2;e++)a(e)}}for(var f=0;f<2;f++)for(var t=0;t<2;t++)e(f,t),u(f,t),o(f,t);r(),r(),a(6),a(r()),function(){var n=r();i(8),a(n+r())}(),console.log(n.join());
+```

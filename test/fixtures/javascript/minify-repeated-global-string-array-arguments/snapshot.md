@@ -149,3 +149,9 @@ console.log(new Array("foo"));
 console.log(Array("foo"));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+const foo=`string`;console.log([]),console.log([]),console.log([,]),console.log(Array(11)),console.log(Array(11)),console.log(Array(12)),console.log(Array(12)),console.log(Array(foo)),console.log(Array(foo)),console.log([`foo`]),console.log([`foo`]);
+```

@@ -182,3 +182,81 @@ repeat(function (state) { return state < 2; }, 0);
 repeat(null, 0);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(state){return state<2},0),repeat(null,0);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
+
+```
+function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(state){return state<2},0),repeat(null,0);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 select( <- 1:9 select
+1:16 key, <- 1:16 key
+1:20 isProto, <- 1:21 isProto
+1:28 hasOwnProperty, <- 1:30 hasOwnProperty
+1:43 object){ <- 1:46 object
+1:51 if( <- 2:1
+1:54 key!= <- 2:7 key
+1:59 "constructor"||! <- 2:14
+1:75 isProto&& <- 2:32 isProto
+1:84 hasOwnProperty.call( <- 2:44 hasOwnProperty
+1:104 object, <- 2:64 object
+1:111 key)) <- 2:72 key
+1:116 for( <- 3:2
+1:120 var  <- 3:7
+1:124 index= <- 3:11 index
+1:130 0; <- 3:19
+1:132 index< <- 3:22 index
+1:138 2; <- 3:30
+1:140 index++) <- 3:33 index
+1:148 console.log( <- 3:42 console
+1:160 key, <- 3:54 key
+1:164 index)} <- 3:59 index
+1:171 function  <- 6:0
+1:180 repeat( <- 6:9 repeat
+1:187 condition, <- 6:16 condition
+1:197 state){ <- 6:27 state
+1:204 if( <- 7:1
+1:207 condition&&! <- 7:8 condition
+1:219 condition( <- 7:21 condition
+1:229 state)) <- 7:31 state
+1:236 for( <- 8:2
+1:240 var  <- 8:7
+1:244 index= <- 8:11 index
+1:250 0; <- 8:19
+1:252 index< <- 8:22 index
+1:258 2; <- 8:30
+1:260 index++) <- 8:33 index
+1:268 console.log( <- 8:42 console
+1:280 state, <- 8:54 state
+1:286 index)} <- 8:61 index
+1:293 select( <- 11:0 select
+1:300 "name", <- 11:7
+1:307 !1, <- 11:15
+1:310 Object.prototype.hasOwnProperty, <- 11:22 Object
+1:342 {}), <- 11:55
+1:346 select( <- 12:0 select
+1:353 "constructor", <- 12:7
+1:367 !1, <- 12:22
+1:370 Object.prototype.hasOwnProperty, <- 12:29 Object
+1:402 {}), <- 12:62
+1:406 repeat( <- 13:0 repeat
+1:413 function( <- 13:7
+1:422 state){ <- 13:17 state
+1:429 return  <- 13:26
+1:436 state< <- 13:33 state
+1:442 2}, <- 13:41
+1:445 0), <- 13:47
+1:448 repeat( <- 14:0 repeat
+1:455 null, <- 14:7
+1:460 0); <- 14:13
+```

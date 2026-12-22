@@ -49,3 +49,9 @@ Stylesheet[0,43]
 ```
 .a{color:hsl(from red calc(h * 1turn) s l)}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+.a{color:hsl(from red calc(h*1turn) s l)}
+```

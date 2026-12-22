@@ -1,0 +1,23 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				6,
+				"/* a */ /* b */ "
+			]
+		],
+		"why": "a declaration after a comment put before it"
+	},
+	{
+		"edits": [
+			[
+				0,
+				6,
+				"x */ "
+			]
+		],
+		"refused": true,
+		"why": "a comment an edit's text does not open"
+	}
+]

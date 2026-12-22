@@ -55,3 +55,9 @@ var p={o:3,u:4};console.log(p.o,p.u);
 ```
 var p = { zBazQux: 3, zOther: 4 }; console.log(p.zBazQux, p.zOther);
 ```
+
+## prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x","$zBazQux":"o"}}},"compress":{},"mangle":{"cache":null,"properties":{}}}: code
+
+```
+var p={o:3,u:4};console.log(p.o,p.u);
+```

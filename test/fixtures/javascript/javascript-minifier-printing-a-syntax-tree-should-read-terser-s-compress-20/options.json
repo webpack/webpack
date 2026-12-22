@@ -7,5 +7,16 @@
 			}
 		},
 		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"global_defs": {
+				"V": {
+					"fixture": "negativeZero"
+				}
+			}
+		},
+		"mangle": false
 	}
 ]

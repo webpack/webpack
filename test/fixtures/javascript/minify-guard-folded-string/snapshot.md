@@ -134,3 +134,9 @@ console.log(
 );
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+function n(n){n<0}n(1),n(0),console.log("done");var c=2;console.log(!function(){c--<0}(),c);
+```

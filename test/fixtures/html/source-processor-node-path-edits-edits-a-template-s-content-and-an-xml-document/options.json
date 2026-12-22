@@ -1,0 +1,96 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						"after",
+						"<i>b</i>"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "template",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<i>b</i>",
+						{
+							"node": "content"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "template",
+					"do": "remove",
+					"args": [
+						{
+							"node": "content"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "template",
+					"do": "insert",
+					"args": [
+						"after",
+						{
+							"node": "content"
+						}
+					]
+				}
+			]
+		}
+	}
+]

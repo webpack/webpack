@@ -219,3 +219,15 @@ delete console.checkPartialEdges;
 delete console.edgeState;
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
+
+```
+console.checkPartialEdges=function(){console.edgeState.edge?console.log("edge"):console.log("other"),console.edgeState.first||console.edgeState.second||(console.log(7,7),console.log("tail"))},console.edgeState={edge:!0,first:!1,second:!1},console.checkPartialEdges(),console.edgeState={edge:!1,first:!1,second:!0},console.checkPartialEdges(),console.edgeState={edge:!0,first:!0,second:!1},console.checkPartialEdges(),console.edgeState={edge:!1,first:!0,second:!0},console.checkPartialEdges(),delete console.checkPartialEdges,delete console.edgeState;
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true}: code
+
+```
+console.checkPartialEdges=function(){console.edgeState.edge?console.log("edge"):console.log("other"),console.edgeState.first||console.edgeState.second||(console.log(7,7),console.log("tail"))},console.edgeState={edge:!0,first:!1,second:!1},console.checkPartialEdges(),console.edgeState={edge:!1,first:!1,second:!0},console.checkPartialEdges(),console.edgeState={edge:!0,first:!0,second:!1},console.checkPartialEdges(),console.edgeState={edge:!1,first:!0,second:!0},console.checkPartialEdges(),delete console.checkPartialEdges,delete console.edgeState;
+```

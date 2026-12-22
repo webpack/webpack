@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				54,
+				54,
+				"(0,_a__WEBPACK_IMPORTED_MODULE_0__.a)"
+			]
+		],
+		"why": "a field's call whose callee an import made an indirect callee"
+	}
+]

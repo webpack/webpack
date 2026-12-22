@@ -26,3 +26,15 @@ export const a = 1;
 ```
 export const a=1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"replace","with":"function f(){}"}]}}: code
+
+```
+export function f(){}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["VariableDeclaration"],"exit":false,"at":[{"type":"VariableDeclaration","do":"replace","with":"function f(){}"}]}}: visits
+
+```
+VariableDeclaration[7,19] !replace
+```

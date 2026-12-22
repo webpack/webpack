@@ -27,3 +27,9 @@ a{b:url(x\
 y\
 z
 ```
+
+## parses {"entry":"sheetClosing"}: answer
+
+```
+")}"
+```

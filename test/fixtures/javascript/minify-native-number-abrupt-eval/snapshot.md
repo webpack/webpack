@@ -57,3 +57,9 @@ eval("Number.prototype.toFixed=function(){return 0}"),console.log(1..toFixed(-1)
 eval("Number.prototype.toFixed=function(){return 0}");console.log((1).toFixed(-1));console.log("tail");
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+eval("Number.prototype.toFixed=function(){return 0}"),console.log(1..toFixed(-1)),console.log("tail");
+```

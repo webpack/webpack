@@ -76,3 +76,28 @@ length 74087, sha256 d7520dfdb4a2cfbf
 …
 olor:red;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}x:i;}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+length 74086, sha256 9667852ccff9aab1
+@layer a{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{color:re
+…
+color:red;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}x:i}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+length 619591, sha256 9baa145190c828e9
+AtRule[0,6] index=0 rangeOf:block=[8,6] fieldCount:declarations=0 fieldCount:rules=0
+QualifiedRule[9,43] index=0 rangeOf:block=[21,43] fieldCount:declarations=2 fieldCount:rules=0
+Declaration[22,31] i
+…
+lock=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+Declaration[74082,74085] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/AtRule
+```

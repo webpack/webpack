@@ -48,3 +48,9 @@ var value=null;value.x;var other=void 0;other.y;
 var value = null; value.x; var other = void 0; other.y;
 
 ```
+
+## prints {"mode":"minify","compress":{"pure_getters":true,"toplevel":true},"mangle":false}: code
+
+```
+null.x,(void 0).y;
+```

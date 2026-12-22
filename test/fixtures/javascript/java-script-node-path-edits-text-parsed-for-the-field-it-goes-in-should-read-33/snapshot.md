@@ -37,3 +37,15 @@ class A{static{a}}
 ```
 class A{static{a;}}
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"insert","args":["after","with(b);"]}]}}: code
+
+```
+class A{static{a}}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"insert","args":["after","with(b);"]}]}}: visits
+
+```
+ExpressionStatement[15,17] !insert: javascript syntax: "with(b);" does not read as a StaticBlock's body: 'with' in strict mode (1:13)
+```

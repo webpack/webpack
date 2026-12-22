@@ -68,3 +68,9 @@ Program[0,76] sourceType="module"
 ```
 (function(){h();var A=4;function h(){g()}function g(){console.log(A)}h()})()
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+!function(){h();var A=4;function h(){console.log(A)}h()}();
+```

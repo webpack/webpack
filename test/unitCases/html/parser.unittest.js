@@ -14,18 +14,10 @@ const { fixture } = require("../../helpers/fixture");
 const {
 	A,
 	Namespace,
-	Part,
 	NodeType,
-	decodeEntities,
 	parseHtml: parseHtmlRefs
 } = require("../../../lib/html/syntax-parser");
-const {
-	body,
-	childrenOf,
-	parseHtml
-} = require("../../helpers/materializeHtmlTree");
-const serializeHtmlTree = require("../../helpers/serializeHtmlTree");
-
+const { body, parseHtml } = require("../../helpers/materializeHtmlTree");
 /**
  * @param {string} src source
  * @param {string} tagName tag name
@@ -89,34 +81,6 @@ describe("HtmlSyntax — the facade", () => {
 });
 
 describe("parseHtml", () => {
-	it("should keep attribute values raw with source offsets", () => {
-		const a = body(
-			fixture(
-				"html",
-				"parse-html-should-keep-attribute-values-raw-with-source-offsets"
-			)
-		)[0];
-		expect(a.attributes).toHaveLength(2);
-		expect(a.attributes[0].name).toBe("href");
-		expect(a.attributes[0].value).toBe("test.html");
-		// Raw (undecoded) value preserved; consumers re-resolve from it.
-		const raw = body(
-			fixture(
-				"html",
-				"parse-html-should-keep-attribute-values-raw-with-source-offsets-2"
-			)
-		)[0];
-		expect(raw.attributes[0].value).toBe("a&amp;b");
-		// Offsets line up with the source.
-		const src = fixture(
-			"html",
-			"parse-html-should-keep-attribute-values-raw-with-source-offsets-3"
-		);
-		const link = body(src)[0];
-		const attr = link.attributes[0];
-		expect(src.slice(attr.valueStart, attr.valueEnd)).toBe("test.html");
-	});
-
 	it("should export namespace constants", () => {
 		expect(Namespace.HTML).toBe(0);
 		expect(Namespace.MathML).toBe(1);
@@ -282,197 +246,7 @@ describe("parseHtml — SourceProcessor", () => {
 	});
 });
 
-// The `skip` options only reduce output: tree construction and quirks detection
-// still run identically, so the element tree — tags, nesting, offsets and
-// attributes — is the same under any combination as under none.
-describe("parseHtml — skip options preserve element structure", () => {
-	/**
-	 * @param {MatDocument} doc document
-	 * @returns {string} a signature of the element tree (tags, nesting, offsets, attrs)
-	 */
-	const elementSignature = (doc) => {
-		/** @type {string[]} */
-		const out = [];
-		/**
-		 * @param {MatNode | MatDocument | MatFragment} node node
-		 * @param {number} depth depth
-		 */
-		const walk = (node, depth) => {
-			if (node.type === NodeType.Element) {
-				const attrs = node.attributes
-					.map(
-						(a) =>
-							`${a.name}(${a.nameStart},${a.nameEnd},${a.valueStart},${a.valueEnd})`
-					)
-					.join(",");
-				out.push(
-					`${depth}:${node.tagName}@${node.namespace}[${node.start},${node.end},${node.tagEnd},${node.nameEnd}]{${attrs}}`
-				);
-				if (node.templateContent) {
-					for (const c of node.templateContent.children) walk(c, depth + 1);
-				}
-			}
-			if ("children" in node) {
-				for (const c of node.children) walk(c, depth + 1);
-			}
-		};
-		walk(doc, 0);
-		return out.join("\n");
-	};
-
-	// Every non-empty subset of the skip flags (incl. { text, doctype }, the
-	// combination HtmlParser uses).
-	const skipCombos = [
-		{ text: true },
-		{ comments: true },
-		{ doctype: true },
-		{ text: true, comments: true },
-		{ text: true, doctype: true },
-		{ comments: true, doctype: true },
-		{ text: true, comments: true, doctype: true }
-	];
-
-	it("skip.text drops every text node; raw-text bodies stay readable via contentEnd", () => {
-		const src = fixture(
-			"html",
-			"parse-html-skip-options-preserve-element-structure-skip-text-drops-every-text"
-		);
-		const doc = parseHtml(src, undefined, { text: true });
-		/** @type {MatText[]} */
-		const texts = [];
-		/** @type {MatElement | undefined} */
-		let script;
-		/** @param {MatNode} n node */
-		const walk = (n) => {
-			if (n.type === NodeType.Text) texts.push(n);
-			if (n.type === NodeType.Element) {
-				if (n.tagName === "script") script = n;
-				for (const c of n.children) walk(c);
-			}
-		};
-		for (const c of doc.children) walk(c);
-		// No text nodes at all — not even the <script> body.
-		expect(texts).toHaveLength(0);
-		// The body is read by offset from the element's [tagEnd, contentEnd].
-		expect(
-			src.slice(
-				/** @type {MatElement} */ (script).tagEnd,
-				/** @type {MatElement} */ (script).contentEnd
-			)
-		).toBe("var x=1;");
-	});
-
-	it("skip.text records every raw-text element body span on contentEnd", () => {
-		// script/style (raw text) + textarea/title (escapable raw text): each body
-		// is the element's raw value, recorded as [tagEnd, contentEnd] — no Text node.
-		const src = fixture(
-			"html",
-			"parse-html-skip-options-preserve-element-structure-skip-text-records-every-raw"
-		);
-		const doc = parseHtml(src, undefined, { text: true });
-		/** @type {Record<string, string>} */
-		const bodies = {};
-		/** @param {MatNode} n node */
-		const walk = (n) => {
-			// No Text nodes are emitted under skip.text.
-			expect(n.type).not.toBe(NodeType.Text);
-			if (n.type === NodeType.Element) {
-				// A body read as raw text has no child nodes left to hold it.
-				if (n.children.length === 0 && n.contentEnd > n.tagEnd) {
-					bodies[n.tagName] = src.slice(n.tagEnd, n.contentEnd);
-				}
-				for (const c of n.children) walk(c);
-			}
-		};
-		for (const c of doc.children) walk(c);
-		expect(bodies).toEqual({
-			title: "ti",
-			style: ".s{}",
-			script: "sc",
-			textarea: "ta"
-		});
-	});
-
-	it("skip.text records contentEnd for foreign-content <style>/<script>", () => {
-		// SVG <style>/<script> stay in the SVG namespace and their bodies are plain
-		// text; HtmlParser extracts them regardless of namespace, so contentEnd must
-		// be recorded here too.
-		const src = fixture(
-			"html",
-			"parse-html-skip-options-preserve-element-structure-skip-text-records-content-end"
-		);
-		const doc = parseHtml(src, undefined, { text: true });
-		/** @type {Record<string, string>} */
-		const bodies = {};
-		/** @param {MatNode} n node */
-		const walk = (n) => {
-			if (n.type === NodeType.Element) {
-				// A body read as raw text has no child nodes left to hold it.
-				if (n.children.length === 0 && n.contentEnd > n.tagEnd) {
-					bodies[n.tagName] = src.slice(n.tagEnd, n.contentEnd);
-				}
-				for (const c of n.children) walk(c);
-			}
-		};
-		for (const c of doc.children) walk(c);
-		expect(bodies).toEqual({ style: ".a{}", script: "x()" });
-	});
-
-	it("skip options preserve element structure under fragment parsing", () => {
-		// Fragment contexts drive a different initial insertion mode; skips must
-		// still leave the element tree (and offsets) identical.
-		/** @type {[string, string][]} */
-		const fragments = [
-			[
-				fixture(
-					"html",
-					"parse-html-skip-options-preserve-element-structure-skip-options-preserve-element"
-				),
-				"table"
-			],
-			[
-				fixture(
-					"html",
-					"parse-html-skip-options-preserve-element-structure-skip-options-preserve-element-2"
-				),
-				"ul"
-			],
-			[
-				fixture(
-					"html",
-					"parse-html-skip-options-preserve-element-structure-skip-options-preserve-element-3"
-				),
-				"div"
-			],
-			[
-				fixture(
-					"html",
-					"parse-html-skip-options-preserve-element-structure-skip-options-preserve-element-4"
-				),
-				"svg"
-			]
-		];
-		for (const [src, ctx] of fragments) {
-			const base = elementSignature(parseHtml(src, ctx));
-			for (const skip of skipCombos) {
-				expect(elementSignature(parseHtml(src, ctx, skip))).toBe(base);
-			}
-		}
-	});
-});
-
 describe("parseHtml — tree-construction edge cases (SoA columns)", () => {
-	it("grows the node and attribute columns past their initial capacity", () => {
-		const nodes = body(
-			fixture(
-				"html",
-				"parse-html-tree-construction-edge-cases-so-a-columns-grows-the-node-and-attribute"
-			)
-		);
-		expect(nodes).toHaveLength(5000);
-		expect(nodes[4999].attributes[0].value).toBe("4999");
-	});
-
 	it("re-shrinks the columns after a pathologically large document", () => {
 		// > 64 Ki nodes and attributes grow the columns past the shrink
 		// threshold; the release after the parse re-shrinks them and the next
@@ -493,82 +267,6 @@ describe("parseHtml — tree-construction edge cases (SoA columns)", () => {
 		);
 		expect(small).toHaveLength(1);
 		expect(small[0].attributes[0].value).toBe("c");
-	});
-
-	it("handles a large structurally sparse document", () => {
-		// Exercise both byte-length estimate caps without needing enough nodes or
-		// attributes to fill the speculative columns.
-		const nodes = body(
-			fixture(
-				"html",
-				"parse-html-tree-construction-edge-cases-so-a-columns-handles-a-large-structurally"
-			)
-		);
-		expect(nodes).toHaveLength(1);
-		expect(nodes[0]).toEqual(
-			expect.objectContaining({ tagName: "p", children: [expect.any(Object)] })
-		);
-		expect(
-			body(
-				fixture(
-					"html",
-					"source-processor-the-streamed-walk-ends-a-walk-a-visitor-stopped-and-fires-its"
-				)
-			)[0]
-		).toEqual(expect.objectContaining({ tagName: "b" }));
-	});
-
-	it("adjusts SVG and MathML attribute names", () => {
-		const svg = find(
-			fixture(
-				"html",
-				"parse-html-tree-construction-edge-cases-so-a-columns-adjusts-svg-and-math-ml"
-			),
-			"svg"
-		);
-		const byName = new Map(svg.attributes.map((a) => [a.name, a]));
-		expect(byName.has("viewBox")).toBe(true);
-		const xlink = /** @type {HtmlAttribute} */ (byName.get("xlink:href"));
-		expect(xlink.serializedName).toBe("xlink href");
-		const math = find(
-			fixture(
-				"html",
-				"parse-html-tree-construction-edge-cases-so-a-columns-adjusts-svg-and-math-ml-2"
-			),
-			"math"
-		);
-		expect(math.attributes[0].name).toBe("definitionURL");
-	});
-});
-
-describe("SourceProcessor — streamed walk recycling", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
-
-	it("materializes a streamed implied tag as the walked one does", () => {
-		// The streamed path decides this where the node is known, the walked one on
-		// the first piece emitted, so the two have to agree on the same document.
-		/**
-		 * @param {string} src source
-		 * @returns {string} the minified document
-		 */
-		const minify = (src) =>
-			new SourceProcessor().process(src, {
-				mode: "minify",
-				removeImpliedTags: true
-			}).code;
-		const walked = minify(
-			fixture(
-				"html",
-				"source-processor-streamed-walk-recycling-materializes-a-streamed-implied-tag-as"
-			)
-		);
-		const streamed = minify(
-			fixture(
-				"html",
-				"source-processor-streamed-walk-recycling-materializes-a-streamed-implied-tag-as-2"
-			)
-		);
-		expect(streamed.slice(0, walked.length)).toBe(walked);
 	});
 });
 
@@ -651,85 +349,6 @@ describe("SourceProcessor — streamed walk offsets", () => {
 			"em",
 			"/<em>y</em>",
 			"p"
-		]);
-	});
-
-	it("runs every visitor of a nested run on the processor whose outer run stopped", () => {
-		/** @type {string[]} */
-		const seen = [];
-		/** @type {string[]} */
-		let inner = [];
-		const processor = new SourceProcessor().use(
-			/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-				[NodeType.Element]: (path) => {
-					seen.push(path.name());
-					if (path.name() !== "p") return;
-					path.stop();
-					const before = seen.length;
-					processor.process(
-						fixture(
-							"html",
-							"source-processor-a-run-inside-a-run-same-processor-inner"
-						)
-					);
-					inner = seen.slice(before);
-				}
-			})
-		);
-		processor.process(
-			fixture(
-				"html",
-				"source-processor-a-run-inside-a-run-same-processor-stop-outer"
-			)
-		);
-		expect(inner).toEqual(["html", "head", "body", "ul", "li"]);
-		expect(seen).toEqual(["html", "head", "body", "p", ...inner]);
-	});
-
-	it("runs each visitor once in a run nested two deep on the processor whose outermost run stopped", () => {
-		/** @type {string[]} */
-		const seen = [];
-		let depth = 0;
-		const processor = new SourceProcessor().use(
-			/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
-				[NodeType.Element]: (path) => {
-					seen.push(`${depth}:${path.name()}`);
-					if (path.name() !== "p" || depth === 2) return;
-					if (depth === 0) path.stop();
-					depth++;
-					processor.process(
-						fixture(
-							"html",
-							depth === 1
-								? "source-processor-a-run-inside-a-run-same-processor-middle"
-								: "source-processor-a-run-inside-a-run-same-processor-inner"
-						)
-					);
-					depth--;
-				}
-			})
-		);
-		processor.process(
-			fixture(
-				"html",
-				"source-processor-a-run-inside-a-run-same-processor-stop-outer"
-			)
-		);
-		expect(seen).toEqual([
-			"0:html",
-			"0:head",
-			"0:body",
-			"0:p",
-			"1:html",
-			"1:head",
-			"1:body",
-			"1:p",
-			"2:html",
-			"2:head",
-			"2:body",
-			"2:ul",
-			"2:li",
-			"1:i"
 		]);
 	});
 
@@ -961,18 +580,6 @@ describe("SourceProcessor — streamed walk offsets", () => {
 });
 
 describe("parseHtml — path accessor completeness", () => {
-	it("exposes a doctype's identifier ranges through the accessors", () => {
-		const source = fixture(
-			"html",
-			"parse-html-path-accessor-completeness-exposes-a-doctype-s-identifier-ranges"
-		);
-		const doctype = A.child(0, parseHtmlRefs(source, 0));
-		expect(A.type(doctype)).toBe(NodeType.Doctype);
-		expect(A.rangeOf(Part.publicId, doctype)).toEqual([23, 24]);
-		expect(A.rangeOf(Part.systemId, doctype)).toEqual([27, 28]);
-		expect(A.rangeOf(Part.content, doctype)).toBeNull();
-	});
-
 	it("clears the foster-region marks a print left on reused node slots", () => {
 		const { FLAG_FOSTER_REGION } = require("../../../lib/html/syntax-parser");
 		// A run no re-nesting reproduces prints from source, marking its holder.
@@ -989,56 +596,6 @@ describe("parseHtml — path accessor completeness", () => {
 		};
 		walk(parseHtmlRefs(source));
 		expect(marked).toEqual([]);
-	});
-
-	it("path.stop() ends the walk after the current visitor", () => {
-		/** @type {string[]} */
-		const log = [];
-		const { SourceProcessor: Processor } = require("../../../lib/html/syntax");
-		const processor = new Processor().use({
-			[NodeType.Element]: (path) => {
-				log.push(path.name());
-				if (path.name() === "b") {
-					path.stop();
-					// a second call is a no-op
-					path.stop();
-				}
-			}
-		});
-		processor.process(
-			fixture(
-				"html",
-				"parse-html-path-accessor-completeness-path-stop-ends-the-walk-after-the-current"
-			)
-		);
-		expect(log).toEqual(["html", "head", "body", "a", "b"]);
-		// the next run starts with every visitor in place again
-		log.length = 0;
-		processor.process(
-			fixture(
-				"html",
-				"parse-html-path-accessor-completeness-path-stop-ends-the-walk-after-the-current-2"
-			)
-		);
-		expect(log).toEqual(["html", "head", "body", "i"]);
-		// stopped from an `exit`: the enclosing elements exit no more
-		log.length = 0;
-		new Processor()
-			.use({
-				[NodeType.Element]: {
-					exit: (path) => {
-						log.push(path.name());
-						if (path.name() === "a") path.stop();
-					}
-				}
-			})
-			.process(
-				fixture(
-					"html",
-					"parse-html-path-accessor-completeness-path-stop-ends-the-walk-after-the-current-3"
-				)
-			);
-		expect(log).toEqual(["head", "a"]);
 	});
 });
 
@@ -1072,143 +629,12 @@ describe("JAVASCRIPT_SCRIPT_TYPES", () => {
 	});
 });
 
-describe("parseHtml — quirks and foreign-content arcs", () => {
-	// In quirks mode `<table>` does not close an open `<p>`.
-	it("selects quirks mode only for the HTTP IBM system identifier", () => {
-		const prefix =
-			"parse-html-quirks-and-foreign-content-arcs-selects-quirks-mode-from-the-exact";
-		const http = fixture("html", `${prefix}-3`);
-		const https = fixture("html", `${prefix}-4`);
-		expect(
-			find(http, "p").children.some(
-				(node) => node.type === NodeType.Element && node.tagName === "table"
-			)
-		).toBe(true);
-		expect(
-			find(https, "p").children.some(
-				(node) => node.type === NodeType.Element && node.tagName === "table"
-			)
-		).toBe(false);
-	});
-
-	it("grows the node columns past the initial estimate", () => {
-		// `len / 12` under-estimates a document of nothing but short start tags,
-		// so the doubling growth path has to carry the rest. Walk the refs
-		// directly — `materialize` recurses, and this tree is 5000 deep.
-		let node = parseHtmlRefs(
-			fixture(
-				"html",
-				"parse-html-quirks-and-foreign-content-arcs-grows-the-node-columns-past-the-initial"
-			)
-		);
-		let depth = 0;
-		for (;;) {
-			const children = childrenOf(node);
-			if (children.length === 0) break;
-			node = children[children.length - 1];
-			if (A.type(node) === NodeType.Element && A.name(node) === "i") depth++;
-		}
-		expect(depth).toBe(5000);
-	});
-});
-
 // Insertion-mode arcs the optional html5lib submodule covers only when present;
 // each case is the smallest corpus input reaching an arc nothing else here does.
-
-/**
- * @param {string} source HTML
- * @param {string=} fragmentContext context element for fragment parsing
- * @returns {string} the serialized tree
- */
-const treeOf = (source, fragmentContext) => {
-	const doc = parseHtmlRefs(source, 0, { fragmentContext });
-	// In fragment mode the tree is the children of the synthesized root.
-	const first = A.child(0, doc);
-	return serializeHtmlTree(fragmentContext && first !== 0 ? first : doc);
-};
 
 /** @type {[string, string, (string | undefined)][]} */
 
 describe("parseHtml — arcs the conformance corpus leaves out", () => {
-	it("reads an empty system id as given", () => {
-		// HTML 4.01 Transitional with a system id is limited-quirks, where
-		// `<table>` closes the open `<p>`; only a missing one makes it quirks.
-		expect(
-			treeOf(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-reads-an-empty-system-id-as-given"
-				)
-			)
-		).toContain(["|     <p>", '|       "a"', "|     <table>"].join("\n"));
-	});
-
-	it("keeps character references literal in a plaintext opened in a table mode", () => {
-		// The PLAINTEXT state outlives the table, cell or caption mode it opened in.
-		for (const name of ["2", "3", "4"]) {
-			const plaintext = find(
-				fixture(
-					"html",
-					`parse-html-arcs-the-conformance-corpus-leaves-out-keeps-character-references-${name}`
-				),
-				"plaintext"
-			);
-			expect(plaintext.children).toEqual([
-				expect.objectContaining({ type: NodeType.Text, data: "a&amp;b<p>" })
-			]);
-		}
-		expect(
-			treeOf(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-keeps-character-references"
-				),
-				"tbody"
-			)
-		).toBe(['| "x"', "| <plaintext>", '|   "&amp;"'].join("\n"));
-	});
-
-	it("closes a foreign element by its ASCII-folded name", () => {
-		// `É` folds to nothing, so `</unit-é>` closes the HTML element and the svg.
-		expect(
-			treeOf(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-closes-a-foreign-element-by-its-ascii-folded-name"
-				)
-			)
-		).toContain(
-			["|         <svg unit-É>", "|     <title>", '|       "x"'].join("\n")
-		);
-	});
-
-	it("reads a NUL in a tag name as U+FFFD", () => {
-		// So `</x\uFFFD>` closes `<x\0>`, and the svg with it.
-		expect(
-			treeOf(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-reads-a-nul-in-a-tag-name-as-u-fffd"
-				)
-			)
-		).toContain(
-			["|     <x\uFFFD>", "|       <svg svg>", "|     <title>"].join("\n")
-		);
-	});
-
-	it("finds the end tag of a name holding a NUL", () => {
-		const source = fixture(
-			"html",
-			"parse-html-arcs-the-conformance-corpus-leaves-out-finds-the-end-tag-of-a-name-holding-a-nul"
-		);
-		const element = A.child(
-			0,
-			A.child(1, A.child(0, parseHtmlRefs(source, 0)))
-		);
-		expect(A.name(element)).toBe("x\uFFFDy");
-		expect(A.rangeOf(Part.endTag, element)).toEqual([6, 12]);
-	});
-
 	it("clears the whole name memo once a document filled every slot", () => {
 		// 512 unknown names, one per memo slot (`z` repeated 1…512 times).
 		expect(
@@ -1238,75 +664,6 @@ describe("parseHtml — arcs the conformance corpus leaves out", () => {
 				"zzz"
 			).children[0]
 		).toEqual(expect.objectContaining({ tagName: "zzz" }));
-	});
-
-	it("maps decoded text back to the raw offsets", () => {
-		expect(
-			decodeEntities(
-				fixture(
-					"html",
-					"tokenize-parse-error-callback-does-not-report-missing-semicolon-for-a-named"
-				),
-				true,
-				true
-			)
-		).toEqual({
-			text: "a&b",
-			map: [0, 1, 6, 7]
-		});
-		expect(
-			decodeEntities(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-maps-decoded-text-back-to-the"
-				),
-				false,
-				true
-			)
-		).toEqual({
-			text: "x<>",
-			map: [0, 1, 5, 9]
-		});
-		expect(
-			decodeEntities(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-maps-decoded-text-back-to-the-2"
-				),
-				true,
-				true
-			)
-		).toEqual({
-			text: "&zz;",
-			map: undefined
-		});
-	});
-
-	it("decodes a repeated named reference and a long one alike", () => {
-		expect(
-			decodeEntities(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-decodes-a-repeated-named-refer"
-				)
-			)
-		).toBe("&&<&");
-		expect(
-			decodeEntities(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-decodes-a-repeated-named-refer-3"
-				)
-			)
-		).toBe("\u2233\u2233&\u2233");
-		expect(
-			decodeEntities(
-				fixture(
-					"html",
-					"parse-html-arcs-the-conformance-corpus-leaves-out-decodes-a-repeated-named-refer-2"
-				)
-			)
-		).toBe("&&=&");
 	});
 
 	it("re-sizes the attribute columns a walk released from the next estimate", () => {

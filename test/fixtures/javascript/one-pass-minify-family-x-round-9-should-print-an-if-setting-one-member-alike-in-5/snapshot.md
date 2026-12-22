@@ -46,3 +46,9 @@ function f(t,o){if(t)o.a=1;g()}
 ```
 function f(t,o){if(t)o.a=1;g()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t,o){if(t)o.a=1;g()}
+```

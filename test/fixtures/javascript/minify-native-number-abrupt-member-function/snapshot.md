@@ -60,3 +60,9 @@ this.Function("Number.prototype.toFixed=function(){return 11}")(),console.log(1.
 this.Function("Number.prototype.toFixed=function(){return 11}")();console.log((1).toFixed(-1));console.log("tail");
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+this.Function("Number.prototype.toFixed=function(){return 11}")(),console.log(1..toFixed(-1)),console.log("tail");
+```

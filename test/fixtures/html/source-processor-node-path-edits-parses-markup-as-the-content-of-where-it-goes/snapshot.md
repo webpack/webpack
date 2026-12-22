@@ -35,3 +35,22 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><tr><td>a</table>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"tr","do":"insert","args":[{"Field":"childNodes"},"<td>b</td>"]}]}}: code
+
+```
+<table><tr><td>a</td><td>b</td></tr></table>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"tr","do":"insert","args":[{"Field":"childNodes"},"<td>b</td>"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,0]
+Element[0,34]
+Element[7,26]
+Element[7,21] !insert
+Element[11,21]
+Element[34,44]
+```

@@ -36,3 +36,39 @@ class A{a(){}}
 ```
 class A{a(){}}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"set"]}]}}: code
+
+```
+class A{a(){}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"set"]}]}}: visits
+
+```
+MethodDefinition[8,13] !setText: javascript syntax: a MethodDefinition's kind cannot be "set": a setter is a plain function of one parameter
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"constructor"]}]}}: code
+
+```
+class A{a(){}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"constructor"]}]}}: visits
+
+```
+MethodDefinition[8,13] !setText: javascript syntax: a MethodDefinition's kind cannot be "constructor": a constructor is a plain method named constructor
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"init"]}]}}: code
+
+```
+class A{a(){}}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["MethodDefinition"],"exit":false,"at":[{"type":"MethodDefinition","do":"setText","args":[{"Part":"kind"},"init"]}]}}: visits
+
+```
+MethodDefinition[8,13] !setText: javascript syntax: a MethodDefinition's kind cannot be "init": a method is method, get, set or constructor
+```

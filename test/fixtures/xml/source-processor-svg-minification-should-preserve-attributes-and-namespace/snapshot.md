@@ -24,3 +24,9 @@ Document[0,266]
 ```
 <!DOCTYPE svg [<!ENTITY ns "http://www.w3.org/2000/svg"><!ATTLIST svg xmlns CDATA "&ns;" xmlns:p CDATA "urn:default" id CDATA "fallback" class CDATA #IMPLIED style CDATA "fill:red">]><svg xmlns:p="urn:override" id="" class="" style=""><g xmlns:q="urn:unused"/></svg>
 ```
+
+## prints {"mode":"minify","removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true}: code
+
+```
+<!DOCTYPE svg [<!ENTITY ns "http://www.w3.org/2000/svg"><!ATTLIST svg xmlns CDATA "&ns;" xmlns:p CDATA "urn:default" id CDATA "fallback" class CDATA #IMPLIED style CDATA "fill:red">]><svg xmlns:p="urn:override" id="" class="" style=""><g/></svg>
+```

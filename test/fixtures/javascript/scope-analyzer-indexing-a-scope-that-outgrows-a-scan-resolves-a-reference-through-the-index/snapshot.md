@@ -78,3 +78,24 @@ let n0;let n1;let n2;let n3;let n4;let n5;let n6;let n7;let n8;let n9;let n10;fu
 ```
 let n0;let n1;let n2;let n3;let n4;let n5;let n6;let n7;let n8;let n9;let n10;function f() { return n10; }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    n0 [4,6]
+    n1 [11,13]
+    n2 [18,20]
+    n3 [25,27]
+    n4 [32,34]
+    n5 [39,41]
+    n6 [46,48]
+    n7 [53,55]
+    n8 [60,62]
+    n9 [67,69]
+    n10 [74,77] <- 100#2
+    f [87,88]
+    #2 function FunctionDeclaration@78
+      arguments
+```

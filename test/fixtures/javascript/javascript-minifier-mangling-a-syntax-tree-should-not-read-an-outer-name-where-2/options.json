@@ -2,11 +2,13 @@
 	{
 		"mode": "minify",
 		"compress": {},
-		"mangle": {}
+		"mangle": {},
+		"behavior": true
 	},
 	{
 		"mode": "minify",
 		"compress": {},
-		"mangle": false
+		"mangle": false,
+		"behavior": true
 	}
 ]

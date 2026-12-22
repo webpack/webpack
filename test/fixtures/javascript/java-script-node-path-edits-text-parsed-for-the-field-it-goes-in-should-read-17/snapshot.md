@@ -31,3 +31,17 @@ for(a of b);
 ```
 for(a of b);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"const c"}]}}: code
+
+```
+for(const c of b);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"replace","with":"const c"}]}}: visits
+
+```
+Identifier[4,5] !replace
+Identifier[4,4]
+Identifier[9,10]
+```

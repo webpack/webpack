@@ -39,3 +39,15 @@ a{--x:a #f00;b:c}
 ```
 a{--x: a  #f00;b:c}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"3 4"}]}}: code
+
+```
+a{--x:a 3 4;b:c}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"3 4"}]}}: visits
+
+```
+Hash[10,14] !replace
+```

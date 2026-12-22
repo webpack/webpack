@@ -60,3 +60,9 @@ function f(v,o){if(v)return v;return o&&o.length}function g(v,o){if(v)return v;r
 ```
 function f(v,o){if(v)return v;return o&&o.length}function g(v,o){if(/*! c */v)return v;return o}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(v,o){return v||o&&o.length}function g(v,o){/*! c */return v?v:o}
+```

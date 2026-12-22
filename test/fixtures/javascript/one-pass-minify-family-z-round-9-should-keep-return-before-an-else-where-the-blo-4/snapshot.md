@@ -43,3 +43,9 @@ function f(){if(x)return 1;else g();w()}
 ```
 function f(){if(x)return 1;else g();w()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){if(x)return 1;g(),w()}
+```

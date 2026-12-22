@@ -17,3 +17,17 @@ Document[0,11]
 ```
 <a><b/></a>
 ```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"b","do":"insert","args":["after","<c x='1'/>"]},{"type":"Element","name":"b","do":"setName","args":["d"]}]}}: code
+
+```
+<a><d/><c x="1"/></a>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"b","do":"insert","args":["after","<c x='1'/>"]},{"type":"Element","name":"b","do":"setName","args":["d"]}]}}: visits
+
+```
+Element[0,11]
+Element[3,7] !insert !setName
+Element[14,24]
+```

@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"safari 15"
+			]
+		},
+		"transforms": {
+			"reduceFunctions": false
+		},
+		"convertApproximateColors": true
+	}
+]

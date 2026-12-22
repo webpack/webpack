@@ -26,3 +26,18 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>var a</script>
 ```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"script","do":"insert","args":[{"Field":"childNodes"},";<b>"]}]}}: code
+
+```
+<script>var a;<b></script>
+```
+
+## prints {"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"script","do":"insert","args":[{"Field":"childNodes"},";<b>"]}]}}: visits
+
+```
+Element[0,0]
+Element[0,0]
+Element[0,22] !insert
+Element[0,0]
+```

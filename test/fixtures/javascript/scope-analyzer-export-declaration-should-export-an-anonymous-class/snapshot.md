@@ -32,3 +32,12 @@ export default class extends Base{}
 ```
 export default class extends Base {};
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 class ClassDeclaration@15
+free: Base 29#2
+```

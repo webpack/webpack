@@ -49,3 +49,15 @@ async function fn(){{await using i=42;i}}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    fn [20,22]
+    #2 function FunctionDeclaration@5
+      arguments
+      #3 block BlockStatement@32
+        i [52,53] <- 52#3 66#3
+```

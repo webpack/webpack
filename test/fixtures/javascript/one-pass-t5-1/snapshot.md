@@ -384,3 +384,9 @@ function written(require) {
 console.log(written(load));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function make(name){return function(value){return console.log(name,"object"==typeof value?JSON.stringify(value):value),value}}var load=make("load");function first(require){return require({value:1}).value+1}console.log(first(load));function arrow(require){return require({value:2}).value*2}console.log(arrow(load));function constantAfter(require){return require({value:3}).value+4}console.log(constantAfter(load));function laterRuns(require){return function(module,extra){return module.value+extra}(require({value:5}),require(6))}console.log(laterRuns(load));function readLater(require){return function(module){return require(7)+module.value}(require({value:8}))}console.log(readLater(load));function statements(require){return function(module){return console.log("runs"),module.value}(require({value:9}))}console.log(statements(load));function written(require){return function(offset,module){return module.value+offset}(11,require({value:11}))}console.log(written(load));
+```

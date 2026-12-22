@@ -23,3 +23,9 @@ Document[0,146]
 ```
 <!DOCTYPE svg [<!ATTLIST rect width CDATA #FIXED "001.00">]><svg xmlns="http://www.w3.org/2000/svg"><rect width="001.00" x="001.00"/><rect/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST rect width CDATA #FIXED "001.00">]><svg xmlns="http://www.w3.org/2000/svg"><rect width="001.00" x="1"/><rect/></svg>
+```

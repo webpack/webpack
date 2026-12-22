@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				17,
+				29,
+				"Promise.resolve(/*! import() */).then(() => (__webpack_require__(/*! ./a */ 1)))"
+			]
+		],
+		"why": "a dynamic import made a promise"
+	}
+]

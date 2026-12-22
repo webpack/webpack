@@ -25,3 +25,15 @@ Program[0,29] sourceType="script"
 ```
 throws: The keyword 'yield' is reserved (1:21)
 ```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},true]}]}}: code
+
+```
+async function f(){a.await;yield:;}
+```
+
+## prints {"mode":"minify","sourceType":"script","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},true]}]}}: visits
+
+```
+FunctionDeclaration[0,29] !setFlag
+```

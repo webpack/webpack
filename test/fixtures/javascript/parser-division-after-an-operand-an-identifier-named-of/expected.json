@@ -14,5 +14,10 @@
 			"default"
 		],
 		"why": "Known gap: emitted divisions still end in /1 after the denominator prints as 2. A second pass removes those identity divisions."
+	},
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn 8 bug: it reads the `/` after this operand as the start of a regular expression, where V8 and the grammar read a division"
 	}
 ]

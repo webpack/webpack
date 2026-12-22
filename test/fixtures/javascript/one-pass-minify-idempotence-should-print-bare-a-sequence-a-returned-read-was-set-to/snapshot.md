@@ -67,3 +67,171 @@ function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t
 ```
 function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+function f(){return g(),h()}function t(){throw g(),h()}f(),t();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false,"map":true}: code
+
+```
+function f(){return g(),h()}function t(){throw g(),h()}f(),t();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f(){ <- 1:9 f
+1:13 return  <- 1:29
+1:20 g(),h()} <- 1:20
+1:28 function  <- 1:38
+1:37 t(){ <- 1:47 t
+1:41 throw  <- 1:67
+1:47 g(),h()} <- 1:58
+1:55 f(), <- 1:75 f
+1:59 t(); <- 1:79 t
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true,"map":true}: code
+
+```
+function f(){return g(),h()}function t(){throw g(),h()}f(),t();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f(){ <- 1:9 f
+1:13 return  <- 1:29
+1:20 g(),h()} <- 1:20
+1:28 function  <- 1:38
+1:37 t(){ <- 1:47 t
+1:41 throw  <- 1:67
+1:47 g(),h()} <- 1:58
+1:55 f(), <- 1:75 f
+1:59 t(); <- 1:79 t
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false,"map":true}: code
+
+```
+function f(){return g(),h()}function t(){throw g(),h()}f(),t();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f(){ <- 1:9 f
+1:13 return  <- 1:29
+1:20 g(),h()} <- 1:20
+1:28 function  <- 1:38
+1:37 t(){ <- 1:47 t
+1:41 throw  <- 1:67
+1:47 g(),h()} <- 1:58
+1:55 f(), <- 1:75 f
+1:59 t(); <- 1:79 t
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":true,"map":true}: code
+
+```
+function f(){return g(),h()}function t(){throw g(),h()}f(),t();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":true,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 f(){ <- 1:9 f
+1:13 return  <- 1:29
+1:20 g(),h()} <- 1:20
+1:28 function  <- 1:38
+1:37 t(){ <- 1:47 t
+1:41 throw  <- 1:67
+1:47 g(),h()} <- 1:58
+1:55 f(), <- 1:75 f
+1:59 t(); <- 1:79 t
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
+
+```
+g(),h(),function(){throw g(),h()}();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: code
+
+```
+g(),h(),function(){throw g(),h()}();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 g(),h(), <- 1:75 f
+1:8 function(){ <- 1:38
+1:19 throw  <- 1:67
+1:25 g(),h()}(); <- 1:58
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: code
+
+```
+g(),h(),function(){throw g(),h()}();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: map
+
+```
+1:0 g(),h(), <- 1:75 f
+1:8 function(){ <- 1:38
+1:19 throw  <- 1:67
+1:25 g(),h()}(); <- 1:58
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: code
+
+```
+g(),h(),function(){throw g(),h()}();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 g(),h(), <- 1:75 f
+1:8 function(){ <- 1:38
+1:19 throw  <- 1:67
+1:25 g(),h()}(); <- 1:58
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: code
+
+```
+g(),h(),function(){throw g(),h()}();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: map
+
+```
+1:0 g(),h(), <- 1:75 f
+1:8 function(){ <- 1:38
+1:19 throw  <- 1:67
+1:25 g(),h()}(); <- 1:58
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":false,"mangle":true}: code
+
+```
+function a(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}a(),t();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false},"mangle":true}: code
+
+```
+function a(){return g(),h()}function t(){throw g(),h()}a(),t();
+```

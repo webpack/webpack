@@ -66,3 +66,9 @@ function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:{x:a}
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:{x:a},c=a;return[b,c]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a,b={x:a}){return[b,a]}
+```

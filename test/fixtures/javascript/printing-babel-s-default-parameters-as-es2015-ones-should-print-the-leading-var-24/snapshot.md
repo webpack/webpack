@@ -41,3 +41,9 @@ Program[0,94] sourceType="script"
 ```
 throws: Binding arguments in strict mode (1:11)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(arguments){return arguments.length>1&&arguments[1]!==void 0?arguments[1]:9}
+```

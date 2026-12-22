@@ -42,3 +42,9 @@ Document[0,248]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect x="+09007199254740993.000" y="-000.0000" width="000.12345678912345678900" height="+000.00e+03"/><path pathLength="001px" d="M000.00 000.00L001.00 002.00"/><polyline points="001e+02, +002.00E-02"/></svg>
 ```
+
+## prints {"mode":"minify","shortenSvgNumbers":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><rect x="9007199254740993" y="-0" width=".123456789123456789" height="0"/><path pathLength="001px" d="M000.00 000.00L001.00 002.00"/><polyline points="100 +002.00E-02"/></svg>
+```

@@ -43,3 +43,21 @@ a==b;c()!=d;a()<b;
 ```
 a==b;c()!=d;a()<b;
 ```
+
+## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
+
+```
+a,b,c(),d,a(),b;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+a==b,c()!=d,a()<b;
+```
+
+## prints {"mode":"minify","compress":{"unsafe":true,"pure_conversions":false},"mangle":false}: code
+
+```
+a==b,c()!=d,a()<b;
+```

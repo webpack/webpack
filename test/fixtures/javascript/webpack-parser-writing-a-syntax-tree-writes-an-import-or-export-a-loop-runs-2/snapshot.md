@@ -21,3 +21,29 @@ error[10,16]:unexpected-import-export
 ```
 throws: 'import' and 'export' may only appear at the top level (1:10)
 ```
+
+## parses {"options":{"allowImportExportEverywhere":true,"sourceType":"module"}}: tree
+
+```
+Program[0,29] sourceType="module"
+  body: WhileStatement[0,29]
+    test: Identifier[7,8] name="x"
+    body: ExportNamedDeclaration[10,29]
+      declaration: VariableDeclaration[17,29] kind="const"
+        declarations: VariableDeclarator[23,28]
+          id: Identifier[23,24] name="c"
+          init: Literal[27,28] value=1 raw="1"
+```
+
+## parses {"options":{"sourceType":"module","preserveParens":true,"allowImportExportEverywhere":true}}: tree
+
+```
+Program[0,29] sourceType="module"
+  body: WhileStatement[0,29]
+    test: Identifier[7,8] name="x"
+    body: ExportNamedDeclaration[10,29]
+      declaration: VariableDeclaration[17,29] kind="const"
+        declarations: VariableDeclarator[23,28]
+          id: Identifier[23,24] name="c"
+          init: Literal[27,28] value=1 raw="1"
+```

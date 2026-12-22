@@ -710,3 +710,11 @@ console.log("typeof result", typeof indirectType());
 console.log("delete result", delete indirectType());
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":false,"evaluate":true,"inline":true,"keep_fargs":false,"reduce_funcs":true,"reduce_vars":true,"sequences":false,"side_effects":true,"toplevel":true,"unused":true},"mangle":false,"module":false,"format":{"comments":"some"}}: code
+
+```
+console.log("omitted","undefined");console.log("supplied","number");let calls=0;function argument(){console.log("argument",++calls);return[]}console.log("effectful",function(a,b){return typeof b}(argument()));console.log("default",function(a,b=(calls++,42)){return typeof b}(),calls);console.log("rest",function(){return typeof[]}());try{console.log("destructured",function(a,{b}){return typeof b}())}catch(error){console.log(error.name)}console.log("written","number");console.log("alias write","number");console.log("eval",function(a,b){a=b;eval("a = 1");return typeof a}([]));console.log("arguments",function(a,b){a=b;arguments[0]=1;return typeof a}([]));console.log("async",async function(a,b){return typeof b}()instanceof Promise);console.log("generator",function*(a,b){return typeof b}().next().value);console.log("shadow","undefined",42);console.log("missing global",typeof missingGlobal);console.log("comment",function(a,b){
+/* @license keep-returned-typeof */
+var a=b;return typeof a}([]));function indirectType(){return"undefined"}try{indirectType()()}catch(error){console.log("call",error.name)}console.log("typeof result",typeof indirectType());console.log("delete result",(indirectType(),!0));
+```

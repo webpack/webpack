@@ -1,49 +1,57 @@
 [
-  {
-    "mode": "minify",
-    "module": false,
-    "ecma": 2020,
-    "mangle": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "module": false,
-    "ecma": 2020,
-    "mangle": true,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "module": false,
-    "ecma": 2020,
-    "compress": {
-      "unused": false
-    },
-    "mangle": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "module": false,
-    "ecma": 2020,
-    "compress": {
-      "ie8": true
-    },
-    "mangle": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "module": false,
-    "ecma": 2020,
-    "compress": {
-      "toplevel": true,
-      "topRetain": [
-        "untouchedGlobal"
-      ]
-    },
-    "mangle": false,
-    "behavior": true
-  }
+	{
+		"mode": "minify",
+		"module": false,
+		"ecma": 2020,
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": false,
+		"ecma": 2020,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": false,
+		"ecma": 2020,
+		"compress": {
+			"unused": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": false,
+		"ecma": 2020,
+		"compress": {
+			"ie8": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": false,
+		"ecma": 2020,
+		"compress": {
+			"toplevel": true,
+			"topRetain": [
+				"untouchedGlobal"
+			]
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	}
 ]

@@ -81,3 +81,9 @@ function f(){function*i(){var n=!r;yield;return n}var t=i();t.next();var r=1;ret
 ```
 function f(){function*i(){var n=!r;yield;return n}var t=i();t.next();var r=1;return t.next().value}console.log(f())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){var t=function*(){var n=!r;return yield,n}();t.next();var r=1;return t.next().value}console.log(f());
+```

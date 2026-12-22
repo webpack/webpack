@@ -58,3 +58,9 @@ var foo=1,bar=2;
 ```
 var foo=1,bar=2;
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"top_retain":{"regexp":"^f","flags":"g"}},"mangle":false}: code
+
+```
+var foo=1;
+```

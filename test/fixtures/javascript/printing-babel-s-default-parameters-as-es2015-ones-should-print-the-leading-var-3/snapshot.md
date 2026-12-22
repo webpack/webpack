@@ -80,3 +80,9 @@ var o={m(a){var b=arguments.length>1&&arguments[1]!==undefined?arguments[1]:5;re
 ```
 var o={m(a){var b=arguments.length>1&&arguments[1]!==undefined?arguments[1]:5;return a+b}};function f(a,b){return o.m(a,b)}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+var o={m(a,b=5){return a+b}};function f(a,b){return o.m(a,b)}
+```

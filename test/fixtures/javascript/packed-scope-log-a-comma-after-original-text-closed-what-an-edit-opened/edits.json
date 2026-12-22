@@ -1,0 +1,18 @@
+[
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"f("
+			],
+			[
+				23,
+				23,
+				"0, b = 2"
+			]
+		],
+		"refused": true,
+		"why": "a comma after original text closed what an edit opened"
+	}
+]

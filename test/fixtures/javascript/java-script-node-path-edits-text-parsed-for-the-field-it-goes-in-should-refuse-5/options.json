@@ -1,0 +1,170 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "replaceWith",
+					"args": [
+						"...b",
+						{
+							"node": "test"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "replaceWith",
+					"args": [
+						[
+							0
+						],
+						{
+							"node": "test"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "replace",
+					"with": "b, c"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"do": "insert",
+					"args": [
+						"after",
+						"b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "test"
+						},
+						"b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						"b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"IfStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "IfStatement",
+					"do": "insert",
+					"args": [
+						"inside",
+						"b"
+					]
+				}
+			]
+		}
+	}
+]

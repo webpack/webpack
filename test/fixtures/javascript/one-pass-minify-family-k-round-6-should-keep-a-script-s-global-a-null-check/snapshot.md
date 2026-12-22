@@ -47,3 +47,15 @@ var name;g((name=a.x)==null?void 0:name.y);
 ```
 var name;g((name=a.x)==null?void 0:name.y);
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+var name;g((name=a.x)==null?void 0:name.y);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
+
+```
+g(a.x?.y);
+```

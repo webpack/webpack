@@ -21,3 +21,17 @@ error[18,18]:eof-in-qualified-rule
 ```
 color:red;margin:0
 ```
+
+## prints {"mode":"minify","as":"block-contents","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"insert","args":["after","top:1"]},{"type":"Declaration","name":"margin","do":"remove"}]}}: code
+
+```
+color:red;top:1
+```
+
+## prints {"mode":"minify","as":"block-contents","visit":{"types":["Declaration"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"insert","args":["after","top:1"]},{"type":"Declaration","name":"margin","do":"remove"}]}}: visits
+
+```
+Declaration[0,9] !insert
+Declaration[18,23]
+Declaration[10,18] !remove
+```

@@ -46,3 +46,15 @@ a{b:c}@media x{d{e:red}}
 ```
 a{b:c}@media x{d{e:#f00
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{b:c}@media x{d{e:blue}}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[19,23] !replace
+```

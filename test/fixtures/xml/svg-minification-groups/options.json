@@ -1,0 +1,77 @@
+[
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"removeSvgMetadata": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"removeSvgEditorData": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"removeUnusedSvgNamespaces": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"removeEmptyAttributes": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"removeEmptyElements": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"collapseWhitespace": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"shortenSvgNumbers": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"shortenSvgColors": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"shortenSvgPathData": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"sortSvgSymbols": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"convertSvgShapes": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"cleanupSvgStructure": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"mergeSvgPaths": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"reuseSvgPaths": true
+	},
+	{
+		"mode": "minify",
+		"sortAttributes": true,
+		"sortSvgDefinitions": true
+	}
+]

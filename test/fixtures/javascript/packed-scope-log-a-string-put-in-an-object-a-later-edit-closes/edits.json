@@ -1,0 +1,17 @@
+[
+	{
+		"edits": [
+			[
+				19,
+				18,
+				"{ name: "
+			],
+			[
+				25,
+				24,
+				", type: \"module\" }"
+			]
+		],
+		"why": "a string put in an object a later edit closes"
+	}
+]

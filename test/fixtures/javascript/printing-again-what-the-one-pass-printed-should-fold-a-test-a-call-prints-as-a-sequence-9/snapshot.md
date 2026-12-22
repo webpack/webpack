@@ -65,3 +65,9 @@ f([g() ? 1 : 2] ? a : b);
 f([(k(), 1) ? 1 : 2] ? a : b);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+f((g(),a)),h(),f((k(),a));
+```

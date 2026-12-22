@@ -269,3 +269,9 @@ for (const a of [0, 1]) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function kind(a,b,c){return a||b||c?"small":"large"}function all(a,b,c){return a&&b&&c?"yes":"no"}function mixed(a,b,c){return a&&(b||c)?1:2}function other(a,b,c){return a||b&&c?1:2}function x(){console.log("x")}function y(){console.log("y")}function run(a,b,c){a||b||c?x():y()}for(let a of[0,1])for(let b of[0,1])for(let c of[0,1])console.log(kind(a,b,c),all(a,b,c),mixed(a,b,c),other(a,b,c)),run(a,b,c);
+```

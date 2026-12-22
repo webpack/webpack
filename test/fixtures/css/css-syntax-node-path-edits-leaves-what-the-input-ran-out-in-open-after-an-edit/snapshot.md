@@ -42,3 +42,15 @@ a{x:red}b{--y:f(a
 ```
 a{x:#f00}b{--y:f(a
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{x:blue}b{--y:f(a
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[4,8] !replace
+```

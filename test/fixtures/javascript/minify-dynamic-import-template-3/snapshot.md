@@ -46,3 +46,34 @@ import("./data.json",{assert:{type:`json`}});
 import('./data.json', { assert: { type: 'js' + 'on' } })
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"quoteStyle":1}}: code
+
+```
+import('./data.json',{assert:{type:'json'}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"quoteStyle":2}}: code
+
+```
+import("./data.json",{assert:{type:"json"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"quoteStyle":3}}: code
+
+```
+import('./data.json',{assert:{type:"json"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"templateLiteral":false}}: code
+
+```
+import("./data.json",{assert:{type:"json"}});
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"format":{"semicolons":false}}: code
+
+```
+import("./data.json",{assert:{type:"json"}})
+
+```

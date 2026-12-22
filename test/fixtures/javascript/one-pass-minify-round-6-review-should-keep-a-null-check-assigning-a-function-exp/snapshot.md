@@ -72,3 +72,9 @@ h(function f(v){return(f=v)!=null?f.answer:void 0},function(v){var n;return(n=v)
 ```
 h(function f(v){return(f=v)!=null?f.answer:void 0},function(v){var n;return(n=v)!=null?n.answer:void 0});
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+h(function f(v){return(f=v)!=null?f.answer:void 0},function(v){var n;return(n=v)?.answer});
+```

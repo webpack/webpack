@@ -6,6 +6,7 @@
 			"evaluate": true,
 			"passes": 10
 		},
-		"mangle": false
+		"mangle": false,
+		"behavior": true
 	}
 ]

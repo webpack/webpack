@@ -31,3 +31,15 @@ Stylesheet[0,12]
 ```
 @import 'x';
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule"],"exit":false,"at":[{"type":"AtRule","do":"insert","args":[{"Field":"declarations"},"a:b"]}]}}: code
+
+```
+@import "x";
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule"],"exit":false,"at":[{"type":"AtRule","do":"insert","args":[{"Field":"declarations"},"a:b"]}]}}: visits
+
+```
+AtRule[0,11] !insert: css syntax: an AtRule with no block holds no declarations
+```

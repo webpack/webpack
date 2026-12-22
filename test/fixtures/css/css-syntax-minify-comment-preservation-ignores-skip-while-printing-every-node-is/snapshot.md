@@ -38,3 +38,9 @@ Stylesheet[0,16]
 ```
 .a .b{color:red}
 ```
+
+## prints {"mode":"minify","skip":{"selectorPrelude":true,"types":["Ident"]}}: code
+
+```
+.a .b{color:red}
+```

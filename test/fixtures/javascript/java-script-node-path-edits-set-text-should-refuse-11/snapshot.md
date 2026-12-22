@@ -33,3 +33,15 @@ Program[0,10] sourceType="module"
 ```
 ({a(){}});
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setText","args":[{"Part":"kind"},"get"]}]}}: code
+
+```
+({a(){}});
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Property"],"exit":false,"at":[{"type":"Property","do":"setText","args":[{"Part":"kind"},"get"]}]}}: visits
+
+```
+Property[2,7] !setText: javascript syntax: a Property's kind cannot be "get": it is a method or shorthand
+```

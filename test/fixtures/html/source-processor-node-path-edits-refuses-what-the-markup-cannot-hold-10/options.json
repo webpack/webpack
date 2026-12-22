@@ -1,0 +1,23 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Text"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Text",
+					"do": "setValue",
+					"args": [
+						"b</style>"
+					]
+				}
+			]
+		}
+	}
+]

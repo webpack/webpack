@@ -256,3 +256,9 @@ Program[0,1146] sourceType="script"
 ```
 throws: Deleting local variable in strict mode (22:14)
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function Item(name){if(!(this instanceof Item))throw TypeError("Cannot call a class as a function");this.name=name}console.log(new Item("item").name);try{Item("called")}catch(error){console.log(error.message)}function Short(value){console.log({self:typeof this}),this.value=value}console.log(new Short(1).value);function Deletes(){console.log(!1)}new Deletes;var Expressed=function(){this.kept=1};console.log((new Expressed).kept);class Base{}class Derived extends Base{constructor(){super();var arrow=()=>{this.set=1};arrow(),arrow()}}console.log((new Derived).set),console.log(typeof this);class Early extends Base{constructor(){!function(self){console.log("before"),self.early=1}(this),super()}}try{new Early}catch(error){console.log(error.constructor.name)}
+```

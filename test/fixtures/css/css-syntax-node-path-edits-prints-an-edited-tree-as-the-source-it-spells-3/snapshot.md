@@ -39,3 +39,16 @@ Stylesheet[0,24]
 ```
 @media screen{a{b:#f00}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","Hash"],"exit":false,"at":[{"type":"AtRule","do":"setName","args":["supports"]},{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+@supports screen{a{b:blue}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","Hash"],"exit":false,"at":[{"type":"AtRule","do":"setName","args":["supports"]},{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+AtRule[0,24] !setName
+Hash[45,49] !replace
+```

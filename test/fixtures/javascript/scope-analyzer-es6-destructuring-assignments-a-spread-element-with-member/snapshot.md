@@ -49,3 +49,13 @@ Program[0,67] sourceType="module"
 				}());
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 function FunctionExpression@6
+      arguments
+free: a 26#2, b 29#2, obj 35#2, array 47#2
+```

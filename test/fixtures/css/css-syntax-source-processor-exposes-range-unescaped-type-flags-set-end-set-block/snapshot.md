@@ -50,3 +50,16 @@ Hash[37,41] value="123" flag:id=false flag:integer=false
 ```
 a { z-index: 5; content: "x"; color: #123 }
 ```
+
+## prints {"visit":{"types":["Hash","Number","String","Ident"],"fields":["value","range","flag:id","flag:integer"]}}: visits
+
+```
+Ident[0,1] value="a" range=[0,1] flag:id=false flag:integer=false
+/Ident
+Number[13,14] value=5 range=[13,14] flag:id=false flag:integer=true
+/Number
+String[25,28] value="x" range=[25,28] flag:id=false flag:integer=false
+/String
+Hash[37,41] value="123" range=[37,41] flag:id=false flag:integer=false
+/Hash
+```

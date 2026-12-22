@@ -25,3 +25,27 @@ import a from "b";
 ```
 import a from"b";
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"now"]}]}}: code
+
+```
+import a from"b";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"now"]}]}}: visits
+
+```
+ImportDeclaration[0,18] !setText: javascript syntax: an ImportDeclaration's phase cannot be "now": a phase is defer or source
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"defer"]}]}}: code
+
+```
+import a from"b";
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["ImportDeclaration"],"exit":false,"at":[{"type":"ImportDeclaration","do":"setText","args":[{"Part":"phase"},"defer"]}]}}: visits
+
+```
+ImportDeclaration[0,18] !setText: javascript syntax: an ImportDeclaration's phase cannot be "defer": a deferred import imports a namespace alone
+```

@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [
+			[
+				20,
+				25,
+				"g"
+			]
+		],
+		"why": "a method's key renamed"
+	}
+]

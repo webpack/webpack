@@ -54,3 +54,9 @@ function m(e) {
 m(exports);
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+function m(e){e.d("module")}m(exports);
+```

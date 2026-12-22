@@ -40,3 +40,9 @@ Program[0,13] sourceType="module"
 ```
 `x${a}`||null
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+`${a}`;
+```

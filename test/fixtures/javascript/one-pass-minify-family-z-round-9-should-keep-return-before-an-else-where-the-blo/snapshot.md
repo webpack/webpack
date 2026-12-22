@@ -43,3 +43,9 @@ function f(){if(x)return;else for(;;)g();w()}
 ```
 function f(){if(x)return;else for(;;)g();w()}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){if(!x){for(;;)g();w()}}
+```

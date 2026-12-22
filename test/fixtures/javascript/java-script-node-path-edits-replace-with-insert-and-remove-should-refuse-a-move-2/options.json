@@ -1,0 +1,60 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"on": "exit",
+					"source": "f(g(a))",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						"z",
+						{
+							"node": "arguments"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"visit": {
+			"types": [
+				"CallExpression",
+				"Identifier"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "CallExpression",
+					"on": "exit",
+					"source": "f(g(a))",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						"late",
+						{
+							"node": "arguments"
+						}
+					]
+				}
+			]
+		}
+	}
+]

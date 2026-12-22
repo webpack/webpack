@@ -1,0 +1,9 @@
+[
+	{
+		"removeDeadRules": false,
+		"print": "cssMinify",
+		"minimizer": {
+			"asset": "a.css"
+		}
+	}
+]

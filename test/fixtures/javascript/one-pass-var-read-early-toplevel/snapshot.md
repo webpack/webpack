@@ -62,3 +62,9 @@ function f(){console.log(a)}function g(){f()}while(g());var a=1;f();
 function f(){console.log(a)}function g(){f()}while(g());var a=1;f();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+function f(){console.log(a)}function g(){f()}for(;g(););var a=1;f();
+```

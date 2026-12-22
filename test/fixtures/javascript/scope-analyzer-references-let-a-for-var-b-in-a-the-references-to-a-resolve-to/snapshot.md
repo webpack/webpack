@@ -37,3 +37,12 @@ let a;for(var b in a);
 ```
 let a; for (var b in a);
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5] <- 21#1
+    b [16,17] <- 16#1
+```

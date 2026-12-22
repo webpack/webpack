@@ -43,3 +43,11 @@ a:after {
 a:after { content: "café"; }
 
 ```
+
+## prints {"removeDeadRules":false,"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
+
+```
+@charset "UTF-8";a:after{content:"café"}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["@charset \"UTF-8\";\na:after { content: \"café\"; }\n"],"names":[],"mappings":"iBACA"}
+```

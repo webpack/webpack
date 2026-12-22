@@ -159,3 +159,9 @@ function f(t){var v;if(t)v=function(){};else v=2;return[v]}function g(t){var v;i
 ```
 function f(t){var v;if(t)v=function(){};else v=2;return[v]}function g(t){var v;if(t)v=class N{};else v=()=>{};return[v]}function h(t){var v;if(t)v="a";else v=typeof v;return[v]}function k(t){var v;if(v===t)v="a";else v="b";return[v]}function m(t){var v;if(t)v=(function(){});else v=2;return[v]}
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(t){var v;v=t?function(){}:2;return[v]}function g(t){var v;v=t?class{}:()=>{};return[v]}function h(t){var v;v=t?"a":typeof v;return[v]}function k(t){var v;v=v===t?"a":"b";return[v]}function m(t){var v;v=t?function(){}:2;return[v]}
+```

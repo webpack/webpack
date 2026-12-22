@@ -4,6 +4,7 @@
 		"compress": {
 			"pristineGlobals": false
 		},
-		"mangle": false
+		"mangle": false,
+		"behavior": true
 	}
 ]

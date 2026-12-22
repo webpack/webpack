@@ -1,0 +1,27 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "console",
+					"do": "remove",
+					"args": [
+						{
+							"node": "ancestor:2"
+						}
+					]
+				}
+			]
+		}
+	}
+]

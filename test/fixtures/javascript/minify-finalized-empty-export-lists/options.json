@@ -7,5 +7,14 @@
 		"module": true,
 		"ecma": 2015,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"sourceType": "module",
+		"module": true,
+		"ecma": 2015,
+		"map": true
 	}
 ]

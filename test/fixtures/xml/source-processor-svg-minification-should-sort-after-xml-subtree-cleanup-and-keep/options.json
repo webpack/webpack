@@ -1,0 +1,9 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"sortSvgSymbols": true,
+		"removeSvgMetadata": true,
+		"removeEmptyElements": true
+	}
+]

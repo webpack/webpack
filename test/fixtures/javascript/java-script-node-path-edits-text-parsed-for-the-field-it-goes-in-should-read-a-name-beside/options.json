@@ -1,0 +1,87 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ImportDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ImportDeclaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "specifiers"
+						},
+						"b as c"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ImportDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ImportDeclaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "specifiers"
+						},
+						"* as ns"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"ImportDeclaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ImportDeclaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "specifiers"
+						},
+						"* as ns"
+					]
+				},
+				{
+					"type": "ImportDeclaration",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "specifiers"
+						},
+						"b"
+					]
+				}
+			]
+		}
+	}
+]

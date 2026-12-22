@@ -8,7 +8,9 @@
 		"behavior": true
 	},
 	{
-		"compress": { "pristineGlobals": false },
+		"compress": {
+			"pristineGlobals": false
+		},
 		"mangle": false,
 		"module": false,
 		"sourceType": "script",
@@ -21,7 +23,35 @@
 		"module": false,
 		"sourceType": "script",
 		"mode": "minify",
-		"format": { "comments": "all" },
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
 		"behavior": true
 	}
 ]

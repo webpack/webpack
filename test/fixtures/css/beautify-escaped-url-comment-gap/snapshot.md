@@ -46,3 +46,12 @@ a {
 }
 
 ```
+
+## prints {"mode":"beautify","transforms":{"comments":false}}: code
+
+```
+a {
+  background: no-repeat url(https://example.com/\)\).jpg) left top;
+}
+
+```

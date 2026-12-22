@@ -6,5 +6,12 @@
 		},
 		"mangle": false,
 		"source": "a.js"
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": false
+		},
+		"mangle": false
 	}
 ]

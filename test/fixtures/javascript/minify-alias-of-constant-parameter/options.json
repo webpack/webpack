@@ -1,4 +1,21 @@
 [
-	{ "mode": "minify", "compress": {}, "mangle": false, "behavior": true },
-	{ "mode": "minify", "compress": {}, "behavior": true }
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"module": true,
+		"mangle": false
+	}
 ]

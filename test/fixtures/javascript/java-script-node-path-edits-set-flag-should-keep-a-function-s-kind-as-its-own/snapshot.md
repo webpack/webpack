@@ -35,3 +35,15 @@ async function f(){await a}
 ```
 async function f(){await a}
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},false]}]}}: code
+
+```
+async function f(){await a}
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["FunctionDeclaration"],"exit":false,"at":[{"type":"FunctionDeclaration","do":"setFlag","args":[{"Flag":"async"},false]}]}}: visits
+
+```
+FunctionDeclaration[0,27] !setFlag: javascript syntax: a FunctionDeclaration's async cannot be cleared: its code holds await
+```

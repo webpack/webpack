@@ -117,5 +117,61 @@
 			}
 		},
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {
+				"cache": {}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {
+				"keep_quoted": true,
+				"cache": {}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {
+				"regex": {
+					"regexp": "^_"
+				},
+				"cache": {}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {
+				"debug": true,
+				"cache": {}
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"properties": {
+				"debug": "S",
+				"cache": {}
+			}
+		},
+		"behavior": true
 	}
 ]

@@ -40,3 +40,14 @@ function foo(...bar){return bar}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    foo [14,17]
+    #2 function FunctionDeclaration@5
+      arguments
+      bar [21,24] <- 40#2
+```

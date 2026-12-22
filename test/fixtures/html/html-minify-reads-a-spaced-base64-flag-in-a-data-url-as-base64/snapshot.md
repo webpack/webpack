@@ -35,3 +35,9 @@ Document[0,84]
 ```
 <!DOCTYPE html><iframe src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"></iframe>
 ```
+
+## prints {"print":"htmlMinify","minimizer":{"asset":"a.html"}}: code
+
+```
+<!doctype html><iframe src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"></iframe>
+```

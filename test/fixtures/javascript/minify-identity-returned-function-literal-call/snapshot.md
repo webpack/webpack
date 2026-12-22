@@ -66,3 +66,9 @@ console.log(2,3);
         console.log(id(x => x + 1)(1), id((x => x + 1)(2)));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"evaluate":true,"inline":true,"reduce_vars":true,"side_effects":true,"unused":true,"toplevel":true},"mangle":false,"ecma":2020}: code
+
+```
+console.log(2,3);
+```

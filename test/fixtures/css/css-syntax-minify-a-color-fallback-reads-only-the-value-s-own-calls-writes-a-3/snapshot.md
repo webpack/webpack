@@ -40,3 +40,9 @@ Stylesheet[0,33]
 ```
 .a{background:x\ oklch(.5 .1 20)}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+.a{background:x\ oklch(.5 .1 20)}
+```

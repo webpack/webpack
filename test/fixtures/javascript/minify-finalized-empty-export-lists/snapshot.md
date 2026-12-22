@@ -118,3 +118,40 @@ bump();
 console.log(a, b, c);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module","module":true,"ecma":2015,"map":true}: code
+
+```
+let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.log(a,b,c),bump(),console.log(a,b,c);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module","module":true,"ecma":2015,"map":true}: map
+
+```
+1:0 let  <- 1:0
+1:4 a= <- 1:4 a
+1:6 1; <- 1:8
+1:8 export{a,b,c}; <- 2:0
+1:22 let  <- 3:0
+1:26 b= <- 3:4 b
+1:28 2, <- 3:8
+1:30 c= <- 5:4 c
+1:32 3; <- 5:8
+1:34 export  <- 7:0
+1:41 function  <- 7:7
+1:50 bump(){ <- 7:16 bump
+1:57 a++, <- 8:1 a
+1:61 b+= <- 9:1 b
+1:64 2, <- 9:6
+1:66 c+= <- 10:1 c
+1:69 3} <- 10:6
+1:71 console.log( <- 12:0 console
+1:83 a, <- 12:12 a
+1:85 b, <- 12:15 b
+1:87 c), <- 12:18 c
+1:90 bump(), <- 13:0 bump
+1:97 console.log( <- 14:0 console
+1:109 a, <- 14:12 a
+1:111 b, <- 14:15 b
+1:113 c); <- 14:18 c
+```

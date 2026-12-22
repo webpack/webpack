@@ -7,5 +7,18 @@
 		"mangle": false,
 		"ecma": 2020,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {
+			"comments": "all",
+			"ecma": 2020
+		},
+		"behavior": true
 	}
 ]

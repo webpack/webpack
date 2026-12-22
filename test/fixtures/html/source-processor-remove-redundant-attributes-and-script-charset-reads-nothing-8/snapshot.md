@@ -39,3 +39,9 @@ warning[2,3]:invalid-first-character-of-tag-name warning[5,27]:expected-doctype-
 ```
 </ x><meta charset="utf-8">
 ```
+
+## parses {"entry":"declaresUtf8"}: answer
+
+```
+true
+```

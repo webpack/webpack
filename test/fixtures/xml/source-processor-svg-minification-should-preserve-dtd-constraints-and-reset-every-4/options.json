@@ -1,0 +1,11 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"renderEmbeddedSource": "builtin"
+	}
+]

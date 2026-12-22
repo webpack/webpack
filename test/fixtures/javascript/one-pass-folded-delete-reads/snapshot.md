@@ -196,3 +196,15 @@ function h() {}
 console.log(delete (h(), obj).p, obj);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),console.log("y"),console.log((console.log("g"),!0));var obj={p:1};console.log(delete obj.p,obj);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),console.log("y"),console.log((console.log("g"),!0));var obj={p:1};console.log(delete obj.p,obj);
+```

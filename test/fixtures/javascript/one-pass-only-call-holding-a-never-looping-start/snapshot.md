@@ -59,3 +59,169 @@ Program[0,69] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","map":true}: code
+
+```
+!function(){console.log(5)}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","map":true}: map
+
+```
+1:0 ! <- 1:0
+1:1 function(){ <- 1:1
+1:12 console.log( <- 3:1 console
+1:24 5)}(); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script","map":true}: code
+
+```
+!function(){console.log(5)}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script","map":true}: map
+
+```
+1:0 ! <- 1:0
+1:1 function(){ <- 1:1
+1:12 console.log( <- 3:1 console
+1:24 5)}(); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"script","map":true}: code
+
+```
+!function(){console.log(5)}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"script","map":true}: map
+
+```
+1:0 ! <- 1:0
+1:1 function(){ <- 1:1
+1:12 console.log( <- 3:1 console
+1:24 5)}(); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"script","map":true}: code
+
+```
+!function(){console.log(5)}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"script","map":true}: map
+
+```
+1:0 ! <- 1:0
+1:1 function(){ <- 1:1
+1:12 console.log( <- 3:1 console
+1:24 5)}(); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+console.log(5);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"module","map":true}: code
+
+```
+console.log(5);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"module","map":true}: map
+
+```
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"module","map":true}: code
+
+```
+console.log(5);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"module","map":true}: map
+
+```
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module","map":true}: code
+
+```
+console.log(5);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module","map":true}: map
+
+```
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","map":true}: code
+
+```
+console.log(5);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","map":true}: map
+
+```
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+!function(){var start=5;console.log(start)}();
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+!function(){for(var start=5;0;);console.log(start)}();
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+!function(){var o=5;console.log(o)}();
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+!function(){for(var o=5;0;);console.log(o)}();
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+var start=5;console.log(start);
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+for(var start=5;0;);console.log(start);
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+var o=5;console.log(o);
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+for(var o=5;0;);console.log(o);
+```

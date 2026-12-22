@@ -51,3 +51,9 @@ console.log(`${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}
 console.log(`${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}`);
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+console.log(`${globalThis.name} has \${x} and a\${y} and b\${z}`);
+```

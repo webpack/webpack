@@ -33,3 +33,18 @@ x=2*y;
 ```
 x=2*y;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"y","do":"replace","with":"a + b"}]}}: code
+
+```
+x=2*(a+b);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"y","do":"replace","with":"a + b"}]}}: visits
+
+```
+Identifier[0,1]
+Identifier[4,5] !replace
+Identifier[4,4]
+Identifier[4,4]
+```

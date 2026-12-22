@@ -404,3 +404,21 @@ console.log(
 );
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"script","module":false,"mangle":true}: code
+
+```
+console.checkRotation=function(o){return"ab"+o+"c"};function show(o){try{console.log(console.checkRotation(o))}catch(o){console.log(o.name)}}show({[Symbol.toPrimitive]:o=>(console.log("primitive",o),"X")}),show({valueOf(){console.log("valueOf");return{}},toString(){console.log("toString");return"Y"}}),show({get[Symbol.toPrimitive](){return console.log("get"),function(o){console.log("hint",o);return"Z"}}}),show({valueOf(){console.log("throw");throw Error("stop")}}),show(Symbol("value")),show(2n),show(null),show({[Symbol.toPrimitive]:o=>(console.log("symbol",o),Symbol("result"))}),console.checkRotationTail=function(o){return"ab"+o.value+o.read()},console.log(console.checkRotationTail({value:{valueOf:()=>(console.log("x"),"X")},read(){console.log("tail");return"c"}}));
+```
+
+## prints {"mode":"minify","compress":false,"sourceType":"script","module":false,"mangle":true}: code
+
+```
+console.checkRotation=function(o){return"a"+("b"+o+"c")};function show(o){try{console.log(console.checkRotation(o))}catch(o){console.log(o.name)}}show({[Symbol.toPrimitive](o){console.log("primitive",o);return"X"}});show({valueOf(){console.log("valueOf");return{}},toString(){console.log("toString");return"Y"}});show({get[Symbol.toPrimitive](){console.log("get");return function(o){console.log("hint",o);return"Z"}}});show({valueOf(){console.log("throw");throw Error("stop")}});show(Symbol("value"));show(2n);show(null);show({[Symbol.toPrimitive](o){console.log("symbol",o);return Symbol("result")}});console.checkRotationTail=function(o){return"a"+("b"+o.value+o.read())};console.log(console.checkRotationTail({value:{valueOf(){console.log("x");return"X"}},read(){console.log("tail");return"c"}}));
+```
+
+## prints {"mode":"minify","compress":false,"sourceType":"module","module":true,"mangle":true}: code
+
+```
+console.checkRotation=function(o){return"a"+("b"+o+"c")};function o(o){try{console.log(console.checkRotation(o))}catch(o){console.log(o.name)}}o({[Symbol.toPrimitive](o){console.log("primitive",o);return"X"}});o({valueOf(){console.log("valueOf");return{}},toString(){console.log("toString");return"Y"}});o({get[Symbol.toPrimitive](){console.log("get");return function(o){console.log("hint",o);return"Z"}}});o({valueOf(){console.log("throw");throw Error("stop")}});o(Symbol("value"));o(2n);o(null);o({[Symbol.toPrimitive](o){console.log("symbol",o);return Symbol("result")}});console.checkRotationTail=function(o){return"a"+("b"+o.value+o.read())};console.log(console.checkRotationTail({value:{valueOf(){console.log("x");return"X"}},read(){console.log("tail");return"c"}}));
+```

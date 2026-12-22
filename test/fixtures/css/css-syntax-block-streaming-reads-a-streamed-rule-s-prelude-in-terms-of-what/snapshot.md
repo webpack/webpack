@@ -81,3 +81,28 @@ length 57803, sha256 a6e6e60fafbcf222
 …
 .x2990{top:2991px}& .x2991{top:2992px}& .x2992{top:2993px}& .x2993{top:2994px}& .x2994{top:2995px}& .x2995{top:2996px}& .x2996{top:2997px}& .x2997{top:2998px}& .x2998{top:2999px}& .x2999{top:3000px}}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: code
+
+```
+length 57801, sha256 5f76dcc876941854
+@keyframes k{0%{& .x0{top:1px}& .x1{top:2px}& .x2{top:3px}& .x3{top:4px}& .x4{top:5px}& .x5{top:6px}& .x6{top:7px}& .x7{top:8px}& .x8{top:9px}& .x9{top:10px}& .x10{top:11px}& .x11{top:12px}& .x12{top:
+…
+.x2990{top:2991px}& .x2991{top:2992px}& .x2992{top:2993px}& .x2993{top:2994px}& .x2994{top:2995px}& .x2995{top:2996px}& .x2996{top:2997px}& .x2997{top:2998px}& .x2998{top:2999px}& .x2999{top:3000px}}}
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","QualifiedRule","Declaration"],"fields":["index","rangeOf:block","fieldCount:declarations","fieldCount:rules"]}}: visits
+
+```
+length 703289, sha256 3a3530ef61b3fb0f
+AtRule[0,10] index=0 rangeOf:block=[12,10] fieldCount:declarations=0 fieldCount:rules=0
+QualifiedRule[13,13] index=0 rangeOf:block=[17,13] fieldCount:declarations=0 fieldCount:rules=0
+QualifiedRule[18
+…
+,57801] fieldCount:declarations=1 fieldCount:rules=0
+Declaration[57790,57800] index=0 rangeOf:block=null fieldCount:declarations=0 fieldCount:rules=0
+/Declaration
+/QualifiedRule
+/QualifiedRule
+/AtRule
+```

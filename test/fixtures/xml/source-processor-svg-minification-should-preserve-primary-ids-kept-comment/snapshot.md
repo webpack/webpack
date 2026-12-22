@@ -34,3 +34,15 @@ Document[0,149]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><symbol id="z" xml:id="secondary"/><symbol id="a"/><line x1="10" y1="20" x2="10" y2="30"/></svg>
 ```
+
+## prints {"mode":"minify","sortSvgSymbols":true,"convertSvgShapes":true,"transforms":{"comments":"all"},"xml":false}: code
+
+```
+<svg xmlns=http://www.w3.org/2000/svg><symbol id=z xml:id=secondary /><!-- keep --><symbol id=a /><line x1=10 y1=20 x2=10 y2=30 /></svg>
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"},"xml":false}: code
+
+```
+<svg xmlns=http://www.w3.org/2000/svg><symbol id=z xml:id=secondary /><!-- keep --><symbol id=a /><line x1=10 y1=20 x2=10 y2=30 /></svg>
+```

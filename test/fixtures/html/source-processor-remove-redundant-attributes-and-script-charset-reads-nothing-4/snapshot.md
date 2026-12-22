@@ -25,3 +25,9 @@ warning[24,24]:expected-doctype-but-got-eof
 ```
 <?x <meta charset=utf-8>
 ```
+
+## parses {"entry":"declaresUtf8"}: answer
+
+```
+false
+```

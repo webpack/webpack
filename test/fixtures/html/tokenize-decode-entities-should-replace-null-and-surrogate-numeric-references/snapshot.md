@@ -31,3 +31,15 @@ warning[0,4]:null-character-reference warning[0,4]:expected-doctype-but-got-char
 ```
 �
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"�","map":[0,4]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"�","map":[0,4]}
+```

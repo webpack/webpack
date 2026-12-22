@@ -1,0 +1,52 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Declaration",
+				"QualifiedRule"
+			],
+			"fields": [
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "declarations"
+						},
+						"z-index:1"
+					]
+				},
+				{
+					"type": "QualifiedRule",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "prelude"
+						},
+						",b"
+					]
+				},
+				{
+					"type": "Declaration",
+					"name": "color",
+					"do": "insert",
+					"args": [
+						"after",
+						"top:1px"
+					]
+				},
+				{
+					"type": "Declaration",
+					"name": "margin",
+					"do": "replace",
+					"with": "padding:0"
+				}
+			]
+		}
+	}
+]

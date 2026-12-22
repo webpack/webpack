@@ -1,0 +1,43 @@
+[
+	{
+		"edits": [
+			[
+				0,
+				24,
+				""
+			],
+			[
+				45,
+				44,
+				": A_ref"
+			]
+		],
+		"why": "a shorthand property given a key"
+	},
+	{
+		"edits": [
+			[
+				0,
+				24,
+				""
+			],
+			[
+				44,
+				44,
+				"a: REF._"
+			]
+		],
+		"why": "a shorthand property replaced by its key and a reference"
+	},
+	{
+		"edits": [
+			[
+				44,
+				44,
+				"A_ref "
+			]
+		],
+		"refused": true,
+		"why": "other text put in place of a shorthand property"
+	}
+]

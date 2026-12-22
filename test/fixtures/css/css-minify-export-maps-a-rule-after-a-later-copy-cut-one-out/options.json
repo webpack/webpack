@@ -1,0 +1,10 @@
+[
+	{
+		"mergeRules": false,
+		"removeDeadRules": true,
+		"print": "cssMinify",
+		"minimizer": {
+			"asset": "a.css"
+		}
+	}
+]

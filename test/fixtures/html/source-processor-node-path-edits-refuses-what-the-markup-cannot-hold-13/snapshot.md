@@ -36,3 +36,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><template shadowrootmode=open><i></i></template></div><p>
 ```
+
+## prints {"visit":{"types":["Element"],"fields":["source"],"exit":false,"at":[{"type":"Element","name":"p","do":"insert","args":[{"Field":"childNodes"},{"node":"parent childNodes childNodes"}]}]}}: visits
+
+```
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,0] source=""
+Element[0,61] source="<div><template shadowrootmode=\"open\"><i></i></template></div>"
+Element[5,55] source="<template shadowrootmode=\"open\"><i></i></template>"
+Element[37,44] source="<i></i>"
+Element[61,68] source="<p></p>" !insert: html syntax: a declarative shadow root stays on its host; remove the host instead
+```

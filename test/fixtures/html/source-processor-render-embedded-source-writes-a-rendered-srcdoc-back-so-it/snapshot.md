@@ -32,3 +32,9 @@ warning[0,38]:expected-doctype-but-got-start-tag
 ```
 <iframe srcdoc="<p>x</p>"></iframe>
 ```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"html":"<p class=\"a\" data-x='y'>a & b < c > d</p>"}}}: code
+
+```
+<iframe srcdoc="<p class=&quot;a&quot; data-x='y'>a & b < c > d</p>"></iframe>
+```

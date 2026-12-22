@@ -29,3 +29,9 @@ Document[0,199]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><foreignObject><i xmlns="http://www.w3.org/1999/xhtml"></i></foreignObject><text><![CDATA[<<<<<><b data-x>>>>]]></text><rect/></svg>
 ```
+
+## prints {"print":"xmlMinify","minimizer":{"asset":"a.svg"}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><i xmlns="http://www.w3.org/1999/xhtml"></i></foreignObject><text><![CDATA[<<<<<><b data-x>>>>]]></text><rect/></svg>
+```

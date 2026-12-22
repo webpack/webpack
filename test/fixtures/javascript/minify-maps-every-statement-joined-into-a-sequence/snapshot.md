@@ -121,3 +121,9 @@ b();
 f();
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
+
+```
+function f(o){return g(o),function(){h(arguments)}(),k(o.x),m(o.y),n(o)}a(),b(),work(),f();
+```

@@ -52,3 +52,12 @@ function f(){var a=g();{var b=h(a)}return[a,b]}
 ```
 function f(){var a=g();{var b=h(a)}return[a,b]}
 ```
+
+## prints {"mode":"beautify","compress":{},"mangle":false}: code
+
+```
+function f() {
+  var a = g();
+  return [a, h(a)];
+}
+```

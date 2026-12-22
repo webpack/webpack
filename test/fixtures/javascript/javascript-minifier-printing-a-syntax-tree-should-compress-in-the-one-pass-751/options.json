@@ -5,5 +5,12 @@
 		"mangle": {
 			"toplevel": false
 		}
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": false
+		},
+		"mangle": false
 	}
 ]

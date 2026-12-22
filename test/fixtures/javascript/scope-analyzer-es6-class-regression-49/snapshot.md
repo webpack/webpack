@@ -49,3 +49,16 @@ class Shoe{constructor(){}}let shoe=new Shoe;
 				let shoe = new Shoe();
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    Shoe [11,15] <- 94#1
+    shoe [83,87] <- 83#1
+    #2 class ClassDeclaration@5
+      Shoe [11,15]
+      #3 function FunctionExpression@34
+        arguments
+```

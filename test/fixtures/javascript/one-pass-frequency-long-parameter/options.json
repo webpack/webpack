@@ -1,3 +1,20 @@
 [
-	{ "mode": "minify", "ecma": 2020, "compress": {}, "mangle": true, "behavior": true }
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {},
+		"mangle": {
+			"nthIdentifier": {
+				"fixture": "customNames"
+			}
+		},
+		"behavior": true
+	}
 ]

@@ -56,3 +56,9 @@ Program[0,82] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","mangle":false}: code
+
+```
+console.log("mapped");
+```

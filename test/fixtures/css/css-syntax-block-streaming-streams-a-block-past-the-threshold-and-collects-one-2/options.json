@@ -1,0 +1,32 @@
+[
+	{
+		"visit": {
+			"types": [
+				"AtRule"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "AtRule",
+					"do": "skipChildren"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration"
+			],
+			"fields": [
+				"index",
+				"rangeOf:block",
+				"fieldCount:declarations",
+				"fieldCount:rules"
+			]
+		}
+	}
+]

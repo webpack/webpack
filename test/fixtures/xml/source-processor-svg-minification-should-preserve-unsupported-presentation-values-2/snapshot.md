@@ -18,3 +18,9 @@ Document[0,38]
 ```
 <svg><custom opacity="+000.50"/></svg>
 ```
+
+## prints {"mode":"minify","xml":false,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true}: code
+
+```
+<svg><custom opacity=.5 /></svg>
+```

@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true
+	},
+	{
+		"mode": "minify",
+		"xml": false,
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true
+	}
+]

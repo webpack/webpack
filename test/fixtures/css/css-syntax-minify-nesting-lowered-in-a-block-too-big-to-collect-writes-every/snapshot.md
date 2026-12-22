@@ -78,3 +78,12 @@ length 70688, sha256 a635632b2918089c
 …
 margin:1995px}.c1995>d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}}
 ```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+length 76687, sha256 7329a31188f37bbd
+.p{color:blue}.p .c0>d0{color:red;margin:1px}.p .c1>d1{color:red;margin:2px}.p .c2>d2{color:red;margin:3px}.p .c3>d3{color:red;margin:4px}.p .c4>d4{color:red;margin:5px}.p .c5>d5{color:red;margin:6px}
+…
+.p .c1995>d1995{color:red;margin:1996px}.p .c1996>d1996{color:red;margin:1997px}.p .c1997>d1997{color:red;margin:1998px}.p .c1998>d1998{color:red;margin:1999px}.p .c1999>d1999{color:red;margin:2000px}
+```

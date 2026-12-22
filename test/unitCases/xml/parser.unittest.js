@@ -5,7 +5,6 @@ const { fixture } = require("../../helpers/fixture");
 const {
 	A,
 	Field,
-	NodeType,
 	decodeXmlEntities,
 	escapeXmlAttribute,
 	parseHtml: parseHtmlRefs
@@ -49,34 +48,6 @@ describe("XmlSyntax — parsing", () => {
 		);
 		expect(attributeValue(root, "a")).toBe("NEW");
 		expect(A.value(A.child(0, root))).toBe("NEW");
-	});
-
-	it("should skip text under a DTD and keep the elements an entity holds", () => {
-		const document = parseHtmlRefs(
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-honor-ast-skip-options-outside-the-root-and-under-a-dtd-2"
-			),
-			0,
-			{ xml: true, skip: { text: true } }
-		);
-		const root = A.child(1, document);
-		const children = A.children(root);
-		expect(children.map((child) => A.type(child))).toEqual([NodeType.Element]);
-		expect(A.name(children[0])).toBe("i");
-		expect(A.children(children[0])).toEqual([]);
-	});
-
-	it("should expose XML attribute values through the shared path", () => {
-		const source = fixture(
-			"xml",
-			"xml-syntax-parsing-should-expose-xml-attribute-values-through-the-shared-path"
-		);
-		const document = parseHtmlRefs(source, 0, { xml: true });
-		const root = A.child(1, document);
-		const attribute = A.fieldNamed(Field.attributes, "value", root);
-		expect(A.value(attribute)).toBe("declared &\u0080&nbsp;");
-		expect(A.value(attribute)).toBe("declared &\u0080&nbsp;");
 	});
 
 	it("should decode an XML attribute only once per parse", () => {
@@ -244,21 +215,6 @@ describe("XmlSyntax — parsing", () => {
 		expect(attributeValue(root, "c")).toBe("4 5");
 	});
 
-	it("should read the attributes of a tag an XML entity holds", () => {
-		const document = parseHtmlRefs(
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-read-the-attributes-of-a-tag-an-xml-entity-holds"
-			),
-			0,
-			{ xml: true }
-		);
-		const root = A.child(1, document);
-		expect(attributeValue(A.child(1, root), "k")).toBe("a b");
-		expect(attributeValue(A.child(0, root), "n")).toBe("p q");
-		expect(attributeValue(A.child(0, root), "k")).toBe("&v");
-	});
-
 	it("should resolve an XML attribute's references as its start tag is read", () => {
 		// A declaration after the tag does not reach back into it, whenever it is read.
 		const document = parseHtmlRefs(
@@ -279,78 +235,6 @@ describe("XmlSyntax — parsing", () => {
 		expect(attributeValue(first, "w")).toBe("x y");
 		expect(attributeValue(first, "v")).toBe("&e;");
 		expect(attributeValue(first, "w")).toBe("x y");
-	});
-
-	it("should resolve an XML reference of each form and leave any other `&` as written", () => {
-		expect(
-			decodeXmlEntities(
-				fixture(
-					"xml",
-					"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any"
-				)
-			)
-		).toBe("<>&\"'");
-		// A name a code unit away from a predefined one is the DTD's to resolve.
-		const others = fixture(
-			"xml",
-			"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-2"
-		);
-		expect(decodeXmlEntities(others)).toBe(others);
-		expect(
-			decodeXmlEntities(
-				fixture(
-					"xml",
-					"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-3"
-				)
-			)
-		).toBe("AAjjA");
-		const malformed = fixture(
-			"xml",
-			"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-4"
-		);
-		expect(decodeXmlEntities(malformed)).toBe(malformed);
-		// Past U+10FFFF, however many digits, and what §2.2 `Char` leaves out.
-		expect(
-			decodeXmlEntities(
-				fixture(
-					"xml",
-					"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-5"
-				)
-			)
-		).toBe("\uFFFD".repeat(7));
-		expect(
-			decodeXmlEntities(
-				fixture(
-					"xml",
-					"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-6"
-				)
-			)
-		).toBe("\u{10FFFF}\u{10FFFF}");
-		expect(
-			decodeXmlEntities(
-				fixture(
-					"xml",
-					"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-7"
-				)
-			)
-		).toBe("a&b&c&lt");
-		// A declaration may extend a predefined name, and cannot take one over.
-		parseHtmlRefs(
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-ot"
-			),
-			0,
-			{ xml: true }
-		);
-		expect(
-			decodeXmlEntities(
-				fixture(
-					"xml",
-					"xml-syntax-parsing-should-resolve-an-xml-reference-of-each-form-and-leave-any-8"
-				)
-			)
-		).toBe("two&<");
 	});
 
 	it("should return an XML attribute value holding nothing to escape as it came", () => {
@@ -380,67 +264,5 @@ describe("XmlSyntax — parsing", () => {
 		expect(attributeValue(A.child(1, root), "v") === value).toBe(true);
 		expect(attributeValue(A.child(1, root), "p")).toBe("2");
 		expect(attributeValue(A.child(0, root), "v") === value).toBe(true);
-	});
-
-	it("should tell an XML attribute holding a reference from the text around it", () => {
-		const document = parseHtmlRefs(
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-tell-an-xml-attribute-holding-a-reference-from-the-tex"
-			),
-			0,
-			{ xml: true }
-		);
-		const root = A.child(0, document);
-		expect(attributeValue(root, "a")).toBe("1");
-		expect(attributeValue(root, "b")).toBe("<");
-		expect(attributeValue(root, "c")).toBe("2");
-		const inner = A.child(1, root);
-		expect(attributeValue(inner, "d")).toBe("3");
-		expect(attributeValue(inner, "e")).toBe("&");
-		expect(attributeValue(inner, "f")).toBe("4");
-		expect(attributeValue(A.child(3, root), "g")).toBe("5");
-	});
-
-	it("should end an XML start tag the input cuts after the space around `=`", () => {
-		for (const source of [
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-end-an-xml-start-tag-the-input-cuts-after-the-space"
-			),
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-end-an-xml-start-tag-the-input-cuts-after-the-space-2"
-			),
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-end-an-xml-start-tag-the-input-cuts-after-the-space-3"
-			)
-		]) {
-			/** @type {string[]} */
-			const codes = [];
-			const document = parseHtmlRefs(source, 0, {
-				xml: true,
-				parseError: (_input, code) => {
-					codes.push(code);
-				}
-			});
-			expect(codes).toEqual(["eof-in-tag"]);
-			expect(A.child(0, document)).toBe(0);
-		}
-	});
-
-	it("should decode the character references a declared entity's value holds", () => {
-		const document = parseHtmlRefs(
-			fixture(
-				"xml",
-				"xml-syntax-parsing-should-decode-the-character-references-a-declared-entity-s-va"
-			),
-			0,
-			{ xml: true }
-		);
-		const root = A.child(1, document);
-		// a reference to a code point XML does not allow reads as U+FFFD
-		expect(A.value(A.child(0, root))).toBe("AB\uFFFD");
 	});
 });

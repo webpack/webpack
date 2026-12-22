@@ -1,0 +1,24 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Document",
+				"Element"
+			],
+			"fields": [
+				"source"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"name": "p",
+					"do": "insert",
+					"args": [
+						"after",
+						"<q></q>"
+					]
+				}
+			]
+		}
+	}
+]

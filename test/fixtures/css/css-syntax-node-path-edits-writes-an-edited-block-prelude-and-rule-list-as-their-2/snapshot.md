@@ -38,3 +38,16 @@ a{--b:[#f00]{#f00}}
 ```
 a{--b:[#f00] {#f00}}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: code
+
+```
+a{--b:[blue]{blue}}
+```
+
+## prints {"mode":"minify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+
+```
+Hash[7,11] !replace
+Hash[14,18] !replace
+```

@@ -31,3 +31,15 @@ x&#32;yz
 ```
 x yz
 ```
+
+## parses {"entry":"decodeEntities"}: answer
+
+```
+{"text":"x yz","map":[0,1,6,7,8]}
+```
+
+## parses {"entry":"decodeEntities","options":{"isAttribute":true}}: answer
+
+```
+{"text":"x yz","map":[0,1,6,7,8]}
+```

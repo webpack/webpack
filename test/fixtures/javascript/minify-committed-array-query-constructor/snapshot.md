@@ -121,3 +121,39 @@ var r=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defi
 var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){console.log("constructor");return Array},configurable:true});var list=[4,5];console.log([...list,2].slice(1)[0]);Object.defineProperty(Array.prototype,"constructor",saved);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){return console.log("constructor"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array.prototype,"constructor",saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"script"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){return console.log("constructor"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array.prototype,"constructor",saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":true,"sourceType":"script"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){return console.log("constructor"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array.prototype,"constructor",saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"module"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){return console.log("constructor"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array.prototype,"constructor",saved);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"module"}: code
+
+```
+var r=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){return console.log("constructor"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array.prototype,"constructor",r);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+var saved=Object.getOwnPropertyDescriptor(Array.prototype,"constructor");Object.defineProperty(Array.prototype,"constructor",{get:function(){return console.log("constructor"),Array},configurable:!0}),console.log([...[4,5],2].slice(1)[0]),Object.defineProperty(Array.prototype,"constructor",saved);
+```

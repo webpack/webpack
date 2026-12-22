@@ -55,3 +55,18 @@ let a;class C{static{let a;a}static{a;let a}}
 ```
 let a; class C { static { let a; a; } static { a; let a; } }
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    a [4,5]
+    C [13,14]
+    #2 class ClassDeclaration@7
+      C [13,14]
+      #3 class-static-block StaticBlock@17
+        a [30,31] <- 33#3
+      #4 class-static-block StaticBlock@38
+        a [54,55] <- 47#4
+```

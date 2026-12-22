@@ -101,3 +101,15 @@ function f(c){if(c)return 5}function g(){return"2"}function h(){return-1}console
 ```
 function f(c){var a,b;if(c)return(a=2)+(b=3)}function g(){var a;return(a=2).toFixed()}function h(){var a;return 1-(a=2)}console.log(f(1),g(),h())
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+function f(n){if(n)return 5}function g(){return"2"}function h(){return-1}console.log(f(1),g(),h());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module"}: code
+
+```
+console.log(5,"2",-1);
+```

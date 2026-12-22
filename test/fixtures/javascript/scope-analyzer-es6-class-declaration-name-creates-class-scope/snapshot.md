@@ -47,3 +47,16 @@ class Derived extends Base{constructor(){}}new Derived;
 				new Derived();
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    Derived [11,18] <- 76#1
+    #2 class ClassDeclaration@5
+      Derived [11,18]
+      #3 function FunctionExpression@50
+        arguments
+free: Base 27#2
+```

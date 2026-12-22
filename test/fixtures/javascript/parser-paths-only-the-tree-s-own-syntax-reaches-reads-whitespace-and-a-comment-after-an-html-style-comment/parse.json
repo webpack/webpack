@@ -1,0 +1,9 @@
+[
+	{
+		"entry": "parse",
+		"options": {
+			"sourceType": "script"
+		},
+		"visit": true
+	}
+]

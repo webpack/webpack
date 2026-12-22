@@ -8,5 +8,10 @@
 		"format": {
 			"comments": "all"
 		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"ecma": 2020
 	}
 ]

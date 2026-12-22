@@ -76,3 +76,21 @@ var events=[];if(events.push(`test`),0)var ignore;console.log(typeof ignore,even
 var events=[];if((events.push("test"),false)){if(unknown())var ignore=(events.push("bad"),1)}console.log(typeof ignore,events.join("|"));
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+var events=[];if(events.push("test"),0)var ignore;console.log(typeof ignore,events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
+
+```
+var events=[];if(events.push("test"),0)var ignore;console.log("undefined",events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var e=[];if(e.push("test"),0)var n;console.log("undefined",e.join("|"));
+```

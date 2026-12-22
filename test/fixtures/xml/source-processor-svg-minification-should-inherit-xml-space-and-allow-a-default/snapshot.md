@@ -35,3 +35,9 @@ Document[0,186]
 ```
 <root xml:space="preserve"><svg xmlns="http://www.w3.org/2000/svg"> <g> </g><g xml:space="default"> <g> </g><text> A  <tspan xml:space="default"> B  </tspan> C </text> </g> </svg></root>
 ```
+
+## prints {"mode":"minify","collapseWhitespace":true}: code
+
+```
+<root xml:space="preserve"><svg xmlns="http://www.w3.org/2000/svg"><g/><g xml:space="default"><g/><text> A  <tspan xml:space="default"> B  </tspan> C </text></g></svg></root>
+```

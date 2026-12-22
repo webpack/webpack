@@ -37,3 +37,20 @@ a{color:red;margin:0}
 ```
 a{color:red;margin:0}
 ```
+
+## prints {"mode":"minify","visit":{"types":["Declaration","QualifiedRule"],"fields":["source"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"declarations"},"z-index:1"]},{"type":"QualifiedRule","do":"insert","args":[{"Field":"prelude"},",b"]},{"type":"Declaration","name":"color","do":"insert","args":["after","top:1px"]},{"type":"Declaration","name":"margin","do":"replace","with":"padding:0"}]}}: code
+
+```
+a,b{color:red;z-index:1;padding:0;top:1px}
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration","QualifiedRule"],"fields":["source"],"exit":false,"at":[{"type":"QualifiedRule","do":"insert","args":[{"Field":"declarations"},"z-index:1"]},{"type":"QualifiedRule","do":"insert","args":[{"Field":"prelude"},",b"]},{"type":"Declaration","name":"color","do":"insert","args":["after","top:1px"]},{"type":"Declaration","name":"margin","do":"replace","with":"padding:0"}]}}: visits
+
+```
+QualifiedRule[0,21] source="a{color:red;margin:0}" !insert !insert
+Declaration[2,11] source="color:red" !insert
+Declaration[32,39] source="top:1px"
+Declaration[12,20] source="margin:0" !replace
+Declaration[39,48] source="padding:0"
+Declaration[21,30] source="z-index:1"
+```

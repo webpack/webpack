@@ -1,0 +1,104 @@
+[
+	{
+		"edits": [],
+		"prefix": "async(c);\n",
+		"refused": true,
+		"why": "a prefix calling a function named `async`"
+	},
+	{
+		"edits": [],
+		"prefix": "f(function () {\n",
+		"refused": true,
+		"why": "a prefix opening a body nothing closes"
+	},
+	{
+		"edits": [],
+		"prefix": "f(c ? () => d : 1);\n",
+		"refused": true,
+		"why": "a prefix with an arrow's body in a conditional"
+	},
+	{
+		"edits": [],
+		"prefix": "for (const k in o) if (k)\ng(k)\n",
+		"refused": true,
+		"why": "a prefix with a loop its line break does not end"
+	},
+	{
+		"edits": [],
+		"suffix": "{ a: c }",
+		"refused": true,
+		"why": "a suffix only a parse reads"
+	},
+	{
+		"edits": [],
+		"prefix": "const \"c\";\n",
+		"refused": true,
+		"why": "a prefix with a string while declaring"
+	},
+	{
+		"edits": [],
+		"prefix": "const in = 1;\n",
+		"refused": true,
+		"why": "a prefix with a keyword declared"
+	},
+	{
+		"edits": [],
+		"prefix": "var",
+		"refused": true,
+		"why": "a prefix with a dangling declaration"
+	},
+	{
+		"edits": [],
+		"prefix": "c",
+		"refused": true,
+		"why": "a prefix with a name glued before"
+	},
+	{
+		"edits": [],
+		"prefix": "const (c);\n",
+		"refused": true,
+		"why": "a prefix with a non-name after the keyword"
+	},
+	{
+		"edits": [],
+		"prefix": "for (let i = 0; i < 1; i++) g(i);\n",
+		"refused": true,
+		"why": "a loop declaring lexically"
+	},
+	{
+		"edits": [],
+		"prefix": "const v = await (p);\n",
+		"refused": true,
+		"why": "an `await` before a parenthesis"
+	},
+	{
+		"edits": [],
+		"prefix": "const v = await\np;\n",
+		"refused": true,
+		"why": "an `await` before a line break"
+	},
+	{
+		"edits": [],
+		"prefix": "for (const k in o) if (k) f(k); else g(k);\n",
+		"refused": true,
+		"why": "a loop's body before `else`"
+	},
+	{
+		"edits": [],
+		"prefix": "for (const k in o) if (k) { f(k); } else g(k);\n",
+		"refused": true,
+		"why": "a loop's body before `else` after a block"
+	},
+	{
+		"edits": [],
+		"prefix": "for (const k in o) try { f(k); } finally {}\n",
+		"refused": true,
+		"why": "a loop's body in a `try` block"
+	},
+	{
+		"edits": [],
+		"prefix": "for (const k in o) if (f(() => { if (x) g(); }))\nh(k);\n",
+		"refused": true,
+		"why": "a head inside another head"
+	}
+]

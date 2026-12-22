@@ -165,3 +165,9 @@ jumped();
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+var e=[];function n(){return e.push("next"),e.length}n()===1&&e.push("one"),e.push("single"),n()===7?e.push("seven"):e.push("default"),console.log(e.join());
+```

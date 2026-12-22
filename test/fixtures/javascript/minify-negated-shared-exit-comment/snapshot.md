@@ -74,3 +74,15 @@ function f(flag){/*! keep */return!flag||(console.log(`a`),console.log(`b`)),thi
 function f(flag){if(/*! keep */!flag)return this;console.log('a');console.log('b');return this}console.keep=f;f(true)
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
+
+```
+function f(flag){/*! keep */return!flag||(console.log("a"),console.log("b")),this}console.keep=f,f(!0);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
+
+```
+function f(flag){/*! keep */return!flag||(console.log("a"),console.log("b")),this}console.keep=f,f(!0);
+```

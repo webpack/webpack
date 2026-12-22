@@ -1,0 +1,49 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						{
+							"regexp": "a"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"source": "\"a\"",
+					"do": "setValue",
+					"args": [
+						2
+					]
+				}
+			]
+		}
+	}
+]

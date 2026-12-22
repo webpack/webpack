@@ -77,3 +77,22 @@ function reader() {
 reader();
 
 ```
+
+## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false,"map":true}: code
+
+```
+function reader(){return(component()?.mode)===`EXPLICIT`}reader();
+```
+
+## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 function  <- 1:0
+1:9 reader(){ <- 1:9 reader
+1:18 return <- 3:2
+1:24 ( <- 3:10
+1:25 component()?. <- 3:23 component
+1:38 mode)=== <- 5:6
+1:46 `EXPLICIT`} <- 5:26
+1:57 reader(); <- 7:0 reader
+```

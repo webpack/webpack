@@ -52,3 +52,18 @@ function outer(){function inner(){for(x in y){}}var x}
 				}
 			
 ```
+
+## parses {"entry":"analyzeScope"}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    outer [14,19]
+    #2 function FunctionDeclaration@5
+      arguments
+      inner [38,43]
+      x [87,88] <- 59#3
+      #3 function FunctionDeclaration@29
+        arguments
+free: y 64#3
+```
