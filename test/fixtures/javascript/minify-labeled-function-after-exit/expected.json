@@ -6,5 +6,21 @@
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "behavior",
+		"contains": "… 5 number 1 assigned undefined\n      -> … 5 function 1 assigned undefined",
+		"runtimes": [
+			"bun"
+		],
+		"why": "known bug: Bun 1.4.3 does not hoist a labeled function, so `typeof inner` in the source reads the parameter beside it; the print gives the function a name of its own."
+	},
+	{
+		"relation": "behavior again",
+		"contains": "… 5 number 1 assigned undefined\n      -> … 5 function 1 assigned undefined",
+		"runtimes": [
+			"bun"
+		],
+		"why": "known bug: Bun 1.4.3 does not hoist a labeled function, so the source reads the parameter beside it where the print, printed again, has a name of its own."
 	}
 ]
