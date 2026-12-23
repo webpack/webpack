@@ -21162,6 +21162,9 @@ type JavascriptParserState = exports.KnownParserState & {
 type JavascriptParserTag<
 	T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
 > = symbol & { readonly __tagData?: T };
+type JavascriptPlugin = TreePlugin<never, never> & {
+	option: "compress" | "mangle";
+};
 type JavascriptProcessOptions = JavascriptReadOptions &
 	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
 
@@ -21210,7 +21213,9 @@ declare interface JavascriptReadOptions {
  * JavaScript `grammar`, which walks the `SyntaxTree` a parse writes.
  * `process(src, { mode: "minify" })` returns `{ code, map }`, printed by the
  * same walk as `minify` prints a source it neither compresses nor mangles,
- * comments left out; without `mode` it only walks. Usage:
+ * comments left out; without `mode` it only walks. A print compresses and
+ * mangles only with `use(compressionPlugin)` and `use(manglePlugin)`, which its
+ * `compress` and `mangle` options configure, or turn off with false. Usage:
  * ```
  * new JavascriptSourceProcessor().use({ [NodeType.CallExpression]: (path) => {} }).process(source, { sourceType: "module" });
  * ```
@@ -21233,7 +21238,8 @@ declare class JavascriptSourceProcessor<
 	PrintOptions,
 	AnyParts,
 	TState,
-	JavascriptVisitorMap<TState>
+	JavascriptVisitorMap<TState>,
+	JavascriptPlugin
 > {
 	constructor();
 	static EditContext: typeof EditContext;
@@ -38155,7 +38161,8 @@ declare abstract class SourceProcessor<
 	TPrintOptions = PrintOptions,
 	TParts extends NodeParts = AnyParts,
 	TState = undefined,
-	TVisitors = VisitorMap<TPath>
+	TVisitors = VisitorMap<TPath>,
+	TPlugin extends { stage: number } = never
 > {
 	/**
 	 * Register one bucket for several node types, as a map naming each would;
@@ -38172,7 +38179,8 @@ declare abstract class SourceProcessor<
 		TPrintOptions,
 		TParts,
 		TState,
-		TVisitors
+		TVisitors,
+		TPlugin
 	>;
 
 	/**
@@ -38190,7 +38198,8 @@ declare abstract class SourceProcessor<
 		TPrintOptions,
 		TParts,
 		TState,
-		TVisitors
+		TVisitors,
+		TPlugin
 	>;
 
 	/**
@@ -38206,7 +38215,26 @@ declare abstract class SourceProcessor<
 		TPrintOptions,
 		TParts,
 		TState,
-		TVisitors
+		TVisitors,
+		TPlugin
+	>;
+
+	/**
+	 * Apply a tree plugin, which every later run of this processor runs by its
+	 * stage; applied again, it still runs once.
+	 */
+	use(
+		plugin: TPlugin
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TPlugin
 	>;
 
 	/**
@@ -40547,6 +40575,23 @@ declare abstract class TransferResult<T> {
 	readonly "webpack.worker.transfer": 1;
 }
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
+
+/**
+ * A plugin `use` applies to rewrite a whole tree at once: run after the parse,
+ * before any visitor fires or anything prints. A language applying them has
+ * its grammar take them, after its path.
+ */
+declare interface TreePlugin<TTree, TOptions> {
+	/**
+	 * where it runs among the plugins, the lowest first, whatever order `use` took them in
+	 */
+	stage: number;
+
+	/**
+	 * rewrites the tree
+	 */
+	apply: (tree: TTree, options: TOptions) => void;
+}
 type TreeTypeCode<T extends string> = number & { readonly treeType?: T };
 type TreeValue =
 	| null
@@ -44965,14 +45010,18 @@ declare namespace exports {
 					text: string,
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: PrintContext<JavascriptSyntaxPath, number>,
-					options: JavascriptProcessOptions,
-					path?: JavascriptSyntaxPath
+					given: JavascriptProcessOptions,
+					path: undefined | JavascriptSyntaxPath,
+					plugins: JavascriptPlugin[]
 				) => void;
+				export let printedNumber: (written: string) => string;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
 			}
+			/** exposed as `webpack.javascript.syntax.compressionPlugin`; unstable API @experimental */ export const compressionPlugin: JavascriptPlugin;
+			/** exposed as `webpack.javascript.syntax.manglePlugin`; unstable API @experimental */ export const manglePlugin: JavascriptPlugin;
 			/** exposed as `webpack.javascript.syntax.toEstreeObject`; unstable API @experimental */ export const toEstreeObject: (
 				node: number,
 				options?: EstreeObjectOptions

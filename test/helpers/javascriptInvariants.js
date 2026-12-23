@@ -2,11 +2,8 @@
 
 const { isDeepStrictEqual } = require("util");
 const { gzipSync } = require("zlib");
-const {
-	SourceProcessor,
-	parser,
-	scopes
-} = require("../../lib/javascript/syntax");
+const { parser, scopes } = require("../../lib/javascript/syntax");
+const JavascriptMinifier = require("./JavascriptMinifier");
 const { ACORN_RELATION, acornFindings } = require("./acornAgreement");
 const {
 	INVARIANT_BUDGET,
@@ -373,7 +370,7 @@ const ENTRIES = {
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	Processor: JavascriptMinifier,
 	enums: parser,
 	minimizer: "jsMinify",
 	load: () => require("../../lib/javascript/js-minify"),
@@ -395,7 +392,7 @@ const WEIGHS_GZIP =
  * @returns {import("./fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
  */
 const processorOf = () => {
-	const processor = new SourceProcessor();
+	const processor = new JavascriptMinifier();
 	return {
 		print: (source, options) => processor.process(source, options),
 		keep: (source, options) => processor.process(source, options),
@@ -451,12 +448,12 @@ const describeFixtures = () => {
 						const reports = unlessOverflow(() =>
 							numberingRelation({
 								walk: (types, visit, given) => {
-									new SourceProcessor()
+									new JavascriptMinifier()
 										.use(types, visit)
 										.process(source, given);
 								},
 								print: (types, visit, given) => {
-									new SourceProcessor()
+									new JavascriptMinifier()
 										.use(types, visit)
 										.process(source, given);
 								},
@@ -563,7 +560,7 @@ const describeFixtures = () => {
 									answerOf(
 										() =>
 											/** @type {{ code: string }} */ (
-												new SourceProcessor().process(source, {
+												new JavascriptMinifier().process(source, {
 													...printOptions(one).options,
 													...map
 												})
@@ -588,7 +585,8 @@ const describeFixtures = () => {
 
 					it('prints {"mode":"copy"}', () => {
 						const code = answerOf(
-							() => new SourceProcessor().process(source, { mode: "copy" }).code
+							() =>
+								new JavascriptMinifier().process(source, { mode: "copy" }).code
 						);
 						snapshotEntries(dir, [
 							["code", snapshotOf(source, snapshotText(code))]
@@ -637,7 +635,7 @@ const describeFixtures = () => {
 								 */
 								const print = (program) =>
 									/** @type {{ code: string }} */ (
-										new SourceProcessor().process(
+										new JavascriptMinifier().process(
 											program,
 											printOptions(one).options
 										)

@@ -1,0 +1,86 @@
+"use strict";
+
+const { css, javascript } = require("../../../");
+const { fixture } = require("../../helpers/fixture");
+
+/** @import { JavascriptProcessOptions } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { JavascriptPlugin } from "../../../lib/javascript/JavascriptSourceProcessor.js" */
+
+const { SourceProcessor, compressionPlugin, manglePlugin, parser } =
+	javascript.syntax;
+const SOURCE = fixture("javascript", "minify-plugins-applied-with-use");
+const PRINTED =
+	"export function sum(first,second){const total=first+second;return total}";
+const COMPRESSED = "export function sum(first,second){return first+second}";
+const MINIFIED = "export function sum(t,o){return t+o}";
+
+/**
+ * @param {JavascriptPlugin[]} plugins the plugins applied, in order
+ * @param {JavascriptProcessOptions=} options the process options
+ * @returns {string} the source minified
+ */
+const print = (plugins, options) => {
+	const processor = new SourceProcessor();
+	for (const plugin of plugins) processor.use(plugin);
+	return processor.process(SOURCE, { ...options, mode: "minify" }).code;
+};
+
+describe("JavaScript plugins applied with use", () => {
+	it("compresses and mangles nothing by options alone", () => {
+		expect(print([], { compress: {}, mangle: true })).toBe(PRINTED);
+		expect(print([], { compress: true, toplevel: true })).toBe(PRINTED);
+	});
+
+	it("runs each plugin applied, options or not", () => {
+		expect(print([compressionPlugin])).toBe(COMPRESSED);
+		expect(print([compressionPlugin], { mangle: true })).toBe(COMPRESSED);
+		expect(print([compressionPlugin, manglePlugin])).toBe(MINIFIED);
+	});
+
+	it("compresses before it mangles, whatever the order, once each", () => {
+		expect(print([manglePlugin, compressionPlugin])).toBe(MINIFIED);
+		expect(
+			print([manglePlugin, compressionPlugin, manglePlugin, compressionPlugin])
+		).toBe(MINIFIED);
+	});
+
+	it("turns a plugin off where its option is false", () => {
+		const both = [compressionPlugin, manglePlugin];
+		expect(print(both, { mangle: false })).toBe(COMPRESSED);
+		expect(print(both, { compress: false, mangle: false })).toBe(PRINTED);
+	});
+
+	it("fills a name cache only once the print is done", () => {
+		/** @type {NonNullable<JavascriptProcessOptions["nameCache"]>} */
+		const nameCache = {};
+		const processor = new SourceProcessor().use(manglePlugin).use({
+			[parser.NodeType.Program]: {
+				exit() {
+					throw new Error("visitor failed");
+				}
+			}
+		});
+		expect(() =>
+			processor.process(SOURCE, { mode: "minify", nameCache })
+		).toThrow("visitor failed");
+		expect(nameCache).toEqual({});
+		print([manglePlugin], { nameCache });
+		expect(Object.keys(nameCache)).toEqual(["vars"]);
+	});
+
+	it("leaves a walk and a copy to the source as written", () => {
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		expect(processor.process(SOURCE)).toBeUndefined();
+		expect(processor.process(SOURCE, { mode: "copy" }).code).toBe(SOURCE);
+	});
+
+	it("is refused by a language applying no tree plugins", () => {
+		const processor = new css.syntax.SourceProcessor();
+		expect(() => {
+			// @ts-expect-error CSS takes visitors only
+			processor.use(compressionPlugin);
+		}).toThrow("this language applies no tree plugins");
+	});
+});

@@ -1,5 +1,6 @@
 "use strict";
 
+const path = require("path");
 const currentWatchStep = require("../../../helpers/currentWatchStep");
 const reusesModuleGraph = require("../../../helpers/reusesModuleGraph");
 
@@ -39,11 +40,17 @@ module.exports = {
 					previousGraphId !== undefined &&
 					currentWatchStep.step !== previousStep
 				) {
+					// a watcher may report step 7's `index.js`, which only drops an
+					// import, before `value.js`: that build keeps the graph
+					const { modifiedFiles } = compiler;
 					expect(graphId(compilation) === previousGraphId).toBe(
 						currentWatchStep.step === "1" ||
 							currentWatchStep.step === "2" ||
 							currentWatchStep.step === "3" ||
-							currentWatchStep.step === "6"
+							currentWatchStep.step === "6" ||
+							(currentWatchStep.step === "7" &&
+								modifiedFiles !== undefined &&
+								!modifiedFiles.has(path.join(compiler.context, "value.js")))
 					);
 				}
 				previousGraphId = graphId(compilation);
