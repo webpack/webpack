@@ -242,12 +242,11 @@ function mutateAll() {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.counter),
-/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.increment),
+/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.counter),
+/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.increment),
 /* harmony export */   chainedLiteral: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.literal)
 /* harmony export */ });
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 660);
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport */ 245);
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 618);
 // Re-export chain: this file re-exports from reexport.js which re-exports from const-exports.js
 
 // A mutable binding re-exported through two hops must stay live
@@ -463,8 +462,8 @@ let __webpack_exports__ = {};
   !*** ./index.js ***!
   \\\\******************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport-star */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport-star */ 103);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
 /* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./star-mutable */ 245);
 /* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./reexport-circular */ 797);
 /* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./reexport */ 618);
@@ -550,24 +549,24 @@ it(\\"should work correctly with circular modules\\", () => {
 
 it(\\"should keep re-exported const as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"literal\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.literal).toBe(\\"literal\\");
 });
 
 it(\\"should keep re-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as getter with live binding\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"counter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport__WEBPACK_IMPORTED_MODULE_4__.counter;
+	_reexport__WEBPACK_IMPORTED_MODULE_4__.increment();
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.counter).toBe(before + 1);
 });
 
 it(\\"should use getter for multi-level re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedLiteral\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedLiteral).toBe(\\"literal\\");
 });
 
 it(\\"should bind own const as getter when a re-export key sorts after it\\", () => {
@@ -585,24 +584,24 @@ it(\\"should bind own const as getter when a re-export key sorts after it\\", ()
 });
 
 it(\\"should keep re-exported values in mixed module\\", () => {
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reConst).toBe(\\"literal\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reFn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as live binding in mixed module\\", () => {
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter;
+	_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reIncrement();
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter).toBe(before + 1);
 });
 
 it(\\"should use getter for named re-export with export *\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"namedConst\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.namedConst).toBe(\\"literal\\");
 });
 
 it(\\"should keep star-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should use getter for re-export from circular module\\", () => {
@@ -648,9 +647,9 @@ it(\\"should keep mutable binding live through \`export *\`\\", () => {
 
 it(\\"should keep mutable binding live through a two-hop re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedCounter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter;
+	_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedIncrement();
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter).toBe(before + 1);
 });
 
 it(\\"should fall back to getter for const in a self-cycle and read correctly\\", () => {
@@ -931,12 +930,11 @@ function mutateAll() {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.counter),
-/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.increment),
+/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.counter),
+/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.increment),
 /* harmony export */   chainedLiteral: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.literal)
 /* harmony export */ });
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 660);
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport */ 245);
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 618);
 // Re-export chain: this file re-exports from reexport.js which re-exports from const-exports.js
 
 // A mutable binding re-exported through two hops must stay live
@@ -1152,8 +1150,8 @@ let __webpack_exports__ = {};
   !*** ./index.js ***!
   \\\\******************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport-star */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport-star */ 103);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
 /* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./star-mutable */ 245);
 /* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./reexport-circular */ 797);
 /* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./reexport */ 618);
@@ -1239,24 +1237,24 @@ it(\\"should work correctly with circular modules\\", () => {
 
 it(\\"should keep re-exported const as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"literal\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.literal).toBe(\\"literal\\");
 });
 
 it(\\"should keep re-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as getter with live binding\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"counter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport__WEBPACK_IMPORTED_MODULE_4__.counter;
+	_reexport__WEBPACK_IMPORTED_MODULE_4__.increment();
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.counter).toBe(before + 1);
 });
 
 it(\\"should use getter for multi-level re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedLiteral\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedLiteral).toBe(\\"literal\\");
 });
 
 it(\\"should bind own const as getter when a re-export key sorts after it\\", () => {
@@ -1274,24 +1272,24 @@ it(\\"should bind own const as getter when a re-export key sorts after it\\", ()
 });
 
 it(\\"should keep re-exported values in mixed module\\", () => {
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reConst).toBe(\\"literal\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reFn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as live binding in mixed module\\", () => {
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter;
+	_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reIncrement();
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter).toBe(before + 1);
 });
 
 it(\\"should use getter for named re-export with export *\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"namedConst\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.namedConst).toBe(\\"literal\\");
 });
 
 it(\\"should keep star-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should use getter for re-export from circular module\\", () => {
@@ -1337,9 +1335,9 @@ it(\\"should keep mutable binding live through \`export *\`\\", () => {
 
 it(\\"should keep mutable binding live through a two-hop re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedCounter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter;
+	_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedIncrement();
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter).toBe(before + 1);
 });
 
 it(\\"should fall back to getter for const in a self-cycle and read correctly\\", () => {
@@ -1620,12 +1618,11 @@ function mutateAll() {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.counter),
-/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.increment),
+/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.counter),
+/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.increment),
 /* harmony export */   chainedLiteral: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.literal)
 /* harmony export */ });
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 660);
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport */ 245);
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 618);
 // Re-export chain: this file re-exports from reexport.js which re-exports from const-exports.js
 
 // A mutable binding re-exported through two hops must stay live
@@ -1841,8 +1838,8 @@ let __webpack_exports__ = {};
   !*** ./index.js ***!
   \\\\******************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport-star */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport-star */ 103);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
 /* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./star-mutable */ 245);
 /* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./reexport-circular */ 797);
 /* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./reexport */ 618);
@@ -1928,24 +1925,24 @@ it(\\"should work correctly with circular modules\\", () => {
 
 it(\\"should keep re-exported const as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"literal\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.literal).toBe(\\"literal\\");
 });
 
 it(\\"should keep re-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as getter with live binding\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"counter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport__WEBPACK_IMPORTED_MODULE_4__.counter;
+	_reexport__WEBPACK_IMPORTED_MODULE_4__.increment();
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.counter).toBe(before + 1);
 });
 
 it(\\"should use getter for multi-level re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedLiteral\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedLiteral).toBe(\\"literal\\");
 });
 
 it(\\"should bind own const as getter when a re-export key sorts after it\\", () => {
@@ -1963,24 +1960,24 @@ it(\\"should bind own const as getter when a re-export key sorts after it\\", ()
 });
 
 it(\\"should keep re-exported values in mixed module\\", () => {
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reConst).toBe(\\"literal\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reFn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as live binding in mixed module\\", () => {
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter;
+	_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reIncrement();
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter).toBe(before + 1);
 });
 
 it(\\"should use getter for named re-export with export *\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"namedConst\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.namedConst).toBe(\\"literal\\");
 });
 
 it(\\"should keep star-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should use getter for re-export from circular module\\", () => {
@@ -2026,9 +2023,9 @@ it(\\"should keep mutable binding live through \`export *\`\\", () => {
 
 it(\\"should keep mutable binding live through a two-hop re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedCounter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter;
+	_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedIncrement();
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter).toBe(before + 1);
 });
 
 it(\\"should fall back to getter for const in a self-cycle and read correctly\\", () => {
@@ -2309,12 +2306,11 @@ function mutateAll() {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.counter),
-/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.increment),
+/* harmony export */   chainedCounter: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.counter),
+/* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.increment),
 /* harmony export */   chainedLiteral: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.literal)
 /* harmony export */ });
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 660);
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport */ 245);
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 618);
 // Re-export chain: this file re-exports from reexport.js which re-exports from const-exports.js
 
 // A mutable binding re-exported through two hops must stay live
@@ -2530,8 +2526,8 @@ let __webpack_exports__ = {};
   !*** ./index.js ***!
   \\\\******************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport-star */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport-star */ 103);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
 /* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./star-mutable */ 245);
 /* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./reexport-circular */ 797);
 /* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./reexport */ 618);
@@ -2617,24 +2613,24 @@ it(\\"should work correctly with circular modules\\", () => {
 
 it(\\"should keep re-exported const as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"literal\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.literal).toBe(\\"literal\\");
 });
 
 it(\\"should keep re-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as getter with live binding\\", () => {
 	expectGetterDescriptor(_reexport__WEBPACK_IMPORTED_MODULE_4__, \\"counter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport__WEBPACK_IMPORTED_MODULE_4__.counter;
+	_reexport__WEBPACK_IMPORTED_MODULE_4__.increment();
+	expect(_reexport__WEBPACK_IMPORTED_MODULE_4__.counter).toBe(before + 1);
 });
 
 it(\\"should use getter for multi-level re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedLiteral\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedLiteral).toBe(\\"literal\\");
 });
 
 it(\\"should bind own const as getter when a re-export key sorts after it\\", () => {
@@ -2652,24 +2648,24 @@ it(\\"should bind own const as getter when a re-export key sorts after it\\", ()
 });
 
 it(\\"should keep re-exported values in mixed module\\", () => {
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reConst).toBe(\\"literal\\");
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reFn()).toBe(\\"fn\\");
 });
 
 it(\\"should keep re-exported mutable as live binding in mixed module\\", () => {
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter;
+	_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reIncrement();
+	expect(_reexport_mixed__WEBPACK_IMPORTED_MODULE_6__.reCounter).toBe(before + 1);
 });
 
 it(\\"should use getter for named re-export with export *\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"namedConst\\");
-	expect(_const_exports__WEBPACK_IMPORTED_MODULE_0__.literal).toBe(\\"literal\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.namedConst).toBe(\\"literal\\");
 });
 
 it(\\"should keep star-exported function as getter\\", () => {
 	expectGetterDescriptor(_reexport_star__WEBPACK_IMPORTED_MODULE_7__, \\"fn\\");
-	expect(_function_exports__WEBPACK_IMPORTED_MODULE_1__.fn()).toBe(\\"fn\\");
+	expect(_reexport_star__WEBPACK_IMPORTED_MODULE_7__.fn()).toBe(\\"fn\\");
 });
 
 it(\\"should use getter for re-export from circular module\\", () => {
@@ -2715,9 +2711,9 @@ it(\\"should keep mutable binding live through \`export *\`\\", () => {
 
 it(\\"should keep mutable binding live through a two-hop re-export chain\\", () => {
 	expectGetterDescriptor(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__, \\"chainedCounter\\");
-	const before = _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter;
-	_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment();
-	expect(_mutable_exports__WEBPACK_IMPORTED_MODULE_2__.counter).toBe(before + 1);
+	const before = _reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter;
+	_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedIncrement();
+	expect(_reexport_chain__WEBPACK_IMPORTED_MODULE_5__.chainedCounter).toBe(before + 1);
 });
 
 it(\\"should fall back to getter for const in a self-cycle and read correctly\\", () => {
