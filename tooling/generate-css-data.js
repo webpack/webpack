@@ -3613,12 +3613,7 @@ const collectColorArgumentFunctions = () => {
 
 // Arbitrary substitution functions CSS Values 5 defines but `mdn-data` does not
 // describe yet, so the derivation below cannot see them.
-const EXTRA_SUBSTITUTION_FUNCTIONS = [
-	"first-valid",
-	"if",
-	"inherit",
-	"random-item"
-];
+const EXTRA_SUBSTITUTION_FUNCTIONS = ["first-valid", "if"];
 
 /**
  * The functions every argument of which is an angle, spotted by the `<zero>`

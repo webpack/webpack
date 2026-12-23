@@ -51,11 +51,13 @@ describe("NodeWatchFileSystem", () => {
 		expect(a.watcherManager.directoryWatchers.size).toBe(1);
 	});
 
-	it("keeps separate pools for different aggregateTimeout", () => {
+	it("shares one pool between different aggregateTimeout, each keeping its own", () => {
 		const a = watch({ aggregateTimeout: 20 });
 		const b = watch({ aggregateTimeout: 300 });
 
-		expect(b.watcherManager).not.toBe(a.watcherManager);
+		expect(b.watcherManager).toBe(a.watcherManager);
+		expect(a.aggregateTimeout).toBe(20);
+		expect(b.aggregateTimeout).toBe(300);
 	});
 
 	it("keeps separate pools for different ignored patterns", () => {
@@ -83,12 +85,21 @@ describe("NodeWatchFileSystem", () => {
 		expect(c.watcherManager).not.toBe(a.watcherManager);
 	});
 
-	// A RegExp can only be compared by reference, never by value.
-	it("shares an ignored RegExp only when it is the same reference", () => {
-		const ignored = /node_modules/;
+	it("shares equal ignored RegExps", () => {
+		const a = watch({ aggregateTimeout: 20, ignored: /node_modules/ });
+		const b = watch({ aggregateTimeout: 20, ignored: /node_modules/ });
+		const c = watch({ aggregateTimeout: 20, ignored: /node_modules/i });
+
+		expect(b.watcherManager).toBe(a.watcherManager);
+		expect(c.watcherManager).not.toBe(a.watcherManager);
+	});
+
+	// A global RegExp keeps its `lastIndex` between tests, so it is no value.
+	it("shares an ignored global RegExp only when it is the same reference", () => {
+		const ignored = /node_modules/g;
 		const a = watch({ aggregateTimeout: 20, ignored });
 		const b = watch({ aggregateTimeout: 20, ignored });
-		const c = watch({ aggregateTimeout: 20, ignored: /node_modules/ });
+		const c = watch({ aggregateTimeout: 20, ignored: /node_modules/g });
 
 		expect(b.watcherManager).toBe(a.watcherManager);
 		expect(c.watcherManager).not.toBe(a.watcherManager);
