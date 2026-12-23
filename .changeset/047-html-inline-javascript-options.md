@@ -1,5 +1,5 @@
 ---
-"webpack": minor
+"webpack": patch
 ---
 
-Support JavaScript options for inline scripts in the HTML and XML minifiers.
+Apply `javascript` options to inline scripts in the HTML and XML minifiers instead of ignoring them.
