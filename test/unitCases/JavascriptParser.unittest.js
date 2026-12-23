@@ -1904,4 +1904,27 @@ describe("JavascriptParser", () => {
 			).toEqual([]);
 		});
 	});
+
+	describe("purity of text evaluated during a walk", () => {
+		it("judges it by its own names, not by the module's", () => {
+			const parser = new JavascriptParser();
+			/** @type {boolean[]} */
+			const constant = [];
+			parser.hooks.declarator.tap("JavascriptParserTest", (declarator) => {
+				const { range } = /** @type {{ range: [number, number] }} */ (
+					declarator
+				);
+				// the module's own query comes first, so its context is kept
+				parser.isPure(declarator.init, range[0]);
+				for (const text of ["(Math.b, 1)", "(unknown.b, 1)"]) {
+					constant.push(parser.evaluate(text).isNumber());
+				}
+			});
+			parser.parse(
+				fixture("javascript", "javascript-parser-purity-of-evaluated-text"),
+				/** @type {ParserState} */ ({})
+			);
+			expect(constant).toEqual([true, false]);
+		});
+	});
 });
