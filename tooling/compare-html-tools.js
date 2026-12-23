@@ -758,8 +758,8 @@ const TOOLS = withPrintStages([
 	{
 		name: "webpack (aggressive)",
 		stage: "minify",
-		// `minifyConditionalComments` is the minimizer's, not the printer's, so
-		// it stands here rather than in the options the invariants are held over.
+		// Only the minimizer has a renderer for a conditional comment's markup, so
+		// this stands here rather than in the options the invariants are held over.
 		create: () => async (html) =>
 			(
 				await htmlMinify({ "input.html": html }, undefined, {

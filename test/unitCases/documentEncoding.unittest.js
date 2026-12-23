@@ -9,7 +9,7 @@ const {
 	fromDocument,
 	fromDocumentWithMap,
 	toDocument
-} = require("../../lib/html/documentEncoding");
+} = require("../../lib/html/syntax").documentEncoding;
 const {
 	escapeJsCodePoint,
 	scriptToDocument

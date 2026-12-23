@@ -1,0 +1,14 @@
+[
+	{
+		"print": "xmlMinify",
+		"javascript": {}
+	},
+	{
+		"print": "xmlMinify",
+		"javascript": { "format": { "ascii_only": true } }
+	},
+	{
+		"print": "xmlMinify",
+		"javascript": { "format": { "ascii_only": false } }
+	}
+]

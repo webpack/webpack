@@ -77,13 +77,18 @@ describe("HtmlSyntax — the facade", () => {
 		expect(typeof syntax.printer.printer).toBe("function");
 	});
 
-	it("publishes only the two halves, the processor and the compression plugin", () => {
+	it("publishes only the documented HTML syntax exports", () => {
 		expect(Object.keys(syntax).sort()).toEqual([
 			"SourceProcessor",
 			"compressionPlugin",
+			"documentEncoding",
 			"parser",
 			"printer"
 		]);
+		expect(syntax.documentEncoding).toBeDefined();
+		expect(syntax.documentEncoding).toBe(
+			require("../../../lib/html/syntax-core").documentEncoding
+		);
 		expect(syntax.parser).toBe(require("../../../lib/html/syntax-parser"));
 		expect(syntax.printer).toBe(require("../../../lib/html/syntax-printer"));
 	});

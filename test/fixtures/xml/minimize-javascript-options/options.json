@@ -1,0 +1,15 @@
+[
+	{
+		"print": "xmlMinify",
+		"javascript": {
+			"compress": { "drop_console": true },
+			"mangle": false,
+			"format": { "quote_style": 1 }
+		},
+		"css": { "convertLengthUnits": true }
+	},
+	{
+		"print": "xmlMinify",
+		"javascript": false
+	}
+]
