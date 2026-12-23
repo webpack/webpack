@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   # A pull request reaches this through `test.yml`, which holds it behind the
-  # three cheap jobs rather than spending four runner-hours on a tree that is
-  # not going to merge. There is no `pull_request` trigger here, or every pull
-  # request would run these shards twice.
+  # gate and Linux integration rather than spending four runner-hours on a tree
+  # that is not going to merge. There is no `pull_request` trigger here, or every
+  # pull request would run these shards twice.
   workflow_call:
   # The only trigger that measures the `-on-schedule` cases; every other one
   # filters them out as too expensive to run per pull request.
