@@ -31,6 +31,12 @@ export const values = ["value"],
 
 const described = `${settings} ${key}`;
 const dashed = `${{ "data-host": 1 }}`;
+const count = 1;
+const converted = `${count} ${described} ${[key, [count]]} ${undefined} ${() => call}`;
+const chosen = `${typeof call} ${call ? key : count} ${Math.PI} ${!call} ${null}`;
+const joined = `${key || count} ${[, key]}`;
+const negated = `${-count} ${-count}`;
+const tagged = /*#__PURE__*/ call`${call}`;
 const { ["max"]: maximum } = Math;
 const Base = class {};
 
