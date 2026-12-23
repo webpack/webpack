@@ -1,6 +1,7 @@
 "use strict";
 
 /** @import { Configuration, Compiler, Stats, StatsChunkGroup, StatsCompilation } from "../../" */
+/** @import Compilation from "../../lib/Compilation.js" */
 /** @import { ModuleExports, ModuleScope, TestConfig } from "../harness/runner/index.js" */
 
 require("../helpers/warmup-webpack");
@@ -24,6 +25,9 @@ const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
 const { TestRunner } = require("../harness/runner");
+const {
+	reportAnalyzableConformance
+} = require("../helpers/analyzableConformance");
 const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -35,6 +39,24 @@ const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
 
 const testRootDirectory = path.join(__dirname, "..");
+
+/**
+ * The compilation as webpack's own class, which `types.d.ts` does not describe
+ * in full.
+ * @param {Stats} stats the stats of a finished build
+ * @returns {Compilation} the compilation they hold
+ */
+const internalCompilation = (stats) => {
+	// Loaded here: `Compilation` wraps hooks with `util.deprecate` on load, which
+	// must happen after `deprecationTracking` patches it.
+	const InternalCompilation = require("../../lib/Compilation");
+
+	const { compilation } = stats;
+	if (!(compilation instanceof InternalCompilation)) {
+		throw new Error("the stats hold a compilation webpack did not make");
+	}
+	return compilation;
+};
 
 const casesPath = path.join(testRootDirectory, "hotCases");
 /** @type {Category[]} */
@@ -257,6 +279,13 @@ const describeCases = (config) => {
 									return;
 								}
 
+								const analyzableReport = reportAnalyzableConformance([
+									{ compilation: internalCompilation(stats) }
+								]);
+								if (analyzableReport) {
+									return done(new Error(analyzableReport));
+								}
+
 								/**
 								 * Rebuilds for the next update and checks its errors and warnings.
 								 * @param {RunCallback} callback receives the stats of the rebuild
@@ -310,6 +339,15 @@ const describeCases = (config) => {
 											)
 										) {
 											return;
+										}
+										const analyzableReport = reportAnalyzableConformance([
+											{
+												compilation: internalCompilation(stats),
+												name: `update ${fakeUpdateLoaderOptions.updateIndex}`
+											}
+										]);
+										if (analyzableReport) {
+											return callback(new Error(analyzableReport));
 										}
 										callback(null, jsonStats);
 									});

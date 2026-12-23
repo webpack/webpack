@@ -318,7 +318,13 @@ const checkAnalyzableConformance = (compilation) => {
 	const javascript = new Set();
 	for (const chunk of compilation.chunks) {
 		for (const file of chunk.files) {
-			if (JS_ASSET.test(file)) javascript.add(file);
+			if (!JS_ASSET.test(file)) continue;
+			// A hot update is booked onto the chunk it updates, but the runtime asks
+			// for it under a name spelled from the hash of the build it replaces, so
+			// no literal specifier can name it.
+			const asset = compilation.getAsset(file);
+			if (asset !== undefined && asset.info.hotModuleReplacement) continue;
+			javascript.add(file);
 		}
 	}
 	if (javascript.size === 0) return [];
