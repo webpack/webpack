@@ -3,7 +3,7 @@
 const path = require("path");
 const currentWatchStep = require("../../../helpers/currentWatchStep");
 
-/** @import { Configuration } from "webpack" */
+/** @import { Configuration, NormalModule } from "webpack" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -13,6 +13,16 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.done.tap("DroppedResolutionReads", ({ compilation }) => {
 				if (!compiler.watchMode || currentWatchStep.step !== "1") return;
+				const indexFile = path.join(compiler.context, "index.js");
+				// a build started before the watcher saw `index.js` change still imports `./a`
+				for (const module of compilation.modules) {
+					if (/** @type {NormalModule} */ (module).resource !== indexFile) {
+						continue;
+					}
+					for (const dependency of module.dependencies) {
+						if ("request" in dependency && dependency.request === "./a") return;
+					}
+				}
 				// `index.js` dropped `./a` and `a.js` dropped `./b`: neither is watched
 				const watched = [
 					...compilation.fileDependencies,
