@@ -1,0 +1,8 @@
+[
+	{
+		"state": "run",
+		"visit": {
+			"fixture": "readings"
+		}
+	}
+]

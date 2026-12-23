@@ -31,3 +31,15 @@ import defer*as d from"e";
 ```
 import defer * as d from 'e';
 ```
+
+## parses {"options":{"importPhases":false}}: tree
+
+```
+undefined
+```
+
+## parses {"options":{"importPhases":false}}: errors
+
+```
+error[13,14]:unexpected-token
+```

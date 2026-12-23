@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const http = require("http");
+const https = require("https");
 const os = require("os");
 const path = require("path");
 const rimraf = require("rimraf");
@@ -211,7 +212,7 @@ describe("HTTP documentation links", () => {
 				});
 			} else {
 				const status =
-					target === "/missing"
+					target === "/missing" || target.startsWith("/webpack/")
 						? 404
 						: target === "/gone"
 							? 410
@@ -260,6 +261,37 @@ describe("HTTP documentation links", () => {
 		["/ftp", "unverified"]
 	])("checks %s", async (target, status) => {
 		expect((await checkRemote(origin + target)).status).toBe(status);
+	});
+
+	it("only warns of a missing Open Collective place", async () => {
+		const send = jest
+			.spyOn(https, "request")
+			.mockImplementation((url, options, callback) =>
+				http.request(
+					new URL(/** @type {URL} */ (url).pathname, origin),
+					{ method: options.method },
+					callback
+				)
+			);
+		try {
+			for (const [url, status] of [
+				[
+					"https://opencollective.com/webpack/backer/51/avatar.svg?a=b",
+					"unverified"
+				],
+				["https://opencollective.com/webpack/sponsor/7/website", "unverified"],
+				["https://opencollective.com/webpack/backers", "broken"],
+				["https://opencollective.com/webpack/x?a=/backer/51/website", "broken"],
+				["https://example.test/webpack/backer/51/avatar.svg", "broken"]
+			]) {
+				await expect(checkRemote(url)).resolves.toEqual({
+					status,
+					reason: "HTTP 404"
+				});
+			}
+		} finally {
+			send.mockRestore();
+		}
 	});
 
 	it("bounds a server that never responds", async () => {

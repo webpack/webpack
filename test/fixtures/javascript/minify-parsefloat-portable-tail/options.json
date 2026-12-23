@@ -10,5 +10,37 @@
     "mode": "minify",
     "sourceType": "script",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": true,
+    "module": false,
+    "ecma": 2020,
+    "behavior": true,
+    "maxGzip": 28
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "evaluate": false
+    },
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pristineGlobals": false
+    },
+    "behavior": true
   }
 ]

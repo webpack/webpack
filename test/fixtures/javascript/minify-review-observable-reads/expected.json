@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "behavior again",
+		"contains": "… Maker false replacement\n      -> … false replacement",
+		"why": "known bug: with `keep_fnames`, printing the print again takes a constructor out of `{Maker:function(){…}}.Maker`, which named it."
+	}
+]

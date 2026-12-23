@@ -7,7 +7,8 @@
     "mangle": true,
     "ecma": 2020,
     "mode": "minify",
-    "maxGzip": 94
+    "maxGzip": 94,
+    "behavior": true
   },
   {
     "compress": {

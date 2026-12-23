@@ -1,8 +1,90 @@
 [
   {
     "mode": "minify",
-    "compress": { "conditionals": false },
+    "compress": {
+      "conditionals": false
+    },
     "mangle": false,
     "module": false
+  },
+  {
+    "mode": "minify",
+    "sourceType": "script",
+    "compress": {
+      "conditionals": false,
+      "sequences": false
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "script",
+    "compress": {
+      "conditionals": false,
+      "sequences": true
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "compress": {
+      "conditionals": false,
+      "sequences": false
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "compress": {
+      "conditionals": false,
+      "sequences": true
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "commonjs",
+    "compress": {
+      "conditionals": false,
+      "sequences": false
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "commonjs",
+    "compress": {
+      "conditionals": false,
+      "sequences": true
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "event-handler",
+    "compress": {
+      "conditionals": false,
+      "sequences": false
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "event-handler",
+    "compress": {
+      "conditionals": false,
+      "sequences": true
+    },
+    "mangle": false,
+    "behavior": true
   }
 ]

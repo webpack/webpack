@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes the source character frequencies, so reparsing chooses different short names without changing the structure."
+	},
+	{
+		"relation": "second pass",
+		"contains": "?missing:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass joins the initializer into the comparison a one-case switch became. A later parse sees an ordinary guarded return and folds it into a conditional."
+	}
+]

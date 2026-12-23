@@ -1,5 +1,6 @@
 "use strict";
 
+const { isDeepStrictEqual } = require("util");
 const { gzipSync } = require("zlib");
 const {
 	SourceProcessor,
@@ -27,7 +28,7 @@ const {
 	unexplained,
 	unlessOverflow
 } = require("./fixture");
-const { parse, plain } = require("./javascriptParse");
+const { copyOf, parse, plain, treeColumns } = require("./javascriptParse");
 const {
 	SCOPE_RELATION,
 	scopeFindings,
@@ -44,9 +45,13 @@ const { currentPart, isInPart } = require("./testParts");
 
 const { behaviorDifference } = syntax;
 
+// What a marked set's print does once printed again, apart from `behavior`, so
+// a known difference of one never answers for the other.
+const SECOND_PRINT_RELATION = "behavior again";
+
 /** @import { Report } from "./syntaxInvariants/relations.js" */
-/** @import { ParseEntry, Printers } from "./fixture.js" */
-/** @import { ParserOptions, Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { FixtureEntry, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
+/** @import { EstreeSource, ParserOptions, SyntaxTree, Token } from "../../lib/javascript/syntax-parser.js" */
 /** @import { SourceMapOptions } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
 
@@ -198,6 +203,8 @@ const tokenLine = (source, options) => {
 	return out.join(" ");
 };
 
+const FIELDS = Object.values(parser.Field);
+
 /**
  * @param {string} source a script or a module
  * @returns {"module" | "script"} the goal a build reads it under, a module where neither works
@@ -225,6 +232,53 @@ const recording = (source, options, log) =>
 					log.push(`${token.type.label}[${token.start},${token.end}]`);
 				}
 			};
+
+/**
+ * Whether a program's tree holds each node once and after its children, and
+ * the ESTree writer writes the same tree in one pass as in two.
+ * @param {string} source a script or a module
+ * @returns {string[]} what breaks either
+ */
+const treeFindings = (source) => {
+	const goal = syntax.goalFor(source);
+	if (goal === null) return [];
+	/** @type {string[]} */
+	const findings = [];
+	/** @type {number} */
+	const program = parser.parseProgram(source, 0, goal);
+	const tree = /** @type {SyntaxTree} */ (parser.takeParsedTree());
+	/** @type {Set<number>} */
+	const children = new Set();
+	for (let node = 1; node <= tree._nodeCount; node++) {
+		for (const field of FIELDS) {
+			for (let i = 0, n = tree.fieldCount(field, node); i < n; i++) {
+				const child = tree.field(i, field, node);
+				if (child === 0) continue;
+				if (child >= node || children.has(child)) {
+					findings.push(`${child} in ${node}`);
+				}
+				children.add(child);
+			}
+		}
+	}
+	const copy = /** @type {EstreeSource} */ (
+		copyOf(/** @type {EstreeSource} */ (tree.estree(program)))
+	);
+	const compiled = new parser.SyntaxTree();
+	const twoPass = new parser.SyntaxTree();
+	try {
+		compiled.addEstree(copy, source);
+		twoPass._addEstreeInOrder(copy, source, false);
+		if (!isDeepStrictEqual(treeColumns(compiled), treeColumns(twoPass))) {
+			findings.push("the compiled ESTree writer writes another tree");
+		}
+	} finally {
+		compiled.release();
+		twoPass.release();
+		tree.release();
+	}
+	return findings;
+};
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
@@ -370,7 +424,7 @@ const describeFixtures = () => {
 				options,
 				behavior,
 				gzipLimits,
-				around,
+				runs,
 				parses,
 				expected
 			} of all.slice(start, start + FIXTURES_PER_BLOCK)) {
@@ -411,6 +465,12 @@ const describeFixtures = () => {
 							})
 						);
 						if (reports !== OVERFLOW) expect(reports).toEqual([]);
+					});
+
+					it("writes its tree children first, alike from ESTree objects", () => {
+						if (source.length > INVARIANT_BUDGET) return;
+						const findings = unlessOverflow(() => treeFindings(source));
+						if (findings !== OVERFLOW) expect(findings).toEqual([]);
 					});
 
 					it("parses", () => {
@@ -541,53 +601,87 @@ const describeFixtures = () => {
 						});
 					}
 
-					// A `behavior` entry naming no preset answers for a marked set; one
-					// naming `format` or `beautify` answers for the invariants' own run.
+					const titles = behavior.map((one) => JSON.stringify(one));
+					// A `behavior` entry naming no preset answers for every marked set, one
+					// naming sets as JSON for those, and one naming `format` or `beautify`
+					// for the invariants' own run.
 					const marked = expected.filter(
-						(entry) =>
-							entry.relation === "behavior" && entry.presets === undefined
+						({ relation, presets }) =>
+							(relation === "behavior" || relation === SECOND_PRINT_RELATION) &&
+							(presets === undefined ||
+								presets.every((preset) => titles.includes(preset)))
 					);
 
 					// Opt-in for the compressing sets, as running costs a fresh context per
 					// run; the invariants run every script under the presets printing alone.
 					if (behavior.length > 0) {
-						it.each(behavior.map((one) => [JSON.stringify(one), one]))(
+						/** @type {[string, PrintOptionSet, FixtureEntry["runs"][number]][]} */
+						const programs = [];
+						for (const [index, one] of behavior.entries()) {
+							const title = titles[index];
+							for (const run of runs) {
+								programs.push([
+									run.given === "" ? title : `${title} given ${run.given}`,
+									one,
+									run
+								]);
+							}
+						}
+						it.each(programs)(
 							"runs as its source when printed %s",
-							(title, one) => {
-								const { code } = /** @type {{ code: string }} */ (
-									new SourceProcessor().process(
-										source,
-										printOptions(one).options
-									)
-								);
+							(title, one, { before, after }) => {
+								const set = JSON.stringify(one);
+								/**
+								 * @param {string} program the source or a print
+								 * @returns {string} its print under the set
+								 */
+								const print = (program) =>
+									/** @type {{ code: string }} */ (
+										new SourceProcessor().process(
+											program,
+											printOptions(one).options
+										)
+									).code;
 								/**
 								 * @param {string} program the source or its print
 								 * @returns {string} it between what the fixture runs around it
 								 */
 								const run = (program) =>
-									[around.before, program, around.after]
-										.filter(Boolean)
-										.join("\n");
-								const reports = behaviorDifference(
-									run(source),
-									run(code),
-									one.sourceType === "module" && syntax.runsModules()
-										? { module: true }
-										: {}
-								);
-								// A marked fixture that is never run would hold nothing; Bun runs no
-								// program that may make a promise, which Node.js runs instead.
-								if (reports === null && process.versions.bun !== undefined) {
-									return;
+									[before, program, after].filter(Boolean).join("\n");
+								const code = print(source);
+								const again = print(code);
+								/** @type {Report[]} */
+								const found = [];
+								for (const [relation, printed] of again === code
+									? [["behavior", code]]
+									: [
+											["behavior", code],
+											[SECOND_PRINT_RELATION, again]
+										]) {
+									const reports = behaviorDifference(
+										run(source),
+										run(printed),
+										one.sourceType === "module" && syntax.runsModules()
+											? { module: true }
+											: {}
+									);
+									// A marked fixture that is never run would hold nothing; Bun runs no
+									// program that may make a promise, which Node.js runs instead.
+									if (reports === null && process.versions.bun !== undefined) {
+										return;
+									}
+									expect(reports).not.toBeNull();
+									for (const report of /** @type {Report[]} */ (reports)) {
+										found.push({ ...report, relation });
+									}
 								}
-								expect(reports).not.toBeNull();
 								expect(
 									unexplained(
-										/** @type {Report[]} */ (reports).map((report) => ({
-											preset: title,
-											report
-										})),
-										marked,
+										found.map((report) => ({ preset: set, report })),
+										marked.filter(
+											({ presets }) =>
+												presets === undefined || presets.includes(set)
+										),
 										source
 									)
 								).toEqual([]);

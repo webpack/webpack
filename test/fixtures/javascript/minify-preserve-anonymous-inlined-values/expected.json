@@ -14,5 +14,13 @@
 			"default"
 		],
 		"why": "known bug: a second compressing pass folds the object property reads left by argument substitution"
+	},
+	{
+		"relation": "behavior again",
+		"contains": "… prefix value kept direct Original DirectClass DirectClass\n      -> … prefix value value kept direct Original DirectClass DirectClass",
+		"presets": [
+			"{\"mode\":\"minify\",\"compress\":{\"keep_fnames\":true,\"keep_classnames\":true,\"keep_fargs\":true,\"pure_getters\":false,\"pure_conversions\":false},\"mangle\":false,\"toplevel\":true,\"keep_fnames\":true,\"keep_classnames\":true}"
+		],
+		"why": "known bug: with `keep_fnames`, printing the print again binds an anonymous function to a variable, which names it."
 	}
 ]

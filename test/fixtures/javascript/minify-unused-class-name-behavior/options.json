@@ -1,9 +1,20 @@
 [
 	{
 		"mode": "minify",
-		"compress": { "defaults": true, "toplevel": true },
+		"compress": {
+			"defaults": true,
+			"toplevel": true
+		},
 		"mangle": false,
 		"ecma": 2022,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
 		"behavior": true
 	}
 ]

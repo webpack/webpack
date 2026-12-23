@@ -60,3 +60,20 @@ import x from"y";label:for(const k of o)a?.[k];function f(z,y=1){return`t${z}`}
 import x from "y";
 label: for (const k of o) a?.[k]; function f(z, y = 1) { return `t${z}`; }
 ```
+
+## prints {"state":"run","visit":{"fixture":"readings"}}: visits
+
+```
+program: [null,3,"LabeledStatement",0,"module"]
+children: ["ImportDeclaration","LabeledStatement","FunctionDeclaration"]
+import: ["y",1]
+without the part: [null,-1,-1]
+member: [true,true,"ChainExpression"]
+within a loop, a function: [true,false]
+function: [[53,93],53,93,[3,0,3,40],"f"]
+without a name or value: ["",""]
+params z, w: ["Identifier",0]
+source between: ["function"]
+state: ["run"]
+state: ["run"]
+```

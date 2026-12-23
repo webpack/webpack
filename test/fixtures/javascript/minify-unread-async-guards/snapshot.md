@@ -176,3 +176,9 @@ const events = [];
 Promise.resolve().then(() => Promise.resolve()).then(() => console.log(events.join(",")));
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+const events=[];(async()=>await{then(e){events.push(`thenable`),e(1)}})().then(e=>events.push(e)),(async()=>{throw Error(`reject`)})().catch(e=>events.push(e.message)),(async(e=events.push(`default`))=>await 1)(),(async()=>await console.log(`call`))(),(async()=>42)().then(e=>events.push(e)),Promise.resolve().then(()=>Promise.resolve()).then(()=>console.log(events.join(`,`)));
+```

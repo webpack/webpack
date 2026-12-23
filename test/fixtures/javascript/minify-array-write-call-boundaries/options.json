@@ -10,5 +10,15 @@
     "mangle": false,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "passes": 10
+    },
+    "mangle": false,
+    "behavior": true,
+    "maxGzip": 192
   }
 ]
