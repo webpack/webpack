@@ -646,7 +646,7 @@ describe("CssSyntax — number boundaries after a digit and hyphen", () => {
 		expect(wouldFuseTokens(one, ".5", "0-1")).toBe(true);
 		expect(wouldFuseTokens(one, "-2", "0-1")).toBe(false);
 		expect(wouldFuseTokens(minus, ".5px", "0+1-")).toBe(true);
-		expect(wouldFuseTokens(minus, ".5px", "1e-5-")).toBe(false);
+		expect(wouldFuseTokens(minus, ".5px", "p0-1-")).toBe(false);
 		expect(wouldFuseTokens(one, ".5", `p0${"-1".repeat(5000)}`)).toBe(false);
 		expect(wouldFuseTokens(one, ".5", `0${"-1".repeat(5000)}`)).toBe(true);
 		expect(splitPrintedComponents("0-.5px")).toEqual(["0", "-.5px"]);
