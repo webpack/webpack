@@ -22214,32 +22214,6 @@ declare interface KeptComment {
 }
 
 /**
- * A minify's read of its source, which `tree: true` keeps for a later print.
- */
-declare interface KeptRead {
-	/**
-	 * what the parse wrote
-	 */
-	parsed: {
-		tree: JavascriptSyntaxTree;
-		program: number;
-		tables: TokenTables;
-		read: null | TreeTokens;
-		module: boolean;
-	};
-
-	/**
-	 * where only comments before its first token print, that token
-	 */
-	leadingToken: number;
-
-	/**
-	 * the source it was read from, a wrapper included
-	 */
-	text: string;
-}
-
-/**
  * A whole parsed tree `process` kept for `tree: true`, which a later `process`
  * walks or prints in place of the source; its caller releases it.
  */
@@ -25503,59 +25477,6 @@ declare interface MinChunkSizePluginOptions {
 }
 
 /**
- * A label: a statement's, its `break`s and `continue`s naming it too.
- */
-declare abstract class MinifierLabel {
-	name: string;
-	mangledName: null | string;
-	parent: null | MinifierLabel;
-	counter: number;
-}
-
-/**
- * A scope as the minifier reads it: the printer's, which opens one for every block
- * and loop, besides what it names in.
- */
-declare abstract class MinifierScope extends Scope {
-	node: number;
-	enclosed: MinifierVariable[];
-	cname: number;
-	usesEval: boolean;
-	usesWith: boolean;
-	withNames: null | Set<string>;
-	functionName: null | MinifierVariable;
-	parameterStart: number;
-	parameterEnd: number;
-	strict: boolean;
-	inPlace: boolean;
-
-	/**
-	 * `pinned`.
-	 */
-	isPinned(): boolean;
-	pinsName(name: string): boolean;
-}
-
-/**
- * One name declared in one scope, or a global: `SymbolDef`, less
- * what only the printer's compressor reads.
- */
-declare abstract class MinifierVariable extends Variable {
-	kind: number;
-	declarations: number;
-	global: boolean;
-	undeclared: boolean;
-	export: number;
-	mangledName: null | string;
-	referenceCount: number;
-	referencedInClosure: boolean;
-	written: boolean;
-	writes: number;
-	unreachedWrites: number;
-	writtenInClosure: boolean;
-}
-
-/**
  * What a source is minified with. The keys the minifier reads are named; the
  * rest are open, so an option a caller passes through is not refused here.
  */
@@ -28200,14 +28121,6 @@ declare interface NodePathReads<TNode, TValue> {
 	 */
 	children: (n?: TNode) => TNode[];
 }
-type NodePrintOptions = Omit<JavascriptProcessOptions, "compress"> & {
-	parsed?: ParsedTree;
-	leading?: { tables: TokenTables; token: number };
-	inlinesNames?: boolean;
-	names?: null | TreeNames;
-	compress?: null | Partial<CompressOptions>;
-	mapsFrom?: { offset: number; trailing: number };
-};
 
 /**
  * A language node printer, fired for one node once all its visitors have run and
@@ -31662,36 +31575,6 @@ declare interface ParsedIdentifier {
 	 */
 	internal: boolean;
 }
-
-/**
- * A source `parse.parseTree` read for the tree printer.
- */
-declare interface ParsedTree {
-	/**
-	 * the tree
-	 */
-	tree: JavascriptSyntaxTree;
-
-	/**
-	 * its program
-	 */
-	program: number;
-
-	/**
-	 * what its tokens' numbers are read through
-	 */
-	tables: TokenTables;
-
-	/**
-	 * its nodes' tokens, null where nothing printing it reads them
-	 */
-	read: null | TreeTokens;
-
-	/**
-	 * whether it imports or exports
-	 */
-	module: boolean;
-}
 declare class Parser<TModule extends NormalModule = NormalModule> {
 	constructor();
 
@@ -32360,18 +32243,6 @@ declare class PrefixSource extends Source {
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
 }
-
-/**
- * the tree, its program, the text it was read from, the print options, the nodes printed inside their parents and what to run once it is printed
- */
-declare interface PreparedMinify {
-	tree: JavascriptSyntaxTree;
-	program: number;
-	text: string;
-	options: NodePrintOptions;
-	inlined?: Uint8Array;
-	finish?: () => void;
-}
 type PreprocessedAsset = Asset & {
 	type: string;
 	related?: PreprocessedAsset[];
@@ -33018,36 +32889,6 @@ declare interface PropertyMangleOptions {
 	 * whether only names marked for mangling are mangled
 	 */
 	onlyAnnotated: boolean;
-}
-
-/**
- * What property mangling asks of its options, as both of its walks read it.
- */
-declare interface PropertyNames {
-	/**
-	 * records a name a walk finds, before any is renamed
-	 */
-	add: (name: string) => void;
-
-	/**
-	 * the name a property is renamed to, itself where kept
-	 */
-	mangle: (name: string) => string;
-
-	/**
-	 * whether a name written quoted is kept
-	 */
-	keepQuoted: boolean;
-
-	/**
-	 * whether a name read off an undeclared global is found too
-	 */
-	undeclared: boolean;
-
-	/**
-	 * the identifier source it names from
-	 */
-	identifiers: { get: (index: number) => string };
 }
 declare class ProvidePlugin {
 	/**
@@ -40490,148 +40331,6 @@ declare interface TokenRead {
 }
 
 /**
- * The tokens and comments of one parse, a token read by its index past
- * `base`, a list of comments and a comment by numbers of their own.
- */
-declare interface TokenTable {
-	/**
-	 * the number of its first token
-	 */
-	base: number;
-
-	/**
-	 * the list of the comments before or after a token, 0 for the one empty list
-	 */
-	commentsOf: (index: number, after: boolean) => number;
-
-	/**
-	 * binds a list onto a token, as a parenthesis does
-	 */
-	bindComments: (index: number, after: boolean, list: number) => void;
-
-	/**
-	 * a list's comments, in order
-	 */
-	members: (list: number) => number[];
-
-	/**
-	 * makes a list of its own, however empty
-	 */
-	newList: (comments: number[]) => number;
-
-	/**
-	 * how many lists there are
-	 */
-	listCount: () => number;
-
-	/**
-	 * how many comments there are
-	 */
-	commentCount: () => number;
-
-	/**
-	 * its kind, as `COMMENT_TYPES` names it
-	 */
-	commentKind: (comment: number) => number;
-
-	/**
-	 * what it holds
-	 */
-	commentValue: (comment: number) => string;
-
-	/**
-	 * where it starts
-	 */
-	commentStart: (comment: number) => number;
-
-	/**
-	 * where it ends
-	 */
-	commentEnd: (comment: number) => number;
-
-	/**
-	 * its first four source characters
-	 */
-	commentPrefix: (comment: number) => string;
-
-	/**
-	 * whether a line break comes before it
-	 */
-	commentBreaks: (comment: number) => boolean;
-
-	/**
-	 * whether a line break comes between a block comment and the next token
-	 */
-	commentBreaksAfter: (comment: number) => boolean;
-
-	/**
-	 * records whether one does
-	 */
-	setCommentBreaks: (comment: number, broke: boolean) => void;
-
-	/**
-	 * it as a `comments` callback is handed it
-	 */
-	commentObject: (comment: number) => KeptComment;
-
-	/**
-	 * whether a line break comes before a token
-	 */
-	tokenBreaks: (index: number) => boolean;
-
-	/**
-	 * records whether one does
-	 */
-	setTokenBreaks: (index: number, broke: boolean) => void;
-
-	/**
-	 * whether a token is a `(`
-	 */
-	opensParenthesis: (index: number) => boolean;
-
-	/**
-	 * where a token sits
-	 */
-	tokenPlace: (index: number) => {
-		file?: string;
-		line: number;
-		col: number;
-		pos: number;
-	};
-
-	/**
-	 * each gap holding comments, and its list
-	 */
-	forEachCommentGap: (callback: (gap: number, list: number) => void) => void;
-
-	/**
-	 * by token, whether a comment is read before it (1) or after it (2)
-	 */
-	commentFlags: () => Uint8Array;
-
-	/**
-	 * 0 where `test` keeps none, 1 where only those before the first token, 2 where more
-	 */
-	keptComments: (test: (comment: number) => boolean) => number;
-}
-
-/**
- * The tokens of the parse a tree was read from. Its nodes hold their tokens'
- * numbers, which this answers for; a token handed in whole answers for itself.
- */
-declare abstract class TokenTables {
-	last?: TokenTable;
-	lastBase: number;
-	add(table: TokenTable): void;
-	tableOf(number: number): undefined | TokenTable;
-	commentsOf(
-		token: undefined | null | number,
-		after: boolean
-	): undefined | number;
-	members(list?: number): number[];
-}
-
-/**
  * A token's kind, carrying what the parser needs to know about it without
  * re-inspecting the source: whether an expression may follow, its binary
  * precedence, and how it updates the tokenizer's context.
@@ -40694,119 +40393,7 @@ declare abstract class TransferResult<T> {
 	readonly transferList: ReadonlyArray<ArrayBuffer>;
 	readonly "webpack.worker.transfer": 1;
 }
-type TreeDefinition = null | MinifierLabel | MinifierVariable;
-
-/**
- * What mangling gave a source `parse.parseTree` read, for the tree printer.
- */
-declare interface TreeNames {
-	/**
-	 * each name's definition, by its node
-	 */
-	definitions: TreeDefinition[];
-
-	/**
-	 * each private name's new name, null for none renamed
-	 */
-	privateNames: null | Map<string, string>;
-
-	/**
-	 * for the one pass, the declarators whose name no read reads any more
-	 */
-	aliases: null | number[];
-
-	/**
-	 * for the one pass, each declarator of a function read once and that read, in pairs
-	 */
-	movedFunctions: null | number[];
-
-	/**
-	 * for the one pass, the other read of a moved function, setting a name nothing reads, which prints `void 0`
-	 */
-	deadFunctionReads: null | number[];
-
-	/**
-	 * the moved function nodes retaining invocation frames and any live self binding
-	 */
-	selfMovedFunctions: null | number[];
-
-	/**
-	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints, how many reads of each go and which script globals keep their names
-	 */
-	nameDefinitions:
-		| null
-		| ((
-				unprinted: null | Set<MinifierVariable>,
-				readsGone: null | Map<TreeDefinition, number>,
-				keptGlobals: null | Set<string>,
-				placements?: null | Map<MinifierVariable, MinifierScope>,
-				absent?: null | Uint8Array,
-				absenceMask?: number,
-				captureBarriers?: null | Set<MinifierScope>
-		  ) => void);
-
-	/**
-	 * for the one pass, the names property mangling gives, null where properties keep theirs
-	 */
-	properties: null | PropertyNames;
-
-	/**
-	 * for the one pass, the string literals renamed as property names
-	 */
-	propertyStrings: null | Set<number>;
-
-	/**
-	 * the names mangling must not give, which an edit that sets a name adds to
-	 */
-	reserved: null | Set<string>;
-
-	/**
-	 * whether script bindings or a name cache need global property reads
-	 */
-	needsGlobalNames: boolean;
-
-	/**
-	 * whether mangling renames the definitions, false where every name prints as written
-	 */
-	renames?: boolean;
-
-	/**
-	 * applies committed const-to-let keyword differences before naming
-	 */
-	countConstLets?: null | ((count: number) => void);
-}
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
-
-/**
- * Where each node of a `SyntaxTree` starts and ends among its parse's tokens,
- * and what the tree conversion makes of it, by node.
- */
-declare interface TreeTokens {
-	/**
-	 * each node's first token's number, 0 for none
-	 */
-	starts: Int32Array;
-
-	/**
-	 * each node's last token's number, 0 for none
-	 */
-	ends: Int32Array;
-
-	/**
-	 * each node's `NodeType`, as the original's conversion types it
-	 */
-	types: Uint8Array;
-
-	/**
-	 * each node's `MARK_` bits
-	 */
-	marks: Uint8Array;
-
-	/**
-	 * the number of the source's first token
-	 */
-	first: number;
-}
 type TreeTypeCode<T extends string> = number & { readonly treeType?: T };
 type TreeValue =
 	| null
@@ -44919,6 +44506,11 @@ declare namespace exports {
 				) => boolean;
 				export let isNewLine: (code: number) => boolean;
 				export let isWalkingSyntaxTree: () => boolean;
+				export let keepSource: (
+					input: string,
+					sourceType?: "commonjs" | "event-handler" | "module" | "script"
+				) => { release: () => void };
+				export let keptSource: (handle: { release: () => void }) => string;
 				export let keywordTypes: Record<string, TokenType>;
 				export let lazyObjectOfSource: (
 					source: LazySource,
@@ -45160,6 +44752,18 @@ declare namespace exports {
 					export let starstar: TokenType;
 					export let coalesce: TokenType;
 				}
+				export let walkRead: (
+					read: () => {
+						tree: JavascriptSyntaxTree;
+						program: number;
+						text: string;
+						inlined?: Uint8Array;
+					},
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
+					options: JavascriptProcessOptions,
+					path?: JavascriptSyntaxPath
+				) => void;
 				export let walkSyntaxTree: (
 					tree: JavascriptSyntaxTree,
 					program: number,
@@ -45204,7 +44808,13 @@ declare namespace exports {
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let prepareMinify: prepareMinify;
+				export let minifyRun: (
+					text: string,
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: PrintContext<JavascriptSyntaxPath, number>,
+					options: JavascriptProcessOptions,
+					path?: JavascriptSyntaxPath
+				) => void;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
@@ -46886,18 +46496,6 @@ declare interface parseProgram {
 		pos?: number,
 		options?: JavascriptParseOptions
 	): undefined | number;
-}
-declare interface prepareMinify {
-	/**
-	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
-	 * minifies, its options read and the text wrapped by `readMinifyOptions`.
-	 */
-	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
-	(
-		text: string,
-		options: JavascriptProcessOptions,
-		kept?: KeptRead
-	): PreparedMinify;
 }
 
 /**
