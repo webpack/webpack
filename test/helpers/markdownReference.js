@@ -17,6 +17,7 @@ const {
 	semanticTree
 } = require("./markdownCommonmark");
 const { mdastFirstDiff } = require("./markdownMdast");
+const { requireEsmPackage } = require("./requireEsmPackage");
 
 /** @type {Set<string>} */
 const independentInputs = new Set();
@@ -83,7 +84,7 @@ const normalizeHtml = (html) => {
 	const normalized = html.replace(/\r\n?/g, "\n");
 	if (!normalized.endsWith("\n")) return normalized;
 
-	const fragment = require("parse5").parseFragment(normalized);
+	const fragment = requireEsmPackage("parse5").parseFragment(normalized);
 
 	const last = fragment.childNodes[fragment.childNodes.length - 1];
 	return last !== undefined &&
@@ -119,7 +120,7 @@ const loadMarkdownReference = async () => {
 		import("mdast-util-gfm"),
 		import("micromark-extension-frontmatter"),
 		import("mdast-util-frontmatter"),
-		Promise.resolve(require("parse5")),
+		Promise.resolve(requireEsmPackage("parse5")),
 		import("micromark-extension-gfm-autolink-literal"),
 		import("micromark-extension-gfm-strikethrough"),
 		import("micromark-extension-gfm-table"),

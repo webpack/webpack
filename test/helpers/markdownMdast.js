@@ -11,8 +11,6 @@
  * Used by round-trip tests and tooling/compare-markdown-mdast.js.
  */
 
-const { decodeHTMLStrict } = require("entities");
-
 const {
 	A,
 	Field,
@@ -23,6 +21,9 @@ const {
 	parseMarkdown,
 	referenceTypeOf
 } = require("../../lib/markdown/syntax").parser;
+const { requireEsmPackage } = require("./requireEsmPackage");
+
+const { decodeHTMLStrict } = requireEsmPackage("entities");
 
 /** @import { Nodes as ReferenceNode } from "mdast" */
 /** @import { JsonValue } from "../../lib/fs/fs.js" */

@@ -5,9 +5,12 @@
 
 "use strict";
 
-const fc = require("fast-check");
 const { addFuzzReports, codeBlock, crashName } = require("./fuzzFindings");
+const { runProperty } = require("./fuzzProperty");
+const { requireEsmPackage } = require("./requireEsmPackage");
 const { invariantFindings } = require("./syntaxInvariants");
+
+const fc = requireEsmPackage("fast-check");
 
 /** @import { FuzzReport } from "./fuzzFindings.js" */
 /** @import { InvariantFinding, SyntaxInvariants } from "./syntaxInvariants/index.js" */
@@ -195,9 +198,9 @@ const fuzzReport = (syntax, source, error, seed) => {
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {readonly string[]} pieces what a source is joined from
  * @param {FuzzOptions=} options the known findings and source length
- * @returns {void}
+ * @returns {Promise<void>} once every report is written
  */
-const fuzzSyntax = (syntax, pieces, options = {}) => {
+const fuzzSyntax = async (syntax, pieces, options = {}) => {
 	const { known = [], maxLength = 32 } = options;
 	const seed = numberFrom(process.env.FUZZ_SEED, SEED);
 	const numRuns = numberFrom(process.env.FUZZ_RUNS, RUNS);
@@ -209,7 +212,7 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 	/** @type {FuzzReport[]} */
 	const reports = [];
 	while (reports.length < most) {
-		const details = fc.check(
+		const details = await runProperty(
 			fc.property(
 				fc
 					.array(fc.constantFrom(...pieces), { maxLength, size })

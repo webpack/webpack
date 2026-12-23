@@ -14,6 +14,7 @@ const {
 	independentTree,
 	parseCommonmark
 } = require("../../helpers/markdownCommonmark");
+const { requireEsmPackage } = require("../../helpers/requireEsmPackage");
 
 /** @import { MdastNode } from "../../helpers/markdownMdast.js" */
 /** @import { Node as CommonmarkNode } from "commonmark" */
@@ -66,7 +67,7 @@ const htmlCodeValues = (html) => {
 			for (const child of node.childNodes) visit(child, tag);
 		}
 	};
-	visit(require("parse5").parseFragment(html), "");
+	visit(requireEsmPackage("parse5").parseFragment(html), "");
 	return values;
 };
 
@@ -592,7 +593,7 @@ const linkValues = (html) => {
 			});
 		if ("childNodes" in node) node.childNodes.forEach(visit);
 	};
-	visit(require("parse5").parseFragment(html));
+	visit(requireEsmPackage("parse5").parseFragment(html));
 	return links;
 };
 
