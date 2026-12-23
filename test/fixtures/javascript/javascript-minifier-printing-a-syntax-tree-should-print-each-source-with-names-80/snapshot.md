@@ -70,7 +70,7 @@ x=class{},x=class extends B{},x=class{}.name;export default class A{}
 
 ```
 /* p */
-x=class{},x=class extends B{},x=class{}.name
+x=class{},x=class extends B{},x=(class{}).name
 export default class s{}
 ```
 

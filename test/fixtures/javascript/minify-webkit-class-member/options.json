@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"format": { "webkit": true },
+		"behavior": true
+	}
+]

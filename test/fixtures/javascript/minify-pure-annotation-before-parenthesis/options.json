@@ -1,0 +1,21 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "pure_getters": true },
+		"mangle": {},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"format": { "preserve_annotations": true },
+		"behavior": true
+	}
+]
