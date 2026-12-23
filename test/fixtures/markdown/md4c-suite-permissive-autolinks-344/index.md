@@ -1,0 +1,11 @@
+https://example.org/a?x=%20?
+https://example.org/a?x=%20!
+https://example.org/a?x=%20.
+https://example.org/a?x=%20,
+https://example.org/a?x=%20:
+https://example.org/a?x=%20;
+https://example.org/a?x=%20*
+https://example.org/a?x=%20_
+https://example.org/a?x=%20~
+https://example.org/a?x=%20'
+https://example.org/a?x=%20"

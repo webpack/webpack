@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "slices",
+    "contains": "\"value\": \"<!--\\n\\n\"",
+    "why": "The quote alone ends the input, so its open HTML keeps the final line ending too."
+  }
+]

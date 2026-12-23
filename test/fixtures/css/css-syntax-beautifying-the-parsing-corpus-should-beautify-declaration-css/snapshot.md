@@ -160,7 +160,7 @@ div {
   prop: value, value;
   prop: value, value;
   prop: value, value;
-  prop: 100%100%;
+  prop: 100% 100%;
   prop: "string" "string";
   prop: #ccc#ccc;
   prop: url(img.png) url(img.png);

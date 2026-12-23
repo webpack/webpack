@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[1].children[2]: {\"type\":\"text\",\"value\":\"* qux\"} !== undefined",
+    "why": "Overlapping delimiter runs pair as the upstream suite and commonmark.js pair them; micromark pairs them otherwise."
+  }
+]

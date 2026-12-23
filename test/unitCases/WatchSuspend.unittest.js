@@ -188,8 +188,11 @@ describe("WatchSuspend", () => {
 						watching.resume();
 
 						onChange = () => {
+							// Under load the watcher may report file3 only after the resume, and
+							// a second build has it; a dropped change never gets one.
+							const output = fs.readFileSync(outputFile, "utf8");
+							if (!output.includes("'bar'")) return;
 							onChange = null;
-							expect(fs.readFileSync(outputFile, "utf8")).toContain("'bar'");
 							done();
 						};
 					}, 200);

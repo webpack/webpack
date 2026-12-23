@@ -1,0 +1,126 @@
+{
+  "repository": "https://github.com/syntax-tree/mdast-util-from-markdown",
+  "commit": "cf82baf3ab8d94e49dd1a478cd1be5eca0e76723",
+  "fixtures": [
+    {
+      "path": "test/fixtures/attention.md",
+      "fixture": "mdast-util-from-markdown-suite-attention",
+      "sha256": "07c6d8e832d95180bbd72f4919ece412811afcf26b1cc3898603a0ffd70596e1"
+    },
+    {
+      "path": "test/fixtures/autolink.md",
+      "fixture": "mdast-util-from-markdown-suite-autolink",
+      "sha256": "c6a23f7565e00ac82e9f0c5fa89b51d3e3483ad4d55094d2b101fdd6f9fc6178"
+    },
+    {
+      "path": "test/fixtures/blockquote.md",
+      "fixture": "mdast-util-from-markdown-suite-blockquote",
+      "sha256": "d1dde277bcbe485aa7d99c58227beceae40407e6a82b05506305f7825bc70f51"
+    },
+    {
+      "path": "test/fixtures/character-escape.md",
+      "fixture": "mdast-util-from-markdown-suite-character-escape",
+      "sha256": "6040a87576cac9070e4632c1f96381b314ddbbba1a0ddb4b7305c111fb25d9c8"
+    },
+    {
+      "path": "test/fixtures/character-references-everywhere.md",
+      "fixture": "mdast-util-from-markdown-suite-character-references-everywhere",
+      "sha256": "31f43dfcede09eabf4e74df001ebbba5d80cffd57e1714236669e02f533dcb97"
+    },
+    {
+      "path": "test/fixtures/code-fenced.md",
+      "fixture": "mdast-util-from-markdown-suite-code-fenced",
+      "sha256": "f8608235cc09acb4a8489b7f36b8bb3d1988388a0a42b926ec41c2c1f8e61de8"
+    },
+    {
+      "path": "test/fixtures/code-indented.md",
+      "fixture": "mdast-util-from-markdown-suite-code-indented",
+      "sha256": "2752c8c5eec5d477c5f38bcde69c7895677badb5b0db3062c64ed18a548b63e2"
+    },
+    {
+      "path": "test/fixtures/definition.md",
+      "fixture": "mdast-util-from-markdown-suite-definition",
+      "sha256": "2bb17d3613d889c01bc6ad14611fc00769e2743b485648c1ca31e9b723c86a5c"
+    },
+    {
+      "path": "test/fixtures/hard-break-escape.md",
+      "fixture": "mdast-util-from-markdown-suite-hard-break-escape",
+      "sha256": "847cbace3fbc7f5eaa52a1fe2456010785e239cc6a082b58eede4b1bf7ebda91"
+    },
+    {
+      "path": "test/fixtures/hard-break-prefix.md",
+      "fixture": "mdast-util-from-markdown-suite-hard-break-prefix",
+      "sha256": "b56587c39b89eca345ec8bef7f7b2e9e62b410e59c08edd14bdf8635c60f7240"
+    },
+    {
+      "path": "test/fixtures/heading-atx.md",
+      "fixture": "mdast-util-from-markdown-suite-heading-atx",
+      "sha256": "b3f243eb8ae6ce3dd59b4089e05a1f3e86d8cf49b2ede4699f016492faa6019d"
+    },
+    {
+      "path": "test/fixtures/heading-setext.md",
+      "fixture": "mdast-util-from-markdown-suite-heading-setext",
+      "sha256": "a238d539da81802ed79c8200983483417cf00c730a78ca63cde6618e4eff5bea"
+    },
+    {
+      "path": "test/fixtures/html-flow.md",
+      "fixture": "mdast-util-from-markdown-suite-html-flow",
+      "sha256": "44f7856e54784e014b8756a63cc2dcd6fad066312aea4d8d4de5a42da1298092"
+    },
+    {
+      "path": "test/fixtures/html-text.md",
+      "fixture": "mdast-util-from-markdown-suite-html-text",
+      "sha256": "02ac95d03f8b3102bb722715770500067df719e1f171d0a54eb064ec926f0518"
+    },
+    {
+      "path": "test/fixtures/image-reference.md",
+      "fixture": "mdast-util-from-markdown-suite-image-reference",
+      "sha256": "765c1d58c2a9c179866405ceea2959e77be153998e6219e33cb45323abf72973"
+    },
+    {
+      "path": "test/fixtures/image-resource-eol.md",
+      "fixture": "mdast-util-from-markdown-suite-image-resource-eol",
+      "sha256": "4748c32fd7110c1e876c8fadc9bb307551b96f9c5738d1183e6d3c5fd22394f7"
+    },
+    {
+      "path": "test/fixtures/image-resource.md",
+      "fixture": "mdast-util-from-markdown-suite-image-resource",
+      "sha256": "4bbbb547605f151651999c32a38680170dd9b50b1ae6231ee997aa30d46a4dca"
+    },
+    {
+      "path": "test/fixtures/link-reference-with-phrasing.md",
+      "fixture": "mdast-util-from-markdown-suite-link-reference-with-phrasing",
+      "sha256": "1145c0e87f35c13920f88e8676067ea4130309a40d1143bd84d0d0ab1b52fcfb"
+    },
+    {
+      "path": "test/fixtures/link-reference.md",
+      "fixture": "mdast-util-from-markdown-suite-link-reference",
+      "sha256": "b2554d564c9c2276c4a8236594df74ef48a88ed1cf0aa1876fe2024eb4e9e03c"
+    },
+    {
+      "path": "test/fixtures/link-resource-eol.md",
+      "fixture": "mdast-util-from-markdown-suite-link-resource-eol",
+      "sha256": "66068974c03a78a23585717e50f61b9f1d069a5e9e53d6e91ae3729cb1fd8661"
+    },
+    {
+      "path": "test/fixtures/link-resource.md",
+      "fixture": "mdast-util-from-markdown-suite-link-resource",
+      "sha256": "5bfc895b765b8d1ff0e0fb980d892bfb070874dc2867a63e5f6d79b459967881"
+    },
+    {
+      "path": "test/fixtures/list.md",
+      "fixture": "mdast-util-from-markdown-suite-list",
+      "sha256": "583f1961e43be26931eb6598eebc1e703095926879ea1e0d7bf5a9a9cae7f158"
+    },
+    {
+      "path": "test/fixtures/paragraph.md",
+      "fixture": "mdast-util-from-markdown-suite-paragraph",
+      "sha256": "9e9c241997ee6ea668a4ba6e61c7ebb249c008760b8d32fa940b5a96e94340a4"
+    },
+    {
+      "path": "test/fixtures/thematic-break.md",
+      "fixture": "mdast-util-from-markdown-suite-thematic-break",
+      "sha256": "22543facffd3c03afaa851099021ec0ea67203a6a96087356ecb18c4e4889a72"
+    }
+  ]
+}

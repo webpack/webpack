@@ -32,7 +32,7 @@ Stylesheet[0,60]
 ```
 @layer base {
   .a {
-    margin: 0 0 0-15px;
+    margin: 0 0 0 -15px;
     padding: 0;
     list-style: none;
   }

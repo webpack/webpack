@@ -1,0 +1,3 @@
+    codeblock
+> [!note]
+> foo

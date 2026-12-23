@@ -23,8 +23,8 @@ Stylesheet[0,36]
 ```
 a {
   background-position:
-    0%0%,
-    100%100%;
+    0% 0%,
+    100% 100%;
 }
 
 ```

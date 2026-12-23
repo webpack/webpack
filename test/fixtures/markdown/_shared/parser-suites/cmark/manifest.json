@@ -1,0 +1,90 @@
+{
+  "repository": "https://github.com/commonmark/cmark",
+  "commit": "67e04302ad37a169f76fc2460ad54ccf6577f85f",
+  "fixtures": [
+    {
+      "path": "test/regression.txt",
+      "line": 17,
+      "fixture": "cmark-suite-regression-17",
+      "sha256": "f5ecdc49500e8356ffa09f8eeaa18e779c490ab57aa05c21907c668eeb66549e"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 38,
+      "fixture": "cmark-suite-regression-38",
+      "sha256": "53859c9ab1683a44f77d9a8359b9edcda7fad084bbf2f1fc4502522baa1f4873"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 71,
+      "fixture": "cmark-suite-regression-71",
+      "sha256": "dafbd6dd39681a29f3947940cec2a09c6dbfd417cd90822243bf4ededef46fcb"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 131,
+      "fixture": "cmark-suite-regression-131",
+      "sha256": "f4e12bfa2fb1c54a4672a872c4fb7344ac09c2752c09dd77080a2a55fddefa53"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 187,
+      "fixture": "cmark-suite-regression-187",
+      "sha256": "8a2d03bc27cbecd5894931aa7e2789d3353ccbd68f84b603fb0ffccc80e40f3c"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 213,
+      "fixture": "cmark-suite-regression-213",
+      "sha256": "1f6116e14b84bc32ceb171df897a3d50ccecf3a1332389b7b656e497868eaceb"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 235,
+      "fixture": "cmark-suite-regression-235",
+      "sha256": "150fd5ea6dddd99da87134a078a73771a39efcc4f7089e12295dbe33f9e19aa9"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 243,
+      "fixture": "cmark-suite-regression-243",
+      "sha256": "74cbee81abc6d9077f917e4f4e6aeba89dc0879ecdf8f2053894b2dfbba12680"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 313,
+      "fixture": "cmark-suite-regression-313",
+      "sha256": "469ff24209b71e0cd48e98183c657bae19aa65d12413794d1c414f2346cf658f"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 323,
+      "fixture": "cmark-suite-regression-323",
+      "sha256": "7cc331803a3604d3c5f9033908f73e7283f775aacba4f4e05c5eedd144ea4652"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 393,
+      "fixture": "cmark-suite-regression-393",
+      "sha256": "eea957404259522ef1ef6171b4fa0c74cd6230aa108caaec96ee4475ef790b30"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 178,
+      "fixture": "cmark-suite-regression-178",
+      "sha256": "83427b017780e227b15c08e890669efefc400efe6cc6a66a96facd78cf2b967b"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 381,
+      "fixture": "cmark-suite-regression-381",
+      "sha256": "0cb88e8975cf47124521c27ce3da7d85d5199cae214827f1e28405b00dd0a01f"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 306,
+      "fixture": "cmark-suite-regression-306",
+      "sha256": "5c7205265dacca0bbc974c41e669ab1b541efe82917d7fffd22d4570ce5c1a07"
+    }
+  ]
+}

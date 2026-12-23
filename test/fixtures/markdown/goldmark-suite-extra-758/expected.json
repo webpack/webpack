@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].type: \"html\" !== \"text\"",
+    "why": "A tag may close on the line after an unquoted attribute value, as in the upstream suite and cmark; micromark reads it as text."
+  }
+]

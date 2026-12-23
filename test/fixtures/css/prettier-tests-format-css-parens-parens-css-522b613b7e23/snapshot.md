@@ -1536,14 +1536,14 @@ a {
   prop32: func(8px/2);
   prop33: 5px + 8px/2px;
   prop34: func(+20px, +20px);
-  prop35: 1+1+1+1;
+  prop35: 1 +1 +1 +1;
   prop36: 1 + 1 + 1 + 1;
   prop37: 1 +1 1 +1;
   prop38: ++1;
   prop39: ++(1);
   prop40: --1;
   prop41: --(1);
-  prop42: 1px+1px+1px+1px;
+  prop42: 1px +1px +1px +1px;
   prop43: 1px + 1px + 1px + 1px;
   prop44: -1+-1 - (-1)+-1 -1+-(-1) - (-1)+-(-1);
   prop45: round(1.5) * 2 round(1.5) * 2 round(1.5) * 2 round(1.5) * 2;
@@ -1560,8 +1560,8 @@ a {
   prop72: 1-"test" 1 -"test" 1- "test" 1 - "test";
   prop73: calc(100% * 2px) calc(100% * 2px) calc(100% * 2px) calc(100% * 2px);
   prop74: calc(100% / 2px) calc(100% / 2px) calc(100% / 2px) calc(100% / 2px);
-  prop75: calc(100%+2px) calc(100% +2px) calc(100%+ 2px) calc(100% + 2px);
-  prop76: calc(100%-2px) calc(100% -2px) calc(100%- 2px) calc(100% - 2px);
+  prop75: calc(100% +2px) calc(100% +2px) calc(100%+ 2px) calc(100% + 2px);
+  prop76: calc(100% -2px) calc(100% -2px) calc(100%- 2px) calc(100% - 2px);
   prop77: calc(-5px);
   prop78: calc(+5px);
   prop79: calc(-100px + 100px);
