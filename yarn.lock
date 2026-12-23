@@ -8859,9 +8859,9 @@ pkijs@^3.3.3:
     tslib "^2.8.1"
 
 playwright-core@^1.63.0:
-  version "1.66.0"
-  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.66.0.tgz#ecaf760ace3fb26b085d7c8210b0e875eb1bd3b4"
-  integrity sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==
+  version "1.66.1"
+  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.66.1.tgz#4517860d083771a4db40385c87cdf79653671a97"
+  integrity sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==
 
 pluralize@^8.0.0:
   version "8.0.0"
