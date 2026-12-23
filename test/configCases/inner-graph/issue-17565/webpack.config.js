@@ -6,7 +6,7 @@ module.exports = createTestCases({
 	nothing: {
 		usedExports: [],
 		expect: {
-			"./test": ["A", "B", "C1", "C2"]
+			"./test": []
 		}
 	},
 	all: {

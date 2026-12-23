@@ -7,17 +7,7 @@ module.exports = createTestCases({
 		usedExports: [],
 		expect: {
 			"@effect-ts/tracing-utils": [],
-			"@effect-ts/system/Option": [
-				"extend",
-				"flatten",
-				"getLeft",
-				"getRight",
-				"isNone",
-				"map",
-				"map_",
-				"none",
-				"zip"
-			],
+			"@effect-ts/system/Option": ["map"],
 			"../Associative": [],
 			"../Either": [],
 			"../Function": [],
@@ -30,17 +20,7 @@ module.exports = createTestCases({
 		usedExports: ["if"],
 		expect: {
 			"@effect-ts/tracing-utils": [],
-			"@effect-ts/system/Option": [
-				"extend",
-				"flatten",
-				"getLeft",
-				"getRight",
-				"isNone",
-				"map",
-				"map_",
-				"none",
-				"zip"
-			],
+			"@effect-ts/system/Option": ["map"],
 			"../Associative": [],
 			"../Either": [],
 			"../Function": [],

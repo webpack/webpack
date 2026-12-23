@@ -12,6 +12,8 @@ import "./effect-getter-nested";
 import "./effect-getter-rest";
 import "./effect-iterator";
 import "./effect-switch-case";
+import "./effect-shadowed";
+import "./effect-defer";
 import "./pure";
 import { calls } from "./state";
 
@@ -30,7 +32,13 @@ it("should run what destructuring and switch cases evaluate", () => {
 		"getter",
 		"getter",
 		"iterator",
-		"switch case"
+		"switch case",
+		"getter",
+		"getter",
+		"getter",
+		"getter",
+		"deferred member",
+		"deferred pattern"
 	]);
 });
 
@@ -41,6 +49,9 @@ it("should keep a module that throws while evaluating", async () => {
 	await expect(
 		import(/* webpackMode: "eager" */ "./import-throws-in")
 	).rejects.toThrow(TypeError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-early")
+	).rejects.toThrow(ReferenceError);
 });
 
 it("should drop a module that evaluates nothing with an effect", () => {

@@ -1,4 +1,5 @@
 import { call } from "./state";
+import * as state from "./state";
 
 const key = "key";
 const {
@@ -16,3 +17,14 @@ switch (key) {
 	case /*#__PURE__*/ call("pure"):
 	default:
 }
+
+const largest = Math.max;
+const { floor, min: smallest = largest } = Math;
+const namespaceCall = state.call;
+const { config } = state;
+const copied = [...[1], call];
+const merged = { ...{ one: 1 } };
+const settings = { host: "localhost" };
+export const { host } = settings;
+export const values = ["value"],
+	[value1] = values;
