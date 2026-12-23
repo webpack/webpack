@@ -1,7 +1,7 @@
 # Module graph reuse in watch mode
 
 A watch rebuild keeps the previous build's module graph when only module
-source files changed. It rebuilds the changed modules, keeps the connections of
+source files changed or were removed. It rebuilds the changed modules, keeps the connections of
 every other module and runs the complete `seal`: chunks, optimizations and
 output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 
@@ -12,6 +12,9 @@ output are built again. There is no option; `lib/watch/Incremental.js` decides p
 - Resolves again the imports of the changed modules and their entries: a
   module factory may pick a target by reading those files. An importer that
   rebuilds resolves its own imports instead.
+- Never builds the module of a removed file: its importers and entries resolve
+  again, to another file or to the error a fresh build reports, and the module
+  is removed with the others no entry reaches.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
@@ -51,9 +54,9 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - A module this build built resolved imports, and no entry reaches it any more:
   a changed file stopped importing another changed file.
 
-- A file was removed, no file changed, a changed file isn't a module resource,
+- No file changed, a changed or removed file isn't a module resource,
   the changed files are unknown, or resolving a request of another module read
-  a changed file.
+  a changed or removed file.
 - A module factory marked a resolution uncacheable, so it resolves that
   request on every build.
 - The previous build had errors or child compilations, executed modules while
@@ -71,5 +74,5 @@ Each rebuild logs whether it reused the graph, and if not, why, under
 
 ```text
 LOG from webpack.Incremental
-    Rebuilding the module graph: a file was removed
+    Rebuilding the module graph: no file changed
 ```
