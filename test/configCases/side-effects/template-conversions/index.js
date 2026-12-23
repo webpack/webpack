@@ -1,4 +1,5 @@
 import "./pure-nullish";
+import "./pure-plugin-text";
 import "./effect-nullish-left";
 import "./effect-nullish-right";
 import "./effect-or";
@@ -14,6 +15,7 @@ it("should convert only the value a template can hold", () => {
 		.map((m) => m.name);
 	expect(names).toContain("./effect-nullish-left.js");
 	expect(names).not.toContain("./pure-nullish.js");
+	expect(names).not.toContain("./pure-plugin-text.js");
 });
 
 it("should look through a long chain of constants", () => {
