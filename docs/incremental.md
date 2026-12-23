@@ -10,8 +10,8 @@ output are built again. There is no option; `lib/watch/Incremental.js` decides p
 - Builds the changed modules at once, as a fresh build does; imports they add
   are resolved and built, imports they drop are disconnected.
 - Resolves again the imports of the changed modules and their entries: a
-  module factory may pick a target by reading those files. A changed importer
-  resolves its own imports as it rebuilds.
+  module factory may pick a target by reading those files. An importer that
+  rebuilds resolves its own imports instead.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
