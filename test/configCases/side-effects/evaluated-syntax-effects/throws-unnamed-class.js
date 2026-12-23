@@ -1,0 +1,3 @@
+const Unnamed = class {
+	[Unnamed]() {}
+};

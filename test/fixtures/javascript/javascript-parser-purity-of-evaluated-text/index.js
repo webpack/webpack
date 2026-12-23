@@ -1,0 +1,1 @@
+const list = [Math.max];
