@@ -49,3 +49,51 @@ if (test()) body();
 else fallback();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"conditionals":false,"sequences":false},"mangle":false}: code
+
+```
+prefix();if(test())body();else fallback();
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"conditionals":false,"sequences":true},"mangle":false}: code
+
+```
+if(prefix(),test())body();else fallback();
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"conditionals":false,"sequences":false},"mangle":false}: code
+
+```
+prefix();if(test())body();else fallback();
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"conditionals":false,"sequences":true},"mangle":false}: code
+
+```
+if(prefix(),test())body();else fallback();
+```
+
+## prints {"mode":"minify","sourceType":"commonjs","compress":{"conditionals":false,"sequences":false},"mangle":false}: code
+
+```
+prefix();if(test())body();else fallback();
+```
+
+## prints {"mode":"minify","sourceType":"commonjs","compress":{"conditionals":false,"sequences":true},"mangle":false}: code
+
+```
+prefix();if(test())body();else fallback();
+```
+
+## prints {"mode":"minify","sourceType":"event-handler","compress":{"conditionals":false,"sequences":false},"mangle":false}: code
+
+```
+prefix();if(test())body();else fallback()
+```
+
+## prints {"mode":"minify","sourceType":"event-handler","compress":{"conditionals":false,"sequences":true},"mangle":false}: code
+
+```
+prefix();if(test())body();else fallback()
+```

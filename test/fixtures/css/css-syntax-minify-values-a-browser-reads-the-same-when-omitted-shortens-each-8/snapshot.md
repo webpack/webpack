@@ -22,7 +22,7 @@ Stylesheet[0,33]
 ```
 a {
   background-position:
-    10%73%,
+    10% 73%,
     90%;
 }
 

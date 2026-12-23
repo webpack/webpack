@@ -10,7 +10,8 @@
 		},
 		"mangle": false,
 		"mode": "minify",
-		"behavior": true
+		"behavior": true,
+		"maxGzip": 75
 	},
 	{
 		"mode": "minify",

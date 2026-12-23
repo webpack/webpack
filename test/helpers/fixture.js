@@ -498,7 +498,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {PrintOptionSet[]} options the option sets it is printed under, beautifying and minifying with the defaults first
  * @property {PrintOptionSet[]} behavior those of them whose print runs against the source and must do what it does
  * @property {Map<PrintOptionSet, number>} gzipLimits the most gzip bytes the prints of those naming `maxGzip` may take
- * @property {{ before: string, after: string }} around what its `setup.js` and `invoke.js` run before and after either program
+ * @property {{ given: string, before: string, after: string }[]} runs one per entry of its `cases.json`, or a single one without: the entry as JSON, and what runs before and after either program, its globals and `setup.js`, then `invoke.js`
  * @property {ParseRun[]} parses the calls its `parse.json` asks for
  * @property {KnownDifference[]} expected what its `expected.json` lets it break, but for `scaling` and `BROWSER_RELATIONS`
  * @property {((n?: number) => string) | undefined} sized its `fixture.js` `source(n)`, where that declares the size it builds the input at
@@ -531,6 +531,27 @@ const readList = (file) =>
 const readText = (file) =>
 	fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
 
+/**
+ * @param {string} dir the fixture's directory
+ * @returns {FixtureEntry["runs"]} what runs around its programs, once per case
+ */
+const readRuns = (dir) => {
+	const before = readText(path.join(dir, "setup.js"));
+	const after = readText(path.join(dir, "invoke.js"));
+	const cases = /** @type {Record<string, JsonValue>[]} */ (
+		readList(path.join(dir, "cases.json"))
+	);
+	if (cases.length === 0) return [{ given: "", before, after }];
+	return cases.map((globals) => ({
+		given: JSON.stringify(globals),
+		before:
+			Object.keys(globals)
+				.map((name) => `var ${name} = ${JSON.stringify(globals[name])};\n`)
+				.join("") + before,
+		after
+	}));
+};
+
 // A `configCases/` path a README names in backticks, up to the closing one.
 const CONFIG_CASE_RE = /`(test\/configCases\/[^`]+)`/g;
 
@@ -560,7 +581,8 @@ const checkReadme = (dir) => {
  * runs, a CSS, HTML or SVG one also renders, and a mark in another language
  * throws, as does a `README.md` naming a missing `test/configCases/` path. A
  * JavaScript set's `"maxGzip"` (left out as well) limits its print's size. Its
- * `setup.js` runs before, and its `invoke.js` after, the source and its print.
+ * `setup.js` runs before, and its `invoke.js` after, the source and its print,
+ * once per entry of its `cases.json`, whose keys are globals of that run.
  * A print set names a renderer and a RegExp in JSON (see `printOptions`), and
  * `print`, `visit`, `minimizer` and `check` in one are read by `readPrint`;
  * `parse.json` lists `ParseRun`s, each read by `readRun`. A `fixture.js`
@@ -645,10 +667,7 @@ const fixtures = (lang) => {
 			options: [...options.values()],
 			behavior: [...behavior],
 			gzipLimits,
-			around: {
-				before: readText(path.join(dir, name, "setup.js")),
-				after: readText(path.join(dir, name, "invoke.js"))
-			},
+			runs: readRuns(path.join(dir, name)),
 			parses: /** @type {ParseRun[]} */ (
 				withRefs(readList(path.join(dir, name, "parse.json")), code, name)
 			),

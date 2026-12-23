@@ -3,6 +3,7 @@
 		"mode": "minify",
 		"compress": {},
 		"mangle": false,
-		"module": false
+		"module": false,
+		"behavior": true
 	}
 ]

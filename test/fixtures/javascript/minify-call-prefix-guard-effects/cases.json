@@ -1,0 +1,18 @@
+[
+	{
+		"branch": false,
+		"abrupt": false
+	},
+	{
+		"branch": false,
+		"abrupt": true
+	},
+	{
+		"branch": true,
+		"abrupt": false
+	},
+	{
+		"branch": true,
+		"abrupt": true
+	}
+]

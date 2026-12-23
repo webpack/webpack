@@ -1,0 +1,9 @@
+a{scale:1-1-1;margin:1%-2%+3px;inset:0-1px,1.5.5;width:calc(5%-1px);width:calc((1%-1) + 2px)}
+b{x:(1-1);y:[a 1-1];--x:1-1;--y:f(1-1);scale:var(--x,1-1-1);filter:progid:X(a=1-1)}
+c{x:1/**/2;x:f(1/*c*/-1);x:u+1-5}
+@supports (scale:1-1-1){a{b:c}}
+@supports (unicode-range:U+26-30,u+1-2){a{b:c}}
+@supports (unicode-range:U+26-30/*! c */){a{b:c}}
+@font-face{unicode-range:U+26-30,U+0-7F}
+@page :nth(2n+1){margin:0-1px}
+@foo 1-1{a:b}

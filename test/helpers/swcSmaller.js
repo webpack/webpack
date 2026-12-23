@@ -9,13 +9,8 @@
 /** @type {[string, string[]][]} */
 const SWC_SMALLER_BY_REASON = [
 	[
-		"swc prints two conditional effects before the script global assignments and separates the writes with semicolons; moving the effects into the same sequences saves 4 raw bytes but costs 3 gzip bytes",
-		["terser compress: conditionals/cond_7"]
-	],
-	[
 		"real-world code, where no one transform above accounts for half the gap: several cut opposite ways, or the rival restructures the program too far for a token diff to attribute",
 		[
-			"swc minifier: fixture/issues/arguments-canonical-index/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js",
@@ -48,7 +43,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/9148/input.js",
 			"terser compress: functions/issue_2630_3",
 			"terser compress: functions/issue_2630_4",
-			"terser compress: functions/issue_2737_1",
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/2011/actual/input.js",
@@ -58,17 +52,12 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/8173/input.js",
 			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
-			"swc minifier: fixture/next/46887/input.js",
-			"swc minifier: fixture/issues/7568/1/input.js"
+			"swc minifier: fixture/next/46887/input.js"
 		]
 	],
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
 		[]
-	],
-	[
-		"webpack drops the repeated-parameter call and its guarded write, but keeps the script variable declaration and read under the case's options",
-		["terser compress: functions/duplicate_argnames"]
 	],
 	[
 		"swc goes further than webpack on what terser's `collapse_vars` tests cover",
@@ -107,10 +96,6 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc moves the first immediate call into the namespace property write using a module binding; that change alone saves 11 raw bytes and leaves gzip at 139 bytes",
-		["swc minifier: fixture/reduced/1/input.js"]
-	],
-	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
 		[]
 	],
@@ -137,10 +122,7 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
 		[
-			"swc minifier: fixture/projects/jquery/2/input.js",
-			"swc minifier: fixture/projects/mootools/6/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/projects/backbone/19/input.js",
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
 			"swc minifier: fixture/issues/vercel/006/input.js"
 		]
@@ -148,18 +130,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",
 		[]
-	],
-	[
-		"a second pass moves the single-use helper call into the object spread after the surrounding module function has been simplified",
-		["swc minifier: fixture/next/outstatic/1/input.js"]
-	],
-	[
-		"a second pass collapses declarations into arithmetic after earlier dead stores and unused values go",
-		["terser compress: collapse_vars/collapse_vars_lvalues_drop_assign"]
-	],
-	[
-		"a second pass sees the reduced switch cases after the immediate-call placement decision, and still keeps more than swc",
-		["swc minifier: fixture/issues/8813/input.js"]
 	]
 ];
 

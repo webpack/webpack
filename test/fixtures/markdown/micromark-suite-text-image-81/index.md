@@ -1,0 +1,3 @@
+[bar]: /url
+
+![foo][bar]

@@ -1,18 +1,54 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "Name ranking uses the original source before compression, so remangling the compressed output chooses different local names without changing its other tokens."
-  },
-  {
-    "relation": "second pass",
-    "contains": "(0,f)(\"console.log(foo);\")}();",
-    "presets": [
-      "default"
-    ],
-    "why": "The first pass retains an indirect-call sequence while renaming a local callee. A second parse sees the resulting local identifier call and removes the redundant zero prefix."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Name ranking uses the original source before compression, so remangling the compressed output chooses different local names without changing its other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "(0,f)(\"console.log(foo);\")}();",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass retains an indirect-call sequence while renaming a local callee. A second parse sees the resulting local identifier call and removes the redundant zero prefix."
+	},
+	{
+		"relation": "behavior",
+		"contains": "threw <TypeError> (0 , foo) is not a function\n      -> threw <TypeError> o is not a function",
+		"presets": [
+			"{\"compress\":{\"passes\":2,\"ecma\":2020},\"mangle\":true,\"ecma\":2020,\"mode\":\"minify\"}"
+		],
+		"runtimes": [
+			"node",
+			"deno"
+		],
+		"why": "Mangling renames the undefined `foo` it calls, and the engine's message names it."
+	},
+	{
+		"relation": "behavior again",
+		"contains": "threw <TypeError> (0 , foo) is not a function\n      -> threw <TypeError> o is not a function",
+		"presets": [
+			"{\"compress\":{\"passes\":2,\"ecma\":2020},\"mangle\":true,\"ecma\":2020,\"mode\":\"minify\"}"
+		],
+		"runtimes": [
+			"node",
+			"deno"
+		],
+		"why": "Printed again, it still calls the undefined `foo` by its mangled name, which the engine's message names."
+	},
+	{
+		"relation": "behavior again",
+		"contains": "threw <TypeError> (0 , foo) is not a function\n      -> threw <TypeError> foo is not a function",
+		"presets": [
+			"{\"compress\":{\"passes\":2,\"ecma\":2020},\"mangle\":false,\"ecma\":2020,\"mode\":\"minify\"}"
+		],
+		"runtimes": [
+			"node",
+			"deno"
+		],
+		"why": "Printing the print again calls the undefined `foo` directly, which the engine's message spells otherwise."
+	}
 ]

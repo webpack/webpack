@@ -1,4 +1,4 @@
-it("should recover with a fresh graph", () => {
+it("should recover from errors", () => {
  if (WATCH_STEP === "1") {
   expect(() => require("./value")).toThrow(/Module parse failed/);
  } else if (WATCH_STEP === "4") {

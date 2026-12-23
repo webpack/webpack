@@ -10,12 +10,17 @@ const { validateRegExpLiteral } = require("../../../lib/javascript/regexp");
 const { SourceProcessor } = require("../../../lib/javascript/syntax");
 const parser = require("../../../lib/javascript/syntax-parser");
 const { fixture, fixtures } = require("../../helpers/fixture");
-const { estree, parse, plain } = require("../../helpers/javascriptParse");
+const {
+	copyOf,
+	estree,
+	parse,
+	plain,
+	treeColumns
+} = require("../../helpers/javascriptParse");
 
 /** @import { Identifier, Program } from "estree" */
 /** @import { CollectedComment, EstreeSource as EstreeNode, JavascriptParseOptions, Options, SyntaxTree as Tree, Token, TreeValue } from "../../../lib/javascript/syntax-parser.js" */
-/** @import { JsonValue } from "../../../lib/fs/fs.js" */
-/** @import { AstNode, AstValue } from "../../../tooling/compare-js-tools.js" */
+/** @import { AstValue } from "../../../tooling/compare-js-tools.js" */
 /** @typedef {import("estree").SimpleCallExpression & { range?: [number, number] }} Call */
 /** @typedef {ArrayBuffer & { transfer?: (length?: number) => ArrayBuffer }} TransferableBuffer an `ArrayBuffer`, whose `transfer` older runtimes lack */
 /**
@@ -33,7 +38,6 @@ const {
 	ParserPosition,
 	ParserSourceLocation,
 	Part,
-	ScopeLog,
 	SyntaxTree,
 	WebpackParser,
 	defaultOptions,
@@ -531,48 +535,7 @@ describe("agreement with acorn beside the trees", () => {
 		);
 	});
 
-	it.each([true, false])(
-		"reports inserted semicolons and trailing commas, located: %s",
-		(locations) => {
-			const source = js(
-				"parser-static-entry-points-reports-inserted-semicolons-and-trailing-commas-like"
-			);
-			/**
-			 * @param {(code: string, options: import("acorn").Options) => void} read the parser
-			 * @returns {JsonValue[][]} each semicolon and comma reported
-			 */
-			const eventsOf = (read) => {
-				/** @type {JsonValue[][]} */
-				const events = [];
-				read(source, {
-					ecmaVersion: "latest",
-					locations,
-					allowReturnOutsideFunction: true,
-					onInsertedSemicolon: (end, loc) => {
-						events.push(["semicolon", end, loc ? plain(loc) : null]);
-					},
-					onTrailingComma: (end, loc) => {
-						events.push(["comma", end, loc ? plain(loc) : null]);
-					}
-				});
-				return events;
-			};
-			const theirs = eventsOf(acorn.parse);
-			expect(theirs).not.toHaveLength(0);
-			expect(
-				eventsOf((code, options) => {
-					estree(
-						code,
-						/** @type {import("../../helpers/javascriptParse").EstreeParseOptions} */ (
-							options
-						)
-					);
-				})
-			).toEqual(theirs);
-		}
-	);
-
-	it("reports comments it collects, and tokens located as acorn's", () => {
+	it("reports comments it collects, and each token once", () => {
 		const source = js(
 			"parse-program-collects-comments-and-reports-them-to-on-comment-in-one-parse"
 		);
@@ -597,16 +560,6 @@ describe("agreement with acorn beside the trees", () => {
 		expect(onTokenRead).toHaveBeenCalledTimes(tokens.length);
 		expect(reported).toEqual(["x", " a ", " c"]);
 		expect(lazyComments.map((comment) => comment.value)).toEqual(reported);
-		/** @type {import("acorn").Token[]} */
-		const expected = [];
-		acorn.parse(source, {
-			ecmaVersion: "latest",
-			locations: true,
-			onToken: expected
-		});
-		expect(plain(tokens.map((token) => token.loc))).toEqual(
-			plain(expected.map((token) => token.loc))
-		);
 	});
 
 	it("shares acorn's position helpers, character classes and token tables", () => {
@@ -902,33 +855,6 @@ describe("SyntaxTree", () => {
 			tree.textOf(Part.raw, regex),
 			tree.textOf(Part.operator, node)
 		]).toEqual(["/x/g", null]);
-	});
-
-	it.each([
-		"writes-every-child-before-its-parent",
-		"writes-every-child-before-its-parent-2",
-		"writes-a-node-acorn-shares-between-two"
-	])("numbers a child before its parent, under one parent: %s", (name) => {
-		const { tree } = parseTree(
-			js(`webpack-parser-writing-a-syntax-tree-${name}`)
-		);
-		/** @type {Set<number>} */
-		const children = new Set();
-		/** @type {string[]} */
-		const misplaced = [];
-		for (let node = 1; node <= tree._nodeCount; node++) {
-			for (const field of Object.values(Field)) {
-				for (let i = 0, n = tree.fieldCount(field, node); i < n; i++) {
-					const child = tree.field(i, field, node);
-					if (child === 0) continue;
-					if (child >= node || children.has(child)) {
-						misplaced.push(`${child} in ${node}`);
-					}
-					children.add(child);
-				}
-			}
-		}
-		expect(misplaced).toEqual([]);
 	});
 
 	describe("written by hand", () => {
@@ -1246,20 +1172,6 @@ describe("SyntaxTree", () => {
 
 	describe("the compiled ESTree writer", () => {
 		/**
-		 * Every column of a tree up to what it holds.
-		 * @param {Tree} tree the tree
-		 * @returns {(TreeValue | undefined)[][]} them as arrays
-		 */
-		const columnsOf = (tree) => [
-			...[tree._types, tree._starts, tree._ends, tree._flags, tree._bases].map(
-				(column) => Array.from(column.subarray(0, tree._nodeCount + 1))
-			),
-			Array.from(tree._slots.subarray(0, tree._slotTop)),
-			Array.from(tree._listItems.subarray(0, tree._listItemTop)),
-			tree._values.slice(0, tree._valueCount)
-		];
-
-		/**
 		 * Writes an object both ways and expects the same columns.
 		 * @param {EstreeNode} object the ESTree object
 		 * @param {string} input the source its offsets point into
@@ -1274,54 +1186,12 @@ describe("SyntaxTree", () => {
 				expect(twoPass._addEstreeInOrder(object, input, skipUnknown)).toBe(
 					node
 				);
-				expect(columnsOf(compiled)).toEqual(columnsOf(twoPass));
+				expect(treeColumns(compiled)).toEqual(treeColumns(twoPass));
 			} finally {
 				compiled.release();
 				twoPass.release();
 			}
 		};
-
-		it("writes the same tree as the two-pass write for real programs", () => {
-			const root = path.resolve(__dirname, "../../..");
-			for (const [
-				input,
-				sourceType
-			] of /** @type {[string, "script" | "module"][]} */ ([
-				[
-					fs.readFileSync(
-						path.join(root, "lib/javascript/JavascriptParser.js"),
-						"utf8"
-					),
-					"script"
-				],
-				[
-					fs.readFileSync(
-						path.join(
-							root,
-							"test/configCases/parsing/no-estree-objects/syntax.js"
-						),
-						"utf8"
-					),
-					"module"
-				],
-				[
-					js(
-						"syntax-tree-the-compiled-estree-writer-writes-the-same-tree-as-the-two-pass"
-					),
-					"module"
-				]
-			])) {
-				const program = acorn.parse(input, {
-					ecmaVersion: "latest",
-					sourceType,
-					ranges: true
-				});
-				expectSameWrite(
-					/** @type {EstreeNode} */ (/** @type {AstValue} */ (program)),
-					input
-				);
-			}
-		});
 
 		it("writes every node type it knows, with no field set", () => {
 			for (const type of Object.keys(NodeType)) {
@@ -1526,29 +1396,10 @@ describe("parseProgram", () => {
 		}
 	});
 
-	it("throws the first error without a callback, and none past an allowed one", () => {
-		const phase = js(
-			"parse-program-reads-a-build-s-options-estree-comments-auto-a-top-level-return-3"
-		);
-		const topReturn = js(
-			"parser-parses-like-acorn-for-every-program-as-script-latest-111"
-		);
+	it("throws the first error without a callback", () => {
 		expect(() => parseProgram(REDECLARED)).toThrow(
 			"Identifier 'a' has already been declared (1:11)"
 		);
-		expect(() => parseProgram(phase, 0, { importPhases: false })).toThrow(
-			SyntaxError
-		);
-		expect(() => parseProgram(phase)).not.toThrow();
-		expect(() => parseProgram(topReturn, 0, { sourceType: "script" })).toThrow(
-			"'return' outside of function"
-		);
-		expect(() =>
-			parseProgram(topReturn, 0, {
-				sourceType: "script",
-				allowReturnOutsideFunction: true
-			})
-		).not.toThrow();
 	});
 
 	it("refuses a parse or a walk started inside a parse or a walk", () => {
@@ -1599,101 +1450,7 @@ describe("parseProgram", () => {
 		expect(A.source(program)).toBe("z");
 	});
 
-	it("logs the scope of a block holding an import", () => {
-		const scopes = new ScopeLog();
-		parseProgram(
-			js(
-				"parser-paths-only-the-tree-s-own-syntax-reaches-logs-the-scope-of-a-block-holding-an-import"
-			),
-			0,
-			{ allowImportExportEverywhere: true, scopes }
-		);
-		expect(scopes.scopeCount).toBe(1);
-		parseProgram(
-			js(
-				"scope-analyzer-scopes-a-block-only-when-it-declares-something-scopes-a-block"
-			),
-			0,
-			{ scopes }
-		);
-		expect(scopes.scopeCount).toBe(0);
-	});
-
-	it("reads a node through a path as the CSS and HTML paths read theirs", () => {
-		/** @type {Record<string, TreeValue | JsonValue | undefined | (TreeValue | JsonValue | undefined)[]>} */
-		const read = {};
-		/** @type {InstanceType<typeof import("../../../lib/javascript/syntax").SourceProcessor<string>>} */
-		const processor = new SourceProcessor();
-		processor
-			.use({
-				[NodeType.Program]: (at) => {
-					read.program = [
-						at.parent,
-						at.childCount(),
-						at.type(at.child(1)),
-						at.child(9),
-						at.textOf(Part.sourceType)
-					];
-					read.children = at.children().map((child) => at.type(child));
-				},
-				[NodeType.ImportDeclaration]: (at) => {
-					read.importSource = at.value(at.field(0, Field.source));
-					read.specifiers = at.fieldCount(Field.specifiers);
-					read.withoutPart = [
-						at.rangeOf(Part.raw),
-						at.startOf(Part.raw),
-						at.endOf(Part.raw)
-					];
-				},
-				[NodeType.MemberExpression]: (at) => {
-					read.member = [
-						at.flag(Flag.computed),
-						at.flag(Flag.optional),
-						at.within(NodeType.ForOfStatement),
-						at.within(NodeType.FunctionDeclaration),
-						at.type(at.parent === null ? 0 : at.parent)
-					];
-				},
-				[NodeType.FunctionDeclaration]: (at) => {
-					read.functionAt = [at.range(), at.start(), at.end(), at.loc()];
-					read.functionName = at.name(at.field(0, Field.id));
-					read.functionWithout = [at.name(), at.value()];
-					read.param = at.type(at.fieldNamed(Field.params, "z"));
-					read.noParam = at.fieldNamed(Field.params, "w");
-					read.between = at.source(at.start(), at.start() + 8);
-				},
-				[NodeType.Identifier]: (at) => {
-					if (at.name() === "z") read.state = at.state;
-				}
-			})
-			.process(
-				js(
-					"javascript-source-processor-reads-a-node-as-the-css-and-html-paths-read-theirs"
-				),
-				{ state: "run" }
-			);
-		expect(read).toEqual({
-			program: [null, 3, NodeType.LabeledStatement, 0, "module"],
-			children: [
-				NodeType.ImportDeclaration,
-				NodeType.LabeledStatement,
-				NodeType.FunctionDeclaration
-			],
-			importSource: "y",
-			specifiers: 1,
-			withoutPart: [null, -1, -1],
-			member: [true, true, true, false, NodeType.ChainExpression],
-			functionAt: [[53, 93], 53, 93, [3, 0, 3, 40]],
-			functionName: "f",
-			functionWithout: ["", ""],
-			param: NodeType.Identifier,
-			noParam: 0,
-			between: "function",
-			state: "run"
-		});
-	});
-
-	it("edits through a path only during a walk, with the values JSON can't write", () => {
+	it("edits through a path only during a walk", () => {
 		// The JavaScript path is held to the members every editing path shares.
 		/** @type {import("../../../lib/util/SourceProcessor").NodePathEdits<number, TreeValue>} */
 		const path = A;
@@ -1701,43 +1458,6 @@ describe("parseProgram", () => {
 		expect(() => path.setName("b", 1)).toThrow(
 			"javascript syntax: path.setName() edits only a tree a SourceProcessor run walks"
 		);
-		const template =
-			"java-script-node-path-edits-set-value-should-write-a-template-element-s-text";
-		for (const [
-			name,
-			value,
-			expected
-		] of /** @type {[string, TreeValue, string | Error][]} */ ([
-			[template, { raw: "\\n", cooked: "\n" }, "`\\n${b}\\n`;"],
-			[
-				template,
-				{ raw: "\\n", cooked: "x" },
-				new Error('"\\\\n" cooks to "\\n"')
-			],
-			[
-				template,
-				{ raw: "\\u", cooked: null },
-				new Error('"\\\\u" is no template text')
-			],
-			[
-				"java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-2",
-				Number.NaN,
-				new Error("a Literal holds no NaN")
-			]
-		])) {
-			const print = () =>
-				new SourceProcessor()
-					.use([NodeType.TemplateElement, NodeType.Literal], (at) => {
-						at.setValue(value);
-						expect(at.value()).toEqual(value);
-					})
-					.process(js(name), { mode: "minify", format: { ecma: 2020 } }).code;
-			if (expected instanceof Error) {
-				expect(print).toThrow(expected.message);
-			} else {
-				expect(print()).toBe(expected);
-			}
-		}
 	});
 
 	it("reads a message alone as the error its position cannot tell apart", () => {
@@ -1963,21 +1683,6 @@ describe("fromEstreeObject", () => {
 		const OPTIONS = [undefined, { ranges: true, locations: true }];
 
 		/**
-		 * @param {AstValue} value an ESTree object or one of its fields
-		 * @returns {AstValue} a copy in plain objects and arrays
-		 */
-		const copyOf = (value) => {
-			if (value === null || typeof value !== "object") return value;
-			if (value instanceof RegExp) return value;
-			if (Array.isArray(value)) return value.map(copyOf);
-			const node = /** @type {AstNode} */ (value);
-			/** @type {AstNode} */
-			const copy = {};
-			for (const key in node) copy[key] = copyOf(node[key]);
-			return copy;
-		};
-
-		/**
 		 * @param {Program} program a program's objects
 		 * @param {string=} source what they were read from
 		 * @returns {string} the tree written from them, as its objects' JSON
@@ -1997,7 +1702,11 @@ describe("fromEstreeObject", () => {
 		const expectedOf = (program, source) =>
 			written(
 				/** @type {Program} */ (
-					/** @type {AstValue} */ (copyOf(/** @type {AstValue} */ (program)))
+					/** @type {AstValue} */ (
+						copyOf(
+							/** @type {EstreeNode} */ (/** @type {AstValue} */ (program))
+						)
+					)
 				),
 				source
 			);

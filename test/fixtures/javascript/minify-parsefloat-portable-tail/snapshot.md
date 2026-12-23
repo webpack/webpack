@@ -39,3 +39,27 @@ x=3.3333333333333335;
 ```
 x = parseFloat('3.333333333333333333333333')
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+x=3.3333333333333335;
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false}}: code
+
+```
+x=parseFloat("3.333333333333333333333333");
+```
+
+## prints {"mode":"minify","compress":{"defaults":false}}: code
+
+```
+x=parseFloat("3.333333333333333333333333");
+```
+
+## prints {"mode":"minify","compress":{"pristineGlobals":false}}: code
+
+```
+x=parseFloat("3.333333333333333333333333");
+```

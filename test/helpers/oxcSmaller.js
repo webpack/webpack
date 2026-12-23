@@ -12,12 +12,6 @@ const OXC_SMALLER_BY_REASON = [
 		"webpack keeps a parameter's typeof and strict null checks apart; a loose !=null comparison preserves their behavior for document.all and saves gzip here",
 		[]
 	],
-	[
-		"webpack keeps typeof for an uninitialized lexical read; both typeof x and a direct x read throw ReferenceError here, so the shorter strict comparison is safe",
-		[
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:145c5325"
-		]
-	],
 	["oxc removes the else after a returning branch inside a nested if", []],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
@@ -34,9 +28,7 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: issue-281/ref_scope",
 			"terser compress: dead-code/issue_2233_2",
 			"terser compress: dead-code/issue_2233_3",
-			"swc minifier: benches-full/three.js",
-			"swc minifier: fixture/projects/underscore/18/input.js",
-			"terser compress: transform/if_return"
+			"swc minifier: benches-full/three.js"
 		]
 	],
 	[

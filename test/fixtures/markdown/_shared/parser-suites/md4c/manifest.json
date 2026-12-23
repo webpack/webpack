@@ -1,0 +1,354 @@
+{
+  "repository": "https://github.com/mity/md4c",
+  "commit": "f9e5eb232b95b737373ae706648cb75bd259ed1a",
+  "fixtures": [
+    {
+      "path": "test/regressions.txt",
+      "line": 21,
+      "fixture": "md4c-suite-regressions-21",
+      "sha256": "a727b6a515b6ce4e018833c9640cba7bd277db9d77ab9db16a80b05870da6a73"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 97,
+      "fixture": "md4c-suite-regressions-97",
+      "sha256": "45a60799b36dcd3be1b427d2f230ca9dd2a013eb8c57e8d0b32547d5d638460f"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 140,
+      "fixture": "md4c-suite-regressions-140",
+      "sha256": "dbc3dc78dce51e99c8da78003d2ee0a309d5b20495056c458f5cb7c2c02fc7b8"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 164,
+      "fixture": "md4c-suite-regressions-164",
+      "sha256": "c724494bf0d35b26fc19fc537b1fd3f735766eb8bd7b6e849573ea9ed89bf1b7"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 182,
+      "fixture": "md4c-suite-regressions-182",
+      "sha256": "dc8ccd874256820a2b26ec36436b1c4e7737f30a6b33429776d1716baf7a7d39"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 218,
+      "fixture": "md4c-suite-regressions-218",
+      "sha256": "450dea887ba53916dad3b06b79162887f4879079fa3ebf291ce10cbcb63143b4"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 227,
+      "fixture": "md4c-suite-regressions-227",
+      "sha256": "293d77bbe6fe4362bf8c57cbae096a002412c04414cbe389308b5f5ab02a4a62"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 244,
+      "fixture": "md4c-suite-regressions-244",
+      "sha256": "38d27e24cae7bdf19aae21dcd8e92e55d322d0e12ae4e2e4414519c241db6db5"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 294,
+      "fixture": "md4c-suite-regressions-294",
+      "sha256": "b555767afe98837edc8223fe17677e1f954f8a9e80fa6107b2c6a2c2ce13807a"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 377,
+      "fixture": "md4c-suite-regressions-377",
+      "sha256": "0795551f6803bc34e9f2fcf67f296f836ac969387b4ffb15e491ff1341fc88a8"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 414,
+      "fixture": "md4c-suite-regressions-414",
+      "sha256": "fb7ad5a3822d389b8bdf30142db865a83fbff52bb22a152e7e359a33aee6c1d6"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 453,
+      "fixture": "md4c-suite-regressions-453",
+      "sha256": "ae4879fec73c23dbd40cda7777bbe49bdd406de3d20d4e929703ca784e4e55f2"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 505,
+      "fixture": "md4c-suite-regressions-505",
+      "sha256": "439e2bc44be03355398d93995eadd2df0f3227448b28fd026431bca59e98448f"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 515,
+      "fixture": "md4c-suite-regressions-515",
+      "sha256": "5aaca2854113d8797a17c983baafa20c8906d3e0bdd1c91206223521a08a29d4"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 533,
+      "fixture": "md4c-suite-regressions-533",
+      "sha256": "8382608e181e42aa145269fbd76f01e6ed0e177609563b0aa644d33f5015d6e4"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 603,
+      "fixture": "md4c-suite-regressions-603",
+      "sha256": "2851e3626964ad7247cfb3f92b4654df3ada649d42322cf386cca14cec9879d1"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 616,
+      "fixture": "md4c-suite-regressions-616",
+      "sha256": "482931e90f0b79d3014d58476f3ffdd4979964c2661dd3489538bf06c425ccf1"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 660,
+      "fixture": "md4c-suite-regressions-660",
+      "sha256": "5c4222e2730768a9a35c3ced6f146234af50e36a8e4e0ef5b61032b275243774"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 687,
+      "fixture": "md4c-suite-regressions-687",
+      "sha256": "ad4ddbfdc8d2ff23aea9541a32146df93f27cf93a9fdaafa37b4c705f1fbf84e"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 736,
+      "fixture": "md4c-suite-regressions-736",
+      "sha256": "d67f0930cd111b55dc673f267082145cf34152dbcf87674cfe19aa5e217d50ee"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 745,
+      "fixture": "md4c-suite-regressions-745",
+      "sha256": "5559a5c44ab824f0fb6a5001ce34b60c7b24ce255fbebb04935c07fef5a90e30"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 769,
+      "fixture": "md4c-suite-regressions-769",
+      "sha256": "c3a1b5cc0e9a278714e913ee5381360345ce362336d8c7526459dbfa2ca70290"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1171,
+      "fixture": "md4c-suite-regressions-1171",
+      "sha256": "8464466ada1f80cfc0d715393cdf823377f89741d8b54fd130c2f1070eb663b3"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1185,
+      "fixture": "md4c-suite-regressions-1185",
+      "sha256": "b3ecda6813594ff522babccef3ef5b409265031e8908d165e1e80f591dc4f94f"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1217,
+      "fixture": "md4c-suite-regressions-1217",
+      "sha256": "7aa36eb32c5df38da0cda02ce9713f02641f4b2b7e05e8802b1c3521d4689e11"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1299,
+      "fixture": "md4c-suite-regressions-1299",
+      "sha256": "30b3a41ead817d85fd6d5d292fd0d457d0e340cfea8eee50e2570d63ca6fb234"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1333,
+      "fixture": "md4c-suite-regressions-1333",
+      "sha256": "362734464ab37695be5469e82ba28e638a548139476cf6857620197808266019"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1378,
+      "fixture": "md4c-suite-regressions-1378",
+      "sha256": "9486d08fc81e5a670fc3253eed3e15622dd32e31db32d83bc9f03b53156f5a57"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1428,
+      "fixture": "md4c-suite-regressions-1428",
+      "sha256": "7855fd64839c2ff667e5326b85d748b90d176e73aca8f7102e506d2edd6d8506"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1446,
+      "fixture": "md4c-suite-regressions-1446",
+      "sha256": "009633be0d8a4a18f9f34220d39c3553ccd004794f9cde153a65eba02806a9f5"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1460,
+      "fixture": "md4c-suite-regressions-1460",
+      "sha256": "924847c614412e8a1ea21857d6878ec3da13785ed3bf6604f58b0c0f65df6d2b"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1466,
+      "fixture": "md4c-suite-regressions-1466",
+      "sha256": "445f065d5e7d162ba9de81fc268b9040523813805827c051f496f1c8d2274843"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1481,
+      "fixture": "md4c-suite-regressions-1481",
+      "sha256": "4680752b753484f5d226772f455c16abe483786f0d2f2b41dc0ad454055ecd9a"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1505,
+      "fixture": "md4c-suite-regressions-1505",
+      "sha256": "ce7449f7264887ad727bb5e10f8537ad23179316d168a6682717d1f0ce3580ce"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1520,
+      "fixture": "md4c-suite-regressions-1520",
+      "sha256": "95cd0bf136fc445b4b4c93b6b554cecf6c1004248eee87c37e374f21f25f3722"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 180,
+      "fixture": "md4c-suite-coverage-180",
+      "sha256": "b7e1b7c4c7cd7182e5cd30fd4271d729a0f1dfd7cd61d7b85ec0cfc7f649afcd"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 320,
+      "fixture": "md4c-suite-coverage-320",
+      "sha256": "1beabea0fb5c07bc6d8b910c94febcff039dda235fec3145543457d70ce989b5"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 339,
+      "fixture": "md4c-suite-coverage-339",
+      "sha256": "8a7787b5986e35ac49e8f8bd51a303cb62d95216edf827d9aff228b0d0e8d7e9"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 359,
+      "fixture": "md4c-suite-coverage-359",
+      "sha256": "b9e19b3f697eb27efda2d3de6e75f65c590a37d73bfd1eab25b98de2d3d1e1f1"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 379,
+      "fixture": "md4c-suite-coverage-379",
+      "sha256": "9c249ac35c522e6dd6faf0cd8204d23c16be4b97ed33a6dd1cd8e1442a7614f3"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 403,
+      "fixture": "md4c-suite-coverage-403",
+      "sha256": "9b766690d3ba299321cbd712c26058e8b516b41fa3521858553fcc5bd545e71a"
+    },
+    {
+      "path": "test/coverage.txt",
+      "line": 439,
+      "fixture": "md4c-suite-coverage-439",
+      "sha256": "a7f97c54b44f3fb9477fb9bebf398f6967547b773537f667ef60f68034e8e329"
+    },
+    {
+      "path": "test/spec-tables.txt",
+      "line": 229,
+      "fixture": "md4c-suite-tables-229",
+      "sha256": "9713e1682a20a8e460a406f2beb8e5f34dc6d9e77619683c3c29a2f757cf38d1"
+    },
+    {
+      "path": "test/spec-footnotes.txt",
+      "line": 174,
+      "fixture": "md4c-suite-footnotes-174",
+      "sha256": "84727c52be9365f85a52b7c1ab8b22e6d8fdf73a5ea5aa879ddcb7b919480d24"
+    },
+    {
+      "path": "test/spec-footnotes.txt",
+      "line": 468,
+      "fixture": "md4c-suite-footnotes-468",
+      "sha256": "678e6085cbd685f32e1f0f872cf52945d337d8fd4fd40bcaa43f49a9ad405584"
+    },
+    {
+      "path": "test/spec-tasklists.txt",
+      "line": 41,
+      "fixture": "md4c-suite-tasklists-41",
+      "sha256": "9f2a72a2b40759ade6790d9d8b75e07cd59aa67a32115a3bc040c7b8278394be"
+    },
+    {
+      "path": "test/spec-tasklists.txt",
+      "line": 71,
+      "fixture": "md4c-suite-tasklists-71",
+      "sha256": "80288fc52c8a0bc4c3f46109238286bfef24db9448fc0e27965a48821d89c24b"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 7,
+      "fixture": "md4c-suite-permissive-autolinks-7",
+      "sha256": "2d0bccbe937cc6015f41442bdc8b47271cc1aa4fbaf3866e18d67b37ad2049d6"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 411,
+      "fixture": "md4c-suite-permissive-autolinks-411",
+      "sha256": "3774b15872a23591117f104e95b8368c73cb0bea82c66ef4f841f93d48dcf7a2"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 426,
+      "fixture": "md4c-suite-permissive-autolinks-426",
+      "sha256": "db38580d706b2769eeee200f4fd55c4c464c6f05a8591c2039c0e2f1c2e5fd48"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 467,
+      "fixture": "md4c-suite-permissive-autolinks-467",
+      "sha256": "64947e88d09efc6f5e5e762da6e80a1a277cbdc7504e6809111d3716ccb71424"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 254,
+      "fixture": "md4c-suite-regressions-254",
+      "sha256": "4b8d0698543ce89a53347ccaba42224c07bc4d07c0107baf5338b05c63514f6f"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 268,
+      "fixture": "md4c-suite-regressions-268",
+      "sha256": "c7e71c31f9047f135688d524f6eae989360a950827f2f6638f1f5b663728968c"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1452,
+      "fixture": "md4c-suite-regressions-1452",
+      "sha256": "4fc3e4981059eed9c618f357d0fba03f15786e3a5663372b72969d9b73d55d2e"
+    },
+    {
+      "path": "test/regressions.txt",
+      "line": 1617,
+      "fixture": "md4c-suite-regressions-1617",
+      "sha256": "db15cf11016a2baabff9e791036d6ea318f5afbcabb55f3ddf2d54def1b21678"
+    },
+    {
+      "path": "test/spec-footnotes.txt",
+      "line": 525,
+      "fixture": "md4c-suite-footnotes-525",
+      "sha256": "09fc39a28645a955979ad569536d040c0359664dcbd17b544a8da42c139fed10"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 344,
+      "fixture": "md4c-suite-permissive-autolinks-344",
+      "sha256": "00378c4975751b1f0b35e5c5724aae35e20d361b010edd5715d443e959b35fca"
+    },
+    {
+      "path": "test/spec-permissive-autolinks.txt",
+      "line": 63,
+      "fixture": "md4c-suite-permissive-autolinks-63",
+      "sha256": "ababf0febc34f4aea422041ce1b21d304da65a81b0f18b56ca00f8b4c9ba26a2"
+    }
+  ]
+}

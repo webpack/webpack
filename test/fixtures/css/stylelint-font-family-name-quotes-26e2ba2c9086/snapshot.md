@@ -29,7 +29,7 @@ Stylesheet[0,49]
 ```
 a {
   font-family:
-    Hawaii 5-0,
+    Hawaii 5 -0,
     Arial,
     sans-serif;
 }

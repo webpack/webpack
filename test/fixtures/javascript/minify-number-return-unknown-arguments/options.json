@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"reduce_funcs": false,
+			"reduce_vars": false
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

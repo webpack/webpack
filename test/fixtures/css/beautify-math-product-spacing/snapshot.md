@@ -177,7 +177,7 @@ Stylesheet[0,536]
   result: future(1px * 2);
 }
 .invalid {
-  width: calc(1px+2px);
+  width: calc(1px +2px);
   height: calc(1px * / 2);
   padding: calc(1px /);
 }
@@ -219,7 +219,7 @@ Stylesheet[0,536]
     result: future(1px * 2);
 }
 .invalid {
-    width: calc(1px+2px);
+    width: calc(1px +2px);
     height: calc(1px * / 2);
     padding: calc(1px /);
 }
@@ -257,7 +257,7 @@ Stylesheet[0,536]
   result: future(1px * 2);
 }
 .invalid {
-  width: calc(1px+2px);
+  width: calc(1px +2px);
   height: calc(1px * / 2);
   padding: calc(1px /);
 }

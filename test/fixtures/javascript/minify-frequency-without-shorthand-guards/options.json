@@ -3,10 +3,38 @@
     "mode": "minify",
     "sourceType": "script",
     "module": false,
-    "compress": { "ecma": 2020 },
+    "compress": {
+      "ecma": 2020
+    },
     "mangle": true,
     "ecma": 2020,
-    "format": { "shorthand": false },
+    "format": {
+      "shorthand": false
+    },
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": true,
+    "ecma": 2020,
+    "format": {
+      "shorthand": false
+    },
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": true,
+    "ecma": 2020,
+    "format": {
+      "shorthand": true
+    },
     "behavior": true
   }
 ]

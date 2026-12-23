@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[7].children[0].children[0].children: [{\"type\":\"text\",\"value\":\"test@test.com\"}] !== undefined",
+    "why": "An email address inside underscore delimiters is linked, as in the upstream suite and cmark-gfm; micromark leaves it as text."
+  }
+]

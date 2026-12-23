@@ -1,0 +1,66 @@
+{
+  "repository": "https://github.com/commonmark/commonmark.js",
+  "commit": "5698703660e3b56e568687a260529abcdaf6731c",
+  "fixtures": [
+    {
+      "path": "test/regression.txt",
+      "line": 161,
+      "fixture": "commonmark-js-suite-regression-161",
+      "sha256": "dbb3acca38b650516dbc6316a30a4167ba27add8e4c40a5e85b559bf3e99d0e3"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 379,
+      "fixture": "commonmark-js-suite-regression-379",
+      "sha256": "cf6250f76cffe3324ac39dccda678fb38beed25aaf172fe372eba7299d41e45a"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 507,
+      "fixture": "commonmark-js-suite-regression-507",
+      "sha256": "9e80f60a73a1815d3eea75abfbdbe8249de369d341bdc24105b30b89609694b7"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 523,
+      "fixture": "commonmark-js-suite-regression-523",
+      "sha256": "37fbd7dcb655f77d1731e7f217dffef929f4c466e5e58cd6abe5d7de890ba8b8"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 568,
+      "fixture": "commonmark-js-suite-regression-568",
+      "sha256": "1f2fa223ed9550be73be55b179a9c855a7c8da1f6e68d9b9afb73a408a83ed7b"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 576,
+      "fixture": "commonmark-js-suite-regression-576",
+      "sha256": "148e3db391a961059c49ed795f644044e0b1220aa5b79c3a63876d2464bc3bba"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 597,
+      "fixture": "commonmark-js-suite-regression-597",
+      "sha256": "c18b7e86d39ede11234275ada9838769f3c7e1e569ad7a0789dd0b897f430ade"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 638,
+      "fixture": "commonmark-js-suite-regression-638",
+      "sha256": "91cfacb68681bfc666f27cccadc498868ef04870441c10344347622b6d542ebf"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 731,
+      "fixture": "commonmark-js-suite-regression-731",
+      "sha256": "df0451aa7383d4e1e19f4dab61011925fcd46d5d02b0da828a09acaa4dc106ab"
+    },
+    {
+      "path": "test/regression.txt",
+      "line": 754,
+      "fixture": "commonmark-js-suite-regression-754",
+      "sha256": "aee9928330674a546fcabacdd7708e759ec91323ce07d6b5d8c948a65b1a9580"
+    }
+  ]
+}

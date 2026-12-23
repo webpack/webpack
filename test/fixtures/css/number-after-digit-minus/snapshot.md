@@ -90,10 +90,10 @@ d {
   width: 0 -1/*c*/%;
 }
 e {
-  inset: 0-0.5px;
+  inset: 0 -0.5px;
 }
 f {
-  inset: 0-1-0.5px;
+  inset: 0 -1 -0.5px;
 }
 g {
   content: p0/*c*/-1;

@@ -33,3 +33,20 @@ Program[0,9] sourceType="module"
 TemplateElement[1,2] !setValue
 TemplateElement[6,7]
 ```
+
+## prints {"mode":"minify","format":{"ecma":2020},"visit":{"fixture":"setTexts"}}: code
+
+```
+`\n${b}\n`;
+```
+
+## prints {"mode":"minify","format":{"ecma":2020},"visit":{"fixture":"setTexts"}}: visits
+
+```
+javascript syntax: "\\n" cooks to "\n"
+javascript syntax: "\\u" is no template text
+{"raw":"\\n","cooked":"\n"}
+javascript syntax: "\\n" cooks to "\n"
+javascript syntax: "\\u" is no template text
+{"raw":"\\n","cooked":"\n"}
+```

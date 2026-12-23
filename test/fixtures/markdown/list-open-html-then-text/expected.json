@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "slices",
+    "contains": "\"value\": \"<!-- a\\n\"",
+    "why": "The list alone ends the input, so its open comment takes in the blank line too."
+  }
+]

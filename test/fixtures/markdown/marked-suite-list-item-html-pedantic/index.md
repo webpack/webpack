@@ -1,0 +1,5 @@
+
+- foo
+  <custom>
+  *bar*
+  </custom>

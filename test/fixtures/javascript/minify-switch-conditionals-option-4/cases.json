@@ -1,0 +1,18 @@
+[
+	{
+		"matches": false,
+		"throws": false
+	},
+	{
+		"matches": false,
+		"throws": true
+	},
+	{
+		"matches": true,
+		"throws": false
+	},
+	{
+		"matches": true,
+		"throws": true
+	}
+]
