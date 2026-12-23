@@ -13,6 +13,7 @@ const jsMinify = require("../../lib/javascript/js-minify");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 const { isInPart } = require("../helpers/testParts");
 
+/** @import { Stats } from "../../" */
 /** @import NormalModule from "../../lib/module/NormalModule.js" */
 
 const needDebug = typeof process.env.DEBUG !== "undefined";
@@ -421,17 +422,33 @@ for (const { reason, tests } of MINIFIED_FAILURES) {
 	for (const test of tests) minifiedFailures.set(test, reason);
 }
 
-// Each mode the suite builds with. Production is built unminified, so what fails
-// there is webpack's own, then minified with webpack's printer.
+/**
+ * @typedef {object} CaseBuild
+ * @property {Stats} stats the build's stats
+ * @property {Map<string, string | Buffer>} assets what the minimizer was given, by asset name
+ */
+
+// Each mode the suite builds with, and the bundles of it that run. Production
+// runs as webpack wrote it, so what fails there is webpack's own, then as its
+// printer minified it: `minimize` only adds the minimizer, so one build has both.
 const MODES = [
-	{ name: "development", mode: "development" },
-	{ name: "production (unminified)", mode: "production" },
-	{ name: "production (minified)", mode: "production", minify: "printer" }
+	{ mode: "development", bundles: [{ label: "" }] },
+	{
+		mode: "production",
+		bundles: [
+			{ label: ", unminified" },
+			{ label: ", minified", minify: "printer" }
+		]
+	}
 ];
 
 const compile = async (entry, scenario, options = {}) =>
 	new Promise((resolve, reject) => {
-		const { exportsPresence = false, minify, ...webpackOptions } = options;
+		const {
+			exportsPresence = false,
+			onMinifierInput,
+			...webpackOptions
+		} = options;
 		const compiler = webpack({
 			...webpackOptions,
 			entry,
@@ -454,14 +471,17 @@ const compile = async (entry, scenario, options = {}) =>
 			},
 			optimization: {
 				emitOnErrors: true,
-				minimize: Boolean(minify),
+				minimize: Boolean(onMinifierInput),
 				// The plugin and minify function production uses, run in this process:
 				// a worker pool per build would cost more than the build.
-				...(minify && {
+				...(onMinifierInput && {
 					minimizer: [
 						new MinimizerPlugin({
 							test: /\.[cm]?js$/i,
-							minify: jsMinify,
+							minify: Object.assign((input, ...args) => {
+								onMinifierInput(input);
+								return jsMinify(input, ...args);
+							}, jsMinify),
 							minimizerOptions: MINIFY_OPTIONS,
 							parallel: false
 						})
@@ -824,18 +844,26 @@ const testFilesOfPart = testFiles.filter((testFile) =>
 
 expectNoDeprecations();
 
+/**
+ * Where a case's files are written.
+ * @param {string} directory the directory of one kind of bundle
+ * @param {string} name the case's name
+ * @returns {string} an absolute path of the case alone
+ */
+const getOutputPath = (directory, name) =>
+	path.resolve(
+		__dirname,
+		"../js/test262-cases",
+		directory,
+		path.dirname(name),
+		path.basename(name, path.extname(name))
+	);
+
 describe("test262", () => {
-	for (const { name: modeName, mode, minify } of MODES) {
-		describe(modeName, () => {
+	for (const { mode, bundles } of MODES) {
+		describe(mode, () => {
 			for (const testFile of testFilesOfPart) {
 				const name = path.posix.relative(baseDir, testFile);
-				const outputPath = path.resolve(
-					__dirname,
-					"../js/test262-cases",
-					minify ? `${mode}-${minify}` : mode,
-					path.join(path.dirname(name), path.basename(name, path.extname(name)))
-				);
-				const outputFile = path.resolve(outputPath, "./main.js");
 				const content = fs.readFileSync(testFile, "utf8");
 				const meta = getTest262Meta(content);
 
@@ -844,11 +872,11 @@ describe("test262", () => {
 					!["parse", "runtime", "resolution"].includes(meta.negative.phase)
 				) {
 					throw new Error(
-						`Error in test file "${outputFile}" ("${testFile}"), unknown "${meta.negative.phase}" negative phase`
+						`Error in test file "${testFile}", unknown "${meta.negative.phase}" negative phase`
 					);
 				}
 
-				if (
+				const isSkipped =
 					// Decorators and auto-accessors are unsupported. A newline after
 					// `accessor` makes these ordinary fields instead.
 					(meta.features.includes("decorators") &&
@@ -864,14 +892,21 @@ describe("test262", () => {
 							"import-source-specifier-tostring-abrupt-rejects.js"
 						)) ||
 					knownBugs.includes(name) ||
-					(minify === undefined && knownUnminifiedBugs.includes(name)) ||
-					deliberateDivergences.includes(name)
-				) {
-					// eslint-disable-next-line jest/no-disabled-tests
-					it.skip(name, () => {});
+					deliberateDivergences.includes(name);
+				const bundlesToRun = bundles.filter(
+					({ minify }) =>
+						!isSkipped &&
+						!(minify === undefined && knownUnminifiedBugs.includes(name))
+				);
 
-					continue;
+				for (const bundle of bundles) {
+					if (bundlesToRun.includes(bundle)) continue;
+
+					// eslint-disable-next-line jest/no-disabled-tests
+					it.skip(`${name}${bundle.label}`, () => {});
 				}
+
+				if (bundlesToRun.length === 0) continue;
 
 				let scenarios;
 
@@ -887,149 +922,359 @@ describe("test262", () => {
 					scenarios = ["sloppy", "strict"];
 				}
 
+				const buildPath = getOutputPath(mode, name);
+
 				for (const scenario of scenarios) {
-					const runCase = async () => {
-						if (needDebug) {
-							process.stdout.write(`Running ${name} ("${scenario}")\n`);
+					// A link error is a build error for webpack, not a throw, so the
+					// presence checks the other tests disable must be on.
+					const isLinkErrorTest =
+						(meta.negative && meta.negative.phase === "resolution") ||
+						linkErrorsAtBuildTime.has(name);
+
+					/** @type {{ current: Promise<CaseBuild> | undefined }} */
+					const building = { current: undefined };
+
+					/**
+					 * Builds the case once for every bundle of it that runs.
+					 * @returns {Promise<CaseBuild>} the build
+					 */
+					const build = () => {
+						if (building.current === undefined) {
+							/** @type {Map<string, string | Buffer>} */
+							const assets = new Map();
+							building.current = compile(testFile, scenario, {
+								mode,
+								...(mode === "production" && {
+									onMinifierInput: (input) => {
+										for (const asset of Object.keys(input)) {
+											assets.set(asset, input[asset]);
+										}
+									}
+								}),
+								...(isLinkErrorTest && { exportsPresence: "error" }),
+								output: { path: buildPath, filename: "main.js" }
+							}).then((stats) => ({ stats, assets }));
 						}
+						return building.current;
+					};
 
-						// A link error is a build error for webpack, not a throw, so the
-						// presence checks the other tests disable must be on.
-						const isLinkErrorTest =
-							(meta.negative && meta.negative.phase === "resolution") ||
-							linkErrorsAtBuildTime.has(name);
+					for (const { label, minify } of bundlesToRun) {
+						const isUnminified = mode === "production" && minify === undefined;
+						const outputPath = isUnminified
+							? getOutputPath("production-unminified", name)
+							: buildPath;
+						const outputFile = path.resolve(outputPath, "./main.js");
 
-						const stats = await compile(testFile, scenario, {
-							mode,
-							minify,
-							...(isLinkErrorTest && { exportsPresence: "error" }),
-							output: {
-								path: outputPath,
-								filename: path.relative(outputPath, outputFile)
+						const runCase = async () => {
+							if (needDebug) {
+								process.stdout.write(
+									`Running ${name} ("${scenario}"${label})\n`
+								);
 							}
-						});
 
-						if (isLinkErrorTest) {
-							// The bundle must not run: linking failed, so the body these
-							// tests guard against evaluation was never reached.
-							if (stats.compilation.errors.length === 0) {
+							const { stats, assets } = await build();
+							if (isUnminified) {
+								for (const { name: asset } of stats.compilation.getAssets()) {
+									const file = path.resolve(outputPath, asset);
+									outputFileSystem.mkdirSync(path.dirname(file), {
+										recursive: true
+									});
+									outputFileSystem.writeFileSync(
+										file,
+										assets.has(asset)
+											? assets.get(asset)
+											: outputFileSystem.readFileSync(
+													path.resolve(buildPath, asset)
+												)
+									);
+								}
+							}
+
+							if (isLinkErrorTest) {
+								// The bundle must not run: linking failed, so the body these
+								// tests guard against evaluation was never reached.
+								if (stats.compilation.errors.length === 0) {
+									throw new Error(
+										`Error in test file "${outputFile}" ("${testFile}"), expected a link error`
+									);
+								}
+
+								return;
+							}
+
+							const includes = meta.flags.includes("raw")
+								? []
+								: [
+										"sta.js",
+										"assert.js",
+										// We override `$MAX_ITERATIONS` above
+										...meta.includes.filter((item) => item !== "tcoHelper.js")
+									];
+							const includesCode = await Promise.all(
+								includes.map(readHarnessFile)
+							);
+
+							const bundledCode = await outputFileSystem.promises.readFile(
+								outputFile,
+								"utf8"
+							);
+							const codeBefore = [
+								scenario === "strict" ? "'use strict';" : "",
+								...includesCode
+							].join("\n");
+							const code = [codeBefore, bundledCode].join("\n");
+
+							const isAsync = meta.flags.includes("async");
+
+							const moduleCache = new Map();
+							// Use the realm's actual global object so global declarations and
+							// Object.preventExtensions follow Script semantics.
+							const context = vm.createContext(
+								vm.constants.DONT_CONTEXTIFY,
+								// Module evaluation needs microtasks while top-level await runs.
+								scenario === "module" ? {} : { microtaskMode: "afterEvaluate" }
+							);
+							const sandbox = context;
+
+							sandbox.$MAX_ITERATIONS = 1;
+
+							let resolve;
+							let reject;
+							let asyncPromise;
+
+							if (isAsync) {
+								asyncPromise = new Promise((res, rej) => {
+									resolve = res;
+									reject = rej;
+								});
+
+								sandbox.$DONE = (err) => {
+									if (err) reject(err);
+									else resolve();
+								};
+							}
+
+							sandbox.globalThis = sandbox;
+							sandbox.Buffer = Buffer;
+							sandbox.$262 = create262Host(context);
+							// For debug
+							sandbox.console = console;
+
+							if (scenario !== "module") {
+								sandbox.require = createRequire(outputPath, context);
+							}
+
+							let errored = false;
+
+							try {
+								if (scenario === "module") {
+									await runModule(
+										context,
+										code,
+										outputFile,
+										testFile,
+										moduleCache
+									);
+								} else {
+									await runScript(
+										context,
+										code,
+										outputFile,
+										testFile,
+										moduleCache,
+										{
+											lineOffset: -codeBefore.split("\n").length
+										}
+									);
+								}
+
+								if (isAsync) {
+									await asyncPromise;
+								}
+
+								if (meta.negative) {
+									throw new Error(
+										`Error in test file "${outputFile}" ("${testFile}"), expected ${
+											meta.negative.phase === "parse"
+												? "parse"
+												: meta.negative.phase === "runtime"
+													? "runtime"
+													: ""
+										} error`
+									);
+								}
+							} catch (err) {
+								errored = err;
+							}
+
+							const abandoned = expectedAbandonedRejections.get(name);
+							if (abandoned !== undefined) {
+								// The rejection settles a microtask after the body that
+								// abandoned it, so drain before reading jest's tally.
+								await new Promise((resolve) => {
+									setImmediate(resolve);
+								});
+								const runningTest =
+									globalThis.JEST_STATE_SYMBOL &&
+									globalThis.JEST_STATE_SYMBOL.currentlyRunningTest;
+								const byPromise =
+									runningTest && runningTest.unhandledRejectionErrorByPromise;
+								const reasons = byPromise
+									? [...byPromise.values()].map((reason) =>
+											String(reason && reason.message ? reason.message : reason)
+										)
+									: [];
+								if (byPromise) byPromise.clear();
+								if (
+									reasons.length !== abandoned.count ||
+									reasons.some((reason) => !abandoned.reason.test(reason))
+								) {
+									throw new Error(
+										`Error in test file "${outputFile}" ("${testFile}"), expected ${
+											abandoned.count
+										} abandoned rejection(s) matching ${
+											abandoned.reason
+										} but got ${reasons.length}: ${JSON.stringify(reasons)}`
+									);
+								}
+							}
+
+							if (
+								errored &&
+								(knownV8Bugs.includes(name) ||
+									(minify === undefined &&
+										knownUnminifiedHostBugs.includes(name)))
+							) {
+								return;
+							}
+
+							const { warnings, errors } = stats.compilation;
+
+							// webpack reports the parse error, or the engine throws it loading the
+							// bundle; a bundle that runs into the test's unreachable call is not one.
+							const isExpectedParseError =
+								errored &&
+								meta.negative &&
+								meta.negative.phase === "parse" &&
+								errors.every((item) => item.name === "ModuleParseError") &&
+								(errors.length > 0 ||
+									(typeof errored === "object" &&
+										errored.name === "SyntaxError"));
+
+							const isExpectedRuntimeError =
+								errored &&
+								meta.negative &&
+								meta.negative.phase === "runtime" &&
+								errored.constructor.name === meta.negative.type;
+
+							if (errored && !isExpectedParseError && !isExpectedRuntimeError) {
 								throw new Error(
-									`Error in test file "${outputFile}" ("${testFile}"), expected a link error`
-								);
-							}
-
-							return;
-						}
-
-						const includes = meta.flags.includes("raw")
-							? []
-							: [
-									"sta.js",
-									"assert.js",
-									// We override `$MAX_ITERATIONS` above
-									...meta.includes.filter((item) => item !== "tcoHelper.js")
-								];
-						const includesCode = await Promise.all(
-							includes.map(readHarnessFile)
-						);
-
-						const bundledCode = await outputFileSystem.promises.readFile(
-							outputFile,
-							"utf8"
-						);
-						const codeBefore = [
-							scenario === "strict" ? "'use strict';" : "",
-							...includesCode
-						].join("\n");
-						const code = [codeBefore, bundledCode].join("\n");
-
-						const isAsync = meta.flags.includes("async");
-
-						const moduleCache = new Map();
-						// Use the realm's actual global object so global declarations and
-						// Object.preventExtensions follow Script semantics.
-						const context = vm.createContext(
-							vm.constants.DONT_CONTEXTIFY,
-							// Module evaluation needs microtasks while top-level await runs.
-							scenario === "module" ? {} : { microtaskMode: "afterEvaluate" }
-						);
-						const sandbox = context;
-
-						sandbox.$MAX_ITERATIONS = 1;
-
-						let resolve;
-						let reject;
-						let asyncPromise;
-
-						if (isAsync) {
-							asyncPromise = new Promise((res, rej) => {
-								resolve = res;
-								reject = rej;
-							});
-
-							sandbox.$DONE = (err) => {
-								if (err) reject(err);
-								else resolve();
-							};
-						}
-
-						sandbox.globalThis = sandbox;
-						sandbox.Buffer = Buffer;
-						sandbox.$262 = create262Host(context);
-						// For debug
-						sandbox.console = console;
-
-						if (scenario !== "module") {
-							sandbox.require = createRequire(outputPath, context);
-						}
-
-						let errored = false;
-
-						try {
-							if (scenario === "module") {
-								await runModule(
-									context,
-									code,
-									outputFile,
-									testFile,
-									moduleCache
-								);
-							} else {
-								await runScript(
-									context,
-									code,
-									outputFile,
-									testFile,
-									moduleCache,
+									`Error in test file "${outputFile}" ("${testFile}")`,
 									{
-										lineOffset: -codeBefore.split("\n").length
+										cause:
+											errored instanceof Error ? errored : new Error(errored)
 									}
 								);
 							}
 
-							if (isAsync) {
-								await asyncPromise;
-							}
+							// The `_FIXTURE` context dependency bundles every fixture beside
+							// the test, so a circular reexport in one warns on tests that
+							// never import it.
+							const unexpectedWarnings = warnings.filter(
+								(item) =>
+									!/is part of a circular reexport chain in '\.\/[^']*_FIXTURE\.js'/.test(
+										item.message
+									) &&
+									// these pass options only known at runtime on purpose, which
+									// webpack can't read import attributes from at build time
+									!(
+										name.startsWith(
+											"expressions/dynamic-import/import-attributes/2nd-param-"
+										) &&
+										/The import attributes of the import\(\) options can't be determined at build time/.test(
+											item.message
+										)
+									)
+							);
 
-							if (meta.negative) {
+							if (
+								unexpectedWarnings.length > 0 &&
+								// Just syntax test
+								name !==
+									"module-code/top-level-await/syntax/await-expr-dyn-import.js"
+							) {
 								throw new Error(
-									`Error in test file "${outputFile}" ("${testFile}"), expected ${
-										meta.negative.phase === "parse"
-											? "parse"
-											: meta.negative.phase === "runtime"
-												? "runtime"
-												: ""
-									} error`
+									`Warnings in test file "${outputFile}" ("${testFile}")`,
+									{
+										cause: new Error(
+											`Errors:\n\n${unexpectedWarnings.join("\n")}`
+										)
+									}
 								);
 							}
-						} catch (err) {
-							errored = err;
-						}
 
-						const abandoned = expectedAbandonedRejections.get(name);
-						if (abandoned !== undefined) {
-							// The rejection settles a microtask after the body that
-							// abandoned it, so drain before reading jest's tally.
+							const hasUnexpectedErrors = errors.some(
+								(item) =>
+									!/Can't resolve '\.\/THIS_FILE_DOES_NOT_EXIST\.js'/.test(
+										item
+									) &&
+									// `script-code_FIXTURE.js` only parses as a script; webpack
+									// reports the `SyntaxError` the test expects at build time
+									!(
+										item.name === "ModuleParseError" &&
+										item.module &&
+										/script-code_FIXTURE\.js$/.test(
+											/** @type {NormalModule} */ (item.module).resource
+										)
+									)
+							);
+
+							if (!isExpectedParseError && hasUnexpectedErrors) {
+								throw new Error(
+									`Errors in test file "${outputFile}" ("${testFile}")`,
+									{
+										cause: new Error(`Errors:\n\n${errors.join("\n")}`)
+									}
+								);
+							}
+
+							if (needDebug) {
+								process.stdout.write(
+									`Finished ${name} ("${scenario}"${label})\n`
+								);
+							}
+						};
+						// A bundle is read only while its case runs, and every one kept
+						// would stay on the heap until the part ends, as would the build.
+						const runCaseAndFree = async () => {
+							try {
+								await runCase();
+							} finally {
+								// The bundle as built runs last.
+								if (outputPath === buildPath) building.current = undefined;
+								if (!needDebug) {
+									outputFileSystem.rmSync(outputPath, {
+										recursive: true,
+										force: true
+									});
+								}
+							}
+						};
+						const expected =
+							minify === undefined
+								? undefined
+								: minifiedFailures.get(`${name} (${scenario})`);
+
+						it(`${name} ("${scenario}"${label})`, async () => {
+							if (expected === undefined) return runCaseAndFree();
+							let failed = false;
+							try {
+								await runCaseAndFree();
+							} catch (_err) {
+								failed = true;
+							}
+							// An async case can fail after its body settles, as a rejection
+							// nothing handles; drain those and count them as its failure.
 							await new Promise((resolve) => {
 								setImmediate(resolve);
 							});
@@ -1038,172 +1283,14 @@ describe("test262", () => {
 								globalThis.JEST_STATE_SYMBOL.currentlyRunningTest;
 							const byPromise =
 								runningTest && runningTest.unhandledRejectionErrorByPromise;
-							const reasons = byPromise
-								? [...byPromise.values()].map((reason) =>
-										String(reason && reason.message ? reason.message : reason)
-									)
-								: [];
-							if (byPromise) byPromise.clear();
-							if (
-								reasons.length !== abandoned.count ||
-								reasons.some((reason) => !abandoned.reason.test(reason))
-							) {
-								throw new Error(
-									`Error in test file "${outputFile}" ("${testFile}"), expected ${
-										abandoned.count
-									} abandoned rejection(s) matching ${
-										abandoned.reason
-									} but got ${reasons.length}: ${JSON.stringify(reasons)}`
-								);
+							if (byPromise && byPromise.size > 0) {
+								failed = true;
+								byPromise.clear();
 							}
-						}
-
-						if (
-							errored &&
-							(knownV8Bugs.includes(name) ||
-								(minify === undefined &&
-									knownUnminifiedHostBugs.includes(name)))
-						) {
-							return;
-						}
-
-						const { warnings, errors } = stats.compilation;
-
-						// webpack reports the parse error, or the engine throws it loading the
-						// bundle; a bundle that runs into the test's unreachable call is not one.
-						const isExpectedParseError =
-							errored &&
-							meta.negative &&
-							meta.negative.phase === "parse" &&
-							errors.every((item) => item.name === "ModuleParseError") &&
-							(errors.length > 0 ||
-								(typeof errored === "object" &&
-									errored.name === "SyntaxError"));
-
-						const isExpectedRuntimeError =
-							errored &&
-							meta.negative &&
-							meta.negative.phase === "runtime" &&
-							errored.constructor.name === meta.negative.type;
-
-						if (errored && !isExpectedParseError && !isExpectedRuntimeError) {
-							throw new Error(
-								`Error in test file "${outputFile}" ("${testFile}")`,
-								{
-									cause: errored instanceof Error ? errored : new Error(errored)
-								}
-							);
-						}
-
-						// The `_FIXTURE` context dependency bundles every fixture beside
-						// the test, so a circular reexport in one warns on tests that
-						// never import it.
-						const unexpectedWarnings = warnings.filter(
-							(item) =>
-								!/is part of a circular reexport chain in '\.\/[^']*_FIXTURE\.js'/.test(
-									item.message
-								) &&
-								// these pass options only known at runtime on purpose, which
-								// webpack can't read import attributes from at build time
-								!(
-									name.startsWith(
-										"expressions/dynamic-import/import-attributes/2nd-param-"
-									) &&
-									/The import attributes of the import\(\) options can't be determined at build time/.test(
-										item.message
-									)
-								)
-						);
-
-						if (
-							unexpectedWarnings.length > 0 &&
-							// Just syntax test
-							name !==
-								"module-code/top-level-await/syntax/await-expr-dyn-import.js"
-						) {
-							throw new Error(
-								`Warnings in test file "${outputFile}" ("${testFile}")`,
-								{
-									cause: new Error(
-										`Errors:\n\n${unexpectedWarnings.join("\n")}`
-									)
-								}
-							);
-						}
-
-						const hasUnexpectedErrors = errors.some(
-							(item) =>
-								!/Can't resolve '\.\/THIS_FILE_DOES_NOT_EXIST\.js'/.test(
-									item
-								) &&
-								// `script-code_FIXTURE.js` only parses as a script; webpack
-								// reports the `SyntaxError` the test expects at build time
-								!(
-									item.name === "ModuleParseError" &&
-									item.module &&
-									/script-code_FIXTURE\.js$/.test(
-										/** @type {NormalModule} */ (item.module).resource
-									)
-								)
-						);
-
-						if (!isExpectedParseError && hasUnexpectedErrors) {
-							throw new Error(
-								`Errors in test file "${outputFile}" ("${testFile}")`,
-								{
-									cause: new Error(`Errors:\n\n${errors.join("\n")}`)
-								}
-							);
-						}
-
-						if (needDebug) {
-							process.stdout.write(`Finished ${name} ("${scenario}")\n`);
-						}
-					};
-					// A bundle is read only while its case runs, and every one kept
-					// would stay on the heap until the part ends.
-					const runCaseAndFree = async () => {
-						try {
-							await runCase();
-						} finally {
-							if (!needDebug) {
-								outputFileSystem.rmSync(outputPath, {
-									recursive: true,
-									force: true
-								});
-							}
-						}
-					};
-					const expected =
-						minify === undefined
-							? undefined
-							: minifiedFailures.get(`${name} (${scenario})`);
-
-					it(`${name} ("${scenario}")`, async () => {
-						if (expected === undefined) return runCaseAndFree();
-						let failed = false;
-						try {
-							await runCaseAndFree();
-						} catch (_err) {
-							failed = true;
-						}
-						// An async case can fail after its body settles, as a rejection
-						// nothing handles; drain those and count them as its failure.
-						await new Promise((resolve) => {
-							setImmediate(resolve);
+							if (failed) return;
+							stale.push(`${minify}: ${name} (${scenario}) — ${expected}`);
 						});
-						const runningTest =
-							globalThis.JEST_STATE_SYMBOL &&
-							globalThis.JEST_STATE_SYMBOL.currentlyRunningTest;
-						const byPromise =
-							runningTest && runningTest.unhandledRejectionErrorByPromise;
-						if (byPromise && byPromise.size > 0) {
-							failed = true;
-							byPromise.clear();
-						}
-						if (failed) return;
-						stale.push(`${minify}: ${name} (${scenario}) — ${expected}`);
-					});
+					}
 				}
 			}
 		});
