@@ -195,7 +195,7 @@ jobs:
 
       # WHY: `--require-corpus`, or a sweep that lost a fixture reports the
       # findings of the ones it kept and passes, coverage lost with nothing to
-      # read it off. Each sweep runs on one core, so all five run at once; each
+      # read it off. All five run at once, JavaScript's on every core; each
       # prints its output whole and any finding fails the step, so none hides
       # another's.
       - name: Parser and printer invariants

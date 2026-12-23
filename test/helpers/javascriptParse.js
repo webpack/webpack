@@ -203,21 +203,27 @@ const parse = (code, options) => {
 const estree = (code, options) => parseEstree(code, options).ast;
 
 /**
- * A tree, token, comment or error as plain data, so acorn's and ours compare by value.
+ * A tree, token, comment or error as JSON, so acorn's and ours compare by value.
+ * @template T
+ * @param {T} value what to convert
+ * @returns {string} the JSON
+ */
+const plainText = (value) =>
+	JSON.stringify(value, (key, v) => {
+		if (typeof v === "bigint") return `${v}n`;
+		if (v instanceof RegExp) return { regexp: v.source, flags: v.flags };
+		if (key === "type" && v && typeof v === "object" && "label" in v) {
+			return { label: v.label };
+		}
+		return v;
+	});
+
+/**
+ * What {@link plainText} writes, as plain data.
  * @template T
  * @param {T} value what to convert
  * @returns {PlainData} the plain data
  */
-const plain = (value) =>
-	JSON.parse(
-		JSON.stringify(value, (key, v) => {
-			if (typeof v === "bigint") return `${v}n`;
-			if (v instanceof RegExp) return { regexp: v.source, flags: v.flags };
-			if (key === "type" && v && typeof v === "object" && "label" in v) {
-				return { label: v.label };
-			}
-			return v;
-		})
-	);
+const plain = (value) => JSON.parse(plainText(value));
 
-module.exports = { estree, parse, parseEstree, plain };
+module.exports = { estree, parse, parseEstree, plain, plainText };

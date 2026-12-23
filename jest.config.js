@@ -8,10 +8,19 @@ const coverage = process.argv.some((arg) =>
 	/^--(coverage|collectCoverage|collect-coverage)(=true)?$/.test(arg)
 );
 
+// old Node.js versions run Jest 27, which warns about options it doesn't know
+const jestMajor = Number.parseInt(require("jest/package.json").version, 10);
+
 /** @type {Config} */
 const config = {
 	testTimeout: coverage ? 90000 : 30000,
 	globals: { __WEBPACK_TEST_COVERAGE__: coverage },
+	// Jest runs modules in a `vm` context, where V8 looks a global up slowly each
+	// time it is named; as a parameter of the module's wrapper it costs nothing.
+	// A module declaring one at its top level breaks, as `css-tree` does `String`.
+	...(jestMajor >= 28 && {
+		sandboxInjectedGlobals: ["Array", "JSON", "Map", "Math", "Object", "RegExp"]
+	}),
 	prettierPath: require.resolve("prettier-2"),
 	globalSetup: "<rootDir>/test/harness/globalSetup.js",
 	globalTeardown: "<rootDir>/test/harness/globalTeardown.js",
@@ -51,7 +60,19 @@ const config = {
 		"<rootDir>/coverage",
 		"<rootDir>/.eslintcache"
 	],
-	transformIgnorePatterns: ["<rootDir>"],
+	// A run with coverage instruments with cheaper counters than Jest's own.
+	...(coverage
+		? {
+				transform: {
+					"[\\\\/](?:lib|hot|tooling)[\\\\/].*\\.js$":
+						"<rootDir>/test/harness/coverageTransform.js"
+				},
+				transformIgnorePatterns: [
+					"[\\\\/]node_modules[\\\\/]",
+					"<rootDir>/(?!lib|hot|tooling)"
+				]
+			}
+		: { transformIgnorePatterns: ["<rootDir>"] }),
 	// ES modules `ts-loader` loads with `require`
 	moduleNameMapper: {
 		"^typescript/(sync|fs)$": "<rootDir>/test/harness/typescript/$1.js"
@@ -85,8 +106,8 @@ for (const arg of process.argv) {
 }
 
 // What one part of test262 takes at its peak with coverage on Node.js 26: about
-// 4.3 GB resident. More parts than this fits swap, then die.
-const PART_MEMORY = 4.5 * 1024 ** 3;
+// 3 GB resident. More parts than this fits swap, then die.
+const PART_MEMORY = 3.5 * 1024 ** 3;
 
 /**
  * Counts the parts `--parts=auto` runs on this machine: one per core, as long
