@@ -30,6 +30,8 @@ export const values = ["value"],
 	[value1] = values;
 
 const described = `${settings} ${key}`;
+const dashed = `${{ "data-host": 1 }}`;
+const { ["max"]: maximum } = Math;
 const Base = class {};
 
 class Child extends Base {
@@ -47,3 +49,5 @@ let readLater = 1;
 const Named = class Named {
 	static own = Named;
 };
+
+export default class {}

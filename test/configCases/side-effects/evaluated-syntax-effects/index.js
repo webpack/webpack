@@ -15,6 +15,10 @@ import "./effect-switch-case";
 import "./effect-shadowed";
 import "./effect-defer";
 import "./effect-template";
+import "./effect-template-computed";
+import "./effect-array-literal";
+import "./effect-global-computed-key";
+import "./effect-renamed";
 import "./pure";
 import { calls } from "./state";
 
@@ -40,7 +44,11 @@ it("should run what destructuring and switch cases evaluate", () => {
 		"getter",
 		"deferred member",
 		"deferred pattern",
-		"template"
+		"template",
+		"computed template",
+		"array literal",
+		"global computed key",
+		"renamed"
 	]);
 });
 
