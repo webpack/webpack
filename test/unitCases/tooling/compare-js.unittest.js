@@ -24,7 +24,8 @@ const {
 	behaviorDifference,
 	cutDifference,
 	roundTrip,
-	runMode
+	runMode,
+	runSweepJobs
 } = require("../../../tooling/compare-js-tools");
 const { cutsAt } = require("../../../tooling/compare-tools-harness");
 const {
@@ -162,6 +163,74 @@ describe("the JavaScript tool comparison", () => {
 
 		expect(installed).toHaveBeenCalledTimes(1);
 		expect(installed).toHaveBeenCalledWith(CACHE_NAME);
+	});
+});
+
+describe("the JavaScript sweep split across processes", () => {
+	/**
+	 * Sweeps the test cases one filter names, `RELATION` and `FIXTURE` being read
+	 * as the script loads.
+	 * @param {string} relation the relation to narrow the sweep to
+	 * @param {string} fixtures what the labels of the swept sources contain
+	 * @returns {Promise<{ out: string, log: string }>} its report and its log
+	 */
+	const sweep = async (relation, fixtures) => {
+		const { RELATION, FIXTURE } = process.env;
+		const { exitCode } = process;
+		process.env.RELATION = relation;
+		process.env.FIXTURE = fixtures;
+		/** @type {string[]} */
+		const out = [];
+		/** @type {string[]} */
+		const log = [];
+		const stdout = jest
+			.spyOn(process.stdout, "write")
+			.mockImplementation((chunk) => Boolean(out.push(String(chunk))));
+		const stderr = jest
+			.spyOn(process.stderr, "write")
+			.mockImplementation((chunk) => Boolean(log.push(String(chunk))));
+		try {
+			await jest.isolateModulesAsync(async () => {
+				await require("../../../tooling/compare-js-tools").runMode(
+					"--invariants"
+				);
+			});
+		} finally {
+			stdout.mockRestore();
+			stderr.mockRestore();
+			process.exitCode = exitCode;
+			if (RELATION === undefined) delete process.env.RELATION;
+			else process.env.RELATION = RELATION;
+			if (FIXTURE === undefined) delete process.env.FIXTURE;
+			else process.env.FIXTURE = FIXTURE;
+		}
+		return { out: out.join(""), log: log.join("") };
+	};
+
+	it("should print every source once, however many processes share them", async () => {
+		// 217 files, over the count one process takes alone.
+		const { out, log } = await sweep("notices", "configCases/lazy-barrel/");
+		expect(out).toContain("\n0 findings\n");
+		const [, printed] = /** @type {RegExpExecArray} */ (
+			/^printed (\d+) sources under 4 presets …$/m.exec(log)
+		);
+		expect(Number(printed)).toBeGreaterThan(200);
+	});
+
+	it("should read few sources in its own process", async () => {
+		const { out, log } = await sweep("", "configCases/lazy-barrel/basic/");
+		expect(out).toContain("\n0 findings\n");
+		expect(log).toMatch(/^read ranges over \d+ sources/m);
+		expect(log).toMatch(/^read \d+ sources twice over …$/m);
+		expect(log).toMatch(/^printed \d+ sources under 4 presets …$/m);
+	});
+
+	it("should fail where a process ends before its answer", async () => {
+		// A job no relation answers throws in the process that takes it.
+		const unknown = { relation: "none", corpus: [] };
+		await expect(runSweepJobs([unknown, unknown], false)).rejects.toThrow(
+			"a sweep process ended on 1"
+		);
 	});
 });
 

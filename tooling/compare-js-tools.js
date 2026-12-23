@@ -26,8 +26,9 @@
 // The comparison packages are NOT webpack dependencies: they install into
 // `node_modules/.cache/`, so nothing here reaches webpack's own tree.
 
-const { spawn } = require("child_process");
+const { fork, spawn } = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { parse: acornParse } = require("acorn");
 const {
@@ -986,6 +987,18 @@ const show = (value) => {
 };
 
 /**
+ * @param {AstValue} ours what webpack's parser built
+ * @param {AstValue} theirs what acorn built
+ * @param {string} at the path to them
+ * @returns {{ at: string, ours: string, acorn: string }} the difference, built only where there is one, as nearly every pair matches
+ */
+const differs = (ours, theirs, at) => ({
+	at,
+	ours: show(ours),
+	acorn: show(theirs)
+});
+
+/**
  * The first place two parse trees disagree, or null when they match: every key,
  * positions included, unlike the comparison's agreement column. Key presence is
  * asked with `in`, since the lazy path serves `range` from a prototype getter.
@@ -996,29 +1009,33 @@ const show = (value) => {
  */
 const firstDifference = (ours, theirs, at) => {
 	if (ours === theirs) return null;
-	const report = { at, ours: show(ours), acorn: show(theirs) };
-	if (typeof ours !== typeof theirs) return report;
+	if (typeof ours !== typeof theirs) return differs(ours, theirs, at);
 	if (typeof ours === "number") {
 		return Number.isNaN(ours) && Number.isNaN(/** @type {number} */ (theirs))
 			? null
-			: report;
+			: differs(ours, theirs, at);
 	}
 	if (typeof ours === "bigint") {
-		return String(ours) === String(theirs) ? null : report;
+		return String(ours) === String(theirs) ? null : differs(ours, theirs, at);
 	}
 	if (typeof ours !== "object" || ours === null || theirs === null) {
-		return report;
+		return differs(ours, theirs, at);
 	}
 	if (ours instanceof RegExp || theirs instanceof RegExp) {
-		return String(ours) === String(theirs) ? null : report;
+		return String(ours) === String(theirs) ? null : differs(ours, theirs, at);
 	}
-	if (Array.isArray(ours) !== Array.isArray(theirs)) return report;
+	if (Array.isArray(ours) !== Array.isArray(theirs)) {
+		return differs(ours, theirs, at);
+	}
 	if (Array.isArray(ours)) {
 		const other = /** @type {AstValue[]} */ (theirs);
-		if (ours.length !== other.length) return report;
+		if (ours.length !== other.length) return differs(ours, theirs, at);
 		for (let i = 0; i < ours.length; i++) {
-			const difference = firstDifference(ours[i], other[i], `${at}[${i}]`);
-			if (difference) return difference;
+			if (ours[i] === other[i]) continue;
+			const difference = firstDifference(ours[i], other[i], "");
+			if (difference) {
+				return { ...difference, at: `${at}[${i}]${difference.at}` };
+			}
 		}
 		return null;
 	}
@@ -1035,8 +1052,13 @@ const firstDifference = (ours, theirs, at) => {
 		if (!(key in right)) {
 			return { at: `${at}.${key}`, ours: show(left[key]), acorn: "absent" };
 		}
-		const difference = firstDifference(left[key], right[key], `${at}.${key}`);
-		if (difference) return difference;
+		const mine = left[key];
+		const their = right[key];
+		if (mine === their) continue;
+		const difference = firstDifference(mine, their, "");
+		if (difference) {
+			return { ...difference, at: `${at}.${key}${difference.at}` };
+		}
 	}
 	return null;
 };
@@ -1238,6 +1260,411 @@ const invariantFixtures = () => {
 };
 
 /**
+ * One source of the sweep: its label, its text and, where its corpus names
+ * them, the options it is parsed under.
+ * @typedef {[string, string, ParseOptions | undefined]} SweptSource
+ */
+
+/** @typedef {(report: Report, preset: string, label: string) => void} AddFinding */
+
+/**
+ * What one relation counted, summed over the jobs it was split into.
+ * @typedef {{ read: number, ran: number, ranModules: number }} PrintCounts
+ */
+
+/**
+ * @param {readonly SweptSource[]} corpus the sources
+ * @param {AddFinding} add receives each finding
+ * @returns {string[]} what it read, for the log
+ */
+const sweepSpans = (corpus, add) => {
+	/** @type {string[]} */
+	const said = [];
+	let refused = 0;
+	for (const [label, source, options] of corpus) {
+		let reports;
+		if (options === undefined) {
+			reports = spansEitherGoal(source);
+		} else {
+			try {
+				reports = jsSpans(source, options);
+			} catch (_error) {
+				reports = null;
+			}
+		}
+		// A fixture the parser refuses is one the suites are asserting it
+		// refuses, so it is counted rather than reported: the number moving is
+		// the signal.
+		if (reports === null) {
+			refused++;
+			continue;
+		}
+		for (const report of reports) add(report, "parse", label);
+	}
+	said.push(
+		`read ranges over ${
+			corpus.length - refused
+		} sources (${refused} the parser refuses) …`
+	);
+	return said;
+};
+
+/**
+ * @param {readonly SweptSource[]} corpus the sources
+ * @param {AddFinding} add receives each finding
+ * @returns {string[]} what it read, for the log
+ */
+const sweepSlices = (corpus, add) => {
+	/** @type {string[]} */
+	const said = [];
+	let read = 0;
+	let skipped = 0;
+	let capped = 0;
+	let repeats = 0;
+	for (const [label, source, options] of corpus) {
+		const settled = options === undefined ? goalFor(source) : options;
+		if (settled === null) continue;
+		const answered = jsSlices(source, settled);
+		if (answered === null) continue;
+		read += answered.read;
+		skipped += answered.skipped;
+		capped += answered.capped;
+		repeats += answered.repeats;
+		for (const report of answered.reports) add(report, "parse", label);
+	}
+	said.push(
+		`reparsed ${read} shapes on their own (${skipped} out of context, ${repeats} repeats, ${capped} past the budget) …`
+	);
+	return said;
+};
+
+/**
+ * @param {readonly SweptSource[]} corpus the sources
+ * @param {AddFinding} add receives each finding
+ * @returns {string[]} what it read, for the log
+ */
+const sweepPurity = (corpus, add) => {
+	/** @type {string[]} */
+	const said = [];
+	// Printed alone: a compress pass over every source twice costs four
+	// minutes for state the printer, not the compressor, is asked to hold.
+	const [, presetOptions] = /** @type {(typeof PRESETS)[number]} */ (
+		PRESETS.find(([name]) => name === "format")
+	);
+	/** @type {PuritySource[]} */
+	const sources = [];
+	for (const [label, source, options] of corpus) {
+		const settled = options === undefined ? goalFor(source) : options;
+		if (settled === null) continue;
+		const { minify } = printerFor(
+			minifyOnePass,
+			presetOptions,
+			settled.sourceType === "module"
+		);
+		sources.push({
+			what: label,
+			digest: () => jsPurityDigest(source, settled, minify)
+		});
+	}
+	const { reports, read } = purityRelation(sources);
+	for (const report of reports) {
+		add(report, "parse", report.repro.trim());
+	}
+	said.push(`read ${read} sources twice over …`);
+	return said;
+};
+
+/**
+ * What the parser is held to everywhere else, asked of every fixture: acorn's
+ * own corpus is left out, as the parser's unit tests replay its trees.
+ * @param {readonly SweptSource[]} corpus the sources
+ * @param {AddFinding} add receives each finding
+ * @returns {string[]} what it read, for the log
+ */
+const sweepAcorn = (corpus, add) => {
+	/** @type {string[]} */
+	const said = [];
+	let read = 0;
+	let cuts = 0;
+	for (const [label, source, options] of corpus) {
+		if (label.startsWith("acorn corpus: ")) continue;
+		const settled = options === undefined ? goalFor(source) : options;
+		if (settled === null) continue;
+		read++;
+		for (const report of acornDifference(source, settled)) {
+			add(report, "parse", label);
+		}
+		for (const [where, cut] of cutsAt(source, JS_CUTS)) {
+			cuts++;
+			for (const report of cutDifference(cut, settled)) {
+				add(report, "parse", `${label}, cut ${where}`);
+			}
+		}
+	}
+	said.push(`held ${read} trees to acorn's …`);
+	said.push(`… and ${cuts} of them cut short inside a construct …`);
+	return said;
+};
+
+/**
+ * The printer's relations, which share a sweep: each needs the output, and
+ * printing it once per question would multiply the run.
+ * @param {readonly SweptSource[]} corpus the sources
+ * @param {AddFinding} add receives each finding
+ * @returns {PrintCounts} what it printed and ran
+ */
+const sweepPrints = (corpus, add) => {
+	const wantsIdempotence = wantedRelation("idempotence");
+	const wantsRespelling = JS_RESPELLINGS.some((respelling) =>
+		wantedRespelling(respelling.name)
+	);
+	const wantsBehavior = wantedRelation("behavior");
+	const wantsMeaning = wantedRelation("meaning");
+	const wantsNotices = wantedRelation("notices");
+	const wantsResidue = wantedRelation("residue");
+	let ran = 0;
+	let ranModules = 0;
+	// Respelling asks the first preset, meaning the ones printing alone,
+	// residue the compressing ones, the rest every one.
+	const printing = PRESETS.filter(([name]) => wantedPreset(name)).filter(
+		([name, presetOptions], i) =>
+			wantsIdempotence ||
+			wantsNotices ||
+			wantsBehavior ||
+			(wantsRespelling && i === 0) ||
+			(wantsMeaning && presetOptions.compress === false) ||
+			(wantsResidue && presetOptions.compress !== false)
+	);
+	let read = 0;
+	for (const [label, source, options] of corpus) {
+		const settled = options === undefined ? goalFor(source) : options;
+		// Read as a build reads it, at the latest edition: a corpus case only
+		// an older edition parses is the parser's to hold, not the printer's.
+		if (
+			settled === null ||
+			!parsesAsLatest(source, settled.sourceType === "module")
+		) {
+			continue;
+		}
+		read++;
+		const module = settled.sourceType === "module";
+		/**
+		 * @param {string} text a program
+		 * @returns {string} what it says
+		 */
+		const says = (text) => tokenMeaning(text, module);
+		for (const [preset, presetOptions] of printing) {
+			const { minify, reprint } = printerFor(
+				minifyOnePass,
+				presetOptions,
+				module
+			);
+			const { printed, reports } = wantsIdempotence
+				? idempotence({ minify, reprint, source, says })
+				: { printed: minify(source), reports: [] };
+			for (const report of reports) add(report, preset, label);
+			const alone = presetOptions.compress === false;
+			if (printed !== null && wantsNotices) {
+				for (const report of noticeRelation(
+					legalNotices(module, !alone),
+					source,
+					printed
+				)) {
+					add(report, preset, label);
+				}
+			}
+			if (printed !== null && wantsMeaning && alone) {
+				for (const report of meaningReports(source, printed, settled)) {
+					add(report, preset, label);
+				}
+			}
+			// Compressed or renamed, a program may change what it observes by
+			// contract, so only a self-contained one is held to what it does;
+			// printed alone, nothing it does may.
+			if (printed !== null && wantsBehavior) {
+				const reports = behaviorDifference(source, printed, {
+					module,
+					compressed: !alone
+				});
+				if (reports !== null) {
+					if (module) ranModules++;
+					else ran++;
+				}
+				for (const report of reports || []) {
+					add(report, preset, label);
+				}
+			}
+			if (printed !== null && (wantsIdempotence || wantsResidue)) {
+				for (const report of secondPassRelation(
+					presetOptions,
+					module
+				)(printed)) {
+					if (wantedRelation(report.relation)) {
+						add(report, preset, label);
+					}
+				}
+			}
+			// Under the first preset only: whether a spelling decides the
+			// output is the same question under every option set, and each
+			// asking of it is a full minify of the whole program.
+			if (printed === null || !wantsRespelling || preset !== printing[0][0]) {
+				continue;
+			}
+			for (const report of sweepRespellings(minify, source, module, printed)) {
+				add(report, preset, label);
+			}
+		}
+	}
+	return { read, ran, ranModules };
+};
+
+// Each reads the whole corpus: `slices` remembers shapes across sources, and
+// `purity` reads every source between a source's two readings.
+/** @type {Record<string, (corpus: readonly SweptSource[], add: AddFinding) => string[]>} */
+const WHOLE_SWEEPS = {
+	spans: sweepSpans,
+	slices: sweepSlices,
+	purity: sweepPurity,
+	acorn: sweepAcorn
+};
+
+const PRINT_RELATIONS = [
+	"idempotence",
+	"behavior",
+	"meaning",
+	"notices",
+	"residue"
+];
+
+/**
+ * One piece of the sweep: a relation of `WHOLE_SWEEPS` over the whole corpus,
+ * or `prints` over a few sources.
+ * @typedef {{ relation: string, corpus: SweptSource[] }} SweepJob
+ */
+
+/** @typedef {{ findings: [Report, string, string][], said: string[], counts: PrintCounts | undefined }} SweepAnswer */
+
+/**
+ * @param {SweepJob} job a piece of the sweep
+ * @returns {SweepAnswer} what it found and counted
+ */
+const runSweepJob = ({ relation, corpus }) => {
+	/** @type {SweepAnswer} */
+	const answer = { findings: [], said: [], counts: undefined };
+	/** @type {AddFinding} */
+	const add = (report, preset, label) => {
+		answer.findings.push([report, preset, label]);
+	};
+	if (relation === "prints") answer.counts = sweepPrints(corpus, add);
+	else answer.said = WHOLE_SWEEPS[relation](corpus, add);
+	return answer;
+};
+
+// How much one job prints: a few seconds of work, so the processes end together.
+const JOB_SOURCES = 150;
+const JOB_LENGTH = 200000;
+
+/**
+ * @param {readonly SweptSource[]} corpus the sources
+ * @returns {SweepJob[]} the jobs printing them, the longest sources first, as one started last keeps the others waiting
+ */
+const printJobs = (corpus) => {
+	/** @type {SweepJob[]} */
+	const jobs = [];
+	let length = Infinity;
+	for (const source of [...corpus].sort((a, b) => b[1].length - a[1].length)) {
+		const last = jobs[jobs.length - 1];
+		if (
+			last === undefined ||
+			length >= JOB_LENGTH ||
+			last.corpus.length >= JOB_SOURCES
+		) {
+			jobs.push({ relation: "prints", corpus: [source] });
+			length = source[1].length;
+		} else {
+			last.corpus.push(source);
+			length += source[1].length;
+		}
+	}
+	return jobs;
+};
+
+/**
+ * Ignores the promises a swept script leaves rejected, such as an `import()`
+ * with no loader, for the rest of the process, as one may settle after the
+ * sweep: only what a script does before it returns is compared.
+ * @returns {void}
+ */
+const ignoreRejections = () => {
+	if (wantedRelation("behavior")) process.on("unhandledRejection", () => {});
+};
+
+/**
+ * Runs the jobs, one process per core taking the next as it ends one; a sweep
+ * of few sources, as `FIXTURE` narrows one to, runs here.
+ * @param {SweepJob[]} jobs the jobs
+ * @param {boolean} few whether they read few sources
+ * @returns {Promise<SweepAnswer[]>} each job's answer, in their order
+ */
+const runSweepJobs = async (jobs, few) => {
+	const processes = Math.min(os.cpus().length, jobs.length);
+	if (few || processes < 2) {
+		ignoreRejections();
+		return jobs.map(runSweepJob);
+	}
+	/** @type {SweepAnswer[]} */
+	const answers = [];
+	let next = 0;
+	await Promise.all(
+		Array.from(
+			{ length: processes },
+			() =>
+				/** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						const child = fork(__filename, ["--sweep-jobs"], {
+							// Named, as the filters are read off it: Jest's is a copy.
+							env: process.env,
+							serialization: "advanced"
+						});
+						let current = 0;
+						const give = () => {
+							current = next++;
+							if (current < jobs.length) child.send(jobs[current]);
+							else child.disconnect();
+						};
+						child.on("message", (answer) => {
+							answers[current] = /** @type {SweepAnswer} */ (answer);
+							give();
+						});
+						child.on("error", reject);
+						child.on("exit", (code, signal) => {
+							if (code === 0 && current >= jobs.length) {
+								resolve();
+							} else {
+								reject(new Error(`a sweep process ended on ${signal || code}`));
+							}
+						});
+						give();
+					})
+				)
+		)
+	);
+	return answers;
+};
+
+/**
+ * `--sweep-jobs`: answers each job `runSweepJobs` sends, until it disconnects.
+ * @returns {Promise<void>} resolves once listening
+ */
+const answerSweepJobs = async () => {
+	ignoreRejections();
+	process.on("message", (job) => {
+		/** @type {NonNullable<typeof process.send>} */
+		(process.send)(runSweepJob(/** @type {SweepJob} */ (job)));
+	});
+};
+
+/**
  * Sweep mode: hold the parser and the printer to their own invariants and
  * report what they break. Nothing is installed and nothing is compared to, so
  * this is the cheap half of the script and the one a check can be gated on.
@@ -1262,229 +1689,41 @@ const invariants = async (write) => {
 			presets.map(([name]) => name)
 		)
 	);
-	if (wantedRelation("spans")) {
-		let refused = 0;
-		for (const [label, source, options] of corpus) {
-			let reports;
-			if (options === undefined) {
-				reports = spansEitherGoal(source);
-			} else {
-				try {
-					reports = jsSpans(source, options);
-				} catch (_error) {
-					reports = null;
-				}
-			}
-			// A fixture the parser refuses is one the suites are asserting it
-			// refuses, so it is counted rather than reported: the number moving is
-			// the signal.
-			if (reports === null) {
-				refused++;
-				continue;
-			}
-			for (const report of reports) groups.add(report, "parse", label);
+	const jobs = Object.keys(WHOLE_SWEEPS)
+		.filter((relation) => wantedRelation(relation))
+		.map((relation) => ({ relation, corpus }));
+	const prints =
+		PRINT_RELATIONS.some((relation) => wantedRelation(relation)) ||
+		JS_RESPELLINGS.some((respelling) => wantedRespelling(respelling.name));
+	if (prints) jobs.push(...printJobs(corpus));
+	const answers = await runSweepJobs(jobs, corpus.length <= JOB_SOURCES);
+	// Taken in the corpus's order, so a report reads the same however it was split.
+	const order = new Map(corpus.map(([label], index) => [label, index]));
+	/** @type {SweepAnswer["findings"]} */
+	const printed = [];
+	const total = { read: 0, ran: 0, ranModules: 0 };
+	for (const { findings, said, counts } of answers) {
+		for (const line of said) log(line);
+		if (counts === undefined) {
+			for (const finding of findings) groups.add(...finding);
+			continue;
 		}
-		log(
-			`read ranges over ${
-				corpus.length - refused
-			} sources (${refused} the parser refuses) …`
-		);
+		printed.push(...findings);
+		total.read += counts.read;
+		total.ran += counts.ran;
+		total.ranModules += counts.ranModules;
 	}
-	if (wantedRelation("slices")) {
-		let read = 0;
-		let skipped = 0;
-		let capped = 0;
-		let repeats = 0;
-		for (const [label, source, options] of corpus) {
-			const settled = options === undefined ? goalFor(source) : options;
-			if (settled === null) continue;
-			const answered = jsSlices(source, settled);
-			if (answered === null) continue;
-			read += answered.read;
-			skipped += answered.skipped;
-			capped += answered.capped;
-			repeats += answered.repeats;
-			for (const report of answered.reports) groups.add(report, "parse", label);
-		}
-		log(
-			`reparsed ${read} shapes on their own (${skipped} out of context, ${repeats} repeats, ${capped} past the budget) …`
-		);
-	}
-	if (wantedRelation("purity")) {
-		// Printed alone: a compress pass over every source twice costs four
-		// minutes for state the printer, not the compressor, is asked to hold.
-		const [, presetOptions] = /** @type {(typeof PRESETS)[number]} */ (
-			PRESETS.find(([name]) => name === "format")
-		);
-		/** @type {PuritySource[]} */
-		const sources = [];
-		for (const [label, source, options] of corpus) {
-			const settled = options === undefined ? goalFor(source) : options;
-			if (settled === null) continue;
-			const { minify } = printerFor(
-				minifyOnePass,
-				presetOptions,
-				settled.sourceType === "module"
-			);
-			sources.push({
-				what: label,
-				digest: () => jsPurityDigest(source, settled, minify)
-			});
-		}
-		const { reports, read } = purityRelation(sources);
-		for (const report of reports) {
-			groups.add(report, "parse", report.repro.trim());
-		}
-		log(`read ${read} sources twice over …`);
-	}
-	// What the parser is held to everywhere else, asked of every fixture: acorn's
-	// own corpus is left out, as the parser's unit tests replay its trees.
-	if (wantedRelation("acorn")) {
-		let read = 0;
-		let cuts = 0;
-		for (const [label, source, options] of corpus) {
-			if (label.startsWith("acorn corpus: ")) continue;
-			const settled = options === undefined ? goalFor(source) : options;
-			if (settled === null) continue;
-			read++;
-			for (const report of acornDifference(source, settled)) {
-				groups.add(report, "parse", label);
-			}
-			for (const [where, cut] of cutsAt(source, JS_CUTS)) {
-				cuts++;
-				for (const report of cutDifference(cut, settled)) {
-					groups.add(report, "parse", `${label}, cut ${where}`);
-				}
-			}
-		}
-		log(`held ${read} trees to acorn's …`);
-		log(`… and ${cuts} of them cut short inside a construct …`);
-	}
-	// The printer's two relations share a sweep: both need the output, and
-	// printing it twice to ask two questions of it would double the run.
-	const wantsIdempotence = wantedRelation("idempotence");
-	const wantsRespelling = JS_RESPELLINGS.some((respelling) =>
-		wantedRespelling(respelling.name)
+	printed.sort(
+		(a, b) =>
+			/** @type {number} */ (order.get(a[2])) -
+			/** @type {number} */ (order.get(b[2]))
 	);
-	const wantsBehavior = wantedRelation("behavior");
-	const wantsMeaning = wantedRelation("meaning");
-	const wantsNotices = wantedRelation("notices");
-	const wantsResidue = wantedRelation("residue");
-	if (
-		wantsIdempotence ||
-		wantsRespelling ||
-		wantsBehavior ||
-		wantsMeaning ||
-		wantsNotices ||
-		wantsResidue
-	) {
-		// Only what a script does before it returns is compared: a promise it
-		// leaves rejected, such as an `import()` with no loader, is ignored, and
-		// for the rest of the run, as one may settle after the sweep.
-		const ignore = () => {};
-		if (wantsBehavior) process.on("unhandledRejection", ignore);
-		let ran = 0;
-		let ranModules = 0;
-		// Respelling asks the first preset, meaning the ones printing alone,
-		// residue the compressing ones, the rest every one.
-		const printing = presets.filter(
-			([name, presetOptions], i) =>
-				wantsIdempotence ||
-				wantsNotices ||
-				wantsBehavior ||
-				(wantsRespelling && i === 0) ||
-				(wantsMeaning && presetOptions.compress === false) ||
-				(wantsResidue && presetOptions.compress !== false)
-		);
-		let read = 0;
-		for (const [label, source, options] of corpus) {
-			const settled = options === undefined ? goalFor(source) : options;
-			// Read as a build reads it, at the latest edition: a corpus case only
-			// an older edition parses is the parser's to hold, not the printer's.
-			if (
-				settled === null ||
-				!parsesAsLatest(source, settled.sourceType === "module")
-			) {
-				continue;
-			}
-			read++;
-			const module = settled.sourceType === "module";
-			/**
-			 * @param {string} text a program
-			 * @returns {string} what it says
-			 */
-			const says = (text) => tokenMeaning(text, module);
-			for (const [preset, presetOptions] of printing) {
-				const { minify, reprint } = printerFor(
-					minifyOnePass,
-					presetOptions,
-					module
-				);
-				const { printed, reports } = wantsIdempotence
-					? idempotence({ minify, reprint, source, says })
-					: { printed: minify(source), reports: [] };
-				for (const report of reports) groups.add(report, preset, label);
-				const alone = presetOptions.compress === false;
-				if (printed !== null && wantsNotices) {
-					for (const report of noticeRelation(
-						legalNotices(module, !alone),
-						source,
-						printed
-					)) {
-						groups.add(report, preset, label);
-					}
-				}
-				if (printed !== null && wantsMeaning && alone) {
-					for (const report of meaningReports(source, printed, settled)) {
-						groups.add(report, preset, label);
-					}
-				}
-				// Compressed or renamed, a program may change what it observes by
-				// contract, so only a self-contained one is held to what it does;
-				// printed alone, nothing it does may.
-				if (printed !== null && wantsBehavior) {
-					const reports = behaviorDifference(source, printed, {
-						module,
-						compressed: !alone
-					});
-					if (reports !== null) {
-						if (module) ranModules++;
-						else ran++;
-					}
-					for (const report of reports || []) {
-						groups.add(report, preset, label);
-					}
-				}
-				if (printed !== null && (wantsIdempotence || wantsResidue)) {
-					for (const report of secondPassRelation(
-						presetOptions,
-						module
-					)(printed)) {
-						if (wantedRelation(report.relation)) {
-							groups.add(report, preset, label);
-						}
-					}
-				}
-				// Under the first preset only: whether a spelling decides the
-				// output is the same question under every option set, and each
-				// asking of it is a full minify of the whole program.
-				if (printed === null || !wantsRespelling || preset !== presets[0][0]) {
-					continue;
-				}
-				for (const report of sweepRespellings(
-					minify,
-					source,
-					module,
-					printed
-				)) {
-					groups.add(report, preset, label);
-				}
-			}
-		}
-		log(`printed ${read} sources under ${printing.length} presets …`);
-		if (wantsBehavior) {
+	for (const finding of printed) groups.add(...finding);
+	if (prints) {
+		log(`printed ${total.read} sources under ${presets.length} presets …`);
+		if (wantedRelation("behavior")) {
 			log(
-				`ran ${ran} printed scripts and ${ranModules} printed modules against their sources …`
+				`ran ${total.ran} printed scripts and ${total.ranModules} printed modules against their sources …`
 			);
 			if (!runsModules()) {
 				log(
@@ -1739,7 +1978,8 @@ const RUNNERS = new Map(
 		["--measure", measure.bind(null, TOOLS)],
 		["--compare", compare],
 		["--setup", installPackages.bind(null, CACHE_NAME)],
-		["--invariants", reportInvariantsOnly]
+		["--invariants", reportInvariantsOnly],
+		["--sweep-jobs", answerSweepJobs]
 	])
 );
 
@@ -1778,6 +2018,7 @@ module.exports = {
 	reportable,
 	roundTrip,
 	runMode,
+	runSweepJobs,
 	show,
 	spansEitherGoal,
 	sweepRespellings,
