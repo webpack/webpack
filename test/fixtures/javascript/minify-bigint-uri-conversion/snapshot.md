@@ -26,3 +26,9 @@ decodeURI(10n);
 decodeURI(10n)
 
 ```
+
+## prints {"mode":"minify","compress":{"global_defs":{"decodeURI":"replacement"}},"mangle":false,"ecma":2020}: code
+
+```
+"replacement"(10n);
+```

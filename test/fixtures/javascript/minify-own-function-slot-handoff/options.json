@@ -8,6 +8,7 @@
       "passes": 10
     },
     "mangle": false,
-    "behavior": false
+    "behavior": false,
+    "maxGzip": 446
   }
 ]

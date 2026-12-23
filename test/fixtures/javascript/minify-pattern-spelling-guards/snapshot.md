@@ -141,3 +141,15 @@ let assigned;
 console.log(read({ a: 1, __proto__: null }), named(), assigned);
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"keep_fnames":true}: code
+
+```
+function read({a:first,a:second,b:third=7,c:fourth=8,__proto__:prototype}){return[first,second,third,fourth,prototype===null,9].join(",")}function named({f:original=function(){}}={}){return original.name}let assigned;({x:assigned}={x:5});console.log(read({a:1,__proto__:null}),named(),assigned);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true,"reserved":["a","b","f"]},"keep_fnames":true}: code
+
+```
+function read({a:n,a:o,b:t=7,c:r=8,__proto__:e}){return[n,o,t,r,e===null,9].join(",")}function named({f:original=function(){}}={}){return original.name}let n;({x:n}={x:5});console.log(read({a:1,__proto__:null}),named(),n);
+```

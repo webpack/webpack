@@ -219,3 +219,9 @@ check(function () { return [Math.pow(2n, 3n)]; });
 check(function () { return Math.pow(2n, (console.log('argument'), 3n)); });
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+function check(action){try{console.log(action())}catch(error){console.log(error.name,error.message)}}check(function(){return+2n}),check(function(){return+(+2n)}),check(function(){return 1+(+2n)}),check(function(){return(+2n).valueOf()}),check(function(){return class extends((+2n)){}}),check(function(){return class{static[(+2n)](){}}}),check(function(){return[+2n]}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))});
+```

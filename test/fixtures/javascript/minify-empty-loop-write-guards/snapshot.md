@@ -332,3 +332,21 @@ check("before", function () { var value; sentinel(value); while (value = 2); obs
 console.log(observations.join(","));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"evaluate":false,"reduce_funcs":true,"reduce_vars":true,"sequences":true,"side_effects":true,"unused":true},"mangle":true,"module":false}: code
+
+```
+const observations=[];function check(e,o){try{o()}catch(o){observations.push(e+":"+o.name)}}function sentinel(e){observations.push("before:"+String(e));throw Error("stop")}Object.defineProperty(Function("return this")(),"writeGuard",{configurable:!0,set(e){observations.push("set:"+e);throw Error("stop")}}),check("global",function(){while(writeGuard=2);observations.push("unreached")}),check("tdz",function(){while(e=2);let e}),check("const",function(){const e=0;while(e=2);}),check("before",function(){var e;sentinel(e);while(e=2);observations.push(e)}),function(){var e;e=2,observations.push("body:"+e)}(),function(){var e;e=0,observations.push("false:"+e)}(),console.log(observations.join(","));
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"evaluate":true,"reduce_funcs":true,"reduce_vars":false,"sequences":true,"side_effects":true,"unused":true},"mangle":true,"module":false}: code
+
+```
+const observations=[];function check(e,o){try{o()}catch(o){observations.push(e+":"+o.name)}}function sentinel(e){observations.push("before:"+String(e));throw Error("stop")}Object.defineProperty(Function("return this")(),"writeGuard",{configurable:!0,set(e){observations.push("set:"+e);throw Error("stop")}}),check("global",function(){while(writeGuard=2);observations.push("unreached")}),check("tdz",function(){while(e=2);let e}),check("const",function(){const e=0;while(e=2);}),check("before",function(){var e;sentinel(e);while(e=2);observations.push(e)}),function(){var e;e=2,observations.push("body:"+e)}(),function(){var e;e=0,observations.push("false:"+e)}(),console.log(observations.join(","));
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"evaluate":true,"reduce_funcs":true,"reduce_vars":true,"sequences":true,"side_effects":true,"unused":false},"mangle":true,"module":false}: code
+
+```
+const observations=[];function check(e,o){try{o()}catch(o){observations.push(e+":"+o.name)}}function sentinel(e){observations.push("before:"+String(e));throw Error("stop")}Object.defineProperty(Function("return this")(),"writeGuard",{configurable:!0,set(e){observations.push("set:"+e);throw Error("stop")}}),check("global",function(){while(writeGuard=2);observations.push("unreached")}),check("tdz",function(){while(e=2);let e}),check("const",function(){const e=0;while(e=2);}),check("before",function(){var e;sentinel(e);while(e=2);observations.push(e)}),function(){var e;e=2,observations.push("body:"+e)}(),function(){var e;e=0,observations.push("false:"+e)}(),console.log(observations.join(","));
+```

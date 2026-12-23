@@ -87,3 +87,9 @@ function f() {
         }
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false}: code
+
+```
+function f(){Infinity=Infinity;Infinity++;Infinity--;NaN*=NaN;NaN++;NaN--;undefined|=undefined;undefined++;undefined--}
+```

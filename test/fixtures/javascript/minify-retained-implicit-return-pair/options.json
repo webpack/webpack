@@ -10,6 +10,7 @@
       "unsafe_undefined": true
     },
     "mangle": false,
-    "behavior": true
+    "behavior": true,
+    "maxGzip": 74
   }
 ]

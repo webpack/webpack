@@ -58,5 +58,28 @@
     "format": {
       "comments": true
     }
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 2,
+      "ecma": 2020,
+      "dead_code": false
+    },
+    "mangle": true,
+    "module": false,
+    "ecma": 2020,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 2,
+      "ecma": 2020,
+      "loops": false
+    },
+    "mangle": true,
+    "module": false,
+    "ecma": 2020
   }
 ]

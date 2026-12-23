@@ -9,6 +9,7 @@
 			"toplevel": true,
 			"unused": true
 		},
-		"mangle": false
+		"mangle": false,
+		"maxGzip": 65
 	}
 ]

@@ -121,3 +121,21 @@ console.log(
     .join()
 );
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+var values=[0/0,1/0,-1/0,-1/0,0/0];console.log(values.map(value=>Number.isNaN(value)?`nan`:value===1/0?`+inf`:value===-1/0?`-inf`:String(value)).join());
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"hoist_props":true,"reduce_vars":true,"toplevel":true,"unused":true},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+console.log([0/0,1/0,-1/0,-1/0,0/0].map(value=>Number.isNaN(value)?`nan`:value===1/0?`+inf`:value===-1/0?`-inf`:String(value)).join());
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false,"hoist_props":false},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+var values=[0/0,1/0,-1/0,-1/0,0/0];console.log(values.map(value=>Number.isNaN(value)?`nan`:value===1/0?`+inf`:value===-1/0?`-inf`:String(value)).join());
+```

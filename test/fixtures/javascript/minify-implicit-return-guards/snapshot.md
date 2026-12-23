@@ -397,3 +397,11 @@ for (var first of [false, true]) {
 console.log(trace.join(","));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"if_return":true},"mangle":false,"format":{"comments":"all"}}: code
+
+```
+var trace=[];function mark(value){trace.push(value);return value}function sequence(undefined,first,second){return(mark("a"),first)?(mark("b"),1):(mark("c"),second)?(mark("d"),2):void 0}function discarded(first){return first?"first":!first?void mark("discarded"):void 0}function guarded(first,second){if(first)return 1;if(second)return 2;try{throw"tail"}finally{mark("finally")}}function commented(first,second){
+/*! retained guard */
+if(first)return 1;if(second)return 2}function*generator(first,second){if(first)return yield 1;if(second)return yield 2}async function asynchronous(first,second){if(first)return 1;if(second)return 2}function directEval(undefined,first,second){if(first)return eval("typeof undefined");if(second)return eval("arguments[0]")}for(var first of[!1,!0])for(var second of[!1,!0]){console.log(sequence(99,first,second));console.log(directEval(99,first,second));console.log(discarded(first));console.log(commented(first,second));console.log(JSON.stringify(Array.from(generator(first,second))));try{console.log(guarded(first,second))}catch(error){console.log(error)}}console.log(trace.join(","));
+```

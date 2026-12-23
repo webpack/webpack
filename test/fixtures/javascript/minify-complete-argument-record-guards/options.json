@@ -12,5 +12,31 @@
 		},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"inline": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"unused": false
+		},
+		"mangle": false,
+		"behavior": true
 	}
 ]

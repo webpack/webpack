@@ -88,3 +88,15 @@ var a=1;function f(){try{console}catch{2+x()}}f(),console.log(a);
         console.log(a);
     
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2018},"mangle":false,"ecma":2018}: code
+
+```
+var a=1;function f(){try{console}catch(a){2+x()}}f(),console.log(a);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020,"unused":false},"mangle":false,"ecma":2020}: code
+
+```
+var a=1;function f(){a++;try{console}catch(a){var a=2+x()}}f(),console.log(a);
+```

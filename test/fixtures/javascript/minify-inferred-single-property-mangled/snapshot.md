@@ -70,3 +70,9 @@ var object = { _value: function (value) { console.log(typeof value); } };
 object._value(object._value);
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"hoist_props":true,"reduce_vars":true,"toplevel":true,"unused":true},"mangle":{"properties":{"builtins":true,"regex":{"regexp":"^_value$"},"debug":"-x"}},"module":false,"ecma":2020}: code
+
+```
+var object={"_$_value$-x_":function(e){console.log(typeof e)}}["_$_value$-x_"];object(object);
+```

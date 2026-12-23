@@ -117,3 +117,9 @@ show(7);
 console.log(undefined, Infinity, Infinity * undefined);
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+var NaN;console.log(void 0,1/0,1/0*void 0),console.log(2,3,0/0);function show(NaN){console.log(NaN,void 0,1/0,1/0*void 0),console.log(void 0,1/0,Math.max(1,0/0))}show(7),console.log(void 0,1/0,1/0*void 0);
+```

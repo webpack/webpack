@@ -106,3 +106,63 @@ const c = (events.push("c"), b + 4);
 console.log(events.join(","), a, b, c);
 
 ```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":true,"module":false}: code
+
+```
+"use strict";var events=[];
+//! A
+const a=(events.push("a"),2);
+//! B
+const b=(events.push("b"),5);
+//! C
+const c=(events.push("c"),9);console.log(events.join(","),2,5,9);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code
+
+```
+"use strict";var events=[];
+//! A
+const a=(events.push("a"),2);
+//! B
+const b=(events.push("b"),5);
+//! C
+const c=(events.push("c"),9);console.log(events.join(","),2,5,9);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":true,"module":false}: code
+
+```
+"use strict";var events=[];
+//! A
+const a=(events.push("a"),2);
+//! B
+const b=(events.push("b"),5);
+//! C
+const c=(events.push("c"),9);console.log(events.join(","),2,5,9);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
+
+```
+"use strict";var events=[];
+//! A
+const a=(events.push("a"),2);
+//! B
+const b=(events.push("b"),a+3);
+//! C
+const c=(events.push("c"),b+4);console.log(events.join(","),a,b,c);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true,"module":false}: code
+
+```
+"use strict";var events=[];
+//! A
+const a=(events.push("a"),2);
+//! B
+const b=(events.push("b"),a+3);
+//! C
+const c=(events.push("c"),b+4);console.log(events.join(","),a,b,c);
+```

@@ -8,6 +8,7 @@
     },
     "mangle": false,
     "mode": "minify",
-    "behavior": true
+    "behavior": true,
+    "maxGzip": 86
   }
 ]

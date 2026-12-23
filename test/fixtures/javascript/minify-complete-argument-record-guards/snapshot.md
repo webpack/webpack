@@ -586,3 +586,21 @@ console.log(JSON.stringify(function(c) { return { x: c.a, y: c.b }; }({ a: 1, b:
 console.log(count);
 
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
+
+```
+var count=0;console.log(JSON.stringify({x:1,y:2})),console.log(JSON.stringify(function(n){return{x:n.__proto__,y:n.a}}({__proto__:null,a:1}))),console.log(JSON.stringify(function(n){return{x:n.a,y:n.a}}({get a(){return++count}}))),console.log(JSON.stringify(function(n){return{x:n.a,y:n.b}}({a:1,a:3,b:2}))),console.log(JSON.stringify(function(n){return{x:n.a,y:n.b}}({a:4,b:2}))),console.log(JSON.stringify(function(n){return{x:n.a,y:n.b}}({[++count]:1,a:4,b:2}))),console.log(JSON.stringify(function(n){return{x:n.a.name,y:n.b}}({a:function(){},b:2})));var shared={a:1,b:2};console.log(JSON.stringify({x:shared.a,y:shared.b})),shared.a=9,console.log(JSON.stringify(shared)),console.log(JSON.stringify(function(n,c=(n.a=8)){return{x:n.a,y:n.b}}({a:1,b:2}))),console.log(JSON.stringify(function(n){return{x:n,y:n.a}}({a:1,b:2}))),console.log(JSON.stringify(function(n){n.a++;return{x:n.a,y:n.b}}({a:1,b:2}))),console.log(JSON.stringify(function(){return{x:1,y:2}}(++count))),console.log(count);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
+
+```
+var count=0;console.log(JSON.stringify(function(){return{x:1,y:2}}())),console.log(JSON.stringify(function(c){return{x:c.__proto__,y:c.a}}({__proto__:null,a:1}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.a}}({get a(){return++count}}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({a:1,a:3,b:2}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({a:4,b:2}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({[++count]:1,a:4,b:2}))),console.log(JSON.stringify(function(c){return{x:c.a.name,y:c.b}}({a:function(){},b:2})));var shared={a:1,b:2};console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}(shared))),shared.a=9,console.log(JSON.stringify(shared)),console.log(JSON.stringify(function(c,d=(c.a=8)){return{x:c.a,y:c.b}}({a:1,b:2}))),console.log(JSON.stringify(function(c){return{x:c,y:c.a}}({a:1,b:2}))),console.log(JSON.stringify(function(c){c.a++;return{x:c.a,y:c.b}}({a:1,b:2}))),console.log(JSON.stringify(function(){return{x:1,y:2}}(++count))),console.log(count);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"unused":false},"mangle":false}: code
+
+```
+var count=0;console.log(JSON.stringify({x:1,y:2})),console.log(JSON.stringify(function(c){return{x:c.__proto__,y:c.a}}({__proto__:null,a:1}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.a}}({get a(){return++count}}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({a:1,a:3,b:2})));var a=4;console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({a:4,b:2}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({[++count]:1,a:4,b:2}))),console.log(JSON.stringify(function(c){return{x:c.a.name,y:c.b}}({a:function(){},b:2})));var shared={a:1,b:2};console.log(JSON.stringify({x:shared.a,y:shared.b})),shared.a=9,console.log(JSON.stringify(shared)),console.log(JSON.stringify(function(c,d=(c.a=8)){return{x:c.a,y:c.b}}({a:1,b:2}))),console.log(JSON.stringify(function(c){return{x:c,y:c.a}}({a:1,b:2}))),console.log(JSON.stringify(function(c){c.a++;return{x:c.a,y:c.b}}({a:1,b:2}))),console.log(JSON.stringify(function(c){return{x:c.a,y:c.b}}({a:1,b:2},++count))),console.log(count);
+```

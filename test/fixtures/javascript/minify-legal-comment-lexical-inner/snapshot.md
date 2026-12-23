@@ -67,3 +67,63 @@ const b = a + 3; //! AFTER
 console.log(a, b);
 
 ```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":false,"module":false}: code
+
+```
+//! A
+const a=(/*! INNER */console.log("a"),2);
+//! B
+const b=5;//! AFTER
+console.log(2,5);
+```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":true,"module":false}: code
+
+```
+//! A
+const a=(/*! INNER */console.log("a"),2);
+//! B
+const b=5;//! AFTER
+console.log(2,5);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code
+
+```
+//! A
+const a=(/*! INNER */console.log("a"),2);
+//! B
+const b=5;//! AFTER
+console.log(2,5);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":true,"module":false}: code
+
+```
+//! A
+const a=(/*! INNER */console.log("a"),2);
+//! B
+const b=5;//! AFTER
+console.log(2,5);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
+
+```
+//! A
+const a=(/*! INNER */console.log("a"),2);
+//! B
+const b=a+3;//! AFTER
+console.log(a,b);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true,"module":false}: code
+
+```
+//! A
+const a=(/*! INNER */console.log("a"),2);
+//! B
+const b=a+3;//! AFTER
+console.log(a,b);
+```

@@ -41,3 +41,27 @@ Math.pow(2n,3n);
 Math.pow(2n, 3n);
 
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020}: code
+
+```
+Math.pow(2n,3n);
+```
+
+## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"ecma":2020}: code
+
+```
+Math.pow(2n,3n);
+```
+
+## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false,"ecma":2020}: code
+
+```
+Math.pow(2n,3n);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020}: code
+
+```
+Math.pow(2n,3n);
+```

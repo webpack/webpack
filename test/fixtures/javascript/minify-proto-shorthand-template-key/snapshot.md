@@ -95,3 +95,9 @@ Program[0,243] sourceType="module"
     );
 })();
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+!function(){var o={[`__proto__`]:null};console.log(Object.getPrototypeOf(o)===Object.prototype,Object.prototype.hasOwnProperty.call(o,`__proto__`),o.__proto__===null)}();
+```

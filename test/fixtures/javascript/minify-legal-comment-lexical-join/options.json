@@ -7,6 +7,49 @@
     },
     "mangle": true,
     "module": false,
-    "ecma": 2020
+    "ecma": 2020,
+    "maxGzip": 58
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "module": false,
+    "format": {
+      "comments": {
+        "regexp": ".",
+        "flags": "g"
+      }
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "module": false,
+    "format": {
+      "comments": "/./g"
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "module": false,
+    "format": {
+      "comments": {
+        "regexp": ".",
+        "flags": "y"
+      }
+    }
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "module": false,
+    "format": {
+      "comments": "/./y"
+    }
   }
 ]

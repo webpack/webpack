@@ -62,3 +62,57 @@ const second = console.log("unreachable");
 console.log(first, second);
 
 ```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":false,"module":false}: code
+
+```
+//! FIRST
+const first=second,
+//! SECOND
+second=console.log("unreachable");console.log(first,second);
+```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":true,"module":false}: code
+
+```
+//! FIRST
+const first=second,
+//! SECOND
+second=console.log("unreachable");console.log(first,second);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code
+
+```
+//! FIRST
+const first=second;
+//! SECOND
+const second=console.log("unreachable");console.log(first,second);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":true,"module":false}: code
+
+```
+//! FIRST
+const first=second;
+//! SECOND
+const second=console.log("unreachable");console.log(first,second);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
+
+```
+//! FIRST
+const first=second;
+//! SECOND
+const second=console.log("unreachable");console.log(first,second);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true,"module":false}: code
+
+```
+//! FIRST
+const first=second;
+//! SECOND
+const second=console.log("unreachable");console.log(first,second);
+```

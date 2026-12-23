@@ -9,5 +9,29 @@
     "ecma": 2020,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": false,
+    "mangle": false,
+    "ecma": 2020
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "side_effects": false
+    },
+    "mangle": false,
+    "ecma": 2020
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "global_defs": {
+        "decodeURI": "replacement"
+      }
+    },
+    "mangle": false,
+    "ecma": 2020
   }
 ]

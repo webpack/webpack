@@ -220,3 +220,15 @@ events.length = 0;
 console.log("\uD800\uDC00".concat(a).concat(b, c()).length, events.join(','));
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+var events=[],a={toString:function(){events.push(`a`);return`A`}},b={toString:function(){events.push(`b`);return`B`}};function c(){events.push(`c`);return{toString:function(){events.push(`result`);return`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀${a}`.concat(b,c()).length,events.join(`,`));
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+var events=[],a={toString:function(){events.push(`a`);return`A`}},b={toString:function(){events.push(`b`);return`B`}};function c(){events.push(`c`);return{toString:function(){events.push(`result`);return`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀${a}`.concat(b,c()).length,events.join(`,`));
+```

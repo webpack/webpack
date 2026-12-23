@@ -47,5 +47,20 @@
       "sequences": true
     },
     "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true
+    },
+    "mangle": true,
+    "module": false,
+    "format": {
+      "comments": true
+    },
+    "behavior": true
   }
 ]

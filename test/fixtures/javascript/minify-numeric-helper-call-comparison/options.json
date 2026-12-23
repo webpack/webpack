@@ -6,6 +6,7 @@
       "passes": 10
     },
     "mangle": false,
-    "mode": "minify"
+    "mode": "minify",
+    "maxGzip": 1034
   }
 ]

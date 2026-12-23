@@ -510,3 +510,15 @@ try { evaluate(evaluated); } catch(error) { console.log(error.name); }
 console.log(stored.m());
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":2},"mangle":false}: code
+
+```
+globalThis.parent="outer-parent",globalThis.label="outer-label";let stored;function setStored(value){stored=value}function use(value){setStored(value),console.log("inner")}const first={m(){console.log(parent)}};try{use(first)}catch(error){console.log(error.name)}stored.m();function setLabeled(label){stored=label}function forward(component){setLabeled(component)}const second={m(){console.log(label)}};try{forward(second)}catch(error){console.log(error.name)}stored.m();const seen=[];function collect(value){seen.push(value)}const repeated={m:()=>1};try{for(let i=0;i<2;i++)collect(repeated)}catch(error){console.log(error.name)}console.log(seen[0]===seen[1]);function twice(value){seen.push(value,value)}const shared={m:()=>2};try{twice(shared)}catch(error){console.log(error.name)}console.log(seen[2]===seen[3]);function mark(){return console.log("initialize"),1}const effectful={m(){return 3},value:mark()};try{setStored(effectful)}catch(error){console.log(error.name)}console.log(stored.value);function evaluate(value){setStored(value),console.log("inner")}const evaluated={m(){return eval("typeof hidden")}};try{evaluate(evaluated)}catch(error){console.log(error.name)}console.log(stored.m());
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":2},"mangle":true}: code
+
+```
+globalThis.parent="outer-parent",globalThis.label="outer-label";let stored;function setStored(e){stored=e}function use(e){setStored(e),console.log("inner")}const first={m(){console.log(parent)}};try{use(first)}catch(e){console.log(e.name)}stored.m();function setLabeled(e){stored=e}function forward(e){setLabeled(e)}const second={m(){console.log(label)}};try{forward(second)}catch(e){console.log(e.name)}stored.m();const seen=[];function collect(e){seen.push(e)}const repeated={m:()=>1};try{for(let e=0;e<2;e++)collect(repeated)}catch(e){console.log(e.name)}console.log(seen[0]===seen[1]);function twice(e){seen.push(e,e)}const shared={m:()=>2};try{twice(shared)}catch(e){console.log(e.name)}console.log(seen[2]===seen[3]);function mark(){return console.log("initialize"),1}const effectful={m(){return 3},value:mark()};try{setStored(effectful)}catch(e){console.log(e.name)}console.log(stored.value);function evaluate(e){setStored(e),console.log("inner")}const evaluated={m(){return eval("typeof hidden")}};try{evaluate(evaluated)}catch(e){console.log(e.name)}console.log(stored.m());
+```

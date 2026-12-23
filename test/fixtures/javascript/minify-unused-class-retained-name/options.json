@@ -6,6 +6,43 @@
       "toplevel": true,
       "passes": 10
     },
+    "mangle": false,
+    "maxGzip": 176
+  },
+  {
+    "mode": "minify",
+    "compress": false,
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "toplevel": true
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "keepClassnames": true
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true,
+      "unused": false
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": false
+    },
     "mangle": false
   }
 ]

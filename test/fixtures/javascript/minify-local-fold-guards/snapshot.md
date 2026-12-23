@@ -465,3 +465,15 @@ console.log(JSON.stringify(events), JSON.stringify(wrap(3)), JSON.stringify(wrap
 console.log(String.fromCharCode(0, 48, 0, 57), String.fromCharCode(0) + "1");
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"module":false}: code
+
+```
+var events=[];function attempt(call){try{call()}catch(error){events.push(error.name)}}attempt(function(){[events.push(`callee`)](events.push(`argument`))}),attempt(function(){[]({[{toString:()=>(events.push(`key`),`x`)}]:1})}),attempt(function(){[](...{[Symbol.iterator]:()=>(events.push(`iterator`),{next:()=>(events.push(`next`),{done:!0})})})}),attempt(function(){[](class extends(void 0){static[events.push(`unreached`)](){}})}),attempt(function(){[](missingArgument)}),events.push(`known`);function selector(value){return events.push(`select`),value}(selector(!0)?()=>events.push(`yes`):()=>events.push(`no`))(),(selector(!1)?()=>events.push(`yes`):()=>events.push(`no`))(),(selector(!0)?function(value){events.push(this===void 0,value)}:function(){})(events.push(`value`));function wrap(value){return arguments.length===1&&(value=[value]),value}console.log(JSON.stringify(events),JSON.stringify(wrap(3)),JSON.stringify(wrap(3,4))),console.log(`\x000\x009`,`\x001`);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"unused":true,"side_effects":true},"mangle":false,"ecma":2020,"module":false}: code
+
+```
+var events=[];function attempt(call){try{call()}catch(error){events.push(error.name)}}attempt(function(){[events.push(`callee`)](events.push(`argument`))});attempt(function(){[]({[{toString:()=>(events.push(`key`),`x`)}]:1})});attempt(function(){[](...{[Symbol.iterator]:()=>(events.push(`iterator`),{next:()=>(events.push(`next`),{done:!0})})})});attempt(function(){[](class extends(void 0){static[events.push(`unreached`)](){}})});attempt(function(){[](missingArgument)});events.push(`known`);function selector(value){events.push(`select`);return value}(selector(!0)?()=>events.push(`yes`):()=>events.push(`no`))();(selector(!1)?()=>events.push(`yes`):()=>events.push(`no`))();(selector(!0)?function(value){events.push(this===void 0,value)}:function(){})(events.push(`value`));function wrap(value){if(arguments.length===1)value=[value];return value}console.log(JSON.stringify(events),JSON.stringify(wrap(3)),JSON.stringify(wrap(3,4)));console.log(`\x000\x009`,`\x001`);
+```

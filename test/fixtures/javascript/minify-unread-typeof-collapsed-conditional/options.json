@@ -19,6 +19,7 @@
       "side_effects": true,
       "unused": true
     },
-    "mangle": false
+    "mangle": false,
+    "maxGzip": 146
   }
 ]

@@ -9,5 +9,29 @@
 		},
 		"keep_fnames": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"keep_fnames": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": {
+			"toplevel": true,
+			"reserved": [
+				"a",
+				"b",
+				"f"
+			]
+		},
+		"keep_fnames": true
 	}
 ]

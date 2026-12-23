@@ -80,3 +80,69 @@ let c = console.log("c");
 console.log(a, b, c);
 
 ```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":false,"module":false}: code
+
+```
+//! A
+let a=console.log("a");
+//! B
+let b=console.log("b");
+//! C
+let c=console.log("c");console.log(a,b,c);
+```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":true,"module":false}: code
+
+```
+//! A
+let a=console.log("a");
+//! B
+let b=console.log("b");
+//! C
+let c=console.log("c");console.log(a,b,c);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code
+
+```
+//! A
+let a=console.log("a");
+//! B
+let b=console.log("b");
+//! C
+let c=console.log("c");console.log(a,b,c);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":true,"module":false}: code
+
+```
+//! A
+let a=console.log("a");
+//! B
+let b=console.log("b");
+//! C
+let c=console.log("c");console.log(a,b,c);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
+
+```
+//! A
+let a=console.log("a");
+//! B
+let b=console.log("b");
+//! C
+let c=console.log("c");console.log(a,b,c);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true,"module":false}: code
+
+```
+//! A
+let a=console.log("a");
+//! B
+let b=console.log("b");
+//! C
+let c=console.log("c");console.log(a,b,c);
+```

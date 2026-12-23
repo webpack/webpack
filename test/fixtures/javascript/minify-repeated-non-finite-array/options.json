@@ -6,6 +6,7 @@
 			"defaults": true,
 			"passes": 2
 		},
-		"mangle": false
+		"mangle": false,
+		"maxGzip": 145
 	}
 ]

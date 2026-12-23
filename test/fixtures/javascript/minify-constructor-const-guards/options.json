@@ -24,5 +24,16 @@
     "mangle": false,
     "ecma": 2020,
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "toplevel": true,
+      "passes": 10
+    },
+    "mangle": false,
+    "ecma": 2020,
+    "behavior": true
   }
 ]

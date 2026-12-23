@@ -44,5 +44,23 @@
     "ecma": 2020,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": true,
+    "mangle": true,
+    "ecma": 2020,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": true,
+    "mangle": {
+      "reserved": [
+        "e"
+      ]
+    },
+    "ecma": 2020,
+    "behavior": true
   }
 ]

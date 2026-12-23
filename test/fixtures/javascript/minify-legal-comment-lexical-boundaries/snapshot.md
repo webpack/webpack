@@ -58,3 +58,45 @@ const second = console.log("second", first);
 console.log(second);
 
 ```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":false,"module":false}: code
+
+```
+const first=1;//! INLINE
+const second=console.log("second",1);console.log(second);
+```
+
+## prints {"mode":"minify","compress":{"directives":false},"mangle":true,"module":false}: code
+
+```
+const first=1;//! INLINE
+const second=console.log("second",1);console.log(second);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code
+
+```
+const first=1;//! INLINE
+const second=console.log("second",1);console.log(second);
+```
+
+## prints {"mode":"minify","compress":{"join_vars":false},"mangle":true,"module":false}: code
+
+```
+const first=1;//! INLINE
+const second=console.log("second",1);console.log(second);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
+
+```
+const first=1;//! INLINE
+const second=console.log("second",first);console.log(second);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true,"module":false}: code
+
+```
+const first=1;//! INLINE
+const second=console.log("second",first);console.log(second);
+```

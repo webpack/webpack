@@ -48,5 +48,16 @@
 		},
 		"mangle": false,
 		"mode": "minify"
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"reduce_vars": false,
+			"reduce_funcs": false,
+			"unsafe": false
+		},
+		"mangle": false,
+		"maxGzip": 1694
 	}
 ]

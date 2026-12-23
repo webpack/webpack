@@ -69,3 +69,9 @@ let n = 0;
         }
         console.log(n);
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+let n=0;for(;n<2;n++){break;function f(){}}console.log(n);
+```

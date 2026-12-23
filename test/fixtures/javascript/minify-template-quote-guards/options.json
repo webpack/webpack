@@ -7,5 +7,63 @@
 		},
 		"mangle": false,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {
+			"templateLiteral": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {
+			"quoteStyle": 1
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {
+			"semicolons": false
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"format": {
+			"asciiOnly": true,
+			"inlineScript": true
+		}
 	}
 ]

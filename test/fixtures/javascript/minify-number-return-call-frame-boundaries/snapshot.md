@@ -246,3 +246,9 @@ Program[0,775] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","compress":{"inline":false,"collapse_vars":false,"reduce_funcs":false},"mangle":true,"ecma":2020}: code
+
+```
+!function(){function o(){return 0}o.prototype.valueOf=function(){return console.log(`unexpected-new-coercion`),0},console.log(`new`,new o===0);async function e(){return 0}let n=Promise.prototype.valueOf;Promise.prototype.valueOf=function(){return console.log(`unexpected-async-coercion`),0};try{console.log(`async`,e()===0)}finally{Promise.prototype.valueOf=n}function*t(){return 0}t.prototype.valueOf=function(){return console.log(`unexpected-generator-coercion`),0},console.log(`generator`,t()===0);function r(o){return o>>>0}console.log(`number`,r(`0`)==0)}();
+```

@@ -294,3 +294,15 @@ console.log(typeof new Instance().instance, Object.getPrototypeOf(Instance.Neste
 try { var DeadZone = class DeadZone { static Nested = class DeadZone extends DeadZone {}; }; } catch (error) { console.log(error.name); }
 
 ```
+
+## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
+
+```
+var e=`outer`,First=class t{static prop=e;static Nested=class extends t{}};console.log(First.prop,Object.getPrototypeOf(First.Nested.prototype)===First.prototype);var Second=class e{static Nested=class extends e{}};console.log(Object.getPrototypeOf(Second.Nested.prototype)===Second.prototype);var events=[];function key(t){return{toString:function(){return events.push(t),t}}}try{var Invalid=class t{static[key(`prototype`)]=class extends t{}}}catch(t){console.log(t.name)}var Instance=class e{[key(`instance`)](){}static Nested=class extends e{}};console.log(typeof(new Instance).instance,Object.getPrototypeOf(Instance.Nested.prototype)===Instance.prototype,events.join(`,`));try{var DeadZone=class{static Nested=class t extends t{}}}catch(t){console.log(t.name)}
+```
+
+## prints {"mode":"minify","compress":true,"mangle":{"reserved":["e"]},"ecma":2020}: code
+
+```
+var e=`outer`,First=class t{static prop=e;static Nested=class extends t{}};console.log(First.prop,Object.getPrototypeOf(First.Nested.prototype)===First.prototype);var Second=class t{static Nested=class extends t{}};console.log(Object.getPrototypeOf(Second.Nested.prototype)===Second.prototype);var events=[];function key(t){return{toString:function(){return events.push(t),t}}}try{var Invalid=class t{static[key(`prototype`)]=class extends t{}}}catch(t){console.log(t.name)}var Instance=class t{[key(`instance`)](){}static Nested=class extends t{}};console.log(typeof(new Instance).instance,Object.getPrototypeOf(Instance.Nested.prototype)===Instance.prototype,events.join(`,`));try{var DeadZone=class{static Nested=class t extends t{}}}catch(t){console.log(t.name)}
+```

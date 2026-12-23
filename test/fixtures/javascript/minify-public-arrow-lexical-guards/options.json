@@ -8,5 +8,15 @@
     "mangle": true,
     "module": false,
     "ecma": 2020
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": false,
+    "module": false,
+    "ecma": 2020,
+    "behavior": true
   }
 ]

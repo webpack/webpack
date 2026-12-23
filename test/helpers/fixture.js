@@ -497,6 +497,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} source its input
  * @property {PrintOptionSet[]} options the option sets it is printed under, beautifying and minifying with the defaults first
  * @property {PrintOptionSet[]} behavior those of them whose print runs against the source and must do what it does
+ * @property {Map<PrintOptionSet, number>} gzipLimits the most gzip bytes the prints of those naming `maxGzip` may take
  * @property {{ before: string, after: string }} around what its `setup.js` and `invoke.js` run before and after either program
  * @property {ParseRun[]} parses the calls its `parse.json` asks for
  * @property {KnownDifference[]} expected what its `expected.json` lets it break, but for `scaling` and `BROWSER_RELATIONS`
@@ -557,7 +558,8 @@ const checkReadme = (dir) => {
  * minified by default. Its `options.json` lists more print sets; a JavaScript one
  * marked `"behavior": true` (marker left out of what the printer gets) also
  * runs, a CSS, HTML or SVG one also renders, and a mark in another language
- * throws, as does a `README.md` naming a missing `test/configCases/` path. Its
+ * throws, as does a `README.md` naming a missing `test/configCases/` path. A
+ * JavaScript set's `"maxGzip"` (left out as well) limits its print's size. Its
  * `setup.js` runs before, and its `invoke.js` after, the source and its print.
  * A print set names a renderer and a RegExp in JSON (see `printOptions`), and
  * `print`, `visit`, `minimizer` and `check` in one are read by `readPrint`;
@@ -597,10 +599,13 @@ const fixtures = (lang) => {
 		const options = new Map(defaults.map((one) => [JSON.stringify(one), one]));
 		/** @type {Set<PrintOptionSet>} */
 		const behavior = new Set();
+		/** @type {Map<PrintOptionSet, number>} */
+		const gzipLimits = new Map();
 		for (const {
 			behavior: runs,
+			maxGzip,
 			...one
-		} of /** @type {(PrintOptionSet & { behavior?: boolean })[]} */ (
+		} of /** @type {(PrintOptionSet & { behavior?: boolean, maxGzip?: number })[]} */ (
 			withRefs(readList(path.join(dir, name, "options.json")), code, name)
 		)) {
 			const key = JSON.stringify(one);
@@ -618,10 +623,17 @@ const fixtures = (lang) => {
 					`${name}: "behavior" runs a print, and ${lang} has no runtime`
 				);
 			}
-			if (!options.has(key)) options.set(key, one);
-			if (runs === true) {
-				behavior.add(/** @type {PrintOptionSet} */ (options.get(key)));
+			// Only the JavaScript runner weighs a print, and `readPrint` weighs none.
+			if (
+				maxGzip !== undefined &&
+				(lang !== "javascript" || declaresPrint(one))
+			) {
+				throw new Error(`${name}: "maxGzip" would hold nothing`);
 			}
+			if (!options.has(key)) options.set(key, one);
+			const set = /** @type {PrintOptionSet} */ (options.get(key));
+			if (runs === true) behavior.add(set);
+			if (maxGzip !== undefined) gzipLimits.set(set, maxGzip);
 		}
 		const known = /** @type {KnownDifference[]} */ (
 			readList(path.join(dir, name, "expected.json"))
@@ -632,6 +644,7 @@ const fixtures = (lang) => {
 			source: fixture(lang, name),
 			options: [...options.values()],
 			behavior: [...behavior],
+			gzipLimits,
 			around: {
 				before: readText(path.join(dir, name, "setup.js")),
 				after: readText(path.join(dir, name, "invoke.js"))
@@ -1832,7 +1845,9 @@ const mapText = (code, map) => {
 			const from = source === -1 ? "nothing" : `${fromLine}:${fromColumn}`;
 			const text = /** @type {string} */ (chunk).replace(/\n/g, "\\n");
 			out.push(
-				`${line}:${column} ${text} <- ${from}${name === -1 ? "" : ` ${map.names[name]}`}`
+				`${line}:${column} ${text} <- ${from}${
+					name === -1 ? "" : ` ${map.names[name]}`
+				}`
 			);
 		},
 		() => {},

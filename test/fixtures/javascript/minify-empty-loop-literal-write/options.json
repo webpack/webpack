@@ -11,6 +11,7 @@
     },
     "mangle": false,
     "mode": "minify",
-    "behavior": false
+    "behavior": false,
+    "maxGzip": 41
   }
 ]

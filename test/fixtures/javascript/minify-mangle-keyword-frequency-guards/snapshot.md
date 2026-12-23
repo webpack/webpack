@@ -203,3 +203,9 @@ function nested() { const object = { bar: 2 }; for (const key in object) console
 nested();
 
 ```
+
+## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
+
+```
+var e=`outer`;{let o={foo:1};console.log(e);for(let n in o)console.log(o[n])}{let o={a:1};for(let n in o)console.log(o[n],2)}console.log(`kept`);function nested(){let o={bar:2};for(let n in o)console.log(o[n])}nested();
+```

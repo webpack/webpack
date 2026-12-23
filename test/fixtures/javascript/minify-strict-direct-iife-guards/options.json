@@ -8,5 +8,23 @@
     "mangle": false,
     "module": false,
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 10
+    },
+    "mangle": false,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 10
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
   }
 ]

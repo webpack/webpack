@@ -82,3 +82,27 @@ function f(undefined){return a?b:c?d:void 0}function g(undefined){return a?b:c?d
         }
     
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"if_return":true},"mangle":false}: code
+
+```
+function f(undefined){if(a)return b;if(c)return d}function g(undefined){if(a)return b;if(c)return d;e()}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true},"mangle":false}: code
+
+```
+function f(undefined){if(a)return b;if(c)return d}function g(undefined){if(a)return b;if(c)return d;e()}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":false,"if_return":true},"mangle":false}: code
+
+```
+function f(undefined){if(a)return b;if(c)return d}function g(undefined){if(a)return b;if(c)return d;e()}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"if_return":false},"mangle":false}: code
+
+```
+function f(undefined){if(a)return b;if(c)return d}function g(undefined){if(a)return b;if(c)return d;e()}
+```
