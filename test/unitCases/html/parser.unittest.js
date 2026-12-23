@@ -85,6 +85,7 @@ describe("HtmlSyntax — the facade", () => {
 			"parser",
 			"printer"
 		]);
+		expect(syntax.documentEncoding).toBeDefined();
 		expect(syntax.documentEncoding).toBe(
 			require("../../../lib/html/syntax-core").documentEncoding
 		);

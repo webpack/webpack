@@ -334,6 +334,23 @@ describe("xmlMinify — what it reads as written", () => {
 		]);
 	});
 
+	it("takes the answer of a renderer that reports no errors", async () => {
+		const source = fixture("xml", "minimize-javascript-options");
+		/**
+		 * @param {Error[]} errors what the renderer reports
+		 * @returns {ReturnType<typeof xmlMinify>} the result
+		 */
+		const minify = (errors) =>
+			xmlMinify({ "a.svg": source }, undefined, {
+				renderEmbeddedSource: () => ({ code: "answered", errors })
+			});
+		const answered = await minify([]);
+		expect(answered.code).toContain("answered");
+		expect(answered.errors).toBeUndefined();
+		const failed = await minify([new Error("failed")]);
+		expect(failed.code).not.toContain("answered");
+	});
+
 	it("minifies ASCII bytes with another encoding declared", async () => {
 		const source = fixture(
 			"xml",
