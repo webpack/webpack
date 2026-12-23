@@ -1,7 +1,7 @@
 [
 	{
-		"relation": "behavior",
-		"contains": "is not a function",
+		"relation": "behavior again",
+		"contains": "threw <TypeError> g is not a function\n      -> threw <TypeError> (void 0) is not a function",
 		"runtimes": [
 			"node",
 			"deno"

@@ -16,8 +16,8 @@
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	},
 	{
-		"relation": "behavior",
-		"contains": "8,named,7",
+		"relation": "behavior again",
+		"contains": "3,7,11,8,,7\n      -> 3,7,11,8,named,7",
 		"why": "Printing the print again inlines the identity call it kept, and the anonymous function takes the name of the variable holding it."
 	}
 ]

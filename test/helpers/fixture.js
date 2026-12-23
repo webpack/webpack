@@ -544,9 +544,10 @@ const readRuns = (dir) => {
 	if (cases.length === 0) return [{ given: "", before, after }];
 	return cases.map((globals) => ({
 		given: JSON.stringify(globals),
-		before: `var ${Object.keys(globals)
-			.map((name) => `${name} = ${JSON.stringify(globals[name])}`)
-			.join(", ")};\n${before}`,
+		before:
+			Object.keys(globals)
+				.map((name) => `var ${name} = ${JSON.stringify(globals[name])};\n`)
+				.join("") + before,
 		after
 	}));
 };

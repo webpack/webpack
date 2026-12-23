@@ -45,6 +45,10 @@ const { currentPart, isInPart } = require("./testParts");
 
 const { behaviorDifference } = syntax;
 
+// What a marked set's print does once printed again, apart from `behavior`, so
+// a known difference of one never answers for the other.
+const SECOND_PRINT_RELATION = "behavior again";
+
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { FixtureEntry, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
 /** @import { EstreeSource, ParserOptions, SyntaxTree, Token } from "../../lib/javascript/syntax-parser.js" */
@@ -465,9 +469,8 @@ const describeFixtures = () => {
 
 					it("writes its tree children first, alike from ESTree objects", () => {
 						if (source.length > INVARIANT_BUDGET) return;
-						expect(
-							unlessOverflow(() => treeFindings(source)) || OVERFLOW
-						).toEqual([]);
+						const findings = unlessOverflow(() => treeFindings(source));
+						if (findings !== OVERFLOW) expect(findings).toEqual([]);
 					});
 
 					it("parses", () => {
@@ -604,7 +607,7 @@ const describeFixtures = () => {
 					// for the invariants' own run.
 					const marked = expected.filter(
 						({ relation, presets }) =>
-							relation === "behavior" &&
+							(relation === "behavior" || relation === SECOND_PRINT_RELATION) &&
 							(presets === undefined ||
 								presets.every((preset) => titles.includes(preset)))
 					);
@@ -649,7 +652,12 @@ const describeFixtures = () => {
 								const again = print(code);
 								/** @type {Report[]} */
 								const found = [];
-								for (const printed of again === code ? [code] : [code, again]) {
+								for (const [relation, printed] of again === code
+									? [["behavior", code]]
+									: [
+											["behavior", code],
+											[SECOND_PRINT_RELATION, again]
+										]) {
 									const reports = behaviorDifference(
 										run(source),
 										run(printed),
@@ -663,7 +671,9 @@ const describeFixtures = () => {
 										return;
 									}
 									expect(reports).not.toBeNull();
-									found.push(.../** @type {Report[]} */ (reports));
+									for (const report of /** @type {Report[]} */ (reports)) {
+										found.push({ ...report, relation });
+									}
 								}
 								expect(
 									unexplained(

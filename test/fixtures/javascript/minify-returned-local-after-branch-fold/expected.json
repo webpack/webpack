@@ -16,8 +16,8 @@
 		"why": "Removing the unused shadowed parameter leaves a private var binding; collapsing its returned member read becomes available on another pass."
 	},
 	{
-		"relation": "behavior",
-		"contains": "after undefined before",
+		"relation": "behavior again",
+		"contains": "… after before before changed 0\n      -> … after undefined before changed 0",
 		"why": "Printing the print again drops an argument only `shadowed.arguments` reads, which no print keeps."
 	}
 ]
