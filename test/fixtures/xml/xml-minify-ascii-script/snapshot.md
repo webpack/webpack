@@ -24,10 +24,7 @@ Document[0,131]
 ## prints {"print":"xmlMinify","javascript":{}}: code
 
 ```
-<?xml version="1.0" encoding="US-ASCII"?><svg xmlns="http://www.w3.org/2000/svg"><script>window.message = "\u00E9";</script></svg>
-
-── warnings
-Left as written: minification introduced non-ASCII text in a document declaring an encoding other than UTF-8
+<?xml version="1.0" encoding="US-ASCII"?><svg xmlns="http://www.w3.org/2000/svg"><script>window.message="\xe9";</script></svg>
 ```
 
 ## prints {"print":"xmlMinify","javascript":{"format":{"ascii_only":true}}}: code
@@ -41,4 +38,13 @@ Left as written: minification introduced non-ASCII text in a document declaring 
 ```
 <?xml version="1.0" encoding="US-ASCII"?><svg xmlns="http://www.w3.org/2000/svg"><script>window.message = "\u00E9";</script></svg>
 
+```
+
+## prints {"print":"xmlMinify","javascript":{"format":{"ascii_only":false}}}: code
+
+```
+<?xml version="1.0" encoding="US-ASCII"?><svg xmlns="http://www.w3.org/2000/svg"><script>window.message = "\u00E9";</script></svg>
+
+── warnings
+Left as written: minification introduced non-ASCII text in a document declaring an encoding other than UTF-8
 ```

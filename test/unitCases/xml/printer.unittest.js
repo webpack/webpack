@@ -315,7 +315,7 @@ describe("xmlMinify — what it reads as written", () => {
 	it("keeps the original bytes if minifying a script introduces non-ASCII text", async () => {
 		const bytes = Buffer.from(fixture("xml", "xml-minify-ascii-script"));
 		const result = await xmlMinify({ "a.svg": bytes }, undefined, {
-			javascript: {}
+			javascript: { format: { ascii_only: false } }
 		});
 		expect(result.code).toBe(bytes);
 		expect(result.warnings).toHaveLength(1);
@@ -324,7 +324,7 @@ describe("xmlMinify — what it reads as written", () => {
 	it("keeps renderer diagnostics when an ASCII document cannot use the output", async () => {
 		const source = fixture("xml", "xml-minify-ascii-script");
 		const result = await xmlMinify({ "a.svg": source }, undefined, {
-			javascript: {},
+			javascript: { format: { ascii_only: false } },
 			renderEmbeddedSource: async () => ({ warnings: ["declined"] })
 		});
 		expect(result.code).toBe(source);
@@ -332,6 +332,15 @@ describe("xmlMinify — what it reads as written", () => {
 			"declined",
 			expect.stringContaining("ASCII")
 		]);
+	});
+
+	it("offers a script that spells webpack's HTML placeholder", async () => {
+		const source = fixture("xml", "minimize-script-placeholder");
+		const result = await xmlMinify({ "a.svg": source }, undefined, {
+			renderEmbeddedSource: () => "answered"
+		});
+		expect(result.code).toContain("answered");
+		expect(result.code).not.toContain("__WEBPACK_HTML_INLINE__");
 	});
 
 	it("takes the answer of a renderer that reports no errors", async () => {

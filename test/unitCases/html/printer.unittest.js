@@ -475,6 +475,18 @@ describe("htmlMinify export", () => {
 });
 
 describe("SourceProcessor — parseError while printing", () => {
+	it("keeps a conditional comment whose answer joins two tags", () => {
+		const source = fixture("html", "minimize-conditional-comments-joined-tags");
+		const { code } = new htmlSyntax.SourceProcessor()
+			.use(htmlSyntax.compressionPlugin)
+			.process(source, {
+				mode: "minify",
+				minifyConditionalComments: true,
+				renderEmbeddedSource: () => "<a<b></b></a>"
+			});
+		expect(code).toBe(source.trim());
+	});
+
 	it("reports the source's errors, not the printed form's", () => {
 		// Foster parenting makes the print read itself back, and the printed form
 		// opens with text: an error of its own that the source does not have.
