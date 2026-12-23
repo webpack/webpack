@@ -101,13 +101,13 @@ x={a:a,b:b,d:d,async e(){},*f(){},get h(){},set h(_){},__proto__:p,["__proto__"]
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x={a,b,d,async e(){},*f(){},get h(){},set h(_){},__proto__:p,[`__proto__`]:q,__proto__};
+x={a,b,d,async e(){},*f(){},get h(){},set h(h){},__proto__:p,[`__proto__`]:q,__proto__};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x={a,b,d,async e(){},*f(){},get h(){},set h(_){},__proto__:p,[`__proto__`]:q,__proto__};
+x={a,b,d,async e(){},*f(){},get h(){},set h(h){},__proto__:p,[`__proto__`]:q,__proto__};
 ```
 
 ## prints {"mode":"copy"}: code

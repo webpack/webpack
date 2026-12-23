@@ -45,7 +45,7 @@ x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")];
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[NaN,NaN,NaN,NaN,NaN];
+x=[0/0,0/0,NaN,NaN,0/0];
 ```
 
 ## prints {"mode":"copy"}: code

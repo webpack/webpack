@@ -23,6 +23,7 @@ const {
 } = require("../../fixtures/javascript/minify-number-spelling-reuse/fixture");
 const JavascriptMinifier = require("../../helpers/JavascriptMinifier");
 const { fixture } = require("../../helpers/fixture");
+const supportsClassFields = require("../../helpers/supportsClassFields");
 const { estree } = require("../../helpers/javascriptParse");
 const { runsModules } = require("../../helpers/syntaxInvariants/javascript");
 
@@ -451,6 +452,25 @@ describe("jsMinify", () => {
 		}
 	});
 });
+
+/**
+ * Holds code to a gzip budget measured by Node.js zlib. Bun and Deno build zlib
+ * differently, so the same bytes compress to another length there.
+ * @param {string} code the minified code
+ * @param {number} limit the most gzip bytes allowed
+ * @returns {void}
+ */
+const expectGzipAtMost = (code, limit) => {
+	if (
+		process.versions.bun !== undefined ||
+		process.versions.deno !== undefined
+	) {
+		return;
+	}
+	expect(
+		require("zlib").gzipSync(code, { level: 9 }).length
+	).toBeLessThanOrEqual(limit);
+};
 
 const BASE64 =
 	"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -956,4 +976,660 @@ describe("mangled-name frequency without property shorthand", () => {
 			expect(await execute(minifyOnePass(code, options).code)).toBe(expected);
 		}
 	);
+});
+
+describe("own arguments length and joined string conversions", () => {
+	it("should fold fresh own-method arguments length with mangling", () => {
+		const source = fixture(
+			"javascript",
+			"minify-fresh-own-method-arguments-length"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 253);
+	});
+	it("should fold fresh own-method arguments length without mangling", () => {
+		const source = fixture(
+			"javascript",
+			"minify-fresh-own-method-arguments-length"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { defaults: true, passes: 10 },
+			mangle: false
+		});
+		expectGzipAtMost(code, 255);
+	});
+	it("should join string conversions without dropping coercion", () => {
+		const source = fixture(
+			"javascript",
+			"minify-string-conversion-concatenation"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 29);
+	});
+});
+
+describe("for-await declaration frequencies", () => {
+	it("should count the retained loop keyword for minify-for-await-keyword-frequency", () => {
+		const source = fixture("javascript", "minify-for-await-keyword-frequency");
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 73);
+	});
+	it("should count the retained loop keyword for minify-for-await-keyword-frequency-arrows", () => {
+		const source = fixture(
+			"javascript",
+			"minify-for-await-keyword-frequency-arrows"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 94);
+	});
+});
+
+describe("definite lexical reads before initialization", () => {
+	it("should shorten a typeof comparison that must throw", () => {
+		const source = fixture("javascript", "minify-definite-tdz-typeof");
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 39);
+	});
+});
+
+describe("post-read captured stores", () => {
+	it("should keep the snapshot and both callable frames", () => {
+		const source = fixture("javascript", "minify-post-read-captured-write");
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 88);
+	});
+});
+
+describe("self-valued declaration calls", () => {
+	it("should move a readonly declaration while keeping its self value and frame", () => {
+		const source = fixture("javascript", "minify-self-valued-function-call");
+		const { code } = minifyOnePass(source, {
+			compress: { defaults: true, toplevel: false, passes: 10 },
+			mangle: false
+		});
+		expectGzipAtMost(code, 217);
+	});
+});
+
+describe("conditional void-return guards", () => {
+	it("should combine the selected return test without moving the suffix", () => {
+		const source = fixture(
+			"javascript",
+			"minify-conditional-void-return-guard"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		});
+		expect(Buffer.byteLength(code)).toBeLessThanOrEqual(95);
+		expectGzipAtMost(code, 94);
+	});
+});
+
+describe("dynamic import metadata strings", () => {
+	it("should keep one quote style for 1e4702f5", () => {
+		const source = fixture(
+			"javascript",
+			"minify-dynamic-import-metadata-quotes"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 61);
+	});
+	it("should keep one quote style for f254c905", () => {
+		const source = fixture(
+			"javascript",
+			"minify-dynamic-import-metadata-quotes-await"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: true,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 68);
+	});
+	it("should keep one quote style for 0ddaacbd", () => {
+		const source = fixture(
+			"javascript",
+			"minify-dynamic-import-metadata-quotes-assert"
+		);
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, 62);
+	});
+});
+
+describe("conditional guard execution and placements", () => {
+	it("should preserve selected tests, suffix effects and eval frames", () => {
+		const source = fixture(
+			"javascript",
+			"minify-conditional-void-return-guard-behavior"
+		);
+		const options = {
+			compress: {
+				inline: false,
+				arrows: false,
+				keep_fnames: true,
+				keep_fargs: true
+			},
+			mangle: false,
+			ecma: 2020,
+			format: { quoteStyle: 2 }
+		};
+		expect(runProgram(source)).toBe("PASS:16");
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe("PASS:16");
+		expect(code).toContain(
+			'read("choose",chooseValue)?read("yes",yesValue):read("no",noValue)'
+		);
+	});
+	it("should map each moved arm to its original test", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = fixture(
+			"javascript",
+			"minify-conditional-void-return-guard-maps"
+		);
+		const processor = new JavascriptMinifier();
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			compress: { inline: false },
+			mangle: false,
+			module: false
+		};
+		const result = processor.process(source, {
+			...options,
+			source: "guard.js",
+			content: source
+		});
+		expect(result.code).toBe(processor.process(source, options).code);
+		expect(result.code).toContain("selector()?yes():no()");
+		if (result.map === undefined) throw new Error("missing guard map");
+		for (const anchor of ["selector()", "yes()", "no()", "after()"]) {
+			const generated = result.code.indexOf(anchor),
+				original = source.indexOf(anchor);
+			expect(generated).toBeGreaterThanOrEqual(0);
+			expect(
+				originalPositionFor(new TraceMap(result.map), {
+					line: 1,
+					column: generated
+				})
+			).toMatchObject({ source: "guard.js", line: 1, column: original });
+		}
+	});
+});
+
+it("should leave custom identifier callback policies independent", () => {
+	let resets = 0;
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-custom-identifier-callback"),
+		{
+			module: true,
+			ecma: 2020,
+			mangle: {
+				nth_identifier: {
+					get(index) {
+						return `q${index}`;
+					},
+					reset() {
+						resets++;
+						expect(arguments.length).toBe(0);
+					},
+					consider() {
+						return undefined;
+					},
+					sort() {
+						return undefined;
+					}
+				}
+			}
+		}
+	);
+	expect(resets).toBeGreaterThan(0);
+	expect(code).toContain("q0");
+});
+
+it("should group empty declarations before the intervening startup call", () => {
+	const source = fixture("javascript", "minify-empty-declaration-locality");
+	const { code } = minifyOnePass(source, {
+		compress: { defaults: true, passes: 10 },
+		mangle: false
+	});
+	expectGzipAtMost(code, 62);
+});
+
+it.each([
+	{ name: "minify-unused-setter-key-name", gzip: 81 },
+	{ name: "minify-unused-setter-key-name-counter", gzip: 114 }
+])(
+	"should repeat the key in the unused setter formal for $name",
+	({ name, gzip }) => {
+		const { code } = minifyOnePass(fixture("javascript", name), {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		});
+		expectGzipAtMost(code, gzip);
+	}
+);
+
+it("should repeat literal comparisons in a primitive tag dispatch", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-literal-tag-dispatch"),
+		{
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: false
+		}
+	);
+	expectGzipAtMost(code, 77);
+});
+
+it("should join repeated guarded stores while keeping both tests", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-repeated-guarded-write"),
+		{
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		}
+	);
+	expectGzipAtMost(code, 45);
+});
+
+it("should respect disabled var joining without a gzip regression", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-disabled-var-joining"),
+		{
+			compress: { defaults: false, side_effects: true },
+			mangle: false
+		}
+	);
+	expectGzipAtMost(code, 41);
+});
+
+it("should print a computed NaN with the numeric division spelling", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-computed-nan-spelling"),
+		{
+			compress: { defaults: true, toplevel: true, passes: 3 },
+			mangle: false
+		}
+	);
+	expectGzipAtMost(code, 97);
+});
+
+it("should keep repeated prefixes in declaration-only startup groups", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-variable-group-prefixes"),
+		{
+			compress: { defaults: false },
+			mangle: false
+		}
+	);
+	expectGzipAtMost(code, 113);
+});
+
+it("should keep repeated escaped prefixes in declaration groups", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-escaped-variable-group-prefixes"),
+		{
+			compress: { defaults: false },
+			mangle: false,
+			format: { ascii_only: true, ecma: 2015 }
+		}
+	);
+	const normalized = minifyOnePass(code, {
+		compress: false,
+		mangle: false,
+		format: { comments: false, shorthand: true }
+	}).code;
+	expectGzipAtMost(normalized, 76);
+});
+
+it("should keep an enabled sequence setup compact at equal gzip", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-sequence-enabled-variable-setup"),
+		{
+			compress: { defaults: false, sequences: true },
+			mangle: false
+		}
+	);
+	expectGzipAtMost(code, 55);
+	expect(Buffer.byteLength(code)).toBeLessThanOrEqual(35);
+});
+
+it.each([
+	{ name: "and-or", gzip: 117, raw: 152, module: false },
+	{ name: "closure-loop", gzip: 115, raw: 125, module: false },
+	{ name: "quoted-methods", gzip: 96, raw: 110, module: false },
+	{ name: "enum-assignment", gzip: 106, raw: 96, module: false },
+	{ name: "jquery-export", gzip: 170, raw: 193, module: true }
+])(
+	"should keep the complete name-frequency regression $name compact",
+	({ name, gzip, raw, module }) => {
+		const { code } = minifyOnePass(
+			fixture("javascript", `minify-name-frequency-regression-${name}`),
+			{
+				compress: { passes: 2, ecma: 2020 },
+				mangle: true,
+				module,
+				ecma: 2020
+			}
+		);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			module,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expectGzipAtMost(normalized, gzip);
+		if (
+			process.versions.bun === undefined &&
+			process.versions.deno === undefined &&
+			require("zlib").gzipSync(normalized, { level: 9 }).length === gzip
+		) {
+			expect(Buffer.byteLength(normalized)).toBeLessThanOrEqual(raw);
+		}
+	}
+);
+
+it("should share unused sloppy formal names while retaining the ordinary header", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-shared-unused-sloppy-parameters"),
+		{
+			compress: { defaults: true, toplevel: true, passes: 10 },
+			mangle: true
+		}
+	);
+	expectGzipAtMost(code, 191);
+});
+
+it("should discard an adjacent pure class instance while retaining the eval class", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-adjacent-pure-class-construction"),
+		{
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		}
+	);
+	expectGzipAtMost(code, 69);
+	expect(code).toContain("#used=1");
+	expect(code).toContain("eval");
+});
+
+(supportsClassFields() ? it : it.skip)(
+	"should retain the adjacent class construction as an expression completion",
+	() => {
+		const source = fixture(
+			"javascript",
+			"minify-adjacent-pure-class-construction"
+		);
+		for (const maps of [false, true]) {
+			const { code } = minifyOnePass(source, {
+				compress: { expression: true },
+				mangle: false,
+				module: false,
+				...(maps ? { source: "input.js", content: source } : {})
+			});
+			expect(typeof vm.runInNewContext(code)).toBe("object");
+			expect(code).toContain("new C");
+		}
+	}
+);
+
+it.each([
+	[false, 97],
+	[true, 93]
+])(
+	"should join a guarded parameter assignment before its call (mangle %s)",
+	(mangle, gzip) => {
+		const { code } = minifyOnePass(
+			fixture("javascript", "minify-guarded-parameter-before-call"),
+			{
+				compress: mangle
+					? { passes: 2, ecma: 2020 }
+					: { defaults: true, toplevel: true, passes: 10 },
+				mangle,
+				...(mangle ? { ecma: 2020, module: false } : {})
+			}
+		);
+		expectGzipAtMost(code, gzip);
+	}
+);
+
+it("should repeat string exclusions in public functions (minify-public-string-exclusions)", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-public-string-exclusions"),
+		{ compress: { defaults: true, passes: 10 }, mangle: false }
+	);
+	expectGzipAtMost(code, 229);
+});
+
+it("should repeat string exclusions in public functions (minify-public-fragment-exclusions)", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-public-fragment-exclusions"),
+		{ compress: { defaults: true, passes: 10 }, mangle: false }
+	);
+	expectGzipAtMost(code, 272);
+});
+
+it("should use the same exclusion layout after pushing a negation", () => {
+	const options = { compress: {}, mangle: false, module: false };
+	const first = minifyOnePass(
+		fixture("javascript", "minify-public-negated-string-exclusions"),
+		options
+	).code;
+	expect(minifyOnePass(first, options).code).toBe(first);
+	for (const program of [
+		fixture("javascript", "minify-public-negated-string-exclusions"),
+		first
+	]) {
+		/** @type {number[]} */
+		const trace = [];
+		const value = {
+			valueOf() {
+				trace.push(trace.length + 1);
+				return trace.length === 1 ? "other" : "second";
+			}
+		};
+		expect(
+			/** @type {boolean} */ (
+				vm.runInNewContext(program + ";excluded(value)", { value })
+			)
+		).toBe(false);
+		expect(trace).toEqual([1, 2]);
+	}
+});
+
+it("should keep the Boolean return prefix while orienting its zero exception", () => {
+	const { code } = minifyOnePass(
+		fixture("javascript", "minify-truthy-zero-return"),
+		{ compress: { defaults: true, passes: 10 }, mangle: false }
+	);
+	expectGzipAtMost(code, 73);
+	expect(
+		minifyOnePass(code, {
+			compress: { defaults: true, passes: 10 },
+			mangle: false
+		}).code
+	).toBe(code);
+});
+
+it("should orient paired callback loop exits without changing their strict tests", () => {
+	const options = { compress: { defaults: true, passes: 10 }, mangle: false };
+	const source = fixture("javascript", "minify-paired-callback-loop-exits");
+	const { code } = minifyOnePass(source, options);
+	expectGzipAtMost(code, 197);
+	expect(minifyOnePass(code, options).code).toBe(code);
+	expect(
+		minifyOnePass(source, {
+			...options,
+			source: "callback.js",
+			content: source
+		}).code
+	).toBe(code);
+});
+
+it("should preserve callback loop receivers, arguments and strict false exits", () => {
+	const source = fixture("javascript", "minify-paired-callback-loop-exits");
+	const { code } = minifyOnePass(source, {
+		compress: { defaults: true, passes: 10 },
+		mangle: false
+	});
+	for (const input of ["[1,2,3]", "{a:1,b:2,c:3}"])
+		for (const args of ["void 0", "[7,8]"])
+			for (const stop of ["false", "0", '"false"', "void 0"]) {
+				const call = `function isArraylike(o){return Array.isArray(o)}var seen=[];obj.each(${input},function(){seen.push([this.valueOf(),Array.prototype.slice.call(arguments)]);return seen.length===2?${stop}:true},${args});console.log(JSON.stringify(seen));`;
+				expect(runProgram(code.replace("export ", "") + call)).toBe(
+					runProgram(source.replace("export ", "") + call)
+				);
+			}
+});
+
+it("should keep assignment folding when parameter names may be long", () => {
+	const source = fixture("javascript", "minify-parameter-or-test-setup");
+	for (const mangle of [
+		{
+			nthIdentifier: {
+				/** @param {number} index the name slot @returns {string} its name */ get(
+					index
+				) {
+					return `customLong_${index}`;
+				}
+			}
+		},
+		{ reserved: ["units"] },
+		{
+			reserved: [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$_"]
+		}
+	]) {
+		const { code } = minifyOnePass(source, {
+			compress: { passes: 2, ecma: 2020 },
+			mangle,
+			module: false,
+			ecma: 2020
+		});
+		expect(code).toMatch(/if\(\([\w$]+=normalizeUnits\(/);
+	}
+});
+
+it("should honor constant reduction options for captured zero receivers", () => {
+	const source = fixture("javascript", "minify-single-read-zero-member");
+	for (const disabled of [
+		{ reduce_vars: false },
+		{ evaluate: false },
+		{ defaults: false }
+	]) {
+		const { code } = minifyOnePass(source, {
+			compress: {
+				collapse_vars: false,
+				properties: false,
+				...disabled
+			},
+			mangle: true
+		});
+		expect(code).not.toContain("(0).default");
+	}
+	const { code } = minifyOnePass(source, {
+		compress: { unused: false },
+		mangle: true
+	});
+	expect(code).toMatch(/var [\w$]+=0[,;]/);
+});
+
+it("should join cached var declarations into the following loop head", () => {
+	const source = fixture("javascript", "minify-cached-var-run-for-head");
+	const { code } = minifyOnePass(source, {
+		compress: { passes: 10 },
+		mangle: false,
+		module: true
+	});
+	expect(code).toContain(
+		"{for(var words=state.words,first=words[0],second=words[1],index=0;"
+	);
+});
+
+it("should map each cached declaration and the joined loop initializer", () => {
+	const {
+		TraceMap,
+		originalPositionFor
+	} = require("@jridgewell/trace-mapping");
+	const source = fixture("javascript", "minify-cached-var-run-for-head");
+	const options = {
+		mode: /** @type {const} */ ("minify"),
+		compress: { passes: 10 },
+		mangle: false,
+		module: true
+	};
+	const processor = new JavascriptMinifier();
+	const result = processor.process(source, {
+		...options,
+		source: "vars.js",
+		content: source
+	});
+	expect(result.code).toBe(processor.process(source, options).code);
+	if (result.map === undefined) throw new Error("missing declaration map");
+	for (const [generated, original] of [
+		["state.words", "state.words"],
+		["words[0]", "words[0]"],
+		["words[1]", "words[1]"],
+		["index=0", "index = 0"],
+		["index<input.length", "index < input.length"],
+		["input[index]", "input[index]"]
+	]) {
+		const column = result.code.indexOf(generated);
+		expect(column).toBeGreaterThanOrEqual(0);
+		const before = source.slice(0, source.indexOf(original)).split("\n");
+		expect(
+			originalPositionFor(new TraceMap(result.map), { line: 1, column })
+		).toMatchObject({
+			source: "vars.js",
+			line: before.length,
+			column: before[before.length - 1].length
+		});
+	}
 });

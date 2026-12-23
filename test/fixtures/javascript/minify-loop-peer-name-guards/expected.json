@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass shortens loop bodies and const keywords. Reading the changed fixed tokens again changes only mangled names."
+  }
+]

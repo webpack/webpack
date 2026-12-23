@@ -1,0 +1,52 @@
+[
+  {
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": true,
+    "module": false,
+    "ecma": 2020,
+    "mode": "minify",
+    "sourceType": "script",
+    "behavior": true,
+    "maxGzip": 153
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": false,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "collapse_vars": false
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "loops": false
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "joinVars": false
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
+  }
+]

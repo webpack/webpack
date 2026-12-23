@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "ecma": 2015,
+    "behavior": true,
+    "module": false,
+    "sourceType": "script"
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "comparisons": false
+    },
+    "mangle": false,
+    "ecma": 2015,
+    "behavior": true,
+    "module": false,
+    "sourceType": "script"
+  }
+]

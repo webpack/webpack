@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first mangled output spells the setter key in its formal. A later parse counts those characters and picks different short names for the outer counters."
+  }
+]

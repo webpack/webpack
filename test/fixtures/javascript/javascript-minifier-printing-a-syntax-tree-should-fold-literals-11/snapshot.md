@@ -56,7 +56,7 @@ x=[parseInt("1",-1),parseInt("1",37),parseInt("1",1.5),parseInt("1",4294967298),
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[NaN,NaN,NaN,parseInt("1",4294967298),parseInt("1",3)];
+x=[0/0,0/0,0/0,parseInt("1",4294967298),parseInt("1",3)];
 ```
 
 ## prints {"mode":"copy"}: code

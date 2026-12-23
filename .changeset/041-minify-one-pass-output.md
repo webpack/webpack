@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Improve one-pass JavaScript minification without increasing gzip output.
+Reduce the size of JavaScript minified in one pass.

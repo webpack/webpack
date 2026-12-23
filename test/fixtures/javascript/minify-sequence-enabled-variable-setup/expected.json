@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The default first pass discards the unused assignment and folds the negated call sequence. A later parse counts that shorter spelling and chooses different names for the remaining script bindings."
+  }
+]

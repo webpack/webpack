@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass folds the constructor and fixed test calls. Recounting that shorter harness changes only the map callback's parameter name."
+  },
+  {
+    "relation": "second pass",
+    "contains": "===0",
+    "presets": [
+      "default"
+    ],
+    "why": "The default preset renames parameters. A second compression pass disables renaming and enables the unmangled zero-first layout, retaining the double negation, short circuit and strict comparison."
+  }
+]

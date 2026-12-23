@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass moves the local helper into its call. Reading its changed fixed tokens changes only the mangled names on the next pass."
+  },
+  {
+    "relation": "second pass",
+    "contains": "console.log(\"later\",typeof",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass moves a readonly helper returning typeof into its call. Primitive facts for the substituted binding are available when that new comparison is parsed again."
+  }
+]

@@ -72,7 +72,7 @@ function retained(n,unused){if(n)return retained(n-1);return function(){return r
 ## prints {"mode":"minify","compress":{"toplevel":true,"keep_fargs":false},"mangle":false}: code
 
 ```
-function retained(n){return n?retained(n-1):function(){return retained.name+":"+n++}}var closure=retained(2);console.log(closure(),closure());
+var closure=function retained(n,unused){return n?retained(n-1):function(){return retained.name+":"+n++}}(2);console.log(closure(),closure());
 ```
 
 ## prints {"mode":"copy"}: code

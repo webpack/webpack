@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"module": true,
+		"compress": { "passes": 10 },
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": true,
+		"compress": { "passes": 10, "join_vars": false },
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": true,
+		"compress": { "passes": 10 },
+		"mangle": false,
+		"format": { "comments": "all" },
+		"behavior": true
+	}
+]

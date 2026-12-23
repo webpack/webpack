@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass shortens the guard pair and boolean initializers. A later parse counts the changed spelling and assigns different short names to the captured harness state."
+  }
+]

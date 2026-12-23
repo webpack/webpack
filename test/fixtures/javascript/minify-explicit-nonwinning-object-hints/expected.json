@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first default pass inlines the Limit call and shortens its method bodies. Recounting that new program changes only the parameter and local names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "=3;function",
+    "presets": [
+      "default"
+    ],
+    "why": "The default pass creates a captured numeric local while inlining Limit. A second parse propagates that new literal through the retained method bodies and removes the unused local."
+  }
+]
