@@ -2,7 +2,7 @@
 
 /** @import { BuiltinEmbeddedRendererOptions } from "../../lib/html/builtinEmbeddedRenderer.js" */
 
-/** @import { AsyncEmbeddedSourceRenderer } from "../../lib/html/html-minify.js" */
+/** @import { AsyncEmbeddedSourceRenderer } from "../../lib/html/minifyDocument.js" */
 
 /** @import { EmbeddedSourceResult } from "../../lib/util/dataURL.js" */
 

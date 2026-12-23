@@ -9479,6 +9479,10 @@ declare interface DocArray {
 	[index: number]: Doc;
 	length: number;
 }
+type DocumentPrintOptions = Omit<
+	HtmlProcessOptions,
+	"deferEmbeddedSource" | "mode" | "renderEmbeddedSource"
+> & { mode: "minify" };
 declare class DotenvPlugin {
 	/**
 	 * Creates an instance of DotenvPlugin.
@@ -10380,6 +10384,38 @@ declare interface EmbeddedPrintInfo {
 	 * the `#...` of the `data:` URL holding the body, whose target a renderer keeps
 	 */
 	fragment?: string;
+}
+
+/**
+ * How to minify what a document embeds.
+ */
+declare interface EmbeddedSettings {
+	/**
+	 * options for webpack's own minifiers
+	 */
+	languages: BuiltinEmbeddedRendererOptions;
+
+	/**
+	 * the caller's renderer, asked before webpack's own
+	 */
+	renderEmbeddedSource?: (
+		source: string,
+		info: EmbeddedPrintInfo
+	) =>
+		| undefined
+		| string
+		| EmbeddedSourceResult
+		| Promise<undefined | string | EmbeddedSourceResult>;
+
+	/**
+	 * print options for the HTML documents it embeds, which are left as written without them
+	 */
+	nested?: DocumentPrintOptions;
+
+	/**
+	 * whether the document can hold a minified body
+	 */
+	accepts?: (answer: string, source: string) => boolean;
 }
 
 /**
@@ -14770,6 +14806,7 @@ declare interface HtmlPrintOptions {
 	collapseWhitespace?: "all" | "conservative" | "smart" | boolean;
 	mergeStyles?: boolean;
 	mergeScripts?: boolean;
+	minifyConditionalComments?: boolean;
 	removeEmptyAttributes?: boolean;
 	removeEmptyElements?: boolean;
 	removeSvgMetadata?: boolean;
@@ -14940,6 +14977,11 @@ declare interface HtmlProcessOptions {
 	 * print a run of adjacent bare `<script>` elements whose bodies this print writes itself as one, which removes elements, hoists a later body's declarations into the ones before it, and lets a failing body end the whole run (default false)
 	 */
 	mergeScripts?: boolean;
+
+	/**
+	 * when minifying HTML with the compression plugin, offer the markup inside a conditional comment a browser reads as a comment to `renderEmbeddedSource`, with `as: "conditional-comment"`; an answer that adds, drops or moves a tag is not used
+	 */
+	minifyConditionalComments?: boolean;
 
 	/**
 	 * print an HTML or XML element's attributes commonest name first, ties by name (default false)
@@ -31664,6 +31706,26 @@ declare abstract class PackedScopeLog {
 }
 
 /**
+ * A page as characters, and the way back to its own encoding.
+ */
+declare interface Page {
+	/**
+	 * the page's characters
+	 */
+	text: string;
+
+	/**
+	 * writes characters in the page's encoding
+	 */
+	write: (text: string) => string;
+
+	/**
+	 * whether a script or stylesheet can be written as `answer`, where a character reference would be text; undefined where any can
+	 */
+	accepts?: (answer: string, source: string) => boolean;
+}
+
+/**
  * Defines the parameterized comparator type used by this module.
  */
 declare interface ParameterizedComparator<TArg extends object, T> {
@@ -38362,6 +38424,7 @@ declare abstract class SourceProcessor<
 			RunState<TState> & { mode: "beautify" | "minify" } & {
 				source?: string;
 				content?: string;
+				waitForRenderer?: boolean;
 				renderEmbeddedSource?: (
 					source: string,
 					hole: DeferredEmbeddedSource
@@ -45927,14 +45990,16 @@ declare namespace exports {
 			export let filter: (name: string) => boolean;
 			export let formatBanner: (banner: string) => string;
 			export let getBannerPosition: () => "end";
-			export namespace pageEncoding {
-				export let decodePage: (
-					text: string
-				) => undefined | { encoding: string; text: string };
-				export let encodePage: (text: string, encoding: string) => string;
-				export let lacksCharacter: (text: string, encoding: string) => boolean;
-			}
 		}
+		export const minifyDocument: (
+			document: string,
+			options: DocumentPrintOptions,
+			embedded: EmbeddedSettings
+		) => Promise<{
+			code: string;
+			warnings?: (string | Error)[];
+			errors?: (string | Error)[];
+		}>;
 		export namespace syntax {
 			/** exposed as `webpack.html.syntax.documentEncoding`; unstable API @experimental */ export namespace documentEncoding {
 				export let decodeDocument: (buffer: Buffer, encoding: string) => string;
@@ -46541,6 +46606,7 @@ declare namespace exports {
 			export let scan: (pattern: string) => GlobScan;
 		}
 		export namespace dataURL {
+			export let CONDITIONAL_COMMENT: "conditional-comment";
 			export let EMBEDDED_LANGUAGES: string[];
 			export let EMBEDDED_STYLESHEET: "embedded-stylesheet";
 			export let JSON_TYPE: "json";
@@ -46625,6 +46691,8 @@ declare namespace exports {
 			) => undefined | { encoding: string; text: string };
 			export let encodePage: (text: string, encoding: string) => string;
 			export let lacksCharacter: (text: string, encoding: string) => boolean;
+			export let needsDecoding: (text: string) => boolean;
+			export let readPage: (text: string) => undefined | Page;
 		}
 		export { LazySet, SortableSet, RequestShortener };
 	}

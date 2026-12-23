@@ -1,0 +1,16 @@
+[
+	{ "print": "htmlMinify", "minifyConditionalComments": true, "css": {} },
+	{ "print": "htmlMinify", "css": {} },
+	{
+		"mode": "minify",
+		"minifyConditionalComments": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": { "html/conditional-comment": "<b class=x>--><b>" }
+		}
+	},
+	{
+		"mode": "beautify",
+		"minifyConditionalComments": true
+	}
+]
