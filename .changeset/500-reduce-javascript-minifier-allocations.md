@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce repeated work in the JavaScript minifier and emit smaller code for selected function calls, lexical checks and unused values.
+Reduce JavaScript minifier work and shrink calls, checks and unused stores.
