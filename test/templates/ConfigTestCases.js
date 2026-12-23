@@ -296,6 +296,15 @@ const describeCases = (config) => {
 												: `config-${idx}`,
 										...config.cache
 									};
+								} else if (
+									options.cache &&
+									options.cache !== true &&
+									options.cache.type === "filesystem" &&
+									!options.cache.cacheDirectory
+								) {
+									// WHY: left to the default, parallel parts share the repository's
+									// `node_modules/.cache` and read one another's half-written packs.
+									options.cache = { ...options.cache, cacheDirectory };
 								}
 								if (config.cache) {
 									options.infrastructureLogging = {
