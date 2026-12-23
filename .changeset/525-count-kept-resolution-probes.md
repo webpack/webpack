@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Add each path kept modules resolved to watch rebuilds once, not once per import.
+Reuse the watch graph after an unresolved import; add each kept path once.
