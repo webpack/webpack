@@ -12,6 +12,10 @@ const coverage = process.argv.some((arg) =>
 const config = {
 	testTimeout: coverage ? 90000 : 30000,
 	globals: { __WEBPACK_TEST_COVERAGE__: coverage },
+	// Jest runs modules in a `vm` context, where V8 looks a global up slowly each
+	// time it is named; as a parameter of the module's wrapper it costs nothing.
+	// A module declaring one at its top level breaks, as `css-tree` does `String`.
+	sandboxInjectedGlobals: ["Array", "JSON", "Map", "Math", "Object", "RegExp"],
 	prettierPath: require.resolve("prettier-2"),
 	globalSetup: "<rootDir>/test/harness/globalSetup.js",
 	globalTeardown: "<rootDir>/test/harness/globalTeardown.js",

@@ -77,17 +77,20 @@ const parseOurs = (code, { comments: collectComments, ...options }) => {
 };
 
 /**
+ * One file of the corpus, read once for every edition and mode.
+ * @typedef {{ name: string, code: string, sourceType: "module" | "script" }} CorpusFile
+ */
+
+/**
  * Parse one file with both parsers and record how they disagreed.
- * @param {string} file absolute path of the test262 file
+ * @param {CorpusFile} file the test262 file
  * @param {Mode} mode the options both parsers are given
  * @param {TreeDifference[]} trees where tree differences are collected
  * @param {VerdictDifference[]} verdicts where verdicts that disagree are collected
  * @returns {void}
  */
 const compareFile = (file, mode, trees, verdicts) => {
-	const code = fs.readFileSync(file, "utf8");
-	const sourceType = sourceTypeOf(code);
-	const name = path.relative(corpusDir, file);
+	const { name, code, sourceType } = file;
 	const options = {
 		sourceType,
 		ecmaVersion: /** @type {const} */ ("latest"),
@@ -161,15 +164,14 @@ const EDITION_AREAS = new Set(["annexB", "language"]);
 /**
  * Read one file into a `SyntaxTree` at one edition, build its objects, and
  * record how they and the verdict differ from acorn's at that edition.
- * @param {string} file absolute path of the test262 file
+ * @param {CorpusFile} file the test262 file
  * @param {EcmaVersion} ecmaVersion the edition both parsers read
  * @param {TreeDifference[]} trees where tree differences are collected
  * @param {VerdictDifference[]} verdicts where verdicts that disagree are collected
  * @returns {void}
  */
 const compareTreeFile = (file, ecmaVersion, trees, verdicts) => {
-	const code = fs.readFileSync(file, "utf8");
-	const sourceType = sourceTypeOf(code);
+	const { name, code, sourceType } = file;
 	// a module is no source before ES2015
 	if (
 		sourceType === "module" &&
@@ -178,7 +180,6 @@ const compareTreeFile = (file, ecmaVersion, trees, verdicts) => {
 	) {
 		return;
 	}
-	const name = path.relative(corpusDir, file);
 	const options = {
 		ecmaVersion,
 		sourceType,
@@ -249,6 +250,27 @@ describe("test262 parser parity", () => {
 				.globSync(`${corpusDir}/${area}/**/*.js`)
 				.filter((file) => !/_FIXTURE\.js$/i.test(file))
 				.sort();
+			/** @type {CorpusFile[] | undefined} */
+			let read;
+			/**
+			 * @returns {CorpusFile[]} this part's files, read on first use
+			 */
+			const partFiles = () => {
+				if (read === undefined) {
+					read = [];
+					for (const file of files) {
+						const name = path.relative(corpusDir, file);
+						if (!isInPart(name)) continue;
+						const code = fs.readFileSync(file, "utf8");
+						read.push({ name, code, sourceType: sourceTypeOf(code) });
+					}
+				}
+				return read;
+			};
+
+			afterAll(() => {
+				read = undefined;
+			});
 
 			for (const ecmaVersion of EDITION_AREAS.has(area)
 				? EDITIONS
@@ -260,8 +282,7 @@ describe("test262 parser parity", () => {
 						const trees = [];
 						/** @type {VerdictDifference[]} */
 						const verdicts = [];
-						for (const file of files) {
-							if (!isInPart(path.relative(corpusDir, file))) continue;
+						for (const file of partFiles()) {
 							compareTreeFile(file, ecmaVersion, trees, verdicts);
 						}
 						expect(reportable(trees)).toEqual([]);
@@ -279,8 +300,7 @@ describe("test262 parser parity", () => {
 						const trees = [];
 						/** @type {VerdictDifference[]} */
 						const verdicts = [];
-						for (const file of files) {
-							if (!isInPart(path.relative(corpusDir, file))) continue;
+						for (const file of partFiles()) {
 							compareFile(file, mode, trees, verdicts);
 						}
 						expect(files.length).toBeGreaterThan(0);
