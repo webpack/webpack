@@ -28206,7 +28206,7 @@ type NodePrintOptions = Omit<JavascriptProcessOptions, "compress"> & {
 	inlinesNames?: boolean;
 	names?: null | TreeNames;
 	compress?: null | Partial<CompressOptions>;
-	mapsFrom?: { offset: number; length: number };
+	mapsFrom?: { offset: number; trailing: number };
 };
 
 /**
@@ -45204,17 +45204,11 @@ declare namespace exports {
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let minifyOptionsKey: (
-					options: JavascriptProcessOptions
-				) => string;
 				export let prepareMinify: prepareMinify;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let readsMinifyOptions: (
-					options: JavascriptProcessOptions
-				) => boolean;
 			}
 			/** exposed as `webpack.javascript.syntax.toEstreeObject`; unstable API @experimental */ export const toEstreeObject: (
 				node: number,
@@ -46896,7 +46890,7 @@ declare interface parseProgram {
 declare interface prepareMinify {
 	/**
 	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
-	 * minifies, which the node printer then compresses as it prints.
+	 * minifies, its options read and the text wrapped by `readMinifyOptions`.
 	 */
 	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
 	(
