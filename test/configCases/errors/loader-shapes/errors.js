@@ -23,7 +23,7 @@ module.exports = [
 	[
 		{
 			moduleName: /^\.\/emit-error-loader\.js!\.\/file\.js$/,
-			moduleTrace: /"originName":"\.\/index\.js".*"loc":"19:\d+-\d+"/
+			moduleTrace: /"originName":"\.\/index\.js".*"loc":"21:\d+-\d+"/
 		},
 		/^Module Error \(from \.\/emit-error-loader\.js\):\nthis is an error$/
 	],
@@ -57,5 +57,15 @@ module.exports = [
 	// a third-party loader's own error keeps its class name
 	[
 		/^Module build failed \(from [^)]*[\\/]json-loader[\\/]index\.js\):\nSyntaxError: /
+	],
+	[
+		failed(
+			" \\(from \\./object-export-loader\\.js\\):\\nLoaderRunnerError: Module '[^']*[\\\\/]object-export-loader\\.js' is not a loader \\(must have normal or pitch function\\)"
+		)
+	],
+	[
+		failed(
+			" \\(from \\./string-export-loader\\.js\\):\\nLoaderRunnerError: Module '[^']*[\\\\/]string-export-loader\\.js' is not a loader \\(export function or es6 module\\)"
+		)
 	]
 ];

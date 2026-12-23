@@ -1,0 +1,13 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"keep_fnames": true,
+		"behavior": true
+	}
+]

@@ -197,7 +197,7 @@ function own(){var read=unused=>this;return read(1)===7}console.log(own.call(7))
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){return this===7}.call(7)),console.log({__proto__:{name:function(){return"base"}},name(){return super.name()+"!"}}.name());function Made(){var made=new.target===Made;return console.log(made),made}console.log(new Made instanceof Made,Made()),console.log(function(){var read=unused=>this;return function(){return read(4)}.call(5)}.call(6));
+function Made(){var made=new.target===Made;return console.log(made),made}console.log(function(){return this===7}.call(7)),console.log({__proto__:{name:function(){return"base"}},name(){return super.name()+"!"}}.name()),console.log(new Made instanceof Made,Made()),console.log(function(){var read=unused=>this;return function(){return read(4)}.call(5)}.call(6));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

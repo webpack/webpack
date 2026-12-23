@@ -15,7 +15,7 @@ module.exports = {
 		expect(code).not.toContain("#unused");
 		expect(code).toContain("#used");
 		expect(code).toContain("{__proto__:");
-		expect(code).toContain('{["__proto__"]:');
+		expect(code).toContain("{[`__proto__`]:");
 		expect(code).not.toContain("=>{})(...");
 	}
 };

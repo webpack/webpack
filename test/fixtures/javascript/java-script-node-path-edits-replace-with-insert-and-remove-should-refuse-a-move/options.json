@@ -1,0 +1,33 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						{
+							"node": "ancestor:0"
+						},
+						{
+							"node": "ancestor:3 body:1 expression"
+						}
+					]
+				}
+			]
+		}
+	}
+]

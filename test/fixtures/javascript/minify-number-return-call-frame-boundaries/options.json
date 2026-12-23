@@ -1,0 +1,63 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false,
+			"defaults": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false,
+			"defaults": false,
+			"comparisons": true
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false,
+			"defaults": false,
+			"comparisons": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false,
+			"comparisons": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"collapse_vars": false,
+			"reduce_funcs": false
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	}
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Name ranking uses the original source before compression, so remangling the compressed output chooses different local names without changing its other tokens."
+  },
+  {
+    "relation": "second pass",
+    "contains": "let e;export function sites(o){console.log(\"no hook\"),console.log(o),c",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass keeps a binding needed by several guarded reads. Once those branches and comparisons fold, another pass can replace its remaining read with void 0 and remove the declaration."
+  }
+]

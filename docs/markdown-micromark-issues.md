@@ -38,10 +38,11 @@ The C/Python profile below adds cmark, MD4C and Mistune.
 These are ten alternative parsers plus micromark: ten HTML outputs and one AST output per input.
 Related implementations and dialect differences are identified below; they are not independent votes.
 The unit suite also runs offline without `WEBPACK_MARKDOWN_ISSUES_LIVE` or the comparison corpus.
-It then checks the captured semantic expectations, native round trips, and counted work.
+It then checks the captured semantic expectations and native round trips.
 
 The [catalogue](../test/fixtures/markdown/_shared/micromark-issues.json) records 70 inputs and controls, independent trees, exact HTML, and explicit differences.
 Sources live under [the issue fixtures](../test/fixtures/markdown/_shared/micromark-issues/).
+The repeated workloads of #245, #246, #263, #265, #274 and #275 are sized fixtures, `test/fixtures/markdown/micromark-<issue>-*/`, whose counted work `invariants.unittest.js` checks.
 The [test suite](../test/unitCases/markdown/micromark-issues.unittest.js) checks native parsing under both CommonMark and GFM.
 It checks copy, beautify and minify against the native tree, including known differences. For #266, all ten HTML renderers also check the exact inline-code text of beautify and minify output against independent values; code blocks retain their separate rendering rules.
 A passing audit therefore means the recorded disposition still holds; it does **not** mean every issue is fixed.

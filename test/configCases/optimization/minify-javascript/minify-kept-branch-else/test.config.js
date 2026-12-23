@@ -10,10 +10,10 @@ module.exports = {
 			"utf8"
 		);
 		expect(code).toContain(
-			'function outer(t,y,log){if(t){if(y)throw"b"}else log("a")}'
+			"function outer(t,y,log){if(t){if(y)throw`b`}else log(`a`)}"
 		);
 		expect(code).toContain(
-			'function negated(t,y,log){if(!t)log("a");else if(y)throw"b"}'
+			"function negated(t,y,log){if(!t)log(`a`);else if(y)throw`b`}"
 		);
 	}
 };

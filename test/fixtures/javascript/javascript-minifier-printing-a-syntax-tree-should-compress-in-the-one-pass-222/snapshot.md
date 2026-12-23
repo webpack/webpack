@@ -64,7 +64,7 @@ x=[false.toString(b),new true,new false(1),true.x,undefined.x];y=()=>undefined;c
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[(!1).toString(b),new(!0),new(!1)(1),(!0).x,(void 0).x],y=()=>{};class A{u;static v}
+x=[(!1).toString(b),new(!0),new(!1),(!0).x,(void 0).x],y=()=>{};class A{u;static v}
 ```
 
 ## prints {"mode":"copy"}: code

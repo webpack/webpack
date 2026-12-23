@@ -68,3 +68,21 @@ Program[0,88] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
+
+```
+!function(){var b=g(function(o,i){o(i)},!0);window.b=b}();
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["FunctionDeclaration"],"exit":false}}: code
+
+```
+!function(){var b=g(function(o,i){o(i)},!0);window.b=b}();
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"visit":{"types":["FunctionDeclaration"],"exit":false}}: visits
+
+```
+FunctionDeclaration[37,66]
+```

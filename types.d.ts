@@ -1478,26 +1478,18 @@ type Built<T extends Module = Module> = T & {
 	buildInfo: Exclude<T["buildInfo"], undefined>;
 	buildMeta: Exclude<T["buildMeta"], undefined>;
 };
-type BuiltinEmbeddedRendererOptions = Pick<
-	CssProcessOptions,
-	| "convertApproximateColors"
-	| "convertLengthUnits"
-	| "dropOverriddenDeclarations"
-	| "environment"
-	| "pseudoClasses"
-	| "rewriteCustomProperties"
-	| "transforms"
-	| "unusedSymbols"
-> &
+type BuiltinEmbeddedRendererOptions = EmbeddedLanguageOptions &
+	InlineCssOptions &
+	Pick<CssProcessOptions, "transforms"> &
 	BuiltinSvgOptions;
 declare interface BuiltinSvgOptions {
 	/**
-	 * minify an SVG `data:` URL as the `.svg` assets are, with their `optimization.minimize.xml` switches when given, wherever that is shorter (default false)
+	 * minify an SVG `data:` URL with the XML asset options when shorter
 	 */
 	svg?: boolean | OptimizationMinimizeXml;
 
 	/**
-	 * called with what a language processor throws on a body, which is then left as written
+	 * called when a language processor throws, leaving the body as written
 	 */
 	reportError?: (error: Error) => void;
 }
@@ -7638,7 +7630,7 @@ declare interface CssPrintOptions {
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string }
+		info: { type: string; hostType: string; fragment?: string }
 	) => undefined | string;
 
 	/**
@@ -7785,7 +7777,7 @@ declare interface CssProcessOptions {
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string }
+		info: { type: string; hostType: string; fragment?: string }
 	) => undefined | string;
 
 	/**
@@ -9487,6 +9479,10 @@ declare interface DocArray {
 	[index: number]: Doc;
 	length: number;
 }
+type DocumentPrintOptions = Omit<
+	HtmlProcessOptions,
+	"deferEmbeddedSource" | "mode" | "renderEmbeddedSource"
+> & { mode: "minify" };
 declare class DotenvPlugin {
 	/**
 	 * Creates an instance of DotenvPlugin.
@@ -10325,6 +10321,26 @@ declare class ElectronTargetPlugin {
 }
 
 /**
+ * Options shared by the HTML and XML minifiers.
+ */
+declare interface EmbeddedLanguageOptions {
+	/**
+	 * target browsers for inline CSS
+	 */
+	environment?: CssEnvironment;
+
+	/**
+	 * options for stylesheets and style attributes
+	 */
+	css?: InlineCssOptions & CssTransformOptions;
+
+	/**
+	 * options for classic and module script tags. An object enables minification. Beautify reads only the format settings.
+	 */
+	javascript?: false | MinifyOptions;
+}
+
+/**
  * The language, grammar and layout of an embedded body. Older callers omit
  * layout settings; their renderer continues to minify.
  */
@@ -10363,6 +10379,43 @@ declare interface EmbeddedPrintInfo {
 	 * spaces before generated lines inside the host
 	 */
 	initialIndent?: number;
+
+	/**
+	 * the `#...` of the `data:` URL holding the body, whose target a renderer keeps
+	 */
+	fragment?: string;
+}
+
+/**
+ * How to minify what a document embeds.
+ */
+declare interface EmbeddedSettings {
+	/**
+	 * options for webpack's own minifiers
+	 */
+	languages: BuiltinEmbeddedRendererOptions;
+
+	/**
+	 * the caller's renderer, asked before webpack's own
+	 */
+	renderEmbeddedSource?: (
+		source: string,
+		info: EmbeddedPrintInfo
+	) =>
+		| undefined
+		| string
+		| EmbeddedSourceResult
+		| Promise<undefined | string | EmbeddedSourceResult>;
+
+	/**
+	 * print options for the HTML documents it embeds, which are left as written without them
+	 */
+	nested?: DocumentPrintOptions;
+
+	/**
+	 * whether the document can hold a minified body
+	 */
+	accepts?: (answer: string, source: string) => boolean;
 }
 
 /**
@@ -14236,6 +14289,47 @@ declare interface HtmlInjectTagsContext {
 	outputName: string;
 	html: string;
 }
+declare interface HtmlMinifierSettings {
+	/**
+	 * `document`, `srcdoc` or the name of a fragment's context element
+	 */
+	as?: string;
+
+	/**
+	 * minify the contents of hidden conditional comments
+	 */
+	minifyConditionalComments?: boolean;
+
+	/**
+	 * which comments to extract
+	 */
+	extractComments?:
+		| string
+		| boolean
+		| ((comment: { value: string; line: number; col: number }) => boolean)
+		| RegExp;
+
+	/**
+	 * options for inline SVG and SVG data URLs
+	 */
+	svg?: boolean | OptimizationMinimizeXml;
+}
+type HtmlMinifyOptions = Omit<
+	HtmlPrintOptions,
+	"deferEmbeddedSource" | "renderEmbeddedSource"
+> &
+	HtmlTransformOptions &
+	HtmlMinifierSettings &
+	EmbeddedLanguageOptions & {
+		renderEmbeddedSource?: (
+			source: string,
+			info: EmbeddedPrintInfo
+		) =>
+			| undefined
+			| string
+			| EmbeddedSourceResult
+			| Promise<undefined | string | EmbeddedSourceResult>;
+	};
 type HtmlModuleBuildInfo = exports.KnownBuildInfo &
 	Record<string, any> &
 	exports.KnownNormalModuleBuildInfo &
@@ -14712,6 +14806,7 @@ declare interface HtmlPrintOptions {
 	collapseWhitespace?: "all" | "conservative" | "smart" | boolean;
 	mergeStyles?: boolean;
 	mergeScripts?: boolean;
+	minifyConditionalComments?: boolean;
 	removeEmptyAttributes?: boolean;
 	removeEmptyElements?: boolean;
 	removeSvgMetadata?: boolean;
@@ -14882,6 +14977,11 @@ declare interface HtmlProcessOptions {
 	 * print a run of adjacent bare `<script>` elements whose bodies this print writes itself as one, which removes elements, hoists a later body's declarations into the ones before it, and lets a failing body end the whole run (default false)
 	 */
 	mergeScripts?: boolean;
+
+	/**
+	 * when minifying HTML with the compression plugin, offer the markup inside a conditional comment a browser reads as a comment to `renderEmbeddedSource`, with `as: "conditional-comment"`; an answer that adds, drops or moves a tag is not used
+	 */
+	minifyConditionalComments?: boolean;
 
 	/**
 	 * print an HTML or XML element's attributes commonest name first, ties by name (default false)
@@ -15076,7 +15176,7 @@ declare interface HtmlProcessOptions {
 	deferEmbeddedSource?: DeferredEmbeddedSource[];
 
 	/**
-	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The hook receives the containing mode and layout settings in both print modes. `builtinEmbeddedRenderer` handles CSS and JSON in both modes and JavaScript in beautify mode; returning anything but text leaves a body as written
+	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The hook receives the containing mode and layout settings in both print modes. `builtinEmbeddedRenderer` handles CSS and JSON in both modes and JavaScript in beautify mode or when configured with `javascript`; returning anything but text leaves a body as written
 	 */
 	renderEmbeddedSource?: (
 		source: string,
@@ -16616,6 +16716,37 @@ declare interface InitLayout {
 	 * where each top-level class declaration starts and ends, and the name it declares
 	 */
 	classes: [number, number, string][];
+}
+declare interface InlineCssOptions {
+	/**
+	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
+	 */
+	convertLengthUnits?: boolean;
+
+	/**
+	 * write a polar or Lab color as the nearest hex even where that hex only approximates it: a channel too near a `.5` boundary for two engines to round it alike, and a color outside the sRGB gamut, which hex can only clip. Off by default, and only read while printing; a space engines read through transfers of their own (`a98-rgb`, `prophoto-rgb`) is left alone either way
+	 */
+	convertApproximateColors?: boolean;
+
+	/**
+	 * drop a declaration a later one in the same block overrides even where no target is selected, wherever Chromium, Gecko and WebKit each read the later value; off by default, and only read while printing. With a `browserslist` selection the drop is already made wherever every browser it names is known to read the later value, so this widens the case where no target is selected - a selection naming a browser the tables do not cover still answers for the whole of it
+	 */
+	dropOverriddenDeclarations?: boolean;
+
+	/**
+	 * shorten a custom property's value the way any other value is shortened (`--x:#ffffff` -> `#fff`); off by default because `getPropertyValue()` hands that text back, and only read while printing. What it may rewrite is what any other value's tokens may be, a color in a substitution's fallback included - that being the property's value rather than the function's own argument
+	 */
+	rewriteCustomProperties?: boolean;
+
+	/**
+	 * each pseudo-class to write as a class instead (`{ "focus-visible": "focus-visible" }`), so a script can apply it where the engine does not. Only read while printing
+	 */
+	pseudoClasses?: { [index: string]: string };
+
+	/**
+	 * names a whole-project analysis found unused, which the print takes out: a bare name is a class, an id and an `@keyframes` name, and a `--`-prefixed one is a custom property. Only read while printing
+	 */
+	unusedSymbols?: string[];
 }
 
 /**
@@ -22209,32 +22340,6 @@ declare interface KeptComment {
 }
 
 /**
- * A minify's read of its source, which `tree: true` keeps for a later print.
- */
-declare interface KeptRead {
-	/**
-	 * what the parse wrote
-	 */
-	parsed: {
-		tree: JavascriptSyntaxTree;
-		program: number;
-		tables: TokenTables;
-		read: null | TreeTokens;
-		module: boolean;
-	};
-
-	/**
-	 * where only comments before its first token print, that token
-	 */
-	leadingToken: number;
-
-	/**
-	 * the source it was read from, a wrapper included
-	 */
-	text: string;
-}
-
-/**
  * A whole parsed tree `process` kept for `tree: true`, which a later `process`
  * walks or prints in place of the source; its caller releases it.
  */
@@ -25498,59 +25603,6 @@ declare interface MinChunkSizePluginOptions {
 }
 
 /**
- * A label: a statement's, its `break`s and `continue`s naming it too.
- */
-declare abstract class MinifierLabel {
-	name: string;
-	mangledName: null | string;
-	parent: null | MinifierLabel;
-	counter: number;
-}
-
-/**
- * A scope as the minifier reads it: the printer's, which opens one for every block
- * and loop, besides what it names in.
- */
-declare abstract class MinifierScope extends Scope {
-	node: number;
-	enclosed: MinifierVariable[];
-	cname: number;
-	usesEval: boolean;
-	usesWith: boolean;
-	withNames: null | Set<string>;
-	functionName: null | MinifierVariable;
-	parameterStart: number;
-	parameterEnd: number;
-	strict: boolean;
-	inPlace: boolean;
-
-	/**
-	 * `pinned`.
-	 */
-	isPinned(): boolean;
-	pinsName(name: string): boolean;
-}
-
-/**
- * One name declared in one scope, or a global: `SymbolDef`, less
- * what only the printer's compressor reads.
- */
-declare abstract class MinifierVariable extends Variable {
-	kind: number;
-	declarations: number;
-	global: boolean;
-	undeclared: boolean;
-	export: number;
-	mangledName: null | string;
-	referenceCount: number;
-	referencedInClosure: boolean;
-	written: boolean;
-	writes: number;
-	unreachedWrites: number;
-	writtenInClosure: boolean;
-}
-
-/**
  * What a source is minified with. The keys the minifier reads are named; the
  * rest are open, so an option a caller passes through is not refused here.
  */
@@ -28201,14 +28253,6 @@ declare interface NodePathReads<TNode, TValue> {
 	 */
 	children: (n?: TNode) => TNode[];
 }
-type NodePrintOptions = Omit<JavascriptProcessOptions, "compress"> & {
-	parsed?: ParsedTree;
-	leading?: { tables: TokenTables; token: number };
-	inlinesNames?: boolean;
-	names?: null | TreeNames;
-	compress?: null | Partial<CompressOptions>;
-	mapsFrom?: { offset: number; length: number };
-};
 
 /**
  * A language node printer, fired for one node once all its visitors have run and
@@ -31581,6 +31625,26 @@ declare abstract class PackedScopeLog {
 }
 
 /**
+ * A page as characters, and the way back to its own encoding.
+ */
+declare interface Page {
+	/**
+	 * the page's characters
+	 */
+	text: string;
+
+	/**
+	 * writes characters in the page's encoding
+	 */
+	write: (text: string) => string;
+
+	/**
+	 * whether a script or stylesheet can be written as `answer`, where a character reference would be text; undefined where any can
+	 */
+	accepts?: (answer: string, source: string) => boolean;
+}
+
+/**
  * Defines the parameterized comparator type used by this module.
  */
 declare interface ParameterizedComparator<TArg extends object, T> {
@@ -31617,13 +31681,15 @@ declare interface ParseResult {
 /**
  * A `data:` URI split into the parts a caller has to put back together.
  * `parameters` is every `;...` after the media type (`;base64` included) and
- * `payload` the text after the comma, both in the form they were written.
+ * `payload` the text after the comma, both in the form they were written;
+ * `fragment` is the `#...` `readEmbeddedDataURI` took off the payload.
  */
 declare interface ParsedDataURI {
 	mediaType: string;
 	parameters: string;
 	base64: boolean;
 	payload: string;
+	fragment?: string;
 }
 declare interface ParsedIdentifier {
 	/**
@@ -31660,36 +31726,6 @@ declare interface ParsedIdentifier {
 	 * is internal
 	 */
 	internal: boolean;
-}
-
-/**
- * A source `parse.parseTree` read for the tree printer.
- */
-declare interface ParsedTree {
-	/**
-	 * the tree
-	 */
-	tree: JavascriptSyntaxTree;
-
-	/**
-	 * its program
-	 */
-	program: number;
-
-	/**
-	 * what its tokens' numbers are read through
-	 */
-	tables: TokenTables;
-
-	/**
-	 * its nodes' tokens, null where nothing printing it reads them
-	 */
-	read: null | TreeTokens;
-
-	/**
-	 * whether it imports or exports
-	 */
-	module: boolean;
 }
 declare class Parser<TModule extends NormalModule = NormalModule> {
 	constructor();
@@ -32359,18 +32395,6 @@ declare class PrefixSource extends Source {
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
 }
-
-/**
- * the tree, its program, the text it was read from, the print options, the nodes printed inside their parents and what to run once it is printed
- */
-declare interface PreparedMinify {
-	tree: JavascriptSyntaxTree;
-	program: number;
-	text: string;
-	options: NodePrintOptions;
-	inlined?: Uint8Array;
-	finish?: () => void;
-}
 type PreprocessedAsset = Asset & {
 	type: string;
 	related?: PreprocessedAsset[];
@@ -33017,36 +33041,6 @@ declare interface PropertyMangleOptions {
 	 * whether only names marked for mangling are mangled
 	 */
 	onlyAnnotated: boolean;
-}
-
-/**
- * What property mangling asks of its options, as both of its walks read it.
- */
-declare interface PropertyNames {
-	/**
-	 * records a name a walk finds, before any is renamed
-	 */
-	add: (name: string) => void;
-
-	/**
-	 * the name a property is renamed to, itself where kept
-	 */
-	mangle: (name: string) => string;
-
-	/**
-	 * whether a name written quoted is kept
-	 */
-	keepQuoted: boolean;
-
-	/**
-	 * whether a name read off an undeclared global is found too
-	 */
-	undeclared: boolean;
-
-	/**
-	 * the identifier source it names from
-	 */
-	identifiers: { get: (index: number) => string };
 }
 declare class ProvidePlugin {
 	/**
@@ -38277,6 +38271,7 @@ declare abstract class SourceProcessor<
 			RunState<TState> & { mode: "beautify" | "minify" } & {
 				source?: string;
 				content?: string;
+				waitForRenderer?: boolean;
 				renderEmbeddedSource?: (
 					source: string,
 					hole: DeferredEmbeddedSource
@@ -40489,148 +40484,6 @@ declare interface TokenRead {
 }
 
 /**
- * The tokens and comments of one parse, a token read by its index past
- * `base`, a list of comments and a comment by numbers of their own.
- */
-declare interface TokenTable {
-	/**
-	 * the number of its first token
-	 */
-	base: number;
-
-	/**
-	 * the list of the comments before or after a token, 0 for the one empty list
-	 */
-	commentsOf: (index: number, after: boolean) => number;
-
-	/**
-	 * binds a list onto a token, as a parenthesis does
-	 */
-	bindComments: (index: number, after: boolean, list: number) => void;
-
-	/**
-	 * a list's comments, in order
-	 */
-	members: (list: number) => number[];
-
-	/**
-	 * makes a list of its own, however empty
-	 */
-	newList: (comments: number[]) => number;
-
-	/**
-	 * how many lists there are
-	 */
-	listCount: () => number;
-
-	/**
-	 * how many comments there are
-	 */
-	commentCount: () => number;
-
-	/**
-	 * its kind, as `COMMENT_TYPES` names it
-	 */
-	commentKind: (comment: number) => number;
-
-	/**
-	 * what it holds
-	 */
-	commentValue: (comment: number) => string;
-
-	/**
-	 * where it starts
-	 */
-	commentStart: (comment: number) => number;
-
-	/**
-	 * where it ends
-	 */
-	commentEnd: (comment: number) => number;
-
-	/**
-	 * its first four source characters
-	 */
-	commentPrefix: (comment: number) => string;
-
-	/**
-	 * whether a line break comes before it
-	 */
-	commentBreaks: (comment: number) => boolean;
-
-	/**
-	 * whether a line break comes between a block comment and the next token
-	 */
-	commentBreaksAfter: (comment: number) => boolean;
-
-	/**
-	 * records whether one does
-	 */
-	setCommentBreaks: (comment: number, broke: boolean) => void;
-
-	/**
-	 * it as a `comments` callback is handed it
-	 */
-	commentObject: (comment: number) => KeptComment;
-
-	/**
-	 * whether a line break comes before a token
-	 */
-	tokenBreaks: (index: number) => boolean;
-
-	/**
-	 * records whether one does
-	 */
-	setTokenBreaks: (index: number, broke: boolean) => void;
-
-	/**
-	 * whether a token is a `(`
-	 */
-	opensParenthesis: (index: number) => boolean;
-
-	/**
-	 * where a token sits
-	 */
-	tokenPlace: (index: number) => {
-		file?: string;
-		line: number;
-		col: number;
-		pos: number;
-	};
-
-	/**
-	 * each gap holding comments, and its list
-	 */
-	forEachCommentGap: (callback: (gap: number, list: number) => void) => void;
-
-	/**
-	 * by token, whether a comment is read before it (1) or after it (2)
-	 */
-	commentFlags: () => Uint8Array;
-
-	/**
-	 * 0 where `test` keeps none, 1 where only those before the first token, 2 where more
-	 */
-	keptComments: (test: (comment: number) => boolean) => number;
-}
-
-/**
- * The tokens of the parse a tree was read from. Its nodes hold their tokens'
- * numbers, which this answers for; a token handed in whole answers for itself.
- */
-declare abstract class TokenTables {
-	last?: TokenTable;
-	lastBase: number;
-	add(table: TokenTable): void;
-	tableOf(number: number): undefined | TokenTable;
-	commentsOf(
-		token: undefined | null | number,
-		after: boolean
-	): undefined | number;
-	members(list?: number): number[];
-}
-
-/**
  * A token's kind, carrying what the parser needs to know about it without
  * re-inspecting the source: whether an expression may follow, its binary
  * precedence, and how it updates the tokenizer's context.
@@ -40693,111 +40546,7 @@ declare abstract class TransferResult<T> {
 	readonly transferList: ReadonlyArray<ArrayBuffer>;
 	readonly "webpack.worker.transfer": 1;
 }
-type TreeDefinition = null | MinifierLabel | MinifierVariable;
-
-/**
- * What mangling gave a source `parse.parseTree` read, for the tree printer.
- */
-declare interface TreeNames {
-	/**
-	 * each name's definition, by its node
-	 */
-	definitions: TreeDefinition[];
-
-	/**
-	 * each private name's new name, null for none renamed
-	 */
-	privateNames: null | Map<string, string>;
-
-	/**
-	 * for the one pass, the declarators whose name no read reads any more
-	 */
-	aliases: null | number[];
-
-	/**
-	 * for the one pass, each declarator of a function read once and that read, in pairs
-	 */
-	movedFunctions: null | number[];
-
-	/**
-	 * for the one pass, the other read of a moved function, setting a name nothing reads, which prints `void 0`
-	 */
-	deadFunctionReads: null | number[];
-
-	/**
-	 * the moved declarations whose retained own binding keeps their name and frame
-	 */
-	selfMovedFunctions: null | number[];
-
-	/**
-	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints, how many reads of each go and which script globals keep their names
-	 */
-	nameDefinitions:
-		| null
-		| ((
-				unprinted: null | Set<MinifierVariable>,
-				readsGone: null | Map<TreeDefinition, number>,
-				keptGlobals: null | Set<string>,
-				placements?: null | Map<MinifierVariable, MinifierScope>
-		  ) => void);
-
-	/**
-	 * for the one pass, the names property mangling gives, null where properties keep theirs
-	 */
-	properties: null | PropertyNames;
-
-	/**
-	 * for the one pass, the string literals renamed as property names
-	 */
-	propertyStrings: null | Set<number>;
-
-	/**
-	 * the names mangling must not give, which an edit that sets a name adds to
-	 */
-	reserved: null | Set<string>;
-
-	/**
-	 * whether script bindings or a name cache need global property reads
-	 */
-	needsGlobalNames: boolean;
-
-	/**
-	 * whether mangling renames the definitions, false where every name prints as written
-	 */
-	renames?: boolean;
-}
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
-
-/**
- * Where each node of a `SyntaxTree` starts and ends among its parse's tokens,
- * and what the tree conversion makes of it, by node.
- */
-declare interface TreeTokens {
-	/**
-	 * each node's first token's number, 0 for none
-	 */
-	starts: Int32Array;
-
-	/**
-	 * each node's last token's number, 0 for none
-	 */
-	ends: Int32Array;
-
-	/**
-	 * each node's `NodeType`, as the original's conversion types it
-	 */
-	types: Uint8Array;
-
-	/**
-	 * each node's `MARK_` bits
-	 */
-	marks: Uint8Array;
-
-	/**
-	 * the number of the source's first token
-	 */
-	first: number;
-}
 type TreeTypeCode<T extends string> = number & { readonly treeType?: T };
 type TreeValue =
 	| null
@@ -44910,6 +44659,11 @@ declare namespace exports {
 				) => boolean;
 				export let isNewLine: (code: number) => boolean;
 				export let isWalkingSyntaxTree: () => boolean;
+				export let keepSource: (
+					input: string,
+					sourceType?: "commonjs" | "event-handler" | "module" | "script"
+				) => { release: () => void };
+				export let keptSource: (handle: { release: () => void }) => string;
 				export let keywordTypes: Record<string, TokenType>;
 				export let lazyObjectOfSource: (
 					source: LazySource,
@@ -45151,6 +44905,18 @@ declare namespace exports {
 					export let starstar: TokenType;
 					export let coalesce: TokenType;
 				}
+				export let walkRead: (
+					read: () => {
+						tree: JavascriptSyntaxTree;
+						program: number;
+						text: string;
+						inlined?: Uint8Array;
+					},
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
+					options: JavascriptProcessOptions,
+					path?: JavascriptSyntaxPath
+				) => void;
 				export let walkSyntaxTree: (
 					tree: JavascriptSyntaxTree,
 					program: number,
@@ -45195,17 +44961,17 @@ declare namespace exports {
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let minifyOptionsKey: (
-					options: JavascriptProcessOptions
-				) => string;
-				export let prepareMinify: prepareMinify;
+				export let minifyRun: (
+					text: string,
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: PrintContext<JavascriptSyntaxPath, number>,
+					options: JavascriptProcessOptions,
+					path?: JavascriptSyntaxPath
+				) => void;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let readsMinifyOptions: (
-					options: JavascriptProcessOptions
-				) => boolean;
 			}
 			/** exposed as `webpack.javascript.syntax.toEstreeObject`; unstable API @experimental */ export const toEstreeObject: (
 				node: number,
@@ -45539,7 +45305,7 @@ declare namespace exports {
 				pseudoClasses?: { [index: string]: string };
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string }
+					info: { type: string; hostType: string; fragment?: string }
 				) =>
 					| undefined
 					| string
@@ -45810,36 +45576,7 @@ declare namespace exports {
 		export function htmlMinify(
 			input: { [index: string]: string | Buffer },
 			sourceMap?: RawSourceMap,
-			minimizerOptions?: Omit<
-				HtmlPrintOptions,
-				"deferEmbeddedSource" | "renderEmbeddedSource"
-			> & {
-				as?: string;
-				environment?: CssEnvironment;
-				css?: {
-					convertLengthUnits?: boolean;
-					convertApproximateColors?: boolean;
-					dropOverriddenDeclarations?: boolean;
-					rewriteCustomProperties?: boolean;
-					unusedSymbols?: string[];
-					pseudoClasses?: { [index: string]: string };
-				} & CssTransformOptions;
-				minifyConditionalComments?: boolean;
-				extractComments?:
-					| string
-					| boolean
-					| ((comment: { value: string; line: number; col: number }) => boolean)
-					| RegExp;
-				renderEmbeddedSource?: (
-					source: string,
-					info: EmbeddedPrintInfo
-				) =>
-					| undefined
-					| string
-					| EmbeddedSourceResult
-					| Promise<undefined | string | EmbeddedSourceResult>;
-				svg?: boolean | OptimizationMinimizeXml;
-			} & HtmlTransformOptions,
+			minimizerOptions?: HtmlMinifyOptions,
 			extractComments?:
 				| string
 				| boolean
@@ -45864,7 +45601,41 @@ declare namespace exports {
 			export let formatBanner: (banner: string) => string;
 			export let getBannerPosition: () => "end";
 		}
+		export const minifyDocument: (
+			document: string,
+			options: DocumentPrintOptions,
+			embedded: EmbeddedSettings
+		) => Promise<{
+			code: string;
+			warnings?: (string | Error)[];
+			errors?: (string | Error)[];
+		}>;
 		export namespace syntax {
+			/** exposed as `webpack.html.syntax.documentEncoding`; unstable API @experimental */ export namespace documentEncoding {
+				export let decodeDocument: (buffer: Buffer, encoding: string) => string;
+				export let encodeDocument: (text: string, encoding: string) => Buffer;
+				export let escapeCssCodePoint: (codePoint: number) => string;
+				export let escapeHtmlCodePoint: (codePoint: number) => string;
+				export let fromDocument: (text: string, encoding: string) => string;
+				export let fromDocumentWithMap: (
+					text: string,
+					encoding: string
+				) => { text: string; map?: number[] };
+				export let getCharacterEncoder: (
+					encoding: string
+				) => (char: string) => undefined | string;
+				export let getDocumentEncoding: (buffer: Buffer) => undefined | string;
+				export let toDocument: (
+					text: string,
+					encoding: string,
+					escape: (codePoint: number) => string
+				) => string;
+				export let toPage: (
+					page: Module,
+					text: string,
+					escape: (codePoint: number) => string
+				) => string;
+			}
 			/** exposed as `webpack.html.syntax.parser`; unstable API @experimental */ export namespace parser {
 				export let A: HtmlSyntaxPath;
 				export let EMBEDDED_STYLESHEET: "embedded-stylesheet";
@@ -46014,25 +45785,17 @@ declare namespace exports {
 		export function xmlMinify<T extends string | Buffer>(
 			input: { [index: string]: T },
 			sourceMap?: RawSourceMap,
-			minimizerOptions?: OptimizationMinimizeXml & {
-				environment?: CssEnvironment;
-				css?: {
-					convertLengthUnits?: boolean;
-					convertApproximateColors?: boolean;
-					dropOverriddenDeclarations?: boolean;
-					rewriteCustomProperties?: boolean;
-					unusedSymbols?: string[];
-					pseudoClasses?: { [index: string]: string };
-				} & CssTransformOptions;
-				renderEmbeddedSource?: (
-					source: string,
-					info: EmbeddedPrintInfo
-				) =>
-					| undefined
-					| string
-					| EmbeddedSourceResult
-					| Promise<undefined | string | EmbeddedSourceResult>;
-			}
+			minimizerOptions?: OptimizationMinimizeXml &
+				EmbeddedLanguageOptions & {
+					renderEmbeddedSource?: (
+						source: string,
+						info: EmbeddedPrintInfo
+					) =>
+						| undefined
+						| string
+						| EmbeddedSourceResult
+						| Promise<undefined | string | EmbeddedSourceResult>;
+				}
 		): Promise<{
 			code: string | T;
 			warnings?: (string | Error)[];
@@ -46453,6 +46216,7 @@ declare namespace exports {
 			export let scan: (pattern: string) => GlobScan;
 		}
 		export namespace dataURL {
+			export let CONDITIONAL_COMMENT: "conditional-comment";
 			export let EMBEDDED_LANGUAGES: string[];
 			export let EMBEDDED_STYLESHEET: "embedded-stylesheet";
 			export let JSON_TYPE: "json";
@@ -46537,6 +46301,8 @@ declare namespace exports {
 			) => undefined | { encoding: string; text: string };
 			export let encodePage: (text: string, encoding: string) => string;
 			export let lacksCharacter: (text: string, encoding: string) => boolean;
+			export let needsDecoding: (text: string) => boolean;
+			export let readPage: (text: string) => undefined | Page;
 		}
 		export { LazySet, SortableSet, RequestShortener };
 	}
@@ -46883,18 +46649,6 @@ declare interface parseProgram {
 		pos?: number,
 		options?: JavascriptParseOptions
 	): undefined | number;
-}
-declare interface prepareMinify {
-	/**
-	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
-	 * minifies, which the node printer then compresses as it prints.
-	 */
-	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
-	(
-		text: string,
-		options: JavascriptProcessOptions,
-		kept?: KeptRead
-	): PreparedMinify;
 }
 
 /**

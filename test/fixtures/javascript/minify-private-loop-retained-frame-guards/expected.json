@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The default preset renames private bindings. Rereading the shorter source changes only those names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "function",
+    "presets": [
+      "default"
+    ],
+    "why": "The default preset keeps these loop function bindings while renaming. Its compression-only reread enables the private retained-frame movement and removes the binding while keeping the complete call and its local cells."
+  }
+]

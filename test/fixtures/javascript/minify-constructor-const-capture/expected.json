@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass retains const for the adjacent constructor bindings, then removes the unread second binding and keeps its construction in the next initializer. Another pass sees no adjacent constructor bindings and shortens const to let.",
+		"contains": "const "
+	}
+]

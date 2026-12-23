@@ -56,11 +56,13 @@ Module._load = function _load(request, parent, isMain) {
 	return load.call(this, request, parent, isMain);
 };
 
-if (name === "events") {
-	require(path.join(path.dirname(library), "tests/index.js"));
-} else if (name === "zod") {
-	// TypeScript 7 has no JavaScript API to transpile with.
-	const ts = require("typescript6");
+/**
+ * Transpiles zod's own tests and registers them with Node's test runner.
+ * @returns {Promise<void>} settles once every test is registered
+ */
+const runZodTests = async () => {
+	// An ES module, which Node.js can't `require` before 22.12.
+	const { API, ModuleKind, ScriptTarget } = await import("typescript/sync");
 
 	const root = path.dirname(require.resolve("zod/package.json"));
 	// These upstream files use runtime matchers shared by Vitest and Jest.
@@ -75,14 +77,15 @@ if (name === "events") {
 		"in-out",
 		"to-json-schema-methods"
 	];
+	const api = new API();
 	for (const file of files) {
 		const filename = path.join(root, "src/v4/classic/tests", `${file}.test.ts`);
-		const { outputText } = ts.transpileModule(
+		const { outputText } = api.transpileModule(
 			fs.readFileSync(filename, "utf8"),
 			{
 				compilerOptions: {
-					module: ts.ModuleKind.CommonJS,
-					target: ts.ScriptTarget.ES2020
+					module: ModuleKind.CommonJS,
+					target: ScriptTarget.ES2020
 				},
 				fileName: filename
 			}
@@ -94,6 +97,13 @@ if (name === "events") {
 			compiled
 		)._compile(outputText, filename);
 	}
+	api.close();
+};
+
+if (name === "events") {
+	require(path.join(path.dirname(library), "tests/index.js"));
+} else if (name === "zod") {
+	runZodTests();
 } else {
 	throw new Error(`Unknown upstream package: ${name}`);
 }

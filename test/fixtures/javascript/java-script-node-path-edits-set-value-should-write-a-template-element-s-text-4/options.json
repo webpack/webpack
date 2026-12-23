@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"TemplateElement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "TemplateElement",
+					"do": "setValue",
+					"args": [
+						1
+					]
+				}
+			]
+		}
+	}
+]

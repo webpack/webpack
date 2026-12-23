@@ -13,8 +13,6 @@ const config = (env = "development") => ({
 				test: /\.tsx?$/,
 				loader: "ts-loader",
 				options: {
-					// TODO when `ts-loader` supports TypeScript 7: drop `compiler`.
-					compiler: "typescript6",
 					transpileOnly: true
 				}
 			}
@@ -25,9 +23,7 @@ const config = (env = "development") => ({
 	},
 	plugins: [
 		new ForkTsCheckerWebpackPlugin({
-			async: env === "production",
-			// TODO when `fork-ts-checker-webpack-plugin` supports TypeScript 7: drop it.
-			typescript: { typescriptPath: require.resolve("typescript6") }
+			async: env === "production"
 		})
 	]
 });

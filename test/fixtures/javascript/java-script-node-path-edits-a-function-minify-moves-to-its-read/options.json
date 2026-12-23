@@ -20,5 +20,78 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"FunctionDeclaration"
+			],
+			"exit": false
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "h",
+					"nth": 0,
+					"do": "setName",
+					"args": [
+						"p",
+						{
+							"node": "ancestor:2 body:1 body body:0 expression callee"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "h",
+					"nth": 0,
+					"do": "insert",
+					"args": [
+						"after",
+						{
+							"node": "ancestor:2 body:1 body body:0"
+						},
+						{
+							"node": "ancestor:1"
+						}
+					]
+				}
+			]
+		}
 	}
 ]

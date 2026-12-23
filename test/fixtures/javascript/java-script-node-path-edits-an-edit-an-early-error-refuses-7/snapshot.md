@@ -42,3 +42,15 @@ function f() {
 }
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":false,"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"insert","args":["before",{"node":"parent body:1 body body:0"}]},{"type":"ExpressionStatement","do":"remove"}]}}: code
+
+```
+throws: javascript syntax: the tree the visitors edited prints as code that does not parse: 'return' outside of function (1:0)
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":false,"visit":{"types":["ExpressionStatement"],"exit":false,"at":[{"type":"ExpressionStatement","do":"insert","args":["before",{"node":"parent body:1 body body:0"}]},{"type":"ExpressionStatement","do":"remove"}]}}: visits
+
+```
+ExpressionStatement[0,4] !insert !remove
+```

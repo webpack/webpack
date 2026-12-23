@@ -1,0 +1,19 @@
+[
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": { "svg": { "cleanupIds": true } }
+		}
+	},
+	{
+		"print": "processAsync",
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": { "svg": { "cleanupIds": true } },
+			"async": true
+		}
+	},
+	{ "mode": "minify", "renderEmbeddedSource": "offers" }
+]

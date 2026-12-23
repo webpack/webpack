@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "(function(){console.log([arguments",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass retains the mangled mixed-index IIFE grouping; normalization without name selection chooses its shorter negated delimiter."
+  }
+]

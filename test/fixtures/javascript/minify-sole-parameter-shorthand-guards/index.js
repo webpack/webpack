@@ -1,0 +1,14 @@
+var val = 9;
+const plain = input => ({ val: input });
+const authored = tag => ({ tag });
+const expanded = input => ({ doc: input });
+const collision = input => ({ val: input, other: val });
+const nested = input => ({ val: input, read: () => val });
+const multiple = (input, other) => ({ val: input, other });
+const locals = input => { var other = val; return { val: input, other }; };
+const written = input => { input++; return { val: input }; };
+const pinned = input => { eval("input"); return { val: input }; };
+const reserved = input => ({ for: input });
+console.log(plain(1).val, collision(2).other, nested(3).read(), multiple(4, 5).other);
+console.log(locals(6).val, written(7).val, pinned(8).val, reserved(10).for);
+console.log(authored(11).tag, expanded(12).doc);

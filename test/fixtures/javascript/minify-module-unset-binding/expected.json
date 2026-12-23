@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "export let value;export function reset()",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass retains the private unset binding for smaller gzip output when mangling. Its compression-only reread disables mangling and substitutes void 0."
+  }
+]

@@ -1,0 +1,139 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						"prod"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						1.5
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						{
+							"bigint": "10"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						false
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						null
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Literal"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Literal",
+					"do": "setValue",
+					"args": [
+						{
+							"regexp": "a",
+							"flags": "gi"
+						}
+					]
+				}
+			]
+		}
+	}
+]

@@ -29,6 +29,31 @@ Root[0,14]
 >     y
 ```
 
+## prints {"mode":"copy","dialect":"gfm","visit":{"types":["FootnoteDefinition","Text"],"fields":["value","source"],"exit":false,"at":[{"type":"Text","source":"x","do":"replaceText","args":["z"]},{"type":"Text","source":"y","do":"replaceText","args":["z"]}]}}: code
+
+```
+>	[^a]: z
+>	z
+
+```
+
+## prints {"mode":"copy","dialect":"gfm","visit":{"types":["FootnoteDefinition","Text"],"fields":["value","source"],"exit":false,"at":[{"type":"Text","source":"x","do":"replaceText","args":["z"]},{"type":"Text","source":"y","do":"replaceText","args":["z"]}]}}: visits
+
+```
+FootnoteDefinition[2,14] value="a" source="[^a]: x\n>\ty\n"
+Text[8,9] value="x" source="x" !replaceText
+Text[9,10] value="\n" source="\n"
+Text[12,13] value="y" source="y" !replaceText
+```
+
+## prints {"mode":"copy"}: code
+
+```
+>	[^a]: x
+>	y
+
+```
+
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
 
 ```
@@ -39,12 +64,4 @@ Root[0,14]
         children[0]: Text[8,9] value="x"
         children[1]: Text[9,10] value="\n"
         children[2]: Text[12,13] value="y"
-```
-
-## prints {"mode":"copy"}: code
-
-```
->	[^a]: x
->	y
-
 ```

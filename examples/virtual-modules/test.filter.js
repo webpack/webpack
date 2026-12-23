@@ -1,10 +1,5 @@
 "use strict";
 
-module.exports = () => {
-	const nodeVersionMajor = Number.parseInt(
-		process.version.slice(1).split(".", 1)[0],
-		10
-	);
+const supportsTsLoader = require("../../test/helpers/supportsTsLoader");
 
-	return nodeVersionMajor >= 14;
-};
+module.exports = () => supportsTsLoader();

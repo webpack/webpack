@@ -10,11 +10,11 @@ module.exports = {
 			"utf8"
 		);
 		expect(code).toContain(
-			'switch(count-- >0?10:-0){case!0:return"ran"}return"skipped"'
+			"switch(count-- >0?10:-0){case!0:return`ran`}return`skipped`"
 		);
-		expect(code).toContain('if((count-- >0?10:-0)===!0)return"ran"');
+		expect(code).toContain("if((count-- >0?10:-0)===!0)return`ran`");
 		expect(code).toContain(
-			'switch(count-- >0?10:-0){case!0:return"ran";default:return"skipped"}'
+			"switch(count-- >0?10:-0){case!0:return`ran`;default:return`skipped`}"
 		);
 	}
 };

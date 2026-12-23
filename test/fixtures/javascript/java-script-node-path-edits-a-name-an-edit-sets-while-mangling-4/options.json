@@ -1,0 +1,28 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {
+			"nthIdentifier": {
+				"fixture": "nthIdentifier"
+			}
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "x",
+					"do": "setName",
+					"args": [
+						"z"
+					]
+				}
+			]
+		}
+	}
+]

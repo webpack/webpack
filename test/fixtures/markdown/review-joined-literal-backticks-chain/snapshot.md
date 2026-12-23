@@ -31,6 +31,46 @@ Root[0,43]
 q```` r````` a`*x*``*x*``` ``````y``````
 ```````
 
+## prints {"mode":"beautify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: code
+
+````````
+q```` r````` a`````` ```````y```````
+````````
+
+## prints {"mode":"beautify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: visits
+
+```
+Emphasis[15,18] !remove
+Emphasis[20,23] !remove
+```
+
+## prints {"mode":"minify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: code
+
+````````
+q```` r````` a`````` ```````y```````
+````````
+
+## prints {"mode":"minify","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"remove"}]}}: visits
+
+```
+Emphasis[15,18] !remove
+Emphasis[20,23] !remove
+```
+
+## prints {"mode":"copy","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"replaceText","args":[""]}]}}: code
+
+````````
+q```` r````` a`````` ```````y```````
+
+````````
+
+## prints {"mode":"copy","visit":{"types":["Emphasis"],"exit":false,"at":[{"type":"Emphasis","do":"replaceText","args":[""]}]}}: visits
+
+```
+Emphasis[15,18] !replaceText
+Emphasis[20,23] !replaceText
+```
+
 ## prints {"mode":"copy"}: code
 
 ````````

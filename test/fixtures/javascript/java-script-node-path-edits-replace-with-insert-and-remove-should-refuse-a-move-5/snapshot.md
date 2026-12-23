@@ -18,3 +18,9 @@ Program[0,4] sourceType="module"
 ```
 f();
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","do":"remove","args":[0]}]}}: visits
+
+```
+CallExpression[0,3] !remove: javascript syntax: 0 is no node
+```

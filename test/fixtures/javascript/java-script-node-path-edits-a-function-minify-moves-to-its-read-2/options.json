@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"FunctionDeclaration"
+			],
+			"exit": false
+		}
+	}
+]

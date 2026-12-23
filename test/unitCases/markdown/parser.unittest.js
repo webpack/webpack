@@ -3,6 +3,20 @@
 const fs = require("fs");
 const path = require("path");
 const { markdown } = require("webpack");
+const {
+	source: direct
+} = require("../../fixtures/markdown/_shared/review-deep-emphasis-direct/fixture");
+const {
+	source: joined
+} = require("../../fixtures/markdown/_shared/review-deep-emphasis-joined/fixture");
+const {
+	source: buildLabelHtml
+} = require("../../fixtures/markdown/review-label-html-bounded-search/fixture");
+const {
+	decodeMarkdownEntities,
+	decodeMarkdownEscapes,
+	readCharacterReference
+} = require("../../../lib/markdown/decode-entities");
 const { fixture, fixtures, unexplained } = require("../../helpers/fixture");
 const {
 	toMdast,
@@ -476,4 +490,283 @@ testReference("Markdown reference fidelity", () => {
 			});
 		}
 	}
+});
+
+const { parser, SourceProcessor } = markdown.syntax;
+const { NodeType } = parser;
+// Source declarations include the internal state asserted by these tests.
+const Parser =
+	/** @type {typeof import("../../../lib/markdown/syntax-parser").Parser} */ (
+		parser.Parser
+	);
+const Tokenizer =
+	/** @type {typeof import("../../../lib/markdown/syntax-parser").Tokenizer} */ (
+		parser.Tokenizer
+	);
+
+/** @typedef {import("../../../lib/markdown/syntax-parser").MarkdownProcessOptions} MarkdownProcessOptions */
+/** @typedef {NonNullable<ReturnType<typeof parser.takeParsedTree>>} MarkdownTree */
+
+/**
+ * @returns {string} a fixture prefix ending inside an unclosed code fence
+ */
+const unclosedSource = () => {
+	const source = fixture(
+		"markdown",
+		"atx-heading-paragraph-emphasis-and-fenced-code"
+	);
+	return source.slice(0, source.lastIndexOf("```"));
+};
+
+/**
+ * @param {string} source Markdown source
+ * @param {MarkdownProcessOptions["parseError"]=} parseError parse problem callback
+ * @returns {string[]} parsed text values
+ */
+const readText = (source, parseError = () => {}) => {
+	/** @type {string[]} */
+	const values = [];
+	new SourceProcessor()
+		.use({
+			[NodeType.Text](path) {
+				const value = path.value();
+				if (typeof value !== "string") {
+					throw new Error("Expected a Markdown text value");
+				}
+				values.push(value);
+			}
+		})
+		.process(source, { dialect: "gfm", parseError });
+	return values;
+};
+
+describe("Markdown parser instance", () => {
+	it.each([false, true])(
+		"keeps deferred inlines across a nested error callback (throws: %s)",
+		(throws) => {
+			const source = unclosedSource();
+			const nested = fixture("markdown", "nested-token-lists");
+			const expected = readText(source);
+			const failure = new Error("nested visitor failed");
+			let callbacks = 0;
+			const actual = readText(source, (_input, code) => {
+				expect(code).toBe("unclosed-code-fence");
+				callbacks++;
+				const processor = new SourceProcessor().use({
+					[NodeType.Text]() {
+						if (throws) throw failure;
+					}
+				});
+				if (throws) {
+					expect(() => processor.process(nested)).toThrow(failure);
+				} else {
+					processor.process(nested);
+				}
+			});
+			expect(callbacks).toBe(1);
+			expect(expected.length).toBeGreaterThan(0);
+			expect(actual).toEqual(expected);
+		}
+	);
+
+	it("inherits the tokenizer and uses its reset for semantic parsing", () => {
+		const source = unclosedSource();
+		const nested = fixture("markdown", "nested-token-lists");
+		const reset = Tokenizer.prototype.reset;
+		/** @type {InstanceType<typeof Parser>[]} */
+		const owners = [];
+		const spy = jest.spyOn(Tokenizer.prototype, "reset").mockImplementation(
+			/**
+			 * @this {InstanceType<typeof Tokenizer>}
+			 * @param {string} input source
+			 * @param {number=} pos start offset
+			 * @returns {InstanceType<typeof Tokenizer>} the reset tokenizer
+			 */
+			function resetForTest(input, pos) {
+				const result = reset.call(this, input, pos);
+				if (!(this instanceof Parser)) {
+					throw new Error("Expected the active semantic parser");
+				}
+				owners.push(this);
+				return result;
+			}
+		);
+		try {
+			expect(new Parser()).toBeInstanceOf(Tokenizer);
+			let checked = false;
+			parser.parseMarkdown(source, 7, {
+				parseError: () => {
+					const active = owners[owners.length - 1];
+					expect(active).toBeInstanceOf(Parser);
+					expect(active._source).toBe(source);
+					expect(active._lines.length).toBeGreaterThan(0);
+					expect(active._lineIndex).toBeGreaterThan(0);
+					checked = true;
+				}
+			});
+			expect(checked).toBe(true);
+			expect(spy).toHaveBeenNthCalledWith(1, source, 7);
+			readText(nested);
+			expect(spy).toHaveBeenNthCalledWith(2, nested, 0);
+			const failure = new Error("parse callback failed");
+			expect(() =>
+				parser.parseMarkdown(source, 0, {
+					parseError: () => {
+						throw failure;
+					}
+				})
+			).toThrow(failure);
+			for (const owner of owners) {
+				expect(owner._source).toBe("");
+				expect(owner._lines).toEqual([]);
+				expect(owner._lineIndex).toBe(0);
+				expect(owner._deferredInlines).toEqual([]);
+			}
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
+	it("cleans up a failed parse and preserves direct callback entry guards", () => {
+		const source = unclosedSource();
+		const other = fixture("markdown", "nested-token-lists");
+		const processor = new SourceProcessor();
+		const { tree: kept } = processor.process(other, { tree: true });
+		if (kept === undefined) throw new Error("Expected a kept tree");
+		const failure = new Error("parse callback failed");
+		let callbacks = 0;
+		expect(() =>
+			parser.parseMarkdown(source, 0, {
+				parseError: () => {
+					callbacks++;
+					for (const call of [
+						() => parser.parseMarkdown(other),
+						() => parser.takeParsedTree(),
+						() => parser.readParsedTree(kept),
+						() => processor.process(other)
+					]) {
+						expect(call).toThrow(/parse's callback/);
+					}
+					throw failure;
+				}
+			})
+		).toThrow(failure);
+		expect(callbacks).toBe(1);
+		parser.parseMarkdown(other);
+		expect(readText(other).length).toBeGreaterThan(0);
+		processor.process(kept);
+	});
+
+	it("decodes character references and escapes", () => {
+		expect(decodeMarkdownEntities("a &amp; b")).toBe("a & b");
+		expect(decodeMarkdownEntities("a & b")).toBe("a & b");
+		expect(decodeMarkdownEntities("a &unknown; b")).toBe("a &unknown; b");
+		expect(decodeMarkdownEntities("&#0;")).toBe("\uFFFD");
+		expect(decodeMarkdownEntities("&#x110000;")).toBe("\uFFFD");
+		expect(decodeMarkdownEntities("&#xD800;")).toBe("\uFFFD");
+		expect(decodeMarkdownEntities("&#x1F4A9;")).toBe(
+			String.fromCodePoint(0x1f4a9)
+		);
+		expect(readCharacterReference("&lt;", 0)).toEqual({
+			value: "<",
+			end: 4
+		});
+		expect(readCharacterReference("&;", 0)).toBe(null);
+		expect(readCharacterReference("&#;", 0)).toBe(null);
+		expect(readCharacterReference("&#x;", 0)).toBe(null);
+		expect(decodeMarkdownEscapes("a\\*b")).toBe("a*b");
+		expect(decodeMarkdownEscapes("a\\b")).toBe("a\\b");
+	});
+
+	it("takes, reads and releases parsed trees", () => {
+		const firstRoot = parser.parseMarkdown(
+			fixture("markdown", "setext-heading")
+		);
+		expect(parser.A.type(firstRoot)).toBe(NodeType.Root);
+		const first = /** @type {MarkdownTree} */ (parser.takeParsedTree());
+		parser.parseMarkdown(fixture("markdown", "thematic-break-and-list"));
+		const second = /** @type {MarkdownTree} */ (parser.takeParsedTree());
+		parser.readParsedTree(first);
+		expect(parser.A.type(1)).toBe(NodeType.Root);
+		first.release();
+		second.release();
+		second.release();
+		expect(() => parser.readParsedTree(first)).toThrow(/released tree/);
+	});
+
+	/** @type {[string, (n?: number) => string, string][]} */
+	const deepCases = [
+		["direct", direct, "x"],
+		["joined", joined, "x\nx"]
+	];
+	it.each(deepCases)(
+		"constructs every nested Strong node for %s content",
+		(_name, build, text) => {
+			const depth = 50000;
+			const source = build(depth);
+			const root = parser.parseMarkdown(source);
+			const paragraph = parser.A.child(0, root);
+			expect(parser.A.type(paragraph)).toBe(parser.NodeType.Paragraph);
+			let node = parser.A.child(0, paragraph);
+			for (let index = 0; index < depth; index++) {
+				if (
+					parser.A.type(node) !== parser.NodeType.Strong ||
+					parser.A.start(node) !== index * 2 ||
+					parser.A.end(node) !== source.length - 1 - index * 2
+				) {
+					throw new Error(`Incorrect Strong node at depth ${index}`);
+				}
+				if (index + 1 < depth) {
+					if (parser.A.fieldCount(parser.Field.children, node) !== 1) {
+						throw new Error(`Strong chain branches at depth ${index}`);
+					}
+					node = parser.A.child(0, node);
+				}
+			}
+			const children = parser.A.children(node);
+			expect(children.map((child) => parser.A.type(child))).toEqual(
+				Array.from(text, () => parser.NodeType.Text)
+			);
+			expect(children.map((child) => parser.A.value(child)).join("")).toBe(
+				text
+			);
+			expect(
+				children.map((child) => [parser.A.start(child), parser.A.end(child)])
+			).toEqual(
+				Array.from(text, (_character, index) => [
+					depth * 2 + index,
+					depth * 2 + index + 1
+				])
+			);
+		}
+	);
+
+	it("bounds native HTML terminator searches inside label windows", () => {
+		const source = buildLabelHtml(512);
+		const original = String.prototype.indexOf;
+		let calls = 0;
+		let longWindows = 0;
+		/**
+		 * @this {string}
+		 * @param {string} needle the searched string
+		 * @param {number=} position first candidate offset
+		 * @returns {number} the original search result
+		 */
+		function countIndexOf(needle, position) {
+			if (needle === "?>") {
+				calls++;
+				if (this.length - Math.max(0, position || 0) > 999) longWindows++;
+			}
+			return original.call(this, needle, position);
+		}
+		String.prototype.indexOf = countIndexOf;
+		try {
+			new SourceProcessor().process(source, { mode: "beautify" });
+		} finally {
+			String.prototype.indexOf = original;
+		}
+		expect(calls).toBeGreaterThan(0);
+		// One uncached whole-paragraph HTML search may exceed a label's window.
+		expect(longWindows).toBeLessThanOrEqual(1);
+	});
 });

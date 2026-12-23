@@ -49,7 +49,7 @@ x = 1;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-!function(...[n]){}(...b),function(...{length:n}){}(),x=1;
+(function(...[n]){})(...b);(function(...{length:n}){})();x=1;
 ```
 
 ## prints {"mode":"copy"}: code

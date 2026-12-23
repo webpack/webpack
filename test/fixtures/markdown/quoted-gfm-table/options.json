@@ -1,1 +1,50 @@
-[{"mode":"beautify","dialect":"gfm"}]
+[
+	{
+		"mode": "beautify",
+		"dialect": "gfm"
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"TableCell"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "TableCell",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						" a|b"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "beautify",
+		"dialect": "gfm",
+		"visit": {
+			"types": [
+				"TableRow"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "TableRow",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "children"
+						},
+						"bad"
+					]
+				}
+			]
+		}
+	}
+]

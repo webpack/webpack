@@ -2,6 +2,12 @@
 
 const { markdown } = require("webpack");
 const { fixture } = require("../../helpers/fixture");
+const {
+	source: direct
+} = require("../../fixtures/markdown/_shared/review-deep-emphasis-direct/fixture");
+const {
+	source: joined
+} = require("../../fixtures/markdown/_shared/review-deep-emphasis-joined/fixture");
 
 const { parser } = markdown.syntax;
 // The public declaration omits internal fields checked by the lifecycle tests.
@@ -81,6 +87,52 @@ const record = (input, pos = 0) => {
 		})
 	).toBe(input.length);
 	return { events, errors };
+};
+
+/**
+ * Check tokens without recursively walking or serializing their nesting.
+ * @param {string} source the fixture source
+ * @returns {{ strong: number, emphasis: number, deepest: number }} formatting counts
+ */
+const tokensOf = (source) => {
+	/** @type {[number, number, number][]} */
+	const stack = [];
+	let depth = 0;
+	let deepest = 0;
+	let strong = 0;
+	let emphasis = 0;
+	const end = parser.tokenize(source, 0, {
+		enter: (_input, type, start, end) => {
+			const parent = stack[stack.length - 1];
+			if (parent !== undefined && (start < parent[1] || end > parent[2])) {
+				throw new Error("Token range leaves its parent");
+			}
+			stack.push([type, start, end]);
+			if (type === parser.TokenType.strong) {
+				strong++;
+				depth++;
+				deepest = Math.max(deepest, depth);
+			} else if (type === parser.TokenType.emphasis) {
+				emphasis++;
+			}
+		},
+		exit: (_input, type, start, end) => {
+			const opened = stack.pop();
+			if (
+				opened === undefined ||
+				opened[0] !== type ||
+				opened[1] !== start ||
+				opened[2] !== end
+			) {
+				throw new Error("Token exit does not match its enter");
+			}
+			if (type === parser.TokenType.strong) depth--;
+		}
+	});
+	expect(end).toBe(source.length);
+	expect(stack).toEqual([]);
+	expect(depth).toBe(0);
+	return { strong, emphasis, deepest };
 };
 
 describe("Markdown Tokenizer", () => {
@@ -247,5 +299,18 @@ describe("Markdown Tokenizer", () => {
 			source.length
 		]);
 		expect(tokenizer._source).toBe("");
+	});
+
+	// Counted, as a snapshot of 50,000 nested tokens says nothing readable.
+	it.each([
+		["direct", direct],
+		["joined", joined]
+	])("emits every nested token for %s content", (_name, build) => {
+		const depth = 50000;
+		expect(tokensOf(build(depth))).toEqual({
+			strong: depth,
+			emphasis: 0,
+			deepest: depth
+		});
 	});
 });

@@ -37,3 +37,18 @@ f(g(a));h();
 ```
 f(g(a));h();
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"insert","args":[{"Field":"arguments"},{"node":"ancestor:0"},{"node":"ancestor:3 body:1 expression"}]}]}}: code
+
+```
+f(g(a));h();
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"a","do":"insert","args":[{"Field":"arguments"},{"node":"ancestor:0"},{"node":"ancestor:3 body:1 expression"}]}]}}: visits
+
+```
+Identifier[0,1]
+Identifier[2,3]
+Identifier[4,5] !insert: javascript syntax: the walk is inside the CallExpression, which cannot move until it leaves it
+Identifier[8,9]
+```

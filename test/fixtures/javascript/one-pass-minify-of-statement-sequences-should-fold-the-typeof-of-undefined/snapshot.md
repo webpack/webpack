@@ -83,7 +83,7 @@ console.log(typeof void 0,typeof undefined,typeof void 0<"u",typeof undefined=="
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-console.log("undefined","undefined",!1,!0);function f(e){return typeof e}console.log(f(1),typeof void console.log(2),!void 0,4);
+function f(e){return typeof e}console.log("undefined","undefined",!1,!0),console.log(f(1),typeof void console.log(2),!void 0,4);
 ```
 
 ## prints {"mode":"copy"}: code

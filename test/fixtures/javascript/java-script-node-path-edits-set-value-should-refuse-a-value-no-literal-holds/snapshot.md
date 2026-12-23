@@ -17,3 +17,9 @@ Program[0,2] sourceType="module"
 ```
 1;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["Literal"],"exit":false,"at":[{"type":"Literal","do":"setValue","args":[-1]}]}}: visits
+
+```
+Literal[0,1] !setValue: javascript syntax: a Literal holds no -1; replace it with an expression
+```

@@ -33,6 +33,40 @@ Root[0,80]
 > | [two](/second) | x |
 ```
 
+## prints {"mode":"beautify","dialect":"gfm"}: code
+
+```
+> | [one](/first "title") | `a\|b` |
+> | --- | --- |
+> | [two](/second) | x |
+```
+
+## prints {"mode":"copy","dialect":"gfm","visit":{"types":["Link","InlineCode"],"fields":["source"],"exit":false,"at":[{"type":"Link","do":"replaceText","args":["[changed](/next)"]}]}}: code
+
+```
+ >	| [changed](/next) | `a\\|b` |\r
+ >	| - | - |\r
+ >	| [changed](/next) | x |\r
+
+```
+
+## prints {"mode":"copy","dialect":"gfm","visit":{"types":["Link","InlineCode"],"fields":["source"],"exit":false,"at":[{"type":"Link","do":"replaceText","args":["[changed](/next)"]}]}}: visits
+
+```
+Link[5,26] source="[one](/first \"title\")" !replaceText
+InlineCode[29,35] source="`a\\|b`"
+Link[58,72] source="[two](/second)" !replaceText
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ >	| [one](/first "title") | `a\\|b` |\r
+ >	| - | - |\r
+ >	| [two](/second) | x |\r
+
+```
+
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
 
 ```
@@ -51,21 +85,4 @@ Root[0,80]
             children: Text[59,62] value="two"
         children[1]: TableCell[75,76]
           children: Text[75,76] value="x"
-```
-
-## prints {"mode":"beautify","dialect":"gfm"}: code
-
-```
-> | [one](/first "title") | `a\|b` |
-> | --- | --- |
-> | [two](/second) | x |
-```
-
-## prints {"mode":"copy"}: code
-
-```
- >	| [one](/first "title") | `a\\|b` |\r
- >	| - | - |\r
- >	| [two](/second) | x |\r
-
 ```

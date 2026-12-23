@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass counts committed const-to-let keyword changes before naming. A reread counts the already shortened declarations and binding spellings, changing only two private names."
+  }
+]

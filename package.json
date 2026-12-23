@@ -100,7 +100,9 @@
     "test:test262": "yarn test:base --testMatch \"<rootDir>/test/specCases/test262.spectest.js\"",
     "test:test262-parser": "yarn test:base --testMatch \"<rootDir>/test/specCases/test262-parser.spectest.js\"",
     "test:minify-corpora": "yarn test:base --testMatch \"<rootDir>/test/specCases/minify-corpora.spectest.js\"",
+    "test:fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/fuzz.spectest.js\"",
     "test:js-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/js-fuzz.spectest.js\"",
+    "test:markdown-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/markdown-fuzz.spectest.js\"",
     "test:xml-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/xml-fuzz.spectest.js\"",
     "test:syntax-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/syntax-fuzz.spectest.js\"",
     "test:rebuild-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/rebuild-fuzz.spectest.js\"",
@@ -136,7 +138,7 @@
     "cover:minify-fuzz": "yarn cover:base --testMatch \"<rootDir>/test/specCases/js-fuzz.spectest.js\" --coverage",
     "cover:test262-parser": "yarn cover:base --testMatch \"<rootDir>/test/specCases/test262-parser.spectest.js\" --coverage",
     "cover:xmlconf": "yarn cover:base --testMatch \"<rootDir>/test/specCases/xmlconf.spectest.js\" --coverage",
-    "cover:spec": "yarn cover:base --testMatch \"<rootDir>/test/specCases/cssParsing-webpack.spectest.js\" \"<rootDir>/test/specCases/html5lib.spectest.js\" \"<rootDir>/test/specCases/xmlconf.spectest.js\" \"<rootDir>/test/specCases/test262-parser.spectest.js\" \"<rootDir>/test/specCases/minify-corpora.spectest.js\" \"<rootDir>/test/specCases/js-fuzz.spectest.js\" \"<rootDir>/test/specCases/lazy-barrel-fuzz.spectest.js\" --coverage"
+    "cover:spec": "yarn cover:base --testMatch \"<rootDir>/test/specCases/cssParsing-webpack.spectest.js\" \"<rootDir>/test/specCases/html5lib.spectest.js\" \"<rootDir>/test/specCases/xmlconf.spectest.js\" \"<rootDir>/test/specCases/test262-parser.spectest.js\" \"<rootDir>/test/specCases/minify-corpora.spectest.js\" \"<rootDir>/test/specCases/fuzz.spectest.js\" \"<rootDir>/test/specCases/js-fuzz.spectest.js\" \"<rootDir>/test/specCases/lazy-barrel-fuzz.spectest.js\" --coverage"
   },
   "lint-staged": {
     "*.{js,cjs,mjs}": [
@@ -214,7 +216,7 @@
     "expect": "30.5.2",
     "fast-check": "^4.11.0",
     "file-loader": "^6.0.0",
-    "fork-ts-checker-webpack-plugin": "^9.0.2",
+    "fork-ts-checker-webpack-plugin": "^10.0.0-alpha.1",
     "functions-have-names": "^1.2.3",
     "glob": "^15.0.0",
     "globals": "^17.6.0",
@@ -291,7 +293,7 @@
     "three": "^0.187.0",
     "tinybench": "^6.0.1",
     "toml": "^5.0.0",
-    "ts-loader": "^9.6.0",
+    "ts-loader": "^10.0.0",
     "typescript": "^7.1.2",
     "typescript-eslint": "^8.70.0",
     "typescript6": "npm:typescript@~6.0.3",

@@ -10,11 +10,11 @@ module.exports = {
 			"utf8"
 		);
 		expect(code).toContain("expect([5,40,void 0,20])");
-		expect(code).toContain('return[x+="foo",y="a",x,y]');
+		expect(code).toContain("return[x+=`foo`,y=`a`,x,y]");
 		expect(code).toContain("return new(yield make())");
 		expect(code).toContain("expect(new(make())(1).v)");
 		expect(code).toContain(
-			'expect(function(){log.push("tail")}()).toBe(void 0)'
+			"expect(function(){log.push(`tail`)}()).toBe(void 0)"
 		);
 	}
 };

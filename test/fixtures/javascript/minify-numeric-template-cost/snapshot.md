@@ -137,7 +137,7 @@ var foo=`This is ${undefined}`;var bar=`This is ${NaN}`;var baz=`This is ${null}
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-var foo="This is undefined",bar="This is NaN",baz="This is null",foofoo=`This is ${1/0}`,foobar="This is ${1/0}",foobaz="This is ${1/0}",barfoo="This is ${NaN}",bazfoo="This is ${null}",bazbaz=`This is ${1/0}`,barbar="This is NaN",barbar="This is ${0/0}",barber="This is ${0/0}",a="4194304",b=`${4**12}`,c=`${4**14}`;
+var foo=`This is undefined`,bar=`This is NaN`,baz=`This is null`,foofoo=`This is ${1/0}`,foobar="This is ${1/0}",foobaz="This is ${1/0}",barfoo="This is ${NaN}",bazfoo="This is ${null}",bazbaz=`This is ${1/0}`,barbar=`This is NaN`,barbar="This is ${0/0}",barber="This is ${0/0}",a=`4194304`,b=`${4**12}`,c=`${4**14}`;
 ```
 
 ## prints {"mode":"copy"}: code

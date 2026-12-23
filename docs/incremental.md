@@ -1,16 +1,17 @@
 # Module graph reuse in watch mode
 
-A watch rebuild keeps the previous build's module graph when one source file
-changed. It rebuilds the changed module, keeps the connections of every other
-module and runs the complete `seal`: chunks, optimizations and output are built
-again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
+A watch rebuild keeps the previous build's module graph when only module
+source files changed. It rebuilds the changed modules, keeps the connections of
+every other module and runs the complete `seal`: chunks, optimizations and
+output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 
 ## What a reused build does
 
-- Rebuilds the changed module through `rebuildModule`; imports it adds are
-  resolved and built, imports it drops are disconnected.
-- Resolves again the imports and entries of the changed module: a module
-  factory may pick a target by reading that file.
+- Builds the changed modules at once, as a fresh build does; imports they add
+  are resolved and built, imports they drop are disconnected.
+- Resolves again the imports of the changed modules and their entries: a
+  module factory may pick a target by reading those files. An importer that
+  rebuilds resolves its own imports instead.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
@@ -33,8 +34,8 @@ again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 
 ## When a rebuild builds a fresh graph
 
-Most reasons are known before `make`. Some show only once the changed module is
-rebuilt; webpack then drops that compilation and starts a fresh one. Plugins
+Most reasons are known before `make`. Some show only once the changed modules
+are rebuilt; webpack then drops that compilation and starts a fresh one. Plugins
 see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `thisCompilation`, `compilation` and `make` twice for that rebuild, and
 `finishMake` too when the reason shows only there:
@@ -43,20 +44,22 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - A module the rebuild dropped requested exports of side-effect-free modules.
 - A module requests exports a kept side-effect-free module still defers: a new
   or cached importer, or one an entry added in `finishMake` reaches.
-- A kept side-effect-free module is built again, as a file its loader reads
-  changed.
+- A kept side-effect-free module is built again: a file its loader reads
+  changed, or a plugin forced the build.
 - A `stillValidModule` tap changed what a kept module requests (a resource or an
   export), its context or its resolve options.
+- A module this build built resolved imports, and no entry reaches it any more:
+  a changed file stopped importing another changed file.
 
-- More than one file changed, a file was removed, the changed file isn't a
-  module resource, the changed files are unknown, or resolving a request of
-  another module read the changed file.
+- A file was removed, no file changed, a changed file isn't a module resource,
+  the changed files are unknown, or resolving a request of another module read
+  a changed file.
 - A module factory marked a resolution uncacheable, so it resolves that
   request on every build.
 - The previous build had errors or child compilations, executed modules while
   building (`importModule`), did not finish sealing, or a plugin changed module
   connections after `make`.
-- A module isn't a normal or external module or isn't cacheable, the changed
+- A module isn't a normal or external module or isn't cacheable, a changed
   module is side-effect-free (a lazy barrel), or a description file of a module
   changed.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
@@ -68,5 +71,5 @@ Each rebuild logs whether it reused the graph, and if not, why, under
 
 ```text
 LOG from webpack.Incremental
-    Rebuilding the module graph: 2 files changed, not one
+    Rebuilding the module graph: a file was removed
 ```

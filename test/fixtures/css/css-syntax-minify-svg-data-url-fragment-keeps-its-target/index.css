@@ -1,0 +1,4 @@
+.target { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>  <!-- view -->  <view id='a' viewBox='0 0 10 10'/>  <path id='long' d='M0 0h1'/>  <use href='%23long'/></svg>#a"); }
+.view { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>  <!-- view -->  <view id='a' viewBox='0 0 10 10'/>  <path id='long' d='M0 0h1'/>  <use href='%23long'/></svg>#svgView(viewBox(0,0,1,1))"); }
+.cut { background: url("data:image/svg+xml,%3Csvg%20fill=%22#f00%22/%3E"); }
+.named { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><view id='a=b' viewBox='0 0 10 10'/></svg>#a=b"); }

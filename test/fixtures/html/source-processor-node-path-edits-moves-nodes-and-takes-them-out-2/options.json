@@ -59,5 +59,32 @@
 				}
 			]
 		}
+	},
+	{
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "i",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "childNodes"
+						},
+						"<b>c</b>",
+						{
+							"node": "parent childNodes:0"
+						}
+					]
+				}
+			],
+			"fields": [
+				"name"
+			]
+		}
 	}
 ]

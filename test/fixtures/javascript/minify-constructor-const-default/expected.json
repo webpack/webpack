@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks source characters before compression, so code removed or rewritten by the first pass can change the ranking and rename bindings on another pass"
+	}
+]

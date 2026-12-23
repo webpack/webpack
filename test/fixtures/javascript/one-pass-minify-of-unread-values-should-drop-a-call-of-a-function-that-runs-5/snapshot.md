@@ -32,12 +32,6 @@ Program[0,30] sourceType="module"
 (async function(){return 1})();
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-!async function(){return 1}();
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

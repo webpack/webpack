@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Name ranking uses the original source before compression, so remangling the compressed output chooses different local names without changing its other tokens."
+  },
+  {
+    "relation": "second pass",
+    "contains": "(0,f)(\"console.log(foo);\")}();",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass retains an indirect-call sequence while renaming a local callee. A second parse sees the resulting local identifier call and removes the redundant zero prefix."
+  }
+]

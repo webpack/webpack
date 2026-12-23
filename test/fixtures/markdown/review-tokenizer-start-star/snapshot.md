@@ -17,3 +17,9 @@ Root[0,5]
 ```
 x*.a*
 ```
+
+## parses {"entry":"tokenize","pos":1}: tokens
+
+```
+enter:paragraph[1,5] enter:chunk-text[1,5] enter:emphasis[1,5] enter:attention-sequence[1,2] exit:attention-sequence[1,2] enter:chunk-text[2,4] enter:data[2,4] exit:data[2,4] exit:chunk-text[2,4] enter:attention-sequence[4,5] exit:attention-sequence[4,5] exit:emphasis[1,5] exit:chunk-text[1,5] exit:paragraph[1,5] end=5
+```

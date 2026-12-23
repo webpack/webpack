@@ -1,0 +1,38 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"List"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "List",
+					"do": "setValue",
+					"args": [
+						17
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"List"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "List",
+					"do": "setValue",
+					"args": [
+						17
+					]
+				}
+			]
+		}
+	}
+]

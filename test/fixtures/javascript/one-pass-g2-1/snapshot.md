@@ -77,7 +77,7 @@ function f(body){if(a)return{body:body};if(b)return{body:body};if(c)return{body:
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function f(body){if(a||b||c)return{body}}function g(body){if(a)return{body};if(b)return{body(){}}}
+function f(body){if(a||b||c)return{body}}function g(body){return a?{body}:b?{body(){}}:void 0}
 ```
 
 ## prints {"mode":"copy"}: code

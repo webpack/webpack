@@ -11,5 +11,11 @@
 				"convertLengthUnits": true
 			}
 		}
+	},
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin"
+		}
 	}
 ]

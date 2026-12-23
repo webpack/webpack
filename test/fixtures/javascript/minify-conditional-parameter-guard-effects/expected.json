@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The invariant confirms every non-name token is unchanged. Identifier frequencies are ranked before compression; rereading the shortened output changes only the mangler's chosen local names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "s=s?e.clone(s):{};if(!(o=this._prepareModel(o,s)))",
+    "presets": [
+      "default"
+    ],
+    "why": "The conditional-parameter layout is disabled while names are renamed. The invariant's compression-only reread uses mangle:false and joins the existing setup assignment into the following if test, preserving setup, receiver lookup and argument order."
+  }
+]

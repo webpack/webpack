@@ -33,6 +33,18 @@ for (const entry of issueAudit.cases) {
 		independentInputs.add(printed);
 	}
 }
+// micromark loses the blank line an unclosed fence keeps at its item's end.
+independentInputs.add(
+	fs.readFileSync(
+		path.join(
+			__dirname,
+			"../fixtures/markdown/parser-item-unclosed-fence-blank-lines/index.md"
+		),
+		"utf8"
+	)
+);
+// That fixture beautified, so both sides come from one reference.
+independentInputs.add("- ```\n  #\n  \n  ```\n- b");
 
 /**
  * @param {import("mdast").Nodes} node a reference node
@@ -49,6 +61,18 @@ const hasDefinition = (node) =>
  */
 const hasHtml = (node) =>
 	node.type === "html" || ("children" in node && node.children.some(hasHtml));
+
+/**
+ * @param {MdastNode} node a semantic node
+ * @returns {MdastNode} it with the `\n` line endings commonmark.js reads
+ */
+const withLineFeeds = (node) => ({
+	...node,
+	value: node.value && node.value.replace(/\r\n/g, "\n"),
+	alt: node.alt && node.alt.replace(/\r\n/g, "\n"),
+	title: node.title && node.title.replace(/\r\n/g, "\n"),
+	children: node.children && node.children.map(withLineFeeds)
+});
 
 /**
  * Normalize physical line endings and remove one formatting newline at the root.
@@ -72,7 +96,7 @@ const normalizeHtml = (html) => {
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
- * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
+ * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string, confirms: (source: string, actual: MdastNode, options: MarkdownParseOptions) => boolean }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
 	const [
@@ -295,6 +319,22 @@ const loadMarkdownReference = async () => {
 		compare,
 		render,
 		renderProfile,
+		/**
+		 * @param {string} source Markdown
+		 * @param {MdastNode} actual native semantic tree
+		 * @param {MarkdownParseOptions} options fixture options
+		 * @returns {boolean} whether commonmark.js reads it so too, a source holding GFM syntax being none it can judge
+		 */
+		confirms: (source, actual, options) =>
+			(options.dialect !== "gfm" ||
+				mdastFirstDiff(
+					parse(source, options),
+					parse(source, { ...options, dialect: "commonmark" })
+				) === null) &&
+			mdastFirstDiff(
+				withLineFeeds(semanticTree(actual)),
+				parseCommonmark(source)
+			) === null,
 		/**
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree

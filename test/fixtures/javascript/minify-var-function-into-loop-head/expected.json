@@ -1,10 +1,18 @@
 [
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	}
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+  },
+  {
+    "relation": "second pass",
+    "contains": "console.log(s)",
+    "presets": [
+      "default"
+    ],
+    "why": "The default preset mangles names and keeps this private loop helper bound. Its compression-only reread enables the retained-frame move and removes the binding."
+  }
 ]

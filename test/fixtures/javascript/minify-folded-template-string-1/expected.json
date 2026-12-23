@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes character frequencies, so reparsing selects different mangled names without changing the program structure."
+	}
+]

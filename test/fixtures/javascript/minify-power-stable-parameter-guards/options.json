@@ -1,0 +1,12 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"behavior": true
+	}
+]

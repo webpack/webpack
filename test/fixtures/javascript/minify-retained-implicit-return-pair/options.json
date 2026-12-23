@@ -1,0 +1,15 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "conditionals": true,
+      "if_return": true,
+      "sequences": true,
+      "side_effects": true,
+      "unsafe_undefined": true
+    },
+    "mangle": false,
+    "behavior": true
+  }
+]

@@ -6,7 +6,7 @@ const source = fs.readFileSync(path.join(outputPath, "bundle0.mjs"), "utf-8");
 
 // Built dynamically so the asserted phrase never appears verbatim in this file,
 // which is itself embedded into the bundle being inspected.
-const ext = (name) => `getBuiltinModule(${JSON.stringify(name)})`;
+const ext = (name) => new RegExp(`getBuiltinModule\\((["'\x60])${name}\\1\\)`);
 const prefixed = (name) => `${"node"}:${name}`;
 
 it("should resolve the node built-ins at runtime", () => {
@@ -16,8 +16,8 @@ it("should resolve the node built-ins at runtime", () => {
 
 it("should add the `node:` prefix in a universal bundle (deno/bun compat)", () => {
 	// bare `require("fs")` in the source is emitted with the prefix for portability
-	expect(source).toContain(ext(prefixed("fs")));
-	expect(source).toContain(ext(prefixed("path")));
-	expect(source).not.toContain(ext("fs"));
-	expect(source).not.toContain(ext("path"));
+	expect(source).toMatch(ext(prefixed("fs")));
+	expect(source).toMatch(ext(prefixed("path")));
+	expect(source).not.toMatch(ext("fs"));
+	expect(source).not.toMatch(ext("path"));
 });

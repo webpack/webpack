@@ -1,0 +1,8 @@
+[
+	{
+		"print": "htmlMinify",
+		"renderEmbeddedSource": {
+			"fixture": "codeAndError"
+		}
+	}
+]

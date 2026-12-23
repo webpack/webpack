@@ -28,7 +28,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{b:x- >y}
+a{b:x->y}
 ```
 
 ## prints {"mode":"copy"}: code

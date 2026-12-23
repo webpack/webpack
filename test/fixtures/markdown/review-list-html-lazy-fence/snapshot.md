@@ -43,6 +43,46 @@ Root[0,75]
 
 ````
 
+## prints {"mode":"beautify","visit":{"types":["Paragraph"],"exit":false,"at":[{"type":"Paragraph","nth":0,"do":"replaceWith","args":["changed"]}]}}: code
+
+````
+- changed
+  ```
+  code
+  ```
+
+*after* [link](/url) <b>after</b>
+
+````
+
+## prints {"mode":"beautify","visit":{"types":["Paragraph"],"exit":false,"at":[{"type":"Paragraph","nth":0,"do":"replaceWith","args":["changed"]}]}}: visits
+
+```
+Paragraph[2,19] !replaceWith
+Paragraph[76,83]
+Paragraph[41,75]
+```
+
+## prints {"mode":"minify","visit":{"types":["Paragraph"],"exit":false,"at":[{"type":"Paragraph","nth":0,"do":"replaceWith","args":["changed"]}]}}: code
+
+````
+- changed
+  ```
+  code
+  ```
+
+*after* [link](/url) <b>after</b>
+
+````
+
+## prints {"mode":"minify","visit":{"types":["Paragraph"],"exit":false,"at":[{"type":"Paragraph","nth":0,"do":"replaceWith","args":["changed"]}]}}: visits
+
+```
+Paragraph[2,19] !replaceWith
+Paragraph[76,83]
+Paragraph[41,75]
+```
+
 ## prints {"mode":"copy"}: code
 
 ````

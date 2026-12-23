@@ -23,6 +23,24 @@ Root[0,13]
 *x*
 ```
 
+## prints {"mode":"beautify","visit":{"types":["Heading","Emphasis","Text"],"exit":false,"at":[{"type":"Emphasis","do":"setFlag","args":[{"Flag":"underscore"},true]},{"type":"Emphasis","do":"setFlag","args":[{"Flag":"underscore"},false]},{"type":"Heading","do":"setFlag","args":[{"Flag":"setext"},true]},{"type":"Text","do":"setFlag","args":[{"Flag":"task"},true]}]}}: code
+
+```
+title
+===
+
+*x*
+```
+
+## prints {"mode":"beautify","visit":{"types":["Heading","Emphasis","Text"],"exit":false,"at":[{"type":"Emphasis","do":"setFlag","args":[{"Flag":"underscore"},true]},{"type":"Emphasis","do":"setFlag","args":[{"Flag":"underscore"},false]},{"type":"Heading","do":"setFlag","args":[{"Flag":"setext"},true]},{"type":"Text","do":"setFlag","args":[{"Flag":"task"},true]}]}}: visits
+
+```
+Heading[0,8] !setFlag
+Text[2,7] !setFlag: markdown syntax: this flag follows from syntax; replace the node instead
+Emphasis[9,12] !setFlag !setFlag
+Text[10,11] !setFlag: markdown syntax: this flag follows from syntax; replace the node instead
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

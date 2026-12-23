@@ -1,0 +1,38 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Link"
+			],
+			"fields": [
+				"textOf:url"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Link",
+					"source": "<https://example.test/old",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "url"
+						},
+						"https://example.test/?a=1&b=2"
+					]
+				},
+				{
+					"type": "Link",
+					"source": "<https://example.test/?",
+					"do": "setText",
+					"args": [
+						{
+							"Part": "title"
+						},
+						"title"
+					]
+				}
+			]
+		}
+	}
+]

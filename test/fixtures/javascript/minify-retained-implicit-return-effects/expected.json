@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": [
+      "default"
+    ],
+    "why": "Compression changes the source character frequencies, so mangling the printed output chooses different names without changing its structure."
+  },
+  {
+    "relation": "second pass",
+    "contains": "return r?10",
+    "presets": [
+      "default"
+    ],
+    "why": "The implicit terminal return fold is limited to unmangled functions because the broader mangled form increased gzip sizes. The compression-only second pass has mangling disabled and can join the two retained guards."
+  }
+]

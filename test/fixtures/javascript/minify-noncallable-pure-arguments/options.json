@@ -1,0 +1,13 @@
+[
+	{
+		"compress": {
+			"defaults": true,
+			"passes": 10
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"mode": "minify",
+		"behavior": true
+	}
+]

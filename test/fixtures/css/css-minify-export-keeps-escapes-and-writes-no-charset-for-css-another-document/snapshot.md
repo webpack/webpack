@@ -45,3 +45,35 @@ Stylesheet[0,55]
 ```
 .a:after{content:"\1F903\\"}.b{content:".x{color:red}"}
 ```
+
+## prints {"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
+
+```
+@charset "UTF-8";.a:after{content:"🤃\\"}.b{content:".x{color:red}"}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":[".a:after{content:\"\\1F903\\\\\"}.b{content:\".x{color:red}\"}"],"names":[],"mappings":"iBAAA,wBAA4B"}
+```
+
+## prints {"print":"cssMinify","minimizer":{"asset":"a.style"}}: code
+
+```
+@charset "UTF-8";.a:after{content:"🤃\\"}.b{content:".x{color:red}"}
+── map
+{"version":3,"file":"a.style","sources":["a.style"],"sourcesContent":[".a:after{content:\"\\1F903\\\\\"}.b{content:\".x{color:red}\"}"],"names":[],"mappings":"iBAAA,wBAA4B"}
+```
+
+## prints {"print":"cssMinify","as":"embedded-stylesheet","minimizer":{"asset":"index.html"}}: code
+
+```
+.a:after{content:"\1F903\\"}.b{content:".x{color:red}"}
+── map
+{"version":3,"file":"index.html","sources":["index.html"],"sourcesContent":[".a:after{content:\"\\1F903\\\\\"}.b{content:\".x{color:red}\"}"],"names":[],"mappings":"AAAA,4BAA4B"}
+```
+
+## prints {"print":"cssMinify","as":"embedded-stylesheet","minimizer":{"asset":"a.css"}}: code
+
+```
+.a:after{content:"\1F903\\"}.b{content:".x{color:red}"}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":[".a:after{content:\"\\1F903\\\\\"}.b{content:\".x{color:red}\"}"],"names":[],"mappings":"AAAA,4BAA4B"}
+```

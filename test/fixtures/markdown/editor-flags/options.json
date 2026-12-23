@@ -1,0 +1,55 @@
+[
+	{
+		"mode": "beautify",
+		"visit": {
+			"types": [
+				"Heading",
+				"Emphasis",
+				"Text"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Emphasis",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "underscore"
+						},
+						true
+					]
+				},
+				{
+					"type": "Emphasis",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "underscore"
+						},
+						false
+					]
+				},
+				{
+					"type": "Heading",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "setext"
+						},
+						true
+					]
+				},
+				{
+					"type": "Text",
+					"do": "setFlag",
+					"args": [
+						{
+							"Flag": "task"
+						},
+						true
+					]
+				}
+			]
+		}
+	}
+]

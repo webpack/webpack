@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix JavaScript minifier hangs and wrong output for exits and inlined calls.
+Fix JavaScript minifier hangs, slow number lists, wrong exits and inlined calls.

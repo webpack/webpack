@@ -87,43 +87,30 @@ describe("JavaScript fixture behavior", () => {
 		}
 	);
 
-	it("runs strict-mode assignment fixtures in strict mode", () => {
-		const source = fixture("javascript", "minify-assignment-targets-regexp");
-		expect(behaviorOf(source, false).transcript).toContain(
-			"toThrow throws TypeError"
-		);
+	it.each([
+		// a strict-mode assignment, then the receiver of a strict optional call
+		["minify-assignment-targets-regexp", "toThrow throws TypeError"],
+		["minify-optional-call-semantics-object", "toBe true"]
+	])("observes in %s: %s", (name, expected) => {
+		const source = fixture("javascript", name);
+		expect(behaviorOf(source, false).transcript).toContain(expected);
 	});
 
-	it("observes the receiver of a strict optional call", () => {
-		const source = fixture(
-			"javascript",
-			"minify-optional-call-semantics-object"
-		);
-		expect(behaviorOf(source, false).transcript).toContain("toBe true");
-	});
-
-	it("distinguishes an infinity from NaN in a fixture transcript", () => {
+	it("tells an infinity from NaN and 0 from -0 in a transcript", () => {
 		const source = fixture(
 			"javascript",
 			"minify-number-constant-semantics-patterns"
 		);
-		const changed = source.replace(
-			"value = Number.NEGATIVE_INFINITY",
-			"value = NaN"
+		const transcripts = ["Number.NEGATIVE_INFINITY", "NaN", "0", "-0"].map(
+			(value) =>
+				behaviorOf(
+					source.replace(
+						"value = Number.NEGATIVE_INFINITY",
+						`value = ${value}`
+					),
+					false
+				).transcript
 		);
-		expect(behaviorOf(source, false).transcript).not.toBe(
-			behaviorOf(changed, false).transcript
-		);
-		const zero = source.replace(
-			"value = Number.NEGATIVE_INFINITY",
-			"value = 0"
-		);
-		const negativeZero = source.replace(
-			"value = Number.NEGATIVE_INFINITY",
-			"value = -0"
-		);
-		expect(behaviorOf(zero, false).transcript).not.toBe(
-			behaviorOf(negativeZero, false).transcript
-		);
+		expect(new Set(transcripts).size).toBe(4);
 	});
 });

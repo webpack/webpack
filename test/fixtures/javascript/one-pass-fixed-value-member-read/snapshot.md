@@ -254,7 +254,7 @@ function literal(){var o={a:1};o.b;o.c;return o}console.log(literal().a);functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){var o={a:1};return o.b,o.c,o}().a),console.log(function(){class C{}function f(){}return[typeof C,typeof f,"abc"]}().join());function early(){try{o.b,console.log("read")}catch(e){console.log(e.name)}var o={};return o}early();early();function closure(){try{o.b}catch(e){console.log(e.name)}let o={};return o}closure();closure();function getter(){var o={get b(){console.log("getter")}};return o.b,o}getter();getter();
+function early(){try{o.b,console.log("read")}catch(e){console.log(e.name)}var o={};return o}function closure(){try{o.b}catch(e){console.log(e.name)}let o={};return o}function getter(){var o={get b(){console.log("getter")}};return o.b,o}console.log(function(){var o={a:1};return o.b,o.c,o}().a),console.log(function(){class C{}function f(){}return[typeof C,typeof f,"abc"]}().join());early();early();closure();closure();getter();getter();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

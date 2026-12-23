@@ -71,7 +71,7 @@ function check(actual,expected){console.log(actual===expected)}check(12345e23.to
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function check(e,c){console.log(e===c)}check(`1.234499999999999962e+27`,`1.234499999999999962e+27`),check(`-1.2344999999999999618e+27`,`-1.2344999999999999618e+27`),check(1e-21.toPrecision(21),`9.99999999999999907537e-22`);
+function check(e,c){console.log(e===c)}check(`1.234499999999999962e+27`,`1.234499999999999962e+27`),check(`-1.2344999999999999618e+27`,`-1.2344999999999999618e+27`),check(`9.99999999999999907537e-22`,`9.99999999999999907537e-22`);
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020}: code
@@ -95,5 +95,5 @@ check((1e-21).toPrecision(21), "9.99999999999999907537e-22");
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function check(e,c){console.log(e===c)}check(`1.234499999999999962e+27`,`1.234499999999999962e+27`),check(`-1.2344999999999999618e+27`,`-1.2344999999999999618e+27`),check(1e-21.toPrecision(21),`9.99999999999999907537e-22`);
+function check(e,c){console.log(e===c)}check(`1.234499999999999962e+27`,`1.234499999999999962e+27`),check(`-1.2344999999999999618e+27`,`-1.2344999999999999618e+27`),check(`9.99999999999999907537e-22`,`9.99999999999999907537e-22`);
 ```

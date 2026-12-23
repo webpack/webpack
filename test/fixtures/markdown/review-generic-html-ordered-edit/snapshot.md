@@ -34,6 +34,48 @@ code
 
 `````
 
+## prints {"mode":"beautify","visit":{"types":["List"],"exit":false,"at":[{"type":"List","do":"setValue","args":[17]}]}}: code
+
+`````
+17.  a
+     <span>
+</span>
+
+````
+code
+   ```
+*after* [link](/url) <b>after</b>
+````
+
+`````
+
+## prints {"mode":"beautify","visit":{"types":["List"],"exit":false,"at":[{"type":"List","do":"setValue","args":[17]}]}}: visits
+
+```
+List[0,22] !setValue
+```
+
+## prints {"mode":"minify","visit":{"types":["List"],"exit":false,"at":[{"type":"List","do":"setValue","args":[17]}]}}: code
+
+`````
+17.  a
+     <span>
+</span>
+
+````
+code
+   ```
+*after* [link](/url) <b>after</b>
+````
+
+`````
+
+## prints {"mode":"minify","visit":{"types":["List"],"exit":false,"at":[{"type":"List","do":"setValue","args":[17]}]}}: visits
+
+```
+List[0,22] !setValue
+```
+
 ## prints {"mode":"copy"}: code
 
 ````

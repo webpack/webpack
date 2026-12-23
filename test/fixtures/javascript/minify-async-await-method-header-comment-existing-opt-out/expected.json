@@ -1,18 +1,10 @@
 [
-	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
-		"presets": [
-			"default"
-		],
-		"why": "Collapsing the async method call changes source frequencies, so the following mangling pass renames the then callback parameter."
-	},
-	{
-		"relation": "second pass",
-		"contains": "async function(){return await 3}",
-		"presets": [
-			"default"
-		],
-		"why": "A method read from a collapsed object first prints as a parenthesized async function call. Reparsing exposes that immediate call at the statement opening, where the printer chooses the shorter !async function form."
-	}
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "Collapsing the async method call changes source frequencies, so the following mangling pass renames the then callback parameter."
+  }
 ]

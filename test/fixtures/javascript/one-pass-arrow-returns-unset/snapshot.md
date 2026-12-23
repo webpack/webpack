@@ -123,7 +123,7 @@ var undef=function(a){return(b=>b)()};console.log(undef(),undef(),(c=>c)());func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(void 0,void 0,void 0);function unset(z){return[z,void 0,z]}console.log(unset(),unset(1)),console.log(function(){var w,before=w;w=2;return[before,w]}());
+function unset(z){return[z,void 0,z]}console.log(void 0,void 0,void 0),console.log(unset(),unset(1)),console.log(function(){var w,before=w;w=2;return[before,w]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

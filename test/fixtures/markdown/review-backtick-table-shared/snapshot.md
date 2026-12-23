@@ -46,3 +46,22 @@ Root[0,49]
 | - | - |
 
 ```
+
+## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
+
+```
+Root[0,49]
+  children: Table[0,49] value=","
+    children: TableRow[0,39]
+      children[0]: TableCell[2,30]
+        children: Strong[2,30]
+          children[0]: Text[4,8] value="one "
+          children[1]: InlineCode[8,14] value="a|b"
+          children[2]: Text[14,15] value=" "
+          children[3]: Emphasis[15,24]
+            children[0]: Text[16,20] value="two "
+            children[1]: InlineCode[20,23] value="c"
+          children[4]: Text[24,28] value=" end"
+      children[1]: TableCell[33,36]
+        children: InlineCode[33,36] value="d"
+```

@@ -66,7 +66,7 @@ Program[0,109] sourceType="module"
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-[](function(){var a=b;d.e(a);var r=b;d.e(r);var v=e(v)});
+[]();
 ```
 
 ## prints {"mode":"copy"}: code

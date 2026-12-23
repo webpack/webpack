@@ -1,5 +1,6 @@
 "use strict";
 
-const supportsOptionalChaining = require("../../test/helpers/supportsOptionalChaining");
+const supportsForkTsChecker = require("../../test/helpers/supportsForkTsChecker");
+const supportsTsLoader = require("../../test/helpers/supportsTsLoader");
 
-module.exports = () => supportsOptionalChaining();
+module.exports = () => supportsTsLoader() && supportsForkTsChecker();
