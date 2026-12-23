@@ -41,6 +41,7 @@ module.exports = {
 				) {
 					expect(graphId(compilation) === previousGraphId).toBe(
 						currentWatchStep.step === "1" ||
+							currentWatchStep.step === "2" ||
 							currentWatchStep.step === "3" ||
 							currentWatchStep.step === "6"
 					);
