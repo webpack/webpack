@@ -37,9 +37,9 @@ const config = (concatenateModules) => ({
 				compilation.hooks.afterProcessAssets.tap("test", (assets) => {
 					// `ext1` runs first, then `m2.js`, which evaluates `ext0`.
 					const source = assets["e0.mjs"].source().toString();
-					const ext1 = source.indexOf('from "ext1"');
+					const ext1 = source.indexOf('"ext1";');
 					expect(ext1).toBeGreaterThan(-1);
-					expect(source.indexOf('from "ext0"')).toBeGreaterThan(ext1);
+					expect(source.indexOf('"ext0";')).toBeGreaterThan(ext1);
 				});
 			});
 		}
