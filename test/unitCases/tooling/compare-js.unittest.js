@@ -1,6 +1,7 @@
 "use strict";
 
 const { execFileSync } = require("child_process");
+const os = require("os");
 const { fixture } = require("../../helpers/fixture");
 
 const CACHE_NAME = "js-tool-comparison";
@@ -225,12 +226,24 @@ describe("the JavaScript sweep split across processes", () => {
 		expect(log).toMatch(/^printed \d+ sources under 4 presets …$/m);
 	});
 
+	it("should count only the presets a relation is asked of", async () => {
+		const { log } = await sweep("residue", "configCases/lazy-barrel/basic/");
+		expect(log).toMatch(/^printed \d+ sources under 1 presets …$/m);
+	});
+
 	it("should fail where a process ends before its answer", async () => {
 		// A job no relation answers throws in the process that takes it.
 		const unknown = { relation: "none", corpus: [] };
-		await expect(runSweepJobs([unknown, unknown], false)).rejects.toThrow(
-			"a sweep process ended on 1"
-		);
+		const [cpu] = os.cpus();
+		// One core alone would run both jobs here.
+		const cpus = jest.spyOn(os, "cpus").mockReturnValue([cpu, cpu]);
+		try {
+			await expect(runSweepJobs([unknown, unknown], false)).rejects.toThrow(
+				"a sweep process ended on 1"
+			);
+		} finally {
+			cpus.mockRestore();
+		}
 	});
 });
 

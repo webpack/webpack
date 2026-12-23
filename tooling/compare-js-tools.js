@@ -1268,8 +1268,9 @@ const invariantFixtures = () => {
 /** @typedef {(report: Report, preset: string, label: string) => void} AddFinding */
 
 /**
- * What one relation counted, summed over the jobs it was split into.
- * @typedef {{ read: number, ran: number, ranModules: number }} PrintCounts
+ * What the prints counted, summed over the jobs they were split into, and how
+ * many presets each source was printed under.
+ * @typedef {{ read: number, ran: number, ranModules: number, presets: number }} PrintCounts
  */
 
 /**
@@ -1515,7 +1516,7 @@ const sweepPrints = (corpus, add) => {
 			}
 		}
 	}
-	return { read, ran, ranModules };
+	return { read, ran, ranModules, presets: printing.length };
 };
 
 // Each reads the whole corpus: `slices` remembers shapes across sources, and
@@ -1701,7 +1702,7 @@ const invariants = async (write) => {
 	const order = new Map(corpus.map(([label], index) => [label, index]));
 	/** @type {SweepAnswer["findings"]} */
 	const printed = [];
-	const total = { read: 0, ran: 0, ranModules: 0 };
+	const total = { read: 0, ran: 0, ranModules: 0, presets: 0 };
 	for (const { findings, said, counts } of answers) {
 		for (const line of said) log(line);
 		if (counts === undefined) {
@@ -1712,6 +1713,8 @@ const invariants = async (write) => {
 		total.read += counts.read;
 		total.ran += counts.ran;
 		total.ranModules += counts.ranModules;
+		// Alike in every job: the filters choose the presets.
+		total.presets = counts.presets;
 	}
 	printed.sort(
 		(a, b) =>
@@ -1720,7 +1723,7 @@ const invariants = async (write) => {
 	);
 	for (const finding of printed) groups.add(...finding);
 	if (prints) {
-		log(`printed ${total.read} sources under ${presets.length} presets …`);
+		log(`printed ${total.read} sources under ${total.presets} presets …`);
 		if (wantedRelation("behavior")) {
 			log(
 				`ran ${total.ran} printed scripts and ${total.ranModules} printed modules against their sources …`
