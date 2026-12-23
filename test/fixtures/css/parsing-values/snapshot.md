@@ -3250,7 +3250,7 @@ div {
   color: rgb(255, 165, 0);
   color: rgb(255, 165, 0);
   color: rgb(0 255 0);
-  color: rgb(0%100%0%);
+  color: rgb(0% 100% 0%);
   color: rgb(29 164 192 / 95%);
   color: rgb(123 255 255 / 0.5);
   color: rgb(123 255 255 / 50%);
@@ -3270,7 +3270,7 @@ div {
   color: rgba(255, 165, 0);
   color: rgba(255, 165, 0);
   color: rgba(0 255 0);
-  color: rgba(0%100%0%);
+  color: rgba(0% 100% 0%);
   color: rgba(29 164 192 / 95%);
   color: rgba(123 255 255 / 0.5);
   color: rgba(123 255 255 / 50%);

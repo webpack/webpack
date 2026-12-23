@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix CSS, HTML and Markdown output that changed meaning or was read wrongly.
+Fix CSS, HTML and Markdown output that changed meaning, was read wrongly or ran numbers together.
