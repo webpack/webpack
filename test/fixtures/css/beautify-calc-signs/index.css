@@ -1,0 +1,5 @@
+.a{--p:20px;width:calc(10px + 2px);height:calc(10px - 2px);margin:calc(10px + -2px) calc(10px - -2px) calc(10px - +2px) calc(10px + +2px)}
+.b{--p:20px;width:calc(100% - (10px + 5px));height:calc(10px + 2px*3 - 4px/2);margin:calc(10px*2 + -1px*3) calc(-1*-30px) calc(-1*(2px - 30px)) calc(10px - (-2px))}
+.c{--p:20px;width:calc(var(--p) + 2px);height:calc(10px + var(--q,1px + 2px));margin:calc(var(--p) - 2px) min(10px + 2px,50px - 3px) max(1px - 2px,3px + 4px) clamp(1px + 1px,5px - -2px,100px)}
+.d{width:77px;width:calc(1px+2px);height:77px;height:calc(10%-2px)}
+.e{width:77px;width:calc(10px + 2px+3px);height:77px;height:min(10px+2px,5px)}
