@@ -45,7 +45,7 @@ module.exports = {
 		expect(css).toContain(
 			".transforms{color:red;--raw:0.50;fill:red;stroke:#00000080;" +
 				"background:#abc;background-image:linear-gradient(#abc,red);" +
-				"border-color:teal;outline-color:#0000;margin:.5px 1px 0}"
+				"border-color:teal;outline-color:#0000;margin:.5px 1px 0;scale:0-1 .5}"
 		);
 		// Colors take their shortest spelling — a name, a short hex, or a hex alpha where
 		// the build states no target — including inside a value function. Numbers are

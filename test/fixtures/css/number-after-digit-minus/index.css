@@ -1,0 +1,8 @@
+a { scale: 0 -1 .5; }
+b { scale: 0 -1 -2 .5; }
+c { scale: .5 -1 .5; }
+d { width: 0 -1/*c*/%; }
+e { inset: 0-.5px; }
+f { inset: 0-1-.5px; }
+g { content: p0/*c*/-1; }
+.p0-1.c { color: red; }

@@ -26,6 +26,7 @@
 	background-image : linear-gradient( #AABBCC , #FF0000 ) ;
 	border-color : rgb(0, 128, 128) ;
 	margin : 0.50px 1.0px 0 ;
+	scale : 0 -1 .5 ;
 	--raw : 0.50 ;
 	fill : hsl(0, 100%, 50%) ;
 	stroke : rgba(0, 0, 0, 0.5) ;
