@@ -633,3 +633,24 @@ describe("SourceProcessor — a run inside a run", () => {
 		expect(parser.parseADeclaration(declaration)).toBeTruthy();
 	});
 });
+
+describe("CssSyntax — number boundaries after a digit and hyphen", () => {
+	const {
+		splitPrintedComponents,
+		wouldFuseTokens
+	} = require("../../../lib/css/syntax-core");
+
+	it("keeps signed numbers distinct from preceding numbers and handles deep chains", () => {
+		const one = "1".charCodeAt(0);
+		const minus = "-".charCodeAt(0);
+		expect(wouldFuseTokens(one, ".5", "0-1")).toBe(true);
+		expect(wouldFuseTokens(one, "-2", "0-1")).toBe(false);
+		expect(wouldFuseTokens(minus, ".5px", "0+1-")).toBe(true);
+		expect(wouldFuseTokens(minus, ".5px", "1e-5-")).toBe(false);
+		expect(wouldFuseTokens(one, ".5", `p0${"-1".repeat(5000)}`)).toBe(false);
+		expect(wouldFuseTokens(one, ".5", `0${"-1".repeat(5000)}`)).toBe(true);
+		expect(splitPrintedComponents("0-.5px")).toEqual(["0", "-.5px"]);
+		expect(splitPrintedComponents("0-1-.5px")).toEqual(["0", "-1", "-.5px"]);
+		expect(splitPrintedComponents("p0-.5px")).toEqual(["p0-", ".5px"]);
+	});
+});
