@@ -1,3 +1,3 @@
 import { VALUE } from "./env";
 
-export const PEER = `peer-${VALUE}`;
+export const PEER = () => `peer-${VALUE}`;
