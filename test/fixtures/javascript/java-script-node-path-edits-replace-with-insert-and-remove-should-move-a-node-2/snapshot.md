@@ -34,3 +34,9 @@ a;if(b)c;
 ```
 a;if(b)c;
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"fixture":"moveConsequent"}}: code
+
+```
+a;if(b);else c;
+```

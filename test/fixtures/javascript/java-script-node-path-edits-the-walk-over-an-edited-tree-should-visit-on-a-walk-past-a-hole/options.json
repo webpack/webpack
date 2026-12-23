@@ -1,0 +1,65 @@
+[
+	{
+		"visit": {
+			"types": [
+				"CallExpression",
+				"Identifier"
+			],
+			"fields": [
+				"name"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"on": "exit",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "elements"
+						},
+						[
+							0,
+							"late"
+						],
+						{
+							"node": "ancestor:1 body:0 expression right"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"on": "exit",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "elements"
+						},
+						[
+							0,
+							"late"
+						],
+						{
+							"node": "ancestor:1 body:0 expression right"
+						}
+					]
+				}
+			]
+		}
+	}
+]

@@ -1,0 +1,30 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"Identifier"
+			],
+			"fields": [
+				"name",
+				"source"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "a",
+					"do": "insert",
+					"args": [
+						"after",
+						"b"
+					]
+				}
+			]
+		}
+	}
+]

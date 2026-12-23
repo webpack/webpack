@@ -32,3 +32,15 @@ f(a,b);
 ```
 f(a,b);
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","do":"insert","args":["before",{"node":"arguments:1"},{"node":"arguments:0"}]}]}}: code
+
+```
+f(b,a);
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","do":"insert","args":["before",{"node":"arguments:1"},{"node":"arguments:0"}]}]}}: visits
+
+```
+CallExpression[0,6] !insert
+```

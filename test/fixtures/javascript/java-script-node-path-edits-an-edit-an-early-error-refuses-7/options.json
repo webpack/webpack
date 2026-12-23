@@ -1,0 +1,30 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": false,
+		"mangle": false,
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"do": "insert",
+					"args": [
+						"before",
+						{
+							"node": "parent body:1 body body:0"
+						}
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"do": "remove"
+				}
+			]
+		}
+	}
+]

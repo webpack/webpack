@@ -35,3 +35,16 @@ f(a);g();
 ```
 f(a);g();
 ```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","source":"f(a)","do":"insert","args":[{"Field":"arguments"},{"node":"callee"},{"node":"ancestor:1 body:1 expression"}]}]}}: code
+
+```
+f(a);g();
+```
+
+## prints {"mode":"minify","sourceType":"module","format":{"ecma":2020},"visit":{"types":["CallExpression"],"exit":false,"at":[{"type":"CallExpression","source":"f(a)","do":"insert","args":[{"Field":"arguments"},{"node":"callee"},{"node":"ancestor:1 body:1 expression"}]}]}}: visits
+
+```
+CallExpression[0,4] !insert: javascript syntax: moving the Identifier would leave a CallExpression's callee empty
+CallExpression[5,8]
+```

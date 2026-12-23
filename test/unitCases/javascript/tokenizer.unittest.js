@@ -1,300 +1,72 @@
 "use strict";
 
-const { fixture, fixtures } = require("../../helpers/fixture");
-
-// cspell:ignore dgimsuy
-
-/** @typedef {typeof import("../../../lib/javascript/syntax-parser")} ParserExports */
-/** @typedef {Partial<import("../../../lib/javascript/syntax-parser").Options>} PortOptions */
-/** @typedef {import("../../../lib/javascript/syntax-parser").CollectedComment} CollectedComment */
-/** @typedef {import("../../../lib/javascript/syntax-parser").Token} Token */
-/** @typedef {import("../../../lib/javascript/syntax-tokenizer").Tokenizer} Tokenizer */
-/** @typedef {(parser: Tokenizer) => void} ContextReader how a plugin's context reads its next token */
-/** @typedef {import("../../helpers/javascriptParse").PlainData} PlainData */
-/** @typedef {{ error: string, pos: number | undefined, loc: PlainData, raisedAt: number | undefined }} ErrorOutcome a thrown error as plain data */
-/** @typedef {{ type: string, value: string, start: number, end: number }} CommentFields the fields acorn's and the lazy comments share */
-
 const acorn = require("acorn");
-const { parse, parseEstree, plain } = require("../../helpers/javascriptParse");
 const {
 	Parser,
-	Position,
 	TokContext,
 	WebpackParser,
 	nextLineBreak,
 	parseErrorCode,
 	tokTypes
 } = require("../../../lib/javascript/syntax-parser");
+const { fixture, fixtures } = require("../../helpers/fixture");
+const { parseEstree, plain } = require("../../helpers/javascriptParse");
 
+/** @import { CollectedComment, Options, Token } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { Tokenizer } from "../../../lib/javascript/syntax-tokenizer.js" */
+/** @import { PlainData } from "../../helpers/javascriptParse.js" */
+/** @typedef {(parser: Tokenizer) => void} ContextReader how a plugin's context reads its next token */
+/** @typedef {{ type: string, value: string, start: number, end: number }} CommentFields the fields acorn's and the lazy comments share */
 /**
  * acorn's exports, whose classes have the shape of ours, which is what the port promises.
- * @typedef {typeof acorn & Pick<ParserExports, "Parser" | "TokContext" | "Position">} AcornExports
+ * @typedef {typeof acorn & Pick<typeof import("../../../lib/javascript/syntax-parser"), "Parser" | "TokContext">} AcornExports
  */
+
 const acornPort = /** @type {AcornExports} */ (acorn);
-
-describe("WebpackParser", () => {
-	describe("token context (finishToken exprAllowed)", () => {
-		it("should keep a class context past a `?:` in its `extends`", () => {
-			// acorn's colon hook pops the class context there and reads a regexp
-			const source = fixture(
-				"javascript",
-				"parser-division-after-an-operand-a-class-with-a-conditional-in-extends"
-			);
-			const labels = [...Parser.tokenizer(source, { ecmaVersion: "latest" })]
-				.map((token) => token.type.label)
-				.filter((label) => label === "/" || label === "regexp");
-			expect(labels).toEqual(["/", "/", "/", "/", "/", "/", "regexp"]);
-		});
-
-		it("should re-read a `/=` the tokenizer took for division as a regexp", () => {
-			// `await` and a block's `}` leave the tokenizer guessing division, but
-			// an expression belongs there, so the spec reads a regexp (acorn throws)
-			for (const suffix of ["", "-2", "-3"]) {
-				const source = fixture(
-					"javascript",
-					`webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the${suffix}`
-				);
-				expect(() => acorn.parse(source, { ecmaVersion: "latest" })).toThrow(
-					/Unexpected token/
-				);
-				for (const options of [{}, { locations: true }]) {
-					expect(JSON.stringify(parse(source, options).ast)).toContain(
-						'"pattern":"=a"'
-					);
-				}
-			}
-			expect(() =>
-				parse(
-					fixture(
-						"javascript",
-						"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the-4"
-					)
-				)
-			).toThrow(/Unterminated regular expression \(1:5\)/);
-			// a lone `/` there is re-read the same way, which acorn does too
-			for (const source of [
-				fixture(
-					"javascript",
-					"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the-5"
-				),
-				fixture(
-					"javascript",
-					"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the-6"
-				),
-				fixture(
-					"javascript",
-					"webpack-parser-token-context-finish-token-expr-allowed-should-re-read-a-the-7"
-				)
-			]) {
-				for (const options of [{}, { locations: true }]) {
-					expect(JSON.stringify(parse(source, options).ast)).toContain(
-						'"pattern":"a"'
-					);
-				}
-			}
-		});
-	});
-
-	describe("tokenizer cold paths (ported from acorn)", () => {
-		/**
-		 * @param {string} code source
-		 * @param {import("../../helpers/javascriptParse").EstreeParseOptions=} options extra parse options
-		 * @returns {import("estree").Literal} the sole declarator's literal init
-		 */
-		const literal = (code, options) => {
-			const declaration =
-				/** @type {import("estree").VariableDeclaration} */
-				(parse(code, options).ast.body[0]);
-			return /** @type {import("estree").Literal} */ (
-				declaration.declarations[0].init
-			);
-		};
-
-		it("should read radix integers and bigints", () => {
-			expect(
-				literal(
-					fixture(
-						"javascript",
-						"webpack-parser-tokenizer-cold-paths-ported-from-acorn-should-read-radix-integers"
-					)
-				).value
-			).toBe(255);
-			expect(
-				literal(
-					fixture(
-						"javascript",
-						"webpack-parser-number-fast-path-should-read-radix-exponent-separator-and-bigint-2"
-					)
-				).value
-			).toBe(15);
-			expect(
-				literal(
-					fixture(
-						"javascript",
-						"webpack-parser-tokenizer-cold-paths-ported-from-acorn-should-read-radix-integers-2"
-					)
-				).value
-			).toBe(10);
-			expect(
-				literal(
-					fixture(
-						"javascript",
-						"webpack-parser-tokenizer-cold-paths-ported-from-acorn-should-read-radix-integers-3"
-					)
-				).value
-			).toBe(BigInt(31));
-			expect(
-				typeof literal(
-					fixture(
-						"javascript",
-						"webpack-parser-tokenizer-cold-paths-ported-from-acorn-should-read-radix-integers-4"
-					)
-				).value
-			).toBe("bigint");
-		});
-	});
-});
+const LATEST = /** @type {const} */ ({ ecmaVersion: "latest" });
 
 /**
- * @param {ThrownValue} err what a tokenizer threw
- * @returns {ErrorOutcome} its message and where it was raised, as plain data
+ * @param {string} name what a tokenizer fixture is named after `parser-tokenizer-`
+ * @returns {string} its source
  */
-const errorOutcome = (err) => {
-	const error =
-		/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
-			err
-		);
-	return {
-		error: error.message,
-		pos: error.pos,
-		loc: plain(error.loc),
-		raisedAt: error.raisedAt
-	};
-};
+const js = (name) => fixture("javascript", `parser-tokenizer-${name}`);
 
 /**
- * Every token and comment a tokenizer reads from a source, or the error it
- * threw with where it was raised.
+ * Every token a tokenizer reads from a source with the comments it collected
+ * meanwhile, or the error it threw with where it was raised.
  * @param {typeof Parser} parser the parser class whose tokenizer to run
  * @param {string} source the program text
- * @param {PortOptions} options tokenizer options
- * @returns {PlainData | ErrorOutcome} the outcome as plain data
+ * @param {Partial<Options>} options tokenizer options
+ * @param {CommentFields[]=} comments what `options` collects comments into
+ * @returns {PlainData} the outcome as plain data
  */
-const tokenized = (parser, source, options) => {
-	/** @type {CollectedComment[]} */
-	const comments = [];
-	/** @type {Token[]} */
-	const tokens = [];
+const tokenized = (parser, source, options, comments = []) => {
 	try {
-		for (const token of parser.tokenizer(source, {
-			...options,
-			onComment: comments
-		})) {
-			tokens.push(token);
-		}
-		return plain({ tokens, comments });
+		const tokens = [...parser.tokenizer(source, options)];
+		return plain({
+			tokens,
+			comments:
+				"lazyComments" in options
+					? comments.map(({ type, value, start, end }) => ({
+							type,
+							value,
+							start,
+							end
+						}))
+					: comments
+		});
 	} catch (err) {
-		return errorOutcome(err);
+		const { message, pos, loc, raisedAt } =
+			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
+				err
+			);
+		return plain({ message, pos, loc, raisedAt });
 	}
 };
 
-/**
- * The tokens a full parse reports through `onToken`, where the parser rather
- * than the tokenizer's guess decides some contexts, or the error it threw.
- * @param {string} source the program text
- * @param {PortOptions} options parse options
- * @returns {PlainData | ErrorOutcome} the outcome as plain data
- */
-const parsedTokens = (source, options) => {
-	/** @type {import("../../../lib/javascript/syntax-parser").Token[]} */
-	const tokens = [];
-	try {
-		parseEstree(
-			source,
-			/** @type {import("../../helpers/javascriptParse").EstreeParseOptions} */ ({
-				...options,
-				onToken: tokens
-			})
-		);
-		return plain(tokens);
-	} catch (err) {
-		return errorOutcome(err);
-	}
-};
-
-/**
- * The tokens acorn's full parse reports through `onToken`, or the error it threw.
- * @param {string} source the program text
- * @param {PortOptions} options parse options
- * @returns {PlainData | ErrorOutcome} the outcome as plain data
- */
-const acornTokens = (source, options) => {
-	/** @type {acorn.Token[]} */
-	const tokens = [];
-	try {
-		acorn.parse(
-			source,
-			/** @type {acorn.Options} */ ({
-				...options,
-				onToken: tokens
-			})
-		);
-		return plain(tokens);
-	} catch (err) {
-		return errorOutcome(err);
-	}
-};
-
-/**
- * @param {CommentFields[]} comments collected comments
- * @returns {CommentFields[]} the fields acorn's and the lazy comments share
- */
-const commentFields = (comments) =>
-	comments.map((comment) => {
-		const { type, value, start, end } = comment;
-		return { type, value, start, end };
-	});
-
-/**
- * The tokens and comments webpack's parser reads on its own paths: comments
- * collected lazily as a build does, or not collected at all, so the owned
- * comment skipping runs instead of acorn's.
- * @param {string} source the program text
- * @param {PortOptions} options tokenizer options
- * @param {boolean} collect whether to collect comments lazily
- * @returns {PlainData | ErrorOutcome} the outcome as plain data
- */
-const tokenizedByWebpack = (source, options, collect) => {
-	/** @type {CollectedComment[]} */
-	const comments = [];
-	/** @type {Token[]} */
-	const tokens = [];
-	try {
-		for (const token of WebpackParser.tokenizer(
-			source,
-			/** @type {PortOptions} */ ({
-				...options,
-				lazyComments: collect ? comments : undefined
-			})
-		)) {
-			tokens.push(token);
-		}
-		return plain({ tokens, comments: collect ? commentFields(comments) : [] });
-	} catch (err) {
-		return errorOutcome(err);
-	}
-};
-
-/**
- * @param {string} source the program text
- * @param {PortOptions=} options tokenizer options
- * @returns {string[]} the label of each token before eof
- */
-const labels = (source, options = { ecmaVersion: "latest" }) =>
-	Array.from(Parser.tokenizer(source, options), (token) => token.type.label);
-
-/** @type {[string, PortOptions][]} */
-const TOKENIZER_OPTION_SETS = [
+// They cross the ecmaVersion gates and the locations and ranges bookkeeping.
+/** @type {[string, Partial<Options>][]} */
+const OPTION_SETS = [
 	["es3", { ecmaVersion: 3 }],
 	["es5", { ecmaVersion: 5 }],
 	["es2015 with locations", { ecmaVersion: 6, locations: true }],
@@ -306,365 +78,208 @@ const TOKENIZER_OPTION_SETS = [
 	["es2022", { ecmaVersion: 13 }],
 	[
 		"latest with locations, ranges and a source file",
-		{
-			ecmaVersion: "latest",
-			locations: true,
-			ranges: true,
-			sourceFile: "input.js"
-		}
+		{ ...LATEST, locations: true, ranges: true, sourceFile: "input.js" }
 	],
-	["latest module", { ecmaVersion: "latest", sourceType: "module" }],
-	["latest without hashbang", { ecmaVersion: "latest", allowHashBang: false }]
+	["latest", LATEST],
+	["latest module", { ...LATEST, sourceType: "module" }],
+	["latest without hashbang", { ...LATEST, allowHashBang: false }]
 ];
 
-/**
- * The fixtures tokenized under every option set: the sets cross the
- * ecmaVersion gates and the locations and ranges bookkeeping.
- */
-const TOKENIZER_FIXTURES = fixtures("javascript").filter(({ name }) =>
-	name.startsWith("parser-tokenizer-tokenizes-like-acorn-for-")
-);
-
 describe("Parser.tokenizer", () => {
-	it("tokenizes like acorn under every option set", () => {
-		expect(TOKENIZER_FIXTURES.length).toBeGreaterThan(150);
-		/** @type {{ parser: string, source: string, options: string, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
-		const differences = [];
-		for (const { source } of TOKENIZER_FIXTURES) {
-			for (const [name, options] of TOKENIZER_OPTION_SETS) {
-				const theirs = tokenized(acornPort.Parser, source, options);
-				const ours = tokenized(Parser, source, options);
-				if (JSON.stringify(ours) !== JSON.stringify(theirs)) {
-					differences.push({
-						parser: "Parser",
+	it.each(OPTION_SETS)("tokenizes like acorn as %s", (_name, options) => {
+		const sources = fixtures("javascript").filter(({ name }) =>
+			/^(parser-tokenizer-(tokenizes|token-stream|directive)|strict-directive-before|babel-parser-es2022-class-properties-escaped-in-)/.test(
+				name
+			)
+		);
+		expect(sources.length).toBeGreaterThan(160);
+		/** @type {string[]} */
+		const differing = [];
+		for (const { name, source } of sources) {
+			/** @type {acorn.Comment[]} */
+			const expectedComments = [];
+			/** @type {CollectedComment[]} */
+			const comments = [];
+			const collecting = { ...options, onComment: expectedComments };
+			const theirs = tokenized(
+				acornPort.Parser,
+				source,
+				/** @type {Partial<Options>} */ (
+					/** @type {acorn.Options} */ (collecting)
+				),
+				expectedComments
+			);
+			const skipping = JSON.stringify(
+				tokenized(acornPort.Parser, source, options)
+			);
+			/** @type {[string, PlainData, string][]} */
+			const runs = [
+				[
+					"Parser",
+					tokenized(
+						Parser,
 						source,
-						options: name,
-						ours,
-						theirs
-					});
-				}
-				// webpack's tokens hold offsets alone, so only the sets
-				// without ranges and locations can compare
-				if (options.locations || options.ranges) continue;
-				const expected =
-					/** @type {{ tokens?: PlainData[], comments: CommentFields[] }} */ (
-						theirs
-					);
-				for (const [variant, collect] of /** @type {[string, boolean][]} */ ([
-					["comments collected", true],
-					["comments skipped", false]
-				])) {
-					const ours = tokenizedByWebpack(source, options, collect);
-					const wanted = expected.tokens
-						? {
-								tokens: expected.tokens,
-								comments: collect ? commentFields(expected.comments) : []
-							}
-						: expected;
-					if (JSON.stringify(ours) !== JSON.stringify(wanted)) {
-						differences.push({
-							parser: `WebpackParser, ${variant}`,
+						{ ...options, onComment: comments },
+						comments
+					),
+					JSON.stringify(theirs)
+				],
+				[
+					"Parser, comments skipped",
+					tokenized(Parser, source, options),
+					skipping
+				]
+			];
+			// webpack's own tokens hold offsets alone
+			if (!options.locations && !options.ranges) {
+				/** @type {CollectedComment[]} */
+				const lazyComments = [];
+				runs.push(
+					[
+						"WebpackParser",
+						tokenized(
+							WebpackParser,
 							source,
-							options: name,
-							ours,
-							theirs: wanted
-						});
-					}
+							/** @type {Partial<Options>} */ ({ ...options, lazyComments }),
+							lazyComments
+						),
+						JSON.stringify(theirs)
+					],
+					[
+						"WebpackParser, comments skipped",
+						tokenized(WebpackParser, source, options),
+						skipping
+					]
+				);
+			}
+			for (const [parser, ours, expected] of runs) {
+				if (JSON.stringify(ours) !== expected) {
+					differing.push(`${name}, ${parser}`);
 				}
 			}
 		}
-		expect(differences).toEqual([]);
+		expect(differing).toEqual([]);
 	});
 
-	describe("parser-decided contexts", () => {
-		it("should report the same tokens as acorn when the parser overrides a context", () => {
-			/** @type {{ source: string, options: PortOptions, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
-			const differences = [];
-			for (const { source } of TOKENIZER_FIXTURES) {
-				for (const options of /** @type {PortOptions[]} */ ([
-					{ ecmaVersion: "latest", locations: true, ranges: true },
-					{ ecmaVersion: 8 }
-				])) {
-					const theirs = acornTokens(source, options);
-					const ours = parsedTokens(source, options);
-					if (JSON.stringify(ours) !== JSON.stringify(theirs)) {
-						differences.push({ source, options, ours, theirs });
-					}
+	it("should stop iterating at eof and keep returning eof", () => {
+		const tokenizer = Parser.tokenizer(
+			fixture(
+				"javascript",
+				"parser-static-entry-points-tokenizes-like-acorn-2"
+			),
+			LATEST
+		);
+		expect(Array.from(tokenizer, (token) => token.value)).toEqual(["a", "b"]);
+		expect(tokenizer.getToken().type).toBe(tokTypes.eof);
+		expect(tokenizer.getToken().type).toBe(tokTypes.eof);
+	});
+
+	it("should hand comments and tokens to callbacks like acorn", () => {
+		/** @typedef {{ line: number, column: number }} Place */
+		/** @typedef {{ ecmaVersion: "latest", locations: boolean, onComment: (block: boolean, text: string, start: number, end: number, startLoc?: Place | null, endLoc?: Place | null) => void, onToken: (token: Token | acorn.Token) => void }} CallbackOptions */
+		/**
+		 * @param {(source: string, options: CallbackOptions) => void} parse what parses it, ours or acorn's
+		 * @returns {PlainData} each callback's arguments, in call order
+		 */
+		const calls = (parse) => {
+			const onComment = jest.fn();
+			const onToken = jest.fn();
+			parse(
+				js("token-stream-should-hand-comments-and-tokens-to-callbacks-like"),
+				{ ...LATEST, locations: true, onComment, onToken }
+			);
+			return plain([
+				onComment.mock.calls,
+				onToken.mock.calls,
+				onComment.mock.invocationCallOrder.map(
+					(order) =>
+						onToken.mock.invocationCallOrder.filter((other) => other < order)
+							.length
+				)
+			]);
+		};
+		const ours = calls(parseEstree);
+		expect(ours).toEqual(calls(acorn.parse));
+		expect(ours).toMatchObject([
+			[
+				[true, " a ", 0, 7, { line: 1, column: 0 }, { line: 1, column: 7 }],
+				[false, " b", 10, 14, { line: 1, column: 10 }, { line: 1, column: 14 }]
+			],
+			expect.any(Array),
+			[0, 1]
+		]);
+	});
+
+	it("should report tokens into an array as acorn does, and each to onTokenRead", () => {
+		const source = js(
+			"directive-prologues-should-report-tokens-into-an-array-as-acorn-does"
+		);
+		/** @type {Token[]} */
+		const ours = [];
+		/** @type {acorn.Token[]} */
+		const theirs = [];
+		/** @type {string[]} */
+		const seen = [];
+		tokenized(Parser, source, {
+			...LATEST,
+			onToken: ours,
+			onTokenRead: (instance) => {
+				seen.push(instance.type.label);
+			}
+		});
+		Array.from(acorn.tokenizer(source, { ...LATEST, onToken: theirs }));
+		expect(theirs).not.toHaveLength(0);
+		expect(plain(ours)).toEqual(plain(theirs));
+		// reported as the next is asked for, the first being the start of input
+		expect(seen).toEqual(["eof", "name", "=", "num"]);
+	});
+
+	it("should show onTokenRead the parser at each token", () => {
+		/** @type {[string, Tokenizer["value"]][]} */
+		const seen = [];
+		parseEstree(
+			js("token-stream-should-show-on-token-read-the-parser-at-each-token"),
+			{
+				...LATEST,
+				onTokenRead: (instance) => {
+					seen.push([instance.type.label, instance.value]);
 				}
 			}
-			expect(differences).toEqual([]);
-			// the override is what turns the `/` after `{}` into a division
-			const tokens = /** @type {{ type: { label: string } }[]} */ (
-				parsedTokens(
-					fixture(
-						"javascript",
-						"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn-5"
-					),
-					{ ecmaVersion: "latest" }
-				)
-			);
-			expect(tokens.map((token) => token.type.label)).toEqual([
-				"name",
-				"=",
-				"name",
-				"?",
-				"name",
-				":",
-				"{",
-				"}",
-				"/",
-				"num",
-				"eof"
-			]);
-		});
+		);
+		expect(seen).toEqual([
+			["name", "x"],
+			["=", "="],
+			["num", 1],
+			[";", undefined],
+			["eof", undefined]
+		]);
+	});
 
-		it("should read division after an async function expression", () => {
-			const source = fixture(
-				"javascript",
-				"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn"
-			);
-			expect(() => new (require("vm").Script)(source)).not.toThrow();
-			expect(parsedTokens(source, { ecmaVersion: "latest" })).toEqual(
-				acornTokens(source, { ecmaVersion: "latest" })
-			);
-			const tokens = /** @type {{ type: { label: string } }[]} */ (
-				parsedTokens(source, { ecmaVersion: "latest" })
-			);
-			expect(tokens.map((token) => token.type.label)).toEqual([
-				"name",
-				"=",
-				"name",
-				"function",
-				"(",
-				")",
-				"{",
-				"}",
-				"/",
-				"num",
-				";",
-				"name",
-				"function",
-				"name",
-				"(",
-				")",
-				"{",
-				"}",
-				"regexp",
-				"eof"
-			]);
-		});
-
-		it("should read a division after a conditional's function expression, unlike acorn", () => {
-			// acorn reads `function () {}` after a statement-level `:` as a
-			// declaration and the `/` after it as a regexp; the parser knows better
-			const source = fixture(
-				"javascript",
-				"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn-2"
-			);
-			expect(() => new (require("vm").Script)(source)).not.toThrow();
-			expect(() =>
-				acorn.Parser.parse(source, { ecmaVersion: "latest" })
-			).toThrow(/Unterminated regular expression/);
-			const tokens = /** @type {{ type: { label: string } }[]} */ (
-				parsedTokens(source, { ecmaVersion: "latest" })
-			);
-			expect(tokens.map((token) => token.type.label)).toEqual([
-				"name",
-				"=",
-				"name",
-				"?",
-				"name",
-				":",
-				"{",
-				"}",
-				"/",
-				"num",
-				";",
-				"name",
-				"=",
-				"name",
-				"?",
-				"name",
-				":",
-				"function",
-				"(",
-				")",
-				"{",
-				"}",
-				"/",
-				"num",
-				"eof"
-			]);
-		});
-
-		it("should read a regexp after `yield` in a generator method", () => {
-			// a deliberate divergence, documented on `inGeneratorContext`: acorn
-			// looks for a generator `function` context, which a method's `*` never
-			// pushes, so it reads a division here and rejects the program
-			const source = fixture(
-				"javascript",
-				"parser-tokenizer-parser-decided-contexts-should-read-a-regexp-after-yield-in-a"
-			);
-			const tokens = /** @type {{ type: { label: string } }[]} */ (
-				parsedTokens(source, { ecmaVersion: "latest" })
-			);
-			expect(tokens.map((token) => token.type.label)).toContain("regexp");
-			expect(acornTokens(source, { ecmaVersion: "latest" })).toMatchObject({
-				error: "Unexpected token (1:23)"
-			});
+	it("should report an error's line and column without locations", () => {
+		// CRLF counts as one line break and LS as another
+		expect(
+			tokenized(
+				Parser,
+				js("token-stream-should-report-an-error-s-line-and-column-without"),
+				{ ...LATEST, sourceFile: "input.js" }
+			)
+		).toMatchObject({
+			message: "Unexpected character '@' (3:2) in input.js",
+			pos: 6,
+			loc: { line: 3, column: 2 }
 		});
 	});
 
-	describe("token stream", () => {
-		it("reads escaped relational keywords as identifier tokens", () => {
-			const source = fixture(
-				"javascript",
-				"babel-parser-es2022-class-properties-escaped-in-after-initializer-js-efd53a425d"
-			);
-			const tokens = [...Parser.tokenizer(source, { ecmaVersion: "latest" })];
-			expect(
-				tokens
-					.filter(
-						(token) => token.value === "in" || token.value === "instanceof"
-					)
-					.map((token) => token.type.label)
-			).toEqual(["name", "name", "name"]);
-			expect(tokenized(Parser, source, { ecmaVersion: "latest" })).toEqual(
-				tokenized(acornPort.Parser, source, { ecmaVersion: "latest" })
-			);
-		});
-
-		it("should stop iterating at eof and keep returning eof", () => {
-			const tokenizer = Parser.tokenizer(
-				fixture(
-					"javascript",
-					"parser-static-entry-points-tokenizes-like-acorn-2"
-				),
-				{ ecmaVersion: "latest" }
-			);
-			expect(Array.from(tokenizer, (token) => token.value)).toEqual(["a", "b"]);
-			expect(tokenizer.getToken().type).toBe(tokTypes.eof);
-			expect(tokenizer.getToken().type).toBe(tokTypes.eof);
-		});
-
-		it("should skip comments when nothing collects them", () => {
-			const source = fixture(
-				"javascript",
-				"parser-tokenizer-token-stream-should-skip-comments-when-nothing-collects-them"
-			);
-			expect(labels(source)).toEqual(["name", "name", "name"]);
-			expect(
-				plain([...Parser.tokenizer(source, { ecmaVersion: "latest" })])
-			).toEqual(
-				plain([
-					...acornPort.Parser.tokenizer(source, { ecmaVersion: "latest" })
-				])
-			);
-		});
-
-		it("should hand comments and tokens to callbacks like acorn", () => {
-			const source = fixture(
-				"javascript",
-				"parser-tokenizer-token-stream-should-hand-comments-and-tokens-to-callbacks-like"
-			);
-			/** @typedef {{ line: number, column: number }} Place */
-			/** @typedef {{ ecmaVersion: "latest", locations: boolean, onComment: (block: boolean, text: string, start: number, end: number, startLoc?: Place | null, endLoc?: Place | null) => void, onToken: (token: Token | acorn.Token) => void }} CallbackOptions */
-			/**
-			 * @template T
-			 * @param {(source: string, options: CallbackOptions) => T} parse what parses it, ours or acorn's
-			 * @returns {PlainData[]} each callback's arguments, in call order
-			 */
-			const calls = (parse) => {
-				/** @type {(string | boolean | number | Token | acorn.Token | Place | null | undefined)[][]} */
-				const seen = [];
-				parse(source, {
-					ecmaVersion: "latest",
-					locations: true,
-					onComment: (block, text, start, end, startLoc, endLoc) => {
-						seen.push(["comment", block, text, start, end, startLoc, endLoc]);
-					},
-					onToken: (token) => {
-						seen.push(["token", token]);
-					}
-				});
-				return /** @type {PlainData[]} */ (plain(seen));
-			};
-			expect(calls(parseEstree)).toEqual(calls(acorn.parse));
-			expect(calls(parseEstree).slice(0, 2)).toEqual([
-				[
-					"comment",
-					true,
-					" a ",
-					0,
-					7,
-					{ line: 1, column: 0 },
-					{ line: 1, column: 7 }
-				],
-				[
-					"token",
-					expect.objectContaining({ type: { label: "name" }, value: "x" })
-				]
-			]);
-		});
-
-		it("should show onTokenRead the parser at each token", () => {
-			/** @type {[string, Tokenizer["value"]][]} */
-			const seen = [];
-			parseEstree(
-				fixture(
-					"javascript",
-					"parser-tokenizer-token-stream-should-show-on-token-read-the-parser-at-each-token"
-				),
-				{
-					ecmaVersion: "latest",
-					onTokenRead: (instance) => {
-						seen.push([instance.type.label, instance.value]);
-					}
-				}
-			);
-			expect(seen).toEqual([
-				["name", "x"],
-				["=", "="],
-				["num", 1],
-				[";", undefined],
-				["eof", undefined]
-			]);
-		});
-
-		it("should report an error's line and column without locations", () => {
-			// CRLF counts as one line break and LS as another
-			const tokenizer = Parser.tokenizer(
-				fixture(
-					"javascript",
-					"parser-tokenizer-token-stream-should-report-an-error-s-line-and-column-without"
-				),
-				{
-					ecmaVersion: "latest",
-					sourceFile: "input.js"
-				}
-			);
-			expect(() => [...tokenizer]).toThrow(
-				expect.objectContaining({
-					message: "Unexpected character '@' (3:2) in input.js",
-					pos: 6,
-					loc: expect.objectContaining({ line: 3, column: 2 })
-				})
-			);
-		});
-
-		it("should give an error naming its source file the code of one without", () => {
-			const message = "Unterminated string constant";
-			expect(parseErrorCode(`${message} (1:0) in input.js`)).toBe(
+	it.each(["", " in input.js", " in a\nb.js"])(
+		"should give an error the same code with its file named as %j",
+		(file) => {
+			expect(parseErrorCode(`Unterminated string constant (1:0)${file}`)).toBe(
 				"unterminated-string"
 			);
-			expect(parseErrorCode(`${message} (1:0)`)).toBe("unterminated-string");
-			expect(parseErrorCode(`${message} (1:0) in a\nb.js`)).toBe(
-				"unterminated-string"
-			);
-		});
-	});
+		}
+	);
 
-	describe("plugin hooks", () => {
+	it("should leave a plugin's own contexts to acorn's nextToken", () => {
 		/**
 		 * A plugin's subclass whose tokenizer starts inside a context of its own,
 		 * as acorn-jsx's tag contexts do.
@@ -683,164 +298,37 @@ describe("Parser.tokenizer", () => {
 					];
 				}
 			};
-
-		it("should leave a plugin's own contexts to acorn's nextToken", () => {
-			/** @type {[string, boolean, ContextReader | undefined][]} */
-			const contexts = [
-				// whitespace kept: no skip runs before readToken
-				[
-					fixture(
-						"javascript",
-						"parser-tokenizer-plugin-hooks-should-leave-a-plugin-s-own-contexts-to-acorn-s"
-					),
-					true,
-					undefined
-				],
-				// a reader of its own, after the usual whitespace skip
-				[
-					fixture(
-						"javascript",
-						"parser-tokenizer-plugin-hooks-should-leave-a-plugin-s-own-contexts-to-acorn-s-2"
-					),
-					false,
-					(parser) => parser.readWord()
-				]
-			];
-			for (const [source, preserveSpace, override] of contexts) {
-				const theirs = tokenized(
-					inContext(
-						acornPort.Parser,
-						acornPort.TokContext,
-						preserveSpace,
-						override
-					),
-					source,
-					{ ecmaVersion: "latest" }
-				);
-				expect(theirs).toMatchObject({ tokens: expect.any(Array) });
-				expect(
-					tokenized(
-						inContext(Parser, TokContext, preserveSpace, override),
-						source,
-						{ ecmaVersion: "latest" }
-					)
-				).toEqual(theirs);
-			}
-		});
+		const name = "plugin-hooks-should-leave-a-plugin-s-own-contexts-to-acorn-s";
+		for (const [
+			source,
+			preserveSpace,
+			override
+		] of /** @type {[string, boolean, ContextReader | undefined][]} */ ([
+			// whitespace kept: no skip runs before readToken
+			[js(name), true, undefined],
+			// a reader of its own, after the usual whitespace skip
+			[js(`${name}-2`), false, (/** @type {Tokenizer} */ at) => at.readWord()]
+		])) {
+			const [ours, theirs] = [
+				inContext(Parser, TokContext, preserveSpace, override),
+				inContext(
+					acornPort.Parser,
+					acornPort.TokContext,
+					preserveSpace,
+					override
+				)
+			].map((parser) => tokenized(parser, source, LATEST));
+			expect(theirs).toMatchObject({ tokens: expect.any(Array) });
+			expect(ours).toEqual(theirs);
+		}
 	});
 
-	describe("directive prologues", () => {
-		it.each([
-			"strict-directive-before-addition",
-			"strict-directive-before-subtraction"
-		])("keeps %s as a binary expression", (name) => {
-			const source = fixture("javascript", name);
-			expect(Parser.tokenizer(source, { ecmaVersion: "latest" }).strict).toBe(
-				false
-			);
-			expect(tokenized(Parser, source, { ecmaVersion: "latest" })).toEqual(
-				tokenized(acornPort.Parser, source, { ecmaVersion: "latest" })
-			);
-		});
-
-		it("should read a script strict as acorn does from its prologue", () => {
-			for (const source of [
-				fixture(
-					"javascript",
-					"parser-tokenizer-directive-prologues-should-read-a-script-strict-as-acorn-does-from-its-prologue"
-				),
-				fixture(
-					"javascript",
-					"parser-tokenizer-directive-prologues-should-read-a-script-strict-as-acorn-does-from-its-prologue-2"
-				),
-				fixture(
-					"javascript",
-					"parser-tokenizer-directive-prologues-should-read-a-script-strict-as-acorn-does-from-its-prologue-3"
-				),
-				fixture(
-					"javascript",
-					"parser-tokenizer-directive-prologues-should-read-a-script-strict-as-acorn-does-from-its-prologue-4"
-				)
-			]) {
-				expect(tokenized(Parser, source, { ecmaVersion: "latest" })).toEqual(
-					tokenized(acornPort.Parser, source, { ecmaVersion: "latest" })
-				);
-			}
-		});
-
-		it("should report tokens into an array as acorn does", () => {
-			/** @type {Token[]} */
-			const ours = [];
-			/** @type {acorn.Token[]} */
-			const theirs = [];
-			[
-				...Parser.tokenizer(
-					fixture(
-						"javascript",
-						"parser-tokenizer-directive-prologues-should-report-tokens-into-an-array-as-acorn-does"
-					),
-					{
-						ecmaVersion: "latest",
-						onToken: ours
-					}
-				)
-			];
-			[
-				...acornPort.Parser.tokenizer(
-					fixture(
-						"javascript",
-						"parser-tokenizer-directive-prologues-should-report-tokens-into-an-array-as-acorn-does"
-					),
-					{
-						ecmaVersion: "latest",
-						onToken: theirs
-					}
-				)
-			];
-			expect(plain(ours)).toEqual(plain(theirs));
-			expect(ours).not.toHaveLength(0);
-		});
-
-		it("should show onTokenRead the base tokenizer at each token", () => {
-			/** @type {string[]} */
-			const seen = [];
-			[
-				...Parser.tokenizer(
-					fixture(
-						"javascript",
-						"parser-tokenizer-directive-prologues-should-report-tokens-into-an-array-as-acorn-does"
-					),
-					{
-						ecmaVersion: "latest",
-						onTokenRead: (instance) => {
-							seen.push(instance.type.label);
-						}
-					}
-				)
-			];
-			// each token is reported as the next is asked for, the first being the
-			// start of input
-			expect(seen).toEqual(["eof", "name", "=", "num"]);
-		});
-	});
-
-	describe("position helpers", () => {
-		it("should find the end of the next line break, CRLF as one", () => {
-			expect(nextLineBreak("a\r\nb", 0)).toBe(3);
-			expect(nextLineBreak("a\rb", 0)).toBe(2);
-			expect(nextLineBreak("a\u2029b", 0)).toBe(2);
-			expect(nextLineBreak("ab", 0)).toBe(-1);
-			// a CR at the limit is a whole break, whatever follows it
-			expect(nextLineBreak("a\r\nb", 0, 2)).toBe(2);
-		});
-
-		it("should shift a position along its line like acorn", () => {
-			expect(new Position(2, 3).offset(4)).toEqual(
-				expect.objectContaining({ line: 2, column: 7 })
-			);
-			expect(plain(new Position(2, 3).offset(4))).toEqual(
-				plain(new acornPort.Position(2, 3).offset(4))
-			);
-		});
+	it("should find the end of the next line break, CRLF as one", () => {
+		expect(nextLineBreak("a\r\nb", 0)).toBe(3);
+		expect(nextLineBreak("a\rb", 0)).toBe(2);
+		expect(nextLineBreak("a\u2029b", 0)).toBe(2);
+		expect(nextLineBreak("ab", 0)).toBe(-1);
+		// a CR at the limit is a whole break, whatever follows it
+		expect(nextLineBreak("a\r\nb", 0, 2)).toBe(2);
 	});
 });

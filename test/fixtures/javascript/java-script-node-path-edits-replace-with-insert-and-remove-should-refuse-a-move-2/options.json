@@ -56,5 +56,36 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "CallExpression",
+					"source": "f(g(a))",
+					"do": "insert",
+					"args": [
+						{
+							"Field": "arguments"
+						},
+						{
+							"node": "self"
+						},
+						{
+							"node": "arguments"
+						}
+					]
+				}
+			]
+		}
 	}
 ]
