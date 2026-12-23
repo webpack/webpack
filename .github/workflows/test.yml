@@ -921,9 +921,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100
         run: |
-          for minute in $(seq 60); do
-            queued=$(gh api "$JOBS" --jq '[.jobs[] | select(.status == "queued" and (.name | test("^integration .ubuntu")))] | length') || queued=unknown
-            echo "$queued Linux integration jobs wait for a runner"
+          # Still unknown while GitHub lists none of them or doesn't answer.
+          waiting='[.jobs[] | select(.name | test("^integration .ubuntu"))]
+            | if length == 0 then "unknown" else map(select(.status == "queued")) | length end'
+          while [ "$SECONDS" -lt 3600 ]; do
+            queued=$(timeout 30 gh api "$JOBS" --jq "$waiting") || queued=unknown
+            echo "Linux integration jobs waiting for a runner: $queued"
             if [ "$queued" = 0 ]; then break; fi
             sleep 60
           done
