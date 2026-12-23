@@ -1391,32 +1391,43 @@ const checkReads = (enums, node, lineStarts) => {
 	const { A } = enums;
 	const start = A.start(node);
 	const end = A.end(node);
-	/** @type {[string, string | number | number[], string | number | number[]][]} */
-	const pairs = [
-		["range", A.range(node), [start, end]],
-		[
-			"loc",
-			A.loc(node),
-			[...lineColumnOf(lineStarts, start), ...lineColumnOf(lineStarts, end)]
-		],
-		["source", A.source(node), A.source(start, end)],
-		["childCount", A.childCount(node), [...A.children(node)].length]
-	];
+	/**
+	 * Compares values as they are: a node's source holds that of every node in
+	 * it, so writing each as JSON to compare it is quadratic in the depth.
+	 * @param {string} read what was read
+	 * @param {string | number | number[]} given what it answered
+	 * @param {string | number | number[]} expected what the tree line says
+	 * @returns {void}
+	 */
+	const check = (read, given, expected) => {
+		if (
+			Array.isArray(given) && Array.isArray(expected)
+				? given.length === expected.length &&
+					given.every((item, i) => item === expected[i])
+				: given === expected
+		) {
+			return;
+		}
+		throw new Error(
+			`${read} of node ${node} [${start},${end}] reads ${JSON.stringify(
+				given
+			)}, its tree line says ${JSON.stringify(expected)}`
+		);
+	};
+	check("range", A.range(node), [start, end]);
+	check("loc", A.loc(node), [
+		...lineColumnOf(lineStarts, start),
+		...lineColumnOf(lineStarts, end)
+	]);
+	check("source", A.source(node), A.source(start, end));
+	check("childCount", A.childCount(node), [...A.children(node)].length);
 	for (const part of Object.keys(enums.Part)) {
 		const range = A.rangeOf(enums.Part[part], node);
-		pairs.push([
-			`startOf/endOf:${part}`,
-			[A.startOf(enums.Part[part], node), A.endOf(enums.Part[part], node)],
-			range === null ? [-1, -1] : range
-		]);
-	}
-	for (const [read, given, expected] of pairs) {
-		if (JSON.stringify(given) !== JSON.stringify(expected)) {
-			throw new Error(
-				`${read} of node ${node} [${start},${end}] reads ${JSON.stringify(
-					given
-				)}, its tree line says ${JSON.stringify(expected)}`
-			);
+		const [from, to] = range === null ? [-1, -1] : range;
+		const partStart = A.startOf(enums.Part[part], node);
+		const partEnd = A.endOf(enums.Part[part], node);
+		if (partStart !== from || partEnd !== to) {
+			check(`startOf/endOf:${part}`, [partStart, partEnd], [from, to]);
 		}
 	}
 };

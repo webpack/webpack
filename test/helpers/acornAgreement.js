@@ -2,11 +2,11 @@
 
 const acorn = require("acorn");
 const { INVARIANT_BUDGET, isStackOverflow } = require("./fixture");
-const { estree, plain } = require("./javascriptParse");
+const { estree, plainText } = require("./javascriptParse");
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { Token } from "../../lib/javascript/syntax-parser.js" */
-/** @import { AcornComment, EstreeParseOptions, PlainData } from "./javascriptParse.js" */
+/** @import { AcornComment, EstreeParseOptions } from "./javascriptParse.js" */
 
 /** @typedef {Omit<EstreeParseOptions & acorn.Options, "onComment" | "onToken">} OptionSet options both parsers read alike */
 
@@ -79,28 +79,21 @@ const outcomeOf = (parse, source, options) => {
 	const comments = [];
 	/** @type {K[]} */
 	const tokens = [];
-	/** @type {PlainData} */
-	let outcome;
 	try {
 		const ast = parse(source, {
 			...options,
 			onComment: comments,
 			onToken: tokens
 		});
-		outcome = {
-			ast: plain(ast),
-			comments: plain(comments),
-			tokens: plain(tokens)
-		};
+		return plainText({ ast, comments, tokens });
 	} catch (err) {
 		if (isStackOverflow(err)) return null;
 		const { message, pos, loc, raisedAt } =
 			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
 				err
 			);
-		outcome = plain({ error: message, pos, loc, raisedAt });
+		return plainText({ error: message, pos, loc, raisedAt });
 	}
-	return JSON.stringify(outcome);
 };
 
 /**

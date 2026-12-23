@@ -32,6 +32,10 @@ class CustomEnvironment extends NodeEnvironment {
 		if (!this.global.JEST_STATE_SYMBOL) {
 			this.global.JEST_STATE_SYMBOL = state;
 		}
+		// Only a run with coverage has hits, so no other loads the transform.
+		if (event.name === "run_finish" && this.global.__COVERAGE_HITS__) {
+			require("./coverageTransform").collectHits(this.global);
+		}
 	}
 }
 

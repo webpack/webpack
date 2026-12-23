@@ -51,7 +51,19 @@ const config = {
 		"<rootDir>/coverage",
 		"<rootDir>/.eslintcache"
 	],
-	transformIgnorePatterns: ["<rootDir>"],
+	// A run with coverage instruments with cheaper counters than Jest's own.
+	...(coverage
+		? {
+				transform: {
+					"[\\\\/](?:lib|hot|tooling)[\\\\/].*\\.js$":
+						"<rootDir>/test/harness/coverageTransform.js"
+				},
+				transformIgnorePatterns: [
+					"[\\\\/]node_modules[\\\\/]",
+					"<rootDir>/(?!lib|hot|tooling)"
+				]
+			}
+		: { transformIgnorePatterns: ["<rootDir>"] }),
 	// ES modules `ts-loader` loads with `require`
 	moduleNameMapper: {
 		"^typescript/(sync|fs)$": "<rootDir>/test/harness/typescript/$1.js"
@@ -85,8 +97,8 @@ for (const arg of process.argv) {
 }
 
 // What one part of test262 takes at its peak with coverage on Node.js 26: about
-// 4.3 GB resident. More parts than this fits swap, then die.
-const PART_MEMORY = 4.5 * 1024 ** 3;
+// 3 GB resident. More parts than this fits swap, then die.
+const PART_MEMORY = 3.5 * 1024 ** 3;
 
 /**
  * Counts the parts `--parts=auto` runs on this machine: one per core, as long
