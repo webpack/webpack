@@ -747,15 +747,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         node-version: [22.x, 24.x, 26.x]
         include:
-          # Test with main branches of webpack dependencies. This and the LTS
-          # jobs of `integration-desktop` collect coverage; a new key here
+          # Test with main branches of webpack dependencies. This and the
+          # Windows and macOS LTS jobs below collect coverage; a new key here
           # would join these jobs' names, which the required checks match.
           - os: ubuntu-latest
             node-version: lts/*
             use_main_branches: 1
+          # Code reached only on Windows or macOS; keep 24.x the current LTS.
+          - os: windows-latest
+            node-version: 24.x
+            coverage: true
+          - os: macos-latest
+            node-version: 24.x
+            coverage: true
           # Test on old Node.js versions, without the long tests (`part: a`)
           - os: ubuntu-latest
             node-version: 20.x
@@ -779,7 +786,7 @@ jobs:
             node-version: 10.x
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
-    steps: &integration-steps
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js ${{ matrix.node-version }}
@@ -877,42 +884,11 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         if: matrix.coverage || matrix.use_main_branches
 
-  # The same steps on Windows and macOS, apart from Linux only so `benchmarks`
-  # can wait for Linux alone: these start late and run twice as long. `name`
-  # keeps the names the required checks match.
-  integration-desktop:
-    name: integration (${{ matrix.os }}, ${{ matrix.node-version }})
-    needs: [lint, basic, unit, spec, test262, invariants]
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-        node-version: [22.x, 24.x, 26.x]
-        include:
-          # Code reached only on Windows or macOS; keep 24.x the current LTS.
-          - os: windows-latest
-            node-version: 24.x
-            coverage: true
-          - os: macos-latest
-            node-version: 24.x
-            coverage: true
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
-    steps: *integration-steps
-
   # Codecov holds its statuses and comment (`manual_trigger` in codecov.yml)
   # until this runs, so they are computed once, over every suite below. A new
   # job uploading coverage joins `needs`, or Codecov reports before it does.
   coverage-notify:
-    needs:
-      [
-        unit,
-        test262,
-        spec,
-        syntax-equivalence,
-        integration,
-        integration-desktop
-      ]
+    needs: [unit, test262, spec, syntax-equivalence, integration]
     # A failed or skipped suite still gets a report from what did upload.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -929,14 +905,37 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
+  # Ends once every Linux integration job has a runner, so the benchmarks take
+  # only what is left: GitHub has no priorities and doesn't serve jobs in order.
+  # It gives up after an hour, so a stuck job delays the benchmarks at most.
+  integration-started:
+    if: github.event_name == 'pull_request'
+    needs: [lint, basic, unit, spec, test262, invariants]
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the Linux integration jobs to start
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100
+        run: |
+          for minute in $(seq 60); do
+            queued=$(gh api "$JOBS" --jq '[.jobs[] | select(.status == "queued" and (.name | test("^integration .ubuntu")))] | length') || queued=unknown
+            echo "$queued Linux integration jobs wait for a runner"
+            if [ "$queued" = 0 ]; then break; fi
+            sleep 60
+          done
+
   # The eight benchmark shards are around four runner-hours, so on a pull
-  # request they come through here, behind the gate and Linux integration: eight
-  # runners taken for an hour kept the tests waiting up to an hour. A push to
-  # `main` runs `benchmarks.yml` on its own trigger instead and is never gated:
-  # CodSpeed draws every later comparison against that commit's baseline.
+  # request they come through here, behind the gate and
+  # `integration-started`. A push to `main` runs `benchmarks.yml` on its own
+  # trigger instead and is never gated: CodSpeed draws every later comparison
+  # against that commit's baseline.
   benchmarks:
     if: github.event_name == 'pull_request'
-    needs: [lint, basic, unit, spec, test262, invariants, integration]
+    needs: [integration-started]
     # At least what the called workflow declares, or the call is rejected.
     permissions:
       contents: read
