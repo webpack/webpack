@@ -17,3 +17,9 @@ Program[0,2] sourceType="module"
 ```
 1;
 ```
+
+## prints {"mode":"minify","format":{"ecma":2020},"visit":{"fixture":"setNotANumber"}}: visits
+
+```
+javascript syntax: a Literal holds no NaN; replace it with an expression
+```

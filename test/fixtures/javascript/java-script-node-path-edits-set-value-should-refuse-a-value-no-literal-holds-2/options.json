@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"format": {
+			"ecma": 2020
+		},
+		"visit": {
+			"fixture": "setNotANumber"
+		}
+	}
+]

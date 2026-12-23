@@ -21,3 +21,10 @@ error[0,6]:illegal-return
 ```
 throws: 'return' outside of function (1:0)
 ```
+
+## parses {"options":{"sourceType":"script","allowReturnOutsideFunction":true}}: tree
+
+```
+Program[0,7] sourceType="script"
+  body: ReturnStatement[0,7]
+```

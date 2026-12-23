@@ -8,7 +8,9 @@ const { estree, plainText } = require("./javascriptParse");
 /** @import { Token } from "../../lib/javascript/syntax-parser.js" */
 /** @import { AcornComment, EstreeParseOptions } from "./javascriptParse.js" */
 
-/** @typedef {Omit<EstreeParseOptions & acorn.Options, "onComment" | "onToken">} OptionSet options both parsers read alike */
+/** @typedef {(end: number, loc?: acorn.Position) => void} OnPunctuation */
+/** @typedef {{ onInsertedSemicolon: OnPunctuation, onTrailingComma: OnPunctuation }} Punctuation the callbacks for what no token or node shows */
+/** @typedef {Omit<EstreeParseOptions & acorn.Options, "onComment" | "onToken" | "onInsertedSemicolon" | "onTrailingComma">} OptionSet options both parsers read alike */
 
 const ACORN_RELATION = "acorn";
 // The legacy `assert` clause webpack reads and acorn has dropped.
@@ -66,10 +68,11 @@ const OPTION_SETS = [
 ];
 
 /**
- * What a parser makes of a program, as one text: its tree, comments and
- * tokens, or the error it threw with where it was raised; null out of stack.
+ * What a parser makes of a program, as one text: its tree, comments, tokens,
+ * inserted semicolons and trailing commas, or the error it threw with where it
+ * was raised; null out of stack.
  * @template C, K, T
- * @param {(source: string, options: OptionSet & { onComment: C[], onToken: K[] }) => T} parse the parser, collecting comments of type `C` and tokens of type `K`
+ * @param {(source: string, options: OptionSet & { onComment: C[], onToken: K[] } & Punctuation) => T} parse the parser, collecting comments of type `C` and tokens of type `K`
  * @param {string} source the program text
  * @param {OptionSet} options parse options
  * @returns {string | null} the outcome
@@ -79,13 +82,24 @@ const outcomeOf = (parse, source, options) => {
 	const comments = [];
 	/** @type {K[]} */
 	const tokens = [];
+	/** @type {[string, number, acorn.Position | null][]} */
+	const punctuation = [];
+	/**
+	 * @param {string} kind what is reported
+	 * @returns {OnPunctuation} logs each one's end and, where located, its position
+	 */
+	const noting = (kind) => (end, loc) => {
+		punctuation.push([kind, end, loc || null]);
+	};
 	try {
 		const ast = parse(source, {
 			...options,
 			onComment: comments,
-			onToken: tokens
+			onToken: tokens,
+			onInsertedSemicolon: noting("semicolon"),
+			onTrailingComma: noting("comma")
 		});
-		return plainText({ ast, comments, tokens });
+		return plainText({ ast, comments, tokens, punctuation });
 	} catch (err) {
 		if (isStackOverflow(err)) return null;
 		const { message, pos, loc, raisedAt } =
@@ -97,8 +111,9 @@ const outcomeOf = (parse, source, options) => {
 };
 
 /**
- * Holds webpack's parser to acorn's tree, comments, tokens and errors for a
- * program, under every option set; a source past `INVARIANT_BUDGET` is skipped.
+ * Holds webpack's parser to acorn's tree, comments, tokens, inserted semicolons,
+ * trailing commas and errors for a program, under every option set; a source
+ * past `INVARIANT_BUDGET` is skipped.
  * @param {string} source the program text
  * @param {[string, OptionSet][]=} more named option sets to hold it to besides
  * @returns {{ preset: string, report: Report }[]} where the two part
@@ -113,7 +128,7 @@ const acornFindings = (source, more = []) => {
 		const ours = outcomeOf(
 			(
 				code,
-				/** @type {OptionSet & { onComment: AcornComment[], onToken: Token[] }} */ given
+				/** @type {OptionSet & { onComment: AcornComment[], onToken: Token[] } & Punctuation} */ given
 			) => estree(code, given),
 			source,
 			options
@@ -121,7 +136,7 @@ const acornFindings = (source, more = []) => {
 		const theirs = outcomeOf(
 			(
 				code,
-				/** @type {OptionSet & { onComment: acorn.Comment[], onToken: acorn.Token[] }} */ given
+				/** @type {OptionSet & { onComment: acorn.Comment[], onToken: acorn.Token[] } & Punctuation} */ given
 			) => acorn.parse(code, given),
 			source,
 			options

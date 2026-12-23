@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { CollectedComment, JavascriptParseOptions, Token, ParserSourceLocation as Location } from "../../lib/javascript/syntax-parser.js" */
+/** @import { CollectedComment, EstreeSource, JavascriptParseOptions, SyntaxTree, Token, TreeValue, ParserSourceLocation as Location } from "../../lib/javascript/syntax-parser.js" */
 /** @import { Program } from "estree" */
 /** @typedef {{ type: "Block" | "Line", value: string, start: number, end: number, loc?: Location, range?: [number, number] }} AcornComment */
 /** @typedef {(end: number, loc?: InstanceType<typeof Position>) => void} AcornOnPunctuation */
@@ -13,6 +13,7 @@
 /** @typedef {{ ast: Program, comments: CollectedComment[] }} ParseResult */
 /** @typedef {string | number | boolean | null | PlainArray | { [key: string]: PlainData }} PlainData */
 /** @typedef {PlainData[]} PlainArray */
+/** @typedef {EstreeSource[string]} EstreeField what a field of an ESTree object holds */
 
 const {
 	ParserSourceLocation,
@@ -226,4 +227,44 @@ const plainText = (value) =>
  */
 const plain = (value) => JSON.parse(plainText(value));
 
-module.exports = { estree, parse, parseEstree, plain, plainText };
+/**
+ * Every column of a tree up to what it holds, so two trees compare by value.
+ * @param {SyntaxTree} tree the tree
+ * @returns {(TreeValue | undefined)[][]} them as arrays
+ */
+const treeColumns = (tree) => [
+	...[tree._types, tree._starts, tree._ends, tree._flags, tree._bases].map(
+		(column) => [...column.subarray(0, tree._nodeCount + 1)]
+	),
+	[...tree._slots.subarray(0, tree._slotTop)],
+	[...tree._listStarts.subarray(1, tree._listCount + 1)],
+	[...tree._listLengths.subarray(1, tree._listCount + 1)],
+	[...tree._listItems.subarray(0, tree._listItemTop)],
+	tree._values.slice(0, tree._valueCount)
+];
+
+/**
+ * @param {EstreeField} value an ESTree object or one of its fields
+ * @returns {EstreeField} a copy in plain objects and arrays, every field read
+ */
+const copyOf = (value) => {
+	if (value === null || typeof value !== "object") return value;
+	if (value instanceof RegExp) return value;
+	if (Array.isArray(value)) {
+		return /** @type {EstreeSource[]} */ (value.map(copyOf));
+	}
+	const node = /** @type {EstreeSource} */ (value);
+	const copy = /** @type {EstreeSource} */ ({});
+	for (const key in node) copy[key] = copyOf(node[key]);
+	return copy;
+};
+
+module.exports = {
+	copyOf,
+	estree,
+	parse,
+	parseEstree,
+	plain,
+	plainText,
+	treeColumns
+};

@@ -32,3 +32,11 @@ Program[0,6] sourceType="module"
 ```
 { x; }
 ```
+
+## parses {"entry":"analyzeScope","options":{"allowImportExportEverywhere":true}}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+free: x 2#1
+```

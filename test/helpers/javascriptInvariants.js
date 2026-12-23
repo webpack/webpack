@@ -1,5 +1,6 @@
 "use strict";
 
+const { isDeepStrictEqual } = require("util");
 const { gzipSync } = require("zlib");
 const {
 	SourceProcessor,
@@ -27,7 +28,7 @@ const {
 	unexplained,
 	unlessOverflow
 } = require("./fixture");
-const { parse, plain } = require("./javascriptParse");
+const { copyOf, parse, plain, treeColumns } = require("./javascriptParse");
 const {
 	SCOPE_RELATION,
 	scopeFindings,
@@ -46,7 +47,7 @@ const { behaviorDifference } = syntax;
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { FixtureEntry, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
-/** @import { ParserOptions, Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { EstreeSource, ParserOptions, SyntaxTree, Token } from "../../lib/javascript/syntax-parser.js" */
 /** @import { SourceMapOptions } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
 
@@ -198,6 +199,8 @@ const tokenLine = (source, options) => {
 	return out.join(" ");
 };
 
+const FIELDS = Object.values(parser.Field);
+
 /**
  * @param {string} source a script or a module
  * @returns {"module" | "script"} the goal a build reads it under, a module where neither works
@@ -225,6 +228,53 @@ const recording = (source, options, log) =>
 					log.push(`${token.type.label}[${token.start},${token.end}]`);
 				}
 			};
+
+/**
+ * Whether a program's tree holds each node once and after its children, and
+ * the ESTree writer writes the same tree in one pass as in two.
+ * @param {string} source a script or a module
+ * @returns {string[]} what breaks either
+ */
+const treeFindings = (source) => {
+	const goal = syntax.goalFor(source);
+	if (goal === null) return [];
+	/** @type {string[]} */
+	const findings = [];
+	/** @type {number} */
+	const program = parser.parseProgram(source, 0, goal);
+	const tree = /** @type {SyntaxTree} */ (parser.takeParsedTree());
+	/** @type {Set<number>} */
+	const children = new Set();
+	for (let node = 1; node <= tree._nodeCount; node++) {
+		for (const field of FIELDS) {
+			for (let i = 0, n = tree.fieldCount(field, node); i < n; i++) {
+				const child = tree.field(i, field, node);
+				if (child === 0) continue;
+				if (child >= node || children.has(child)) {
+					findings.push(`${child} in ${node}`);
+				}
+				children.add(child);
+			}
+		}
+	}
+	const copy = /** @type {EstreeSource} */ (
+		copyOf(/** @type {EstreeSource} */ (tree.estree(program)))
+	);
+	const compiled = new parser.SyntaxTree();
+	const twoPass = new parser.SyntaxTree();
+	try {
+		compiled.addEstree(copy, source);
+		twoPass._addEstreeInOrder(copy, source, false);
+		if (!isDeepStrictEqual(treeColumns(compiled), treeColumns(twoPass))) {
+			findings.push("the compiled ESTree writer writes another tree");
+		}
+	} finally {
+		compiled.release();
+		twoPass.release();
+		tree.release();
+	}
+	return findings;
+};
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
@@ -411,6 +461,13 @@ const describeFixtures = () => {
 							})
 						);
 						if (reports !== OVERFLOW) expect(reports).toEqual([]);
+					});
+
+					it("writes its tree children first, alike from ESTree objects", () => {
+						if (source.length > INVARIANT_BUDGET) return;
+						expect(
+							unlessOverflow(() => treeFindings(source)) || OVERFLOW
+						).toEqual([]);
 					});
 
 					it("parses", () => {

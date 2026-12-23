@@ -21,3 +21,12 @@ error[2,8]:unexpected-import-export
 ```
 throws: 'import' and 'export' may only appear at the top level (1:2)
 ```
+
+## parses {"entry":"analyzeScope","options":{"allowImportExportEverywhere":true}}: scopes
+
+```
+#0 global Program@0
+  #1 module Program@0
+    #2 block BlockStatement@0
+      x [9,10]
+```
