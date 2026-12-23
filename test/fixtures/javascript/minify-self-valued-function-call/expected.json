@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass folds return statements and drops the export alias. Reading those changed fixed tokens again changes only mangled names."
+  }
+]

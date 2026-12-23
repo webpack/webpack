@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass combines conditional returns. A later parse counts the shorter function body and chooses different names for its parameters and local variable."
+  }
+]

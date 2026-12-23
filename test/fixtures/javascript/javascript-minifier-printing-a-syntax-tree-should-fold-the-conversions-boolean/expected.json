@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "-> NaN,Number({})];",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass prints a folded builtin NaN as 0/0. A later parse treats that division as authored arithmetic and uses the existing NaN identifier spelling."
+	}
+]

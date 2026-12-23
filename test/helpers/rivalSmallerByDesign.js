@@ -57,12 +57,12 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs.',
-		["swc minifier: fixture/issues/12187/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs. arguments.length!==2 stays strict, as reading an unwritten arguments.length as a number measured 2 bytes bigger gzipped on the 21 bundles.',
-		["swc minifier: fixture/issues/12187/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -85,7 +85,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Combining the additions reads b and converts its value before converting a. The source converts a before reading b.",
-		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -110,7 +110,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"swc binds an argument its function reads in a nested call with `var a;a=t(8249)`, which measured bigger once gzipped across the bundles, and prints `export default (function(){})` as a declaration, which is hoisted and so callable earlier from an import cycle",
-		["swc minifier: fixture/next/cryptojs/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -191,17 +191,12 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
 			"terser compress: reduce_vars/var_assign_5",
-			"swc minifier: fixture/issues/8161/input.js",
 			"swc minifier: fixture/projects/react/12/input.js",
-			"swc minifier: pass-1/seq/1/input.js",
-			"oxc minifier: peephole/minimize_conditions.rs:test_combine_ifs2:a65c42db",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
 			"swc exec: issue_8864_1",
 			"swc minifier: fixture/issues/6636/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: async/for_await_of",
-			"terser compress: async/for_await_of_2",
 			"terser compress: collapse_vars/collapse_vars_side_effects_2",
 			"terser compress: reduce_vars/issue_3140_1"
 		]
@@ -239,15 +234,10 @@ const BY_DESIGN = [
 			"terser compress: drop-unused/issue_3192",
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/issues/stylis/1/input.js",
-			"swc minifier: pass-default/math-constant-folding/1/input.js",
 			"terser compress: collapse_vars/issue_2858",
 			"terser compress: properties/dot_properties_es5",
-			"swc minifier: fixture/issues/3173/1/input.js",
-			"swc minifier: fixture/issues/6628/input.js",
 			"swc minifier: fixture/issues/7634/1/input.js",
-			"swc minifier: fixture/issues/8161/input.js",
-			"swc minifier: fixture/issues/firebase/2/input.js",
-			"swc minifier: fixture/simple/order/fn/1/input.js"
+			"swc minifier: fixture/issues/firebase/2/input.js"
 		]
 	],
 	[
@@ -517,9 +507,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Direct eval reads this.#used by name. Renaming the private field leaves the evaluated source invalid.",
-		[
-			"oxc minifier: peephole/remove_unused_private_members.rs:test_remove_unused_private_fields:b5575e50"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -827,7 +815,6 @@ const BY_DESIGN = [
 		"Only the short names differ. At equal raw size, the rival saves 1 gzip byte.",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:ea77cd81",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_property_write_side_effects:ef99659c",
 			"swc exec: terser_issue_t292_no_flatten_with_arg_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
@@ -841,9 +828,7 @@ const BY_DESIGN = [
 		[
 			"swc exec: issue_10095",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
-			"swc minifier: fixture/projects/underscore/7/input.js",
-			"terser compress: collapse_vars/issue_2313_1",
-			"terser compress: sequences/issue_2313"
+			"swc minifier: fixture/projects/underscore/7/input.js"
 		]
 	],
 	[
@@ -854,7 +839,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Inlining the two functions into the returned object saves six raw bytes but costs one gzip byte.",
-		["swc exec: issue_6899_1", "swc exec: issue_6899_2"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -923,17 +908,17 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Both forms use 452 bytes. Putting string constants first in the comparisons saves one gzip byte here.",
-		["swc minifier: fixture/projects/angular/5/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		"Both forms use 526 bytes. Reversing the comparisons alone saves two gzip bytes here.",
-		["swc minifier: fixture/projects/react/15/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		"Both forms use 63 bytes. Putting zero first in the equality test saves two gzip bytes here.",
-		["swc minifier: fixture/projects/mootools/3/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -958,7 +943,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Reversing the strict comparisons with false saves 1 gzip byte at equal raw size.",
-		["swc minifier: fixture/projects/jquery/5/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1099,9 +1084,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"The comparison calls valueOf, which sets x to 1. Moving the earlier read of x after the comparison changes the second array element from undefined to 1.",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1182,20 +1165,12 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
-		[
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_esm_minification_edge_cases:f254c905",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5"
-		]
+		[]
 	],
 	[
 		"SWC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
-		[
-			"terser compress: sequences/lift_sequences_4",
-			"terser compress: comparing/keep_comparisons",
-			"terser compress: unicode/check_escape_style"
-		]
+		[]
 	]
 ];
 

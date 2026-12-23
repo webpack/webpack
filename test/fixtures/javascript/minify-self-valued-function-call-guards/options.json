@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "minify",
+    "sourceType": "script",
+    "module": false,
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": false,
+    "ecma": 2020,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "script",
+    "module": false,
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": {
+      "keep_fnames": true
+    },
+    "ecma": 2020,
+    "behavior": true
+  }
+]

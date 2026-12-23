@@ -91,7 +91,7 @@ import item from"./entry.js";export{item as"public"};export*from"./more.js";cons
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"ecma":2020,"format":{"comments":"all"}}: code
 
 ```
-export{default as"public"}from"./entry.js";export*from"./more.js";console.log(`value`),require("pkg"),require.resolve("pkg"),import.meta.resolve("pkg"),new URL("./asset",import.meta.url),new Worker("./worker.js"),import(/* webpackChunkName: "chunk" */"./chunk.json",{with:{type:`json`}});
+export{default as"public"}from"./entry.js";export*from"./more.js";console.log("value"),require("pkg"),require.resolve("pkg"),import.meta.resolve("pkg"),new URL("./asset",import.meta.url),new Worker("./worker.js"),import(/* webpackChunkName: "chunk" */"./chunk.json",{with:{type:"json"}});
 ```
 
 ## prints {"mode":"copy"}: code
@@ -113,5 +113,5 @@ import(/* webpackChunkName: "chunk" */ "./chunk.json", { with: { type: "json" } 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
 
 ```
-export{default as"public"}from"./entry.js";export*from"./more.js";console.log(`value`),require("pkg"),require.resolve("pkg"),import.meta.resolve("pkg"),new URL("./asset",import.meta.url),new Worker("./worker.js"),import(/* webpackChunkName: "chunk" */"./chunk.json",{with:{type:`json`}});
+export{default as"public"}from"./entry.js";export*from"./more.js";console.log("value"),require("pkg"),require.resolve("pkg"),import.meta.resolve("pkg"),new URL("./asset",import.meta.url),new Worker("./worker.js"),import(/* webpackChunkName: "chunk" */"./chunk.json",{with:{type:"json"}});
 ```

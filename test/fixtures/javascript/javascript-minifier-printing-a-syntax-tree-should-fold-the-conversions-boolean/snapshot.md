@@ -71,7 +71,7 @@ a=[Boolean(),Number(),Number(-123),Number(!1),Number(null),String("x"),String(1)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-a=[!1,0,-123,0,0,"x","1",31,NaN,Number({})];
+a=[!1,0,-123,0,0,"x","1",31,0/0,Number({})];
 ```
 
 ## prints {"mode":"copy"}: code

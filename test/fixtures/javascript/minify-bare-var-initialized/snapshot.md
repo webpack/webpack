@@ -33,7 +33,7 @@ var foo=1;var foobar;
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":false}: code
 
 ```
-var foo=1,foobar;
+var foo=1;var foobar;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -37,7 +37,7 @@ import("./data.json",{assert:{type:"js"+"on"}});
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-import("./data.json",{assert:{type:`json`}});
+import("./data.json",{assert:{type:"json"}});
 ```
 
 ## prints {"mode":"copy"}: code

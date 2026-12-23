@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "Moving declarations changes the character-frequency tie used when their names are mangled on a later parse."
+  },
+  {
+    "relation": "second pass",
+    "contains": "function(){}.name",
+    "presets": [
+      "default"
+    ],
+    "why": "After declaration grouping, a later parse can see both empty functions immediately before their sole metadata reads and inline them."
+  }
+]

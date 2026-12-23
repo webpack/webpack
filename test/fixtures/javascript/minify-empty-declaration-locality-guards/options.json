@@ -1,0 +1,53 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "hoist_funs": false
+    },
+    "mangle": false,
+    "behavior": true,
+    "sourceType": "script",
+    "module": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "inline": false
+    },
+    "mangle": false,
+    "behavior": true,
+    "sourceType": "script",
+    "module": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "sequences": false
+    },
+    "mangle": false,
+    "behavior": true,
+    "sourceType": "script",
+    "module": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "hoist_funs": true,
+      "inline": true,
+      "sequences": true
+    },
+    "mangle": false,
+    "behavior": true,
+    "sourceType": "script",
+    "module": false
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "behavior": true,
+    "sourceType": "script",
+    "module": false
+  }
+]
