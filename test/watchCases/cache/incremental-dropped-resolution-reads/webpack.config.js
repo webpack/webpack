@@ -17,7 +17,12 @@ module.exports = {
 				const watched = [
 					...compilation.fileDependencies,
 					...compilation.missingDependencies
-				].filter((file) => /^[ab](\.\w+)?$/.test(path.basename(file)));
+				].filter(
+					(file) =>
+						// not a parent directory: CI runs under `D:\a` on Windows
+						path.dirname(file) === compiler.context &&
+						/^[ab](\.\w+)?$/.test(path.basename(file))
+				);
 				expect(watched).toEqual([]);
 			});
 		}
