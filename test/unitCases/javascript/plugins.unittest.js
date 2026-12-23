@@ -6,7 +6,8 @@ const { fixture } = require("../../helpers/fixture");
 /** @import { JavascriptProcessOptions } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { JavascriptPlugin } from "../../../lib/javascript/JavascriptSourceProcessor.js" */
 
-const { SourceProcessor, compressionPlugin, manglePlugin } = javascript.syntax;
+const { SourceProcessor, compressionPlugin, manglePlugin, parser } =
+	javascript.syntax;
 const SOURCE = fixture("javascript", "minify-plugins-applied-with-use");
 const PRINTED =
 	"export function sum(first,second){const total=first+second;return total}";
@@ -47,6 +48,24 @@ describe("JavaScript plugins applied with use", () => {
 		const both = [compressionPlugin, manglePlugin];
 		expect(print(both, { mangle: false })).toBe(COMPRESSED);
 		expect(print(both, { compress: false, mangle: false })).toBe(PRINTED);
+	});
+
+	it("fills a name cache only once the print is done", () => {
+		/** @type {NonNullable<JavascriptProcessOptions["nameCache"]>} */
+		const nameCache = {};
+		const processor = new SourceProcessor().use(manglePlugin).use({
+			[parser.NodeType.Program]: {
+				exit() {
+					throw new Error("visitor failed");
+				}
+			}
+		});
+		expect(() =>
+			processor.process(SOURCE, { mode: "minify", nameCache })
+		).toThrow("visitor failed");
+		expect(nameCache).toEqual({});
+		print([manglePlugin], { nameCache });
+		expect(Object.keys(nameCache)).toEqual(["vars"]);
 	});
 
 	it("leaves a walk and a copy to the source as written", () => {

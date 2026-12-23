@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add `compressionPlugin` and `manglePlugin` to `webpack.javascript.syntax`, which JavaScript prints apply with `use`.
+Add JavaScript compression and mangling plugins applied with `use`.
