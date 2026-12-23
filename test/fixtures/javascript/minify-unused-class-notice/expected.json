@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Name ranking counts the characters of the dropped class name and notice, so remangling chooses different names without changing the other tokens."
+	}
+]

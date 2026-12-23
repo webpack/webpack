@@ -1,0 +1,18 @@
+[
+	{
+		"first": false,
+		"second": false
+	},
+	{
+		"first": false,
+		"second": true
+	},
+	{
+		"first": true,
+		"second": false
+	},
+	{
+		"first": true,
+		"second": true
+	}
+]

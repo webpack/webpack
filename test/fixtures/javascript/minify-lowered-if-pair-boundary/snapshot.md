@@ -52,3 +52,9 @@ if (x() || true) y();
 if (x() && true) y();
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
+
+```
+x(),y();x()&&y();
+```

@@ -11,6 +11,7 @@
 			"unused": true
 		},
 		"mangle": false,
-		"behavior": true
+		"behavior": true,
+		"maxGzip": 43
 	}
 ]

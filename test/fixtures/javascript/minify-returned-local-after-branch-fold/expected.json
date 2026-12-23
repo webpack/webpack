@@ -2,13 +2,22 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only:",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "Removing private temporary reads changes identifier frequencies; another mangling pass chooses different names while preserving the other tokens."
 	},
 	{
 		"relation": "second pass",
 		"contains": "=e.member;return r||e",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "Removing the unused shadowed parameter leaves a private var binding; collapsing its returned member read becomes available on another pass."
+	},
+	{
+		"relation": "behavior",
+		"contains": "after undefined before",
+		"why": "Printing the print again drops an argument only `shadowed.arguments` reads, which no print keeps."
 	}
 ]

@@ -55,3 +55,9 @@ switch (foo) {
         }
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"dead_code":true,"switches":true,"evaluate":false},"mangle":false}: code
+
+```
+if(foo!=="bar")other();bar();
+```

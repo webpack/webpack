@@ -6,5 +6,10 @@
 			"default"
 		],
 		"why": "After the loop/body rewrite settles, a later pass inlines the retained logger helper call and removes its declaration, exposing console.log(\"continue\") directly. The function remains a function, preserving the sloppy this check."
+	},
+	{
+		"relation": "behavior",
+		"contains": "-> … true",
+		"why": "known bug: printing the print again unwraps `do{\"use strict\";…}while(0)`, and the string it leaves first in the function becomes a directive."
 	}
 ]

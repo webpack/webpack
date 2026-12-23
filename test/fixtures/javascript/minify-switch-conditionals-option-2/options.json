@@ -8,5 +8,17 @@
     "mangle": false,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "dead_code": true,
+      "switches": true,
+      "evaluate": false
+    },
+    "mangle": false,
+    "behavior": true,
+    "maxGzip": 46
   }
 ]

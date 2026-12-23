@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "void 0===null",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass inlines the constant and folds the optional call to `void 0`; the comparison this leaves folds only when read again."
+	}
+]

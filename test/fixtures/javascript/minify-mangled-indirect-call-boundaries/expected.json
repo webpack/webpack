@@ -14,5 +14,14 @@
       "default"
     ],
     "why": "The first pass retains an indirect-call sequence while renaming a local callee. A second parse sees the resulting local identifier call and removes the redundant zero prefix."
+  },
+  {
+    "relation": "behavior",
+    "contains": "is not a function",
+    "runtimes": [
+      "node",
+      "deno"
+    ],
+    "why": "Printing the print again calls the undefined `foo` directly, which the engine's message spells otherwise."
   }
 ]

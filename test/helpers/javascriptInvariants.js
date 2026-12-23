@@ -45,7 +45,7 @@ const { currentPart, isInPart } = require("./testParts");
 const { behaviorDifference } = syntax;
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
-/** @import { ParseEntry, Printers } from "./fixture.js" */
+/** @import { FixtureEntry, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
 /** @import { ParserOptions, Token } from "../../lib/javascript/syntax-parser.js" */
 /** @import { SourceMapOptions } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
@@ -370,7 +370,7 @@ const describeFixtures = () => {
 				options,
 				behavior,
 				gzipLimits,
-				around,
+				runs,
 				parses,
 				expected
 			} of all.slice(start, start + FIXTURES_PER_BLOCK)) {
@@ -541,53 +541,80 @@ const describeFixtures = () => {
 						});
 					}
 
-					// A `behavior` entry naming no preset answers for a marked set; one
-					// naming `format` or `beautify` answers for the invariants' own run.
+					const titles = behavior.map((one) => JSON.stringify(one));
+					// A `behavior` entry naming no preset answers for every marked set, one
+					// naming sets as JSON for those, and one naming `format` or `beautify`
+					// for the invariants' own run.
 					const marked = expected.filter(
-						(entry) =>
-							entry.relation === "behavior" && entry.presets === undefined
+						({ relation, presets }) =>
+							relation === "behavior" &&
+							(presets === undefined ||
+								presets.every((preset) => titles.includes(preset)))
 					);
 
 					// Opt-in for the compressing sets, as running costs a fresh context per
 					// run; the invariants run every script under the presets printing alone.
 					if (behavior.length > 0) {
-						it.each(behavior.map((one) => [JSON.stringify(one), one]))(
+						/** @type {[string, PrintOptionSet, FixtureEntry["runs"][number]][]} */
+						const programs = [];
+						for (const [index, one] of behavior.entries()) {
+							const title = titles[index];
+							for (const run of runs) {
+								programs.push([
+									run.given === "" ? title : `${title} given ${run.given}`,
+									one,
+									run
+								]);
+							}
+						}
+						it.each(programs)(
 							"runs as its source when printed %s",
-							(title, one) => {
-								const { code } = /** @type {{ code: string }} */ (
-									new SourceProcessor().process(
-										source,
-										printOptions(one).options
-									)
-								);
+							(title, one, { before, after }) => {
+								const set = JSON.stringify(one);
+								/**
+								 * @param {string} program the source or a print
+								 * @returns {string} its print under the set
+								 */
+								const print = (program) =>
+									/** @type {{ code: string }} */ (
+										new SourceProcessor().process(
+											program,
+											printOptions(one).options
+										)
+									).code;
 								/**
 								 * @param {string} program the source or its print
 								 * @returns {string} it between what the fixture runs around it
 								 */
 								const run = (program) =>
-									[around.before, program, around.after]
-										.filter(Boolean)
-										.join("\n");
-								const reports = behaviorDifference(
-									run(source),
-									run(code),
-									one.sourceType === "module" && syntax.runsModules()
-										? { module: true }
-										: {}
-								);
-								// A marked fixture that is never run would hold nothing; Bun runs no
-								// program that may make a promise, which Node.js runs instead.
-								if (reports === null && process.versions.bun !== undefined) {
-									return;
+									[before, program, after].filter(Boolean).join("\n");
+								const code = print(source);
+								const again = print(code);
+								/** @type {Report[]} */
+								const found = [];
+								for (const printed of again === code ? [code] : [code, again]) {
+									const reports = behaviorDifference(
+										run(source),
+										run(printed),
+										one.sourceType === "module" && syntax.runsModules()
+											? { module: true }
+											: {}
+									);
+									// A marked fixture that is never run would hold nothing; Bun runs no
+									// program that may make a promise, which Node.js runs instead.
+									if (reports === null && process.versions.bun !== undefined) {
+										return;
+									}
+									expect(reports).not.toBeNull();
+									found.push(.../** @type {Report[]} */ (reports));
 								}
-								expect(reports).not.toBeNull();
 								expect(
 									unexplained(
-										/** @type {Report[]} */ (reports).map((report) => ({
-											preset: title,
-											report
-										})),
-										marked,
+										found.map((report) => ({ preset: set, report })),
+										marked.filter(
+											({ presets }) =>
+												presets === undefined || presets.includes(set)
+										),
 										source
 									)
 								).toEqual([]);

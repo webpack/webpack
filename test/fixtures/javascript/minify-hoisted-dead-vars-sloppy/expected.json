@@ -1,0 +1,11 @@
+[
+	{
+		"relation": "behavior",
+		"contains": "is not a function",
+		"runtimes": [
+			"node",
+			"deno"
+		],
+		"why": "Printing the print again reads the undefined `g` it calls as `void 0`, which the engine's message names."
+	}
+]
