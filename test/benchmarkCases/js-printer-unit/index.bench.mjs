@@ -16,7 +16,11 @@ import { fileURLToPath } from "url";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/javascript/syntax.js");
+const {
+	SourceProcessor,
+	compressionPlugin,
+	manglePlugin
+} = require("../../../lib/javascript/syntax.js");
 
 /** @type {[string, string, boolean][]} name, source, whether it is a module */
 const FIXTURES = [
@@ -33,7 +37,7 @@ const FIXTURES = [
 	]
 ];
 
-/** @type {[string, { compress?: false, mangle?: boolean }][]} mode, options */
+/** @type {[string, { compress: false | Record<string, never>, mangle: boolean }][]} mode, options */
 const MODES = [
 	["print", { compress: false, mangle: false }],
 	["mangle", { compress: false, mangle: true }],
@@ -48,7 +52,11 @@ export default (bench) => {
 	for (const [name, source, module] of FIXTURES) {
 		for (const [mode, options] of MODES) {
 			bench.add(`unit benchmark "js-printer-unit", ${mode} (${name})`, () => {
-				new SourceProcessor().process(source, {
+				const processor = new SourceProcessor();
+				// As `jsMinify` applies them
+				if (options.compress) processor.use(compressionPlugin);
+				if (options.mangle) processor.use(manglePlugin);
+				processor.process(source, {
 					mode: "minify",
 					...options,
 					module
