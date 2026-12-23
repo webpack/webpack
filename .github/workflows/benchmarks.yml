@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   # A pull request reaches this through `test.yml`, which holds it behind the
-  # gate jobs rather than spending four runner-hours on a tree that is
+  # gate and integration rather than spending four runner-hours on a tree that is
   # not going to merge. There is no `pull_request` trigger here, or every pull
   # request would run these shards twice.
   workflow_call:
