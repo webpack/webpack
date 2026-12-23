@@ -1,7 +1,6 @@
 "use strict";
 
 const path = require("path");
-const currentWatchStep = require("../../../helpers/currentWatchStep");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -17,6 +16,7 @@ module.exports = (env, { srcPath }) => ({
 		(compiler) => {
 			const dep = path.join(srcPath, "dep.js");
 			let reads = 0;
+			let builds = 0;
 			compiler.cache.hooks.get.tap(
 				{ name: "CountCodeGenerationReads", stage: -1000 },
 				(identifier) => {
@@ -30,7 +30,7 @@ module.exports = (env, { srcPath }) => ({
 			);
 			compiler.hooks.done.tap("CountCodeGenerationReads", () => {
 				// with no memory cache, an unchanged module still asks the cache
-				if (currentWatchStep.step === "1") expect(reads).toBeGreaterThan(0);
+				if (builds++ > 0) expect(reads).toBeGreaterThan(0);
 				reads = 0;
 			});
 		}
