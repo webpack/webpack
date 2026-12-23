@@ -80,6 +80,7 @@
     },
     "mangle": true,
     "module": false,
-    "ecma": 2020
+    "ecma": 2020,
+    "behavior": true
   }
 ]

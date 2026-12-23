@@ -1348,6 +1348,15 @@ describe("retained declaration spelling", () => {
 });
 
 describe("native URI conversion controls", () => {
+	// A fixture's snapshot leaves out an empty print as it does a repeated one.
+	it("should retain an unused decoder call", () => {
+		const source = fixture("javascript", "minify-bigint-uri-conversion");
+		for (const compress of [false, { side_effects: false }]) {
+			expect(minify(source, { compress, mangle: false, ecma: 2020 })).toBe(
+				"decodeURI(10n);"
+			);
+		}
+	});
 	it("should retain externally replaced decoders without pristine globals", () => {
 		const source = fixture("javascript", "minify-bigint-uri-conversion");
 		const options = {

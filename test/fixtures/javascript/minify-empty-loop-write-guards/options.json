@@ -86,7 +86,8 @@
       "unused": true
     },
     "mangle": true,
-    "module": false
+    "module": false,
+    "behavior": true
   },
   {
     "mode": "minify",
@@ -100,7 +101,8 @@
       "unused": true
     },
     "mangle": true,
-    "module": false
+    "module": false,
+    "behavior": true
   },
   {
     "mode": "minify",
@@ -114,6 +116,7 @@
       "unused": false
     },
     "mangle": true,
-    "module": false
+    "module": false,
+    "behavior": true
   }
 ]

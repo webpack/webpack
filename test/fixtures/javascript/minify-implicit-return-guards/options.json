@@ -46,6 +46,7 @@
   "mangle": false,
   "format": {
    "comments": "all"
-  }
+  },
+  "behavior": true
  }
 ]

@@ -64,6 +64,7 @@
 		"format": {
 			"asciiOnly": true,
 			"inlineScript": true
-		}
+		},
+		"behavior": true
 	}
 ]

@@ -33,6 +33,7 @@
       "evaluate": false
     },
     "mangle": false,
-    "ecma": 2020
+    "ecma": 2020,
+    "behavior": true
   }
 ]

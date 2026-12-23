@@ -32,6 +32,7 @@
 				"f"
 			]
 		},
-		"keep_fnames": true
+		"keep_fnames": true,
+		"behavior": true
 	}
 ]

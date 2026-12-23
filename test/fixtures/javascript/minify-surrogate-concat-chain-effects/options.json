@@ -50,6 +50,7 @@
       "ecma": 2020
     },
     "mangle": true,
-    "ecma": 2020
+    "ecma": 2020,
+    "behavior": true
   }
 ]

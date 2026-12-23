@@ -23,7 +23,8 @@
       "if_return": false
     },
     "mangle": false,
-    "ecma": 2020
+    "ecma": 2020,
+    "behavior": true
   },
   {
     "mode": "minify",
@@ -42,6 +43,7 @@
       "sequences": false
     },
     "mangle": false,
-    "ecma": 2020
+    "ecma": 2020,
+    "behavior": true
   }
 ]

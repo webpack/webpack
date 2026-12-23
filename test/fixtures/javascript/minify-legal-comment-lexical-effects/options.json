@@ -14,7 +14,8 @@
       "directives": false
     },
     "mangle": true,
-    "module": false
+    "module": false,
+    "behavior": true
   },
   {
     "mode": "minify",
@@ -22,7 +23,8 @@
       "join_vars": false
     },
     "mangle": false,
-    "module": false
+    "module": false,
+    "behavior": true
   },
   {
     "mode": "minify",
@@ -30,7 +32,8 @@
       "join_vars": false
     },
     "mangle": true,
-    "module": false
+    "module": false,
+    "behavior": true
   },
   {
     "mode": "minify",
@@ -43,6 +46,7 @@
     "mode": "minify",
     "compress": false,
     "mangle": true,
-    "module": false
+    "module": false,
+    "behavior": true
   }
 ]

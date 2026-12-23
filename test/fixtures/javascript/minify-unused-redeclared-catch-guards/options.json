@@ -34,7 +34,8 @@
 			"ie8": true
 		},
 		"mangle": false,
-		"ecma": 2020
+		"ecma": 2020,
+		"behavior": true
 	},
 	{
 		"mode": "minify",
@@ -45,6 +46,7 @@
 		"ecma": 2020,
 		"format": {
 			"comments": "all"
-		}
+		},
+		"behavior": true
 	}
 ]
