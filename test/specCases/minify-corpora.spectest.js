@@ -27,7 +27,8 @@ const { pathToFileURL } = require("url");
 const vm = require("vm");
 const zlib = require("zlib");
 const acorn = require("acorn");
-const { SourceProcessor, printer } = require("../../lib/javascript/syntax");
+const { printer } = require("../../lib/javascript/syntax");
+const JavascriptMinifier = require("../helpers/JavascriptMinifier");
 const BY_DESIGN = require("../helpers/rivalSmallerByDesign");
 const { claimInPart, currentPart } = require("../helpers/testParts");
 
@@ -1284,7 +1285,7 @@ const minify = (code, options) => {
 			: { ...rest.compress };
 	if (compress && compress.ecma === undefined) compress.ecma = rest.ecma;
 	return {
-		code: new SourceProcessor().process(code, {
+		code: new JavascriptMinifier().process(code, {
 			.../** @type {JavascriptProcessOptions} */ (rest),
 			compress,
 			mangle:

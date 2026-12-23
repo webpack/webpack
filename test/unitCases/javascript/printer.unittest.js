@@ -6,7 +6,6 @@ const {
 } = require("../../../lib/javascript/ScopeAnalyzer");
 const jsMinify = require("../../../lib/javascript/js-minify");
 const {
-	SourceProcessor,
 	printer: { createUnicode }
 } = require("../../../lib/javascript/syntax");
 const {
@@ -22,6 +21,7 @@ const {
 const {
 	distinct
 } = require("../../fixtures/javascript/minify-number-spelling-reuse/fixture");
+const JavascriptMinifier = require("../../helpers/JavascriptMinifier");
 const { fixture } = require("../../helpers/fixture");
 const { estree } = require("../../helpers/javascriptParse");
 const { runsModules } = require("../../helpers/syntaxInvariants/javascript");
@@ -48,10 +48,10 @@ const js = (name) => fixture("javascript", name);
 /**
  * @param {string} source the source
  * @param {JavascriptProcessOptions=} options its process options
- * @param {InstanceType<typeof SourceProcessor>=} processor the processor printing it
+ * @param {JavascriptMinifier=} processor the processor printing it
  * @returns {string} the minified code
  */
-const minify = (source, options, processor = new SourceProcessor()) =>
+const minify = (source, options, processor = new JavascriptMinifier()) =>
 	/** @type {string} */ (
 		processor.process(source, { ...options, mode: "minify" }).code
 	);
@@ -64,7 +64,7 @@ const minify = (source, options, processor = new SourceProcessor()) =>
  */
 const minifyOnePass = (source, options) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().process(source, { mode: "minify", ...options })
+		new JavascriptMinifier().process(source, { mode: "minify", ...options })
 	);
 
 /**
@@ -251,7 +251,7 @@ describe("a print after another", () => {
 
 	it("should print anew with a processor whose last source did not parse", () => {
 		const name = `${PRINTING}print-one-source-after-another-and`;
-		const processor = new SourceProcessor();
+		const processor = new JavascriptMinifier();
 		expect(minify(js(name), {}, processor)).toBe("a(1);");
 		expect(() => minify(js(`${name}-a`), {}, processor)).toThrow(
 			/Unexpected token/
@@ -274,7 +274,7 @@ describe("a print after another", () => {
 		// What the ended print found is reset by the next one, compressing or not.
 		for (const next of [options, { compress: false, mangle: {} }]) {
 			const expected = minify(source, next);
-			const processor = new SourceProcessor();
+			const processor = new JavascriptMinifier();
 			expect(() =>
 				minify(pending, { ...options, mangle: { nthIdentifier } }, processor)
 			).toThrow("pending trim counter failure");
@@ -287,7 +287,7 @@ describe("a print something else reads", () => {
 	it("should refuse a walk a visitor starts while another runs", () => {
 		const source = js(`${PRINTING}refuse-a-walk-a-visitor-starts`);
 		expect(() =>
-			new SourceProcessor()
+			new JavascriptMinifier()
 				.use([NodeType.CallExpression], (path) => {
 					const tree = /** @type {Tree} */ (parsedTree());
 					walkSyntaxTree(tree, path.node, source, [], undefined);
@@ -488,8 +488,7 @@ describe("numeric results of retained helpers", () => {
 	it("should reset numeric return facts between identical call positions", () => {
 		const fs = require("fs");
 		const path = require("path");
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const processor = new SourceProcessor();
+		const processor = new JavascriptMinifier();
 		for (const file of [
 			"reuse-number.js",
 			"reuse-string.js",
@@ -535,8 +534,7 @@ describe("numeric results of retained helpers", () => {
 			),
 			"utf8"
 		);
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const mapped = new SourceProcessor().process(source, {
+		const mapped = new JavascriptMinifier().process(source, {
 			mode: "minify",
 			compress: { inline: false, reduce_vars: false, reduce_funcs: false },
 			mangle: false,
@@ -555,8 +553,7 @@ describe("numeric results of retained helpers", () => {
 describe("call prefixes in retained guards", () => {
 	it("should map the prefix and each retained call", () => {
 		const source = fixture("javascript", "minify-call-prefix-guard-effects");
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const mapped = new SourceProcessor().process(source, {
+		const mapped = new JavascriptMinifier().process(source, {
 			mode: "minify",
 			compress: { conditionals: false },
 			mangle: false,
@@ -602,12 +599,11 @@ describe("legal-comment lexical joins", () => {
 	});
 
 	it("should map each joined declarator after its notice and reset comment ownership", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const {
 			TraceMap,
 			originalPositionFor
 		} = require("@jridgewell/trace-mapping");
-		const processor = new SourceProcessor();
+		const processor = new JavascriptMinifier();
 		const options = {
 			mode: /** @type {const} */ ("minify"),
 			compress: {},
@@ -662,7 +658,6 @@ describe("legal-comment lexical joins", () => {
 
 describe("non-finite array source placements", () => {
 	it("should map replaced atoms without retaining their old operand offsets", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const source = fixture(
 			"javascript",
 			"minify-repeated-non-finite-array-behavior"
@@ -672,7 +667,7 @@ describe("non-finite array source placements", () => {
 		expect(plain).toContain("[0/0,1/0,-1/0,-1/0,0/0]");
 		expect(runProgram(plain)).toBe(runProgram(source));
 		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().process(source, {
+			new JavascriptMinifier().process(source, {
 				mode: "minify",
 				...options,
 				source: "input.js",
@@ -779,9 +774,8 @@ describe("power coercion order", () => {
 			return results;
 		};
 		expect(await execute(code)).toEqual(await execute(source));
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().process(source, {
+			new JavascriptMinifier().process(source, {
 				mode: "minify",
 				...options,
 				source: "input.js",
@@ -810,8 +804,7 @@ describe("power coercion order", () => {
 
 describe("strict direct IIFE receiver facts", () => {
 	it("should reset receiver facts when the next program is a module", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const processor = new SourceProcessor();
+		const processor = new JavascriptMinifier();
 		for (let i = 0; i < 2; i++) {
 			const source = fixture(
 				"javascript",
@@ -865,8 +858,7 @@ describe("disjoint string switch returns", () => {
 	});
 
 	it("should reset initializer offsets before printing a live binding at the same position", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const processor = new SourceProcessor();
+		const processor = new JavascriptMinifier();
 		const options = { compress: {}, mangle: false, ecma: 2020 };
 		for (const file of [
 			"reuse-unused.js",

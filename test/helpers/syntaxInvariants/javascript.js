@@ -507,14 +507,18 @@ const PRESETS = [
  * @returns {{ code: string }} the output
  */
 const minifyOnePass = (code, options) => {
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const JavascriptMinifier = require("../JavascriptMinifier");
 
 	const { mode, ...given } = options;
 	const sourceType = options.module ? "module" : "script";
 	if (mode === "copy") {
-		return new SourceProcessor().process(code, { ...given, sourceType, mode });
+		return new JavascriptMinifier().process(code, {
+			...given,
+			sourceType,
+			mode
+		});
 	}
-	return new SourceProcessor().process(code, {
+	return new JavascriptMinifier().process(code, {
 		compress: {},
 		mangle: true,
 		...given,

@@ -1,5 +1,6 @@
 "use strict";
 
+const JavascriptMinifier = require("../helpers/JavascriptMinifier");
 const { fixture } = require("../helpers/fixture");
 const webpack = require("../..");
 const { SourceProcessor } = require("../../lib/util/SourceProcessor");
@@ -82,7 +83,7 @@ const PROCESSORS = {
 		return processorOf(processor, processor);
 	},
 	javascript: () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new JavascriptMinifier();
 		return processorOf(processor, processor);
 	}
 };
@@ -283,7 +284,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a JavaScript tree printed as another production", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new JavascriptMinifier();
 		const { tree } = processor.process(SMALL.javascript, {
 			mode: "minify",
 			sourceType: "script",
@@ -296,7 +297,7 @@ describe("kept tree", () => {
 	});
 
 	it("reports a JavaScript syntax error when the tree is kept", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new JavascriptMinifier();
 		expect(() =>
 			processor.process(
 				fixture(
@@ -309,7 +310,7 @@ describe("kept tree", () => {
 	});
 
 	it("prints a JavaScript tree with any minify options, leaving it kept", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new JavascriptMinifier();
 		const { tree } = processor.process(SMALL.javascript, {
 			mode: "minify",
 			compress: {},
@@ -324,10 +325,10 @@ describe("kept tree", () => {
 			{ compress: { global_defs: { X: "1n" } } },
 			{ compress: { global_defs: { cache: false } } }
 		])) {
-			const fresh = new webpack.javascript.syntax.SourceProcessor().process(
-				SMALL.javascript,
-				{ ...options, mode: "minify" }
-			);
+			const fresh = new JavascriptMinifier().process(SMALL.javascript, {
+				...options,
+				mode: "minify"
+			});
 			expect(processor.process(tree, { ...options, mode: "minify" }).code).toBe(
 				fresh.code
 			);
@@ -583,7 +584,7 @@ describe("kept tree", () => {
 			})
 		];
 		for (const set of sets) {
-			const processor = new webpack.javascript.syntax.SourceProcessor();
+			const processor = new JavascriptMinifier();
 			const { code } = processor.process(SMALL.javascript, set());
 			const kept = set();
 			const { tree } = processor.process(SMALL.javascript, {
