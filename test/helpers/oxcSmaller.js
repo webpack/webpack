@@ -22,11 +22,18 @@ const OXC_SMALLER_BY_REASON = [
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
-		[]
+		["swc exec: issue_12400_class_decl_self_ref_in_unused_local"]
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
+			"swc minifier: fixture/collapse-vars/cascade-statement/bailouts/input.js",
+			"swc minifier: fixture/issues/6175/1/input.js",
+			"terser compress: collapse_vars/collapse_rhs_boolean_2",
+			"terser compress: collapse_vars/ref_scope",
+			"terser compress: issue-281/ref_scope",
+			"terser compress: dead-code/issue_2233_2",
+			"terser compress: dead-code/issue_2233_3",
 			"swc minifier: benches-full/three.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"terser compress: transform/if_return"
@@ -71,11 +78,21 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
-		[]
+		[
+			"oxc minifier: peephole/inline.rs:redeclared_falsy_var_is_not_assumed_falsy:852d5570",
+			"oxc minifier: peephole/inline.rs:redeclared_var_facts_are_disabled_before_first_use:5b5f70d3",
+			"terser compress: reduce_vars/issue_3113_3"
+		]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
-		[]
+		[
+			"oxc minifier: peephole/inline_single_use_variable.rs:integration:4454b44c",
+			"terser compress: collapse_vars/collapse_vars_constants",
+			"terser compress: issue-281/collapse_vars_constants",
+			"swc minifier: fixture/issues/7241/input.js",
+			"terser compress: functions/empty_body"
+		]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
@@ -89,14 +106,39 @@ const OXC_SMALLER_BY_REASON = [
 		"mangled-name choice: oxc reuses the same parameter names across three functions",
 		[]
 	],
-	["oxc's mangler picks shorter or better-compressing names", []],
+	[
+		"oxc's mangler picks shorter or better-compressing names",
+		[
+			"swc minifier: benches-full/d3.js",
+			"swc minifier: benches-full/lodash.js",
+			"swc minifier: benches-full/vue.js",
+			"swc minifier: fixture/next/regression-1/framework-798bab57daac3897/input.js",
+			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
+			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
+			"swc minifier: fixture/next/styled-components/1/input.js",
+			"swc minifier: projects/files/jquery-1.9.1.js",
+			"swc minifier: fixture/next/31077/static/chunks/1606726a.10299989c08cb523/input.js",
+			"terser compress: issue-1733/function_iife_catch",
+			"terser compress: rename/function_iife_catch",
+			"swc exec: terser_rename_function_iife_catch",
+			"terser compress: issue-1733/function_iife_catch_ie8",
+			"terser compress: rename/function_iife_catch_ie8",
+			"swc minifier: mangle/issue-6345/1/input.js",
+			"swc minifier: fixture/projects/yui/14/input.js"
+		]
+	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
-		[]
+		["swc minifier: fixture/issues/8284/input.js"]
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
-		[]
+		[
+			"swc minifier: fixture/issues/firebase/dist/1/input.js",
+			"swc minifier: fixture/next/47005/input.js",
+			"swc minifier: fixture/projects/jquery/1/input.js",
+			"terser compress: issue-1052/not_hoisted_when_already_nested"
+		]
 	],
 	[
 		"oxc's output is wrong: it drops a write in a `for…of` or `for…in` right side to the loop's own `let`, which throws a ReferenceError there, as its own test keeps it",
@@ -134,6 +176,70 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new`",
 		[]
+	],
+	[
+		"oxc drops a `continue` that ends a loop's body and an empty `try`, as oxc's `peephole/minimize_exit_points.rs` tests show",
+		[
+			"oxc minifier: peephole/esbuild.rs:js_parser_test:645d9bdb",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_do_continue_optimization:0027b75a",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_do_continue_optimization:97e0704f",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:349ebeb9",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:5cc50041",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:a5ae74ed",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:79404ecf",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_labeled_continue_optimization:132ecf46",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:2d031952",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:320fa68d",
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:bca3845b",
+			"terser compress: drop-unused/issue_1830_2",
+			"terser compress: reduce_vars/issue_3068_2"
+		]
+	],
+	[
+		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",
+		[
+			"oxc minifier: peephole/minimize_exit_points.rs:test_switch_exit_points1:18484162",
+			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:3db28ba1",
+			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:5883a72d",
+			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:fe11cbbb"
+		]
+	],
+	[
+		"oxc inlines a function declared in a nested block and simplifies what is left",
+		[
+			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:50d29f37",
+			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4",
+			"oxc minifier: peephole/remove_dead_code.rs:remove_unreachable:fdfff272",
+			"swc minifier: fixture/issues/12223/nested-function-control/input.js"
+		]
+	],
+	[
+		"oxc writes an update and the read after it as one, `return++n` for `return n++,n`",
+		[
+			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:ed148b7c",
+			"terser compress: collapse_vars/reassign_const_2",
+			"terser compress: sequences/reassign_const",
+			"terser compress: issue-368/collapse"
+		]
+	],
+	[
+		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
+		[
+			"oxc minifier: peephole/manual_pure_functions.rs:babel:c8531cb1",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7",
+			"terser compress: typeof/issue_2728_3",
+			"swc exec: terser_typeof_issue_2728_3",
+			"swc minifier: fixture/issues/9176/input.js",
+			"terser compress: collapse_vars/optional_chain_call_argument_side_effect",
+			"terser compress: drop-unused/issue_1830_1"
+		]
+	],
+	[
+		"oxc runs a sequence's first expressions before the call it is an argument of; webpack reads the callee first, which misses a side effect replacing it",
+		[
+			"oxc minifier: peephole/inline.rs:inline_iife_arguments_preserves_side_effects:92ae7a52",
+			"swc minifier: fixture/issues/7287/1/input.js"
+		]
 	]
 ];
 

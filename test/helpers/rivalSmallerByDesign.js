@@ -188,12 +188,16 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
+			"swc exec: issue_12397_hoist_props_destructuring_member_targets",
+			"terser compress: functions/issue_2783",
+			"swc exec: terser_functions_issue_2783",
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:d6562713",
+			"swc minifier: fixture/issues/react/hooks/3/input.js",
+			"swc minifier: fixture/projects/jquery/5/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
 			"terser compress: reduce_vars/var_assign_5",
 			"swc minifier: fixture/issues/8161/input.js",
-			"swc minifier: fixture/projects/react/12/input.js",
-			"swc minifier: pass-1/seq/1/input.js",
 			"oxc minifier: peephole/minimize_conditions.rs:test_combine_ifs2:a65c42db",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
 			"swc exec: issue_8864_1",
@@ -387,6 +391,7 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"window can be absent or expose a different Object through a getter. Bypassing the lookup changes behavior.",
 		[
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:3b2111d9",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:0450771d",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:6ef0e0fe",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:de00fe20",
@@ -903,7 +908,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Separate assignments and different local names cost one raw byte but save one gzip byte.",
-		["swc minifier: fixture/issues/6864/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1196,6 +1201,11 @@ const BY_DESIGN = [
 			"terser compress: comparing/keep_comparisons",
 			"terser compress: unicode/check_escape_style"
 		]
+	],
+	[
+		"OXC_SMALLER",
+		"Folding `-(2/3)` writes 12 more characters. The digits still gzip 2 bytes smaller here.",
+		["terser compress: issue-1787/unary_prefix"]
 	]
 ];
 
