@@ -8,5 +8,14 @@
     "mangle": false,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "unsafe_symbols": true
+    },
+    "mangle": false,
+    "behavior": true
   }
 ]

@@ -8,5 +8,14 @@
     "module": true,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "passes": 10
+    },
+    "mangle": false,
+    "maxGzip": 199
   }
 ]

@@ -244,3 +244,9 @@ console.log(last);
 console.log(events.join("|"));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"ecma":2020}: code
+
+```
+let events=[];function C(value){events.push(`C`+value),this.value=value}const first=new C(1),second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3),mixedSecond=new function(value){events.push(`D`+value),this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value),console.log(new C(5).value);let patternFirst=new C(6),{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue),new C(8),new C(9),console.log(10),console.log(events.join(`|`));
+```

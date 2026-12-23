@@ -9,5 +9,15 @@
     "ecma": 2020,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": true,
+    "ecma": 2020,
+    "behavior": true,
+    "maxGzip": 139
   }
 ]

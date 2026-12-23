@@ -6,5 +6,35 @@
 		"module": false,
 		"ecma": 2020,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"conditionals": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"if_return": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
 	}
 ]

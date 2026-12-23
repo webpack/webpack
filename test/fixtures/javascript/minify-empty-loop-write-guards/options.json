@@ -73,5 +73,50 @@
     "mangle": false,
     "module": false,
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "evaluate": false,
+      "reduce_funcs": true,
+      "reduce_vars": true,
+      "sequences": true,
+      "side_effects": true,
+      "unused": true
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "evaluate": true,
+      "reduce_funcs": true,
+      "reduce_vars": false,
+      "sequences": true,
+      "side_effects": true,
+      "unused": true
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "evaluate": true,
+      "reduce_funcs": true,
+      "reduce_vars": true,
+      "sequences": true,
+      "side_effects": true,
+      "unused": false
+    },
+    "mangle": true,
+    "module": false,
+    "behavior": true
   }
 ]

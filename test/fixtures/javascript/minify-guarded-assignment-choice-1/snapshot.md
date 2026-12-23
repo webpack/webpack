@@ -203,3 +203,9 @@ export class StringSchema extends BaseSchema {
 string_create.prototype = StringSchema.prototype;
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":{"toplevel":true}}: code
+
+```
+export function string_create(){return new StringSchema}export class StringSchema extends BaseSchema{matches(e,t){let s=!1,a,n;return t&&("object"==typeof t?({excludeEmptyString:s=!1,message:a,name:n}=t):a=t),this.test({name:n||"matches",message:a||string.matches,params:{regex:e},test:t=>isAbsent(t)||t===""&&s||t.search(e)!==-1})}}string_create.prototype=StringSchema.prototype;
+```

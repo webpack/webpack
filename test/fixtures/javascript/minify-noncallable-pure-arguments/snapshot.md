@@ -76,3 +76,15 @@ Program[0,150] sourceType="module"
 });
 
 ```
+
+## prints {"mode":"minify","compress":{"unused":false},"mangle":{"toplevel":true}}: code
+
+```
+[]({d(){if(a){var r=[];try{for(r[c];;);}catch{}}}});
+```
+
+## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":true}}: code
+
+```
+[]({d(){if(a){var r=[];try{for(r[c];;);}catch{}}}});
+```

@@ -117,3 +117,9 @@ var v = [ 0, 1, NaN, Infinity, null, undefined, true, false, "", "foo", /foo/ ];
         });
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020}: code
+
+```
+var v=[0,1,NaN,1/0,null,void 0,!0,!1,``,`foo`,/foo/];v.forEach(function(x){v.forEach(function(y){console.log(+(x*y),+(x/y),+(x%y),-(x*y),-(x/y),-(x%y))})});
+```

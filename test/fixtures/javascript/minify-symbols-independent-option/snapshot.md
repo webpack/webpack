@@ -71,3 +71,15 @@ console.log(call((value) => value));
 console.log(typeof Symbol("unshadowed"));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"unsafe_symbols":true},"mangle":false}: code
+
+```
+function call(Symbol){return Symbol("shadowed")}console.log(call(value=>value));console.log(typeof Symbol());
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false}: code
+
+```
+function call(Symbol){return Symbol("shadowed")}console.log(call(value=>value));console.log(typeof Symbol("unshadowed"));
+```

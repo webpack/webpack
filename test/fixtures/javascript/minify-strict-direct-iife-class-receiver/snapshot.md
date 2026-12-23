@@ -68,3 +68,15 @@ var result=function(){"use strict";class C{static value=this}return C.value===C}
 var result=(function(){"use strict";class C{static value=this}return C.value===C})();console.log(result);
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":10},"mangle":false,"module":false}: code
+
+```
+var result=function(){"use strict";class C{static value=this}return C.value===C}();console.log(result);
+```
+
+## prints {"mode":"minify","compress":{"passes":10},"mangle":true,"module":false}: code
+
+```
+var result=function(){"use strict";class s{static value=this}return s.value===s}();console.log(result);
+```

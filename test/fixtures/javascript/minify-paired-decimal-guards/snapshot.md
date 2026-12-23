@@ -178,3 +178,9 @@ try {
 } finally { Object.defineProperty(Number.prototype, 'toFixed', descriptor); }
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+function same(expected,actual){console.log(expected===actual)}same(`00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000`,`0`.repeat(260)),same(`"`.repeat(30),`"`.repeat(30));const descriptor=Object.getOwnPropertyDescriptor(Number.prototype,`toFixed`);try{Object.defineProperty(Number.prototype,"toFixed",{configurable:!0,get:function(){return console.log(`get`),function(digits){console.log(`call`,Number(this),digits);return`replacement`}}}),same(`1.00000000000000000`,1..toFixed(17))}finally{Object.defineProperty(Number.prototype,"toFixed",descriptor)}
+```

@@ -1,5 +1,6 @@
 "use strict";
 
+const { gzipSync } = require("zlib");
 const {
 	SourceProcessor,
 	parser,
@@ -332,6 +333,9 @@ const DEFAULT_SETS = 2;
 const FIXTURES_PER_BLOCK = 4000;
 const MAP_RELATION = "source map";
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
+// Bun and Deno build zlib differently, so the same bytes compress otherwise.
+const WEIGHS_GZIP =
+	process.versions.bun === undefined && process.versions.deno === undefined;
 
 /**
  * @returns {import("./fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
@@ -365,6 +369,7 @@ const describeFixtures = () => {
 				source,
 				options,
 				behavior,
+				gzipLimits,
 				around,
 				parses,
 				expected
@@ -469,6 +474,12 @@ const describeFixtures = () => {
 							]);
 							// A kept tree owes the print its source has.
 							expect(print.kept).toBe(print.direct);
+							const limit = gzipLimits.get(one);
+							if (limit !== undefined && WEIGHS_GZIP) {
+								expect(gzipSync(code, { level: 9 }).length).toBeLessThanOrEqual(
+									limit
+								);
+							}
 						}
 					);
 

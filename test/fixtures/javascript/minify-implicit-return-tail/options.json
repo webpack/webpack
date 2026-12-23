@@ -11,5 +11,39 @@
 		"mangle": false,
 		"mode": "minify",
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"if_return": true
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": true
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": false,
+			"if_return": true
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"conditionals": true,
+			"if_return": false
+		},
+		"mangle": false
 	}
 ]

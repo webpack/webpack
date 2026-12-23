@@ -7,5 +7,38 @@
 		},
 		"mangle": true,
 		"ecma": 2020
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"dead_code": false
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"deadCode": false
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"switches": false
+		},
+		"mangle": false
 	}
 ]

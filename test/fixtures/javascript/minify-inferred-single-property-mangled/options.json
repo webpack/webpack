@@ -35,5 +35,28 @@
 		"module": false,
 		"behavior": true,
 		"ecma": 2020
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"hoist_props": true,
+			"reduce_vars": true,
+			"toplevel": true,
+			"unused": true
+		},
+		"mangle": {
+			"properties": {
+				"builtins": true,
+				"regex": {
+					"regexp": "^_value$"
+				},
+				"debug": "-x"
+			}
+		},
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
 	}
 ]

@@ -17,5 +17,21 @@
     "module": true,
     "ecma": 2020,
     "mode": "minify"
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true
+    },
+    "mangle": false,
+    "maxGzip": 184
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true
+    },
+    "mangle": true,
+    "maxGzip": 184
   }
 ]

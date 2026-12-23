@@ -8,5 +8,22 @@
     "mangle": false,
     "mode": "minify",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "unsafe_symbols": true
+    },
+    "mangle": false,
+    "behavior": true,
+    "maxGzip": 102
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false
+    },
+    "mangle": false
   }
 ]

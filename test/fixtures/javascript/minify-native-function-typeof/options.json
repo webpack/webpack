@@ -8,6 +8,38 @@
     "module": false,
     "ecma": 2020,
     "mode": "minify",
-    "behavior": true
+    "behavior": true,
+    "maxGzip": 689
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "evaluate": false,
+      "ecma": 2020
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "ecma": 2020
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pristineGlobals": false,
+      "ecma": 2020
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "builtins_ecma": 5
+    },
+    "mangle": false
   }
 ]

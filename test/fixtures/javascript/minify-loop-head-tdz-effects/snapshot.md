@@ -552,3 +552,15 @@ async function keptAwait() {
 console.log(events.join(","));
 
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020,"dead_code":false},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+var events=[];function mark(e,n){return events.push(e),n}function check(e,n){try{n(),events.push(e+`:done`)}catch(n){events.push(e+`:`+n.name)}}check(`of`,function(){for(let e of(e=mark(`of-value`,1),mark(`of-tail`,[])))mark(`of-body`,0)}),check(`in`,function(){for(const e in e=mark(`in-value`,2),mark(`in-tail`,{}))mark(`in-body`,0)}),check(`value-throws`,function(){for(let e of(e=function(){events.push(`value-throws`);throw{name:`value-error`}}(),[]))mark(`throw-body`,0)}),check(`var`,function(){for(var e of(e=mark(`var-value`,3),[4]))mark(`var-body:`+e,0);events.push(`var-after:`+e)}),check(`different`,function(){var e;for(let n of(e=mark(`different-value`,5),[6]))mark(`different-body:`+n,0);events.push(`different-after:`+e)}),check(`prefix`,function(){for(let e of(mark(`prefix`,0),e=1,mark(`prefix-tail`,[])))mark(`prefix-body`,0)}),check(`compound`,function(){for(let e of(e+=mark(`compound-value`,1),[]))mark(`compound-body`,0)}),check(`pattern`,function(){for(let[e]of(e=mark(`pattern-value`,1),[[2]]))mark(`pattern-body`,0)}),check(`block`,function(){try{for(let n of(n=mark(`block-value`,1),[]))var e}catch(e){events.push(`block-inner:`+e.name)}events.push(`retained:`+e)});function keptComment(){for(let e of(e=1,[]))/*! keep this loop body */missing()}async function keptAwait(){for await(let e of(e=1,[]))missing()}console.log(events.join(`,`));
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020,"loops":false},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+var events=[];function mark(e,n){return events.push(e),n}function check(e,n){try{n(),events.push(e+`:done`)}catch(n){events.push(e+`:`+n.name)}}check(`of`,function(){for(let e of(e=mark(`of-value`,1),mark(`of-tail`,[])))mark(`of-body`,0)}),check(`in`,function(){for(const e in e=mark(`in-value`,2),mark(`in-tail`,{}))mark(`in-body`,0)}),check(`value-throws`,function(){for(let e of(e=function(){events.push(`value-throws`);throw{name:`value-error`}}(),[]))mark(`throw-body`,0)}),check(`var`,function(){for(var e of(e=mark(`var-value`,3),[4]))mark(`var-body:`+e,0);events.push(`var-after:`+e)}),check(`different`,function(){var e;for(let n of(e=mark(`different-value`,5),[6]))mark(`different-body:`+n,0);events.push(`different-after:`+e)}),check(`prefix`,function(){for(let e of(mark(`prefix`,0),e=1,mark(`prefix-tail`,[])))mark(`prefix-body`,0)}),check(`compound`,function(){for(let e of(e+=mark(`compound-value`,1),[]))mark(`compound-body`,0)}),check(`pattern`,function(){for(let[e]of(e=mark(`pattern-value`,1),[[2]]))mark(`pattern-body`,0)}),check(`block`,function(){try{for(let n of(n=mark(`block-value`,1),[]))var e}catch(e){events.push(`block-inner:`+e.name)}events.push(`retained:`+e)});function keptComment(){for(let e of(e=1,[]))/*! keep this loop body */missing()}async function keptAwait(){for await(let e of(e=1,[]))missing()}console.log(events.join(`,`));
+```

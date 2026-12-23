@@ -359,3 +359,21 @@ const capturedReceiver = {
 console.log(capturedReceiver.read());
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"hoist_props":true,"properties":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true,"hoist_funs":false},"mangle":false,"module":false}: code
+
+```
+console.log({value:"variable receiver",read:function(){return this.value}}.read()),console.log({value:"direct receiver",read:function(){return this.value}}.read()),console.log({value:"shorthand receiver",read:function(){return this.value}}.read());function readExplicit(){return this.value}console.log({value:"explicit receiver",read:readExplicit}.read()),console.log({value:"direct identifier receiver",read:readExplicit}.read()),console.log({value:"parameter receiver",read:function(value=this.value){return value}}.read()),console.log({value:"direct parameter receiver",read:function(value=this.value){return value}}.read()),console.log({value:"captured receiver",read:function(){return this.value}}.read());
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"hoist_props":true,"properties":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true,"sequences":false},"mangle":false,"module":false}: code
+
+```
+console.log({value:"variable receiver",read:function(){return this.value}}.read());console.log({value:"direct receiver",read:function(){return this.value}}.read());console.log({value:"shorthand receiver",read:function(){return this.value}}.read());function readExplicit(){return this.value}console.log({value:"explicit receiver",read:readExplicit}.read());console.log({value:"direct identifier receiver",read:readExplicit}.read());console.log({value:"parameter receiver",read:function(value=this.value){return value}}.read());console.log({value:"direct parameter receiver",read:function(value=this.value){return value}}.read());console.log({value:"captured receiver",read:function(){return this.value}}.read());
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"hoist_props":true,"properties":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true,"inline":false},"mangle":false,"module":false}: code
+
+```
+console.log({value:"variable receiver",read:function(){return this.value}}.read()),console.log({value:"direct receiver",read:function(){return this.value}}.read());function read(){return this.value}console.log({value:"shorthand receiver",read:read}.read());function readExplicit(){return this.value}console.log({value:"explicit receiver",read:readExplicit}.read()),console.log({value:"direct identifier receiver",read:readExplicit}.read()),console.log({value:"parameter receiver",read:function(value=this.value){return value}}.read()),console.log({value:"direct parameter receiver",read:function(value=this.value){return value}}.read()),console.log({value:"captured receiver",read:function(){return(()=>this.value)()}}.read());
+```

@@ -279,3 +279,9 @@ function pinned(value) { return function(arg) { return eval('value') + arg; }; }
 console.log(pinned(5)(6));
 
 ```
+
+## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
+
+```
+function record(n){return{live:function(r){return n+r},dead:function(r){return r}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(r){return function(n){return r+n}}}console.log(nested(99)(1)(2));function structural(n){var r,e=n;r=function(){return 7+e};return r}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
+```

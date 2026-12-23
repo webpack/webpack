@@ -34,5 +34,23 @@
     "format": {
       "templateLiteral": false
     }
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": false,
+    "ecma": 2020,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": true,
+    "ecma": 2020,
+    "behavior": true
   }
 ]

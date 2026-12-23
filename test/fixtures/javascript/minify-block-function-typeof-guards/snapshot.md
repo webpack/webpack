@@ -207,3 +207,9 @@ function defaults(value = typeof hidden) { function hidden() {} return value; }
 console.log(defaults());
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+console.log(typeof outside);for(let o=0;o<1;o++){if(`function`==typeof outside)break;function outside(){}}console.log(typeof outside);{function changed(){}changed=1,console.log(`function`==typeof changed)}{function evaluated(){}eval(`evaluated = 1`),console.log(`function`==typeof evaluated)}{function outer(){}try{{`function`==typeof e&&console.log(`wrong`);let e}}catch(n){console.log(n.name)}}function defaults(o=typeof hidden){return o}console.log(defaults());
+```

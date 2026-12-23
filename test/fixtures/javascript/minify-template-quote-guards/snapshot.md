@@ -74,3 +74,35 @@ const escaped = "slash\\ newline\n nul\0end";
 console.log(plain, tick, interpolation, quotes, escaped);
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020,"format":{}}: code
+
+```
+const plain=`plain`,tick="back`tick",interpolation="${literal}",quotes="both ' and \" quotes",escaped=`slash\\ newline\n nul\0end`;console.log(plain,tick,"${literal}",quotes,escaped);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020,"format":{"templateLiteral":false}}: code
+
+```
+const plain="plain",tick="back`tick",interpolation="${literal}",quotes="both ' and \" quotes",escaped="slash\\ newline\n nul\0end";console.log(plain,tick,"${literal}",quotes,escaped);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020,"format":{"quoteStyle":1}}: code
+
+```
+const plain='plain',tick='back`tick',interpolation='${literal}',quotes='both \' and " quotes',escaped='slash\\ newline\n nul\0end';console.log(plain,tick,'${literal}',quotes,escaped);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020,"format":{"semicolons":false}}: code
+
+```
+const plain="plain",tick="back`tick",interpolation="${literal}",quotes="both ' and \" quotes",escaped="slash\\ newline\n nul\0end"
+console.log(plain,tick,"${literal}",quotes,escaped)
+
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"ecma":2020,"format":{"asciiOnly":true,"inlineScript":true}}: code
+
+```
+const plain=`plain`,tick="back`tick",interpolation="${literal}",quotes="both ' and \" quotes",escaped=`slash\\ newline\n nul\0end`;console.log(plain,tick,"${literal}",quotes,escaped);
+```

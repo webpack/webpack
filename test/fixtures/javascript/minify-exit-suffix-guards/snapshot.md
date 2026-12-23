@@ -216,3 +216,27 @@ console.log(local(0,1,2),local(1,0,2),boolean(0,1,2),boolean(1,0,2),globalChain(
 try { abrupt(0,0,3); } catch(error) { console.log(error); }
 
 ```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+function local(a,b,c){return a?a:b||c}function boolean(a,b,c){return!!a&&!b&&c}function abrupt(a,b,c){throw a?a:b?b:c}var a=0,b=1,c=2;function globalChain(){return a?a:b||c}function middleElse(){return a?a:(c=b||0,c)}console.log(local(0,1,2),local(1,0,2),boolean(0,1,2),boolean(1,0,2),globalChain(),middleElse());try{abrupt(0,0,3)}catch(error){console.log(error)}
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020,"if_return":false},"mangle":false,"ecma":2020}: code
+
+```
+function local(a,b,c){return a?a:b||c}function boolean(a,b,c){return!!a&&!b&&c}function abrupt(a,b,c){throw a?a:b?b:c}var a=0,b=1,c=2;function globalChain(){return a?a:b||c}function middleElse(){return a?a:(c=b||0,c)}console.log(local(0,1,2),local(1,0,2),boolean(0,1,2),boolean(1,0,2),globalChain(),middleElse());try{abrupt(0,0,3)}catch(error){console.log(error)}
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020,"conditionals":false},"mangle":false,"ecma":2020}: code
+
+```
+function local(a,b,c){if(a)return a;if(b)return b;return c}function boolean(a,b,c){if(!a||b)return!1;return c}function abrupt(a,b,c){if(a)throw a;if(b)throw b;throw c}var a=0,b=1,c=2;function globalChain(){if(a)return a;if(b)return b;return c}function middleElse(){if(a)return a;if(b)c=b;else c=0;return c}console.log(local(0,1,2),local(1,0,2),boolean(0,1,2),boolean(1,0,2),globalChain(),middleElse());try{abrupt(0,0,3)}catch(error){console.log(error)}
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020,"sequences":false},"mangle":false,"ecma":2020}: code
+
+```
+function local(a,b,c){return a?a:b||c}function boolean(a,b,c){return!!a&&!b&&c}function abrupt(a,b,c){throw a?a:b?b:c}var a=0,b=1,c=2;function globalChain(){return a?a:b||c}function middleElse(){return a?a:(c=b||0,c)}console.log(local(0,1,2),local(1,0,2),boolean(0,1,2),boolean(1,0,2),globalChain(),middleElse());try{abrupt(0,0,3)}catch(error){console.log(error)}
+```

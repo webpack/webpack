@@ -7,6 +7,19 @@
 		"mangle": true,
 		"module": true,
 		"ecma": 2020,
-		"mode": "minify"
+		"mode": "minify",
+		"maxGzip": 255
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"passes": 10
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"maxGzip": 255
 	}
 ]

@@ -1,6 +1,52 @@
 [
- {"compress":{"defaults":false,"conditionals":true,"if_return":true},"mangle":false,"mode":"minify","behavior":true},
- {"compress":{"toplevel":true},"mangle":true,"mode":"minify","behavior":true},
- {"compress":{"defaults":false,"if_return":true},"mangle":false,"mode":"minify","behavior":true},
- {"compress":{"defaults":false,"conditionals":true,"if_return":false},"mangle":false,"mode":"minify","behavior":true}
+ {
+  "compress": {
+   "defaults": false,
+   "conditionals": true,
+   "if_return": true
+  },
+  "mangle": false,
+  "mode": "minify",
+  "behavior": true
+ },
+ {
+  "compress": {
+   "toplevel": true
+  },
+  "mangle": true,
+  "mode": "minify",
+  "behavior": true
+ },
+ {
+  "compress": {
+   "defaults": false,
+   "if_return": true
+  },
+  "mangle": false,
+  "mode": "minify",
+  "behavior": true
+ },
+ {
+  "compress": {
+   "defaults": false,
+   "conditionals": true,
+   "if_return": false
+  },
+  "mangle": false,
+  "mode": "minify",
+  "behavior": true
+ },
+ {
+  "mode": "minify",
+  "compress": {
+   "defaults": false,
+   "conditionals": true,
+   "if_return": true
+  },
+  "mangle": false,
+  "format": {
+   "comments": "all"
+  },
+  "behavior": true
+ }
 ]

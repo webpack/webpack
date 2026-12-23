@@ -6,7 +6,8 @@
     },
     "mangle": true,
     "ecma": 2020,
-    "mode": "minify"
+    "mode": "minify",
+    "maxGzip": 94
   },
   {
     "compress": {

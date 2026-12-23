@@ -175,3 +175,9 @@ var pair = cached('retained');
 console.log(pair[0]('A'), pair[1]('B'));
 
 ```
+
+## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
+
+```
+function make(o){return function(e){return console.log(o),e}}var first=make(`first`),second=make(`second`);console.log(first(`L`),first(`R`),second(`S`));function cached(o){var e=function(e){return console.log(o),e};return[e,e]}var pair=cached(`retained`);console.log(pair[0](`A`),pair[1](`B`));
+```

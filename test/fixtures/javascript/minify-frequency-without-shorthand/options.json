@@ -14,5 +14,17 @@
     "module": true,
     "sourceType": "module",
     "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "toplevel": true
+    },
+    "mangle": {
+      "reserved": [
+        "$"
+      ]
+    },
+    "maxGzip": 153
   }
 ]

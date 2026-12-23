@@ -12,6 +12,52 @@
     },
     "mangle": false,
     "module": false,
+    "behavior": true,
+    "maxGzip": 180
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "hoist_props": true,
+      "properties": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true,
+      "hoist_funs": false
+    },
+    "mangle": false,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "hoist_props": true,
+      "properties": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true,
+      "sequences": false
+    },
+    "mangle": false,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "hoist_props": true,
+      "properties": true,
+      "reduce_funcs": false,
+      "reduce_vars": false,
+      "toplevel": true,
+      "inline": false
+    },
+    "mangle": false,
+    "module": false,
     "behavior": true
   }
 ]

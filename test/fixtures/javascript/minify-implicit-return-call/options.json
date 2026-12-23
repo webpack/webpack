@@ -1,3 +1,15 @@
 [
- {"compress":{"defaults":false,"conditionals":true,"if_return":true,"inline":true,"unsafe":false,"unused":true},"mangle":{},"mode":"minify","behavior":true}
+ {
+  "compress": {
+   "defaults": false,
+   "conditionals": true,
+   "if_return": true,
+   "inline": true,
+   "unsafe": false,
+   "unused": true
+  },
+  "mangle": {},
+  "mode": "minify",
+  "behavior": true
+ }
 ]

@@ -129,3 +129,9 @@ try { new Symbol("constructor"); } catch (error) { console.log(error.name); }
 console.log(typeof Symbol("first", console.log("extra")));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"unsafe_symbols":true},"mangle":false}: code
+
+```
+function called(Symbol){return Symbol("shadowed")}console.log(called(value=>value));const value={toString:()=>(console.log("convert"),"name")};console.log(typeof Symbol(value));try{new Symbol("constructor")}catch(error){console.log(error.name)}console.log(typeof Symbol("first",console.log("extra")));
+```

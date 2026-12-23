@@ -14,7 +14,8 @@
     },
     "mangle": false,
     "mode": "minify",
-    "behavior": true
+    "behavior": true,
+    "maxGzip": 145
   },
   {
     "compress": {
@@ -32,6 +33,7 @@
     },
     "mangle": false,
     "mode": "minify",
-    "behavior": true
+    "behavior": true,
+    "maxGzip": 145
   }
 ]

@@ -8,6 +8,7 @@
 		"mangle": true,
 		"module": false,
 		"ecma": 2020,
-		"behavior": true
+		"behavior": true,
+		"maxGzip": 259
 	}
 ]

@@ -147,3 +147,33 @@ function f3(x) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":false}: code
+
+```
+function f1(){var not_used=sideeffect(),x=g1+g2;var y=x/4,z="Bar"+y;switch(z){case 0:return g9}}function f2(){var x=g1+g2,not_used=sideeffect();var y=x/4;var z="Bar"+y;switch(z){case 0:return g9}}function f3(x){switch(x){case 1:var a=3-x;return a}}
+```
+
+## prints {"mode":"minify","compress":{"defaults":false},"mangle":false}: code
+
+```
+function f1(){sideeffect();if("Bar"+(g1+g2)/4===0)return g9}function f2(){var x=g1+g2;sideeffect();if("Bar"+x/4===0)return g9}function f3(x){if(x===1)return 3-x}
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code
+
+```
+function f1(){sideeffect();switch("Bar"+(g1+g2)/4){case 0:return g9}}function f2(){var x=g1+g2;sideeffect();switch("Bar"+x/4){case 0:return g9}}function f3(x){switch(x){case 1:return 3-x}}
+```
+
+## prints {"mode":"minify","compress":{"deadCode":false},"mangle":false}: code
+
+```
+function f1(){sideeffect();switch("Bar"+(g1+g2)/4){case 0:return g9}}function f2(){var x=g1+g2;sideeffect();switch("Bar"+x/4){case 0:return g9}}function f3(x){switch(x){case 1:return 3-x}}
+```
+
+## prints {"mode":"minify","compress":{"switches":false},"mangle":false}: code
+
+```
+function f1(){sideeffect();if("Bar"+(g1+g2)/4===0)return g9}function f2(){var x=g1+g2;sideeffect();if("Bar"+x/4===0)return g9}function f3(x){if(x===1)return 3-x}
+```
