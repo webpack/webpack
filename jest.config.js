@@ -8,6 +8,9 @@ const coverage = process.argv.some((arg) =>
 	/^--(coverage|collectCoverage|collect-coverage)(=true)?$/.test(arg)
 );
 
+// old Node.js versions run Jest 27, which warns about options it doesn't know
+const jestMajor = Number.parseInt(require("jest/package.json").version, 10);
+
 /** @type {Config} */
 const config = {
 	testTimeout: coverage ? 90000 : 30000,
@@ -15,7 +18,9 @@ const config = {
 	// Jest runs modules in a `vm` context, where V8 looks a global up slowly each
 	// time it is named; as a parameter of the module's wrapper it costs nothing.
 	// A module declaring one at its top level breaks, as `css-tree` does `String`.
-	sandboxInjectedGlobals: ["Array", "JSON", "Map", "Math", "Object", "RegExp"],
+	...(jestMajor >= 28 && {
+		sandboxInjectedGlobals: ["Array", "JSON", "Map", "Math", "Object", "RegExp"]
+	}),
 	prettierPath: require.resolve("prettier-2"),
 	globalSetup: "<rootDir>/test/harness/globalSetup.js",
 	globalTeardown: "<rootDir>/test/harness/globalTeardown.js",
