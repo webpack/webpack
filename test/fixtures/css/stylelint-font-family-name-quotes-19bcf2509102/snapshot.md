@@ -41,7 +41,7 @@ Stylesheet[0,101]
 a {
   font-family:
     -apple-system,
-    Hawaii 5-0,
+    Hawaii 5 -0,
     "BlinkMacSystemFont",
     Segoe UI,
     "Roboto",
