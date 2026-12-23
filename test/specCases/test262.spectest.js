@@ -426,6 +426,7 @@ for (const { reason, tests } of MINIFIED_FAILURES) {
  * @typedef {object} CaseBuild
  * @property {Stats} stats the build's stats
  * @property {Map<string, string | Buffer>} assets what the minimizer was given, by asset name
+ * @property {Pick<Stats["compilation"], "errors" | "warnings">} beforeMinify the errors and warnings before the minimizer ran, which are webpack's own
  */
 
 // Each mode the suite builds with, and the bundles of it that run. Production
@@ -447,6 +448,7 @@ const compile = async (entry, scenario, options = {}) =>
 		const {
 			exportsPresence = false,
 			onMinifierInput,
+			onBeforeMinify,
 			...webpackOptions
 		} = options;
 		const compiler = webpack({
@@ -552,6 +554,25 @@ const compile = async (entry, scenario, options = {}) =>
 									: [])
 							]
 			},
+			plugins: [
+				(compiler) => {
+					compiler.hooks.thisCompilation.tap("Test262", (compilation) => {
+						compilation.hooks.processAssets.tap(
+							{
+								name: "Test262",
+								stage:
+									webpack.Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE - 1
+							},
+							() => {
+								onBeforeMinify({
+									errors: [...compilation.errors],
+									warnings: [...compilation.warnings]
+								});
+							}
+						);
+					});
+				}
+			],
 			externals: [
 				({ context, request }, callback) => {
 					// Ignore empty string in dynamic `import`
@@ -859,6 +880,23 @@ const getOutputPath = (directory, name) =>
 		path.basename(name, path.extname(name))
 	);
 
+// The one build kept, for the bundles of a case that share it.
+/** @type {{ key: string | undefined, path: string, result: Promise<CaseBuild> | undefined }} */
+const lastBuild = { key: undefined, path: "", result: undefined };
+
+/**
+ * Drops the kept build and its output, however many of its bundles ran.
+ * @returns {void}
+ */
+const freeLastBuild = () => {
+	if (lastBuild.key === undefined) return;
+	if (!needDebug) {
+		outputFileSystem.rmSync(lastBuild.path, { recursive: true, force: true });
+	}
+	lastBuild.key = undefined;
+	lastBuild.result = undefined;
+};
+
 describe("test262", () => {
 	for (const { mode, bundles } of MODES) {
 		describe(mode, () => {
@@ -931,31 +969,41 @@ describe("test262", () => {
 						(meta.negative && meta.negative.phase === "resolution") ||
 						linkErrorsAtBuildTime.has(name);
 
-					/** @type {{ current: Promise<CaseBuild> | undefined }} */
-					const building = { current: undefined };
+					const buildKey = `${mode} ${name} ${scenario}`;
 
 					/**
 					 * Builds the case once for every bundle of it that runs.
 					 * @returns {Promise<CaseBuild>} the build
 					 */
 					const build = () => {
-						if (building.current === undefined) {
-							/** @type {Map<string, string | Buffer>} */
-							const assets = new Map();
-							building.current = compile(testFile, scenario, {
-								mode,
-								...(mode === "production" && {
-									onMinifierInput: (input) => {
-										for (const asset of Object.keys(input)) {
-											assets.set(asset, input[asset]);
-										}
+						if (lastBuild.key === buildKey) return lastBuild.result;
+						freeLastBuild();
+						/** @type {Map<string, string | Buffer>} */
+						const assets = new Map();
+						/** @type {CaseBuild["beforeMinify"] | undefined} */
+						let beforeMinify;
+						lastBuild.key = buildKey;
+						lastBuild.path = buildPath;
+						lastBuild.result = compile(testFile, scenario, {
+							mode,
+							...(mode === "production" && {
+								onMinifierInput: (input) => {
+									for (const asset of Object.keys(input)) {
+										assets.set(asset, input[asset]);
 									}
-								}),
-								...(isLinkErrorTest && { exportsPresence: "error" }),
-								output: { path: buildPath, filename: "main.js" }
-							}).then((stats) => ({ stats, assets }));
-						}
-						return building.current;
+								}
+							}),
+							onBeforeMinify: (diagnostics) => {
+								beforeMinify = diagnostics;
+							},
+							...(isLinkErrorTest && { exportsPresence: "error" }),
+							output: { path: buildPath, filename: "main.js" }
+						}).then((stats) => ({
+							stats,
+							assets,
+							beforeMinify: beforeMinify || stats.compilation
+						}));
+						return lastBuild.result;
 					};
 
 					for (const { label, minify } of bundlesToRun) {
@@ -972,7 +1020,7 @@ describe("test262", () => {
 								);
 							}
 
-							const { stats, assets } = await build();
+							const { stats, assets, beforeMinify } = await build();
 							if (isUnminified) {
 								for (const { name: asset } of stats.compilation.getAssets()) {
 									const file = path.resolve(outputPath, asset);
@@ -993,7 +1041,7 @@ describe("test262", () => {
 							if (isLinkErrorTest) {
 								// The bundle must not run: linking failed, so the body these
 								// tests guard against evaluation was never reached.
-								if (stats.compilation.errors.length === 0) {
+								if (beforeMinify.errors.length === 0) {
 									throw new Error(
 										`Error in test file "${outputFile}" ("${testFile}"), expected a link error`
 									);
@@ -1148,7 +1196,9 @@ describe("test262", () => {
 								return;
 							}
 
-							const { warnings, errors } = stats.compilation;
+							const { warnings, errors } = isUnminified
+								? beforeMinify
+								: stats.compilation;
 
 							// webpack reports the parse error, or the engine throws it loading the
 							// bundle; a bundle that runs into the test's unreachable call is not one.
@@ -1245,14 +1295,13 @@ describe("test262", () => {
 							}
 						};
 						// A bundle is read only while its case runs, and every one kept
-						// would stay on the heap until the part ends, as would the build.
+						// would stay on the heap until the part ends.
 						const runCaseAndFree = async () => {
 							try {
 								await runCase();
 							} finally {
-								// The bundle as built runs last.
-								if (outputPath === buildPath) building.current = undefined;
-								if (!needDebug) {
+								// The next build frees the one its bundles share.
+								if (isUnminified && !needDebug) {
 									outputFileSystem.rmSync(outputPath, {
 										recursive: true,
 										force: true
