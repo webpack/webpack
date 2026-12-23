@@ -22,6 +22,7 @@ import "./effect-renamed";
 import "./effect-template-import";
 import "./effect-template-array";
 import "./effect-template-sequence";
+import "./effect-template-member";
 import "./effect-template-class";
 import "./pure";
 import { calls } from "./state";
@@ -56,6 +57,7 @@ it("should run what destructuring and switch cases evaluate", () => {
 		"converted",
 		"converted",
 		"converted",
+		"getter",
 		"class template"
 	]);
 });
