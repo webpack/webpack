@@ -2,15 +2,20 @@
 
 /** @import { Configuration } from "../../../../" */
 
+/** @type {[string, string | string[]][]} */
+const entries = [
+	["web", "./imported.js"],
+	["web", "./declared.js"],
+	["web", "./browser.js"],
+	["web", ["./first.js", "./second.js"]],
+	["node", "./node.js"],
+	["async-node", "./node.js"]
+];
+
 /** @type {Configuration[]} */
-module.exports = [
-	"./imported.js",
-	"./declared.js",
-	"./browser.js",
-	["./first.js", "./second.js"]
-].map((entry, index) => ({
+module.exports = entries.map(([target, entry], index) => ({
 	mode: "production",
-	target: "web",
+	target,
 	entry,
 	output: {
 		chunkFilename: `${index}.[id].js`
