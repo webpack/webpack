@@ -35,6 +35,8 @@ const count = 1;
 const converted = `${count} ${described} ${[key, [count]]} ${undefined} ${() => call}`;
 const chosen = `${typeof call} ${call ? key : count} ${Math.PI} ${!call} ${null}`;
 const joined = `${key || count} ${[, key]}`;
+const aliased = settings;
+const picked = `${aliased} ${false && call} ${call && key} ${key || call} ${false ? call : 1} ${true ? 1 : call}`;
 const negated = `${-count} ${-count}`;
 const tagged = /*#__PURE__*/ call`${call}`;
 const { ["max"]: maximum } = Math;
