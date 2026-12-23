@@ -581,7 +581,7 @@ yarn test:basic --testPathPatterns="ConfigTestCases" --testNamePattern="css basi
 
 ## Documentation links
 
-Run `yarn lint:docs-links` with Node.js 24.5 or later to check maintained Markdown at the root and under `docs/`, `tooling/`, and example READMEs. Pass file names to narrow the check, for example `yarn lint:docs-links README.md docs/syntax.md`. Generated changelogs, example templates, changesets, and test fixtures are excluded from the default scan.
+Run `yarn lint:docs-links` with Node.js 24.5 or later to check maintained Markdown at the root and under `docs/`, `tooling/`, and example READMEs. Pass file names to narrow the check, for example `yarn lint:docs-links README.md docs/syntax.md`. Generated changelogs, example templates, changesets, and test fixtures are excluded from the default scan. Links to `opencollective.com` are never requested: they fail at random.
 
 The checker collects Markdown links, images, definitions and table links with `webpack.markdown.syntax.SourceProcessor`. It reads embedded HTML attributes with the HTML syntax processor and prints diagnostic excerpts with the Markdown printer. Code and comments are ignored. Relative destinations are checked against the document directory; root-relative paths resolve from the checkout root. Fragments are excluded from HTTP checks; anchor names and non-HTTP schemes are not validated.
 

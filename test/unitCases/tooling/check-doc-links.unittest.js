@@ -11,6 +11,7 @@ const {
 	collectLinks,
 	checkRemote,
 	checkLinks,
+	destinationOf,
 	docFiles,
 	formatFinding,
 	main
@@ -89,6 +90,41 @@ describe("documentation links", () => {
 			);
 		} finally {
 			rimraf.sync(root);
+		}
+	});
+
+	it("skips Open Collective links, but no host that only resembles it", () => {
+		for (const [
+			url,
+			expected
+		] of /** @type {[string, ReturnType<typeof destinationOf>][]} */ ([
+			[
+				"https://opencollective.com/webpack/backer/51/avatar.svg?requireActive=false",
+				{ status: "ok", reason: "skipped host" }
+			],
+			[
+				"//images.opencollective.com/webpack/logo.png",
+				{ status: "ok", reason: "skipped host" }
+			],
+			[
+				"https://notopencollective.com/",
+				{ remote: "https://notopencollective.com/" }
+			],
+			[
+				"https://opencollective.com.example.test/",
+				{ remote: "https://opencollective.com.example.test/" }
+			],
+			[
+				"https://example.test/opencollective.com",
+				{ remote: "https://example.test/opencollective.com" }
+			]
+		])) {
+			expect(
+				destinationOf(
+					{ url, file: "README.md", line: 1, column: 1, source: url },
+					__dirname
+				)
+			).toEqual(expected);
 		}
 	});
 

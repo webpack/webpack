@@ -16,6 +16,8 @@ const { html, markdown } = require("webpack");
 const ROOT = path.resolve(__dirname, "..");
 const HTTP_AGENT = new http.Agent({ proxyEnv: process.env });
 const HTTPS_AGENT = new https.Agent({ proxyEnv: process.env });
+// Its sponsor links answer 404 and 429 at random, so they are never requested
+const SKIPPED_HOST = /(?:^|\.)opencollective\.com$/;
 
 /** @typedef {{ url: string, file: string, line: number, column: number, source: string }} DocLink */
 /** @typedef {{ status: "ok" | "broken" | "unverified", reason: string }} LinkResult */
@@ -251,7 +253,7 @@ const checkRemote = async (destination, timeout = 15000) => {
 /**
  * @param {DocLink} link a document destination
  * @param {string} root the checkout root
- * @returns {{ remote: string } | LinkResult} a normalized HTTP URL, local check, or skipped scheme
+ * @returns {{ remote: string } | LinkResult} a normalized HTTP URL, local check, or skipped scheme or host
  */
 const destinationOf = (link, root) => {
 	const target = link.url;
@@ -261,6 +263,9 @@ const destinationOf = (link, root) => {
 	try {
 		if (target.startsWith("//") || /^https?:/i.test(target)) {
 			const url = new URL(target.startsWith("//") ? `https:${target}` : target);
+			if (SKIPPED_HOST.test(url.hostname)) {
+				return { status: "ok", reason: "skipped host" };
+			}
 			url.hash = "";
 			return { remote: url.href };
 		}
