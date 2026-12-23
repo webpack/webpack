@@ -16,6 +16,10 @@ const { html, markdown } = require("webpack");
 const ROOT = path.resolve(__dirname, "..");
 const HTTP_AGENT = new http.Agent({ proxyEnv: process.env });
 const HTTPS_AGENT = new https.Agent({ proxyEnv: process.env });
+// An Open Collective place, `/webpack/backer/51/avatar.svg`: whoever ranks there
+// now may have no image or site, which a later run finds again.
+const RANKED_PLACE_REGEXP =
+	/^https:\/\/opencollective\.com\/[^/?#]+\/(?:backer|sponsor)\/\d+\/(?:avatar\.svg|website)(?:[?#]|$)/;
 
 /** @typedef {{ url: string, file: string, line: number, column: number, source: string }} DocLink */
 /** @typedef {{ status: "ok" | "broken" | "unverified", reason: string }} LinkResult */
@@ -231,7 +235,12 @@ const checkRemote = async (destination, timeout = 15000) => {
 			}
 			const reason = `HTTP ${response.status}`;
 			if (response.status === 404 || response.status === 410) {
-				return { status: "broken", reason };
+				return {
+					status: RANKED_PLACE_REGEXP.test(destination)
+						? "unverified"
+						: "broken",
+					reason
+				};
 			}
 			return {
 				status:
