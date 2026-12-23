@@ -2,6 +2,6 @@
 
 module.exports = {
 	findBundle(i) {
-		return `./${["default", "strict"][i]}/main.js`;
+		return `./${["default", "strict", "no-cycle"][i]}/main.js`;
 	}
 };
