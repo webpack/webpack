@@ -64,8 +64,13 @@ describe("coverageTransform", () => {
 		const { code } = transform.process(source, filename, options);
 		const cheap = run(code);
 
-		expect(code).not.toMatch(/\(\)\.[sfb]\[/);
-		expect(cheap.exported).toEqual(["one", "one", "zero", "none"]);
+		expect(cheap.exported).toEqual([
+			"one",
+			"one",
+			"zero",
+			"none",
+			"cov_example().s[0]++"
+		]);
 		expect(cheap.exported).toEqual(own.exported);
 		expect(reached(cheap.coverage)).toEqual(reached(own.coverage));
 		expect(cheap.coverage.statementMap).toEqual(own.coverage.statementMap);

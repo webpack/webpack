@@ -11,4 +11,4 @@ const pick = (value, fallback = "none") => {
 function unused() {
 	return 1;
 }
-module.exports = [pick(1), pick(1), pick(0), pick(undefined)];
+module.exports = [pick(1), pick(1), pick(0), pick(undefined), "cov_example().s[0]++"];

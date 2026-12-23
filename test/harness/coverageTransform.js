@@ -21,8 +21,6 @@ const jestRequire = createRequire(require.resolve("@jest/transform"));
 // Holds each instrumented file's hits on the test environment's global.
 const HITS = "__COVERAGE_HITS__";
 
-const COUNTER = /\b(cov_\w+)\(\)\.([sfb])\[(\d+)\](?:\[(\d+)\])?\+\+/g;
-
 /**
  * Turns each counter istanbul writes, a call and an increment of a property
  * two objects deep, into a store of 1 in one array of bytes per file.
@@ -36,7 +34,13 @@ const flattenCounters = (code) => {
 	const name = declared[1];
 	/** @type {string[]} */
 	const counters = [];
-	const flat = code.replace(COUNTER, (_, _name, kind, index, branch) => {
+	// By this file's own name, a hash of its path, so no text of the file that
+	// only looks like a counter changes.
+	const counter = new RegExp(
+		`\\b${name}\\(\\)\\.([sfb])\\[(\\d+)\\](?:\\[(\\d+)\\])?\\+\\+`,
+		"g"
+	);
+	const flat = code.replace(counter, (_, kind, index, branch) => {
 		counters.push(
 			`${kind}.${index}${branch === undefined ? "" : `.${branch}`}`
 		);
