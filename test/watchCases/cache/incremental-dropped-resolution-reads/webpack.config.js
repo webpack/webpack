@@ -13,10 +13,15 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.done.tap("DroppedResolutionReads", ({ compilation }) => {
 				if (!compiler.watchMode || currentWatchStep.step !== "1") return;
-				const aFile = path.join(compiler.context, "a.js");
+				const indexFile = path.join(compiler.context, "index.js");
 				// a build started before the watcher saw `index.js` change still imports `./a`
 				for (const module of compilation.modules) {
-					if (/** @type {NormalModule} */ (module).resource === aFile) return;
+					if (/** @type {NormalModule} */ (module).resource !== indexFile) {
+						continue;
+					}
+					for (const dependency of module.dependencies) {
+						if ("request" in dependency && dependency.request === "./a") return;
+					}
 				}
 				// `index.js` dropped `./a` and `a.js` dropped `./b`: neither is watched
 				const watched = [
