@@ -25,10 +25,11 @@ module.exports = {
 						/** @type {unknown} */ (compilation.fileSystemInfo)
 					);
 				const check = fileSystemInfo._checkSnapshotValidNoCache;
-				fileSystemInfo._checkSnapshotValidNoCache = function counted(...args) {
-					checked++;
-					return check.apply(this, args);
-				};
+				fileSystemInfo._checkSnapshotValidNoCache =
+					function _checkSnapshotValidNoCache(...args) {
+						checked++;
+						return check.apply(this, args);
+					};
 			});
 			compiler.hooks.done.tap("TrustedSnapshots", ({ compilation }) => {
 				if (compiler.watchMode && reusesModuleGraph(compilation)) {

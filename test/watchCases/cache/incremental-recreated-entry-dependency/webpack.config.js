@@ -11,19 +11,22 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			const { EntryPlugin } = compiler.webpack;
-			compiler.hooks.make.tapAsync("RecreatedEntry", (compilation, callback) => {
-				// a new dependency each build, as plugins adding entries in `make` do
-				const dependency = EntryPlugin.createDependency("./extra.js", {
-					name: "extra",
-					filename: "extra.js"
-				});
-				compilation.addEntry(
-					compiler.context,
-					dependency,
-					{ name: "extra", filename: "extra.js" },
-					(error) => callback(error)
-				);
-			});
+			compiler.hooks.make.tapAsync(
+				"RecreatedEntry",
+				(compilation, callback) => {
+					// a new dependency each build, as plugins adding entries in `make` do
+					const dependency = EntryPlugin.createDependency("./extra.js", {
+						name: "extra",
+						filename: "extra.js"
+					});
+					compilation.addEntry(
+						compiler.context,
+						dependency,
+						{ name: "extra", filename: "extra.js" },
+						(error) => callback(error)
+					);
+				}
+			);
 			/** @type {number | undefined} */
 			let issuersSet;
 			compiler.hooks.finishMake.tap("RecreatedEntry", (compilation) => {

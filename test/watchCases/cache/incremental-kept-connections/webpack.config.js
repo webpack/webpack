@@ -23,7 +23,7 @@ module.exports = {
 		(compiler) => {
 			/** @type {number | undefined} */
 			let issuersSet;
-			/** @type {string | undefined} */
+			/** @type {string | null | undefined} */
 			let firstIssuer;
 			compiler.hooks.make.tap("KeptConnections", (compilation) => {
 				const { moduleGraph } = compilation;
