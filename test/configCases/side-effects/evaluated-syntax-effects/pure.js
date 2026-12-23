@@ -28,3 +28,19 @@ const settings = { host: "localhost" };
 export const { host } = settings;
 export const values = ["value"],
 	[value1] = values;
+
+const described = `${settings} ${key}`;
+const Base = class {};
+
+class Child extends Base {
+	later = readLater;
+
+	static own = Child;
+
+	method() {
+		return readLater;
+	}
+}
+
+const readsLater = () => readLater;
+let readLater = 1;

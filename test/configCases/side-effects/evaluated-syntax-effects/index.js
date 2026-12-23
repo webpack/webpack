@@ -14,6 +14,7 @@ import "./effect-iterator";
 import "./effect-switch-case";
 import "./effect-shadowed";
 import "./effect-defer";
+import "./effect-template";
 import "./pure";
 import { calls } from "./state";
 
@@ -38,7 +39,8 @@ it("should run what destructuring and switch cases evaluate", () => {
 		"getter",
 		"getter",
 		"deferred member",
-		"deferred pattern"
+		"deferred pattern",
+		"template"
 	]);
 });
 
@@ -51,6 +53,21 @@ it("should keep a module that throws while evaluating", async () => {
 	).rejects.toThrow(TypeError);
 	await expect(
 		import(/* webpackMode: "eager" */ "./import-throws-early")
+	).rejects.toThrow(ReferenceError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-symbol")
+	).rejects.toThrow(TypeError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-extends")
+	).rejects.toThrow(TypeError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-read-early")
+	).rejects.toThrow(ReferenceError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-typeof-early")
+	).rejects.toThrow(ReferenceError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-class-early")
 	).rejects.toThrow(ReferenceError);
 });
 
