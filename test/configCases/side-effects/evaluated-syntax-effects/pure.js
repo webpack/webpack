@@ -44,3 +44,6 @@ class Child extends Base {
 
 const readsLater = () => readLater;
 let readLater = 1;
+const Named = class Named {
+	static own = Named;
+};

@@ -61,6 +61,12 @@ it("should keep a module that throws while evaluating", async () => {
 		import(/* webpackMode: "eager" */ "./import-throws-refused-pattern")
 	).rejects.toThrow(TypeError);
 	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-own-key")
+	).rejects.toThrow(ReferenceError);
+	await expect(
+		import(/* webpackMode: "eager" */ "./import-throws-unnamed-class")
+	).rejects.toThrow(ReferenceError);
+	await expect(
 		import(/* webpackMode: "eager" */ "./import-throws-symbol")
 	).rejects.toThrow(TypeError);
 	await expect(

@@ -1926,5 +1926,24 @@ describe("JavascriptParser", () => {
 			);
 			expect(constant).toEqual([true, false]);
 		});
+
+		it("knows an early read after a tap read `statementPath`", () => {
+			const parser = new JavascriptParser();
+			/** @type {boolean[]} */
+			const pure = [];
+			parser.hooks.declarator.tap("JavascriptParserTest", (declarator) => {
+				const { range } = /** @type {{ range: [number, number] }} */ (
+					declarator
+				);
+				pure.push(parser.isPure(declarator.init, range[0]));
+				expect(parser.statementPath).toHaveLength(1);
+				pure.push(parser.isPure(declarator.init, range[0]));
+			});
+			parser.parse(
+				fixture("javascript", "javascript-parser-purity-of-an-early-read"),
+				/** @type {ParserState} */ ({})
+			);
+			expect(pure).toEqual([false, false, true, true]);
+		});
 	});
 });
