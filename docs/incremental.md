@@ -53,6 +53,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   export), its context or its resolve options.
 - A module this build built resolved imports, and no entry reaches it any more:
   a changed file stopped importing another changed file.
+- A kept module whose imports this build resolved again, as a file it imports
+  changed or was removed, and no entry reaches it any more.
 
 - No file changed, a changed or removed file isn't a module resource,
   the changed files are unknown, or resolving a request of another module read
