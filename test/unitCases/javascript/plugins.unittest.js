@@ -104,37 +104,50 @@ describe("JavaScript plugins applied with use", () => {
 	it("keeps the global names a script reads off the global object", () => {
 		/**
 		 * @param {string} code a script
-		 * @returns {string[]} what it logs
+		 * @returns {string[][]} the arguments of each call that logs
 		 */
 		const run = (code) => {
-			/** @type {string[]} */
+			/** @type {string[][]} */
 			const logged = [];
-			vm.runInNewContext(code, {
-				console: {
-					/**
-					 * @param {string | number} value what is logged
-					 * @returns {void}
-					 */
-					log: (value) => {
-						logged.push(String(value));
+			const context = vm.createContext(
+				{
+					console: {
+						/**
+						 * @param {(string | number | boolean)[]} values what is logged
+						 * @returns {void}
+						 */
+						log: (...values) => {
+							logged.push(values.map(String));
+						}
 					}
-				}
-			});
+				},
+				// So what follows an `await` logs before this returns.
+				{ microtaskMode: "afterEvaluate" }
+			);
+			// Node.js 10 has no `globalThis`.
+			vm.runInContext("this.globalThis = this", context);
+			vm.runInContext(code, context);
 			return logged;
+		};
+		/**
+		 * @param {string} code a script
+		 * @returns {boolean} whether this Node.js knows its syntax
+		 */
+		const parses = (code) => {
+			try {
+				return new vm.Script(code) !== null;
+			} catch (err) {
+				if (/** @type {Error} */ (err).name !== "SyntaxError") throw err;
+				return false;
+			}
 		};
 		const parts = fixture("javascript", "minify-script-names-read-every-way")
 			.split("// part\n")
 			.slice(1);
 		let ran = 0;
 		for (const part of parts) {
-			/** @type {string[]} */
-			let expected;
-			try {
-				expected = run(part);
-			} catch (_err) {
-				// Newer syntax than this Node.js runs.
-				continue;
-			}
+			if (!parses(part)) continue;
+			const expected = run(part);
 			ran++;
 			for (const compress of [false, {}]) {
 				const { code } = new SourceProcessor()
@@ -153,7 +166,7 @@ describe("JavaScript plugins applied with use", () => {
 				});
 			}
 		}
-		expect(ran).toBeGreaterThan(80);
+		expect(ran).toBeGreaterThan(110);
 	});
 
 	it("leaves a walk and a copy to the source as written", () => {

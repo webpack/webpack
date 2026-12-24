@@ -140,7 +140,7 @@ var firstName = 1;
 function f(i) {
 	return arguments[i].firstName;
 }
-console.log(f(0, this));
+console.log(f(1, this));
 // part
 var firstName = 1;
 function f() {
@@ -362,7 +362,7 @@ var firstName = 1;
 console.log(`${JSON.stringify(this, ["firstName"])}`);
 // part
 var firstName = 1;
-console.log(Object.fromEntries(Object.entries(this)).firstName);
+console.log(Object.entries(this).filter((e) => e[0] === "firstName")[0][1]);
 // part
 var firstName = 1;
 with (this) {
@@ -505,3 +505,139 @@ console.log(read.bind(null, 1)(this), read.bind(null, 1, this)());
 // part
 var firstName = 1;
 console.log(new Object(this).firstName);
+// part
+var firstName = 1;
+var method = "unused";
+Object[method] = function () {};
+console.log(Object.keys(this).includes("firstName"));
+// part
+var firstName = 1;
+var method = "unused";
+Reflect[method] = function () {};
+console.log(Reflect.ownKeys(this).includes("firstName"));
+// part
+var firstName = 1;
+if (!Object.keys) Object.keys = (value) => [value];
+console.log(Object.keys(this).includes("firstName"));
+// part
+var firstName = 1;
+if (!Object.assign) Object.assign = (target) => target;
+console.log(Object.assign({}, this).firstName);
+// part
+var firstName = 1;
+var native = JSON.stringify;
+JSON.stringify = function (value, names) {
+	return native(value, names);
+};
+console.log(JSON.stringify(this, ["firstName"]));
+// part
+var firstName = 1;
+console.log(this.hasOwnProperty("firstName", 0));
+// part
+var firstName = 1;
+console.log(this.hasOwnProperty.call(this, "firstName", 0));
+// part
+var firstName = 1;
+console.log({}.hasOwnProperty.call(this, "firstName", 0, 1));
+// part
+var firstName = 1;
+console.log(this.propertyIsEnumerable("firstName", 0));
+// part
+var firstName = 1;
+console.log(Reflect.get(this, "firstName", 0, 1));
+// part
+var firstName = 1;
+console.log(Reflect.get(this, "firstName", this));
+// part
+var firstName = 1;
+var m = "m";
+var o = {
+	m: function () {
+		return globalThis;
+	}
+};
+console.log(o[m]().firstName);
+// part
+var firstName = 1;
+var k = "k";
+var o = {
+	a: function () {
+		return 0;
+	},
+	[k]: function () {
+		return globalThis;
+	}
+};
+console.log(o["k"]().firstName, o[k]().firstName);
+// part
+var firstName = 1;
+var k = "k";
+var l = "l";
+var o = {};
+o[k] = function () {
+	return 0;
+};
+o[l] = function (value) {
+	return value.firstName;
+};
+console.log(o.l(this));
+// part
+var firstName = 1;
+var k = "k";
+var o = {};
+o[k] = function () {
+	return function () {
+		return 0;
+	};
+};
+function f() {
+	return o.m;
+}
+o.m = function () {
+	return globalThis;
+};
+console.log(f()().firstName);
+// part
+var firstName = 1;
+function f() {
+	return this;
+}
+var c = "call";
+console.log(f[c](null).firstName);
+// part
+var firstName = 1;
+var o = { g: this };
+var q = 1;
+console.log((q ? o : o).g.firstName);
+// part
+var firstName = 1;
+var o = { g: this };
+console.log((o || 0).g.firstName, (0 || o).g.firstName);
+// part
+var firstName = 1;
+var o;
+console.log((o = { g: this }).g.firstName);
+// part
+var firstName = 1;
+var o = { p: 0 };
+console.log((o ? { g: this } : { h: this }).g.firstName);
+// part
+var firstName = 1;
+function f() {
+	return { g: this };
+}
+console.log((f?.()).g.firstName);
+// part
+var firstName = 1;
+async function f() {
+	console.log((await { g: this }).g.firstName);
+}
+f();
+// part
+var firstName = 1;
+var list = [0, 0];
+console.log([...list, this][2].firstName);
+// part
+var firstName = 1;
+var o = { g: 1 };
+console.log((0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (o))))))))))))))).g, this.firstName);
