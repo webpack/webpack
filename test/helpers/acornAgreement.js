@@ -1,9 +1,9 @@
 "use strict";
 
 const acorn = require("acorn");
+const { Parser, WebpackParser } = require("../../lib/javascript/syntax").parser;
 const { INVARIANT_BUDGET, isStackOverflow } = require("./fixture");
 const { estree, plainText } = require("./javascriptParse");
-const { Parser, WebpackParser } = require("../../lib/javascript/syntax").parser;
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { CollectedComment, Options as TokenizerOptions, Token } from "../../lib/javascript/syntax-parser.js" */

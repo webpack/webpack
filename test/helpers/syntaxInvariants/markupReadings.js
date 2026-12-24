@@ -37,15 +37,18 @@ const {
 /** How much of a text a finding shows. */
 const SHOWN = 200;
 
-/** Each callback a tokenizer makes, with what its entries of a token line open with. */
-const CALLBACKS = /** @type {[keyof HtmlTokenCallbacks, string][]} */ ([
+/**
+ * Each callback a tokenizer makes, with what its entries of a token line open with.
+ * @type {[keyof HtmlTokenCallbacks, string][]}
+ */
+const CALLBACKS = [
 	["text", "text["],
 	["comment", "comment["],
 	["openTag", "open["],
 	["closeTag", "close["],
 	["attribute", "attr["],
 	["doctype", "doctype["]
-]);
+];
 
 /** @type {Record<number, string>} */
 const QUOTES = {
@@ -166,12 +169,8 @@ const markupReadings = (source, xml) => {
 	const errorsOf = (options) => {
 		errors = [];
 		const processor = new SourceProcessor().use(compressionPlugin);
-		if (options.mode === undefined) {
-			processor.process(source, { ...options, xml, parseError });
-		} else {
-			processor.process(source, { ...options, xml, parseError });
-		}
-		return errors.join();
+		processor.process(source, { ...options, xml, parseError });
+		return errors.join(",");
 	};
 	same(
 		"entries",

@@ -1674,7 +1674,7 @@ const HIDDEN_RE = /[\u007F-\u00A0\u2028\u2029\u212A\uFEFF]/g;
  * @returns {string} it as JSON holding no hidden character
  */
 const visibleJson = (value) =>
-	String(JSON.stringify(value)).replace(
+	(JSON.stringify(value) || "undefined").replace(
 		HIDDEN_RE,
 		(one) => `\\u${one.charCodeAt(0).toString(16).padStart(4, "0")}`
 	);
@@ -1682,7 +1682,7 @@ const visibleJson = (value) =>
 /**
  * What a fixture's `calls.json` snapshots: each call with what it answers, one
  * a line. A name no module exports as a function throws.
- * @template {{}} M
+ * @template M
  * @param {HelperCalls} calls the calls
  * @param {M[]} modules the modules holding the helpers, the first naming one wins
  * @returns {SnapshotEntry[]} the value to snapshot
@@ -1692,8 +1692,10 @@ const answerCalls = (calls, modules) => {
 	const lines = [];
 	for (const [name, runs] of Object.entries(calls)) {
 		const key = /** @type {keyof M} */ (name);
-		const holder = modules.find((one) => key in one);
-		if (holder === undefined || typeof holder[key] !== "function") {
+		const holder = modules.find((one) =>
+			Object.prototype.hasOwnProperty.call(one, key)
+		);
+		if (!holder || typeof holder[key] !== "function") {
 			throw new Error(`unknown helper "${name}"`);
 		}
 		const helper = /** @type {(...args: JsonValue[]) => JsonValue} */ (
