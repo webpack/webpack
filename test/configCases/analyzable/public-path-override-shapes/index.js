@@ -23,3 +23,12 @@ it("should spell a settled value in a url read against the bundle", () => {
 		`"https://cdn.example.com/settled/shape${".txt"}", import.meta.url)`
 	);
 });
+
+it("should keep the runtime form where the assigned value names no scheme", () => {
+	// A scheme carries no underscore, so `a_b://` is a relative reference: a url
+	// reads it against the bundle, while `.p` as an href reads it against the
+	// document, and no one literal spells both.
+	expect(read("badscheme.mjs")).toContain(
+		'__webpack_require__.p + "shape.txt"'
+	);
+});

@@ -14,7 +14,8 @@ module.exports = {
 		bundle0: "./index.js",
 		empty: "./empty.js",
 		templated: "./templated.js",
-		urldep: "./urldep.js"
+		urldep: "./urldep.js",
+		badscheme: "./badscheme.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	module: {
