@@ -7,7 +7,18 @@
 // them from node builtins. Runs as a jest `setupFiles` entry (in-sandbox, before
 // the framework loads); no-op on Node/Deno where the globals already exist.
 if (typeof URL === "undefined" || typeof setTimeout === "undefined") {
+	const sandboxGlobal =
+		/** @type {typeof globalThis & { [name: string]: RuntimeValue }} */ (
+			globalThis
+		);
+
+	/**
+	 * @param {string} request a builtin
+	 * @param {string[]} names the exports to restore as globals
+	 * @returns {void}
+	 */
 	const restore = (request, names) => {
+		/** @type {{ [name: string]: RuntimeValue }} */
 		let mod;
 		try {
 			mod = require(request);
@@ -15,8 +26,11 @@ if (typeof URL === "undefined" || typeof setTimeout === "undefined") {
 			return;
 		}
 		for (const name of names) {
-			if (typeof globalThis[name] === "undefined" && mod[name] !== undefined) {
-				globalThis[name] = mod[name];
+			if (
+				typeof sandboxGlobal[name] === "undefined" &&
+				mod[name] !== undefined
+			) {
+				sandboxGlobal[name] = mod[name];
 			}
 		}
 	};
@@ -47,8 +61,10 @@ if (typeof URL === "undefined" || typeof setTimeout === "undefined") {
 	// `crypto` is exposed as `webcrypto` by node:crypto.
 	if (typeof globalThis.crypto === "undefined") {
 		try {
-			// eslint-disable-next-line n/prefer-global/crypto
-			globalThis.crypto = require("node:crypto").webcrypto;
+			globalThis.crypto = /** @type {Crypto} */ (
+				// eslint-disable-next-line n/prefer-global/crypto
+				require("node:crypto").webcrypto
+			);
 		} catch (_err) {
 			// no crypto available
 		}

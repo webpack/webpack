@@ -150,7 +150,15 @@ const untypedByFile = {};
 // The `types-coverage-ignore` comments that are malformed or excuse nothing.
 /** @type {string[]} */
 const ignoreProblems = [];
-let excusedCount = 0;
+// How many spots of each kind the comments of the working tree excuse.
+/** @type {Record<Column, number>} */
+const excusedCounts = {
+	any: 0,
+	unknown: 0,
+	object: 0,
+	Function: 0,
+	untyped: 0
+};
 
 // The lines each template literal of several lines spans, by file of the
 // working tree: a comment written inside one is text.
@@ -185,7 +193,10 @@ const withoutExcused = (
 		kindOf
 	);
 	if (isHead) {
-		excusedCount += spots.length - kept.length;
+		const left = new Set(kept);
+		for (const spot of spots) {
+			if (!left.has(spot)) excusedCounts[kindOf(spot)]++;
+		}
 		for (const { line, kind } of unused) {
 			ignoreProblems.push(`${file}:${line} excuses no \`${kind}\`: remove it`);
 		}
@@ -591,23 +602,24 @@ const countCell = (head, baseCount) => {
 
 let report = `Typed lines: **${percent(allTyped, allLines)}** (${allTyped} of ${allLines})\n\n`;
 report += baseCounts
-	? "| Kind | Base | Head | Change |\n| :-- | --: | --: | --: |\n"
-	: "| Kind | Count |\n| :-- | --: |\n";
+	? "| Kind | Base | Head | Change | Excused |\n| :-- | --: | --: | --: | --: |\n"
+	: "| Kind | Count | Excused |\n| :-- | --: | --: |\n";
 for (const column of COLUMNS) {
 	const label = column === "untyped" ? "untyped" : `\`${column}\``;
 	const headTotal = totalOf(headCounts, column);
 	if (baseCounts) {
 		const baseTotal = totalOf(baseCounts, column);
-		report += `| ${label} | ${baseTotal} | ${headTotal} | ${formatChange(headTotal - baseTotal)} |\n`;
+		report += `| ${label} | ${baseTotal} | ${headTotal} | ${formatChange(
+			headTotal - baseTotal
+		)} | ${excusedCounts[column]} |\n`;
 	} else {
-		report += `| ${label} | ${headTotal} |\n`;
+		report += `| ${label} | ${headTotal} | ${excusedCounts[column]} |\n`;
 	}
 }
 report +=
 	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`; `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on, is left out, as is an `unknown` typing a `catch` clause's variable. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
-if (excusedCount > 0) {
-	report += `\n${excusedCount} spot(s) excused by a \`types-coverage-ignore\` comment are left out.\n`;
-}
+report +=
+	"\nExcused counts the spots a `types-coverage-ignore` comment leaves out of the other columns.\n";
 if (base && !baseCountsFile) {
 	report +=
 		"\nThe base's untyped identifiers were not counted, as `--base-counts` was not given.\n";

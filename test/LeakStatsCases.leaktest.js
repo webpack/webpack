@@ -123,8 +123,11 @@ const buildTwice = async (testDirectory, outputDirectory, name) => {
 	/** @type {Tracked[]} */
 	const current = [];
 	// an array, even of one, is a `MultiCompiler`
-	/** @type {Compiler | MultiCompiler} */
-	const compiler = webpack(Array.isArray(options) ? list : list[0]);
+	const compiler = /** @type {Compiler | MultiCompiler} */ (
+		webpack(
+			/** @type {Configuration} */ (Array.isArray(options) ? list : list[0])
+		)
+	);
 	/**
 	 * @param {Compilation} compilation a build's compilation
 	 * @returns {void}

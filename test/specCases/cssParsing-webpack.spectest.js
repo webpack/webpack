@@ -35,7 +35,13 @@ const {
 } = require("../helpers/serializeCssTree");
 const { isInPart } = require("../helpers/testParts");
 
+/** @import { Configuration, InputFileSystem, OutputFileSystem, Stats, StatsError } from "../../" */
+/** @import { UpstreamValue as CorpusValue } from "../helpers/serializeCssTree.js" */
+
 const casesDir = path.resolve(__dirname, "../external/css-parsing-tests");
+/** @typedef {NonNullable<Configuration["mode"]>} Mode */
+
+/** @type {Mode[]} */
 const MODES = ["development", "production"];
 // A graceful webpack error/warning on malformed input is fine; an internal
 // exception leaking through (parser/generator bug) is not.
@@ -47,6 +53,7 @@ const BATCH = 400;
  * @returns {{ id: string, input: string }[]} every input (handles the `stylesheet_bytes` shape)
  */
 const loadCases = () => {
+	/** @type {{ id: string, input: string }[]} */
 	const cases = [];
 	for (const file of fs.readdirSync(casesDir)) {
 		if (!file.endsWith(".json")) continue;
@@ -73,7 +80,7 @@ const loadCases = () => {
 /**
  * Compile a batch of inputs as separate CSS entries in one compilation.
  * @param {string[]} inputs CSS sources
- * @param {string} mode webpack mode
+ * @param {Mode} mode webpack mode
  * @returns {Promise<Map<number, string[]>>} internal-error messages keyed by entry index
  */
 const buildBatch = (inputs, mode) =>
@@ -99,8 +106,8 @@ const buildBatch = (inputs, mode) =>
 			experiments: { css: true },
 			module: { parser: { css: { import: false, url: false } } }
 		});
-		compiler.inputFileSystem = mfs;
-		compiler.outputFileSystem = mfs;
+		compiler.inputFileSystem = /** @type {InputFileSystem} */ (mfs);
+		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (mfs);
 		compiler.run((err, stats) => {
 			/** @type {Map<number, string[]>} */
 			const internalByEntry = new Map();
@@ -109,8 +116,9 @@ const buildBatch = (inputs, mode) =>
 			 * @param {string} line message
 			 */
 			const add = (i, line) => {
-				if (!internalByEntry.has(i)) internalByEntry.set(i, []);
-				internalByEntry.get(i).push(line);
+				const lines = internalByEntry.get(i);
+				if (lines) lines.push(line);
+				else internalByEntry.set(i, [line]);
 			};
 			if (err) {
 				// Compiler-level throw can't be attributed to one entry; mark all.
@@ -119,8 +127,14 @@ const buildBatch = (inputs, mode) =>
 				resolve(internalByEntry);
 				return;
 			}
-			const json = stats.toJson({ errors: true, warnings: true });
-			for (const item of [...json.errors, ...json.warnings]) {
+			const json = /** @type {Stats} */ (stats).toJson({
+				errors: true,
+				warnings: true
+			});
+			for (const item of [
+				.../** @type {StatsError[]} */ (json.errors),
+				.../** @type {StatsError[]} */ (json.warnings)
+			]) {
 				if (!INTERNAL.test(item.message)) continue;
 				const line = item.message.split("\n", 1)[0].slice(0, 160);
 				const match = /c(\d+)\.css/.exec(item.moduleName || "");
@@ -147,6 +161,7 @@ describe("css-parsing-tests webpack build", () => {
 		for (const mode of MODES) {
 			/** @type {Map<string, string[]>} */
 			const byId = new Map();
+			/** @type {{ id: string, input: string }[]} */
 			let pending = [];
 			const flush = async () => {
 				const inputs = Array.from(pending, (c) => c.input);
@@ -176,7 +191,10 @@ describe("css-parsing-tests webpack build", () => {
 	for (const mode of MODES) {
 		for (const { id } of cases) {
 			it(`${id} (${mode})`, () => {
-				expect(internalByMode.get(mode).get(id)).toEqual([]);
+				const byId = /** @type {Map<string, string[]>} */ (
+					internalByMode.get(mode)
+				);
+				expect(byId.get(id)).toEqual([]);
 			});
 		}
 	}
@@ -199,7 +217,7 @@ describe("css-parsing-tests block contents", () => {
 	/**
 	 * What the corpus says each top-level item is, minus the `error` entries —
 	 * an invalid declaration is dropped rather than materialized.
-	 * @param {EXPECTED_ANY[]} items the corpus's expected list
+	 * @param {CorpusValue[][]} items the corpus's expected list
 	 * @returns {string[]} one entry per item the parser has to produce
 	 */
 	const expected = (items) =>
@@ -263,6 +281,10 @@ describe("css-parsing-tests colors", () => {
 		return;
 	}
 
+	/**
+	 * @param {string} color a color
+	 * @returns {string} what the minifier writes for it
+	 */
 	const fold = (color) =>
 		new SourceProcessor()
 			.process(`a{color:${color}}`, { mode: "minify" })
@@ -308,15 +330,17 @@ describe("css-parsing-tests trees", () => {
 
 	/**
 	 * Read a one-value entry point the way the comparison needs it.
-	 * @param {(source: string) => EXPECTED_ANY} parse the entry point
-	 * @param {(value: EXPECTED_ANY, source: string) => EXPECTED_ANY} serialize how to write what it returned
-	 * @returns {(source: string) => EXPECTED_ANY} its reading, or `SYNTAX_ERROR`
+	 * @template V, R
+	 * @param {(source: string) => V | undefined} parse the entry point
+	 * @param {(value: V, source: string) => R} serialize how to write what it returned
+	 * @returns {(source: string) => R | string} its reading, or `SYNTAX_ERROR`
 	 */
 	const one = (parse, serialize) => (source) => {
 		const value = parse(source);
 		return value === undefined ? SYNTAX_ERROR : serialize(value, source);
 	};
 
+	/** @type {[file: string, parse: (source: string) => CorpusValue, single?: boolean][]} */
 	const ENTRY_POINTS = [
 		[
 			"component_value_list",
@@ -391,20 +415,20 @@ describe("css-parsing-tests trees", () => {
 	/**
 	 * Whether upstream states a failure return for a case, at any depth — a rule
 	 * list holds its invalid rule inside the list.
-	 * @param {EXPECTED_ANY} value an expected value
+	 * @param {CorpusValue} value an expected value
 	 * @returns {boolean} true when the case states a failure
 	 */
 	const statesAFailure = (value) =>
 		Array.isArray(value) &&
 		(value[0] === "error"
-			? PARSE_FAILURES.has(value[1])
+			? PARSE_FAILURES.has(/** @type {string} */ (value[1]))
 			: value.some(statesAFailure));
 
 	/**
 	 * The same expectation with the failures taken out, at any depth: what a list
 	 * entry point still holds once it has discarded what it could not read.
-	 * @param {EXPECTED_ANY} value an expected value
-	 * @returns {EXPECTED_ANY} the items that survive
+	 * @param {CorpusValue} value an expected value
+	 * @returns {CorpusValue} the items that survive
 	 */
 	const withoutFailures = (value) =>
 		Array.isArray(value)
@@ -413,7 +437,7 @@ describe("css-parsing-tests trees", () => {
 						(item) =>
 							!Array.isArray(item) ||
 							item[0] !== "error" ||
-							!PARSE_FAILURES.has(item[1])
+							!PARSE_FAILURES.has(/** @type {string} */ (item[1]))
 					)
 					.map(withoutFailures)
 			: value;

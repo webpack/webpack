@@ -15,7 +15,8 @@ const { createRandom } = require("../helpers/jsFuzzProgram");
 const { generateProject } = require("../helpers/lazyBarrelFuzzProject");
 const { isInPart } = require("../helpers/testParts");
 
-/** @import { InputFileSystem } from "../../" */
+/** @import { InputFileSystem, OutputFileSystem } from "../../" */
+/** @typedef {(error: Error | null, content?: string | Buffer) => void} ReadCallback */
 /** @import { LazyBarrelProject } from "../helpers/lazyBarrelFuzzProject.js" */
 /** @typedef {{ graph: Record<string, string>, provided: Record<string, string>, bundle: string, errors: string[] }} Result */
 
@@ -60,7 +61,7 @@ const build = (root, concatenateModules, delays) =>
 			});
 		});
 		const volume = new Volume();
-		compiler.outputFileSystem = /** @type {EXPECTED_ANY} */ (
+		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
 			createFsFromVolume(volume)
 		);
 		const inputFileSystem = /** @type {InputFileSystem} */ (
@@ -70,20 +71,19 @@ const build = (root, concatenateModules, delays) =>
 		inputFileSystem.readFile = /** @type {InputFileSystem["readFile"]} */ (
 			/**
 			 * @param {string} file file to read
-			 * @param {...EXPECTED_ANY} args options and callback
+			 * @param {...(string | ReadCallback)} args options and callback
 			 */
 			(file, ...args) => {
 				const delay = delays.get(file);
 				if (delay) {
-					const callback = args[args.length - 1];
-					args[args.length - 1] = (/** @type {EXPECTED_ANY[]} */ ...result) =>
-						setTimeout(() => callback(...result), delay);
+					const callback = /** @type {ReadCallback} */ (args[args.length - 1]);
+					args[args.length - 1] = (
+						/** @type {Parameters<ReadCallback>} */ ...result
+					) => setTimeout(() => callback(...result), delay);
 				}
-				/** @type {EXPECTED_FUNCTION} */ (readFile).call(
-					inputFileSystem,
-					file,
-					...args
-				);
+				/** @type {(file: string, ...args: (string | ReadCallback)[]) => void} */ (
+					readFile
+				).call(inputFileSystem, file, ...args);
 			}
 		);
 		compiler.run((error, stats) => {
