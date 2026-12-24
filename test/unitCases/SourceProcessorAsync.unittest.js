@@ -674,6 +674,103 @@ describe("SourceProcessor async visitors", () => {
 		).not.toContain("--added");
 	});
 
+	describe("CSS edits in one pass", () => {
+		const { create, NodeType } = syntaxOf("css");
+		const source = fixture("css", "source-processor-edits");
+
+		/**
+		 * @param {string} type the node type to visit
+		 * @param {string} text what the source of the nodes to take out starts with
+		 * @param {string} mode the print mode
+		 * @returns {Promise<string>} what a sync and an `async` removal both print
+		 */
+		const without = (type, text, mode) =>
+			expectAlike(
+				"css",
+				source,
+				(visit) => ({
+					[NodeType[type]]: visit((path) => {
+						if (path.source().startsWith(text)) path.remove();
+					})
+				}),
+				{ mode }
+			);
+
+		it("prints anew what it printed before a later sibling went", async () => {
+			expect(await without("Delim", "=", "minify")).toContain(
+				'[title"b"i]{color:red}'
+			);
+			expect(await without("Whitespace", " ", "minify")).toContain(
+				"[title=b i]{"
+			);
+			expect(await without("Comma", ",", "minify")).toContain(
+				'font:1px"Sample Gothic"serif'
+			);
+		});
+
+		it("drops the comments of what went and keeps the others once", async () => {
+			const code = await without("Declaration", "font-weight", "beautify");
+			expect(code).not.toContain("gone");
+			expect(code.split("/* suffix */")).toHaveLength(2);
+			expect(code.split("/* kept */")).toHaveLength(2);
+			const other = await without("Declaration", "margin", "beautify");
+			expect(other.split("/* gone */")).toHaveLength(2);
+			expect(other.split("/* kept */")).toHaveLength(2);
+		});
+
+		it("finds an escaped call in what an edit wrote anew", async () => {
+			expect(
+				await expectAlike(
+					"css",
+					fixture("css", "source-processor-edits-escaped-call"),
+					(visit) => ({
+						[NodeType.Ident]: visit((path) => {
+							if (path.source() === "a") path.replaceWith("b");
+						})
+					})
+				)
+			).toBe("b{color:var(--x,WHITE)}");
+		});
+
+		it("visits nothing inside a node an enter visitor took out", () => {
+			const { parser } = webpack.css.syntax;
+			for (const type of [
+				NodeType.QualifiedRule,
+				NodeType.AtRule,
+				NodeType.Declaration,
+				NodeType.SimpleBlock
+			]) {
+				for (const mode of ["minify", "beautify", undefined]) {
+					/** @type {number[]} */
+					const inside = [];
+					let from = 0;
+					let end = -1;
+					/** @type {Visitors} */
+					const visitors = {};
+					for (const each of Object.values(parser.NodeType)) {
+						visitors[each] = {
+							enter: (path) => {
+								const [start, to] = path.range();
+								if (start >= from && start < end) {
+									inside.push(path.type());
+								} else if (each === type) {
+									from = start;
+									end = to;
+									path.remove();
+								}
+							}
+						};
+					}
+					create()
+						.use(visitors)
+						.process(source, mode ? { mode } : {});
+					expect(end).toBeGreaterThan(0);
+					expect(inside).toEqual([]);
+				}
+			}
+		});
+	});
+
 	it("refuses an async run from a direct parse's callback", async () => {
 		/** @type {Promise<string>[]} */
 		const runs = [];

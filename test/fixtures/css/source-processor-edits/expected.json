@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "/@media[1]/i[1]: css-tree unparsed *1 ;, tool nothing",
+		"why": "`*1` is no declaration, a parse error the spec drops, while css-tree keeps it as raw text"
+	}
+]
