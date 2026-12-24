@@ -65,3 +65,20 @@ export const openManifest = new webpack.ManifestPlugin({
 export const config: webpack.Configuration = {
 	plugins: [manifest, openManifest]
 };
+
+// The memo cache takes the key's type alone, as before the value was inferred.
+type MemCache =
+	NonNullable<webpack.Compilation["moduleMemCaches2"]> extends Map<
+		webpack.Module,
+		infer Cache
+	>
+		? Cache
+		: never;
+export const readPlainKey = (cache: MemCache, key: webpack.Module) => {
+	cache.set<webpack.Module>(key, 1);
+	return cache.get<webpack.Module>(key);
+};
+export const readInferred = (
+	cache: MemCache,
+	key: webpack.Module
+): string | undefined => cache.get(key);

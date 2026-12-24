@@ -25528,11 +25528,11 @@ declare interface MaybeMergeableInitFragment<GenerateContext> {
 type MaybePromise<T> = T | Promise<T>;
 type Media = undefined | string;
 type MemCache = {
-	get<K extends TupleElement, V>(
+	get<K extends TupleElement, V = unknown>(
 		key: K,
 		...rest: TupleElement[]
 	): undefined | MemCacheValue<K, V>;
-	set<K extends TupleElement, V>(
+	set<K extends TupleElement, V = unknown>(
 		key: K,
 		...restAndValue: [...TupleElement[], MemCacheValue<K, V>]
 	): void;
