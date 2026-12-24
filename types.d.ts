@@ -13201,6 +13201,11 @@ declare interface FoundTargetItem {
 declare interface FullHashChunkModuleHashes {
 	[index: string]: string;
 }
+declare interface Generate<
+	T extends exports.ManifestObjectKnown = ManifestObject
+> {
+	(manifest: exports.ManifestObjectKnown & Partial<T>): T;
+}
 
 /**
  * Defines the generate context type used by this module.
@@ -23679,12 +23684,14 @@ declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
 declare interface Loader {
 	[index: string]: any;
 }
-type LoaderContextLibIndex<OptionsType> =
-	NormalModuleLoaderContext<OptionsType> &
-		LoaderRunnerMutableContext<OptionsType> &
-		LoaderRunnerReadonlyContext<OptionsType, LoaderData> &
-		LoaderPluginLoaderContext &
-		HotModuleReplacementPluginLoaderContext;
+type LoaderContextLibIndex<
+	OptionsType,
+	DataType = LoaderData
+> = NormalModuleLoaderContext<OptionsType> &
+	LoaderRunnerMutableContext<OptionsType> &
+	LoaderRunnerReadonlyContext<OptionsType, DataType> &
+	LoaderPluginLoaderContext &
+	HotModuleReplacementPluginLoaderContext;
 type LoaderContextNormalModule<
 	T,
 	DataType = LoaderData
@@ -23709,22 +23716,28 @@ declare interface LoaderContextUtils {
 	 */
 	createHash: (algorithm?: string | typeof Hash) => Hash;
 }
-type LoaderData = exports.KnownLoaderData & { [index: string]: unknown };
+type LoaderData = exports.KnownLoaderData & Record<string, any>;
 type LoaderDefinition<
 	OptionsType = {},
-	ContextAdditions = {}
-> = LoaderDefinitionFunction<OptionsType, ContextAdditions> & {
+	ContextAdditions = {},
+	DataType = LoaderData
+> = LoaderDefinitionFunction<OptionsType, ContextAdditions, DataType> & {
 	raw?: false;
-	pitch?: PitchLoaderDefinitionFunction<OptionsType, ContextAdditions>;
+	pitch?: PitchLoaderDefinitionFunction<
+		OptionsType,
+		ContextAdditions,
+		DataType
+	>;
 };
 declare interface LoaderDefinitionFunction<
 	OptionsType = {},
-	ContextAdditions = {}
+	ContextAdditions = {},
+	DataType = LoaderData
 > {
 	(
 		this: NormalModuleLoaderContext<OptionsType> &
 			LoaderRunnerMutableContext<OptionsType> &
-			LoaderRunnerReadonlyContext<OptionsType, LoaderData> &
+			LoaderRunnerReadonlyContext<OptionsType, DataType> &
 			LoaderPluginLoaderContext &
 			HotModuleReplacementPluginLoaderContext &
 			ContextAdditions,
@@ -23744,9 +23757,9 @@ declare interface LoaderEntry<
 	options?: null | string | OptionsType;
 	ident: string;
 	normal?:
-		| LoaderDefinitionFunction<OptionsType, {}>
-		| RawLoaderDefinitionFunction<OptionsType, {}>;
-	pitch?: PitchLoaderDefinitionFunction<OptionsType, {}>;
+		| LoaderDefinitionFunction<OptionsType, {}, LoaderData>
+		| RawLoaderDefinitionFunction<OptionsType, {}, LoaderData>;
+	pitch?: PitchLoaderDefinitionFunction<OptionsType, {}, LoaderData>;
 	raw?: boolean;
 	data?: DataType;
 	pitchExecuted: boolean;
@@ -23887,12 +23900,20 @@ declare interface LoaderJobArgs {
  * The loader-authoring types, re-exported here because this file is what
  * `generate-types.js` reads webpack's public type surface from
  */
-declare interface LoaderModule<OptionsType = {}, ContextAdditions = {}> {
+declare interface LoaderModule<
+	OptionsType = {},
+	ContextAdditions = {},
+	DataType = LoaderData
+> {
 	default?:
-		| LoaderDefinitionFunction<OptionsType, ContextAdditions>
-		| RawLoaderDefinitionFunction<OptionsType, ContextAdditions>;
+		| LoaderDefinitionFunction<OptionsType, ContextAdditions, DataType>
+		| RawLoaderDefinitionFunction<OptionsType, ContextAdditions, DataType>;
 	raw?: false;
-	pitch?: PitchLoaderDefinitionFunction<OptionsType, ContextAdditions>;
+	pitch?: PitchLoaderDefinitionFunction<
+		OptionsType,
+		ContextAdditions,
+		DataType
+	>;
 }
 declare class LoaderOptionsPlugin {
 	/**
@@ -24497,21 +24518,25 @@ declare interface ManifestItem {
 }
 type ManifestObject = exports.ManifestObjectKnown & ManifestObjectUnknown;
 declare interface ManifestObjectUnknown {
-	[index: string]: unknown;
+	[index: string]: any;
 }
-declare class ManifestPlugin {
+declare class ManifestPlugin<
+	T extends exports.ManifestObjectKnown = ManifestObject
+> {
 	/**
 	 * Creates an instance of ManifestPlugin.
 	 */
-	constructor(options?: ManifestPluginOptions);
-	options: ManifestPluginOptions;
+	constructor(options?: ManifestPluginOptions<T>);
+	options: ManifestPluginOptions<T>;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
 }
-declare interface ManifestPluginOptions {
+declare interface ManifestPluginOptions<
+	T extends exports.ManifestObjectKnown = ManifestObject
+> {
 	/**
 	 * Enables/disables generation of the entrypoints manifest section.
 	 */
@@ -24530,7 +24555,7 @@ declare interface ManifestPluginOptions {
 	/**
 	 * A function that receives the manifest object, modifies it, and returns the modified manifest.
 	 */
-	generate?: (manifest: ManifestObject) => ManifestObject;
+	generate?: Generate<T>;
 
 	/**
 	 * Specifies a path prefix for all keys in the manifest.
@@ -24540,7 +24565,7 @@ declare interface ManifestPluginOptions {
 	/**
 	 * A function that receives the manifest object and returns the manifest string.
 	 */
-	serialize?: (manifest: ManifestObject) => string;
+	serialize?: Serialize<T>;
 }
 declare interface MapOptions {
 	/**
@@ -25509,31 +25534,29 @@ declare interface MaybeMergeableInitFragment<GenerateContext> {
 type MaybePromise<T> = T | Promise<T>;
 type Media = undefined | string;
 type MemCache = {
-	get<K extends TupleElement>(
+	get<K extends TupleElement, V = unknown>(
 		key: K,
 		...rest: TupleElement[]
-	): undefined | MemCacheValue<K>;
-	set<K extends TupleElement>(
+	): undefined | MemCacheValue<K, V>;
+	set<K extends TupleElement, V = unknown>(
 		key: K,
-		...restAndValue: [...TupleElement[], MemCacheValue<K>]
+		...restAndValue: [...TupleElement[], MemCacheValue<K, V>]
 	): void;
 	provide<K extends TupleElement, V, R extends TupleElement[] = TupleElement[]>(
 		key: K,
 		...restAndCompute: [
 			...R,
-			(key: K, ...rest: [R][R extends R ? 0 : never]) => MemCacheProvided<K, V>
+			(key: K, ...rest: [R][R extends R ? 0 : never]) => MemCacheValue<K, V>
 		]
-	): MemCacheProvided<K, V>;
+	): MemCacheValue<K, V>;
 	cachedProvide<This, V, A extends TupleElement[] = TupleElement[]>(
 		compute: (thisArg: This, ...key: [A][A extends A ? 0 : never]) => V,
 		thisArg: This,
 		args: A
 	): V;
 } & Pick<WeakTupleMap<TupleElement[], never>, "clear" | "delete" | "has">;
-type MemCacheProvided<K, V> =
+type MemCacheValue<K, V> =
 	Required<K> extends { readonly __memCacheValue: [infer W] } ? W : V;
-type MemCacheValue<K> =
-	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : unknown;
 
 /**
  * Options object for in-memory caching.
@@ -32287,18 +32310,19 @@ declare interface PerformanceOptions {
 }
 declare interface PitchLoaderDefinitionFunction<
 	OptionsType = {},
-	ContextAdditions = {}
+	ContextAdditions = {},
+	DataType = LoaderData
 > {
 	(
 		this: NormalModuleLoaderContext<OptionsType> &
 			LoaderRunnerMutableContext<OptionsType> &
-			LoaderRunnerReadonlyContext<OptionsType, LoaderData> &
+			LoaderRunnerReadonlyContext<OptionsType, DataType> &
 			LoaderPluginLoaderContext &
 			HotModuleReplacementPluginLoaderContext &
 			ContextAdditions,
 		remainingRequest: string,
 		previousRequest: string,
-		data: LoaderData
+		data: DataType
 	): void | string | Buffer | Promise<string | Buffer>;
 }
 
@@ -33213,19 +33237,25 @@ declare interface RawChunkGroupOptions {
 type RawDevTool = string | false;
 type RawLoaderDefinition<
 	OptionsType = {},
-	ContextAdditions = {}
-> = RawLoaderDefinitionFunction<OptionsType, ContextAdditions> & {
+	ContextAdditions = {},
+	DataType = LoaderData
+> = RawLoaderDefinitionFunction<OptionsType, ContextAdditions, DataType> & {
 	raw: true;
-	pitch?: PitchLoaderDefinitionFunction<OptionsType, ContextAdditions>;
+	pitch?: PitchLoaderDefinitionFunction<
+		OptionsType,
+		ContextAdditions,
+		DataType
+	>;
 };
 declare interface RawLoaderDefinitionFunction<
 	OptionsType = {},
-	ContextAdditions = {}
+	ContextAdditions = {},
+	DataType = LoaderData
 > {
 	(
 		this: NormalModuleLoaderContext<OptionsType> &
 			LoaderRunnerMutableContext<OptionsType> &
-			LoaderRunnerReadonlyContext<OptionsType, LoaderData> &
+			LoaderRunnerReadonlyContext<OptionsType, DataType> &
 			LoaderPluginLoaderContext &
 			HotModuleReplacementPluginLoaderContext &
 			ContextAdditions,
@@ -37330,6 +37360,11 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 				context: ObjectDeserializerContextObjectMiddlewareObject_2
 			): T;
 	  };
+declare interface Serialize<
+	T extends exports.ManifestObjectKnown = ManifestObject
+> {
+	(manifest: T): string;
+}
 
 /**
  * An array the serializer writes, by index: a type extending `Array` would print invalid in `types.d.ts`.

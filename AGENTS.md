@@ -138,7 +138,7 @@ A hint reuses existing reporting: `SizeLimitsPlugin` and `DuplicatePackagesPlugi
 
 ### Type annotations
 
-Use the most specific real type, in `test/` too. `EXPECTED_ANY`, `EXPECTED_OBJECT`, `EXPECTED_FUNCTION` (aliases for `any`, `object`, `Function`) are **only** for a value that genuinely can be any value/object/function. `unknown` is for a type you can't yet name (then narrow); prefer a real one such as `import("…").Foo`. When a function's output type depends on its input, use a generic (`@template`) rather than widening.
+Use the most specific real type, in `test/` too. `EXPECTED_ANY`, `EXPECTED_OBJECT`, `EXPECTED_FUNCTION` (aliases for `any`, `object`, `Function`) are **only** for a value that genuinely can be any value/object/function. Never write `unknown`: name the real type, such as `import("…").Foo`, or use a generic. When a function's output type depends on its input, use a generic (`@template`) rather than widening.
 
 > [!REQUIRED] > **Add no new `any`, `unknown`, `object`, `Function` or untyped identifier without a real reason**, written in a comment beside it and in the PR body. Real reasons: the value truly is any value (a thrown one is `ThrownValue`), or a compatibility fallback marked `TODO in the next major release`. Not reasons: silencing an error, skipping a cast, a stand-in or mock in a test, or a type that is merely long. Don't dodge the count with an alias of the same type (`{}`, `WeakKey`, a renamed `object`): that hides it, and doesn't remove it.
 
@@ -241,7 +241,7 @@ A local failure is yours only if it doesn't reproduce on `main` (check in a work
 
 **Cover every line you add or change**: a commit must not lower coverage (CI enforces patch coverage, target 90%+). Every new branch, fast path and fallback needs a test: `configCases/` when a real build reaches it, a focused `*.unittest.js` only when a config case can't reasonably drive it or adds nothing (e.g. tokenizer cold-path fallbacks, where fast and delegated branches each still need exercising). Check with `yarn cover:unit` or the PR's "patch" report until no changed line is missing.
 
-**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. **The Types Coverage job fails when a pull request adds an untyped identifier or a `Function`.** Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
+**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. **The Types Coverage job fails when a pull request adds any of these**, unless `// types-coverage-ignore <kind>: <reason>` on the line above excuses it (one comment per spot; kind `untyped` for an identifier). Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
 
 ### Read CI rather than re-running it
 

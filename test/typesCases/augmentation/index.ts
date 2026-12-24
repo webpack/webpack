@@ -106,7 +106,7 @@ type MyAst = { kind: "my-ast"; visit(): void };
 // A loader's data takes the merged key and stays open for others.
 declare const loaderContext: LoaderContext<{}>;
 const fromLoaderData: MyField = loaderContext.data.myField;
-const otherLoaderData: unknown = loaderContext.data.otherField;
+const otherLoaderData: string = loaderContext.data.otherField;
 
 // A union over a registry takes its merged entries and keeps webpack's own.
 const tagData: KnownTagDataTypes[keyof KnownTagDataTypes] = { myTag: true };

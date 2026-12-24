@@ -14,8 +14,10 @@ const { NodeFlags, SyntaxKind } = require("typescript/ast");
 const is = require("typescript/ast/is");
 const { API } = require("typescript/sync");
 const { base, baseCounts: baseCountsFile, root } = require("./argv");
+const { applyIgnores, findIgnores } = require("./type-coverage-ignore");
 
 /** @import * as ts from "typescript/ast" */
+/** @import { LineRange } from "./type-coverage-ignore.js" */
 
 /**
  * Drops the text of string and template literal types from a printed type,
@@ -144,6 +146,57 @@ const isCounted = (file) =>
 // Where TypeScript infers `any` because no type is written: the untyped spots.
 /** @type {Record<string, Spot[]>} */
 const untypedByFile = {};
+
+// The `types-coverage-ignore` comments that are malformed or excuse nothing.
+/** @type {string[]} */
+const ignoreProblems = [];
+let excusedCount = 0;
+
+// The lines each template literal of several lines spans, by file of the
+// working tree: a comment written inside one is text.
+/** @type {Record<string, LineRange[]>} */
+const literalsByFile = {};
+
+/**
+ * Drops the spots a file's `types-coverage-ignore` comments excuse.
+ * @template {{ line: number }} T
+ * @param {string} file the file
+ * @param {string} source its source
+ * @param {LineRange[]} literals the lines its template literals span
+ * @param {T[]} spots its spots
+ * @param {boolean} untyped whether the spots are the untyped ones, rather than written types
+ * @param {(spot: T) => Column} kindOf tells a spot's kind
+ * @param {boolean} isHead whether the source is the working tree's, whose comments are checked
+ * @returns {T[]} the spots left
+ */
+const withoutExcused = (
+	file,
+	source,
+	literals,
+	spots,
+	untyped,
+	kindOf,
+	isHead
+) => {
+	const { ignores, malformed } = findIgnores(source, literals);
+	const { kept, unused } = applyIgnores(
+		spots,
+		ignores.filter(({ kind }) => (kind === "untyped") === untyped),
+		kindOf
+	);
+	if (isHead) {
+		excusedCount += spots.length - kept.length;
+		for (const { line, kind } of unused) {
+			ignoreProblems.push(`${file}:${line} excuses no \`${kind}\`: remove it`);
+		}
+		for (const line of untyped ? [] : malformed) {
+			ignoreProblems.push(
+				`${file}:${line} is not \`// types-coverage-ignore <kind>: <reason>\``
+			);
+		}
+	}
+	return kept;
+};
 
 for (const file of typeScript.walkedFileNames) {
 	/** @type {FileReport} */
@@ -298,13 +351,15 @@ const escapeHatchOf = (node) => {
  * @param {import("typescript/sync").API} api a TypeScript API client
  * @param {string} source the file's source
  * @param {string} file the file, whose extension tells TypeScript from JavaScript
- * @returns {WrittenSpot[]} where each stands
+ * @returns {{ spots: WrittenSpot[], literals: LineRange[] }} where each stands, and the lines each template literal of several lines spans
  */
 const findEscapeHatches = (api, source, file) => {
 	const retained = api.createSourceFile(path.resolve(root, file), source);
 	const { sourceFile } = retained;
 	/** @type {WrittenSpot[]} */
 	const spots = [];
+	/** @type {LineRange[]} */
+	const literals = [];
 	/**
 	 * @param {ts.Node} node the node to look in
 	 * @returns {void}
@@ -313,6 +368,18 @@ const findEscapeHatches = (api, source, file) => {
 		// WHY: TypeScript also re-parses JSDoc types into the code they annotate;
 		// the JSDoc they come from is visited, so the copy would count twice.
 		if ((node.flags & NodeFlags.Reparsed) !== 0) return;
+		if (
+			node.kind === SyntaxKind.NoSubstitutionTemplateLiteral ||
+			node.kind === SyntaxKind.TemplateHead ||
+			node.kind === SyntaxKind.TemplateMiddle ||
+			node.kind === SyntaxKind.TemplateTail
+		) {
+			const first = sourceFile.getLineAndCharacterOfPosition(node.getStart());
+			const last = sourceFile.getLineAndCharacterOfPosition(node.end);
+			if (last.line > first.line) {
+				literals.push([first.line + 1, last.line + 1]);
+			}
+		}
 		const escapeHatch = escapeHatchOf(node);
 		if (escapeHatch) {
 			const { line } = sourceFile.getLineAndCharacterOfPosition(
@@ -329,7 +396,7 @@ const findEscapeHatches = (api, source, file) => {
 	} finally {
 		retained.dispose();
 	}
-	return spots;
+	return { spots, literals };
 };
 
 /**
@@ -369,7 +436,17 @@ const findAllEscapeHatches = (revision) => {
 				// Listed by the tree but not present on this side.
 				continue;
 			}
-			const spots = findEscapeHatches(api, source, file);
+			const found = findEscapeHatches(api, source, file);
+			if (!revision) literalsByFile[file] = found.literals;
+			const spots = withoutExcused(
+				file,
+				source,
+				found.literals,
+				found.spots,
+				false,
+				({ kind }) => kind,
+				!revision
+			);
 			if (spots.length > 0) result[file] = spots;
 		}
 	} finally {
@@ -379,6 +456,17 @@ const findAllEscapeHatches = (revision) => {
 };
 
 const headEscapeHatches = findAllEscapeHatches();
+for (const [file, spots] of Object.entries(untypedByFile)) {
+	untypedByFile[file] = withoutExcused(
+		file,
+		fs.readFileSync(path.resolve(root, file), "utf8"),
+		literalsByFile[file] || [],
+		spots,
+		true,
+		() => "untyped",
+		true
+	);
+}
 
 /** @type {Record<string, Counts>} */
 const headCounts = {};
@@ -517,6 +605,9 @@ for (const column of COLUMNS) {
 }
 report +=
 	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`; `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on, is left out, as is an `unknown` typing a `catch` clause's variable. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
+if (excusedCount > 0) {
+	report += `\n${excusedCount} spot(s) excused by a \`types-coverage-ignore\` comment are left out.\n`;
+}
 if (base && !baseCountsFile) {
 	report +=
 		"\nThe base's untyped identifiers were not counted, as `--base-counts` was not given.\n";
@@ -650,25 +741,38 @@ fs.writeFileSync(
 );
 console.log(report);
 
-// Untyped identifiers and `Function` are never justified: write a type, a
-// signature for a function. A pull request that adds either fails the Types
-// Coverage job. Untyped needs `--base-counts`: `--base` alone has no untyped column.
+// A pull request that adds a spot of any kind fails the Types Coverage job,
+// unless a `types-coverage-ignore` comment excuses it. Untyped needs
+// `--base-counts`: `--base` alone has no untyped column.
 if (baseCounts) {
 	/** @type {[Column, string][]} */
-	const failing = [["Function", "Write the function's signature instead"]];
+	const failing = [
+		["Function", "Write the function's signature instead"],
+		["any", "Write the real type or a generic instead"],
+		["unknown", "Write the real type or a generic instead"],
+		["object", "Write the real type or a generic instead"]
+	];
 	if (baseCountsFile) {
 		failing.push(["untyped", "Write a type for each"]);
 	}
+	const base = baseCounts;
 	for (const [column, remedy] of failing) {
-		const head = totalOf(headCounts, column);
-		const before = totalOf(baseCounts, column);
-		if (head > before) {
-			const label =
-				column === "untyped" ? "untyped identifier(s)" : `\`${column}\`(s)`;
-			console.error(
-				`This pull request adds ${head - before} ${label} (${before} → ${head}). ${remedy}; see coverage/types-coverage-spots.md.`
-			);
-			process.exitCode = 1;
-		}
+		// By file, so one removed elsewhere never hides one added.
+		const grown = Object.keys(headCounts).filter(
+			(file) => countOf(headCounts, file, column) > countOf(base, file, column)
+		);
+		if (grown.length === 0) continue;
+		const label =
+			column === "untyped" ? "untyped identifier(s)" : `\`${column}\`(s)`;
+		const added = grown.map(
+			(file) =>
+				`${file} (${countOf(base, file, column)} → ${countOf(headCounts, file, column)})`
+		);
+		console.error(
+			`This pull request adds ${label}: ${added.join(", ")}. ${remedy}, or excuse it with \`// types-coverage-ignore ${column}: <reason>\`; see coverage/types-coverage-spots.md.`
+		);
+		process.exitCode = 1;
 	}
+	if (ignoreProblems.length > 0) process.exitCode = 1;
 }
+for (const problem of ignoreProblems) console.error(problem);

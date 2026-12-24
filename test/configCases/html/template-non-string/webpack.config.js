@@ -19,7 +19,7 @@ module.exports = {
 			html: {
 				template() {
 					// a number, not a string, on purpose: the case tests that error
-					return /** @type {string} */ (/** @type {unknown} */ (42));
+					return /** @type {string} */ (/** @type {string | number} */ (42));
 				}
 			}
 		}
