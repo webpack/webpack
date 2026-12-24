@@ -34,7 +34,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,13]:unexpected-start-t
 
 ```
 <link><body>
-<base><p></body></html>
+<base><p></body>
 ```
 
 ## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code

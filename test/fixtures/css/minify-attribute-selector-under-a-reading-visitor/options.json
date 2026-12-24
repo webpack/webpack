@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"visit": {
+			"types": [
+				"Whitespace"
+			]
+		}
+	}
+]
