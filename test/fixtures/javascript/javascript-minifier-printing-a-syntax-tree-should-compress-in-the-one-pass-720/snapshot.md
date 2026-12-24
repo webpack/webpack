@@ -288,9 +288,8 @@ function k(v) { switch (v) { case E: { g(); break; } default: m(); } }
 ```
 function a(c){if(c===E){let{data:a}=c
 call(a)}}function b(c){if(c===E)call(function(){})}function c(c,a){if(c===E)call(c)
-else a()}function d(c){c===E&&call(c)}function e(c){switch(c){case E:{let c=h()
-g(c,c)
-break}}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break
+else a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h()
+g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break
 g()}}function k(c){c===E?g():m()}
 ```
 
@@ -315,13 +314,9 @@ function d(v) {
   if (v === E) call(v);
 }
 function e(v) {
-  switch (v) {
-    case E:
-    {
-      let d = h();
-      g(d, d);
-      break;
-    }
+  if (v === E) {
+    let d = h();
+    g(d, d);
   }
 }
 function f(v) {

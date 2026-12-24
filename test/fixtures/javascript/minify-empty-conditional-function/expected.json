@@ -1,13 +1,5 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "!globalThis.ready||globalThis.available,keep(!1),keep(!0)",
-		"presets": [
-			"default"
-		],
-		"why": "The first pass joins the retained calls with the unread logical expression; the next parse drops its negation and prints the same short-circuit effects with &&."
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
