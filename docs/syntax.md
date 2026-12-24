@@ -48,6 +48,7 @@ Arrays concatenate documents and `join` inserts separators. Named groups let `if
 Every language's printer follows one split: plugins decide what the output says, and the printer decides only how it is laid out.
 
 - **Plugins change the AST, nothing else.** A plugin (compression, lowering, prefixing, custom media, custom selectors, rename) drops, merges, rewrites or adds nodes. It never writes whitespace or line breaks and never reads the print mode.
+- **A plugin works on nodes, not on strings.** It decides by node types, fields and values, and edits the tree. It never matches, slices or compares printed text, nor hands the printer text to write. For `if(a)b()` as `a&&b()`, it replaces the `IfStatement` with a `LogicalExpression`; the printer then prints that node like any other. Code that still works on text is old code to move, not a pattern to copy.
 - **Options turn plugins on, not the mode.** Minify turns compression on by default; any mode may turn on lowering or prefixing, and beautify lays out what they add like any other node.
 - **Copy** loads no plugin and writes each node's source as written.
 - **Minify** writes the tree with only the separators its grammar needs: no indentation, no optional spaces or line breaks, and no `lib/util/printDoc.js` structure.
