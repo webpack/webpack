@@ -17,6 +17,8 @@ runs the complete `seal`: chunks, optimizations and output are built again. Ther
 - Never builds the module of a removed file: its importers and entries resolve
   again, to another file or to the error a fresh build reports, and the module
   is removed with the others no entry reaches.
+- Keeps the entries a function `entry` returns again under the same name and
+  request; it adds the new ones and drops the ones it no longer returns.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
@@ -78,7 +80,7 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   changed.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
   `module.unsafeCache` function (only the default one is allowed),
-  `experiments.deferImport` or a function `entry` is in use.
+  or `experiments.deferImport` is in use.
 
 Each rebuild logs whether it reused the graph, and if not, why, under
 `webpack.Incremental`. `stats.logging: "log"` shows it:
