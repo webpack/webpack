@@ -28,6 +28,8 @@ module.exports = {
 			let issuersSet;
 			/** @type {string | null | undefined} */
 			let firstIssuer;
+			/** @type {(() => void) | undefined} */
+			let restore;
 			compiler.hooks.make.tap("KeptConnections", (compilation) => {
 				const { moduleGraph } = compilation;
 				const setIssuer = moduleGraph.setIssuer;
@@ -37,9 +39,14 @@ module.exports = {
 					/** @type {number} */ (issuersSet)++;
 					setIssuer.call(moduleGraph, module, issuer);
 				};
-				compiler.hooks.finishMake.tap("KeptConnections", () => {
+				restore = () => {
 					moduleGraph.setIssuer = setIssuer;
-				});
+				};
+			});
+			// tapped once: a tap per build would keep every build's graph alive
+			compiler.hooks.finishMake.tap("KeptConnections", () => {
+				if (restore !== undefined) restore();
+				restore = undefined;
 			});
 			compiler.hooks.done.tap("KeptConnections", ({ compilation }) => {
 				if (!compiler.watchMode) return;
