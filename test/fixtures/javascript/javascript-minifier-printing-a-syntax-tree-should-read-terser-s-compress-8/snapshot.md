@@ -51,7 +51,7 @@ if(a)console.log(f());for(;;)console.log(1);x=console.log(2);
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
-if(a);for(;;);x=void 0;
+for(a;;);x=void 0;
 ```
 
 ## prints {"mode":"copy"}: code

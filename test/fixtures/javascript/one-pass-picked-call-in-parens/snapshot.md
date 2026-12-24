@@ -791,7 +791,7 @@ var log=[];function note(x){return log.push(x),x}console.log((async()=>await not
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
-var log=[];function note(x){return log.push(x),x}function once(){return note("once")}var made=function(){return note("made")},holder={f:function(){return note("held")}};note({a:void 0,p:()=>18}.p()),{a:note("statement"),p:()=>19}.p();
+var log=[];function note(x){return log.push(x),x}function once(){return note("once")}var made=function(){return note("made")},holder={f:function(){return note("held")}};note(18),{a:note("statement"),p:()=>19}.p();
 ```
 
 ## prints {"mode":"copy"}: code
