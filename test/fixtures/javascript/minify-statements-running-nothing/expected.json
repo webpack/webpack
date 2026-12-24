@@ -3,18 +3,18 @@
 		"relation": "idempotence",
 		"contains": "if(!",
 		"presets": ["default"],
-		"why": "the `switch` is known to run nothing only as it prints, so its guard keeps `0`, which a second pass drops"
+		"why": "known bug: the `switch` is known to run nothing only as it prints, so its guard keeps `0`, which a second pass drops"
 	},
 	{
 		"relation": "second pass",
 		"contains": "if(!",
 		"presets": ["default"],
-		"why": "the `switch` is known to run nothing only as it prints, so its guard keeps `0`, which a second pass drops"
+		"why": "known bug: the `switch` is known to run nothing only as it prints, so its guard keeps `0`, which a second pass drops"
 	},
 	{
 		"relation": "residue",
 		"contains": ")0",
 		"presets": ["default"],
-		"why": "the `switch` is known to run nothing only as it prints, so its guard keeps `0`, which a second pass drops"
+		"why": "known bug: the `switch` is known to run nothing only as it prints, so its guard keeps `0`, which a second pass drops"
 	}
 ]

@@ -1,0 +1,80 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "CallExpression",
+					"nth": 5,
+					"do": "replaceWith",
+					"args": [
+						{
+							"node": "arguments:0"
+						},
+						{
+							"node": "ancestor:1 body:2 body:2 expression arguments:0"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"mangle": {},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "CallExpression",
+					"nth": 5,
+					"do": "replaceWith",
+					"args": [
+						{
+							"node": "arguments:0"
+						},
+						{
+							"node": "ancestor:1 body:2 body:2 expression arguments:0"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"visit": {
+			"types": [
+				"CallExpression"
+			],
+			"exit": true,
+			"at": [
+				{
+					"type": "CallExpression",
+					"nth": 5,
+					"do": "insert",
+					"args": [
+						"before",
+						{
+							"node": "arguments:0"
+						},
+						{
+							"node": "ancestor:1 body:2 body:2 expression arguments:0"
+						}
+					]
+				}
+			]
+		}
+	}
+]

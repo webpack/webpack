@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep JavaScript minified with `drop_console` valid, and map merged exports.
+Fix invalid JavaScript minifier output, and map merged imports and exports.
