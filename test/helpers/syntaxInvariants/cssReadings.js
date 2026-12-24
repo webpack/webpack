@@ -168,7 +168,7 @@ const cssReadings = (css) => {
 	for (;;) {
 		const token = plain.consume();
 		const fields = Object.entries(token);
-		same("a token's fields", TOKEN_FIELDS, Object.keys(token).sort().join());
+		same("a token's fields", TOKEN_FIELDS, Object.keys(token).sort().join(","));
 		if (fields.some(([, value]) => value === undefined)) {
 			report("entries", "a token's field is unset", textOf(token));
 		}
@@ -207,7 +207,7 @@ const cssReadings = (css) => {
 			);
 		}
 	}
-	same("comments fired over rewinds", comments.join(), refired.join());
+	same("comments fired over rewinds", comments.join(","), refired.join(","));
 
 	const skipping = new Tokenizer(given);
 	for (let at = 0; at < tokens.length; at++) {
@@ -268,7 +268,7 @@ const cssReadings = (css) => {
 			}
 		});
 	}
-	same("errors around text closed", errors[0].join(), errors[1].join());
+	same("errors around text closed", errors[0].join(","), errors[1].join(","));
 
 	/**
 	 * @param {number} from a span's start

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass collapses the callback stores into loop tests. Recounting the shorter program changes only the default parameter and local names."
+  },
+  {
+    "relation": "second pass",
+    "contains": "!==!1",
+    "presets": [
+      "default"
+    ],
+    "why": "The default preset renames bindings. Its second compression pass disables renaming and enables the paired false-first layout while retaining the callback calls and strict exit tests."
+  }
+]
