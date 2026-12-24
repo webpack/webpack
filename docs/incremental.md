@@ -61,7 +61,7 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - No file changed, a changed or removed file is neither a module resource nor
   read by a module's build (a file only a plugin watches),
   the changed files are unknown, or resolving a request of another module read
-  a changed or removed file.
+  a changed or removed file, or found missing a file a module's build read.
 - A module factory marked a resolution uncacheable, so it resolves that
   request on every build.
 - The previous build had errors or child compilations, executed modules while
