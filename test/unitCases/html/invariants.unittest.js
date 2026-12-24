@@ -305,7 +305,8 @@ describe("HTML syntax — invariants", () => {
 
 			if (Object.keys(calls).length > 0) {
 				it("answers its calls", () => {
-					snapshotEntries(dir, answerCalls(calls, [parser]));
+					const { answered, owed } = answerCalls(calls, [parser]);
+					expect(answered).toEqual(owed);
 				});
 			}
 

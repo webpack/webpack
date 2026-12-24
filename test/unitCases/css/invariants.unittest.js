@@ -505,13 +505,11 @@ describe("CSS syntax — invariants", () => {
 
 			if (Object.keys(calls).length > 0) {
 				it("answers its calls", () => {
-					snapshotEntries(
-						dir,
-						answerCalls(calls, [
-							parser,
-							require("../../../lib/css/syntax-core")
-						])
-					);
+					const { answered, owed } = answerCalls(calls, [
+						parser,
+						require("../../../lib/css/syntax-core")
+					]);
+					expect(answered).toEqual(owed);
 				});
 			}
 

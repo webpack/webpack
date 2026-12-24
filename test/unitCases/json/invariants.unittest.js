@@ -14,6 +14,23 @@ const { fixture } = require("../../helpers/fixture");
 const NAMES = fs.readdirSync(path.join(__dirname, "../../fixtures/json"));
 
 /**
+ * The URLs a manifest names, by fixture: without `buildHttp`, then with it. One left out names none.
+ * @type {Record<string, [string[], string[]]>}
+ */
+const URLS = {
+	"web-manifest-parser-bundles-remote-icons-only-with-build-http": [
+		[],
+		["https://x/y.png"]
+	],
+	"web-manifest-parser-offsets-past-a-byte-order-mark": [["ä.png"], ["ä.png"]],
+	"web-manifest-parser-reads-icon-sources-past-holes-non-objects-and-unquoted-keys":
+		[
+			["a.png", "b.png", "c.png", "g.png"],
+			["a.png", "b.png", "https://x/y.png", "c.png", "g.png"]
+		]
+};
+
+/**
  * @param {string} source a text
  * @returns {JsonValue | undefined} what it says, undefined where it is not JSON
  */
@@ -79,8 +96,8 @@ describe("JSON — invariants", () => {
 					Buffer.from(source)
 				]);
 				for (const buildHttp of [false, true]) {
-					const urls = urlsOf(source, buildHttp);
-					expect(urls).toMatchSnapshot();
+					const urls = (URLS[name] || [[], []])[buildHttp ? 1 : 0];
+					expect(urlsOf(source, buildHttp)).toEqual(urls);
 					expect(urlsOf(Buffer.from(source), buildHttp)).toEqual(urls);
 					expect(urlsOf(marked, buildHttp)).toEqual(urls);
 				}

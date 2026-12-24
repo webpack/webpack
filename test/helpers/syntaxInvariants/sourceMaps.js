@@ -19,6 +19,9 @@ const MAP_RELATION = "source map";
 /** How much of a text a finding shows. */
 const SHOWN = 20;
 
+// What opens a quoted key, an escaped name or a number, each printed as a name.
+const RESPELLED = /["'\\\d.]/;
+
 const NAME = /[\p{ID_Start}$_#][\p{ID_Continue}$\u200C\u200D]*/uy;
 const SOURCE_LINE = /\r\n|[\n\r\u2028\u2029]/g;
 
@@ -147,6 +150,14 @@ const mapReports = (code, map, source, { names, anchors = [] }) => {
 				code[from + name.length] !== "\\"
 			) {
 				report("maps a name to another", from, JSON.stringify(spelled));
+			} else if (
+				name !== "" &&
+				spelled === "" &&
+				// `finally` has no node: it maps to its block.
+				name !== "finally" &&
+				!RESPELLED.test(source[to])
+			) {
+				report("maps a name to no name", from, JSON.stringify(source[to]));
 			}
 		}
 	}

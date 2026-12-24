@@ -869,21 +869,26 @@ const keptComments = (xml) => {
 const noticeReports = (xml, printed) =>
 	noticeRelation(keptComments, xml, printed);
 
+/**
+ * @param {InstanceType<typeof SourceProcessor>} processor a processor
+ * @returns {import("./lifecycle").LifecycleProcessor} it, as the relation runs it
+ */
+const lifecycleProcessor = (processor) => ({
+	use: (types, visitor) => {
+		processor.use(types, visitor);
+	},
+	process: (input, options) =>
+		processor.process(/** @type {string} */ (input), {
+			...options,
+			xml: true
+		})
+});
+
 /** @type {import("./lifecycle").LifecycleSyntax} */
 const LIFECYCLE = {
-	create: () => {
-		const processor = new SourceProcessor().use(compressionPlugin);
-		return {
-			use: (types, visitor) => {
-				processor.use(types, visitor);
-			},
-			process: (input, options) =>
-				processor.process(/** @type {string} */ (input), {
-					...options,
-					xml: true
-				})
-		};
-	},
+	create: () =>
+		lifecycleProcessor(new SourceProcessor().use(compressionPlugin)),
+	plain: () => lifecycleProcessor(new SourceProcessor()),
 	direct: {
 		enums: require("../../../lib/html/syntax-parser"),
 		parse: (input, options) => parseHtml(input, 0, { ...options, xml: true }),
