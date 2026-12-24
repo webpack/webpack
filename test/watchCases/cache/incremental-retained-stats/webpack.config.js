@@ -55,9 +55,14 @@ module.exports = {
 		(compiler) => {
 			/** @type {{ stats: Stats, report: ModuleReport[] }[]} */
 			const delivered = [];
+			/** @type {string | undefined} */
+			let lastStep;
 			compiler.hooks.done.tap("RetainStats", (stats) => {
 				if (!compiler.watchMode) return;
 				const { step } = currentWatchStep;
+				// Windows may report one write twice, and the second build changes nothing.
+				if (step === lastStep) return;
+				lastStep = step;
 				if (step !== "0") {
 					const log = (stats.toJson({ all: false, logging: "log" }).logging ||
 						{})["webpack.Incremental"];
