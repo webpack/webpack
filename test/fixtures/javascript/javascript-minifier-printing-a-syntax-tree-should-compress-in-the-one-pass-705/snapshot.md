@@ -79,7 +79,7 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-!function(){var a="[^\\.]";g(RegExp("^"+"(W)".replace("W",a)+n+"$"),a,"\\.")}();
+!function(){var a="[^\\.]",r=RegExp("^"+"(W)".replace("W",a)+n+"$");g(r,a,"\\.")}();
 ```
 
 ## prints {"mode":"copy"}: code

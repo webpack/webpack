@@ -1,0 +1,14 @@
+(x => effect(x + 1))((sideEffect(), 1));
+(x => effect(x))({ toString: sideEffect() });
+(function () { const x = sideEffect(); effect`${x}`; })();
+(function () { const x = getter.value; effect(x); })();
+(function () { const x = [...iterable]; effect(x); })();
+(function () { const x = sideEffect(); new Effect(x); })();
+(function () { const x = sideEffect(); Error(x); })();
+(function () { const x = function () { return sideEffect(); }; effect(x); })();
+(function () { const x = () => sideEffect(); effect(x); })();
+(async function () { const x = await sideEffect(); effect(x); })();
+(function* () { const x = yield; effect(x); })().next();
+(function () { let y; const x = y = 1; effect(x, () => y); })();
+(function (use) { const x = sideEffect(); use(1, [x]); })(effect);
+(async function (use) { const x = await sideEffect(); use(x); })(effect);

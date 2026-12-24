@@ -47,7 +47,7 @@ export function f(r){var h;h=r();g(h,h)}
 ## prints {"mode":"minify","compress":{"join_vars":false},"mangle":{},"module":true}: code
 
 ```
-export function f(h){var r;g(r=h(),r)}
+export function f(h){var r;r=h(),g(r,r)}
 ```
 
 ## prints {"mode":"copy"}: code

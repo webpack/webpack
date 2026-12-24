@@ -198,7 +198,7 @@ function a(p){var o=[p];g();h(o)}function b(p){var o={x:p};if(g())h(o)}function 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(p){g(),h([p])}function b(p){g()&&h({x:p})}function c(p){var o=[p];for(g();;)h(o)}function d(p){var o=[p];g(()=>o)}function e(p){var o=[p];g(),h(o,q())}function f(p){var o=[p];g();try{h(o)}catch(p){k(p)}}function g2(p){var n=k();g(),h([p],n)}
+function a(p){g(),h([p])}function b(p){g()&&h({x:p})}function c(p){var o=[p];for(g();;)h(o)}function d(p){var o=[p];g(()=>o)}function e(p){var o=[p];g();{let p=q();h(o,p)}}function f(p){var o=[p];g();try{h(o)}catch(p){k(p)}}function g2(p){var n=k();g(),h([p],n)}
 ```
 
 ## prints {"mode":"copy"}: code

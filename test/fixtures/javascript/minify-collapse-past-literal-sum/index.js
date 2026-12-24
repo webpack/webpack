@@ -1,4 +1,4 @@
-function warnUnsafe(names) {
+function warnUnsafe(names, error) {
 	if (names.size > 0) {
 		var sorted = sortNames(names);
 		error(
@@ -8,11 +8,11 @@ function warnUnsafe(names) {
 		);
 	}
 }
-function keepsBigIntSum(names) {
+function keepsBigIntSum(names, error) {
 	var sorted = sortNames(names);
 	error(1n + 2n, sorted);
 }
-function keepsRegExpSum(names) {
+function keepsRegExpSum(names, error) {
 	var sorted = sortNames(names);
 	error(/a/ + "b", sorted);
 }

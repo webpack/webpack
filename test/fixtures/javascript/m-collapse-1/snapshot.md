@@ -46,13 +46,13 @@ let a=z();g(a);var b=y();h(b);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"module":true}: code
 
 ```
-g(z()),h(y());
+let a=z();g(a);var b=y();h(b);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-g(z()),h(y());
+let a=z();g(a);var b=y();h(b);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code

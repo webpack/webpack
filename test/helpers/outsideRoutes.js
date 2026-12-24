@@ -39,7 +39,9 @@ const missingRoutes = (files) =>
  * @returns {Configuration} configuration
  */
 module.exports = (testPath, mode) => {
-	const outside = path.join(testPath, OUT);
+	// "routes-out" stays in the case's directory: cases run at the same time
+	const outputPath = path.join(testPath, "dist");
+	const outside = path.join(outputPath, OUT);
 	return {
 		target: "web",
 		devtool: "source-map",
@@ -52,6 +54,7 @@ module.exports = (testPath, mode) => {
 			page: "./page.html"
 		},
 		output: {
+			path: outputPath,
 			// experiments.futureDefaults emits ECMAScript modules
 			filename: mode === "futureDefaults" ? "[name].mjs" : "[name].js",
 			chunkFilename: "[name].js",

@@ -41,7 +41,7 @@ export function f(){const r=new C;h(r)}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export function f(){h(new C)}
+export function f(){let n=new C;h(n)}
 ```
 
 ## prints {"mode":"copy"}: code

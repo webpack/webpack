@@ -43,7 +43,7 @@ export async function f(){const r=await g(1);h(r)}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export async function f(){h(await g(1))}
+export async function f(){let n=await g(1);h(n)}
 ```
 
 ## prints {"mode":"copy"}: code

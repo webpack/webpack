@@ -202,7 +202,7 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/6636/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: collapse_vars/collapse_vars_side_effects_2",
+			"terser compress: pure_funcs/unused",
 			"terser compress: reduce_vars/issue_3140_1"
 		]
 	],
@@ -267,6 +267,17 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"leak() can replace console.log before the call reads it. Moving the assignment into the call reads console.log first.",
 		["terser compress: sequences/lift_sequences_6"]
+	],
+	[
+		"SWC_SMALLER",
+		"The moved call, construction or getter can replace the global function it is passed to. Moving it into the arguments reads that function first.",
+		[
+			"swc minifier: fixture/issues/5846/input.js",
+			"swc minifier: fixture/issues/6049/1/input.js",
+			"swc minifier: fixture/issues/8643/input.js",
+			"swc minifier: fixture/projects/react/11/input.js",
+			"swc minifier: fixture/reduced/3/input.js"
+		]
 	],
 	[
 		"SWC_SMALLER",

@@ -138,7 +138,7 @@ async function f(p){var a=g();h(p,1,this,a);var b=g();new K(p,b);var c=g();i(awa
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-async function f(a){h(a,1,this,g()),new K(a,g()),i(await g()),j(a+g()),k(a[g()]),l([a,,g()]),o({x:a,y:g()}),r(g())}
+async function f(a){var p=g();h(a,1,this,p);var v=g();new K(a,v);var n=g();i(await n);var c=g();j(a+c);var e=g();k(a[e]);var t=g();l([a,,t]);var b=g();o({x:a,y:b});var d=g();r(d)}
 ```
 
 ## prints {"mode":"copy"}: code

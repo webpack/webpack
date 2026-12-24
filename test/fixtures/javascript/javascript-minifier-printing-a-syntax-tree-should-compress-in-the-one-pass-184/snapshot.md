@@ -43,7 +43,7 @@ function f(a){var b=(a(),1);g(b)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){g((a(),1))}
+function f(a){a(),g(1)}
 ```
 
 ## prints {"mode":"copy"}: code
