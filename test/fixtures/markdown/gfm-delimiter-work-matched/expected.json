@@ -2,7 +2,7 @@
 	{
 		"relation": "reference",
 		"contains": "$.children[0].children[1].value: \" \" !== \" ~~a \"",
-		"why": "GFM deletion and attention precedence differs in micromark. The full native tree is checked against independently captured controls in micromark-issues.unittest.js; raw renderer disagreements remain recorded.",
+		"why": "GFM deletion and attention precedence differs in micromark. The full native tree is checked against independently captured controls in markdown-issues.unittest.js; raw renderer disagreements remain recorded.",
 		"presets": [
 			"reference"
 		]

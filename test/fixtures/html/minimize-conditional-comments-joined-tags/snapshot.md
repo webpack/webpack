@@ -32,3 +32,9 @@ warning[39,39]:expected-doctype-but-got-eof
 ```
 <!--[if IE]><a><b></b></a><![endif]-->
 ```
+
+## prints {"mode":"minify","minifyConditionalComments":true,"renderEmbeddedSource":{"name":"answers","options":{"html":"<a<b></b></a>"}}}: code
+
+```
+<!--[if IE]><a><b></b></a><![endif]-->
+```

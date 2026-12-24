@@ -40,3 +40,15 @@ warning[0,103]:expected-doctype-but-got-start-tag
 ```
 <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>">
 ```
+
+## prints {"print":"htmlMinify","svg":true}: code
+
+```
+<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>  <rect width='1'/>  </svg>">
+```
+
+## prints {"print":"htmlMinify"}: code
+
+```
+<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>">
+```

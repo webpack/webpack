@@ -9,6 +9,7 @@ const {
 	invariantFindings,
 	unexplainedScaling
 } = require("../../helpers/syntaxInvariants");
+const { mdastEqual, toMdast } = require("../../helpers/markdownMdast");
 const { loadMarkdownReference } = require("../../helpers/markdownReference");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
 const { invariantsFor } = require("../../helpers/syntaxInvariants/markdown");
@@ -19,6 +20,7 @@ const {
 const { parseMarkdown, tokenize } = parser;
 const {
 	OVERFLOW,
+	answerCalls,
 	declaresPrint,
 	fixtures,
 	printFixture,
@@ -151,7 +153,7 @@ describe("Markdown syntax — invariants", () => {
 	let reference;
 
 	beforeAll(async () => {
-		if (rendersReference && all.some((entry) => entry.behavior.length > 0)) {
+		if (rendersReference) {
 			reference = await loadMarkdownReference();
 		}
 	});
@@ -185,6 +187,41 @@ describe("Markdown syntax — invariants", () => {
 					)
 				).toEqual([]);
 			});
+			// What it parses to is another parser's to say, for its source and prints.
+			if (rendersReference) {
+				it("means to the reference parser what it parses to", () => {
+					const { compare, parserDifference } = reference;
+					const actual = toMdast(source, parseOptions);
+					const parted = parserDifference(source, actual, parseOptions);
+					expect(
+						unexplained(
+							parted === null
+								? []
+								: [
+										{
+											preset: "reference",
+											report: {
+												relation: "reference",
+												what: "parses otherwise",
+												repro: parted
+											}
+										}
+									],
+							expected.filter((one) => one.relation === "reference"),
+							source
+						)
+					).toEqual([]);
+					const before = compare(source, actual, parseOptions);
+					for (const { name: mode, minify } of syntax.printers(source)) {
+						const after = compare(minify(source), actual, parseOptions);
+						expect([mode, after.html]).toEqual([mode, before.html]);
+						// A copy changes nothing its rendered HTML would not show.
+						if (mode === "beautify") {
+							expect(mdastEqual(after.tree, before.tree)).toBe(true);
+						}
+					}
+				});
+			}
 			// Markdown runs as the HTML it renders to: the reference renders the source
 			// and each print, and only HTML that differs is laid out in a browser, so
 			// whitespace HTML collapses passes and a changed structure or text fails.
@@ -257,6 +294,18 @@ describe("Markdown syntax — invariants", () => {
 						if (left !== null) expect(left).toEqual([]);
 					}
 				);
+			}
+			const { calls } = entry;
+			if (Object.keys(calls).length > 0) {
+				it("answers its calls", () => {
+					snapshotEntries(
+						dir,
+						answerCalls(calls, [
+							parser,
+							require("../../../lib/markdown/decode-entities")
+						])
+					);
+				});
 			}
 			it("tokenizes", () => {
 				snapshotEntries(dir, [

@@ -18,10 +18,15 @@ const {
 	Part,
 	attributeList,
 	decodeXmlAttribute,
+	parseHtml,
+	readParsedTree,
+	takeParsedTree,
 	tokenizeXml
 } = require("../../../lib/html/syntax-parser");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
+const { lifecycleRelation } = require("./lifecycle");
+const { markupReadings } = require("./markupReadings");
 const {
 	cutsAt,
 	hasher,
@@ -864,6 +869,41 @@ const keptComments = (xml) => {
 const noticeReports = (xml, printed) =>
 	noticeRelation(keptComments, xml, printed);
 
+/** @type {import("./lifecycle").LifecycleSyntax} */
+const LIFECYCLE = {
+	create: () => {
+		const processor = new SourceProcessor().use(compressionPlugin);
+		return {
+			use: (types, visitor) => {
+				processor.use(types, visitor);
+			},
+			process: (input, options) =>
+				processor.process(/** @type {string} */ (input), {
+					...options,
+					xml: true
+				})
+		};
+	},
+	direct: {
+		enums: require("../../../lib/html/syntax-parser"),
+		parse: (input, options) => parseHtml(input, 0, { ...options, xml: true }),
+		take: takeParsedTree,
+		read: (tree) => {
+			readParsedTree(
+				/** @type {NonNullable<ReturnType<typeof takeParsedTree>>} */ (tree)
+			);
+		}
+	},
+	language: "html",
+	refused: [
+		(input) => {
+			parseHtml(input);
+		}
+	],
+	types: NodeType,
+	probe: "<!DOCTYPE a [<!ENTITY e 'y'>]><a b='&e;'><c/>&e;</a>"
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const syntax = {
 	printers: () =>
@@ -881,6 +921,8 @@ const syntax = {
 			};
 		}),
 	spans: xmlSpans,
+	readings: (xml) => markupReadings(xml, true),
+	lifecycle: (xml) => lifecycleRelation(LIFECYCLE, xml),
 	slices: (xml) => xmlSlices(xml).reports,
 	digest: xmlPurityDigest,
 	// The XML sweep respells under its own first preset.

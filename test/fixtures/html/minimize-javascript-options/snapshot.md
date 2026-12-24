@@ -108,3 +108,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 </style>
 
 ```
+
+## prints {"print":"htmlMinify","javascript":{"compress":{"drop_console":true},"mangle":false},"renderEmbeddedSource":{"name":"answers","options":{"javascript/script":"kept()"}}}: code
+
+```
+<script>kept()</script><script type=module>export const answer=7;</script><script type=application/json>{"answer":42}</script><script type=text/template>console.log( 123 );</script><style>.test{width:16px}</style>
+```

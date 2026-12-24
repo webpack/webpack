@@ -78,3 +78,9 @@ export const IndexPage = (value) => {
 };
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
+
+```
+export const IndexPage=value=>"loading"===value?1:"error"===value?2:3;
+```

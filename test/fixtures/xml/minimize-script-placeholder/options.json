@@ -1,0 +1,11 @@
+[
+	{
+		"print": "xmlMinify",
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"javascript": "answered"
+			}
+		}
+	}
+]

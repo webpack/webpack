@@ -5,10 +5,48 @@
 	},
 	{
 		"print": "xmlMinify",
-		"javascript": { "format": { "ascii_only": true } }
+		"javascript": {
+			"format": {
+				"ascii_only": true
+			}
+		}
 	},
 	{
 		"print": "xmlMinify",
-		"javascript": { "format": { "ascii_only": false } }
+		"javascript": {
+			"format": {
+				"ascii_only": false
+			}
+		}
+	},
+	{
+		"print": "xmlMinify",
+		"minimizer": {
+			"buffer": true
+		},
+		"javascript": {
+			"format": {
+				"ascii_only": false
+			}
+		}
+	},
+	{
+		"print": "xmlMinify",
+		"javascript": {
+			"format": {
+				"ascii_only": false
+			}
+		},
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"javascript": {
+					"warnings": [
+						"declined"
+					]
+				}
+			},
+			"async": true
+		}
 	}
 ]

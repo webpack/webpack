@@ -1,0 +1,58 @@
+{
+ "escapeXmlAttribute": [
+  [
+   "plain value",
+   "\""
+  ],
+  [
+   "it's",
+   "\""
+  ],
+  [
+   "say \"hi\"",
+   "'"
+  ],
+  [
+   "a\"b'c<d&e\tf\ng\rh",
+   "\""
+  ],
+  [
+   "a\"b'c",
+   "'"
+  ]
+ ],
+ "xmlCharacterData": [
+  [
+   "a>b{}"
+  ],
+  [
+   "a]]>b\r"
+  ],
+  [
+   "a<b&c"
+  ],
+  [
+   "a<b]]>"
+  ]
+ ],
+ "isXmlWellFormedText": [
+  [
+   "a &amp; b &#38; &#x26; &undeclared;"
+  ],
+  [
+   "a > b"
+  ],
+  [
+   "a & b"
+  ],
+  [
+   "&amp"
+  ],
+  [
+   "&1a;"
+  ],
+  [
+   "a < b"
+  ]
+ ]
+}

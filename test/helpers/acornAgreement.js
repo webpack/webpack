@@ -1,16 +1,19 @@
 "use strict";
 
 const acorn = require("acorn");
+const { Parser, WebpackParser } = require("../../lib/javascript/syntax").parser;
 const { INVARIANT_BUDGET, isStackOverflow } = require("./fixture");
 const { estree, plainText } = require("./javascriptParse");
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
-/** @import { Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { CollectedComment, Options as TokenizerOptions, Token } from "../../lib/javascript/syntax-parser.js" */
 /** @import { AcornComment, EstreeParseOptions } from "./javascriptParse.js" */
 
 /** @typedef {(end: number, loc?: acorn.Position) => void} OnPunctuation */
 /** @typedef {{ onInsertedSemicolon: OnPunctuation, onTrailingComma: OnPunctuation }} Punctuation the callbacks for what no token or node shows */
 /** @typedef {Omit<EstreeParseOptions & acorn.Options, "onComment" | "onToken" | "onInsertedSemicolon" | "onTrailingComma">} OptionSet options both parsers read alike */
+
+/** @typedef {{ type: string, value: string, start: number, end: number }} CommentFields the fields acorn's and the lazy comments share */
 
 const ACORN_RELATION = "acorn";
 // The legacy `assert` clause webpack reads and acorn has dropped.
@@ -68,6 +71,173 @@ const OPTION_SETS = [
 ];
 
 /**
+ * How each tokenizer reads a source: with locations, ranges and a source file
+ * at the editions its lexical grammar turns on.
+ * @type {[string, Partial<TokenizerOptions>][]}
+ */
+const TOKEN_SETS = [
+	...[3, 5, 6, 7, 9, 10, 11, 12, 13, 15].map(
+		(ecmaVersion) =>
+			/** @type {[string, Partial<TokenizerOptions>]} */ ([
+				`edition ${ecmaVersion}`,
+				{
+					ecmaVersion,
+					locations: ecmaVersion % 2 === 0,
+					ranges: ecmaVersion === 10
+				}
+			])
+	),
+	["edition 16", { ecmaVersion: 16 }],
+	["latest", { ecmaVersion: "latest" }],
+	[
+		"latest module, located in a file",
+		{
+			ecmaVersion: "latest",
+			sourceType: "module",
+			locations: true,
+			ranges: true,
+			sourceFile: "input.js"
+		}
+	],
+	["latest without hashbang", { ecmaVersion: "latest", allowHashBang: false }]
+];
+
+/**
+ * @param {(source: string, options: Partial<TokenizerOptions>) => Iterable<Token | acorn.Token>} tokenizer reads a source's tokens
+ * @param {string} source the source
+ * @param {Partial<TokenizerOptions>} options how
+ * @param {CommentFields[]=} comments what the options collect comments into, compared too
+ * @returns {string | null} the tokens and comments, or the error with where it was raised; null out of stack
+ */
+const tokensOf = (tokenizer, source, options, comments = []) => {
+	try {
+		const tokens = [...tokenizer(source, options)];
+		return plainText({
+			tokens,
+			comments: comments.map(({ type, value, start, end }) => ({
+				type,
+				value,
+				start,
+				end
+			}))
+		});
+	} catch (err) {
+		if (isStackOverflow(err)) return null;
+		const { message, pos, loc, raisedAt } =
+			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
+				err
+			);
+		return plainText({ error: message, pos, loc, raisedAt });
+	}
+};
+
+/**
+ * Holds webpack's tokenizers, run without the parser, to acorn's tokens,
+ * comments and errors, comments collected or skipped.
+ * @param {string} source the program text
+ * @returns {[string, string, string][]} by set and tokenizer, its answer and acorn's where they part
+ */
+const tokenDifferences = (source) => {
+	/** @type {[string, string, string][]} */
+	const differences = [];
+	for (const [name, options] of TOKEN_SETS) {
+		/** @type {acorn.Comment[]} */
+		const expected = [];
+		/**
+		 * @param {string} code the source
+		 * @param {Partial<TokenizerOptions>} given how to read it
+		 * @returns {Iterable<acorn.Token>} acorn's tokens
+		 */
+		const reference = (code, given) =>
+			acorn.tokenizer(code, /** @type {acorn.Options} */ (given));
+		const theirs = tokensOf(
+			reference,
+			source,
+			/** @type {Partial<TokenizerOptions>} */ (
+				/** @type {acorn.Options} */ ({ ...options, onComment: expected })
+			),
+			expected
+		);
+		const skipping = tokensOf(reference, source, options);
+		/** @type {CollectedComment[]} */
+		const comments = [];
+		/** @type {CollectedComment[]} */
+		const lazyComments = [];
+		/** @type {[string, string | null, string | null][]} */
+		const runs = [
+			[
+				"Parser",
+				tokensOf(
+					(code, given) => Parser.tokenizer(code, given),
+					source,
+					{ ...options, onComment: comments },
+					comments
+				),
+				theirs
+			],
+			[
+				"Parser, comments skipped",
+				tokensOf(
+					(code, given) => Parser.tokenizer(code, given),
+					source,
+					options
+				),
+				skipping
+			]
+		];
+		// webpack's own tokens hold offsets alone.
+		if (!options.locations && !options.ranges) {
+			runs.push([
+				"WebpackParser",
+				tokensOf(
+					(code, given) => WebpackParser.tokenizer(code, given),
+					source,
+					/** @type {Partial<TokenizerOptions>} */ ({
+						...options,
+						lazyComments
+					}),
+					lazyComments
+				),
+				theirs
+			]);
+			runs.push([
+				"WebpackParser, comments skipped",
+				tokensOf(
+					(code, given) => WebpackParser.tokenizer(code, given),
+					source,
+					options
+				),
+				skipping
+			]);
+		}
+		for (const [tokenizer, ours, answer] of runs) {
+			// Which of the two runs out of stack first is the engine's.
+			if (ours !== null && answer !== null && ours !== answer) {
+				differences.push([`${name}, ${tokenizer}`, ours, answer]);
+			}
+		}
+	}
+	return differences;
+};
+
+/**
+ * @param {string} ours webpack's answer
+ * @param {string} theirs acorn's
+ * @param {string} what what is broken
+ * @returns {Report} where the two part
+ */
+const reportOf = (ours, theirs, what) => {
+	let at = 0;
+	while (ours[at] === theirs[at]) at++;
+	at = Math.max(0, at - EXCERPT / 2);
+	return {
+		relation: ACORN_RELATION,
+		what,
+		repro: `    ${ours.slice(at, at + EXCERPT)}\n      acorn: ${theirs.slice(at, at + EXCERPT)}`
+	};
+};
+
+/**
  * What a parser makes of a program, as one text: its tree, comments, tokens,
  * inserted semicolons and trailing commas, or the error it threw with where it
  * was raised; null out of stack.
@@ -111,7 +281,7 @@ const outcomeOf = (parse, source, options) => {
 };
 
 /**
- * Holds webpack's parser to acorn's tree, comments, tokens, inserted semicolons,
+ * Holds webpack's parser and tokenizers to acorn's tree, comments, tokens, inserted semicolons,
  * trailing commas and errors for a program, under every option set; a source
  * past `INVARIANT_BUDGET` is skipped.
  * @param {string} source the program text
@@ -143,16 +313,15 @@ const acornFindings = (source, more = []) => {
 		);
 		// Which of the two runs out of stack first is the engine's.
 		if (ours === null || theirs === null || ours === theirs) continue;
-		let at = 0;
-		while (ours[at] === theirs[at]) at++;
-		at = Math.max(0, at - EXCERPT / 2);
 		findings.push({
 			preset: name,
-			report: {
-				relation: ACORN_RELATION,
-				what: "parses otherwise",
-				repro: `    ${ours.slice(at, at + EXCERPT)}\n      acorn: ${theirs.slice(at, at + EXCERPT)}`
-			}
+			report: reportOf(ours, theirs, "parses otherwise")
+		});
+	}
+	for (const [preset, ours, theirs] of tokenDifferences(source)) {
+		findings.push({
+			preset,
+			report: reportOf(ours, theirs, "tokenizes otherwise")
 		});
 	}
 	return findings;
