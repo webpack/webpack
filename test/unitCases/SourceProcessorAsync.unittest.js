@@ -443,6 +443,39 @@ describe("SourceProcessor async visitors", () => {
 		tree.release();
 	});
 
+	it("mangles and compresses alike while other runs wait beside it", async () => {
+		const { SourceProcessor, compressionPlugin, manglePlugin, parser } =
+			webpack.javascript.syntax;
+		const { NodeType } = parser;
+		const sources = [
+			"source-processor-plugins",
+			"javascript-minifier-inlines-folds-and-drops-past-an-unread-write-in-one-pass",
+			"minify-statements-running-nothing",
+			"minify-drop-console-branches"
+		].map((name) => fixture("javascript", name));
+		for (const compress of [true, false]) {
+			/** @type {import("../../lib/javascript/syntax-printer").MinifyOptions & { mode: "minify" }} */
+			const options = { mode: "minify", compress, mangle: { toplevel: true } };
+			const create = () =>
+				new SourceProcessor().use(compressionPlugin).use(manglePlugin);
+			const expected = sources.map(
+				(source) => create().process(source, options).code
+			);
+			const actual = await Promise.all(
+				sources.map((source) =>
+					create()
+						.use({
+							[NodeType.Identifier]: async () => {
+								await later();
+							}
+						})
+						.processAsync(source, options)
+				)
+			);
+			expect(actual.map(({ code }) => code)).toEqual(expected);
+		}
+	});
+
 	it("applies visitors added while it waits to the next run", async () => {
 		const { create, NodeType } = syntaxOf("css");
 		const processor = create();

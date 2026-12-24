@@ -45057,7 +45057,6 @@ declare namespace exports {
 						program: number;
 						text: string;
 						inlined?: Uint8Array;
-						decide?: () => void;
 					},
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
@@ -45070,6 +45069,7 @@ declare namespace exports {
 						program: number;
 						text: string;
 						inlined?: Uint8Array;
+						decide?: () => void;
 					},
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
@@ -45086,8 +45086,7 @@ declare namespace exports {
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer?: PrintContext<JavascriptSyntaxPath, number>,
 					inlined?: Uint8Array,
-					path?: JavascriptSyntaxPath,
-					decide?: () => void
+					path?: JavascriptSyntaxPath
 				) => void;
 				export let wordsRegexp: (words: string) => RegExp;
 				export {
