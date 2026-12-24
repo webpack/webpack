@@ -1,0 +1,1 @@
+[{"mode": "minify", "mangle": false, "module": false, "sourceType": "script", "behavior": true}, {"mode": "minify", "compress": true, "mangle": true, "module": false, "sourceType": "script", "behavior": true}, {"mode": "minify", "compress": {"passes": 2}, "mangle": false, "module": false, "sourceType": "script", "behavior": true}]

@@ -2,6 +2,7 @@
 
 const path = require("path");
 const currentWatchStep = require("../../../helpers/currentWatchStep");
+const moduleGraphReuse = require("../../../helpers/moduleGraphReuse");
 const reusesModuleGraph = require("../../../helpers/reusesModuleGraph");
 
 /** @import { Configuration } from "webpack" */
@@ -43,16 +44,22 @@ module.exports = {
 					// a watcher may report step 7's `index.js`, which only drops an
 					// import, before `value.js`: that build keeps the graph
 					const { modifiedFiles } = compiler;
+					const withoutValue =
+						modifiedFiles !== undefined &&
+						!modifiedFiles.has(path.join(compiler.context, "value.js"));
 					expect(graphId(compilation) === previousGraphId).toBe(
 						currentWatchStep.step === "1" ||
 							currentWatchStep.step === "2" ||
 							currentWatchStep.step === "3" ||
 							currentWatchStep.step === "4" ||
 							currentWatchStep.step === "6" ||
-							(currentWatchStep.step === "7" &&
-								modifiedFiles !== undefined &&
-								!modifiedFiles.has(path.join(compiler.context, "value.js")))
+							(currentWatchStep.step === "7" && withoutValue)
 					);
+					if (currentWatchStep.step === "7" && !withoutValue) {
+						expect(moduleGraphReuse(compilation)).toBe(
+							"a module this build built is no longer imported"
+						);
+					}
 				}
 				previousGraphId = graphId(compilation);
 				previousStep = currentWatchStep.step;
