@@ -609,6 +609,20 @@ const describeCases = (config) => {
 							};
 
 							/**
+							 * Whether a watcher still holds a change it has not reported, which the
+							 * next step would take for its own and build before that one arrives.
+							 * @param {NonNullable<Compiler["watching"]>} watching a watching
+							 * @returns {boolean} true when a build of the last step's files is due
+							 */
+							const hasPendingChanges = ({ watcher }) => {
+								if (!watcher || !watcher.getInfo) return false;
+								const { changes, removals } = watcher.getInfo();
+								return Boolean(
+									(changes && changes.size) || (removals && removals.size)
+								);
+							};
+
+							/**
 							 * Resumes the watchings once their watchers received every pending change.
 							 * @param {NonNullable<Compiler["watching"]>[]} watchings suspended watchings
 							 * @param {Set<string>} pending changes of the step not received yet
@@ -1091,7 +1105,12 @@ const describeCases = (config) => {
 																	// a late event of the last step can start a build of its files, whose
 																	// hooks would already see the new step: write it once that build ended
 																	if (
-																		suspended.some((watching) => watching.running || watching.invalid)
+																		suspended.some(
+																			(watching) =>
+																				watching.running ||
+																				watching.invalid ||
+																				hasPendingChanges(watching)
+																		)
 																	) {
 																		timer = setTimeout(writeStep, RECEIVE_INTERVAL);
 																		return;
