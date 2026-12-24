@@ -86,9 +86,20 @@ const staleMissingFiles = (compiler) => {
 };
 
 /**
+ * A case's bundle runs in its own realm, so its errors fail `instanceof Error`.
+ * @template T
+ * @param {T} error what a case failed with
+ * @returns {error is T & Error} whether it carries a message, as an error does
+ */
+const isErrorLike = (error) =>
+	Boolean(error) &&
+	typeof error === "object" &&
+	typeof (/** @type {T & Error} */ (error).message) === "string";
+
+/**
  * Records every build of the watched compilers until the next `reset`.
  * @param {Compiler[]} compilers the watched compilers
- * @returns {{ reset: () => void, describe: () => string, annotate: (error: ThrownValue) => void }} reset at each step's write, annotate a failure
+ * @returns {{ reset: () => void, describe: () => string, annotate: <T>(error: T) => void }} reset at each step's write, annotate a failure
  */
 const recordWatchBuilds = (compilers) => {
 	let stepWrittenAt = Date.now();
@@ -188,22 +199,19 @@ const recordWatchBuilds = (compilers) => {
 			}
 			return lines.join("\n");
 		},
+		/**
+		 * @template T
+		 * @param {T} error the failure, given the builds in its message
+		 * @returns {void}
+		 */
 		annotate(error) {
-			// A case's bundle runs in its own realm, so its errors fail `instanceof Error`.
-			if (
-				!error ||
-				typeof error !== "object" ||
-				typeof (/** @type {Error} */ (error).message) !== "string"
-			) {
-				return;
-			}
-			const failure = /** @type {Error} */ (error);
-			const { stack } = failure;
-			failure.message += `\n\n${this.describe()}`;
+			if (!isErrorLike(error)) return;
+			const { stack } = error;
+			error.message += `\n\n${this.describe()}`;
 			// Jest prints `stack`, which V8 rendered with the old message and
 			// JavaScriptCore (Bun) renders without any message at all.
 			const frames = typeof stack === "string" ? stack.search(/\n\s+at /) : -1;
-			failure.stack = `${failure.name}: ${failure.message}${
+			error.stack = `${error.name}: ${error.message}${
 				frames === -1 ? "" : /** @type {string} */ (stack).slice(frames)
 			}`;
 		}

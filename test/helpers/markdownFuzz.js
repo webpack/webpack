@@ -117,8 +117,6 @@ const fuzzMarkdown = async (reference, dialect) => {
 			);
 		}
 		const source = result.counterexample[0];
-		// A property can throw any JavaScript value; narrow the captured failure.
-		/** @type {ThrownValue} */
 		const error = result.errorInstance;
 		const message = error instanceof Error ? error.message : String(error);
 		const finding = message.split("\n", 1)[0];

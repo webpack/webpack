@@ -16,13 +16,14 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 /**
- * @param {ThrownValue} error what a tool threw, which can be any value
+ * @template T
+ * @param {T} error what a tool threw, which can be any value
  * @returns {string} the first line of what it says
  */
 const thrownText = (error) => {
 	const said =
-		error && /** @type {Error} */ (error).message
-			? /** @type {Error} */ (error).message
+		error && /** @type {T & Error} */ (error).message
+			? /** @type {T & Error} */ (error).message
 			: error;
 	return String(said).split("\n", 1)[0];
 };

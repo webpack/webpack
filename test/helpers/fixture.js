@@ -980,8 +980,9 @@ const markupTokenLine = (
 };
 
 /**
- * @param {ThrownValue} err what a read threw
- * @returns {err is Error} whether it ran out of stack, as the engine or a parser's own refusal says
+ * @template T
+ * @param {T} err what a read threw
+ * @returns {err is T & Error} whether it ran out of stack, as the engine or a parser's own refusal says
  */
 const isStackOverflow = (err) =>
 	(err instanceof RangeError && /call stack/i.test(err.message)) ||

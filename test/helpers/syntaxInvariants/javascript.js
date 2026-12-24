@@ -1428,8 +1428,8 @@ let rejectionsHeard = false;
 /**
  * A rejection a run leaves unhandled, reported after the run has returned: one
  * of the run's is the program's own business, any other the process's.
- * @template T
- * @param {ThrownValue} reason why it was rejected
+ * @template R, T
+ * @param {R} reason why it was rejected
  * @param {Promise<T>} promise the promise
  * @returns {void}
  */
@@ -1540,7 +1540,8 @@ const runBehavior = (code, timeout, module, watch) => {
 			? { transcript: null, patched: false }
 			: { transcript, patched: typeof transcript === "string" && patched() };
 	/**
-	 * @param {ThrownValue} error what a step threw
+	 * @template T
+	 * @param {T} error what a step threw
 	 * @param {string=} verb how the transcript notes it
 	 * @returns {boolean} false where it timed out, after noting anything else in the transcript
 	 */

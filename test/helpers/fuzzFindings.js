@@ -63,7 +63,8 @@ const codeBlock = (text) => {
 };
 
 /**
- * @param {ThrownValue} error what a source threw outside any relation
+ * @template T
+ * @param {T} error what a source threw outside any relation
  * @returns {string} the first line of its message, which one report files
  */
 const crashName = (error) => {
