@@ -5,9 +5,11 @@
 
 "use strict";
 
+const { INVARIANT_BUDGET, syntaxTreeText } = require("../fixture");
 const { thrownText } = require("./relations");
 
 /** @import { KeptTree } from "../../../lib/util/SourceProcessor.js" */
+/** @import { SyntaxEnums } from "../fixture.js" */
 /** @import { Report } from "./relations.js" */
 
 /**
@@ -32,7 +34,18 @@ const { thrownText } = require("./relations");
  */
 
 /**
+ * A syntax's direct parse, whose tree is taken out and lent back to be read.
+ * @typedef {object} DirectParse
+ * @property {SyntaxEnums} enums the parser's enums, `A` among them
+ * @property {(input: string) => number} parse parses it, answering its root
+ * @property {() => KeptTree | null} take takes the last parse's tree out
+ * @property {(tree: KeptTree) => void} read lends a taken tree back
+ * @property {boolean=} always true where a take with no parse to hand out answers an empty tree, not null
+ */
+
+/**
  * @typedef {object} LifecycleSyntax
+ * @property {DirectParse=} direct its direct parse, where a taken tree can be lent back
  * @property {() => LifecycleProcessor} create a fresh processor
  * @property {string} language how its errors name it
  * @property {((input: string) => void)[]} refused the direct entries a run refuses
@@ -83,7 +96,7 @@ const refusal = (call) => {
  * @returns {Report[]} what a run changed for another
  */
 const lifecycleRelation = (
-	{ create, language, refused, types, probe, nests = true },
+	{ create, direct, language, refused, types, probe, nests = true },
 	source
 ) => {
 	/** @type {Report[]} */
@@ -311,6 +324,70 @@ const lifecycleRelation = (
 		if (refusal(() => run(tree, options)) === "") {
 			report("a released tree is read", "");
 		}
+	}
+	// A tree's text indents by depth, so a large deep one passes the longest string.
+	if (direct !== undefined && source.length <= INVARIANT_BUDGET) {
+		const { enums, parse, take, read, always = false } = direct;
+		/**
+		 * @param {string} what what broke
+		 * @param {string} detail how
+		 * @returns {void}
+		 */
+		const report = (what, detail) => {
+			reports.push({
+				relation: "lifecycle",
+				what: `${what} (taken)`,
+				repro: `    ${detail}`
+			});
+		};
+		/**
+		 * @param {string} input what to parse
+		 * @returns {{ tree: KeptTree, same: (when: string) => void }} its tree, and a check that it still reads alike
+		 */
+		const taken = (input) => {
+			const root = parse(input);
+			const text = syntaxTreeText(enums, [root]);
+			const tree = /** @type {KeptTree} */ (take());
+			if (!always && take() !== null) report("a tree is taken twice", input);
+			return {
+				tree,
+				same: (when) => {
+					read(tree);
+					const now = syntaxTreeText(enums, [root]);
+					if (now !== text) report(`a taken tree differs ${when}`, now);
+				}
+			};
+		};
+		const first = taken(source);
+		const second = taken(probe);
+		second.same("after another parse");
+		// This run gives the lent tree back before it writes the shared one.
+		run(source, { mode: "minify" }, (path, count) => {
+			if (count !== 0) return;
+			for (const call of [take, () => read(first.tree)]) {
+				if (!refusal(call).includes(`${language} syntax: `)) {
+					report("a run lets a tree be taken or lent", "");
+				}
+			}
+		});
+		// A run writes over the tree of the parse before it, which is then gone.
+		parse(probe);
+		run(probe, {});
+		if (!always && take() !== null) report("a run's tree is taken", "");
+		first.same("after a run");
+		second.same("after another was lent");
+		first.same("lent again");
+		first.tree.release();
+		second.same("after another was released");
+		second.tree.release();
+		second.tree.release();
+		if (refusal(() => read(first.tree)) === "") {
+			report("a released tree is lent", "");
+		}
+		// The next takes refill from what the released trees left.
+		const third = taken(source);
+		third.same("in a released tree's place");
+		third.tree.release();
 	}
 	return reports;
 };

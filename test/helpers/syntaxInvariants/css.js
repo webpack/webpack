@@ -28,6 +28,7 @@ const {
 	parseAStylesheet,
 	parseAStylesheetsContents,
 	pickTransforms,
+	readParsedTree,
 	takeParsedTree,
 	unescapeIdentifier
 } = require("../../../lib/css/syntax").parser;
@@ -1708,6 +1709,16 @@ const LIFECYCLE = {
 			process: (input, options) =>
 				processor.process(/** @type {string} */ (input), options)
 		};
+	},
+	direct: {
+		enums: require("../../../lib/css/syntax").parser,
+		parse: (input) => parseAStylesheet(input),
+		take: takeParsedTree,
+		read: (tree) => {
+			readParsedTree(
+				/** @type {NonNullable<ReturnType<typeof takeParsedTree>>} */ (tree)
+			);
+		}
 	},
 	language: "css",
 	refused: [

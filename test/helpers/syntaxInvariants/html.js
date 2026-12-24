@@ -23,6 +23,7 @@ const {
 	namespaceOf,
 	parseHtml,
 	pickTransforms,
+	readParsedTree,
 	takeParsedTree,
 	tokenize
 } = require("../../../lib/html/syntax-parser");
@@ -1309,6 +1310,16 @@ const LIFECYCLE = {
 			process: (input, options) =>
 				processor.process(/** @type {string} */ (input), options)
 		};
+	},
+	direct: {
+		enums: require("../../../lib/html/syntax-parser"),
+		parse: (input) => parseHtml(input),
+		take: takeParsedTree,
+		read: (tree) => {
+			readParsedTree(
+				/** @type {NonNullable<ReturnType<typeof takeParsedTree>>} */ (tree)
+			);
+		}
 	},
 	language: "html",
 	refused: [

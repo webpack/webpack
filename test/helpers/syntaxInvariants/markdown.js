@@ -340,6 +340,19 @@ const LIFECYCLE = {
 				processor.process(/** @type {string} */ (input), options)
 		};
 	},
+	direct: {
+		always: true,
+		enums: parser,
+		parse: (input) => parser.parseMarkdown(input),
+		take: parser.takeParsedTree,
+		read: (tree) => {
+			parser.readParsedTree(
+				/** @type {NonNullable<ReturnType<typeof parser.takeParsedTree>>} */ (
+					tree
+				)
+			);
+		}
+	},
 	language: "markdown",
 	refused: [
 		(input) => {

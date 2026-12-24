@@ -19,6 +19,8 @@ const {
 	attributeList,
 	decodeXmlAttribute,
 	parseHtml,
+	readParsedTree,
+	takeParsedTree,
 	tokenizeXml
 } = require("../../../lib/html/syntax-parser");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
@@ -880,6 +882,16 @@ const LIFECYCLE = {
 					xml: true
 				})
 		};
+	},
+	direct: {
+		enums: require("../../../lib/html/syntax-parser"),
+		parse: (input) => parseHtml(input, 0, { xml: true }),
+		take: takeParsedTree,
+		read: (tree) => {
+			readParsedTree(
+				/** @type {NonNullable<ReturnType<typeof takeParsedTree>>} */ (tree)
+			);
+		}
 	},
 	language: "html",
 	refused: [
