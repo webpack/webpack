@@ -1,48 +1,23 @@
 "use strict";
 
-const { fixture } = require("../../helpers/fixture");
 const { markdown } = require("webpack");
+const documentTools = require("../../lib/util/printDoc");
 const {
-	source: direct
-} = require("../../fixtures/markdown/_shared/review-deep-emphasis-direct/fixture");
-const {
-	source: joined
-} = require("../../fixtures/markdown/_shared/review-deep-emphasis-joined/fixture");
-const { SourceProcessor, parser } = markdown.syntax;
-const { A, Field, NodeType, Part, parseMarkdown } = parser;
+	SourceProcessor: GenericSourceProcessor
+} = require("../../lib/util/SourceProcessor");
+const { fixture } = require("../helpers/fixture");
 
-/** @import { MarkdownPath } from "../../../lib/markdown/syntax-parser.js" */
+const { SourceProcessor, parser, printer } = markdown.syntax;
+const { A, Field, NodeType, Part } = parser;
+
+/** @import { MarkdownPath, MarkdownParseOptions, MarkdownPrintOptions } from "../../lib/markdown/syntax-parser.js" */
+/** @typedef {GenericSourceProcessor<MarkdownPath, number, string | number, MarkdownParseOptions, MarkdownPrintOptions>} TestProcessor */
 
 // An edit whose result is a print or a visit is a `visit` set in the
 // `options.json` of a `test/fixtures/markdown/` fixture; this file holds what
 // one processor, tree or walk does to another.
 
-/**
- * @param {MarkdownPath} node the current path
- * @param {string} phase enter or exit
- * @returns {(string | number)[]} one callback record
- */
-const recordOf = (node, phase) => [
-	phase,
-	node.type(),
-	node.start(),
-	node.end(),
-	node.parent === null ? 0 : node.type(node.parent),
-	node.index
-];
-
-/** @type {[string, (n?: number) => string, string][]} */
-const deepCases = [
-	["direct", direct, "x"],
-	["joined", joined, "x\nx"]
-];
-
 describe("Markdown editor ownership", () => {
-	it("rejects editing outside a processor", () => {
-		const root = parseMarkdown(fixture("markdown", "editor-old").trimEnd());
-		expect(() => A.remove(A.child(0, root))).toThrow(/SourceProcessor/);
-	});
-
 	it("keeps GFM options for fragments when replaying a kept tree", () => {
 		const tree = new SourceProcessor().process(
 			fixture("markdown", "editor-body").trimEnd(),
@@ -237,43 +212,6 @@ describe("Markdown editor ownership", () => {
 			tree.release();
 		}
 	});
-
-	it("constructs deep emphasis in the public inline edit path", () => {
-		const depth = 50000;
-		const source = direct(depth);
-		let checked = false;
-		const { tree } = new SourceProcessor()
-			.use({
-				[parser.NodeType.Text]: (node) => {
-					if (node.value() !== "old") return;
-					const replacements = node.replaceWith(source);
-					let child = replacements[0];
-					const offset = parser.A.start(child);
-					for (let index = 0; index < depth; index++) {
-						if (
-							parser.A.type(child) !== parser.NodeType.Strong ||
-							parser.A.start(child) !== offset + index * 2 ||
-							parser.A.end(child) !== offset + source.length - 1 - index * 2 ||
-							parser.A.fieldCount(parser.Field.children, child) !== 1
-						) {
-							throw new Error(`Incorrect edited Strong at depth ${index}`);
-						}
-						child = parser.A.child(0, child);
-					}
-					expect(parser.A.type(child)).toBe(parser.NodeType.Text);
-					expect(parser.A.value(child)).toBe("x");
-					checked = true;
-					// Construction is this case's subject; the recursive walk stops here.
-					node.stop();
-				}
-			})
-			.process(fixture("markdown", "editor-old"), { tree: true });
-		try {
-			expect(checked).toBe(true);
-		} finally {
-			tree.release();
-		}
-	});
 });
 
 describe("Markdown iterative walk", () => {
@@ -298,143 +236,6 @@ describe("Markdown iterative walk", () => {
 			tree.release();
 		}
 	});
-
-	it.each(deepCases)(
-		"walks and prints every Strong in %s content",
-		(_name, build, expectedText) => {
-			const depth = 50000;
-			const source = build(depth);
-			let entered = 0;
-			let exited = 0;
-			let current = 0;
-			let deepest = 0;
-			let text = "";
-			const processor = new SourceProcessor().use({
-				[NodeType.Strong]: {
-					enter: (node) => {
-						if (
-							node.start() !== current * 2 ||
-							node.end() !== source.length - 1 - current * 2 ||
-							node.index !== 0
-						)
-							throw new Error("Incorrect Strong enter position");
-						entered++;
-						current++;
-						deepest = Math.max(deepest, current);
-					},
-					exit: (node) => {
-						current--;
-						if (
-							node.start() !== current * 2 ||
-							node.end() !== source.length - 1 - current * 2 ||
-							node.index !== 0
-						)
-							throw new Error("Incorrect Strong exit position");
-						exited++;
-					}
-				},
-				[NodeType.Text]: (node) => {
-					text += String(node.value());
-				}
-			});
-			const { tree } = processor.process(source, { tree: true });
-			try {
-				expect({ entered, exited, current, deepest, text }).toEqual({
-					entered: depth,
-					exited: depth,
-					current: 0,
-					deepest: depth,
-					text: expectedText
-				});
-				new SourceProcessor().process(fixture("markdown", "editor-unrelated"));
-				entered = exited = current = deepest = 0;
-				text = "";
-				const result = processor.process(tree, { mode: "beautify" });
-				expect({ entered, exited, current, deepest, text }).toEqual({
-					entered: depth,
-					exited: depth,
-					current: 0,
-					deepest: depth,
-					text: expectedText
-				});
-				// Exact equality stays scalar if the large output is incorrect.
-				expect(result.code === source.trimEnd()).toBe(true);
-			} finally {
-				tree.release();
-			}
-		}
-	);
-
-	it.each(["enter", "exit"])(
-		"restores an unedited outer %s after a nested throw",
-		(phase) => {
-			const source = fixture("markdown", "review-deep-emphasis-control");
-			/** @type {(string | number)[][]} */
-			let records = [];
-			// The first walk nests nothing, and records what the second one owes.
-			let nested = true;
-			const failure = new Error("nested walk failure");
-			/**
-			 * @param {MarkdownPath} node current path
-			 * @param {string} currentPhase current callback phase
-			 * @returns {void}
-			 */
-			const record = (node, currentPhase) => {
-				records.push(recordOf(node, currentPhase));
-				if (nested || currentPhase !== phase || node.type() !== NodeType.Strong)
-					return;
-				nested = true;
-				const before = [
-					node.node,
-					node.parent,
-					node.index,
-					node.within(NodeType.Strong)
-				];
-				expect(() =>
-					new SourceProcessor()
-						.use({
-							[NodeType.Text]: () => {
-								throw failure;
-							}
-						})
-						.process(fixture("markdown", "editor-nested"))
-				).toThrow(failure);
-				expect([
-					node.node,
-					node.parent,
-					node.index,
-					node.within(NodeType.Strong)
-				]).toEqual(before);
-			};
-			/**
-			 * @param {MarkdownPath} node current path
-			 * @returns {void}
-			 */
-			const enter = (node) => record(node, "enter");
-			/**
-			 * @param {MarkdownPath} node current path
-			 * @returns {void}
-			 */
-			const exit = (node) => record(node, "exit");
-			const visitors = { enter, exit };
-			const processor = new SourceProcessor().use({
-				[NodeType.Root]: visitors,
-				[NodeType.Paragraph]: visitors,
-				[NodeType.Strong]: visitors,
-				[NodeType.Emphasis]: visitors,
-				[NodeType.Text]: visitors
-			});
-			processor.process(source, { mode: "beautify" });
-			const expected = records;
-			expect(expected).not.toEqual([]);
-			records = [];
-			nested = false;
-			const result = processor.process(source, { mode: "beautify" });
-			expect(result.code).toBe(source.trimEnd());
-			expect(nested).toBe(true);
-			expect(records).toEqual(expected);
-		}
-	);
 
 	it.each(["enter", "exit"])(
 		"resumes an edited kept tree after a Text %s",
@@ -497,4 +298,124 @@ describe("Markdown iterative walk", () => {
 			tree.release();
 		}
 	});
+});
+
+describe("Markdown printer", () => {
+	it.each([
+		"atx-heading-paragraph-emphasis-and-fenced-code",
+		"review-soft-break-crlf",
+		"gfm-table-a-cell-ending-in-an-escaped-pipe",
+		"frontmatter-yaml"
+	])("lays out %s once, with the minified code and source map", (name) => {
+		const source = fixture("markdown", name);
+		const options = {
+			dialect: /** @type {const} */ ("gfm"),
+			frontmatter: /** @type {MarkdownParseOptions["frontmatter"]} */ ([
+				"yaml",
+				"toml"
+			]),
+			source: "input.md"
+		};
+		const expected = new SourceProcessor().process(source, {
+			...options,
+			mode: "minify"
+		});
+		const render = jest.spyOn(documentTools, "printDoc");
+		try {
+			const actual = new SourceProcessor().process(source, {
+				...options,
+				mode: "beautify"
+			});
+			expect(render).toHaveBeenCalledTimes(1);
+			expect(actual.code).toBe(expected.code);
+			expect(actual.map).toEqual(expected.map);
+		} finally {
+			render.mockRestore();
+		}
+	});
+
+	it("discards a child document when a printer replaces its text", () => {
+		const source = fixture("markdown", "setext-heading");
+		const processor = /** @type {TestProcessor} */ (
+			new GenericSourceProcessor(parser.grammar, (path, writer) => {
+				const text = printer.printer(path, writer);
+				return path.type() === parser.NodeType.Heading
+					? text.replace("Heading", "Updated")
+					: text;
+			})
+		);
+		const { code } = processor.process(source, { mode: "beautify" });
+		expect(code.startsWith("Updated\n===\n\n")).toBe(true);
+		expect(code).not.toContain("Heading");
+	});
+
+	it("prints with a custom path and the writer's dialect", () => {
+		const { NodeType } = parser;
+		/** @type {number} */
+		let type = NodeType.ListItem;
+		const unused = () => {
+			throw new Error("unexpected access while printing");
+		};
+		/** @type {Parameters<typeof printer.printer>[0]} */
+		const path = {
+			checked: () => true,
+			child: unused,
+			childCount: unused,
+			field: (i) => i + 101,
+			fieldCount: () => (type === NodeType.Root ? 2 : 1),
+			flag: unused,
+			index: 0,
+			loc: unused,
+			name: unused,
+			node: 100,
+			parent: null,
+			range: unused,
+			referenceType: () => "collapsed",
+			source: unused,
+			textOf: unused,
+			type: (n = 100) => (n === 100 ? type : NodeType.Definition),
+			value: () => (type === NodeType.Root ? "^next" : "label")
+		};
+		/** @type {Parameters<typeof printer.printer>[1]} */
+		const writer = {
+			get: (n) => {
+				if (type !== NodeType.Root) return "label";
+				return n === 101 ? "[first]: /first" : "[^next]: /next";
+			},
+			getDocument: unused,
+			options: { dialect: "gfm", mode: "minify" },
+			printedAs: unused,
+			printedDocument: unused
+		};
+		expect(printer.printer(path, writer)).toBe("[x] label");
+		type = NodeType.LinkReference;
+		expect(printer.printer(path, writer)).toBe("[label][]");
+		type = NodeType.Root;
+		expect(printer.printer(path, writer)).toBe(
+			"[first]: /first\n    [^next]: /next"
+		);
+		writer.options.dialect = "commonmark";
+		expect(printer.printer(path, writer)).toBe(
+			"[first]: /first\n\n[^next]: /next"
+		);
+	});
+
+	it.each(/** @type {const} */ (["minify", "beautify"]))(
+		"keeps the tree's dialect when printing in %s mode",
+		(mode) => {
+			const source = fixture("markdown", "definition-continues-paragraph-gfm");
+			const processor = new SourceProcessor();
+			const expected = processor.process(source, { dialect: "gfm", mode });
+			const { tree } = processor.process(source, {
+				dialect: "gfm",
+				tree: true
+			});
+			try {
+				const options = Object.freeze({ dialect: "commonmark", mode });
+				expect(processor.process(tree, options)).toEqual(expected);
+			} finally {
+				tree.release();
+			}
+		}
+	);
 });

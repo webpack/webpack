@@ -102,6 +102,30 @@ describe("what a renderer loads", () => {
 			{ code: "<style>a{color:#ff0000}</style>", css: true }
 		]);
 	});
+
+	it.each([undefined, "copy", "minify"])(
+		"keeps Markdown's layout unloaded in %s mode",
+		(mode) => {
+			const source = fixture(
+				"markdown",
+				"atx-heading-paragraph-emphasis-and-fenced-code"
+			);
+			const script = `
+			const fs = require("fs");
+			const { SourceProcessor } = require("webpack").markdown.syntax;
+			new SourceProcessor().process(fs.readFileSync(0, "utf8"), { mode: ${JSON.stringify(
+				mode
+			)} });
+			console.log(Boolean(require.cache[require.resolve("../../lib/util/printDoc")]));
+		`;
+			const loaded = execFileSync(process.execPath, ["-e", script], {
+				cwd: __dirname,
+				input: source,
+				encoding: "utf8"
+			});
+			expect(loaded.trim()).toBe("false");
+		}
+	);
 });
 
 describe("what a syntax keeps in memory", () => {
@@ -451,5 +475,258 @@ describe("a document that outgrows its columns", () => {
 		expect(attributeValue(A.child(1, root), "v") === value).toBe(true);
 		expect(attributeValue(A.child(1, root), "p")).toBe("2");
 		expect(attributeValue(A.child(0, root), "v") === value).toBe(true);
+	});
+});
+
+describe("Markdown nested past the call stack", () => {
+	const {
+		source: direct
+	} = require("../fixtures/markdown/_shared/review-deep-emphasis-direct/fixture");
+	const {
+		source: joined
+	} = require("../fixtures/markdown/_shared/review-deep-emphasis-joined/fixture");
+	const {
+		source: buildLabelHtml
+	} = require("../fixtures/markdown/review-label-html-bounded-search/fixture");
+	const { SourceProcessor, parser } = require("../..").markdown.syntax;
+	const { NodeType } = parser;
+
+	/** @type {[string, (n?: number) => string, string][]} */
+	const deepCases = [
+		["direct", direct, "x"],
+		["joined", joined, "x\nx"]
+	];
+
+	/**
+	 * Check tokens without recursively walking or serializing their nesting.
+	 * @param {string} source the fixture source
+	 * @returns {{ strong: number, emphasis: number, deepest: number }} formatting counts
+	 */
+	const tokensOf = (source) => {
+		/** @type {[number, number, number][]} */
+		const stack = [];
+		let depth = 0;
+		let deepest = 0;
+		let strong = 0;
+		let emphasis = 0;
+		const end = parser.tokenize(source, 0, {
+			enter: (_input, type, start, end) => {
+				const parent = stack[stack.length - 1];
+				if (parent !== undefined && (start < parent[1] || end > parent[2])) {
+					throw new Error("Token range leaves its parent");
+				}
+				stack.push([type, start, end]);
+				if (type === parser.TokenType.strong) {
+					strong++;
+					depth++;
+					deepest = Math.max(deepest, depth);
+				} else if (type === parser.TokenType.emphasis) {
+					emphasis++;
+				}
+			},
+			exit: (_input, type, start, end) => {
+				const opened = stack.pop();
+				if (
+					opened === undefined ||
+					opened[0] !== type ||
+					opened[1] !== start ||
+					opened[2] !== end
+				) {
+					throw new Error("Token exit does not match its enter");
+				}
+				if (type === parser.TokenType.strong) depth--;
+			}
+		});
+		expect(end).toBe(source.length);
+		expect(stack).toEqual([]);
+		expect(depth).toBe(0);
+		return { strong, emphasis, deepest };
+	};
+
+	// Counted, as a snapshot of 50,000 nested tokens says nothing readable.
+	it.each([
+		["direct", direct],
+		["joined", joined]
+	])("emits every nested token for %s content", (_name, build) => {
+		const depth = 50000;
+		expect(tokensOf(build(depth))).toEqual({
+			strong: depth,
+			emphasis: 0,
+			deepest: depth
+		});
+	});
+
+	it.each(deepCases)(
+		"constructs every nested Strong node for %s content",
+		(_name, build, text) => {
+			const depth = 50000;
+			const source = build(depth);
+			const root = parser.parseMarkdown(source);
+			const paragraph = parser.A.child(0, root);
+			expect(parser.A.type(paragraph)).toBe(parser.NodeType.Paragraph);
+			let node = parser.A.child(0, paragraph);
+			for (let index = 0; index < depth; index++) {
+				if (
+					parser.A.type(node) !== parser.NodeType.Strong ||
+					parser.A.start(node) !== index * 2 ||
+					parser.A.end(node) !== source.length - 1 - index * 2
+				) {
+					throw new Error(`Incorrect Strong node at depth ${index}`);
+				}
+				if (index + 1 < depth) {
+					if (parser.A.fieldCount(parser.Field.children, node) !== 1) {
+						throw new Error(`Strong chain branches at depth ${index}`);
+					}
+					node = parser.A.child(0, node);
+				}
+			}
+			const children = parser.A.children(node);
+			expect(children.map((child) => parser.A.type(child))).toEqual(
+				Array.from(text, () => parser.NodeType.Text)
+			);
+			expect(children.map((child) => parser.A.value(child)).join("")).toBe(
+				text
+			);
+			expect(
+				children.map((child) => [parser.A.start(child), parser.A.end(child)])
+			).toEqual(
+				Array.from(text, (_character, index) => [
+					depth * 2 + index,
+					depth * 2 + index + 1
+				])
+			);
+		}
+	);
+
+	it("constructs deep emphasis in the public inline edit path", () => {
+		const depth = 50000;
+		const source = direct(depth);
+		let checked = false;
+		const { tree } = new SourceProcessor()
+			.use({
+				[parser.NodeType.Text]: (node) => {
+					if (node.value() !== "old") return;
+					const replacements = node.replaceWith(source);
+					let child = replacements[0];
+					const offset = parser.A.start(child);
+					for (let index = 0; index < depth; index++) {
+						if (
+							parser.A.type(child) !== parser.NodeType.Strong ||
+							parser.A.start(child) !== offset + index * 2 ||
+							parser.A.end(child) !== offset + source.length - 1 - index * 2 ||
+							parser.A.fieldCount(parser.Field.children, child) !== 1
+						) {
+							throw new Error(`Incorrect edited Strong at depth ${index}`);
+						}
+						child = parser.A.child(0, child);
+					}
+					expect(parser.A.type(child)).toBe(parser.NodeType.Text);
+					expect(parser.A.value(child)).toBe("x");
+					checked = true;
+					// Construction is this case's subject; the recursive walk stops here.
+					node.stop();
+				}
+			})
+			.process(fixture("markdown", "editor-old"), { tree: true });
+		try {
+			expect(checked).toBe(true);
+		} finally {
+			tree.release();
+		}
+	});
+
+	it.each(deepCases)(
+		"walks and prints every Strong in %s content",
+		(_name, build, expectedText) => {
+			const depth = 50000;
+			const source = build(depth);
+			let entered = 0;
+			let exited = 0;
+			let current = 0;
+			let deepest = 0;
+			let text = "";
+			const processor = new SourceProcessor().use({
+				[NodeType.Strong]: {
+					enter: (node) => {
+						if (
+							node.start() !== current * 2 ||
+							node.end() !== source.length - 1 - current * 2 ||
+							node.index !== 0
+						)
+							throw new Error("Incorrect Strong enter position");
+						entered++;
+						current++;
+						deepest = Math.max(deepest, current);
+					},
+					exit: (node) => {
+						current--;
+						if (
+							node.start() !== current * 2 ||
+							node.end() !== source.length - 1 - current * 2 ||
+							node.index !== 0
+						)
+							throw new Error("Incorrect Strong exit position");
+						exited++;
+					}
+				},
+				[NodeType.Text]: (node) => {
+					text += String(node.value());
+				}
+			});
+			const { tree } = processor.process(source, { tree: true });
+			try {
+				expect({ entered, exited, current, deepest, text }).toEqual({
+					entered: depth,
+					exited: depth,
+					current: 0,
+					deepest: depth,
+					text: expectedText
+				});
+				new SourceProcessor().process(fixture("markdown", "editor-unrelated"));
+				entered = exited = current = deepest = 0;
+				text = "";
+				const result = processor.process(tree, { mode: "beautify" });
+				expect({ entered, exited, current, deepest, text }).toEqual({
+					entered: depth,
+					exited: depth,
+					current: 0,
+					deepest: depth,
+					text: expectedText
+				});
+				// Exact equality stays scalar if the large output is incorrect.
+				expect(result.code === source.trimEnd()).toBe(true);
+			} finally {
+				tree.release();
+			}
+		}
+	);
+
+	it("bounds native HTML terminator searches inside label windows", () => {
+		const source = buildLabelHtml(512);
+		const original = String.prototype.indexOf;
+		let calls = 0;
+		let longWindows = 0;
+		/**
+		 * @this {string}
+		 * @param {string} needle the searched string
+		 * @param {number=} position first candidate offset
+		 * @returns {number} the original search result
+		 */
+		function countIndexOf(needle, position) {
+			if (needle === "?>") {
+				calls++;
+				if (this.length - Math.max(0, position || 0) > 999) longWindows++;
+			}
+			return original.call(this, needle, position);
+		}
+		String.prototype.indexOf = countIndexOf;
+		try {
+			new SourceProcessor().process(source, { mode: "beautify" });
+		} finally {
+			String.prototype.indexOf = original;
+		}
+		expect(calls).toBeGreaterThan(0);
+		// The paragraph and the link texts in it each search it once, for all labels.
+		expect(longWindows).toBeLessThanOrEqual(2);
 	});
 });

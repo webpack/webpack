@@ -28,7 +28,7 @@ Run from the repository root with Node.js 22 or newer:
 ```sh
 yarn setup
 yarn benchmark:markdown-tools:setup
-WEBPACK_MARKDOWN_ISSUES_LIVE=1 yarn test:base --runInBand --testPathPatterns=unitCases/markdown/micromark-issues.unittest.js
+WEBPACK_MARKDOWN_ISSUES_LIVE=1 yarn test:base --runInBand --testPathPatterns=unitCases/harness/markdown-issues.unittest.js
 ```
 
 The live run checks eight pinned npm packages, including the micromark control and textlint AST.
@@ -43,7 +43,7 @@ It then checks the captured semantic expectations and native round trips.
 The [catalogue](../test/fixtures/markdown/_shared/micromark-issues.json) records 70 inputs and controls, independent trees, exact HTML, and explicit differences.
 Sources live under [the issue fixtures](../test/fixtures/markdown/_shared/micromark-issues/).
 The repeated workloads of #245, #246, #263, #265, #274 and #275 are sized fixtures, `test/fixtures/markdown/micromark-<issue>-*/`, whose counted work `invariants.unittest.js` checks.
-The [test suite](../test/unitCases/markdown/micromark-issues.unittest.js) checks native parsing under both CommonMark and GFM.
+The [test suite](../test/unitCases/harness/markdown-issues.unittest.js) checks native parsing under both CommonMark and GFM.
 It checks copy, beautify and minify against the native tree, including known differences. For #266, all ten HTML renderers also check the exact inline-code text of beautify and minify output against independent values; code blocks retain their separate rendering rules.
 A passing audit therefore means the recorded disposition still holds; it does **not** mean every issue is fixed.
 
@@ -95,7 +95,7 @@ WEBPACK_MARKDOWN_ISSUES_EXTERNAL=1 \
 WEBPACK_MARKDOWN_ISSUES_CMARK="$MARKDOWN_AUDIT_ROOT/cmark-build/src/cmark" \
 WEBPACK_MARKDOWN_ISSUES_MD4C="$MARKDOWN_AUDIT_ROOT/md4c-build/md2html/md2html" \
 WEBPACK_MARKDOWN_ISSUES_PYTHON="$MARKDOWN_AUDIT_ROOT/venv/bin/python" \
-yarn test:base --runInBand --testPathPatterns=unitCases/markdown/micromark-issues.unittest.js
+yarn test:base --runInBand --testPathPatterns=unitCases/harness/markdown-issues.unittest.js
 ```
 
 The full comparison and the affected native regression suites run under Node.js 24.22.3.
