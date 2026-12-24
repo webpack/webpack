@@ -2,5 +2,8 @@
 
 module.exports = {
 	// The case lists the assets webpack emits, minimizer license files aside.
-	unminified: true
+	unminified: true,
+	findBundle() {
+		return "./dist/bundle0.js";
+	}
 };
