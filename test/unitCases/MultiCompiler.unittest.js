@@ -1178,6 +1178,27 @@ describe("MultiCompiler", () => {
 			await close(compiler);
 		});
 
+		it("should refuse to run while a child watched on its own is suspended", async () => {
+			const compiler = createMultiCompiler();
+			const [child] = compiler.compilers;
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					child.watch({}, (err) => (err ? reject(err) : resolve()));
+				})
+			);
+			await settle();
+			/** @type {Watching} */
+			(child.watching).suspend();
+
+			/** @type {Error | null} */
+			const error = await new Promise((resolve) => {
+				compiler.run((err) => resolve(err));
+			});
+			expect(error).toMatchObject({ name: "ConcurrentCompilationError" });
+			expect(compiler.running).toBe(false);
+			await close(compiler);
+		});
+
 		it("should not build on resume when nothing changed", async () => {
 			const { compiler, events } = await watchTwo();
 			const watching = /** @type {MultiWatching} */ (compiler.watching);
