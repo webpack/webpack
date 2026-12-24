@@ -309,14 +309,15 @@ describe("XML syntax — invariants", () => {
 		// Only code compiled once counting starts is counted, so the fixtures a
 		// `source(n)` builds are minified by a copy of the syntax loaded for them.
 		it("does work in proportion to each fixture's size", () => {
-			const left = unexplainedScaling(() => {
-				/** @type {typeof syntax | undefined} */
-				let fresh;
-				jest.isolateModules(() => {
-					fresh = require("../../helpers/syntaxInvariants/xml");
-				});
-				return /** @type {typeof syntax} */ (fresh);
-			}, all);
+			/** @type {string[] | null} */
+			let left = [];
+			// Around the prints as well: what they load late has to be of this copy.
+			jest.isolateModules(() => {
+				left = unexplainedScaling(
+					() => require("../../helpers/syntaxInvariants/xml"),
+					all
+				);
+			});
 			// A runtime without V8's inspector has nothing to count with.
 			if (left !== null) expect(left).toEqual([]);
 		});

@@ -9959,6 +9959,7 @@ declare class EditContext {
 	parents: number[];
 	marks: null | Uint8Array;
 	holders: null | Int32Array;
+	removed: number[];
 
 	/**
 	 * Forgets the walk's edits, at its start and end.
@@ -9973,6 +9974,22 @@ declare class EditContext {
 	 * holder read off the tree.
 	 */
 	start(): void;
+
+	/**
+	 * Fires the visitors of a run that waits for them, before anything prints:
+	 * edits follow the rules they do in a print, and what they add is visited.
+	 */
+	visit(
+		visits: NodeVisits,
+		first: number
+	): Iterator<PromiseLike<void>, boolean, void> & {
+		[Symbol.iterator](): Iterator<PromiseLike<void>, boolean, void>;
+	};
+
+	/**
+	 * Prints the tree {@link visit} edited, no visitor firing again.
+	 */
+	walkAgain(): void;
 	holderOf(node: number): number;
 	isPrinted(node: number): boolean;
 	isWalking(node: number): boolean;
@@ -10051,6 +10068,11 @@ declare interface EditableTree {
 	 * whether the print writes children out as the walk reaches them, so nodes added just behind it are walked before it goes on
 	 */
 	ordered?: boolean;
+
+	/**
+	 * puts the walk at a node, for visitors fired outside the language's own walk
+	 */
+	place: (node: number, index: number, exiting: boolean) => void;
 
 	/**
 	 * the node the walk started at
@@ -10196,6 +10218,11 @@ declare interface EditableTree {
 	 * the node's `enter` visitors are done and it is still in the tree
 	 */
 	entered?: (node: number, descends: boolean) => void;
+
+	/**
+	 * settles what a print reads once a node's `enter` visitors ran
+	 */
+	prepare?: (node: number) => void;
 
 	/**
 	 * whether a print walks what the node holds where its visitors do not descend into it
@@ -28326,6 +28353,26 @@ declare interface NodeTemplatePluginOptions {
 	 */
 	asyncChunkLoading?: boolean;
 }
+
+/**
+ * The visitors of a run that waits for them.
+ */
+declare interface NodeVisits {
+	/**
+	 * whether every plugin stopped
+	 */
+	stopped: boolean;
+
+	/**
+	 * fires the visitors of the node the walk is at, answering whether it goes into its children
+	 */
+	fire: (
+		node: number,
+		entering: boolean
+	) => Iterator<PromiseLike<void>, boolean, void> & {
+		[Symbol.iterator](): Iterator<PromiseLike<void>, boolean, void>;
+	};
+}
 type NodeWebpackOptions = false | NodeOptions;
 type NonNullable<T> = T & {};
 declare class NormalModule<
@@ -38197,8 +38244,8 @@ declare abstract class SourceProcessor<
 	>;
 
 	/**
-	 * Register a visitor map; calls accumulate per node type, and each
-	 * visitor's path takes only its type's parts.
+	 * Register a plugin's visitor map; the plugins' visitors of a node type fire
+	 * in the order `use` took them, and each path takes only its type's parts.
 	 * A bucket is a function (= `{ enter }`) or `{ enter?, exit? }`.
 	 */
 	use(
@@ -38238,6 +38285,40 @@ declare abstract class SourceProcessor<
 	 */
 	use(
 		plugin: TPlugin
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TPlugin
+	>;
+
+	/**
+	 * Apply several plugins, as a `use` call for each in order would.
+	 */
+	use(
+		plugins: (TPlugin | TVisitors)[]
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TPlugin
+	>;
+
+	/**
+	 * Apply several plugins, visitor maps built at runtime among them.
+	 */
+	use(
+		plugins: (TPlugin | VisitorMap<TPath>)[]
 	): SourceProcessor<
 		TPath,
 		TNode,
@@ -38303,8 +38384,9 @@ declare abstract class SourceProcessor<
 	 * asked for together, and {@link PrintContext.substitute} stands each in its
 	 * place before the output and its map are built. One parse either way, and
 	 * the async boundary stays at the top rather than on every node.
-	 * This is the shape `process` itself takes once it is async: how the answers
-	 * are waited for is this method's business, so nothing above it changes.
+	 * A visitor declared `async` is waited for before the walk goes on, one at a
+	 * time, its `path` staying good after each `await`; nothing prints until all
+	 * are done.
 	 */
 	processAsync(
 		input: string,
@@ -44706,6 +44788,24 @@ declare namespace exports {
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath
 				) => undefined | { release: () => void };
+				export let grammarSteps: (
+					input: string | KeptTree,
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
+					options: JavascriptProcessOptions,
+					path?: JavascriptSyntaxPath,
+					visits?: NodeVisits
+				) => Iterator<
+					PromiseLike<void>,
+					undefined | { release: () => void },
+					void
+				> & {
+					[Symbol.iterator](): Iterator<
+						PromiseLike<void>,
+						undefined | { release: () => void },
+						void
+					>;
+				};
 				export let hasOctalEscape: (raw: string) => boolean;
 				export let isIdentifierChar: (
 					code: number,
@@ -44828,6 +44928,7 @@ declare namespace exports {
 					input: string
 				) => { tree: JavascriptSyntaxTree; program: number };
 				export let takeParsedTree: () => null | JavascriptSyntaxTree;
+				export let throwIfWalking: () => void;
 				export let toEstreeObject: (
 					node: number,
 					options?: EstreeObjectOptions
@@ -44969,13 +45070,28 @@ declare namespace exports {
 						program: number;
 						text: string;
 						inlined?: Uint8Array;
-						decide?: () => void;
 					},
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath
 				) => void;
+				export let walkReadSteps: (
+					read: () => {
+						tree: JavascriptSyntaxTree;
+						program: number;
+						text: string;
+						inlined?: Uint8Array;
+						decide?: () => void;
+					},
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
+					options: JavascriptProcessOptions,
+					path?: JavascriptSyntaxPath,
+					visits?: NodeVisits
+				) => Iterator<PromiseLike<void>, void, void> & {
+					[Symbol.iterator](): Iterator<PromiseLike<void>, void, void>;
+				};
 				export let walkSyntaxTree: (
 					tree: JavascriptSyntaxTree,
 					program: number,
@@ -44983,8 +45099,7 @@ declare namespace exports {
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer?: PrintContext<JavascriptSyntaxPath, number>,
 					inlined?: Uint8Array,
-					path?: JavascriptSyntaxPath,
-					decide?: () => void
+					path?: JavascriptSyntaxPath
 				) => void;
 				export let wordsRegexp: (words: string) => RegExp;
 				export {
@@ -45029,6 +45144,17 @@ declare namespace exports {
 					path: undefined | JavascriptSyntaxPath,
 					plugins: JavascriptPlugin[]
 				) => void;
+				export let minifyRunSteps: (
+					text: string,
+					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
+					writer: PrintContext<JavascriptSyntaxPath, number>,
+					given: JavascriptProcessOptions,
+					path: undefined | JavascriptSyntaxPath,
+					plugins: JavascriptPlugin[],
+					visits?: NodeVisits
+				) => Iterator<PromiseLike<void>, void, void> & {
+					[Symbol.iterator](): Iterator<PromiseLike<void>, void, void>;
+				};
 				export let printedNumber: (written: string) => string;
 				export let printer: (
 					path: JavascriptSyntaxPath,
