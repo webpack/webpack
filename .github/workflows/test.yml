@@ -35,6 +35,8 @@ jobs:
 
       - run: node tooling/retry.js yarn --frozen-lockfile
 
+      # Every `hashFiles` here names its files: `**/` walks the whole checkout,
+      # `node_modules` included, before the restore and again before the save.
       - name: Cache lint results
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -42,9 +44,9 @@ jobs:
             ./node_modules/.cache/prettier/.prettier-cache
             .eslintcache
             .cspellcache
-          key: lint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js', '**/eslint.config.mjs', '**/cspell.json', '**/tsconfig*.json') }}-${{ github.sha }}
+          key: lint-${{ runner.os }}-node-${{ hashFiles('yarn.lock', '.prettierrc.js', 'eslint.config.mjs', 'cspell.json', 'tsconfig*.json') }}-${{ github.sha }}
           restore-keys: |
-            lint-${{ runner.os }}-node-${{ hashFiles('**/yarn.lock', '**/.prettierrc.js', '**/eslint.config.mjs', '**/cspell.json', '**/tsconfig*.json') }}-
+            lint-${{ runner.os }}-node-${{ hashFiles('yarn.lock', '.prettierrc.js', 'eslint.config.mjs', 'cspell.json', 'tsconfig*.json') }}-
             lint-${{ runner.os }}-node-
 
       # The schema checks are minified with webpack's own minifier, which
@@ -375,9 +377,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
-          key: jest-unit-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
+          key: jest-unit-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
           restore-keys: |
-            jest-unit-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
+            jest-unit-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
             jest-unit-${{ runner.os }}-
 
       # Compare path and file URL helpers with Node.js; the recorded cases in
@@ -431,9 +433,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
-          key: jest-test262-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
+          key: jest-test262-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
           restore-keys: |
-            jest-test262-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
+            jest-test262-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
             jest-test262-${{ runner.os }}-
 
       # One file, one part per core of the runner at once, as its memory allows
@@ -484,9 +486,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
-          key: jest-spec-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
+          key: jest-spec-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
           restore-keys: |
-            jest-spec-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
+            jest-spec-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
             jest-spec-${{ runner.os }}-
 
       - run: yarn cover:spec --parts=auto --maxWorkers=100% --ci --cacheDirectory .jest-cache
@@ -635,9 +637,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
-          key: jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
+          key: jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
           restore-keys: |
-            jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
+            jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
             jest-syntax-equivalence-${{ runner.os }}-
 
       # WHY: a job that runs out of time is cancelled and keeps no log, so the
@@ -857,9 +859,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
-          key: jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
+          key: jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
           restore-keys: |
-            jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
+            jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
             jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-
 
       - run: yarn cover:integration${{ matrix.part && ':a' || '' }} --ci --cacheDirectory .jest-cache
