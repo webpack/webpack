@@ -117,4 +117,18 @@ describe("type-coverage-ignore", () => {
 			).malformed
 		).toEqual([1, 2, 3, 4]);
 	});
+
+	it("reads no comment in a quoted string of several lines", () => {
+		expect(
+			run(
+				[
+					'const text = "\\',
+					"// types-coverage-ignore any: example\\",
+					"// types-coverage-ignore nothing\\",
+					'";'
+				],
+				[{ line: 4, kind: "any" }]
+			)
+		).toEqual({ kept: [{ line: 4, kind: "any" }], unused: [], malformed: [] });
+	});
 });

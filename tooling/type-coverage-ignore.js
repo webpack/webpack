@@ -28,7 +28,7 @@ const IGNORE_BODY_REGEXP = /^ (any|unknown|object|Function|untyped): \S/;
  * Finds the comments of a source; each covers the next line that is no `//`
  * comment, or the whole block comment that line opens.
  * @param {string} source the source
- * @param {LineRange[]=} literals the lines each literal of several lines spans, whose text holds no comment
+ * @param {LineRange[]=} literals the lines each template literal of several lines spans, whose text holds no comment
  * @returns {{ ignores: Ignore[], malformed: number[] }} the comments, and the lines of those naming no kind or no reason
  */
 const findIgnores = (source, literals = []) => {
@@ -42,6 +42,8 @@ const findIgnores = (source, literals = []) => {
 		const comment = IGNORE_REGEXP.exec(text);
 		if (
 			comment === null ||
+			// A quoted string goes on over a line ending in a backslash.
+			(index > 0 && lines[index - 1].endsWith("\\")) ||
 			literals.some(([first, last]) => index + 1 > first && index + 1 <= last)
 		) {
 			continue;
