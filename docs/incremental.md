@@ -1,14 +1,16 @@
 # Module graph reuse in watch mode
 
 A watch rebuild keeps the previous build's module graph when only module
-source files changed or were removed. It rebuilds the changed modules, keeps the connections of
-every other module and runs the complete `seal`: chunks, optimizations and
-output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
+source files, or files a module's build read, changed or were removed. It
+rebuilds the changed modules, keeps the connections of every other module and
+runs the complete `seal`: chunks, optimizations and output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 
 ## What a reused build does
 
 - Builds the changed modules at once, as a fresh build does; imports they add
-  are resolved and built, imports they drop are disconnected.
+  are resolved and built, imports they drop are disconnected. A module whose
+  build read a changed file, as a loader's dependency or a missing file it
+  probed, is one of them: its `needBuild` sees the change.
 - Resolves again the imports of the changed modules and their entries: a
   module factory may pick a target by reading those files. An importer that
   rebuilds resolves its own imports instead.
@@ -56,7 +58,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - A kept module whose imports this build resolved again, as a file it imports
   changed or was removed, and no entry reaches it any more.
 
-- No file changed, a changed or removed file isn't a module resource,
+- No file changed, a changed or removed file is neither a module resource nor
+  read by a module's build (a file only a plugin watches),
   the changed files are unknown, or resolving a request of another module read
   a changed or removed file.
 - A module factory marked a resolution uncacheable, so it resolves that
