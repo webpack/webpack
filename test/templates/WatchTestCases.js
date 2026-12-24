@@ -925,7 +925,13 @@ const describeCases = (config) => {
 													0
 												);
 												const isRepeat =
-													hash === lastHash || childrenCount < lastChildrenCount;
+													hash === lastHash ||
+													(childrenCount < lastChildrenCount &&
+														builds.every(({ compilation }) =>
+															[...compilation.modules].every(
+																(module) => !compilation.builtModules.has(module)
+															)
+														));
 												// a late event can rebuild what the build being compared left stale:
 												// that build's comparison, or the recovery it fails into, decides
 												if (run.comparing) {
