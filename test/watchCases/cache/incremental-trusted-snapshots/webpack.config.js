@@ -3,7 +3,9 @@
 const path = require("path");
 const reusesModuleGraph = require("../../../helpers/reusesModuleGraph");
 
-/** @import { Configuration } from "webpack" */
+/** @import { Compilation, Configuration } from "webpack" */
+/** @typedef {Compilation["fileSystemInfo"]} FileSystemInfo */
+/** @typedef {FileSystemInfo["checkSnapshotValid"]} CheckSnapshotValid */
 
 /** @type {Configuration} */
 module.exports = {
@@ -21,15 +23,14 @@ module.exports = {
 				// WHY: a snapshot the scan trusts is answered from the cache, so only
 				// the ones tracking a changed file reach a check of their paths.
 				const fileSystemInfo =
-					/** @type {{ _checkSnapshotValidNoCache: (...args: EXPECTED_ANY[]) => void }} */ (
-						/** @type {unknown} */ (compilation.fileSystemInfo)
+					/** @type {FileSystemInfo & { _checkSnapshotValidNoCache: CheckSnapshotValid }} */ (
+						compilation.fileSystemInfo
 					);
 				const check = fileSystemInfo._checkSnapshotValidNoCache;
-				fileSystemInfo._checkSnapshotValidNoCache =
-					function _checkSnapshotValidNoCache(...args) {
-						checked++;
-						return check.apply(this, args);
-					};
+				fileSystemInfo._checkSnapshotValidNoCache = (snapshot, callback) => {
+					checked++;
+					check.call(fileSystemInfo, snapshot, callback);
+				};
 			});
 			compiler.hooks.done.tap("TrustedSnapshots", ({ compilation }) => {
 				if (compiler.watchMode && reusesModuleGraph(compilation)) {

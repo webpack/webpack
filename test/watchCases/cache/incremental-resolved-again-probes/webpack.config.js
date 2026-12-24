@@ -11,8 +11,8 @@ const probesOfIndex = (compilation) => {
 	// WHY: a re-resolved import's old probe watches no path its new one misses,
 	// so only the records a reused graph carries forward show it piling up.
 	const incremental =
-		/** @type {{ _incremental?: { resolutionProbes: Map<Module, unknown[]> } }} */ (
-			/** @type {unknown} */ (compilation)
+		/** @type {Compilation & { _incremental?: { resolutionProbes: Map<Module, { cacheable: boolean }[]> } }} */ (
+			compilation
 		)._incremental;
 	if (incremental === undefined) return;
 	for (const module of compilation.modules) {

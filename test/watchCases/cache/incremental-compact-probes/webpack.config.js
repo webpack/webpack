@@ -18,8 +18,8 @@
  */
 const recordKinds = (compilation) => {
 	const incremental =
-		/** @type {{ _incremental?: { resolutionProbes: Map<Module, RecordedProbes[]> } }} */ (
-			/** @type {unknown} */ (compilation)
+		/** @type {Compilation & { _incremental?: { resolutionProbes: Map<Module, RecordedProbes[]> } }} */ (
+			compilation
 		)._incremental;
 	/** @type {string[]} */
 	const kinds = [];
