@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep minified code valid where a `?:` branch opens with an inlined call or `if`.
+Keep sequences, inlined calls and `if`s in a minified `?:` branch valid and in place.
