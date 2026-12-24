@@ -2,13 +2,17 @@
 
 const { spawnSync } = require("child_process");
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 
 const BIN = path.resolve(__dirname, "../../bin/webpack.js");
+const OUTPUT = path.resolve(__dirname, "../js");
 
-// Importing ECMAScript modules needs no flag since Node.js 12.17
-const supportsEsm = Number(process.versions.node.split(".")[0]) >= 14;
+// Node.js 14.14 added `rmSync`, and imports ECMAScript modules without a flag.
+// The subject is its `import()`, so other runtimes skip it as `BinCompileCache` does.
+const supportsEsm =
+	typeof fs.rmSync === "function" &&
+	!process.versions.bun &&
+	!process.versions.deno;
 
 /**
  * Runs a copy of `bin/webpack.js` installed next to a stand-in for `webpack-cli`.
@@ -18,7 +22,9 @@ const supportsEsm = Number(process.versions.node.split(".")[0]) >= 14;
  * @returns {{ status: number | null, stdout: string, stderr: string }} how it ended
  */
 const runBin = (name, packageJson, source) => {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), "wp-bin-esm-"));
+	fs.mkdirSync(OUTPUT, { recursive: true });
+
+	const root = fs.mkdtempSync(path.join(OUTPUT, "bin-esm-cli-"));
 	const modules = path.join(root, name, "node_modules");
 	const cli = path.join(modules, "webpack-cli");
 	const bin = path.join(modules, "webpack", "bin", "webpack.js");
