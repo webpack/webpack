@@ -5,7 +5,7 @@
 
 "use strict";
 
-// cspell:ignore DEFNODE, PUNC, argnames, bcatch, bfinally, argname, thedef, Defun, Funarg, funarg
+// cspell:ignore DEFNODE, PUNC, argnames, bcatch, bfinally, argname, thedef, Defun, Funarg, funarg, serviceworker
 
 const fs = require("fs");
 const path = require("path");
@@ -2863,6 +2863,38 @@ const collectParseErrorCodes = () => {
 	return codes;
 };
 
+// Where a bundle may run, by the names `globals` gives the environments.
+/** @type {("builtin" | "browser" | "worker" | "serviceworker" | "node" | "commonjs")[]} */
+const GLOBAL_ENVIRONMENTS = [
+	"builtin",
+	"browser",
+	"worker",
+	"serviceworker",
+	"node",
+	"commonjs"
+];
+
+/**
+ * The names of the globals a bundle may read, as a section of the data module.
+ * @returns {string} its source
+ */
+const renderGlobalNames = () => {
+	const globals = require("globals");
+
+	/** @type {Set<string>} */
+	const names = new Set();
+	for (const environment of GLOBAL_ENVIRONMENTS) {
+		for (const name of Object.keys(globals[environment])) names.add(name);
+	}
+	return `
+// The globals of the language, browsers, workers and Node.js, space separated.
+/**
+ * @returns {string[]} the names, fresh on each call
+ */
+const globalNames = () => ${JSON.stringify([...names].sort().join(" "))}.split(" ");
+`;
+};
+
 /**
  * Build the module the parser classifies with: the identifier ranges the
  * tokenizer reads and the property names `\\p{...}` accepts.
@@ -2873,7 +2905,7 @@ const renderData = () => {
 	const nodeTables = collectNodeTables();
 	const narrow = collectNarrowIdentifierTables();
 	return `${renderHeader(
-		`acorn ${acorn.version}, @unicode/unicode-8.0.0 ${require("@unicode/unicode-8.0.0/package.json").version}`
+		`acorn ${acorn.version}, @unicode/unicode-8.0.0 ${require("@unicode/unicode-8.0.0/package.json").version}, globals ${require("globals/package.json").version}`
 	)}
 ${renderTable(
 	"IDENTIFIER_START_RANGES",
@@ -2937,7 +2969,7 @@ ${renderNumberTable(
 // objects hold it from edition \`from\`, after every other field below \`last\`.
 /** @type {Record<string, string>} */
 const NODE_FIELDS = ${JSON.stringify(collectNodeFields(), null, 1)};
-
+${renderGlobalNames()}
 module.exports.ASTRAL_IDENTIFIER_PART_RANGES = ASTRAL_IDENTIFIER_PART_RANGES;
 module.exports.ASTRAL_IDENTIFIER_START_RANGES = ASTRAL_IDENTIFIER_START_RANGES;
 module.exports.IDENTIFIER_PART_RANGES = IDENTIFIER_PART_RANGES;
@@ -2954,6 +2986,7 @@ module.exports.UNICODE_BINARY_PROPERTIES_OF_STRINGS =
 	UNICODE_BINARY_PROPERTIES_OF_STRINGS;
 module.exports.UNICODE_GENERAL_CATEGORY_VALUES = UNICODE_GENERAL_CATEGORY_VALUES;
 module.exports.UNICODE_SCRIPT_VALUES = UNICODE_SCRIPT_VALUES;
+module.exports.globalNames = globalNames;
 `;
 };
 

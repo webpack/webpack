@@ -38,7 +38,12 @@ const cases = [
 		output: { globalObject: "customGlobal" },
 		shadowed: "customGlobal"
 	},
-	{ entry: "./unused.js", shadowed: undefined }
+	{ entry: "./unused.js", shadowed: undefined },
+	{
+		entry: "./browser-only.js",
+		output: { trustedTypes: true },
+		shadowed: "trustedTypes"
+	}
 ];
 
 /** @type {Configuration[]} */
