@@ -16,6 +16,7 @@ const {
 	toMdastNode
 } = require("../markdownMdast");
 const { lifecycleRelation } = require("./lifecycle");
+const { markdownReadings } = require("./markdownReadings");
 const {
 	cutsAt,
 	hasher,
@@ -376,6 +377,7 @@ const invariantsFor = (options = {}) => ({
 			keeps: (source, printed) => meaningReports(source, printed, options)
 		})),
 	spans: (source) => markdownSpans(source, options),
+	readings: markdownReadings,
 	lifecycle: (source) => lifecycleRelation(LIFECYCLE, source),
 	slices: (source) => markdownSlices(source, options).reports,
 	digest: (source) => markdownPurityDigest(source, options),

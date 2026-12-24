@@ -195,8 +195,12 @@ const lifecycleRelation = (
 			// An id a streamed walk reuses must not hand on its ordinal.
 			const left = line.slice(1, line.indexOf("@"));
 			const at = open.lastIndexOf(left);
-			if (at === -1) report("a node is left as another than entered", line);
-			else open.length = at;
+			if (at !== -1) {
+				open.length = at;
+			} else if (options.mode === undefined) {
+				// A print of markup as its source has it enters none of it.
+				report("a node is left as another than entered", line);
+			}
 		}
 		let counted = 0;
 		/** @type {LifecycleVisitor} */
@@ -377,8 +381,9 @@ const lifecycleRelation = (
 							}
 						},
 						(_path, count) => {
-							if (thrower === "visitor" && count === entered >> 1)
-								{throw PLANTED;}
+							if (thrower === "visitor" && count === entered >> 1) {
+								throw PLANTED;
+							}
 						}
 					)
 				);
