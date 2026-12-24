@@ -14,6 +14,7 @@ const { NodeFlags, SyntaxKind } = require("typescript/ast");
 const is = require("typescript/ast/is");
 const { API } = require("typescript/sync");
 const { base, baseCounts: baseCountsFile, root } = require("./argv");
+const { applyIgnores, findIgnores } = require("./type-coverage-ignore");
 
 /** @import * as ts from "typescript/ast" */
 
@@ -145,6 +146,43 @@ const isCounted = (file) =>
 /** @type {Record<string, Spot[]>} */
 const untypedByFile = {};
 
+// The `types-coverage-ignore` comments that are malformed or excuse nothing.
+/** @type {string[]} */
+const ignoreProblems = [];
+let excusedCount = 0;
+
+/**
+ * Drops the spots a file's `types-coverage-ignore` comments excuse.
+ * @template {{ line: number }} T
+ * @param {string} file the file
+ * @param {string} source its source
+ * @param {T[]} spots its spots
+ * @param {boolean} untyped whether the spots are the untyped ones, rather than written types
+ * @param {(spot: T) => Column} kindOf tells a spot's kind
+ * @param {boolean} isHead whether the source is the working tree's, whose comments are checked
+ * @returns {T[]} the spots left
+ */
+const withoutExcused = (file, source, spots, untyped, kindOf, isHead) => {
+	const { ignores, malformed } = findIgnores(source);
+	const { kept, unused } = applyIgnores(
+		spots,
+		ignores.filter(({ kind }) => (kind === "untyped") === untyped),
+		kindOf
+	);
+	if (isHead) {
+		excusedCount += spots.length - kept.length;
+		for (const { line, kind } of unused) {
+			ignoreProblems.push(`${file}:${line} excuses no \`${kind}\`: remove it`);
+		}
+		for (const line of untyped ? [] : malformed) {
+			ignoreProblems.push(
+				`${file}:${line} is not \`// types-coverage-ignore <kind>: <reason>\``
+			);
+		}
+	}
+	return kept;
+};
+
 for (const file of typeScript.walkedFileNames) {
 	/** @type {FileReport} */
 	const rep = {
@@ -164,7 +202,16 @@ for (const file of typeScript.walkedFileNames) {
 		rep.statementMap[index] = { start, end };
 		rep.s[index] = typed;
 	}
-	if (counted) untypedByFile[relativeFile] = untyped;
+	if (counted) {
+		untypedByFile[relativeFile] = withoutExcused(
+			relativeFile,
+			fs.readFileSync(file, "utf8"),
+			untyped,
+			true,
+			() => "untyped",
+			true
+		);
+	}
 }
 typeScript.close();
 
@@ -369,7 +416,14 @@ const findAllEscapeHatches = (revision) => {
 				// Listed by the tree but not present on this side.
 				continue;
 			}
-			const spots = findEscapeHatches(api, source, file);
+			const spots = withoutExcused(
+				file,
+				source,
+				findEscapeHatches(api, source, file),
+				false,
+				({ kind }) => kind,
+				!revision
+			);
 			if (spots.length > 0) result[file] = spots;
 		}
 	} finally {
@@ -517,6 +571,9 @@ for (const column of COLUMNS) {
 }
 report +=
 	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`; `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on, is left out, as is an `unknown` typing a `catch` clause's variable. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
+if (excusedCount > 0) {
+	report += `\n${excusedCount} spot(s) excused by a \`types-coverage-ignore\` comment are left out.\n`;
+}
 if (base && !baseCountsFile) {
 	report +=
 		"\nThe base's untyped identifiers were not counted, as `--base-counts` was not given.\n";
@@ -650,12 +707,17 @@ fs.writeFileSync(
 );
 console.log(report);
 
-// Untyped identifiers and `Function` are never justified: write a type, a
-// signature for a function. A pull request that adds either fails the Types
-// Coverage job. Untyped needs `--base-counts`: `--base` alone has no untyped column.
+// A pull request that adds a spot of any kind fails the Types Coverage job,
+// unless a `types-coverage-ignore` comment excuses it. Untyped needs
+// `--base-counts`: `--base` alone has no untyped column.
 if (baseCounts) {
 	/** @type {[Column, string][]} */
-	const failing = [["Function", "Write the function's signature instead"]];
+	const failing = [
+		["Function", "Write the function's signature instead"],
+		["any", "Write the real type or a generic instead"],
+		["unknown", "Write the real type or a generic instead"],
+		["object", "Write the real type or a generic instead"]
+	];
 	if (baseCountsFile) {
 		failing.push(["untyped", "Write a type for each"]);
 	}
@@ -666,9 +728,11 @@ if (baseCounts) {
 			const label =
 				column === "untyped" ? "untyped identifier(s)" : `\`${column}\`(s)`;
 			console.error(
-				`This pull request adds ${head - before} ${label} (${before} → ${head}). ${remedy}; see coverage/types-coverage-spots.md.`
+				`This pull request adds ${head - before} ${label} (${before} → ${head}). ${remedy}, or excuse it with \`// types-coverage-ignore ${column}: <reason>\`; see coverage/types-coverage-spots.md.`
 			);
 			process.exitCode = 1;
 		}
 	}
+	if (ignoreProblems.length > 0) process.exitCode = 1;
 }
+for (const problem of ignoreProblems) console.error(problem);

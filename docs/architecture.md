@@ -69,6 +69,7 @@ This is the canonical repository map. **When you add, rename or remove a top-lev
   - `compare-markdown-tools.js` (`yarn benchmark:markdown-tools`) — Markdown parse and readable-print comparisons using the shared harness, with explicit CommonMark/GFM dialects, a pinned README corpus and shared invariant checks in the CI gate. Commands and example output: [tooling/COMPARE_TOOLS.md](../tooling/COMPARE_TOOLS.md#markdown).
   - `import-prettier-fixtures.js` (`yarn import:prettier-fixtures`) — imports native JavaScript, CSS, HTML, SVG/XML and Markdown inputs with upstream licenses and manifests; [selection and pinned revisions](./prettier-fixtures.md).
   - `type-coverage.js` (`yarn types:cover`) — how much of `lib/` is precisely typed.
+  - `type-coverage-ignore.js` — the `types-coverage-ignore` comments that excuse a spot from it.
   - `type-coverage-walk.js` — `type-coverage.js`'s identifier walk on TypeScript 7.1's API, asking the checker in whole-file batches.
   - `heap-retainers.js` — why an object is still alive in a V8 heap snapshot: the shortest path that keeps it from a root, a `WeakMap` entry followed only once the path has reached its key and map. Used on what `yarn test:leak` reports ([details](../TESTING_DOCS.md#leak-cases)).
   - `find-deep-webpack-imports.js` (`yarn find-deep-imports`) — which `webpack/lib/…` paths published packages import directly; `--check` (offline, run by the `Deep Imports` job) reads `tooling/deep-webpack-imports.json`. How it collects, and its `removed` map: [tooling/DEEP_IMPORTS.md](../tooling/DEEP_IMPORTS.md).

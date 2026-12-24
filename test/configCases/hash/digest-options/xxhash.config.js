@@ -5,7 +5,7 @@
 // xxhashjs types `h32` as a plain function, but it also runs under `new`,
 // which is how webpack calls a hash function
 const h32 = /** @type {HashFunction} */ (
-	/** @type {unknown} */ (require("xxhashjs").h32)
+	/** @type {HashFunction | import("xxhashjs").HashInterface} */ (require("xxhashjs").h32)
 );
 
 /** @type {import("../../../../").Configuration[]} */

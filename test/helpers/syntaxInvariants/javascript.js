@@ -30,6 +30,7 @@ const {
 /** @import { EstreeParseOptions } from "../javascriptParse.js" */
 /** @import { TokenValue } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { MinifyOptions } from "../../../lib/javascript/syntax-printer.js" */
+/** @import { Init } from "v8" */
 
 /**
  * @template N
@@ -1420,7 +1421,7 @@ const importNothing = () => new Promise(() => {});
 const runPromises = new WeakSet();
 // Evaluation promises can resolve arbitrary program values. Only their identity
 // is read, including Node's outer-realm resolver orphaned by a module timeout.
-/** @type {WeakSet<Promise<unknown>>} */
+/** @type {WeakSet<Parameters<Init>[0]>} */
 const evaluationPromises = new WeakSet();
 let rejectionsHeard = false;
 
