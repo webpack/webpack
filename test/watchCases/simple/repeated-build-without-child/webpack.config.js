@@ -4,7 +4,12 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 
 /** @import { Configuration } from "../../../../" */
 
-let builds = 0;
+// The fresh build a step is compared with loads this file again, so it reaches
+// the watched compiler through an event.
+const REPEAT_BUILD = "test:repeat-build";
+
+/** @type {(() => void) | undefined} */
+let onRepeated;
 
 /** @type {Configuration} */
 module.exports = {
@@ -12,22 +17,27 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			compiler.hooks.watchRun.tap("RepeatedBuild", () => {
-				builds++;
-			});
-			// a file reported twice starts a build like this one, with no module to build
-			compiler.hooks.done.tap("RepeatedBuild", () => {
-				if (builds !== 2) return;
-				setImmediate(() => {
+				if (process.listenerCount(REPEAT_BUILD) > 0) return;
+				process.on(REPEAT_BUILD, (/** @type {() => void} */ callback) => {
+					onRepeated = callback;
+					// as a file reported twice does, starts a build with no module to build
 					if (compiler.watching) compiler.watching.invalidate();
 				});
 			});
-			// only the fresh build a step is compared with is run, not watched: it ends
-			// after the repeated one
+			// runs once the harness was given the build
+			compiler.hooks.afterDone.tap("RepeatedBuild", () => {
+				if (onRepeated) onRepeated();
+				onRepeated = undefined;
+			});
+			compiler.hooks.watchClose.tap("RepeatedBuild", () => {
+				process.removeAllListeners(REPEAT_BUILD);
+			});
+			// only the fresh build is run, not watched
 			compiler.hooks.beforeRun.tapAsync(
 				"RepeatedBuild",
 				(_compiler, callback) => {
 					if (currentWatchStep.step !== "1") return callback();
-					setTimeout(callback, 500);
+					process.emit(REPEAT_BUILD, callback);
 				}
 			);
 		}
