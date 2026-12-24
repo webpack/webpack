@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "console.log(Number.isNaN(NaN),1,",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass exposes computed builtin NaN values as divisions. Parsing those values again enables constant-return propagation through the exponent helper and the existing arithmetic NaN spelling."
+  }
+]

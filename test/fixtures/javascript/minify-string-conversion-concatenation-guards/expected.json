@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "behavior",
+		"contains": "… hint default first symbol TypeError hint default second symbol TypeError\n      -> … first symbol TypeError hint default second symbol TypeError",
+		"runtimes": ["bun"],
+		"why": "known bug: Bun 1.4.3 converts the second operand of the source's `(first + \"\") + (second + \"\")` before the first one throws; the print throws first, as the specification has it."
+	}
+]

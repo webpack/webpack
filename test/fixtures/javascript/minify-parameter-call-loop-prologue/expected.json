@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass joins the loop declarations and prints while as for. Recounting those changed keywords only renames parameters and local bindings."
+  }
+]

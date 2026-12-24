@@ -1,0 +1,1 @@
+class C { #used = 1; method() { return eval('this.#used'); } } new C();

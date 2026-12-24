@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "\"loading\"===n?1:",
+    "presets": [
+      "default"
+    ],
+    "why": "The default optimizer folds the callback calls to numeric branches after its comparisons have printed. Parsing that output again exposes the numeric dispatch and removes a return-keyword space."
+  }
+]

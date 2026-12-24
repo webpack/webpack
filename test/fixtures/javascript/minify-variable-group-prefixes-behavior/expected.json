@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass joins the default preset declarations and folds boolean initializers. A later parse counts that shorter spelling and assigns different names to the captured behavior state."
+  }
+]

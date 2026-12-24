@@ -112,6 +112,10 @@ const SWC_SMALLER_BY_REASON = [
 		["terser compress: issue-2719/warn"]
 	],
 	[
+		"swc prints a parameter for an `arguments` index read after one the call did not pass, whose getter on `Object.prototype` may delete that index; webpack keeps the read",
+		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
+	],
+	[
 		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
 		[]
 	],

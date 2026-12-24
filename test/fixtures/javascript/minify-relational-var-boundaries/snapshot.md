@@ -84,7 +84,7 @@ var obj1={valueOf:function(){triggeredFirst()}};var obj2={valueOf:function(){tri
 ## prints {"compress":{"defaults":false,"comparisons":true,"unsafe_comps":false},"mangle":false,"mode":"minify"}: code
 
 ```
-var obj1={valueOf:function(){triggeredFirst()}},obj2={valueOf:function(){triggeredSecond()}},result1=obj1<=obj2,result2=obj1<obj2,result3=obj1>=obj2,result4=obj1>obj2;
+var obj1={valueOf:function(){triggeredFirst()}};var obj2={valueOf:function(){triggeredSecond()}};var result1=obj1<=obj2;var result2=obj1<obj2;var result3=obj1>=obj2;var result4=obj1>obj2;
 ```
 
 ## prints {"mode":"copy"}: code

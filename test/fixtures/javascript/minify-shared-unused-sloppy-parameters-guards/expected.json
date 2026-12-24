@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass joins the metadata setup and folds the callback checks. A later parse counts that shorter spelling and chooses different names for the harness bindings and the retained strict headers."
+  }
+]

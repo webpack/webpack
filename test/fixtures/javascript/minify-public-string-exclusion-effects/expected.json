@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "A later parse counts the shorter behavior harness after its existing one-pass folds and swaps only the allocated names of the trace array and changing object."
+  }
+]

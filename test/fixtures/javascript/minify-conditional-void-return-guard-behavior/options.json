@@ -1,0 +1,21 @@
+[
+  {
+    "compress": {
+      "defaults": true,
+      "passes": 1,
+      "inline": false,
+      "arrows": false,
+      "keep_fnames": true,
+      "keep_fargs": true
+    },
+    "mangle": false,
+    "ecma": 2020,
+    "mode": "minify",
+    "sourceType": "script",
+    "module": false,
+    "behavior": true,
+    "format": {
+      "quoteStyle": 2
+    }
+  }
+]

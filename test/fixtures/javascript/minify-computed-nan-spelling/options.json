@@ -1,0 +1,14 @@
+[
+  {
+    "compress": {
+      "defaults": true,
+      "toplevel": true,
+      "passes": 3
+    },
+    "mangle": false,
+    "mode": "minify",
+    "behavior": true,
+    "module": false,
+    "sourceType": "script"
+  }
+]

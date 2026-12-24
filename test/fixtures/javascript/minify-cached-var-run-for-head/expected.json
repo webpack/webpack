@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Joining the cached declarations into the loop removes fixed var keywords. The next mangling pass ranks those changed character frequencies differently."
+	},
+	{
+		"relation": "second pass",
+		"contains": "-> n+=d=s[e]+d;return",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass keeps the two accumulator writes in their cached sequence. A later parse combines the private first accumulator assignment with the following compound assignment."
+	}
+]

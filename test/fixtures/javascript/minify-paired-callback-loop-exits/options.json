@@ -1,0 +1,29 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": true,
+      "passes": 10
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "comparisons": false
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "loops": false
+    },
+    "mangle": false
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": true
+  }
+]

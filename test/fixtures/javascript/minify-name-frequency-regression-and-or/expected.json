@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass folds the conditional and boolean values. A later parse counts the changed spelling and chooses different names for the nested callback parameters."
+  }
+]

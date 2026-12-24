@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "side_effects": true
+    },
+    "mangle": false,
+    "module": false,
+    "sourceType": "script",
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "side_effects": true,
+      "join_vars": true
+    },
+    "mangle": false,
+    "module": false,
+    "sourceType": "script",
+    "behavior": true
+  }
+]

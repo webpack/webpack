@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "-> var e=function n(e,r){",
+		"presets": [
+			"default"
+		],
+		"why": "The default mangled print keeps the self-reading declaration. Its compression-only second pass moves the readonly declaration into a named function expression and retains its full parameter list and captured frame."
+	}
+]

@@ -177,7 +177,7 @@ console.log(Math.floor(3.7));console.log(Math.ceil(3.2));console.log(Math.round(
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":3},"mangle":false,"mode":"minify"}: code
 
 ```
-console.log(3),console.log(4),console.log(-1),console.log(2),console.log(Math.sqrt(2)),console.log(2),console.log(Math.sqrt(Math.PI)),console.log(Math.sqrt(Math.E)),console.log(Math.sqrt("2")),console.log(1),console.log(0),console.log(NaN),console.log(4294967296);
+console.log(3),console.log(4),console.log(-1),console.log(2),console.log(Math.sqrt(2)),console.log(2),console.log(Math.sqrt(Math.PI)),console.log(Math.sqrt(Math.E)),console.log(Math.sqrt("2")),console.log(1),console.log(0),console.log(0/0),console.log(4294967296);
 ```
 
 ## prints {"mode":"copy"}: code

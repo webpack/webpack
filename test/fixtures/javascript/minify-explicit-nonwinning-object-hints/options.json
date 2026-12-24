@@ -1,0 +1,74 @@
+[
+  {
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": true,
+    "module": false,
+    "keep_fnames": false,
+    "keep_classnames": false,
+    "ecma": 2020,
+    "mode": "minify",
+    "sourceType": "script",
+    "behavior": true,
+    "maxGzip": 243
+  },
+  {
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": true,
+    "module": false,
+    "ecma": 2020,
+    "mode": "minify",
+    "sourceType": "script",
+    "behavior": true,
+    "maxGzip": 243
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": {
+      "keepFnames": true
+    },
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": true,
+    "module": false,
+    "format": {
+      "shorthand": false
+    },
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": false,
+    "mangle": true,
+    "module": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "passes": 2,
+      "ecma": 2020
+    },
+    "mangle": {
+      "eval": true
+    },
+    "module": false,
+    "behavior": true
+  }
+]

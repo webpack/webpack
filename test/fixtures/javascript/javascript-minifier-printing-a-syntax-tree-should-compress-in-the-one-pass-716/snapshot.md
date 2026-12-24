@@ -86,7 +86,7 @@ a=false.toString();b=NaN.toString();c=(1/0).toString();d=Number(void 0);e=String
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-a="false",b="NaN",c="Infinity",d=NaN,e="\0",f="1,,",g="1";
+a="false",b="NaN",c="Infinity",d=0/0,e="\0",f="1,,",g="1";
 ```
 
 ## prints {"mode":"copy"}: code

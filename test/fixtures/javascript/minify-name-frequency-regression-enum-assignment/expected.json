@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass simplifies the loop body and propagates the regular-expression binding. A later parse counts that shorter spelling and chooses a different script binding name."
+  },
+  {
+    "relation": "second pass",
+    "presets": [
+      "default"
+    ],
+    "why": "A later parse sees the initialized regular-expression alias in the simplified call and inlines the wrapper. The first pass retains it while that value is being propagated.",
+    "contains": "e.exec(\"abcda\")"
+  }
+]

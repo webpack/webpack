@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "The first pass moves private helpers into their calls. Reading the changed fixed tokens again changes only mangled names."
+  }
+]

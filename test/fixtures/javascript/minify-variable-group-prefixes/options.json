@@ -1,0 +1,14 @@
+[
+  {
+    "compress": {
+      "defaults": false,
+      "comparisons": true,
+      "unsafe_comps": false
+    },
+    "mangle": false,
+    "mode": "minify",
+    "module": false,
+    "sourceType": "script",
+    "behavior": true
+  }
+]
