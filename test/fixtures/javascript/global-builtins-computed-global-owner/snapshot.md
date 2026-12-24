@@ -53,3 +53,27 @@ globalThis["Math"].abs=function(){return 99};console.log(Math.abs(-1));
 globalThis['Math'].abs = function () { return 99; }; console.log(Math.abs(-1));
 
 ```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1));
+```

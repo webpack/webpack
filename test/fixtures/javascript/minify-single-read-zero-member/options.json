@@ -1,62 +1,96 @@
 [
-  {
-    "compress": {
-      "defaults": true,
-      "conditionals": false,
-      "collapse_vars": false,
-      "properties": false,
-      "join_vars": false,
-      "passes": 1
-    },
-    "mangle": {},
-    "mode": "minify",
-    "module": false,
-    "behavior": true,
-    "maxGzip": 208
-  },
-  {
-    "compress": {
-      "defaults": true,
-      "conditionals": false,
-      "collapse_vars": false,
-      "properties": false,
-      "join_vars": false,
-      "passes": 1,
-      "reduce_vars": false
-    },
-    "mangle": {},
-    "mode": "minify",
-    "module": false,
-    "behavior": true
-  },
-  {
-    "compress": {
-      "defaults": true,
-      "conditionals": false,
-      "collapse_vars": false,
-      "properties": false,
-      "join_vars": false,
-      "passes": 1,
-      "evaluate": false
-    },
-    "mangle": {},
-    "mode": "minify",
-    "module": false,
-    "behavior": true
-  },
-  {
-    "compress": {
-      "defaults": true,
-      "conditionals": false,
-      "collapse_vars": false,
-      "properties": false,
-      "join_vars": false,
-      "passes": 1,
-      "unused": false
-    },
-    "mangle": {},
-    "mode": "minify",
-    "module": false,
-    "behavior": true
-  }
+	{
+		"compress": {
+			"defaults": true,
+			"conditionals": false,
+			"collapse_vars": false,
+			"properties": false,
+			"join_vars": false,
+			"passes": 1
+		},
+		"mangle": {},
+		"mode": "minify",
+		"module": false,
+		"behavior": true,
+		"maxGzip": 208
+	},
+	{
+		"compress": {
+			"defaults": true,
+			"conditionals": false,
+			"collapse_vars": false,
+			"properties": false,
+			"join_vars": false,
+			"passes": 1,
+			"reduce_vars": false
+		},
+		"mangle": {},
+		"mode": "minify",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"compress": {
+			"defaults": true,
+			"conditionals": false,
+			"collapse_vars": false,
+			"properties": false,
+			"join_vars": false,
+			"passes": 1,
+			"evaluate": false
+		},
+		"mangle": {},
+		"mode": "minify",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"compress": {
+			"defaults": true,
+			"conditionals": false,
+			"collapse_vars": false,
+			"properties": false,
+			"join_vars": false,
+			"passes": 1,
+			"unused": false
+		},
+		"mangle": {},
+		"mode": "minify",
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"collapse_vars": false,
+			"properties": false,
+			"reduce_vars": false
+		},
+		"mangle": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"collapse_vars": false,
+			"properties": false,
+			"evaluate": false
+		},
+		"mangle": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"collapse_vars": false,
+			"properties": false,
+			"defaults": false
+		},
+		"mangle": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"unused": false
+		},
+		"mangle": true
+	}
 ]

@@ -73,3 +73,27 @@ console.log(Math.abs(-1));
 (function (Math) { Math.abs = function () { return 99; }; console.log(Math.abs(-1)); })({}); console.log(Math.abs(-1));
 
 ```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+!function(Math){Math.abs=function(){return 99},console.log(Math.abs(-1))}({}),console.log(1);
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+!function(o){o.abs=function(){return 99},console.log(o.abs(-1))}({}),console.log(1);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+!function(Math){Math.abs=function(){return 99},console.log(Math.abs(-1))}({}),console.log(1);
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+!function(o){o.abs=function(){return 99},console.log(o.abs(-1))}({}),console.log(1);
+```

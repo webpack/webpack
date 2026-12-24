@@ -1,36 +1,56 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
 const { HookMap } = require("tapable");
 const JavascriptParser = require("../../../lib/javascript/JavascriptParser");
-const { parseProgram, toEstreeObject } =
+const { fromEstreeObject, parseProgram, toEstreeObject } =
 	require("../../../lib/javascript/syntax").parser;
-const { fixture } = require("../../helpers/fixture");
+const { copyOf, plainText } = require("../javascriptParse");
 
-/** @import { CallExpression, Expression, Node } from "estree" */
-/** @import { JavascriptNodeReader } from "../../../lib/javascript/JavascriptParser.js" */
-/** @import { CollectedComment } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { CollectedComment, EstreeObjectOptions, EstreeSource } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { Report } from "./relations.js" */
+/** @import { CallExpression, Expression, Node, Program } from "estree" */
+/** @import { JavascriptNodeReader, PathTaps } from "../../../lib/javascript/JavascriptParser.js" */
+/** @import { AstValue } from "../../../tooling/compare-js-tools.js" */
 /** @import { ParserState, PreparsedAst } from "../../../lib/module/Parser.js" */
-/** @typedef {import("tapable").SyncBailHook<T, R>} SyncBailHook @template T @template R */
-/** @typedef {import("../../../lib/javascript/JavascriptParser").PathTaps<T, R>} PathTaps @template T @template R */
+/** @import { SyncBailHook } from "tapable" */
 /** @typedef {JavascriptParser["hooks"]} ParserHooks */
 /** @typedef {{ [K in keyof ParserHooks]: ParserHooks[K] extends HookMap<infer H> ? H : ParserHooks[K] }[keyof ParserHooks]} ParserHook each hook of the parser, a HookMap's by its hooks */
 /** @typedef {SyncBailHook<Parameters<ParserHook["call"]>[number][], ReturnType<ParserHook["call"]>>} TracedHook any of them, taking any of their arguments */
 
-const ROOT = path.resolve(__dirname, "../../..");
-
-// names the HookMaps are tapped for: free variables, members and node types
-const KEYS = `
+// The names the HookMaps are tapped for: free variables and members, each where
+// a source can hold it, and node types, which only some hooks are keyed by.
+const NAMES = `
 	require module exports define this import.meta Object Object.defineProperty Array
-	Symbol console process undefined __webpack_require__ fn a b x Identifier
-	MemberExpression CallExpression NewExpression ConditionalExpression LogicalExpression
-	BinaryExpression UnaryExpression TemplateLiteral TaggedTemplateExpression Literal
-	ArrayExpression ChainExpression MetaProperty ThisExpression VariableDeclaration
-	FunctionDeclaration ClassDeclaration ImportDeclaration ExportNamedDeclaration
+	Symbol console process undefined __webpack_require__ fn a b x
 `
 	.trim()
 	.split(/\s+/);
+const TYPES = `
+	Identifier MemberExpression CallExpression NewExpression ConditionalExpression
+	LogicalExpression BinaryExpression UnaryExpression TemplateLiteral
+	TaggedTemplateExpression Literal ArrayExpression ChainExpression MetaProperty
+	ThisExpression VariableDeclaration FunctionDeclaration ClassDeclaration
+	ImportDeclaration ExportNamedDeclaration
+`
+	.trim()
+	.split(/\s+/);
+const TYPE_KEYED = new Set(["evaluate", "isPure"]);
+
+/**
+ * @param {string} source a source
+ * @returns {string[]} the names it can hold
+ */
+const namesIn = (source) =>
+	NAMES.filter(
+		(name) =>
+			source.includes("\\") ||
+			name.split(".").every((part) => source.includes(part))
+	);
 
 /**
  * Describes a hook argument the same way for both inputs.
@@ -40,9 +60,8 @@ const KEYS = `
  */
 const describeValue = (value) => {
 	if (value !== null && typeof value === "object") {
-		const node = /** @type {{ type?: string, range?: [number, number] }} */ (
-			value
-		);
+		/** @type {{ type?: string, range?: [number, number] }} */
+		const node = value;
 		if (typeof node.type === "string" && Array.isArray(node.range)) {
 			return `${node.type}@${node.range[0]}-${node.range[1]}`;
 		}
@@ -120,9 +139,10 @@ const trace = (source, preparsed) => {
 			}
 		);
 	};
+	const names = namesIn(source);
 	for (const [name, hook] of Object.entries(parser.hooks)) {
 		if (hook instanceof HookMap) {
-			for (const key of KEYS) {
+			for (const key of TYPE_KEYED.has(name) ? TYPES : names) {
 				tapHook(`${name}.${key}`, /** @type {TracedHook} */ (hook.for(key)));
 			}
 		} else if (!name.startsWith("evaluate")) {
@@ -209,7 +229,7 @@ const evaluations = (source, preparsed, strictOutput) => {
 		"evaluate",
 		(expression) => expression.type === "CallExpression" || undefined
 	);
-	for (const key of KEYS) {
+	for (const key of namesIn(source)) {
 		hooks.call.for(key).tap("evaluate", (expression) => {
 			const [start] = /** @type {[number, number]} */ (expression.range);
 			results.push(
@@ -248,64 +268,130 @@ const evaluations = (source, preparsed, strictOutput) => {
 };
 
 /**
- * @param {string} directory a directory under the repository
- * @returns {string[]} the `.js` files in it, recursively
+ * @param {() => string[]} run a run
+ * @returns {string[]} what it recorded, or the error it threw
  */
-const filesIn = (directory) =>
-	fs
-		.readdirSync(path.join(ROOT, directory), { withFileTypes: true })
-		.flatMap((entry) => {
-			const file = path.join(directory, entry.name);
-			if (entry.isDirectory()) return filesIn(file);
-			return entry.name.endsWith(".js") ? [file] : [];
-		});
-
-/**
- * Expects a run to give the same, or to throw the same, for a source and its AST.
- * @param {(preparsed: boolean) => string[]} run the run
- * @returns {void}
- */
-const expectSameRuns = (run) => {
-	/** @type {string[]} */
-	let expected;
+const recorded = (run) => {
 	try {
-		expected = run(false);
+		return run();
 	} catch (err) {
-		expect(() => run(true)).toThrow(/** @type {Error} */ (err).message);
-		return;
+		return [`throws ${/** @type {Error} */ (err).message}`];
 	}
-	expect(run(true)).toEqual(expected);
 };
 
-// The snippets hold expressions the evaluation reads by id, each passed to a tapped call.
-describe("walk the syntax tree", () => {
-	it.each(
-		/** @type {[string, () => string][]} */ ([
-			...["lib/javascript", "lib/dependencies", "test/cases/parsing"]
-				.flatMap(filesIn)
-				.map((file) => [
-					file,
-					() => fs.readFileSync(path.join(ROOT, file), "utf8")
-				]),
-			...Array.from({ length: 31 }, (_, i) => [
-				`snippet ${i}`,
-				() =>
-					fixture(
-						"javascript",
-						`walk-syntax-tree-snippets${i === 0 ? "" : `-${i + 1}`}`
-					)
-			])
-		])
-	)(
-		"should call the same hooks and evaluate the same for a preparsed AST of %s",
-		(_name, read) => {
-			const source = read();
-			expectSameRuns((preparsed) => trace(source, preparsed));
-			for (const strictOutput of [false, true]) {
-				expectSameRuns((preparsed) =>
-					evaluations(source, preparsed, strictOutput)
-				);
-			}
+/**
+ * @param {string[]} expected what a run over the source recorded
+ * @param {string[]} actual what a run over its objects recorded
+ * @param {string} what what is compared
+ * @returns {Report[]} where the two first part
+ */
+const partingReports = (expected, actual, what) => {
+	const length = Math.max(expected.length, actual.length);
+	for (let at = 0; at < length; at++) {
+		if (expected[at] !== actual[at]) {
+			return [
+				{
+					relation: "readings",
+					what,
+					repro: `    ${expected[at]}\n      -> ${actual[at]}`
+				}
+			];
 		}
-	);
-});
+	}
+	return [];
+};
+
+/**
+ * Whether the parser calls the same hooks and evaluates the same for a source
+ * and for the ESTree objects a loader hands it.
+ * @param {string} source the source
+ * @returns {Report[]} where the two part
+ */
+const preparsedReports = (source) => [
+	...partingReports(
+		recorded(() => trace(source, false)),
+		recorded(() => trace(source, true)),
+		"calls other hooks for a preparsed AST"
+	),
+	...[false, true].flatMap((strictOutput) =>
+		partingReports(
+			recorded(() => evaluations(source, false, strictOutput)),
+			recorded(() => evaluations(source, true, strictOutput)),
+			"evaluates a preparsed AST otherwise"
+		)
+	)
+];
+
+/** @type {(EstreeObjectOptions | undefined)[]} */
+const OBJECT_OPTIONS = [
+	undefined,
+	{ ranges: true, locations: true },
+	{ ecmaVersion: 2015 }
+];
+
+/**
+ * Whether a program's objects write the same tree unread, once read, and as
+ * plain copies, the tree they came from kept or let go.
+ * @param {string} source the source
+ * @param {"module" | "script"} sourceType what it is read as
+ * @returns {Report[]} what writes another
+ */
+const objectReports = (source, sourceType) => {
+	/**
+	 * @param {EstreeObjectOptions=} options what the objects hold
+	 * @returns {Program} the program's objects, nothing of them read
+	 */
+	const objects = (options) =>
+		/** @type {Program} */ (
+			toEstreeObject(
+				parseProgram(source, 0, {
+					sourceType,
+					allowReturnOutsideFunction: sourceType === "script"
+				}),
+				options
+			)
+		);
+	/**
+	 * @param {Program} program a program's objects
+	 * @returns {string} the tree written from them, as its objects' JSON
+	 */
+	const written = (program) =>
+		plainText(
+			toEstreeObject(fromEstreeObject(program, source), { ranges: true })
+		);
+	/** @type {Report[]} */
+	const reports = [];
+	for (const options of OBJECT_OPTIONS) {
+		const program = objects(options);
+		const unread = written(program);
+		parseProgram("a");
+		const released = written(program);
+		const copied = written(
+			/** @type {Program} */ (
+				/** @type {AstValue} */ (
+					copyOf(
+						/** @type {EstreeSource} */ (
+							/** @type {AstValue} */ (objects(options))
+						)
+					)
+				)
+			)
+		);
+		for (const [what, text] of [
+			["once its tree is let go", released],
+			["as plain copies", copied]
+		]) {
+			if (text === unread) continue;
+			let at = 0;
+			while (text[at] === unread[at]) at++;
+			reports.push({
+				relation: "readings",
+				what: `writes another tree ${what}`,
+				repro: `    ${unread.slice(at - 40, at + 40)}\n      -> ${text.slice(at - 40, at + 40)}`
+			});
+		}
+	}
+	return reports;
+};
+
+module.exports = { objectReports, preparsedReports };

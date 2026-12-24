@@ -1,13 +1,14 @@
 [
-  {
-    "compress": {
-      "passes": 2,
-      "ecma": 2020
-    },
-    "mangle": true,
-    "module": true,
-    "ecma": 2020,
-    "mode": "minify",
-    "sourceType": "module"
-  }
+	{
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"mangle": true,
+		"module": true,
+		"ecma": 2020,
+		"mode": "minify",
+		"sourceType": "module",
+		"maxGzip": 68
+	}
 ]

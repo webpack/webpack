@@ -65,3 +65,9 @@ var x,foo,bar,baz;x=baz;
         x = (foo, bar, baz);
     
 ```
+
+## prints {"mode":"minify","compress":{"defaults":false,"side_effects":true},"mangle":false}: code
+
+```
+var x,foo,bar,baz;x=baz;
+```

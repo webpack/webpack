@@ -55,11 +55,12 @@ const {
 
 /**
  * Every relation one syntax breaks over a set of sources: spans, slices,
- * readings and purity for the parser; lifecycle for the processor's runs; idempotence, what each preset keeps, respelling and
- * cut inputs for the printer, a cut's spans and slices reported as `cut spans`
- * and `cut slices`. A source past `INVARIANT_BUDGET` skips the cuts,
- * slices, readings, lifecycle, respellings, per-source purity and extra minify presets; one
- * deeper than the stack, every relation.
+ * readings and purity for the parser; lifecycle for the processor's runs;
+ * idempotence, what each preset keeps, respelling and cut inputs for the
+ * printer, a cut's spans and slices reported as `cut spans` and `cut slices`.
+ * A source past `INVARIANT_BUDGET` skips the cuts, slices, readings, lifecycle,
+ * respellings, per-source purity and extra minify presets; one deeper than the
+ * stack, every relation.
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {readonly [string, string][]} sources `[label, source]` pairs
  * @returns {InvariantFinding[]} what broke

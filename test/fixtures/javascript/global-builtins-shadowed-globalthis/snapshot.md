@@ -74,3 +74,27 @@ Program[0,145] sourceType="module"
 (function (globalThis) { globalThis.Math.abs = function () { return 99; }; console.log(Math.abs(-1), globalThis.Math.abs(-1)); })({ Math: {} });
 
 ```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+!function(globalThis){globalThis.Math.abs=function(){return 99},console.log(1,globalThis.Math.abs(-1))}({Math:{}});
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))}({Math:{}});
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+!function(globalThis){globalThis.Math.abs=function(){return 99},console.log(1,globalThis.Math.abs(-1))}({Math:{}});
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))}({Math:{}});
+```

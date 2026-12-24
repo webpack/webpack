@@ -1,59 +1,70 @@
 [
-  {
-    "mode": "minify",
-    "compress": {},
-    "mangle": false,
-    "module": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "directives": false
-    },
-    "mangle": false,
-    "module": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "directives": false
-    },
-    "mangle": true,
-    "module": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "join_vars": false
-    },
-    "mangle": false,
-    "module": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "join_vars": false
-    },
-    "mangle": true,
-    "module": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": false,
-    "mangle": false,
-    "module": false,
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": false,
-    "mangle": true,
-    "module": false,
-    "behavior": true
-  }
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"behavior": true,
+		"maps": [
+			[
+				"a=",
+				"a ="
+			],
+			[
+				"b=",
+				"b ="
+			],
+			"console.log(\"b\")"
+		]
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"directives": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"directives": false
+		},
+		"mangle": true,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"join_vars": false
+		},
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"join_vars": false
+		},
+		"mangle": true,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": false,
+		"module": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": true,
+		"module": false,
+		"behavior": true
+	}
 ]

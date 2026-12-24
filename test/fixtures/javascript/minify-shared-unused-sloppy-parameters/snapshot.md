@@ -159,3 +159,9 @@ Program[0,450] sourceType="module"
     exports.Collector = Collector;
 })()
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":true}: code
+
+```
+!function(){var Collector=function(){var e=function(e){};return e.usePlugin=function(e,e,e){},e.plugins=[],e}(),CallbackType;!function(e){e[e.Var=0]="Var",e[e.All=1]="All"}(CallbackType||(CallbackType={}));var CepRule=function(){eval()}();Collector.usePlugin(CepRule,"cep"),exports.Collector=Collector}();
+```

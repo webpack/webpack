@@ -7,6 +7,7 @@ const { diff } = require("jest-diff");
 const { SourceMapSource } = require("webpack-sources");
 const { namedRenderer } = require("./embeddedRenderers");
 
+/** @import { MapAnchor } from "./syntaxInvariants/sourceMaps.js" */
 /** @typedef {Parameters<typeof namedRenderer>[0]} RendererName */
 
 const ROOT = path.join(__dirname, "..", "..");
@@ -504,6 +505,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {PrintOptionSet[]} options the option sets it is printed under, beautifying and minifying with the defaults first
  * @property {PrintOptionSet[]} behavior those of them whose print runs against the source and must do what it does
  * @property {Map<PrintOptionSet, number>} gzipLimits the most gzip bytes the prints of those naming `maxGzip` may take
+ * @property {Map<PrintOptionSet, MapAnchor[]>} mapAnchors what the source maps of those naming `maps` hold
  * @property {{ given: string, before: string, after: string }[]} runs one per entry of its `cases.json`, or a single one without: the entry as JSON, and what runs before and after either program, its globals and `setup.js`, then `invoke.js`
  * @property {ParseRun[]} parses the calls its `parse.json` asks for
  * @property {HelperCalls} calls the calls its `calls.json` makes of the parser's helpers
@@ -594,7 +596,8 @@ const checkReadme = (dir) => {
  * marked `"behavior": true` (marker left out of what the printer gets) also
  * runs, a CSS, HTML or SVG one also renders, and a mark in another language
  * throws, as does a `README.md` naming a missing `test/configCases/` path. A
- * JavaScript set's `"maxGzip"` (left out as well) limits its print's size. Its
+ * JavaScript set's `"maxGzip"` limits its print's size, and its `"maps"` lists
+ * the `MapAnchor`s its source map holds (both left out as well). Its
  * `setup.js` runs before, and its `invoke.js` after, the source and its print,
  * once per entry of its `cases.json`, whose keys are globals of that run.
  * A print set names a renderer and a RegExp in JSON (see `printOptions`), and
@@ -638,11 +641,14 @@ const fixtures = (lang) => {
 		const behavior = new Set();
 		/** @type {Map<PrintOptionSet, number>} */
 		const gzipLimits = new Map();
+		/** @type {Map<PrintOptionSet, MapAnchor[]>} */
+		const mapAnchors = new Map();
 		for (const {
 			behavior: runs,
 			maxGzip,
+			maps,
 			...one
-		} of /** @type {(PrintOptionSet & { behavior?: boolean, maxGzip?: number })[]} */ (
+		} of /** @type {(PrintOptionSet & { behavior?: boolean, maxGzip?: number, maps?: MapAnchor[] })[]} */ (
 			withRefs(readList(path.join(dir, name, "options.json")), code, name)
 		)) {
 			const key = JSON.stringify(one);
@@ -660,17 +666,18 @@ const fixtures = (lang) => {
 					`${name}: "behavior" runs a print, and ${lang} has no runtime`
 				);
 			}
-			// Only the JavaScript runner weighs a print, and `readPrint` weighs none.
+			// Only the JavaScript runner weighs or maps a print, and `readPrint` neither.
 			if (
-				maxGzip !== undefined &&
+				(maxGzip !== undefined || maps !== undefined) &&
 				(lang !== "javascript" || declaresPrint(one))
 			) {
-				throw new Error(`${name}: "maxGzip" would hold nothing`);
+				throw new Error(`${name}: "maxGzip" or "maps" would hold nothing`);
 			}
 			if (!options.has(key)) options.set(key, one);
 			const set = /** @type {PrintOptionSet} */ (options.get(key));
 			if (runs === true) behavior.add(set);
 			if (maxGzip !== undefined) gzipLimits.set(set, maxGzip);
+			if (maps !== undefined) mapAnchors.set(set, maps);
 		}
 		const known = /** @type {KnownDifference[]} */ (
 			readList(path.join(dir, name, "expected.json"))
@@ -682,6 +689,7 @@ const fixtures = (lang) => {
 			options: [...options.values()],
 			behavior: [...behavior],
 			gzipLimits,
+			mapAnchors,
 			runs: readRuns(path.join(dir, name)),
 			parses: /** @type {ParseRun[]} */ (
 				withRefs(readList(path.join(dir, name, "parse.json")), code, name)
@@ -2392,10 +2400,10 @@ const saveFixtureSnapshots = () => {
 };
 
 module.exports = {
-	answerCalls,
 	BROWSER_RELATIONS,
 	INVARIANT_BUDGET,
 	OVERFLOW,
+	answerCalls,
 	answerOf,
 	checkReadme,
 	commentText,

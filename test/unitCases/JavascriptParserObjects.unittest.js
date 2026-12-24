@@ -1,11 +1,11 @@
 "use strict";
 
-const JavascriptParser = require("../../../lib/javascript/JavascriptParser");
-const { fixture } = require("../../helpers/fixture");
+const JavascriptParser = require("../../lib/javascript/JavascriptParser");
+const { fixture } = require("../helpers/fixture");
 
 /** @import { AssignmentExpression, BinaryExpression, CallExpression, CatchClause, ChainExpression, ClassExpression, Declaration, Expression, ExpressionStatement, FunctionDeclaration, IfStatement, ImportDeclaration, ImportExpression, LabeledStatement, Literal, MemberExpression, Node, ObjectExpression, Program, Property, SimpleLiteral, Statement, SwitchStatement, TryStatement, VariableDeclaration } from "estree" */
-/** @import { ImportAttributes, JavascriptNodeReader, StatementPathItem } from "../../../lib/javascript/JavascriptParser.js" */
-/** @import { ParserState, PreparsedAst } from "../../../lib/module/Parser.js" */
+/** @import { ImportAttributes, JavascriptNodeReader, StatementPathItem } from "../../lib/javascript/JavascriptParser.js" */
+/** @import { ParserState, PreparsedAst } from "../../lib/module/Parser.js" */
 
 /**
  * @param {JavascriptParser} parser the parser
