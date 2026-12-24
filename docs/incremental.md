@@ -55,6 +55,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   a changed file stopped importing another changed file.
 - A kept module whose imports this build resolved again, as a file it imports
   changed or was removed, and no entry reaches it any more.
+- With `bail`, one of those imports failed to resolve: a later change may still
+  drop the importer, so a fresh graph decides whether the build fails.
 
 - No file changed, a changed or removed file isn't a module resource,
   the changed files are unknown, or resolving a request of another module read
