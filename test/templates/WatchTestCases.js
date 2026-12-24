@@ -338,6 +338,7 @@ const describeCases = (config) => {
 							/** @type {string | null | undefined} */
 							let triggeringFilename;
 							let lastHash = "";
+							let lastChildrenCount = 0;
 							/** @type {Set<string>} */
 							const lastFileDependencies = new Set();
 							/** @type {string[]} */
@@ -354,6 +355,11 @@ const describeCases = (config) => {
 							const childBuilds = new Map();
 							/** @type {Map<Compiler, number>} */
 							let childBuildsBeforeStep = new Map();
+							// files the current step wrote, and until when the next step waits for the
+							// watcher to know them, as a case may hide one from it
+							/** @type {Set<string>} */
+							let writtenFiles = new Set();
+							let settleDeadline = 0;
 							// watched files the current step changed, kept after builds report them
 							/** @type {Set<string>} */
 							let stepChanges = new Set();
@@ -614,11 +620,25 @@ const describeCases = (config) => {
 							 * @param {NonNullable<Compiler["watching"]>} watching a watching
 							 * @returns {boolean} true when a build of the last step's files is due
 							 */
-							const hasPendingChanges = ({ watcher }) => {
-								if (!watcher || !watcher.getInfo) return false;
-								const { changes, removals } = watcher.getInfo();
-								return Boolean(
-									(changes && changes.size) || (removals && removals.size)
+							const hasPendingChanges = ({ compiler, watcher }) => {
+								// between a build and its new watcher only the paused one is left,
+								// whose last changes would pass for the next step's
+								if (!watcher) return !compiler.idle;
+								if (!watcher.getInfo) return false;
+								const { changes, removals, fileTimeInfoEntries } =
+									watcher.getInfo();
+								if ((changes && changes.size) || (removals && removals.size)) {
+									return true;
+								}
+								// a created file is reported once the watcher has read its time
+								return (
+									Date.now() < settleDeadline &&
+									[...writtenFiles].some(
+										(file) =>
+											lastFileDependencies.has(file) &&
+											!fileTimeInfoEntries.get(file) &&
+											fs.existsSync(file)
+									)
 								);
 							};
 
@@ -897,25 +917,41 @@ const describeCases = (config) => {
 												}
 												if (unseenChanges.size > 0) return;
 												clearTimeout(retouchTimer);
+												// a file reported twice is not built again, so its loader starts no child
+												// compilation, whose hash is part of the build's
+												const childrenCount = builds.reduce(
+													(count, { compilation }) =>
+														count + compilation.children.length,
+													0
+												);
+												const isRepeat =
+													hash === lastHash ||
+													(childrenCount < lastChildrenCount &&
+														builds.every(({ compilation }) =>
+															[...compilation.modules].every(
+																(module) => !compilation.builtModules.has(module)
+															)
+														));
 												// a late event can rebuild what the build being compared left stale:
 												// that build's comparison, or the recovery it fails into, decides
 												if (run.comparing) {
 													// Recovery can finish before the failed comparison requests it.
 													run.pendingStats = stats;
 													// the first that differs stays, so a later one cannot hide it
-													if (hash !== lastHash && run.lateHash === undefined) {
+													if (!isRepeat && run.lateHash === undefined) {
 														run.lateHash = hash;
 													}
 													return;
 												}
-												if (run.done && hash === lastHash) return;
-												if (run.done && lastHash !== hash) {
+												if (run.done && isRepeat) return;
+												if (run.done) {
 													throw new Error(
 														`Compilation changed but no change was issued ${lastHash} != ${hash} (run ${runIdx})\n` +
 															`Triggering change: ${triggeringFilename}`
 													);
 												}
 												lastHash = hash;
+												lastChildrenCount = childrenCount;
 												run.done = true;
 												run.comparing = true;
 												run.lateHash = undefined;
@@ -1077,6 +1113,7 @@ const describeCases = (config) => {
 														if (runIdx < runs.length) {
 															run = runs[runIdx];
 															waitMode = true;
+															settleDeadline = Date.now() + RETOUCH_DELAY;
 															/**
 															 * Writes the next step once no build of the last one is running.
 															 * @returns {Promise<void>} the step written, or its retry scheduled
@@ -1130,6 +1167,7 @@ const describeCases = (config) => {
 																		false,
 																		changed
 																	);
+																	writtenFiles = changed;
 																	buildCount.beforeStep = buildCount.started;
 																	childBuildsBeforeStep = new Map(childBuilds);
 																	stepStats = new Map();
