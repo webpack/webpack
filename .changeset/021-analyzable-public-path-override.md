@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Bake a settled `__webpack_public_path__` into analyzable ESM output.
+Fix analyzable ESM output where `__webpack_public_path__` is reassigned.
