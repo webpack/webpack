@@ -474,95 +474,98 @@ describe("what a caller's function is told", () => {
 });
 
 describe("power coercion order", () => {
-	it("should preserve coercions, captured writes and parameter initialization", async () => {
-		if (typeof vm.SourceTextModule !== "function") return;
-		const source = fixture("javascript", "minify-power-import-coercion");
-		const dependency = fs.readFileSync(
-			path.join(
-				__dirname,
-				"../fixtures/javascript/minify-power-import-coercion/base.js"
-			),
-			"utf8"
-		);
-		const options = { compress: {}, mangle: false, module: true, ecma: 2020 };
-		const { code } = onePass(source, options);
-		expect(code).toContain("(+base)**+exponent");
-		/** @typedef {number | bigint | symbol | { valueOf(): number }} PowerValue */
-		/** @param {string} text a module @returns {Promise<(number | string | boolean)[]>} its results */
-		const execute = async (text) => {
-			const context = vm.createContext({});
-			const values = new vm.SourceTextModule(dependency, { context });
-			const module = new vm.SourceTextModule(text, { context });
-			await module.link(() => values);
-			await module.evaluate();
-			const exports =
-				/** @type {{ power: (value: PowerValue) => number, captured: (value: number) => number, early: () => number, effectful: (getExponent: () => number) => number, asString: (value: PowerValue) => string }} */ (
-					module.namespace
-				);
-			const setBase = /** @type {{ setBase: (value: PowerValue) => void }} */ (
-				values.namespace
-			).setBase;
-			/** @type {string[]} */
-			const events = [];
-			const exponent = {
-				factor: 3,
-				valueOf() {
-					events.push("exponent");
-					return this.factor;
+	(typeof vm.SourceTextModule === "function" ? it : it.skip)(
+		"should preserve coercions, captured writes and parameter initialization",
+		async () => {
+			const source = fixture("javascript", "minify-power-import-coercion");
+			const dependency = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/minify-power-import-coercion/base.js"
+				),
+				"utf8"
+			);
+			const options = { compress: {}, mangle: false, module: true, ecma: 2020 };
+			const { code } = onePass(source, options);
+			expect(code).toContain("(+base)**+exponent");
+			/** @typedef {number | bigint | symbol | { valueOf(): number }} PowerValue */
+			/** @param {string} text a module @returns {Promise<(number | string | boolean)[]>} its results */
+			const execute = async (text) => {
+				const context = vm.createContext({});
+				const values = new vm.SourceTextModule(dependency, { context });
+				const module = new vm.SourceTextModule(text, { context });
+				await module.link(() => values);
+				await module.evaluate();
+				const exports =
+					/** @type {{ power: (value: PowerValue) => number, captured: (value: number) => number, early: () => number, effectful: (getExponent: () => number) => number, asString: (value: PowerValue) => string }} */ (
+						module.namespace
+					);
+				const setBase =
+					/** @type {{ setBase: (value: PowerValue) => void }} */ (
+						values.namespace
+					).setBase;
+				/** @type {string[]} */
+				const events = [];
+				const exponent = {
+					factor: 3,
+					valueOf() {
+						events.push("exponent");
+						return this.factor;
+					}
+				};
+				setBase({
+					valueOf() {
+						events.push("base");
+						exponent.factor = 4;
+						return 2;
+					}
+				});
+				/** @type {(number | string | boolean)[]} */
+				const results = [exports.power(exponent), events.join(",")];
+				for (const pair of [
+					[BigInt(2), 3],
+					[2, BigInt(3)],
+					[Symbol("base"), 3],
+					[2, Symbol("exponent")]
+				]) {
+					setBase(pair[0]);
+					try {
+						results.push(exports.power(pair[1]));
+					} catch (error) {
+						results.push(/** @type {Error} */ (error).name);
+					}
 				}
-			};
-			setBase({
-				valueOf() {
-					events.push("base");
-					exponent.factor = 4;
-					return 2;
-				}
-			});
-			/** @type {(number | string | boolean)[]} */
-			const results = [exports.power(exponent), events.join(",")];
-			for (const pair of [
-				[BigInt(2), 3],
-				[2, BigInt(3)],
-				[Symbol("base"), 3],
-				[2, Symbol("exponent")]
-			]) {
-				setBase(pair[0]);
+				results.push(exports.captured(3), exports.asString(3));
+				setBase({
+					valueOf() {
+						events.push("wrong early conversion");
+						return 2;
+					}
+				});
 				try {
-					results.push(exports.power(pair[1]));
+					exports.early();
 				} catch (error) {
 					results.push(/** @type {Error} */ (error).name);
 				}
-			}
-			results.push(exports.captured(3), exports.asString(3));
-			setBase({
-				valueOf() {
-					events.push("wrong early conversion");
-					return 2;
-				}
-			});
-			try {
-				exports.early();
-			} catch (error) {
-				results.push(/** @type {Error} */ (error).name);
-			}
-			let evaluated = false;
-			setBase({
-				valueOf() {
-					results.push(evaluated);
-					return 2;
-				}
-			});
-			results.push(
-				exports.effectful(() => {
-					evaluated = true;
-					return 3;
-				})
-			);
-			results.push(events.join(","));
-			return results;
-		};
-		expect(await execute(code)).toEqual(await execute(source));
-	});
+				let evaluated = false;
+				setBase({
+					valueOf() {
+						results.push(evaluated);
+						return 2;
+					}
+				});
+				results.push(
+					exports.effectful(() => {
+						evaluated = true;
+						return 3;
+					})
+				);
+				results.push(events.join(","));
+				return results;
+			};
+			expect(await execute(code)).toEqual(await execute(source));
+		}
+	);
 });
 
 describe("mangled-name frequency without property shorthand", () => {
