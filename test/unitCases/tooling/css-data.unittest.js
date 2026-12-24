@@ -1044,3 +1044,138 @@ describe("CssValueSyntax", () => {
 		});
 	});
 });
+
+// Every entry the tables hold has to stay a non-negative integer below 2**31, or
+// a numbering scheme that outgrew it truncates each window silently.
+describe("CssData — the version tables stay in their element type", () => {
+	const {
+		NEVER,
+		getPrefixWindows,
+		PREFIX_WINDOW_STARTS,
+		getSupportProfiles
+	} = require("../../../lib/css/data");
+
+	it.each([
+		["getPrefixWindows()", () => getPrefixWindows()],
+		["getSupportProfiles()", () => getSupportProfiles()]
+	])("%s holds versions the element type represents exactly", (_name, get) => {
+		const table = get();
+		expect(table).toBeInstanceOf(Uint32Array);
+		let realMax = 0;
+		for (const version of table) {
+			expect(Number.isInteger(version)).toBe(true);
+			expect(version).toBeGreaterThanOrEqual(0);
+			if (version !== NEVER && version > realMax) realMax = version;
+		}
+		// The sentinel has to stay above every real version, or a still-prefixed
+		// window would end before a browser that is in it.
+		expect(realMax).toBeLessThan(NEVER);
+	});
+
+	it("keeps NEVER a small integer, and Safari TP below it", () => {
+		expect(Number.isInteger(NEVER)).toBe(true);
+		expect(NEVER).toBeLessThan(2 ** 31);
+		// `_encodeBrowserVersion` reads Safari TP as `NEVER - 1`, which must still
+		// be newer than any real version rather than a version of its own.
+		expect(NEVER - 1).toBeGreaterThan(100 * 100000);
+	});
+
+	it("indexes the window table within its element type", () => {
+		expect(PREFIX_WINDOW_STARTS).toBeInstanceOf(Uint16Array);
+		for (const start of PREFIX_WINDOW_STARTS) {
+			expect(start).toBeLessThanOrEqual(getPrefixWindows().length);
+		}
+		// The last start is the end of the last list, so it is the table's length.
+		expect(PREFIX_WINDOW_STARTS[PREFIX_WINDOW_STARTS.length - 1]).toBe(
+			getPrefixWindows().length
+		);
+	});
+});
+
+// Flexbox 2 added `flex-line-count`, a longhand neither `flex` nor `flex-flow`
+// resets. Every flex property `mdn-data` names is pinned here, so the next one
+// fails until someone checks which shorthand, if any, the spec puts it in.
+describe("CssData — the flex properties", () => {
+	const { getShorthandLonghands } = require("../../../lib/css/data");
+
+	const FLEX_SHORTHANDS = new Map([
+		["flex", ["flex-basis", "flex-grow", "flex-shrink"]],
+		["flex-flow", ["flex-direction", "flex-wrap"]]
+	]);
+	// The flex properties no shorthand sets, with a value each takes.
+	const STANDALONE = new Map([["flex-line-count", "2"]]);
+
+	it("knows every flex property mdn-data names", () => {
+		const names = Object.keys(require("mdn-data/css/properties.json")).filter(
+			(name) => name.startsWith("flex")
+		);
+		expect(names.sort()).toEqual(
+			[
+				...FLEX_SHORTHANDS.keys(),
+				...[...FLEX_SHORTHANDS.values()].flat(),
+				...STANDALONE.keys()
+			].sort()
+		);
+	});
+
+	it.each([...FLEX_SHORTHANDS])(
+		"folds only its own longhands into %s",
+		(shorthand, longhands) => {
+			expect(
+				[
+					.../** @type {Set<string>} */ (getShorthandLonghands().get(shorthand))
+				].sort()
+			).toEqual(longhands);
+		}
+	);
+
+	it.each([...STANDALONE.keys()])("puts %s in no shorthand", (property) => {
+		for (const [, longhands] of getShorthandLonghands()) {
+			expect(longhands.has(property)).toBe(false);
+		}
+	});
+});
+
+describe("CssData — the names the printer's shape tables hold", () => {
+	const data = require("../../../lib/css/data");
+
+	it("open on two ASCII letters and are shorter than 31", () => {
+		// The tables give each name the bit of its length under its first two
+		// letters; a name past either would have neither.
+		const names = [
+			...data.getPrefixedProperties().keys(),
+			...data.getPrefixedValues().keys(),
+			...data.MERGE_LONGHANDS,
+			"grid-row",
+			"grid-column",
+			"grid-template-rows",
+			"grid-template-columns",
+			"grid-template-areas"
+		];
+		for (const name of names) {
+			expect(name).toMatch(/^[a-z]{2}/i);
+			expect(name.length).toBeLessThan(31);
+		}
+	});
+
+	it("give a function with an arity but `calc()` a fold", () => {
+		for (const name of data.MATH_FUNCTION_ARITY.keys()) {
+			if (name !== "calc") expect(data.MATH_FUNCTION_FOLD.has(name)).toBe(true);
+		}
+	});
+});
+
+describe("CssData — declaration ranks", () => {
+	it("ranks the property every ranked alias stands for", () => {
+		// The printer's order table reads a ranked alias's property by id.
+		const {
+			getDeclarationRanks,
+			getPropertyAliases
+		} = require("../../../lib/css/data");
+		const ranks = getDeclarationRanks();
+		const aliases = getPropertyAliases();
+		expect(
+			[...ranks.keys()].filter((name) => !ranks.has(aliases.get(name) || name))
+		).toEqual([]);
+	});
+});

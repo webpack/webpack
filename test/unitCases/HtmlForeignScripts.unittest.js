@@ -3,22 +3,22 @@
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
-const launchBrowser = require("../../helpers/launchBrowser");
+const launchBrowser = require("../helpers/launchBrowser");
 
 /** @typedef {Window & { order?: string[] }} OrderedWindow the page's window, where its scripts log their order */
 
 const FIXTURE = path.resolve(
 	__dirname,
-	"../../fixtures/html/html-foreign-scripts-run-in-authored-order/index.html"
+	"../fixtures/html/html-foreign-scripts-run-in-authored-order/index.html"
 );
-const OUTPUT = path.resolve(__dirname, "../../js/unit/html-foreign-scripts");
+const OUTPUT = path.resolve(__dirname, "../js/unit/html-foreign-scripts");
 
 /**
  * @param {boolean} outputModule whether the build emits ES modules
  * @returns {Promise<string>} the directory the page is emitted to
  */
 const build = (outputModule) => {
-	const webpack = require("../../..");
+	const webpack = require("../..");
 
 	const outputPath = path.join(OUTPUT, outputModule ? "module" : "classic");
 	return new Promise((resolve, reject) => {
@@ -34,7 +34,7 @@ const build = (outputModule) => {
 			},
 			(err, stats) => {
 				if (err) return reject(err);
-				const result = /** @type {import("../../..").Stats} */ (stats);
+				const result = /** @type {import("../..").Stats} */ (stats);
 				if (result.hasErrors()) {
 					return reject(new Error(result.toString("errors-only")));
 				}

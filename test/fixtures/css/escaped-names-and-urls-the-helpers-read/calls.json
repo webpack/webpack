@@ -1,0 +1,398 @@
+{
+ "escapeIdentifier": [
+  [
+   "a\tb"
+  ],
+  [
+   "\t1"
+  ],
+  [
+   "a\\\tb"
+  ],
+  [
+   "\\\t"
+  ],
+  [
+   "-1a"
+  ],
+  [
+   "--x"
+  ],
+  [
+   "-a"
+  ],
+  [
+   "1a"
+  ],
+  [
+   "a\u0001b"
+  ],
+  [
+   "a\u007fz"
+  ],
+  [
+   "-"
+  ]
+ ],
+ "normalizeUrl": [
+  [
+   "./images/photo.png",
+   false
+  ],
+  [
+   "",
+   false
+  ],
+  [
+   "\\1F600.png",
+   false
+  ],
+  [
+   "a\\0 b",
+   false
+  ],
+  [
+   "\\D800 x",
+   false
+  ],
+  [
+   "\\110000 y",
+   false
+  ],
+  [
+   "./im\\61 ges/a.png",
+   false
+  ],
+  [
+   "a\\(b",
+   false
+  ],
+  [
+   "  img.png\t ",
+   false
+  ],
+  [
+   "im\\\ng.png",
+   false
+  ],
+  [
+   "./%2E/img.png",
+   false
+  ],
+  [
+   "d%41.png",
+   false
+  ],
+  [
+   "%E0%A4%A.png",
+   false
+  ],
+  [
+   "data:image/png;base64,AA%2F",
+   false
+  ],
+  [
+   "DATA:text/plain,x%41",
+   false
+  ],
+  [
+   "./a%21b.png",
+   false
+  ],
+  [
+   "!./loader.js!./a%21b.png",
+   false
+  ],
+  [
+   "https://example.com/a!b%21c.png",
+   false
+  ],
+  [
+   "im\\\ng.png",
+   true
+  ]
+ ],
+ "terminateIdentifier": [
+  [
+   "foo"
+  ],
+  [
+   "\\31"
+  ],
+  [
+   "\\000031"
+  ],
+  [
+   "\\000031f"
+  ],
+  [
+   "\\31 "
+  ],
+  [
+   "\\31-start"
+  ],
+  [
+   "\\\\31"
+  ],
+  [
+   "\\\\\\31"
+  ],
+  [
+   "\\--foo"
+  ]
+ ],
+ "isDigit": [
+  [
+   48
+  ],
+  [
+   57
+  ],
+  [
+   97
+  ]
+ ],
+ "isHexDigit": [
+  [
+   97
+  ],
+  [
+   70
+  ],
+  [
+   103
+  ]
+ ],
+ "isLetter": [
+  [
+   97
+  ],
+  [
+   90
+  ],
+  [
+   95
+  ]
+ ],
+ "isIdentStartCodePoint": [
+  [
+   233
+  ],
+  [
+   95
+  ],
+  [
+   97
+  ],
+  [
+   49
+  ],
+  [
+   45
+  ]
+ ],
+ "isIdentCodePoint": [
+  [
+   49
+  ],
+  [
+   45
+  ],
+  [
+   233
+  ],
+  [
+   32
+  ]
+ ],
+ "containsSubstitutionFunction": [
+  [
+   "var(--x)"
+  ],
+  [
+   "calc(1px + env(safe-area-inset-top))"
+  ],
+  [
+   "calc(1px + 2px)"
+  ],
+  [
+   "red"
+  ]
+ ],
+ "trimCssWhiteSpace": [
+  [
+   " \t\na\n\f "
+  ],
+  [
+   "   "
+  ],
+  [
+   "\u00a0x\u00a0"
+  ],
+  [
+   "ab"
+  ]
+ ],
+ "rangeEquals": [
+  [
+   "a{color}",
+   2,
+   7,
+   "color"
+  ],
+  [
+   "a{Color}",
+   2,
+   7,
+   "color"
+  ],
+  [
+   "a{color}",
+   2,
+   6,
+   "color"
+  ]
+ ],
+ "rangeAsciiCaseInsensitiveMatch": [
+  [
+   "@MeDiA x",
+   1,
+   6,
+   "media"
+  ],
+  [
+   "@medic x",
+   1,
+   6,
+   "media"
+  ],
+  [
+   "@media x",
+   1,
+   7,
+   "media"
+  ]
+ ],
+ "toLowerCaseIfNeeded": [
+  [
+   "color"
+  ],
+  [
+   "COLOR"
+  ],
+  [
+   "\u00c9t\u00e9"
+  ]
+ ],
+ "asciiLowercaseName": [
+  [
+   "color"
+  ],
+  [
+   "BackGround"
+  ],
+  [
+   "\u00c9A"
+  ],
+  [
+   "\\47 Rid"
+  ]
+ ],
+ "isDashedIdentifier": [
+  [
+   "--x"
+  ],
+  [
+   "--"
+  ],
+  [
+   "-x"
+  ]
+ ],
+ "isSimpleIdentifier": [
+  [
+   "foo-bar"
+  ],
+  [
+   "-foo"
+  ],
+  [
+   "1a"
+  ],
+  [
+   "a b"
+  ],
+  [
+   "a\\62"
+  ]
+ ],
+ "skipEscape": [
+  [
+   "\\41 b",
+   0
+  ],
+  [
+   "a\\x",
+   1
+  ],
+  [
+   "\\",
+   0
+  ]
+ ],
+ "pickTransforms": [
+  [
+   {
+    "foldCase": false,
+    "shortenNumbers": true,
+    "convertLengthUnits": true
+   }
+  ],
+  [
+   {}
+  ]
+ ],
+ "wouldFuseTokens": [
+  [
+   49,
+   ".5",
+   "0-1"
+  ],
+  [
+   49,
+   "-2",
+   "0-1"
+  ],
+  [
+   45,
+   ".5px",
+   "0+1-"
+  ],
+  [
+   45,
+   ".5px",
+   "p0-1-"
+  ],
+  [
+   49,
+   ".5",
+   "p0-1-1-1"
+  ],
+  [
+   49,
+   ".5",
+   "0-1-1-1"
+  ]
+ ],
+ "splitPrintedComponents": [
+  [
+   "0-.5px"
+  ],
+  [
+   "0-1-.5px"
+  ],
+  [
+   "p0-.5px"
+  ]
+ ]
+}

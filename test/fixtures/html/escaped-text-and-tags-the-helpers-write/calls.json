@@ -1,0 +1,189 @@
+{
+ "escapeAttribute": [
+  [
+   "plain with spaces, <tags> and 'quotes'"
+  ],
+  [
+   ""
+  ],
+  [
+   "&"
+  ],
+  [
+   "\"a\"\""
+  ],
+  [
+   "a&b\u00a0c\nd\re\"f'g<"
+  ],
+  [
+   "a&b\u00a0c\nd\re\"f'g",
+   39
+  ],
+  [
+   "say \"hi\"",
+   39
+  ],
+  [
+   "c\"d\u00a0e",
+   34,
+   true
+  ],
+  [
+   "a\u00a0b",
+   34,
+   true
+  ],
+  [
+   "a\u00a0b",
+   34
+  ],
+  [
+   "&c &amp",
+   34,
+   true
+  ]
+ ],
+ "escapeText": [
+  [
+   "plain \"text\" and 'quotes'"
+  ],
+  [
+   "a & b < c > d\u00a0e\nf\rg"
+  ]
+ ],
+ "asciiLowercase": [
+  [
+   "DIV"
+  ],
+  [
+   "\u212a"
+  ],
+  [
+   "already lower"
+  ]
+ ],
+ "stripAsciiWhitespace": [
+  [
+   " \t\n x \f\r"
+  ],
+  [
+   "\u00a0x\u00a0"
+  ]
+ ],
+ "keepTemplateOpenersEscaped": [
+  [
+   "<p>{{a}} {{b}}</p>",
+   "&lt;p>{{a}} &#123;{b}}",
+   true
+  ],
+  [
+   "<p>{{a}} {{b}}</p>",
+   "&#123;{a}} &#123;{b}}",
+   true
+  ],
+  [
+   "<p>{{a}}</p>",
+   "&lt;p>{{a}}",
+   true
+  ],
+  [
+   "${{",
+   "&#36;{{",
+   true
+  ],
+  [
+   "{{{",
+   "{{&#123;",
+   true
+  ],
+  [
+   "{{x}}",
+   "<!--&#35;",
+   true
+  ],
+  [
+   "{{a}} {{b}} ${c}",
+   "{{a}} &#123;{b}}",
+   true
+  ],
+  [
+   "{{b}}",
+   "&lt;!--{{a}}--&gt;&#123;{b}}",
+   true,
+   true
+  ],
+  [
+   "{{b}}",
+   "&lt;!--{{a}}--&gt;{{b}} &amp;",
+   true,
+   true
+  ],
+  [
+   "{{a}}",
+   "{{a}}",
+   true,
+   true
+  ]
+ ],
+ "buildHeadTags": [
+  [
+   {
+    "meta": {
+     "charset": "utf-8",
+     "viewport": "width=device-width",
+     "og:x": "1"
+    },
+    "base": "/",
+    "title": "A & B"
+   }
+  ],
+  [
+   {}
+  ],
+  [
+   {
+    "meta": {
+     "author": "me"
+    },
+    "title": ""
+   }
+  ]
+ ],
+ "metaTag": [
+  [
+   "og:title",
+   "A \"B\""
+  ],
+  [
+   "description",
+   "x&y"
+  ]
+ ],
+ "baseTag": [
+  [
+   "/x/"
+  ],
+  [
+   {
+    "href": "/y",
+    "target": "_top"
+   }
+  ],
+  [
+   {
+    "href": "/z"
+   }
+  ]
+ ],
+ "pickTransforms": [
+  [
+   {
+    "collapseBooleanAttributes": false,
+    "comments": false
+   }
+  ],
+  [
+   {}
+  ]
+ ]
+}

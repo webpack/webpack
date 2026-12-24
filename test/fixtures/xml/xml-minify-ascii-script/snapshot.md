@@ -48,3 +48,22 @@ Document[0,131]
 ── warnings
 Left as written: minification introduced non-ASCII text in a document declaring an encoding other than UTF-8
 ```
+
+## prints {"print":"xmlMinify","minimizer":{"buffer":true},"javascript":{"format":{"ascii_only":false}}}: code
+
+```
+<?xml version="1.0" encoding="US-ASCII"?><svg xmlns="http://www.w3.org/2000/svg"><script>window.message = "\u00E9";</script></svg>
+
+── warnings
+Left as written: minification introduced non-ASCII text in a document declaring an encoding other than UTF-8
+```
+
+## prints {"print":"xmlMinify","javascript":{"format":{"ascii_only":false}},"renderEmbeddedSource":{"name":"answers","options":{"javascript":{"warnings":["declined"]}},"async":true}}: code
+
+```
+<?xml version="1.0" encoding="US-ASCII"?><svg xmlns="http://www.w3.org/2000/svg"><script>window.message = "\u00E9";</script></svg>
+
+── warnings
+declined
+Left as written: minification introduced non-ASCII text in a document declaring an encoding other than UTF-8
+```

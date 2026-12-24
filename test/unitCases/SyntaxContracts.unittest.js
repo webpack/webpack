@@ -196,3 +196,63 @@ describe("the syntax facades", () => {
 		expect(html.parser.Namespace).toMatchObject({ HTML: 0, MathML: 1, SVG: 2 });
 	});
 });
+
+describe("what a syntax keeps to itself", () => {
+	it("css refuses an edit outside a walk", () => {
+		// The CSS path is held to the members every editing path shares.
+		/** @type {import("../../lib/util/SourceProcessor").NodePathEdits<number, string | number>} */
+		const editing = css.parser.A;
+
+		expect(() => editing.remove(1)).toThrow(
+			"css syntax: path.remove() edits only"
+		);
+	});
+
+	it("css names where a nesting outran the stack", () => {
+		const deep = fixture(
+			"css",
+			"css-syntax-nesting-and-error-recovery-fails-on-a-nesting-deeper-than-the-stack-2"
+		);
+
+		expect(() => new css.SourceProcessor().process(deep)).toThrow(
+			/^Not enough stack space to parse input \(1:\d+\)$/
+		);
+	});
+});
+
+describe("what a minifier hands on", () => {
+	it("writes the extracted comments' banner as an HTML comment, at the end", () => {
+		expect(webpack.html.htmlMinify.formatBanner("see a.LICENSE.txt")).toBe(
+			"<!-- see a.LICENSE.txt -->"
+		);
+		// A filename spelling `-->` or `--!>` must not end the comment early.
+		expect(
+			webpack.html.htmlMinify.formatBanner("see p-->x--!>y--->z.LICENSE.txt")
+		).toBe("<!-- see p- ->x- -!>y-- ->z.LICENSE.txt -->");
+		expect(webpack.html.htmlMinify.getBannerPosition()).toBe("end");
+	});
+
+	it("takes an SVG data URL, and leaves an inline element to its own printer", () => {
+		const render = webpack.html.builtinEmbeddedRenderer({ svg: true });
+		const svg = fixture(
+			"xml",
+			"svg-data-urls-should-minify-one-with-the-xml-minifier-quoting-with-on-a-tie"
+		);
+		const offer = { type: "svg", hostType: "css" };
+		const minified = render(svg, offer);
+
+		expect(typeof minified).toBe("string");
+		expect(render(svg, { ...offer, as: "foreign-element" })).toBeUndefined();
+		/** @type {(string | undefined)[]} */
+		const answers = [];
+		// Its XML parse starts while the page's own HTML parse is running.
+		new html.SourceProcessor().process("<style>a{}</style>", {
+			mode: "minify",
+			renderEmbeddedSource: () => {
+				answers.push(render(svg, offer));
+				return undefined;
+			}
+		});
+		expect(answers).toEqual([minified]);
+	});
+});

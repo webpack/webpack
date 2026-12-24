@@ -30,6 +30,7 @@ const {
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
 const { lifecycleRelation } = require("./lifecycle");
+const { markupReadings } = require("./markupReadings");
 const {
 	cutsAt,
 	hasher,
@@ -1313,7 +1314,7 @@ const LIFECYCLE = {
 	},
 	direct: {
 		enums: require("../../../lib/html/syntax-parser"),
-		parse: (input) => parseHtml(input),
+		parse: (input, options) => parseHtml(input, 0, options),
 		take: takeParsedTree,
 		read: (tree) => {
 			readParsedTree(
@@ -1321,6 +1322,11 @@ const LIFECYCLE = {
 			);
 		}
 	},
+	inside: [
+		(input) => {
+			new SourceProcessor().process(input, { fragmentContext: "textarea" });
+		}
+	],
 	language: "html",
 	refused: [
 		(input) => {
@@ -1352,6 +1358,7 @@ const invariants = {
 		}),
 	spans: htmlSpans,
 	streams: true,
+	readings: (html) => markupReadings(html, false),
 	lifecycle: (html) => lifecycleRelation(LIFECYCLE, html),
 	slices: (html) => htmlSlices(html).reports,
 	digest: (html) => htmlPurityDigest(html, printerFor(PRESETS[0][1])),

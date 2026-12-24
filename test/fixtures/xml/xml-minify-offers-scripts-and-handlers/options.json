@@ -1,0 +1,27 @@
+[
+	{
+		"print": "xmlMinify",
+		"collapseWhitespace": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"javascript/event-handler": {
+					"code": "go()",
+					"warnings": [
+						"heard"
+					]
+				},
+				"javascript": "run()"
+			},
+			"async": true
+		}
+	},
+	{
+		"print": "xmlMinify",
+		"renderEmbeddedSource": "offers"
+	},
+	{
+		"print": "xmlMinify",
+		"renderEmbeddedSource": "throws"
+	}
+]

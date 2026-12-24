@@ -39,6 +39,7 @@ const {
 } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
 const { canonicalMeaning } = require("./cssMeaning");
+const { cssReadings } = require("./cssReadings");
 const { lifecycleRelation } = require("./lifecycle");
 const {
 	hasher,
@@ -1712,7 +1713,7 @@ const LIFECYCLE = {
 	},
 	direct: {
 		enums: require("../../../lib/css/syntax").parser,
-		parse: (input) => parseAStylesheet(input),
+		parse: (input, options) => parseAStylesheet(input, 0, options),
 		take: takeParsedTree,
 		read: (tree) => {
 			readParsedTree(
@@ -1751,6 +1752,7 @@ const invariants = {
 			]
 		})),
 	spans: cssSpans,
+	readings: cssReadings,
 	lifecycle: (css) => lifecycleRelation(LIFECYCLE, css),
 	slices: (css) => cssSlices(css).reports,
 	digest: (css) => cssPurityDigest(css, printerFor(PRESETS[0][1])),

@@ -1,7 +1,7 @@
 "use strict";
 
-const getImportCycles = require("../../../lib/css/getImportCycles");
-const Module = require("../../../lib/module/Module");
+const getImportCycles = require("../../lib/css/getImportCycles");
+const Module = require("../../lib/module/Module");
 
 /**
  * @param {string} name the module name, kept as its context

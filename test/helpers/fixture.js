@@ -315,6 +315,12 @@ const snapshotOfPieces = (source, writeAll) => {
  */
 
 /**
+ * What a fixture's `calls.json` asks of a language's helpers: by helper name,
+ * the arguments of each call.
+ * @typedef {Record<string, JsonValue[][]>} HelperCalls
+ */
+
+/**
  * What a walk visits, logs and does, for a print set's `visit`.
  * @typedef {object} VisitSpec
  * @property {string[]=} types the `NodeType` names visited, every one where absent
@@ -500,6 +506,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {Map<PrintOptionSet, number>} gzipLimits the most gzip bytes the prints of those naming `maxGzip` may take
  * @property {{ given: string, before: string, after: string }[]} runs one per entry of its `cases.json`, or a single one without: the entry as JSON, and what runs before and after either program, its globals and `setup.js`, then `invoke.js`
  * @property {ParseRun[]} parses the calls its `parse.json` asks for
+ * @property {HelperCalls} calls the calls its `calls.json` makes of the parser's helpers
  * @property {KnownDifference[]} expected what its `expected.json` lets it break, but for `scaling` and `BROWSER_RELATIONS`
  * @property {((n?: number) => string) | undefined} sized its `fixture.js` `source(n)`, where that declares the size it builds the input at
  * @property {KnownDifference[]} expectedScaling what its `expected.json` lets the `scaling` relation report
@@ -523,6 +530,13 @@ const BROWSER_RELATIONS = new Set([
  */
 const readList = (file) =>
 	fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
+
+/**
+ * @param {string} file a fixture's `calls.json`
+ * @returns {HelperCalls} what it holds, or no call where the file is absent
+ */
+const readCalls = (file) =>
+	fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
 
 /**
  * @param {string} file a file
@@ -585,7 +599,8 @@ const checkReadme = (dir) => {
  * once per entry of its `cases.json`, whose keys are globals of that run.
  * A print set names a renderer and a RegExp in JSON (see `printOptions`), and
  * `print`, `visit`, `minimizer` and `check` in one are read by `readPrint`;
- * `parse.json` lists `ParseRun`s, each read by `readRun`. A `fixture.js`
+ * `parse.json` lists `ParseRun`s, each read by `readRun`; `calls.json` holds
+ * `HelperCalls`, answered by `answerCalls`. A `fixture.js`
  * beside them (CommonJS, Node 10 syntax) holds what JSON cannot:
  * - `source()` returns the input, in place of `index.<ext>`; each snapshot
  *   entry longer than two excerpts becomes its length, a digest and both ends.
@@ -671,6 +686,7 @@ const fixtures = (lang) => {
 			parses: /** @type {ParseRun[]} */ (
 				withRefs(readList(path.join(dir, name, "parse.json")), code, name)
 			),
+			calls: readCalls(path.join(dir, name, "calls.json")),
 			expected: known.filter(
 				({ relation }) =>
 					relation !== "scaling" && !BROWSER_RELATIONS.has(relation)
@@ -885,15 +901,17 @@ const attributeText = (
  * @param {Record<number, string>} reading.quotes each `Quote` as the flag an attribute takes
  * @param {HtmlTokenCallbacks=} reading.options what else the tokenizer is given, such as `fragmentContext`
  * @param {number=} reading.pos where it starts reading
+ * @param {("every open tag" | "the first open tag")=} reading.skipsAfter the open tags whose callback answers one past their end
  * @param {string[]=} reading.log receives each call's kind and text
  * @returns {string} the token line
  */
 const markupTokenLine = (
 	source,
-	{ tokenize, quotes, options, pos = 0, log }
+	{ tokenize, quotes, options, pos = 0, skipsAfter, log }
 ) => {
 	/** @type {string[]} */
 	const out = [];
+	let opened = 0;
 	/**
 	 * @param {string} kind the callback
 	 * @param {string} input the text it was handed
@@ -921,7 +939,11 @@ const markupTokenLine = (
 		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {
 			out.push(openTagText(input, start, end, nameStart, nameEnd, selfClosing));
 			record("open", input, nameStart, nameEnd);
-			return end;
+			opened++;
+			return skipsAfter === "every open tag" ||
+				(skipsAfter === "the first open tag" && opened === 1)
+				? end + 1
+				: end;
 		},
 		closeTag: (input, start, end, nameStart, nameEnd) => {
 			out.push(tokenText("close", [start, end, nameStart, nameEnd]));
@@ -1636,6 +1658,45 @@ const readRun = (entries, source, run) => {
 	]);
 };
 
+// What JSON leaves as it is and a snapshot would hide.
+const HIDDEN_RE = /[\u007F-\u00A0\u2028\u2029\u212A\uFEFF]/g;
+
+/**
+ * @param {JsonValue | undefined} value an argument or an answer
+ * @returns {string} it as JSON holding no hidden character
+ */
+const visibleJson = (value) =>
+	String(JSON.stringify(value)).replace(
+		HIDDEN_RE,
+		(one) => `\\u${one.charCodeAt(0).toString(16).padStart(4, "0")}`
+	);
+
+/**
+ * What a fixture's `calls.json` snapshots: each call with what it answers, one
+ * a line. A name no module exports as a function throws.
+ * @param {HelperCalls} calls the calls
+ * @param {object[]} modules the modules holding the helpers, the first naming one wins
+ * @returns {SnapshotEntry[]} the value to snapshot
+ */
+const answerCalls = (calls, modules) => {
+	/** @type {string[]} */
+	const lines = [];
+	for (const [name, runs] of Object.entries(calls)) {
+		const helper = modules
+			.map((one) => Object.entries(one).find(([key]) => key === name))
+			.find((entry) => entry !== undefined);
+		if (helper === undefined || typeof helper[1] !== "function") {
+			throw new Error(`unknown helper "${name}"`);
+		}
+		for (const args of runs) {
+			const given = args.map(visibleJson).join(", ");
+			const answer = answerOf(() => visibleJson(helper[1](...args)));
+			lines.push(`${name}(${given}) = ${answer}`);
+		}
+	}
+	return [["answers", lines.join("\n")]];
+};
+
 /**
  * Visitors logging each node a walk enters as its type, name and range, and
  * each one it leaves as `/` and its type, for a print set's `visit: true`.
@@ -1841,8 +1902,7 @@ const errorText = (key, value) =>
  * @returns {string} the `code` entry
  */
 const codeText = (result, minimizes) => {
-	// Only an unreadable Buffer input comes back a Buffer, which none is.
-	let text = /** @type {string} */ (result.code);
+	let text = String(result.code);
 	const keys = /** @type {(keyof MinimizerResult)[]} */ (
 		minimizes ? Object.keys(result) : REPORTED
 	);
@@ -2332,6 +2392,7 @@ const saveFixtureSnapshots = () => {
 };
 
 module.exports = {
+	answerCalls,
 	BROWSER_RELATIONS,
 	INVARIANT_BUDGET,
 	OVERFLOW,
