@@ -36238,6 +36238,18 @@ declare abstract class RuntimeTemplate {
 	classicWorkerBailout(module?: Module, runtime?: RuntimeSpec): boolean;
 
 	/**
+	 * The one value `__webpack_public_path__` is reassigned to in every runtime the
+	 * reference belongs to, which a baked specifier of `form` can spell in its place.
+	 * Code generation bakes it, so whatever hashes a generated result reads it too.
+	 */
+	settledPublicPath(
+		form: AnalyzableForm,
+		chunkGraph?: ChunkGraph,
+		module?: Module,
+		runtime?: RuntimeSpec
+	): undefined | string;
+
+	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
 	 * `__webpack_require__.p` for a value that never changes. `undefined` when only the
 	 * hash could say, or when a runtime reassigns `__webpack_public_path__` to no one
