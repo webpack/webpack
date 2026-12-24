@@ -15,11 +15,19 @@ module.exports = {
 		empty: "./empty.js",
 		templated: "./templated.js",
 		urldep: "./urldep.js",
-		badscheme: "./badscheme.js"
+		badscheme: "./badscheme.js",
+		rulepath: "./rulepath.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	module: {
-		rules: [{ test: /\.txt$/, type: "asset/resource" }]
+		rules: [
+			{
+				test: /ruled\.txt$/,
+				type: "asset/resource",
+				generator: { publicPath: "https://rule.example.com/" }
+			},
+			{ test: /\.txt$/, type: "asset/resource" }
+		]
 	},
 	output: {
 		module: true,

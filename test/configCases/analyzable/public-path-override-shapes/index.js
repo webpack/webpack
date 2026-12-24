@@ -32,3 +32,11 @@ it("should keep the runtime form where the assigned value names no scheme", () =
 		'__webpack_require__.p + "shape.txt"'
 	);
 });
+
+it("should keep a url the asset rule's own public path built", () => {
+	// The program replaces `output.publicPath`, which this url was never built
+	// from: the rule named its own host, and nothing the program assigns is it.
+	expect(read("rulepath.mjs")).toContain(
+		`"https://rule.example.com/ruled${".txt"}", import.meta.url)`
+	);
+});
