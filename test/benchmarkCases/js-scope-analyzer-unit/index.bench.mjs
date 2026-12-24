@@ -52,20 +52,29 @@ const parse = (code, sourceType) =>
 	});
 
 /**
- * Parses a source once, keeping its tree and scope log for the analyses.
+ * Parses a source on the first call, a warm-up, so a process running another
+ * bench never pays for it, and keeps its tree and scope log for the analyses.
  * @param {string} code source code
  * @param {"auto" | "module" | "script"} sourceType source type
  * @returns {() => void} analyses the program, `A` pointed at its tree first
  */
 const parseOnce = (code, sourceType) => {
-	// a log of its own: `_parseScopes` refills one shared log on every parse
-	const program = /** @type {number} */ (
-		parseProgram(code, 0, { sourceType, scopes: new ScopeLog() })
-	);
-	const tree = /** @type {SyntaxTree} */ (takeParsedTree());
-	// an analysis takes the log off the tree, so each run puts it back
-	const log = tree._scopeLog;
+	/** @type {number} */
+	let program;
+	/** @type {SyntaxTree | undefined} */
+	let tree;
+	/** @type {SyntaxTree["_scopeLog"]} */
+	let log;
 	return () => {
+		if (tree === undefined) {
+			// a log of its own: `_parseScopes` refills one shared log on every parse
+			program = /** @type {number} */ (
+				parseProgram(code, 0, { sourceType, scopes: new ScopeLog() })
+			);
+			tree = /** @type {SyntaxTree} */ (takeParsedTree());
+			// an analysis takes the log off the tree, so each run puts it back
+			log = tree._scopeLog;
+		}
 		readParsedTree(tree, code);
 		tree._scopeLog = log;
 		analyzeScope(program);

@@ -21,10 +21,10 @@ describe("WatchDetection", () => {
 	createTestCase(100, true);
 	createTestCase(10, true);
 	createTestCase(600, true);
-	for (let changeTimeout = 10; changeTimeout < 100; changeTimeout += 10) {
-		createTestCase(changeTimeout);
-	}
-	for (let changeTimeout = 200; changeTimeout <= 2000; changeTimeout += 200) {
+	// One delay per place the two edits can land around the 50ms aggregation and
+	// the 500ms build: both before it, astride its start, both during it, astride
+	// its end, both after it.
+	for (const changeTimeout of [10, 60, 100, 400, 1000]) {
 		createTestCase(changeTimeout);
 	}
 

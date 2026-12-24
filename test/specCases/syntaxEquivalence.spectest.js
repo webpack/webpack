@@ -51,6 +51,17 @@ const LISTED_ENGINE =
 	];
 const ENGINE = ENGINES.has(LISTED_ENGINE) ? LISTED_ENGINE : "chrome";
 
+/**
+ * A test's body, run only by the first of the parts sharing this engine to
+ * reach it; every part still runs a test left out of this.
+ * @param {string} name a name unique to the test in this file
+ * @param {() => Promise<void>} body what the test does
+ * @returns {() => Promise<void>} the body to hand the test
+ */
+const oncePerEngine = (name, body) => async () => {
+	if (claimInPart(`${ENGINE} ${name}`)) await body();
+};
+
 // Media is emulated on Chromium only, the engine the filed defects were
 // measured on; elsewhere the signature carries what no viewport varies as text,
 // though playwright could emulate print and the color scheme there too.
@@ -628,7 +639,7 @@ describe(`XML fixture DOM in real ${ENGINE}`, () => {
 	for (const fixture of fixtureXml) {
 		it(
 			`should build the same DOM from ${fixture.name}`,
-			() => compareFixture(fixture),
+			oncePerEngine(`xml ${fixture.name}`, () => compareFixture(fixture)),
 			FILE_TIMEOUT
 		);
 	}
@@ -1104,12 +1115,12 @@ describe(`printer output in real ${ENGINE}`, () => {
 			for (const fixture of one.html) {
 				it(
 					`should build the same DOM and CSSOM from ${fixture.name}`,
-					async () => {
+					oncePerEngine(`${one.label} html ${fixture.name}`, async () => {
 						const differences = await comparePages([fixture], true);
 						expect(named(differences, one.filedHtml)).toEqual(
 							expected(one.filedHtml, fixture.name)
 						);
-					},
+					}),
 					FILE_TIMEOUT
 				);
 			}
@@ -1119,7 +1130,10 @@ describe(`printer output in real ${ENGINE}`, () => {
 				["smart", (/** @type {Corpus} */ c) => c.htmlSmartTags]
 			])(
 				"should build the same DOM and CSSOM with removeImpliedTags %s",
-				async (_mode, pick) => {
+				async (mode, pick) => {
+					if (!claimInPart(`${ENGINE} ${one.label} implied tags ${mode}`)) {
+						return;
+					}
 					// The tags this leaves out are the ones the parser puts back, so the tree it
 					// builds — every element's depth, and the CSSOM of what it carries — is untouched.
 					// Grouped: these vary the option, not the file, which the tier above names.
@@ -1135,12 +1149,15 @@ describe(`printer output in real ${ENGINE}`, () => {
 			for (const fixture of one.htmlOptIns) {
 				it(
 					`should build the same DOM and CSSOM from ${fixture.name} with the HTML opt-ins`,
-					async () => {
-						const differences = await comparePages([fixture], true);
-						expect(named(differences, one.filedHtmlOptIns)).toEqual(
-							expected(one.filedHtmlOptIns, fixture.name)
-						);
-					},
+					oncePerEngine(
+						`${one.label} html opt-ins ${fixture.name}`,
+						async () => {
+							const differences = await comparePages([fixture], true);
+							expect(named(differences, one.filedHtmlOptIns)).toEqual(
+								expected(one.filedHtmlOptIns, fixture.name)
+							);
+						}
+					),
 					FILE_TIMEOUT
 				);
 			}
@@ -1148,12 +1165,15 @@ describe(`printer output in real ${ENGINE}`, () => {
 			for (const fixture of one.cssOptIns) {
 				it(
 					`should build the same CSSOM from ${fixture.name} with the CSS opt-ins`,
-					async () => {
-						const differences = await compareStylesheets([fixture]);
-						expect(named(differences, one.filedCssOptIns)).toEqual(
-							expected(one.filedCssOptIns, fixture.name)
-						);
-					},
+					oncePerEngine(
+						`${one.label} css opt-ins ${fixture.name}`,
+						async () => {
+							const differences = await compareStylesheets([fixture]);
+							expect(named(differences, one.filedCssOptIns)).toEqual(
+								expected(one.filedCssOptIns, fixture.name)
+							);
+						}
+					),
 					sheetTimeout(fixture)
 				);
 			}
@@ -1163,12 +1183,12 @@ describe(`printer output in real ${ENGINE}`, () => {
 			for (const fixture of one.css) {
 				it(
 					`should build the same CSSOM from ${fixture.name}`,
-					async () => {
+					oncePerEngine(`${one.label} css ${fixture.name}`, async () => {
 						const differences = await compareStylesheets([fixture]);
 						expect(named(differences, one.filedCss)).toEqual(
 							expected(one.filedCss, fixture.name)
 						);
-					},
+					}),
 					sheetTimeout(fixture)
 				);
 			}
@@ -1247,7 +1267,7 @@ describe(`printer output in real ${ENGINE}`, () => {
 	// What the comparison has to tell apart, and what it has to leave alone.
 	it(
 		"should report every pair that styles an element differently, and only those",
-		async () => {
+		oncePerEngine("style controls", async () => {
 			const differences = await compareStylesheets(
 				[...STYLE_CONTROLS].map(([name, [raw, min]]) => ({ name, raw, min }))
 			);
@@ -1260,18 +1280,22 @@ describe(`printer output in real ${ENGINE}`, () => {
 					)
 					.sort()
 			);
-		},
+		}),
 		FILE_TIMEOUT
 	);
 
 	// A reading that moves between two runs over one sheet would be reported as
 	// a printer defect, so every sheet has to read the same against itself.
-	it("should read every configCases stylesheet the same against itself", async () => {
-		const differences = await compareStylesheets(
-			buildCorpus(CONFIG_CASES, ".css", (source) => source)
-		);
-		expect(differences).toEqual([]);
-	}, 1800000);
+	it(
+		"should read every configCases stylesheet the same against itself",
+		oncePerEngine("stylesheets against themselves", async () => {
+			const differences = await compareStylesheets(
+				buildCorpus(CONFIG_CASES, ".css", (source) => source)
+			);
+			expect(differences).toEqual([]);
+		}),
+		1800000
+	);
 
 	for (const [label, why] of [
 		["wpt", NO_CORPUS],
@@ -1472,120 +1496,132 @@ describe(`printer output in real ${ENGINE}`, () => {
 		});
 	}
 
-	it("should only fold enumerated values the engine folds too", async () => {
-		/**
-		 * The printer lower-cases a value in `ENUMERATED_KEYWORDS`, which is
-		 * unobservable exactly where the IDL member is "limited to only known
-		 * values" and hands back one spelling whichever was written — something no
-		 * dataset states, and `target` / `<textarea wrap>` reflect verbatim. The
-		 * corpus covers only the entries a fixture happens to carry; this covers
-		 * every one of them.
-		 * @type {Record<string, Record<string, string[]>>}
-		 */
-		const table = {};
-		for (const [element, attributes] of Object.entries(ENUMERATED_KEYWORDS)) {
-			table[element] = {};
-			for (const [attribute, keywords] of Object.entries(attributes)) {
-				table[element][attribute] = [...keywords];
-			}
-		}
-		const unfolded = await probePage.evaluate((cases) => {
+	it(
+		"should only fold enumerated values the engine folds too",
+		oncePerEngine("enumerated values", async () => {
 			/**
-			 * @param {string} element tag name
-			 * @param {string} attribute attribute name
-			 * @param {string} value the value to set
-			 * @returns {[string | undefined, string]} the IDL member and what it reads back
+			 * The printer lower-cases a value in `ENUMERATED_KEYWORDS`, which is
+			 * unobservable exactly where the IDL member is "limited to only known
+			 * values" and hands back one spelling whichever was written — something no
+			 * dataset states, and `target` / `<textarea wrap>` reflect verbatim. The
+			 * corpus covers only the entries a fixture happens to carry; this covers
+			 * every one of them.
+			 * @type {Record<string, Record<string, string[]>>}
 			 */
-			const readBack = (element, attribute, value) => {
-				const { probeReflection } = /** @type {{ __eq: PageHelpers }} */ (
-					/** @type {unknown} */ (window)
-				).__eq;
-				const [property, reflected] = probeReflection(
-					element,
-					attribute,
-					value
-				);
-				// By value: a token list reflects as a fresh object per probe, so two
-				// spellings of one value would never compare equal as themselves.
-				return [property, String(reflected)];
-			};
-			/** @type {string[]} */
-			const out = [];
-			for (const [element, attributes] of Object.entries(cases)) {
+			const table = {};
+			for (const [element, attributes] of Object.entries(ENUMERATED_KEYWORDS)) {
+				table[element] = {};
 				for (const [attribute, keywords] of Object.entries(attributes)) {
-					for (const keyword of keywords) {
-						// A keyword with no lower case to fold cannot be respelled.
-						if (keyword === keyword.toUpperCase()) continue;
-						// A global attribute is read on an element that reflects it; one
-						// no element does (`referrerpolicy` on a `<div>`) is inert there.
-						const on = element === "*" ? "a" : element;
-						const [property, folded] = readBack(on, attribute, keyword);
-						if (property === undefined) continue;
-						const [, written] = readBack(on, attribute, keyword.toUpperCase());
-						if (written !== folded) {
-							out.push(
-								`${element} ${attribute}=${keyword}: ${JSON.stringify(
-									written
-								)} vs ${JSON.stringify(folded)}`
+					table[element][attribute] = [...keywords];
+				}
+			}
+			const unfolded = await probePage.evaluate((cases) => {
+				/**
+				 * @param {string} element tag name
+				 * @param {string} attribute attribute name
+				 * @param {string} value the value to set
+				 * @returns {[string | undefined, string]} the IDL member and what it reads back
+				 */
+				const readBack = (element, attribute, value) => {
+					const { probeReflection } = /** @type {{ __eq: PageHelpers }} */ (
+						/** @type {unknown} */ (window)
+					).__eq;
+					const [property, reflected] = probeReflection(
+						element,
+						attribute,
+						value
+					);
+					// By value: a token list reflects as a fresh object per probe, so two
+					// spellings of one value would never compare equal as themselves.
+					return [property, String(reflected)];
+				};
+				/** @type {string[]} */
+				const out = [];
+				for (const [element, attributes] of Object.entries(cases)) {
+					for (const [attribute, keywords] of Object.entries(attributes)) {
+						for (const keyword of keywords) {
+							// A keyword with no lower case to fold cannot be respelled.
+							if (keyword === keyword.toUpperCase()) continue;
+							// A global attribute is read on an element that reflects it; one
+							// no element does (`referrerpolicy` on a `<div>`) is inert there.
+							const on = element === "*" ? "a" : element;
+							const [property, folded] = readBack(on, attribute, keyword);
+							if (property === undefined) continue;
+							const [, written] = readBack(
+								on,
+								attribute,
+								keyword.toUpperCase()
 							);
+							if (written !== folded) {
+								out.push(
+									`${element} ${attribute}=${keyword}: ${JSON.stringify(
+										written
+									)} vs ${JSON.stringify(folded)}`
+								);
+							}
 						}
 					}
 				}
-			}
-			return out;
-		}, table);
-		expect([...unfolded].sort()).toEqual(
-			[...forEngine(FILED_ENUMERATED_FOLDS).keys()].sort()
-		);
-	}, 600000);
+				return out;
+			}, table);
+			expect([...unfolded].sort()).toEqual(
+				[...forEngine(FILED_ENUMERATED_FOLDS).keys()].sort()
+			);
+		}),
+		600000
+	);
 
-	it("should only drop an empty attribute the engine reads back as absent", async () => {
-		/**
-		 * `removeEmptyAttributes` drops each of these when its value is empty,
-		 * which is unobservable only where the IDL member reads the same as with no
-		 * attribute at all — so an event handler is not in the table, its empty
-		 * body still compiling to a function rather than null. A global is read on
-		 * `<a>`, a scoped one on each element it names.
-		 * @type {[string, string[]][]}
-		 */
-		const probes = [];
-		for (const [name, on] of EMPTY_REMOVABLE_ATTRIBUTES) {
-			probes.push([name, on === null ? ["a"] : [...on]]);
-		}
-		const observable = await probePage.evaluate((pairs) => {
+	it(
+		"should only drop an empty attribute the engine reads back as absent",
+		oncePerEngine("empty attributes", async () => {
 			/**
-			 * @param {string} tagName the element to read it on
-			 * @param {string} attribute the attribute name
-			 * @param {boolean} set whether to give it the empty value
-			 * @returns {[string | undefined, unknown]} the IDL member and its value
+			 * `removeEmptyAttributes` drops each of these when its value is empty,
+			 * which is unobservable only where the IDL member reads the same as with no
+			 * attribute at all — so an event handler is not in the table, its empty
+			 * body still compiling to a function rather than null. A global is read on
+			 * `<a>`, a scoped one on each element it names.
+			 * @type {[string, string[]][]}
 			 */
-			const readBack = (tagName, attribute, set) => {
-				const { probeReflection } = /** @type {{ __eq: PageHelpers }} */ (
-					/** @type {unknown} */ (window)
-				).__eq;
-				const [property, reflected] = probeReflection(
-					tagName,
-					attribute,
-					set ? "" : null
-				);
-				return [property, String(reflected)];
-			};
-			/** @type {string[]} */
-			const out = [];
-			for (const [name, elements] of pairs) {
-				for (const tagName of elements) {
-					const [property, empty] = readBack(tagName, name, true);
-					if (property === undefined) continue;
-					const [, absent] = readBack(tagName, name, false);
-					if (empty !== absent) {
-						out.push(`${tagName}[${name}]: ${empty} vs ${absent}`);
+			const probes = [];
+			for (const [name, on] of EMPTY_REMOVABLE_ATTRIBUTES) {
+				probes.push([name, on === null ? ["a"] : [...on]]);
+			}
+			const observable = await probePage.evaluate((pairs) => {
+				/**
+				 * @param {string} tagName the element to read it on
+				 * @param {string} attribute the attribute name
+				 * @param {boolean} set whether to give it the empty value
+				 * @returns {[string | undefined, unknown]} the IDL member and its value
+				 */
+				const readBack = (tagName, attribute, set) => {
+					const { probeReflection } = /** @type {{ __eq: PageHelpers }} */ (
+						/** @type {unknown} */ (window)
+					).__eq;
+					const [property, reflected] = probeReflection(
+						tagName,
+						attribute,
+						set ? "" : null
+					);
+					return [property, String(reflected)];
+				};
+				/** @type {string[]} */
+				const out = [];
+				for (const [name, elements] of pairs) {
+					for (const tagName of elements) {
+						const [property, empty] = readBack(tagName, name, true);
+						if (property === undefined) continue;
+						const [, absent] = readBack(tagName, name, false);
+						if (empty !== absent) {
+							out.push(`${tagName}[${name}]: ${empty} vs ${absent}`);
+						}
 					}
 				}
-			}
-			return out;
-		}, probes);
-		expect(observable).toEqual([]);
-	}, 600000);
+				return out;
+			}, probes);
+			expect(observable).toEqual([]);
+		}),
+		600000
+	);
 });
 
 const NS_PREFIX = { [Namespace.SVG]: "svg ", [Namespace.MathML]: "math " };
@@ -2490,7 +2526,8 @@ describe("a lowering computes as the spelling it replaces", () => {
 
 	it.each(LOWERING_FIXTURES.map((fixture) => [fixture.name, fixture]))(
 		"%s",
-		async (_name, fixture) => {
+		async (name, fixture) => {
+			if (!claimInPart(`${ENGINE} lowering ${name}`)) return;
 			const lowered = new CssSourceProcessor().process(fixture.css, {
 				mode: "minify",
 				environment: { browsers: fixture.browsers }
@@ -2682,7 +2719,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 
 	it(
 		"over every spelling, mix and relative reference",
-		async () => {
+		oncePerEngine("color spellings", async () => {
 			let seed = 1234567;
 			const random = () => {
 				// `Math.imul` and a mask, not the arithmetic the recurrence reads as:
@@ -2813,7 +2850,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 			// A filed entry outlives its defect by one run: the set is matched
 			// exactly, so a rewrite the engine stopped moving fails here.
 			expect([...stillFiled].sort()).toEqual([...filedColors.keys()].sort());
-		},
+		}),
 		FILE_TIMEOUT
 	);
 
@@ -3104,7 +3141,7 @@ describe("a distant merge keeps every element's cascade", () => {
 
 	it(
 		"over a seeded corpus of rules repeating blocks",
-		async () => {
+		oncePerEngine("distant merges", async () => {
 			let seed = 20260930;
 			const random = () => {
 				seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
@@ -3118,7 +3155,7 @@ describe("a distant merge keeps every element's cascade", () => {
 				if (pair !== null) pairs.push(pair);
 			}
 			expect(await differing(pairs, MERGE_TYPES)).toEqual([]);
-		},
+		}),
 		MERGE_TIMEOUT
 	);
 });
@@ -3264,47 +3301,52 @@ describe(`declaration order in real ${ENGINE}`, () => {
 
 	// The engine, not the data, says which longhands each property sets, so a
 	// spec relating two properties before `mdn-data` does fails here first.
-	it("moves no declaration past one setting a longhand it sets", async () => {
-		const ranks = getDeclarationRanks();
-		/** @type {Record<string, string[]>} */
-		const sets = await page.evaluate(
-			(names) => {
-				/** @type {Record<string, string[]>} */
-				const out = {};
-				const element = document.createElement("div");
-				for (const name of names) {
-					element.style.cssText = "";
-					element.style.setProperty(name, "inherit");
-					if (element.style.length !== 0) out[name] = [...element.style];
+	it(
+		"moves no declaration past one setting a longhand it sets",
+		oncePerEngine("declaration order", async () => {
+			const ranks = getDeclarationRanks();
+			/** @type {Record<string, string[]>} */
+			const sets = await page.evaluate(
+				(names) => {
+					/** @type {Record<string, string[]>} */
+					const out = {};
+					const element = document.createElement("div");
+					for (const name of names) {
+						element.style.cssText = "";
+						element.style.setProperty(name, "inherit");
+						if (element.style.length !== 0) out[name] = [...element.style];
+					}
+					return out;
+				},
+				[...ranks.keys()]
+			);
+			const names = Object.keys(sets);
+			/** @type {string[]} */
+			const moved = [];
+			for (let i = 0; i < names.length; i++) {
+				for (let j = i + 1; j < names.length; j++) {
+					const [first, second] =
+						/** @type {number} */ (ranks.get(names[i])) >
+						/** @type {number} */ (ranks.get(names[j]))
+							? [names[i], names[j]]
+							: [names[j], names[i]];
+					if (ranks.get(first) === ranks.get(second)) continue;
+					if (
+						sets[first].every((longhand) => !sets[second].includes(longhand))
+					) {
+						continue;
+					}
+					const { code } = new CssSourceProcessor().process(
+						`a{${first}:var(--a);${second}:var(--b)}`,
+						{ mode: "minify" }
+					);
+					const at = code.indexOf(`{${second}:`);
+					if (at !== -1 && at < code.indexOf(`;${first}:`)) moved.push(code);
 				}
-				return out;
-			},
-			[...ranks.keys()]
-		);
-		const names = Object.keys(sets);
-		/** @type {string[]} */
-		const moved = [];
-		for (let i = 0; i < names.length; i++) {
-			for (let j = i + 1; j < names.length; j++) {
-				const [first, second] =
-					/** @type {number} */ (ranks.get(names[i])) >
-					/** @type {number} */ (ranks.get(names[j]))
-						? [names[i], names[j]]
-						: [names[j], names[i]];
-				if (ranks.get(first) === ranks.get(second)) continue;
-				if (sets[first].every((longhand) => !sets[second].includes(longhand))) {
-					continue;
-				}
-				const { code } = new CssSourceProcessor().process(
-					`a{${first}:var(--a);${second}:var(--b)}`,
-					{ mode: "minify" }
-				);
-				const at = code.indexOf(`{${second}:`);
-				if (at !== -1 && at < code.indexOf(`;${first}:`)) moved.push(code);
 			}
-		}
-		expect(moved).toEqual([]);
-	});
+			expect(moved).toEqual([]);
+		})
+	);
 });
 
 describe("a minified page renders as the page it came from", () => {
@@ -3481,15 +3523,20 @@ describe("a minified page renders as the page it came from", () => {
 				return [];
 			}
 			const after = minifyHtml(fixture.raw, options);
-			return after === fixture.raw
+			// the "minified" tests already render a page these options print alike
+			const rendered =
+				options.removeImpliedTags && after === minifyHtml(fixture.raw, {});
+			return after === fixture.raw || rendered
 				? []
 				: { name: fixture.name, before: fixture.raw, after };
 		});
 
 	const configPages = buildCorpus(CONFIG_CASES, ".html", (source) => source);
-	const benchmarkPages = benchmarkDocuments((source) => source);
 	/** @type {Map<string, Fixture[]>} */
-	const wptPages = new Map();
+	const pageGroups = new Map([
+		["every configCases page", configPages],
+		["the benchmark pages", benchmarkDocuments((source) => source)]
+	]);
 	for (const file of hasCorpus() ? browserCorpus() : []) {
 		const name = nameOf(file);
 		const raw = readDocument(file);
@@ -3500,9 +3547,9 @@ describe("a minified page renders as the page it came from", () => {
 		// `<` into U+FFFD — measured: `a<\0!` renders `a<\uFFFD!` in Chrome 141.
 		if (raw.includes("\0")) continue;
 		const group = name.split("/").slice(2, 4).join("/");
-		const pages = wptPages.get(group);
+		const pages = pageGroups.get(group);
 		const fixture = { name, raw, min: raw };
-		if (pages === undefined) wptPages.set(group, [fixture]);
+		if (pages === undefined) pageGroups.set(group, [fixture]);
 		else pages.push(fixture);
 	}
 
@@ -3513,17 +3560,7 @@ describe("a minified page renders as the page it came from", () => {
 		["minified", {}],
 		["minified with every implied tag left out", { removeImpliedTags: true }]
 	])) {
-		it(
-			`over every configCases page, ${label}`,
-			async () => {
-				const pairs = renderPairs(configPages, options);
-				expect(pairs.length).toBeGreaterThan(0);
-				expect(await differing(pairs)).toEqual([]);
-			},
-			FILE_TIMEOUT
-		);
-
-		for (const [group, fixtures] of wptPages) {
+		for (const [group, fixtures] of pageGroups) {
 			const parts = Math.ceil(fixtures.length / PAGES_PER_TEST);
 			for (let part = 0; part < parts; part++) {
 				const start = part * PAGES_PER_TEST;
@@ -3531,22 +3568,16 @@ describe("a minified page renders as the page it came from", () => {
 
 				it(
 					`over ${group} (${part + 1}/${parts}), ${label}`,
-					async () => {
-						expect(await differing(renderPairs(pages, options))).toEqual([]);
-					},
+					oncePerEngine(`${label} ${group} ${part}`, async () => {
+						const pairs = renderPairs(pages, options);
+						if (fixtures === configPages) {
+							expect(pairs.length).toBeGreaterThan(0);
+						}
+						expect(await differing(pairs)).toEqual([]);
+					}),
 					FILE_TIMEOUT
 				);
 			}
 		}
-
-		it(
-			`over the benchmark pages, ${label}`,
-			async () => {
-				expect(await differing(renderPairs(benchmarkPages, options))).toEqual(
-					[]
-				);
-			},
-			FILE_TIMEOUT
-		);
 	}
 });
