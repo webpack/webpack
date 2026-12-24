@@ -1,20 +1,16 @@
-import rehypeSanitize from "rehype-sanitize";
-import rehypeStringify from "rehype-stringify";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import { unified } from "unified";
+import webpack from "../../lib/index.js";
 
 /** @import { Configuration } from "webpack" */
 
-const markdownToHtml = unified()
-	.use(remarkParse)
-	.use(remarkFrontmatter)
-	.use(remarkGfm)
-	.use(remarkRehype)
-	.use(rehypeSanitize)
-	.use(rehypeStringify);
+// In your project: `import webpack from "webpack"`
+const { SourceProcessor, htmlPlugin, sanitizePlugin } = webpack.markdown.syntax;
+
+const markdownToHtml = new SourceProcessor()
+	// Shows raw HTML as text and drops URLs such as `javascript:`. Leave it out
+	// only for Markdown you trust, to keep the HTML it holds.
+	.use(sanitizePlugin)
+	// Prints HTML instead of Markdown
+	.use(htmlPlugin);
 
 /** @type {Configuration} */
 const config = {
@@ -34,7 +30,14 @@ const config = {
 					 * @param {string} source the Markdown source
 					 * @returns {string} the HTML it converts to
 					 */
-					template: (source) => String(markdownToHtml.processSync(source)),
+					template: (source) =>
+						markdownToHtml.process(source, {
+							mode: "minify",
+							// Tables, task lists, strikethrough, footnotes and bare URLs
+							dialect: "gfm",
+							// Recognized at the start of the file, and left out of the HTML
+							frontmatter: "yaml"
+						}).code,
 					// The result is a fragment, not a full document
 					as: "template"
 				},

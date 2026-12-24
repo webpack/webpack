@@ -2,6 +2,13 @@
 
 This example demonstrates how to use Markdown files, convert (transform) them to HTML, or import them as is.
 
+`webpack.markdown.syntax` converts the files, with no other dependency:
+
+- `htmlPlugin` prints HTML instead of Markdown.
+- `sanitizePlugin` makes Markdown from an untrusted author safe to show. It turns raw HTML into text and empties a link or image URL whose scheme is not allowed, such as `javascript:`.
+
+This API is experimental and may change.
+
 Configuration example:
 
 ```javascript
