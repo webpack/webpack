@@ -69,9 +69,9 @@ const createClaims = () => {
 const removeClaims = () => {
 	const directory = process.env[CLAIMS_ENV];
 	if (!directory || !fs.existsSync(directory)) return;
-	// Not `fs.rmSync`, which Node.js 10 lacks; every claim is an empty directory.
+	// Not `fs.rmSync`, which Node.js 10 lacks.
 	for (const name of fs.readdirSync(directory)) {
-		fs.rmdirSync(path.join(directory, name));
+		fs.unlinkSync(path.join(directory, name));
 	}
 	fs.rmdirSync(directory);
 };
@@ -79,20 +79,25 @@ const removeClaims = () => {
 /**
  * Tells whether this part runs the work named `key`, claiming it for this part
  * when no part has yet: the first part to ask takes it, so a part that finishes
- * its work early takes more and the parts end together.
+ * its work early takes more and the parts end together. A part keeps its claims
+ * when Jest runs its file again after a crashed worker.
  * @param {string} key a name unique to one piece of work
  * @returns {boolean} true when this part runs it
  */
 const claimInPart = (key) => {
-	if (currentPart()[1] === 1) return true;
+	const [part, parts] = currentPart();
+	if (parts === 1) return true;
 	const directory = /** @type {string} */ (process.env[CLAIMS_ENV]);
-	const name = crypto.createHash("sha1").update(key).digest("hex");
+	const claim = path.join(
+		directory,
+		crypto.createHash("sha1").update(key).digest("hex")
+	);
 	try {
-		fs.mkdirSync(path.join(directory, name));
+		fs.writeFileSync(claim, String(part), { flag: "wx" });
 		return true;
 	} catch (err) {
 		if (/** @type {NodeJS.ErrnoException} */ (err).code === "EEXIST") {
-			return false;
+			return fs.readFileSync(claim, "utf8") === String(part);
 		}
 		throw err;
 	}

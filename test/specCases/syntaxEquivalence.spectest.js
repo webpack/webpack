@@ -3570,7 +3570,7 @@ describe("a minified page renders as the page it came from", () => {
 					`over ${group} (${part + 1}/${parts}), ${label}`,
 					oncePerEngine(`${label} ${group} ${part}`, async () => {
 						const pairs = renderPairs(pages, options);
-						if (pages.length === PAGES_PER_TEST) {
+						if (fixtures === configPages) {
 							expect(pairs.length).toBeGreaterThan(0);
 						}
 						expect(await differing(pairs)).toEqual([]);
