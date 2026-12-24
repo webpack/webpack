@@ -69,8 +69,8 @@ describe("JavaScript plugins applied with use", () => {
 	});
 
 	it("prints as before after a print that threw anywhere", () => {
-		const source = "function f(a){return a}g(f(1));if(a&&0)b();let i=2;i++;";
-		const next = "x=1;if(p&&0)q();if(!r)s();";
+		const source = fixture("javascript", "minify-a-print-that-throws");
+		const next = fixture("javascript", "minify-after-a-print-that-threw");
 		/**
 		 * @param {string} text the source
 		 * @param {() => boolean=} retains asked of each top-level name
