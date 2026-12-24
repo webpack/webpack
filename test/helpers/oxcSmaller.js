@@ -128,8 +128,7 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
 			"swc minifier: fixture/next/47005/input.js",
-			"swc minifier: fixture/projects/jquery/1/input.js",
-			"terser compress: issue-1052/not_hoisted_when_already_nested"
+			"swc minifier: fixture/projects/jquery/1/input.js"
 		]
 	],
 	[
@@ -175,12 +174,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_switch_exit_points1:18484162",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:3db28ba1",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:5883a72d",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:fe11cbbb"
-		]
+		[]
 	],
 	[
 		"oxc inlines a function declared in a nested block and simplifies what is left",
