@@ -5,6 +5,7 @@ require("../helpers/warmup-webpack");
 const nodeModuleApi = require("module");
 const path = require("path");
 const jestDiff = require("jest-diff").diff;
+const { SyncHook } = require("tapable");
 const stripVTControlCharacters = require("../helpers/stripVTControlCharacters");
 
 // Stub `stripTypeScriptTypes` (Node.js >= 22.6) on runtimes lacking it (Bun/Deno)
@@ -6565,12 +6566,17 @@ describe("optimization.minimize", () => {
 					.minimizer.implementation;
 			};
 			try {
-				// the default minimizer only reads the options of the compiler
+				// the default minimizer reads the options and taps `compilation`
 				/** @type {WebpackPluginInstance} */ (
 					/** @type {NonNullable<typeof normalized.optimization.minimizer>} */ (
 						normalized.optimization.minimizer
 					)[0]
-				).apply(/** @type {Compiler} */ ({ options: normalized }));
+				).apply(
+					/** @type {Compiler} */ ({
+						options: normalized,
+						hooks: { compilation: new SyncHook(["compilation", "params"]) }
+					})
+				);
 			} finally {
 				MinimizerPlugin.prototype.apply = apply;
 			}
