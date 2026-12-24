@@ -14,6 +14,9 @@ const {
 } = require("../helpers/recordedPathCases");
 const ours = require("../../lib/util/path");
 
+/** @typedef {import("../helpers/recordedPathCases").RecordedCase} RecordedCase */
+/** @typedef {import("../../lib/fs/fs").JsonValue} JsonValue */
+
 // the cases were recorded with Node.js 24, which reads some `xn--` hosts unlike 22
 const OLDEST_NODE_MAJOR = 24;
 
@@ -87,19 +90,23 @@ const SINGLE = /** @type {const} */ ([
 
 /**
  * @param {RecordedCase} recorded case to run
- * @returns {unknown} what Node.js returns now, in the recorded form
+ * @returns {JsonValue} what Node.js returns now, in the recorded form
  */
 const runNode = ([moduleName, name, args]) => {
 	try {
 		if (moduleName === "url") {
 			const result =
 				name === "pathToFileURL"
-					? url.pathToFileURL(args[0], args[1])
-					: url.fileURLToPath(args[0], args[1]);
+					? url.pathToFileURL(
+							.../** @type {Parameters<typeof url.pathToFileURL>} */ (args)
+						)
+					: url.fileURLToPath(
+							.../** @type {Parameters<typeof url.fileURLToPath>} */ (args)
+						);
 			return typeof result === "string" ? result : result.href;
 		}
 		const functions = nodePath[/** @type {"posix" | "win32"} */ (moduleName)];
-		return /** @type {(...args: EXPECTED_ANY[]) => unknown} */ (
+		return /** @type {(...args: JsonValue[]) => JsonValue} */ (
 			functions[/** @type {"join"} */ (name)]
 		)(...args);
 	} catch (err) {
@@ -439,14 +446,12 @@ describe("path against the running Node.js", () => {
 				for (let length = 1 + Math.floor(random() * 6); length > 0; length--) {
 					hostname += pieces[Math.floor(random() * pieces.length)];
 				}
-				const fileUrl = /** @type {URL} */ (
-					/** @type {unknown} */ ({
-						href: `file://${hostname}/a`,
-						protocol: "file:",
-						hostname,
-						pathname: "/a"
-					})
-				);
+				const fileUrl = /** @type {URL} */ ({
+					href: `file://${hostname}/a`,
+					protocol: "file:",
+					hostname,
+					pathname: "/a"
+				});
 				if (
 					outcome(() => ours.fileURLToPath(fileUrl, { windows: true })) !==
 					outcome(() => url.fileURLToPath(fileUrl, { windows: true }))
@@ -460,7 +465,7 @@ describe("path against the running Node.js", () => {
 		it("should refuse what isn't a string or URL as Node.js does", () => {
 			class Custom {}
 			const values = [
-				...[null, undefined, 0, -0, 1.5, NaN, 1n, true, Symbol("s")],
+				...[null, undefined, 0, -0, 1.5, NaN, BigInt(1), true, Symbol("s")],
 				...[() => {}, function named() {}, {}, [], new Custom()],
 				...[Object.create(null), new URL("http://a/"), { href: "x" }],
 				...[{ constructor: "x" }, { constructor: { name: "" } }, new (class {})()]
@@ -468,14 +473,14 @@ describe("path against the running Node.js", () => {
 			/** @type {string[]} */
 			const differences = [];
 			for (const value of values) {
-				const input = /** @type {string} */ (/** @type {unknown} */ (value));
+				const input = /** @type {string} */ (value);
 				for (const [name, ourFunction, nodeFunction] of [
 					["fileURLToPath", ours.fileURLToPath, url.fileURLToPath],
 					["pathToFileURL", ours.pathToFileURL, url.pathToFileURL],
 					["normalize", ours.posix.normalize, nodePath.posix.normalize]
 				]) {
-					const call = /** @type {(value: string) => unknown} */ (ourFunction);
-					const nodeCall = /** @type {(value: string) => unknown} */ (
+					const call = /** @type {(value: string) => string | URL} */ (ourFunction);
+					const nodeCall = /** @type {(value: string) => string | URL} */ (
 						nodeFunction
 					);
 					if (

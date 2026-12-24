@@ -79,11 +79,18 @@ const UNREACHED_FILE = path.join(__dirname, "syntax-fuzz.unreached.json");
 const UNREACHED = JSON.parse(fs.readFileSync(UNREACHED_FILE, "utf8"));
 
 /** @import { FuzzReport } from "../helpers/fuzzFindings.js" */
-/** @import { Facets, PageHelpers, Relaxation, RenderReport, StyleReport } from "../helpers/syntaxEquivalence.js" */
+/** @import { Facets, HelpedWindow, Relaxation, RenderReport, StyleReport } from "../helpers/syntaxEquivalence.js" */
 
 /** @import { KnownDifference } from "../helpers/fixture.js" */
 /** @import { Profiler as InspectorProfiler } from "inspector" */
 /** @import { Browser, Page } from "playwright-core" */
+/** @import { CssProcessOptions } from "../../lib/css/syntax-parser.js" */
+/** @import { HtmlProcessOptions } from "../../lib/html/syntax-parser.js" */
+/** @import { Program as AcornProgram } from "acorn" */
+/**
+ * An ESTree node, its fields named as this file reads them.
+ * @typedef {{ type: string, start: number, end: number, name?: string, value?: string, id: FieldNode, key: FieldNode, left: FieldNode & { property?: FieldNode } }} FieldNode
+ */
 /** @import { SyntaxInvariants } from "../helpers/syntaxInvariants/index.js" */
 
 /**
@@ -106,7 +113,7 @@ const SEED_TIMEOUT = Math.max(600000, INPUTS_PER_SEED * 3000);
 const LEGACY_BROWSERS = ["chrome 100", "firefox 100", "safari 15.4"];
 
 /**
- * @param {Record<string, unknown>} options print options
+ * @param {CssProcessOptions & { mode?: "beautify" }} options print options
  * @returns {(css: string) => string} the CSS printer they name
  */
 const cssPrinter = (options) => (css) =>
@@ -115,7 +122,7 @@ const cssPrinter = (options) => (css) =>
 	).code;
 
 /**
- * @param {Record<string, unknown>} options print options
+ * @param {HtmlProcessOptions & { mode?: "beautify" }} options print options
  * @returns {(html: string) => string} the HTML printer they name
  */
 const htmlPrinter = (options) => (html) =>
@@ -355,9 +362,7 @@ const browserRules = (sheets) =>
  * @returns {Facets[]} one per document
  */
 const browserFacets = (documents) => {
-	const { htmlFacets } = /** @type {{ __eq: PageHelpers }} */ (
-		/** @type {unknown} */ (window)
-	).__eq;
+	const { htmlFacets } = /** @type {HelpedWindow} */ (window).__eq;
 	return documents.map(({ source, relax }) => htmlFacets(source, relax));
 };
 
@@ -537,7 +542,7 @@ const functionNames = (text) => {
 	/** @type {{ start: number, end: number, name: string }[]} */
 	const named = [];
 	/**
-	 * @param {EXPECTED_ANY} node an ESTree node
+	 * @param {FieldNode} node an ESTree node
 	 * @param {string} name what its parent calls it
 	 * @param {string} scope the qualified name of what holds it
 	 */
@@ -552,7 +557,7 @@ const functionNames = (text) => {
 			node.type === "ClassDeclaration" ||
 			node.type === "ClassExpression"
 		) {
-			const own = node.id ? node.id.name : name;
+			const own = node.id ? /** @type {string} */ (node.id.name) : name;
 			if (own !== "") {
 				inner = scope === "" ? own : `${scope}.${own}`;
 				if (isFunction) {
@@ -560,11 +565,15 @@ const functionNames = (text) => {
 				}
 			}
 		}
-		for (const key of Object.keys(node)) {
-			const value = node[key];
+		for (const [key, value] of Object.entries(node)) {
 			const children = Array.isArray(value) ? value : [value];
 			for (const child of children) {
-				if (child === null || typeof child !== "object" || !child.type) {
+				if (
+					child === null ||
+					typeof child !== "object" ||
+					!("type" in child) ||
+					!child.type
+				) {
 					continue;
 				}
 				/** @type {string} */
@@ -584,7 +593,9 @@ const functionNames = (text) => {
 		}
 	};
 	walk(
-		acorn.parse(text, { ecmaVersion: "latest", sourceType: "script" }),
+		/** @type {FieldNode & AcornProgram} */ (
+			acorn.parse(text, { ecmaVersion: "latest", sourceType: "script" })
+		),
 		"",
 		""
 	);

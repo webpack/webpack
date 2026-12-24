@@ -19,7 +19,7 @@ const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 
-/** @import { Compiler, Configuration, FileCacheOptions, MultiCompiler } from "../.." */
+/** @import { Compiler, Configuration, FileCacheOptions, MultiCompiler, Watching } from "../.." */
 /** @import { Tracked } from "../helpers/leakCheck.js" */
 /** @import { LeakConfig } from "./LeakConfigCases.js" */
 
@@ -250,7 +250,9 @@ const watchSteps = async (
 	let closed = false;
 	try {
 		// a hook that throws ends the build, the case's subject in some steps
-		const watching = compiler.watch({ aggregateTimeout: 50 }, () => {});
+		const watching = /** @type {Watching} */ (
+			compiler.watch({ aggregateTimeout: 50 }, () => {})
+		);
 		if (!(await settled(0, BUILD_TIMEOUT))) {
 			throw new Error(
 				`The first build did not start within ${BUILD_TIMEOUT}ms`

@@ -23,13 +23,17 @@ const {
 const { isInPart } = require("../helpers/testParts");
 
 /** @import { Project, Edit } from "../helpers/rebuildFuzzProject.js" */
-/** @import { Stats, Compilation, InputFileSystem, Compiler, Configuration, Watching } from "../../" */
+/** @import { Stats, Compilation, InputFileSystem, OutputFileSystem, Compiler, Configuration, Watching } from "../../" */
 /** @import { IFs } from "memfs" */
+/** @typedef {Parameters<NonNullable<Compiler["watchFileSystem"]>["watch"]>} WatchArguments */
+/** @typedef {ReturnType<NonNullable<Compiler["watchFileSystem"]>["watch"]>} Watcher */
+/** @typedef {ReturnType<NonNullable<Watcher["getInfo"]>>} WatcherInfo */
+/** @typedef {string | number | boolean | bigint | symbol | null | undefined | ExportedValue[] | { [key: string | symbol]: ExportedValue } | (() => ExportedValue | Promise<ExportedValue>)} ExportedValue what a running bundle exports */
 /** @typedef {{ mode: "production" | "development", splitChunks?: boolean, watchCache?: "filesystem", cacheUnaffected?: boolean, concatenateModules?: boolean, hot?: boolean }} Variant */
 /** @typedef {{ assets: Record<string, string>, hash: string, entry: string | undefined, errors: string[], warnings: string[] }} Result */
 /** @typedef {{ context: vm.Context, error: string | undefined }} Runtime */
 /** @typedef {{ step: number, check: string, detail: string }} Failure */
-/** @typedef {{ files: Set<string>, directories: Set<string>, missing: Set<string>, callback: (...args: EXPECTED_ANY[]) => void, undelayed?: (...args: EXPECTED_ANY[]) => void }} PendingWatch */
+/** @typedef {{ files: Set<string>, directories: Set<string>, missing: Set<string>, callback: WatchArguments[5], undelayed?: WatchArguments[6] }} PendingWatch */
 
 const SEED_COUNT = Number(process.env.REBUILD_FUZZ_SEEDS) || 100;
 const STEPS = Number(process.env.REBUILD_FUZZ_STEPS) || 25;
@@ -85,7 +89,7 @@ class FakeWatchFileSystem {
 		this.inputFileSystem = inputFileSystem;
 		/** @type {PendingWatch | undefined} */
 		this.pending = undefined;
-		/** @type {EXPECTED_ANY} */
+		/** @type {NodeWatchFileSystem["_watched"]} */
 		this._watched = undefined;
 	}
 
@@ -94,10 +98,10 @@ class FakeWatchFileSystem {
 	 * @param {Iterable<string>} directories directories
 	 * @param {Iterable<string>} missing missing paths
 	 * @param {number} startTime start time
-	 * @param {EXPECTED_OBJECT} options watch options
-	 * @param {(...args: EXPECTED_ANY[]) => void} callback called with the changes
-	 * @param {(...args: EXPECTED_ANY[]) => void=} undelayed called at the first change
-	 * @returns {EXPECTED_ANY} the watcher
+	 * @param {WatchArguments[4]} options watch options
+	 * @param {WatchArguments[5]} callback called with the changes
+	 * @param {WatchArguments[6]} undelayed called at the first change
+	 * @returns {Watcher} the watcher
 	 */
 	watch(files, directories, missing, startTime, options, callback, undelayed) {
 		/** @type {PendingWatch} */
@@ -115,7 +119,7 @@ class FakeWatchFileSystem {
 			pending.directories,
 			pending.missing
 		);
-		return {
+		return /** @type {Watcher} */ ({
 			close: () => {
 				if (this.pending === pending) this.pending = undefined;
 			},
@@ -125,15 +129,15 @@ class FakeWatchFileSystem {
 				removals: new Set(),
 				...this.timeInfo(pending)
 			})
-		};
+		});
 	}
 
 	/**
 	 * @param {PendingWatch} pending what is watched
-	 * @returns {{ fileTimeInfoEntries: Map<string, EXPECTED_OBJECT | null>, contextTimeInfoEntries: Map<string, EXPECTED_OBJECT> }} time info
+	 * @returns {Pick<WatcherInfo, "fileTimeInfoEntries" | "contextTimeInfoEntries">} time info
 	 */
 	timeInfo(pending) {
-		/** @type {Map<string, EXPECTED_OBJECT | null>} */
+		/** @type {WatcherInfo["fileTimeInfoEntries"]} */
 		const fileTimeInfoEntries = new Map();
 		for (const file of [...pending.files, ...pending.missing]) {
 			let stat;
@@ -248,20 +252,13 @@ const createConfig = (dir, variant, cache, logs) => ({
 	experiments: variant.cacheUnaffected ? { cacheUnaffected: true } : undefined,
 	infrastructureLogging: {
 		level: "log",
-		console: /** @type {Console} */ (
-			/** @type {unknown} */ (
-				new Proxy(
-					{},
-					{
-						get:
-							(_target, method) =>
-							(/** @type {unknown[]} */ ...args) => {
-								logs.push(`${String(method)}: ${args.join(" ")}`);
-							}
-					}
-				)
-			)
-		)
+		console: new Proxy(/** @type {Console} */ ({}), {
+			get:
+				(_target, method) =>
+				(/** @type {string[]} */ ...args) => {
+					logs.push(`${String(method)}: ${args.join(" ")}`);
+				}
+		})
 	}
 });
 
@@ -273,7 +270,9 @@ const createConfig = (dir, variant, cache, logs) => ({
  */
 const recordAssets = (compiler, assets) => {
 	const outputFileSystem = createFsFromVolume(new Volume());
-	compiler.outputFileSystem = /** @type {EXPECTED_ANY} */ (outputFileSystem);
+	compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
+		outputFileSystem
+	);
 	compiler.hooks.emit.tap("RebuildFuzz", (compilation) => {
 		/** @type {Record<string, string>} */
 		const sources = {};
@@ -406,7 +405,7 @@ const startRuntime = (entry, readFile) => {
 	});
 	/**
 	 * @param {string} request request from a file in the output folder
-	 * @returns {EXPECTED_ANY} what node's require would return
+	 * @returns {ExportedValue} what node's require would return
 	 */
 	const load = (request) => {
 		if (!request.startsWith(".")) return require(request);
@@ -445,11 +444,11 @@ const snapshot = async (runtime) => {
 	if (runtime.error) return `startup threw: ${runtime.error}`;
 	// each function runs once, so every use() and import is reached and the
 	// walk ends with what the bundle holds
-	/** @type {Set<unknown>} */
+	/** @type {Set<ExportedValue>} */
 	const seen = new Set();
 	/**
-	 * @param {unknown} value value
-	 * @returns {Promise<unknown>} a JSON-able copy
+	 * @param {ExportedValue} value value
+	 * @returns {Promise<ExportedValue>} a JSON-able copy
 	 */
 	const read = async (value) => {
 		if (typeof value !== "object" && typeof value !== "function") {
@@ -466,12 +465,13 @@ const snapshot = async (runtime) => {
 			}
 		}
 		if (Array.isArray(value)) {
+			/** @type {ExportedValue[]} */
 			const items = [];
 			for (const item of value) items.push(await read(item));
 			return items;
 		}
-		const object = /** @type {Record<string | symbol, unknown>} */ (value);
-		/** @type {Record<string, unknown>} */
+		const object = value;
+		/** @type {Record<string, ExportedValue>} */
 		const result = {};
 		if (object[Symbol.toStringTag] === "Module") result["<module>"] = true;
 		for (const key of Object.keys(object).sort()) {
@@ -625,15 +625,17 @@ const runSequence = async (steps, variant) => {
 		// for HotModuleReplacementPlugin, which reads what changed from it.
 		watchCompiler.hooks.watchRun.tap("RebuildFuzz", () => {
 			watchCompiler.records = variant.hot
-				? { ...watchCompiler.records, modules: undefined, chunks: undefined }
+				? /** @type {Compiler["records"]} */ ({
+						...watchCompiler.records,
+						modules: undefined,
+						chunks: undefined
+					})
 				: {};
 		});
 		const watchFileSystem = new FakeWatchFileSystem(
 			/** @type {InputFileSystem} */ (watchCompiler.inputFileSystem)
 		);
-		watchCompiler.watchFileSystem = /** @type {EXPECTED_ANY} */ (
-			watchFileSystem
-		);
+		watchCompiler.watchFileSystem = watchFileSystem;
 		/** @returns {Promise<Result>} the next watch build, rejected on a fatal error */
 		const nextBuild = () =>
 			new Promise((resolve, reject) => {
@@ -739,15 +741,19 @@ const runSequence = async (steps, variant) => {
 		const openWatching = watching;
 		const openCompiler = compiler;
 		if (openWatching) {
-			await new Promise((resolve) => {
-				openWatching.close(resolve);
-			});
+			await /** @type {Promise<Error | null>} */ (
+				new Promise((resolve) => {
+					openWatching.close(resolve);
+				})
+			);
 		}
 		// the filesystem cache stores its pack on close, so the folder goes after
 		if (openCompiler) {
-			await new Promise((resolve) => {
-				openCompiler.close(resolve);
-			});
+			await /** @type {Promise<Error | null>} */ (
+				new Promise((resolve) => {
+					openCompiler.close(resolve);
+				})
+			);
 		}
 		fs.rmSync(root, { recursive: true, force: true });
 	}

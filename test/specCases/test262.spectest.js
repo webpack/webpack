@@ -13,18 +13,33 @@ const jsMinify = require("../../lib/javascript/js-minify");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 const { isInPart } = require("../helpers/testParts");
 
-/** @import { Stats } from "../../" */
+/** @import { Configuration, InputFileSystem, OutputFileSystem, Stats } from "../../" */
+/** @import { Context, Module as VmModule, RunningCodeOptions, Script } from "vm" */
+/** @import { Input } from "minimizer-webpack-plugin" */
 /** @import NormalModule from "../../lib/module/NormalModule.js" */
 
 const needDebug = typeof process.env.DEBUG !== "undefined";
 
-const outputFileSystem = needDebug
-	? require("fs")
-	: (() => {
-			const { Volume, createFsFromVolume } = require("memfs");
+/**
+ * The file system builds write to: the disk's when debugging, else in memory.
+ * @typedef {OutputFileSystem & {
+ * readFileSync: ((file: string) => string | Buffer) & ((file: string, encoding: "utf8") => string),
+ * writeFileSync: (file: string, content: string | Buffer) => void,
+ * mkdirSync: (directory: string, options: { recursive: true }) => string | undefined | void,
+ * rmSync: (directory: string, options: { recursive: true, force: true }) => void,
+ * promises: { readFile: (file: string, encoding: "utf8") => Promise<string> },
+ * }} CaseFileSystem
+ */
 
-			return createFsFromVolume(new Volume());
-		})();
+const outputFileSystem = /** @type {CaseFileSystem} */ (
+	needDebug
+		? require("fs")
+		: (() => {
+				const { Volume, createFsFromVolume } = require("memfs");
+
+				return createFsFromVolume(new Volume());
+			})()
+);
 
 // One cache for every build: the corpus never changes during a run, and each
 // build would otherwise stat the same directories up to the root again.
@@ -52,6 +67,8 @@ const readHarnessFile = (include) => {
 	}
 	return content;
 };
+/** @typedef {Parameters<typeof jsMinify>} MinifyArguments */
+
 const strictModeLoader = path.resolve(
 	__dirname,
 	"../helpers/test262StrictModeLoader.js"
@@ -432,6 +449,7 @@ for (const { reason, tests } of MINIFIED_FAILURES) {
 // Each mode the suite builds with, and the bundles of it that run. Production
 // runs as webpack wrote it, so what fails there is webpack's own, then as its
 // printer minified it: `minimize` only adds the minimizer, so one build has both.
+/** @type {{ mode: "development" | "production", bundles: { label: string, minify?: "printer" }[] }[]} */
 const MODES = [
 	{ mode: "development", bundles: [{ label: "" }] },
 	{
@@ -443,7 +461,23 @@ const MODES = [
 	}
 ];
 
-const compile = async (entry, scenario, options = {}) =>
+/** @typedef {"module" | "strict" | "sloppy"} Scenario */
+/** @typedef {Map<string, VmModule>} ModuleCache */
+/** @typedef {{ evalScript: (code: string, options?: RunningCodeOptions) => RuntimeValue, createRealm: () => Host, global?: Context }} Host the `$262` object */
+/**
+ * @typedef {object} CompileOptions
+ * @property {"error" | false=} exportsPresence how a missing export is reported
+ * @property {((input: Input) => void)=} onMinifierInput called with what the minimizer is given
+ * @property {(diagnostics: CaseBuild["beforeMinify"]) => void} onBeforeMinify called before the minimizer runs
+ */
+
+/**
+ * @param {string} entry the entry file
+ * @param {Scenario} scenario how the case runs
+ * @param {CompileOptions & Pick<Configuration, "mode" | "output">} options what this build adds
+ * @returns {Promise<Stats>} the build's stats
+ */
+const compile = async (entry, scenario, options) =>
 	new Promise((resolve, reject) => {
 		const {
 			exportsPresence = false,
@@ -480,10 +514,13 @@ const compile = async (entry, scenario, options = {}) =>
 					minimizer: [
 						new MinimizerPlugin({
 							test: /\.[cm]?js$/i,
-							minify: Object.assign((input, ...args) => {
-								onMinifierInput(input);
-								return jsMinify(input, ...args);
-							}, jsMinify),
+							minify: Object.assign(
+								(/** @type {MinifyArguments} */ ...args) => {
+									onMinifierInput(args[0]);
+									return jsMinify(...args);
+								},
+								jsMinify
+							),
 							minimizerOptions: MINIFY_OPTIONS,
 							parallel: false
 						})
@@ -526,7 +563,7 @@ const compile = async (entry, scenario, options = {}) =>
 								// A file without the `module` flag is a Script, and only the
 								// Script goal rejects what is legal in a Module.
 								{
-									test: (resource) => resource === entry,
+									test: (/** @type {string} */ resource) => resource === entry,
 									// A self-import is a Module, separate from the entry Script.
 									issuer: (issuer) => !issuer,
 									type: "javascript/dynamic"
@@ -547,7 +584,8 @@ const compile = async (entry, scenario, options = {}) =>
 								...(scenario === "strict"
 									? [
 											{
-												test: (resource) => resource === entry,
+												test: (/** @type {string} */ resource) =>
+													resource === entry,
 												use: strictModeLoader
 											}
 										]
@@ -584,7 +622,7 @@ const compile = async (entry, scenario, options = {}) =>
 			]
 		});
 
-		compiler.inputFileSystem = inputFileSystem;
+		compiler.inputFileSystem = /** @type {InputFileSystem} */ (inputFileSystem);
 		compiler.outputFileSystem = outputFileSystem;
 		compiler.run((err, stats) => {
 			if (err) {
@@ -598,11 +636,16 @@ const compile = async (entry, scenario, options = {}) =>
 					return;
 				}
 
-				resolve(stats);
+				resolve(/** @type {Stats} */ (stats));
 			});
 		});
 	});
 
+/**
+ * @param {string} meta a case's front matter
+ * @param {string} key the list's name
+ * @returns {string[]} its items
+ */
 const extractYamlArray = (meta, key) => {
 	const regex = new RegExp(`${key}:\\s*\\[?([^\\]\\n]+)\\]?`);
 	const match = meta.match(regex);
@@ -614,8 +657,14 @@ const extractYamlArray = (meta, key) => {
 		.filter(Boolean);
 };
 
+/** @typedef {{ features: string[], flags: string[], includes: string[], negative: { phase: string, type: string } | null }} Meta */
+
+/**
+ * @param {string} content a case's source
+ * @returns {Meta} what its front matter states
+ */
 const getTest262Meta = (content) => {
-	const metaMatch = content.match(/\/\*---([\s\S]*?)---\*\//);
+	const metaMatch = /\/\*---([\s\S]*?)---\*\//.exec(content);
 	if (!metaMatch) {
 		return { flags: [], features: [], includes: [], negative: null };
 	}
@@ -637,6 +686,11 @@ const getTest262Meta = (content) => {
 	return { features, flags, includes, negative };
 };
 
+/**
+ * @param {string} currentDir the folder requests resolve from
+ * @param {Context=} context the realm modules run in
+ * @returns {(modulePath: string) => RuntimeValue} a `require` for it
+ */
 const createRequire = (currentDir, context) =>
 	function require(modulePath) {
 		const resolvedPath = path.resolve(
@@ -670,6 +724,10 @@ const createRequire = (currentDir, context) =>
 // for heavy cases (a regexp per code unit) inside jest's 30 s for the build too.
 const RUN_TIMEOUT = 20000;
 
+/**
+ * @param {Context} context the realm
+ * @returns {Host} its `$262`
+ */
 const create262Host = (context) => ({
 	evalScript(code, options = {}) {
 		return vm.runInContext(code, context, { timeout: RUN_TIMEOUT, ...options });
@@ -684,16 +742,19 @@ const create262Host = (context) => ({
 	}
 });
 
+/**
+ * @param {Context} context the realm
+ * @param {string} testFile the case
+ * @param {ModuleCache} moduleCache the modules loaded so far
+ * @returns {(specifier: string, referencing: VmModule | Script) => Promise<VmModule>} what loads an import
+ */
 const createImportModuleDynamically =
 	(context, testFile, moduleCache) => async (specifier, referencing) => {
-		const identifier = path.resolve(
-			path.dirname(referencing.identifier ? referencing.identifier : testFile),
-			specifier
-		);
+		const { identifier: from } = /** @type {VmModule} */ (referencing);
+		const identifier = path.resolve(path.dirname(from || testFile), specifier);
 
-		if (moduleCache.has(identifier)) {
-			return moduleCache.get(identifier);
-		}
+		const cached = moduleCache.get(identifier);
+		if (cached !== undefined) return cached;
 
 		const code = await outputFileSystem.promises.readFile(identifier, "utf8");
 		const module = new vm.SourceTextModule(code, {
@@ -719,6 +780,14 @@ const createImportModuleDynamically =
 		return module;
 	};
 
+/**
+ * @param {Context} context the realm
+ * @param {string} code the source
+ * @param {string} identifier its file
+ * @param {string} testFile the case
+ * @param {ModuleCache} moduleCache the modules loaded so far
+ * @returns {Promise<VmModule>} the evaluated module
+ */
 const runModule = async (context, code, identifier, testFile, moduleCache) => {
 	const module = new vm.SourceTextModule(code, {
 		context,
@@ -733,12 +802,24 @@ const runModule = async (context, code, identifier, testFile, moduleCache) => {
 		}
 	});
 
-	await module.link(async () => {});
+	await module.link(
+		async () =>
+			/** @type {VmModule} */ (/** @type {VmModule | undefined} */ (undefined))
+	);
 	await module.evaluate({ timeout: RUN_TIMEOUT });
 
 	return module;
 };
 
+/**
+ * @param {Context} context the realm
+ * @param {string} code the source
+ * @param {string} identifier its file
+ * @param {string} testFile the case
+ * @param {ModuleCache} moduleCache the modules loaded so far
+ * @param {{ lineOffset?: number, columnOffset?: number }} options where the source starts
+ * @returns {Promise<void>} settled once the script and what it queued ran
+ */
 const runScript = async (
 	context,
 	code,
@@ -763,9 +844,11 @@ const runScript = async (
 		timeout: RUN_TIMEOUT
 	});
 
-	await new Promise((resolve) => {
-		setImmediate(resolve);
-	});
+	await /** @type {Promise<void>} */ (
+		new Promise((resolve) => {
+			setImmediate(resolve);
+		})
+	);
 };
 
 const baseDir = path.posix.resolve(test262Dir, "./test/language/");
@@ -946,6 +1029,7 @@ describe("test262", () => {
 
 				if (bundlesToRun.length === 0) continue;
 
+				/** @type {Scenario[]} */
 				let scenarios;
 
 				if (meta.flags.includes("module")) {
@@ -976,7 +1060,9 @@ describe("test262", () => {
 					 * @returns {Promise<CaseBuild>} the build
 					 */
 					const build = () => {
-						if (lastBuild.key === buildKey) return lastBuild.result;
+						if (lastBuild.key === buildKey) {
+							return /** @type {Promise<CaseBuild>} */ (lastBuild.result);
+						}
 						freeLastBuild();
 						/** @type {Map<string, string | Buffer>} */
 						const assets = new Map();
@@ -987,7 +1073,7 @@ describe("test262", () => {
 						lastBuild.result = compile(testFile, scenario, {
 							mode,
 							...(mode === "production" && {
-								onMinifierInput: (input) => {
+								onMinifierInput: (/** @type {Input} */ input) => {
 									for (const asset of Object.keys(input)) {
 										assets.set(asset, input[asset]);
 									}
@@ -1003,7 +1089,7 @@ describe("test262", () => {
 							assets,
 							beforeMinify: beforeMinify || stats.compilation
 						}));
-						return lastBuild.result;
+						return /** @type {Promise<CaseBuild>} */ (lastBuild.result);
 					};
 
 					for (const { label, minify } of bundlesToRun) {
@@ -1030,7 +1116,7 @@ describe("test262", () => {
 									outputFileSystem.writeFileSync(
 										file,
 										assets.has(asset)
-											? assets.get(asset)
+											? /** @type {string | Buffer} */ (assets.get(asset))
 											: outputFileSystem.readFileSync(
 													path.resolve(buildPath, asset)
 												)
@@ -1074,6 +1160,7 @@ describe("test262", () => {
 
 							const isAsync = meta.flags.includes("async");
 
+							/** @type {ModuleCache} */
 							const moduleCache = new Map();
 							// Use the realm's actual global object so global declarations and
 							// Object.preventExtensions follow Script semantics.
@@ -1086,20 +1173,16 @@ describe("test262", () => {
 
 							sandbox.$MAX_ITERATIONS = 1;
 
-							let resolve;
-							let reject;
+							/** @type {Promise<void> | undefined} */
 							let asyncPromise;
 
 							if (isAsync) {
 								asyncPromise = new Promise((res, rej) => {
-									resolve = res;
-									reject = rej;
+									sandbox.$DONE = (/** @type {Error=} */ err) => {
+										if (err) rej(err);
+										else res();
+									};
 								});
-
-								sandbox.$DONE = (err) => {
-									if (err) reject(err);
-									else resolve();
-								};
 							}
 
 							sandbox.globalThis = sandbox;
@@ -1112,7 +1195,8 @@ describe("test262", () => {
 								sandbox.require = createRequire(outputPath, context);
 							}
 
-							let errored = false;
+							/** @type {Error | undefined} */
+							let errored;
 
 							try {
 								if (scenario === "module") {
@@ -1152,16 +1236,18 @@ describe("test262", () => {
 									);
 								}
 							} catch (err) {
-								errored = err;
+								errored = /** @type {Error} */ (err);
 							}
 
 							const abandoned = expectedAbandonedRejections.get(name);
 							if (abandoned !== undefined) {
 								// The rejection settles a microtask after the body that
 								// abandoned it, so drain before reading jest's tally.
-								await new Promise((resolve) => {
-									setImmediate(resolve);
-								});
+								await /** @type {Promise<void>} */ (
+									new Promise((resolve) => {
+										setImmediate(resolve);
+									})
+								);
 								const runningTest =
 									globalThis.JEST_STATE_SYMBOL &&
 									globalThis.JEST_STATE_SYMBOL.currentlyRunningTest;
@@ -1266,12 +1352,13 @@ describe("test262", () => {
 							const hasUnexpectedErrors = errors.some(
 								(item) =>
 									!/Can't resolve '\.\/THIS_FILE_DOES_NOT_EXIST\.js'/.test(
-										item
+										String(item)
 									) &&
 									// `script-code_FIXTURE.js` only parses as a script; webpack
 									// reports the `SyntaxError` the test expects at build time
 									!(
 										item.name === "ModuleParseError" &&
+										"module" in item &&
 										item.module &&
 										/script-code_FIXTURE\.js$/.test(
 											/** @type {NormalModule} */ (item.module).resource
@@ -1324,9 +1411,11 @@ describe("test262", () => {
 							}
 							// An async case can fail after its body settles, as a rejection
 							// nothing handles; drain those and count them as its failure.
-							await new Promise((resolve) => {
-								setImmediate(resolve);
-							});
+							await /** @type {Promise<void>} */ (
+								new Promise((resolve) => {
+									setImmediate(resolve);
+								})
+							);
 							const runningTest =
 								globalThis.JEST_STATE_SYMBOL &&
 								globalThis.JEST_STATE_SYMBOL.currentlyRunningTest;

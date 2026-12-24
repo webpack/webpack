@@ -57,7 +57,7 @@ const flattenCounters = (code) => {
 
 /**
  * Adds the hits of every instrumented file to the coverage Jest reads.
- * @param {typeof globalThis & { [HITS]?: Record<string, FileHits> }} global the test environment's global
+ * @param {{ Object: ObjectConstructor, [HITS]?: Record<string, FileHits> }} global the test environment's global
  * @returns {void}
  */
 const collectHits = (global) => {

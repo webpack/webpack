@@ -358,7 +358,7 @@ describe("SourceProcessor plugins", () => {
 					undefined,
 					Object.freeze(new Error("no"))
 				]) {
-					/** @type {ThrownValue[]} */
+					/** @type {(string | Error | undefined)[]} */
 					const caught = [];
 					try {
 						create()
@@ -369,7 +369,7 @@ describe("SourceProcessor plugins", () => {
 							)
 							.process(source);
 					} catch (err) {
-						caught.push(err);
+						caught.push(/** @type {string | Error | undefined} */ (err));
 					}
 					expect(caught).toEqual([thrown]);
 					expect(caught[0]).toBe(thrown);
@@ -707,7 +707,7 @@ describe("SourceProcessor plugins", () => {
 		const { create, NodeType } = syntaxOf("html");
 		const error = new Error("no");
 		Object.defineProperty(error, "stack", { value: "Error: no" });
-		/** @type {ThrownValue[]} */
+		/** @type {Error[]} */
 		const caught = [];
 		try {
 			create()
@@ -718,7 +718,7 @@ describe("SourceProcessor plugins", () => {
 				})
 				.process(fixture("html", "source-processor-plugins"));
 		} catch (err) {
-			caught.push(err);
+			caught.push(/** @type {Error} */ (err));
 		}
 		expect(caught[0]).toBe(error);
 		expect(error.message).toBe("no (in the visitor of Text at 1:8)");

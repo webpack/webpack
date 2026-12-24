@@ -49,7 +49,10 @@ const LISTED_ENGINE =
 	LISTED[
 		(require("../helpers/testParts").currentPart()[0] - 1) % LISTED.length
 	];
-const ENGINE = ENGINES.has(LISTED_ENGINE) ? LISTED_ENGINE : "chrome";
+/** @type {Engine} */
+const ENGINE = ENGINES.has(LISTED_ENGINE)
+	? /** @type {Engine} */ (LISTED_ENGINE)
+	: "chrome";
 
 /**
  * A test's body, run only by the first of the parts sharing this engine to
@@ -148,8 +151,11 @@ const {
 	readDocument
 } = require("../helpers/wptCorpus");
 
-/** @import { Fixture, PageHelpers, Relaxation, StylePair, RenderPair, RenderReport } from "../helpers/syntaxEquivalence.js" */
+/** @import { Fixture, HelpedWindow, Relaxation, StylePair, RenderPair, RenderReport } from "../helpers/syntaxEquivalence.js" */
 /** @import { Page, Browser } from "playwright-core" */
+/** @import { Engine } from "../helpers/launchBrowser.js" */
+/** @import { CssProcessOptions } from "../../lib/css/syntax-parser.js" */
+/** @import { HtmlProcessOptions } from "../../lib/html/syntax-parser.js" */
 /** @import { MutableToken } from "../../lib/css/syntax-tokenizer.js" */
 
 /**
@@ -250,6 +256,7 @@ const FILED_BENCHMARK_CSS_DEFECTS = new Map([
 	]
 ]);
 
+/** @type {Map<string, string>} */
 const FILED_BENCHMARK_HTML_DEFECTS = new Map();
 
 const FILED_WPT_HTML_DEFECTS = new Map([
@@ -259,6 +266,7 @@ const FILED_WPT_HTML_DEFECTS = new Map([
 	]
 ]);
 
+/** @type {Map<string, string>} */
 const FILED_WPT_CSS_DEFECTS = new Map();
 
 // The same, for each corpus printed with every option that is off by default.
@@ -278,6 +286,7 @@ const FILED_CONFIG_CSS_OPT_IN_DEFECTS = new Map([
 		"webkit only: the element read carries every class, so `.t16`'s `display:-webkit-box` lays out the `-webkit-box-align` the opt-in drops from `.t15`, whose block writes `display:flex`; WebKit centers its child in the original only, where Chrome 156 lays both alike"
 	]
 ]);
+/** @type {Map<string, string>} */
 const FILED_BENCHMARK_HTML_OPT_IN_DEFECTS = new Map();
 const FILED_BENCHMARK_CSS_OPT_IN_DEFECTS = new Map([
 	[
@@ -292,10 +301,12 @@ const FILED_BENCHMARK_CSS_OPT_IN_DEFECTS = new Map([
 
 // The same, for what webpack's own parser sees over the whole corpus.
 // Keyed `"<mode> <document>"`, so filing one print mode leaves the other held.
+/** @type {Map<string, string>} */
 const FILED_WPT_TREE_DEFECTS = new Map();
 
 // Color rewrites one engine paints differently from the color they replaced,
 // keyed by the color as written.
+/** @type {Map<string, string>} */
 const FILED_COLOR_REWRITES = new Map();
 
 // Enumerated values the printer lower-cases that one engine does not read
@@ -359,7 +370,7 @@ const FILED_WPT_VALUE_DEFECTS = new Map([
 
 /**
  * @param {string} source HTML
- * @param {object=} options extra print options
+ * @param {HtmlProcessOptions=} options extra print options
  * @returns {string} the same document, minified
  */
 const minifyHtml = (source, options) =>
@@ -384,11 +395,6 @@ const PRINT_MODES = [
 	["beautify", beautifyHtml]
 ];
 
-/**
- * @param {string} source a stylesheet
- * @param {object=} extra print options beyond the defaults
- * @returns {string} the same stylesheet, minified
- */
 // A fixture names the minimizer options its own claim is about, so the engine
 // is held to the option the file exists to cover.
 const CSSOM_DIRECTIVE = /\/\*\s*cssom:([^*]*)\*\//;
@@ -441,11 +447,18 @@ const cssomDirective = (source) => {
 	return [];
 };
 
+/**
+ * @param {string} source a stylesheet
+ * @param {CssProcessOptions=} extra print options beyond the defaults
+ * @returns {string} the same stylesheet, minified
+ */
 const minifyCss = (source, extra = {}) => {
 	// The merge too, which is off by default: every corpus is then held to it.
-	/** @type {{ mode: string, [k: string]: EXPECTED_ANY }} */
+	/** @type {CssProcessOptions & { mode: "minify" }} */
 	const options = { mode: "minify", mergeDistantRules: true, ...extra };
-	for (const name of cssomDirective(source)) options[name] = true;
+	for (const name of cssomDirective(source)) {
+		options[/** @type {"mergeDistantRules"} */ (name)] = true;
+	}
 	return /** @type {{ code: string }} */ (
 		new CssSourceProcessor().process(source, options)
 	).code;
@@ -483,7 +496,7 @@ const minifyDeclaration = (property, value) => {
 
 /**
  * @param {Fixture[]} sources pages, read once
- * @param {object} options extra print options
+ * @param {HtmlProcessOptions} options extra print options
  * @param {Relaxation[]=} relax what those options rewrite on purpose
  * @returns {Fixture[]} the same pages, printed with them
  */
@@ -1026,9 +1039,7 @@ describe(`printer output in real ${ENGINE}`, () => {
 		for (let at = 0; at < cases.length; at += BATCH) {
 			const collected = await active.evaluate(
 				(batch) => {
-					const { htmlFacets } = /** @type {{ __eq: PageHelpers }} */ (
-						/** @type {unknown} */ (window)
-					).__eq;
+					const { htmlFacets } = /** @type {HelpedWindow} */ (window).__eq;
 					return batch.map((fixture) => ({
 						name: fixture.name,
 						relax: fixture.relax,
@@ -1345,13 +1356,18 @@ describe(`printer output in real ${ENGINE}`, () => {
 	/** @type {Set<string>} every value that moved, filled as the files run */
 	const movedValues = new Set();
 
+	/** @typedef {{ name: string, property: string, key: string, raw: string, min: string | null, held: string | null }} DeclarationCase */
+
+	/**
+	 * @param {DeclarationCase[]} cases the declarations to read
+	 * @returns {Promise<{ name: string, key: string }[]>} what moved
+	 */
 	const compareValues = (cases) =>
 		inBatches(probePage, cases, (batch) =>
 			// playwright hands a page function one argument
 			probePage.evaluate(([each, custom]) => {
 				const { canonical, paintedColors, unquoteFamilies } =
-					/** @type {{ __eq: PageHelpers }} */ (/** @type {unknown} */ (window))
-						.__eq;
+					/** @type {HelpedWindow} */ (window).__eq;
 				const probe = document.createElement("div");
 				document.body.append(probe);
 				// Computed values, not `cssText`: `left bottom` and `0% 100%` are one
@@ -1400,6 +1416,7 @@ describe(`printer output in real ${ENGINE}`, () => {
 					}
 					return out;
 				};
+				/** @type {{ name: string, key: string }[]} */
 				const out = [];
 				for (const one of each) {
 					// Each form read against its own longhands, the name included: a form that sets a
@@ -1435,13 +1452,14 @@ describe(`printer output in real ${ENGINE}`, () => {
 	 * A value that hangs leaves the renderer mid-recalculation, so the page is
 	 * replaced rather than reused — without that, one bad read times out every
 	 * read behind it and the run ends on the job's budget with nothing named.
-	 * @param {{ name: string, property: string, key: string, raw: string, min: string | null, held: string | null }[]} cases the declarations to read
+	 * @param {DeclarationCase[]} cases the declarations to read
 	 * @param {number} budget milliseconds to allow
 	 * @returns {Promise<{ name: string, key: string }[]>} what moved
 	 */
 	const compareWithin = async (cases, budget) => {
-		/** @type {NodeJS.Timeout} */
+		/** @type {NodeJS.Timeout | undefined} */
 		let expiry;
+		/** @type {Promise<never>} */
 		const expired = new Promise((resolve, reject) => {
 			expiry = setTimeout(() => {
 				reject(new Error(`gave up after ${budget}ms`));
@@ -1523,9 +1541,7 @@ describe(`printer output in real ${ENGINE}`, () => {
 				 * @returns {[string | undefined, string]} the IDL member and what it reads back
 				 */
 				const readBack = (element, attribute, value) => {
-					const { probeReflection } = /** @type {{ __eq: PageHelpers }} */ (
-						/** @type {unknown} */ (window)
-					).__eq;
+					const { probeReflection } = /** @type {HelpedWindow} */ (window).__eq;
 					const [property, reflected] = probeReflection(
 						element,
 						attribute,
@@ -1591,12 +1607,10 @@ describe(`printer output in real ${ENGINE}`, () => {
 				 * @param {string} tagName the element to read it on
 				 * @param {string} attribute the attribute name
 				 * @param {boolean} set whether to give it the empty value
-				 * @returns {[string | undefined, unknown]} the IDL member and its value
+				 * @returns {[string | undefined, string]} the IDL member and its value
 				 */
 				const readBack = (tagName, attribute, set) => {
-					const { probeReflection } = /** @type {{ __eq: PageHelpers }} */ (
-						/** @type {unknown} */ (window)
-					).__eq;
+					const { probeReflection } = /** @type {HelpedWindow} */ (window).__eq;
 					const [property, reflected] = probeReflection(
 						tagName,
 						attribute,
@@ -1855,7 +1869,9 @@ describe("wpt css token adjacency", () => {
 	}
 
 	const pairs = [
-		...readDocument(table).matchAll(/testTokenPairs\("([^"]*)",\s*"([^"]*)"\)/g)
+		.../** @type {string} */ (readDocument(table)).matchAll(
+			/testTokenPairs\("([^"]*)",\s*"([^"]*)"\)/g
+		)
 	].map((match) => [match[1], match[2]]);
 
 	// The table is read out of a test file, so an extraction that silently found
@@ -2499,6 +2515,10 @@ describe("a lowering computes as the spelling it replaces", () => {
 				);
 				// A color read as the color it is, not the text it serializes to:
 				// `color(srgb .2 .4 .6)` and `#369` are one color written two ways.
+				/**
+				 * @param {string} value a color
+				 * @returns {string} what it paints, or its text where the canvas refuses it
+				 */
 				const painted = (value) => {
 					context.fillStyle = "#010203";
 					context.fillStyle = value;
@@ -2668,6 +2688,11 @@ describe("a color rewrite paints as the color it replaced", () => {
 	 * @returns {string} the color as written
 	 */
 	const spell = (random, depth) => {
+		/**
+		 * @param {number} max the bound
+		 * @param {number} digits the digits kept
+		 * @returns {string} a number below it
+		 */
 		const number = (max, digits) => (random() * max).toFixed(digits);
 		const pick = random();
 		if (pick < 0.12) {
@@ -2685,16 +2710,16 @@ describe("a color rewrite paints as the color it replaced", () => {
 			return `hwb(${number(360, 2)} ${number(60, 2)}% ${number(60, 2)}%)`;
 		}
 		if (pick < 0.44) {
-			return `lab(${number(100, 4)}% ${number(200, 4) - 100} ${
-				number(200, 4) - 100
+			return `lab(${number(100, 4)}% ${Number(number(200, 4)) - 100} ${
+				Number(number(200, 4)) - 100
 			})`;
 		}
 		if (pick < 0.54) {
 			return `lch(${number(100, 4)}% ${number(140, 4)} ${number(360, 3)})`;
 		}
 		if (pick < 0.64) {
-			return `oklab(${number(1, 6)} ${number(0.8, 6) - 0.4} ${
-				number(0.8, 6) - 0.4
+			return `oklab(${number(1, 6)} ${Number(number(0.8, 6)) - 0.4} ${
+				Number(number(0.8, 6)) - 0.4
 			})`;
 		}
 		if (pick < 0.74) {
@@ -2712,7 +2737,9 @@ describe("a color rewrite paints as the color it replaced", () => {
 				1
 			)}%, ${spell(random, depth - 1)})`;
 		}
-		const names = Object.keys(RELATIVE_CHANNELS);
+		const names = /** @type {(keyof typeof RELATIVE_CHANNELS)[]} */ (
+			Object.keys(RELATIVE_CHANNELS)
+		);
 		const fn = names[Math.floor(random() * names.length)];
 		return `${fn}(from ${spell(random, depth - 1)} ${RELATIVE_CHANNELS[fn]})`;
 	};
@@ -2732,11 +2759,13 @@ describe("a color rewrite paints as the color it replaced", () => {
 			const rewritten = [];
 			for (let at = 0; at < COLOR_SAMPLES; at++) {
 				const written = spell(random, 2);
-				const minified = /^a\{color:([\s\S]*)\}$/.exec(
-					new CssSourceProcessor().process(`a{color:${written}}`, {
-						mode: "minify"
-					}).code
-				)[1];
+				const [, minified] = /** @type {RegExpExecArray} */ (
+					/^a\{color:([\s\S]*)\}$/.exec(
+						new CssSourceProcessor().process(`a{color:${written}}`, {
+							mode: "minify"
+						}).code
+					)
+				);
 				// Whitespace alone is no rewrite to hold to anything.
 				if (minified !== written.replace(/,\s+/g, ",").replace(/\s+/g, " ")) {
 					rewritten.push([written, minified]);
@@ -2762,7 +2791,8 @@ describe("a color rewrite paints as the color it replaced", () => {
 			 * @returns {boolean} true when only a last digit moved
 			 */
 			const roundedOnly = (before, after) => {
-				const shape = (text) => text.replace(/[\d.]+/g, "#");
+				const shape = (/** @type {string} */ text) =>
+					text.replace(/[\d.]+/g, "#");
 				if (shape(before) !== shape(after)) return false;
 				const ours = before.match(/[\d.]+/g) || [];
 				const theirs = after.match(/[\d.]+/g) || [];
@@ -2810,6 +2840,10 @@ describe("a color rewrite paints as the color it replaced", () => {
 						const context = /** @type {CanvasRenderingContext2D} */ (
 							canvas.getContext("2d", { willReadFrequently: true })
 						);
+						/**
+						 * @param {string} color a color
+						 * @returns {string} what it paints
+						 */
 						const paint = (color) => {
 							// A color the canvas will not take keeps its text, so a pair
 							// the engine reads differently is not read as agreement.
@@ -3177,6 +3211,7 @@ const dropsAdoptedIframeBox = (page) =>
 	page.evaluate(async () => {
 		const frame = document.createElement("iframe");
 		frame.setAttribute("sandbox", "allow-same-origin");
+		/** @type {Promise<Event>} */
 		const loaded = new Promise((resolve) => {
 			frame.addEventListener("load", resolve, { once: true });
 		});

@@ -2,6 +2,7 @@
   "extends": "./tsconfig",
   "compilerOptions": {
     "strict": true,
+    "lib": ["es2017", "dom", "es2021.weakref", "es2022.error"],
     "types": ["node", "jest"]
   },
   "include": [
@@ -15,6 +16,10 @@
     "test/hotCases/**/*loader*.js",
     "test/*.size.js",
     "test/unitCases/**/*.unittest.js",
+    "test/unitCases/**/*.nodetest.js",
+    "test/specCases/**/*.spectest.js",
+    "test/harness/**/*.js",
+    "test/*.leaktest.js",
     "test/*.basictest.js",
     "test/*.test.js",
     "test/*.longtest.js",

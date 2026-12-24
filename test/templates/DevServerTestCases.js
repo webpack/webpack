@@ -147,7 +147,7 @@ const waitForPort = (port) =>
 
 /**
  * Whether an evaluation failed because a reload tore its document down.
- * @param {ThrownValue} err the error
+ * @param {Error} err the error
  * @returns {boolean} true when the page was navigating
  */
 const isNavigationError = (err) =>
@@ -206,7 +206,7 @@ const waitForStep = async (page, step, timeout, logs) => {
 				return state.marker;
 			}
 		} catch (err) {
-			if (!isNavigationError(err)) throw err;
+			if (!isNavigationError(/** @type {Error} */ (err))) throw err;
 		}
 		if (Date.now() > deadline) {
 			throw new Error(
@@ -392,7 +392,7 @@ const runCase = async (browser, caseDir) => {
 		expect(pageErrors).toEqual([]);
 	} finally {
 		// Every step runs even when one before it fails, so nothing is left open.
-		/** @type {ThrownValue[]} */
+		/** @type {Error[]} */
 		const cleanupErrors = [];
 		/**
 		 * @param {() => Promise<void> | void} cleanup one cleanup step
@@ -402,7 +402,7 @@ const runCase = async (browser, caseDir) => {
 			try {
 				await cleanup();
 			} catch (err) {
-				cleanupErrors.push(err);
+				cleanupErrors.push(/** @type {Error} */ (err));
 			}
 		};
 		const { server, watching } = resources;

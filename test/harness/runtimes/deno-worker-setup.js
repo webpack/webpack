@@ -23,6 +23,10 @@ if (process.versions.deno) {
 	let seq = 0;
 	const tempCjs = () =>
 		path.join(os.tmpdir(), `webpack-deno-worker-${process.pid}-${seq++}.cjs`);
+	/**
+	 * @param {string | URL} resource worker resource
+	 * @returns {string | undefined} its path
+	 */
 	const toPath = (resource) => {
 		if (resource instanceof URL) return fileURLToPath(resource);
 		if (typeof resource !== "string") return undefined;
@@ -32,7 +36,7 @@ if (process.versions.deno) {
 	workerThreads.Worker = class DenoWorker extends RealWorker {
 		/**
 		 * @param {string | URL} resource worker resource
-		 * @param {EXPECTED_ANY} options worker options
+		 * @param {import("worker_threads").WorkerOptions & { type?: string }} options worker options
 		 */
 		constructor(resource, options = {}) {
 			let temp;

@@ -157,9 +157,10 @@ const printedLines = (syntax, source, { label, preset, report }) => {
 };
 
 /**
+ * @template T
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {string} source the shrunk source that broke the invariants
- * @param {ThrownValue} error what the property threw on it
+ * @param {T} error what the property threw on it
  * @param {number} seed the seed the run took
  * @returns {string} a Markdown report showing the source and what broke
  */

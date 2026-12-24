@@ -9,12 +9,33 @@ declare module "hash-wasm/dist/xxhash64.umd.min" {
 declare module "less";
 declare module "less-loader";
 
+declare module "wast-loader" {
+	const loader: (source: string) => void;
+	export = loader;
+}
+
+// What a module evaluated at runtime exports, whatever its author wrote.
+type RuntimeValue =
+	| string
+	| number
+	| boolean
+	| bigint
+	| symbol
+	| null
+	| undefined
+	| ((...args: RuntimeValue[]) => RuntimeValue)
+	| { [name: string]: RuntimeValue };
+
 type Env = Record<string, any>;
 type TestOptions = { testPath: string; srcPath: string };
 
 // jest-circus internal state, exposed on `global` by test/harness/patch-node-env.js
 // eslint-disable-next-line no-var
 declare var JEST_STATE_SYMBOL: import("@jest/types").Circus.State;
+
+// the environment's `require`, set by test/harness/patch-node-env.js
+// eslint-disable-next-line no-var
+declare var __REQUIRE_TYPESCRIPT__: (request: string) => RuntimeValue;
 
 declare namespace jest {
 	interface Matchers<R> {

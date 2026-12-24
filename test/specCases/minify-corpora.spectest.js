@@ -41,13 +41,23 @@ const SWC_SMALLER = {
 	...BY_DESIGN.SWC_SMALLER
 };
 
-/** @import { MinifyOptions } from "terser" */
+/** @import { CompressOptions, FormatOptions, MangleOptions, MinifyOptions, ParseOptions } from "terser" */
+/** @import { MinifyOptions as OxcMinifyOptions } from "oxc-minify" */
 /** @import { JavascriptProcessOptions } from "../../lib/javascript/syntax-parser.js" */
 /** @typedef {(code: string, options: MinifyOptions) => Promise<{ code?: string }> | { code?: string }} Minify */
 /** @typedef {{ code?: string, error?: string }} Outcome */
 /** @typedef {{ expected: string | Error | true, input: string, prepend: string, microtasks?: boolean, strict?: boolean }} Stdout */
-/** @typedef {{ name: string, input: string, module?: boolean, invalid?: boolean, own?: { compress: EXPECTED_ANY, mangle: EXPECTED_ANY, format: EXPECTED_OBJECT, parse: EXPECTED_OBJECT }, stdout?: Stdout, reminify?: boolean, rival?: { name: string, code: string } }} Source */
-/** @typedef {{ AST: EXPECTED_ANY, parse: EXPECTED_ANY, knows: (group: "compress" | "mangle", key: string) => boolean }} CaseReader */
+/** @typedef {{ compress?: CompressOptions | false, mangle?: MangleOptions | boolean, format?: FormatOptions, parse?: ParseOptions }} OwnOptions */
+/** @typedef {{ name: string, input: string, module?: boolean, invalid?: boolean, own?: OwnOptions, stdout?: Stdout, reminify?: boolean, rival?: { name: string, code: string } }} Source */
+/**
+ * A node of terser's own tree, its fields named as this file reads them.
+ * @typedef {{ value: string, segments: TerserNode[], name: string, print_to_string: (options: FormatOptions) => string, elements: TerserNode[], expression: TerserNode, args: TerserNode[], label: TerserNode, body: TerserNode & TerserNode[], start: { pos: number }, left: TerserNode, right: TerserNode, operator: string }} TerserNode
+ */
+/** @typedef {Record<"AST_Array" | "AST_Assign" | "AST_BlockStatement" | "AST_Boolean" | "AST_Call" | "AST_LabeledStatement" | "AST_SimpleStatement" | "AST_String" | "AST_TemplateString", new () => TerserNode & { TYPE: string }>} TerserClasses */
+/** @typedef {TerserClasses & Pick<CaseReader, "parse"> & Sandbox & { minify_sync: (code: string, options: MinifyOptions) => void }} TerserModule what one of the modules read exports */
+/** @typedef {{ run_code: (code: string, prepend: string) => string | Error, same_stdout: (expected: string | Error, actual: string | Error) => boolean }} Sandbox */
+/** @typedef {{ reminify: boolean, input?: string, options?: CompressOptions, mangle?: MangleOptions | boolean, beautify?: FormatOptions, format?: FormatOptions, parse?: ParseOptions, expect_stdout?: string | Error | boolean, node_version?: string, prepend_code?: string }} CompressCase */
+/** @typedef {{ AST: TerserClasses, parse: (code: string, options: ParseOptions & { filename?: string }) => TerserNode, knows: (group: "compress" | "mangle", key: string) => boolean }} CaseReader */
 /** @typedef {{ name: string, files: string[] }} Group */
 /** @typedef {{ name: string, submodule: string, directory: string, groups: () => Group[], read: (file: string, reader: CaseReader) => Source[], optionSets: string[], minimum: number, minimumOwn?: number, minimumRun?: number, minimumRival?: number, ownOptionsKnown?: boolean, ownDefaultsNamed?: boolean, withoutOxc?: boolean }} Corpus */
 /** @typedef {{ source: string, rival: string, ours: number, theirs: number, oursGzip: number, theirsGzip: number }} Lead */
@@ -75,12 +85,16 @@ const CLAIM_SIZE = 100;
  */
 const copy = (value) => {
 	if (Array.isArray(value)) {
-		return /** @type {T} */ (/** @type {unknown} */ (value.map(copy)));
+		return /** @type {T & T[keyof T][]} */ (value.map(copy));
 	}
 	if (value && typeof value === "object" && !(value instanceof RegExp)) {
-		/** @type {Record<string, unknown>} */
+		/** @type {Record<string, T[keyof T]>} */
 		const result = {};
-		for (const [key, inner] of Object.entries(value)) result[key] = copy(inner);
+		for (const [key, inner] of Object.entries(
+			/** @type {Record<string, T[keyof T]>} */ (value)
+		)) {
+			result[key] = copy(inner);
+		}
 		return /** @type {T} */ (result);
 	}
 	return value;
@@ -90,12 +104,12 @@ const copy = (value) => {
  * A case keeping function or class names prints them, so a set it is run under
  * keeps them too.
  * @param {Source["own"]} own the case's own options
- * @returns {{ keep_fnames?: boolean, keep_classnames?: boolean }} those it names
+ * @returns {Pick<MinifyOptions, "keep_fnames" | "keep_classnames">} those it names
  */
 const keptNames = (own) => {
 	const compress = own && own.compress;
 	if (!compress || typeof compress !== "object") return {};
-	/** @type {{ keep_fnames?: boolean, keep_classnames?: boolean }} */
+	/** @type {Pick<MinifyOptions, "keep_fnames" | "keep_classnames">} */
 	const names = {};
 	if (compress.keep_fnames !== undefined) {
 		names.keep_fnames = compress.keep_fnames;
@@ -113,23 +127,24 @@ const keptNames = (own) => {
  * @returns {MinifyOptions} the same, less the layout options
  */
 const withoutLayout = (options) => {
-	/** @type {Record<string, unknown>} */
 	const result = { ...options };
 	// `output` is terser's older name for `format`.
-	for (const key of ["format", "output"]) {
-		const given = /** @type {Record<string, unknown> | undefined} */ (
-			result[key]
-		);
+	for (const key of /** @type {const} */ (["format", "output"])) {
+		const given = result[key];
 		if (!given || typeof given !== "object") continue;
 		const format = { ...given };
 		for (const name of printer.IGNORED_FORMAT_OPTIONS) {
 			// terser reads its own snake_case spelling, which the printer aliases.
-			delete format[name];
-			delete format[name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)];
+			delete format[/** @type {keyof FormatOptions} */ (name)];
+			delete format[
+				/** @type {keyof FormatOptions} */ (
+					name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)
+				)
+			];
 		}
 		result[key] = format;
 	}
-	return /** @type {MinifyOptions} */ (result);
+	return result;
 };
 
 /**
@@ -218,8 +233,8 @@ const nodeSatisfies = (range) => {
 };
 
 /**
- * @param {EXPECTED_ANY} node a string or an array of strings in a terser case
- * @param {EXPECTED_ANY} AST terser's node classes
+ * @param {TerserNode} node a string or an array of strings in a terser case
+ * @param {TerserClasses} AST terser's node classes
  * @param {string} name the file, for the error
  * @returns {string} the text, array elements joined by lines
  */
@@ -227,9 +242,7 @@ const readStringList = (node, AST, name) => {
 	if (node instanceof AST.AST_String) return node.value;
 	if (node instanceof AST.AST_Array) {
 		return node.elements
-			.map((/** @type {EXPECTED_ANY} */ element) =>
-				readStringList(element, AST, name)
-			)
+			.map((element) => readStringList(element, AST, name))
 			.join("\n");
 	}
 	throw new Error(`Expected a string or an array of strings in ${name}`);
@@ -238,17 +251,28 @@ const readStringList = (node, AST, name) => {
 /**
  * A case's `expect_stdout`: `true` for whatever its input prints, an error it
  * throws, or the lines it prints.
- * @param {EXPECTED_ANY} node the value
- * @param {EXPECTED_ANY} AST terser's node classes
+ * @param {TerserNode} node the value
+ * @param {TerserClasses} AST terser's node classes
  * @param {string} name the file, for the error
  * @returns {string | Error | true} what the case expects
  */
 const readExpectedStdout = (node, AST, name) => {
-	if (node instanceof AST.AST_Boolean) return node.value;
+	if (node instanceof AST.AST_Boolean) {
+		return /** @type {string | true} */ (node.value);
+	}
 	if (node instanceof AST.AST_Call) {
-		return new /** @type {ErrorConstructor} */ (
-			/** @type {EXPECTED_ANY} */ (globalThis)[node.expression.name]
-		)(...node.args.map((/** @type {EXPECTED_ANY} */ arg) => arg.value));
+		const Errors = /** @type {{ [name: string]: ErrorConstructor }} */ ({
+			Error,
+			EvalError,
+			RangeError,
+			ReferenceError,
+			SyntaxError,
+			TypeError,
+			URIError
+		});
+		return new Errors[node.expression.name](
+			...node.args.map((arg) => arg.value)
+		);
 	}
 	return `${readStringList(node, AST, name)}\n`;
 };
@@ -306,7 +330,7 @@ const readCompressCases = (file, { AST, parse }) => {
 	const name = path.basename(file);
 	/**
 	 * @param {number} position where an option literal starts
-	 * @returns {EXPECTED_ANY} its value
+	 * @returns {string | OwnOptions[keyof OwnOptions]} its value
 	 */
 	const readValue = (position) => {
 		const expression = acorn.parseExpressionAt(text, position, {
@@ -339,7 +363,7 @@ const readCompressCases = (file, { AST, parse }) => {
 	const cases = [];
 	for (const statement of parse(text, { filename: name }).body) {
 		if (!(statement instanceof AST.AST_LabeledStatement)) continue;
-		/** @type {Record<string, EXPECTED_ANY>} */
+		/** @type {CompressCase & { [name: string]: string | Error | boolean | OwnOptions[keyof OwnOptions] }} */
 		const test = { reminify: true };
 		for (const node of statement.body.body) {
 			if (node instanceof AST.AST_LabeledStatement) {
@@ -352,7 +376,9 @@ const readCompressCases = (file, { AST, parse }) => {
 				} else if (label === "expect_stdout") {
 					test.expect_stdout = readExpectedStdout(body.body, AST, name);
 				} else if (label === "reminify") {
-					test.reminify = body.body.value;
+					test.reminify = /** @type {boolean} */ (
+						/** @type {string | boolean} */ (body.body.value)
+					);
 				} else if (label === "node_version" || label === "prepend_code") {
 					test[label] = readStringList(body.body, AST, name);
 				} else if (body.body instanceof AST.AST_TemplateString) {
@@ -433,15 +459,20 @@ const readTest262File = (file) => {
  * An options object with only the keys terser reads: swc's tests name a few of
  * their own, and terser refuses a whole object over one it does not know, which
  * would leave none of the test's other options run.
- * @param {EXPECTED_ANY} options as the test names them
+ * @template {CompressOptions | MangleOptions | boolean | undefined} T
+ * @param {T} options as the test names them
  * @param {"compress" | "mangle"} group which of terser's options they are
  * @param {CaseReader["knows"]} knows whether terser reads a key
- * @returns {EXPECTED_ANY} those it reads
+ * @returns {T} those it reads
  */
 const knownTo = (options, group, knows) =>
 	options && typeof options === "object"
-		? Object.fromEntries(
-				Object.entries(options).filter(([key]) => knows(group, key))
+		? /** @type {T & Record<string, T[keyof T]>} */ (
+				Object.fromEntries(
+					Object.entries(
+						/** @type {Record<string, T[keyof T]>} */ (options)
+					).filter(([key]) => knows(group, key))
+				)
 			)
 		: options;
 
@@ -484,7 +515,7 @@ const readSwcTest = (file, { knows }) => {
 	const input = fs.readFileSync(file, "utf8");
 	/**
 	 * @param {string} at a file
-	 * @returns {EXPECTED_ANY} its JSON, or undefined where there is none
+	 * @returns {(CompressOptions & MangleOptions & { topLevel?: boolean }) | undefined} its JSON, or undefined where there is none
 	 */
 	const readJson = (at) =>
 		fs.existsSync(at) ? JSON.parse(fs.readFileSync(at, "utf8")) : undefined;
@@ -668,9 +699,9 @@ const readSwcExecTests = (file, { knows }) => {
 		if (typeof input !== "string") {
 			throw new Error(`Unread source for ${call[1]} in ${name}`);
 		}
-		/** @type {EXPECTED_ANY} */
+		/** @type {CompressOptions | false} */
 		let compress = { defaults: true, toplevel: true };
-		/** @type {EXPECTED_ANY} */
+		/** @type {MangleOptions | boolean} */
 		let mangle = SWC_EXEC_MANGLE;
 		if (call[1] === "run_exec_test") {
 			compress = {
@@ -736,7 +767,7 @@ const readSwcMangleTests = (file, { knows }) => {
 		const props =
 			/props:\s*Some\(ManglePropertiesOptions\s*\{([\s\S]*?)\}\)/.exec(struct);
 		const outside = props ? struct.replace(props[0], "") : struct;
-		/** @type {Record<string, EXPECTED_ANY>} */
+		/** @type {MangleOptions & { [name: string]: boolean | string[] | MangleOptions["properties"] }} */
 		const mangle = {};
 		const topLevel = /top_level:\s*Some\((true|false)\)/.exec(outside);
 		if (topLevel) mangle.toplevel = topLevel[1] === "true";
@@ -1287,7 +1318,7 @@ const minify = (code, options) => {
 	return {
 		code: new JavascriptMinifier().process(code, {
 			.../** @type {JavascriptProcessOptions} */ (rest),
-			compress,
+			compress: /** @type {JavascriptProcessOptions["compress"]} */ (compress),
 			mangle:
 				rest.mangle === undefined || rest.mangle === null ? true : rest.mangle,
 			format: { ...rest.format, ...output },
@@ -1337,12 +1368,12 @@ const outcomeOfPasses = async (minifier, code, options) => {
 	return result;
 };
 
-/** @typedef {{ filename: string, input: string, options: EXPECTED_OBJECT }} OxcJob */
+/** @typedef {{ filename: string, input: string, options: OxcMinifyOptions }} OxcJob */
 
 /**
  * The options webpack's printer is given, as oxc spells them.
- * @param {MinifyOptions & { keep_fnames?: boolean, keep_classnames?: boolean }} options the options
- * @returns {{ filename: string, options: EXPECTED_OBJECT }} oxc's file name and options
+ * @param {MinifyOptions} options the options
+ * @returns {{ filename: string, options: OxcMinifyOptions }} oxc's file name and options
  */
 const oxcOptionsOf = (options) => {
 	const keepNames = {
@@ -1500,7 +1531,7 @@ describe("JavaScript minifier", () => {
 		`webpack-minify-corpora-${process.ppid}`
 	);
 
-	/** @type {{ reader?: CaseReader, sandbox?: { run_code: (code: string, prepend: string) => string | Error, same_stdout: (expected: string | Error, actual: string | Error) => boolean } }} */
+	/** @type {{ reader?: CaseReader, sandbox?: Sandbox }} */
 	const loaded = {};
 	/** @type {Lead[]} */
 	const leads = [];
@@ -1517,7 +1548,7 @@ describe("JavaScript minifier", () => {
 		const importModule = new Function("specifier", "return import(specifier)");
 		/**
 		 * @param {string} file a file in the reference checkout
-		 * @returns {Promise<EXPECTED_ANY>} the module
+		 * @returns {Promise<TerserModule>} the module
 		 */
 		const at = (file) =>
 			importModule(pathToFileURL(path.join(referenceDir, file)).href);
@@ -1554,7 +1585,7 @@ describe("JavaScript minifier", () => {
 		loaded.sandbox = await at("test/sandbox.js");
 		vm.runInNewContext = (code, context, options) =>
 			runInNewContext(code, context, {
-				...options,
+				.../** @type {import("vm").RunningCodeInNewContextOptions} */ (options),
 				timeout: RUN_TIMEOUT,
 				...(microtasks && { microtaskMode: "afterEvaluate" })
 			});
@@ -1639,10 +1670,10 @@ describe("JavaScript minifier", () => {
 				total.ours += ours;
 				total.theirs += theirs;
 			}
-			for (const [table, entries] of Object.entries(result.seen)) {
-				(seen[table] = seen[table] || []).push(
-					.../** @type {string[]} */ (entries)
-				);
+			for (const [table, entries] of Object.entries(
+				/** @type {Record<string, string[]>} */ (result.seen)
+			)) {
+				(seen[table] = seen[table] || []).push(...entries);
 			}
 		}
 		// Rewritten by every part, as a filter can leave a part with no test to run.
@@ -1927,7 +1958,7 @@ describe("JavaScript minifier", () => {
 									const ours = await outcomeOfPasses(
 										minify,
 										source.input,
-										optionsFor(source)
+										/** @type {MinifyOptions} */ (optionsFor(source))
 									);
 									// A case reading its source with a parser option webpack's
 									// parser has no counterpart for holds nothing of webpack's.
@@ -2099,7 +2130,7 @@ describe("JavaScript minifier", () => {
 											...plain,
 											ecma: oxcEcma,
 											compress: plain.compress && {
-												...plain.compress,
+												.../** @type {CompressOptions} */ (plain.compress),
 												ecma: oxcEcma
 											}
 										});

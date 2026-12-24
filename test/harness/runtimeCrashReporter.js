@@ -5,6 +5,10 @@ const fs = require("fs");
 // Bun's stderr is a non-blocking pipe: a sync write can throw EAGAIN when full.
 // Retry (1ms backoff) until flushed; Node/Deno's blocking fd 2 never hit this.
 const SLEEP = new Int32Array(new SharedArrayBuffer(4));
+/**
+ * @param {string} line what to write
+ * @returns {void}
+ */
 function writeStderrSync(line) {
 	const buf = Buffer.from(line);
 	let offset = 0;
@@ -12,7 +16,9 @@ function writeStderrSync(line) {
 		try {
 			offset += fs.writeSync(2, buf, offset);
 		} catch (err) {
-			if (err.code !== "EAGAIN") throw err;
+			if (/** @type {NodeJS.ErrnoException} */ (err).code !== "EAGAIN") {
+				throw err;
+			}
 			Atomics.wait(SLEEP, 0, 0, 1);
 		}
 	}

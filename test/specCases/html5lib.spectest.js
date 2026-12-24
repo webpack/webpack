@@ -45,6 +45,9 @@ const tokenizerDir = path.join(testsDir, "tokenizer");
 // are the optional XML-compatible serialization, which webpack does not
 // implement. It is keyed `xmlViolationTests`, so the loader finds none anyway.
 const SKIP_FILES = new Set(["xmlViolation.test"]);
+/** @typedef {NonNullable<Configuration["mode"]>} Mode */
+
+/** @type {Mode[]} */
 const MODES = ["development", "production"];
 // A graceful webpack error/warning on malformed input is fine; an internal
 // exception leaking through (parser/generator bug) is not.
@@ -52,8 +55,14 @@ const INTERNAL =
 	/TypeError|RangeError|Cannot read|is not a function|Maximum call stack|of undefined|of null/;
 const BATCH = 400;
 
+/** @import { Configuration, InputFileSystem, OutputFileSystem, Stats, StatsError } from "../../" */
+
+/**
+ * @param {string} s a double-escaped string
+ * @returns {string} it with every `\\uXXXX` read
+ */
 const unescape = (s) =>
-	s.replace(/\\u([0-9A-Fa-f]{4})/g, (_, h) =>
+	s.replace(/\\u([0-9A-Fa-f]{4})/g, (_, /** @type {string} */ h) =>
 		String.fromCharCode(Number.parseInt(h, 16))
 	);
 
@@ -119,7 +128,7 @@ const loadTokenizerCases = () => {
 /**
  * Compile a batch of inputs as separate HTML entries in one compilation.
  * @param {string[]} inputs HTML sources
- * @param {string} mode webpack mode
+ * @param {Mode} mode webpack mode
  * @returns {Promise<Map<number, string[]>>} internal-error messages keyed by entry index
  */
 const buildBatch = (inputs, mode) =>
@@ -141,8 +150,8 @@ const buildBatch = (inputs, mode) =>
 			experiments: { html: true },
 			module: { parser: { html: { sources: false } } }
 		});
-		compiler.inputFileSystem = mfs;
-		compiler.outputFileSystem = mfs;
+		compiler.inputFileSystem = /** @type {InputFileSystem} */ (mfs);
+		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (mfs);
 		compiler.run((err, stats) => {
 			/** @type {Map<number, string[]>} */
 			const internalByEntry = new Map();
@@ -151,8 +160,9 @@ const buildBatch = (inputs, mode) =>
 			 * @param {string} line message
 			 */
 			const add = (i, line) => {
-				if (!internalByEntry.has(i)) internalByEntry.set(i, []);
-				internalByEntry.get(i).push(line);
+				const lines = internalByEntry.get(i);
+				if (lines) lines.push(line);
+				else internalByEntry.set(i, [line]);
 			};
 			if (err) {
 				// Compiler-level throw can't be attributed to one entry; mark all.
@@ -161,8 +171,14 @@ const buildBatch = (inputs, mode) =>
 				resolve(internalByEntry);
 				return;
 			}
-			const json = stats.toJson({ errors: true, warnings: true });
-			for (const item of [...json.errors, ...json.warnings]) {
+			const json = /** @type {Stats} */ (stats).toJson({
+				errors: true,
+				warnings: true
+			});
+			for (const item of [
+				.../** @type {StatsError[]} */ (json.errors),
+				.../** @type {StatsError[]} */ (json.warnings)
+			]) {
 				if (!INTERNAL.test(item.message)) continue;
 				const line = item.message.split("\n", 1)[0].slice(0, 160);
 				const match = /c(\d+)\.html/.exec(item.moduleName || "");
@@ -194,6 +210,7 @@ describe("html5lib-tests webpack build", () => {
 		for (const mode of MODES) {
 			/** @type {Map<string, string[]>} */
 			const byId = new Map();
+			/** @type {{ id: string, input: string }[]} */
 			let pending = [];
 			const flush = async () => {
 				const inputs = Array.from(pending, (c) => c.input);
@@ -223,7 +240,10 @@ describe("html5lib-tests webpack build", () => {
 	for (const mode of MODES) {
 		for (const { id } of buildCases) {
 			it(`${id} (${mode})`, () => {
-				expect(internalByMode.get(mode).get(id)).toEqual([]);
+				const byId = /** @type {Map<string, string[]>} */ (
+					internalByMode.get(mode)
+				);
+				expect(byId.get(id)).toEqual([]);
 			});
 		}
 	}
@@ -256,12 +276,14 @@ const KNOWN_DIVERGENCES = new Set();
  * @returns {TreeCase[]} cases
  */
 const parseDat = (text) => {
+	/** @type {TreeCase[]} */
 	const cases = [];
 	const lines = text.split("\n");
 	let i = 0;
 	const n = lines.length;
 	const readSection = () => {
 		i++;
+		/** @type {string[]} */
 		const out = [];
 		while (i < n && !lines[i].startsWith("#")) {
 			out.push(lines[i]);
@@ -274,6 +296,7 @@ const parseDat = (text) => {
 			i++;
 			continue;
 		}
+		/** @type {TreeCase} */
 		const test = {
 			data: "",
 			document: null,
@@ -297,6 +320,7 @@ const parseDat = (text) => {
 				i++;
 			} else if (tag === "#document") {
 				i++;
+				/** @type {string[]} */
 				const doc = [];
 				while (i < n) {
 					if (
@@ -524,6 +548,7 @@ const runTokenizerCase = (input, context) => {
 			const name = replaceNull(
 				asciiLowerCase(source.slice(nameStart, nameEnd))
 			);
+			/** @type {Html5libToken} */
 			const token = ["StartTag", name, attributes || {}];
 			if (selfClosing) token.push(true);
 			tokens.push(token);
@@ -624,7 +649,7 @@ const coalesceCharacters = (output) => {
 			last !== undefined &&
 			last[0] === "Character"
 		) {
-			last[1] += token[1];
+			last[1] = `${last[1]}${token[1]}`;
 		} else {
 			result.push(token[0] === "Character" ? ["Character", token[1]] : token);
 		}

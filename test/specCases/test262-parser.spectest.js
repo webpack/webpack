@@ -16,6 +16,7 @@ const { isInPart } = require("../helpers/testParts");
 /** @typedef {{ file: string, webpack: string, acorn: string }} VerdictDifference */
 /** @typedef {{ ranges?: boolean, locations?: boolean, comments?: boolean }} Mode */
 /** @import { Program, Comment } from "acorn" */
+/** @import { AstValue } from "../../tooling/compare-js-tools.js" */
 /** @import { AcornComment } from "../helpers/javascriptParse.js" */
 /** @typedef {{ ast: EstreeProgram, comments: AcornComment[] }} ParseResult */
 /** @import { EcmaVersion } from "../../lib/javascript/syntax-parser.js" */
@@ -149,7 +150,7 @@ const compareFile = (file, mode, trees, verdicts) => {
 	if (tree) trees.push({ file: name, ...tree });
 	if (mode.comments !== true) return;
 	const commentDifference = firstDifference(
-		/** @type {ParseResult} */ (ours).comments,
+		/** @type {AstValue} */ (/** @type {ParseResult} */ (ours).comments),
 		comments,
 		"comments"
 	);
@@ -192,11 +193,7 @@ const compareTreeFile = (file, ecmaVersion, trees, verdicts) => {
 	let ourError;
 	try {
 		ours = /** @type {EstreeValue} */ (
-			/** @type {unknown} */ (
-				toEstreeObject(
-					parseProgram(code, 0, { ...options, importPhases: false })
-				)
-			)
+			toEstreeObject(parseProgram(code, 0, { ...options, importPhases: false }))
 		);
 	} catch (err) {
 		ourError = /** @type {Error} */ (err);

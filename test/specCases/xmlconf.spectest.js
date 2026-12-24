@@ -191,7 +191,7 @@ const print = (source, mode) =>
 	/** @type {{ code: string }} */ (
 		new SourceProcessor()
 			.use(compressionPlugin)
-			.process(source, { xml: true, minimize: true, mode })
+			.process(source, { xml: true, mode })
 	).code;
 
 /** @type {ConformanceTest[]} */

@@ -4,7 +4,17 @@ const vm = require("vm");
 const { toMatchSnapshot } = require("jest-snapshot");
 const { getActiveSnapshotState } = require("./snapshot");
 
+/** @import { Context as SnapshotContext } from "jest-snapshot" */
+/** @typedef {jest.MatcherContext} MatcherContext */
+
 expect.extend({
+	/**
+	 * @template T
+	 * @this {MatcherContext}
+	 * @param {T} received the value
+	 * @param {string} expected its type's name
+	 * @returns {jest.CustomMatcherResult} the result
+	 */
 	toBeTypeOf(received, expected) {
 		const objType = typeof received;
 		const pass = objType === expected;
@@ -25,6 +35,13 @@ expect.extend({
 
 		return { message, pass };
 	},
+	/**
+	 * @template T
+	 * @this {MatcherContext}
+	 * @param {T} received the value
+	 * @param {string} expected its end
+	 * @returns {jest.CustomMatcherResult} the result
+	 */
 	toEndWith(received, expected) {
 		const pass = typeof received === "string" && received.endsWith(expected);
 
@@ -44,16 +61,29 @@ expect.extend({
 
 		return { message, pass };
 	},
+	/**
+	 * @this {MatcherContext}
+	 * @param {Parameters<typeof toMatchSnapshot>} args the value and its hints
+	 * @returns {jest.CustomMatcherResult} the result
+	 */
 	toMatchSnapshot(...args) {
 		const snapshotState = getActiveSnapshotState();
 
 		if (!snapshotState) {
-			return toMatchSnapshot.apply(this, args);
+			return /** @type {jest.CustomMatcherResult} */ (
+				toMatchSnapshot.apply(
+					/** @type {MatcherContext & SnapshotContext} */ (this),
+					args
+				)
+			);
 		}
 
+		/** @type {SnapshotContext} */
 		const snapshotContext = Object.create(this);
 		snapshotContext.snapshotState = snapshotState;
-		return toMatchSnapshot.apply(snapshotContext, args);
+		return /** @type {jest.CustomMatcherResult} */ (
+			toMatchSnapshot.apply(snapshotContext, args)
+		);
 	}
 });
 
@@ -87,6 +117,14 @@ if (process.env.ALTERNATIVE_SORT) {
 
 // Setup debugging info for tests
 if (process.env.DEBUG_INFO) {
+	/** @typedef {(error?: string | Error) => void} Done */
+	/** @typedef {(done?: Done) => Promise<void> | void} TestBody */
+	/** @typedef {(name: string, fn: TestBody, timeout?: number) => void} DefineTest */
+
+	/**
+	 * @param {DefineTest} it defines a test
+	 * @returns {DefineTest} it, logging each test's start and end
+	 */
 	const addDebugInfo = (it) => (name, fn, timeout) => {
 		if (fn.length === 0) {
 			it(
@@ -118,7 +156,7 @@ if (process.env.DEBUG_INFO) {
 		} else {
 			it(
 				name,
-				(done) => {
+				(/** @type {Done=} */ done) => {
 					process.stdout.write(`START2 ${name}\n`);
 					return fn((err) => {
 						if (err) {
@@ -126,7 +164,7 @@ if (process.env.DEBUG_INFO) {
 						} else {
 							process.stdout.write(`DONE OK ${name}\n`);
 						}
-						return done(err);
+						return /** @type {Done} */ (done)(err);
 					});
 				},
 				timeout
@@ -135,7 +173,7 @@ if (process.env.DEBUG_INFO) {
 	};
 
 	// eslint-disable-next-line no-global-assign
-	it = addDebugInfo(it);
+	it = /** @type {jest.It} */ (addDebugInfo(/** @type {DefineTest} */ (it)));
 }
 
 // parsing/asm-js holds "use asm" functions that are not valid asm.js on
@@ -153,6 +191,12 @@ const realProcess = vm.runInThisContext("process");
 const originalEmitWarning = realProcess.emitWarning;
 // this file runs once per test file, while the process outlives them
 if (!originalEmitWarning.skipsKnownWarnings) {
+	/**
+	 * @this {NodeJS.Process}
+	 * @param {string | Error} warning the warning
+	 * @param {(string | { type?: string } | undefined)[]} args its type, code and constructor
+	 * @returns {void}
+	 */
 	realProcess.emitWarning = function emitWarning(warning, ...args) {
 		const type =
 			typeof args[0] === "string" ? args[0] : args[0] && args[0].type;

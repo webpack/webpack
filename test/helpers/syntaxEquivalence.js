@@ -45,6 +45,7 @@ const RENDER_WIDTHS = [360, 1400];
 
 // Every option off by default, with a target current engines meet. What each
 // rewrites on purpose is set aside where it would read as a difference.
+/** @type {CssProcessOptions} */
 const CSS_OPT_INS = {
 	convertLengthUnits: true,
 	convertApproximateColors: true,
@@ -61,6 +62,7 @@ const CSS_OPT_IN_RELAX = [
 ];
 
 // The same for HTML; `removeImpliedTags` has variants of its own.
+/** @type {HtmlProcessOptions} */
 const HTML_OPT_INS = {
 	collapseWhitespace: "conservative",
 	mergeStyles: true,
@@ -232,6 +234,8 @@ const benchmarkDocuments = (minify) => {
  * @typedef {string | number | boolean | null | undefined | DOMTokenList | CSSStyleDeclaration | Element | ((event: Event) => void)} ReflectedValue
  */
 /** @typedef {Element & Record<string, ReflectedValue>} ReflectingElement */
+/** @import { CssProcessOptions } from "../../lib/css/syntax-parser.js" */
+/** @import { HtmlProcessOptions } from "../../lib/html/syntax-parser.js" */
 /** @typedef {typeof window & { __eq: PageHelpers }} HelpedWindow */
 
 /**

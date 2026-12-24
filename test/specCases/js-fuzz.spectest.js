@@ -30,9 +30,19 @@ const { isInPart } = require("../helpers/testParts");
 /** @typedef {(code: string, options: MinifyOptions) => Promise<{ code: string, map: string | undefined }>} Minify */
 /** @import { FuzzReport } from "../helpers/fuzzFindings.js" */
 /** @import { Program } from "../helpers/jsFuzzProgram.js" */
-/** @import { Program as AcornProgram, Comment as AcornComment, Options } from "acorn" */
+/** @import { Program as AcornProgram, Comment, Options } from "acorn" */
 /** @import { Program as EstreeProgram } from "estree" */
-/** @typedef {Record<string, EXPECTED_ANY>} MinifyOptions */
+/** @import { AstValue } from "../../tooling/compare-js-tools.js" */
+/** @import { JavascriptProcessOptions } from "../../lib/javascript/syntax-parser.js" */
+/** @import { AcornComment } from "../helpers/javascriptParse.js" */
+/** @typedef {Exclude<NonNullable<JavascriptProcessOptions["compress"]>, boolean>} CompressOptions */
+/** @typedef {JavascriptProcessOptions & { module?: boolean, sourceMap?: boolean }} MinifyOptions */
+/** @typedef {NonNullable<JavascriptProcessOptions["format"]>} FormatOptions */
+
+/**
+ * A node of either parser's tree, its fields named as this file reads them.
+ * @typedef {{ type: string, name: string, kind: string, value: string & { cooked: string }, computed?: boolean, optional?: boolean, body: TreeNode & TreeNode[], expressions: TreeNode[], quasis: TreeNode[], arguments: TreeNode[], key: TreeNode, callee: TreeNode, id: TreeNode | null, argument: TreeNode | null, declaration: TreeNode }} TreeNode
+ */
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const PROGRAMS_PER_SEED = countFrom("JS_FUZZ_PROGRAMS", 50);
@@ -102,6 +112,7 @@ const OPTION_SETS = [
 // The compress options a program must print the same under, on or off; the
 // unsafe ones, `keep_fargs`, `pure_getters` and `pure_new` change by contract
 // what these programs observe.
+/** @type {(keyof CompressOptions)[]} */
 const COMPRESS_FLAGS = [
 	"arrows",
 	"booleans",
@@ -133,7 +144,7 @@ const COMPRESS_FLAGS = [
 ];
 
 // The format options and the values each is tried with.
-/** @type {[string, unknown[]][]} */
+/** @type {[keyof FormatOptions, (string | number | boolean)[]][]} */
 const FORMAT_CHOICES = [
 	["ascii_only", [true, false]],
 	["beautify", [true, false]],
@@ -164,7 +175,7 @@ const randomOptions = (random) => {
 	 * @returns {T} one of them
 	 */
 	const pick = (list) => list[Math.floor(random() * list.length)];
-	/** @type {MinifyOptions} */
+	/** @type {{ [name: string]: boolean | number }} */
 	const compress = {};
 	for (const name of COMPRESS_FLAGS) {
 		if (random() < 0.3) compress[name] = random() < 0.5;
@@ -175,13 +186,14 @@ const randomOptions = (random) => {
 	if (random() < 0.2) compress.pure_conversions = false;
 	if (random() < 0.2) compress.sequences = pick([true, false, 3]);
 	if (random() < 0.2) compress.drop_debugger = pick([true, false]);
-	/** @type {MinifyOptions} */
+	/** @type {{ [name: string]: string | number | boolean }} */
 	const format = {};
 	for (const [name, values] of FORMAT_CHOICES) {
 		if (random() < 0.3) format[name] = pick(values);
 	}
 	return {
-		compress: random() < 0.1 ? false : compress,
+		compress:
+			random() < 0.1 ? false : /** @type {CompressOptions} */ (compress),
 		mangle: pick([
 			false,
 			true,
@@ -189,7 +201,7 @@ const randomOptions = (random) => {
 			{ toplevel: true },
 			{ keep_classnames: true }
 		]),
-		format,
+		format: /** @type {FormatOptions} */ (format),
 		toplevel: random() < 0.5,
 		keep_classnames: random() < 0.2,
 		keep_fnames: random() < 0.2,
@@ -354,7 +366,7 @@ const sourceMapMisfit = (code, source, map, named = true) => {
 
 /**
  * A module's exports, by name, with what each holds at the end.
- * @param {Record<string, unknown>} namespace the module's namespace
+ * @param {Record<string, AstValue>} namespace the module's namespace
  * @returns {string} them, one `name:value` per export
  */
 const showExports = (namespace) =>
@@ -368,7 +380,7 @@ const showExports = (namespace) =>
 			}
 			const type = typeof value;
 			if (type === "function") return `${name}:[function]`;
-			if (type === "object" && value !== null) {
+			if (typeof value === "object" && value !== null) {
 				return `${name}:{${Object.keys(value).join(",")}}`;
 			}
 			return `${name}:${
@@ -427,7 +439,11 @@ const run = async (code, isModule, functionText = "[function]") => {
 			} finally {
 				// What it exports, by name: what the minifier must keep.
 				if (evaluated.status !== "unlinked" && evaluated.status !== "linking") {
-					lines.push(`exports ${showExports(evaluated.namespace)}`);
+					lines.push(
+						`exports ${showExports(
+							/** @type {Record<string, AstValue>} */ (evaluated.namespace)
+						)}`
+					);
 				}
 			}
 		} else {
@@ -447,9 +463,11 @@ const run = async (code, isModule, functionText = "[function]") => {
 			}>`
 		);
 	}
-	await new Promise((resolve) => {
-		setImmediate(resolve);
-	});
+	await /** @type {Promise<void>} */ (
+		new Promise((resolve) => {
+			setImmediate(resolve);
+		})
+	);
 	return lines.join("\n");
 };
 
@@ -495,9 +513,9 @@ const BRACED_BODIES = new Set([
  * A tree with what printing may respell taken out: positions, a literal's or an
  * untagged template's spelling, a key's quotes, nested sequences' commas and
  * empty statements.
- * @param {unknown} node a node or value
+ * @param {AstValue} node a node or value
  * @param {boolean=} tagged whether a template's raw text is observable here
- * @returns {unknown} it, normalized
+ * @returns {AstValue} it, normalized
  */
 const normalize = (node, tagged) => {
 	if (Array.isArray(node)) {
@@ -505,44 +523,43 @@ const normalize = (node, tagged) => {
 		// prints as nothing.
 		return node
 
-			.filter((item) => item === null || item.type !== "EmptyStatement")
+			.filter(
+				(item) =>
+					item === null ||
+					/** @type {TreeNode} */ (item).type !== "EmptyStatement"
+			)
 			.map((item) => normalize(item));
 	}
 	if (node === null || typeof node !== "object") return node;
-	const source = /** @type {Record<string, EXPECTED_ANY>} */ (node);
+	const source = /** @type {TreeNode} */ (node);
 	if (source.type === "SequenceExpression") {
 		return {
 			type: source.type,
-			expressions: source.expressions.flatMap(
-				(/** @type {EXPECTED_ANY} */ item) => {
-					const one = /** @type {Record<string, EXPECTED_ANY>} */ (
-						normalize(item)
-					);
-					return one.type === "SequenceExpression" ? one.expressions : [one];
-				}
-			)
+			expressions: source.expressions.flatMap((item) => {
+				const one = /** @type {TreeNode} */ (normalize(item));
+				return one.type === "SequenceExpression" ? one.expressions : [one];
+			})
 		};
 	}
-	/** @type {Record<string, unknown>} */
+	/** @type {Record<string, AstValue>} */
 	const out = {};
 	for (const key of Object.keys(source)) {
 		if (key === "start" || key === "end" || key === "range" || key === "loc") {
 			continue;
 		}
 		// A block of one statement a loop or `if` runs prints with or without braces.
+		const value = source[/** @type {"body"} */ (key)];
 		if (
 			BRACED_BODIES.has(source.type) &&
 			(key === "body" || key === "consequent" || key === "alternate") &&
-			source[key] !== null &&
-			source[key].type === "BlockStatement" &&
-			source[key].body.length === 1 &&
-			!/^(?:FunctionDeclaration|ClassDeclaration)$/.test(
-				source[key].body[0].type
-			) &&
-			(source[key].body[0].type !== "VariableDeclaration" ||
-				source[key].body[0].kind === "var")
+			value !== null &&
+			value.type === "BlockStatement" &&
+			value.body.length === 1 &&
+			!/^(?:FunctionDeclaration|ClassDeclaration)$/.test(value.body[0].type) &&
+			(value.body[0].type !== "VariableDeclaration" ||
+				value.body[0].kind === "var")
 		) {
-			out[key] = normalize(source[key].body[0]);
+			out[key] = normalize(value.body[0]);
 			continue;
 		}
 		if (key === "raw" && source.type === "Literal") continue;
@@ -552,11 +569,9 @@ const normalize = (node, tagged) => {
 		}
 		out[key] =
 			source.type === "TemplateLiteral" && key === "quasis"
-				? source.quasis.map((/** @type {EXPECTED_ANY} */ quasi) =>
-						normalize(quasi, tagged)
-					)
+				? source.quasis.map((quasi) => normalize(quasi, tagged))
 				: normalize(
-						source[key],
+						value,
 						source.type === "TaggedTemplateExpression" && key === "quasi"
 					);
 	}
@@ -591,9 +606,7 @@ const normalize = (node, tagged) => {
 			source.declaration.type === "ClassExpression") &&
 		source.declaration.id === null
 	) {
-		const declaration = /** @type {Record<string, unknown>} */ (
-			out.declaration
-		);
+		const declaration = /** @type {TreeNode} */ (out.declaration);
 		declaration.type = source.declaration.type.replace(
 			"Expression",
 			"Declaration"
@@ -602,13 +615,6 @@ const normalize = (node, tagged) => {
 	return out;
 };
 
-/**
- * A source's tokens, without the line breaks and comments printing a second
- * time may move; read by parsing, which tells a regular expression from `/`.
- * @param {string} code the source
- * @param {boolean} isModule whether it is a module
- * @returns {string} its tokens, one per line
- */
 /**
  * Compressed as it prints, an output may keep parentheses or leave out braces
  * a plain print writes, so it is held to reading back as the same program.
@@ -627,6 +633,13 @@ const readsBackTheSame = (code, reprinted, isModule) => {
 	);
 };
 
+/**
+ * A source's tokens, without the line breaks and comments printing a second
+ * time may move; read by parsing, which tells a regular expression from `/`.
+ * @param {string} code the source
+ * @param {boolean} isModule whether it is a module
+ * @returns {string} its tokens, one per line
+ */
 const tokensOf = (code, isModule) => {
 	/** @type {string[]} */
 	const tokens = [];
@@ -683,32 +696,37 @@ const parserDifference = (code, isModule) => {
  * @returns {string | undefined} the disagreement
  */
 const eagerParserDifference = (code, isModule) => {
+	/** @type {Pick<Options, "ecmaVersion" | "ranges" | "locations"> & { sourceType: "module" | "script" }} */
 	const options = {
 		sourceType: isModule ? "module" : "script",
 		ecmaVersion: "latest",
 		ranges: true,
 		locations: true
 	};
-	/** @type {unknown[]} */
-	const ourComments = [];
 	/** @type {AcornComment[]} */
+	const ourComments = [];
+	/** @type {Comment[]} */
 	const theirComments = [];
 	let ours;
 	try {
 		ours = estree(code, {
 			...options,
-			onComment: /** @type {EXPECTED_ANY} */ (ourComments)
+			onComment: ourComments
 		});
 	} catch (err) {
 		return `rejects it with locations: ${/** @type {Error} */ (err).message}`;
 	}
 	const theirs = acorn.parse(code, {
-		.../** @type {Options} */ (options),
+		...options,
 		onComment: theirComments
 	});
 	const difference =
 		firstDifference(ours, theirs, "program") ||
-		firstDifference(ourComments, theirComments, "comments");
+		firstDifference(
+			/** @type {AstValue} */ (ourComments),
+			theirComments,
+			"comments"
+		);
 	return difference
 		? `differs from acorn with locations at ${difference.at}: ${difference.ours} vs ${difference.acorn}`
 		: undefined;
@@ -721,17 +739,14 @@ const eagerParserDifference = (code, isModule) => {
  * @type {Minify}
  */
 const minify = async (code, { sourceMap, ...options }) => {
-	const result =
-		/** @type {{ code: string, map: EXPECTED_OBJECT | undefined }} */ (
-			new JavascriptMinifier().process(code, {
-				mode: "minify",
-				compress: {},
-				mangle: true,
-				...options,
-				sourceType: options.module ? "module" : "script",
-				...(sourceMap && { source: "0", content: code })
-			})
-		);
+	const result = new JavascriptMinifier().process(code, {
+		mode: "minify",
+		compress: {},
+		mangle: true,
+		...options,
+		sourceType: options.module ? "module" : "script",
+		...(sourceMap && { source: "0", content: code })
+	});
 	return { code: result.code, map: result.map && JSON.stringify(result.map) };
 };
 
@@ -754,7 +769,7 @@ const checkProgram = async ({ code: source, module: isModule }, optionSets) => {
 
 	/**
 	 * @param {string} code a source
-	 * @param {EXPECTED_OBJECT} options the minifier's options
+	 * @param {MinifyOptions} options the minifier's options
 	 * @returns {Promise<string>} what the minifier writes
 	 */
 	const write = async (code, options) =>
@@ -879,7 +894,7 @@ const checkProgram = async ({ code: source, module: isModule }, optionSets) => {
 
 /**
  * Why a regular expression literal is refused, or undefined where it is read.
- * @param {(code: string) => unknown} read a parser
+ * @param {(code: string) => EstreeProgram | AcornProgram} read a parser
  * @param {string} code the literal, as a script
  * @returns {string | undefined} the error's message
  */
@@ -919,7 +934,7 @@ const requiredSpecifiers = (code) => {
 	/** @type {Set<string>} */
 	const found = new Set();
 	/**
-	 * @param {unknown} node a node or value
+	 * @param {AstValue} node a node or value
 	 * @returns {void}
 	 */
 	const walk = (node) => {
@@ -928,7 +943,7 @@ const requiredSpecifiers = (code) => {
 			return;
 		}
 		if (node === null || typeof node !== "object") return;
-		const current = /** @type {Record<string, EXPECTED_ANY>} */ (node);
+		const current = /** @type {TreeNode} */ (node);
 		if (
 			current.type === "CallExpression" &&
 			!current.optional &&
@@ -940,7 +955,7 @@ const requiredSpecifiers = (code) => {
 		) {
 			found.add(current.arguments[0].value);
 		}
-		for (const key of Object.keys(current)) walk(current[key]);
+		for (const value of Object.values(current)) walk(value);
 	};
 	walk(parseAcorn(code, false, false));
 	return [...found].sort();

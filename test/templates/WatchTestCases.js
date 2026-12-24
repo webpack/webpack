@@ -432,8 +432,9 @@ const describeCases = (config) => {
 							const withStepBuilds = (it) => (name, fn, timeout) => {
 								if (!fn) return it(name, fn, timeout);
 								/**
-								 * @param {ThrownValue} error a failure of the test
-								 * @returns {ThrownValue} the failure, now naming the step's builds
+								 * @template T
+								 * @param {T} error a failure of the test
+								 * @returns {T} the failure, now naming the step's builds
 								 */
 								const annotate = (error) => {
 									if (watchBuilds) watchBuilds.annotate(error);
@@ -448,7 +449,7 @@ const describeCases = (config) => {
 										(done) => {
 											/** @type {jest.DoneCallback} */
 											const annotatedDone = Object.assign(
-												(/** @type {ThrownValue} */ error) =>
+												(/** @type {Parameters<jest.DoneCallback["fail"]>[0]} */ error) =>
 													error ? done(annotate(error)) : done(),
 												{ fail: done.fail }
 											);
@@ -605,6 +606,20 @@ const describeCases = (config) => {
 									}
 									retouchUnseenChanges(compilers, retries - 1);
 								}, RETOUCH_DELAY);
+							};
+
+							/**
+							 * Whether a watcher still holds a change it has not reported, which the
+							 * next step would take for its own and build before that one arrives.
+							 * @param {NonNullable<Compiler["watching"]>} watching a watching
+							 * @returns {boolean} true when a build of the last step's files is due
+							 */
+							const hasPendingChanges = ({ watcher }) => {
+								if (!watcher || !watcher.getInfo) return false;
+								const { changes, removals } = watcher.getInfo();
+								return Boolean(
+									(changes && changes.size) || (removals && removals.size)
+								);
 							};
 
 							/**
@@ -1090,7 +1105,12 @@ const describeCases = (config) => {
 																	// a late event of the last step can start a build of its files, whose
 																	// hooks would already see the new step: write it once that build ended
 																	if (
-																		suspended.some((watching) => watching.running || watching.invalid)
+																		suspended.some(
+																			(watching) =>
+																				watching.running ||
+																				watching.invalid ||
+																				hasPendingChanges(watching)
+																		)
 																	) {
 																		timer = setTimeout(writeStep, RECEIVE_INTERVAL);
 																		return;

@@ -117,4 +117,31 @@ describe("type-coverage-ignore", () => {
 			).malformed
 		).toEqual([1, 2, 3, 4]);
 	});
+
+	it("reads no comment in a quoted string of several lines", () => {
+		const source = [
+			'const text = "\\',
+			"// types-coverage-ignore any: example\\",
+			"// types-coverage-ignore nothing\\",
+			'";'
+		].join("\n");
+		expect(findIgnores(source, [[1, 4]])).toEqual({
+			ignores: [],
+			malformed: []
+		});
+	});
+
+	it("reads a comment after one ending in a backslash", () => {
+		for (const before of [
+			"// a path ends in \\",
+			"const example = 1; // a path ends in \\"
+		]) {
+			expect(
+				run(
+					[before, "// types-coverage-ignore any: a reason", "code"],
+					[{ line: 3, kind: "any" }]
+				)
+			).toEqual({ kept: [], unused: [], malformed: [] });
+		}
+	});
 });
