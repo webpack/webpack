@@ -67,7 +67,7 @@ export function f(){let outer=read();sink(outer,outer);{let inner=read();sink(in
 ## prints {"mode":"minify","compress":{},"mangle":{},"visit":{"types":["CallExpression"],"exit":true,"at":[{"type":"CallExpression","nth":5,"do":"replaceWith","args":[{"node":"arguments:0"},{"node":"ancestor:1 body:2 body:2 expression arguments:0"}]}]}}: code
 
 ```
-export function f(){let e=read();sink(e,e);{let n=read();sink(n,n),mark(e)}last()}
+export function f(){let outer=read();sink(outer,outer);{let inner=read();sink(inner,inner),mark(outer)}last()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"visit":{"types":["CallExpression"],"exit":true,"at":[{"type":"CallExpression","nth":5,"do":"replaceWith","args":[{"node":"arguments:0"},{"node":"ancestor:1 body:2 body:2 expression arguments:0"}]}]}}: visits
@@ -90,7 +90,7 @@ CallExpression[130,141] !replaceWith
 ## prints {"mode":"minify","mangle":{},"visit":{"types":["CallExpression"],"exit":true,"at":[{"type":"CallExpression","nth":5,"do":"replaceWith","args":[{"node":"arguments:0"},{"node":"ancestor:1 body:2 body:2 expression arguments:0"}]}]}}: code
 
 ```
-export function f(){let e=read();sink(e,e);{let n=read();sink(n,n),mark(e)}last()}
+export function f(){let outer=read();sink(outer,outer);{let inner=read();sink(inner,inner),mark(outer)}last()}
 ```
 
 ## prints {"mode":"minify","mangle":{},"visit":{"types":["CallExpression"],"exit":true,"at":[{"type":"CallExpression","nth":5,"do":"replaceWith","args":[{"node":"arguments:0"},{"node":"ancestor:1 body:2 body:2 expression arguments:0"}]}]}}: visits
@@ -113,7 +113,7 @@ CallExpression[130,141] !replaceWith
 ## prints {"mode":"minify","compress":{},"mangle":{},"visit":{"types":["CallExpression"],"exit":true,"at":[{"type":"CallExpression","nth":5,"do":"insert","args":["before",{"node":"arguments:0"},{"node":"ancestor:1 body:2 body:2 expression arguments:0"}]}]}}: code
 
 ```
-export function f(){let e=read();sink(e,e);{let n=read();sink(n,n),mark(e,n)}last()}
+export function f(){let outer=read();sink(outer,outer);{let e=read();sink(e,e),mark(outer,e)}last()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"visit":{"types":["CallExpression"],"exit":true,"at":[{"type":"CallExpression","nth":5,"do":"insert","args":["before",{"node":"arguments:0"},{"node":"ancestor:1 body:2 body:2 expression arguments:0"}]}]}}: visits

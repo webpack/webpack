@@ -586,6 +586,101 @@ describe("SourceProcessor async visitors", () => {
 		);
 	});
 
+	describe("JavaScript edits before a compressing print", () => {
+		const { SourceProcessor, compressionPlugin, manglePlugin, parser } =
+			webpack.javascript.syntax;
+		const { NodeType } = parser;
+		/** @typedef {{ [source: string]: string | null }} Edits by a statement's source, the text put in its place, null to take it out */
+		/** @type {{ name: string, edits: Edits, printed: string }[]} */
+		const RUNS = [
+			{
+				name: "java-script-node-path-edits-names-edits-add-while-compressing",
+				edits: {
+					"DEAD;": "var dead = mark(0);",
+					"READS;": "mark(unread, first);",
+					"WRITES;": "counted = 4; mark(counted);",
+					"DECLARES;": "let e = mark(1); mark(e);",
+					"LOOPS;": null
+				},
+				printed:
+					"if(0){var dead;mark(1)}function r(first){var counted=1,unread=2;mark(unread,first),counted=4,mark(counted);let e=mark(1);return mark(e),3+first}mark(r(5)),mark(r(6));"
+			},
+			{
+				name: "java-script-node-path-edits-names-edits-take-out-while-compressing",
+				edits: { "TAKEN;": "mark(alias);", "var other = 3;": null },
+				printed:
+					"function a(){var a=1,alias=a;mark(alias),mark(alias),mark(a=next()),mark(a),mark(other)}a();a();"
+			}
+		];
+		/** @type {import("../../lib/javascript/syntax-printer").MinifyOptions & { mode: "minify", sourceType: "script" }} */
+		const options = {
+			mode: "minify",
+			sourceType: "script",
+			compress: { toplevel: true },
+			mangle: { toplevel: true }
+		};
+		const create = () =>
+			new SourceProcessor().use([compressionPlugin, manglePlugin]);
+		/**
+		 * @param {{ source: () => string, remove: () => void, replaceWith: (text: string) => number[] }} path a statement's
+		 * @param {Edits} edits what is put in the statements' place
+		 * @returns {void}
+		 */
+		const edit = (path, edits) => {
+			const text = edits[path.source()];
+			if (text === null) path.remove();
+			else if (text !== undefined) path.replaceWith(text);
+		};
+		/**
+		 * @param {{ name: string, edits: Edits }} run a fixture and its edits
+		 * @param {() => void=} meanwhile what runs while each visitor waits
+		 * @returns {Promise<string>} what an async visitor making them prints
+		 */
+		const printAsync = async ({ name, edits }, meanwhile) => {
+			const { code } = await create()
+				.use([NodeType.ExpressionStatement, NodeType.VariableDeclaration], {
+					enter: async (path) => {
+						await later();
+						if (meanwhile !== undefined) meanwhile();
+						edit(path, edits);
+						await later();
+					}
+				})
+				.processAsync(fixture("javascript", name), options);
+			return code;
+		};
+
+		it("keeps the variables an async visitor's edits reach", async () => {
+			for (const run of RUNS) {
+				expect(await printAsync(run)).toBe(run.printed);
+			}
+		});
+
+		it("keeps each run's own while two overlap and others print between", async () => {
+			const source = fixture("javascript", RUNS[1].name);
+			/**
+			 * @returns {void}
+			 */
+			const printBetween = () => {
+				const { code } = create()
+					.use([NodeType.ExpressionStatement, NodeType.VariableDeclaration], {
+						enter: (path) => edit(path, RUNS[1].edits)
+					})
+					.process(source, options);
+				expect(code).toBe(RUNS[1].printed);
+			};
+			const printed = await Promise.all([
+				...RUNS.map((run) => printAsync(run)),
+				printAsync(RUNS[0], printBetween)
+			]);
+			expect(printed).toEqual([
+				RUNS[0].printed,
+				RUNS[1].printed,
+				RUNS[0].printed
+			]);
+		});
+	});
+
 	it("visits a CSS block's contents, its comments and what the input left open", async () => {
 		const { NodeType } = syntaxOf("css");
 		const all = Object.values(NodeType);
