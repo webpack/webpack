@@ -375,7 +375,7 @@ A run with `--coverage` instruments `lib/`, `hot/` and `tooling/` with `test/har
 
 ### Suites that drive a real browser
 
-`unitCases/ProfilingPlugin.unittest.js`, `unitCases/{css,html,xml}/behavior.unittest.js`,
+`unitCases/ProfilingPlugin.unittest.js`, `unitCases/harness/behavior-{css,html,xml}.unittest.js`,
 `unitCases/{css,html,xml,markdown}/invariants.unittest.js` (on a fixture marking `"behavior": true`),
 `specCases/syntaxEquivalence.spectest.js` and `WebpackDevServer.longtest.js`
 launch a browser through `test/helpers/launchBrowser.js`,

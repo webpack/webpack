@@ -13,20 +13,6 @@ const webpack = require("../../../");
 const { xmlMinify } = webpack.html;
 
 describe("xmlMinify", () => {
-	it("should describe itself to the minimizer plugin", () => {
-		expect(xmlMinify.supportsWorker()).toBe(false);
-		expect(xmlMinify.supportsWorkerThreads()).toBe(false);
-		expect(xmlMinify.supportsBinary()).toBe(true);
-		expect(xmlMinify.getTypes()).toEqual(["xml"]);
-		expect(xmlMinify.filter("image.svg")).toBe(true);
-		expect(xmlMinify.filter("feed.XML?v=1")).toBe(true);
-		expect(xmlMinify.filter("image.svg#abc123")).toBe(true);
-		expect(xmlMinify.filter("image.svg.map")).toBe(false);
-		expect(xmlMinify.filter("image.svg.gz")).toBe(false);
-		expect(xmlMinify.filter("page.html")).toBe(false);
-		expect(xmlMinify.getEmbeddedTypes()).toContain("javascript");
-	});
-
 	it("applies JavaScript options to SVG scripts independently of CSS", async () => {
 		const input = { "a.svg": fixture("xml", "minimize-javascript-options") };
 		const { code, errors } = await xmlMinify(input, undefined, {

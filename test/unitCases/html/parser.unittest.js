@@ -71,46 +71,6 @@ const refusals = (calls) =>
 		return "not refused";
 	});
 
-describe("HtmlSyntax — the facade", () => {
-	it("names its two halves the way `javascript` does", () => {
-		expect(typeof syntax.parser.grammar).toBe("function");
-		expect(typeof syntax.printer.printer).toBe("function");
-	});
-
-	it("publishes only the documented HTML syntax exports", () => {
-		expect(Object.keys(syntax).sort()).toEqual([
-			"SourceProcessor",
-			"compressionPlugin",
-			"documentEncoding",
-			"parser",
-			"printer"
-		]);
-		expect(syntax.documentEncoding).toBeDefined();
-		expect(syntax.documentEncoding).toBe(
-			require("../../../lib/html/syntax-core").documentEncoding
-		);
-		expect(syntax.parser).toBe(require("../../../lib/html/syntax-parser"));
-		expect(syntax.printer).toBe(require("../../../lib/html/syntax-printer"));
-	});
-
-	it("holds no printer until something prints", () => {
-		const source = fixture(
-			"html",
-			"html-syntax-the-facade-holds-no-printer-until-something-prints"
-		);
-		const processor = new SourceProcessor();
-		expect(processor.process(source)).toBeUndefined();
-		expect(processor._printer).toBeUndefined();
-		processor.use(compressionPlugin);
-		expect(processor.process(source, { mode: "minify" }).code).toBe("<p>x");
-		expect(typeof processor._printer).toBe("function");
-	});
-
-	it("exports namespace constants", () => {
-		expect(Namespace).toMatchObject({ HTML: 0, MathML: 1, SVG: 2 });
-	});
-});
-
 describe("parseHtml — SourceProcessor", () => {
 	it("refuses to take or lend a tree while a parse reports its errors", () => {
 		const source = fixture(

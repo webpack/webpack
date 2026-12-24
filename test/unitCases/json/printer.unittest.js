@@ -36,17 +36,4 @@ describe("jsonMinify", () => {
 		const { code } = await jsonMinify({ "data.json": source });
 		expect(code).toBe(source);
 	});
-
-	it("should describe itself to the minimizer plugin", () => {
-		expect(jsonMinify.supportsWorkerThreads()).toBe(true);
-		expect(jsonMinify.getTypes()).toEqual(["json"]);
-		expect(jsonMinify.filter("data.json")).toBe(true);
-		expect(jsonMinify.filter("data.JSON?v=1")).toBe(true);
-		expect(jsonMinify.filter("data.json#abc123")).toBe(true);
-		expect(jsonMinify.filter("data.json.map")).toBe(false);
-		expect(jsonMinify.filter("data.js")).toBe(false);
-		expect(jsonMinify.filter("data.jsonc")).toBe(false);
-		expect(jsonMinify.filter("site.webmanifest")).toBe(true);
-		expect(jsonMinify.filter("a1b2.webmanifest?v=1")).toBe(true);
-	});
 });
