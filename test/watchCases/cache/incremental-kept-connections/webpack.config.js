@@ -1,5 +1,6 @@
 "use strict";
 
+const path = require("path");
 const reusesModuleGraph = require("../../../helpers/reusesModuleGraph");
 
 /** @import { Configuration, Module } from "webpack" */
@@ -7,12 +8,14 @@ const reusesModuleGraph = require("../../../helpers/reusesModuleGraph");
 /**
  * @param {Iterable<Module>} modules modules of a build
  * @param {string} file a file name
- * @returns {Module | undefined} the module of the file
+ * @returns {Module} the module of the file
  */
 const moduleOf = (modules, file) => {
-	for (const module of modules) {
-		if ((module.nameForCondition() || "").endsWith(file)) return module;
-	}
+	const found = [...modules].find(
+		(module) => path.basename(module.nameForCondition() || "") === file
+	);
+	expect(found).toBeDefined();
+	return /** @type {Module} */ (found);
 };
 
 /** @type {Configuration} */
@@ -41,7 +44,7 @@ module.exports = {
 			compiler.hooks.done.tap("KeptConnections", ({ compilation }) => {
 				if (!compiler.watchMode) return;
 				const { moduleGraph, modules } = compilation;
-				const x = /** @type {Module} */ (moduleOf(modules, "x.js"));
+				const x = moduleOf(modules, "x.js");
 				const issuer = moduleGraph.getIssuer(x);
 				const name = issuer ? issuer.nameForCondition() : undefined;
 				if (!reusesModuleGraph(compilation)) {
