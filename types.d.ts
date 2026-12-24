@@ -36240,10 +36240,14 @@ declare abstract class RuntimeTemplate {
 	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
 	 * `__webpack_require__.p` for a value that never changes. `undefined` when only the
-	 * hash could say, or when a runtime reassigns `__webpack_public_path__` - then the
-	 * global is the only thing that knows.
+	 * hash could say, or when a runtime reassigns `__webpack_public_path__` to no one
+	 * value - then the global is the only thing that knows.
 	 */
-	constantPublicPath(): undefined | string;
+	constantPublicPath(
+		chunkGraph?: ChunkGraph,
+		module?: Module,
+		runtime?: RuntimeSpec
+	): undefined | string;
 	supportTemplateLiteral(): boolean;
 	supportNodePrefixForCoreModules(): boolean;
 
