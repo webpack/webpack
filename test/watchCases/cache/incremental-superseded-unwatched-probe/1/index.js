@@ -6,4 +6,7 @@ it("should resolve again a request whose probed path appeared in a superseded bu
 	expect(x).toBe("x");
 	// no build after the superseded one emitted the old target
 	expect(WATCH_EVENTS.staleBuilds).toBe(0);
+	expect(WATCH_EVENTS.reasons).toEqual({
+		1: "the previous build was superseded before its files were watched"
+	});
 });

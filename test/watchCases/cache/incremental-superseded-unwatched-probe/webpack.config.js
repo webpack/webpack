@@ -4,26 +4,44 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const currentWatchStep = require("../../../helpers/currentWatchStep");
+const moduleGraphReuse = require("../../../helpers/moduleGraphReuse");
 
 /** @import { Compiler, Configuration } from "webpack" */
 
-/** @typedef {{ staleBuilds: number }} Events */
+/** @typedef {true | string | undefined} Reuse */
+/** @typedef {{ staleBuilds: number, reasons: Record<string, Reuse> }} Events */
 
 /** @type {Events} */
-const events = { staleBuilds: 0 };
+const events = { staleBuilds: 0, reasons: {} };
 
 const supersedePlugin = {
 	events,
 	/**
-	 * In step 1, creates `lib/x`, which resolving `./lib/x` found missing,
-	 * edits `data.txt`, then invalidates the build before its files are watched.
+	 * In step 1, creates `lib/x` and edits `data.txt` while a build runs, then
+	 * invalidates it; in step 2, invalidates from `afterDone` before the watcher starts.
 	 * @param {Compiler} compiler compiler
 	 * @returns {void}
 	 */
 	apply(compiler) {
 		let interrupted = false;
+		let tappedAfterDone = false;
+		/** @type {string | undefined} */
+		let replacedStep;
+		/** @returns {void} starts the next build before this one is watched */
+		const invalidate = () => {
+			replacedStep = currentWatchStep.step;
+			/** @type {NonNullable<Compiler["watching"]>} */ (
+				compiler.watching
+			).invalidate();
+		};
 		compiler.hooks.done.tap("SupersedePlugin", (stats) => {
-			if (!compiler.watchMode || !interrupted) return;
+			if (!compiler.watchMode) return;
+			// the harness checks a step's first build, not the one this started
+			if (replacedStep !== undefined) {
+				events.reasons[replacedStep] = moduleGraphReuse(stats.compilation);
+				replacedStep = undefined;
+			}
+			if (!interrupted) return;
 			for (const module of stats.compilation.modules) {
 				if (/[\\/]lib[\\/]x\.js$/.test(module.identifier())) {
 					events.staleBuilds++;
@@ -31,16 +49,20 @@ const supersedePlugin = {
 			}
 		});
 		compiler.hooks.thisCompilation.tap("SupersedePlugin", (compilation) => {
+			if (!compiler.watchMode) return;
+			if (currentWatchStep.step === "2" && !tappedAfterDone) {
+				tappedAfterDone = true;
+				// after the taps webpack added; `Watching` starts the watcher next tick
+				compiler.hooks.afterDone.tap("SupersedePlugin", () => {
+					if (replacedStep === undefined && !("2" in events.reasons)) {
+						invalidate();
+					}
+				});
+			}
 			compilation.hooks.processAssets.tapAsync(
 				"SupersedePlugin",
 				(_assets, callback) => {
-					if (
-						!compiler.watchMode ||
-						currentWatchStep.step !== "1" ||
-						interrupted
-					) {
-						return callback();
-					}
+					if (currentWatchStep.step !== "1" || interrupted) return callback();
 					interrupted = true;
 					const watching = compiler.watching;
 					assert(watching && watching.pausedWatcher);
@@ -60,7 +82,7 @@ const supersedePlugin = {
 							if (compiler.inputFileSystem && compiler.inputFileSystem.purge) {
 								compiler.inputFileSystem.purge();
 							}
-							watching.invalidate();
+							invalidate();
 							return callback();
 						}
 						if (Date.now() >= deadline) {
