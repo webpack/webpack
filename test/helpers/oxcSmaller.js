@@ -171,21 +171,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc drops a `continue` that ends a loop's body and an empty `try`, as oxc's `peephole/minimize_exit_points.rs` tests show",
-		[
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:645d9bdb",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_do_continue_optimization:0027b75a",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_do_continue_optimization:97e0704f",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:349ebeb9",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:5cc50041",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:a5ae74ed",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:79404ecf",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_labeled_continue_optimization:132ecf46",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:2d031952",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:320fa68d",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:bca3845b",
-			"terser compress: drop-unused/issue_1830_2",
-			"terser compress: reduce_vars/issue_3068_2"
-		]
+		[]
 	],
 	[
 		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",

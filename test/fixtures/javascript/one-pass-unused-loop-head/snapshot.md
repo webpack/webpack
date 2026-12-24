@@ -236,19 +236,19 @@ var o={x:1};function f(n){console.log("f",n);return n}function labeled(){L:for(v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={x:1};function f(n){return console.log("f",n),n}function labeled(){f(1)}function listed(){f(2)}function held(){f(4)}function looping(i){for(f(7);i<2;i++)console.log(i);for(f(8);i<4;i++)console.log(i);for((f("x"in o));i<5;i++)console.log(i)}function kept(){if(o)for(var m=f(12);0;)continue;for(let n=f(13);0;);}labeled(),listed(),held(),looping(0),kept(),labeled(),listed(),held(),looping(3),kept();
+var o={x:1};function f(n){return console.log("f",n),n}function labeled(){f(1)}function listed(){f(2)}function held(){f(4)}function looping(i){for(f(7);i<2;i++)console.log(i);for(f(8);i<4;i++)console.log(i);for((f("x"in o));i<5;i++)console.log(i)}function kept(){if(o)for(var m=f(12);0;);for(let n=f(13);0;);}labeled(),listed(),held(),looping(0),kept(),labeled(),listed(),held(),looping(3),kept();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={x:1};function f(n){return console.log("f",n),n}function labeled(){f(1)}function listed(){f(2)}function held(){f(4)}function looping(i){for(f(7);i<2;i++)console.log(i);for(f(8);i<4;i++)console.log(i);for((f("x"in o));i<5;i++)console.log(i)}function kept(){if(o)for(var m=f(12);0;)continue;for(let n=f(13);0;);}labeled(),listed(),held(),looping(0),kept(),labeled(),listed(),held(),looping(3),kept();
+var o={x:1};function f(n){return console.log("f",n),n}function labeled(){f(1)}function listed(){f(2)}function held(){f(4)}function looping(i){for(f(7);i<2;i++)console.log(i);for(f(8);i<4;i++)console.log(i);for((f("x"in o));i<5;i++)console.log(i)}function kept(){if(o)for(var m=f(12);0;);for(let n=f(13);0;);}labeled(),listed(),held(),looping(0),kept(),labeled(),listed(),held(),looping(3),kept();
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":{"keep_fnames":true}}: code
 
 ```
-var o={x:1};function f(n){return console.log("f",n),n}function labeled(){f(1)}function listed(){f(2)}function held(){f(4)}function looping(n){for(f(7);n<2;n++)console.log(n);for(f(8);n<4;n++)console.log(n);for((f("x"in o));n<5;n++)console.log(n)}function kept(){if(o)for(var n=f(12);0;)continue;for(let n=f(13);0;);}labeled(),listed(),held(),looping(0),kept(),labeled(),listed(),held(),looping(3),kept();
+var o={x:1};function f(n){return console.log("f",n),n}function labeled(){f(1)}function listed(){f(2)}function held(){f(4)}function looping(n){for(f(7);n<2;n++)console.log(n);for(f(8);n<4;n++)console.log(n);for((f("x"in o));n<5;n++)console.log(n)}function kept(){if(o)for(var n=f(12);0;);for(let n=f(13);0;);}labeled(),listed(),held(),looping(0),kept(),labeled(),listed(),held(),looping(3),kept();
 ```
 
 ## prints {"mode":"copy"}: code
