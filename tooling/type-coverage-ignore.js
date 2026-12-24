@@ -11,6 +11,8 @@
 
 /** @typedef {"any" | "unknown" | "object" | "Function" | "untyped"} IgnoredKind */
 
+/** @typedef {[number, number]} LineRange a first and a last line, from 1 */
+
 /**
  * @typedef {object} Ignore
  * @property {number} line the comment's line, from 1
@@ -26,9 +28,10 @@ const IGNORE_BODY_REGEXP = /^ (any|unknown|object|Function|untyped): \S/;
  * Finds the comments of a source; each covers the next line that is no `//`
  * comment, or the whole block comment that line opens.
  * @param {string} source the source
+ * @param {LineRange[]=} literals the lines each literal of several lines spans, whose text holds no comment
  * @returns {{ ignores: Ignore[], malformed: number[] }} the comments, and the lines of those naming no kind or no reason
  */
-const findIgnores = (source) => {
+const findIgnores = (source, literals = []) => {
 	/** @type {Ignore[]} */
 	const ignores = [];
 	/** @type {number[]} */
@@ -37,7 +40,12 @@ const findIgnores = (source) => {
 	const lines = source.split(/\r?\n/);
 	for (const [index, text] of lines.entries()) {
 		const comment = IGNORE_REGEXP.exec(text);
-		if (comment === null) continue;
+		if (
+			comment === null ||
+			literals.some(([first, last]) => index + 1 > first && index + 1 <= last)
+		) {
+			continue;
+		}
 		const body = IGNORE_BODY_REGEXP.exec(comment[1]);
 		if (body === null) {
 			malformed.push(index + 1);

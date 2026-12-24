@@ -91,6 +91,19 @@ describe("type-coverage-ignore", () => {
 		});
 	});
 
+	it("reads no comment inside a template literal", () => {
+		const source = [
+			"const text = `",
+			"// types-coverage-ignore any: text",
+			"`;",
+			"// types-coverage-ignore any: a reason",
+			"code"
+		].join("\n");
+		expect(
+			findIgnores(source, [[1, 3]]).ignores.map(({ line }) => line)
+		).toEqual([4]);
+	});
+
 	it("refuses a comment without a kind or a reason", () => {
 		expect(
 			run(

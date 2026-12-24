@@ -37,6 +37,18 @@ export const manifest = new webpack.ManifestPlugin<
 	serialize: (manifest) => `${manifest.version}${manifest.assets}`
 });
 
+// `generate` is what adds a required field, so its input may lack it.
+export const required = new webpack.ManifestPlugin<
+	ManifestObjectKnown & { version: string }
+>({
+	generate(manifest) {
+		// @ts-expect-error the field is not there yet
+		manifest.version.length;
+		return { ...manifest, version: "1" };
+	},
+	serialize: (manifest) => manifest.version
+});
+
 // Without the generics, any key and any field are still accepted.
 export const openLoader: LoaderDefinition = function (source) {
 	const other: string = this.data.other;

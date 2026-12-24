@@ -13198,7 +13198,7 @@ declare interface FullHashChunkModuleHashes {
 declare interface Generate<
 	T extends exports.ManifestObjectKnown = ManifestObject
 > {
-	(manifest: T): T;
+	(manifest: exports.ManifestObjectKnown & Partial<T>): T;
 }
 
 /**
