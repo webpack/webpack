@@ -91,9 +91,8 @@ module.exports = [
 					// a watcher may report step 4's two edits in separate builds
 					const { modifiedFiles } = compiler;
 					const reusesGraph =
-						cacheType !== "dynamic" &&
-						(currentWatchStep.step !== "4" ||
-							(modifiedFiles !== undefined && modifiedFiles.size === 1));
+						currentWatchStep.step !== "4" ||
+						(modifiedFiles !== undefined && modifiedFiles.size === 1);
 					expect(graphId(compilation) === previousGraphId).toBe(reusesGraph);
 					if (currentWatchStep.step === "1" && reusesGraph) {
 						// only the changed module's one import is resolved again
