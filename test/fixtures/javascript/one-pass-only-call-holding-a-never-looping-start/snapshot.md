@@ -47,7 +47,7 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){console.log(5)}();
+console.log(5);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -63,61 +63,53 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","map":true}: code
 
 ```
-!function(){console.log(5)}();
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","map":true}: map
 
 ```
-1:0 ! <- 1:0
-1:1 function(){ <- 1:1
-1:12 console.log( <- 3:1 console
-1:24 5)}(); <- 2:18
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script","map":true}: code
 
 ```
-!function(){console.log(5)}();
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script","map":true}: map
 
 ```
-1:0 ! <- 1:0
-1:1 function(){ <- 1:1
-1:12 console.log( <- 3:1 console
-1:24 5)}(); <- 2:18
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"script","map":true}: code
 
 ```
-!function(){console.log(5)}();
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"script","map":true}: map
 
 ```
-1:0 ! <- 1:0
-1:1 function(){ <- 1:1
-1:12 console.log( <- 3:1 console
-1:24 5)}(); <- 2:18
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"script","map":true}: code
 
 ```
-!function(){console.log(5)}();
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"script","map":true}: map
 
 ```
-1:0 ! <- 1:0
-1:1 function(){ <- 1:1
-1:12 console.log( <- 3:1 console
-1:24 5)}(); <- 2:18
+1:0 console.log( <- 3:1 console
+1:12 5); <- 2:18
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"module"}: code

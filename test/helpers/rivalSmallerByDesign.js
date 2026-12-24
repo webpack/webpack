@@ -1113,13 +1113,6 @@ const BY_DESIGN = [
 	],
 
 	[
-		"OXC_SMALLER",
-		"The function declaration gives the function the name f. Assigning an anonymous function to r.f leaves its name empty.",
-		[
-			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:0f3efe27"
-		]
-	],
-	[
 		"SWC_SMALLER",
 		"Reading a bound console method exposes its name and whether it is constructible. Replacing it with a bound arrow changes those properties.",
 		["swc minifier: fixture/issues/drop-console-es2015/input.js"]

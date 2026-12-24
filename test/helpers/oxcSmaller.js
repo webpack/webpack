@@ -179,10 +179,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc inlines a function declared in a nested block and simplifies what is left",
 		[
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:50d29f37",
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4",
-			"oxc minifier: peephole/remove_dead_code.rs:remove_unreachable:fdfff272",
-			"swc minifier: fixture/issues/12223/nested-function-control/input.js"
+			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4"
 		]
 	],
 	[
@@ -192,13 +189,9 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
 		[
-			"oxc minifier: peephole/manual_pure_functions.rs:babel:c8531cb1",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7",
-			"terser compress: typeof/issue_2728_3",
-			"swc exec: terser_typeof_issue_2728_3",
 			"swc minifier: fixture/issues/9176/input.js",
-			"terser compress: collapse_vars/optional_chain_call_argument_side_effect",
-			"terser compress: drop-unused/issue_1830_1"
+			"terser compress: collapse_vars/optional_chain_call_argument_side_effect"
 		]
 	],
 	[
