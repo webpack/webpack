@@ -91,3 +91,42 @@ Document[0,382]
 </svg>
 
 ```
+
+## prints {"print":"xmlMinify","javascript":{"compress":{"drop_console":true},"mangle":false},"renderEmbeddedSource":{"name":"answers","options":{"javascript/script":"kept()"}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<script>kept()</script>
+	<script type="module">export const answer=7;</script>
+	<script type="text/template">console.log( 123 );</script>
+	<script href="external.js">console.log( 456 );</script>
+	<style>.test{width:16px}</style>
+</svg>
+```
+
+## prints {"print":"xmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript":{"code":"answered()","errors":[]}}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<script>answered()</script>
+	<script type="module">answered()</script>
+	<script type="text/template">console.log( 123 );</script>
+	<script href="external.js">console.log( 456 );</script>
+	<style>.test{width:16px}</style>
+</svg>
+```
+
+## prints {"print":"xmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript":{"code":"answered()","errors":["failed"]}}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<script>var message = "hello"; console.log(message); window.result = 1 + 2;</script>
+	<script type="module">export const answer = 3 + 4; console.log(answer);</script>
+	<script type="text/template">console.log( 123 );</script>
+	<script href="external.js">console.log( 456 );</script>
+	<style>.test{width:16px}</style>
+</svg>
+── errors
+failed
+failed
+```

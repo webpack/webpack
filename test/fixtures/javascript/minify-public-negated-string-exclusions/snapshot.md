@@ -51,3 +51,9 @@ function excluded(value) {
 }
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+function excluded(value){return"first"!=value&&"second"!=value}
+```

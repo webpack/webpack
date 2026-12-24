@@ -17,6 +17,7 @@ const {
 } = require("../../../lib/html/syntax-parser");
 const {
 	OVERFLOW,
+	answerCalls,
 	answerOf,
 	declaresPrint,
 	fixtures,
@@ -65,14 +66,16 @@ const QUOTE_TEXT = {
  * @param {string} source a document
  * @param {HtmlTokenCallbacks=} options what else the tokenizer is given, such as `fragmentContext`
  * @param {number=} pos where it starts reading
+ * @param {("every open tag" | "the first open tag")=} skipsAfter the open tags read on from one past their end
  * @returns {string} the token line
  */
-const tokenLine = (source, options, pos = 0) =>
+const tokenLine = (source, options, pos = 0, skipsAfter = undefined) =>
 	markupTokenLine(source, {
 		tokenize: parser.tokenize,
 		quotes: QUOTE_TEXT,
 		options,
-		pos
+		pos,
+		skipsAfter
 	});
 
 /**
@@ -113,7 +116,7 @@ const ENTRIES = {
 		records: true,
 		positions: true,
 		read: (source, options, log, { pos }) => {
-			const { isForeign, vetoesContentMode, ...rest } = options;
+			const { isForeign, vetoesContentMode, skipsAfter, ...rest } = options;
 			/** @type {HtmlTokenCallbacks} */
 			const given = rest;
 			if (log !== undefined || isForeign !== undefined) {
@@ -131,7 +134,19 @@ const ENTRIES = {
 					return answer;
 				};
 			}
-			return [["tokens", tokenLine(source, given, pos)]];
+			return [
+				[
+					"tokens",
+					tokenLine(
+						source,
+						given,
+						pos,
+						/** @type {("every open tag" | "the first open tag") | undefined} */ (
+							skipsAfter
+						)
+					)
+				]
+			];
 		}
 	},
 	declaresUtf8: valueEntry(declaresUtf8),
@@ -204,6 +219,7 @@ describe("HTML syntax — invariants", () => {
 		options,
 		behavior,
 		parses,
+		calls,
 		expected
 	} of all) {
 		if (!isInPart(name)) continue;
@@ -287,6 +303,12 @@ describe("HTML syntax — invariants", () => {
 				});
 			}
 
+			if (Object.keys(calls).length > 0) {
+				it("answers its calls", () => {
+					snapshotEntries(dir, answerCalls(calls, [parser]));
+				});
+			}
+
 			// Opt-in, as each set renders the page twice per width in a browser. One
 			// test answers every marked set, so an entry naming one set is not stale
 			// for the others.
@@ -358,14 +380,15 @@ describe("HTML syntax — invariants", () => {
 		// Only code compiled once counting starts is counted, so the fixtures a
 		// `source(n)` builds are minified by a copy of the syntax loaded for them.
 		it("does work in proportion to each fixture's size", () => {
-			const left = unexplainedScaling(() => {
-				/** @type {typeof syntax | undefined} */
-				let fresh;
-				jest.isolateModules(() => {
-					fresh = require("../../helpers/syntaxInvariants/html");
-				});
-				return /** @type {typeof syntax} */ (fresh);
-			}, all);
+			/** @type {string[] | null} */
+			let left = [];
+			// Around the prints as well: what they load late has to be of this copy.
+			jest.isolateModules(() => {
+				left = unexplainedScaling(
+					() => require("../../helpers/syntaxInvariants/html"),
+					all
+				);
+			});
 			// A runtime without V8's inspector has nothing to count with.
 			if (left !== null) expect(left).toEqual([]);
 		});

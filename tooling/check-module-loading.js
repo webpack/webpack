@@ -6,8 +6,9 @@
 "use strict";
 
 // Counts the files a fresh process loads for each way webpack is used, and fails
-// when a webpack file another package loads reaches `lib/index.js`. With
-// `--base`, renders the counts against another checkout.
+// when a webpack file another package loads reaches `lib/index.js`, or a print
+// that does not compress loads JavaScript compression. With `--base`, renders the
+// counts against another checkout.
 //
 //   node tooling/check-module-loading.js                                 # check
 //   node tooling/check-module-loading.js --base <dir> --output <file.md> # report
@@ -129,6 +130,15 @@ const LANGUAGE_SCENARIOS = {
 			{ mode: "beautify" }
 		);
 	},
+	"JavaScript syntax, minified without compression": async () => {
+		const { SourceProcessor, manglePlugin } = webpack().javascript.syntax;
+		new SourceProcessor()
+			.use(manglePlugin)
+			.process("function add(first, second) { return first + second; }", {
+				mode: "minify",
+				mangle: { toplevel: true }
+			});
+	},
 	"CSS syntax": async () => {
 		new (webpack().css.syntax.SourceProcessor)().process("a { color: red; }", {
 			mode: "beautify"
@@ -169,6 +179,13 @@ const LANGUAGE_SCENARIOS = {
 	),
 	"JSON minifier": minify("json/json-minify", "a.json", '{ "a": [1, 2] }')
 };
+
+// All a print compresses by: no print without the plugin may load it.
+const COMPRESSION = path.join(
+	"lib",
+	"javascript",
+	"syntax-compression-plugin.js"
+);
 
 /** @type {Record<string, () => Promise<void>>} */
 const SCENARIOS = {
@@ -348,6 +365,8 @@ const main = async () => {
 	const outsideLoads = new Map();
 	/** @type {string[]} */
 	const compilerLoads = [];
+	/** @type {string[]} */
+	const compressionLoads = [];
 	for (const name of Object.keys(SCENARIOS)) {
 		const head = await measure(name, ROOT);
 		/** @type {ScenarioResult | undefined} */
@@ -383,6 +402,12 @@ const main = async () => {
 		) {
 			compilerLoads.push(name);
 		}
+		if (
+			name.startsWith("JavaScript syntax") &&
+			head.webpack.includes(COMPRESSION)
+		) {
+			compressionLoads.push(name);
+		}
 		for (const load of head.outsideLoads) {
 			const key = `${load.requester}\n${load.file}`;
 			const seen = outsideLoads.get(key);
@@ -406,6 +431,10 @@ const main = async () => {
 		...compilerLoads.map(
 			(name) =>
 				`🔴 **${name} loads \`lib/Compiler.js\`**: a language's syntax or minifier must not start webpack's compiler.\n`
+		),
+		...compressionLoads.map(
+			(name) =>
+				`🔴 **${name} loads \`lib/javascript/syntax-compression-plugin.js\`**: only a print that compresses may.\n`
 		),
 		...(changes.length > 0
 			? [
@@ -439,7 +468,12 @@ const main = async () => {
 			"A file another package loads reaches `lib/index.js`: hand that package a function, not a path to webpack's file."
 		);
 	}
-	if ((failures.length > 0 || compilerLoads.length > 0) && !output) {
+	if (
+		(failures.length > 0 ||
+			compilerLoads.length > 0 ||
+			compressionLoads.length > 0) &&
+		!output
+	) {
 		process.exitCode = 1;
 	}
 };

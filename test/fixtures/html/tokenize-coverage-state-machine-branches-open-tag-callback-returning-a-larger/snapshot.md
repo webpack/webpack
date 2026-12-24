@@ -53,3 +53,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[71,72]:missing-attribute
 ```
 <script>x</script><a foo>y</a><b foo=bar>z</b><c foo="bar">w</c><d foo=>v</d><e/>
 ```
+
+## parses {"entry":"tokenize","options":{"skipsAfter":"every open tag"}}: tokens
+
+```
+open[0,8|1,7] close[9,18|11,17] attr[21,24|-1,-1] open[18,25|19,20] close[26,30|28,29] attr[33,36|37,40] open[30,41|31,32] close[42,46|44,45] attr[49,52|54,57|53,54|57,58]" open[46,59|47,48] close[60,64|62,63] warning[71,72]:missing-attribute-value attr[67,70|71,71] open[64,72|65,66] close[73,77|75,76] open[77,81|78,79|79,80]/ end=82
+```

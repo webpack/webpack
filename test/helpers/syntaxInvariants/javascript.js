@@ -2434,6 +2434,17 @@ const invariants = {
 	},
 	spans: spansEitherGoal,
 	lifecycle: (source) => lifecycleRelation(LIFECYCLE, source),
+	readings: (source) => {
+		const { objectReports, preparsedReports } = require("./javascriptReadings");
+
+		const module = isModule(source);
+		return module === null
+			? []
+			: [
+					...objectReports(source, module ? "module" : "script"),
+					...preparsedReports(source)
+				];
+	},
 	slices: (source) => {
 		const goal = goalFor(source);
 		const answered = goal === null ? null : jsSlices(source, goal);

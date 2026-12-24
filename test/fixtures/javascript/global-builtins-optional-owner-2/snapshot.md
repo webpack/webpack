@@ -49,3 +49,9 @@ console.log(Math.abs(-1));
 (globalThis?.['Math']).abs = patched; console.log(Math.abs(-1));
 
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+(globalThis?.Math).abs=patched,console.log(Math.abs(-1));
+```

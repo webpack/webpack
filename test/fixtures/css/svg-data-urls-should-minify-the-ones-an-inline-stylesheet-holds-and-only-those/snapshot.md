@@ -45,3 +45,27 @@ a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  > 
 ```
 a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>")}b{background:url("data:text/css,a { color : red }")}
 ```
+
+## prints {"print":"cssMinify","svg":true}: code
+
+```
+a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>  <rect width='1'/>  </svg>")}b{background:url("data:text/css,a { color : red }")}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>\")}b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,2GAAgH"}
+```
+
+## prints {"print":"cssMinify","svg":true,"renderEmbeddedSource":{"name":"answers","options":{"css":"a{color:red}"}}}: code
+
+```
+a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>  <rect width='1'/>  </svg>")}b{background:url(data:text/css,a{color:red})}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>\")}b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,2GAAgH"}
+```
+
+## prints {"print":"cssMinify","svg":true,"renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg/>"}}}: code
+
+```
+a{background:url(data:image/svg+xml,<svg/>)}b{background:url("data:text/css,a { color : red }")}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>\")}b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,4CAAgH"}
+```

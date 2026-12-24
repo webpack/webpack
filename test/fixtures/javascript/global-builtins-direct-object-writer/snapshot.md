@@ -62,3 +62,27 @@ Object.defineProperty(Math,"abs",{value:function(){return 99}});console.log(Math
 Object.defineProperty(Math, 'abs', { value: function () { return 99; } }); console.log(Math.abs(-1));
 
 ```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+Object.defineProperty(Math,"abs",{value:function(){return 99}}),console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+Object.defineProperty(Math,"abs",{value:function(){return 99}}),console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+Object.defineProperty(Math,"abs",{value:function(){return 99}}),console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+Object.defineProperty(Math,"abs",{value:function(){return 99}}),console.log(Math.abs(-1));
+```

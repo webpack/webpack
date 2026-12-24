@@ -1,13 +1,14 @@
 [
-  {
-    "compress": {
-      "defaults": false
-    },
-    "mangle": false,
-    "format": {
-      "ascii_only": true,
-      "ecma": 2015
-    },
-    "mode": "minify"
-  }
+	{
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"format": {
+			"ascii_only": true,
+			"ecma": 2015
+		},
+		"mode": "minify",
+		"maxGzip": 83
+	}
 ]

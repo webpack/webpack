@@ -582,3 +582,27 @@ Program[0,1933] sourceType="module"
 ```
 (self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[285],{1973:function(module){eval(module.code)},1985:function(e,t,n){"use strict";var r=0,s=e=>e.type==="checkbox";var o=(e,t)=>e.has(t.substring(0,t.search(/\.\d+(\.|$)/))||t),a=()=>{};function u(e,t,n){}var c=e=>e.type==="radio";function _(e={}){let t,n={...e},r={},_=0,f={},l={};let d=0,i=async e=>{let n=e.target;let r=n.name;let s=0},p=(e,t={})=>{let d=0;let h=0;return d,{onChange:i,onBlur:i,ref:u=>{if(u){p(e,t),d=a(r,e);let n=0;c(n)||s(n),d._f.refs}else(d=a(r,e,{}))._f&&(d._f.mount=!1),(n.shouldUnregister||t.shouldUnregister)&&(!o(l.array,e)||!f.action)&&l.unMount.add(e)}}}}t.useForm=function(e={}){let t=0..default.useRef();t.current?t.current.control._options=e:t.current={..._(e)}}}}]);
 ```
+
+## prints {"mode":"minify","compress":{"collapse_vars":false,"properties":false,"reduce_vars":false},"mangle":true}: code
+
+```
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[285],{1973:function(module){eval(module.code)},1985:function(e,t,n){"use strict";var r=0;t.useForm=function(e={}){let t=r.default.useRef();t.current?t.current.control._options=e:t.current={...function(e={}){({...e})}(e)}}}}]);
+```
+
+## prints {"mode":"minify","compress":{"collapse_vars":false,"properties":false,"evaluate":false},"mangle":true}: code
+
+```
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[285],{1973:function(module){eval(module.code)},1985:function(e,t,n){"use strict";var r=0;t.useForm=function(e={}){let t=r.default.useRef();t.current?t.current.control._options=e:t.current={...function(e={}){({...e})}(e)}}}}]);
+```
+
+## prints {"mode":"minify","compress":{"collapse_vars":false,"properties":false,"defaults":false},"mangle":true}: code
+
+```
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[285],{1973:function(module){eval(module.code)},1985:function(e,t,n){"use strict";var r=0;t.useForm=function(e={}){let t=r.default.useRef();t.current?t.current.control._options=e:t.current={...function(e={}){({...e})}(e)}}}}]);
+```
+
+## prints {"mode":"minify","compress":{"unused":false},"mangle":true}: code
+
+```
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[285],{1973:function(module){eval(module.code)},1985:function(e,t,n){"use strict";var r=0,s=e=>e.type==="checkbox",o=(e,t)=>e.has(t.substring(0,t.search(/\.\d+(\.|$)/))||t),a=()=>{};function u(e,t,n){}var c=e=>e.type==="radio";function _(e={}){let t,n={...e},r={},_=0,f={},l={},d=0,i=async e=>{let n=e.target,r=n.name,s=0},p=(e,t={})=>{let d=0,h=0;return d,{onChange:i,onBlur:i,ref:u=>{if(u){p(e,t),d=a(r,e);let n=0;c(n)||s(n),d._f.refs}else(d=a(r,e,{}))._f&&(d._f.mount=!1),(n.shouldUnregister||t.shouldUnregister)&&(!o(l.array,e)||!f.action)&&l.unMount.add(e)}}}}t.useForm=function(e={}){let t=0..default.useRef();t.current?t.current.control._options=e:t.current={..._(e)}}}}]);
+```

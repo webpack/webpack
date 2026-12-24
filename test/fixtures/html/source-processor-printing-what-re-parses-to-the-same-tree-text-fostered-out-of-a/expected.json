@@ -1,7 +1,0 @@
-[
-	{
-		"relation": "lifecycle",
-		"contains": "<body> <table><tr><option><li>",
-		"why": "known bug: an `exit` visitor on elements has them printed whole, not in pieces, which leaves out other optional end tags; both spellings parse to the same page."
-	}
-]

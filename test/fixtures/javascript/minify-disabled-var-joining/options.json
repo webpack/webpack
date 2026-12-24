@@ -1,37 +1,46 @@
 [
-  {
-    "compress": {
-      "defaults": false,
-      "side_effects": true
-    },
-    "mangle": false,
-    "mode": "minify",
-    "behavior": true,
-    "sourceType": "script",
-    "module": false
-  },
-  {
-    "compress": {
-      "defaults": false,
-      "side_effects": true,
-      "join_vars": true
-    },
-    "mangle": false,
-    "mode": "minify",
-    "behavior": true,
-    "sourceType": "script",
-    "module": false
-  },
-  {
-    "compress": {
-      "defaults": false,
-      "side_effects": true,
-      "join_vars": false
-    },
-    "mangle": false,
-    "mode": "minify",
-    "behavior": true,
-    "sourceType": "script",
-    "module": false
-  }
+	{
+		"compress": {
+			"defaults": false,
+			"side_effects": true
+		},
+		"mangle": false,
+		"mode": "minify",
+		"behavior": true,
+		"sourceType": "script",
+		"module": false
+	},
+	{
+		"compress": {
+			"defaults": false,
+			"side_effects": true,
+			"join_vars": true
+		},
+		"mangle": false,
+		"mode": "minify",
+		"behavior": true,
+		"sourceType": "script",
+		"module": false
+	},
+	{
+		"compress": {
+			"defaults": false,
+			"side_effects": true,
+			"join_vars": false
+		},
+		"mangle": false,
+		"mode": "minify",
+		"behavior": true,
+		"sourceType": "script",
+		"module": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"side_effects": true
+		},
+		"mangle": false,
+		"maxGzip": 41
+	}
 ]

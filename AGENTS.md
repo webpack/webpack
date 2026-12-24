@@ -181,7 +181,11 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
 
-**Plugins change the AST; the printer only lays it out** ([policy](./docs/syntax.md#print-modes-and-plugins)).
+**Plugins change the AST; the printer only lays it out**, in every language ([policy](./docs/syntax.md#print-modes-and-plugins)):
+
+- **A change to what prints goes in a plugin** (compression, mangling, lowering), never in `syntax-printer.js`, even where the printer still holds old code like it.
+- **A plugin reads and edits nodes, never strings**: no regexp over, slice of or comparison with printed text.
+- **Keep one plugin in one file**: ask before splitting it.
 
 **Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
 

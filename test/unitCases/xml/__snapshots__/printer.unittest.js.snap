@@ -1,9 +1,0 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
-
-exports[`SVG data URLs should minify one with the XML minifier, quoting with \`'\` on a tie 1`] = `"<svg xmlns='http://www.w3.org/2000/svg'>  <rect width='1'/>  </svg>"`;
-
-exports[`SVG data URLs should minify one with the XML minifier, quoting with \`'\` on a tie 2`] = `"<svg a=\\"'\\" b='x'/>"`;
-
-exports[`SVG data URLs should spell one a style attribute holds alike on a second pass 1`] = `"<p style=\\"background:url('data:image/svg+xml,<svg xmlns=\\\\'http://www.w3.org/2000/svg\\\\'>  <rect class=\\\\'b\\\\'/>  </svg>')\\">x"`;
-
-exports[`xmlMinify should offer scripts and event handlers to the caller's renderer first 1`] = `"<svg viewBox=\\"0 0 10 10\\" xmlns=\\"http://www.w3.org/2000/svg\\" onload=\\"go()\\"><style>rect{fill:red}/*! a legal comment */</style><script>run()</script><script>run()</script><script href=\\"external.js\\"> kept ( ) </script><rect width=\\"10\\" height=\\"10\\" style=\\"fill:blue\\" onclick=\\"go()\\"/></svg>"`;

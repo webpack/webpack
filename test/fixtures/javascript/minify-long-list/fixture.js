@@ -11,6 +11,7 @@ const list = (item, count) =>
 module.exports.list = list;
 
 /**
- * @returns {string} a short list of numbers
+ * @param {number=} count how many numbers the list holds
+ * @returns {string} a list of numbers
  */
-module.exports.source = () => list("7", 20);
+module.exports.source = (count) => list("7", count === undefined ? 20 : count);

@@ -14,7 +14,7 @@ const { thrownText } = require("./relations");
 
 /**
  * The part of a visitor's path a run is recorded by.
- * @typedef {{ type: () => number, start: () => number, end: () => number, ordinal: () => number, stop: () => void }} LifecyclePath
+ * @typedef {{ type: () => number, start: () => number, end: () => number, ordinal: () => number, skipChildren: () => void, stop: () => void }} LifecyclePath
  */
 
 /**
@@ -23,7 +23,7 @@ const { thrownText } = require("./relations");
 
 /**
  * How a run is asked for: a walk alone, or a print in a mode.
- * @typedef {{ mode?: "beautify" | "minify", tree?: boolean, renderEmbeddedSource?: (source: string) => string }} LifecycleOptions
+ * @typedef {{ mode?: "beautify" | "minify", tree?: boolean, renderEmbeddedSource?: (source: string) => string, transforms?: { comments: (text: string) => boolean } }} LifecycleOptions
  */
 
 /**
@@ -37,7 +37,7 @@ const { thrownText } = require("./relations");
  * A syntax's direct parse, whose tree is taken out and lent back to be read.
  * @typedef {object} DirectParse
  * @property {SyntaxEnums} enums the parser's enums, `A` among them
- * @property {(input: string) => number} parse parses it, answering its root
+ * @property {(input: string, options?: { parseError: () => void }) => number} parse parses it, answering its root and calling `parseError` for each error it reports
  * @property {() => KeptTree | null} take takes the last parse's tree out
  * @property {(tree: KeptTree) => void} read lends a taken tree back
  * @property {boolean=} always true where a take with no parse to hand out answers an empty tree, not null
@@ -51,6 +51,7 @@ const { thrownText } = require("./relations");
  * @property {((input: string) => void)[]} refused the direct entries a run refuses
  * @property {Record<string, number | string>} types the syntax's node types by name
  * @property {string} probe a source another run reads between and inside the runs held to the relation
+ * @property {((input: string) => void)[]=} inside runs in other modes started inside the runs held to the relation
  * @property {boolean=} nests false where a visitor's run on another source is refused
  */
 
@@ -96,7 +97,16 @@ const refusal = (call) => {
  * @returns {Report[]} what a run changed for another
  */
 const lifecycleRelation = (
-	{ create, direct, language, refused, types, probe, nests = true },
+	{
+		create,
+		direct,
+		inside = [],
+		language,
+		refused,
+		types,
+		probe,
+		nests = true
+	},
 	source
 ) => {
 	/** @type {Report[]} */
@@ -175,6 +185,23 @@ const lifecycleRelation = (
 			continue;
 		}
 		const entered = alone.seen.filter((line) => line[0] !== "/").length;
+		/** @type {string[]} */
+		const open = [];
+		for (const line of alone.seen) {
+			if (line[0] !== "/") {
+				open.push(line.slice(0, line.indexOf("@")));
+				continue;
+			}
+			// An id a streamed walk reuses must not hand on its ordinal.
+			const left = line.slice(1, line.indexOf("@"));
+			const at = open.lastIndexOf(left);
+			if (at !== -1) {
+				open.length = at;
+			} else if (options.mode === undefined) {
+				// A print of markup as its source has it enters none of it.
+				report("a node is left as another than entered", line);
+			}
+		}
 		let counted = 0;
 		/** @type {LifecycleVisitor} */
 		const counter = {
@@ -231,6 +258,7 @@ const lifecycleRelation = (
 				if (nests) {
 					inner = run(probe, options).trace;
 					run(probe, options.mode ? {} : { mode: "minify" });
+					for (const other of inside) other(probe);
 				} else if (
 					!/already running/.test(refusal(() => run(probe, options)))
 				) {
@@ -272,26 +300,174 @@ const lifecycleRelation = (
 			if (again !== "") report("a stopped run changes the next", again);
 		}
 
+		if (entered > 0 && nests) {
+			for (const halt of /** @type {("skipChildren" | "stop")[]} */ ([
+				"skipChildren",
+				"stop"
+			])) {
+				/** @type {string[]} */
+				let seen = [];
+				/** @type {string[]} */
+				let inner = [];
+				let halts = true;
+				let throws = false;
+				const processor = create();
+				processor.use(every, {
+					enter: (path) => {
+						seen.push(`${path.type()}#${path.ordinal()}@${path.start()}`);
+						if (!halts || seen.length <= entered >> 1) return;
+						halts = false;
+						path[halt]();
+						const outer = seen;
+						seen = [];
+						processor.process(probe, options);
+						inner = seen;
+						seen = outer;
+						if (throws) throw PLANTED;
+					},
+					exit: (path) => {
+						seen.push(
+							`/${path.type()}#${path.ordinal()}@${path.start()}-${path.end()}`
+						);
+					}
+				});
+				processor.process(source, options);
+				/** @type {[string, string[]][]} */
+				const runs = [[`inside its own run after ${halt}()`, inner]];
+				seen = [];
+				processor.process(probe, options);
+				runs.push([`after a run held by ${halt}()`, seen]);
+				seen = [];
+				halts = true;
+				throws = true;
+				refusal(() => processor.process(source, options));
+				seen = [];
+				processor.process(probe, options);
+				runs.push([`after a run that threw under ${halt}()`, seen]);
+				for (const [when, one] of runs) {
+					const moved = parting(
+						{ seen: between.seen, code: undefined },
+						{ seen: one, code: undefined }
+					);
+					if (moved !== "") {
+						report(`a processor's next run differs ${when}`, moved);
+					}
+				}
+			}
+		}
+
 		if (options.mode !== undefined && nests) {
 			/**
+			 * @param {LifecyclePath} path a node's path, whose children the visitors skip
+			 * @returns {void}
+			 */
+			const skip = (path) => path.skipChildren();
+			/**
 			 * @param {boolean} nested whether the renderer starts a print of its own
+			 * @param {boolean} skips whether visitors are held back as it is called
 			 * @returns {string | undefined} the outer print
 			 */
-			const rendered = (nested) =>
-				run(source, {
-					...options,
-					renderEmbeddedSource: (body) => {
-						if (nested) run(probe, options);
-						return body;
-					}
-				}).trace.code;
-			const plain = rendered(false);
-			const nested = rendered(true);
-			if (plain !== nested) {
-				report(
-					"a print a renderer starts changes the outer",
-					`${plain}\n    then ${nested}`
+			const rendered = (nested, skips) =>
+				run(
+					source,
+					{
+						...options,
+						renderEmbeddedSource: (body) => {
+							if (nested) run(probe, options);
+							return body;
+						}
+					},
+					skips ? skip : undefined
+				).trace.code;
+			for (const thrower of ["visitor", "renderer", "skipping renderer"]) {
+				refusal(() =>
+					run(
+						source,
+						{
+							...options,
+							renderEmbeddedSource: () => {
+								if (thrower !== "visitor") throw PLANTED;
+								return "";
+							}
+						},
+						(path, count) => {
+							if (thrower === "skipping renderer") skip(path);
+							if (thrower === "visitor" && count === entered >> 1) {
+								throw PLANTED;
+							}
+						}
+					)
 				);
+				const next = parting(between, run(probe, options).trace);
+				if (next !== "") {
+					report(
+						`a ${thrower}'s error beside a renderer changes the next`,
+						next
+					);
+				}
+			}
+			// On the one processor, whose visitors a skipped node holds back.
+			let skips = true;
+			/** @type {string[]} */
+			let seen = [];
+			const shared = create();
+			shared.use(every, {
+				enter: (path) => {
+					seen.push(`${path.type()}#${path.ordinal()}@${path.start()}`);
+					if (skips && seen.length > 1) path.skipChildren();
+				},
+				exit: (path) => {
+					seen.push(
+						`/${path.type()}#${path.ordinal()}@${path.start()}-${path.end()}`
+					);
+				}
+			});
+			/**
+			 * @param {string} when when it runs
+			 * @returns {void}
+			 */
+			const runShared = (when) => {
+				skips = false;
+				seen = [];
+				shared.process(probe, options);
+				skips = true;
+				const moved = parting(
+					{ seen: between.seen, code: undefined },
+					{ seen, code: undefined }
+				);
+				if (moved !== "") {
+					report(`a processor's next run differs ${when}`, moved);
+				}
+			};
+			seen = [];
+			shared.process(source, {
+				...options,
+				renderEmbeddedSource: (body) => {
+					runShared("inside a renderer called under a skip");
+					return body;
+				}
+			});
+			const throws = () => {
+				throw PLANTED;
+			};
+			// What reads comments runs as a streamed block is read, under the skip.
+			for (const [what, hooks] of /** @type {[string, LifecycleOptions][]} */ ([
+				["renderer", { renderEmbeddedSource: throws }],
+				["comment filter", { transforms: { comments: throws } }]
+			])) {
+				seen = [];
+				refusal(() => shared.process(source, { ...options, ...hooks }));
+				runShared(`after a ${what} that threw under a skip`);
+			}
+			for (const held of [false, true]) {
+				const plain = rendered(false, held);
+				const nested = rendered(true, held);
+				if (plain !== nested) {
+					report(
+						`a print a renderer starts changes the outer${held ? ", its visitors held back" : ""}`,
+						`${plain}\n    then ${nested}`
+					);
+				}
 			}
 		}
 
@@ -358,6 +534,7 @@ const lifecycleRelation = (
 				}
 			};
 		};
+		const probed = syntaxTreeText(enums, [parse(probe)]);
 		const first = taken(source);
 		const second = taken(probe);
 		second.same("after another parse");
@@ -384,6 +561,46 @@ const lifecycleRelation = (
 		if (refusal(() => read(first.tree)) === "") {
 			report("a released tree is lent", "");
 		}
+		const held = taken(probe);
+		let errors = 0;
+		parse(source, {
+			parseError: () => {
+				if (errors++ > 0) return;
+				for (const call of [
+					take,
+					() => {
+						parse(probe);
+						take();
+					},
+					() => run(probe, {}),
+					() => read(held.tree)
+				]) {
+					if (!refusal(call).endsWith("call it once the parse returns")) {
+						report("a parse reporting an error lets its tree be reached", "");
+					}
+				}
+			}
+		});
+		if (errors > 0) {
+			let seen = 0;
+			const threw = refusal(() =>
+				parse(source, {
+					parseError: () => {
+						if (++seen === errors) throw PLANTED;
+					}
+				})
+			);
+			if (threw !== thrownText(PLANTED)) {
+				report("an error callback's error does not pass", threw);
+			}
+			const next = taken(probe);
+			held.same("after a parse that threw");
+			next.same("parsed after one that threw");
+			const text = syntaxTreeText(enums, [parse(probe)]);
+			if (text !== probed) report("a parse that threw changes the next", text);
+			next.tree.release();
+		}
+		held.tree.release();
 		// The next takes refill from what the released trees left.
 		const third = taken(source);
 		third.same("in a released tree's place");

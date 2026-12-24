@@ -12,9 +12,8 @@ const {
 	Part: CssPart,
 	blockTokenOf
 } = require("../../lib/css/syntax-parser");
-const {
-	SourceProcessor: HtmlSourceProcessor
-} = require("../../lib/html/syntax");
+const htmlSyntax = require("../../lib/html/syntax");
+
 const {
 	Field: HtmlField,
 	Flag: HtmlFlag,
@@ -24,6 +23,10 @@ const {
 const {
 	SourceProcessor: GenericSourceProcessor
 } = require("../../lib/util/SourceProcessor");
+/** @import { HtmlNodeRef, HtmlPath } from "../../lib/html/syntax-parser" */
+/** @import { HtmlProcessOptions, HtmlPrintOptions } from "../../lib/html/syntax-printer" */
+
+const { SourceProcessor: HtmlSourceProcessor } = htmlSyntax;
 const { PrintContext } = require("../../lib/util/SourceProcessor");
 
 const CSS = fixture(
@@ -2112,7 +2115,10 @@ describe("SourceProcessor", () => {
 					[CssNodeType.Comment]: () => log.push("comment")
 				})
 				.use({
-					[CssNodeType.Declaration]: (path) => log.push(`second ${path.name()}`)
+					[CssNodeType.Declaration]: (path) => {
+						log.push(`second ${path.name()}`);
+						if (path.name() === "b") path.stop();
+					}
 				});
 			processor.process(
 				fixture(
@@ -2120,7 +2126,7 @@ describe("SourceProcessor", () => {
 					"source-processor-stop-ends-a-css-walk-no-later-visitor-exit-or-comment-fires"
 				)
 			);
-			expect(log).toEqual(["rule", "a", "second a", "b"]);
+			expect(log).toEqual(["rule", "a", "second a", "b", "second b"]);
 			log.length = 0;
 			processor.process(
 				fixture(
@@ -2364,5 +2370,164 @@ describe("SourceProcessor", () => {
 				).code
 			).toContain("/*! keep */");
 		});
+	});
+});
+
+describe("SourceProcessor — html runs and edits", () => {
+	it("is usable again after a deferred print throws", async () => {
+		// The throw never reaches where `process` clears the deferred callback, so
+		// without a teardown the next ordinary print returns nothing.
+		let explode = true;
+		const processor = new HtmlSourceProcessor()
+			.use(htmlSyntax.compressionPlugin)
+			.use({
+				[HtmlNodeType.Element]: () => {
+					if (explode) throw new Error("boom");
+				}
+			});
+
+		await expect(
+			processor.processAsync(
+				fixture(
+					"html",
+					"html-syntax-the-facade-holds-no-printer-until-something-prints"
+				),
+				{
+					mode: "minify",
+					renderEmbeddedSource: () => undefined
+				}
+			)
+		).rejects.toThrow("boom");
+
+		explode = false;
+
+		expect(
+			processor.process(
+				fixture(
+					"html",
+					"source-processor-render-embedded-source-is-usable-again-after-a-deferred-print"
+				),
+				{ mode: "minify" }
+			).code
+		).toBe("<p>y");
+	});
+
+	it("reads an edited node's children and place", () => {
+		/** @type {string[]} */
+		const seen = [];
+		const processor = new HtmlSourceProcessor().use(
+			htmlSyntax.compressionPlugin
+		);
+		processor.use({
+			[HtmlNodeType.Element]: (path) => {
+				if (path.name() !== "div") return;
+				expect(path.field(-1, HtmlField.childNodes)).toBe(0);
+				const [added] = path.insert(HtmlField.childNodes, "<b>c</b>");
+				expect(path.fieldNamed(HtmlField.childNodes, "b")).toBe(added);
+				expect(path.fieldNamed(HtmlField.childNodes, "u")).toBe(0);
+				// where it stood before the edit wrote its start tag anew
+				const loc = path.loc();
+				path.setName("section");
+				expect(path.source()).toContain("<section");
+				expect(path.loc()).toEqual(loc);
+				path.stop();
+				path.stop();
+				// a run on the same processor fires what the stopped one no longer does
+				processor.process(
+					fixture(
+						"html",
+						"source-processor-node-path-edits-reads-an-edited-node-s-children-and-place-2"
+					)
+				);
+			},
+			[HtmlNodeType.Comment]: (path) => {
+				seen.push(path.value());
+			}
+		});
+		processor.process(
+			fixture(
+				"html",
+				"source-processor-node-path-edits-reads-an-edited-node-s-children-and-place"
+			)
+		);
+		expect(seen).toEqual(["nested"]);
+	});
+});
+
+describe("SourceProcessor — documents a printer lays out", () => {
+	const { group, label, line, printDoc } = require("../../lib/util/printDoc");
+	const { printer } = htmlSyntax.printer;
+
+	/** @typedef {GenericSourceProcessor<HtmlPath, HtmlNodeRef, string, HtmlProcessOptions, HtmlPrintOptions>} TestProcessor */
+
+	const source = fixture(
+		"html",
+		"parse-html-source-processor-walks-template-content-as-a-document-fragment"
+	);
+	const paragraph = fixture(
+		"html",
+		"source-processor-beautifying-should-beautify-an-implied-paragraph"
+	);
+
+	/**
+	 * @param {typeof printer} print what prints each node
+	 * @returns {(input: string, printWidth?: number) => string} what it beautifies a source as
+	 */
+	const beautifier = (print) => {
+		const processor = /** @type {TestProcessor} */ (
+			new GenericSourceProcessor(
+				htmlSyntax.parser.grammar,
+				print,
+				undefined,
+				htmlSyntax.parser.A
+			)
+		);
+		return (input, printWidth) =>
+			processor.process(input, { mode: "beautify", printWidth }).code;
+	};
+
+	it("gives a parent printer a child document it can lay out independently", () => {
+		let laidOut = "";
+		const beautify = beautifier((path, writer) => {
+			if (path.type() === HtmlNodeType.DocumentFragment) {
+				const child = path.child(0);
+				expect(writer.get(child)).toBe("<p>x</p>");
+				laidOut = printDoc(writer.getDocument(child), { printWidth: 2 });
+			}
+			return printer(path, writer);
+		});
+		expect(beautify(source)).toBe(source);
+		expect(laidOut).toBe("<p\n  >x</p\n>");
+	});
+
+	it("lays out template and paragraph children and respects replaced text", () => {
+		let replaceChild = false;
+		let replaceParent = false;
+		const grouped = group(["first", line, "second"]);
+		let document = grouped;
+		const beautify = beautifier((path, writer) => {
+			const text = printer(path, writer);
+			if (path.type() !== HtmlNodeType.Text) {
+				return replaceParent ? text.replace(">x<", ">updated<") : text;
+			}
+			writer.printedDocument(path.node, text, document);
+			return replaceChild ? "replaced" : text;
+		});
+		expect(beautify(source)).toContain("first second");
+		expect(beautify(source, 13)).toContain("first\n    second");
+		expect(beautify(paragraph)).toContain("first second");
+		document = label(0, "abc");
+		expect(beautify(source)).toContain(">abc<");
+		expect(beautify(paragraph)).toContain(">abc<");
+		document = grouped;
+		replaceChild = true;
+		expect(beautify(source)).toContain("replaced");
+		// The enclosing printer must see the serialized child in either layout.
+		replaceChild = false;
+		replaceParent = true;
+		for (const layout of [grouped, "first second"]) {
+			document = layout;
+			expect(beautify(source)).toContain(">updated<");
+		}
 	});
 });

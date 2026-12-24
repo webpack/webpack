@@ -7,7 +7,11 @@
 		},
 		"mangle": true,
 		"ecma": 2020,
-		"maxGzip": 117
+		"maxGzip": 117,
+		"maps": [
+			"sideeffect",
+			"g9"
+		]
 	},
 	{
 		"mode": "minify",

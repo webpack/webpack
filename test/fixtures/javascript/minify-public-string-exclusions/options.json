@@ -1,24 +1,25 @@
 [
-  {
-    "mode": "minify",
-    "compress": {
-      "defaults": true,
-      "passes": 10
-    },
-    "mangle": false
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "comparisons": false
-    },
-    "mangle": false
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "defaults": false
-    },
-    "mangle": false
-  }
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"passes": 10
+		},
+		"mangle": false,
+		"maxGzip": 229
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"comparisons": false
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false
+	}
 ]
