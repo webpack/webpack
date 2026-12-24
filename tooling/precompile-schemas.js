@@ -106,7 +106,13 @@ const main = async () => {
 	process.exitCode = results.every(Boolean) ? 0 : 1;
 };
 
-main().catch((/** @type {ThrownValue} */ err) => {
-	console.error(err);
-	process.exitCode = 1;
-});
+main().catch(
+	/**
+	 * @template T
+	 * @param {T} err what it rejected with
+	 */
+	(err) => {
+		console.error(err);
+		process.exitCode = 1;
+	}
+);

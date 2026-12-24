@@ -2053,8 +2053,14 @@ const main = async () => {
 };
 
 main()
-	.catch((/** @type {ThrownValue} */ err) => {
-		console.error(err);
-		process.exitCode = 1;
-	})
+	.catch(
+		/**
+		 * @template T
+		 * @param {T} err what it rejected with
+		 */
+		(err) => {
+			console.error(err);
+			process.exitCode = 1;
+		}
+	)
 	.finally(() => api.close());

@@ -3328,6 +3328,12 @@ const main = async () => {
 	if (ok.includes(false)) process.exitCode = 1;
 };
 
-main().catch((/** @type {ThrownValue} */ err) => {
-	throw err;
-});
+main().catch(
+	/**
+	 * @template T
+	 * @param {T} err what it rejected with
+	 */
+	(err) => {
+		throw err;
+	}
+);
