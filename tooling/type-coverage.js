@@ -151,7 +151,7 @@ const untypedByFile = {};
 // The `types-coverage-ignore` comments that are malformed or excuse nothing.
 /** @type {string[]} */
 const ignoreProblems = [];
-// The lines each template literal of several lines spans, by file of the
+// The lines each string or template literal of several lines spans, by file of the
 // working tree: a comment written inside one is text.
 /** @type {Record<string, LineRange[]>} */
 const literalsByFile = {};
@@ -162,7 +162,7 @@ const literalsByFile = {};
  * @template {{ line: number, excused?: boolean }} T
  * @param {string} file the file
  * @param {string} source its source
- * @param {LineRange[]} literals the lines its template literals span
+ * @param {LineRange[]} literals the lines its string and template literals span
  * @param {T[]} spots its spots
  * @param {boolean} untyped whether the spots are the untyped ones, rather than written types
  * @param {(spot: T) => Column} kindOf tells a spot's kind
@@ -359,7 +359,7 @@ const escapeHatchOf = (node) => {
  * @param {import("typescript/sync").API} api a TypeScript API client
  * @param {string} source the file's source
  * @param {string} file the file, whose extension tells TypeScript from JavaScript
- * @returns {{ spots: WrittenSpot[], literals: LineRange[] }} where each stands, and the lines each template literal of several lines spans
+ * @returns {{ spots: WrittenSpot[], literals: LineRange[] }} where each stands, and the lines each string or template literal of several lines spans
  */
 const findEscapeHatches = (api, source, file) => {
 	const retained = api.createSourceFile(path.resolve(root, file), source);
@@ -377,6 +377,7 @@ const findEscapeHatches = (api, source, file) => {
 		// the JSDoc they come from is visited, so the copy would count twice.
 		if ((node.flags & NodeFlags.Reparsed) !== 0) return;
 		if (
+			node.kind === SyntaxKind.StringLiteral ||
 			node.kind === SyntaxKind.NoSubstitutionTemplateLiteral ||
 			node.kind === SyntaxKind.TemplateHead ||
 			node.kind === SyntaxKind.TemplateMiddle ||
