@@ -1,7 +1,7 @@
 import { double } from "./helper";
 
-// Reassigns the public path, so nothing in this entry's runtime can bake a literal —
-// even though concatenation absorbs the module that reassigns it.
+// Reassigns the public path once, unconditionally, so this entry's runtime bakes that
+// value — read off the `ConcatenatedModule` that absorbed the module reassigning it.
 __webpack_public_path__ = "/from-runtime/";
 
 export const load = () => import("./overriding-lazy");

@@ -20528,6 +20528,13 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		| YieldExpression;
 
 	/**
+	 * Whether the statement being walked is one of the module body's own, so it runs
+	 * exactly when the module does. A statement inside a function runs when something
+	 * calls it, and one inside a branch or a loop when something chooses it.
+	 */
+	isUnconditionalStatement(): boolean;
+
+	/**
 	 * Checks whether this javascript parser is asi position.
 	 */
 	isAsiPosition(pos: number): boolean;
@@ -43271,9 +43278,9 @@ declare namespace exports {
 		needCreateRequire?: boolean;
 
 		/**
-		 * module reassigns `__webpack_public_path__` at runtime, using in APIPlugin
+		 * the value the module reassigns `__webpack_public_path__` to, or `true` when that is nothing a specifier can spell, using in APIPlugin
 		 */
-		usingPublicPathOverride?: boolean;
+		usingPublicPathOverride?: string | true;
 
 		/**
 		 * module code reads `__webpack_require__` itself, so it may call any of its helpers, using in APIPlugin

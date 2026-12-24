@@ -19,8 +19,15 @@ it("should bake a literal when concatenation absorbed the consuming module", () 
 	);
 });
 
-it("should keep the runtime form when the absorbed module reassigns the public path", () => {
-	expect(read("overriding.mjs")).not.toMatch(importMap);
+it("should bake what the absorbed module reassigns the public path to", () => {
+	const code = read("overriding.mjs");
+
+	// The reassignment is attributed to the `ConcatenatedModule` that absorbed it, so
+	// it reaches this entry's runtime and no other.
+	expect(code).toMatch(importMap);
+	expect(code).toMatch(
+		/import\((?:\/\*[^*]*\*\/\s*)?"\/from-runtime\/overriding-lazy_js\.mjs"\)/
+	);
 });
 
 it("should load a chunk through the baked specifier", async () => {
