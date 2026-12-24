@@ -354,6 +354,11 @@ const describeCases = (config) => {
 							const childBuilds = new Map();
 							/** @type {Map<Compiler, number>} */
 							let childBuildsBeforeStep = new Map();
+							// files the current step wrote, and until when the next step waits for the
+							// watcher to know them, as a case may hide one from it
+							/** @type {Set<string>} */
+							let writtenFiles = new Set();
+							let settleDeadline = 0;
 							// watched files the current step changed, kept after builds report them
 							/** @type {Set<string>} */
 							let stepChanges = new Set();
@@ -614,11 +619,25 @@ const describeCases = (config) => {
 							 * @param {NonNullable<Compiler["watching"]>} watching a watching
 							 * @returns {boolean} true when a build of the last step's files is due
 							 */
-							const hasPendingChanges = ({ watcher }) => {
-								if (!watcher || !watcher.getInfo) return false;
-								const { changes, removals } = watcher.getInfo();
-								return Boolean(
-									(changes && changes.size) || (removals && removals.size)
+							const hasPendingChanges = ({ compiler, watcher }) => {
+								// between a build and its new watcher only the paused one is left,
+								// whose last changes would pass for the next step's
+								if (!watcher) return !compiler.idle;
+								if (!watcher.getInfo) return false;
+								const { changes, removals, fileTimeInfoEntries } =
+									watcher.getInfo();
+								if ((changes && changes.size) || (removals && removals.size)) {
+									return true;
+								}
+								// a created file is reported once the watcher has read its time
+								return (
+									Date.now() < settleDeadline &&
+									[...writtenFiles].some(
+										(file) =>
+											lastFileDependencies.has(file) &&
+											!fileTimeInfoEntries.get(file) &&
+											fs.existsSync(file)
+									)
 								);
 							};
 
@@ -1077,6 +1096,7 @@ const describeCases = (config) => {
 														if (runIdx < runs.length) {
 															run = runs[runIdx];
 															waitMode = true;
+															settleDeadline = Date.now() + RETOUCH_DELAY;
 															/**
 															 * Writes the next step once no build of the last one is running.
 															 * @returns {Promise<void>} the step written, or its retry scheduled
@@ -1130,6 +1150,7 @@ const describeCases = (config) => {
 																		false,
 																		changed
 																	);
+																	writtenFiles = changed;
 																	buildCount.beforeStep = buildCount.started;
 																	childBuildsBeforeStep = new Map(childBuilds);
 																	stepStats = new Map();
