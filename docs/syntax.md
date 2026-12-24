@@ -153,7 +153,7 @@ Each `use` call, and each entry of an array it is given, is one plugin, and plug
 
 A visitor may be `async`, in `processAsync` alone (`lib/util/AsyncVisitorRun.js`): `processor.use([NodeType.Text], async (path) => { … })`. It is allowed, not recommended, since the walk waits for each visitor before it fires the next:
 
-- The visitors go over the whole tree (CSS: one top-level node at a time) before it prints. So an edit may reach a node a sync print has written already, an optional tag is left out by the tree as edited, and `mangle` may name an edited program differently.
+- The visitors go over the whole tree (CSS: one top-level node at a time) before it prints; a sync CSS run does so from a top-level node's first edit on. So an edit may reach a node a sync print has written already, an optional tag is left out by the tree as edited, and `mangle` may name an edited program differently.
 - `path` stays valid after each `await` until the run ends, then throws. Other runs may go on in between; a JavaScript visitor can start another JavaScript run only after its first `await`.
 - Declare the function `async`: that is what `use` looks for. A plain function's promise is waited for only beside a visitor declared so.
 - `process` throws where a visitor is `async`, and `processAsync` needs `mode` `"minify"` or `"beautify"`. A run without `async` visitors takes the one-pass route, at no cost.

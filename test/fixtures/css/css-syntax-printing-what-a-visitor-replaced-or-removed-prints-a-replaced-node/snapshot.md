@@ -49,17 +49,10 @@ a{fill:red;top:0}b{x:blue}
 
 ```
 Declaration[2,12] name="color" !replace
-Hash[8,12] name="" !replace
 Declaration[28,36] name="fill"
 Declaration[13,18] name="top"
 Declaration[21,27] name="x"
 Hash[23,27] name="" !replace
-```
-
-## prints {"mode":"copy"}: code
-
-```
-a{color:#f00;top:0}b{x:#f00}
 ```
 
 ## prints {"mode":"minify","visit":{"types":["Declaration","Hash"],"exit":false,"at":[{"type":"Declaration","name":"color","do":"replace","with":"fill:red"},{"type":"Hash","do":"replace","with":"blue"}]}}: code
@@ -72,9 +65,14 @@ a{fill:red;top:0}b{x:blue}
 
 ```
 Declaration[2,12] !replace
-Hash[8,12] !replace
 Declaration[28,36]
 Declaration[13,18]
 Declaration[21,27]
 Hash[23,27] !replace
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#f00;top:0}b{x:#f00}
 ```

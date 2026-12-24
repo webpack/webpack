@@ -2,6 +2,7 @@
 
 // cspell:ignore effectful
 
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -689,5 +690,52 @@ describe("JavaScript plugins applied with use", () => {
 			// @ts-expect-error CSS takes visitors only
 			processor.use(compressionPlugin);
 		}).toThrow("this language applies no tree plugins");
+	});
+});
+
+describe("JavaScript beautify layout load", () => {
+	const source = fixture("javascript", "source-processor-plugins");
+
+	/**
+	 * @param {"minify" | "beautify" | "copy" | undefined} mode the print mode
+	 * @returns {{ printDoc: boolean, layout: boolean }} whether a fresh process loaded the layout modules
+	 */
+	const layoutLoaded = (mode) => {
+		const script = `
+			const fs = require("fs");
+			const { SourceProcessor } = require("webpack").javascript.syntax;
+			new SourceProcessor().process(fs.readFileSync(0, "utf8"), { mode: ${JSON.stringify(
+				mode
+			)} });
+			const loaded = (request) =>
+				Boolean(require.cache[require.resolve(request)]);
+			console.log(
+				JSON.stringify({
+					printDoc: loaded("../../lib/util/printDoc"),
+					layout: loaded("../../lib/javascript/syntax-layout")
+				})
+			);
+		`;
+		return JSON.parse(
+			execFileSync(process.execPath, ["-e", script], {
+				cwd: __dirname,
+				input: source,
+				encoding: "utf8"
+			})
+		);
+	};
+
+	it.each(
+		/** @type {("copy" | "minify" | undefined)[]} */ ([
+			undefined,
+			"copy",
+			"minify"
+		])
+	)("keeps layout unloaded in %s mode", (mode) => {
+		expect(layoutLoaded(mode)).toEqual({ printDoc: false, layout: false });
+	});
+
+	it("loads layout when beautifying", () => {
+		expect(layoutLoaded("beautify")).toEqual({ printDoc: true, layout: true });
 	});
 });

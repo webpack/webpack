@@ -168,7 +168,7 @@ function f1(){var a;a=typeof b==="function"?b():b;return a!==undefined&&c()}func
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-function f1(){return(`function`==typeof b?b():b)!==void 0&&c()}function f2(n){return`function`==typeof(n=c())&&n(),!1}function f3(n){var f=b(f/2);if(f<0)return f++,++n,n/2}function f4(n){var f=b(f/2);if(f<0)return f++,n++,n/2}
+function f1(){return(`function`==typeof b?b():b)!==void 0&&c()}function f2(n){return`function`==typeof(n=c())&&n(),!1}function f3(n){var f=b(f/2);if(f<0)return f++,++n/2}function f4(n){var f=b(f/2);if(f<0)return f++,++n/2}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -209,5 +209,5 @@ function f1() {
 ## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"sequences":true,"side_effects":true,"unused":true},"mangle":false}: code
 
 ```
-function f1(){return("function"==typeof b?b():b)!==void 0&&c()}function f2(b){return"function"==typeof(b=c())?b():b,!1}function f3(c){var a=b(a/2);if(a<0)return a++,++c,c/2}function f4(c){var a=b(a/2);if(a<0)return a++,c++,c/2}
+function f1(){return("function"==typeof b?b():b)!==void 0&&c()}function f2(b){return"function"==typeof(b=c())?b():b,!1}function f3(c){var a=b(a/2);if(a<0)return a++,++c/2}function f4(c){var a=b(a/2);if(a<0)return a++,++c/2}
 ```

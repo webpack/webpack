@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";a===1||b();a===1||b();if(a===1)b();else y&&z();w();if(a===1){y&",
+		"contains": ";a===1||b();a===1||b();a===1?b():y&&z(),w(),a===1?y&&z():w();if(a===1)",
 		"presets": [
 			"default"
 		],

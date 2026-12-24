@@ -9959,7 +9959,6 @@ declare class EditContext {
 	parents: number[];
 	marks: null | Uint8Array;
 	holders: null | Int32Array;
-	removed: number[];
 
 	/**
 	 * Forgets the walk's edits, at its start and end.
@@ -9985,6 +9984,13 @@ declare class EditContext {
 	): Iterator<PromiseLike<void>, boolean, void> & {
 		[Symbol.iterator](): Iterator<PromiseLike<void>, boolean, void>;
 	};
+	removed(): number[];
+
+	/**
+	 * Sets the nodes the root holds as not reached, for a language that prints
+	 * an edited tree once its visitors are done with it.
+	 */
+	printAnew(from: number): void;
 
 	/**
 	 * Prints the tree {@link visit} edited, no visitor firing again.
@@ -32752,6 +32758,12 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	 * them ahead of the next top-level node as well.
 	 */
 	takeInserts(start: number, end: number): string;
+
+	/**
+	 * Queue again what {@link takeInserts} took from `start` on, for a printer
+	 * that prints a node anew.
+	 */
+	restoreInserts(start: number): void;
 	sourceMap(options: SourceMapOptions, code?: string): SourceMap;
 
 	/**
