@@ -710,7 +710,15 @@ if (baseCounts) {
 	const changed = [
 		...new Set([...Object.keys(all), ...Object.keys(headCounts.all)])
 	]
-		.filter((file) => COLUMNS.some((column) => growthOf(file, column) !== 0))
+		.filter((file) =>
+			COLUMNS.some(
+				(column) =>
+					growthOf(file, column) !== 0 ||
+					// A new excuse shows too, though the file holds as many as before.
+					countOf(headCounts.unexcused, file, column) !==
+						countOf(unexcused, file, column)
+			)
+		)
 		.sort();
 	if (changed.length > 0) {
 		report += `\n#### Changed by this pull request\n\n${header}${changed.map(fileRow).join("\n")}\n`;
