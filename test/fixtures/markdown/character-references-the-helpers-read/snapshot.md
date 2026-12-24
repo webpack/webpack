@@ -1,21 +1,3 @@
-## answers its calls: answers
-
-```
-decodeMarkdownEntities("a &amp; b") = "a & b"
-decodeMarkdownEntities("a & b") = "a & b"
-decodeMarkdownEntities("a &unknown; b") = "a &unknown; b"
-decodeMarkdownEntities("&#0;") = "�"
-decodeMarkdownEntities("&#x110000;") = "�"
-decodeMarkdownEntities("&#xD800;") = "�"
-decodeMarkdownEntities("&#x1F4A9;") = "💩"
-decodeMarkdownEscapes("a\\*b") = "a*b"
-decodeMarkdownEscapes("a\\b") = "a\\b"
-readCharacterReference("&lt;", 0) = {"value":"<","end":4}
-readCharacterReference("&;", 0) = null
-readCharacterReference("&#;", 0) = null
-readCharacterReference("&#x;", 0) = null
-```
-
 ## tokenizes: tokens
 
 ```

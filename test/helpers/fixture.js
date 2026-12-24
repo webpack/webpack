@@ -317,8 +317,8 @@ const snapshotOfPieces = (source, writeAll) => {
 
 /**
  * What a fixture's `calls.json` asks of a language's helpers: by helper name,
- * the arguments of each call.
- * @typedef {Record<string, JsonValue[][]>} HelperCalls
+ * each call's arguments and what it answers, left out where that is undefined.
+ * @typedef {Record<string, [JsonValue[], JsonValue?][]>} HelperCalls
  */
 
 /**
@@ -1680,16 +1680,18 @@ const visibleJson = (value) =>
 	);
 
 /**
- * What a fixture's `calls.json` snapshots: each call with what it answers, one
- * a line. A name no module exports as a function throws.
+ * Each call of a fixture's `calls.json` with what it answers, beside the same
+ * with what it owes. A name no module exports as a function throws.
  * @template M
  * @param {HelperCalls} calls the calls
  * @param {M[]} modules the modules holding the helpers, the first naming one wins
- * @returns {SnapshotEntry[]} the value to snapshot
+ * @returns {{ answered: string[], owed: string[] }} each list, a line per call
  */
 const answerCalls = (calls, modules) => {
 	/** @type {string[]} */
-	const lines = [];
+	const answered = [];
+	/** @type {string[]} */
+	const owed = [];
 	for (const [name, runs] of Object.entries(calls)) {
 		const key = /** @type {keyof M} */ (name);
 		const holder = modules.find((one) =>
@@ -1701,13 +1703,13 @@ const answerCalls = (calls, modules) => {
 		const helper = /** @type {(...args: JsonValue[]) => JsonValue} */ (
 			holder[key]
 		);
-		for (const args of runs) {
-			const given = args.map(visibleJson).join(", ");
-			const answer = answerOf(() => visibleJson(helper(...args)));
-			lines.push(`${name}(${given}) = ${answer}`);
+		for (const [args, answer] of runs) {
+			const call = `${name}(${args.map(visibleJson).join(", ")}) = `;
+			answered.push(call + visibleJson(helper(...args)));
+			owed.push(call + visibleJson(answer));
 		}
 	}
-	return [["answers", lines.join("\n")]];
+	return { answered, owed };
 };
 
 /**

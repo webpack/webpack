@@ -47,6 +47,7 @@ const { thrownText } = require("./relations");
  * @typedef {object} LifecycleSyntax
  * @property {DirectParse=} direct its direct parse, where a taken tree can be lent back
  * @property {() => LifecycleProcessor} create a fresh processor
+ * @property {(() => LifecycleProcessor)=} plain the same without a plugin, where `create` applies one
  * @property {string} language how its errors name it
  * @property {((input: string) => void)[]} refused the direct entries a run refuses
  * @property {Record<string, number | string>} types the syntax's node types by name
@@ -105,7 +106,8 @@ const lifecycleRelation = (
 		refused,
 		types,
 		probe,
-		nests = true
+		nests = true,
+		plain
 	},
 	source
 ) => {
@@ -118,14 +120,15 @@ const lifecycleRelation = (
 	 * @param {LifecycleOptions} options the run
 	 * @param {((path: LifecyclePath, entered: number) => void)=} act what a visitor does as it enters a node
 	 * @param {{ processor: LifecycleProcessor, trace: Trace }=} on a processor to run on again, with where it records
+	 * @param {() => LifecycleProcessor=} make what builds the processor where none is given
 	 * @returns {{ processor: LifecycleProcessor, trace: Trace }} the processor and what the run did
 	 */
-	const run = (input, options, act, on) => {
+	const run = (input, options, act, on, make = create) => {
 		/** @type {{ processor: LifecycleProcessor, trace: Trace, act?: typeof act, entered: number }} */
 		const state =
 			/** @type {{ processor: LifecycleProcessor, trace: Trace, act?: typeof act, entered: number }} */ (
 				on || {
-					processor: create(),
+					processor: make(),
 					trace: { seen: [], code: undefined },
 					entered: 0
 				}
@@ -282,19 +285,40 @@ const lifecycleRelation = (
 			}
 		}
 
-		if (entered > 0) {
-			const stopped = run(source, options, (path, count) => {
-				if (count === entered >> 1) path.stop();
-			});
+		// Under a plugin each visitor's `stop()` is its own; `plain` reaches the walk's.
+		for (const make of entered === 0
+			? []
+			: plain === undefined
+				? [create]
+				: [create, plain]) {
+			const whole =
+				make === create
+					? alone
+					: run(source, options, undefined, undefined, make).trace;
+			let calls = 0;
+			const stopped = run(
+				source,
+				options,
+				(path, count) => {
+					// Counts on after the stop, where no visitor may run.
+					calls = count;
+					if (count === entered >> 1) path.stop();
+				},
+				undefined,
+				make
+			);
 			// Not what it prints: `stop()` stops the plugins that compress it too.
 			const { seen } = stopped.trace;
+			if (calls !== entered >> 1 || seen[seen.length - 1].startsWith("/")) {
+				report("a stopped run goes on", seen[seen.length - 1]);
+			}
 			const kept = parting(
-				{ seen: alone.seen.slice(0, seen.length), code: undefined },
+				{ seen: whole.seen.slice(0, seen.length), code: undefined },
 				{ seen, code: undefined }
 			);
 			if (kept !== "") report("a stopped run differs before it stopped", kept);
 			const again = parting(
-				alone,
+				whole,
 				run(source, options, undefined, stopped).trace
 			);
 			if (again !== "") report("a stopped run changes the next", again);
@@ -310,6 +334,7 @@ const lifecycleRelation = (
 				/** @type {string[]} */
 				let inner = [];
 				let halts = true;
+				let haltedAt = 0;
 				let throws = false;
 				const processor = create();
 				processor.use(every, {
@@ -317,6 +342,7 @@ const lifecycleRelation = (
 						seen.push(`${path.type()}#${path.ordinal()}@${path.start()}`);
 						if (!halts || seen.length <= entered >> 1) return;
 						halts = false;
+						haltedAt = seen.length;
 						path[halt]();
 						const outer = seen;
 						seen = [];
@@ -332,6 +358,12 @@ const lifecycleRelation = (
 					}
 				});
 				processor.process(source, options);
+				if (halt === "stop" && seen.length !== haltedAt) {
+					report(
+						"a stopped run goes on after one inside it",
+						seen.slice(haltedAt).join(" ")
+					);
+				}
 				/** @type {[string, string[]][]} */
 				const runs = [[`inside its own run after ${halt}()`, inner]];
 				seen = [];

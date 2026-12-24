@@ -33,23 +33,3 @@ Document[0,88]
 <a b="a&quot;b'c&lt;d&amp;e&#9;f&#10;g&#13;h">a]]&gt;b&#13;<c><![CDATA[a<b&c]]></c></a>
 
 ```
-
-## answers its calls: answers
-
-```
-escapeXmlAttribute("plain value", "\"") = "plain value"
-escapeXmlAttribute("it's", "\"") = "it's"
-escapeXmlAttribute("say \"hi\"", "'") = "say \"hi\""
-escapeXmlAttribute("a\"b'c<d&e\tf\ng\rh", "\"") = "a&quot;b'c&lt;d&amp;e&#9;f&#10;g&#13;h"
-escapeXmlAttribute("a\"b'c", "'") = "a\"b&apos;c"
-xmlCharacterData("a>b{}") = "a>b{}"
-xmlCharacterData("a]]>b\r") = "a]]&gt;b&#13;"
-xmlCharacterData("a<b&c") = "<![CDATA[a<b&c]]>"
-xmlCharacterData("a<b]]>") = "a&lt;b]]&gt;"
-isXmlWellFormedText("a &amp; b &#38; &#x26; &undeclared;") = true
-isXmlWellFormedText("a > b") = true
-isXmlWellFormedText("a & b") = false
-isXmlWellFormedText("&amp") = false
-isXmlWellFormedText("&1a;") = false
-isXmlWellFormedText("a < b") = false
-```

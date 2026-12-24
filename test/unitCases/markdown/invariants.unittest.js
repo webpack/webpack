@@ -298,13 +298,11 @@ describe("Markdown syntax — invariants", () => {
 			const { calls } = entry;
 			if (Object.keys(calls).length > 0) {
 				it("answers its calls", () => {
-					snapshotEntries(
-						dir,
-						answerCalls(calls, [
-							parser,
-							require("../../../lib/markdown/decode-entities")
-						])
-					);
+					const { answered, owed } = answerCalls(calls, [
+						parser,
+						require("../../../lib/markdown/decode-entities")
+					]);
+					expect(answered).toEqual(owed);
 				});
 			}
 			it("tokenizes", () => {
