@@ -1,25 +1,41 @@
-var held = [];
+var targets = [];
 var require = {
 	d: function (target, getters) {
+		targets.push(target);
 		for (var key in getters) {
-			Object.defineProperty(target, key, { enumerable: true, get: getters[key] });
+			Object.defineProperty(target, key, {
+				configurable: true,
+				enumerable: true,
+				get: getters[key]
+			});
 		}
 	},
 	e: function () {}
 };
-function run(target) {
-	for (var i = 0; i < held.length; i++) {
+function call(fn) {
+	try {
+		console.log(fn());
+	} catch (error) {
+		console.log(error.name);
+	}
+	return {};
+}
+function probe() {
+	for (var i = 0; i < targets.length; i++) {
 		try {
-			console.log(held[i]());
+			var value = targets[i].Metric;
+			console.log(typeof value === "function" ? value() : value);
 		} catch (error) {
 			console.log(error.name);
 		}
 	}
-	if (target && target.Metric) held.push(target.Metric);
+	targets.length = 0;
 }
 for (var id = 0; id < modules.length; id++) {
 	var exports = {};
 	modules[id]({ exports: exports }, id === 3 ? { exports: exports } : exports, require);
-	if (exports.Metric) held.push(exports.Metric);
+	targets.length = 0;
+	call(function () {
+		return typeof exports.Metric === "function" ? exports.Metric() : exports.Metric;
+	});
 }
-run();

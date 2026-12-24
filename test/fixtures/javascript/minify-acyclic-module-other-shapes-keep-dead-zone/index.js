@@ -3,7 +3,7 @@ var modules = [
 	function (module, exports, require) {
 		/*#__ACYCLIC_MODULE__*/
 		require.d(exports, { Metric: Metric });
-		run();
+		probe();
 		const label = "values";
 		function Metric() {
 			return label;
@@ -14,7 +14,7 @@ var modules = [
 		require.d(exports, { ["Metric"]: () => Metric }, 0);
 		require.d(exports, { ...{ Metric: () => Metric } });
 		require.d(exports, { ["Metric"]: () => Metric });
-		run();
+		probe();
 		const label = "computed";
 		function Metric() {
 			return label;
@@ -29,7 +29,7 @@ var modules = [
 		(0, require.d)(exports, {});
 		other.d(exports, {});
 		require.e(exports, { Metric: () => Metric });
-		run();
+		probe();
 		const label = "callees";
 		function Metric() {
 			return label;
@@ -41,7 +41,7 @@ var modules = [
 	function (module, { exports }, require) {
 		/*#__ACYCLIC_MODULE__*/
 		require.d(exports, { Metric: () => Metric });
-		run(exports);
+		probe();
 		const label = "pattern";
 		function Metric() {
 			return label;
@@ -50,8 +50,31 @@ var modules = [
 	function (exports) {
 		/*#__ACYCLIC_MODULE__*/
 		exports.Metric = Metric;
-		run(exports);
+		targets.push(exports);
+		probe();
 		const label = "one parameter";
+		function Metric() {
+			return label;
+		}
+	},
+	function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.d(exports, {
+			get Metric() {
+				call(Metric);
+				return () => Metric;
+			}
+		});
+		const label = "accessor";
+		function Metric() {
+			return label;
+		}
+	},
+	function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.d(exports, { Metric: () => Metric });
+		require.d((call(Metric), {}), { unused: () => 0 });
+		const label = "target";
 		function Metric() {
 			return label;
 		}
