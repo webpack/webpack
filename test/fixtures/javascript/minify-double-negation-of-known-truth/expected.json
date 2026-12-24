@@ -1,0 +1,26 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "(1),!!1,!!1===e),console.log(\"same\");",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "d=(e,d)=>!!(e||d);console.log(d(e,0),d(0,e),!0,!0,!0),consol",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "second pass",
+		"contains": "!1,!0,!1,!0,!!(1),!!1,!!1===e),console.log(\"same\");",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

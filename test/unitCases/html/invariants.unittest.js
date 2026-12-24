@@ -17,6 +17,7 @@ const {
 } = require("../../../lib/html/syntax-parser");
 const {
 	OVERFLOW,
+	answerCalls,
 	answerOf,
 	declaresPrint,
 	fixtures,
@@ -65,14 +66,16 @@ const QUOTE_TEXT = {
  * @param {string} source a document
  * @param {HtmlTokenCallbacks=} options what else the tokenizer is given, such as `fragmentContext`
  * @param {number=} pos where it starts reading
+ * @param {("every open tag" | "the first open tag")=} skipsAfter the open tags read on from one past their end
  * @returns {string} the token line
  */
-const tokenLine = (source, options, pos = 0) =>
+const tokenLine = (source, options, pos = 0, skipsAfter = undefined) =>
 	markupTokenLine(source, {
 		tokenize: parser.tokenize,
 		quotes: QUOTE_TEXT,
 		options,
-		pos
+		pos,
+		skipsAfter
 	});
 
 /**
@@ -113,7 +116,7 @@ const ENTRIES = {
 		records: true,
 		positions: true,
 		read: (source, options, log, { pos }) => {
-			const { isForeign, vetoesContentMode, ...rest } = options;
+			const { isForeign, vetoesContentMode, skipsAfter, ...rest } = options;
 			/** @type {HtmlTokenCallbacks} */
 			const given = rest;
 			if (log !== undefined || isForeign !== undefined) {
@@ -131,7 +134,19 @@ const ENTRIES = {
 					return answer;
 				};
 			}
-			return [["tokens", tokenLine(source, given, pos)]];
+			return [
+				[
+					"tokens",
+					tokenLine(
+						source,
+						given,
+						pos,
+						/** @type {("every open tag" | "the first open tag") | undefined} */ (
+							skipsAfter
+						)
+					)
+				]
+			];
 		}
 	},
 	declaresUtf8: valueEntry(declaresUtf8),
@@ -204,6 +219,7 @@ describe("HTML syntax — invariants", () => {
 		options,
 		behavior,
 		parses,
+		calls,
 		expected
 	} of all) {
 		if (!isInPart(name)) continue;
@@ -284,6 +300,13 @@ describe("HTML syntax — invariants", () => {
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
 					snapshotEntries(dir, readRun(ENTRIES, source, run));
+				});
+			}
+
+			if (Object.keys(calls).length > 0) {
+				it("answers its calls", () => {
+					const { answered, owed } = answerCalls(calls, [parser]);
+					expect(answered).toEqual(owed);
 				});
 			}
 

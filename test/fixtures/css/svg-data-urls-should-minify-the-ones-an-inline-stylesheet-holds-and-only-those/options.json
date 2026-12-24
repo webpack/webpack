@@ -1,0 +1,26 @@
+[
+	{
+		"print": "cssMinify",
+		"svg": true
+	},
+	{
+		"print": "cssMinify",
+		"svg": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"css": "a{color:red}"
+			}
+		}
+	},
+	{
+		"print": "cssMinify",
+		"svg": true,
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"svg": "<svg/>"
+			}
+		}
+	}
+]

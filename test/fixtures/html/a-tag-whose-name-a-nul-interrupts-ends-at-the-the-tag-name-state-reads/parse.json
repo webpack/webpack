@@ -1,0 +1,8 @@
+[
+	{
+		"entry": "tokenize",
+		"options": {
+			"skipsAfter": "the first open tag"
+		}
+	}
+]

@@ -641,3 +641,40 @@ console.log([...list, this][2].firstName);
 var firstName = 1;
 var o = { g: 1 };
 console.log((0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (o))))))))))))))).g, this.firstName);
+// part
+var firstName = 1;
+var h = { g: this };
+console.log((0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || h.g)))))))))))).firstName);
+// part
+var firstName = 1;
+function f() {
+	return { g: this };
+}
+console.log((0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || f().g)))))))))))).firstName);
+// part
+var firstName = 1;
+function f() {
+	return (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || (0 || arguments[0])))))))))))).firstName;
+}
+console.log(f(this));
+// part
+var firstName = 1;
+var f;
+f = function () {
+	return this;
+};
+console.log(f().firstName);
+// part
+var firstName = 1;
+var f;
+f = (value) => value.firstName;
+console.log(f(this));
+// part
+var firstName = 1;
+var f = function () {
+	return 0;
+};
+f = function () {
+	return { g: this };
+};
+console.log(f().g.firstName);

@@ -2,11 +2,17 @@
 	{
 		"print": "htmlMinify",
 		"javascript": {
-			"compress": { "drop_console": true },
+			"compress": {
+				"drop_console": true
+			},
 			"mangle": false,
-			"format": { "quote_style": 1 }
+			"format": {
+				"quote_style": 1
+			}
 		},
-		"css": { "convertLengthUnits": true }
+		"css": {
+			"convertLengthUnits": true
+		}
 	},
 	{
 		"print": "htmlMinify",
@@ -17,7 +23,13 @@
 		"renderEmbeddedSource": {
 			"name": "builtin",
 			"options": {
-				"javascript": { "compress": false, "mangle": false, "format": { "quoteStyle": 1 } }
+				"javascript": {
+					"compress": false,
+					"mangle": false,
+					"format": {
+						"quoteStyle": 1
+					}
+				}
 			}
 		}
 	},
@@ -26,7 +38,29 @@
 		"renderEmbeddedSource": {
 			"name": "builtin",
 			"options": {
-				"javascript": { "compress": { "drop_console": true }, "format": { "quote_style": 1 } }
+				"javascript": {
+					"compress": {
+						"drop_console": true
+					},
+					"format": {
+						"quote_style": 1
+					}
+				}
+			}
+		}
+	},
+	{
+		"print": "htmlMinify",
+		"javascript": {
+			"compress": {
+				"drop_console": true
+			},
+			"mangle": false
+		},
+		"renderEmbeddedSource": {
+			"name": "answers",
+			"options": {
+				"javascript/script": "kept()"
 			}
 		}
 	}

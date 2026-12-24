@@ -11,6 +11,7 @@ const {
 } = require("../../../lib/html/syntax-parser");
 const {
 	OVERFLOW,
+	answerCalls,
 	declaresPrint,
 	fixtures,
 	markupTokenLine,
@@ -161,6 +162,7 @@ describe("XML syntax — invariants", () => {
 		options,
 		behavior,
 		parses,
+		calls,
 		expected
 	} of all) {
 		if (!isInPart(name)) continue;
@@ -243,6 +245,13 @@ describe("XML syntax — invariants", () => {
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
 					snapshotEntries(dir, readRun(ENTRIES, source, run));
+				});
+			}
+
+			if (Object.keys(calls).length > 0) {
+				it("answers its calls", () => {
+					const { answered, owed } = answerCalls(calls, [parser]);
+					expect(answered).toEqual(owed);
 				});
 			}
 

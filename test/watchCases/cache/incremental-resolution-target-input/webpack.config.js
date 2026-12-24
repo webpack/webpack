@@ -31,8 +31,12 @@ module.exports = {
 					);
 				}
 			);
+			let checked = false;
 			compiler.hooks.done.tap("Select", (stats) => {
 				if (!compiler.watchMode || currentWatchStep.step !== "1") return;
+				// Windows may report one write twice, and the second build changes nothing.
+				if (checked) return;
+				checked = true;
 				expect(reusesModuleGraph(stats.compilation)).toBe(true);
 			});
 		}

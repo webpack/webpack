@@ -84,3 +84,12 @@ const a="x";const b="y";f(a,b);
 //! A
 const a="x";const b="y";f(a,b);
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+//! A
+const a="x",
+//! B
+b="y";f(a,b);
+```

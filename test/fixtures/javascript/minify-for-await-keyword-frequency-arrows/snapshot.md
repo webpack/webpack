@@ -111,3 +111,9 @@ async function foo(o){for await(a of o);for await(var f of o);for await(let f of
         }
     
 ```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+async function foo(o){for await(a of o);for await(var f of o);for await(let f of o);for await(let f of o);}const bar=async o=>{for await(a of o);for await(var f of o);for await(let f of o);for await(let f of o);};
+```

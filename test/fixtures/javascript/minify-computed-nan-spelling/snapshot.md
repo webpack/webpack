@@ -218,3 +218,9 @@ console.log(Math.sqrt(-2));
 console.log(Math.sqrt("0x10000000000000000"));
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":3},"mangle":false}: code
+
+```
+console.log(3),console.log(4),console.log(-1),console.log(2),console.log(Math.sqrt(2)),console.log(2),console.log(Math.sqrt(Math.PI)),console.log(Math.sqrt(Math.E)),console.log(Math.sqrt("2")),console.log(1),console.log(0),console.log(0/0),console.log(4294967296);
+```

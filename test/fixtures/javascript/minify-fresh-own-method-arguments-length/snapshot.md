@@ -347,3 +347,9 @@ console.log(
 );
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
+
+```
+function argumentsDefault(){if(arguments.length!==2)throw new Error("arguments were dropped");return 0}function evalDefault(){if(arguments.length!==2)throw new Error("arguments were dropped");return{m(value=eval("arguments.length")){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return 0}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
+```

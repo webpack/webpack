@@ -27,5 +27,11 @@
 		"reuseSvgPaths": true,
 		"sortSvgDefinitions": true,
 		"behavior": true
+	},
+	{
+		"print": "xmlMinify",
+		"minimizer": {
+			"buffer": true
+		}
 	}
 ]

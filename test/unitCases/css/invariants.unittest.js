@@ -17,6 +17,7 @@ const {
 } = require("../../../lib/css/syntax-parser");
 const {
 	OVERFLOW,
+	answerCalls,
 	checkReadme,
 	commentText,
 	declaresPrint,
@@ -398,6 +399,7 @@ describe("CSS syntax — invariants", () => {
 		options,
 		behavior,
 		parses,
+		calls,
 		expected
 	} of all) {
 		if (!isInPart(name)) continue;
@@ -498,6 +500,16 @@ describe("CSS syntax — invariants", () => {
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
 					snapshotEntries(dir, readRun(ENTRIES, source, run));
+				});
+			}
+
+			if (Object.keys(calls).length > 0) {
+				it("answers its calls", () => {
+					const { answered, owed } = answerCalls(calls, [
+						parser,
+						require("../../../lib/css/syntax-core")
+					]);
+					expect(answered).toEqual(owed);
 				});
 			}
 

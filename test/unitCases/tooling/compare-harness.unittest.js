@@ -1052,6 +1052,7 @@ describe("compare-tools-harness", () => {
 						})),
 					spans: () => [],
 					slices: () => [],
+					lifecycle: () => [],
 					digest: (text) => text,
 					respellings: () => [],
 					cuts

@@ -1,0 +1,1 @@
+{"decodeMarkdownEntities":[[["a &amp; b"],"a & b"],[["a & b"],"a & b"],[["a &unknown; b"],"a &unknown; b"],[["&#0;"],"�"],[["&#x110000;"],"�"],[["&#xD800;"],"�"],[["&#x1F4A9;"],"💩"]],"decodeMarkdownEscapes":[[["a\\*b"],"a*b"],[["a\\b"],"a\\b"]],"readCharacterReference":[[["&lt;",0],{"value":"<","end":4}],[["&;",0],null],[["&#;",0],null],[["&#x;",0],null]]}
