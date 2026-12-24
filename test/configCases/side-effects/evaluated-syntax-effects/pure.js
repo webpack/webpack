@@ -31,6 +31,15 @@ export const values = ["value"],
 
 const described = `${settings} ${key}`;
 const dashed = `${{ "data-host": 1 }}`;
+const count = 1;
+const converted = `${count} ${described} ${[key, [count]]} ${undefined} ${() => call}`;
+const chosen = `${typeof call} ${call ? key : count} ${Math.PI} ${!call} ${null}`;
+const joined = `${key || count} ${[, key]}`;
+const assetUrl = `${__webpack_public_path__}image.png?${__webpack_hash__}`;
+const aliased = settings;
+const picked = `${(0, settings)} ${aliased} ${aliased} ${false && call} ${call && key} ${key || call} ${false ? call : 1} ${true ? 1 : call}`;
+const negated = `${-count} ${-count}`;
+const tagged = /*#__PURE__*/ call`${call}`;
 const { ["max"]: maximum } = Math;
 const Base = class {};
 

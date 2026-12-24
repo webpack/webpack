@@ -3326,6 +3326,9 @@ describe("a minified page renders as the page it came from", () => {
 	const RELAUNCH_ALLOWANCE = 30000;
 	// what a failed relaunch leaves the test to report it in
 	const REPORT_ALLOWANCE = 5000;
+	// WebKit took 150 seconds over the 673 `wpt/css` pages, all a test has left
+	// after the relaunch allowance, so no test renders more than this many.
+	const PAGES_PER_TEST = 250;
 	let testStart = 0;
 
 	/** @returns {number} milliseconds the running test has before Jest's timeout */
@@ -3521,13 +3524,19 @@ describe("a minified page renders as the page it came from", () => {
 		);
 
 		for (const [group, fixtures] of wptPages) {
-			it(
-				`over ${group}, ${label}`,
-				async () => {
-					expect(await differing(renderPairs(fixtures, options))).toEqual([]);
-				},
-				FILE_TIMEOUT
-			);
+			const parts = Math.ceil(fixtures.length / PAGES_PER_TEST);
+			for (let part = 0; part < parts; part++) {
+				const start = part * PAGES_PER_TEST;
+				const pages = fixtures.slice(start, start + PAGES_PER_TEST);
+
+				it(
+					`over ${group} (${part + 1}/${parts}), ${label}`,
+					async () => {
+						expect(await differing(renderPairs(pages, options))).toEqual([]);
+					},
+					FILE_TIMEOUT
+				);
+			}
 		}
 
 		it(

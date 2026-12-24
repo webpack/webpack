@@ -11,3 +11,8 @@ export const iterable = {
 		return [][Symbol.iterator]();
 	}
 };
+export const stringifies = {
+	toString() {
+		return call("converted");
+	}
+};
