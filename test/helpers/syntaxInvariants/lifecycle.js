@@ -23,7 +23,7 @@ const { thrownText } = require("./relations");
 
 /**
  * How a run is asked for: a walk alone, or a print in a mode.
- * @typedef {{ mode?: "beautify" | "minify", tree?: boolean, renderEmbeddedSource?: (source: string) => string }} LifecycleOptions
+ * @typedef {{ mode?: "beautify" | "minify", tree?: boolean, renderEmbeddedSource?: (source: string) => string, transforms?: { comments: (text: string) => boolean } }} LifecycleOptions
  */
 
 /**
@@ -406,12 +406,65 @@ const lifecycleRelation = (
 					);
 				}
 			}
-			for (const skips of [false, true]) {
-				const plain = rendered(false, skips);
-				const nested = rendered(true, skips);
+			// On the one processor, whose visitors a skipped node holds back.
+			let skips = true;
+			/** @type {string[]} */
+			let seen = [];
+			const shared = create();
+			shared.use(every, {
+				enter: (path) => {
+					seen.push(`${path.type()}#${path.ordinal()}@${path.start()}`);
+					if (skips && seen.length > 1) path.skipChildren();
+				},
+				exit: (path) => {
+					seen.push(
+						`/${path.type()}#${path.ordinal()}@${path.start()}-${path.end()}`
+					);
+				}
+			});
+			/**
+			 * @param {string} when when it runs
+			 * @returns {void}
+			 */
+			const runShared = (when) => {
+				skips = false;
+				seen = [];
+				shared.process(probe, options);
+				skips = true;
+				const moved = parting(
+					{ seen: between.seen, code: undefined },
+					{ seen, code: undefined }
+				);
+				if (moved !== "") {
+					report(`a processor's next run differs ${when}`, moved);
+				}
+			};
+			seen = [];
+			shared.process(source, {
+				...options,
+				renderEmbeddedSource: (body) => {
+					runShared("inside a renderer called under a skip");
+					return body;
+				}
+			});
+			const throws = () => {
+				throw PLANTED;
+			};
+			// What reads comments runs as a streamed block is read, under the skip.
+			for (const [what, hooks] of /** @type {[string, LifecycleOptions][]} */ ([
+				["renderer", { renderEmbeddedSource: throws }],
+				["comment filter", { transforms: { comments: throws } }]
+			])) {
+				seen = [];
+				refusal(() => shared.process(source, { ...options, ...hooks }));
+				runShared(`after a ${what} that threw under a skip`);
+			}
+			for (const held of [false, true]) {
+				const plain = rendered(false, held);
+				const nested = rendered(true, held);
 				if (plain !== nested) {
 					report(
-						`a print a renderer starts changes the outer${skips ? ", its visitors held back" : ""}`,
+						`a print a renderer starts changes the outer${held ? ", its visitors held back" : ""}`,
 						`${plain}\n    then ${nested}`
 					);
 				}
