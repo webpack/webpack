@@ -13,14 +13,19 @@ module.exports = {
 	entry: {
 		bundle0: "./index.js",
 		empty: "./empty.js",
-		templated: "./templated.js"
+		templated: "./templated.js",
+		urldep: "./urldep.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
+	module: {
+		rules: [{ test: /\.txt$/, type: "asset/resource" }]
+	},
 	output: {
 		module: true,
 		chunkFormat: "module",
 		filename: "[name].mjs",
 		publicPath: "https://example.com/configured/",
+		assetModuleFilename: "[name][ext]",
 		chunkFilename: "[name].mjs"
 	}
 };
