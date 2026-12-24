@@ -31,6 +31,7 @@ const syntax = {
 	],
 	spans: () => [],
 	slices: () => [],
+	lifecycle: () => [],
 	digest: (source) => source,
 	respellings: () => [],
 	cuts: () => []

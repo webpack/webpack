@@ -31,10 +31,6 @@ const DECLARED = fixture(
 	"css",
 	"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
 );
-const EMPTY = fixture(
-	"css",
-	"source-processor-merging-adjacent-style-drops-a-run-s-first-element-only-where-4"
-);
 const COLOR = fixture(
 	"css",
 	"css-syntax-minify-the-value-transforms-rejection-paths-a-named-color-the-14"
@@ -68,44 +64,6 @@ describe("CssSyntax — parser entry points", () => {
 			expect(ids(parse(DECLARED))).toBe(ids(parse(DECLARED, 0, {})));
 		}
 	);
-
-	it("keeps a taken tree through later parses and runs until it is released", () => {
-		const inFirst = parseAStylesheet(EMPTY);
-		const firstTree = /** @type {SyntaxTree} */ (takeParsedTree());
-		expect(takeParsedTree()).toBeNull();
-		const inSecond = parseAStylesheet(DECLARED);
-		const secondTree = /** @type {SyntaxTree} */ (takeParsedTree());
-		readParsedTree(secondTree);
-		// A run gives the lent tree back before it writes the shared one.
-		expect(
-			new SourceProcessor().process(DECLARED, { mode: "minify" })
-		).toMatchObject({ code: DECLARED });
-		expect(takeParsedTree()).toBeNull();
-		expect(A.source(parseAStylesheet(DECLARED))).toBe(DECLARED);
-		readParsedTree(firstTree);
-		expect(A.fieldCount(Field.rules, inFirst)).toBe(1);
-		expect(A.source(inFirst)).toBe(EMPTY);
-		readParsedTree(secondTree);
-		expect(A.source(inSecond)).toBe(DECLARED);
-		firstTree.release();
-		secondTree.release();
-		secondTree.release();
-		expect(() => readParsedTree(firstTree)).toThrow(/released tree/);
-		expect(takeParsedTree()).toBeNull();
-	});
-
-	it("takes the last parse's tree, and lets a large one go once released", () => {
-		const large = DECLARED.repeat(20000);
-		const stylesheet = parseAStylesheet(large);
-		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
-		const small = parseAStylesheet(DECLARED);
-		expect(A.source(small)).toBe(DECLARED);
-		readParsedTree(tree);
-		expect(A.fieldCount(Field.rules, stylesheet)).toBe(20000);
-		tree.release();
-		expect(A.source(parseAStylesheet(DECLARED))).toBe(DECLARED);
-		expect(takeParsedTree()).not.toBeNull();
-	});
 
 	it("refuses to take or lend a tree while a parse reports its errors", () => {
 		parseAStylesheet(DECLARED);
@@ -143,30 +101,6 @@ describe("CssSyntax — parser entry points", () => {
 		tree.release();
 	});
 
-	it("refuses to take or lend a tree during a run", () => {
-		parseAStylesheet(DECLARED);
-		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
-		let refused = 0;
-		new SourceProcessor()
-			.use({
-				[NodeType.Declaration]: () => {
-					for (const call of [
-						() => takeParsedTree(),
-						() => readParsedTree(tree)
-					]) {
-						try {
-							call();
-						} catch {
-							refused++;
-						}
-					}
-				}
-			})
-			.process(DECLARED);
-		expect(refused).toBe(2);
-		tree.release();
-	});
-
 	it("accepts a pre-built Tokenizer as input", () => {
 		const ss = parseAStylesheet(new Tokenizer(DECLARED));
 		expect(A.fieldCount(Field.rules, ss)).toBe(1);
@@ -184,26 +118,6 @@ describe("CssSyntax — parser entry points", () => {
 			}
 		});
 		expect(values).toHaveLength(2);
-	});
-
-	it("returns refs valid until the next parse", () => {
-		const first =
-			/** @type {import("../../../lib/css/syntax-parser").Declaration} */ (
-				parseADeclaration(
-					fixture(
-						"css",
-						"css-syntax-parser-entry-points-parse-a-declaration-parses-name-value-and"
-					)
-				)
-			);
-		expect(A.name(first)).toBe("color");
-		parseADeclaration(
-			fixture(
-				"css",
-				"css-syntax-parser-entry-points-returns-refs-valid-until-the-next-parse"
-			)
-		);
-		expect(A.name(first)).toBe("margin");
 	});
 
 	it("keeps no list of rules for each stylesheet it parsed", () => {
@@ -224,48 +138,6 @@ describe("CssSyntax — parser entry points", () => {
 		for (let i = 0; i < 20; i++) parseAStylesheet(sheet);
 		// A list of 30000 rules kept by each of 20 parses is over 4 MB.
 		expect(settle() - before).toBeLessThan(1 << 20);
-	});
-
-	it("reads a small input after a large one, and the large one again", () => {
-		// 40000 rules are over 65536 nodes: more than is kept for a small input.
-		const large = fixture(
-			"css",
-			"css-syntax-parser-entry-points-reads-a-small-input-after-a-large-one-and-the-lar"
-		);
-		const small = fixture(
-			"css",
-			"css-syntax-parser-entry-points-reads-a-small-input-after-a-large-one-and-the-lar-2"
-		);
-		/**
-		 * @param {string} input a stylesheet
-		 * @returns {string[]} how many rules it has, and its first and last
-		 */
-		const read = (input) => {
-			const sheet = parseAStylesheet(input);
-			const count = A.fieldCount(Field.rules, sheet);
-			return [
-				String(count),
-				A.source(A.field(0, Field.rules, sheet)),
-				A.source(A.field(count - 1, Field.rules, sheet))
-			];
-		};
-		expect(read(large)).toEqual(["40000", "a{b:c}", "last{b:c}"]);
-		expect(read(small)).toEqual(["2", "d{e:f}", "g{h:i}"]);
-		expect(read(large)).toEqual(["40000", "a{b:c}", "last{b:c}"]);
-		// A walk hands large columns back itself, so the next parse starts small.
-		/** @type {string[]} */
-		const seen = [];
-		new SourceProcessor()
-			.use({
-				[NodeType.QualifiedRule]: (
-					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
-				) => {
-					seen.push(path.source(path.node));
-				}
-			})
-			.process(small);
-		expect(seen).toEqual(["d{e:f}", "g{h:i}"]);
-		expect(read(small)).toEqual(["2", "d{e:f}", "g{h:i}"]);
 	});
 });
 
@@ -325,24 +197,6 @@ describe("CssSyntax — substitution span searches", () => {
 				.process(css);
 		}
 		expect(found).toEqual([false, true, false, true, true]);
-	});
-});
-
-describe("CssSyntax — SourceProcessor", () => {
-	it("use() chains and accumulates visitors per type", () => {
-		let a = 0;
-		let b = 0;
-		const sp = new SourceProcessor()
-			.use({ [NodeType.Declaration]: () => a++ })
-			.use({ [NodeType.Declaration]: () => b++ });
-		expect(sp).toBeInstanceOf(SourceProcessor);
-		sp.process(
-			fixture(
-				"css",
-				"css-syntax-source-processor-use-chains-and-accumulates-visitors-per-type"
-			)
-		);
-		expect([a, b]).toEqual([1, 1]);
 	});
 });
 

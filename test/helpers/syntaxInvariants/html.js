@@ -23,10 +23,12 @@ const {
 	namespaceOf,
 	parseHtml,
 	pickTransforms,
+	takeParsedTree,
 	tokenize
 } = require("../../../lib/html/syntax-parser");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
+const { lifecycleRelation } = require("./lifecycle");
 const {
 	cutsAt,
 	hasher,
@@ -1255,7 +1257,9 @@ const elementsOf = (html, skip) => {
 				(child) => A.type(child) === NodeType.Element
 			).length;
 			out.push(
-				`${A.name(node)}[${A.start(node)}] ${attributes.join(" ")} holding ${inner}`
+				`${A.name(node)}[${A.start(node)}] ${attributes.join(
+					" "
+				)} holding ${inner}`
 			);
 		}
 		for (let i = children.length - 1; i >= 0; i--) pending.push(children[i]);
@@ -1294,6 +1298,31 @@ const skipReports = (html) => {
 	return reports;
 };
 
+/** @type {import("./lifecycle").LifecycleSyntax} */
+const LIFECYCLE = {
+	create: () => {
+		const processor = new SourceProcessor().use(compressionPlugin);
+		return {
+			use: (types, visitor) => {
+				processor.use(types, visitor);
+			},
+			process: (input, options) =>
+				processor.process(/** @type {string} */ (input), options)
+		};
+	},
+	language: "html",
+	refused: [
+		(input) => {
+			parseHtml(input);
+		},
+		() => {
+			takeParsedTree();
+		}
+	],
+	types: NodeType,
+	probe: "<ul><li a=1>x<li>y</ul><!--c-->"
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const invariants = {
 	printers: () =>
@@ -1311,6 +1340,8 @@ const invariants = {
 			};
 		}),
 	spans: htmlSpans,
+	streams: true,
+	lifecycle: (html) => lifecycleRelation(LIFECYCLE, html),
 	slices: (html) => htmlSlices(html).reports,
 	digest: (html) => htmlPurityDigest(html, printerFor(PRESETS[0][1])),
 	respellings: (printer, html, printed) =>

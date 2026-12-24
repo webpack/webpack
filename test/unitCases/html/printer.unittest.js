@@ -90,9 +90,24 @@ describe("builtinEmbeddedRenderer — what it loads", () => {
 				const states = [];
 				const state = ({ code }) =>
 					states.push({ code, css: require.cache[cssParser] !== undefined });
-				state(await webpack.html.xmlMinify({ "a.svg": ${JSON.stringify(fixture("xml", "builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or"))} }, undefined, { css: {} }));
-				state(await webpack.html.htmlMinify({ "a.html": ${JSON.stringify(fixture("html", "builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-2"))} }, undefined, { css: {} }));
-				state(await webpack.html.htmlMinify({ "a.html": ${JSON.stringify(fixture("html", "builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-3"))} }, undefined, { css: { shortenColors: false } }));
+				state(await webpack.html.xmlMinify({ "a.svg": ${JSON.stringify(
+					fixture(
+						"xml",
+						"builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or"
+					)
+				)} }, undefined, { css: {} }));
+				state(await webpack.html.htmlMinify({ "a.html": ${JSON.stringify(
+					fixture(
+						"html",
+						"builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-2"
+					)
+				)} }, undefined, { css: {} }));
+				state(await webpack.html.htmlMinify({ "a.html": ${JSON.stringify(
+					fixture(
+						"html",
+						"builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-3"
+					)
+				)} }, undefined, { css: { shortenColors: false } }));
 				process.stdout.write(JSON.stringify(states));
 			})();
 		`;
@@ -104,59 +119,6 @@ describe("builtinEmbeddedRenderer — what it loads", () => {
 			{ code: "<p>hi", css: false },
 			{ code: "<style>a{color:#ff0000}</style>", css: true }
 		]);
-	});
-});
-
-describe("SourceProcessor — a print inside a print", () => {
-	/** @type {(name: string, options: HtmlProcessOptions & HtmlPrintOptions) => string} */
-	const nestedPrint = (name, options) =>
-		new SourceProcessor().process(page(`a-run-inside-a-run-${name}`), {
-			mode: "minify",
-			...options
-		}).code;
-
-	it("prints a document a visitor starts while the outer print runs", () => {
-		const source = fixture(
-			"html",
-			"html-syntax-the-facade-holds-no-printer-until-something-prints"
-		);
-		/** @type {string[]} */
-		const inner = [];
-		const processor = new SourceProcessor().use({
-			[NodeType.Element]: () => {
-				inner.push(
-					nestedPrint("nested-print-inner", { collapseWhitespace: true })
-				);
-			}
-		});
-		expect(processor.process(source, { mode: "minify" }).code).toBe(
-			new SourceProcessor().process(source, { mode: "minify" }).code
-		);
-		expect(inner).toEqual(Array.from({ length: 4 }, () => "<p> a <b>b</b> "));
-	});
-
-	it("keeps the outer print's sorted attributes while a renderer prints", () => {
-		const sorted = { sortAttributes: true, sortTokenLists: true };
-		/**
-		 * @param {boolean} nest whether the renderer prints a document of its own
-		 * @returns {string} the outer print
-		 */
-		const print = (nest) =>
-			nestedPrint("sorted-attributes-outer", {
-				...sorted,
-				renderEmbeddedSource: (body) => {
-					if (nest) {
-						nestedPrint("sorted-attributes-inner", {
-							...sorted,
-							renderEmbeddedSource: (inner) => inner
-						});
-					}
-					return body;
-				}
-			});
-		const alone = print(false);
-		expect(print(true)).toBe(alone);
-		expect(alone).toContain('class="a b"');
 	});
 });
 
@@ -625,29 +587,6 @@ describe("SourceProcessor — the markup generators", () => {
 			pickTransforms({ collapseBooleanAttributes: false, comments: false })
 		).toEqual({ collapseBooleanAttributes: false, comments: false });
 		expect(pickTransforms({})).toBeUndefined();
-	});
-});
-
-describe("SourceProcessor — the streamed walk", () => {
-	it("ends a walk a visitor stopped, and fires its visitors on the next", () => {
-		const processor = new SourceProcessor();
-		/** @type {string[]} */
-		const log = [];
-		processor.use({
-			[NodeType.Element]: (path) => {
-				log.push(path.name());
-				if (path.name() === "b") path.stop();
-			}
-		});
-		processor.process(
-			page("the-streamed-walk-ends-a-walk-a-visitor-stopped-and-fires-its-2")
-		);
-		expect(log.slice(-2)).toEqual(["p", "b"]);
-		log.length = 0;
-		processor.process(
-			page("the-streamed-walk-ends-a-walk-a-visitor-stopped-and-fires-its")
-		);
-		expect(log).toEqual(["html", "head", "body", "b"]);
 	});
 });
 

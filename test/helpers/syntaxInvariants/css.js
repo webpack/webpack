@@ -19,7 +19,16 @@ const {
 	Tokenizer,
 	TokenType,
 	buildSkipSet,
+	parseABlocksContents,
+	parseACommaSeparatedListOfComponentValues,
+	parseAComponentValue,
+	parseADeclaration,
+	parseAListOfComponentValues,
+	parseARule,
+	parseAStylesheet,
+	parseAStylesheetsContents,
 	pickTransforms,
+	takeParsedTree,
 	unescapeIdentifier
 } = require("../../../lib/css/syntax").parser;
 const {
@@ -29,6 +38,7 @@ const {
 } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
 const { canonicalMeaning } = require("./cssMeaning");
+const { lifecycleRelation } = require("./lifecycle");
 const {
 	hasher,
 	meaningRelation,
@@ -1687,6 +1697,36 @@ const skipReports = (css) => {
 	return reports;
 };
 
+/** @type {import("./lifecycle").LifecycleSyntax} */
+const LIFECYCLE = {
+	create: () => {
+		const processor = new SourceProcessor();
+		return {
+			use: (types, visitor) => {
+				processor.use(types, visitor);
+			},
+			process: (input, options) =>
+				processor.process(/** @type {string} */ (input), options)
+		};
+	},
+	language: "css",
+	refused: [
+		parseAStylesheet,
+		parseAStylesheetsContents,
+		parseABlocksContents,
+		parseARule,
+		parseADeclaration,
+		parseAComponentValue,
+		parseAListOfComponentValues,
+		parseACommaSeparatedListOfComponentValues,
+		() => takeParsedTree()
+	].map((parse) => (input) => {
+		parse(input);
+	}),
+	types: NodeType,
+	probe: "@media print{a{color:red}}/*x*/b{top:0}"
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const invariants = {
 	printers: () =>
@@ -1700,6 +1740,7 @@ const invariants = {
 			]
 		})),
 	spans: cssSpans,
+	lifecycle: (css) => lifecycleRelation(LIFECYCLE, css),
 	slices: (css) => cssSlices(css).reports,
 	digest: (css) => cssPurityDigest(css, printerFor(PRESETS[0][1])),
 	respellings: (printer, css, printed) =>

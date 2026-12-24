@@ -18,10 +18,12 @@ const {
 	Part,
 	attributeList,
 	decodeXmlAttribute,
+	parseHtml,
 	tokenizeXml
 } = require("../../../lib/html/syntax-parser");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
+const { lifecycleRelation } = require("./lifecycle");
 const {
 	cutsAt,
 	hasher,
@@ -864,6 +866,31 @@ const keptComments = (xml) => {
 const noticeReports = (xml, printed) =>
 	noticeRelation(keptComments, xml, printed);
 
+/** @type {import("./lifecycle").LifecycleSyntax} */
+const LIFECYCLE = {
+	create: () => {
+		const processor = new SourceProcessor().use(compressionPlugin);
+		return {
+			use: (types, visitor) => {
+				processor.use(types, visitor);
+			},
+			process: (input, options) =>
+				processor.process(/** @type {string} */ (input), {
+					...options,
+					xml: true
+				})
+		};
+	},
+	language: "html",
+	refused: [
+		(input) => {
+			parseHtml(input);
+		}
+	],
+	types: NodeType,
+	probe: "<a b='1'><c/>x</a>"
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const syntax = {
 	printers: () =>
@@ -881,6 +908,7 @@ const syntax = {
 			};
 		}),
 	spans: xmlSpans,
+	lifecycle: (xml) => lifecycleRelation(LIFECYCLE, xml),
 	slices: (xml) => xmlSlices(xml).reports,
 	digest: xmlPurityDigest,
 	// The XML sweep respells under its own first preset.
