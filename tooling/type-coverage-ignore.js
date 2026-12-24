@@ -38,12 +38,16 @@ const findIgnores = (source, literals = []) => {
 	const malformed = [];
 	if (!source.includes("types-coverage-ignore")) return { ignores, malformed };
 	const lines = source.split(/\r?\n/);
+	// Whether a quoted string goes on into the next line, over a backslash.
+	let continues = false;
 	for (const [index, text] of lines.entries()) {
+		/** @type {boolean} */
+		const continued = continues;
+		continues = text.endsWith("\\") && (continued || !/^\s*\/\//.test(text));
 		const comment = IGNORE_REGEXP.exec(text);
 		if (
 			comment === null ||
-			// A quoted string goes on over a line ending in a backslash.
-			(index > 0 && lines[index - 1].endsWith("\\")) ||
+			continued ||
 			literals.some(([first, last]) => index + 1 > first && index + 1 <= last)
 		) {
 			continue;

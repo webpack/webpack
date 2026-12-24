@@ -131,4 +131,17 @@ describe("type-coverage-ignore", () => {
 			)
 		).toEqual({ kept: [{ line: 4, kind: "any" }], unused: [], malformed: [] });
 	});
+
+	it("reads a comment after one ending in a backslash", () => {
+		expect(
+			run(
+				[
+					"// a path ends in \\",
+					"// types-coverage-ignore any: a reason",
+					"code"
+				],
+				[{ line: 3, kind: "any" }]
+			)
+		).toEqual({ kept: [], unused: [], malformed: [] });
+	});
 });
