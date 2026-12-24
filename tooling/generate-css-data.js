@@ -8886,18 +8886,12 @@ const generate = async () => {
 if (require.main === module) {
 	// `generate` is async, so a failed generation has to be turned back into a
 	// non-zero exit rather than left as an unhandled rejection.
-	generate().catch(
-		/**
-		 * @template T
-		 * @param {T} error what it rejected with
-		 */
-		(error) => {
-			process.stderr.write(
-				`${error instanceof Error ? error.stack : String(error)}\n`
-			);
-			process.exitCode = 1;
-		}
-	);
+	generate().catch((/** @type {Error} */ error) => {
+		process.stderr.write(
+			`${error instanceof Error ? error.stack : String(error)}\n`
+		);
+		process.exitCode = 1;
+	});
 }
 
 module.exports.DATA_TARGET = TARGET;
