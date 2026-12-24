@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(void 0,void 0),(void 0,void 0),void void 0);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "residue",
+		"contains": "console.log((void 0,void 0),(void 0,void 0),void void 0);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves what a call it folded reads for nothing"
+	}
+]
