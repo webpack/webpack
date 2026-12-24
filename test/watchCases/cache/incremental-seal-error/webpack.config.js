@@ -38,10 +38,15 @@ module.exports = {
 			});
 			compiler.hooks.done.tap("FailSeal", () => {
 				if (!compiler.watchMode || currentWatchStep.step !== "1") return;
-				expect(messages).toEqual([
-					"Reusing the module graph",
+				const [failedBuild, recoveryBuild, ...laterBuilds] = messages;
+				expect(failedBuild).toBe("Reusing the module graph");
+				expect(recoveryBuild).toBe(
 					"Rebuilding the module graph: the previous build did not finish sealing"
-				]);
+				);
+				// Windows can report the step's write again after the recovery.
+				for (const message of laterBuilds) {
+					expect(message).toBe("Reusing the module graph");
+				}
 			});
 		}
 	]
