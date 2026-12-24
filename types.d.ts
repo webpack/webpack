@@ -38071,7 +38071,7 @@ declare class SourceMapDevToolPlugin {
 	apply(compiler: Compiler): void;
 
 	/**
-	 * Stringifies the `sourcesContent` of a source map; webpack's threads run it for large maps.
+	 * Stringifies the `sourcesContent` of a source map.
 	 */
 	static stringifySourcesContent(sourcesContent: (null | string)[]): string;
 }
