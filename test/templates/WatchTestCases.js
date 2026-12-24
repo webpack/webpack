@@ -368,6 +368,11 @@ const describeCases = (config) => {
 							// each child's changed and removed files over the builds of the current step
 							/** @type {Map<Compiler, Set<string>>} */
 							let stepReports = new Map();
+							/**
+							 * Changes of the step no build reported, as it stopped depending on them first.
+							 * @type {Set<string>}
+							 */
+							let droppedChanges = new Set();
 
 							/**
 							 * Adds what a child's last build reported to the current step's reports.
@@ -805,18 +810,26 @@ const describeCases = (config) => {
 														items.some((item) => isWithin(item, [file]))
 													);
 												};
+												/**
+												 * @param {Compiler} child child compiler
+												 * @param {string} file a file the step changed
+												 * @returns {boolean} true, when the child's last step watched it
+												 */
+												const watchedBy = (child, file) => {
+													const compilation = lastChildCompilations.get(child);
+													return (
+														compilation !== undefined &&
+														(compilation.fileDependencies.has(file) ||
+															compilation.missingDependencies.has(file) ||
+															isWithin(file, [...compilation.contextDependencies]))
+													);
+												};
 												for (const file of unseenChanges) {
 													// two children watching one file each see it: a child that saw only
 													// some of a step's changes built stale, and a late event rebuilds it
-													const watchers = compilers.filter((child) => {
-														const compilation = lastChildCompilations.get(child);
-														return (
-															compilation !== undefined &&
-															(compilation.fileDependencies.has(file) ||
-																compilation.missingDependencies.has(file) ||
-																isWithin(file, [...compilation.contextDependencies]))
-														);
-													});
+													const watchers = compilers.filter((child) =>
+														watchedBy(child, file)
+													);
 													if (
 														watchers.length > 0
 															? watchers.every((child) => reportedBy(child, file))
@@ -846,6 +859,7 @@ const describeCases = (config) => {
 																		].some((item) => isWithin(item, [file]))))
 														)
 													) {
+														droppedChanges.add(file);
 														unseenChanges.delete(file);
 													}
 												}
@@ -853,16 +867,9 @@ const describeCases = (config) => {
 												// load: wait (re-sending if dropped) while a child that watched a
 												// changed file still shows its last build
 												const waitingFor = [...stepChanges].filter((file) =>
-													compilers.some((child) => {
-														const compilation = lastChildCompilations.get(child);
-														return (
-															compilation !== undefined &&
-															!builtThisStep(child) &&
-															(compilation.fileDependencies.has(file) ||
-																compilation.missingDependencies.has(file) ||
-																isWithin(file, [...compilation.contextDependencies]))
-														);
-													})
+													compilers.some(
+														(child) => !builtThisStep(child) && watchedBy(child, file)
+													)
 												);
 												if (waitingFor.length > 0) {
 													for (const file of waitingFor) unseenChanges.add(file);
@@ -923,10 +930,12 @@ const describeCases = (config) => {
 													testName,
 													run.name,
 													testConfig.moduleGraphReuse,
-													({ compilation }) =>
-														(childBuilds.get(compilation.compiler) || 0) -
-															(childBuildsBeforeStep.get(compilation.compiler) || 0) ===
-														1
+													// a watched change it never reported split the batch as well
+													({ compilation: { compiler: child } }) =>
+														(childBuilds.get(child) || 0) -
+															(childBuildsBeforeStep.get(child) || 0) ===
+															1 &&
+														[...droppedChanges].every((file) => !watchedBy(child, file))
 												);
 												run.stats = stats;
 												lastFileDependencies.clear();
@@ -1106,6 +1115,7 @@ const describeCases = (config) => {
 																	childBuildsBeforeStep = new Map(childBuilds);
 																	stepStats = new Map();
 																	stepReports = new Map();
+																	droppedChanges = new Set();
 																	stepChanges = new Set();
 																	unseenChanges = new Set();
 																	if (!restartCompiler && watchedCompiler) {
