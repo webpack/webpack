@@ -699,10 +699,41 @@ const cutsAt = (source, patterns) => {
  */
 
 /**
- * What `blockCounter` returns: `count` runs a function and answers how often
- * each block was entered meanwhile, by block; `stop` ends the counting.
- * @typedef {{ count: (run: () => void) => Map<string, BlockCount>, stop: () => void }} BlockCounter
+ * What one run counted: `blocks` how often each block was entered, by block;
+ * `enteredOf` how often one was, listed or not.
+ * @typedef {{ blocks: Map<string, BlockCount>, enteredOf: (key: string) => number }} RunCounts
  */
+
+/** @typedef {{ start: number, end: number, count: number }} CountedRange */
+
+/**
+ * What `blockCounter` returns: `count` runs a function and answers how often
+ * each block was entered meanwhile; `stop` ends the counting.
+ * @typedef {{ count: (run: () => void) => RunCounts, stop: () => void }} BlockCounter
+ */
+
+/**
+ * V8 lists no block entered as often as the code around it, so one it leaves
+ * out was entered as often as the innermost range listed around it.
+ * @param {readonly CountedRange[] | undefined} ranges the ranges listed for the block's function, undefined where it did not run
+ * @param {number} start where the block starts
+ * @param {number} end where it ends
+ * @returns {number} how often the block was entered
+ */
+const enteredWithin = (ranges, start, end) => {
+	/** @type {CountedRange | undefined} */
+	let innermost;
+	for (const range of ranges || []) {
+		if (range.start > start || range.end < end) continue;
+		if (
+			innermost === undefined ||
+			range.end - range.start <= innermost.end - innermost.start
+		) {
+			innermost = range;
+		}
+	}
+	return innermost === undefined ? 0 : innermost.count;
+};
 
 /**
  * Counts the blocks inside the functions under one directory a run enters,
@@ -777,16 +808,27 @@ const blockCounter = (dir) => {
 			run();
 			/** @type {Map<string, BlockCount>} */
 			const blocks = new Map();
+			/** @type {Map<string, CountedRange[]>} */
+			const listed = new Map();
 			for (const { url, functions } of take()) {
 				const prefix = prefixes.find((one) => url.startsWith(one));
 				if (prefix === undefined) continue;
 				const file = path.join(dir, url.slice(prefix.length));
 				const name = path.relative(path.dirname(dir), file);
 				for (const { functionName, ranges } of functions) {
+					const inside = `${name}:${ranges[0].startOffset}:${ranges[0].endOffset}`;
+					listed.set(
+						inside,
+						ranges.map(({ startOffset, endOffset, count }) => ({
+							start: startOffset,
+							end: endOffset,
+							count
+						}))
+					);
 					// The first range counts calls, which a call V8 inlined skips.
 					for (let i = 1; i < ranges.length; i++) {
 						const { startOffset, endOffset, count } = ranges[i];
-						const key = `${name}:${startOffset}:${endOffset}`;
+						const key = `${inside}:${startOffset}:${endOffset}`;
 						const known = blocks.get(key);
 						if (known !== undefined) {
 							known.count += count;
@@ -801,7 +843,17 @@ const blockCounter = (dir) => {
 					}
 				}
 			}
-			return blocks;
+			return {
+				blocks,
+				enteredOf: (key) => {
+					const [name, from, to, start, end] = key.split(":", 5);
+					return enteredWithin(
+						listed.get(`${name}:${from}:${to}`),
+						Number(start),
+						Number(end)
+					);
+				}
+			};
 		},
 		stop: () => {
 			session.post("Profiler.stopPreciseCoverage");
@@ -822,19 +874,19 @@ const SCALING_FLOOR = 16;
  * Whether the work grows in proportion to the input: every block entered at
  * least `SCALING_FLOOR` times per unit of the doubled input, and more than
  * `SCALING_GROWTH` times as often as at the size itself, is a finding.
- * @param {(size: number) => Map<string, BlockCount>} blocks how often each block is entered for the input at a size
+ * @param {(size: number) => RunCounts} counted how often each block is entered for the input at a size
  * @param {number} size the smaller size
  * @returns {Report[]} one per function holding such a block, its fastest growing first
  */
-const scalingRelation = (blocks, size) => {
-	const small = blocks(size);
-	const large = blocks(2 * size);
+const scalingRelation = (counted, size) => {
+	const small = counted(size);
+	const { blocks: large } = counted(2 * size);
 	/** @type {Map<string, Report & { growth: number }>} */
 	const worst = new Map();
 	for (const [key, { count, where, owner }] of large) {
-		const before = small.get(key);
 		if (count < SCALING_FLOOR * 2 * size) continue;
-		const growth = before === undefined ? Infinity : count / before.count;
+		const before = small.enteredOf(key);
+		const growth = count / before;
 		if (growth <= SCALING_GROWTH) continue;
 		const known = worst.get(owner);
 		if (known !== undefined && known.growth >= growth) continue;
@@ -843,9 +895,7 @@ const scalingRelation = (blocks, size) => {
 			what: `a block is entered ${growth.toFixed(
 				1
 			)}× as often for twice the input`,
-			repro: `    ${where}: ${
-				before === undefined ? 0 : before.count
-			} at ${size}, ${count} at ${2 * size}`,
+			repro: `    ${where}: ${before} at ${size}, ${count} at ${2 * size}`,
 			growth
 		});
 	}
@@ -857,6 +907,7 @@ const scalingRelation = (blocks, size) => {
 module.exports = {
 	blockCounter,
 	cutsAt,
+	enteredWithin,
 	firstDifference,
 	hasher,
 	idempotence,
