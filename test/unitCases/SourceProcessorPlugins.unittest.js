@@ -723,6 +723,49 @@ describe("SourceProcessor plugins", () => {
 		expect(error.message).toBe("no (in the visitor of Text at 1:8)");
 	});
 
+	it("keeps a skip where another plugin inserts a sibling before the node", () => {
+		for (const [
+			name,
+			outer,
+			leaf,
+			inserted,
+			expected
+		] of /** @type {const} */ ([
+			[
+				"javascript",
+				"FunctionDeclaration",
+				"Identifier",
+				"function third() {}",
+				["two"]
+			],
+			["markdown", "Blockquote", "Text", "> three", ["two"]]
+		])) {
+			const { create, NodeType } = syntaxOf(name);
+			/** @type {string[]} */
+			const log = [];
+			let done = false;
+			create()
+				.use([
+					{
+						[NodeType[outer]]: (path) => path.skipChildren(),
+						[NodeType[leaf]]: (path) => {
+							log.push(path.source());
+						}
+					},
+					{
+						[NodeType[outer]]: (path) => {
+							if (done) return;
+							done = true;
+							path.insert("before", inserted);
+						},
+						[NodeType[leaf]]: () => {}
+					}
+				])
+				.process(fixture(name, "source-processor-plugins"), { mode: "minify" });
+			expect(log).toEqual(expected);
+		}
+	});
+
 	it("takes JavaScript's tree plugins and a visitor map in one array", () => {
 		const { SourceProcessor, compressionPlugin, manglePlugin, parser } =
 			webpack.javascript.syntax;
