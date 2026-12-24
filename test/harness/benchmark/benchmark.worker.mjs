@@ -81,9 +81,11 @@ const GENERATE_PROFILE = typeof process.env.PROFILE !== "undefined";
 const codspeedRunnerMode = getCodspeedRunnerMode();
 
 // Production builds minify in a worker-thread pool sized from the core count. Each
-// worker boots its own V8 in this process and races the main thread, so memory mode
-// runs the minimizer inline to measure webpack's allocations, not a thread's boot.
-if (codspeedRunnerMode === "memory") os.availableParallelism = () => 1;
+// worker boots its own V8 in this process, which Valgrind runs one at a time, so both
+// modes run the minimizer inline to measure webpack's work, not a thread's boot.
+if (codspeedRunnerMode === "memory" || codspeedRunnerMode === "simulation") {
+	os.availableParallelism = () => 1;
+}
 
 // Emitted entry of a `-runtime` benchmark; fixed so the bench can locate it.
 const RUNTIME_BUNDLE_FILENAME = "bundle.js";
@@ -352,7 +354,11 @@ const withCodSpeed = async (bench) => {
 				options
 			);
 		}
-		return rawAdd.bind(bench)(name, fn, options);
+		return rawAdd.bind(bench)(name, fn, {
+			...options,
+			// told, or tinybench calls a synchronous `fn` once more to find out
+			async: fn.constructor.name === "AsyncFunction"
+		});
 	};
 	const callingFile = getCallingFile();
 
@@ -1041,6 +1047,10 @@ const mutateWatchEntryContent = (entryPath, originalContent) =>
 		? `${originalContent}<!-- watch test -->`
 		: `${originalContent};console.log('watch test')`;
 
+// The default flag empties the file first, and the watcher can build that empty
+// entry. Every write is as long as the one before or longer, so nothing is left over.
+const OVERWRITE = { flag: "r+" };
+
 /**
  * @param {object} params params
  * @param {Bench} params.bench bench
@@ -1111,6 +1121,7 @@ async function addWatchBench({ bench, taskName, collectBy, webpack, config }) {
 					writeFile(
 						entry,
 						mutateWatchEntryContent(entry, originalEntryContent),
+						OVERWRITE,
 						(err) => {
 							if (err) {
 								reject(err);
@@ -1182,7 +1193,8 @@ async function addWatchBench({ bench, taskName, collectBy, webpack, config }) {
 					(resolve, reject) => {
 						writeFile(
 							entry,
-							`${originalEntryContent};console.log('watch test')`,
+							mutateWatchEntryContent(entry, originalEntryContent),
+							OVERWRITE,
 							(err) => {
 								if (err) {
 									reject(err);
