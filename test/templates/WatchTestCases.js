@@ -608,6 +608,19 @@ const describeCases = (config) => {
 							};
 
 							/**
+							 * Tells whether a watcher holds events it has yet to start a build for.
+							 * @param {NonNullable<Compiler["watching"]>} watching a watching
+							 * @returns {boolean} true, when a build is about to start
+							 */
+							const hasPendingEvents = ({ watcher }) => {
+								if (!watcher || !watcher.getInfo) return false;
+								const { changes, removals } = watcher.getInfo();
+								return Boolean(
+									(changes && changes.size) || (removals && removals.size)
+								);
+							};
+
+							/**
 							 * Resumes the watchings once their watchers received every pending change.
 							 * @param {NonNullable<Compiler["watching"]>[]} watchings suspended watchings
 							 * @param {Set<string>} pending changes of the step not received yet
@@ -1087,10 +1100,16 @@ const describeCases = (config) => {
 																			if (child.watching) suspended.push(child.watching);
 																		}
 																	}
-																	// a late event of the last step can start a build of its files, whose
-																	// hooks would already see the new step: write it once that build ended
+																	// a late event of the last step starts a build whose hooks would see the
+																	// new step, and one still waiting in the watcher would pass for the new
+																	// step's own: write the step once there is neither
 																	if (
-																		suspended.some((watching) => watching.running || watching.invalid)
+																		suspended.some(
+																			(watching) =>
+																				watching.running ||
+																				watching.invalid ||
+																				hasPendingEvents(watching)
+																		)
 																	) {
 																		timer = setTimeout(writeStep, RECEIVE_INTERVAL);
 																		return;
