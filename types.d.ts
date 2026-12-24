@@ -9982,7 +9982,9 @@ declare class EditContext {
 	visit(
 		visits: NodeVisits,
 		first: number
-	): IterableIterator<PromiseLike<void>, boolean, void>;
+	): Iterator<PromiseLike<void>, boolean, void> & {
+		[Symbol.iterator](): Iterator<PromiseLike<void>, boolean, void>;
+	};
 
 	/**
 	 * Prints the tree {@link visit} edited, no visitor firing again.
@@ -28354,7 +28356,9 @@ declare interface NodeVisits {
 	fire: (
 		node: number,
 		entering: boolean
-	) => IterableIterator<PromiseLike<void>, boolean, void>;
+	) => Iterator<PromiseLike<void>, boolean, void> & {
+		[Symbol.iterator](): Iterator<PromiseLike<void>, boolean, void>;
+	};
 }
 type NodeWebpackOptions = false | NodeOptions;
 type NonNullable<T> = T & {};
@@ -44778,11 +44782,17 @@ declare namespace exports {
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath,
 					visits?: NodeVisits
-				) => IterableIterator<
+				) => Iterator<
 					PromiseLike<void>,
 					undefined | { release: () => void },
 					void
-				>;
+				> & {
+					[Symbol.iterator](): Iterator<
+						PromiseLike<void>,
+						undefined | { release: () => void },
+						void
+					>;
+				};
 				export let hasOctalEscape: (raw: string) => boolean;
 				export let isIdentifierChar: (
 					code: number,
@@ -45066,7 +45076,9 @@ declare namespace exports {
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath,
 					visits?: NodeVisits
-				) => IterableIterator<PromiseLike<void>, void, void>;
+				) => Iterator<PromiseLike<void>, void, void> & {
+					[Symbol.iterator](): Iterator<PromiseLike<void>, void, void>;
+				};
 				export let walkSyntaxTree: (
 					tree: JavascriptSyntaxTree,
 					program: number,
@@ -45128,7 +45140,9 @@ declare namespace exports {
 					path: undefined | JavascriptSyntaxPath,
 					plugins: JavascriptPlugin[],
 					visits?: NodeVisits
-				) => IterableIterator<PromiseLike<void>, void, void>;
+				) => Iterator<PromiseLike<void>, void, void> & {
+					[Symbol.iterator](): Iterator<PromiseLike<void>, void, void>;
+				};
 				export let printedNumber: (written: string) => string;
 				export let printer: (
 					path: JavascriptSyntaxPath,
