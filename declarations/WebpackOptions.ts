@@ -892,6 +892,7 @@ export type Dependencies =
  */
 export type DevServer =
 	| /** Disable dev server. */ false
+	  // types-coverage-ignore any: webpack-dev-server types its own options
 	| /** Options for the webpack-dev-server. */ { [key: string]: any };
 
 /**
@@ -1944,6 +1945,7 @@ export interface GeneratorOptionsByModuleTypeUnknown {
 	 * Options for generating.
 	 * @additionalProperties
 	 */
+	// types-coverage-ignore any: a plugin's module type has options of its own
 	[key: string]: { [key: string]: any };
 }
 
@@ -2900,6 +2902,7 @@ export type LibraryType =
 /**
  * Custom values available in the loader context.
  */
+// types-coverage-ignore any: the user picks the values and reads them in a loader
 export type Loader = { [key: string]: any };
 
 /**
@@ -4934,6 +4937,7 @@ export interface ParserOptionsByModuleTypeUnknown {
 	 * Options for parsing.
 	 * @additionalProperties
 	 */
+	// types-coverage-ignore any: a plugin's module type has options of its own
 	[key: string]: { [key: string]: any };
 }
 
@@ -5522,6 +5526,7 @@ export type RuleSetLoader = NonEmptyString;
 /**
  * Options passed to a loader.
  */
+// types-coverage-ignore any: each loader types its own options
 export type RuleSetLoaderOptions = string | { [key: string]: any };
 
 /**
