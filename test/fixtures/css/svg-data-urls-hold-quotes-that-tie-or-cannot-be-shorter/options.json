@@ -1,0 +1,9 @@
+[
+	{
+		"print": "cssMinify",
+		"svg": true
+	},
+	{
+		"print": "cssMinify"
+	}
+]

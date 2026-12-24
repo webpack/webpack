@@ -2,15 +2,15 @@
 
 const path = require("path");
 const { Volume, createFsFromVolume } = require("memfs");
-const webpack = require("../../../lib/index");
+const webpack = require("../../lib/index");
 
-/** @import { OutputFileSystem } from "../../../lib/fs/fs" */
+/** @import { OutputFileSystem } from "../../lib/fs/fs" */
 
 // The entry hook builds the page before the first compilation, so nothing loaded
 // at a compilation boundary is warm — this must stay the process's first build.
 describe("output.html with a JavaScript entry", () => {
 	it("should wrap the entry before the first compilation", (done) => {
-		const context = path.resolve(__dirname, "../../helpers/compiler");
+		const context = path.resolve(__dirname, "../helpers/compiler");
 		const compiler = webpack({
 			mode: "development",
 			context,
@@ -27,7 +27,7 @@ describe("output.html with a JavaScript entry", () => {
 			);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
-			const { errors } = /** @type {import("../../../lib/stats/Stats")} */ (
+			const { errors } = /** @type {import("../../lib/stats/Stats")} */ (
 				stats
 			).toJson({
 				all: false,

@@ -26,3 +26,9 @@ Document[0,99]
 <svg xmlns="http://www.w3.org/2000/svg"><script>/* __WEBPACK_HTML_INLINE__ */ a( );</script></svg>
 
 ```
+
+## prints {"print":"xmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript":"answered"}}}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><script>answered</script></svg>
+```
