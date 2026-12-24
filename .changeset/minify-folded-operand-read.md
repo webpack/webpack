@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix a stack overflow when the JavaScript minifier reads an element of a folded `?:`, `||` or `&&`.
+Fix a stack overflow in the JavaScript minifier, and keep more names a script reads off its global object.

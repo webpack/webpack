@@ -729,32 +729,36 @@ describe("JavaScript plugins after a throw and over a script's globals", () => {
 		expect(threw).toBeGreaterThan(5);
 	});
 
-	it("keeps the global names a script reads off the global object", () => {
+	it("keeps the global names a script reads off the global object", async () => {
 		/**
 		 * @param {string} code a script
-		 * @returns {string[][]} the arguments of each call that logs
+		 * @returns {Promise<string[][]>} the arguments of each call that logs
 		 */
-		const run = (code) => {
+		const run = async (code) => {
 			/** @type {string[][]} */
 			const logged = [];
-			const context = vm.createContext(
-				{
-					console: {
-						/**
-						 * @param {(string | number | boolean)[]} values what is logged
-						 * @returns {void}
-						 */
-						log: (...values) => {
-							logged.push(values.map(String));
-						}
+			const context = vm.createContext({
+				console: {
+					/**
+					 * @param {(string | number | boolean)[]} values what is logged
+					 * @returns {void}
+					 */
+					log: (...values) => {
+						logged.push(values.map(String));
 					}
-				},
-				// So what follows an `await` logs before this returns.
-				{ microtaskMode: "afterEvaluate" }
-			);
+				}
+			});
 			// Node.js 10 has no `globalThis`.
 			vm.runInContext("this.globalThis = this", context);
 			vm.runInContext(code, context);
+			// What follows an `await` logs after the script ends.
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					setImmediate(() => {
+						resolve();
+					});
+				})
+			);
 			return logged;
 		};
 		/**
@@ -775,7 +779,11 @@ describe("JavaScript plugins after a throw and over a script's globals", () => {
 		let ran = 0;
 		for (const part of parts) {
 			if (!parses(part)) continue;
-			const expected = run(part);
+			const expected = await run(part);
+			expect({ part, logs: expected.length !== 0 }).toEqual({
+				part,
+				logs: true
+			});
 			ran++;
 			for (const compress of [false, {}]) {
 				const { code } = new SourceProcessor()
@@ -787,7 +795,7 @@ describe("JavaScript plugins after a throw and over a script's globals", () => {
 						compress,
 						mangle: { toplevel: true }
 					});
-				expect({ part, code, logged: run(code) }).toEqual({
+				expect({ part, code, logged: await run(code) }).toEqual({
 					part,
 					code,
 					logged: expected
