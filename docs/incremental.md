@@ -1,14 +1,16 @@
 # Module graph reuse in watch mode
 
 A watch rebuild keeps the previous build's module graph when only module
-source files changed or were removed. It rebuilds the changed modules, keeps the connections of
-every other module and runs the complete `seal`: chunks, optimizations and
-output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
+source files, or files a module's build read, changed or were removed. It
+rebuilds the changed modules, keeps the connections of every other module and
+runs the complete `seal`: chunks, optimizations and output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
 
 ## What a reused build does
 
 - Builds the changed modules at once, as a fresh build does; imports they add
-  are resolved and built, imports they drop are disconnected.
+  are resolved and built, imports they drop are disconnected. A module whose
+  build read a changed file, as a loader's dependency or a missing file it
+  probed, is one of them: its `needBuild` sees the change.
 - Resolves again the imports of the changed modules and their entries: a
   module factory may pick a target by reading those files. An importer that
   rebuilds resolves its own imports instead.
@@ -58,14 +60,19 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - With `bail`, one of those imports failed to resolve: a later change may still
   drop the importer, so a fresh graph decides whether the build fails.
 
-- No file changed, a changed or removed file isn't a module resource,
+- No file changed, a changed or removed file is neither a module resource nor
+  read by a module's build (a file only a plugin watches),
   the changed files are unknown, or resolving a request of another module read
-  a changed or removed file.
+  a changed or removed file, or found missing or listed a path a module's
+  build read.
 - A module factory marked a resolution uncacheable, so it resolves that
   request on every build.
 - The previous build had errors or child compilations, executed modules while
   building (`importModule`), did not finish sealing, or a plugin changed module
   connections after `make`.
+- The previous build was superseded before its files were watched:
+  `watching.invalidate()` ran while it built, or before `Watching` started the
+  watcher on the next tick (from an `afterDone` tap).
 - A module isn't a normal or external module or isn't cacheable, a changed
   module is side-effect-free (a lazy barrel), or a description file of a module
   changed.
