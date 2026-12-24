@@ -1682,23 +1682,26 @@ const visibleJson = (value) =>
 /**
  * What a fixture's `calls.json` snapshots: each call with what it answers, one
  * a line. A name no module exports as a function throws.
+ * @template {{}} M
  * @param {HelperCalls} calls the calls
- * @param {object[]} modules the modules holding the helpers, the first naming one wins
+ * @param {M[]} modules the modules holding the helpers, the first naming one wins
  * @returns {SnapshotEntry[]} the value to snapshot
  */
 const answerCalls = (calls, modules) => {
 	/** @type {string[]} */
 	const lines = [];
 	for (const [name, runs] of Object.entries(calls)) {
-		const helper = modules
-			.map((one) => Object.entries(one).find(([key]) => key === name))
-			.find((entry) => entry !== undefined);
-		if (helper === undefined || typeof helper[1] !== "function") {
+		const key = /** @type {keyof M} */ (name);
+		const holder = modules.find((one) => key in one);
+		if (holder === undefined || typeof holder[key] !== "function") {
 			throw new Error(`unknown helper "${name}"`);
 		}
+		const helper = /** @type {(...args: JsonValue[]) => JsonValue} */ (
+			holder[key]
+		);
 		for (const args of runs) {
 			const given = args.map(visibleJson).join(", ");
-			const answer = answerOf(() => visibleJson(helper[1](...args)));
+			const answer = answerOf(() => visibleJson(helper(...args)));
 			lines.push(`${name}(${given}) = ${answer}`);
 		}
 	}

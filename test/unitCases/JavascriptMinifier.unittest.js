@@ -1,5 +1,7 @@
 "use strict";
 
+// cspell:ignore effectful
+
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");

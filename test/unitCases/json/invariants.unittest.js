@@ -74,13 +74,15 @@ describe("JSON — invariants", () => {
 			});
 
 			it("reads as a web manifest, past a byte order mark too", () => {
+				const marked = Buffer.concat([
+					Buffer.from([0xef, 0xbb, 0xbf]),
+					Buffer.from(source)
+				]);
 				for (const buildHttp of [false, true]) {
 					const urls = urlsOf(source, buildHttp);
 					expect(urls).toMatchSnapshot();
 					expect(urlsOf(Buffer.from(source), buildHttp)).toEqual(urls);
-					expect(urlsOf(Buffer.from(`\uFEFF${source}`), buildHttp)).toEqual(
-						urls
-					);
+					expect(urlsOf(marked, buildHttp)).toEqual(urls);
 				}
 			});
 		});

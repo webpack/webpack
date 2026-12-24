@@ -257,13 +257,19 @@ describe("what a minifier hands on", () => {
 		/** @type {(string | undefined)[]} */
 		const answers = [];
 		// Its XML parse starts while the page's own HTML parse is running.
-		new html.SourceProcessor().process("<style>a{}</style>", {
-			mode: "minify",
-			renderEmbeddedSource: () => {
-				answers.push(render(svg, offer));
-				return undefined;
+		new html.SourceProcessor().process(
+			fixture(
+				"html",
+				"builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-3"
+			),
+			{
+				mode: "minify",
+				renderEmbeddedSource: () => {
+					answers.push(render(svg, offer));
+					return undefined;
+				}
 			}
-		});
+		);
 		expect(answers).toEqual([minified]);
 	});
 });
