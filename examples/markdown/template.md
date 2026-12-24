@@ -9,6 +9,8 @@ This example demonstrates how to use Markdown files, convert (transform) them to
 - `htmlPlugin` prints HTML instead of Markdown.
 - `sanitizePlugin` makes Markdown from an untrusted author safe to show. It turns raw HTML into text and empties a link or image URL whose scheme is not allowed, such as `javascript:`.
 
+webpack watches the imported Markdown files. In watch mode a change converts the file again, and with hot module replacement (on by default in `webpack-dev-server`) `example.js` renders the new content without reloading the page.
+
 Configuration example:
 
 ```javascript

@@ -9,6 +9,8 @@ This example demonstrates how to use Markdown files, convert (transform) them to
 - `htmlPlugin` prints HTML instead of Markdown.
 - `sanitizePlugin` makes Markdown from an untrusted author safe to show. It turns raw HTML into text and empties a link or image URL whose scheme is not allowed, such as `javascript:`.
 
+webpack watches the imported Markdown files. In watch mode a change converts the file again, and with hot module replacement (on by default in `webpack-dev-server`) `example.js` renders the new content without reloading the page.
+
 Configuration example:
 
 ```javascript
@@ -165,6 +167,20 @@ const markdownToRawText = document.createElement("div");
 markdownToRawText.textContent = markdownToString;
 
 toRawContainerUsingString.appendChild(markdownToRawText);
+
+// Render again when a Markdown file changes, without reloading the page
+
+if (import.meta.webpackHot) {
+	import.meta.webpackHot.accept("./file.md", () => {
+		markdownToHTMLText.innerHTML = markdownToHTMLFile;
+	});
+	import.meta.webpackHot.accept("./raw-to-uint8-array.md", () => {
+		markdownToRawTextUsingUint8Array.textContent = decoder.decode(markdownToUint8Array);
+	});
+	import.meta.webpackHot.accept("./raw-to-string.md", () => {
+		markdownToRawText.textContent = markdownToString;
+	});
+}
 ```
 
 # dist/output.js
@@ -385,6 +401,20 @@ markdownToRawText.textContent = _raw_to_string_md__WEBPACK_IMPORTED_MODULE_2__;
 
 toRawContainerUsingString.appendChild(markdownToRawText);
 
+// Render again when a Markdown file changes, without reloading the page
+
+if (/* unsupported import.meta.webpackHot */ undefined) {
+	/* unsupported import.meta.webpackHot */ undefined.accept("./file.md", () => {
+		markdownToHTMLText.innerHTML = _file_md__WEBPACK_IMPORTED_MODULE_0__;
+	});
+	/* unsupported import.meta.webpackHot */ undefined.accept("./raw-to-uint8-array.md", () => {
+		markdownToRawTextUsingUint8Array.textContent = decoder.decode(_raw_to_uint8_array_md__WEBPACK_IMPORTED_MODULE_1__);
+	});
+	/* unsupported import.meta.webpackHot */ undefined.accept("./raw-to-string.md", () => {
+		markdownToRawText.textContent = _raw_to_string_md__WEBPACK_IMPORTED_MODULE_2__;
+	});
+}
+
 })();
 
 /******/ })()
@@ -396,13 +426,13 @@ toRawContainerUsingString.appendChild(markdownToRawText);
 ## Unoptimized
 
 ```
-asset output.js 15.9 KiB [emitted] (name: main)
+asset output.js 16.6 KiB [emitted] (name: main)
 asset 89a353e9c515885abd8e.png 14.6 KiB [emitted] [immutable] [from: file.png] (auxiliary name: main)
-chunk (runtime: main) output.js (main) 11 KiB (javascript) 14.6 KiB (asset) 210 bytes (asset-url) 1.19 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 11.5 KiB (javascript) 14.6 KiB (asset) 210 bytes (asset-url) 1.19 KiB (runtime) [entry] [rendered]
   > ./example.js main
   dependent modules 8.58 KiB (javascript) 14.6 KiB (asset) 210 bytes (asset-url) [dependent] 8 modules
   runtime modules 1.19 KiB 2 modules
-  ./example.js 2.39 KiB [built] [code generated]
+  ./example.js 2.87 KiB [built] [code generated]
     [no exports]
     [used exports unknown]
     entry ./example.js main
@@ -413,12 +443,12 @@ webpack X.X.X compiled successfully
 
 ```
 asset 89a353e9c515885abd8e.png 14.6 KiB [emitted] [immutable] [from: file.png] (auxiliary name: main)
-asset output.js 9.93 KiB [emitted] [minimized] (name: main)
-chunk (runtime: main) output.js (main) 11 KiB (javascript) 14.6 KiB (asset) 210 bytes (asset-url) 1.01 KiB (runtime) [entry] [rendered]
+asset output.js 9.94 KiB [emitted] [minimized] (name: main)
+chunk (runtime: main) output.js (main) 11.5 KiB (javascript) 14.6 KiB (asset) 210 bytes (asset-url) 1.01 KiB (runtime) [entry] [rendered]
   > ./example.js main
   dependent modules 14.6 KiB (asset) 210 bytes (asset-url) [dependent] 5 modules
   runtime modules 1.01 KiB 1 module
-  ./example.js + 3 modules 11 KiB [built] [code generated]
+  ./example.js + 3 modules 11.5 KiB [built] [code generated]
     [no exports]
     [no exports used]
     entry ./example.js main
