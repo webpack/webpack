@@ -674,6 +674,55 @@ describe("SourceProcessor plugins", () => {
 		expect(declarations).toBe(20001);
 	});
 
+	it("takes no skip of an earlier rule for one of the rule reusing its node id", () => {
+		const { create, NodeType } = syntaxOf("css");
+		/** @type {string[]} */
+		const log = [];
+		/** @type {number[]} */
+		const rules = [];
+		create()
+			.use([
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						rules.push(path.node);
+						if (path.source().startsWith("b")) path.skipChildren();
+					}
+				},
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) path.skipChildren();
+					},
+					[NodeType.Declaration]: (path) => {
+						log.push(path.source());
+					}
+				}
+			])
+			.process(fixture("css", "source-processor-plugins-reused-ids"));
+		expect(rules[0]).toBe(rules[1]);
+		expect(log).toEqual(["color:red"]);
+	});
+
+	it("throws the visitor's error where its stack is read-only", () => {
+		const { create, NodeType } = syntaxOf("html");
+		const error = new Error("no");
+		Object.defineProperty(error, "stack", { value: "Error: no" });
+		/** @type {ThrownValue[]} */
+		const caught = [];
+		try {
+			create()
+				.use({
+					[NodeType.Text]: () => {
+						throw error;
+					}
+				})
+				.process(fixture("html", "source-processor-plugins"));
+		} catch (err) {
+			caught.push(err);
+		}
+		expect(caught[0]).toBe(error);
+		expect(error.message).toBe("no (in the visitor of Text at 1:8)");
+	});
+
 	it("takes JavaScript's tree plugins and a visitor map in one array", () => {
 		const { SourceProcessor, compressionPlugin, manglePlugin, parser } =
 			webpack.javascript.syntax;
