@@ -1,6 +1,7 @@
 "use strict";
 
 const { fixture } = require("../helpers/fixture");
+const VisitorIsolation = require("../../lib/util/VisitorIsolation");
 const webpack = require("../..");
 
 /** @typedef {import("../helpers/fixture").NodeReader} NodeReader */
@@ -764,6 +765,149 @@ describe("SourceProcessor plugins", () => {
 				.process(fixture(name, "source-processor-plugins"), { mode: "minify" });
 			expect(log).toEqual(expected);
 		}
+	});
+
+	describe("skips and stops while another plugin edits", () => {
+		const { create, NodeType } = syntaxOf("javascript");
+		const { FunctionDeclaration, Identifier, BlockStatement } = NodeType;
+		const source = fixture("javascript", "source-processor-plugins");
+		const { Field } = webpack.javascript.syntax.parser;
+
+		for (const mode of [undefined, "minify"]) {
+			const run = mode === undefined ? "a walk" : "a print";
+
+			it(`decides afresh where a skipped node was moved in ${run}`, () => {
+				/** @type {string[]} */
+				const log = [];
+				let entered = 0;
+				let moved = false;
+				create()
+					.use([
+						{
+							[FunctionDeclaration]: (path) => {
+								if (entered++ === 0) path.skipChildren();
+							},
+							[Identifier]: (path) => {
+								log.push(path.source());
+							}
+						},
+						{
+							[FunctionDeclaration]: (path) => {
+								if (moved) return;
+								moved = true;
+								const node = /** @type {string | number} */ (path.node);
+								path.insert(
+									Field.body,
+									/** @type {string} */ (node),
+									/** @type {number} */ (path.parent)
+								);
+							}
+						}
+					])
+					.process(source, { mode });
+				expect(entered).toBe(2);
+				expect(log.sort()).toEqual(["first", "one", "two"]);
+			});
+
+			it(`skips the children an exit visitor adds in ${run}`, () => {
+				/** @type {string[]} */
+				const skipping = [];
+				/** @type {string[]} */
+				const other = [];
+				create()
+					.use([
+						{
+							[BlockStatement]: (path) => path.skipChildren(),
+							[Identifier]: (path) => {
+								skipping.push(path.name());
+							}
+						},
+						{
+							[BlockStatement]: {
+								exit: (path) => {
+									if (!other.includes("added")) {
+										path.insert(Field.body, "added;");
+									}
+								}
+							},
+							[Identifier]: (path) => {
+								other.push(path.name());
+							}
+						}
+					])
+					.process(source, { mode });
+				expect(skipping).toEqual(["first", "two"]);
+				expect(other).toEqual(["first", "one", "added", "two"]);
+			});
+		}
+
+		it("stops and skips after an edit that visits what it adds at once", () => {
+			for (const control of /** @type {const} */ (["stop", "skipChildren"])) {
+				/** @type {string[]} */
+				const log = [];
+				/** @type {string[]} */
+				const other = [];
+				let container = 0;
+				create()
+					.use([
+						{
+							[BlockStatement]: {
+								exit: (path) => {
+									if (container === 0) container = path.node;
+								}
+							},
+							[FunctionDeclaration]: (path) => {
+								if (container === 0) return;
+								path.insert(Field.body, "added;", container);
+								path[control]();
+							},
+							[Identifier]: (path) => {
+								log.push(path.name());
+							}
+						},
+						{
+							[Identifier]: (path) => {
+								other.push(path.name());
+							}
+						}
+					])
+					.process(fixture("javascript", "source-processor-plugins-blocks"));
+				expect(log).toEqual(
+					control === "stop" ? ["one", "added"] : ["one", "added", "added"]
+				);
+				expect(other).toContain("three");
+			}
+		});
+
+		it("holds no skip of a node an edit took out", () => {
+			let most = 0;
+			const fire = VisitorIsolation.prototype._fire;
+			const spy = jest
+				.spyOn(VisitorIsolation.prototype, "_fire")
+				.mockImplementation(
+					/**
+					 * @this {VisitorIsolation<NodeReader>}
+					 * @param {Parameters<typeof fire>} args what a dispatch takes
+					 */
+					function counted(...args) {
+						fire.apply(this, args);
+						for (const state of this._states) {
+							most = Math.max(most, state.skipped.length);
+						}
+					}
+				);
+			try {
+				create()
+					.use([
+						{ [FunctionDeclaration]: (path) => path.skipChildren() },
+						{ [FunctionDeclaration]: (path) => path.remove() }
+					])
+					.process(fixture("javascript", "source-processor-plugins-blocks"));
+			} finally {
+				spy.mockRestore();
+			}
+			expect(most).toBe(1);
+		});
 	});
 
 	it("takes JavaScript's tree plugins and a visitor map in one array", () => {
