@@ -2,12 +2,12 @@
 
 This example demonstrates how to use Markdown files, convert (transform) them to HTML, or import them as is.
 
-`webpack.markdown.syntax` converts the files, with no other dependency:
+> **Experimental:** `webpack.markdown.syntax`, its `SourceProcessor` and both plugins may change in any release.
+
+`SourceProcessor` converts the files, with no other dependency. It applies two plugins:
 
 - `htmlPlugin` prints HTML instead of Markdown.
 - `sanitizePlugin` makes Markdown from an untrusted author safe to show. It turns raw HTML into text and empties a link or image URL whose scheme is not allowed, such as `javascript:`.
-
-This API is experimental and may change.
 
 Configuration example:
 
@@ -17,14 +17,16 @@ import webpack from "../../lib/index.js";
 /** @import { Configuration } from "webpack" */
 
 // In your project: `import webpack from "webpack"`
+// Experimental: `webpack.markdown.syntax` may change in any release
 const { SourceProcessor, htmlPlugin, sanitizePlugin } = webpack.markdown.syntax;
 
-const markdownToHtml = new SourceProcessor()
+const markdownToHtml = new SourceProcessor().use([
 	// Shows raw HTML as text and drops URLs such as `javascript:`. Leave it out
 	// only for Markdown you trust, to keep the HTML it holds.
-	.use(sanitizePlugin)
+	sanitizePlugin,
 	// Prints HTML instead of Markdown
-	.use(htmlPlugin);
+	htmlPlugin
+]);
 
 /** @type {Configuration} */
 const config = {

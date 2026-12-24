@@ -3,14 +3,16 @@ import webpack from "../../lib/index.js";
 /** @import { Configuration } from "webpack" */
 
 // In your project: `import webpack from "webpack"`
+// Experimental: `webpack.markdown.syntax` may change in any release
 const { SourceProcessor, htmlPlugin, sanitizePlugin } = webpack.markdown.syntax;
 
-const markdownToHtml = new SourceProcessor()
+const markdownToHtml = new SourceProcessor().use([
 	// Shows raw HTML as text and drops URLs such as `javascript:`. Leave it out
 	// only for Markdown you trust, to keep the HTML it holds.
-	.use(sanitizePlugin)
+	sanitizePlugin,
 	// Prints HTML instead of Markdown
-	.use(htmlPlugin);
+	htmlPlugin
+]);
 
 /** @type {Configuration} */
 const config = {
