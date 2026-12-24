@@ -22,7 +22,7 @@ module.exports = {
 		);
 		expect(code).toContain("void(track(`hole`))");
 		expect(code).toContain(
-			"var pattern=/a/,fn=`function`,object=`object`,runs=[track(`made`)]&&`runs`,unset={size:1}.size"
+			"var pattern=/a/,fn=`function`,runs=[track(`made`)]&&`runs`,unset={size:1}.size;return[`array`,typeof pattern,fn,`object`,runs,unset]"
 		);
 		expect(code).toContain("return[!0,!0,!0,(object.p,!0),(flag&&object.p,!0)");
 		expect(code).toContain("var first,named,last,rest,key;return");

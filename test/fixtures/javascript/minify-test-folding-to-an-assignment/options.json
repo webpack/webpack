@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"passes": 2
+		},
+		"mangle": {},
+		"behavior": true
+	}
+]

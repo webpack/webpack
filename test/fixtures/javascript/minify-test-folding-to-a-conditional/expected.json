@@ -1,0 +1,34 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "(+!e)?l.push(\"kept\"):l.push(e),l.join()}console.log(e(1),e(0",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "l(e,l){return(void 0,e?l:1)?\"yes\":\"no\"}function n(e){var l=[",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "second pass",
+		"contains": "l(e,l){return(void 0,e?l:1)?\"yes\":\"no\"}function n(e){var l=[",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "residue",
+		"contains": "\":\"no\"}function l(e,l){return(void 0,e?l:1)?\"yes\":\"no\"}function n(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves what a call it folded reads for nothing"
+	}
+]

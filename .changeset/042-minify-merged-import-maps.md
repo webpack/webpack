@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix invalid JavaScript minifier output, and map merged imports and exports.
+Fix wrong and invalid JavaScript minifier output, and map merged modules.
