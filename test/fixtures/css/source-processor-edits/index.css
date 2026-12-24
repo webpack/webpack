@@ -1,0 +1,19 @@
+[title="b" i] {
+	color: red;
+}
+[href$/* suffix */] {
+	font-weight: bold /* gone */;
+	color: blue;
+}
+@media screen {
+	a {
+		color: green;
+	}
+	b {
+		font: 1px "Sample Gothic", serif;
+	}
+	i {
+		*1 /* kept */;
+		margin: 0;
+	}
+}
