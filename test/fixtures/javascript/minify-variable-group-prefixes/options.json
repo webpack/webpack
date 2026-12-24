@@ -1,14 +1,22 @@
 [
-  {
-    "compress": {
-      "defaults": false,
-      "comparisons": true,
-      "unsafe_comps": false
-    },
-    "mangle": false,
-    "mode": "minify",
-    "module": false,
-    "sourceType": "script",
-    "behavior": true
-  }
+	{
+		"compress": {
+			"defaults": false,
+			"comparisons": true,
+			"unsafe_comps": false
+		},
+		"mangle": false,
+		"mode": "minify",
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false
+		},
+		"mangle": false,
+		"maxGzip": 113
+	}
 ]

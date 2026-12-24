@@ -1,21 +1,22 @@
 [
-  {
-    "compress": {
-      "passes": 2,
-      "ecma": 2020
-    },
-    "mangle": true,
-    "module": false,
-    "ecma": 2020,
-    "mode": "minify",
-    "behavior": true
-  },
-  {
-    "mode": "minify",
-    "compress": {
-      "expression": true
-    },
-    "mangle": false,
-    "module": false
-  }
+	{
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"mangle": true,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true,
+		"maxGzip": 69
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"expression": true
+		},
+		"mangle": false,
+		"module": false
+	}
 ]

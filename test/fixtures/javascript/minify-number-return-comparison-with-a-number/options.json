@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"inline": false,
+			"reduce_vars": false,
+			"reduce_funcs": false
+		},
+		"mangle": false,
+		"maps": [
+			"10"
+		]
+	}
+]

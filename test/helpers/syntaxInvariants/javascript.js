@@ -8,9 +8,11 @@
 const { promiseHooks } = require("v8");
 const vm = require("vm");
 const { parse: acornParse } = require("acorn");
+const syntax = require("../../../lib/javascript/syntax");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const { isStackOverflow } = require("../fixture");
 const { estree } = require("../javascriptParse");
+const { lifecycleRelation } = require("./lifecycle");
 const {
 	cutsAt,
 	firstDifference,
@@ -2376,6 +2378,29 @@ const secondPassRelation = (options, module) => {
 		secondPassReports(minify, mangle, compress, printed, module);
 };
 
+/** @type {import("./lifecycle").LifecycleSyntax} */
+const LIFECYCLE = {
+	create: () => {
+		const processor = new syntax.SourceProcessor();
+		return {
+			use: (types, visitor) => {
+				processor.use(types, visitor);
+			},
+			process: (input, options) =>
+				processor.process(/** @type {string} */ (input), options)
+		};
+	},
+	language: "javascript",
+	refused: [
+		(input) => {
+			syntax.parser.parseProgram(input);
+		}
+	],
+	types: syntax.parser.NodeType,
+	probe: "const a=1;function b(){return a+1}b();",
+	nests: false
+};
+
 /** @type {import("./index").SyntaxInvariants} */
 const invariants = {
 	printers: (source) => {
@@ -2409,6 +2434,18 @@ const invariants = {
 		});
 	},
 	spans: spansEitherGoal,
+	lifecycle: (source) => lifecycleRelation(LIFECYCLE, source),
+	readings: (source) => {
+		const { objectReports, preparsedReports } = require("./javascriptReadings");
+
+		const module = isModule(source);
+		return module === null
+			? []
+			: [
+					...objectReports(source, module ? "module" : "script"),
+					...preparsedReports(source)
+				];
+	},
 	slices: (source) => {
 		const goal = goalFor(source);
 		const answered = goal === null ? null : jsSlices(source, goal);

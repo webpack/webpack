@@ -75,3 +75,49 @@ Document[0,529]
 </svg>
 
 ```
+
+## prints {"print":"xmlMinify","collapseWhitespace":true,"renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":{"code":"go()","warnings":["heard"]},"javascript":"run()"},"async":true}}: code
+
+```
+<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" onload="go()"><style>rect{fill:red}/*! a legal comment */</style><script>run()</script><script>run()</script><script href="external.js"> kept ( ) </script><rect width="10" height="10" style="fill:blue" onclick="go()"/></svg>
+── warnings
+heard
+heard
+```
+
+## prints {"print":"xmlMinify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" onload="  var  answer = 40 + 2 ;  /* a comment */ console.log( answer )  ">
+	<style>rect{fill:red}/*! a legal comment */</style>
+	<script>/* a comment */ function  greet ( name ) { return  "hi " + name ; } /*! a legal comment */</script>
+	<script><![CDATA[ if ( 1 < 2 ) { greet ( "x" ) ; } ]]></script>
+	<script href="external.js"> kept ( ) </script>
+	<rect width="10" height="10" style="fill:blue" onclick=" greet ( 'rect' ) ; "/>
+</svg>
+```
+
+## prints {"print":"xmlMinify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:"  var  answer = 40 + 2 ;  /* a comment */ console.log( answer )  " css/embedded-stylesheet:"/* a comment */ rect { fill : red ; } /*! a legal comment */" javascript/script:"/* a comment */ function  greet ( name ) { return  \"hi \" + name ; } /*! a legal comment */" javascript/script:" if ( 1 < 2 ) { greet ( \"x\" ) ; } " css/block-contents:" fill : blue ; " javascript/event-handler:" greet ( 'rect' ) ; "
+```
+
+## prints {"print":"xmlMinify","renderEmbeddedSource":"throws"}: code
+
+```
+<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" onload="  var  answer = 40 + 2 ;  /* a comment */ console.log( answer )  ">
+	<style>/* a comment */ rect { fill : red ; } /*! a legal comment */</style>
+	<script>/* a comment */ function  greet ( name ) { return  "hi " + name ; } /*! a legal comment */</script>
+	<script><![CDATA[ if ( 1 < 2 ) { greet ( "x" ) ; } ]]></script>
+	<script href="external.js"> kept ( ) </script>
+	<rect width="10" height="10" style=" fill : blue ; " onclick=" greet ( 'rect' ) ; "/>
+</svg>
+── errors
+Error: renderer throws
+Error: renderer throws
+Error: renderer throws
+Error: renderer throws
+Error: renderer throws
+Error: renderer throws
+```

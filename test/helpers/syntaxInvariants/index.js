@@ -40,6 +40,9 @@ const {
  * @property {(source: string) => InvariantPrinter[]} printers each preset's printer, none where the source does not parse
  * @property {(source: string) => Report[] | null} spans what its ranges break, null where it does not parse
  * @property {(source: string) => Report[] | null} slices what its nodes' own bytes parse to apart, null where it does not parse
+ * @property {((source: string) => Report[])=} readings what its other ways in, and the helpers that spell text, read apart
+ * @property {(source: string) => Report[]} lifecycle what one run over it changes for another
+ * @property {boolean=} streams true where only a source past `INVARIANT_BUDGET` is walked as it is parsed, so `lifecycle` reads those too
  * @property {(source: string) => string} digest what one reading of it derives, for purity
  * @property {(printer: InvariantPrinter, source: string, printed: string) => Report[]} respellings what a respelling moves in the output
  * @property {(source: string) => [string, string][]} cuts `[where, cut]` for each place it is cut short inside a construct
@@ -58,12 +61,13 @@ const {
 const passedCuts = new WeakMap();
 
 /**
- * Every relation one syntax breaks over a set of sources: spans, slices and
- * purity for the parser; idempotence, what each preset keeps, respelling and
- * cut inputs for the printer, a cut's spans and slices reported as `cut spans`
- * and `cut slices`. A source past `INVARIANT_BUDGET` skips the cuts,
- * slices, respellings, per-source purity and extra minify presets; one
- * deeper than the stack, every relation.
+ * Every relation one syntax breaks over a set of sources: spans, slices,
+ * readings and purity for the parser; lifecycle for the processor's runs;
+ * idempotence, what each preset keeps, respelling and cut inputs for the
+ * printer, a cut's spans and slices reported as `cut spans` and `cut slices`.
+ * A source past `INVARIANT_BUDGET` skips the cuts, slices, readings, lifecycle,
+ * respellings, per-source purity and extra minify presets; one deeper than the
+ * stack, every relation.
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {readonly [string, string][]} sources `[label, source]` pairs
  * @returns {InvariantFinding[]} what broke
@@ -73,7 +77,7 @@ const invariantFindings = (syntax, sources) => {
 	const findings = [];
 	/**
 	 * @param {string} label the source
-	 * @param {string} preset the preset, or `parse`
+	 * @param {string} preset the preset, `parse` or `run`
 	 * @param {Report[] | null} reports what broke
 	 * @returns {void}
 	 */
@@ -143,7 +147,15 @@ const invariantFindings = (syntax, sources) => {
 		const before = findings.length;
 		const held = unlessOverflow(() => {
 			add(label, "parse", syntax.spans(source));
-			if (!large) add(label, "parse", syntax.slices(source));
+			if (!large) {
+				add(label, "parse", syntax.slices(source));
+				if (syntax.readings !== undefined) {
+					add(label, "parse", syntax.readings(source));
+				}
+			}
+			if (!large || syntax.streams === true) {
+				add(label, "run", syntax.lifecycle(source));
+			}
 			const outputs = print(label, source, large);
 			for (const { printer, printed } of large
 				? outputs.slice(0, 1)

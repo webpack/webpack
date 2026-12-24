@@ -2,23 +2,54 @@
 	{
 		"mode": "minify",
 		"module": true,
-		"compress": { "passes": 10 },
+		"compress": {
+			"passes": 10
+		},
 		"mangle": true,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
 		"module": true,
-		"compress": { "passes": 10, "join_vars": false },
+		"compress": {
+			"passes": 10,
+			"join_vars": false
+		},
 		"mangle": true,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
 		"module": true,
-		"compress": { "passes": 10 },
+		"compress": {
+			"passes": 10
+		},
 		"mangle": false,
-		"format": { "comments": "all" },
+		"format": {
+			"comments": "all"
+		},
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": true,
+		"compress": {
+			"passes": 10
+		},
+		"mangle": false,
+		"maps": [
+			"state.words",
+			"words[0]",
+			"words[1]",
+			[
+				"index=0",
+				"index = 0"
+			],
+			[
+				"index<input.length",
+				"index < input.length"
+			],
+			"input[index]"
+		]
 	}
 ]

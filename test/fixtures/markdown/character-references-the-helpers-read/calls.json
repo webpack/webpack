@@ -1,0 +1,51 @@
+{
+	"decodeMarkdownEntities": [
+		[
+			"a &amp; b"
+		],
+		[
+			"a & b"
+		],
+		[
+			"a &unknown; b"
+		],
+		[
+			"&#0;"
+		],
+		[
+			"&#x110000;"
+		],
+		[
+			"&#xD800;"
+		],
+		[
+			"&#x1F4A9;"
+		]
+	],
+	"decodeMarkdownEscapes": [
+		[
+			"a\\*b"
+		],
+		[
+			"a\\b"
+		]
+	],
+	"readCharacterReference": [
+		[
+			"&lt;",
+			0
+		],
+		[
+			"&;",
+			0
+		],
+		[
+			"&#;",
+			0
+		],
+		[
+			"&#x;",
+			0
+		]
+	]
+}

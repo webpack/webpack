@@ -50,3 +50,9 @@ console.log("foo");
 function bar() {}
 
 ```
+
+## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
+
+```
+function foo(){}function bar(){}console.log("foo");
+```

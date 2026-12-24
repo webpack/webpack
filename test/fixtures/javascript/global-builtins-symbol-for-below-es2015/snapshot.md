@@ -99,3 +99,27 @@ read(function () {
 console.log(log.join());
 
 ```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+var log=[];function read(record){var key=record();return Symbol.for(key)}read(function(){log.push("record");return"key"}),console.log(log.join());
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+var log=[];function read(r){var o=r();return Symbol.for(o)}read(function(){log.push("record");return"key"}),console.log(log.join());
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+var log=[];function read(record){return Symbol.for(record())}read(function(){log.push(`record`);return`key`}),console.log(log.join());
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+var log=[];function read(o){return Symbol.for(o())}read(function(){log.push(`record`);return`key`}),console.log(log.join());
+```

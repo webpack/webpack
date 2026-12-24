@@ -34,3 +34,9 @@ warning[2,3]:unexpected-null-character warning[0,5]:expected-doctype-but-got-sta
 ```
 <a\u0000b>x</a\u0000b><c\u0000>y
 ```
+
+## parses {"entry":"tokenize","options":{"skipsAfter":"the first open tag"}}: tokens
+
+```
+warning[2,3]:unexpected-null-character open[0,5|1,4] warning[9,10]:unexpected-null-character close[6,12|8,11] warning[14,15]:unexpected-null-character open[12,16|13,15] text[16,17] end=17
+```

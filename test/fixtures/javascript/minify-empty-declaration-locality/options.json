@@ -1,13 +1,22 @@
 [
-  {
-    "mode": "minify",
-    "compress": {
-      "defaults": true,
-      "passes": 10
-    },
-    "mangle": false,
-    "behavior": true,
-    "sourceType": "script",
-    "module": false
-  }
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"passes": 10
+		},
+		"mangle": false,
+		"behavior": true,
+		"sourceType": "script",
+		"module": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"passes": 10
+		},
+		"mangle": false,
+		"maxGzip": 62
+	}
 ]

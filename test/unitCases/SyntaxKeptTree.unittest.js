@@ -262,17 +262,6 @@ describe("kept tree", () => {
 		}
 	});
 
-	it("refuses a released tree", () => {
-		for (const lang of /** @type {const} */ (["css", "html", "javascript"])) {
-			const processor = PROCESSORS[lang]();
-			const tree = processor.keep(SMALL[lang], { mode: "minify" });
-			tree.release();
-			expect(() => processor.print(tree, { mode: "minify" })).toThrow(
-				lang === "javascript" ? /did not keep/ : /released tree/
-			);
-		}
-	});
-
 	it("refuses an HTML tree a print consumed", () => {
 		const html = PROCESSORS.html();
 		const htmlTree = html.keep(SMALL.html, { mode: "minify" });
@@ -533,32 +522,6 @@ describe("kept tree", () => {
 		tree.release();
 	});
 
-	it("refuses a run of a kept tree inside a run of it", () => {
-		const { css, html } = webpack;
-		/** @type {KeptTree | undefined} */
-		let cssTree;
-		const cssInner = new css.syntax.SourceProcessor();
-		const cssOuter = new css.syntax.SourceProcessor().use({
-			[css.syntax.parser.NodeType.Ident]: () => {
-				cssInner.process(/** @type {KeptTree} */ (cssTree), {});
-			}
-		});
-		cssTree = cssOuter.process(SMALL.css, { tree: true }).tree;
-		expect(() => cssOuter.process(cssTree, {})).toThrow(/still reading/);
-		cssTree.release();
-		/** @type {KeptTree | undefined} */
-		let htmlTree;
-		const htmlInner = new html.syntax.SourceProcessor();
-		const htmlOuter = new html.syntax.SourceProcessor().use({
-			[html.syntax.parser.NodeType.Element]: () => {
-				htmlInner.process(/** @type {KeptTree} */ (htmlTree), {});
-			}
-		});
-		htmlTree = htmlOuter.process(SMALL.html, { tree: true }).tree;
-		expect(() => htmlOuter.process(htmlTree, {})).toThrow(/still reading/);
-		htmlTree.release();
-	});
-
 	it("refuses an HTML tree printed as other markup than it was kept as", () => {
 		const processor = PROCESSORS.html();
 		const { code } = processor.print(SMALL.html, { mode: "minify", xml: true });
@@ -594,50 +557,6 @@ describe("kept tree", () => {
 			expect(processor.process(tree, kept).code).toBe(code);
 			tree.release();
 		}
-	});
-
-	it("refuses to release a tree a run is still reading", () => {
-		const { css, html, javascript } = webpack;
-		/** @type {KeptTree[]} */
-		const trees = [];
-		/** @type {string[]} */
-		const refused = [];
-		const release = () => {
-			try {
-				trees[trees.length - 1].release();
-			} catch (err) {
-				refused.push(/** @type {Error} */ (err).message);
-			}
-		};
-		/**
-		 * @param {Processor} processor a processor whose visitors release the tree
-		 * @param {string} source the source it keeps
-		 */
-		const walk = (processor, source) => {
-			trees.push(processor.keep(source, { mode: "minify" }));
-			processor.print(trees[trees.length - 1], { mode: "minify" });
-			trees[trees.length - 1].release();
-		};
-		const cssProcessor = new css.syntax.SourceProcessor().use({
-			[css.syntax.parser.NodeType.Ident]: release
-		});
-		walk(processorOf(cssProcessor, cssProcessor), SMALL.css);
-		const htmlProcessor = new html.syntax.SourceProcessor().use({
-			[html.syntax.parser.NodeType.Document]: release
-		});
-		walk(processorOf(htmlProcessor, htmlProcessor), SMALL.html);
-		const javascriptProcessor = new javascript.syntax.SourceProcessor().use({
-			[javascript.syntax.parser.NodeType.Program]: release
-		});
-		walk(
-			processorOf(javascriptProcessor, javascriptProcessor),
-			SMALL.javascript
-		);
-		expect(refused).toEqual([
-			"css syntax: release() was called on a tree a run is still reading",
-			"html syntax: release() was called on a tree a run is still reading",
-			"javascript syntax: release() was called on a tree a run is still reading"
-		]);
 	});
 
 	it("keeps a CSS tree's list storage when an insert is refused", () => {
