@@ -141,6 +141,7 @@ const isCounted = (file) =>
  * @typedef {object} Spot
  * @property {number} line the line, from 1
  * @property {string} name the identifier, call or type written there
+ * @property {boolean=} excused whether a comment excuses it
  */
 
 // Where TypeScript infers `any` because no type is written: the untyped spots.
@@ -150,24 +151,15 @@ const untypedByFile = {};
 // The `types-coverage-ignore` comments that are malformed or excuse nothing.
 /** @type {string[]} */
 const ignoreProblems = [];
-// How many spots of each kind the comments of the working tree excuse.
-/** @type {Record<Column, number>} */
-const excusedCounts = {
-	any: 0,
-	unknown: 0,
-	object: 0,
-	Function: 0,
-	untyped: 0
-};
-
 // The lines each template literal of several lines spans, by file of the
 // working tree: a comment written inside one is text.
 /** @type {Record<string, LineRange[]>} */
 const literalsByFile = {};
 
 /**
- * Drops the spots a file's `types-coverage-ignore` comments excuse.
- * @template {{ line: number }} T
+ * Marks the spots a file's `types-coverage-ignore` comments excuse: they still
+ * count, but never fail the check.
+ * @template {{ line: number, excused?: boolean }} T
  * @param {string} file the file
  * @param {string} source its source
  * @param {LineRange[]} literals the lines its template literals span
@@ -175,9 +167,9 @@ const literalsByFile = {};
  * @param {boolean} untyped whether the spots are the untyped ones, rather than written types
  * @param {(spot: T) => Column} kindOf tells a spot's kind
  * @param {boolean} isHead whether the source is the working tree's, whose comments are checked
- * @returns {T[]} the spots left
+ * @returns {void}
  */
-const withoutExcused = (
+const markExcused = (
 	file,
 	source,
 	literals,
@@ -187,26 +179,23 @@ const withoutExcused = (
 	isHead
 ) => {
 	const { ignores, malformed } = findIgnores(source, literals);
+	const open = spots.filter(({ excused }) => !excused);
 	const { kept, unused } = applyIgnores(
-		spots,
+		open,
 		ignores.filter(({ kind }) => (kind === "untyped") === untyped),
 		kindOf
 	);
-	if (isHead) {
-		const left = new Set(kept);
-		for (const spot of spots) {
-			if (!left.has(spot)) excusedCounts[kindOf(spot)]++;
-		}
-		for (const { line, kind } of unused) {
-			ignoreProblems.push(`${file}:${line} excuses no \`${kind}\`: remove it`);
-		}
-		for (const line of untyped ? [] : malformed) {
-			ignoreProblems.push(
-				`${file}:${line} is not \`// types-coverage-ignore <kind>: <reason>\``
-			);
-		}
+	const left = new Set(kept);
+	for (const spot of open) spot.excused = !left.has(spot);
+	if (!isHead) return;
+	for (const { line, kind } of unused) {
+		ignoreProblems.push(`${file}:${line} excuses no \`${kind}\`: remove it`);
 	}
-	return kept;
+	for (const line of untyped ? [] : malformed) {
+		ignoreProblems.push(
+			`${file}:${line} is not \`// types-coverage-ignore <kind>: <reason>\``
+		);
+	}
 };
 
 for (const file of typeScript.walkedFileNames) {
@@ -247,12 +236,14 @@ const KINDS = /** @type {const} */ (["any", "unknown", "object", "Function"]);
 const COLUMNS = /** @type {const} */ ([...KINDS, "untyped"]);
 /** @typedef {(typeof COLUMNS)[number]} Column */
 /** @typedef {Partial<Record<Column, number>>} Counts */
+/** @typedef {{ all: Record<string, Counts>, unexcused: Record<string, Counts> }} FileCounts every spot by file, and those nothing excuses */
 
 /**
  * @typedef {object} WrittenSpot
  * @property {number} line the line, from 1
  * @property {Kind} kind the type it stands for
  * @property {string} spelling how it is written, such as `EXPECTED_ANY`
+ * @property {boolean=} excused whether a comment or its spelling excuses it
  */
 
 /**
@@ -289,7 +280,7 @@ const isInBound = (node) => {
  * Returns whether a type node is the whole type of a `catch` clause's
  * variable, as `catch (error: unknown)` or a JSDoc `@type` on it writes it:
  * what a `throw` hands on, which any value may be, so `unknown` is its real
- * type, as `ThrownValue` is.
+ * type, as `ThrownValue` is: both count, and need no comment.
  * @param {ts.Node} node the type node
  * @returns {boolean} whether it types a caught value
  */
@@ -314,7 +305,7 @@ const isCaughtType = (node) => {
  * its spelling. An `object` constraining or testing a type, as in
  * `@template {object} T`, says only that it is no primitive.
  * @param {ts.Node} node the node
- * @returns {{ kind: Kind, spelling: string } | undefined} the escape hatch it writes
+ * @returns {{ kind: Kind, spelling: string, excused?: boolean } | undefined} the escape hatch it writes
  */
 const escapeHatchOf = (node) => {
 	switch (node.kind) {
@@ -328,9 +319,13 @@ const escapeHatchOf = (node) => {
 				? { kind: "any", spelling: "?" }
 				: undefined;
 		case SyntaxKind.UnknownKeyword:
-			return isInBound(node) || isCaughtType(node)
+			return isInBound(node)
 				? undefined
-				: { kind: "unknown", spelling: "unknown" };
+				: {
+						kind: "unknown",
+						spelling: "unknown",
+						excused: isCaughtType(node)
+					};
 		case SyntaxKind.ObjectKeyword:
 			return isInBound(node)
 				? undefined
@@ -345,6 +340,8 @@ const escapeHatchOf = (node) => {
 	}
 	const spelling = node.typeName.text;
 	switch (spelling) {
+		case "ThrownValue":
+			return { kind: "unknown", spelling, excused: true };
 		case "EXPECTED_ANY":
 			return { kind: "any", spelling };
 		case "EXPECTED_OBJECT":
@@ -449,11 +446,12 @@ const findAllEscapeHatches = (revision) => {
 			}
 			const found = findEscapeHatches(api, source, file);
 			if (!revision) literalsByFile[file] = found.literals;
-			const spots = withoutExcused(
+			const { spots } = found;
+			markExcused(
 				file,
 				source,
 				found.literals,
-				found.spots,
+				spots,
 				false,
 				({ kind }) => kind,
 				!revision
@@ -468,7 +466,7 @@ const findAllEscapeHatches = (revision) => {
 
 const headEscapeHatches = findAllEscapeHatches();
 for (const [file, spots] of Object.entries(untypedByFile)) {
-	untypedByFile[file] = withoutExcused(
+	markExcused(
 		file,
 		fs.readFileSync(path.resolve(root, file), "utf8"),
 		literalsByFile[file] || [],
@@ -479,22 +477,27 @@ for (const [file, spots] of Object.entries(untypedByFile)) {
 	);
 }
 
-/** @type {Record<string, Counts>} */
-const headCounts = {};
+/** @type {FileCounts} */
+const headCounts = { all: {}, unexcused: {} };
 /**
- * @param {Record<string, Counts>} byFile counts by file
+ * @param {FileCounts} counts the counts to add to
  * @param {string} file the file
- * @param {Column} column what to add to
- * @param {number} count how many
+ * @param {Column} column the column
+ * @param {boolean=} excused whether something excuses the spot
  * @returns {void}
  */
-const addCount = (byFile, file, column, count) => {
-	if (count === 0) return;
-	const counts = (byFile[file] = byFile[file] || {});
-	counts[column] = (counts[column] || 0) + count;
+const addSpot = (counts, file, column, excused) => {
+	for (const byFile of excused
+		? [counts.all]
+		: [counts.all, counts.unexcused]) {
+		const inFile = (byFile[file] = byFile[file] || {});
+		inFile[column] = (inFile[column] || 0) + 1;
+	}
 };
 for (const [file, spots] of Object.entries(untypedByFile)) {
-	addCount(headCounts, file, "untyped", spots.length);
+	for (const { excused } of spots) {
+		addSpot(headCounts, file, "untyped", excused);
+	}
 }
 
 // A run on the base commit writes the counts only the type checker finds, for `--base-counts` to compare with.
@@ -505,18 +508,22 @@ fs.writeFileSync(
 );
 
 for (const [file, spots] of Object.entries(headEscapeHatches)) {
-	for (const { kind } of spots) addCount(headCounts, file, kind, 1);
+	for (const { kind, excused } of spots) {
+		addSpot(headCounts, file, kind, excused);
+	}
 }
 
-/** @type {Record<string, Counts> | undefined} */
+/** @type {FileCounts | undefined} */
 let baseCounts;
 if (base) {
-	/** @type {Record<string, Counts>} */
+	/** @type {FileCounts} */
 	const counts = baseCountsFile
 		? JSON.parse(fs.readFileSync(path.resolve(baseCountsFile), "utf8"))
-		: {};
+		: { all: {}, unexcused: {} };
 	for (const [file, spots] of Object.entries(findAllEscapeHatches(base))) {
-		for (const { kind } of spots) addCount(counts, file, kind, 1);
+		for (const { kind, excused } of spots) {
+			addSpot(counts, file, kind, excused);
+		}
 	}
 	baseCounts = counts;
 }
@@ -606,20 +613,30 @@ report += baseCounts
 	: "| Kind | Count | Excused |\n| :-- | --: | --: |\n";
 for (const column of COLUMNS) {
 	const label = column === "untyped" ? "untyped" : `\`${column}\``;
-	const headTotal = totalOf(headCounts, column);
+	const headTotal = totalOf(headCounts.all, column);
 	if (baseCounts) {
-		const baseTotal = totalOf(baseCounts, column);
+		const baseTotal = totalOf(baseCounts.all, column);
 		report += `| ${label} | ${baseTotal} | ${headTotal} | ${formatChange(
 			headTotal - baseTotal
-		)} | ${excusedCounts[column]} |\n`;
+		)} | ${headTotal - totalOf(headCounts.unexcused, column)} |\n`;
 	} else {
-		report += `| ${label} | ${headTotal} | ${excusedCounts[column]} |\n`;
+		report += `| ${label} | ${headTotal} | ${headTotal - totalOf(headCounts.unexcused, column)} |\n`;
 	}
 }
 report +=
-	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`; `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on, is left out, as is an `unknown` typing a `catch` clause's variable. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
+	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown` and `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
 report +=
-	"\nExcused counts the spots a `types-coverage-ignore` comment leaves out of the other columns.\n";
+	"\nEvery count is the real one, excused or not. Excused says how many of them a `types-coverage-ignore` comment excuses from failing the check; `ThrownValue` and an `unknown` typing a `catch` clause's variable need no comment, as a thrown value can be anything.\n";
+const uncheckedConfigs = execFileSync(
+	"git",
+	["ls-files", "--", "test/**/test.config.js", "test/**/test.filter.js"],
+	{ cwd: root, encoding: "utf8", maxBuffer: 1024 * 1024 * 1024 }
+)
+	.split("\n")
+	.filter((file) => file !== "" && !checkedFiles.has(file)).length;
+if (uncheckedConfigs > 0) {
+	report += `\nNot counted: ${uncheckedConfigs} \`test.config.js\` and \`test.filter.js\` files, which no type check compiles.\n`;
+}
 if (base && !baseCountsFile) {
 	report +=
 		"\nThe base's untyped identifiers were not counted, as `--base-counts` was not given.\n";
@@ -638,8 +655,8 @@ const fileRow = (file) => {
 	const coverage = coverageByFile.get(file);
 	const cells = COLUMNS.map((column) =>
 		countCell(
-			countOf(headCounts, file, column),
-			baseCounts ? countOf(baseCounts, file, column) : undefined
+			countOf(headCounts.all, file, column),
+			baseCounts ? countOf(baseCounts.all, file, column) : undefined
 		)
 	);
 	return `| \`${file}\` | ${coverage ? percent(coverage.typed, coverage.lines) : "—"} | ${cells.join(" | ")} |`;
@@ -654,17 +671,18 @@ const fileRow = (file) => {
 const spotsOf = (file, wanted = () => true) => {
 	/** @type {[number, string][]} */
 	const items = [];
-	for (const { line, kind, spelling } of headEscapeHatches[file] || []) {
+	for (const { line, kind, spelling, excused } of headEscapeHatches[file] ||
+		[]) {
 		if (!wanted(kind)) continue;
 		items.push([
 			line,
-			`\`${kind}\`${spelling === kind ? "" : ` (\`${spelling}\`)`}`
+			`\`${kind}\`${spelling === kind ? "" : ` (\`${spelling}\`)`}${excused ? ", excused" : ""}`
 		]);
 	}
-	for (const { line, name } of wanted("untyped")
+	for (const { line, name, excused } of wanted("untyped")
 		? untypedByFile[file] || []
 		: []) {
-		items.push([line, `untyped \`${name}\``]);
+		items.push([line, `untyped \`${name}\`${excused ? ", excused" : ""}`]);
 	}
 	return items
 		.sort((a, b) => a[0] - b[0])
@@ -675,14 +693,14 @@ const spotsOf = (file, wanted = () => true) => {
 const MAX_LISTED_SPOTS = 300;
 
 if (baseCounts) {
-	const base = baseCounts;
+	const base = baseCounts.all;
 	const changed = [
-		...new Set([...Object.keys(base), ...Object.keys(headCounts)])
+		...new Set([...Object.keys(base), ...Object.keys(headCounts.all)])
 	]
 		.filter((file) =>
 			COLUMNS.some(
 				(column) =>
-					countOf(headCounts, file, column) !== countOf(base, file, column)
+					countOf(headCounts.all, file, column) !== countOf(base, file, column)
 			)
 		)
 		.sort();
@@ -694,7 +712,7 @@ if (baseCounts) {
 		 * @returns {boolean} whether this pull request made the column grow in the file
 		 */
 		const grew = (file, column) =>
-			countOf(headCounts, file, column) > countOf(base, file, column);
+			countOf(headCounts.all, file, column) > countOf(base, file, column);
 		/**
 		 * Renders spots as a collapsible list, cut short where a comment would grow too long.
 		 * @param {string} summary the list's summary
@@ -728,12 +746,14 @@ if (baseCounts) {
 }
 
 // Every file still owing a real type.
-const remaining = Object.keys(headCounts)
-	.filter((file) => COLUMNS.some((column) => countOf(headCounts, file, column)))
+const remaining = Object.keys(headCounts.all)
+	.filter((file) =>
+		COLUMNS.some((column) => countOf(headCounts.all, file, column))
+	)
 	.sort((a, b) => {
 		const total = (/** @type {string} */ file) =>
 			COLUMNS.reduce(
-				(sum, column) => sum + countOf(headCounts, file, column),
+				(sum, column) => sum + countOf(headCounts.all, file, column),
 				0
 			);
 		return total(b) - total(a) || (a < b ? -1 : 1);
@@ -754,7 +774,7 @@ fs.writeFileSync(
 console.log(report);
 
 // A pull request that adds a spot of any kind fails the Types Coverage job,
-// unless a `types-coverage-ignore` comment excuses it. Untyped needs
+// unless a `types-coverage-ignore` comment excuses it: it counts all the same. Untyped needs
 // `--base-counts`: `--base` alone has no untyped column.
 if (baseCounts) {
 	/** @type {[Column, string][]} */
@@ -767,21 +787,23 @@ if (baseCounts) {
 	if (baseCountsFile) {
 		failing.push(["untyped", "Write a type for each"]);
 	}
-	const base = baseCounts;
+	const base = baseCounts.unexcused;
 	for (const [column, remedy] of failing) {
 		// By file, so one removed elsewhere never hides one added.
-		const grown = Object.keys(headCounts).filter(
-			(file) => countOf(headCounts, file, column) > countOf(base, file, column)
+		const grown = Object.keys(headCounts.unexcused).filter(
+			(file) =>
+				countOf(headCounts.unexcused, file, column) >
+				countOf(base, file, column)
 		);
 		if (grown.length === 0) continue;
 		const label =
 			column === "untyped" ? "untyped identifier(s)" : `\`${column}\`(s)`;
 		const added = grown.map(
 			(file) =>
-				`${file} (${countOf(base, file, column)} → ${countOf(headCounts, file, column)})`
+				`${file} (${countOf(base, file, column)} → ${countOf(headCounts.unexcused, file, column)})`
 		);
 		console.error(
-			`This pull request adds ${label}: ${added.join(", ")}. ${remedy}, or excuse it with \`// types-coverage-ignore ${column}: <reason>\`; see coverage/types-coverage-spots.md.`
+			`This pull request adds ${label} without a \`types-coverage-ignore\` comment: ${added.join(", ")}. ${remedy}, or excuse it with \`// types-coverage-ignore ${column}: <reason>\`; see coverage/types-coverage-spots.md.`
 		);
 		process.exitCode = 1;
 	}
