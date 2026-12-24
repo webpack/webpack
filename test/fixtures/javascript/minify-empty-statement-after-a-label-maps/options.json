@@ -1,0 +1,1 @@
+[{ "mode": "minify", "compress": false, "mangle": false, "maps": ["default", "value", "last"] }]
