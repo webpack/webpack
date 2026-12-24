@@ -128,8 +128,7 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
 			"swc minifier: fixture/next/47005/input.js",
-			"swc minifier: fixture/projects/jquery/1/input.js",
-			"terser compress: issue-1052/not_hoisted_when_already_nested"
+			"swc minifier: fixture/projects/jquery/1/input.js"
 		]
 	],
 	[
@@ -171,59 +170,28 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc drops a `continue` that ends a loop's body and an empty `try`, as oxc's `peephole/minimize_exit_points.rs` tests show",
-		[
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:645d9bdb",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_do_continue_optimization:0027b75a",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_do_continue_optimization:97e0704f",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:349ebeb9",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:5cc50041",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:a5ae74ed",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:79404ecf",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_labeled_continue_optimization:132ecf46",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:2d031952",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:320fa68d",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:bca3845b",
-			"terser compress: drop-unused/issue_1830_2",
-			"terser compress: reduce_vars/issue_3068_2"
-		]
+		[]
 	],
 	[
 		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_switch_exit_points1:18484162",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:3db28ba1",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:5883a72d",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:fe11cbbb"
-		]
+		[]
 	],
 	[
 		"oxc inlines a function declared in a nested block and simplifies what is left",
 		[
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:50d29f37",
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4",
-			"oxc minifier: peephole/remove_dead_code.rs:remove_unreachable:fdfff272",
-			"swc minifier: fixture/issues/12223/nested-function-control/input.js"
+			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4"
 		]
 	],
 	[
 		"oxc writes an update and the read after it as one, `return++n` for `return n++,n`",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:ed148b7c",
-			"terser compress: collapse_vars/reassign_const_2",
-			"terser compress: sequences/reassign_const",
-			"terser compress: issue-368/collapse"
-		]
+		[]
 	],
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
 		[
-			"oxc minifier: peephole/manual_pure_functions.rs:babel:c8531cb1",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7",
-			"terser compress: typeof/issue_2728_3",
-			"swc exec: terser_typeof_issue_2728_3",
 			"swc minifier: fixture/issues/9176/input.js",
-			"terser compress: collapse_vars/optional_chain_call_argument_side_effect",
-			"terser compress: drop-unused/issue_1830_1"
+			"terser compress: collapse_vars/optional_chain_call_argument_side_effect"
 		]
 	],
 	[

@@ -128,7 +128,7 @@ function run(){if(typeof local==="function")console.log("early");{function local
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false,"module":false}: code
 
 ```
-function run(){"function"==typeof local&&console.log("early");{function local(){}}console.log(typeof local);{function effect(){console.log("effect")}effect()}{function argument(){}argument(console.log("argument"))}{function defaults(value=console.log("default")){}defaults()}effect()}run();
+function run(){"function"==typeof local&&console.log("early");{function local(){}}console.log(typeof local);{function effect(){console.log("effect")}effect()}console.log("argument"),!function(value=console.log("default")){}(),effect()}run();
 ```
 
 ## prints {"mode":"copy"}: code

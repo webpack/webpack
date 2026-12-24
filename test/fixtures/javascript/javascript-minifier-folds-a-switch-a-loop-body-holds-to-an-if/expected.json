@@ -1,10 +1,18 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{for(;;)if(x===1)a();else y&&b()}else c();if(q){for(;;)x===1&&a(",
+		"contains": "{for(;;)x===1?a():y&&b()}else c();if(q){for(;;)x===1&&a()}else c();if(",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	}
 ]

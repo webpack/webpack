@@ -41,7 +41,7 @@ function f(){{function y(){}h(y)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){{function n(){}h(n)}}
+function f(){h(function(){})}
 ```
 
 ## prints {"mode":"copy"}: code

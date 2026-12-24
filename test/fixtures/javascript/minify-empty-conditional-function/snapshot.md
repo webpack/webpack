@@ -100,23 +100,23 @@ throws: Unexpected token (15:27)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function keep(condition){if(condition)function existing(){}console.log(typeof existing)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),!globalThis.ready||globalThis.available,keep(!1),keep(!0);
+function keep(condition){if(condition)function existing(){}console.log(typeof existing)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),globalThis.ready&&globalThis.available,keep(!1),keep(!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function keep(e){if(e)function n(){}console.log(typeof n)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),!globalThis.ready||globalThis.available,keep(!1),keep(!0);
+function keep(e){if(e)function n(){}console.log(typeof n)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),globalThis.ready&&globalThis.available,keep(!1),keep(!0);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function keep(condition){if(condition)function existing(){}console.log(typeof existing)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),!globalThis.ready||globalThis.available,keep(!1),keep(!0);
+function keep(condition){if(condition)function existing(){}console.log(typeof existing)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),globalThis.ready&&globalThis.available,keep(!1),keep(!0);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){if(e)function n(){}console.log(typeof n)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),!globalThis.ready||globalThis.available,e(!1),e(!0);
+function e(e){if(e)function n(){}console.log(typeof n)}Object.defineProperty(globalThis,"ready",{get:()=>(console.log("test"),!0)}),Object.defineProperty(globalThis,"available",{get:()=>(console.log("branch"),!0)}),globalThis.ready&&globalThis.available,e(!1),e(!0);
 ```
