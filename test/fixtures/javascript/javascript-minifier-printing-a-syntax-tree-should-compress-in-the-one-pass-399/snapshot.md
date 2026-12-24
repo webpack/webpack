@@ -57,7 +57,7 @@ function f(){{let y=g();h(y)}{let y=k();h(y)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){h(g()),h(k())}
+function f(){{let y=g();h(y)}{let y=k();h(y)}}
 ```
 
 ## prints {"mode":"copy"}: code

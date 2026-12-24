@@ -145,7 +145,7 @@ function a(){var k=function(){if(p)q();r()}();x()}function b(){let k=function(){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){p&&q(),r(),x()}function b(){{let v=p();v&&r(v)}x()}function c(){x(function(){p&&q(),r()}())}function d(){(function(){p&&q(),r()})();x(1)}
+function a(){p&&q(),r(),x()}function b(){{let v=p();v&&r(v)}x()}function c(){(function(){p&&q(),r()})();x(void 0)}function d(){(function(){p&&q(),r()})();x(1)}
 ```
 
 ## prints {"mode":"copy"}: code

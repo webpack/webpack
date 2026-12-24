@@ -195,7 +195,7 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc runs a sequence's first expressions before the call it is an argument of; webpack reads the callee first, which misses a side effect replacing it",
+		"oxc runs a sequence's first expressions before the call it is an argument of; webpack leaves the whole sequence in the argument",
 		[
 			"oxc minifier: peephole/inline.rs:inline_iife_arguments_preserves_side_effects:92ae7a52",
 			"swc minifier: fixture/issues/7287/1/input.js"

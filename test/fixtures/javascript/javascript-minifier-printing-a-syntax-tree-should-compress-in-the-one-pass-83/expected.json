@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{let n=g();h(n)}",
+		"contains": "var n=function(){return 1};g(n)",
 		"presets": [
 			"default"
 		],

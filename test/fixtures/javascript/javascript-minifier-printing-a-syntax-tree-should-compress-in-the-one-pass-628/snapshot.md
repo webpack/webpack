@@ -129,7 +129,7 @@ function f(){var b=use();use(b);var a;for(a in c)use(a)}function g(){var b=use()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){use(use());var a;for(a in c)use(a)}function g(){use(use());for(var a=0;a<9;a++)use(a)}function h(){for(use(use()),use();;)use()}function k(){for(var [a]=use();;a++)use(a)}
+function f(){var a=use(),u;use(a);for(u in c)use(u)}function g(){var a=use();use(a);for(var u=0;u<9;u++)use(u)}function h(){var a=use();for(use(a),use();;)use()}function k(){for(var [a]=use();;a++)use(a)}
 ```
 
 ## prints {"mode":"copy"}: code

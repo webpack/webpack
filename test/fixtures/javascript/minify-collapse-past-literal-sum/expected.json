@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var s=sortNames(e);error(3n,s)},keepsRegExpSum:function(e){var s",
+		"contains": "var s=sortNames(e);r(3n,s)},keepsRegExpSum:function(e,r){var s",
 		"presets": [
 			"default"
 		],

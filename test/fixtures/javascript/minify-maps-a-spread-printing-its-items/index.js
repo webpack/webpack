@@ -1,4 +1,4 @@
-function run() {
+function run(sink) {
 	var a = [one(), two()];
 	sink(...a);
 	var o = { x: three() };

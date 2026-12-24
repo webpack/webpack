@@ -53,7 +53,7 @@ function f(){let a=g(),b=h(a),c=i(b),d;j(c,d)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){j(i(h(g())),void 0)}
+function f(){let c=g(),a=h(c),b=i(a),d;j(b,d)}
 ```
 
 ## prints {"mode":"copy"}: code

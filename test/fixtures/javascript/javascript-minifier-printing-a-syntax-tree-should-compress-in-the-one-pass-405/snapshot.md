@@ -51,7 +51,7 @@ function f(x){switch(x){case 1:{var y=g();h(y)}}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(c){c===1&&h(g())}
+function f(c){if(c===1){var a=g();h(a)}}
 ```
 
 ## prints {"mode":"copy"}: code
