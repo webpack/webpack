@@ -13260,6 +13260,14 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 	getTypesDependOnIncomingConnections(): boolean;
 
 	/**
+	 * Keys the ids of the other modules the generated code is written with, when it reaches some only through others.
+	 */
+	getReferencedModuleIdsKey(
+		module: TModule,
+		chunkGraph: ChunkGraph
+	): undefined | string;
+
+	/**
 	 * Returns the estimated size for the requested source type.
 	 */
 	getSize(module: TModule, type?: string): number;
@@ -26056,6 +26064,11 @@ declare class Module<
 	 * Freshly recomputed source types when they depend on incoming connections, for chunk-graph cache invalidation; undefined otherwise. #20800
 	 */
 	getReferencedSourceTypes(): undefined | ReadonlySet<string>;
+
+	/**
+	 * Keys the ids of the other modules the generated code is written with, for chunk-graph cache invalidation: one it reaches only through others can change while its references stay.
+	 */
+	getReferencedModuleIdsKey(chunkGraph: ChunkGraph): undefined | string;
 
 	/**
 	 * Returns whether this module is of the given kind; a subclass is every kind its parent is.

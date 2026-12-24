@@ -1,0 +1,6 @@
+{
+	"css ./c.module.css": "c1",
+	"css ./c.module.css (exportType: text)": "page1",
+	"css ./c-text.module.css (exportType: text)": "text1",
+	"css ./style-a.css (exportType: style)": "style1"
+}

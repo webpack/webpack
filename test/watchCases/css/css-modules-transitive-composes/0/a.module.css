@@ -1,0 +1,1 @@
+.a { composes: b from "./b.module.css"; color: blue; }

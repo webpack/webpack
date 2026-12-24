@@ -1,0 +1,3 @@
+.d { color: yellow; }
+
+.c { composes: d; color: red; }
