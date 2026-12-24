@@ -14,7 +14,7 @@ webpack watches the imported Markdown files. In watch mode a change converts the
 Configuration example:
 
 ```javascript
-_{{webpack.config.mjs}}_
+_{{webpack.config.js}}_
 ```
 
 Code example:

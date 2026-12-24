@@ -1,10 +1,12 @@
-import webpack from "../../lib/index.js";
+"use strict";
 
 /** @import { Configuration } from "webpack" */
 
-// In your project: `import webpack from "webpack"`
+// In your project: `require("webpack")`
+const { markdown } = require("../../");
+
 // Experimental: `webpack.markdown.syntax` may change in any release
-const { SourceProcessor, htmlPlugin, sanitizePlugin } = webpack.markdown.syntax;
+const { SourceProcessor, htmlPlugin, sanitizePlugin } = markdown.syntax;
 
 const markdownToHtml = new SourceProcessor().use([
 	// Shows raw HTML as text and drops URLs such as `javascript:`. Leave it out
@@ -61,4 +63,4 @@ const config = {
 	}
 };
 
-export default config;
+module.exports = config;
