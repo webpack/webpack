@@ -16,3 +16,19 @@ it("should keep the runtime form when one module assigns twice", () => {
 it("should keep the runtime form when a branch may never assign", () => {
 	expect(read("branching.mjs")).not.toMatch(importMap);
 });
+
+it("should keep the runtime form when the assignment appends to the slot", () => {
+	expect(read("compound.mjs")).not.toMatch(importMap);
+});
+
+it("should keep the runtime form when a logical operator may skip the assignment", () => {
+	expect(read("logical.mjs")).not.toMatch(importMap);
+});
+
+it("should keep the runtime form when a conditional may skip the assignment", () => {
+	expect(read("conditional.mjs")).not.toMatch(importMap);
+});
+
+it("should keep the runtime form when a return may come before the assignment", () => {
+	expect(read("returning.mjs")).not.toMatch(importMap);
+});

@@ -14,7 +14,11 @@ module.exports = {
 		bundle0: "./index.js",
 		disagreeing: "./disagreeing.js",
 		twice: "./twice.js",
-		branching: "./branching.js"
+		branching: "./branching.js",
+		compound: "./compound.js",
+		logical: "./logical.js",
+		conditional: "./conditional.js",
+		returning: "./returning.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	output: {
