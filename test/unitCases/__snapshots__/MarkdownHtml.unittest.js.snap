@@ -1,0 +1,179 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Markdown htmlPlugin prints GFM and leaves the frontmatter out: beautify 1`] = `
+"<table>
+<thead>
+<tr>
+<th align=\\"left\\">Left</th>
+<th align=\\"right\\">Right</th>
+<th>None</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align=\\"left\\"><code>a</code></td>
+<td align=\\"right\\"><del>b</del></td>
+<td>c</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Header only</th>
+</tr>
+</thead>
+</table>
+<ul>
+<li><input type=\\"checkbox\\" disabled=\\"\\" checked=\\"\\" /> done</li>
+<li><input type=\\"checkbox\\" disabled=\\"\\" /> open</li>
+</ul>
+<ul>
+<li>
+<p><input type=\\"checkbox\\" disabled=\\"\\" checked=\\"\\" /> loose</p>
+</li>
+<li>
+<p><input type=\\"checkbox\\" disabled=\\"\\" /> also loose</p>
+</li>
+</ul>
+<p>First<sup><a href=\\"#user-content-fn-note\\" id=\\"user-content-fnref-note\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, again<sup><a href=\\"#user-content-fn-note\\" id=\\"user-content-fnref-note-2\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup> and nested<sup><a href=\\"#user-content-fn-code\\" id=\\"user-content-fnref-code\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">2</a></sup>, empty<sup><a href=\\"#user-content-fn-empty\\" id=\\"user-content-fnref-empty\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">3</a></sup>. See <a href=\\"http://www.example.com\\">www.example.com</a>.</p>
+&lt;script>filtered&lt;/script> and <b>kept</b>
+<section data-footnotes=\\"\\" class=\\"footnotes\\"><h2 id=\\"footnote-label\\" class=\\"sr-only\\">Footnotes</h2>
+<ol>
+<li id=\\"user-content-fn-note\\">
+<p>A note that calls<sup><a href=\\"#user-content-fn-inner\\" id=\\"user-content-fnref-inner\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">4</a></sup>. <a href=\\"#user-content-fnref-note\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1\\" class=\\"data-footnote-backref\\">↩</a> <a href=\\"#user-content-fnref-note-2\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-2\\" class=\\"data-footnote-backref\\">↩<sup>2</sup></a></p>
+</li>
+<li id=\\"user-content-fn-code\\">
+<p>Ends with code:</p>
+<pre><code>code
+</code></pre>
+<a href=\\"#user-content-fnref-code\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 2\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-empty\\">
+<a href=\\"#user-content-fnref-empty\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 3\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-inner\\">
+<p>Inner. <a href=\\"#user-content-fnref-inner\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 4\\" class=\\"data-footnote-backref\\">↩</a></p>
+</li>
+</ol>
+</section>"
+`;
+
+exports[`Markdown htmlPlugin prints GFM and leaves the frontmatter out: minify 1`] = `
+"<table><thead><tr><th align=\\"left\\">Left</th><th align=\\"right\\">Right</th><th>None</th></tr></thead><tbody><tr><td align=\\"left\\"><code>a</code></td><td align=\\"right\\"><del>b</del></td><td>c</td></tr></tbody></table><table><thead><tr><th>Header only</th></tr></thead></table><ul><li><input type=\\"checkbox\\" disabled=\\"\\" checked=\\"\\" /> done</li><li><input type=\\"checkbox\\" disabled=\\"\\" /> open</li></ul><ul><li><p><input type=\\"checkbox\\" disabled=\\"\\" checked=\\"\\" /> loose</p></li><li><p><input type=\\"checkbox\\" disabled=\\"\\" /> also loose</p></li></ul><p>First<sup><a href=\\"#user-content-fn-note\\" id=\\"user-content-fnref-note\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, again<sup><a href=\\"#user-content-fn-note\\" id=\\"user-content-fnref-note-2\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup> and nested<sup><a href=\\"#user-content-fn-code\\" id=\\"user-content-fnref-code\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">2</a></sup>, empty<sup><a href=\\"#user-content-fn-empty\\" id=\\"user-content-fnref-empty\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">3</a></sup>. See <a href=\\"http://www.example.com\\">www.example.com</a>.</p>
+&lt;script>filtered&lt;/script> and <b>kept</b>
+<section data-footnotes=\\"\\" class=\\"footnotes\\"><h2 id=\\"footnote-label\\" class=\\"sr-only\\">Footnotes</h2>
+<ol>
+<li id=\\"user-content-fn-note\\">
+<p>A note that calls<sup><a href=\\"#user-content-fn-inner\\" id=\\"user-content-fnref-inner\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">4</a></sup>. <a href=\\"#user-content-fnref-note\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1\\" class=\\"data-footnote-backref\\">↩</a> <a href=\\"#user-content-fnref-note-2\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-2\\" class=\\"data-footnote-backref\\">↩<sup>2</sup></a></p>
+</li>
+<li id=\\"user-content-fn-code\\">
+<p>Ends with code:</p>
+<pre><code>code
+</code></pre>
+<a href=\\"#user-content-fnref-code\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 2\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-empty\\">
+<a href=\\"#user-content-fnref-empty\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 3\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-inner\\">
+<p>Inner. <a href=\\"#user-content-fnref-inner\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 4\\" class=\\"data-footnote-backref\\">↩</a></p>
+</li>
+</ol>
+</section>"
+`;
+
+exports[`Markdown htmlPlugin prints blocks and inlines: beautify 1`] = `
+"<h1>Setext <em>heading</em></h1>
+<p>A &quot;quoted&quot; &amp; <strong>strong</strong> line<br />
+after a hard break, with <code>code &lt;b&gt;</code>, <a href=\\"/target%20path\\" title=\\"Later\\">a forward reference</a>,
+<a href=\\"https://example.com/?a=1&amp;b=2\\">https://example.com/?a=1&amp;b=2</a>, <a href=\\"mailto:user@example.com\\">user@example.com</a> and
+<img src=\\"/image%20(1).png\\" alt=\\"an image
+alt\\" title=\\"Its &quot;title&quot;\\" />.</p>
+<ul>
+<li>
+<p>tight one</p>
+</li>
+<li>
+<p>loose two</p>
+<pre><code class=\\"language-js\\">const a = &quot;&lt;b&gt;&quot;;
+</code></pre>
+</li>
+</ul>
+<ol>
+<li>one</li>
+<li>two
+<ul>
+<li>nested</li>
+<li>
+<blockquote>
+<p>quoted</p>
+</blockquote>
+</li>
+<li>
+<h1>heading</h1>
+</li>
+<li></li>
+</ul>
+</li>
+</ol>
+<ol start=\\"7\\">
+<li>seven</li>
+</ol>
+<p><img src=\\"/target%20path\\" alt=\\"Image reference\\" title=\\"Later\\" /> and <a href=\\"/%C3%A4%20%C3%A4%5C%22?q=%5B1%5D\\">encoded</a></p>
+<hr />
+<pre><code>indented
+</code></pre>
+<pre><code></code></pre>
+<pre>
+kept
+</pre>
+<p>Last <b>inline</b> HTML.</p>"
+`;
+
+exports[`Markdown htmlPlugin prints blocks and inlines: minify 1`] = `
+"<h1>Setext <em>heading</em></h1><p>A &quot;quoted&quot; &amp; <strong>strong</strong> line<br />
+after a hard break, with <code>code &lt;b&gt;</code>, <a href=\\"/target%20path\\" title=\\"Later\\">a forward reference</a>,
+<a href=\\"https://example.com/?a=1&amp;b=2\\">https://example.com/?a=1&amp;b=2</a>, <a href=\\"mailto:user@example.com\\">user@example.com</a> and
+<img src=\\"/image%20(1).png\\" alt=\\"an image
+alt\\" title=\\"Its &quot;title&quot;\\" />.</p><ul><li><p>tight one</p></li><li><p>loose two</p><pre><code class=\\"language-js\\">const a = &quot;&lt;b&gt;&quot;;
+</code></pre></li></ul><ol><li>one</li><li>two<ul><li>nested</li><li><blockquote><p>quoted</p></blockquote></li><li><h1>heading</h1></li><li></li></ul></li></ol><ol start=\\"7\\"><li>seven</li></ol><p><img src=\\"/target%20path\\" alt=\\"Image reference\\" title=\\"Later\\" /> and <a href=\\"/%C3%A4%20%C3%A4%5C%22?q=%5B1%5D\\">encoded</a></p><hr /><pre><code>indented
+</code></pre><pre><code></code></pre>
+<pre>
+kept
+</pre>
+<p>Last <b>inline</b> HTML.</p>"
+`;
+
+exports[`Markdown htmlPlugin prints footnotes on one line when minified 1`] = `"<p>Here is a footnote<sup><a href=\\"#user-content-fn-1\\" id=\\"user-content-fnref-1\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>.</p><p>Missing stays text[^missing].</p><section data-footnotes=\\"\\" class=\\"footnotes\\"><h2 id=\\"footnote-label\\" class=\\"sr-only\\">Footnotes</h2><ol><li id=\\"user-content-fn-1\\"><p>Footnote body <a href=\\"#user-content-fnref-1\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1\\" class=\\"data-footnote-backref\\">↩</a></p></li></ol></section>"`;
+
+exports[`Markdown sanitizePlugin escapes raw HTML and empties unsafe URLs: HTML 1`] = `
+"&lt;script&gt;alert(1)&lt;/script&gt;
+<p>Inline &lt;img src=x onerror=alert(1)&gt; HTML.</p>
+<ul>
+<li>&lt;b&gt;in an item&lt;/b&gt;</li>
+</ul>
+<p><a href=\\"\\">script</a> <a href=\\"\\">entity</a> <a href=\\"\\">tab</a>
+<a href=\\"\\">upper</a> <a href=\\"\\">data</a> <a href=\\"\\">autolink</a> <a href=\\"\\">javascript:alert(1)</a></p>
+<p><a href=\\"a/b:c\\">relative</a> <a href=\\"?a:b\\">query</a> <a href=\\"#a:b\\">hash</a> <a href=\\"HTTPS://example.com\\">secure</a> <a href=\\"mailto:a@b.c\\">mail</a> <a href=\\"mailto:a@b.c\\">a@b.c</a></p>
+<p><img src=\\"\\" alt=\\"data\\" /> <img src=\\"\\" alt=\\"mail\\" /> <img src=\\"https://example.com/a.png\\" alt=\\"ok\\" /></p>
+<p><a href=\\"\\" title=\\"Title\\">reference</a> <img src=\\"\\" alt=\\"reference\\" title=\\"Title\\" /></p>"
+`;
+
+exports[`Markdown sanitizePlugin escapes raw HTML and empties unsafe URLs: Markdown 1`] = `
+"\\\\<script\\\\>alert\\\\(1\\\\)\\\\<\\\\/script\\\\>
+
+Inline&#32;\\\\<img src\\\\=x onerror\\\\=alert\\\\(1\\\\)\\\\>&#32;HTML\\\\.
+
+- \\\\<b\\\\>in an item\\\\<\\\\/b\\\\>
+
+[script](<>)&#32;[entity](<>)&#32;[tab](<>)&#10;[upper](<>)&#32;[data](<>)&#32;[autolink](<>)&#32;[javascript\\\\:alert\\\\(1\\\\)](<>)
+
+[relative](a/b:c)&#32;[query](?a:b)&#32;[hash](#a:b)&#32;[secure](HTTPS://example.com)&#32;[mail](mailto:a@b.c)&#32;<a@b.c>
+
+![data](<>)&#32;![mail](<>)&#32;![ok](https://example.com/a.png)
+
+[reference]&#32;![reference]
+
+[reference]: <> \\"Title\\""
+`;
