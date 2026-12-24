@@ -51,6 +51,13 @@ const {
  */
 
 /**
+ * The cut sources each syntax was held to and broke nothing in: fixtures sharing
+ * a beginning share its cuts, which answer alike.
+ * @type {WeakMap<SyntaxInvariants, Set<string>>}
+ */
+const passedCuts = new WeakMap();
+
+/**
  * Every relation one syntax breaks over a set of sources: spans, slices and
  * purity for the parser; idempotence, what each preset keeps, respelling and
  * cut inputs for the printer, a cut's spans and slices reported as `cut spans`
@@ -129,6 +136,8 @@ const invariantFindings = (syntax, sources) => {
 				add(label, printer.name, reports);
 				return { printer, printed };
 			});
+	const passed = passedCuts.get(syntax) || new Set();
+	passedCuts.set(syntax, passed);
 	for (const [label, source] of sources) {
 		const large = source.length > INVARIANT_BUDGET;
 		const before = findings.length;
@@ -154,10 +163,13 @@ const invariantFindings = (syntax, sources) => {
 				);
 			}
 			for (const [where, cut] of syntax.cuts(source)) {
+				if (passed.has(cut)) continue;
 				const at = `${label}, cut ${where}`;
+				const found = findings.length;
 				addCut(at, syntax.spans(cut));
 				addCut(at, syntax.slices(cut));
 				print(at, cut);
+				if (findings.length === found) passed.add(cut);
 			}
 			return true;
 		});
