@@ -756,8 +756,7 @@ if (baseCounts) {
 			false
 		);
 	} else {
-		report +=
-			"\nThis pull request adds or removes no escape hatch, `any` or untyped identifier.\n";
+		report += "\nThis pull request changes none of these counts in any file.\n";
 	}
 }
 
