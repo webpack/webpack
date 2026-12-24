@@ -47,6 +47,7 @@ module.exports = {
 						currentWatchStep.step === "1" ||
 							currentWatchStep.step === "2" ||
 							currentWatchStep.step === "3" ||
+							currentWatchStep.step === "4" ||
 							currentWatchStep.step === "6" ||
 							(currentWatchStep.step === "7" &&
 								modifiedFiles !== undefined &&
