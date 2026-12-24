@@ -197,7 +197,7 @@ Identifier[159,162]
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement","VariableDeclaration"],"at":[{"type":"ExpressionStatement","source":"TAKEN","do":"replaceWith","args":["mark(alias);"]},{"type":"VariableDeclaration","source":"var other","do":"remove"}]}}: code
 
 ```
-function a(){var a=1,alias=a;mark(alias),mark(alias),mark(a=next()),mark(a),mark(other)}a();a();
+function a(){var a=1,alias=a;mark(alias),mark(alias),a=next(),mark(a),mark(a),mark(other)}a();a();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement","VariableDeclaration"],"at":[{"type":"ExpressionStatement","source":"TAKEN","do":"replaceWith","args":["mark(alias);"]},{"type":"VariableDeclaration","source":"var other","do":"remove"}]}}: visits
@@ -228,7 +228,7 @@ ExpressionStatement[159,165]
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"visit":{"types":["ExpressionStatement","VariableDeclaration"],"at":[{"type":"ExpressionStatement","source":"TAKEN","do":"replaceWith","args":["mark(alias);"]},{"type":"VariableDeclaration","source":"var other","do":"remove"}]}}: code
 
 ```
-function run(){var value=1,alias=value;mark(alias),mark(alias),mark(value=next()),mark(value),mark(other)}run();run();
+function run(){var value=1,alias=value;mark(alias),mark(alias),value=next(),mark(value),mark(value),mark(other)}run();run();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"visit":{"types":["ExpressionStatement","VariableDeclaration"],"at":[{"type":"ExpressionStatement","source":"TAKEN","do":"replaceWith","args":["mark(alias);"]},{"type":"VariableDeclaration","source":"var other","do":"remove"}]}}: visits
