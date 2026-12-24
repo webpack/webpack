@@ -104,21 +104,25 @@ const isInstalled = (packageName) => {
  */
 const runCli = (cli) => {
 	const path = require("path");
+	const { pathToFileURL } = require("url");
 
 	const pkgPath = require.resolve(`${cli.package}/package.json`);
 
 	/** @type {{ type?: string, bin: Record<string, string> }} */
 	const pkg = require(pkgPath);
 
+	const binPath = path.resolve(path.dirname(pkgPath), pkg.bin[cli.binName]);
+
 	if (pkg.type === "module" || /\.mjs/i.test(pkg.bin[cli.binName])) {
-		import(path.resolve(path.dirname(pkgPath), pkg.bin[cli.binName])).catch(
+		// `import()` takes a URL, which an absolute Windows path isn't
+		import(pathToFileURL(binPath).href).catch(
 			(/** @type {ThrownValue} */ err) => {
 				console.error(err);
 				process.exitCode = 1;
 			}
 		);
 	} else {
-		require(path.resolve(path.dirname(pkgPath), pkg.bin[cli.binName]));
+		require(binPath);
 	}
 };
 
