@@ -15,6 +15,7 @@ const {
 	toMdast,
 	toMdastNode
 } = require("../markdownMdast");
+const { lifecycleRelation } = require("./lifecycle");
 const {
 	cutsAt,
 	hasher,
@@ -327,6 +328,41 @@ const MARKDOWN_CUTS = [
 	["after a backslash", /\\/g]
 ];
 
+/** @type {import("./lifecycle").LifecycleSyntax} */
+const LIFECYCLE = {
+	create: () => {
+		const processor = new SourceProcessor();
+		return {
+			use: (types, visitor) => {
+				processor.use(types, visitor);
+			},
+			process: (input, options) =>
+				processor.process(/** @type {string} */ (input), options)
+		};
+	},
+	direct: {
+		always: true,
+		enums: parser,
+		parse: (input) => parser.parseMarkdown(input),
+		take: parser.takeParsedTree,
+		read: (tree) => {
+			parser.readParsedTree(
+				/** @type {NonNullable<ReturnType<typeof parser.takeParsedTree>>} */ (
+					tree
+				)
+			);
+		}
+	},
+	language: "markdown",
+	refused: [
+		(input) => {
+			parser.parseMarkdown(input);
+		}
+	],
+	types: parser.NodeType,
+	probe: "# a\n\n- *b*\n- [c](d)\n"
+};
+
 /**
  * @param {MarkdownParseOptions=} options the dialect and frontmatter for every relation
  * @returns {import("./index").SyntaxInvariants} the document's invariant adapter
@@ -340,6 +376,7 @@ const invariantsFor = (options = {}) => ({
 			keeps: (source, printed) => meaningReports(source, printed, options)
 		})),
 	spans: (source) => markdownSpans(source, options),
+	lifecycle: (source) => lifecycleRelation(LIFECYCLE, source),
 	slices: (source) => markdownSlices(source, options).reports,
 	digest: (source) => markdownPurityDigest(source, options),
 	// Copy retains marker spelling instead of canonicalizing it.
