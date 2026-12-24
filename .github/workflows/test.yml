@@ -906,12 +906,13 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   # The eight benchmark shards are around four runner-hours, so on a pull
-  # request they come through here, behind the same three cheap jobs. A push to
-  # `main` runs `benchmarks.yml` on its own trigger instead and is never gated:
-  # CodSpeed draws every later comparison against that commit's baseline.
+  # request they come through here, behind the gate and `integration`, which
+  # gets the free runners first. A push to `main` runs `benchmarks.yml` on its
+  # own trigger instead and is never gated: CodSpeed draws every later
+  # comparison against that commit's baseline.
   benchmarks:
     if: github.event_name == 'pull_request'
-    needs: [lint, basic, unit, spec, test262, invariants]
+    needs: [lint, basic, unit, spec, test262, invariants, integration]
     # At least what the called workflow declares, or the call is rejected.
     permissions:
       contents: read
