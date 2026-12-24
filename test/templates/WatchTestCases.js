@@ -432,8 +432,9 @@ const describeCases = (config) => {
 							const withStepBuilds = (it) => (name, fn, timeout) => {
 								if (!fn) return it(name, fn, timeout);
 								/**
-								 * @param {ThrownValue} error a failure of the test
-								 * @returns {ThrownValue} the failure, now naming the step's builds
+								 * @template T
+								 * @param {T} error a failure of the test
+								 * @returns {T} the failure, now naming the step's builds
 								 */
 								const annotate = (error) => {
 									if (watchBuilds) watchBuilds.annotate(error);

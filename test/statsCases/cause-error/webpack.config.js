@@ -4,11 +4,13 @@ const WebpackError = require("../../../lib/errors/WebpackError");
 
 /** @import { Configuration } from "../../../" */
 
-/** @typedef {Error & { cause?: ThrownValue }} ErrorWithCause */
+/** @typedef {Error | string} Cause what this case gives as a cause, or as one of several errors */
+
+/** @typedef {Error & { cause?: Cause }} ErrorWithCause */
 
 /**
  * @param {string} message message
- * @param {{ cause: ThrownValue }} options options
+ * @param {{ cause: Cause }} options options
  * @returns {ErrorWithCause} error with cause
  */
 function createErrorWithCause(message, options) {
@@ -19,14 +21,14 @@ function createErrorWithCause(message, options) {
 		(error).cause = options.cause;
 	}
 
-	return error;
+	return /** @type {ErrorWithCause} */ (error);
 }
 
-/** @typedef {WebpackError & { cause?: ThrownValue }} WebpackErrorWithCause */
+/** @typedef {WebpackError & { cause?: Cause }} WebpackErrorWithCause */
 
 /**
  * @param {string} message message
- * @param {{ cause: ThrownValue }} options options
+ * @param {{ cause: Cause }} options options
  * @returns {WebpackErrorWithCause} error with cause
  */
 function createWebpackErrorWithCause(message, options) {
@@ -37,15 +39,15 @@ function createWebpackErrorWithCause(message, options) {
 		(error).cause = options.cause;
 	}
 
-	return error;
+	return /** @type {WebpackErrorWithCause} */ (error);
 }
 
-/** @typedef {Error & { cause?: ThrownValue, errors: ThrownValue[] }} AggregateError */
+/** @typedef {Error & { cause?: Cause, errors: Cause[] }} AggregateError */
 
 /**
- * @param {ThrownValue[]} errors errors
+ * @param {Cause[]} errors errors
  * @param {string} message message
- * @param {{ cause?: ThrownValue }=} options options
+ * @param {{ cause?: Cause }=} options options
  * @returns {AggregateError} error with errors and cause
  */
 function createAggregateError(errors, message, options = {}) {
@@ -63,7 +65,9 @@ function createAggregateError(errors, message, options = {}) {
 		return /** @type {AggregateError} */ (error);
 	}
 
-	return new AggregateError(errors, message, options);
+	return /** @type {AggregateError} */ (
+		new AggregateError(errors, message, options)
+	);
 }
 
 /** @type {Configuration} */

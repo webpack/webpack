@@ -313,13 +313,13 @@ describe("WorkerPool", () => {
 			).toBe("sent");
 			const stringError = await pool
 				.run(TARGET, "throwString", [])
-				.catch((/** @type {ThrownValue} */ error) => error);
+				.catch((/** @type {Error} */ error) => error);
 			expect(/** @type {Error} */ (stringError).message).toMatch(
 				/not an error/
 			);
 			const plainError = await pool
 				.run(TARGET, "failWithFunction", [])
-				.catch((/** @type {ThrownValue} */ error) => error);
+				.catch((/** @type {Error} */ error) => error);
 			expect(/** @type {Error & { code?: string }} */ (plainError).code).toBe(
 				"E_BOOM"
 			);
@@ -354,12 +354,12 @@ describe("WorkerPool", () => {
 			const argsError = await pool
 				// @ts-expect-error a function cannot be cloned
 				.run(TARGET, "add", [() => {}, 1])
-				.catch((/** @type {ThrownValue} */ error) => error);
+				.catch((/** @type {Error} */ error) => error);
 			expect(argsError).toBeInstanceOf(WorkerJobCloneError);
 
 			const resultError = await pool
 				.run(TARGET, "returnFunction", [])
-				.catch((/** @type {ThrownValue} */ error) => error);
+				.catch((/** @type {Error} */ error) => error);
 			expect(resultError).not.toBeInstanceOf(WorkerJobCloneError);
 			expect(/** @type {{ message?: string }} */ (resultError).message).toMatch(
 				/clone/i
@@ -2192,10 +2192,10 @@ describe("WorkerPool", () => {
 			const remote = createThreadPool();
 			const inlineError = await inline
 				.run(TARGET, "throwPlain", [])
-				.catch((/** @type {ThrownValue} */ error) => error);
+				.catch((/** @type {Error} */ error) => error);
 			const remoteError = await remote
 				.run(TARGET, "throwPlain", [])
-				.catch((/** @type {ThrownValue} */ error) => error);
+				.catch((/** @type {Error} */ error) => error);
 			for (const error of [inlineError, remoteError]) {
 				const plain = /** @type {Error & { code?: number }} */ (error);
 				expect(plain).toBeInstanceOf(Error);
