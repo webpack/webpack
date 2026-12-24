@@ -232,6 +232,18 @@ const cssReadings = (css) => {
 	if (values.some((node) => rulesOf(node) !== null)) {
 		report("entries", "a component value holds rules", oneLine(css, SHOWN));
 	}
+	const sheet = parseAStylesheet(css);
+	for (let at = 0; at < A.childCount(sheet); at++) {
+		const rule = A.child(at, sheet);
+		const text = css.slice(A.start(rule), A.end(rule));
+		if (rulesOf(rule) !== null && !text.includes("{")) {
+			report(
+				"entries",
+				"a rule with no block holds rules",
+				oneLine(css, SHOWN)
+			);
+		}
+	}
 	// The hook's parse may take the nodes, but not the tokens still to come.
 	const hooked = parseAListOfComponentValues(css, 0, {
 		comment: (_input, _start, end) => {

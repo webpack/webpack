@@ -76,3 +76,27 @@ globalThis["Object"].defineProperty(Math,"abs",{get:function(){console.log("get"
 globalThis['Object'].defineProperty(Math, 'abs', { get: function () { console.log('get'); return function () { return 99; }; } }); console.log(Math.abs(-1));
 
 ```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+globalThis.Object.defineProperty(Math,"abs",{get:function(){return console.log("get"),function(){return 99}}}),console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+globalThis.Object.defineProperty(Math,"abs",{get:function(){return console.log("get"),function(){return 99}}}),console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+globalThis.Object.defineProperty(Math,`abs`,{get:function(){return console.log(`get`),function(){return 99}}}),console.log(Math.abs(-1));
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+globalThis.Object.defineProperty(Math,`abs`,{get:function(){return console.log(`get`),function(){return 99}}}),console.log(Math.abs(-1));
+```

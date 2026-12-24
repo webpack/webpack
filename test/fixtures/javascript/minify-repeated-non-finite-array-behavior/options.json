@@ -4,7 +4,17 @@
 		"compress": {},
 		"mangle": false,
 		"module": false,
-		"behavior": true
+		"behavior": true,
+		"maps": [
+			[
+				"0/0",
+				"NaN"
+			],
+			[
+				"-1/0,0/0",
+				"1 / -0"
+			]
+		]
 	},
 	{
 		"mode": "minify",

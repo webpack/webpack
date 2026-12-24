@@ -75,6 +75,17 @@ const CONTRACTS = [
 		}
 	],
 	[
+		"jsMinify",
+		{
+			minify: require("../../lib/javascript/js-minify"),
+			file: "../../lib/javascript/js-minify",
+			type: "javascript",
+			threads: true,
+			takes: ["app.js", "app.mjs?v=1", "app.cjs"],
+			leaves: ["styles.css"]
+		}
+	],
+	[
 		"jsonMinify",
 		{
 			minify: require("../../lib/json/json-minify"),

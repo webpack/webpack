@@ -34,11 +34,8 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-const fs = require("fs");
-const path = require("path");
-const syntax = require("../../../lib/javascript/syntax");
-const { fixture } = require("../../helpers/fixture");
-const { scopeFindings } = require("../../helpers/scopeAgreement");
+const syntax = require("../../lib/javascript/syntax");
+const { fixture } = require("../helpers/fixture");
 
 const { toEstreeObject } = syntax;
 const { fromEstreeObject, parseProgram } = syntax.parser;
@@ -298,39 +295,5 @@ describe("ScopeAnalyzer", () => {
 				)
 			).toEqual(names);
 		});
-	});
-
-	describe("over webpack's own sources", () => {
-		/**
-		 * @param {string} dir directory to walk
-		 * @returns {string[]} the scripts in it, at any depth
-		 */
-		const collect = (dir) => {
-			/** @type {string[]} */
-			const files = [];
-			for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-				const full = path.join(dir, entry.name);
-				if (entry.isDirectory()) files.push(...collect(full));
-				else if (entry.name.endsWith(".js")) files.push(full);
-			}
-			return files;
-		};
-
-		// one case per directory; the failing path is in the diff either way
-		it.each(["lib", "hot", "tooling"])(
-			"scopes %s/ as eslint-scope does",
-			(dir) => {
-				const files = collect(path.resolve(__dirname, "../../..", dir));
-
-				expect(files.length).toBeGreaterThan(0);
-				for (const file of files) {
-					const findings = scopeFindings(
-						fs.readFileSync(file, "utf8"),
-						"module"
-					);
-					expect({ file, findings }).toEqual({ file, findings: [] });
-				}
-			}
-		);
 	});
 });

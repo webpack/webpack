@@ -128,6 +128,32 @@ describe("what a renderer loads", () => {
 	);
 });
 
+describe("what a syntax reads again", () => {
+	// Reading text back is one call however long the text, so no count shows it.
+	it("prints a list of numbers in proportion to its length", () => {
+		const JavascriptMinifier = require("../helpers/JavascriptMinifier");
+		const { list } = require("../fixtures/javascript/minify-long-list/fixture");
+
+		/**
+		 * @param {string} item what each item of the list reads
+		 * @returns {number} the milliseconds minifying the list took
+		 */
+		const time = (item) => {
+			const source = list(item, 160000);
+			const start = Date.now();
+			new JavascriptMinifier().process(source, {
+				mode: "minify",
+				compress: {},
+				mangle: {}
+			});
+			return Date.now() - start;
+		};
+		time("7");
+		// Strings never read the printed list back per item, as numbers once did.
+		expect(time("7")).toBeLessThan(10 * Math.max(time('"7"'), 50));
+	});
+});
+
 describe("what a syntax keeps in memory", () => {
 	it("css keeps no list of rules for each stylesheet it parsed", () => {
 		const { gc } = global;
@@ -182,6 +208,7 @@ describe("what a syntax keeps in memory", () => {
 
 	it("releases the input when a handler throws", () => {
 		const { S } = require("../../lib/html/syntax-core");
+
 		expect(() =>
 			parseHtmlRefs(
 				fixture(
@@ -489,6 +516,7 @@ describe("Markdown nested past the call stack", () => {
 		source: buildLabelHtml
 	} = require("../fixtures/markdown/review-label-html-bounded-search/fixture");
 	const { SourceProcessor, parser } = require("../..").markdown.syntax;
+
 	const { NodeType } = parser;
 
 	/** @type {[string, (n?: number) => string, string][]} */

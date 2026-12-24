@@ -1,49 +1,144 @@
 [
-  {
-    "compress": {
-      "passes": 2,
-      "ecma": 2020
-    },
-    "mangle": true,
-    "module": false,
-    "ecma": 2020,
-    "mode": "minify",
-    "behavior": true,
-    "maxGzip": 644
-  },
-  {
-    "compress": {
-      "passes": 2,
-      "ecma": 2020,
-      "collapse_vars": false
-    },
-    "mangle": true,
-    "module": false,
-    "ecma": 2020,
-    "mode": "minify",
-    "behavior": true
-  },
-  {
-    "compress": {
-      "passes": 2,
-      "ecma": 2020,
-      "sequences": false
-    },
-    "mangle": true,
-    "module": false,
-    "ecma": 2020,
-    "mode": "minify",
-    "behavior": true
-  },
-  {
-    "compress": {
-      "passes": 2,
-      "ecma": 2020
-    },
-    "mangle": false,
-    "module": false,
-    "ecma": 2020,
-    "mode": "minify",
-    "behavior": true
-  }
+	{
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"mangle": true,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true,
+		"maxGzip": 644
+	},
+	{
+		"compress": {
+			"passes": 2,
+			"ecma": 2020,
+			"collapse_vars": false
+		},
+		"mangle": true,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"compress": {
+			"passes": 2,
+			"ecma": 2020,
+			"sequences": false
+		},
+		"mangle": true,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"module": false,
+		"ecma": 2020,
+		"mangle": {
+			"nthIdentifier": {
+				"fixture": "longNames"
+			}
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"module": false,
+		"ecma": 2020,
+		"mangle": {
+			"reserved": [
+				"units"
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"module": false,
+		"ecma": 2020,
+		"mangle": {
+			"reserved": [
+				"a",
+				"b",
+				"c",
+				"d",
+				"e",
+				"f",
+				"g",
+				"h",
+				"i",
+				"j",
+				"k",
+				"l",
+				"m",
+				"n",
+				"o",
+				"p",
+				"q",
+				"r",
+				"s",
+				"t",
+				"u",
+				"v",
+				"w",
+				"x",
+				"y",
+				"z",
+				"A",
+				"B",
+				"C",
+				"D",
+				"E",
+				"F",
+				"G",
+				"H",
+				"I",
+				"J",
+				"K",
+				"L",
+				"M",
+				"N",
+				"O",
+				"P",
+				"Q",
+				"R",
+				"S",
+				"T",
+				"U",
+				"V",
+				"W",
+				"X",
+				"Y",
+				"Z",
+				"$",
+				"_"
+			]
+		}
+	}
 ]

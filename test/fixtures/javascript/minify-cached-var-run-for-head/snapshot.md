@@ -139,3 +139,9 @@ export function update(state, input) {
 }
 
 ```
+
+## prints {"mode":"minify","module":true,"compress":{"passes":10},"mangle":false}: code
+
+```
+export function update(state,input){for(var words=state.words,first=words[0],second=words[1],index=0;index<input.length;index++)first=input[index]+first,second+=first;return words[0]=first,words[1]=second,words}
+```

@@ -7,21 +7,21 @@ const {
 	packScopeLog,
 	scopeLogOfEdited,
 	scopeLogOfSource
-} = require("../../../lib/javascript/PackedScopeLog");
+} = require("../../lib/javascript/PackedScopeLog");
 const {
 	analyzeScope,
 	analyzeScopeLog
-} = require("../../../lib/javascript/ScopeAnalyzer");
+} = require("../../lib/javascript/ScopeAnalyzer");
 const {
 	insertedTextsOf,
 	replaceLogged
-} = require("../../../lib/javascript/insertedNames");
+} = require("../../lib/javascript/insertedNames");
 const { parseProgram, ScopeLog } =
-	require("../../../lib/javascript/syntax").parser;
-const { fixture, fixtures } = require("../../helpers/fixture");
+	require("../../lib/javascript/syntax").parser;
+const { fixture, fixtures } = require("../helpers/fixture");
 
 /** @typedef {[number, number, string, InsertedName[]?]} Edit start, inclusive end and text of a replacement, and the declarations its generator logged */
-/** @import { InsertedName } from "../../../lib/javascript/insertedNames" */
+/** @import { InsertedName } from "../../lib/javascript/insertedNames" */
 /** @typedef {{ source: string, edits: Edit[], prefix?: string, suffix?: string, refused?: boolean, why: string }} EditCase */
 
 // Each case is an entry of a fixture's `edits.json`: the edits code generation
@@ -78,7 +78,7 @@ const mapEdits = (original, edits, prefix = "", suffix = "") => {
 
 /**
  * @param {string} code generated code
- * @returns {import("../../../lib/javascript/ScopeAnalyzer").ScopeAnalysis} the analysis of its parse
+ * @returns {import("../../lib/javascript/ScopeAnalyzer").ScopeAnalysis} the analysis of its parse
  */
 const analyzeParsed = (code) =>
 	analyzeScope(parseProgram(code, 0, { sourceType: "module", scopes: true }));

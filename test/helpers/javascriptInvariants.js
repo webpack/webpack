@@ -38,6 +38,7 @@ const {
 	numberingRelation,
 	purityRelation
 } = require("./syntaxInvariants/relations");
+const { MAP_RELATION, mapReports } = require("./syntaxInvariants/sourceMaps");
 const { currentPart, isInPart } = require("./testParts");
 
 const { behaviorDifference } = syntax;
@@ -49,7 +50,7 @@ const SECOND_PRINT_RELATION = "behavior again";
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { FixtureEntry, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
 /** @import { EstreeSource, ParserOptions, SyntaxTree, Token } from "../../lib/javascript/syntax-parser.js" */
-/** @import { SourceMapOptions } from "../../lib/util/SourceProcessor.js" */
+/** @import { SourceMap } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
 
 /**
@@ -377,12 +378,9 @@ const PRINTERS = {
 	asset: "index.js"
 };
 
-// `fixtures` puts the beautifying and minifying defaults first.
-const DEFAULT_SETS = 2;
 // Jest passes a block's tests as one call's arguments, which overflow the stack
 // where one block holds every fixture.
 const FIXTURES_PER_BLOCK = 4000;
-const MAP_RELATION = "source map";
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
 // Bun and Deno build zlib differently, so the same bytes compress otherwise.
 const WEIGHS_GZIP =
@@ -421,6 +419,7 @@ const describeFixtures = () => {
 				options,
 				behavior,
 				gzipLimits,
+				mapAnchors,
 				runs,
 				parses,
 				expected
@@ -541,47 +540,70 @@ const describeFixtures = () => {
 					);
 
 					// A source map keeps parts of the print apart; they must join alike.
-					const declared = options
-						.slice(DEFAULT_SETS)
-						.filter((one) => !declaresPrint(one));
-					const mapped = expected.filter(
-						(entry) => entry.relation === MAP_RELATION
-					);
-					if (declared.length > 0) {
-						it("prints each declared set alike with a source map", () => {
-							/** @type {{ preset: string, report: Report }[]} */
-							const findings = [];
-							for (const one of declared) {
-								/**
-								 * @param {Partial<SourceMapOptions>} map what asks for a map, if anything does
-								 * @returns {string} the printed code
-								 */
-								const print = (map) =>
-									answerOf(
-										() =>
-											/** @type {{ code: string }} */ (
-												new JavascriptMinifier().process(source, {
-													...printOptions(one).options,
-													...map
-												})
-											).code
-									);
-								const plainly = print({});
-								const withMap = print({ source: "index.js", content: source });
-								if (withMap !== plainly) {
-									findings.push({
-										preset: JSON.stringify(one),
-										report: {
-											relation: MAP_RELATION,
-											what: "prints otherwise",
-											repro: `    ${plainly}\n      -> ${withMap}`
+					it("prints each set alike with a source map, which maps it", () => {
+						/** @type {{ preset: string, report: Report }[]} */
+						const findings = [];
+						for (const one of options) {
+							if (declaresPrint(one)) continue;
+							// Read anew for each print: a RegExp it names keeps its place.
+							const { compress, mangle } = printOptions(one).options;
+							/** @type {{ code: string, map?: SourceMap } | undefined} */
+							let withMap;
+							const code = answerOf(() => {
+								withMap = /** @type {{ code: string, map?: SourceMap }} */ (
+									new JavascriptMinifier().process(source, {
+										...printOptions(one).options,
+										source: "index.js",
+										content: source
+									})
+								);
+								return withMap.code;
+							});
+							const plainly = answerOf(
+								() =>
+									/** @type {{ code: string }} */ (
+										new JavascriptMinifier().process(
+											source,
+											printOptions(one).options
+										)
+									).code
+							);
+							/** @type {Report[]} */
+							const reports =
+								code === plainly
+									? []
+									: [
+											{
+												relation: MAP_RELATION,
+												what: "prints otherwise",
+												repro: `    ${plainly}\n      -> ${code}`
+											}
+										];
+							if (withMap !== undefined) {
+								reports.push(
+									...mapReports(
+										withMap.code,
+										/** @type {SourceMap} */ (withMap.map),
+										source,
+										{
+											names: !compress && !mangle && compress === mangle,
+											anchors: mapAnchors.get(one)
 										}
-									});
-								}
+									)
+								);
 							}
-							expect(unexplained(findings, mapped, source)).toEqual([]);
-						});
-					}
+							for (const report of reports) {
+								findings.push({ preset: JSON.stringify(one), report });
+							}
+						}
+						expect(
+							unexplained(
+								findings,
+								expected.filter((entry) => entry.relation === MAP_RELATION),
+								source
+							)
+						).toEqual([]);
+					});
 
 					it('prints {"mode":"copy"}', () => {
 						const code = answerOf(
@@ -694,7 +716,7 @@ const describeFixtures = () => {
 								expected.filter(
 									(entry) =>
 										!marked.includes(entry) &&
-										!mapped.includes(entry) &&
+										entry.relation !== MAP_RELATION &&
 										!parsed.includes(entry) &&
 										!scoped.includes(entry)
 								),

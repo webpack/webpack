@@ -358,29 +358,40 @@ const lifecycleRelation = (
 
 		if (options.mode !== undefined && nests) {
 			/**
+			 * @param {LifecyclePath} path a node's path, whose children the visitors skip
+			 * @returns {void}
+			 */
+			const skip = (path) => path.skipChildren();
+			/**
 			 * @param {boolean} nested whether the renderer starts a print of its own
+			 * @param {boolean} skips whether visitors are held back as it is called
 			 * @returns {string | undefined} the outer print
 			 */
-			const rendered = (nested) =>
-				run(source, {
-					...options,
-					renderEmbeddedSource: (body) => {
-						if (nested) run(probe, options);
-						return body;
-					}
-				}).trace.code;
-			for (const thrower of ["visitor", "renderer"]) {
+			const rendered = (nested, skips) =>
+				run(
+					source,
+					{
+						...options,
+						renderEmbeddedSource: (body) => {
+							if (nested) run(probe, options);
+							return body;
+						}
+					},
+					skips ? skip : undefined
+				).trace.code;
+			for (const thrower of ["visitor", "renderer", "skipping renderer"]) {
 				refusal(() =>
 					run(
 						source,
 						{
 							...options,
 							renderEmbeddedSource: () => {
-								if (thrower === "renderer") throw PLANTED;
+								if (thrower !== "visitor") throw PLANTED;
 								return "";
 							}
 						},
-						(_path, count) => {
+						(path, count) => {
+							if (thrower === "skipping renderer") skip(path);
 							if (thrower === "visitor" && count === entered >> 1) {
 								throw PLANTED;
 							}
@@ -395,13 +406,15 @@ const lifecycleRelation = (
 					);
 				}
 			}
-			const plain = rendered(false);
-			const nested = rendered(true);
-			if (plain !== nested) {
-				report(
-					"a print a renderer starts changes the outer",
-					`${plain}\n    then ${nested}`
-				);
+			for (const skips of [false, true]) {
+				const plain = rendered(false, skips);
+				const nested = rendered(true, skips);
+				if (plain !== nested) {
+					report(
+						`a print a renderer starts changes the outer${skips ? ", its visitors held back" : ""}`,
+						`${plain}\n    then ${nested}`
+					);
+				}
 			}
 		}
 

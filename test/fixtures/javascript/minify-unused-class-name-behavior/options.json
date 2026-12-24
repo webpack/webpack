@@ -15,6 +15,9 @@
 			"toplevel": true
 		},
 		"mangle": false,
-		"behavior": true
+		"behavior": true,
+		"maps": [
+			"#value in getObject()"
+		]
 	}
 ]

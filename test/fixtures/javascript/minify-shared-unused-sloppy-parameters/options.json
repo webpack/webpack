@@ -1,12 +1,22 @@
 [
-  {
-    "compress": {
-      "defaults": true,
-      "toplevel": true,
-      "passes": 10
-    },
-    "mangle": {},
-    "mode": "minify",
-    "behavior": true
-  }
+	{
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"passes": 10
+		},
+		"mangle": {},
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": true,
+			"toplevel": true,
+			"passes": 10
+		},
+		"mangle": true,
+		"maxGzip": 191
+	}
 ]
