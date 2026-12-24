@@ -338,6 +338,7 @@ const describeCases = (config) => {
 							/** @type {string | null | undefined} */
 							let triggeringFilename;
 							let lastHash = "";
+							let lastChildrenCount = 0;
 							/** @type {Set<string>} */
 							const lastFileDependencies = new Set();
 							/** @type {string[]} */
@@ -916,25 +917,35 @@ const describeCases = (config) => {
 												}
 												if (unseenChanges.size > 0) return;
 												clearTimeout(retouchTimer);
+												// a file reported twice is not built again, so its loader starts no child
+												// compilation, whose hash is part of the build's
+												const childrenCount = builds.reduce(
+													(count, { compilation }) =>
+														count + compilation.children.length,
+													0
+												);
+												const isRepeat =
+													hash === lastHash || childrenCount < lastChildrenCount;
 												// a late event can rebuild what the build being compared left stale:
 												// that build's comparison, or the recovery it fails into, decides
 												if (run.comparing) {
 													// Recovery can finish before the failed comparison requests it.
 													run.pendingStats = stats;
 													// the first that differs stays, so a later one cannot hide it
-													if (hash !== lastHash && run.lateHash === undefined) {
+													if (!isRepeat && run.lateHash === undefined) {
 														run.lateHash = hash;
 													}
 													return;
 												}
-												if (run.done && hash === lastHash) return;
-												if (run.done && lastHash !== hash) {
+												if (run.done && isRepeat) return;
+												if (run.done) {
 													throw new Error(
 														`Compilation changed but no change was issued ${lastHash} != ${hash} (run ${runIdx})\n` +
 															`Triggering change: ${triggeringFilename}`
 													);
 												}
 												lastHash = hash;
+												lastChildrenCount = childrenCount;
 												run.done = true;
 												run.comparing = true;
 												run.lateHash = undefined;
