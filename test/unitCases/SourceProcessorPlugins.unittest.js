@@ -879,6 +879,43 @@ describe("SourceProcessor plugins", () => {
 			}
 		});
 
+		it("stops the plugin whose edit another plugin threw in", () => {
+			/** @type {string[]} */
+			const log = [];
+			/** @type {string[]} */
+			const other = [];
+			let container = 0;
+			create()
+				.use([
+					{
+						[BlockStatement]: {
+							exit: (path) => {
+								if (container === 0) container = path.node;
+							}
+						},
+						[FunctionDeclaration]: (path) => {
+							if (container === 0) return;
+							expect(() =>
+								path.insert(Field.body, "added;", container)
+							).toThrow("refused");
+							path.stop();
+						},
+						[Identifier]: (path) => {
+							log.push(path.name());
+						}
+					},
+					{
+						[Identifier]: (path) => {
+							if (path.name() === "added") throw new Error("refused");
+							other.push(path.name());
+						}
+					}
+				])
+				.process(fixture("javascript", "source-processor-plugins-blocks"));
+			expect(log).toEqual(["one", "added"]);
+			expect(other).toContain("three");
+		});
+
 		it("holds no skip of a node an edit took out", () => {
 			let most = 0;
 			const fire = VisitorIsolation.prototype._fire;
