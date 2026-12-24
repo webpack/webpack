@@ -38184,8 +38184,8 @@ declare abstract class SourceProcessor<
 	>;
 
 	/**
-	 * Register a visitor map; calls accumulate per node type, and each
-	 * visitor's path takes only its type's parts.
+	 * Register a plugin's visitor map; the plugins' visitors of a node type fire
+	 * in the order `use` took them, and each path takes only its type's parts.
 	 * A bucket is a function (= `{ enter }`) or `{ enter?, exit? }`.
 	 */
 	use(
@@ -38225,6 +38225,40 @@ declare abstract class SourceProcessor<
 	 */
 	use(
 		plugin: TPlugin
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TPlugin
+	>;
+
+	/**
+	 * Apply several plugins, as a `use` call for each in order would.
+	 */
+	use(
+		plugins: (TPlugin | TVisitors)[]
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TPlugin
+	>;
+
+	/**
+	 * Apply several plugins, visitor maps built at runtime among them.
+	 */
+	use(
+		plugins: (TPlugin | VisitorMap<TPath>)[]
 	): SourceProcessor<
 		TPath,
 		TNode,

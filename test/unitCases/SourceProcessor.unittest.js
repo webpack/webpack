@@ -2112,7 +2112,10 @@ describe("SourceProcessor", () => {
 					[CssNodeType.Comment]: () => log.push("comment")
 				})
 				.use({
-					[CssNodeType.Declaration]: (path) => log.push(`second ${path.name()}`)
+					[CssNodeType.Declaration]: (path) => {
+						log.push(`second ${path.name()}`);
+						if (path.name() === "b") path.stop();
+					}
 				});
 			processor.process(
 				fixture(
@@ -2120,7 +2123,7 @@ describe("SourceProcessor", () => {
 					"source-processor-stop-ends-a-css-walk-no-later-visitor-exit-or-comment-fires"
 				)
 			);
-			expect(log).toEqual(["rule", "a", "second a", "b"]);
+			expect(log).toEqual(["rule", "a", "second a", "b", "second b"]);
 			log.length = 0;
 			processor.process(
 				fixture(
