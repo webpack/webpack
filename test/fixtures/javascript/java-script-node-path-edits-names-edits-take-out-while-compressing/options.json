@@ -1,0 +1,122 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement",
+				"Identifier"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "value = next",
+					"do": "remove"
+				},
+				{
+					"type": "Identifier",
+					"name": "other",
+					"do": "setName",
+					"args": [
+						"renamed"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"ExpressionStatement",
+				"Identifier"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "value = next",
+					"do": "remove"
+				},
+				{
+					"type": "Identifier",
+					"name": "other",
+					"do": "setName",
+					"args": [
+						"renamed"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement",
+				"VariableDeclaration"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "TAKEN",
+					"do": "replaceWith",
+					"args": [
+						"mark(alias);"
+					]
+				},
+				{
+					"type": "VariableDeclaration",
+					"source": "var other",
+					"do": "remove"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"ExpressionStatement",
+				"VariableDeclaration"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "TAKEN",
+					"do": "replaceWith",
+					"args": [
+						"mark(alias);"
+					]
+				},
+				{
+					"type": "VariableDeclaration",
+					"source": "var other",
+					"do": "remove"
+				}
+			]
+		}
+	}
+]

@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"drop_console": true
+		},
+		"mangle": {}
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"drop_console": true,
+			"side_effects": false
+		},
+		"mangle": false
+	}
+]

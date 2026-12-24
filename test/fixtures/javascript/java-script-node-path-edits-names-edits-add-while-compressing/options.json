@@ -1,0 +1,164 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "DEAD",
+					"do": "replaceWith",
+					"args": [
+						"var dead = mark(0);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "READS",
+					"do": "replaceWith",
+					"args": [
+						"mark(unread, first);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "WRITES",
+					"do": "replaceWith",
+					"args": [
+						"counted = 4; mark(counted);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "DECLARES",
+					"do": "replaceWith",
+					"args": [
+						"function added(e) { return e; } class Added {} let e = added(new Added()); mark(e);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "LOOPS",
+					"do": "replaceWith",
+					"args": [
+						"for (var i = 0; i < 2; i++) kept++;"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "DEAD",
+					"do": "replaceWith",
+					"args": [
+						"var dead = mark(0);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "READS",
+					"do": "replaceWith",
+					"args": [
+						"mark(unread, first);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "WRITES",
+					"do": "replaceWith",
+					"args": [
+						"counted = 4; mark(counted);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "DECLARES",
+					"do": "replaceWith",
+					"args": [
+						"function added(e) { return e; } class Added {} let e = added(new Added()); mark(e);"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "LOOPS",
+					"do": "replaceWith",
+					"args": [
+						"for (var i = 0; i < 2; i++) kept++;"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "READS",
+					"do": "replaceWith",
+					"args": [
+						"eval(\"counted + unread\");"
+					]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "READS",
+					"do": "replaceWith",
+					"args": [
+						"arguments[0] = 9;"
+					]
+				}
+			]
+		}
+	}
+]
