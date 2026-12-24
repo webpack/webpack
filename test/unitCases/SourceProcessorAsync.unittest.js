@@ -609,7 +609,7 @@ describe("SourceProcessor async visitors", () => {
 				name: "java-script-node-path-edits-names-edits-take-out-while-compressing",
 				edits: { "TAKEN;": "mark(alias);", "var other = 3;": null },
 				printed:
-					"function a(){var a=1,alias=a;mark(alias),mark(alias),mark(a=next()),mark(a),mark(other)}a();a();"
+					"function a(){var a=1,alias=a;mark(alias),mark(alias),a=next(),mark(a),mark(a),mark(other)}a();a();"
 			}
 		];
 		/** @type {import("../../lib/javascript/syntax-printer").MinifyOptions & { mode: "minify", sourceType: "script" }} */
