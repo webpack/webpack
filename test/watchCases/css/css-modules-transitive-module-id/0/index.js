@@ -20,16 +20,23 @@ it("should name a class imported through another module by its current id", () =
 });
 
 it("should name a class in merged text by its current id", () => {
-	expect(text).toContain(`.app-text${WATCH_STEP}-c `);
+	expect(text).toMatch(new RegExp(`\\.app-text${WATCH_STEP}-c\\s*\\{`));
 });
 
 it("should name a page's classes by their current ids", () => {
-	expect(page).toMatch(new RegExp(`class="[^"]* app-page${WATCH_STEP}-c"`));
-	expect(page).toMatch(new RegExp(`class=&quot;[^"]* app-page${WATCH_STEP}-c&quot;`));
+	// the page's own and its `srcdoc` document's, however each is quoted
+	const names = new RegExp(
+		`class=(?:"|&quot;)[^"&]* app-page${WATCH_STEP}-c(?:"|&quot;)`,
+		"g"
+	);
+	expect(page.match(names)).toHaveLength(2);
 });
 
 it("should check an import cycle with the current id of the copy", () => {
 	const source = fs.readFileSync(path.join(__dirname, "bundle.js"), "utf-8");
-	expect(source).toContain(`["style${WATCH_STEP}"].loaded`);
-	expect(source).not.toContain(`["style${1 - WATCH_STEP}"].loaded`);
+	// a minimized build writes `.style0` for `["style0"]`
+	expect(source).toMatch(new RegExp(`style${WATCH_STEP}(?:"\\])?\\.loaded`));
+	expect(source).not.toMatch(
+		new RegExp(`style${1 - WATCH_STEP}(?:"\\])?\\.loaded`)
+	);
 });
