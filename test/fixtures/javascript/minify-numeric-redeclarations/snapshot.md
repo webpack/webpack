@@ -86,3 +86,9 @@ console.log(function(){var a=1,b=2,c=3;var a=c++,b=b/=a;return a+b}());
         }());
     
 ```
+
+## prints {"mode":"minify","compress":{"passes":1},"mangle":true,"module":false}: code
+
+```
+console.log(function(){var n=1,a=2,r=3,n=r++,a=a/=n;return n+a}());
+```
