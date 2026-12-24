@@ -111,5 +111,5 @@ throws: 'with' in strict mode (1:232)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(a){return a+=1,a+=2}function h(i){return++i}function k(i){throw--i}function l(i){return i++**2}function n(a){return a+=g()}function p(i){return i++,i+1}function q(){const c=1;return c+=1,c}function r(a){with(o)a+=1;return a}
+function f(a){return a+=1,a+=2}function h(i){return++i}function k(i){throw--i}function l(i){return i++**2}function n(a){return a+=g()}function p(i){return i++,i+1}function q(){const c=1;return c+=1}function r(a){with(o)a+=1;return a}
 ```

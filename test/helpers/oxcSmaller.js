@@ -187,12 +187,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes an update and the read after it as one, `return++n` for `return n++,n`",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:ed148b7c",
-			"terser compress: collapse_vars/reassign_const_2",
-			"terser compress: sequences/reassign_const",
-			"terser compress: issue-368/collapse"
-		]
+		[]
 	],
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
