@@ -297,7 +297,7 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - run: yarn test:base --testMatch "<rootDir>/test/*TestCases*.{basictest,longtest,test}.js" --ci
+      - run: yarn test:base --parts=8 --maxWorkers=100% --testMatch "<rootDir>/test/*TestCases*.{basictest,longtest,test}.js" --ci
         env:
           WEBPACK_TEST_MINIMIZE: 1
 
