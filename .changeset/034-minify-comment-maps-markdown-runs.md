@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix source maps after a moved comment, and Markdown runs started after `stop()`.
+Fix source maps near moved comments and `default:;`, and Markdown runs after `stop()`.
