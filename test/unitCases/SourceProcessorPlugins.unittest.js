@@ -8,9 +8,14 @@ const webpack = require("../..");
 /** @typedef {{ [type: number]: Visitor | { enter?: Visitor, exit?: Visitor } }} Visitors */
 
 /**
+ * What no plugin is, which `use` refuses.
+ * @typedef {{ [type: number]: null | undefined | number | { start: () => void } | { exit: number } } | (() => void) | null | undefined} Misuse
+ */
+
+/**
  * The members these tests call, alike in every language.
  * @typedef {object} Processor
- * @property {(plugins: Visitors | Visitors[] | number[], visitor?: Visitor) => Processor} use applies plugins
+ * @property {(plugins: Visitors | Visitors[] | number[] | Misuse, visitor?: Visitor | Visitors) => Processor} use applies plugins
  * @property {(source: string, options?: { mode?: string }) => { code: string } | undefined} process walks or prints a source
  */
 
@@ -77,8 +82,7 @@ const LANGUAGES = [
 const syntaxOf = (name) => {
 	const { SourceProcessor, parser } = webpack[name].syntax;
 	return {
-		create: () =>
-			/** @type {Processor} */ (/** @type {unknown} */ (new SourceProcessor())),
+		create: () => /** @type {Processor} */ (new SourceProcessor()),
 		NodeType: /** @type {Record<string, number>} */ (parser.NodeType)
 	};
 };
@@ -353,7 +357,7 @@ describe("SourceProcessor plugins", () => {
 					undefined,
 					Object.freeze(new Error("no"))
 				]) {
-					/** @type {unknown[]} */
+					/** @type {ThrownValue[]} */
 					const caught = [];
 					try {
 						create()
@@ -396,11 +400,7 @@ describe("SourceProcessor plugins", () => {
 					{ exit: 1 }
 				]) {
 					expect(() =>
-						create().use(
-							/** @type {Visitors} */ (
-								/** @type {unknown} */ ({ [NodeType[leaf]]: bucket })
-							)
-						)
+						create().use(/** @type {Misuse} */ ({ [NodeType[leaf]]: bucket }))
 					).toThrow(
 						`SourceProcessor.use(): the visitor of ${leaf} must be a function or an object of "enter" and "exit" functions`
 					);
@@ -413,21 +413,16 @@ describe("SourceProcessor plugins", () => {
 
 			it("refuses arguments `use` would leave unread", () => {
 				const plugin = leaves([]);
-				expect(() =>
-					create().use(
-						plugin,
-						/** @type {Visitor} */ (/** @type {unknown} */ (plugin))
-					)
-				).toThrow("apply several plugins as use([a, b])");
+				expect(() => create().use(plugin, plugin)).toThrow(
+					"apply several plugins as use([a, b])"
+				);
 				expect(() => create().use([NodeType[leaf]])).toThrow(
 					"SourceProcessor.use(types, bucket): a visitor is required"
 				);
 				for (const value of [undefined, null, () => {}]) {
-					expect(() =>
-						create().use(
-							/** @type {Visitors} */ (/** @type {unknown} */ (value))
-						)
-					).toThrow("a visitor map, a plugin or an array of them is required");
+					expect(() => create().use(value)).toThrow(
+						"a visitor map, a plugin or an array of them is required"
+					);
 				}
 			});
 
