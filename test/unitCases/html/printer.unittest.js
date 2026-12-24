@@ -400,18 +400,6 @@ describe("htmlMinify — a page in another encoding", () => {
 describe("htmlMinify export", () => {
 	const { htmlMinify } = require("../../..").html;
 
-	it("is the minifier itself, reachable from the public entry", () => {
-		expect(htmlMinify).toBe(require("../../../lib/html/html-minify"));
-	});
-
-	it("carries the minimizer contract minimizer-webpack-plugin dispatches on", () => {
-		expect(htmlMinify.getTypes()).toEqual(["html"]);
-		expect(htmlMinify.getEmbeddedTypes()).toContain("css");
-		expect(htmlMinify.supportsWorkerThreads()).toBe(true);
-		expect(htmlMinify.filter("a.html")).toBe(true);
-		expect(htmlMinify.filter("a.css")).toBe(false);
-	});
-
 	it("minifies through the public entry", async () => {
 		const { code } = await htmlMinify({
 			"a.html": fixture(

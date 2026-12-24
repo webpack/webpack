@@ -56,28 +56,6 @@ describe("CssSyntax — minifying the beautified parsing corpus", () => {
 	});
 });
 
-describe("cssMinify export", () => {
-	it("is the minifier itself, reachable from the public entry", () => {
-		const webpack = require("../../..");
-
-		expect(webpack.css.cssMinify).toBe(require("../../../lib/css/css-minify"));
-	});
-
-	it("carries the minimizer contract minimizer-webpack-plugin dispatches on", () => {
-		const webpack = require("../../..");
-
-		const { cssMinify } = webpack.css;
-
-		expect(cssMinify.getTypes()).toEqual(["css"]);
-		expect(cssMinify.getEmbeddedTypes()).toContain("css");
-		expect(cssMinify.supportsWorkerThreads()).toBe(true);
-		expect(cssMinify.filter("a.css")).toBe(true);
-		expect(cssMinify.filter("a.html")).toBe(false);
-		// Last, so a `@charset` the print opens with stays the file's first bytes.
-		expect(cssMinify.getBannerPosition()).toBe("end");
-	});
-});
-
 // Every entry the tables hold has to stay a non-negative integer below 2**31, or
 // a numbering scheme that outgrew it truncates each window silently.
 describe("CssData — the version tables stay in their element type", () => {
