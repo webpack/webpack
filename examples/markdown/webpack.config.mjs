@@ -28,18 +28,22 @@ const config = {
 				type: "html",
 				parser: {
 					/**
-					 * Runs before the HTML is parsed for dependencies
+					 * Runs before the HTML is parsed for dependencies. webpack watches the
+					 * Markdown file itself; pass any other file you read here to
+					 * `addDependency` of the second argument, to rebuild when it changes.
 					 * @param {string} source the Markdown source
-					 * @returns {string} the HTML it converts to
+					 * @returns {Promise<string>} the HTML it converts to
 					 */
-					template: (source) =>
-						markdownToHtml.process(source, {
+					template: async (source) => {
+						const { code } = await markdownToHtml.processAsync(source, {
 							mode: "minify",
 							// Tables, task lists, strikethrough, footnotes and bare URLs
 							dialect: "gfm",
 							// Recognized at the start of the file, and left out of the HTML
 							frontmatter: "yaml"
-						}).code,
+						});
+						return code;
+					},
 					// The result is a fragment, not a full document
 					as: "template"
 				},
