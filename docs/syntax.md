@@ -151,6 +151,13 @@ Each `use` call, and each entry of an array it is given, is one plugin, and plug
 
 `skipChildren()` still fires the node's `exit`, since the printer prints a node there. After `stop()` none of the plugin's visitors fire, a pending `exit` included. A print still writes the whole output, and a walk-only parse ends there: CSS once the top-level rule it was called in closes, HTML at once (HTML visits nothing before about 49k nodes have parsed, so stopping early in a big document still pays for that much parsing).
 
+A visitor may be `async`, in `processAsync` alone (`lib/util/AsyncVisitorRun.js`): `processor.use([NodeType.Text], async (path) => { … })`. It is allowed, not recommended, since the walk waits for each visitor before it fires the next:
+
+- The visitors go over the whole tree (CSS: one top-level node at a time) before it prints. So an edit may reach a node a sync print has written already, and an optional tag is left out by the tree as edited.
+- `path` stays valid after each `await` until the run ends, then throws. Other runs may go on in between; a JavaScript visitor can start another JavaScript run only after its first `await`.
+- Declare the function `async`: that is what `use` looks for. A plain function's promise is waited for only beside a visitor declared so.
+- `process` throws where a visitor is `async`, and `processAsync` needs `mode` `"minify"` or `"beautify"`. A run without `async` visitors takes the one-pass route, at no cost.
+
 A run's state reaches every visitor as `path.state`, so visitors keep no closure of their own. Its type is the processor's: `new SourceProcessor<{ count: number }>()` in TypeScript, or a `@type` annotation in JSDoc, types `path.state` in every visitor and makes `process` take only that shape:
 
 ```js
@@ -167,7 +174,7 @@ One visitor serves several node types through an array, resolved once in `use()`
 
 Conventions every language keeps, and a new member follows:
 
-- **A node is an integer id**, valid until the next parse; `0` is no node, and an HTML attribute's id is negative. The path is one object rebound before each callback; read it during the callback, never keep it.
+- **A node is an integer id**, valid until the next parse; `0` is no node, and an HTML attribute's id is negative. The path is one object rebound before each callback; read it during the callback (an `async` one until it settles), never keep it.
 - **A parse entry point returns ids too**, read through the exported path `A` until the next parse (`parseHtml`, CSS's `parseA*`, JavaScript's `parseProgram`), and takes a `parseError(input, code, start, end, severity)` option reporting each parse error of the tokenizer and of the parser or tree construction: `"error"` where end of input cuts a token or rule short, or where a JavaScript one stops the parse, and `"warning"` otherwise; without the option, HTML and CSS leave a `"warning"` unreported, and `parseProgram` throws its first error, recoverable or not, as acorn does (with the option it returns `undefined` for an `"error"`). No spec names them all, so HTML's tree-construction errors take html5lib-python's names, JavaScript's take Babel's `reasonCode` kebab-cased (read off probes by `tooling/generate-js-data.js`), and CSS's are webpack's own.
 - **A tree outlives the next parse only once taken.** Every parse builds into the one tree the hot code reads as a constant (`T`, or JavaScript's `S._walkTree`); a `SourceProcessor` run keeps nothing. `takeParsedTree()` moves the last parse's tree out, `readParsedTree(tree)` (JavaScript: `readParsedTree(tree, input)`) lends it back to `A` until the next parse, and `tree.release()` hands its columns to the next take. A parse takes no processor: keeping a tree per processor cost 27–45% where webpack makes a processor per call, and even an unused fourth `parseProgram` parameter cost 0.67% of a parse, so the caller takes the tree instead.
 - **The node is the last argument and optional**, defaulting to the current one: `path.range()`, `path.range(other)`, `path.child(0)`.
