@@ -449,7 +449,7 @@ const describeCases = (config) => {
 										(done) => {
 											/** @type {jest.DoneCallback} */
 											const annotatedDone = Object.assign(
-												(/** @type {ThrownValue} */ error) =>
+												(/** @type {Parameters<jest.DoneCallback["fail"]>[0]} */ error) =>
 													error ? done(annotate(error)) : done(),
 												{ fail: done.fail }
 											);

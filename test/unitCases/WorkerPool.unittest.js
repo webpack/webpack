@@ -2744,7 +2744,7 @@ describe("WorkerPool", () => {
 
 		it("ends the thread on a message it cannot handle", async () => {
 			const { port2 } = createChild();
-			/** @type {ThrownValue[]} */
+			/** @type {Error[]} */
 			const thrown = [];
 			const nextTick = process.nextTick;
 			const spy = jest
@@ -2754,7 +2754,7 @@ describe("WorkerPool", () => {
 						try {
 							fn(...args);
 						} catch (error) {
-							thrown.push(error);
+							thrown.push(/** @type {Error} */ (error));
 						}
 					})
 				);

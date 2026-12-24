@@ -37,7 +37,7 @@ const jsonOf = (result) => JSON.parse(String(contentOf(result)));
  * Asserts `err` is an Error. `instanceof Error` is unreliable across the jest
  * vm-module realm boundary (`--experimental-vm-modules`), so check the
  * realm-independent internal class tag instead.
- * @param {ThrownValue} err thrown value
+ * @param {Error | null | undefined} err the error a callback got
  * @returns {asserts err is NodeJS.ErrnoException} err is an Error
  */
 function expectError(err) {

@@ -111,7 +111,7 @@ const invariantFindings = (syntax, sources) => {
 					!large || index === 0 || name === "beautify" || name === "copy"
 			)
 			.map((printer) => {
-				/** @type {ThrownValue} */
+				/** @type {Error | undefined} */
 				let overflow;
 				/**
 				 * @param {(text: string) => string} read a print

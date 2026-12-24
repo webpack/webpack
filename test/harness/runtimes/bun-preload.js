@@ -72,7 +72,7 @@ class BunSyntheticModule {
 		this.identifier = options.identifier || "";
 		this.context = options.context;
 		this.status = "unlinked";
-		/** @type {ThrownValue} */
+		/** @type {Error | undefined} */
 		this.error = undefined;
 		this._exportNames = new Set(exportNames);
 		this._evaluationCallback = evaluationCallback;
@@ -110,7 +110,7 @@ class BunSyntheticModule {
 			this.status = "evaluated";
 		} catch (err) {
 			this.status = "errored";
-			this.error = err;
+			this.error = /** @type {Error} */ (err);
 			throw err;
 		}
 	}

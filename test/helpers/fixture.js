@@ -981,7 +981,7 @@ const markupTokenLine = (
 
 /**
  * @param {ThrownValue} err what a read threw
- * @returns {boolean} whether it ran out of stack, as the engine or a parser's own refusal says
+ * @returns {err is Error} whether it ran out of stack, as the engine or a parser's own refusal says
  */
 const isStackOverflow = (err) =>
 	(err instanceof RangeError && /call stack/i.test(err.message)) ||
@@ -1740,7 +1740,7 @@ const printFixture = (create, source, set) => {
 	const { options, log } = printOptions(set);
 	/** @type {PrintedFixture | undefined} */
 	let printed;
-	/** @type {ThrownValue} */
+	/** @type {Error | undefined} */
 	let error;
 	/**
 	 * @param {PrintedFixture} result a print
@@ -1751,7 +1751,7 @@ const printFixture = (create, source, set) => {
 		try {
 			printed = create().print(source, options);
 		} catch (err) {
-			error = err;
+			error = /** @type {Error} */ (err);
 			throw err;
 		}
 		return textOf(printed);
