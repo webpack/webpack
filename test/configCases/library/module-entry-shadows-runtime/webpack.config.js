@@ -23,13 +23,23 @@ module.exports = {
 	entry: {
 		main: "./index.js",
 		library: { import: "./library.js", library: { type: "module" } },
+		concatenated: {
+			import: "./concatenated.js",
+			library: { type: "module" }
+		},
+		concatenatedLive: {
+			import: "./concatenated-live.js",
+			library: { type: "module" }
+		},
 		helperless: { import: "./helperless.js", library: { type: "module" } }
 	},
 	output: { module: true, filename: "[name].mjs" },
 	externalsType: "module",
 	externals: {
 		"./library.mjs": "./library.mjs",
-		"./helperless.mjs": "./helperless.mjs"
+		"./helperless.mjs": "./helperless.mjs",
+		"./concatenated.mjs": "./concatenated.mjs",
+		"./concatenatedLive.mjs": "./concatenatedLive.mjs"
 	},
 	optimization: { concatenateModules: true },
 	plugins: [
