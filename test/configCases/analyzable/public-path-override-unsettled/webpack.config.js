@@ -18,7 +18,9 @@ module.exports = {
 		compound: "./compound.js",
 		logical: "./logical.js",
 		conditional: "./conditional.js",
-		returning: "./returning.js"
+		returning: "./returning.js",
+		optional: "./optional.js",
+		updating: "./updating.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	output: {

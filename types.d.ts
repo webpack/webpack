@@ -20528,11 +20528,11 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		| YieldExpression;
 
 	/**
-	 * Whether the statement being walked is one of the module body's own, so it runs
-	 * exactly when the module does. A statement inside a function runs when something
-	 * calls it, and one inside a branch or a loop when something chooses it.
+	 * Whether `expression` is a statement of the module body's own, so it runs exactly
+	 * when the module does. One inside a function runs when something calls it, and one
+	 * inside a branch or a loop when something chooses it.
 	 */
-	isUnconditionalStatement(): boolean;
+	isUnconditionalStatement(expression: number): boolean;
 
 	/**
 	 * Checks whether this javascript parser is asi position.

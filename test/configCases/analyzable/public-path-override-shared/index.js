@@ -19,3 +19,11 @@ it("should spell the assigning runtime's value in neither of them", () => {
 		);
 	}
 });
+
+it("should bake the value one shared module settles for every runtime reading it", () => {
+	// The module that assigns is placed in both runtimes, so it answers for each of
+	// them and the asset they share can spell what it settled.
+	for (const name of ["both-a.mjs", "both-b.mjs"]) {
+		expect(read(name)).toContain(`https://both.example.com/both${".txt"}`);
+	}
+});

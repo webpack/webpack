@@ -32,3 +32,11 @@ it("should keep the runtime form when a conditional may skip the assignment", ()
 it("should keep the runtime form when a return may come before the assignment", () => {
 	expect(read("returning.mjs")).not.toMatch(importMap);
 });
+
+it("should keep the runtime form when a short-circuit may skip the assignment", () => {
+	expect(read("optional.mjs")).not.toMatch(importMap);
+});
+
+it("should keep the runtime form when an update writes the slot after it", () => {
+	expect(read("updating.mjs")).not.toMatch(importMap);
+});

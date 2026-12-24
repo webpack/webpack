@@ -13,7 +13,9 @@ module.exports = {
 	entry: {
 		bundle0: "./index.js",
 		assigning: "./assigning.js",
-		silent: "./silent.js"
+		silent: "./silent.js",
+		"both-a": "./both-a.js",
+		"both-b": "./both-b.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	module: {
