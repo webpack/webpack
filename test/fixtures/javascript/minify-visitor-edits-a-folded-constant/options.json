@@ -1,0 +1,35 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"visit": {
+			"types": ["Literal"],
+			"exit": true,
+			"at": [
+				{
+					"type": "Literal",
+					"nth": 0,
+					"do": "setValue",
+					"args": [5]
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"visit": {
+			"types": ["Identifier"],
+			"exit": false,
+			"at": [
+				{
+					"type": "Identifier",
+					"name": "use",
+					"do": "setName",
+					"args": ["take"]
+				}
+			]
+		}
+	}
+]

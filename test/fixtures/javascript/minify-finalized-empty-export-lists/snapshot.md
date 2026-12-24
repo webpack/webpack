@@ -131,7 +131,10 @@ let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.l
 1:0 let  <- 1:0
 1:4 a= <- 1:4 a
 1:6 1; <- 1:8
-1:8 export{a,b,c}; <- 2:0
+1:8 export{ <- 2:0
+1:15 a, <- 2:9 a
+1:17 b, <- 4:9 b
+1:19 c}; <- 6:9 c
 1:22 let  <- 3:0
 1:26 b= <- 3:4 b
 1:28 2, <- 3:8
