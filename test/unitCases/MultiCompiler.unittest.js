@@ -1033,6 +1033,163 @@ describe("MultiCompiler", () => {
 			compiler.close(done);
 		});
 	});
+
+	describe("suspended watching", () => {
+		/** @typedef {import("../../").Watching} Watching */
+
+		/**
+		 * Lets the graph handle every notice given so far.
+		 * @returns {Promise<void>} resolves on a later turn
+		 */
+		const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+		/**
+		 * Waits for an event, up to two seconds: a lost build must fail the test.
+		 * @param {string[]} events events logged so far
+		 * @param {string} event the event to wait for
+		 * @returns {Promise<void>} resolves when it was logged or time is up
+		 */
+		const waitFor = async (events, event) => {
+			for (let i = 0; i < 100 && !events.includes(event); i++) await settle();
+		};
+
+		/**
+		 * Watches configurations "a" and "b" until both are built once.
+		 * @param {{ dependencies?: string[], parallelism?: number }=} options what "b" depends on, and the parallelism
+		 * @returns {Promise<{ compiler: import("../../").MultiCompiler, watchings: Watching[], events: string[], built: () => Promise<void> }>} the watched compiler; `built` resolves when every configuration is up to date
+		 */
+		const watchTwo = async ({ dependencies = [], parallelism } = {}) => {
+			const compiler = createMultiCompiler({ parallelism });
+			compiler.setDependencies(compiler.compilers[1], dependencies);
+			/** @type {string[]} */
+			const events = [];
+			for (const c of compiler.compilers) {
+				c.hooks.watchRun.tap("test", () => {
+					events.push(`${c.name} run`);
+				});
+				c.hooks.done.tap("test", () => {
+					events.push(`${c.name} done`);
+				});
+			}
+			/** @type {{ resolve: () => void, reject: (err: Error) => void }[]} */
+			let waiting = [];
+			const built = () =>
+				/** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						waiting.push({ resolve, reject });
+					})
+				);
+			const first = built();
+			compiler.watch({}, (err) => {
+				const list = waiting;
+				waiting = [];
+				for (const { resolve, reject } of list) {
+					if (err) reject(err);
+					else resolve();
+				}
+			});
+			await first;
+			await settle();
+			events.length = 0;
+			const watchings = compiler.compilers.map(
+				(c) => /** @type {Watching} */ (c.watching)
+			);
+			return { compiler, watchings, events, built };
+		};
+
+		/**
+		 * @param {import("../../").MultiCompiler} compiler the watched compiler
+		 * @returns {Promise<void>} resolves when it is closed
+		 */
+		const close = (compiler) =>
+			new Promise((resolve, reject) => {
+				compiler.close((err) => (err ? reject(err) : resolve()));
+			});
+
+		it("should build once on resume after several invalidations", async () => {
+			const { compiler, watchings, events, built } = await watchTwo();
+			const watching = /** @type {MultiWatching} */ (compiler.watching);
+
+			watching.suspend();
+			for (let i = 0; i < 3; i++) {
+				watching.invalidate();
+				await settle();
+			}
+			expect(events).toEqual([]);
+			expect(watchings.map((w) => w.running)).toEqual([false, false]);
+
+			let done = built();
+			watching.resume();
+			await done;
+			expect([...events].sort()).toEqual([
+				"a done",
+				"a run",
+				"b done",
+				"b run"
+			]);
+
+			events.length = 0;
+			await settle();
+			done = built();
+			watchings[0].invalidate();
+			await done;
+			expect(events).toEqual(["a run", "a done"]);
+			await close(compiler);
+		});
+
+		it("should build a dependent configuration resumed after its parent changed", async () => {
+			const { compiler, watchings, events, built } = await watchTwo({
+				dependencies: ["a"]
+			});
+			const [parent, child] = watchings;
+
+			child.suspend();
+			child.invalidate();
+			await settle();
+			parent.invalidate();
+			await waitFor(events, "a done");
+			await settle();
+			expect(events).toEqual(["a run", "a done"]);
+
+			const done = built();
+			child.resume();
+			await done;
+			expect(events).toEqual(["a run", "a done", "b run", "b done"]);
+			await close(compiler);
+		});
+
+		it("should not let a suspended configuration use up the parallelism", async () => {
+			const { compiler, watchings, events, built } = await watchTwo({
+				parallelism: 1
+			});
+			const [suspended, other] = watchings;
+
+			suspended.suspend();
+			suspended.invalidate();
+			await settle();
+			other.invalidate();
+			await waitFor(events, "b done");
+			expect(events).toEqual(["b run", "b done"]);
+
+			const done = built();
+			suspended.resume();
+			await done;
+			expect(events).toEqual(["b run", "b done", "a run", "a done"]);
+			await close(compiler);
+		});
+
+		it("should not build on resume when nothing changed", async () => {
+			const { compiler, events } = await watchTwo();
+			const watching = /** @type {MultiWatching} */ (compiler.watching);
+
+			watching.suspend();
+			await settle();
+			watching.resume();
+			await settle();
+			expect(events).toEqual([]);
+			await close(compiler);
+		});
+	});
 });
 
 describe("MultiCompiler deprecated 'done' hook call", () => {
