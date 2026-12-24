@@ -68,6 +68,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - The previous build had errors or child compilations, executed modules while
   building (`importModule`), did not finish sealing, or a plugin changed module
   connections after `make`.
+- The previous build was superseded (`watching.invalidate()` while it ran)
+  before its files were watched.
 - A module isn't a normal or external module or isn't cacheable, a changed
   module is side-effect-free (a lazy barrel), or a description file of a module
   changed.
