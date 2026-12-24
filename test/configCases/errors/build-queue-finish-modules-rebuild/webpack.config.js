@@ -12,6 +12,8 @@ class RebuildInFinishModules {
 	 */
 	apply(compiler) {
 		compiler.hooks.compilation.tap("RebuildInFinishModules", (compilation) => {
+			// the cache suite builds this config again in the same process
+			rebuilt.value = false;
 			compilation.buildQueue.hooks.beforeStart.tap(
 				"RebuildInFinishModules",
 				(module) => {
