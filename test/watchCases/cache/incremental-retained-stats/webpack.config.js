@@ -22,6 +22,8 @@ const describeA = (stats) =>
 		stats.toJson({
 			all: false,
 			modules: true,
+			// A doubled file event builds again with nothing changed.
+			cachedModules: true,
 			reasons: true,
 			depth: true,
 			usedExports: true
