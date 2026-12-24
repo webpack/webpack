@@ -1,5 +1,7 @@
 "use strict";
 
+// cspell:ignore effectful
+
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
