@@ -36,8 +36,13 @@ module.exports = {
 							reusedInRestart = resolves === 0;
 						} else if (state === "waiting") {
 							state = "restarting";
-							// no watcher covers the package yet, so no build reports this
+							// no watcher covers the package yet, so no build reports this; the
+							// purge stands in for that report, so a restart reading it sees `b.js`
 							fs.writeFileSync(file, '{ "main": "./b.js" }');
+							const { inputFileSystem } = compiler;
+							if (inputFileSystem && inputFileSystem.purge) {
+								inputFileSystem.purge(file);
+							}
 							watching.invalidate();
 						}
 					});

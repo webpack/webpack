@@ -611,8 +611,9 @@ const describeCases = (config) => {
 							 * Resumes the watchings once their watchers received every pending change.
 							 * @param {NonNullable<Compiler["watching"]>[]} watchings suspended watchings
 							 * @param {Set<string>} pending changes of the step not received yet
+							 * @param {number} deadline when to resume even with changes missing
 							 */
-							const resumeWhenReceived = (watchings, pending) => {
+							const resumeWhenReceived = (watchings, pending, deadline) => {
 								if (failed) return;
 								const received = [...receivedChanges];
 								for (const watching of watchings) {
@@ -636,9 +637,11 @@ const describeCases = (config) => {
 										pending.delete(file);
 									}
 								}
-								if (pending.size > 0) {
+								// a case may hide a change from its watcher, so stop waiting
+								// before the retouches give up on it
+								if (pending.size > 0 && Date.now() < deadline) {
 									timer = setTimeout(
-										() => resumeWhenReceived(watchings, pending),
+										() => resumeWhenReceived(watchings, pending, deadline),
 										RECEIVE_INTERVAL
 									);
 									return;
@@ -1072,16 +1075,12 @@ const describeCases = (config) => {
 																		if (error) throw error;
 																		closing = undefined;
 																	}
-																	// a fatal error stops watching, so no late event rebuilds a failed
-																	// build that missed it: such a case builds a step only once the
-																	// watchers received all of it
+																	// WHY: a watcher may report a step's files in two builds, and a
+																	// config's hooks see each; build a step once the watchers received
+																	// all of it, also as a fatal error stops a build that missed some.
 																	/** @type {NonNullable<Compiler["watching"]>[]} */
 																	const suspended = [];
-																	if (
-																		testConfig.watchError &&
-																		!restartCompiler &&
-																		watchedCompiler
-																	) {
+																	if (!restartCompiler && watchedCompiler) {
 																		for (const child of "compilers" in watchedCompiler
 																			? watchedCompiler.compilers
 																			: [watchedCompiler]) {
@@ -1186,7 +1185,11 @@ const describeCases = (config) => {
 																		}
 																	}
 																	if (suspended.length > 0) {
-																		resumeWhenReceived(suspended, new Set(unseenChanges));
+																		resumeWhenReceived(
+																			suspended,
+																			new Set(unseenChanges),
+																			Date.now() + RETOUCH_DELAY * (RETOUCH_LIMIT - 1)
+																		);
 																	}
 																	if (restartCompiler) startCompiler();
 																} catch (error) {

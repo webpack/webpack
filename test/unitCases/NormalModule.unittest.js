@@ -136,6 +136,22 @@ describe("NormalModule", () => {
 			).toBe("../userRequest");
 		});
 
+		it("follows changes of the context, user request and layer", () => {
+			const options = { context: "/some/context" };
+			expect(normalModule.libIdent(options)).toBe("../userRequest");
+			expect(normalModule.libIdent(options)).toBe("../userRequest");
+			normalModule.layer = "layer";
+			expect(normalModule.libIdent(options)).toBe("(layer)/../userRequest");
+			normalModule.userRequest = "/some/other";
+			expect(normalModule.libIdent(options)).toBe("(layer)/../other");
+			expect(normalModule.libIdent({ context: "/some" })).toBe(
+				"(layer)/./other"
+			);
+			expect(normalModule.libIdent({ context: "/" })).toBe(
+				"(layer)/./some/other"
+			);
+		});
+
 		describe("given a userRequest containing loaders", () => {
 			beforeEach(() => {
 				userRequest =
