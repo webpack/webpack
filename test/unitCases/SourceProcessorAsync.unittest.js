@@ -347,6 +347,143 @@ describe("SourceProcessor async visitors", () => {
 		});
 	}
 
+	it("edits a node it visited already and visits what goes in it", async () => {
+		const { create, NodeType } = syntaxOf("css");
+		const { Field } = webpack.css.syntax.parser;
+		/** @type {string[]} */
+		const visited = [];
+		let kept = 0;
+		const result = await create()
+			.use({
+				[NodeType.Function]: async (path) => {
+					await later();
+					if (path.name() !== "invert") {
+						if (kept === 0) kept = path.node;
+						return;
+					}
+					const [added] = path.insert(Field.value, "h(c)", kept);
+					path.insert(Field.value, "d", added);
+				},
+				[NodeType.Ident]: {
+					enter: async (path) => {
+						await later();
+						visited.push(path.source());
+					}
+				}
+			})
+			.processAsync(
+				fixture(
+					"css",
+					"css-syntax-minify-the-value-transforms-rejection-paths-the-whitespace-between-4"
+				),
+				{ mode: "minify" }
+			);
+		expect(result.code).toBe("a{filter:brightness(0 h(c d))invert()}");
+		expect(visited).toEqual(["a", "c", "d"]);
+	});
+
+	it("sets the value of a node it visited already", async () => {
+		const { create, NodeType } = syntaxOf("markdown");
+		let first = 0;
+		const result = await create()
+			.use({
+				[NodeType.Text]: async (path) => {
+					await later();
+					if (first === 0) first = path.node;
+					else path.setValue("x", first);
+				}
+			})
+			.processAsync(fixture("markdown", "source-processor-plugins"), {
+				mode: "minify"
+			});
+		expect(result.code).toBe("> x\n\ntwo");
+	});
+
+	it("visits markup nested deeper than calls can", async () => {
+		const { create, NodeType } = syntaxOf("html");
+		const {
+			source: nested
+		} = require("../fixtures/html/parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth/fixture");
+
+		const source = nested(20000);
+		const visitors = {
+			[NodeType.Text]: async () => {
+				await later();
+			}
+		};
+		const { code } = await create()
+			.use(visitors)
+			.processAsync(source, { mode: "minify" });
+		expect(code === create().process(source, { mode: "minify" }).code).toBe(
+			true
+		);
+	});
+
+	it("keeps a tree to the run that waits over it", async () => {
+		const { create, NodeType } = syntaxOf("javascript");
+		const { tree } = create().process(
+			fixture("javascript", "source-processor-plugins"),
+			{ tree: true }
+		);
+		const waiting = create()
+			.use({
+				[NodeType.Identifier]: async () => {
+					await later();
+				}
+			})
+			.processAsync(tree, { mode: "minify" });
+		await Promise.resolve();
+		expect(() => create().process(tree, { mode: "minify" })).toThrow(
+			"javascript syntax: process was given a tree a run of it is still reading"
+		);
+		expect(() => tree.release()).toThrow(
+			"javascript syntax: release() was called on a tree a run is still reading"
+		);
+		expect((await waiting).code).toBe("function first(){one}two;");
+		tree.release();
+	});
+
+	it("applies visitors added while it waits to the next run", async () => {
+		const { create, NodeType } = syntaxOf("css");
+		const processor = create();
+		let added = false;
+		let calls = 0;
+		processor.use({
+			[NodeType.Declaration]: async () => {
+				await later();
+				if (added) return;
+				added = true;
+				processor.use({
+					[NodeType.Declaration]: () => {
+						calls++;
+					}
+				});
+			}
+		});
+		const source = fixture("css", "source-processor-plugins");
+		await processor.processAsync(source, { mode: "minify" });
+		expect(calls).toBe(0);
+		await processor.processAsync(source, { mode: "minify" });
+		expect(calls).toBe(3);
+	});
+
+	it("forgets the async visitors of a map it refused", () => {
+		const { create, NodeType } = syntaxOf("css");
+		const processor = create();
+		expect(() =>
+			processor.use({
+				[NodeType.Declaration]: async () => {},
+				[/** @type {number} */ (/** @type {string | number} */ ("invalid"))]:
+					() => {}
+			})
+		).toThrow("is no node type");
+		expect(() =>
+			processor.process(fixture("css", "source-processor-plugins"), {
+				mode: "minify"
+			})
+		).not.toThrow();
+	});
+
 	it("refuses another JavaScript walk before the first await alone", async () => {
 		const { create, NodeType } = syntaxOf("javascript");
 		const source = fixture("javascript", "source-processor-plugins");
