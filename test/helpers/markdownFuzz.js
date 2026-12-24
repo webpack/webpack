@@ -1,10 +1,13 @@
 "use strict";
 
 const { markdown } = require("webpack");
-const fc = require("fast-check");
 const { addFuzzReports } = require("./fuzzFindings");
+const { runProperty } = require("./fuzzProperty");
 const { loadMarkdownCorpus } = require("./markdownCorpus");
 const { toMdast } = require("./markdownMdast");
+const { requireEsmPackage } = require("./requireEsmPackage");
+
+const fc = requireEsmPackage("fast-check");
 
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
 /** @typedef {Awaited<ReturnType<typeof import("./markdownReference").loadMarkdownReference>>} MarkdownReference */
@@ -69,9 +72,9 @@ const markdownDifference = (reference, source, options) => {
  * Shrink compositions of independently sourced examples with a reproducible seed.
  * @param {MarkdownReference} reference the ESM oracle loaded before the property
  * @param {"commonmark" | "gfm"} dialect the language under test
- * @returns {void}
+ * @returns {Promise<void>} once every report is written
  */
-const fuzzMarkdown = (reference, dialect) => {
+const fuzzMarkdown = async (reference, dialect) => {
 	const seed = integerFrom("FUZZ_SEED", 7, -2147483648);
 	const numRuns = integerFrom("FUZZ_RUNS", 100, 1);
 	const most = integerFrom("FUZZ_FINDINGS", 1, 1);
@@ -95,7 +98,7 @@ const fuzzMarkdown = (reference, dialect) => {
 	while (reports.length < most) {
 		/** @type {string | undefined} */
 		let originalSource;
-		const result = fc.check(
+		const result = await runProperty(
 			fc.property(documents, (source) => {
 				const difference = markdownDifference(reference, source, { dialect });
 				if (difference !== null && !named.has(difference.finding)) {

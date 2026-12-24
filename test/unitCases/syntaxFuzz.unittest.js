@@ -61,16 +61,16 @@ describe("syntaxFuzz", () => {
 		}
 	});
 
-	it("shows the pass a relation ran again, not a reprint", () => {
-		expect(() => fuzzSyntax(syntax, ["a"], { maxLength: 1 })).toThrow(
+	it("shows the pass a relation ran again, not a reprint", async () => {
+		await expect(fuzzSyntax(syntax, ["a"], { maxLength: 1 })).rejects.toThrow(
 			/then compressed again, as JSON strings:\n\n```\nsource: {2}"a"\nprinted: "a"\nagain: {3}""\n```\n\nThe two prints part at offset 0: "a" became ""\./
 		);
 	});
 
-	it("joins up to the whole length only where asked", () => {
-		const longest = () => {
+	it("joins up to the whole length only where asked", async () => {
+		const longest = async () => {
 			let length = 0;
-			fuzzSyntax(
+			await fuzzSyntax(
 				{
 					...syntax,
 					printers: (source) => {
@@ -83,10 +83,10 @@ describe("syntaxFuzz", () => {
 			return length;
 		};
 
-		expect(longest()).toBe(10);
+		expect(await longest()).toBe(10);
 
 		process.env.FUZZ_SIZE = "max";
 
-		expect(longest()).toBe(32);
+		expect(await longest()).toBe(32);
 	});
 });

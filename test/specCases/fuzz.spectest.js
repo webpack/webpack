@@ -328,8 +328,8 @@ const hasReference =
 const itInPart = (key) => (isInPart(`fuzz ${key}`) ? it : it.skip);
 
 describe("fuzz css", () => {
-	itInPart("css")("holds its invariants on generated stylesheets", () => {
-		fuzzSyntax(cssInvariants, CSS_PIECES, {
+	itInPart("css")("holds its invariants on generated stylesheets", async () => {
+		await fuzzSyntax(cssInvariants, CSS_PIECES, {
 			known: [
 				{
 					relation: "respelling escape",
@@ -351,42 +351,48 @@ describe("fuzz css", () => {
 });
 
 describe("fuzz html", () => {
-	itInPart("html")("holds its invariants on generated documents", () => {
-		fuzzSyntax(htmlInvariants, HTML_PIECES);
+	itInPart("html")("holds its invariants on generated documents", async () => {
+		await fuzzSyntax(htmlInvariants, HTML_PIECES);
 	});
 });
 
 describe("fuzz javascript", () => {
-	itInPart("javascript")("holds its invariants on generated sources", () => {
-		fuzzSyntax(javascriptInvariants, JAVASCRIPT_PIECES);
-	});
+	itInPart("javascript")(
+		"holds its invariants on generated sources",
+		async () => {
+			await fuzzSyntax(javascriptInvariants, JAVASCRIPT_PIECES);
+		}
+	);
 });
 
 describe("fuzz markdown", () => {
-	itInPart("markdown")("holds its invariants on generated documents", () => {
-		fuzzSyntax(invariantsFor({ dialect: "gfm" }), MARKDOWN_PIECES, {
-			known: [
-				...["slices", "cut slices"].map((relation) => ({
-					relation,
-					contains: '"type": "html"',
-					why: "an HTML block ending the document keeps its final newline, which an open element can hold as text (docs/syntax.md), and cut out on its own every block ends one"
-				}))
-			]
-		});
-	});
+	itInPart("markdown")(
+		"holds its invariants on generated documents",
+		async () => {
+			await fuzzSyntax(invariantsFor({ dialect: "gfm" }), MARKDOWN_PIECES, {
+				known: [
+					...["slices", "cut slices"].map((relation) => ({
+						relation,
+						contains: '"type": "html"',
+						why: "an HTML block ending the document keeps its final newline, which an open element can hold as text (docs/syntax.md), and cut out on its own every block ends one"
+					}))
+				]
+			});
+		}
+	);
 
 	for (const dialect of /** @type {const} */ (["commonmark", "gfm"])) {
 		(hasReference ? itInPart(dialect) : it.skip)(
 			`preserves micromark trees and HTML for ${dialect}`,
 			async () => {
-				fuzzMarkdown(await loadMarkdownReference(), dialect);
+				await fuzzMarkdown(await loadMarkdownReference(), dialect);
 			}
 		);
 	}
 });
 
 describe("fuzz xml", () => {
-	itInPart("xml")("holds its invariants on generated documents", () => {
-		fuzzSyntax(xmlInvariants, XML_PIECES);
+	itInPart("xml")("holds its invariants on generated documents", async () => {
+		await fuzzSyntax(xmlInvariants, XML_PIECES);
 	});
 });

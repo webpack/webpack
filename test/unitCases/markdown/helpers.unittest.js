@@ -18,6 +18,7 @@ const {
 	loadMarkdownReference,
 	normalizeHtml
 } = require("../../helpers/markdownReference");
+const { requireEsmPackage } = require("../../helpers/requireEsmPackage");
 
 /** @import { JsonValue } from "../../helpers/fixture.js" */
 /** @import { MarkdownCorpusCase } from "../../helpers/markdownCorpus.js" */
@@ -26,10 +27,10 @@ const {
 
 /**
  * Restore the four fuzz controls even when an assertion fails.
- * @param {() => void} run the isolated check
- * @returns {void}
+ * @param {() => Promise<void>} run the isolated check
+ * @returns {Promise<void>} once the controls are restored
  */
-const withFuzzEnvironment = (run) => {
+const withFuzzEnvironment = async (run) => {
 	const previous = {
 		FUZZ_SEED: process.env.FUZZ_SEED,
 		FUZZ_RUNS: process.env.FUZZ_RUNS,
@@ -41,7 +42,7 @@ const withFuzzEnvironment = (run) => {
 		process.env.FUZZ_RUNS = "50";
 		process.env.FUZZ_FINDINGS = "2";
 		delete process.env.FUZZ_REPORT;
-		run();
+		await run();
 	} finally {
 		for (const [name, value] of Object.entries(previous)) {
 			if (value === undefined) delete process.env[name];
@@ -52,11 +53,11 @@ const withFuzzEnvironment = (run) => {
 
 /**
  * Keep the real generator while replacing its corpus before destructuring.
- * @param {(fuzz: typeof import("../../helpers/markdownFuzz")) => void} run the check
- * @returns {void}
+ * @param {(fuzz: typeof import("../../helpers/markdownFuzz")) => Promise<void>} run the check
+ * @returns {Promise<void>} once the corpus is restored
  */
-const withTinyCorpus = (run) => {
-	jest.isolateModules(() => {
+const withTinyCorpus = async (run) => {
+	await jest.isolateModulesAsync(async () => {
 		/** @type {typeof import("../../helpers/markdownCorpus")} */
 		const corpusModule = require("../../helpers/markdownCorpus");
 		const corpus = corpusModule.loadMarkdownCorpus();
@@ -78,7 +79,7 @@ const withTinyCorpus = (run) => {
 		try {
 			/** @type {typeof import("../../helpers/markdownFuzz")} */
 			const fuzz = require("../../helpers/markdownFuzz");
-			run(fuzz);
+			await run(fuzz);
 		} finally {
 			corpusLoader.mockRestore();
 		}
@@ -122,17 +123,17 @@ const controlledReference = (parserMismatch, confirmed = false) => {
 
 /**
  * Remove only the one report file this check creates.
- * @param {(file: string) => void} run the report check
- * @returns {void}
+ * @param {(file: string) => Promise<void>} run the report check
+ * @returns {Promise<void>} once the file is gone
  */
-const withReportFile = (run) => {
+const withReportFile = async (run) => {
 	const directory = fs.mkdtempSync(
 		path.join(os.tmpdir(), "webpack-markdown-fuzz-")
 	);
 	const file = path.join(directory, "report.json");
 	try {
 		process.env.FUZZ_REPORT = file;
-		run(file);
+		await run(file);
 	} finally {
 		if (fs.existsSync(file)) fs.unlinkSync(file);
 		fs.rmdirSync(directory);
@@ -202,10 +203,10 @@ describe("Markdown corpus extraction helpers", () => {
 	});
 });
 
-// fast-check's CJS entry supports Node 12.17 onward; no ESM oracle loads here.
+// fast-check is an ES module `require` loads from Node 22.12 onward.
 const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
 const testFuzz =
-	nodeMajor > 12 || (nodeMajor === 12 && nodeMinor >= 17)
+	nodeMajor > 22 || (nodeMajor === 22 && nodeMinor >= 12)
 		? describe
 		: describe.skip;
 
@@ -214,16 +215,16 @@ testFuzz("Markdown fuzz-control helpers", () => {
 		["FUZZ_SEED", "not-a-number"],
 		["FUZZ_RUNS", "0"],
 		["FUZZ_FINDINGS", "1.5"]
-	])("rejects invalid %s before comparing inputs", (name, value) => {
-		withFuzzEnvironment(() => {
+	])("rejects invalid %s before comparing inputs", async (name, value) => {
+		await withFuzzEnvironment(async () => {
 			process.env[name] = value;
-			withTinyCorpus(({ fuzzMarkdown }) => {
+			await withTinyCorpus(async ({ fuzzMarkdown }) => {
 				let comparisons = 0;
 				const reference = controlledReference(() => {
 					comparisons++;
 					return false;
 				});
-				expect(() => fuzzMarkdown(reference, "commonmark")).toThrow(
+				await expect(fuzzMarkdown(reference, "commonmark")).rejects.toThrow(
 					`${name} must be an integer`
 				);
 				expect(comparisons).toBe(0);
@@ -231,15 +232,15 @@ testFuzz("Markdown fuzz-control helpers", () => {
 		});
 	});
 
-	it("finds two kinds of failure with the actual seeded generator", () => {
-		withFuzzEnvironment(() => {
-			withReportFile((file) => {
-				withTinyCorpus(({ fuzzMarkdown }) => {
+	it("finds two kinds of failure with the actual seeded generator", async () => {
+		await withFuzzEnvironment(async () => {
+			await withReportFile(async (file) => {
+				await withTinyCorpus(async ({ fuzzMarkdown }) => {
 					const rejected = fixture("markdown", "editor-old").trimEnd();
 					const reference = controlledReference((source) =>
 						source.includes(rejected)
 					);
-					expect(() => fuzzMarkdown(reference, "commonmark")).toThrow(
+					await expect(fuzzMarkdown(reference, "commonmark")).rejects.toThrow(
 						"commonmark:"
 					);
 				});
@@ -258,24 +259,26 @@ testFuzz("Markdown fuzz-control helpers", () => {
 		});
 	});
 
-	it("reports no parser difference commonmark.js confirms", () => {
-		withFuzzEnvironment(() => {
-			withTinyCorpus(({ fuzzMarkdown }) => {
+	it("reports no parser difference commonmark.js confirms", async () => {
+		await withFuzzEnvironment(async () => {
+			await withTinyCorpus(async ({ fuzzMarkdown }) => {
 				const reference = controlledReference(() => true, true);
-				expect(() => fuzzMarkdown(reference, "commonmark")).not.toThrow();
+				await expect(
+					fuzzMarkdown(reference, "commonmark")
+				).resolves.toBeUndefined();
 			});
 		});
 	});
 
-	it("appends one report without replacing an existing record", () => {
-		withFuzzEnvironment(() => {
+	it("appends one report without replacing an existing record", async () => {
+		await withFuzzEnvironment(async () => {
 			process.env.FUZZ_FINDINGS = "1";
-			withReportFile((file) => {
+			await withReportFile(async (file) => {
 				const existing = { finding: "existing", body: "retained report" };
 				fs.writeFileSync(file, JSON.stringify([existing]));
-				withTinyCorpus(({ fuzzMarkdown }) => {
+				await withTinyCorpus(async ({ fuzzMarkdown }) => {
 					const reference = controlledReference(() => true);
-					expect(() => fuzzMarkdown(reference, "commonmark")).toThrow(
+					await expect(fuzzMarkdown(reference, "commonmark")).rejects.toThrow(
 						"commonmark: parser"
 					);
 				});
@@ -392,7 +395,7 @@ testReference("Markdown reference HTML normalization", () => {
 	};
 	beforeAll(async () => {
 		canonicalHtml = (await loadMarkdownReference()).canonicalHtml;
-		parseFragment = require("parse5").parseFragment;
+		parseFragment = requireEsmPackage("parse5").parseFragment;
 	});
 
 	/**
