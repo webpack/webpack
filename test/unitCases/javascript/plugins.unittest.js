@@ -68,6 +68,38 @@ describe("JavaScript plugins applied with use", () => {
 		expect(Object.keys(nameCache)).toEqual(["vars"]);
 	});
 
+	it("prints as before after a print that threw anywhere", () => {
+		const source = "function f(a){return a}g(f(1));if(a&&0)b();let i=2;i++;";
+		const next = "x=1;if(p&&0)q();if(!r)s();";
+		/**
+		 * @param {string} text the source
+		 * @param {() => boolean=} retains asked of each top-level name
+		 * @returns {string} it compressed
+		 */
+		const compress = (text, retains) =>
+			new SourceProcessor().use(compressionPlugin).process(text, {
+				mode: "minify",
+				compress: { toplevel: true, top_retain: retains }
+			}).code;
+		const expected = compress(next);
+		let threw = 0;
+		for (let at = 0; at < 100; at++) {
+			let asked = 0;
+			try {
+				compress(source, () => {
+					if (asked++ === at) throw new Error("retains");
+					return false;
+				});
+				break;
+			} catch (error) {
+				expect(/** @type {Error} */ (error).message).toBe("retains");
+				threw++;
+			}
+			expect(compress(next)).toBe(expected);
+		}
+		expect(threw).toBeGreaterThan(5);
+	});
+
 	it("leaves a walk and a copy to the source as written", () => {
 		const processor = new SourceProcessor()
 			.use(compressionPlugin)
