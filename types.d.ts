@@ -44905,6 +44905,7 @@ declare namespace exports {
 					input: string
 				) => { tree: JavascriptSyntaxTree; program: number };
 				export let takeParsedTree: () => null | JavascriptSyntaxTree;
+				export let throwIfWalking: () => void;
 				export let toEstreeObject: (
 					node: number,
 					options?: EstreeObjectOptions
@@ -45040,7 +45041,6 @@ declare namespace exports {
 					export let starstar: TokenType;
 					export let coalesce: TokenType;
 				}
-				export let throwIfWalking: () => void;
 				export let walkRead: (
 					read: () => {
 						tree: JavascriptSyntaxTree;
