@@ -148,3 +148,16 @@ export function f() {
 }
 
 ```
+
+## prints {"mode":"minify","mangle":{},"visit":{"types":["Program"],"at":[{"type":"Program","do":"replaceWith","args":[{"node":"body:0 declaration body:0 body:3 expression arguments:0"},{"node":"body:0 declaration body:0 body:2 body:2 expression arguments:0"}]}]},"compress":false}: code
+
+```
+export function f(){let e=read();sink(e,e);{let n=read();sink(n,n);mark(e)}last()}
+```
+
+## prints {"mode":"minify","mangle":{},"visit":{"types":["Program"],"at":[{"type":"Program","do":"replaceWith","args":[{"node":"body:0 declaration body:0 body:3 expression arguments:0"},{"node":"body:0 declaration body:0 body:2 body:2 expression arguments:0"}]}]},"compress":false}: visits
+
+```
+Program[0,145] !replaceWith
+/Program
+```

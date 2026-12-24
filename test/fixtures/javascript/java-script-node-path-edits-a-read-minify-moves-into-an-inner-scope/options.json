@@ -76,5 +76,29 @@
 				}
 			]
 		}
+	},
+	{
+		"mode": "minify",
+		"mangle": {},
+		"visit": {
+			"types": [
+				"Program"
+			],
+			"at": [
+				{
+					"type": "Program",
+					"do": "replaceWith",
+					"args": [
+						{
+							"node": "body:0 declaration body:0 body:3 expression arguments:0"
+						},
+						{
+							"node": "body:0 declaration body:0 body:2 body:2 expression arguments:0"
+						}
+					]
+				}
+			]
+		},
+		"compress": false
 	}
 ]

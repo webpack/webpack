@@ -1,5 +1,6 @@
 "use strict";
 
+const vm = require("vm");
 const { css, javascript } = require("../../../");
 const { fixture } = require("../../helpers/fixture");
 
@@ -98,6 +99,61 @@ describe("JavaScript plugins applied with use", () => {
 			expect(compress(next)).toBe(expected);
 		}
 		expect(threw).toBeGreaterThan(5);
+	});
+
+	it("keeps the global names a script reads off the global object", () => {
+		/**
+		 * @param {string} code a script
+		 * @returns {string[]} what it logs
+		 */
+		const run = (code) => {
+			/** @type {string[]} */
+			const logged = [];
+			vm.runInNewContext(code, {
+				console: {
+					/**
+					 * @param {string | number} value what is logged
+					 * @returns {void}
+					 */
+					log: (value) => {
+						logged.push(String(value));
+					}
+				}
+			});
+			return logged;
+		};
+		const parts = fixture("javascript", "minify-script-names-read-every-way")
+			.split("// part\n")
+			.slice(1);
+		let ran = 0;
+		for (const part of parts) {
+			/** @type {string[]} */
+			let expected;
+			try {
+				expected = run(part);
+			} catch (_err) {
+				// Newer syntax than this Node.js runs.
+				continue;
+			}
+			ran++;
+			for (const compress of [false, {}]) {
+				const { code } = new SourceProcessor()
+					.use(compressionPlugin)
+					.use(manglePlugin)
+					.process(part, {
+						mode: "minify",
+						sourceType: "script",
+						compress,
+						mangle: { toplevel: true }
+					});
+				expect({ part, code, logged: run(code) }).toEqual({
+					part,
+					code,
+					logged: expected
+				});
+			}
+		}
+		expect(ran).toBeGreaterThan(80);
 	});
 
 	it("leaves a walk and a copy to the source as written", () => {
