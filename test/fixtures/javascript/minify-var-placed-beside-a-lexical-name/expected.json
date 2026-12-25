@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "n(r,r)",
+		"presets": ["default"],
+		"why": "The `var` standing in its call's place joins the statement after it once a second parse lists them side by side."
+	}
+]
