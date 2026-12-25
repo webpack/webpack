@@ -1333,6 +1333,7 @@ describe("globUtils", () => {
 				const indexOf = jest.spyOn(String.prototype, "indexOf");
 				try {
 					createPathGlobMatcher(`/${"[:".repeat(50)}`);
+					/** @type {string[]} */
 					const searched = indexOf.mock.contexts.filter(
 						(_, i) => indexOf.mock.calls[i][0] === ":]"
 					);
