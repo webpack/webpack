@@ -158,7 +158,7 @@ Program[0,495] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-{new class{inner=new class{[((count=>step=>count+=step))(0)(1)](){console.log(`key`)}}};!class{static{console.log(`static block`)}};try{new class{[later()](){}}}catch(error){console.log(error.name)}let later=()=>`late`;console.log(`function`)}
+{new class{inner=new class{[(()=>{let count=0;return step=>count+=step})()(1)](){console.log(`key`)}}};!class{static{console.log(`static block`)}};try{new class{[later()](){}}}catch(error){console.log(error.name)}let later=()=>`late`;console.log(`function`)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -212,13 +212,13 @@ const log=[];const make=name=>{log.push(name);return{on:listener=>log.push(typeo
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":{}}: code
 
 ```
-const log=[],make=n=>(log.push(n),{on:n=>log.push(typeof n())});(n=>()=>n)(make(`closure`)),(n=>n)(make(`called`)),!(n=>n)(make(`function`)),((n,e)=>(n===e))(make(`two`),make(`names`)),(n=>n.on(()=>n))(make(`listener`)),log.length?(n=>()=>n)(make(`branch`)):log.push(`none`),console.log(log.join());
+const log=[],make=n=>(log.push(n),{on:n=>log.push(typeof n())});{let n=make(`closure`)}{let n=make(`called`);n}{let n=make(`function`);n}{let n=make(`two`),e=make(`names`);n===e}{let n=make(`listener`);n.on(()=>n)}if(log.length){let n=make(`branch`)}else log.push(`none`);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false}: code
 
 ```
-const log=[],make=name=>(log.push(name),{on:listener=>log.push(typeof listener())});(first=>()=>first)(make(`closure`)),(second=>second)(make(`called`)),!(third=>third)(make(`function`)),((fourth,fifth)=>(fourth===fifth))(make(`two`),make(`names`)),(sixth=>sixth.on(()=>sixth))(make(`listener`)),log.length?(seventh=>()=>seventh)(make(`branch`)):log.push(`none`),console.log(log.join());
+const log=[],make=name=>(log.push(name),{on:listener=>log.push(typeof listener())});{let first=make(`closure`)}{let second=make(`called`);second}{let third=make(`function`);third}{let fourth=make(`two`),fifth=make(`names`);fourth===fifth}{let sixth=make(`listener`);sixth.on(()=>sixth)}if(log.length){let seventh=make(`branch`)}else log.push(`none`);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":{}}: code
