@@ -85,6 +85,29 @@ describe("registerExternalSerializer", () => {
 			expect(countCopies(await serialize(outer))).toBe(3);
 		});
 
+		it.each([
+			["string", code],
+			["binary", Buffer.from(code)]
+		])(
+			"writes a %s RawSource and its cached data once",
+			async (_name, value) => {
+				const source = new CachedSource(new RawSource(value));
+				source.source();
+				expect(countCopies(await serialize(source))).toBe(1);
+
+				const restored = /** @type {CachedSourceType} */ (
+					await buffersSerializer.deserialize(
+						await buffersSerializer.serialize(source, {}),
+						{}
+					)
+				);
+				expect(restored.source()).toEqual(value);
+				expect(restored.original()).toBeInstanceOf(RawSource);
+				expect(restored.original().source()).toEqual(value);
+				expect(countCopies(await serialize(restored))).toBe(1);
+			}
+		);
+
 		it("restores a nested CachedSource that answers from its original", async () => {
 			const outer = createNested();
 			const restored = /** @type {CachedSourceType} */ (

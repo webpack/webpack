@@ -252,6 +252,37 @@ export { style };
 		expect(cacheFiles.length).toBeGreaterThan(4);
 	}, 120000);
 
+	it("should store the content of an emitted asset once", async () => {
+		const content = "stored-once ".repeat(1000);
+		await updateSrc({
+			"index.js":
+				'export default new URL("./asset.bin", import.meta.url).href;',
+			"asset.bin": content
+		});
+		const build = () =>
+			compile({
+				cache: { compression: false },
+				output: { ...config.output, assetModuleFilename: "[name][ext]" }
+			});
+		await build();
+		let copies = 0;
+		for (const file of await readdir(cachePath)) {
+			const stored = await readFile(path.join(cachePath, file), "latin1");
+			copies += stored.split(content).length - 1;
+		}
+		expect(copies).toBe(1);
+
+		const emitted = path.join(outputPath, "asset.bin");
+		await util.promisify(fs.unlink)(emitted);
+		const { modules } = (await build()).toJson({ all: false, modules: true });
+		expect(
+			/** @type {NonNullable<typeof modules>} */ (modules).filter(
+				(module) => module.built
+			)
+		).toEqual([]);
+		expect(await readFile(emitted, "utf8")).toBe(content);
+	}, 60000);
+
 	it("should not overwrite cache files if readonly = true", async () => {
 		await updateSrc({
 			"main.js": `
