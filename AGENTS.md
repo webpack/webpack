@@ -14,7 +14,7 @@ A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**:
 
 ## Working style
 
-These habits counter the usual coding-agent failures: assuming silently, overbuilding, editing what isn't understood, padding answers. They favor caution over speed; use judgement on a one-line fix. They work when diffs carry only requested changes, code is simple the first time, and questions come before implementation rather than after mistakes.
+These habits counter the usual coding-agent failures: assuming silently, overbuilding, editing what isn't understood, padding answers. They favor caution over speed; use judgement on a one-line fix. They work when diffs carry only requested changes, code is simple the first time, and questions come before mistakes.
 
 ### Plan first
 
@@ -71,7 +71,7 @@ Applies to everything you write: replies, docs, code comments, commit messages a
 - **Lighter is enough** for mechanical work: renames, a known one-line fix, tests for understood behavior, docs wording, lookups, reading a CI log. Suggest a faster model or lower effort.
 - **Heavier pays** for work where one wrong step wastes the rest: cross-cutting design, a bug of unknown cause, parser, minifier or codegen correctness, cache and serialization, performance or memory investigation. Suggest a stronger model or higher effort.
 
-It is only a recommendation: keep working unless the requester switches.
+Only a recommendation: keep working unless the requester switches.
 
 ## Commands
 
@@ -272,7 +272,7 @@ Read [docs/performance.md](./docs/performance.md) before claiming or measuring a
 - **Stack a PR on the open PR it depends on** (needs it, changes the same code, or changes output the other one snapshots): branch from that PR's branch and use it as the base; branch from `main` only when the two are unrelated and merge cleanly in either order. A fresh checkout sees no other session's work, so **run the [overlap check](./docs/pull-requests.md#stacked-prs) before the first commit and again before opening**; when unsure, stack. Two PRs each green against `main` can still turn `main` red together.
 - **PR body**: paste the org template yourself with every section, bold labels spelled exactly and `n/a` where one doesn't apply, including **Use of AI** and a **What kind of change…** answer matching the branch prefix. Keep it brief; for a fix or improvement, show a real before/after (code, output, size, memory or CPU) under **Summary**.
 - **Subscribe to every PR you open**; unsubscribe once CI is green and every automated review is handled, or the requester says stop. A PR waiting only on human review needs no live session.
-- **Never post to GitHub on your own initiative**: comments, review replies, PR body edits after opening (except installing the template over an auto-created body), replies to bots other than CodeRabbit. Bring the finding and your draft reply into the session.
+- **Never post to GitHub on your own initiative**: comments, review replies, PR body edits after opening (except installing the template over an auto-created body), replies to bots other than CodeRabbit. Bring finding and draft into the session. **When the task fully changes, always update the PR title and body.**
 - **Resolve CodeRabbit threads yourself** ([how](./docs/pull-requests.md#after-opening-the-pr--wait-for-the-automated-reviews)).
 - **Don't rebase or merge the base branch into an open PR unasked.**
 - **A question is not a go-ahead**: asked what happened, why, or whether you changed something, answer and propose the change, then push only once the requester agrees, even to fix your own mistake. A request phrased as a question ("could you…?") is still a request.
