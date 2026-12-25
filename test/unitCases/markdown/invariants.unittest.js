@@ -221,7 +221,8 @@ describe("Markdown syntax — invariants", () => {
 							after.html !== before.html &&
 							(reference.rendersAlike(source, code, parseOptions) ||
 								(parted !== null &&
-									reference.confirms(source, actual, parseOptions)))
+									reference.confirms(source, actual, parseOptions) &&
+									reference.confirms(code, actual, parseOptions)))
 						) {
 							continue;
 						}

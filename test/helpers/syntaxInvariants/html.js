@@ -222,6 +222,9 @@ const parsedAttributeStarts = (html) => {
 			}
 		}
 		pending.push(...A.children(node));
+		// A template's children stand in a fragment of their own.
+		const content = A.field(0, Field.content, node);
+		if (content !== 0) pending.push(content);
 	}
 	return starts;
 };

@@ -88,17 +88,31 @@ const asCommonmark = (node) => ({
 });
 
 /**
- * @param {MdastNode} node a semantic node
- * @returns {MdastNode} it with the whitespace of each code span collapsed
+ * Read each code span again from its source, without the indent micromark keeps
+ * at a continuation line. One a container's markers cut stays as it was read.
+ * @param {import("mdast").Nodes} node a reference node
+ * @param {string} source the Markdown it was read from
+ * @returns {MdastNode} it with the code spans CommonMark describes
  */
-const withoutCodeLayout = (node) => ({
-	...node,
-	value:
-		node.type === "inlineCode" && node.value
-			? node.value.replace(/\s+/g, " ").trim()
-			: node.value,
-	children: node.children && node.children.map(withoutCodeLayout)
-});
+const withoutCodeIndent = (node, source) => {
+	/** @type {MdastNode} */
+	const out = { ...node };
+	if (node.type === "inlineCode" && node.position !== undefined) {
+		const text = source
+			.slice(node.position.start.offset, node.position.end.offset)
+			.replace(/^`+|`+$/g, "")
+			.replace(/(?:\r\n?|\n)[ \t]*/g, " ");
+		if (text.replace(/\s/g, "") === node.value.replace(/\s/g, "")) {
+			out.value = /^ .*[^ ].* $/.test(text) ? text.slice(1, -1) : text;
+		}
+	}
+	if ("children" in node) {
+		out.children = node.children.map((child) =>
+			withoutCodeIndent(child, source)
+		);
+	}
+	return out;
+};
 
 /**
  * Normalize physical line endings and remove one formatting newline at the root.
@@ -372,7 +386,7 @@ const loadMarkdownReference = async () => {
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's whitespace
+		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent
 		 */
 		confirms: (source, actual, options) => {
 			if (isCommonmark(source, options)) {
@@ -386,8 +400,8 @@ const loadMarkdownReference = async () => {
 			// micromark keeps a continuation line's indent in a code span (#266).
 			return (
 				mdastFirstDiff(
-					withoutCodeLayout(actual),
-					withoutCodeLayout(parse(source, options))
+					actual,
+					withoutCodeIndent(parse(source, options), source)
 				) === null
 			);
 		},
