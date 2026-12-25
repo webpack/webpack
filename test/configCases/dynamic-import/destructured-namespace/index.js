@@ -136,9 +136,9 @@ it("should keep every export a callback can read through `arguments`", async () 
 		expect(throughArguments.used).toBe("used");
 		expect(arguments[0].throughArguments.unused).toBe("unused");
 	});
-	await import("./arguments.js").then(function ({ throughArrow }) {
-		const readUnused = () => arguments[0].throughArrow.unused;
-		expect(throughArrow.used).toBe("used");
+	await import("./lib.js?throughArrow").then(function ({ used }) {
+		const readUnused = () => arguments[0].unused;
+		expect(used).toBe("used");
 		expect(readUnused()).toBe("unused");
 	});
 	await import("./lib.js?identifier").then(function (namespace) {
@@ -159,6 +159,13 @@ it("should keep narrowing beside a callback that reads `arguments`", async () =>
 		});
 		expect(outer.used).toBe("used");
 		expect(outer.usedExports).toEqual(narrowed);
+	});
+	await import("./lib.js?nestedFunction").then(function (namespace) {
+		function first() {
+			return arguments[0];
+		}
+		expect(first(namespace.used)).toBe("used");
+		expect(namespace.usedExports).toEqual(narrowed);
 	});
 	await import("./lib.js?after").then(function (after) {
 		expect(after.used).toBe("used");
