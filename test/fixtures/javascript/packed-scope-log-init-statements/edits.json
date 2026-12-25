@@ -29,5 +29,16 @@
 		],
 		"refused": true,
 		"why": "a declaration replaced by another"
+	},
+	{
+		"edits": [
+			[
+				25,
+				26,
+				"a[`${b}`]"
+			]
+		],
+		"refused": true,
+		"why": "an expression after a dot"
 	}
 ]

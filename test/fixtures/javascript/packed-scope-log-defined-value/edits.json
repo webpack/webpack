@@ -7,7 +7,6 @@
 				"(function () { use(f); return\nfunction f() {} })()"
 			]
 		],
-		"refused": true,
 		"why": "a line break after `return`"
 	},
 	{
@@ -58,7 +57,6 @@
 				"() => { let a, b; return a; }"
 			]
 		],
-		"refused": true,
 		"why": "two declarators in a body the text opens"
 	},
 	{
@@ -99,7 +97,6 @@
 				"function () {} / 1"
 			]
 		],
-		"refused": true,
 		"why": "a slash after a brace"
 	},
 	{
@@ -120,7 +117,16 @@
 				"`${1}`"
 			]
 		],
-		"refused": true,
 		"why": "a template with a substitution"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(`${b}`, c)"
+			]
+		],
+		"why": "a parenthesized sequence"
 	}
 ]

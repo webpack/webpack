@@ -45,7 +45,7 @@ import {
 	AnonymousClass as DefinedClass,
 	array
 } from "./defined-functions";
-import { labelBody, declaringBody, slashAfterBrace } from "./defined-refused";
+import { labelBody, declaringBody, slashAfterBrace } from "./defined-parsed";
 
 const commonjs = require("./commonjs");
 const commonjsUnused = require("./commonjs-unused");

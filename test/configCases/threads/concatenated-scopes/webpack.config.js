@@ -1,6 +1,8 @@
 "use strict";
 
-const { DefinePlugin } = require("../../../../");
+const {
+	dependencies: { ConstDependency }
+} = require("../../../../");
 const WorkerPool = require("../../../../lib/worker/WorkerPool");
 
 /** @type {import("../../../../").Configuration} */
@@ -16,9 +18,27 @@ module.exports = {
 		}
 	},
 	plugins: [
-		new DefinePlugin({
-			MATCHER: "(function () {} / 2, /^c$/)"
-		}),
+		// a plugin's text that is no expression on its own, which only a parse
+		// of the module reads
+		(compiler) => {
+			compiler.hooks.normalModuleFactory.tap("Test", (factory) => {
+				factory.hooks.parser.for("javascript/auto").tap("Test", (parser) => {
+					parser.hooks.expression
+						.for("MATCHER")
+						.tap({ name: "Test", path: true }, (path, node) => {
+							const [start, end] = path.range(node);
+							const { module } = parser.state;
+							module.addPresentationalDependency(
+								new ConstDependency("(function () {} / 2, ", start)
+							);
+							module.addPresentationalDependency(
+								new ConstDependency("/^c$/)", [start, end])
+							);
+							return true;
+						});
+				});
+			});
+		},
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				let batches = 0;

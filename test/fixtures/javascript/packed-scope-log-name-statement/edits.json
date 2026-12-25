@@ -156,5 +156,16 @@
 		],
 		"refused": true,
 		"why": "a logged loop holding a slash"
+	},
+	{
+		"edits": [
+			[
+				0,
+				0,
+				"async(`${b}`)"
+			]
+		],
+		"refused": true,
+		"why": "an expression opening with a keyword at a statement's start"
 	}
 ]

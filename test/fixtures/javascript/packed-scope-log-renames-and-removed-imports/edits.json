@@ -44,5 +44,16 @@
 		],
 		"refused": true,
 		"why": "a parameter added after the last"
+	},
+	{
+		"edits": [
+			[
+				36,
+				36,
+				"{ a = `${b}` }"
+			]
+		],
+		"refused": true,
+		"why": "an expression where a parameter binds"
 	}
 ]

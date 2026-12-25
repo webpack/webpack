@@ -45,6 +45,8 @@ const cases = fixtures("javascript").flatMap(({ dir, source }) => {
 
 /** A name spelled with an escape, whose packed log keeps its spelling. */
 const escaped = fixture("javascript", "packed-scope-log-an-escaped-name");
+/** A module whose one read a define replaces. */
+const definedValue = fixture("javascript", "packed-scope-log-defined-value");
 /** A source no edit touches. */
 const declared = fixture("javascript", "packed-scope-log-declared-constant");
 /** A module the build parses, which a render hook may rewrite. */
@@ -341,6 +343,13 @@ describe("PackedScopeLog", () => {
 		expect(
 			initLayoutOfLog(log, analyzeScopeLog(log, 0).moduleScope, declared.length)
 		).toBe(undefined);
+	});
+
+	it("should map expressions parsed alone past the texts it keeps", () => {
+		for (let i = 0; i < 300; i++) {
+			const { log } = mapEdits(definedValue, [[17, 17, `\`\${b}\` + ${i}`]]);
+			expect(log).toBeDefined();
+		}
 	});
 
 	it("should refuse code that does not hold the edited original", () => {
