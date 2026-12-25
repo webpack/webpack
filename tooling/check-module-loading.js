@@ -189,6 +189,11 @@ const COMPRESSION = [
 	"syntax-tree-edits.js"
 ].map((file) => path.join("lib", "javascript", file));
 
+// Every build loads this one early. Over 128 KB V8 keeps a source in its
+// large-object space, and the first full collection comes earlier.
+const TREE_CORE = path.join("lib", "javascript", "syntax-core.js");
+const LARGE_OBJECT_SIZE = 131072;
+
 /** @type {Record<string, () => Promise<void>>} */
 const SCENARIOS = {
 	'`require("webpack")`': async () => {
@@ -419,6 +424,8 @@ const main = async () => {
 	const failures = [...outsideLoads.values()].filter(
 		(load) => load.reachesIndex
 	);
+	const coreSize = fs.statSync(path.join(ROOT, TREE_CORE)).size;
+	const coreTooLarge = coreSize > LARGE_OBJECT_SIZE;
 
 	const report = [
 		"## Module loading",
@@ -437,6 +444,11 @@ const main = async () => {
 			([name, file]) =>
 				`🔴 **${name} loads \`${file}\`**: only a print that compresses may.\n`
 		),
+		...(coreTooLarge
+			? [
+					`🔴 **\`${TREE_CORE}\` has ${coreSize} bytes, over ${LARGE_OBJECT_SIZE}**: V8 keeps a longer source in its large-object space, so its first full collection comes earlier and repeated builds peak higher. Move what only a minifier needs out of it.\n`
+				]
+			: []),
 		...(changes.length > 0
 			? [
 					"<details><summary>Files behind the changes</summary>",
@@ -472,7 +484,8 @@ const main = async () => {
 	if (
 		(failures.length > 0 ||
 			compilerLoads.length > 0 ||
-			compressionLoads.length > 0) &&
+			compressionLoads.length > 0 ||
+			coreTooLarge) &&
 		!output
 	) {
 		process.exitCode = 1;
