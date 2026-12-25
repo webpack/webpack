@@ -116,11 +116,7 @@ const runCli = (cli) => {
 	if (pkg.type === "module" || /\.mjs/i.test(pkg.bin[cli.binName])) {
 		// `import()` takes a URL, which an absolute Windows path isn't
 		import(pathToFileURL(binPath).href).catch(
-			/**
-			 * @template T
-			 * @param {T} err what it rejected with
-			 */
-			(err) => {
+			(/** @type {ThrownValue} */ err) => {
 				console.error(err);
 				process.exitCode = 1;
 			}
@@ -214,16 +210,10 @@ if (!cli.installed) {
 			.then(() => {
 				runCli(cli);
 			})
-			.catch(
-				/**
-				 * @template T
-				 * @param {T} err what it rejected with
-				 */
-				(err) => {
-					console.error(err);
-					process.exitCode = 1;
-				}
-			);
+			.catch((/** @type {ThrownValue} */ err) => {
+				console.error(err);
+				process.exitCode = 1;
+			});
 	});
 } else {
 	runCli(cli);

@@ -8886,7 +8886,7 @@ const generate = async () => {
 if (require.main === module) {
 	// `generate` is async, so a failed generation has to be turned back into a
 	// non-zero exit rather than left as an unhandled rejection.
-	generate().catch((/** @type {Error} */ error) => {
+	generate().catch((/** @type {ThrownValue} */ error) => {
 		process.stderr.write(
 			`${error instanceof Error ? error.stack : String(error)}\n`
 		);

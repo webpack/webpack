@@ -450,13 +450,13 @@ const profiled = async (run) => {
 	/** @type {import("inspector").Profiler.Profile | undefined} */
 	let profile;
 	let failed = false;
-	/** @type {Error | undefined} */
+	/** @type {ThrownValue} */
 	let runError;
 	try {
 		await run();
 	} catch (error) {
 		failed = true;
-		runError = /** @type {Error} */ (error);
+		runError = error;
 	}
 	try {
 		({ profile } = await stopProfiler());

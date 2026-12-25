@@ -499,10 +499,15 @@ describe("compare-tools-harness", () => {
 
 		describe("with PROFILE set", () => {
 			const previous = process.env.PROFILE;
+			/** @type {jest.SpyInstance<bigint, []>} */
+			let clock;
 			beforeEach(() => {
 				process.env.PROFILE = "1";
+				// a warm-up over its time limit would make fewer runs than "tires" counts
+				clock = jest.spyOn(process.hrtime, "bigint").mockReturnValue(BigInt(0));
 			});
 			afterEach(() => {
+				clock.mockRestore();
 				if (previous === undefined) delete process.env.PROFILE;
 				else process.env.PROFILE = previous;
 			});
