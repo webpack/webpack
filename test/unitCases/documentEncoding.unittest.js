@@ -12,6 +12,7 @@ const {
 } = require("../../lib/html/syntax").documentEncoding;
 const {
 	escapeJsCodePoint,
+	escapeScriptClosers,
 	scriptToDocument
 } = require("../../lib/javascript/inlineScript");
 const vm = require("vm");
@@ -186,6 +187,59 @@ describeIf("scriptToDocument", () => {
 		expect(scriptToDocument(code, "windows-1252")).toBe(
 			toDocument(code, "windows-1252", escapeJsCodePoint)
 		);
+	});
+});
+
+describe("escapeScriptClosers", () => {
+	const closer = /<(\/(?:script|noscript)|!--)/gi;
+
+	it("should escape <!-- inside regex literals with \\x3c!--", () => {
+		const unicode = escapeScriptClosers(
+			"const r = /<!--/u; const s = /<!--/v; const p = /<!--/;",
+			closer
+		);
+		expect(unicode).toBe(
+			"const r = /\\x3c!--/u; const s = /\\x3c!--/v; const p = /\\x3c!--/;"
+		);
+		const results = vm.runInNewContext(
+			`${unicode} [r.test("<!--"), s.test("<!--"), p.test("<!--"), new RegExp(p.source, "u").test("<!--")]`
+		);
+		expect(results).toEqual([true, true, true, true]);
+	});
+
+	it("should handle backslashes before <!-- inside regex literals", () => {
+		expect(escapeScriptClosers("const r = /\\<!--/;", closer)).toBe(
+			"const r = /\\x3c!--/;"
+		);
+		expect(escapeScriptClosers("const r = /\\\\<!--/u;", closer)).toBe(
+			"const r = /\\\\\\x3c!--/u;"
+		);
+		expect(
+			vm.runInNewContext(
+				`${escapeScriptClosers("const r = /\\<!--/;", closer)} r.test("<!--")`
+			)
+		).toBe(true);
+		expect(
+			vm.runInNewContext(
+				`${escapeScriptClosers("const r = /\\\\<!--/u;", closer)} r.test("\\\\<!--")`
+			)
+		).toBe(true);
+	});
+
+	it("should keep escaping strings, </script> regexes, and < operators", () => {
+		expect(escapeScriptClosers('const s = "<!--";', closer)).toBe(
+			'const s = "<\\!--";'
+		);
+		expect(escapeScriptClosers("const r = /<\\/script/u;", closer)).toBe(
+			"const r = /<\\/script/u;"
+		);
+		expect(escapeScriptClosers("export const x = 1<!--b;", closer)).toBe(
+			"export const x = 1< !--b;"
+		);
+	});
+
+	it("should fall back to backslash escaping when input does not parse", () => {
+		expect(escapeScriptClosers("const = <!--", closer)).toBe("const = <\\!--");
 	});
 });
 
