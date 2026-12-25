@@ -15,7 +15,9 @@
 //   `[[:x:]]` the sets `path.matchesGlob` reads, so `[:print:]` is only the
 //            control and unassigned characters. `a-[[:digit:]]` matches, where
 //            it throws for a `-`, `,`, `#` or space beside a class, and
-//            `[!a[:graph:]]` is neither, where it matches either
+//            `[!a[:graph:]]` is neither, where it matches either. A range of
+//            characters outside the BMP beside a class holds all of them,
+//            where it holds only the last
 //   `*`      never an empty segment, and `a/**` is not `a` itself
 //   case     always sensitive — `path.matchesGlob` reads it off the host, so it
 //            ignores case on macOS and Windows
@@ -1317,6 +1319,28 @@ describe("globUtils", () => {
 				expect(match("/a")).toBe(false);
 				expect(match("/b")).toBe(false);
 				expect(match("/ ")).toBe(true);
+			});
+
+			it("holds a whole range outside the BMP beside a class", () => {
+				const match = createMatcher("/[\u{1F600}-\u{1F607}[:digit:]]");
+				for (const character of ["\u{1F600}", "\u{1F603}", "\u{1F607}", "5"]) {
+					expect(match(`/${character}`)).toBe(true);
+				}
+				expect(match("/\u{1F608}")).toBe(false);
+			});
+
+			it("looks no further than the longest name for the end of a class", () => {
+				const indexOf = jest.spyOn(String.prototype, "indexOf");
+				try {
+					createPathGlobMatcher(`/${"[:".repeat(50)}`);
+					const searched = indexOf.mock.contexts.filter(
+						(_, i) => indexOf.mock.calls[i][0] === ":]"
+					);
+					expect(searched.length).toBeGreaterThan(0);
+					expect(Math.max(...searched.map((text) => text.length))).toBe(8);
+				} finally {
+					indexOf.mockRestore();
+				}
 			});
 
 			it("never crosses a separator", () => {
