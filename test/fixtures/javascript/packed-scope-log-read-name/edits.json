@@ -66,5 +66,41 @@
 			]
 		],
 		"why": "a named function one logged text opens and another closes"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"__WEBPACK_MODULE_REFERENCE__0_5b5d_._"
+			]
+		],
+		"why": "a module reference's property read in place of a name"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"this._"
+			]
+		],
+		"why": "a value word's property read in place of a name"
+	},
+	{
+		"edits": [
+			[
+				17,
+				16,
+				"Math."
+			],
+			[
+				17,
+				17,
+				"a._"
+			]
+		],
+		"why": "a name and more after a dot another text puts in place",
+		"refused": true
 	}
 ]
