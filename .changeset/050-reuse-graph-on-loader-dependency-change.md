@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reuse the watch module graph when a file only a loader reads changes or `entry` is a function.
+Reuse the watch graph when only a loader read the file or `entry` is a function.
