@@ -10639,7 +10639,6 @@ declare class EntryDependency extends ModuleDependency {
 	 * Creates an instance of EntryDependency.
 	 */
 	constructor(request: string);
-	static Template: typeof DependencyTemplate;
 	static KINDS: Set<
 		| "commonjs-export-require"
 		| "commonjs-require"
@@ -10675,6 +10674,7 @@ declare class EntryDependency extends ModuleDependency {
 		| "webassembly-import"
 		| "worker"
 	>;
+	static Template: typeof DependencyTemplate;
 
 	/**
 	 * Compares two dependencies by source location for sorting a module's
