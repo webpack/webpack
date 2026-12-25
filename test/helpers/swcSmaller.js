@@ -144,8 +144,11 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/6837/2/input.js"]
 	],
 	[
-		"webpack keeps `if(!a)b=c` where it printed `a||(b=c)` before (+11 B raw, +4 B gzip), as the `if`s of functions moved to their one read are counted; not counting them left the case bigger and cost 75 B gzip over the packages. Why swc is 142 B raw shorter is not known",
-		["swc minifier: fixture/issues/react-instancesearch/002/input.js"]
+		"webpack keeps `if(a)x();else y()` where it printed `a?x():y()` before (+8 B raw, +6 B gzip on its own output before, in both), as the `if`s of functions moved to their one read are counted; not counting them cost 75 B gzip over the packages. Why swc is 139 and 151 B raw shorter is not known",
+		[
+			"swc minifier: fixture/issues/react-instancesearch/002/input.js",
+			"swc minifier: fixture/issues/react-instancesearch/003/input.js"
+		]
 	]
 ];
 

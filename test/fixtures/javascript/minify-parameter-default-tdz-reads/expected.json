@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(){return console.log(\"body\",2),2}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: an argument for a parameter nothing reads any more, once its default dropped the read, goes only in a second pass"
+	}
+]
