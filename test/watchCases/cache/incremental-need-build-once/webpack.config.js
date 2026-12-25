@@ -16,9 +16,11 @@ module.exports = {
 	optimization: { concatenateModules: false },
 	plugins: [
 		(compiler) => {
+			// per build, as the system may report one write twice and cause another build
 			let builds = 0;
 			compiler.hooks.compilation.tap("NeedBuildOnce", (compilation) => {
 				if (!compiler.watchMode || currentWatchStep.step !== "1") return;
+				builds = 0;
 				let asked = false;
 				// answers once per build, as a tap tracking an outside change may
 				compiler.webpack.NormalModule.getCompilationHooks(

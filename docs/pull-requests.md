@@ -216,6 +216,12 @@ Note: on Node.js 20 the new test is skipped, as its windows-1252 decoder reads b
 
 After every `git push` of a new branch, check whether a PR was auto-created (webpack has this webhook); if so, `update_pull_request` to install the full template: the auto-created body never matches.
 
+## When the task fully changes
+
+> [!REQUIRED]
+
+When the requester changes an open PR's task fully, so its title or body describes work it no longer does, **always update both in the same turn as the push**, without asking. Keep every template section, pick the type again from the whole diff, and leave sections other tools added, such as CodeRabbit's summary, as they are. The branch keeps its name. A follow-up fix or a review change is not a new task: leave the body alone.
+
 ## Watching a PR, and updating its branch
 
 > [!REQUIRED]
@@ -232,7 +238,7 @@ Don't, unasked, **rebase or merge the base branch into the PR**: maintainers usu
 
 > [!REQUIRED]
 
-**Never post to GitHub on your own initiative.** Pushing to your own branch is fine; publishing text others read is not: PR comments, review replies, issue comments, PR body edits after opening (except [installing the template](#after-push--verify-pr-body) over an auto-created body), and every reply to any bot. The one exception is CodeRabbit: resolve its threads yourself ([below](#after-opening-the-pr--wait-for-the-automated-reviews)).
+**Never post to GitHub on your own initiative.** Pushing to your own branch is fine; publishing text others read is not: PR comments, review replies, issue comments, PR body edits after opening (except [installing the template](#after-push--verify-pr-body) over an auto-created body, or [after the task fully changed](#when-the-task-fully-changes)), and every reply to any bot. The one exception is CodeRabbit: resolve its threads yourself ([below](#after-opening-the-pr--wait-for-the-automated-reviews)).
 
 Reading is never banned. Bot noise may be skipped: status checks, a benchmark that swings on re-run, a coverage report still waiting on uploads, changeset/preview echoes; replying to those costs maintainers more attention than the finding.
 

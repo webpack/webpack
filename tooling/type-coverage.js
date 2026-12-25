@@ -179,14 +179,13 @@ const markExcused = (
 	isHead
 ) => {
 	const { ignores, malformed } = findIgnores(source, literals);
-	const open = spots.filter(({ excused }) => !excused);
 	const { kept, unused } = applyIgnores(
-		open,
+		spots,
 		ignores.filter(({ kind }) => (kind === "untyped") === untyped),
 		kindOf
 	);
 	const left = new Set(kept);
-	for (const spot of open) spot.excused = !left.has(spot);
+	for (const spot of spots) spot.excused = !left.has(spot);
 	if (!isHead) return;
 	for (const { line, kind } of unused) {
 		ignoreProblems.push(`${file}:${line} excuses no \`${kind}\`: remove it`);
@@ -243,7 +242,7 @@ const COLUMNS = /** @type {const} */ ([...KINDS, "untyped"]);
  * @property {number} line the line, from 1
  * @property {Kind} kind the type it stands for
  * @property {string} spelling how it is written, such as `EXPECTED_ANY`
- * @property {boolean=} excused whether a comment or its spelling excuses it
+ * @property {boolean=} excused whether a comment excuses it
  */
 
 /**
@@ -280,7 +279,7 @@ const isInBound = (node) => {
  * Returns whether a type node is the whole type of a `catch` clause's
  * variable, as `catch (error: unknown)` or a JSDoc `@type` on it writes it:
  * what a `throw` hands on, which any value may be, so `unknown` is its real
- * type, as `ThrownValue` is: both count, and need no comment.
+ * type, as `ThrownValue` is: neither counts.
  * @param {ts.Node} node the type node
  * @returns {boolean} whether it types a caught value
  */
@@ -305,7 +304,7 @@ const isCaughtType = (node) => {
  * its spelling. An `object` constraining or testing a type, as in
  * `@template {object} T`, says only that it is no primitive.
  * @param {ts.Node} node the node
- * @returns {{ kind: Kind, spelling: string, excused?: boolean } | undefined} the escape hatch it writes
+ * @returns {{ kind: Kind, spelling: string } | undefined} the escape hatch it writes
  */
 const escapeHatchOf = (node) => {
 	switch (node.kind) {
@@ -319,13 +318,9 @@ const escapeHatchOf = (node) => {
 				? { kind: "any", spelling: "?" }
 				: undefined;
 		case SyntaxKind.UnknownKeyword:
-			return isInBound(node)
+			return isInBound(node) || isCaughtType(node)
 				? undefined
-				: {
-						kind: "unknown",
-						spelling: "unknown",
-						excused: isCaughtType(node)
-					};
+				: { kind: "unknown", spelling: "unknown" };
 		case SyntaxKind.ObjectKeyword:
 			return isInBound(node)
 				? undefined
@@ -340,8 +335,6 @@ const escapeHatchOf = (node) => {
 	}
 	const spelling = node.typeName.text;
 	switch (spelling) {
-		case "ThrownValue":
-			return { kind: "unknown", spelling, excused: true };
 		case "EXPECTED_ANY":
 			return { kind: "any", spelling };
 		case "EXPECTED_OBJECT":
@@ -625,9 +618,9 @@ for (const column of COLUMNS) {
 	}
 }
 report +=
-	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown` and `ThrownValue`, the `unknown` a `throw` or a rejected promise hands on. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
+	"\n`any` counts `EXPECTED_ANY`, a written `any` and JSDoc's `*` and `?` for any type. `unknown` counts a written `unknown`, except for a thrown value, which can be anything: `ThrownValue` and the type of a `catch` clause's variable. `object` counts `EXPECTED_OBJECT` and `Object`, `Function` counts `EXPECTED_FUNCTION`. Untyped counts the `any` TypeScript infers where no type is written: a type argument a call leaves to inference that comes out `any`, whether a lib signature defaults it, as in `const map = new Map()` and `Array(5)`, or a generic call infers it from an `any` argument; and `const list = []`. An identifier that only holds an `any` written in the project's files is not counted again, as the `any` row counts it where it is written; an `any` a lib signature returns, such as `JSON.parse`'s, is counted in neither row.\n";
 report +=
-	"\nEvery count is the real one, excused or not. Excused says how many of them a `types-coverage-ignore` comment excuses from failing the check; `ThrownValue` and an `unknown` typing a `catch` clause's variable need no comment, as a thrown value can be anything.\n";
+	"\nEvery count is the real one, excused or not. Excused says how many of them a `types-coverage-ignore` comment excuses from failing the check.\n";
 const uncheckedConfigs = execFileSync(
 	"git",
 	["ls-files", "--", "test/**/test.config.js", "test/**/test.filter.js"],
