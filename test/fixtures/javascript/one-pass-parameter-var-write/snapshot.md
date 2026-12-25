@@ -240,13 +240,13 @@ function typed(a){var a=42;return typeof a}function copied(a,b){var a=b;return t
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function typed(a){return"number"}function copied(a,b){return typeof b}function set(a,b){return String(b)}function mapped(a){a=1;return a+arguments[0]}function defaulted(a=2,f=function(){return a}){var a=1;return[a,f()]}function effect(a,b){return console.log("effect"),b}console.log(typed(),typed(),copied(),copied(1,"x"),set(3,4),set()),console.log(mapped(5),mapped(),defaulted(),defaulted(3),effect(1,2),effect()),console.log(5,JSON.stringify([1]));
+function typed(a){return"number"}function copied(a,b){return typeof b}function set(a,b){return String(b)}function mapped(a){return a=1,a+arguments[0]}function defaulted(a=2,f=function(){return a}){var a=1;return[a,f()]}function effect(a,b){return console.log("effect"),b}console.log(typed(),typed(),copied(),copied(1,"x"),set(3,4),set()),console.log(mapped(5),mapped(),defaulted(),defaulted(3),effect(1,2),effect()),console.log(5,JSON.stringify([1]));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function typed(a){return"number"}function copied(a,b){return typeof b}function set(a,b){return String(b)}function mapped(a){a=1;return a+arguments[0]}function defaulted(a=2,f=function(){return a}){var a=1;return[a,f()]}function effect(a,b){return console.log("effect"),b}console.log(typed(),typed(),copied(),copied(1,"x"),set(3,4),set()),console.log(mapped(5),mapped(),defaulted(),defaulted(3),effect(1,2),effect()),console.log(5,JSON.stringify([1]));
+function typed(a){return"number"}function copied(a,b){return typeof b}function set(a,b){return String(b)}function mapped(a){return a=1,a+arguments[0]}function defaulted(a=2,f=function(){return a}){var a=1;return[a,f()]}function effect(a,b){return console.log("effect"),b}console.log(typed(),typed(),copied(),copied(1,"x"),set(3,4),set()),console.log(mapped(5),mapped(),defaulted(),defaulted(3),effect(1,2),effect()),console.log(5,JSON.stringify([1]));
 ```
 
 ## prints {"mode":"copy"}: code

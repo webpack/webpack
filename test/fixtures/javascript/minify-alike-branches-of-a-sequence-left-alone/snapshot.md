@@ -121,7 +121,7 @@ var log=[];function hit(value){log.push(value);return value}function same(value)
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(e){return log.push(e),e}function same(e){hit(e),hit("alike")}function kept(e){hit(e)?hit("alike"):(hit("first"),hit("alike"))}[0,1].forEach(function(e){same(e),kept(e)}),console.log(log.join());
+var log=[];function hit(e){return log.push(e),e}function same(e){hit(e),hit("alike")}function kept(e){hit(e)||hit("first"),hit("alike")}[0,1].forEach(function(e){same(e),kept(e)}),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

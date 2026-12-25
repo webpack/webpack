@@ -207,7 +207,7 @@ var loud={valueOf(){console.log("converted");return 1}};function expected(){cons
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var loud={valueOf:()=>(console.log("converted"),1)};function expected(){return console.log("case test"),2}function sum(value){value+1===expected()&&console.log("sum matched")}function folded(value){"Bar"+value/4==="Bar1"&&console.log("folded matched",value)}function either(a,b){switch(a||b){case 0:console.log("either zero")}}sum(loud),sum(5),folded(4),folded(8),either(0,0),either(0,3);function masked(value){switch(value&4){case 0:console.log("masked zero",value)}}masked(1),masked(4);
+var loud={valueOf:()=>(console.log("converted"),1)};function expected(){return console.log("case test"),2}function sum(value){value+1===expected()&&console.log("sum matched")}function folded(value){"Bar"+value/4==="Bar1"&&console.log("folded matched",value)}function either(a,b){(a||b)===0&&console.log("either zero")}sum(loud),sum(5),folded(4),folded(8),either(0,0),either(0,3);function masked(value){value&4||console.log("masked zero",value)}masked(1),masked(4);
 ```
 
 ## prints {"mode":"copy"}: code

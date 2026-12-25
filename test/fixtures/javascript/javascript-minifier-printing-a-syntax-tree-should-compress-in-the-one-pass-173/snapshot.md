@@ -44,7 +44,7 @@ function f(){var b={}.x=1;b,g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){({}.x=1),g()}
+function f(){({}).x=1,g()}
 ```
 
 ## prints {"mode":"copy"}: code

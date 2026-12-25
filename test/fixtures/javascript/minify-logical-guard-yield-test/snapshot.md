@@ -92,13 +92,13 @@ var log=[];function*tested(){if(yield 1)return;log.push("ran")}var generator=tes
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function*tested(){if(!(yield 1))log.push("ran")}var generator=tested();log.push(generator.next().value),generator.next(0);if(log.length>9)throw Error("unreached");console.log(log.join());
+var log=[];function*tested(){(yield 1)||log.push("ran")}var generator=tested();log.push(generator.next().value),generator.next(0);if(log.length>9)throw Error("unreached");console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function*tested(){if(!(yield 1))log.push(`ran`)}var generator=tested();log.push(generator.next().value),generator.next(0);if(log.length>9)throw Error(`unreached`);console.log(log.join());
+var log=[];function*tested(){(yield 1)||log.push(`ran`)}var generator=tested();log.push(generator.next().value),generator.next(0);if(log.length>9)throw Error(`unreached`);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

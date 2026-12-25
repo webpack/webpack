@@ -213,13 +213,19 @@ function tag(parts,value){console.log(parts.raw[0],value)}tag`${4**14}`,console.
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"format":{"comments":true}}: code
 
 ```
-function tag(parts,value){console.log(parts.raw[0],value)}tag`${4**14}`,console.log(`prefix ${4**14}`,`4194304`,`${4**12}`,`${4**14}`),console.log(`undefined`,`${1/0}`,`NaN`),console.log(`${{toString:()=>(console.log(`convert`),`object`)}}`),console.log(`268435456`),console.log(`quote " Infinity`,"backtick ` Infinity",`slash \\ Infinity`),console.log("dollar ${ Infinity",`☃ Infinity`,`line\nInfinity`),console.log(`<\/script>Infinity`,`0`);
+function tag(parts,value){console.log(parts.raw[0],value)}tag`${4**14}`,console.log(`prefix ${4**14}`,`4194304`,`${4**12}`,`${4**14}`),console.log(`undefined`,`${1/0}`,`NaN`),console.log(`${{toString:()=>(console.log(`convert`),`object`)}}`),console.log(`${/* kept */4**14}`),console.log(`quote " Infinity`,"backtick ` Infinity",`slash \\ Infinity`),console.log("dollar ${ Infinity",`☃ Infinity`,`line\nInfinity`),console.log(`<\/script>Infinity`,`0`);
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020}: code
 
 ```
 function tag(parts,value){console.log(parts.raw[0],value)}tag`${4**14}`;console.log(`prefix ${4**14}`,`${4**11}`,`${4**12}`,`${4**14}`);console.log(`${undefined}`,`${Infinity}`,`${NaN}`);console.log(`${{toString(){console.log("convert");return"object"}}}`);console.log(`${4**14}`);console.log(`quote " ${1/0}`,`backtick \` ${1/0}`,`slash \\ ${1/0}`);console.log(`dollar \${ ${1/0}`,`☃ ${1/0}`,`line\n${1/0}`);console.log(`<\/script>${1/0}`,`${-0}`);
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+function tag(o,l){console.log(o.raw[0],l)}tag`${4**14}`,console.log(`prefix ${4**14}`,`4194304`,`${4**12}`,`${4**14}`),console.log(`undefined`,`${1/0}`,`NaN`),console.log(`${{toString:()=>(console.log(`convert`),`object`)}}`),console.log(`${4**14}`),console.log(`quote " Infinity`,"backtick ` Infinity",`slash \\ Infinity`),console.log("dollar ${ Infinity",`☃ Infinity`,`line\nInfinity`),console.log(`<\/script>Infinity`,`0`);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -235,10 +241,4 @@ console.log(`quote " ${1 / 0}`, `backtick \` ${1 / 0}`, `slash \\ ${1 / 0}`);
 console.log(`dollar \${ ${1 / 0}`, `\u2603 ${1 / 0}`, `line\n${1 / 0}`);
 console.log(`</script>${1 / 0}`, `${-0}`);
 
-```
-
-## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
-
-```
-function tag(o,l){console.log(o.raw[0],l)}tag`${4**14}`,console.log(`prefix ${4**14}`,`4194304`,`${4**12}`,`${4**14}`),console.log(`undefined`,`${1/0}`,`NaN`),console.log(`${{toString:()=>(console.log(`convert`),`object`)}}`),console.log(`${4**14}`),console.log(`quote " Infinity`,"backtick ` Infinity",`slash \\ Infinity`),console.log("dollar ${ Infinity",`☃ Infinity`,`line\nInfinity`),console.log(`<\/script>Infinity`,`0`);
 ```

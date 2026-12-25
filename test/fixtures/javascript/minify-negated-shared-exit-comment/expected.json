@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!o||(console.log(\"a\"),console.log(\"b\")),",
+		"contains": "?this:(console.log(\"a\"),console.log(\"b\"),this)}console.keep=",
 		"presets": [
 			"default"
 		],

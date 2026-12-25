@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    function(){t(),e()}(),function(){return t(),2}(),function(){return t()\n      -> void(t(),e()),(t(),2),(t(),3),function(){t(),e()}(),(t(),e(),4),void t",
+		"contains": "function(){t(),e()}(),(t(),2),(t(),3),fu",
 		"presets": [
 			"default"
 		],

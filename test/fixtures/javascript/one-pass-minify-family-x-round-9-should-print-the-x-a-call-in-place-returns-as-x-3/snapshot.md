@@ -63,5 +63,5 @@ function f(t){function h(t){return !!(t.a||t.b)}if(c||h(t))k()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(t){if(c||t.a||t.b)k()}
+function f(t){(c||t.a||t.b)&&k()}
 ```

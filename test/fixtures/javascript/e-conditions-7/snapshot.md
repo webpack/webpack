@@ -149,7 +149,7 @@ function f(o,e){if(e)o(x);else o(y)}function g(o,e){if(e){o(x,1)}else{o(y,1)}h()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(o,e){o(e?x:y)}function g(o,e){o(e?x:y,1),h()}function k(o,e){new o(e?1:2),new o(e?1:2)}function l(o,e){e()?o(x):o(y),e?o(x)(1):o(y)(1),e?o(h(),x):o(h(),y)}
+function f(o,e){o(e?x:y)}function g(o,e){o(e?x:y,1),h()}function k(o,e){new o(!e+1),new o(!e+1)}function l(o,e){e()?o(x):o(y),e?o(x)(1):o(y)(1),e?o(h(),x):o(h(),y)}
 ```
 
 ## prints {"mode":"copy"}: code

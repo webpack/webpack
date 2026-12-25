@@ -68,10 +68,7 @@ typeof function(){}/value/other;function fromLoop(){do{"text"/divide()}while(0);
 ```
 "function" / value / other;
 function fromLoop() {
-  {
-"text" / divide();
-}
-  return this === void 0;
+  return "text" / divide(), this === void 0;
 }
 ```
 

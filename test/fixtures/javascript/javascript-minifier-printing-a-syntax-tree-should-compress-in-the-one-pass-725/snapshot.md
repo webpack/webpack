@@ -158,7 +158,7 @@ x={a:{b:1},b:function(){}}.a;y=[{b:1}][0];z={a:{b:g()}}.a;w=`${{a:{b:1}}.a}`;({a
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-x={b:1},y={b:1},z={b:g()},w=`${{b:1}}`,f=()=>({a:{b:1}}.a),v={b(){return this}}.b(),[{b:g()}][0].c;
+x={b:1},y={b:1},z={b:g()},w=`${{b:1}}`,f=()=>({b:1}),v={b(){return this}}.b(),g();
 ```
 
 ## prints {"mode":"copy"}: code

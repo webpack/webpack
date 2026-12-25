@@ -78,21 +78,6 @@ var a=100,b=10;function f22464(){var brake146670=5;while(((b=a)?!a:~a?null:b+=a)
 var a=100,b=10;function f22464(){for(var l=5;((b=a)?!a:!~a&&(b+=a))&&--l>0;);}f22464(),console.log(a,b);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-
-        var a = 100, b = 10;
-        function f22464() {
-            var brake146670 = 5;
-            while (((b = a) ? !a : ~a ? null : b += a) && --brake146670 > 0) {
-            }
-        }
-        f22464();
-        console.log(a, b);
-
-```
-
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true}: code
 
 ```
@@ -127,15 +112,30 @@ var a=100,b=10;function f22464(){for(var l=5;((b=a)?!a:!~a&&(b+=a))&&--l>0;);}f2
 1:53 a: <- 5:31 a
 1:55 ! <- 5:35
 1:56 ~ <- 5:35
-1:57 a&&( <- 5:36 a
+1:57 a&& <- 5:36 a
+1:60 ( <- 5:47
 1:61 b+= <- 5:47 b
 1:64 a))&& <- 5:52 a
 1:69 -- <- 5:58
 1:71 l> <- 5:60 brake146670
-1:73 0;) <- 5:74
-1:76 ;} <- 5:77
+1:73 0;);} <- 5:74
 1:78 f22464(), <- 8:8 f22464
 1:87 console.log( <- 9:8 console
 1:99 a, <- 9:20 a
 1:101 b); <- 9:23 b
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+        var a = 100, b = 10;
+        function f22464() {
+            var brake146670 = 5;
+            while (((b = a) ? !a : ~a ? null : b += a) && --brake146670 > 0) {
+            }
+        }
+        f22464();
+        console.log(a, b);
+
 ```

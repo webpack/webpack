@@ -57,9 +57,7 @@ function f(){var x=g();var y=h();a(x,y);b(x);return y}
 ```
 function f() {
   var r = g(), n = h();
-  return a(r, n),
-  b(r),
-  n;
+  return a(r, n), b(r), n;
 }
 ```
 

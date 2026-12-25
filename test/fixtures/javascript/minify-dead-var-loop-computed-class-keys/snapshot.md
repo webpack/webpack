@@ -152,7 +152,7 @@ var seen=[],key={toString(){seen.push("static");return"prototype"}};try{for(var 
 ## prints {"ecma":2020,"module":false,"compress":{},"mangle":false,"mode":"minify"}: code
 
 ```
-var seen=[],key={toString:()=>(seen.push(`static`),`prototype`)};try{var se=[class{static[key](){}}],a}catch(error){seen.push(error.name)}var other={toString:()=>(seen.push(`instance`),`method`)},si=[class{[other](){}}],b;console.log(seen.join(`|`));
+var seen=[],key={toString:()=>(seen.push(`static`),`prototype`)},b;try{var se=[class{static[key](){}}],a}catch(error){seen.push(error.name)}var other={toString:()=>(seen.push(`instance`),`method`)},si=[class{[other](){}}];console.log(seen.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code

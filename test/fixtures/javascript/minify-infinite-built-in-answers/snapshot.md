@@ -143,7 +143,13 @@ const a=3;const b=Math.max();console.log(Math.max(),Math.min(),Math.ceil(Infinit
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-const a=3,b=-1/0;console.log(-1/0,1/0,1/0,1/0),console.log(a/(-1/0),1/0,1/0,"number"),console.log("Infinity","-Infinity",0),console.log(b,a/b,-1/0 in{"-Infinity":1});
+const a=3,b=-1/0;console.log(-1/0,1/0,1/0,1/0),console.log(-0,1/0,1/0,"number"),console.log("Infinity","-Infinity",0),console.log(b,a/b,-1/0 in{"-Infinity":1});
+```
+
+## prints {"mode":"minify","compress":{"keep_infinity":true},"mangle":false}: code
+
+```
+const a=3,b=Math.max();console.log(Math.max(),Math.min(),Math.ceil(Infinity),Math.abs(-1/0)),console.log(a/Math.max(),a**Math.min(),-Math.max(),typeof Math.min()),console.log(Math.min().toFixed(),Math.max().toFixed(),a/Math.min()),console.log(b,a/b,Math.max()in{"-Infinity":1});
 ```
 
 ## prints {"mode":"copy"}: code
@@ -156,10 +162,4 @@ console.log(a / Math.max(), a ** Math.min(), -Math.max(), typeof Math.min());
 console.log(Math.min().toFixed(), (0 || Math.max()).toFixed(), a / (0 || Math.min()));
 console.log(b, a / b, Math.max() in { "-Infinity": 1 });
 
-```
-
-## prints {"mode":"minify","compress":{"keep_infinity":true},"mangle":false}: code
-
-```
-const a=3,b=Math.max();console.log(Math.max(),Math.min(),Math.ceil(Infinity),Math.abs(-Infinity)),console.log(a/Math.max(),a**Math.min(),-Math.max(),typeof Math.min()),console.log(Math.min().toFixed(),Math.max().toFixed(),a/Math.min()),console.log(b,a/b,Math.max()in{"-Infinity":1});
 ```

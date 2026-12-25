@@ -43,13 +43,13 @@ f(()=>{a();if(t)return 1;return 2});
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(()=>(a(),t?1:2));
+f(()=>(a(),!t+1));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-f(()=>(a(),t?1:2));
+f(()=>(a(),!t+1));
 ```
 
 ## prints {"mode":"copy"}: code

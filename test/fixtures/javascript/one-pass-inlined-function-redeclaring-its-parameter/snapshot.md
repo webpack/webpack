@@ -82,11 +82,11 @@ throws: Binding arguments in strict mode (8:7)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=100;function outer(){var a=void 0;0<<(-1<<(0)[1])}var w=outer();console.log(a);
+var a=100;function outer(){var a=void 0}var w=outer();console.log(a);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var a=100;function outer(){var n=void 0;0<<(-1<<(0)[1])}var w=outer();console.log(a);
+var a=100;function outer(){var n=void 0}var w=outer();console.log(a);
 ```

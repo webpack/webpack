@@ -170,7 +170,7 @@ x = (a ? !0 : !1) ? 1 : 2;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x&&y(),(x||y)&&y(),x&&y(),x&&y(),a,a,x=!!a||b,x=y&&!!a,x=(!a).b,x=a<b&&c,x=!!a+1,a+b&&c(),x=(!a)**2,x=a?1:2;
+x&&y(),(x||y)&&y(),x&&y(),x&&y(),a,a,x=!!a||b,x=y&&!!a,x=(!a).b,x=a<b&&c,x=!!a+1,a+b&&c(),x=(!a)**2,x=!a+1;
 ```
 
 ## prints {"mode":"copy"}: code

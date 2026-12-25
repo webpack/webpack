@@ -2,13 +2,9 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "second pass",
-		"contains": "(o||r)||n.push(\"grouped\")",
-		"presets": ["default"],
-		"why": "known gap: a guard negating a `||` keeps `!(t)||e` in an unread body, as `&&` would need the parentheses; a second pass prints the negation as `!o&&!r`"
 	}
 ]

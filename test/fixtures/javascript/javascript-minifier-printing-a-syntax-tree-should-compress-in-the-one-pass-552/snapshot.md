@@ -68,7 +68,7 @@ function g(a){(a,function(){h(this)})(),x=(a,function(){})(),new(a,function(){})
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function g(a){(function(){h(this)})(),x=function(){}(),new function(){}(1),new class{}}
+function g(a){!function(){h(this)}(),x=void 0}
 ```
 
 ## prints {"mode":"copy"}: code

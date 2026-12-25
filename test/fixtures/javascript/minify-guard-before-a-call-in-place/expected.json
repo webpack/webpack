@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "if(n)o(1);else o(2),t&&o(3)",
+		"presets": [
+			"default"
+		],
+		"why": "The body standing in its call's place is expressions only once its `if` prints as `&&`, which a second parse alone sees."
+	}
+]

@@ -184,7 +184,7 @@ console.log({a:g(),c:h()}.b),Object.defineProperty(Object.prototype,"b",{configu
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-console.log({a:g(),c:h()}.b),Object.defineProperty(Object.prototype,"b",{configurable:!0,get:function(){return console.log("getter"),2}}),x,void{a:g()}.b,delete Object.prototype.b;try{({a:g()}).b()}catch(e){console.log(e.name)}try{({a:g()}).b`tag`}catch(e){console.log(e.name)}console.log(delete{a:g()}.b);
+console.log({a:g(),c:h()}.b),Object.defineProperty(Object.prototype,"b",{configurable:!0,get:function(){return console.log("getter"),2}}),x,{a:g()}.b,delete Object.prototype.b;try{({a:g()}).b()}catch(e){console.log(e.name)}try{({a:g()}).b`tag`}catch(e){console.log(e.name)}console.log(delete{a:g()}.b);
 ```
 
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":false,"sourceType":"script"}: code
@@ -208,7 +208,7 @@ console.log({a:g(),c:h()}.b),Object.defineProperty(Object.prototype,"b",{configu
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
-console.log({a:g(),c:h()}.b),Object.defineProperty(Object.prototype,"b",{configurable:!0,get:function(){return console.log("getter"),2}}),x,void{a:g()}.b,delete Object.prototype.b;try{({a:g()}).b()}catch(e){console.log(e.name)}try{({a:g()}).b`tag`}catch(e){console.log(e.name)}console.log(delete{a:g()}.b);
+console.log({a:g(),c:h()}.b),Object.defineProperty(Object.prototype,"b",{configurable:!0,get:function(){return console.log("getter"),2}}),x,{a:g()}.b,delete Object.prototype.b;try{({a:g()}).b()}catch(e){console.log(e.name)}try{({a:g()}).b`tag`}catch(e){console.log(e.name)}console.log(delete{a:g()}.b);
 ```
 
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":true,"sourceType":"module"}: code

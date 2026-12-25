@@ -140,13 +140,13 @@ var log=[];function note(value){log.push(value)}function picked(){var made=()=>1
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(e){log.push(e)}function picked(){(note("picked"),()=>1)?note("yes"):note("no")}function joined(){(note("joined"),()=>1)&&note("and")}function tested(e){note((()=>e)?"test":"else")}picked(),joined(),tested(1),console.log(log.join());
+var log=[];function note(e){log.push(e)}function picked(){note("picked"),note("yes")}function joined(){note("joined"),note("and")}function tested(e){note("test")}picked(),joined(),tested(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function note(value){log.push(value)}(note("picked"),()=>1)?note("yes"):note("no");(note("joined"),()=>1)&&note("and"),note((()=>1)?"test":"else"),console.log(log.join());
+var log=[];function note(value){log.push(value)}note("picked"),note("yes"),note("joined"),note("and"),note("test"),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

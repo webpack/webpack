@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the mangler counts source characters before compression; the shortened output ranks them differently on the next pass"
-	},
-	{
-		"relation": "second pass",
-		"contains": "(e>=0?7:8)",
-		"presets": [
-			"default"
-		],
-		"why": "Known gap: the alias of the called parameter prints as that parameter only after the conditional around its two calls was settled, so a second pass joins the calls."
 	}
 ]

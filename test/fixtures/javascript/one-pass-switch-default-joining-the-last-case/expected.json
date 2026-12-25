@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{e(\"c\");console.log(\"nested\",s)}else console.log(\"not nested",
+		"contains": "if(o)e(\"c\"),console.log(\"nested\",s);else console.log(\"not ne",
 		"presets": [
 			"default"
 		],

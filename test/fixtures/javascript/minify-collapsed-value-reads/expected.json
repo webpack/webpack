@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "return o&&2?",
+		"contains": ",o=e.value;return o?\"flag\":l}function l(){e.push(\"made\");ret",
 		"presets": [
 			"default"
 		],

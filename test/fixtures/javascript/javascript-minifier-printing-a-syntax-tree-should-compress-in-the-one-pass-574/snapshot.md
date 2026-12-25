@@ -165,7 +165,7 @@ function f(){return void foo()}function g(){b;return a,void 0}function h(){if(x)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(){foo()}function g(){b,a}function h(){if(x)return void g();k()}function i(){g()}function j(){({a:g()}.a)}function k(){x?g():h()}function l(){g()}f=()=>void g(),f=()=>(h(),void g());class C{m(){g()}}
+function f(){foo()}function g(){b,a}function h(){if(x)return void g();k()}function i(){g()}function j(){g()}function k(){x?g():h()}function l(){g()}f=()=>void g(),f=()=>(h(),void g());class C{m(){g()}}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -121,14 +121,14 @@ g(r, t, n, c);
 function f(a){return[a]}function r(x){if(x)return f(1);else return f(2)}function t(x){if(x){throw f(1)}else{throw f(2)}}function n(x){if(!x)return new f(1);else return new f(2)}function c(x,y){if(x)return 0;else if(y)return f(1,y);else return f(2,y)}g(r,t,n,c);
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a){return[a]}function r(x){return f(!x+1)}function t(x){throw f(!x+1)}function n(x){return new f(x?2:1)}function c(x,y){return x?0:f(!y+1)}g(r,t,n,c);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(a){return[a]}function r(x){if(x)return f(1);else return f(2)}function t(x){if(x){throw f(1)}else{throw f(2)}}function n(x){if(!x)return new f(1);else return new f(2)}function c(x,y){if(x)return 0;else if(y)return f(1,y);else return f(2,y)}g(r,t,n,c);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(a){return[a]}function r(x){return f(x?1:2)}function t(x){throw f(x?1:2)}function n(x){return new f(x?2:1)}function c(x,y){return x?0:f(y?1:2)}g(r,t,n,c);
 ```

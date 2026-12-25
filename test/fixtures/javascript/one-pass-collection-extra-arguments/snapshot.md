@@ -140,13 +140,13 @@ var log=[];new Set(void log.push("set first"),log.push("set extra"));new Map(nul
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code
 
 ```
-var log=[];log.push(`set first`),log.push(`set extra`),log.push(`map extra`),log.push(`weak map extra`),log.push(`weak set extra`);try{new Set(log.push(`iterated`))}catch(error){log.push(error.name)}new Set(null,log.push(`spread`));var kept=new Map(void log.push(`kept`),log.push(`kept extra`));console.log(log,kept.size);
+var log=[];log.push(`set first`),log.push(`set extra`),log.push(`map extra`),log.push(`weak map extra`),log.push(`weak set extra`);try{new Set(log.push(`iterated`))}catch(error){log.push(error.name)}log.push(`spread`);var kept=new Map(void log.push(`kept`),log.push(`kept extra`));console.log(log,kept.size);
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];log.push(`set first`),log.push(`set extra`),log.push(`map extra`),log.push(`weak map extra`),log.push(`weak set extra`);try{new Set(log.push(`iterated`))}catch(e){log.push(e.name)}new Set(null,log.push(`spread`)),console.log(log,new Map(void log.push(`kept`),log.push(`kept extra`)).size);
+var log=[];log.push(`set first`),log.push(`set extra`),log.push(`map extra`),log.push(`weak map extra`),log.push(`weak set extra`);try{new Set(log.push(`iterated`))}catch(e){log.push(e.name)}log.push(`spread`),console.log(log,new Map(void log.push(`kept`),log.push(`kept extra`)).size);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

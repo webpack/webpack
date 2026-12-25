@@ -70,7 +70,7 @@ var x=1,y;console.log(""+(x+="foo"),(y="a")+"",x);console.log(""+(x+="b")?1:2,1+
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=1,y;console.log(x+="foo",y="a",x),console.log((x+="b")?1:2,1+(""+(x+="c")),x);
+var x=1,y;console.log(x+="foo",y="a",x),console.log((x+="b")?1:2,1+(x+="c"),x);
 ```
 
 ## prints {"mode":"copy"}: code

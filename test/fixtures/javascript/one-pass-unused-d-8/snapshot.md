@@ -106,7 +106,7 @@ z = (1 ? class {} : 2).w;
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-({}).foo=2,x={}.foo,v=function(){return this}(),f(()=>({})),f(()=>(1?{}:1).x),y=1,{}.foo=2,z=class{}.w;
+({}).foo=2,x={}.foo,v=function(){return this}(),f(()=>({})),f(()=>({}.x)),y=1,{}.foo=2,z=class{}.w;
 ```
 
 ## prints {"mode":"copy"}: code

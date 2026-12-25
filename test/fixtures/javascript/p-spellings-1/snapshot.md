@@ -107,7 +107,7 @@ var x=3;var epsilon=Number.EPSILON,max=Number.MAX_SAFE_INTEGER,min=Number.MIN_SA
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
-var x=3,epsilon=2**-52,max=2**53-1,min=-(2**53-1),tiny=5e-324;console.log(epsilon,max,min,tiny,x-(2**53-1),x*(2**-52)),console.log(-(2**-52),(2**-52).toFixed(2),x<2**53-1);
+var x=3,epsilon=2**-52,max=2**53-1,min=-(2**53-1),tiny=5e-324;console.log(epsilon,max,min,tiny,x-(2**53-1),x*2**-52),console.log(-(2**-52),(2**-52).toFixed(2),x<2**53-1);
 ```
 
 ## prints {"mode":"minify","compress":{},"ecma":2015,"mangle":false}: code

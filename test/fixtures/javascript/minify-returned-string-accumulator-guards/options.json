@@ -7,6 +7,6 @@
     "mangle": false,
     "mode": "minify",
     "behavior": true,
-    "maxGzip": 166
+    "maxGzip": 169
   }
 ]

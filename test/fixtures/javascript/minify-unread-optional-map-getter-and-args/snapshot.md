@@ -61,19 +61,6 @@ function foo(){let temporary;return(temporary=receiver.getter)==null?void 0:temp
 function foo(){return(0,receiver.getter)?.(firstArg(),secondArg())}foo();
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function foo() {
-  let temporary;
-  return (temporary = receiver.getter) == null
-    ? void 0
-    : temporary(firstArg(), secondArg());
-}
-foo();
-
-```
-
 ## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false,"map":true}: code
 
 ```
@@ -86,10 +73,22 @@ function foo(){return(0,receiver.getter)?.(firstArg(),secondArg())}foo();
 1:0 function  <- 1:0
 1:9 foo(){ <- 1:9 foo
 1:15 return <- 3:2
-1:21 (0, <- 3:9
-1:24 receiver.getter)?. <- 3:22 receiver
-1:42 ( <- 5:6
+1:21 (0, <- 3:10
+1:24 receiver.getter)?.( <- 3:22 receiver
 1:43 firstArg(), <- 5:16 firstArg
 1:54 secondArg())} <- 5:28 secondArg
 1:67 foo(); <- 7:0 foo
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+  let temporary;
+  return (temporary = receiver.getter) == null
+    ? void 0
+    : temporary(firstArg(), secondArg());
+}
+foo();
+
 ```

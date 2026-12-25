@@ -49,7 +49,7 @@ function foo(){a=b;if(a)throw a;if(b)c=b;throw c}
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-function foo(){throw a=b,a?a:(b?c=b:0,c)}
+function foo(){a=b;throw a?a:(b?c=b:0,c)}
 ```
 
 ## prints {"mode":"copy"}: code

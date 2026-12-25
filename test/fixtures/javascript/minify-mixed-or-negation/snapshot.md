@@ -56,7 +56,7 @@ if(!(foo instanceof Var)||open){arg0=null}else if(que||!(foo&&bar)){if(baz())arg
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-if(!(foo instanceof Var)||open||(que||!(foo&&bar))&&baz())arg0=null;
+foo instanceof Var&&!open&&(!que&&foo&&bar||!baz())||(arg0=null);
 ```
 
 ## prints {"mode":"copy"}: code

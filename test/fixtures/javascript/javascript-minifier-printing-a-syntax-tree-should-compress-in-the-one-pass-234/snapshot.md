@@ -203,7 +203,7 @@ f(!(a==b||c==d));f(!(a&&b));f(!(a==b||g(c)));f(!(x&&!(a||b)));x=!(a==b||c==d)&&e
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(f(a!=b&&c!=d),f(!a||!b),f(a!=b&&!g(c)),f(!(x&&!a&&!b)),x=a!=b&&c!=d&&e,x=(a!=b||c!=d)&&e,x=a!=b||c!=d||e,x=e??(a!=b&&c!=d),x=-(a!=b&&c!=d),x=a==b||c==d?2:1,x=a||b?d:c,f(!(!a||b));x||y;)g();for(;!a&&!b;)g();if(a!=b&&c!=d)throw x;
+for(f(a!=b&&c!=d),f(!a||!b),f(a!=b&&!g(c)),f(!(x&&!a&&!b)),x=a!=b&&c!=d&&e,x=(a!=b||c!=d)&&e,x=a!=b||c!=d||e,x=e??!(a==b||c==d),x=-(a!=b&&c!=d),x=a!=b&&c!=d?1:2,x=a||b?d:c,f(!(!a||b));x||y;)g();for(;!a&&!b;)g();if(a!=b&&c!=d)throw x;
 ```
 
 ## prints {"mode":"copy"}: code

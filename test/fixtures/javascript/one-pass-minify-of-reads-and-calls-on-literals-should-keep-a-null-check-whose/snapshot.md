@@ -94,14 +94,14 @@ function k(x) {
 function f(x){return(x!=null?x.m:void 0)()}function g(x){return delete(x!=null?x.m:void 0)}function h(x){return(x!=null?x.m:void 0)``}function k(x){return x!=null?x.m:void 0}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(x){return(x!=null?x.m:void 0)()}function g(x){return!0}function h(x){return(x!=null?x.m:void 0)``}function k(x){return x?.m}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(x){return(x!=null?x.m:void 0)()}function g(x){return delete(x!=null?x.m:void 0)}function h(x){return(x!=null?x.m:void 0)``}function k(x){return x!=null?x.m:void 0}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
-
-```
-function f(x){return(x!=null?x.m:void 0)()}function g(x){return x!=null&&x.m,!0}function h(x){return(x!=null?x.m:void 0)``}function k(x){return x?.m}
 ```

@@ -61,7 +61,7 @@ function identity(value){return value}let count=0;function invoke(){count+=1}ide
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-let count=0;(function(){count+=1})();console.log(count);
+let count=0;!function(){count+=1}(),console.log(count);
 ```
 
 ## prints {"mode":"copy"}: code

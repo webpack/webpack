@@ -110,7 +110,7 @@ if(t)-(a(),b);else c();if(t)(function(){a();b()})();else c();if(t)x()&&0?a():b()
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-for(t?-(a(),b):c(),t?(a(),b()):c(),t?(x(),b()):c(),t?!a()||!b():c();;)t()?(a(),b()):c();
+for(t?-(a(),b):c(),t?(a(),b()):c(),t?(x(),b()):c(),t?a()&&b():c();;)t()?(a(),b()):c();
 ```
 
 ## prints {"mode":"copy"}: code

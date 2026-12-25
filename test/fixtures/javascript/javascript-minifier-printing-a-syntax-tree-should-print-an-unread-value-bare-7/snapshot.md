@@ -77,7 +77,7 @@ x(), (1, c()) ? 1 : 2, y();
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-foo(),a=b(),x(),c(),y(),d(),{}.e();
+foo(),a=b(),x(),c(),y(),d()?1:2,{}.e();
 ```
 
 ## prints {"mode":"copy"}: code

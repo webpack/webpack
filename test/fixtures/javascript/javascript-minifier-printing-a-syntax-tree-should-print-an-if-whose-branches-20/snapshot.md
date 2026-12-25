@@ -43,7 +43,7 @@ function f(v){if(v)({}).a();else({}).a()}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(v){v?{}.a():{}.a()}
+function f(v){({}).a()}
 ```
 
 ## prints {"mode":"copy"}: code

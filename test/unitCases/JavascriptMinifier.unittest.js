@@ -186,6 +186,15 @@ describe("a print after another", () => {
 		}
 	});
 
+	it("should forget the nodes a tree edit added", () => {
+		const options = { compress: {}, mangle: false };
+		const source = js("minify-if-switch-test-as-conditional");
+		const edited = js("minify-loop-exit-as-its-test").repeat(400);
+		const processor = new JavascriptMinifier();
+		minify(edited, options, processor);
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
 	it("should reset what it found between programs that place it alike", () => {
 		const directory = path.join(__dirname, "../fixtures/javascript");
 		/** @type {[string[], JavascriptProcessOptions[]][]} */

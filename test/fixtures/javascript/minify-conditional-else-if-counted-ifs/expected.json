@@ -1,14 +1,6 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "().isValid())}._locale)",
-		"presets": [
-			"default"
-		],
-		"why": "known bug, as on the base branch: the one pass leaves parentheses around a call it moved into a sequence, which printing again drops"
-	},
-	{
-		"relation": "idempotence",
 		"contains": "a){if(!isArray(a))for(e(),l=isoDates",
 		"presets": [
 			"default"

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(r){r.error;return!r.pastDelay,null}",
+		"contains": "function(r){return r.error,r.pastDelay,null}(o),function(e){",
 		"presets": [
 			"default"
 		],

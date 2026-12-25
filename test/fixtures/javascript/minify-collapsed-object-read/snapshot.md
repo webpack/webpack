@@ -153,13 +153,13 @@ function plain(){const settings={size:42};const size=settings.size;return[size,s
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plain(){return[42,42]}function optional(){return[42,42]}function nested(){return[2,2]}function nullish(){let value=void 0;return[value,value]}console.log(plain(),optional(),nested(),nullish());
+function plain(){return[42,42]}function optional(){return[42,42]}function nested(){return[2,2]}function nullish(){let value;return[value,value]}console.log(plain(),optional(),nested(),nullish());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function plain(){return[42,42]}function optional(){return[42,42]}function nested(){return[2,2]}function nullish(){let value=void 0;return[value,value]}console.log(plain(),optional(),nested(),nullish());
+function plain(){return[42,42]}function optional(){return[42,42]}function nested(){return[2,2]}function nullish(){let value;return[value,value]}console.log(plain(),optional(),nested(),nullish());
 ```
 
 ## prints {"mode":"copy"}: code

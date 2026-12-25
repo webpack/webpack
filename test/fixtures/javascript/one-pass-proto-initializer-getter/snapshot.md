@@ -177,13 +177,13 @@ var hits=0;({__proto__:{get x(){hits++;return 1}}})?.x;({__proto__:{get y(){hits
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var hits=0;({__proto__:{get x(){return hits++,1}}}).x;({__proto__:{get y(){return hits++,1}}}).y;({__proto__:{get z(){return hits++,1}}}).z;try{({__proto__:{get t(){throw Error("thrown")}}}).t}catch(e){console.log(e.message)}console.log(hits);
+var hits=0;({__proto__:{get x(){return hits++,1}}}).x,{__proto__:{get y(){return hits++,1}}}.y,{__proto__:{get z(){return hits++,1}}}.z;try{({__proto__:{get t(){throw Error("thrown")}}}).t}catch(e){console.log(e.message)}console.log(hits);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var hits=0;({__proto__:{get x(){return hits++,1}}}).x;({__proto__:{get y(){return hits++,1}}}).y;({__proto__:{get z(){return hits++,1}}}).z;try{({__proto__:{get t(){throw Error("thrown")}}}).t}catch(e){console.log(e.message)}console.log(hits);
+var hits=0;({__proto__:{get x(){return hits++,1}}}).x,{__proto__:{get y(){return hits++,1}}}.y,{__proto__:{get z(){return hits++,1}}}.z;try{({__proto__:{get t(){throw Error("thrown")}}}).t}catch(e){console.log(e.message)}console.log(hits);
 ```
 
 ## prints {"mode":"copy"}: code

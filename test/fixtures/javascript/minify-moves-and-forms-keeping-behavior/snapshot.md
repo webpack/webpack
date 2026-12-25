@@ -226,13 +226,13 @@ var log=[];function early(x){{let x=1;later()}var made=function(){};function lat
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function early(x){later();var made=function(){};function later(){log.push(x,typeof made)}}function cycles(){return 1}function aliased(value){let copy=value;return arguments[0]=2,copy}var target={};function tested(make,use){(target.y=make())&&use()}early(5),log.push(cycles(),aliased(1)),tested(()=>1,()=>log.push("used")),log.push(target.y,typeof new function(){return 1}),console.log(log.join());
+var log=[];function early(x){later();var made=function(){};function later(){log.push(x,typeof made)}}function cycles(){return 1}function aliased(value){let copy=value;return arguments[0]=2,copy}var target={};function tested(make,use){if(target.y=make())use()}early(5),log.push(cycles(),aliased(1)),tested(()=>1,()=>log.push("used")),log.push(target.y,typeof new function(){return 1}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function early(x){later();var made=function(){};function later(){log.push(x,typeof made)}}function cycles(){return 1}function aliased(value){let copy=value;return arguments[0]=2,copy}var target={};function tested(make,use){(target.y=make())&&use()}early(5),log.push(cycles(),aliased(1)),tested(()=>1,()=>log.push(`used`)),log.push(target.y,typeof new function(){return 1}),console.log(log.join());
+var log=[];function early(x){later();var made=function(){};function later(){log.push(x,typeof made)}}function cycles(){return 1}function aliased(value){let copy=value;return arguments[0]=2,copy}var target={};function tested(make,use){if(target.y=make())use()}early(5),log.push(cycles(),aliased(1)),tested(()=>1,()=>log.push(`used`)),log.push(target.y,typeof new function(){return 1}),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

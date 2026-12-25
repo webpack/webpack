@@ -6101,7 +6101,8 @@ b`,x=`a
 b`,y=`c
 d`,z=`e
 f`,t`g\nh`,w=`		
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x="t\nu";
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t
+u`;
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
@@ -7120,7 +7121,8 @@ b`,x=`a
 b`,y=`c
 d`,z=`e
 f`,t`g\nh`,w=`		
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t\nu`;
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t
+u`;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
@@ -8129,7 +8131,8 @@ b`,x=`a
 b`,y=`c
 d`,z=`e
 f`,t`g\nh`,w=`		
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t\nu`;
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii`,import("j\nk"),u.v=1;import"l\nm"with{type:"n\no"};x=`t
+u`;
 ```
 
 ## prints {"mode":"copy"}: code

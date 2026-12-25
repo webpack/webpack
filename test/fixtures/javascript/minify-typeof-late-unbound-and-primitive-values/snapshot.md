@@ -144,22 +144,26 @@ Program[0,318] sourceType="module"
 1:34 return <- 1:60
 1:40 [ <- 1:67
 1:41 typeof  <- 1:68
-1:48 value>`u`, <- 1:75 value
+1:48 value> <- 1:75 value
+1:54 `u`, <- 1:68
 1:58 typeof  <- 1:93
-1:65 value<`u`]} <- 1:100 value
+1:65 value< <- 1:100 value
+1:71 `u`]} <- 1:93
 1:76 console.log( <- 1:119 console
 1:88 check( <- 1:131 check
-1:94 void 0), <- 1:137 undefined
+1:94 void 0), <- 1:137
 1:102 check( <- 1:148 check
 1:108 {})), <- 1:154
 1:113 console.log( <- 1:159 console
 1:125 typeof  <- 1:171
-1:132 R600_MISSING>`u`, <- 1:178 R600_MISSING
+1:132 R600_MISSING> <- 1:178 R600_MISSING
+1:145 `u`, <- 1:171
 1:149 typeof  <- 1:203
-1:156 R600_MISSING<`u`, <- 1:210 R600_MISSING
+1:156 R600_MISSING< <- 1:210 R600_MISSING
+1:169 `u`, <- 1:203
 1:173 JSON.stringify( <- 1:235 JSON
 1:188 [ <- 1:250
-1:189 void 0, <- 1:251 undefined
+1:189 void 0, <- 1:251
 1:196 null, <- 1:261
 1:201 0, <- 1:266
 1:203 ``, <- 1:268

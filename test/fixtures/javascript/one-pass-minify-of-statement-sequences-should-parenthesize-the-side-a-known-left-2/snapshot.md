@@ -41,7 +41,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-(function(){}).call();({}).y();
+(function(){}).call(),{}.y();
 ```
 
 ## prints {"mode":"copy"}: code

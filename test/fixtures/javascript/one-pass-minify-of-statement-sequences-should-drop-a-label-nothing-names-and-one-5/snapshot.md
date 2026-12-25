@@ -55,7 +55,7 @@ L:for(var i=0;i<3;i++)switch(i){case 1:break L;default:console.log(i)}
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-i:for(var i=0;i<3;i++){if(i===1)break i;console.log(i)}
+for(var i=0;i<3;i++){if(i===1)break;console.log(i)}
 ```
 
 ## prints {"mode":"copy"}: code

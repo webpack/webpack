@@ -45,7 +45,7 @@ function f(v){if(v)(class{}).a();else(class{}).a()}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(v){v?class{}.a():class{}.a()}
+function f(v){(class{}).a()}
 ```
 
 ## prints {"mode":"copy"}: code

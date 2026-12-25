@@ -102,7 +102,7 @@ function f(a){var a=1;return arguments[0]}function g(){var b=1;var b=2}function 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":{"regexp":"keep"}}}: code
 
 ```
-function f(n){n=1;return arguments[0]}function g(){}function e(){var x=1;eval("x")}function w(){}function l(){-b}
+function f(n){return n=1,arguments[0]}function g(){}function e(){var x=1;eval("x")}function w(){}function l(){-b}
 ```
 
 ## prints {"mode":"copy"}: code

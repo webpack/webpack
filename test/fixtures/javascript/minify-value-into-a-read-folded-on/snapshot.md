@@ -160,7 +160,7 @@ var log=[];function called(){const made=new class{start(){return()=>log.push(typ
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];let proto={get read(){return log.push("read")}};log.first,{__proto__:proto}.read;(new class{start(){return()=>log.push(typeof this)}}).start()();var square=6;log.push(square+7),console.log("object",log.join());
+var log=[];let proto={get read(){return log.push("read")}};log.first,{__proto__:proto}.read,(new class{start(){return()=>log.push(typeof this)}}).start()();var square=6;log.push(square+7),console.log("object",log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

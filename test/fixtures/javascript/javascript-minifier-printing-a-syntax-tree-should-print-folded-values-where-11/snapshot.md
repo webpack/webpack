@@ -44,7 +44,7 @@ export function g(){(function(){return c?1:2})()}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export function g(){c?1:2}
+export function g(){c}
 ```
 
 ## prints {"mode":"copy"}: code

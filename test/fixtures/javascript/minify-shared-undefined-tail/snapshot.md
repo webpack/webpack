@@ -215,7 +215,7 @@ function shared(){return console.log("test")?void 5:void 5}function effects(flag
 ## prints {"compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true},"mangle":false,"mode":"minify"}: code
 
 ```
-function shared(){console.log("test")}function effects(flag){flag?console.log("left"):console.log("right")}function nested(flag){if(flag)return console.log("nested"),void 5;console.log("after")}function protectedReturn(flag){try{return flag?void console.log("try"):void 5}finally{console.log("finally")}}function mixed(flag){return flag?void 5:5}async function*awaited(flag){return flag?void console.log("awaited"):void 5}console.log(shared(),effects(!0),effects(!1));console.log(nested(!0),nested(!1));console.log(protectedReturn(!0),protectedReturn(!1));console.log(mixed(!0),mixed(!1));
+function shared(){console.log("test")}function effects(flag){console.log(flag?"left":"right")}function nested(flag){if(flag)return console.log("nested"),void 5;console.log("after")}function protectedReturn(flag){try{return flag?void console.log("try"):void 5}finally{console.log("finally")}}function mixed(flag){return flag?void 5:5}async function*awaited(flag){return flag?void console.log("awaited"):void 5}console.log(shared(),effects(!0),effects(!1));console.log(nested(!0),nested(!1));console.log(protectedReturn(!0),protectedReturn(!1));console.log(mixed(!0),mixed(!1));
 ```
 
 ## prints {"mode":"copy"}: code

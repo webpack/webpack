@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "a=e=>({self:()=>e,value:e});l(\"before\")",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the function moves to its one read only in a second pass, once the first has folded the empty `if`"
+	}
+]

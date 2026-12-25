@@ -78,7 +78,7 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-(class{#s;static{#s in 1}});(class{#c;static{#c in o}});
+(class{#s;static{#s in 1}}),class{#c;static{#c in o}};
 ```
 
 ## prints {"mode":"copy"}: code

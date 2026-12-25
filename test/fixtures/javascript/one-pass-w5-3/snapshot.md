@@ -210,5 +210,5 @@ console.log(picked(), broken(), hoisting(), labeled(1), labeled(0));
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const mode="production";function picked(){for(let item of[1])console.log(item);console.log("production");return"expected"}function broken(){console.log("broken");return"after"}function hoisting(){return later;var later=1}function labeled(flag){label:{if(flag)break label;return"labeled"}return"rest"}console.log(picked(),broken(),hoisting(),labeled(1),labeled(0));
+const mode="production";function picked(){for(let item of[1])console.log(item);console.log("production");return"expected"}function broken(){console.log("broken");return"after"}function hoisting(){return later;var later=1}function labeled(flag){if(!flag)return"labeled";return"rest"}console.log(picked(),broken(),hoisting(),labeled(1),labeled(0));
 ```

@@ -139,7 +139,7 @@ function f(a,b,c,x){a?b(a):b(c);a?b(c):b(a);a?b(a):b(c=1);if(a)b(a);else b(c);a?
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(a,b,c,x){return b(a||c),b(a&&c),b(a?a:c=1),b(a||c),x=a||c,x=a&&c,x=a||c(),x=a?a:c?1:2,x.y=a||c,x}
+function f(a,b,c,x){return b(a||c),b(a&&c),b(a?a:c=1),b(a||c),x=a||c,x=a&&c,x=a||c(),x=a||!c+1,x.y=a||c,x}
 ```
 
 ## prints {"mode":"copy"}: code

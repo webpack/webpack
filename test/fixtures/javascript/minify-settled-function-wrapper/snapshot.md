@@ -185,7 +185,7 @@ var events=[];Function.prototype.toString=function(){events.push(typeof this);re
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"format":{"webkit":true,"wrapIife":true,"wrapFuncArgs":true}}: code
 
 ```
-var events=[];Function.prototype.toString=function(){events.push(typeof this);return`function`};var a=1;a++;(function(){}).toString();console.log(a);var c=0;c+=1;(function(){c=1+c}).toString();console.log(c,events.join(`|`));function unknown(flag){(flag||function(){}).toString()}unknown(0),a++;
+var events=[];Function.prototype.toString=function(){events.push(typeof this);return`function`};var a=1;a++,(function(){}).toString(),console.log(a);var c=0;c+=1,(function(){c=1+c}).toString(),console.log(c,events.join(`|`));function unknown(flag){(flag||function(){}).toString()}unknown(0),a++;
 /*! lead */(function(){/*! body */}||a).toString();
 /*! edge */console.log(a);
 ```

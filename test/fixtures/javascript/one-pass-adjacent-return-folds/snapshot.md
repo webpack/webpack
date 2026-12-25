@@ -431,7 +431,7 @@ if(other)return callback(2);return callback(3)}function commentsElse(test,callba
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
 
 ```
-"use strict";function choose(test,callback,first,second){return test?callback(first):callback(second)}function shared(test,effect){return test?this:(effect(),this)}function chain(test,other,effect,alternate){return test||other?effect():alternate()}function elseShared(test,effect){return test?this:(effect(),this)}function comments(test,other,callback){if(test){
+"use strict";function choose(test,callback,first,second){return callback(test?first:second)}function shared(test,effect){return test||effect(),this}function chain(test,other,effect,alternate){return test||other?effect():alternate()}function elseShared(test,effect){return test||effect(),this}function comments(test,other,callback){if(test){
 /*! @license return choice branch */
 return callback(1)}
 /*! @license return choice middle */

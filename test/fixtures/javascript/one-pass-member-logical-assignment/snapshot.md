@@ -187,13 +187,13 @@ function defaults(options){if(!options.name)options.name="anonymous";if(options.
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2021}: code
 
 ```
-function defaults(options){options.name||=`anonymous`;options.list??=[];options.flag&&=`on`;return options}function cached(cache,key){return cache.store||={key}}var counter={reads:0,get value(){return this.reads++,0},set value(v){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:`x`,list:[1]}),cached(cache,2),accessor());
+function defaults(options){return options.name||=`anonymous`,options.list??=[],options.flag&&=`on`,options}function cached(cache,key){return cache.store||={key}}var counter={reads:0,get value(){return this.reads++,0},set value(v){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:`x`,list:[1]}),cached(cache,2),accessor());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2021}: code
 
 ```
-function defaults(e){e.name||=`anonymous`;e.list??=[];e.flag&&=`on`;return e}function cached(e,a){return e.store||={key:a}}var counter={reads:0,get value(){return this.reads++,0},set value(e){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:`x`,list:[1]}),cached(cache,2),accessor());
+function defaults(e){return e.name||=`anonymous`,e.list??=[],e.flag&&=`on`,e}function cached(e,a){return e.store||={key:a}}var counter={reads:0,get value(){return this.reads++,0},set value(e){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:`x`,list:[1]}),cached(cache,2),accessor());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

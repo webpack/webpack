@@ -202,13 +202,13 @@ var calls=0;function count(){calls++;return 1}while(count()&&0)count();function 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function count(){return calls++,1}count();function declares(){var hoisted;count();return hoisted}function labeled(){return count(),calls}function read(probe){var inner;probe.x;return[1,inner,2]}function branch(c){if(c)for(;count()&&0;)count();else count();return calls}console.log(calls,declares(),labeled(),read({get x(){return calls+=10,1}}),branch(1),branch(0),calls);
+var calls=0;function count(){return calls++,1}count();function declares(){var hoisted;return count(),hoisted}function labeled(){return count(),calls}function read(probe){var inner;probe.x;return[1,inner,2]}function branch(c){if(c)for(;count()&&0;)count();else count();return calls}console.log(calls,declares(),labeled(),read({get x(){return calls+=10,1}}),branch(1),branch(0),calls);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var calls=0;function count(){return calls++,1}count();function branch(e){if(e)for(;count()&&0;)count();else count();return calls}console.log(calls,function(){var e;count();return e}(),function(){return count(),calls}(),function(e){var r;e.x;return[1,r,2]}({get x(){return calls+=10,1}}),branch(1),branch(0),calls);
+var calls=0;function count(){return calls++,1}count();function branch(e){if(e)for(;count()&&0;)count();else count();return calls}console.log(calls,function(){var e;return count(),e}(),(count(),calls),function(e){var r;e.x;return[1,r,2]}({get x(){return calls+=10,1}}),branch(1),branch(0),calls);
 ```
 
 ## prints {"mode":"copy"}: code

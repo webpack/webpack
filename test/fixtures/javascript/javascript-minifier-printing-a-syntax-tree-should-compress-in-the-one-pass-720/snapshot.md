@@ -265,30 +265,14 @@ function a(v){switch(v){case E:{let{data}=v;call(data)}}}function b(v){switch(v)
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(c){if(c===E){let{data:a}=c;call(a)}}function b(c){if(c===E)call(function(){})}function c(c,a){if(c===E)call(c);else a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h();g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break;g()}}function k(c){c===E?g():m()}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function a(v) { switch (v) { case E: { let { data } = v; call(data); } } }
-function b(v) { switch (v) { case E: { function d() {} call(d); } } }
-function c(v, o) { switch (v) { case E: { let d = v; call(d); } break; default: o(); } }
-function d(v) { switch (v) { case E: { call(v); } } }
-function e(v) { switch (v) { case E: { let d = h(); g(d, d); break; } } }
-function f(v) { switch (v) { case E: { g(); h(); break; } } return 1; }
-function i(v) { switch (v) { case E: { break; } } }
-function j(v) { switch (v) { case E: { if (v) break; g(); break; } } }
-function k(v) { switch (v) { case E: { g(); break; } default: m(); } }
-
+function a(c){if(c===E){let{data:a}=c;call(a)}}function b(c){c===E&&call(function(){})}function c(c,a){c===E?call(c):a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h();g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break;g()}}function k(c){c===E?g():m()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false},"format":{"semicolons":false}}: code
 
 ```
 function a(c){if(c===E){let{data:a}=c
-call(a)}}function b(c){if(c===E)call(function(){})}function c(c,a){if(c===E)call(c)
-else a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h()
+call(a)}}function b(c){c===E&&call(function(){})}function c(c,a){c===E?call(c):a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h()
 g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break
 g()}}function k(c){c===E?g():m()}
 ```
@@ -303,12 +287,10 @@ function a(v) {
   }
 }
 function b(v) {
-  if (v === E) 
-  call(function () {});
+  if (v === E) call(function () {});
 }
 function c(v, o) {
-  if (v === E) 
-  call(v); else o();
+  v === E ? call(v) : o();
 }
 function d(v) {
   if (v === E) call(v);
@@ -336,4 +318,19 @@ function j(v) {
 function k(v) {
   v === E ? g() : m();
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(v) { switch (v) { case E: { let { data } = v; call(data); } } }
+function b(v) { switch (v) { case E: { function d() {} call(d); } } }
+function c(v, o) { switch (v) { case E: { let d = v; call(d); } break; default: o(); } }
+function d(v) { switch (v) { case E: { call(v); } } }
+function e(v) { switch (v) { case E: { let d = h(); g(d, d); break; } } }
+function f(v) { switch (v) { case E: { g(); h(); break; } } return 1; }
+function i(v) { switch (v) { case E: { break; } } }
+function j(v) { switch (v) { case E: { if (v) break; g(); break; } } }
+function k(v) { switch (v) { case E: { g(); break; } default: m(); } }
+
 ```

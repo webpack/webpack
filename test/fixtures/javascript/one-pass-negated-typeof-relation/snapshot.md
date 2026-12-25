@@ -113,13 +113,13 @@ function missing(){return!(typeof notDeclaredAnywhere<"u")}function present(){re
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function missing(){return typeof notDeclaredAnywhere>"u"}function present(){return typeof notDeclaredAnywhere<"u"}function spelled(){return typeof notDeclaredAnywhere>"u"}function tested(log){return typeof console>"u"&&log.push("no console"),log}function added(){return 1+!(typeof notDeclaredAnywhere<"u")}console.log(missing(),present(),spelled(),tested([]),added());
+function missing(){return typeof notDeclaredAnywhere>"u"}function present(){return typeof notDeclaredAnywhere<"u"}function spelled(){return typeof notDeclaredAnywhere>"u"}function tested(log){return typeof console<"u"||log.push("no console"),log}function added(){return 1+(typeof notDeclaredAnywhere>"u")}console.log(missing(),present(),spelled(),tested([]),added());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function missing(){return typeof notDeclaredAnywhere>"u"}function present(){return typeof notDeclaredAnywhere<"u"}function spelled(){return typeof notDeclaredAnywhere>"u"}function tested(e){return typeof console>"u"&&e.push("no console"),e}function added(){return 1+!(typeof notDeclaredAnywhere<"u")}console.log(missing(),present(),spelled(),tested([]),added());
+function missing(){return typeof notDeclaredAnywhere>"u"}function present(){return typeof notDeclaredAnywhere<"u"}function spelled(){return typeof notDeclaredAnywhere>"u"}function tested(e){return typeof console<"u"||e.push("no console"),e}function added(){return 1+(typeof notDeclaredAnywhere>"u")}console.log(missing(),present(),spelled(),tested([]),added());
 ```
 
 ## prints {"mode":"copy"}: code

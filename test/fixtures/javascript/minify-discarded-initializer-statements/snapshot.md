@@ -119,21 +119,20 @@ var unused=function(){for(let key in{value:1})console.log("body",key);try{consol
 ## prints {"mode":"minify","compress":{},"mangle":false,"toplevel":true}: code
 
 ```
-for(let key in{value:1})console.log("body",key);try{console.log("try")}catch(error){console.log(error.name)}function folded(value){console.log("first"),console.log("second");return value}console.log("done",folded(1),folded(2));
+for(let key in{value:1})console.log("body",key);try{console.log("try")}catch(error){console.log(error.name)}function folded(value){return console.log("first"),console.log("second"),value}console.log("done",folded(1),folded(2));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-for(let o in{value:1})console.log("body",o);try{console.log("try")}catch(o){console.log(o.name)}function o(o){console.log("first"),console.log("second");return o}console.log("done",o(1),o(2));
+for(let o in{value:1})console.log("body",o);try{console.log("try")}catch(o){console.log(o.name)}function o(o){return console.log("first"),console.log("second"),o}console.log("done",o(1),o(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"toplevel":true,"format":{"semicolons":false}}: code
 
 ```
 for(let o in{value:1})console.log("body",o)
-try{console.log("try")}catch(o){console.log(o.name)}function o(o){console.log("first"),console.log("second")
-return o}console.log("done",o(1),o(2))
+try{console.log("try")}catch(o){console.log(o.name)}function o(o){return console.log("first"),console.log("second"),o}console.log("done",o(1),o(2))
 
 ```
 
@@ -162,5 +161,5 @@ console.log("done", folded(1), folded(2));
 ## prints {"mode":"minify","compress":{},"mangle":true,"toplevel":true}: code
 
 ```
-for(let o in{value:1})console.log("body",o);try{console.log("try")}catch(o){console.log(o.name)}function o(o){console.log("first"),console.log("second");return o}console.log("done",o(1),o(2));
+for(let o in{value:1})console.log("body",o);try{console.log("try")}catch(o){console.log(o.name)}function o(o){return console.log("first"),console.log("second"),o}console.log("done",o(1),o(2));
 ```

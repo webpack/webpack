@@ -93,13 +93,6 @@ function f(flag){if(!flag)return this;console.log("first");console.log("second")
 function f(flag){return flag&&(console.log(`first`),console.log(`second`)),this}console.keep=f;var receiver={};console.log(f.call(receiver,!1)===receiver,f.call(receiver,!0)===receiver);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(flag){if(!flag)return this;console.log('first');console.log('second');return this}console.keep=f;var receiver={};console.log(f.call(receiver,false)===receiver,f.call(receiver,true)===receiver)
-
-```
-
 ## prints {"mode":"minify","compress":true,"mangle":false,"ecma":2020,"map":true}: code
 
 ```
@@ -113,13 +106,13 @@ function f(flag){return flag&&(console.log(`first`),console.log(`second`)),this}
 1:9 f( <- 1:9 f
 1:11 flag){ <- 1:11 flag
 1:17 return  <- 1:17
-1:24 flag&&( <- 1:21 flag
+1:24 flag&& <- 1:21 flag
+1:30 ( <- 1:81
 1:31 console.log( <- 1:38 console
 1:43 `first`), <- 1:50
 1:52 console.log( <- 1:59 console
-1:64 `second`) <- 1:71
-1:73 ), <- 1:81
-1:75 this} <- 1:88
+1:64 `second`)), <- 1:71
+1:75 this} <- 1:33
 1:80 console.keep= <- 1:93 console
 1:93 f; <- 1:106 f
 1:95 var  <- 1:108
@@ -134,4 +127,11 @@ function f(flag){return flag&&(console.log(`first`),console.log(`second`)),this}
 1:161 receiver, <- 1:177 receiver
 1:170 !0)=== <- 1:186
 1:176 receiver); <- 1:194 receiver
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(flag){if(!flag)return this;console.log('first');console.log('second');return this}console.keep=f;var receiver={};console.log(f.call(receiver,false)===receiver,f.call(receiver,true)===receiver)
+
 ```

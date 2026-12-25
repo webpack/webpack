@@ -340,7 +340,7 @@ var log=[];function g(value){log.push(value);return value}function between(a){if
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}function between(a){return a?g(1):(g(2),g(3),g(4))}function lifted(a){return a?g(5):(g(6),g(7))}function blocks(a){return a?(g(8),g(9)):(g(10),g(11))}var arrow=a=>a?g(12):(g(13),g(14));function nothing(a){return a?g(15):log.length}function nested(a,b){return a===9?log.length:a?b?g(19):(g(20),g(21),log.length):g(22)}function swapped(a){return a?g(24):(g(23),log.length)}function guarded(a,b){if(!(a<b))g(17),g(18)}for(var a=0;a<2;a++)between(a),lifted(a),blocks(a),arrow(a),nothing(a),guarded(a,1),nested(a,1-a),swapped(a);console.log(log.join());
+var log=[];function g(value){return log.push(value),value}function between(a){return a?g(1):(g(2),g(3),g(4))}function lifted(a){return a?g(5):(g(6),g(7))}function blocks(a){return a?(g(8),g(9)):(g(10),g(11))}var arrow=a=>a?g(12):(g(13),g(14));function nothing(a){return a?g(15):log.length}function nested(a,b){return a===9?log.length:a?b?g(19):(g(20),g(21),log.length):g(22)}function swapped(a){return a?g(24):(g(23),log.length)}function guarded(a,b){a<b||(g(17),g(18))}for(var a=0;a<2;a++)between(a),lifted(a),blocks(a),arrow(a),nothing(a),guarded(a,1),nested(a,1-a),swapped(a);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

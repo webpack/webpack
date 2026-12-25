@@ -66,7 +66,7 @@ var a=1;function run(flag){if(flag)if(((a=0)||"set")&&0)var kept;return[a,kept]}
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var a=1;function run(r){if(r&&(a=0,0))var e;return[a,e]}console.log(run(!0),run(!1));
+var a=1;function run(r){if(r&&(a=0,"set")&&0)var e;return[a,e]}console.log(run(!0),run(!1));
 ```
 
 ## prints {"mode":"copy"}: code

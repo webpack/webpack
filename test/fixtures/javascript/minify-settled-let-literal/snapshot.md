@@ -262,13 +262,13 @@ function wrapper(){let foo;const bar=(()=>{foo={}})();foo.bar=bar;return foo}con
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function wrapper(){let foo={};return foo.bar=void 0,foo}console.log(wrapper());function initializedRead(){let foo;foo=foo;return[foo,void 0]}console.log(initializedRead());function throwing(){let foo;try{foo=missingValue;return[foo,void 0]}catch(error){return[foo,error.name]}}console.log(throwing());function prefixed(){let foo;console.log("before"),foo={};return[foo,void 0]}console.log(prefixed());function readResult(){let foo;foo={};return[foo,3]}console.log(readResult());
+function wrapper(){let foo={};return foo.bar=void 0,foo}console.log(wrapper());function initializedRead(){let foo;foo=foo;return[foo,void 0]}console.log(initializedRead());function throwing(){let foo;try{foo=missingValue;return[foo,void 0]}catch(error){return[foo,error.name]}}console.log(throwing());function prefixed(){let foo;console.log("before"),foo={};return[foo,void 0]}console.log(prefixed());function readResult(){let foo={};return[foo,3]}console.log(readResult());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function wrapper(){let o={};return o.bar=void 0,o}console.log(wrapper());function initializedRead(){let o;o=o;return[o,void 0]}console.log(initializedRead());function throwing(){let o;try{o=missingValue;return[o,void 0]}catch(r){return[o,r.name]}}console.log(throwing());function prefixed(){let o;console.log("before"),o={};return[o,void 0]}console.log(prefixed());function readResult(){let o;o={};return[o,3]}console.log(readResult());
+function wrapper(){let o={};return o.bar=void 0,o}console.log(wrapper());function initializedRead(){let o;o=o;return[o,void 0]}console.log(initializedRead());function throwing(){let o;try{o=missingValue;return[o,void 0]}catch(r){return[o,r.name]}}console.log(throwing());function prefixed(){let o;console.log("before"),o={};return[o,void 0]}console.log(prefixed());function readResult(){let o={};return[o,3]}console.log(readResult());
 ```
 
 ## prints {"mode":"copy"}: code

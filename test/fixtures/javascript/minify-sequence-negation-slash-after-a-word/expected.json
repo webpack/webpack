@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(\"2'\")&&u()",
+		"contains": "n(),u(),f(\"2'\")||u()",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: the function passed is called with an argument twice, each call folding only once a second pass reads it where it is called"
 	}
 ]

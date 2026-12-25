@@ -70,7 +70,7 @@ for(const x of[1,2]){console.log(x);38..toString()}for(const x of[3,4]){"abc".to
 ## prints {"mode":"minify","compress":{"side_effects":false},"sourceType":"script","mangle":false}: code
 
 ```
-for(let x of[1,2]){console.log(x);"38"}for(let x of[3,4]){;"ABC";console.log(x)}
+for(let x of[1,2])console.log(x),38..toString();for(let x of[3,4])"abc".toUpperCase(),console.log(x);
 ```
 
 ## prints {"mode":"copy"}: code

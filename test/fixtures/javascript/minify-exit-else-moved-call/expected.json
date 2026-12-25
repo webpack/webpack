@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(e,t){e.fast?e.log(t.id):e.log(t.id+1)}(e,t)}t(e,{data:[1,2]})",
+		"contains": "if(Array.isArray(t.data))!function(e,t){if(e.fast)e.log(t[0]",
 		"presets": [
 			"default"
 		],

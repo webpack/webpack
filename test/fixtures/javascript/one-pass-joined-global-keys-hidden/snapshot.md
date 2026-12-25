@@ -158,13 +158,13 @@ function hidden(NaN){var p={};p[NaN]=1;p[0/0]=2;return Object.keys(p).join()}con
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function hidden(NaN){var p={};return p[NaN]=1,p[0/0]=2,Object.keys(p).join()}console.log(hidden("x"));function caught(){try{throw"y"}catch(undefined){var q={};return q[undefined]=1,Object.keys(q).join()}}console.log(caught());function evaluated(code){var r={};return eval(code),r[Infinity]=1,Object.keys(r).join()}console.log(evaluated("var Infinity = 'z'"));
+function hidden(NaN){var p={};return p[NaN]=1,p.NaN=2,Object.keys(p).join()}console.log(hidden("x"));function caught(){try{throw"y"}catch(undefined){var q={};return q[undefined]=1,Object.keys(q).join()}}console.log(caught());function evaluated(code){var r={};return eval(code),r[Infinity]=1,Object.keys(r).join()}console.log(evaluated("var Infinity = 'z'"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function hidden(NaN){var p={};return p[NaN]=1,p[0/0]=2,Object.keys(p).join()}console.log(hidden("x"));function caught(){try{throw"y"}catch(undefined){var q={};return q[undefined]=1,Object.keys(q).join()}}console.log(caught());function evaluated(code){var r={};return eval(code),r[Infinity]=1,Object.keys(r).join()}console.log(evaluated("var Infinity = 'z'"));
+function hidden(NaN){var p={};return p[NaN]=1,p.NaN=2,Object.keys(p).join()}console.log(hidden("x"));function caught(){try{throw"y"}catch(undefined){var q={};return q[undefined]=1,Object.keys(q).join()}}console.log(caught());function evaluated(code){var r={};return eval(code),r[Infinity]=1,Object.keys(r).join()}console.log(evaluated("var Infinity = 'z'"));
 ```
 
 ## prints {"mode":"copy"}: code

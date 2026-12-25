@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "(function(){h()||g()})(),`${g()}`),g()||(void g(",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass prints a form a second compressing pass of its output still changes"
-	},
-	{
 		"relation": "second pass",
-		"contains": "class n{constructor({a:n,...t}={}){if(g())return;",
+		"contains": "class n{constructor({a:n,...t}={}){g()||function(){h()||g()}",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: a value folded into this place keeps the parentheses its declarator needed, which a second pass drops"
 	}
 ]

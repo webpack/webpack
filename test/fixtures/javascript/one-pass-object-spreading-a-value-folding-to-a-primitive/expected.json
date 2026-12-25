@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "b:2}&&{}});",
+		"contains": "...{}});",
 		"presets": [
 			"default"
 		],

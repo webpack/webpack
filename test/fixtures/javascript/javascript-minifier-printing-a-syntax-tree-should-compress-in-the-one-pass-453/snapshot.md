@@ -49,7 +49,7 @@ function f(){a:for(;;){switch(d){case 1:break a}g()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){a:for(;;){if(d===1)break a;g()}}
+function f(){for(;;){if(d===1)break;g()}}
 ```
 
 ## prints {"mode":"copy"}: code

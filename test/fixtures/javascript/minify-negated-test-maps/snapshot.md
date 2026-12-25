@@ -81,9 +81,9 @@ function f(a,b){if(a!==void 0||b!==void 0)throw 0}
 1:13 b){ <- 1:14 b
 1:16 if( <- 2:4
 1:19 a!== <- 2:10 a
-1:23 void 0|| <- 2:16 undefined
+1:23 void 0|| <- 2:16
 1:31 b!== <- 2:29 b
-1:35 void 0) <- 2:35 undefined
+1:35 void 0) <- 2:35
 1:42 throw  <- 3:8
 1:48 0} <- 3:14
 ```

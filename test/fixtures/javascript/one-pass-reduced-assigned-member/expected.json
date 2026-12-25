@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "};n.x=10;(console.log(\"g\"),n).y=20;({}).z=30;(function(){}).",
+		"contains": "};n.x=10,(console.log(\"g\"),n).y=20,{}.z=30,function(){}.w=40",
 		"presets": [
 			"default"
 		],

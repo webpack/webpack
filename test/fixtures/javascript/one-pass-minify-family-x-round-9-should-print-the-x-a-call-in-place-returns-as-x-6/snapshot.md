@@ -56,5 +56,5 @@ function f(t){function h(t){return !t.x}if(h(t))k()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(t){!t.x&&k()}
+function f(t){t.x||k()}
 ```

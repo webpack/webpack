@@ -1,10 +1,18 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var o={class:4,function:6};o?.class/2,o?.function/2,o.class/2;",
+		"contains": "var o={class:4,function:6};o.class/2;",
 		"presets": [
 			"default"
 		],
 		"why": "Known gap: the first pass removes the trailing division identities. A second pass folds the literal-object reads and drops their unused divisions."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	}
 ]

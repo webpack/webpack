@@ -97,13 +97,13 @@ var large=2**1024,negative=(-2)**1025,power=2**(1/0);var divided=large/2**1024;v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var large=1/0;console.log(large,-1/0,1/0,large/2**1024,-1/0,[1/0]),console.log(Math.random()<2?1/0:0,3**-10);
+var large=1/0;console.log(large,-1/0,1/0,large/(1/0),-1/0,[1/0]),console.log(Math.random()<2?1/0:0,3**-10);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var large=1/0,negative=-1/0,power=1/0,divided=large/2**1024,negated=-1/0;console.log(large,negative,power,divided,negated,[1/0]),console.log(Math.random()<2?1/0:0,3**-10);
+var large=1/0,negative=-1/0,power=1/0,divided=large/(1/0),negated=-1/0;console.log(large,negative,power,divided,negated,[1/0]),console.log(Math.random()<2?1/0:0,3**-10);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -79,7 +79,7 @@ var e=1;try{}catch(e){try{}catch(e){var e="e"}}function f(){if(0){try{x()}catch(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var e=1;var e;function f(){if(0)try{x()}catch(e){var e}return typeof e}
+var e=1,e;function f(){if(0)try{x()}catch(e){var e}return typeof e}
 ```
 
 ## prints {"mode":"copy"}: code

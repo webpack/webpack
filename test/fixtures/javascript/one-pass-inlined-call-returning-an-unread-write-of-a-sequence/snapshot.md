@@ -118,13 +118,13 @@ var seen=[];function f(a){var c;function g(){return c=(0,a&&(seen.push(1),4))}va
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function f(a){return(0,a&&(seen.push(1),4))}function h(){return[].concat((seen.push(2),5)).length}console.log(f(1),f(0),h(),seen);
+var seen=[];function f(a){return a&&(seen.push(1),4)}function h(){return[].concat((seen.push(2),5)).length}console.log(f(1),f(0),h(),seen);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function f(n){return(0,n&&(seen.push(1),4))}function h(){return[].concat((seen.push(2),5)).length}console.log(f(1),f(0),h(),seen);
+var seen=[];function f(n){return n&&(seen.push(1),4)}function h(){return[].concat((seen.push(2),5)).length}console.log(f(1),f(0),h(),seen);
 ```
 
 ## prints {"mode":"copy"}: code

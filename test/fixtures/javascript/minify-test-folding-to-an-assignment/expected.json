@@ -1,14 +1,6 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(t=u(t)))&&l(t)}(t))),e.push(String(func",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	},
-	{
-		"relation": "idempotence",
 		"contains": "e=[];function u(u){return e.push(\"make\")",
 		"presets": [
 			"default"

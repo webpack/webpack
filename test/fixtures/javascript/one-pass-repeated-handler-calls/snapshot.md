@@ -25,11 +25,11 @@ throws: 'return' outside of function (6:0)
 ## prints {"mode":"minify","sourceType":"event-handler","compress":{},"mangle":false}: code
 
 ```
-function id(value){console.log(value)}return id("handler"),id("handler"),id("handler")
+function id(value){console.log(value)}id("handler");id("handler");return id("handler")
 ```
 
 ## prints {"mode":"minify","sourceType":"event-handler","compress":{},"mangle":true}: code
 
 ```
-function d(d){console.log(d)}return d("handler"),d("handler"),d("handler")
+function d(d){console.log(d)}d("handler");d("handler");return d("handler")
 ```

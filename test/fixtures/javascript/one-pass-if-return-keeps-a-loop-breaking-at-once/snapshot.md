@@ -79,13 +79,13 @@ var log=[];[true,false].forEach(function(a){log.push(function(){if(a)return;for(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];[!0,!1].forEach(function(a){log.push(function(){if(!a);}())}),console.log(log.join());
+var log=[];[!0,!1].forEach(function(a){log.push(function(){}())}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];[!0,!1].forEach(function(o){log.push(function(){if(!o);}())}),console.log(log.join());
+var log=[];[!0,!1].forEach(function(o){log.push(function(){}())}),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

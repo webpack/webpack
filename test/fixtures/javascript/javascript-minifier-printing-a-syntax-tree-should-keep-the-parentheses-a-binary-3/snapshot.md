@@ -41,7 +41,7 @@ function f(e,t,g){return[!!!(e===t)]}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(e,t,g){return[!(e===t)]}
+function f(e,t,g){return[e!==t]}
 ```
 
 ## prints {"mode":"copy"}: code

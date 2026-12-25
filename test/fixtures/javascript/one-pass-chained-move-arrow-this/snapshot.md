@@ -296,13 +296,13 @@ function check(){const read=()=>this.tag+1;const forward=()=>read()+1;return[fun
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}.call({tag:1})[0].call({tag:10})),console.log(function(){let read=()=>this.tag;return function(){return read()+"m"+"f"}}.call({tag:"o"}).call({tag:"i"})),console.log(function(){let read=()=>arguments.length;return function(){return read()+1}}(1,2)(1,2,3,4,5)),console.log({method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}}.method()()),console.log(function(){return()=>this.tag+"f"}.call({tag:"o"}).call({tag:"i"}));
+console.log(function(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}.call({tag:1})[0].call({tag:10})),console.log(function(){let read=()=>this.tag;return function(){return read()+"mf"}}.call({tag:"o"}).call({tag:"i"})),console.log(function(){let read=()=>arguments.length;return function(){return read()+1}}(1,2)(1,2,3,4,5)),console.log({method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}}.method()()),console.log(function(){return()=>this.tag+"f"}.call({tag:"o"}).call({tag:"i"}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function check(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}console.log(check.call({tag:1})[0].call({tag:10}));function deeper(){let read=()=>this.tag;return function(){return read()+"m"+"f"}}console.log(deeper.call({tag:"o"}).call({tag:"i"}));function counts(){let read=()=>arguments.length;return function(){return read()+1}}console.log(counts(1,2)(1,2,3,4,5));var holder={method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}};console.log(holder.method()());function arrows(){return()=>this.tag+"f"}console.log(arrows.call({tag:"o"}).call({tag:"i"}));
+function check(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}console.log(check.call({tag:1})[0].call({tag:10}));function deeper(){let read=()=>this.tag;return function(){return read()+"mf"}}console.log(deeper.call({tag:"o"}).call({tag:"i"}));function counts(){let read=()=>arguments.length;return function(){return read()+1}}console.log(counts(1,2)(1,2,3,4,5));var holder={method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}};console.log(holder.method()());function arrows(){return()=>this.tag+"f"}console.log(arrows.call({tag:"o"}).call({tag:"i"}));
 ```
 
 ## prints {"mode":"copy"}: code

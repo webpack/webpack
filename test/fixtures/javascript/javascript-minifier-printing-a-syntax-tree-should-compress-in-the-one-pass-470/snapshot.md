@@ -46,7 +46,7 @@ function f(n,b=(n?!0:!0)){return n?!1:!1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,f=(n,!0)){return!1}
+function f(n){return!1}
 ```
 
 ## prints {"mode":"copy"}: code

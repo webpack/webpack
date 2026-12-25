@@ -232,25 +232,25 @@ function use(input,value=(()=>{var current;return(current=input.current)===null|
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function use(input,value=(input.current?.read())){console.log(value)}function make(current){return{get current(){return console.log(`current`),current}}}use(make(null)),use(make(void 0));const receiver={read(){return console.log(this===receiver),3}};use(make(receiver)),use(make(null),4);function keep(input){return(()=>{var current;return(current=input.current)?.read(current)})()}console.log(keep(make({read(value){return this===value}})));
+function use(input,value=input.current?.read()){console.log(value)}function make(current){return{get current(){return console.log(`current`),current}}}use(make(null)),use(make(void 0));const receiver={read(){return console.log(this===receiver),3}};use(make(receiver)),use(make(null),4);function keep(input){return(()=>{var current;return(current=input.current)?.read(current)})()}console.log(keep(make({read(value){return this===value}})));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function use(e,r=(e.current?.read())){console.log(r)}function make(e){return{get current(){return console.log(`current`),e}}}use(make(null)),use(make(void 0));const receiver={read(){return console.log(this===receiver),3}};use(make(receiver)),use(make(null),4);function keep(e){return(()=>{var n;return(n=e.current)?.read(n)})()}console.log(keep(make({read(e){return this===e}})));
+function use(e,r=e.current?.read()){console.log(r)}function make(e){return{get current(){return console.log(`current`),e}}}use(make(null)),use(make(void 0));const receiver={read(){return console.log(this===receiver),3}};use(make(receiver)),use(make(null),4);function keep(e){return(()=>{var n;return(n=e.current)?.read(n)})()}console.log(keep(make({read(e){return this===e}})));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"ecma":2020}: code
 
 ```
-function use(input,value=(input.current?.read())){console.log(value)}function make(current){return{get current(){return console.log(`current`),current}}}use(make(null)),use(make(void 0));let receiver={read(){return console.log(this===receiver),3}};use(make(receiver)),use(make(null),4),console.log(function(input){return(()=>{var current;return(current=input.current)?.read(current)})()}(make({read(value){return this===value}})));
+function use(input,value=input.current?.read()){console.log(value)}function make(current){return{get current(){return console.log(`current`),current}}}use(make(null)),use(make(void 0));let receiver={read(){return console.log(this===receiver),3}};use(make(receiver)),use(make(null),4),console.log(function(input){return(()=>{var current;return(current=input.current)?.read(current)})()}(make({read(value){return this===value}})));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"ecma":2020}: code
 
 ```
-function n(n,r=(n.current?.read())){console.log(r)}function r(n){return{get current(){return console.log(`current`),n}}}n(r(null)),n(r(void 0));let e={read(){return console.log(this===e),3}};n(r(e)),n(r(null),4),console.log(function(n){return(()=>{var e;return(e=n.current)?.read(e)})()}(r({read(n){return this===n}})));
+function n(n,r=n.current?.read()){console.log(r)}function r(n){return{get current(){return console.log(`current`),n}}}n(r(null)),n(r(void 0));let e={read(){return console.log(this===e),3}};n(r(e)),n(r(null),4),console.log(function(n){return(()=>{var e;return(e=n.current)?.read(e)})()}(r({read(n){return this===n}})));
 ```
 
 ## prints {"mode":"copy"}: code

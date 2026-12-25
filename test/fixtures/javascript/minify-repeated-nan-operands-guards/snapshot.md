@@ -100,7 +100,13 @@ var NaN;console.log(undefined,Infinity,Infinity*undefined);console.log(2,3,Infin
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-var NaN;console.log(void 0,1/0,1/0*void 0),console.log(2,3,0/0);function show(n){console.log(n,void 0,1/0,1/0*void 0),console.log(void 0,1/0,Math.max(1,0/0))}show(7),console.log(void 0,1/0,1/0*void 0);
+var NaN;console.log(void 0,1/0,0/0),console.log(2,3,0/0);function show(n){console.log(n,void 0,1/0,0/0),console.log(void 0,1/0,Math.max(1,0/0))}show(7),console.log(void 0,1/0,0/0);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+var NaN;console.log(void 0,1/0,0/0),console.log(2,3,0/0);function show(NaN){console.log(NaN,void 0,1/0,0/0),console.log(void 0,1/0,Math.max(1,0/0))}show(7),console.log(void 0,1/0,0/0);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -116,10 +122,4 @@ function show(NaN) {
 show(7);
 console.log(undefined, Infinity, Infinity * undefined);
 
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
-
-```
-var NaN;console.log(void 0,1/0,1/0*void 0),console.log(2,3,0/0);function show(NaN){console.log(NaN,void 0,1/0,1/0*void 0),console.log(void 0,1/0,Math.max(1,0/0))}show(7),console.log(void 0,1/0,1/0*void 0);
 ```

@@ -90,7 +90,7 @@ for(var x of([1,2],[3,4]))f(x);for(let y in 1,o)f(y);({},[]).foo=2;({},a).b();(1
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-for(var x of[3,4])f(x);for(let y in o)f(y);[].foo=2,a.b(),(1,{}).b=2,z=(0,a?.b).c;
+for(var x of[3,4])f(x);for(let y in o)f(y);[].foo=2,a.b(),{}.b=2,z=(a?.b).c;
 ```
 
 ## prints {"mode":"copy"}: code

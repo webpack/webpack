@@ -287,7 +287,7 @@ var log=[];function f(v){log.push("f"+v);return v}if(f(1),false)log.push("a");el
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push("f"+v),v}f(1),log.push("b"),f(2),log.push("c"),f(3),log.push("e"),f(4),f(5),log.push("i"),f(6),log.push("j"),f(7)?log.push("m"):(f(8),log.push("o"));for(var i=0;i<2;i++)f(9);if(f(10),0)var kept=1;else log.push("r");function g(){if(f(11),1)log.push("s")}g(),f(12),log.push("t"),console.log(log.join(),kept);
+var log=[];function f(v){return log.push("f"+v),v}f(1),log.push("b"),f(2),log.push("c"),f(3),log.push("e"),f(4),f(5),log.push("i"),f(6),log.push("j"),f(7)?log.push("m"):(f(8),log.push("o"));for(var i=0;i<2;i++)f(9);if(f(10),0)var kept=1;else log.push("r");function g(){f(11),log.push("s")}g(),f(12),log.push("t"),console.log(log.join(),kept);
 ```
 
 ## prints {"mode":"copy"}: code

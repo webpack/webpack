@@ -146,7 +146,7 @@ function f(){if(a)try{return g()}catch{return g()}else throw i()}function k(){if
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(a)try{return g()}catch{return g()}throw i()}function k(){if(a)try{b}finally{return g()}throw i()}function m(){if(!a)throw i();try{return b}catch{c}}function n(){if(a){if(b)return 1;throw 2}g();h()}function p(){if(a)try{return 1}finally{c()}g();h()}
+function f(){if(a)try{return g()}catch{return g()}throw i()}function k(){if(a)try{b}finally{return g()}throw i()}function m(){if(!a)throw i();try{return b}catch{c}}function n(){if(a){if(b)return 1;throw 2}g(),h()}function p(){if(a)try{return 1}finally{c()}g(),h()}
 ```
 
 ## prints {"mode":"copy"}: code

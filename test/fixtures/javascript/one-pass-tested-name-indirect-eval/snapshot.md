@@ -49,7 +49,7 @@ function evaluateIndirectly(eval,secret){console.log(secret,(0,eval)("typeof sec
 ## prints {"mode":"minify","sourceType":"script","compress":{}}: code
 
 ```
-function evaluateIndirectly(e,l){console.log(l,(0,e)("typeof secret"))}evaluateIndirectly(eval,1);
+function evaluateIndirectly(e,l){console.log(l,e("typeof secret"))}evaluateIndirectly(eval,1);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":false}: code

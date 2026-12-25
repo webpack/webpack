@@ -110,7 +110,7 @@ function f(){var a=g(),b=1,c=h(),d=k();var e=function(){}.call(),o={x:1}.x,q=m()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){g(),h();var n=k();(function(){}).call(),m();return 1+n}function u(){g(),h();return[1,function(){return 2}]}
+function f(){g(),h();var n=k();return function(){}.call(),m(),1+n}function u(){g(),h();return[1,function(){return 2}]}
 ```
 
 ## prints {"mode":"copy"}: code

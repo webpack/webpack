@@ -126,7 +126,7 @@ typeof a==="string"&&typeof b!==typeof c&&a==="s"&&"s"===typeof a&&"a"!=="b"&&ty
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-"string"==typeof a&&typeof b!=typeof c&&a==="s"&&!1&&typeof a==/*! c */"s",o.key,o?.if,o["a-b"],x=1..k,o[/*! c */"k"],o[1];function f(){}function g(){}function h(){x()}function k(){/*! c */return void 0}
+"string"==typeof a&&typeof b!=typeof c&&a==="s"&&0&&typeof a==/*! c */"s",o.key,o?.if,o["a-b"],x=1..k,o[/*! c */"k"],o[1];function f(){}function g(){}function h(){x()}function k(){/*! c */return void 0}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -39,7 +39,7 @@ function f(b,c){return[-(""+typeof b)]}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(b,c){return[-(""+typeof b)]}
+function f(b,c){return[-typeof b]}
 ```
 
 ## prints {"mode":"copy"}: code

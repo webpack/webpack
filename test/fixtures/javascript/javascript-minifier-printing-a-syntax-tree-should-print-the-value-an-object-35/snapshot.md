@@ -42,7 +42,7 @@ function f(x,g){return[void{a:g()}.a]}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x,g){return[void{a:g()}.a]}
+function f(x,g){return[void g()]}
 ```
 
 ## prints {"mode":"copy"}: code

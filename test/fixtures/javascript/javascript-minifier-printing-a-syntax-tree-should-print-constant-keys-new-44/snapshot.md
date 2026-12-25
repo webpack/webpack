@@ -46,7 +46,7 @@ function f(a){x()&&0?a=1:a=2;return a}
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-function f(a){return a=x()&&0?1:2,a}
+function f(a){return x(),a=2}
 ```
 
 ## prints {"mode":"copy"}: code

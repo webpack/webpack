@@ -107,13 +107,14 @@ console.log(function(){var result;return{a:function(){result=this===void 0?"unbo
 1:0 console.log( <- 1:0 console
 1:12 function(){ <- 2:2
 1:23 var  <- 3:2
-1:27 result;return <- 3:14 result
+1:27 result; <- 3:14 result
+1:34 return <- 9:2
 1:40 { <- 4:12
 1:41 a: <- 5:3
 1:43 function(){ <- 5:6
 1:54 result= <- 6:4 result
 1:61 this=== <- 6:13
-1:68 void 0? <- 6:22 undefined
+1:68 void 0? <- 6:22
 1:75 "unbound": <- 6:34
 1:85 "bound"}}.a <- 6:46
 1:96 `tag`, <- 8:6

@@ -43,8 +43,7 @@ function f(){if(x)return;a();b()}
 ```
 function f() {
   if (x) return;
-  a(),
-  b();
+  a(), b();
 }
 ```
 

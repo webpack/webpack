@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "a=>1n>>>a)(1n)}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a call kept for the throw of a BigInt it passes takes its first argument in only in a second pass"
+	}
+]

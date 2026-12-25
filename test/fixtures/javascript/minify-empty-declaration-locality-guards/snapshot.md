@@ -64,31 +64,31 @@ function beta() {}
 ## prints {"mode":"minify","compress":{"hoist_funs":false},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-"use strict";function alpha(){}console.log(alpha.name+":"+0+":"+beta.name+":"+0);function beta(){}
+"use strict";function alpha(){}console.log(alpha.name+":0:"+beta.name+":0");function beta(){}
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-"use strict";function alpha(){}console.log(alpha.name+":"+0+":"+beta.name+":"+0);function beta(){}
+"use strict";function alpha(){}console.log(alpha.name+":0:"+beta.name+":0");function beta(){}
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-"use strict";function alpha(){}console.log(alpha.name+":"+0+":"+beta.name+":"+0);function beta(){}
+"use strict";function alpha(){}console.log(alpha.name+":0:"+beta.name+":0");function beta(){}
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"hoist_funs":true,"inline":true,"sequences":true},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-"use strict";function alpha(){}function beta(){}console.log(alpha.name+":"+0+":"+beta.name+":"+0);
+"use strict";function alpha(){}function beta(){}console.log(alpha.name+":0:"+beta.name+":0");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-"use strict";function alpha(){}function beta(){}console.log(alpha.name+":"+0+":"+beta.name+":"+0);
+"use strict";function alpha(){}function beta(){}console.log(alpha.name+":0:"+beta.name+":0");
 ```
 
 ## prints {"mode":"copy"}: code

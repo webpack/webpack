@@ -145,11 +145,11 @@ throws: Binding arguments in strict mode (3:2)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(){console.log(arguments.length,arguments[0])}(7,1),console.log(1),function(){var arguments=5;console.log(arguments)}(1,2);!function(){console.log(arguments[0])}(3),function(){console.log(1),console.log(arguments.length)}(1,2,3);
+!function(){console.log(arguments.length,arguments[0])}(7,1),console.log(1),function(){var arguments=5;console.log(arguments)}(1,2),function(){console.log(arguments[0])}(3),function(){console.log(1),console.log(arguments.length)}(1,2,3);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var outer=function(){!function(){console.log(arguments.length,arguments[0])}(7,1)};outer(3),console.log(1),function(){var arguments=5;console.log(arguments)}(1,2);!function(){console.log(arguments[0])}(3);function wrapper(){console.log(1),console.log(arguments.length)}wrapper(1,2,3);
+var outer=function(){!function(){console.log(arguments.length,arguments[0])}(7,1)};outer(3),console.log(1),function(){var arguments=5;console.log(arguments)}(1,2),function(){console.log(arguments[0])}(3);function wrapper(){console.log(1),console.log(arguments.length)}wrapper(1,2,3);
 ```

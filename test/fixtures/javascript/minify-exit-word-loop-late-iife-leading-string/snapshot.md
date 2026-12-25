@@ -78,7 +78,7 @@ function f(){do{(function(){return"use strict"})();mark("continue");continue}whi
 ## prints {"mode":"minify","ecma":5,"compress":{"side_effects":false,"ecma":5},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function f(){do{;"use strict";mark("continue")}while(0);return this===void 0}function mark(value){console.log(value)}console.log(f());
+function f(){{"use strict";mark("continue")}return this===void 0}function mark(value){console.log(value)}console.log(f());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -99,7 +99,7 @@ export function f(log,k){return[new(0,a.b)(2),new(0,a),new(log.push(1),a),new(0,
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(n,e){return[new a.b(2),new a,new(n.push(1),a),new(0,a.b().c),new a[e](1),new(0,a?.b),(0,a.b)(1),new this.x]}
+export function f(n,e){return[new a.b(2),new a,new(n.push(1),a),new(a.b().c),new a[e](1),new(a?.b),(0,a.b)(1),new this.x]}
 ```
 
 ## prints {"mode":"copy"}: code

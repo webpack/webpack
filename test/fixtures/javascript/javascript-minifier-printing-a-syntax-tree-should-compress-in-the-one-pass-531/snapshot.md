@@ -83,7 +83,7 @@ x = !a && b();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a||b(),a&&b(),a<b||c(),(a??b)||c(),!a||b||c(),(a,b)||c(),x=!a&&b();
+a||b(),a&&b(),a<b||c(),(a??b)||c(),!a||b||c(),!(a,b)&&c(),x=!a&&b();
 ```
 
 ## prints {"mode":"copy"}: code

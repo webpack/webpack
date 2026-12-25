@@ -1,26 +1,10 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "console.log(s[0]===void 0,s.raw[0])",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: a moved function used as a template tag omits parentheses that a plain reprint adds"
-  },
-  {
-    "relation": "idempotence",
-    "contains": "tag(t,i){e.push(this===n,Object.isFrozen(t)",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: reprinting a moved template tag adds parentheses while mangling reranks names from the changed source"
-  },
-  {
-    "relation": "second pass",
-    "contains": "console.log(s[0]===void 0,s.raw[0])",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: a second compressing pass adds parentheses around the function expression used as a template tag"
-  }
+	{
+		"relation": "idempotence",
+		"contains": "tag(t,i){e.push(this===n,Object.isFrozen(t)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: reprinting a moved template tag adds parentheses while mangling reranks names from the changed source"
+	}
 ]

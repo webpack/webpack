@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(--counter,0)var e",
+		"contains": ";var e;console.log(\"undefined\",events.join(\"|\"));",
 		"presets": [
 			"default"
 		],
-		"why": "The first pass now folds typeof of the hoisted uninitialized binding to \"undefined\", leaving the false branch only to declare a binding whose reads have disappeared. A second pass removes that unread declaration and the false-test wrapper while retaining the test effects and throws."
+		"why": "The first pass now folds typeof of the hoisted uninitialized binding to \"undefined\", leaving a declaration whose reads have disappeared. A second pass removes that unread declaration while retaining the test effects and throws."
 	}
 ]

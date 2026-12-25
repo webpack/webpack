@@ -80,13 +80,13 @@ function choose(value){switch(value){default:{console.log("default");break}case 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function choose(value){value===1?console.log(`one`):console.log(`default`)}this.choose=choose,choose(0),choose(1);
+function choose(value){console.log(value===1?`one`:`default`)}this.choose=choose,choose(0),choose(1);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function choose(o){o===1?console.log(`one`):console.log(`default`)}this.choose=choose,choose(0),choose(1);
+function choose(o){console.log(o===1?`one`:`default`)}this.choose=choose,choose(0),choose(1);
 ```
 
 ## prints {"mode":"copy"}: code

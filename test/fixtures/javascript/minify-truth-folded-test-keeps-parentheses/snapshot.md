@@ -242,13 +242,13 @@ function guarded(a,b,c){if(!a)return;if((b||c)&&true)return"guarded"}function nu
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
-function guarded(a,b,c){if(a&&(b||c))return`guarded`}function nullish(a,b,c){if(a&&(b??c))return`nullish`}function compared(a,b,c){if(a&&(b==c||c))return`compared`}function nested(a,b,c){if(a&&(b||c))return`nested`}function operand(a,b,c){return a&&(b||c)?1:2}function negated(a,b,c){return!(!b&&!c)}const values=[0,1,null],results=[];for(let a of values)for(let b of values)for(let c of values)results.push(guarded(a,b,c),nullish(a,b,c),compared(a,b,c),nested(a,b,c),operand(a,b,c),negated(a,b,c));console.log(results.join());
+function guarded(a,b,c){if(a&&(b||c))return`guarded`}function nullish(a,b,c){if(a&&(b??c))return`nullish`}function compared(a,b,c){if(a&&(b==c||c))return`compared`}function nested(a,b,c){if(a)if(b||c)return`nested`}function operand(a,b,c){return a&&(b||c)?1:2}function negated(a,b,c){return!(!b&&!c)}const values=[0,1,null],results=[];for(let a of values)for(let b of values)for(let c of values)results.push(guarded(a,b,c),nullish(a,b,c),compared(a,b,c),nested(a,b,c),operand(a,b,c),negated(a,b,c));console.log(results.join());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"ecma":2020,"mangle":true}: code
 
 ```
-function guarded(e,n,r){if(e&&(n||r))return`guarded`}function nullish(e,n,r){if(e&&(n??r))return`nullish`}function compared(e,n,r){if(e&&(n==r||r))return`compared`}function nested(e,n,r){if(e&&(n||r))return`nested`}function operand(e,n,r){return e&&(n||r)?1:2}function negated(e,n,r){return!(!n&&!r)}const values=[0,1,null],results=[];for(let e of values)for(let n of values)for(let r of values)results.push(guarded(e,n,r),nullish(e,n,r),compared(e,n,r),nested(e,n,r),operand(e,n,r),negated(e,n,r));console.log(results.join());
+function guarded(e,n,r){if(e&&(n||r))return`guarded`}function nullish(e,n,r){if(e&&(n??r))return`nullish`}function compared(e,n,r){if(e&&(n==r||r))return`compared`}function nested(e,n,r){if(e)if(n||r)return`nested`}function operand(e,n,r){return e&&(n||r)?1:2}function negated(e,n,r){return!(!n&&!r)}const values=[0,1,null],results=[];for(let e of values)for(let n of values)for(let r of values)results.push(guarded(e,n,r),nullish(e,n,r),compared(e,n,r),nested(e,n,r),operand(e,n,r),negated(e,n,r));console.log(results.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -105,13 +105,13 @@ console.log(function(a){return a===undefined}());console.log(function(a,b){retur
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(!0),console.log(!1),console.log(function(o){return NaN}()),console.log(function(n){return arguments.length+(n===void 0)}());
+console.log(!0),console.log(!1),console.log(NaN),console.log(function(n){return arguments.length+(n===void 0)}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(!0),console.log(!1),console.log(function(b){return NaN}()),console.log(function(a){return arguments.length+(a===void 0)}());
+console.log(!0),console.log(!1),console.log(NaN),console.log(function(a){return arguments.length+(a===void 0)}());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

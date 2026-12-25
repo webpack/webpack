@@ -54,7 +54,7 @@ function f(v){var x;if(v)x=class{}.a;else x=class{}.a;return x}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(v){var x;return x=class{}.a,x}
+function f(v){var x;return x=class{}.a}
 ```
 
 ## prints {"mode":"copy"}: code

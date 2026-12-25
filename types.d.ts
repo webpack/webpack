@@ -21611,6 +21611,44 @@ declare class JavascriptSyntaxTree {
 	setTypeEmpty(node: number, type: number): void;
 
 	/**
+	 * Puts another node where one a node holds stands.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	replaceChild(node: number, child: number, other: number): void;
+
+	/**
+	 * Puts other nodes where nodes stand, in every record holding one.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	replaceNodes(written: Map<number, number>): void;
+
+	/**
+	 * Makes a node what another one is, keeping its number and place.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	adopt(node: number, other: number): void;
+
+	/**
+	 * Copies a node and what it holds.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	copy(node: number, copied: (node: number, copy: number) => void): number;
+
+	/**
+	 * Walks what a node holds, children first, putting what `leave` gives for
+	 * each node of the types asked for in its place.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	rewrite(
+		root: number,
+		types: Uint8Array,
+		parents: number[],
+		leave: (node: number) => number
+	): void;
+
+	/**
 	 * Sets the slot a node's record holds a part in.
 	 */
 	setPart(part: number, node: number, text: string): void;
@@ -44995,7 +45033,6 @@ declare namespace exports {
 				) => string;
 				export let parseProgram: parseProgram;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
-				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
 					tree: JavascriptSyntaxTree,
 					input: string

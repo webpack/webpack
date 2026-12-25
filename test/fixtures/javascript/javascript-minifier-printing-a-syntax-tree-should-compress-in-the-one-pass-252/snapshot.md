@@ -50,7 +50,7 @@ function f(){var r=function(){var v;return v}();return[r,r]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var r=void 0;return[r,r]}
+function f(){var r;return[r,r]}
 ```
 
 ## prints {"mode":"copy"}: code

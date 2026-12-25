@@ -177,13 +177,13 @@ var log=[];function note(value){log.push(String(value))}function bracket(b){if(n
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note("bracket")}function control(b){note(/x/),b||note("control")}function guard(t){t||(note(/\(/),note("guard"))}var α=4;function unicode(t){if(!t)note(α/2),note("unicode")}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),unicode(0),unicode(1),console.log(log.join());
+var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note("bracket")}function control(b){note(/x/),b||note("control")}function guard(t){t||(note(/\(/),note("guard"))}var α=4;function unicode(t){t||(note(α/2),note("unicode"))}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),unicode(0),unicode(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note(`bracket`)}function control(b){note(/x/),b||note(`control`)}function guard(t){t||(note(/\(/),note(`guard`))}var α=4;function unicode(t){if(!t)note(α/2),note(`unicode`)}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),unicode(0),unicode(1),console.log(log.join());
+var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note(`bracket`)}function control(b){note(/x/),b||note(`control`)}function guard(t){t||(note(/\(/),note(`guard`))}var α=4;function unicode(t){t||(note(α/2),note(`unicode`))}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),unicode(0),unicode(1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

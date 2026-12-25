@@ -13,7 +13,7 @@ module.exports = {
 		expect(code).toContain("if(!flag)log.push(`else`)");
 		// A `break` ending a case of the `switch`'s own label leaves it alike.
 		expect(code).not.toContain("found:");
-		expect(code).toContain("function(log){log.push(`one`);return log}");
+		expect(code).toContain("function(log){return log.push(`one`),log}");
 		expect(code).not.toContain("`two`");
 		expect(code).toContain("at()===1?log.push(`at`):log.push(`one`)");
 		expect(code).toContain("if(flag)break");

@@ -87,7 +87,7 @@ console.log(f(2), f(2), reentryValue);
 ## prints {"compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script","ecma":2020,"mode":"minify"}: code
 
 ```
-"use strict";var seen=!1,reentryValue,f=x=>{seen||(seen=!0,reentryValue=globalThis.f(9));return x};console.log(f(2),f(2),reentryValue);
+"use strict";var seen=!1,reentryValue,f=x=>(seen||(seen=!0,reentryValue=globalThis.f(9)),x);console.log(f(2),f(2),reentryValue);
 ```
 
 ## prints {"mode":"copy"}: code

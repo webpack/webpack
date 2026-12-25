@@ -96,7 +96,7 @@ var log=[];function b(){log.push("b")}function c(){log.push("c")}function g(a){(
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function b(){log.push("b")}function c(){log.push("c")}function g(n){}g();g();g();console.log(log.join());
+var log=[];function b(){log.push("b")}function c(){log.push("c")}function g(n){}g(),g(),g(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

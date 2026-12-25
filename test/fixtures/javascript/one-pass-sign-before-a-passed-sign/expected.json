@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function e(){return 4}console.log(e(),e(),4);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a sign before a value a call passes is not folded with it"
+	}
+]

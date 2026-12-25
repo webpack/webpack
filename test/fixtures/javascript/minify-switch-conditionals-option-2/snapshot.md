@@ -41,7 +41,13 @@ switch(foo){case"bar":bar();default:other()}
 ## prints {"compress":{"defaults":false,"dead_code":true,"switches":true},"mangle":false,"mode":"minify"}: code
 
 ```
-if(foo==="bar")bar();other();
+foo==="bar"&&bar();other();
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"dead_code":true,"switches":true,"evaluate":false},"mangle":false}: code
+
+```
+foo==="bar"&&bar();other();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -54,10 +60,4 @@ switch (foo) {
             other();
         }
 
-```
-
-## prints {"mode":"minify","compress":{"defaults":false,"dead_code":true,"switches":true,"evaluate":false},"mangle":false}: code
-
-```
-if(foo==="bar")bar();other();
 ```

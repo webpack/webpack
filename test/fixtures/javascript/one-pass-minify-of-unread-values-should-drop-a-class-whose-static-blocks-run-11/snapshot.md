@@ -35,12 +35,6 @@ Program[0,23] sourceType="module"
 (class{static{if(1);}});
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{});
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

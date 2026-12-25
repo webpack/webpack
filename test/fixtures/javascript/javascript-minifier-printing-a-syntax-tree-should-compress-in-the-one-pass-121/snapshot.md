@@ -149,7 +149,7 @@ function f(a,b){if(a)return 1;else b();if(b){x();return 2}else{y();z()}if(a)thro
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e,a){if(e)return 1;a();if(a)return x(),2;y(),z();if(e)throw 1;else{let e=g();h(e)}for(;e&&!a;)w();for(;;)if(!e){/*! c */v()}if(!a)e?v():u()}for(;!a;)b();a||b();if(a===1)b||c();
+function f(e,a){if(e)return 1;a();if(a)return x(),2;y(),z();if(e)throw 1;else{let e=g();h(e)}for(;e&&!a;)w();for(;;)if(!e){/*! c */v()}a||(e?v():u())}for(;!a;)b();a||b();if(a===1)b||c();
 ```
 
 ## prints {"mode":"copy"}: code

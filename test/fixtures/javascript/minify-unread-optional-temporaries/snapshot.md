@@ -257,7 +257,13 @@ Program[0,1198] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-!function(){let events=[],receiver={};function detached(){"use strict";return this===void 0}function getFunction(){return events.push(this===receiver,getFunction.caller===invoke),detached}Object.defineProperty(receiver,"getter",{get:getFunction});function invoke(){return(0,receiver.getter)?.((events.push("first"),1),(events.push("second"),2))}console.log(invoke(),events.join(",")),events.length=0;let componentValue={get mode(){events.push("mode");return"EXPLICIT"}};function component(){return events.push(component.caller===reader),componentValue}function reader(){return(component()?.mode)==="EXPLICIT"}console.log(reader(),events.join(","))}();
+!function(){let events=[],receiver={};function detached(){"use strict";return this===void 0}function getFunction(){return events.push(this===receiver,getFunction.caller===invoke),detached}Object.defineProperty(receiver,"getter",{get:getFunction});function invoke(){return(0,receiver.getter)?.((events.push("first"),1),(events.push("second"),2))}console.log(invoke(),events.join(",")),events.length=0;let componentValue={get mode(){events.push("mode");return"EXPLICIT"}};function component(){return events.push(component.caller===reader),componentValue}function reader(){return component()?.mode==="EXPLICIT"}console.log(reader(),events.join(","))}();
+```
+
+## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false}: code
+
+```
+!function(){let events=[],receiver={};function detached(){"use strict";return this===void 0}function getFunction(){return events.push(this===receiver,getFunction.caller===invoke),detached}Object.defineProperty(receiver,"getter",{get:getFunction});function invoke(){return(0,receiver.getter)?.((events.push("first"),1),(events.push("second"),2))}console.log(invoke(),events.join(",")),events.length=0;let componentValue={get mode(){events.push("mode");return"EXPLICIT"}};function component(){return events.push(component.caller===reader),componentValue}function reader(){return component()?.mode==="EXPLICIT"}console.log(reader(),events.join(","))}();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -301,10 +307,4 @@ Program[0,1198] sourceType="module"
     console.log(reader(), events.join(","));
 })();
 
-```
-
-## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false}: code
-
-```
-!function(){let events=[],receiver={};function detached(){"use strict";return this===void 0}function getFunction(){return events.push(this===receiver,getFunction.caller===invoke),detached}Object.defineProperty(receiver,"getter",{get:getFunction});function invoke(){return(0,receiver.getter)?.((events.push("first"),1),(events.push("second"),2))}console.log(invoke(),events.join(",")),events.length=0;let componentValue={get mode(){events.push("mode");return"EXPLICIT"}};function component(){return events.push(component.caller===reader),componentValue}function reader(){return(component()?.mode)==="EXPLICIT"}console.log(reader(),events.join(","))}();
 ```

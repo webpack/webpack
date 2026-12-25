@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(function(){console.log(\"called\")})();(function(){return 1})",
+		"contains": "function(){return 1}.x=2,(function(n){console.log(n[0])})`ta",
 		"presets": [
 			"default"
 		],

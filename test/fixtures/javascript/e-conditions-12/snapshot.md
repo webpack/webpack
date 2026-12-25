@@ -92,7 +92,7 @@ function f(a,b,c){x=a!=null?a:b??c;x=a!=null?a:b??c.d;x=a!=null?a:b()??c}functio
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-function f(a,b,c){x=a??b??c,x=a??b??c.d,x=a!=null?a:b()??c}function g(a,b,c){return a??b??c}
+function f(a,b,c){x=a??b??c,x=a??b??c.d,x=a??b()??c}function g(a,b,c){return a??b??c}
 ```
 
 ## prints {"mode":"copy"}: code

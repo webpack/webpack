@@ -43,7 +43,7 @@ function f(){switch(a){case b?1:2:c()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){a===(b?1:2)&&c()}
+function f(){a===!b+1&&c()}
 ```
 
 ## prints {"mode":"copy"}: code

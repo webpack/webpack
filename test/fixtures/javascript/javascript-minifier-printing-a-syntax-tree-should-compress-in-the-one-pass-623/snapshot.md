@@ -81,7 +81,7 @@ function f(){if(a&&b)return;c();d()}function g(){if(a===b)return;c();d()}functio
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(a&&b)return;c(),d()}function g(){if(a!==b)c(),d()}function h(){if(!(a<b))c(),d()}
+function f(){a&&b||(c(),d())}function g(){a===b||(c(),d())}function h(){a<b||(c(),d())}
 ```
 
 ## prints {"mode":"copy"}: code

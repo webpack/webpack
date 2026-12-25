@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o=o;return[o,void 0]",
+		"contains": "o=o;return[o,void 0]}()),console.log(fun",
 		"presets": [
 			"default"
 		],

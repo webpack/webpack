@@ -78,7 +78,7 @@ var log=[];function hit(value){log.push(value);return value}if(hit(1)){"text"||0
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{}}: code
 
 ```
-var log=[];function hit(t){return log.push(t),t}if(hit(1));"text";hit(0)&&("text"),console.log(log.join());
+var log=[];function hit(t){return log.push(t),t}hit(1),hit(0),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code

@@ -40,14 +40,14 @@ switch (a) {
 switch(a){case 1:f(b);break;default:b}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+a===1?f(b):b;
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 switch(a){case 1:f(b);break;default:b}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-if(a===1)f(b);else b;
 ```

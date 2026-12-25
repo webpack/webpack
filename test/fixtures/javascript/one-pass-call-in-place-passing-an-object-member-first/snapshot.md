@@ -69,7 +69,7 @@ this.g=1;function run(){{var p=function(){g}(5,{"":g}[this])}}run();console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-this.g=1;function run(){({"":g}[this]),g}run(),console.log(g);
+this.g=1;function run(){({"":g})[this],g}run(),console.log(g);
 ```
 
 ## prints {"mode":"copy"}: code

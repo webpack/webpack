@@ -93,7 +93,7 @@ var x;0||function(){console.log(1)}.call();1&&{f(){console.log(2)}}.f();x=0||fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x;(function(){console.log(1)}).call();console.log(2),x=function(){return 4}.call(),console.log(x);
+var x;(function(){console.log(1)}).call(),console.log(2),x=function(){return 4}.call(),console.log(x);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -113,13 +113,13 @@ console.log("done");
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-(class{static get seen(){return console.log("own"),1}}).seen;class Base{static get seen(){return console.log("inherited"),2}}(class extends Base{}).seen;console.log("done");
+(class{static get seen(){return console.log("own"),1}}).seen;class Base{static get seen(){return console.log("inherited"),2}}(class extends Base{}).seen,console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(class{static get seen(){return console.log("own"),1}}).seen;class Base{static get seen(){return console.log("inherited"),2}}(class extends Base{}).seen;console.log("done");
+(class{static get seen(){return console.log("own"),1}}).seen;class Base{static get seen(){return console.log("inherited"),2}}(class extends Base{}).seen,console.log("done");
 ```
 
 ## prints {"mode":"copy"}: code

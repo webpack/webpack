@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "sourceType": "script", "compress": {}, "mangle": false, "behavior": true },
+	{ "mode": "minify", "sourceType": "script", "ecma": 2020, "compress": {}, "mangle": true, "behavior": true }
+]

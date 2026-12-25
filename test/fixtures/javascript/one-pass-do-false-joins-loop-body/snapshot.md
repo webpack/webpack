@@ -327,13 +327,13 @@ var e=[];function a(i){e.push("a"+i)}function b(i){e.push("b"+i)}for(var i=0;i<2
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var e=[];function a(i){e.push("a"+i)}function b(i){e.push("b"+i)}for(var i=0;i<2;i++)a(i),b(i);for(var j=0;j<2;j++)a(j),b(j);for(var k=0;k<2;k++)a(k),b(k);if(e.length)a(9),b(9);else b(8);for(var m=0;m<2;m++){do{if(!m)break}while(0);e.push("t")}console.log(e.join());for(var n=0;n<2;n++)e.push("l"+n),e.push("c"+n),e.push("r"+n);for(var p=0;p<2;p++){label:do{for(;;){if(p)break label;break}e.push("in")}while(0);e.push("s")}console.log(e.join());
+var e=[];function a(i){e.push("a"+i)}function b(i){e.push("b"+i)}for(var i=0;i<2;i++)a(i),b(i);for(var j=0;j<2;j++)a(j),b(j);for(var k=0;k<2;k++)a(k),b(k);if(e.length)a(9),b(9);else b(8);for(var m=0;m<2;m++){do{if(!m)break}while(0);e.push("t")}console.log(e.join());for(var n=0;n<2;n++)e.push("l"+n),e.push("c"+n),e.push("r"+n);for(var p=0;p<2;p++){label:{for(;;){if(p)break label;break}e.push("in")}e.push("s")}console.log(e.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var e=[];function a(i){e.push("a"+i)}function b(i){e.push("b"+i)}for(var i=0;i<2;i++)a(i),b(i);for(var j=0;j<2;j++)a(j),b(j);for(var k=0;k<2;k++)a(k),b(k);if(e.length)a(9),b(9);else b(8);for(var m=0;m<2;m++){do{if(!m)break}while(0);e.push("t")}console.log(e.join());for(var n=0;n<2;n++)e.push("l"+n),e.push("c"+n),e.push("r"+n);for(var p=0;p<2;p++){label:do{for(;;){if(p)break label;break}e.push("in")}while(0);e.push("s")}console.log(e.join());
+var e=[];function a(i){e.push("a"+i)}function b(i){e.push("b"+i)}for(var i=0;i<2;i++)a(i),b(i);for(var j=0;j<2;j++)a(j),b(j);for(var k=0;k<2;k++)a(k),b(k);if(e.length)a(9),b(9);else b(8);for(var m=0;m<2;m++){do{if(!m)break}while(0);e.push("t")}console.log(e.join());for(var n=0;n<2;n++)e.push("l"+n),e.push("c"+n),e.push("r"+n);for(var p=0;p<2;p++){label:{for(;;){if(p)break label;break}e.push("in")}e.push("s")}console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -45,7 +45,7 @@ function f(){!function(){g()}()?a():b()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){!function(){g()}()?a():b()}
+function f(){(function(){g()})()?b():a()}
 ```
 
 ## prints {"mode":"copy"}: code

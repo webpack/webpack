@@ -43,7 +43,7 @@ if(0||function(){console.log(3)}());
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-(function(){console.log(3)})();
+!function(){console.log(3)}();
 ```
 
 ## prints {"mode":"copy"}: code

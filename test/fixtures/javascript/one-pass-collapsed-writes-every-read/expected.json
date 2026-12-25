@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": "var e=[];for(var o=3;o>0;)o%2===1",
-		"presets": [
-			"default"
-		],
-		"why": "Known gap: a second pass joins the surviving array declaration into the generated for head and relaxes numeric remainder comparisons."
 	}
 ]

@@ -62,5 +62,5 @@ if (m()) x();
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
 
 ```
-({a:g()}.b.c()),x();
+({a:g()}).b.c(),x();
 ```

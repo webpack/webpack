@@ -58,7 +58,7 @@ for("other";"use strict";)break;try{leaked=1;console.log("ok")}catch(error){cons
 ## prints {"mode":"minify","ecma":5,"module":false,"sourceType":"script","compress":{"defaults":false,"loops":true,"dead_code":true,"side_effects":false},"mangle":false}: code
 
 ```
-"other","use strict";try{leaked=1;console.log("ok")}catch(error){console.log(error.name)}
+{"other";"use strict"}try{leaked=1;console.log("ok")}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

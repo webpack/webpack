@@ -238,7 +238,7 @@ var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}functio
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function l(l){return e.push("hit"+String(l)),l}var a={member:1};[null,0,1,"text"].forEach(function(u){e.push(String(function(e){}(u))),e.push(String(function(l){(e.push("make"+String(l)),l?0:"made")&&a.member}(u))),e.push(String(function(e){e||l(1)}(u))),e.push(String(function(e){e&&l(1)}(u)))}),console.log(e.join());
+var e=[];function l(l){return e.push("hit"+String(l)),l}var a={member:1};[null,0,1,"text"].forEach(function(u){e.push(String(void 0)),e.push(String(function(l){e.push("make"+String(l)),l||a.member}(u))),e.push(String(function(e){e||l(1)}(u))),e.push(String(function(e){e&&l(1)}(u)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

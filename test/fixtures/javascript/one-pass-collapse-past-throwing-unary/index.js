@@ -38,4 +38,13 @@ try {
 } catch (error) {
 	log.push(error.name);
 }
+function sequenced() {
+	var value = tick();
+	return +1n, value;
+}
+try {
+	sequenced();
+} catch (error) {
+	log.push(error.name);
+}
 console.log(log.join());

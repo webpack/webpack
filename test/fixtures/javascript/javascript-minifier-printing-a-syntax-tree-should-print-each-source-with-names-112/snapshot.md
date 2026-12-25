@@ -79,19 +79,19 @@ throws: The keyword 'let' is reserved (1:1)
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0];let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
+(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0],let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0];let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
+(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0],let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0];let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
+(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0],let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
@@ -99,8 +99,7 @@ throws: The keyword 'let' is reserved (1:1)
 ```
 /* p */
 (let)[0]=1
-for((let).x of y);for((async)of x);for(let.x in y);(let)[0]
-let=1
+for((let).x of y);for((async)of x);for(let.x in y);(let)[0],let=1
 for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x
 for(async.x of y);
 ```
@@ -108,11 +107,11 @@ for(async.x of y);
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0];let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
+(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0],let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0];let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
+(let)[0]=1;for((let).x of y);for((async)of x);for(let.x in y);(let)[0],let=1;for((let)[0]in y);for((let)[0];;);let.a,let?.[0],async.x;for(async.x of y);
 ```

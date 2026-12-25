@@ -49,13 +49,13 @@ var count=0;(class{static[count++]=class{}});console.log(count);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0;(class{static[count++]=class{}});console.log(count);
+var count=0;(class{static[count++]=class{}}),console.log(count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var count=0;(class{static[count++]=class{}});console.log(count);
+var count=0;(class{static[count++]=class{}}),console.log(count);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -372,7 +372,13 @@ function conditional(stop){var events=[];do{if(stop)break;events.push("work");co
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function conditional(e){var n=[];e||n.push(`work`);return n.push(`tail`),n.join(`|`)}function unreachableTail(){var e=[];e.push(`body`);return e.push(`tail`),e.join(`|`)}function nestedTargets(){var e=[];e.push(`switch`);for(var n=0;n<2;n++){e.push(`inner`+n);if(n!==0)break}e.push(`outer body`);return e.push(`switch continue`),e.push(`tail`),e.join(`|`)}function finallyOverrides(){var e=[];do{try{e.push(`try`);break}finally{e.push(`finally`);continue}}while(e.push(`condition`),0);return e.push(`tail`),e.join(`|`)}function declarationPrefix(){var e=`local`;console.log(e);return e}console.log(conditional(!0)),console.log(conditional(!1)),console.log(unreachableTail()),console.log(nestedTargets()),console.log(finallyOverrides()),console.log(declarationPrefix());
+function conditional(e){var n=[];return e||n.push(`work`),n.push(`tail`),n.join(`|`)}function unreachableTail(){var e=[];return e.push(`body`),e.push(`tail`),e.join(`|`)}function nestedTargets(){var e=[];e.push(`switch`);for(var n=0;n<2;n++){e.push(`inner`+n);if(n!==0)break}return e.push(`outer body`),e.push(`switch continue`),e.push(`tail`),e.join(`|`)}function finallyOverrides(){var e=[];do{try{e.push(`try`);break}finally{e.push(`finally`);continue}}while(e.push(`condition`),0);return e.push(`tail`),e.join(`|`)}function declarationPrefix(){var e=`local`;return console.log(e),e}console.log(conditional(!0)),console.log(conditional(!1)),console.log(unreachableTail()),console.log(nestedTargets()),console.log(finallyOverrides()),console.log(declarationPrefix());
+```
+
+## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":true}: code
+
+```
+function conditional(e){var n=[];return e||n.push(`work`),n.push(`tail`),n.join(`|`)}function unreachableTail(){var e=[];return e.push(`body`),e.push(`tail`),e.join(`|`)}function nestedTargets(){var e=[];e.push(`switch`);for(var n=0;n<2;n++){e.push(`inner`+n);if(n!==0)break}return e.push(`outer body`),e.push(`switch continue`),e.push(`tail`),e.join(`|`)}function finallyOverrides(){var e=[];do{try{e.push(`try`);break}finally{e.push(`finally`);continue}}while(e.push(`condition`),0);return e.push(`tail`),e.join(`|`)}function declarationPrefix(){var e=`local`;return console.log(e),e}console.log(conditional(!0)),console.log(conditional(!1)),console.log(unreachableTail()),console.log(nestedTargets()),console.log(finallyOverrides()),console.log(declarationPrefix());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -460,10 +466,4 @@ console.log(nestedTargets());
 console.log(finallyOverrides());
 console.log(declarationPrefix());
 
-```
-
-## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":true}: code
-
-```
-function conditional(e){var n=[];e||n.push(`work`);return n.push(`tail`),n.join(`|`)}function unreachableTail(){var e=[];e.push(`body`);return e.push(`tail`),e.join(`|`)}function nestedTargets(){var e=[];e.push(`switch`);for(var n=0;n<2;n++){e.push(`inner`+n);if(n!==0)break}e.push(`outer body`);return e.push(`switch continue`),e.push(`tail`),e.join(`|`)}function finallyOverrides(){var e=[];do{try{e.push(`try`);break}finally{e.push(`finally`);continue}}while(e.push(`condition`),0);return e.push(`tail`),e.join(`|`)}function declarationPrefix(){var e=`local`;console.log(e);return e}console.log(conditional(!0)),console.log(conditional(!1)),console.log(unreachableTail()),console.log(nestedTargets()),console.log(finallyOverrides()),console.log(declarationPrefix());
 ```

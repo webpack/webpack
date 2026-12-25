@@ -99,7 +99,7 @@ function f(a,b){if(a)x();else y();if(a=b)x();else{y()}if(function(){}())x();else
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e,f){e?x():y(),(e=f)?x():y(),y(),e?x():f?y():(x(),y()),e?f?x():y():z()}
+function f(e,f){e?x():y(),(e=f)?x():y(),y(),e?x():(f||x(),y()),e?f?x():y():z()}
 ```
 
 ## prints {"mode":"copy"}: code

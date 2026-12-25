@@ -86,7 +86,7 @@ while(x){if(a)continue;if(b)continue}for(;;){if(a)break;if(b)break}function f(){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-for(;x;)a||b;for(;!(a||b););function f(){if(x){if(a||b)return}else z();for(;x;)throw y,x}
+for(;x;)a||b;for(;!a&&!b;);function f(){if(x){if(a||b)return}else z();for(;x;)throw y,x}
 ```
 
 ## prints {"mode":"copy"}: code

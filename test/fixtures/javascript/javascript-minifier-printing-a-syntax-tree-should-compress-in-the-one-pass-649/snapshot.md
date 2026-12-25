@@ -45,7 +45,7 @@ x=[Number(+"0b1"),-"0o7","0b1"*1,"0b1"==="0b1",typeof"0b1",!"0b1"];
 ## prints {"mode":"minify","compress":{"toplevel":false,"builtinsEcma":5},"mangle":{"toplevel":false}}: code
 
 ```
-x=[Number(+"0b1"),-"0o7","0b1"*1,!0,"string",!1];
+x=[Number(+"0b1"),-"0o7",+"0b1",!0,"string",!1];
 ```
 
 ## prints {"mode":"copy"}: code

@@ -40,7 +40,7 @@ function f(a){if(a)return;l:g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(!f){g()}}
+function f(f){f||g()}
 ```
 
 ## prints {"mode":"copy"}: code

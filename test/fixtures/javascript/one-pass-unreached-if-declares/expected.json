@@ -1,18 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-  },
-  {
-    "relation": "second pass",
-    "contains": "function(){return[typeof named,o=10].join();var o}()),console.log(func",
-    "presets": [
-      "default"
-    ],
-    "why": "Removing unreachable branches exposes local writes and literal array joins after their folding candidates were collected. Another pass can remove those private writes, fold the fresh joins and inline their containing functions."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(){return typeof named+\",\"+(o=10);var o}()),console.",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
 ]

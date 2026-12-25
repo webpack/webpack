@@ -102,7 +102,7 @@ export function p(e,o,f){[e][0]=2;o[["a"][0]]=3;return[[1,e][1],[f][0](),[2][0],
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function p(e,f,o){f.a=3;return[e,[o][0](),2,{b:e},[...[2,3]],[e,o()][0],delete[e][0]]}
+export function p(e,f,o){f.a=3;return[e,[o][0](),2,{b:e},[2,3],[e,o()][0],delete[e][0]]}
 ```
 
 ## prints {"mode":"copy"}: code

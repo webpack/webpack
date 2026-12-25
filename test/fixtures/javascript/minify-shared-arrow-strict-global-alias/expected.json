@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
-	},
-	{
-		"relation": "second pass",
-		"contains": "{e||(e=!0,r=globalThis.f(9));return 2};c",
-		"presets": [
-			"default"
-		],
-		"why": "Known one-pass limitation: a later pass changes the retained arrow block plus return into a comma expression body. The seen guard and globalThis.f(9) reentry call remain before the same returned value 2."
 	}
 ]

@@ -54,13 +54,13 @@ var a=1;+(0,delete(a=2));~(0,delete(a+=3));console.log(a);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=1;+(a=2,!0),~(a+=3,!0),console.log(a);
+var a=1;a=2,+!0,a+=3,~!0,console.log(a);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var a=1;+(a=2,!0),~(a+=3,!0),console.log(a);
+var a=1;a=2,+!0,a+=3,~!0,console.log(a);
 ```
 
 ## prints {"mode":"copy"}: code

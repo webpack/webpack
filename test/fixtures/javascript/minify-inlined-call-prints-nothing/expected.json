@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(l&&globalThis.note(\"a\"));",
+		"contains": "if(l&&globalThis.note(\"b\"))globalThis.note(\"c\");return l},gl",
 		"presets": [
 			"default"
 		],

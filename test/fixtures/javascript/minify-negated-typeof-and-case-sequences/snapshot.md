@@ -152,13 +152,13 @@ var log=[];function check(b){if(!(typeof maybeMissing<"u"&&!b))throw new Error("
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function check(b){if(typeof maybeMissing>"u"||b)throw Error("missing");log.push("present")}function pick(a,b){a===1&&(b&&log.push("b"),log.push("one"))}for(var i=0;i<2;i++)try{check(i)}catch(error){log.push(error.message)}pick(1,1),pick(1,0),pick(2,1),console.log(log.join());
+var log=[];function check(b){if(typeof maybeMissing>"u"||b)throw Error("missing");log.push("present")}function pick(a,b){if(a===1)b&&log.push("b"),log.push("one")}for(var i=0;i<2;i++)try{check(i)}catch(error){log.push(error.message)}pick(1,1),pick(1,0),pick(2,1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function check(b){if(typeof maybeMissing>`u`||b)throw Error(`missing`);log.push(`present`)}function pick(a,b){a===1&&(b&&log.push(`b`),log.push(`one`))}for(var i=0;i<2;i++)try{check(i)}catch(error){log.push(error.message)}pick(1,1),pick(1,0),pick(2,1),console.log(log.join());
+var log=[];function check(b){if(typeof maybeMissing>`u`||b)throw Error(`missing`);log.push(`present`)}function pick(a,b){if(a===1)b&&log.push(`b`),log.push(`one`)}for(var i=0;i<2;i++)try{check(i)}catch(error){log.push(error.message)}pick(1,1),pick(1,0),pick(2,1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -76,7 +76,7 @@ x=[new Object,Object(),new Object];Object().a=1;(new Object).b=1;f=()=>Object();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[{},{},{}];({}).a=1;({}).b=1;f=()=>({}),g=()=>({}.c),h=a?{}:[];
+x=[{},{},{}],{}.a=1,{}.b=1,f=()=>({}),g=()=>({}.c),h=a?{}:[];
 ```
 
 ## prints {"mode":"copy"}: code

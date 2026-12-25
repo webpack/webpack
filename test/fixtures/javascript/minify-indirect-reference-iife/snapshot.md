@@ -69,5 +69,5 @@ throws: Binding eval in strict mode (8:16)
 ## prints {"compress":{"defaults":false,"side_effects":true},"mangle":false,"mode":"minify"}: code
 
 ```
-(function(foo){(0,foo)();(0,foo.bar)();(0,eval)("console.log(foo);")})();(function(foo){var eval=console;(0,foo)();(0,foo.bar)();(0,eval)("console.log(foo);")})();
+(function(foo){foo();(0,foo.bar)();(0,eval)("console.log(foo);")})();(function(foo){var eval=console;foo();(0,foo.bar)();(0,eval)("console.log(foo);")})();
 ```

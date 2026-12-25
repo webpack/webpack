@@ -589,7 +589,7 @@ Program[0,2013] sourceType="module"
 // function-return-truth-and-value
 (function(){var seen=[];if(seen.push("truth-call"),0)seen.push("bad");var value=(seen.push("value-call"),!1);console.log(JSON.stringify([typeof value,value===!1,seen]))})();
 // assignment-logical-value-comments
-(function(){var seen=[],value;if(value=(seen.push("assignment"),!1))seen.push("bad");var result=(seen.push("logical"),!0)||9;/*! retained test */if(seen.push("comment"),/*! retained false */0)seen.push("bad");console.log(JSON.stringify([typeof value,value===!1,typeof result,result===!0,seen]))})();
+(function(){var seen=[],value;if(seen.push("assignment"),value=!1)seen.push("bad");var result=(seen.push("logical"),!0)||9;/*! retained test */if(seen.push("comment"),/*! retained false */0)seen.push("bad");console.log(JSON.stringify([typeof value,value===!1,typeof result,result===!0,seen]))})();
 ```
 
 ## prints {"mode":"copy"}: code

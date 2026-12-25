@@ -153,19 +153,19 @@ const OFF=false;if(OFF){console.log("unreachable");var kept;function hoisted(){}
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o;console.log("undefined",typeof o);console.log("taken");var e;console.log(typeof e),console.log(function(){var o;return typeof o}()),console.log(typeof blocked),console.log(typeof later);
+var o,e;console.log("undefined",typeof o),console.log("taken"),console.log(typeof e),console.log(function(){var o;return typeof o}()),console.log(typeof blocked),console.log(typeof later);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const OFF=!1;var kept,hoisted;console.log(typeof kept,typeof hoisted);console.log("taken");var other;console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
+const OFF=!1;var kept,hoisted,other;console.log(typeof kept,typeof hoisted),console.log("taken"),console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var hoisted;console.log("undefined",typeof hoisted);console.log("taken");var other;console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
+var hoisted,other;console.log("undefined",typeof hoisted),console.log("taken"),console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
 ```
 
 ## prints {"mode":"copy"}: code

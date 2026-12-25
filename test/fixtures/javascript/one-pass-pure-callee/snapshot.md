@@ -147,7 +147,7 @@ function pick(){return Object}function arg(n){console.log("arg",n);return n}(Str
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function arg(n){return console.log("arg",n),n}arg(1),arg(2),arg(3),(Object||Array)(arg(4));function made(){return console.log("made"),function(){console.log("called")}}made()(1);(made()||Math.min)();
+function arg(n){return console.log("arg",n),n}arg(1),arg(2),arg(3),arg(4);function made(){return console.log("made"),function(){console.log("called")}}made()(1),(made()||Math.min)();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

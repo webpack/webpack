@@ -82,7 +82,7 @@ var t;if(a===1)t="x";else t="y";function f(a){if(a)X=1;else X=2;l:{for(;;){if(a)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-var t=a===1?"x":"y";function f(a){X=a?1:2;a:for(;;){if(a||!a)break a;g()}}
+var t=a===1?"x":"y";function f(a){X=!a+1;a:for(;;){if(a||!a)break a;g()}}
 ```
 
 ## prints {"mode":"copy"}: code

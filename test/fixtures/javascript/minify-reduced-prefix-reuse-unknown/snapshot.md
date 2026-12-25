@@ -92,13 +92,13 @@ var tail={toString:function(){console.log("convert");return"object"}};function v
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":false}: code
 
 ```
-var tail={toString:function(){console.log("convert");return"object"}};(console.log("prefix"),tail)+"",console.log("then"),console.log(tail);
+var tail={toString:function(){console.log("convert");return"object"}};console.log("prefix"),tail+"",console.log("then"),console.log(tail);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":true}: code
 
 ```
-var o={toString:function(){console.log("convert");return"object"}};(console.log("prefix"),o)+"",console.log("then"),console.log(o);
+var o={toString:function(){console.log("convert");return"object"}};console.log("prefix"),o+"",console.log("then"),console.log(o);
 ```
 
 ## prints {"mode":"copy"}: code

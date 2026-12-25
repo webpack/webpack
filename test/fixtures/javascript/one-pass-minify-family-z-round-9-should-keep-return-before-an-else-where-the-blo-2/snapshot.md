@@ -52,5 +52,5 @@ function f(){if(x)return;else z();w();if(q)v()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){if(!x)z(),w(),q&&v()}
+function f(){x||(z(),w(),q&&v())}
 ```

@@ -306,7 +306,7 @@ var events=[];var value={valueOf:function(){events.push("number");return 7}};var
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-var events=[],value={valueOf:function(){return events.push("number"),7}},bridge={get step(){return events.push("get"),function(input){events.push("call");return+input}}};function finish(input){return events.push(typeof input),11}function ordered(b,d,e){d.step(b),d.step(b);var result=e(result);return result}console.log(ordered(value,bridge,finish));function reflected(b,d,e){eval("");var first=b,ignored=d.step(first),second=b,ignoredAgain=d.step(second),result=e(result);return[first===b,ignored,second===b,ignoredAgain,result].join(",")}console.log(reflected(value,bridge,finish));function blockScope(d){d.step(2),d.step(2);return 5}console.log(blockScope(bridge)),console.log(events.join("|"));
+var events=[],value={valueOf:function(){return events.push("number"),7}},bridge={get step(){return events.push("get"),function(input){events.push("call");return+input}}};function finish(input){return events.push(typeof input),11}function ordered(b,d,e){d.step(b),d.step(b);var result=e(result);return result}console.log(ordered(value,bridge,finish));function reflected(b,d,e){eval("");var first=b,ignored=d.step(first),second=b,ignoredAgain=d.step(second),result=e(result);return[first===b,ignored,second===b,ignoredAgain,result].join(",")}console.log(reflected(value,bridge,finish));function blockScope(d){return d.step(2),d.step(2),5}console.log(blockScope(bridge)),console.log(events.join("|"));
 ```
 
 ## prints {"mode":"copy"}: code

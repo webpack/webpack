@@ -73,5 +73,5 @@ h((a,b,c)=>!!({}===a||b===c),(a,b)=>!!(a===b||b===1),()=>[{value:1}][0].missing)
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-h((a,b,c)=>!!({}===a||b===c),(a,b)=>a===b||b===1,()=>[{value:1}][0].missing);
+h((a,b,c)=>!!({}===a||b===c),(a,b)=>a===b||b===1,()=>{});
 ```

@@ -69,8 +69,7 @@ Program[0,133] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"semicolons":false}}: code
 
 ```
-[5,6].forEach(function(n){var b=n+1
-;[b,n].forEach(function(v){console.log(v)})})
+[5,6].forEach(function(n){var b=n+1;[b,n].forEach(function(v){console.log(v)})})
 
 ```
 

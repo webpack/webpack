@@ -69,11 +69,11 @@ throws: Binding eval in strict mode (7:16)
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(o){o(),(0,o.bar)(),(0,eval)(`console.log(foo);`)}(),function(o){var l=console;o(),(0,o.bar)(),(0,l)(`console.log(foo);`)}();
+!function(o){o(),(0,o.bar)(),(0,eval)(`console.log(foo);`)}(),function(o){var l=console;o(),(0,o.bar)(),l(`console.log(foo);`)}();
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-(function(foo){(0,foo)(),(0,foo.bar)(),(0,eval)(`console.log(foo);`)})();(function(foo){var eval=console;(0,foo)(),(0,foo.bar)(),(0,eval)(`console.log(foo);`)})();
+!function(foo){foo(),(0,foo.bar)(),(0,eval)(`console.log(foo);`)}(),function(foo){var eval=console;foo(),(0,foo.bar)(),(0,eval)(`console.log(foo);`)}();
 ```

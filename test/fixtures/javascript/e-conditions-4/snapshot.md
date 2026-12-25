@@ -72,7 +72,7 @@ a?b:a;x=a?(b,c):a;x=a?b||c:a;x=a?function(){}():a;function f(a){return a?b:a}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-a&&b,x=a&&(b,c),x=a?b||c:a,x=a?function(){}():a;function f(a){return a&&b}
+a&&b,x=a?(b,c):a,x=a?b||c:a,x=a&&void 0;function f(a){return a&&b}
 ```
 
 ## prints {"mode":"copy"}: code

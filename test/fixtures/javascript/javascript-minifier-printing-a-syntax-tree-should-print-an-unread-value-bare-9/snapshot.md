@@ -81,7 +81,7 @@ z = b - (0 ? c : 1);
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-(function(){}).i();x=1,y=(a,1),z=b-1,d,g(),h();
+(function(){}).i(),x=1,y=(a,1),z=b-1,d,g(),h();
 ```
 
 ## prints {"mode":"copy"}: code

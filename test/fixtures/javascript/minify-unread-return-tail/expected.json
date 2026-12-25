@@ -1,8 +1,0 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "console.flag?1:void 0",
-		"presets": ["default"],
-		"why": "known gap: a lexical declaration after a return keeps its exit, whose conditional result becomes unread only when printing"
-	}
-]

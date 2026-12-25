@@ -220,7 +220,7 @@ var log=[];function step(name){return log.push(name),name}function runtime(data)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];function step(e){return log.push(e),e}function branches(e){if(e)step("then");else step("else")}function read(e){if(e)var t=step("read");return t}function kept(e){if(e){step("gone");var t=2}return t}!function(e){var t=e[2];t&&t("required")}([0,0,step]),branches(1),branches(0),step("else");step("dangling");console.log(read(1),read(0),kept(1),kept(0),log);
+var log=[];function step(e){return log.push(e),e}function branches(e){if(e)step("then");else step("else")}function read(e){if(e)var t=step("read");return t}function kept(e){if(e){step("gone");var t=2}return t}!function(e){var t=e[2];t&&t("required")}([0,0,step]),branches(1),branches(0),step("else"),step("dangling"),console.log(read(1),read(0),kept(1),kept(0),log);
 ```
 
 ## prints {"mode":"copy"}: code

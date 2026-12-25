@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";({}).a=1;({}).b=1;f=()=>({}),g=()=>({}.c),h=a?{}:[];",
+		"contains": "{}.a=1,{}.b=1,f=()=>({}),g=()=>({}.c),h=",
 		"presets": [
 			"default"
 		],

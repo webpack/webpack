@@ -140,7 +140,7 @@ const report=console.log.bind(console);let reentered=false;Object.defineProperty
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false}: code
 
 ```
-let report=console.log.bind(console),reentered=!1;Object.defineProperty(console,"log",{get:function observe(){if(!reentered&&observe.caller)reentered=!0,observe.caller(2);return report}});let first,second,run=value=>{first="A",second=value,console.log(first+second)};run(1),run(2);
+let report=console.log.bind(console),reentered=!1;Object.defineProperty(console,"log",{get:function observe(){return!reentered&&observe.caller&&(reentered=!0,observe.caller(2)),report}});let first,second,run=value=>{first="A",second=value,console.log(first+second)};run(1),run(2);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -109,7 +109,7 @@ a=(x?y:0)&&z;a=x?y:0;(x?y:{})&&f();(x?y:void 0)&&f();(x?[]:y)&&f();(x?0:0)&&f();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a=(x?y:0)&&z,a=x?y:0,(x?y:{})&&f(),(x?y:void 0)&&f(),(x?[]:y)&&f(),x,(x?0n:y)&&f(),(c?a||b:0)&&f(),(x?y:g())&&f();
+a=(x?y:0)&&z,a=x?y:0,x&&!y||f(),x&&y&&f(),(x||y)&&f(),x,!x&&y&&f(),c&&(a||b)&&f(),(x?y:g())&&f();
 ```
 
 ## prints {"mode":"copy"}: code

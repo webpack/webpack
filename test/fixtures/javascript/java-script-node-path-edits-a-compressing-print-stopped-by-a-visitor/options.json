@@ -1,0 +1,60 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "replaced",
+					"do": "replaceWith",
+					"args": [
+						"added();"
+					]
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "stops",
+					"do": "stop"
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "later",
+					"do": "remove"
+				}
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {},
+		"visit": {
+			"types": [
+				"ExpressionStatement"
+			],
+			"at": [
+				{
+					"type": "ExpressionStatement",
+					"source": "stops",
+					"do": "stop"
+				},
+				{
+					"type": "ExpressionStatement",
+					"source": "later",
+					"do": "remove"
+				}
+			]
+		}
+	}
+]

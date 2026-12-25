@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "(function(){console.log(\"if\")})(),function(){for(var o in{a:1})n",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: a function called in place that a printed reduction opens keeps the parentheses it took for a statement start after `&&`"
-	},
-	{
 		"relation": "second pass",
-		"contains": "(function(){console.log(\"if\")})(),function(){for(var o in{a:1})n",
+		"contains": "function(){console.log(\"if\")}(),function(){for(var o in{a:1}",
 		"presets": [
 			"default"
 		],

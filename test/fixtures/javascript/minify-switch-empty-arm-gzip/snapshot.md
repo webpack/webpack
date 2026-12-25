@@ -43,7 +43,7 @@ switch(foo){case"bar":break;bar();default:other()}
 ## prints {"compress":{"defaults":false,"dead_code":true,"switches":true},"mangle":false,"mode":"minify"}: code
 
 ```
-foo==="bar"||other();
+foo!=="bar"&&other();
 ```
 
 ## prints {"mode":"copy"}: code

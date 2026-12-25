@@ -257,7 +257,7 @@ function check(action){try{console.log(action())}catch(error){console.log(error.
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-function check(n){try{console.log(n())}catch(n){console.log(n.name,n.message)}}check(function(){return Math.pow(2n,3n)}),check(function(){return+Math.pow(2n,3n)}),check(function(){return 1+Math.pow(2n,3n)}),check(function(){return class extends(Math.pow(2n,3n)){}}),check(function(){return class{static[Math.pow(2n,3n)](){}}}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))}),console.log({pow:function(n,o){return n+o}}.pow(2n,3n));const original=Math.pow;try{Math.pow=function(n,o){return console.log(`replacement`),n+o},console.log(Math.pow(2n,3n))}finally{Math.pow=original}
+function check(n){try{console.log(n())}catch(n){console.log(n.name,n.message)}}check(function(){return Math.pow(2n,3n)}),check(function(){return+Math.pow(2n,3n)}),check(function(){return 1+Math.pow(2n,3n)}),check(function(){return class extends(Math.pow(2n,3n)){}}),check(function(){return class{static[Math.pow(2n,3n)](){}}}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))}),console.log(function(n,o){return n+o}(2n,3n));const original=Math.pow;try{Math.pow=function(n,o){return console.log(`replacement`),n+o},console.log(Math.pow(2n,3n))}finally{Math.pow=original}
 ```
 
 ## prints {"mode":"copy"}: code

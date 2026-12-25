@@ -236,7 +236,7 @@ console.log(2,3,4,2,3,4);try{console.log(value);let value=1}catch(e){console.log
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const f=()=>x,g=()=>y;function h(){return z}const x=2,y=3,z=4;console.log(2,3,4,x,y,h());function early(){console.log(value);let value=1}try{early()}catch(e){console.log(e.name)}function inInit(){let value=value;return value}try{console.log(inInit())}catch(e){console.log(e.name)}function afterCall(run){run();let value=5;return value}console.log(afterCall(function(){}));function passed(value){return value}console.log(passed("Hello"));
+const f=()=>x,g=()=>y;function h(){return z}const x=2,y=3,z=4;console.log(2,3,4,2,3,h());function early(){console.log(value);let value=1}try{early()}catch(e){console.log(e.name)}function inInit(){let value=value;return value}try{console.log(inInit())}catch(e){console.log(e.name)}function afterCall(run){run();let value=5;return value}console.log(afterCall(function(){}));function passed(value){return value}console.log(passed("Hello"));
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code

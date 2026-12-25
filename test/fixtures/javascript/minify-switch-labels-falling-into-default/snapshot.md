@@ -212,7 +212,7 @@ function kindOf(kind){switch(kind){case"object":return 1;case"string":case"numbe
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function kindOf(kind){return+(kind==="object")}function trailing(kind){switch(kind){case"object":return 1;default:return 0;case"late":}}function isObject(kind){return kind==="object"}function leafOf(kind){switch(kind){case"object":console.log("object");break;default:console.log("leaf")}}function laterMatch(kind){if(kind!=="string2")return 0;return 2}for(let kind of["object","string","number",3,"string2","other"])console.log(kindOf(kind),trailing(kind),isObject(kind),laterMatch(kind)),leafOf(kind);
+function kindOf(kind){return+("object"===kind)}function trailing(kind){switch(kind){case"object":return 1;default:return 0;case"late":}}function isObject(kind){return"object"===kind}function leafOf(kind){switch(kind){case"object":console.log("object");break;default:console.log("leaf")}}function laterMatch(kind){if(kind!=="string2")return 0;return 2}for(let kind of["object","string","number",3,"string2","other"])console.log(kindOf(kind),trailing(kind),isObject(kind),laterMatch(kind)),leafOf(kind);
 ```
 
 ## prints {"mode":"copy"}: code

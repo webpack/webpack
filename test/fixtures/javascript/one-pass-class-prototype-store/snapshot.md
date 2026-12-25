@@ -186,13 +186,13 @@ class Base {
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("value"),console.log("read",class{}.prototype.other=2),class{set destroy(value){console.log("set",value)}}.prototype.destroy=3;class Base{set destroy(value){console.log("base",value)}}(class extends Base{}).prototype.destroy=4;(class{destroy(){}}).prototype.destroy=5;console.log("kept value");
+console.log("value"),console.log("read",class{}.prototype.other=2),class{set destroy(value){console.log("set",value)}}.prototype.destroy=3;class Base{set destroy(value){console.log("base",value)}}(class extends Base{}).prototype.destroy=4,class{destroy(){}}.prototype.destroy=5,console.log("kept value");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("value"),console.log("read",class{}.prototype.other=2),class{set destroy(value){console.log("set",value)}}.prototype.destroy=3;class Base{set destroy(value){console.log("base",value)}}(class extends Base{}).prototype.destroy=4;(class{destroy(){}}).prototype.destroy=5;console.log("kept value");
+console.log("value"),console.log("read",class{}.prototype.other=2),class{set destroy(value){console.log("set",value)}}.prototype.destroy=3;class Base{set destroy(value){console.log("base",value)}}(class extends Base{}).prototype.destroy=4,class{destroy(){}}.prototype.destroy=5,console.log("kept value");
 ```
 
 ## prints {"mode":"copy"}: code

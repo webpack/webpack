@@ -56,19 +56,6 @@ function foo(){let temporary;return(temporary=o.f)==null?void 0:temporary(argume
 function foo(){return(0,o.f)?.(argument())}foo();
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function foo() {
-  let temporary;
-  return (temporary = o.f) == null
-    ? void 0
-    : temporary(argument());
-}
-foo();
-
-```
-
 ## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false,"map":true}: code
 
 ```
@@ -81,9 +68,21 @@ function foo(){return(0,o.f)?.(argument())}foo();
 1:0 function  <- 1:0
 1:9 foo(){ <- 1:9 foo
 1:15 return <- 3:2
-1:21 (0, <- 3:9
-1:24 o.f)?. <- 3:22 o
-1:30 ( <- 5:6
+1:21 (0, <- 3:10
+1:24 o.f)?.( <- 3:22 o
 1:31 argument())} <- 5:16 argument
 1:43 foo(); <- 7:0 foo
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+  let temporary;
+  return (temporary = o.f) == null
+    ? void 0
+    : temporary(argument());
+}
+foo();
+
 ```

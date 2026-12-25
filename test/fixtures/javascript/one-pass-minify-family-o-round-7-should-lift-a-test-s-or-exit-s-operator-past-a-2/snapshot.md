@@ -42,5 +42,5 @@ if(!(a(`x`),b))c()
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-(a(`x`),b)||c();
+a(`x`),b||c();
 ```

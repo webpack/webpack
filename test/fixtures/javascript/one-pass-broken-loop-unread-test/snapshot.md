@@ -142,13 +142,13 @@ var count=0;function step(){return++count}for(;function(){console.log("for test"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){return++count}console.log("for test",count),console.log("while test",step()),step(),step();for(var i=0;console.log("declared",i);)break;step(),console.log(count);
+var count=0;function step(){return++count}console.log("for test",count),console.log("while test",step()),step(),step();var i=0;console.log("declared",i),step(),console.log(count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0;function step(){return++count}console.log("for test",count),console.log("while test",step()),step(),step();for(var i=0;console.log("declared",i);)break;function inner(){x(),step()}function x(){}inner(),console.log(count);
+var count=0;function step(){return++count}console.log("for test",count),console.log("while test",step()),step(),step();var i=0;console.log("declared",i);function inner(){x(),step()}function x(){}inner(),console.log(count);
 ```
 
 ## prints {"mode":"copy"}: code

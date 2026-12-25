@@ -152,7 +152,7 @@ Program[0,357] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(){var seen=[],holder={get U(){seen.push(`get U`);return`undefined`}};console.log(`undefined`===holder.U,`undefined`===(seen.push(`rhs`),`undefined`),seen.join(`,`));try{console.log(`undefined`===function(){seen.push(`throw`);throw Error(`rhs`)}())}catch(error){console.log(error.message,seen.join(`,`))}}();
+!function(){var seen=[],holder={get U(){seen.push(`get U`);return`undefined`}};console.log(holder.U===`undefined`,(seen.push(`rhs`),`undefined`)===`undefined`,seen.join(`,`));try{console.log(function(){seen.push(`throw`);throw Error(`rhs`)}()===`undefined`)}catch(error){console.log(error.message,seen.join(`,`))}}();
 ```
 
 ## prints {"mode":"copy"}: code

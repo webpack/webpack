@@ -132,7 +132,7 @@ function f(){var a=class extends(()=>1){},b=class extends(null){},d=class{[k]=1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){(class extends(()=>1){}),class{[k]=1},class extends Object{},class extends async function(){}{},class extends({}){},class extends function*(){}{},class extends(1){},class{static{q()}},class{static y=q()}}
+function f(){(class extends(()=>1){}),class{[k]=1},class extends Object{},class extends async function(){}{},class extends({}){},class extends function*(){}{},class extends(1){},q(),q()}
 ```
 
 ## prints {"mode":"copy"}: code

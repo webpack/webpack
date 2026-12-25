@@ -151,5 +151,5 @@ console.a["b"].c(k());
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
-x=console.log.bind(console),console.a.b.c(),y=void 0,console.log.bind(console);
+x=console.log.bind(console),y=void 0,console.log.bind(console);
 ```

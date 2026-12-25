@@ -75,7 +75,7 @@ function*run(){if(yield 1,false){if(unknown())var ignore=bad()}return eval("type
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-function*run(){if(yield 1,0)var ignore;return eval(`typeof ignore`)}var iterator=run();console.log(iterator.next().value,iterator.next().value);
+function*run(){yield 1;var ignore;return eval(`typeof ignore`)}var iterator=run();console.log(iterator.next().value,iterator.next().value);
 ```
 
 ## prints {"mode":"copy"}: code

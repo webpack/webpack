@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){n(8)}(n(9)),n(function(){return-8}()),console.log",
+		"contains": "function(){n(8)}(n(9)),n(-8),console.log(o.join());",
 		"presets": [
 			"default"
 		],

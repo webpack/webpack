@@ -40,7 +40,7 @@ function f(b,c){return[(""+typeof b).length]}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(b,c){return[(""+typeof b).length]}
+function f(b,c){return[(typeof b).length]}
 ```
 
 ## prints {"mode":"copy"}: code

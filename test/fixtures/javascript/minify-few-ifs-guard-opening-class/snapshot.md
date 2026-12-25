@@ -82,13 +82,13 @@ var log=[];function made(x){if(!class{static get x(){return x}}.x)return;log.pus
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function made(x){if(!!class{static get x(){return x}}.x)log.push("made")}made(0),made(1),console.log(log.join());
+var log=[];function made(x){(class{static get x(){return x}}).x&&log.push("made")}made(0),made(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function made(x){if(!!class{static get x(){return x}}.x)log.push(`made`)}made(0),made(1),console.log(log.join());
+var log=[];function made(x){(class{static get x(){return x}}).x&&log.push(`made`)}made(0),made(1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

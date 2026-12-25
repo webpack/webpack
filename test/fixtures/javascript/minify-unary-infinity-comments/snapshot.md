@@ -58,13 +58,13 @@ console.log(-(2/0));console.log(-(3/0*2));console.log(-(3/0*2));
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{},"format":{"comments":"all"}}: code
 
 ```
-console.log(/*! infinity-before */-2/0),console.log(-(/*! infinity-inner */3/0*2)),console.log(-(3/0*2/*! infinity-after */));
+console.log(/*! infinity-before */-1/0),console.log(-(/*! infinity-inner */1/0)),console.log(-(3/0*2/*! infinity-after */));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{"defaults":false},"format":{"comments":"all"}}: code
 
 ```
-console.log(/*! infinity-before */-2/0);console.log(-(/*! infinity-inner */3/0*2));console.log(-(3/0*2/*! infinity-after */));
+console.log(/*! infinity-before */-1/0);console.log(-(/*! infinity-inner */1/0));console.log(-(3/0*2/*! infinity-after */));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":false,"format":{"comments":"all"}}: code
@@ -76,13 +76,13 @@ console.log(/*! infinity-before */-(2/0));console.log(-(/*! infinity-inner */3/0
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{},"format":{"comments":"all"}}: code
 
 ```
-console.log(/*! infinity-before */-2/0),console.log(-(/*! infinity-inner */3/0*2)),console.log(-(3/0*2/*! infinity-after */));
+console.log(/*! infinity-before */-1/0),console.log(-(/*! infinity-inner */1/0)),console.log(-(3/0*2/*! infinity-after */));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{"defaults":false},"format":{"comments":"all"}}: code
 
 ```
-console.log(/*! infinity-before */-2/0);console.log(-(/*! infinity-inner */3/0*2));console.log(-(3/0*2/*! infinity-after */));
+console.log(/*! infinity-before */-1/0);console.log(-(/*! infinity-inner */1/0));console.log(-(3/0*2/*! infinity-after */));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":false,"format":{"comments":"all"}}: code

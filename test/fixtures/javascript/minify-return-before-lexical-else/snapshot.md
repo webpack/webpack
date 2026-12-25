@@ -79,7 +79,7 @@ function read(flag){switch(flag){case null:return"none";default:if(flag)return"o
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(flag){if(flag===null)return"none";if(flag)return"outer";{let value=String(flag);return console.log(value,value),value}}console.log(read(!0),read(!1));
+function read(flag){if(flag===null)return"none";if(flag)return"outer";else{let value=String(flag);return console.log(value,value),value}}console.log(read(!0),read(!1));
 ```
 
 ## prints {"mode":"copy"}: code

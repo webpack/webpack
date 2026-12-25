@@ -64,7 +64,7 @@ a&&b===c&&run(4),a&&b&&c===d&&run(5);
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-if(a)if(b===c)run(4),0;if(a&&b)if(c===d)run(5),0;
+if(a&&b===c)run(4),0;if(a&&b&&c===d)run(5),0;
 ```
 
 ## prints {"mode":"copy"}: code

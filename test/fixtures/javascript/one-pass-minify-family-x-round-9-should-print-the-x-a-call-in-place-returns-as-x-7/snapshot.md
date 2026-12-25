@@ -61,5 +61,5 @@ function f(t){function h(t){g();return !!t.x}if(h(t))k()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(t){g(),!!t.x&&k()}
+function f(t){g(),t.x&&k()}
 ```

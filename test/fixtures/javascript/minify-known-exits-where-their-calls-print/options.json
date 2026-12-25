@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {},
+		"mangle": true,
+		"format": { "comments": { "fixture": "dropsComments" } },
+		"behavior": true
+	}
+]

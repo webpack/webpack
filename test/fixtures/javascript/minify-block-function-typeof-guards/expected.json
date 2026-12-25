@@ -1,18 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "The next pass ranks names from the already compressed source, changing only local spellings."
-  },
-  {
-    "relation": "second pass",
-    "contains": "for(let o=0;o<1;o++)break",
-    "presets": [
-      "default"
-    ],
-    "why": "The default preset exposes an unconditional break after selecting the in-block typeof branch; a later pass removes that loop."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
+	},
+	{
+		"relation": "second pass",
+		"contains": ";{let o=0;o<1}console.log(typeof outside),console.log(!1);{f",
+		"presets": [
+			"default"
+		],
+		"why": "The default preset exposes an unconditional break after selecting the in-block typeof branch; a later pass removes that loop."
+	}
 ]

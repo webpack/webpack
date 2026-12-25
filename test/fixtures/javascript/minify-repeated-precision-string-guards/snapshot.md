@@ -113,7 +113,7 @@ function check(actual,expected){console.log(actual,expected)}check(12345e23.toPr
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function check(actual,expected){console.log(actual,expected)}check(12345e23.toPrecision(19),`different`);var expected=`1.234499999999999962e+27`;check(12345e23.toPrecision(19),expected),check(12345e23.toPrecision(19),`1.234499999999999962e+27`);function shadow(Number){check(Number.toPrecision(19),`1.234499999999999962e+27`)}shadow({toPrecision:()=>(console.log(`custom`),`custom`)});
+function check(actual,expected){console.log(actual,expected)}check(12345e23.toPrecision(19),`different`);var expected=`1.234499999999999962e+27`;check(12345e23.toPrecision(19),expected),check(`1.234499999999999962e+27`,`1.234499999999999962e+27`);function shadow(Number){check(Number.toPrecision(19),`1.234499999999999962e+27`)}shadow({toPrecision:()=>(console.log(`custom`),`custom`)});
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false,"ecma":2020}: code
@@ -148,23 +148,23 @@ shadow({ toPrecision() { console.log("custom"); return "custom"; } });
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function check(e,c){console.log(e,c)}check(12345e23.toPrecision(19),`different`);var expected=`1.234499999999999962e+27`;check(12345e23.toPrecision(19),expected),check(12345e23.toPrecision(19),`1.234499999999999962e+27`);function shadow(e){check(e.toPrecision(19),`1.234499999999999962e+27`)}shadow({toPrecision:()=>(console.log(`custom`),`custom`)});
+function check(e,c){console.log(e,c)}check(12345e23.toPrecision(19),`different`);var expected=`1.234499999999999962e+27`;check(12345e23.toPrecision(19),expected),check(`1.234499999999999962e+27`,`1.234499999999999962e+27`);function shadow(e){check(e.toPrecision(19),`1.234499999999999962e+27`)}shadow({toPrecision:()=>(console.log(`custom`),`custom`)});
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function check(actual,expected){console.log(actual,expected)}check(12345e23.toPrecision(19),"different"),check(12345e23.toPrecision(19),"1.234499999999999962e+27"),check(12345e23.toPrecision(19),"1.234499999999999962e+27"),check((console.log("custom"),"custom"),"1.234499999999999962e+27");
+function check(actual,expected){console.log(actual,expected)}check(12345e23.toPrecision(19),"different"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check((console.log("custom"),"custom"),"1.234499999999999962e+27");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-function check(e,c){console.log(e,c)}check(12345e23.toPrecision(19),"different"),check(12345e23.toPrecision(19),"1.234499999999999962e+27"),check(12345e23.toPrecision(19),"1.234499999999999962e+27"),check((console.log("custom"),"custom"),"1.234499999999999962e+27");
+function check(e,c){console.log(e,c)}check(12345e23.toPrecision(19),"different"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check((console.log("custom"),"custom"),"1.234499999999999962e+27");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
-function e(e,c){console.log(e,c)}e(12345e23.toPrecision(19),"different"),e(12345e23.toPrecision(19),"1.234499999999999962e+27"),e(12345e23.toPrecision(19),"1.234499999999999962e+27"),e((console.log("custom"),"custom"),"1.234499999999999962e+27");
+function e(e,c){console.log(e,c)}e(12345e23.toPrecision(19),"different"),e("1.234499999999999962e+27","1.234499999999999962e+27"),e("1.234499999999999962e+27","1.234499999999999962e+27"),e((console.log("custom"),"custom"),"1.234499999999999962e+27");
 ```

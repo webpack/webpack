@@ -212,7 +212,7 @@ function h0(q){return h2(0,(q,q))}function h2(y,x){return y||x}function k0(q){re
 ## prints {"mode":"minify","compress":{"passes":1},"mangle":false,"toplevel":true}: code
 
 ```
-var seen=[];function log(){seen.push(arguments.length+":"+Array.prototype.join.call(arguments))}log(!0),log(function(){return!0}(0)),log(8),log(function(q){return q}(3)),console.log(seen.join(" "));
+var seen=[];function log(){seen.push(arguments.length+":"+Array.prototype.join.call(arguments))}log(!0),log(!0),log(8),log(function(q){return q}(3)),console.log(seen.join(" "));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"toplevel":true}: code

@@ -44,13 +44,13 @@ f(()=>{if(q)y();a();return b});
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(()=>{q&&y(),a();return b});
+f(()=>(q&&y(),a(),b));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-f(()=>{q&&y(),a();return b});
+f(()=>(q&&y(),a(),b));
 ```
 
 ## prints {"mode":"copy"}: code

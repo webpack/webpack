@@ -98,7 +98,7 @@ var b=1;function guarded(a){if(a)return;if(((b=0)||1)&&0)var z;return z}function
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var b=1;function guarded(r){if(!r&&(b=0,0))var e}function braced(r){if(r&&(b=2,0))var e}console.log(guarded(!0),b,guarded(!1),b,braced(!0),b);
+var b=1;function guarded(r){if(!r&&(b=0,1)&&0)var e}function braced(r){if(r&&(b=2)&&0)var e}console.log(guarded(!0),b,guarded(!1),b,braced(!0),b);
 ```
 
 ## prints {"mode":"copy"}: code

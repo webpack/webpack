@@ -156,13 +156,13 @@ var log=[];(function(){function micro(value){return value+"000"}function formats
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];log.push({f:function(value){return value+"000"},p:"x"}.f(1)),function(){function shared(value){return value}function make(){return{read:shared}}log.push(make().read===make().read)}(),console.log(log.join());
+var log=[];log.push(function(value){return value+"000"}(1)),function(){function shared(value){return value}function make(){return{read:shared}}log.push(make().read===make().read)}(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];log.push({f:function(value){return value+`000`},p:`x`}.f(1)),function(){function shared(value){return value}function make(){return{read:shared}}log.push(make().read===make().read)}(),console.log(log.join());
+var log=[];log.push(function(value){return value+`000`}(1)),function(){function shared(value){return value}function make(){return{read:shared}}log.push(make().read===make().read)}(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

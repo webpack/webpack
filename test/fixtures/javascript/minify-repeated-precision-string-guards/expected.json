@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "After the first print reduces calls and arguments, the next mangling round uses the shortened program's character frequencies and only renames check's expected parameter consistently (c to o in this log)."
-	},
-	{
-		"relation": "second pass",
-		"contains": "12345e23.toPrecision(19)",
-		"presets": [
-			"default"
-		],
-		"why": "The first print substitutes the expected constant with its string literal and removes the unused third argument. These two source calls fail the original paired-literal/arity guard, but their printed forms have two arguments and an adjacent identical literal. A second pass can fold both precision calls, spending four raw bytes for repeated strings. The mismatching literal and shadowed Number remain guarded."
 	}
 ]

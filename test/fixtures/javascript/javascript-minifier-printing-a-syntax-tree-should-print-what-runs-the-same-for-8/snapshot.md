@@ -59,7 +59,7 @@ function f(){var x=123;var z=0;z=x&&(z=2);return z}console.log(f());
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-function f(){var n=0;return n=2}console.log(f());
+function f(){var n=0;return 2}console.log(f());
 ```
 
 ## prints {"mode":"copy"}: code

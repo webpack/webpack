@@ -76,7 +76,7 @@ function last(n,t){return t}function first(n,t){return n}function voided(n){}con
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(void 0,void 0,void 0);
+console.log(void 0,void 0,void void 0);
 ```
 
 ## prints {"mode":"copy"}: code

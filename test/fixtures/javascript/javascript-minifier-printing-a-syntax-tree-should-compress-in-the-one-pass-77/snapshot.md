@@ -71,7 +71,7 @@ var a=f();function k(){a;return g()}x=k();var b=f();function m(){b;return functi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":false}}: code
 
 ```
-f(),x=g(),f();(function(){})();
+f(),x=g(),f();
 ```
 
 ## prints {"mode":"copy"}: code

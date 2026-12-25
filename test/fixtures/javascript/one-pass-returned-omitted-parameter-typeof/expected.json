@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "argument()",
-		"presets": [
-			"default"
-		],
-		"why": "known gap: the effectful argument keeps its call until the alias has printed away, so another pass extracts the argument effect and folds the returned type"
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only:",
 		"presets": [
 			"default"
 		],
 		"why": "Known rename-only difference: character frequencies are ranked from each source before its one-pass reductions. Reparsing the printed code changes that ranking and binding names while leaving the remaining syntax unchanged."
+	},
+	{
+		"relation": "second pass",
+		"contains": "o,e){return typeof e}()instanceof Promise),console.log(\"gene",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: a write before a `return` joins it once a second pass reads no `var` between them"
 	}
 ]

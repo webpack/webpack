@@ -52,7 +52,7 @@ for(x in y){if(a=1){b=2;continue}c=3,d()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-for(x in y)(a=1)?b=2:(c=3,d());
+for(x in y)a=1,b=2;
 ```
 
 ## prints {"mode":"copy"}: code

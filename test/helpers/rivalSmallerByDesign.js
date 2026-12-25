@@ -192,7 +192,6 @@ const BY_DESIGN = [
 			"terser compress: functions/issue_2783",
 			"swc exec: terser_functions_issue_2783",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:d6562713",
-			"swc minifier: fixture/issues/react/hooks/3/input.js",
 			"swc minifier: fixture/projects/jquery/5/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
@@ -202,7 +201,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/6636/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: pure_funcs/unused",
 			"terser compress: reduce_vars/issue_3140_1"
 		]
 	],
@@ -457,10 +455,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Subtracting the number 1 from a BigInt throws. Decrement would succeed.",
-		[
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_assignment_optimization_edge_cases:441d72d5",
-			"oxc minifier: peephole/real_world_patterns.rs:test_assignment_optimization:441d72d5"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -529,7 +524,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Dropping the comma expressions gives anonymous default functions the names b, d and f.",
-		["terser compress: parameters/destructuring_arguments_3"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -698,7 +693,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Dropping the comma expressions gives anonymous default functions the names b, d and f.",
-		["terser compress: parameters/destructuring_arguments_3"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -723,7 +718,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Passing the arrow directly loses its inferred name onDone. A replacement setTimeout can read the callback name.",
-		["swc minifier: fixture/issues/12492/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1185,7 +1180,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Folding `-(2/3)` writes 12 more characters. The digits still gzip 2 bytes smaller here.",
-		["terser compress: issue-1787/unary_prefix"]
+		[]
 	]
 ];
 

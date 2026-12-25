@@ -78,7 +78,7 @@ var events=[];try{throw 7}catch(error){if(events.push("test"),false){if(1)var er
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-var events=[];try{throw 7}catch(error){if(events.push(`test`),0)var error;console.log(error)}console.log(typeof error,events.join(`|`));
+var events=[];try{throw 7}catch(error){events.push(`test`);var error;console.log(error)}console.log(typeof error,events.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code

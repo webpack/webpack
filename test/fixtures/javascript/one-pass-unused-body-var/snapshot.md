@@ -239,13 +239,13 @@ var b=10;var c=0;function f(){c++;return c}!function(arg){for(var key in"hi")var
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var b=10,c=0;function f(){return c++,c}!function(arg){for(var key in"hi")arg.baz,b=42}({baz:1}),!function(){for(var i=0;i<3;i++){f();var m=i}console.log("kept",m,c)}(),!function(o){for(var k in o);for(var j of[1,2])f(),f();console.log("for-of",j,c)}({a:1,b:2}),!function(x){while(x--)f();console.log("while",x,c)}(2),!function(){for(var i=0;i<2;i++)var n=f();console.log("read",n)}(),console.log(b,c);
+var b=10,c=0;function f(){return c++,c}!function(arg){for(var key in"hi")arg.baz,b=42}({baz:1}),function(){for(var i=0;i<3;i++){f();var m=i}console.log("kept",m,c)}(),function(o){for(var k in o);for(var j of[1,2])f(),f();console.log("for-of",j,c)}({a:1,b:2}),function(x){while(x--)f();console.log("while",x,c)}(2),function(){for(var i=0;i<2;i++)var n=f();console.log("read",n)}(),console.log(b,c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var b=10,c=0;function f(){return c++,c}!function(o){for(var n in"hi")o.baz,b=42}({baz:1}),!function(){for(var o=0;o<3;o++){f();var n=o}console.log("kept",n,c)}(),!function(o){for(var n in o);for(var r of[1,2])f(),f();console.log("for-of",r,c)}({a:1,b:2}),!function(o){while(o--)f();console.log("while",o,c)}(2),!function(){for(var o=0;o<2;o++)var n=f();console.log("read",n)}(),console.log(b,c);
+var b=10,c=0;function f(){return c++,c}!function(o){for(var n in"hi")o.baz,b=42}({baz:1}),function(){for(var o=0;o<3;o++){f();var n=o}console.log("kept",n,c)}(),function(o){for(var n in o);for(var r of[1,2])f(),f();console.log("for-of",r,c)}({a:1,b:2}),function(o){while(o--)f();console.log("while",o,c)}(2),function(){for(var o=0;o<2;o++)var n=f();console.log("read",n)}(),console.log(b,c);
 ```
 
 ## prints {"mode":"copy"}: code

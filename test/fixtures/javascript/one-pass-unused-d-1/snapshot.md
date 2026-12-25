@@ -87,7 +87,7 @@ v = (a ? 1 : b) ?? g();
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-a&&b===c,x=a||1,y=a?1:2,z=a??1,w=(a&&1)??g(),v=(a?1:b)??g();
+a&&b===c,x=a||1,y=!a+1,z=a??1,w=(a&&1)??g(),v=(a?1:b)??g();
 ```
 
 ## prints {"mode":"copy"}: code

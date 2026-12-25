@@ -68,7 +68,7 @@ var u=(()=>{})(a),v=function(){}(b(),1);f((()=>{})(c));w=(()=>{})(...d);x=functi
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-var u=void a,v=void b();f(void c),w=(()=>{})(...d),x=function(a={}){}(e);
+var u=void a,v=void b();f(void c),w=(()=>{})(...d),x=void e;
 ```
 
 ## prints {"mode":"copy"}: code

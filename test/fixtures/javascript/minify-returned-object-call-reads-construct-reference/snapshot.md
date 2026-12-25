@@ -114,7 +114,9 @@ try{new{a:/x/}.a(console.log("argument"))}catch(error){console.log(error.name)}
 1:0 try <- 7:1
 1:3 { <- 7:5
 1:4 new <- 8:2
-1:7 {a:/x/}.a( <- 8:7
+1:7 { <- 4:10
+1:8 a: <- 4:12
+1:10 /x/}.a( <- 4:15
 1:17 console.log( <- 8:21 console
 1:29 "argument"))} <- 8:33
 1:42 catch( <- 9:3

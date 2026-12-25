@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
-		"why": "known gap: removing unused bindings changes the source characters ranked for mangling on another pass"
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves parentheses a second print of its output drops"
 	},
 	{
 		"relation": "second pass",
-		"contains": "++>0",
-		"presets": ["default"],
-		"why": "known gap: an effectful initializer keeps its early exit, and another pass sees the inverted guard as a logical expression"
+		"contains": "function(){t++>0||(n=1)}(),n}console.log(r(0),r(1));function",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

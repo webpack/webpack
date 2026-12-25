@@ -49,7 +49,7 @@ function f(){0,{}.a.b;0,a(),{}.a.b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){0,{}.a.b,a(),{}.a.b}
+function f(){({}).a.b,a(),{}.a.b}
 ```
 
 ## prints {"mode":"copy"}: code

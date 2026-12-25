@@ -269,13 +269,13 @@ function orGuard(a,b,c,g){const x=a()||b();if(!x)return;if(c())g()}function null
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
 
 ```
-globalThis.orGuard=function(a,b,c,g){if((a()||b())&&c())g()},globalThis.nullishGuard=function(a,b,c,g){if((a()??b())&&c())g()},globalThis.isMatch=function(items,key,conditions){return!!(items.includes("*")||items.includes(key))&&!!conditions.every(condition=>condition())};let calls=[],yes=()=>1,no=()=>0;globalThis.orGuard(yes,no,no,()=>calls.push("or")),globalThis.orGuard(no,yes,yes,()=>calls.push("or rest")),globalThis.nullishGuard(yes,no,no,()=>calls.push("nullish")),globalThis.nullishGuard(()=>null,yes,yes,()=>calls.push("nullish rest")),console.log(calls.join(","),globalThis.isMatch(["*"],"example",[()=>!1]),globalThis.isMatch(["*"],"example",[()=>!0]));
+globalThis.orGuard=function(a,b,c,g){if(a()||b())c()&&g()},globalThis.nullishGuard=function(a,b,c,g){(a()??b())&&c()&&g()},globalThis.isMatch=function(items,key,conditions){return items.includes("*")||items.includes(key)?!!conditions.every(condition=>condition()):!1};let calls=[],yes=()=>1,no=()=>0;globalThis.orGuard(yes,no,no,()=>calls.push("or")),globalThis.orGuard(no,yes,yes,()=>calls.push("or rest")),globalThis.nullishGuard(yes,no,no,()=>calls.push("nullish")),globalThis.nullishGuard(()=>null,yes,yes,()=>calls.push("nullish rest")),console.log(calls.join(","),globalThis.isMatch(["*"],"example",[()=>!1]),globalThis.isMatch(["*"],"example",[()=>!0]));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"module"}: code
 
 ```
-globalThis.orGuard=function(s,l,i,n){if((s()||l())&&i())n()},globalThis.nullishGuard=function(s,l,i,n){if((s()??l())&&i())n()},globalThis.isMatch=function(s,l,i){return!!(s.includes("*")||s.includes(l))&&!!i.every(s=>s())};let s=[],l=()=>1,i=()=>0;globalThis.orGuard(l,i,i,()=>s.push("or")),globalThis.orGuard(i,l,l,()=>s.push("or rest")),globalThis.nullishGuard(l,i,i,()=>s.push("nullish")),globalThis.nullishGuard(()=>null,l,l,()=>s.push("nullish rest")),console.log(s.join(","),globalThis.isMatch(["*"],"example",[()=>!1]),globalThis.isMatch(["*"],"example",[()=>!0]));
+globalThis.orGuard=function(s,l,i,n){if(s()||l())i()&&n()},globalThis.nullishGuard=function(s,l,i,n){(s()??l())&&i()&&n()},globalThis.isMatch=function(s,l,i){return s.includes("*")||s.includes(l)?!!i.every(s=>s()):!1};let s=[],l=()=>1,i=()=>0;globalThis.orGuard(l,i,i,()=>s.push("or")),globalThis.orGuard(i,l,l,()=>s.push("or rest")),globalThis.nullishGuard(l,i,i,()=>s.push("nullish")),globalThis.nullishGuard(()=>null,l,l,()=>s.push("nullish rest")),console.log(s.join(","),globalThis.isMatch(["*"],"example",[()=>!1]),globalThis.isMatch(["*"],"example",[()=>!0]));
 ```
 
 ## prints {"mode":"copy"}: code

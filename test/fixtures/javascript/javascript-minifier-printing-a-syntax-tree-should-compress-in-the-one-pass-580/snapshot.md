@@ -136,7 +136,7 @@ a?c:(b,c);a?(b,c):c;a?b||c:c;x=a?(y=1)||c:c;x=a?b&&d||c:c;f(a?c:(b,c));x=(a?c:(b
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a||b,c,a&&b,c,a&&b||c,x=a?y=1:c,x=a&&b&&d||c,f((a||b,c)),x=(a||b,c).y,a||f(),c,(a||b,c)``,x=((a,b)||d,c),(a??b)||d,c;
+a||b,c,a&&b,c,a&&b||c,x=a?y=1:c,x=a&&b&&d||c,f((a||b,c)),x=(a||b,c).y,a||f(),c,(a||b,c)``,x=(a,b||d,c),(a??b)||d,c;
 ```
 
 ## prints {"mode":"copy"}: code

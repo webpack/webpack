@@ -138,7 +138,7 @@ var n=0;function inc(){n++}function test(){return n>1}(inc(),!test())?console.lo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var n=0;function inc(){n++}function test(){return n>1}inc(),test()?console.log("b",n):console.log("a",n),inc(),test()?console.log("b",n):console.log("a",n),inc(),--n?console.log("d",n):console.log("c",n);var k=0;inc(),!n&&!k?console.log("e",n):console.log("f",n);
+var n=0;function inc(){n++}function test(){return n>1}inc(),test()?console.log("b",n):console.log("a",n),inc(),test()?console.log("b",n):console.log("a",n),inc(),--n?console.log("d",n):console.log("c",n);var k=0;inc(),console.log(n||k?"f":"e",n);
 ```
 
 ## prints {"mode":"copy"}: code

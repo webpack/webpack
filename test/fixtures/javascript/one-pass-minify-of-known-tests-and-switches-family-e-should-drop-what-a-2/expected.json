@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "k:l}={},{g:r}={},{h:{}}={h:{}},[a]=[],{...k}=(o(\"value\"),[])",
+		"contains": "}={},{}={},{h:{}}={h:{}},[a]=[],{...k}=(",
 		"presets": [
 			"default"
 		],

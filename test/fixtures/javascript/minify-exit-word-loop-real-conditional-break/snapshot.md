@@ -81,7 +81,7 @@ Program[0,154] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-{let events=[];for(let flag of[!0,!1]){events.push(`head`),flag||events.push(`tail`)}console.log(events.join(`|`))}
+{let events=[];for(let flag of[!0,!1])events.push(`head`),flag||events.push(`tail`);console.log(events.join(`|`))}
 ```
 
 ## prints {"mode":"copy"}: code

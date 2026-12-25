@@ -45,7 +45,7 @@ function f(a){return[a/-Infinity,-Infinity/a,(-Infinity).x]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return[n/-(1/0),-1/0/n,(-(1/0)).x]}
+function f(n){return[n/(-1/0),-1/0/n,(-1/0).x]}
 ```
 
 ## prints {"mode":"copy"}: code

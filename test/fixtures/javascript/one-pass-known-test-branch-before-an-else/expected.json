@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(l){u||e.push(\"inner\")}else e.push(\"outer\")}l(!1,!0),l(!0,!1),",
+		"contains": "if(l)u||e.push(\"inner\");else e.push(\"outer\")}l(!1,!0),l(!0,!",
 		"presets": [
 			"default"
 		],

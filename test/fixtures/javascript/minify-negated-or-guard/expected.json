@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "second pass",
-		"contains": "if(!e||!r||!n)return;a(",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: a second pass converts the remaining early-return guard into a short-circuit expression."
 	}
 ]

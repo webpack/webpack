@@ -281,13 +281,13 @@ var log=[];function a(){log.push("a");return 1}function b(){log.push("b")}consol
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];function n(){return o.push("a"),1}function l(){o.push("b")}console.log((n(),l(),6)),console.log((n(),"x")),console.log((n(),l(),!0));var e=(l(),null);console.log(e,o.join()),console.log(n()),console.log((n(),6)),console.log((async()=>1)(n())instanceof Promise),console.log(function(){return arguments.length}(n(),l())),console.log((l(),n(),7),o.length);var u=(n(),l());console.log(u),console.log((o.push("kept"),7)),console.log(function(){return 8}(o.push("sequence")));
+var o=[];function n(){return o.push("a"),1}function l(){o.push("b")}console.log((n(),l(),6)),console.log((n(),"x")),console.log((n(),l(),!0));var e=(l(),null);console.log(e,o.join()),console.log(n()),console.log((n(),6)),console.log((async()=>1)(n())instanceof Promise),console.log(function(){return arguments.length}(n(),l())),console.log((l(),n(),7),o.length);var u=(n(),l());console.log(u),console.log((o.push("kept"),7)),console.log((o.push("sequence"),8));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function a(){return log.push("a"),1}function b(){log.push("b")}console.log((a(),b(),6)),console.log((a(),"x")),console.log((a(),b(),!0));var r=(b(),null);console.log(r,log.join()),console.log(a()),console.log((a(),6)),console.log((async()=>1)(a())instanceof Promise),console.log(function(){return arguments.length}(a(),b())),console.log((b(),a(),7),log.length);var s=(a(),b());console.log(s),console.log((log.push("kept"),7)),console.log(function(){return 8}(log.push("sequence")));
+var log=[];function a(){return log.push("a"),1}function b(){log.push("b")}console.log((a(),b(),6)),console.log((a(),"x")),console.log((a(),b(),!0));var r=(b(),null);console.log(r,log.join()),console.log(a()),console.log((a(),6)),console.log((async()=>1)(a())instanceof Promise),console.log(function(){return arguments.length}(a(),b())),console.log((b(),a(),7),log.length);var s=(a(),b());console.log(s),console.log((log.push("kept"),7)),console.log((log.push("sequence"),8));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

@@ -48,7 +48,7 @@ function f(){var x;if(c())x=1;else x=1;return x}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(){var x;return x=(c(),1),x}
+function f(){var x;return c(),x=1}
 ```
 
 ## prints {"mode":"copy"}: code

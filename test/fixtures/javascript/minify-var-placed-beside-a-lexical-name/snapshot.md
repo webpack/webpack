@@ -342,19 +342,19 @@ const log=[];const make=value=>{log.push(value);return value+1};const keep=(...v
 ## prints {"mode":"minify","sourceType":"module","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-let t=[],n=n=>(t.push(n),n+1),e=(...n)=>{t.push(n.join(`+`))};export function branch(t){if(t){let s=n(t);{var o=n(s);e(o,o)}e(s,s)}}export function declared(t){{let s=n(t);var o=n(t);o&&e(o,o),e(s)}}export function caught(t){try{let s=n(t);var o=n(s);e(o,o),e(s);throw{message:s}}catch({message:t}){(()=>{var o=n(t);e(o,o)})(),e(t)}}export function nested(t){{let r=n(t);{let t=n(r);for(var o in{a:1})e(o,o);var s=n(t);e(s,s),e(t,r,`function`)}}}for(let o of[branch,declared,caught,nested])o(1);console.log(t.join());
+let t=[],n=n=>(t.push(n),n+1),e=(...n)=>{t.push(n.join(`+`))};export function branch(t){if(t){let s=n(t);var o=n(s);e(o,o),e(s,s)}}export function declared(t){{let s=n(t);var o=n(t);o&&e(o,o),e(s)}}export function caught(t){try{let s=n(t);var o=n(s);e(o,o),e(s);throw{message:s}}catch({message:t}){(()=>{var o=n(t);e(o,o)})(),e(t)}}export function nested(t){{let r=n(t);{let t=n(r);for(var o in{a:1})e(o,o);var s=n(t);e(s,s),e(t,r,`function`)}}}for(let o of[branch,declared,caught,nested])o(1);console.log(t.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let e=[],s=s=>(e.push(s),s+1),n=(...s)=>{e.push(s.join("+"))};export function branch(e){if(e){let r=s(e);{var t=s(r);n(t,t)}n(r,r)}}export function declared(e){{let r=s(e);var t=s(e);t&&n(t,t),n(r)}}export function caught(e){try{let r=s(e);var t=s(r);n(t,t),n(r);throw{message:r}}catch({message:e}){(()=>{var t=s(e);n(t,t)})(),n(e)}}export function nested(e){{let o=s(e);{let e=s(o);for(var t in{a:1})n(t,t);var r=s(e);n(r,r),n(e,o,"function")}}}for(let t of[branch,declared,caught,nested])t(1);console.log(e.join());
+let e=[],s=s=>(e.push(s),s+1),n=(...s)=>{e.push(s.join("+"))};export function branch(e){if(e){let r=s(e);var t=s(r);n(t,t),n(r,r)}}export function declared(e){{let r=s(e);var t=s(e);t&&n(t,t),n(r)}}export function caught(e){try{let r=s(e);var t=s(r);n(t,t),n(r);throw{message:r}}catch({message:e}){(()=>{var t=s(e);n(t,t)})(),n(e)}}export function nested(e){{let o=s(e);{let e=s(o);for(var t in{a:1})n(t,t);var r=s(e);n(r,r),n(e,o,"function")}}}for(let t of[branch,declared,caught,nested])t(1);console.log(e.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
 
 ```
-let log=[],make=value=>(log.push(value),value+1),keep=(...values)=>{log.push(values.join("+"))};export function branch(seed){if(seed){let first=make(seed);{var second=make(first);keep(second,second)}keep(first,first)}}export function declared(seed){{let first=make(seed);var second=make(seed);second&&keep(second,second),keep(first)}}export function caught(seed){try{let first=make(seed);var second=make(first);keep(second,second),keep(first);throw{message:first}}catch({message}){(()=>{var third=make(message);keep(third,third)})(),keep(message)}}export function nested(seed){{let first=make(seed);{let inner=make(first);for(var key in{a:1})keep(key,key);var second=make(inner);keep(second,second),keep(inner,first,"function")}}}for(let run of[branch,declared,caught,nested])run(1);console.log(log.join());
+let log=[],make=value=>(log.push(value),value+1),keep=(...values)=>{log.push(values.join("+"))};export function branch(seed){if(seed){let first=make(seed);var second=make(first);keep(second,second),keep(first,first)}}export function declared(seed){{let first=make(seed);var second=make(seed);second&&keep(second,second),keep(first)}}export function caught(seed){try{let first=make(seed);var second=make(first);keep(second,second),keep(first);throw{message:first}}catch({message}){(()=>{var third=make(message);keep(third,third)})(),keep(message)}}export function nested(seed){{let first=make(seed);{let inner=make(first);for(var key in{a:1})keep(key,key);var second=make(inner);keep(second,second),keep(inner,first,"function")}}}for(let run of[branch,declared,caught,nested])run(1);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

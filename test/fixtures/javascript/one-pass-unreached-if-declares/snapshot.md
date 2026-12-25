@@ -253,13 +253,13 @@ function sloppy(){var before=typeof named;value=10;return[before,value].join();i
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){return[typeof named,value=10].join();var value,named}()),console.log(function(){"use strict";return value=10;var value}()),console.log(function(){return"undefined,undefined";var first,second}()),console.log(function(){for(var index=0;index<2;index++)var last;return[index,last].join()}()),console.log(function(error){try{throw 1}catch(error){return error;var error}}());
+console.log(function(){return typeof named+","+(value=10);var value,named}()),console.log(function(){"use strict";return 10;var value}()),console.log("undefined,undefined"),console.log(function(){for(var index=0;index<2;index++)var last;return[index,last].join()}()),console.log(function(error){try{throw 1}catch(error){return error;var error}}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function sloppy(){return[typeof named,value=10].join();var value,named}console.log(sloppy());function strict(){"use strict";return value=10;var value}console.log(strict());function both(flag){return"undefined,undefined";var first,second}console.log(both());function loops(){for(var index=0;index<2;index++)var last;return[index,last].join()}console.log(loops());function caught(error){try{throw 1}catch(error){return error;var error}}console.log(caught());
+function sloppy(){return typeof named+","+(value=10);var value,named}console.log(sloppy());function strict(){"use strict";return 10;var value}console.log(strict());function both(flag){return"undefined,undefined";var first,second}console.log(both());function loops(){for(var index=0;index<2;index++)var last;return[index,last].join()}console.log(loops());function caught(error){try{throw 1}catch(error){return error;var error}}console.log(caught());
 ```
 
 ## prints {"mode":"copy"}: code

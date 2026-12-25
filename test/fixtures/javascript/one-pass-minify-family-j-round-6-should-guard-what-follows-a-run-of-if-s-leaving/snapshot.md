@@ -53,14 +53,14 @@ if (false || !(b = c)) a(); else d();
 for(;a;){if(false||!(b<c))break;d()}if(false||!(b=c))a();else d();
 ```
 
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+for(;a&&b<c;)d();(b=c)?d():a();
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 for(;a;){if(false||!(b<c))break;d()}if(false||!(b=c))a();else d()
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
-
-```
-for(;a&&b<c;)d();!(b=c)?a():d();
 ```

@@ -1,18 +1,18 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "function e(t){return(()=>{if(t==",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a call of a function whose body folds to one return only once its own tests fold, through a constant only a second pass reads, an unread statement before it or a single test, prints as that return only in a second pass"
+		"why": "known gap: the mangler ranks the characters it names from by how often the source holds them, so code the one pass drops still counts and a second pass renames"
 	},
 	{
 		"relation": "second pass",
-		"contains": "{if(t===\"a\")return\"1\";return\"3\"})()}console.log(\"1\",\"d\",\"aft",
+		"contains": "function e(t){return\"a\"===t?\"1\":\"3\"}console.log(\"1\",\"d\",\"aft",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: the function folds to a conditional after its calls were decided on, so only a second pass folds them"
 	}
 ]

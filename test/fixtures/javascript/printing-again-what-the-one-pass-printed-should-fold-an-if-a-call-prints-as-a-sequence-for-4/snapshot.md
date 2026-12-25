@@ -67,6 +67,12 @@ if (n() || t()) y();
 function m(){g();return t()}function n(){h();return t()}while(m()&&t())x();if(n()||t())y();
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+for(;g(),t()&&t();)x();if(h(),t()||t())y();
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -81,10 +87,4 @@ function n() {
 while (m() && t()) x();
 if (n() || t()) y();
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
-
-```
-for(;g(),t()&&t();)x();if(h(),t()||t())y();
 ```

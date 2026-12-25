@@ -138,6 +138,12 @@ console.log(sequence(1), sequence(0), several(2), several(0), ambiguous(1));
 const log=value=>console.log("log",value);const sequence=value=>{log(value);if(value)return 1;return 2};const several=value=>{log(value);if(value>1)log(value);else log(-value);if(value)return 1;else if(value===0)return 0;else return 2};const ambiguous=value=>{({}).a=value;if(value)return 1;return 2};console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+const log=value=>console.log("log",value),sequence=value=>(log(value),!value+1),several=value=>(log(value),value>1?log(value):log(-value),value?1:value===0?0:2),ambiguous=value=>!value+1;console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -162,10 +168,4 @@ const ambiguous = (value) => {
 };
 console.log(sequence(1), sequence(0), several(2), several(0), ambiguous(1));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-const log=value=>console.log("log",value),sequence=value=>(log(value),value?1:2),several=value=>(log(value),value>1?log(value):log(-value),value?1:value===0?0:2),ambiguous=value=>value?1:2;console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));
 ```

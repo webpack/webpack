@@ -53,7 +53,7 @@ function f(a){var r=function(x){var v;return v}(a);return[r,r]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(r){var n=void 0;return[n,n]}
+function f(r){var n;return[n,n]}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -98,7 +98,7 @@ try{f()}catch(e){g()}finally{}try{f()}catch(e){}finally{}a();try{f();b()}finally
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-try{f()}catch(e){g()}try{f()}catch(e){}finally{/*c*/}a(),f(),b();if(x){y()}else z();function k(){return g()}
+try{f()}catch(e){g()}try{f()}catch(e){}finally{/*c*/}a(),f(),b();if(x)y();else z();function k(){return g()}
 ```
 
 ## prints {"mode":"copy"}: code

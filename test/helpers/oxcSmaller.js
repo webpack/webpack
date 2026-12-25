@@ -21,7 +21,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
-			"swc minifier: fixture/collapse-vars/cascade-statement/bailouts/input.js",
 			"swc minifier: fixture/issues/6175/1/input.js",
 			"terser compress: collapse_vars/collapse_rhs_boolean_2",
 			"terser compress: collapse_vars/ref_scope",
@@ -115,8 +114,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/regression-1/framework-798bab57daac3897/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
-			"swc minifier: fixture/next/styled-components/1/input.js",
-			"swc minifier: projects/files/jquery-1.9.1.js",
 			"swc minifier: fixture/next/31077/static/chunks/1606726a.10299989c08cb523/input.js",
 			"terser compress: issue-1733/function_iife_catch",
 			"terser compress: rename/function_iife_catch",
@@ -208,6 +205,53 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/inline.rs:inline_iife_arguments_preserves_side_effects:92ae7a52",
 			"swc minifier: fixture/issues/7287/1/input.js"
 		]
+	],
+	[
+		"webpack joins a sum among an array's elements into the joined string (-23 B raw, +5 B gzip on its own output before); keeping such an array costs 173 B gzip over the fixtures",
+		["terser compress: arrays/constant_join"]
+	],
+	[
+		"webpack prints a top-level `var` set again as an assignment (-4 B raw, +5 B gzip on its own output before); keeping the `var` saves 19 B gzip but costs 131 B raw over terser's cases and the fixtures",
+		[
+			"terser compress: drop-unused/drop_var",
+			"swc exec: terser_drop_unused_drop_var"
+		]
+	],
+	[
+		"webpack declares a `var` once, at the first one: `var a,c,d;` for `var a;` and a later `var c,d` (-4 B raw, +2 B gzip on its own output before)",
+		["terser compress: sequences/hoist_decl"]
+	],
+	[
+		"webpack prints `0/0` for `1/0*void 0` (-7 B raw, +1 B gzip on its own output before), no fix tried",
+		[
+			"terser compress: issue-597/beautify_off_1",
+			"terser compress: issue-597/beautify_on_1"
+		]
+	],
+	[
+		"webpack keeps repeated `x()&&y()` statements apart by `;` where commas gzip smaller (0 B raw, +3 B gzip on its own output before); joining them makes terser's evaluate/issue_2535_2 4 B gzip bigger and costs 8 B gzip over terser's cases and 3 over the fixtures",
+		["terser compress: conditionals/issue_2535_1"]
+	],
+	[
+		"oxc keeps the read of a `var` nothing sets, `use(()=>e)`; webpack prints `use(()=>{})` (+1 B raw, +1 B gzip on its own output before), no fix tried",
+		[
+			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:a6898fea",
+			"oxc minifier: peephole/remove_dead_code.rs:remove_unreachable:18281f40"
+		]
+	],
+	[
+		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
+		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
+	],
+	[
+		"oxc keeps both `.concat` calls; webpack joins the first into the string (-6 B raw, +1 B gzip on its own output before), no fix tried",
+		[
+			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb"
+		]
+	],
+	[
+		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",
+		["swc minifier: fixture/projects/backbone/5/input.js"]
 	]
 ];
 

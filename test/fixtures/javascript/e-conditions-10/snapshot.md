@@ -134,7 +134,7 @@ function f(a){if(a!=null)a.b()}function g(a){if(a==null);else a.b();if(null!=a){
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-function f(a){a?.b()}function g(a){a?.b(),a?.(1),h()}function k(a,t){if(!t&&a!=null)a.b()}function l(a,t){if(t&&a!=null)a.b();if(a!=null)a.b=1;if(a!=null)b.c()}
+function f(a){a?.b()}function g(a){a?.b(),a?.(1),h()}function k(a,t){t||a?.b()}function l(a,t){if(t)a?.b();if(a!=null)a.b=1;if(a!=null)b.c()}
 ```
 
 ## prints {"mode":"copy"}: code

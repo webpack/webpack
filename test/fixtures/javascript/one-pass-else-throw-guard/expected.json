@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";console.log(\"b\")}try{o(1),o(0)}catch(r){console.log(r.messa",
+		"contains": "if(o!==1)return 5;return console.log(\"c\"),console.log(\"d\"),6",
 		"presets": [
 			"default"
 		],

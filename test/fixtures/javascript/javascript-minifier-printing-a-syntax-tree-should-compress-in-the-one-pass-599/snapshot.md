@@ -49,7 +49,7 @@ x(void 0??{});x(void f()??1);({}??g()).x;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x({}),x((f(),1));({}).x;
+x({}),x((f(),1));
 ```
 
 ## prints {"mode":"copy"}: code

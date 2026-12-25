@@ -81,7 +81,7 @@ var events=[],value={valueOf(){events.push("convert");return 3}};if(--value,fals
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-var events=[],value={valueOf:()=>(events.push(`convert`),3)};if(--value,0)var ignore;console.log(value,typeof ignore,events.join(`|`));
+var events=[],value={valueOf:()=>(events.push(`convert`),3)},ignore;--value;console.log(value,typeof ignore,events.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -94,17 +94,17 @@ var events=[],value={valueOf(){events.push("convert");return 3}};if((--value,fal
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-var events=[],value={valueOf:()=>(events.push("convert"),3)};if(--value,0)var ignore;console.log(value,typeof ignore,events.join("|"));
+var events=[],value={valueOf:()=>(events.push("convert"),3)},ignore;--value,console.log(value,typeof ignore,events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
-var events=[],value={valueOf:()=>(events.push("convert"),3)};if(--value,0)var ignore;console.log(value,"undefined",events.join("|"));
+var events=[],value={valueOf:()=>(events.push("convert"),3)},ignore;--value,console.log(value,"undefined",events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var e=[],n={valueOf:()=>(e.push("convert"),3)};if(--n,0)var v;console.log(n,"undefined",e.join("|"));
+var e=[],n={valueOf:()=>(e.push("convert"),3)},v;--n,console.log(n,"undefined",e.join("|"));
 ```

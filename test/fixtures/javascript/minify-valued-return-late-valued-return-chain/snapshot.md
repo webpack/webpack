@@ -89,5 +89,8 @@ function choose(value){return value===0?null:value>2?4:5}
 1:30 value=== <- 1:26 value
 1:38 0? <- 1:34
 1:40 null: <- 1:43
-1:45 value>2?4:5} <- 1:59
+1:45 value> <- 1:62 value
+1:51 2? <- 1:68
+1:53 4: <- 1:77
+1:55 5} <- 1:91
 ```

@@ -47,14 +47,14 @@ export const picked = await (flag ? Promise.resolve(4) : Promise.resolve(5));
 const flag=typeof Promise==="function";export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
+
+```
+let flag="function"==typeof Promise;export const picked=await Promise.resolve(flag?4:5);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 const flag=typeof Promise==="function";export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
-
-```
-let flag="function"==typeof Promise;export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
 ```

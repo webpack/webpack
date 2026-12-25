@@ -33,7 +33,7 @@ if(void foo??bar1!==bar2);
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-foo,bar1!==bar2;
+foo,bar1,bar2;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -185,13 +185,13 @@ var log=[];function hit(value){log.push("hit"+String(value));return true}functio
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(n){log.push("hit"+String(n));return!0}function negated(){var n=1;return log.push(n),n,n}function plain(){var n=0;return log.push(n),n}function either(){var n=1;return log.push(n),n,n}[1].forEach(function(n){log.push(String(negated())),log.push(String(plain())),log.push(String(either()))}),console.log(log.join());
+var log=[];function hit(n){log.push("hit"+String(n));return!0}function negated(){var n=1;return log.push(n),n}function plain(){var n=0;return log.push(n),n}function either(){var n=1;return log.push(n),n}[1].forEach(function(n){log.push(String(negated())),log.push(String(plain())),log.push(String(either()))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var n=[];[1].forEach(function(e){n.push(String(function(){var e=1;return n.push(e),e,e}())),n.push(String(function(){var e=0;return n.push(e),e}())),n.push(String(function(){var e=1;return n.push(e),e,e}()))}),console.log(n.join());
+var n=[];[1].forEach(function(e){n.push(String(function(){var e=1;return n.push(e),e}())),n.push(String(function(){var e=0;return n.push(e),e}())),n.push(String(function(){var e=1;return n.push(e),e}()))}),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

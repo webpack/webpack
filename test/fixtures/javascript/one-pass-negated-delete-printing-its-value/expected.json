@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(e){e+=1,!0||console.log(\"never\"),console.log(e)}(1);",
+		"contains": "!function(e){e+=1,console.log(e)}(1);",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: the joins of ifs are edits made before the print, and this shape only shows once other folds have printed, so a second pass joins or folds it"
 	}
 ]

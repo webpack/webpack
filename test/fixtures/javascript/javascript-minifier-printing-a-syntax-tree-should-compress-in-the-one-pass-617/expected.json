@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o();foo();if(a){f(),g()}else h();for(;;);{let e=f(),o=g();h(",
+		"contains": "if(a)f(),g();else h();for(;;);{let e=f(),o=g();h(e,o,e,o)}fo",
 		"presets": [
 			"default"
 		],

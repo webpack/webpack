@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{n:7,r:/x/};return n(o.r),o.n}()),console.log(function(){var",
+		"contains": "function(){let o={n:7,r:/x/};return n(o.r),7}()),console.log",
 		"presets": [
 			"default"
 		],

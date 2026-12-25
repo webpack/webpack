@@ -134,19 +134,19 @@ console.log(function x(){var x=1;return x}(),function y(){const y=2;return y}(),
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1,2,typeof(0,function(){}),3),console.log(typeof function x(a=x){var x;return a}(),function(){"use strict";return 4}());
+console.log(1,2,"function",3),console.log(typeof function x(a=x){var x;return a}(),function(){"use strict";return 4}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(1,2,typeof(0,function(){}),3);var x=9;console.log(typeof function x(a=x){var x;return a}(),function(){"use strict";return 4}());
+console.log(1,2,"function",3);var x=9;console.log(typeof function x(a=x){var x;return a}(),function(){"use strict";return 4}());
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":{"keep_fnames":true}}: code
 
 ```
-console.log(1,2,typeof(0,function z(){}),3);var x=9;console.log(typeof function x(n=x){var x;return n}(),function x(){"use strict";return 4}());
+console.log(1,2,"function",3);var x=9;console.log(typeof function x(n=x){var x;return n}(),function x(){"use strict";return 4}());
 ```
 
 ## prints {"mode":"copy"}: code

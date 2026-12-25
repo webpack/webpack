@@ -86,11 +86,13 @@ function f(){return g(),h()}function t(){throw g(),h()}f(),t();
 1:0 function  <- 1:0
 1:9 f(){ <- 1:9 f
 1:13 return  <- 1:29
-1:20 g(),h()} <- 1:20
+1:20 g(), <- 1:20 g
+1:24 h()} <- 1:24 h
 1:28 function  <- 1:38
 1:37 t(){ <- 1:47 t
 1:41 throw  <- 1:67
-1:47 g(),h()} <- 1:58
+1:47 g(), <- 1:58 g
+1:51 h()} <- 1:62 h
 1:55 f(), <- 1:75 f
 1:59 t(); <- 1:79 t
 ```
@@ -107,11 +109,13 @@ function f(){return g(),h()}function t(){throw g(),h()}f(),t();
 1:0 function  <- 1:0
 1:9 f(){ <- 1:9 f
 1:13 return  <- 1:29
-1:20 g(),h()} <- 1:20
+1:20 g(), <- 1:20 g
+1:24 h()} <- 1:24 h
 1:28 function  <- 1:38
 1:37 t(){ <- 1:47 t
 1:41 throw  <- 1:67
-1:47 g(),h()} <- 1:58
+1:47 g(), <- 1:58 g
+1:51 h()} <- 1:62 h
 1:55 f(), <- 1:75 f
 1:59 t(); <- 1:79 t
 ```
@@ -128,11 +132,13 @@ function f(){return g(),h()}function t(){throw g(),h()}f(),t();
 1:0 function  <- 1:0
 1:9 f(){ <- 1:9 f
 1:13 return  <- 1:29
-1:20 g(),h()} <- 1:20
+1:20 g(), <- 1:20 g
+1:24 h()} <- 1:24 h
 1:28 function  <- 1:38
 1:37 t(){ <- 1:47 t
 1:41 throw  <- 1:67
-1:47 g(),h()} <- 1:58
+1:47 g(), <- 1:58 g
+1:51 h()} <- 1:62 h
 1:55 f(), <- 1:75 f
 1:59 t(); <- 1:79 t
 ```
@@ -149,11 +155,13 @@ function f(){return g(),h()}function t(){throw g(),h()}f(),t();
 1:0 function  <- 1:0
 1:9 f(){ <- 1:9 f
 1:13 return  <- 1:29
-1:20 g(),h()} <- 1:20
+1:20 g(), <- 1:20 g
+1:24 h()} <- 1:24 h
 1:28 function  <- 1:38
 1:37 t(){ <- 1:47 t
 1:41 throw  <- 1:67
-1:47 g(),h()} <- 1:58
+1:47 g(), <- 1:58 g
+1:51 h()} <- 1:62 h
 1:55 f(), <- 1:75 f
 1:59 t(); <- 1:79 t
 ```
@@ -173,10 +181,12 @@ g(),h(),function(){throw g(),h()}();
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: map
 
 ```
-1:0 g(),h(), <- 1:75 f
+1:0 g(), <- 1:20 g
+1:4 h(), <- 1:24 h
 1:8 function(){ <- 1:38
 1:19 throw  <- 1:67
-1:25 g(),h()}(); <- 1:58
+1:25 g(), <- 1:58 g
+1:29 h()}(); <- 1:62 h
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: code
@@ -188,10 +198,12 @@ g(),h(),function(){throw g(),h()}();
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: map
 
 ```
-1:0 g(),h(), <- 1:75 f
+1:0 g(), <- 1:20 g
+1:4 h(), <- 1:24 h
 1:8 function(){ <- 1:38
 1:19 throw  <- 1:67
-1:25 g(),h()}(); <- 1:58
+1:25 g(), <- 1:58 g
+1:29 h()}(); <- 1:62 h
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: code
@@ -203,10 +215,12 @@ g(),h(),function(){throw g(),h()}();
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: map
 
 ```
-1:0 g(),h(), <- 1:75 f
+1:0 g(), <- 1:20 g
+1:4 h(), <- 1:24 h
 1:8 function(){ <- 1:38
 1:19 throw  <- 1:67
-1:25 g(),h()}(); <- 1:58
+1:25 g(), <- 1:58 g
+1:29 h()}(); <- 1:62 h
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: code
@@ -218,10 +232,12 @@ g(),h(),function(){throw g(),h()}();
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: map
 
 ```
-1:0 g(),h(), <- 1:75 f
+1:0 g(), <- 1:20 g
+1:4 h(), <- 1:24 h
 1:8 function(){ <- 1:38
 1:19 throw  <- 1:67
-1:25 g(),h()}(); <- 1:58
+1:25 g(), <- 1:58 g
+1:29 h()}(); <- 1:62 h
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":false,"mangle":true}: code

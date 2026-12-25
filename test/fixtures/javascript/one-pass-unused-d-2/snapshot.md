@@ -88,7 +88,7 @@ x=!0&&(a?1:2);var y=!0&&(b?1:2);function f(){return!0&&(c?1:2)}z=(a?1:1)||2;for(
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-x=a?1:2;var y=b?1:2;function f(){return c?1:2}z=(a,1);for(var i=(a in b?1:2);i;)f();
+x=!a+1;var y=!b+1;function f(){return!c+1}z=(a,1);for(var i=(a in b?1:2);i;)f();
 ```
 
 ## prints {"mode":"copy"}: code

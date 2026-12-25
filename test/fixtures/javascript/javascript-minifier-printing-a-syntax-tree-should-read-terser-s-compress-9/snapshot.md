@@ -62,7 +62,7 @@ x=console.log()**2;y=console.log().a;z=console.log()();w=new(console.log());
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
-x=(void 0)**2,y=(void 0).a,z=(void 0)(),w=new(void 0);
+x=NaN,y=(void 0).a,z=(void 0)(),w=new(void 0);
 ```
 
 ## prints {"mode":"copy"}: code

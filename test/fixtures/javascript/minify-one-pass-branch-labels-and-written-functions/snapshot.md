@@ -412,8 +412,7 @@ var log=[];function g(value){return log.push(value),value}function first(a){a?(g
 ```
 var log = [];
 function g(value) {
-  return log.push(value),
-  value;
+  return log.push(value), value;
 }
 function first(a) {
   a ? (g(1), g(2)) : g(3);
@@ -431,8 +430,7 @@ function leading(a) {
   a ? (g(19), g(20), g(21)) : g(22);
 }
 function exits(a) {
-  return a ? (g(23), g(24)) : 
-  g(25);
+  return a ? (g(23), g(24)) : g(25);
 }
 function statement(a) {
   if (a) g(11), g(12);
@@ -440,8 +438,8 @@ function statement(a) {
 }
 function returned(s) {
   return function () {
-return g(14);
-};
+    return g(14);
+  };
 }
 function thrown(s) {
   throw class {};

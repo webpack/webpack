@@ -102,7 +102,7 @@ console.log(moved());
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function moved(){return{p:function(){return{a:108}}}.p().a}console.log(moved());
+function moved(){return function(){return{a:108}}().a}console.log(moved());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
@@ -114,7 +114,7 @@ function o(){var o={p:function(){return{a:108}}};return o.p().a}console.log(o())
 ## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true,"inline":false},"mangle":true}: code
 
 ```
-function o(){return{p:function(){return{a:108}}}.p().a}console.log(o());
+function o(){return function(){return{a:108}}().a}console.log(o());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false}: code
@@ -139,5 +139,5 @@ console.log(108);
 
 ```
 1:0 console.log( <- 9:0 console
-1:12 108); <- 9:12 moved
+1:12 108); <- 4:15
 ```

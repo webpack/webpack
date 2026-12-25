@@ -141,7 +141,7 @@ function g(a){var p=1+2,q="s"+1,r=-1,s=1n+2n,t=1n+1,u=`${-1}${"x"}`,v=typeof a+"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function g(a){1n+1,1n>>>1n,(a=1),1+ ++a}
+function g(a){1n+1,1n>>>1n,a=1,1+ ++a}
 ```
 
 ## prints {"mode":"copy"}: code

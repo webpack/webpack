@@ -166,7 +166,7 @@ function a(p){var o=[p];h(g(),o)}function b(p){function k(){}var o={p:p,k:k};h(g
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(p){h(g(),[p])}function b(p){h(g(),{p:p,k:function(){}}.k())}function c(p){var o=[p];h(arguments[0]=2,o)}function d(p){h(g(),[1])}function e(){let o=[q];h(g(),o);let q=1}var t=1;function f(){var o=[t];h(g(),o)}
+function a(p){h(g(),[p])}function b(p){h(g(),void 0)}function c(p){var o=[p];h(arguments[0]=2,o)}function d(p){h(g(),[1])}function e(){let o=[q];h(g(),o);let q=1}var t=1;function f(){var o=[t];h(g(),o)}
 ```
 
 ## prints {"mode":"copy"}: code

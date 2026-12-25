@@ -37,7 +37,7 @@ if(!!(obj.y=foo()))use();
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":false}}: code
 
 ```
-(obj.y=foo())&&use();
+if(obj.y=foo())use();
 ```
 
 ## prints {"mode":"copy"}: code

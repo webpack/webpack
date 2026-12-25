@@ -175,13 +175,13 @@ function sequenceResult(){let count=0;function f(){var b=(count=1+count,void(cou
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":false}: code
 
 ```
-function sequenceResult(){let count=0;count=1+count,count=1+count;return count}function localLet(){let foo={};return foo.bar=void 0,foo}function localVar(){var foo;foo=1,globalThis[console.log(foo)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
+function sequenceResult(){let count=0;return count=1+count,count=1+count}function localLet(){let foo={};return foo.bar=void 0,foo}function localVar(){var foo;foo=1,globalThis[console.log(foo)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":true}: code
 
 ```
-function sequenceResult(){let l=0;l=1+l,l=1+l;return l}function localLet(){let l={};return l.bar=void 0,l}function localVar(){var l;l=1,globalThis[console.log(l)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
+function sequenceResult(){let l=0;return l=1+l,l=1+l}function localLet(){let l={};return l.bar=void 0,l}function localVar(){var l;l=1,globalThis[console.log(l)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -216,5 +216,5 @@ localVar();
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-function sequenceResult(){let count=0;count=1+count,count=1+count;return count}function localLet(){let foo={};return foo.bar=void 0,foo}function localVar(){var foo;foo=1,globalThis[console.log(foo)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
+function sequenceResult(){let count=0;return count=1+count,count=1+count}function localLet(){let foo={};return foo.bar=void 0,foo}function localVar(){var foo;foo=1,globalThis[console.log(foo)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
 ```

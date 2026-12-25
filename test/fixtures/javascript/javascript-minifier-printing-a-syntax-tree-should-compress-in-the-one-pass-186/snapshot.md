@@ -81,7 +81,7 @@ a="PASS";console.log({a:"FAIL",b:function(){return function(c){return c.a}((Stri
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a="PASS",console.log((String,function(){return this}()).a);
+a="PASS",console.log(function(){return this}().a);
 ```
 
 ## prints {"mode":"copy"}: code

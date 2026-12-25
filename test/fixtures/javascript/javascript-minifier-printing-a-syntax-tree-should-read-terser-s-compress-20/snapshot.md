@@ -43,5 +43,5 @@ g(a/V);
 ## prints {"mode":"minify","compress":{"global_defs":{"V":{"fixture":"negativeZero"}}},"mangle":false}: code
 
 ```
-g(a/(-0));
+g(a/-0);
 ```

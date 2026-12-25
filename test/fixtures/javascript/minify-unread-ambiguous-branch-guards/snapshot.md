@@ -65,6 +65,18 @@ console.log("kept");
 console.log("kept");
 ```
 
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log("kept");
+```
+
+## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log("kept");
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -73,16 +85,4 @@ console.log("kept");
 0 ? gone : class {};
 console.log("kept");
 
-```
-
-## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":false,"sourceType":"script"}: code
-
-```
-0&&gone,1||gone,0&&gone,console.log("kept");
-```
-
-## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
-
-```
-({b:1}/2),(function(){}),(class{}),console.log("kept");
 ```

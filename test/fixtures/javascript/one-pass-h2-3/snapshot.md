@@ -148,7 +148,8 @@ function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0
 1:70 "b", <- 3:58
 1:74 void 0), <- 3:69
 1:82 f( <- 4:0 f
-1:84 void g(), <- 4:2
+1:84 void  <- 4:2
+1:89 g(), <- 4:3 g
 1:93 "ab".x, <- 4:18
 1:100 void 0, <- 4:26
 1:107 void 0, <- 4:38

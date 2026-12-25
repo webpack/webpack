@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e)globalThis.note(\"then\")",
+		"contains": "if(e)globalThis.note(l)&&globalThis.note(\"guarded\"),globalTh",
 		"presets": [
 			"default"
 		],

@@ -94,13 +94,13 @@ var directive="use strict".split("").join("");directive;console.log("top",functi
 ## prints {"mode":"minify","module":false,"compress":{"toplevel":true,"side_effects":false,"directives":false},"mangle":true}: code
 
 ```
-;"use strict";console.log("top",function(){return this===void 0}()),console.log("function",function(){;"use strict";return this===void 0}());
+"use strict".split("").join(""),console.log("top",function(){return this===void 0}()),console.log("function",function(){return"use strict".split("").join(""),this===void 0}());
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{"toplevel":true,"side_effects":false,"directives":false},"mangle":true}: code
 
 ```
-;"use strict";console.log("top",function(){return this===void 0}()),console.log("function",function(){;"use strict";return this===void 0}());
+"use strict".split("").join(""),console.log("top",function(){return this===void 0}()),console.log("function",function(){return"use strict".split("").join(""),this===void 0}());
 ```
 
 ## prints {"mode":"copy"}: code

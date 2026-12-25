@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(n){n&&g(n)}(2)}globalThis.g=console.log;n();n();var o;",
+		"contains": "!function(n){n&&g(n)}(2)}globalThis.g=console.log,n(),n();va",
 		"presets": [
 			"default"
 		],

@@ -1,18 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known gap: removing unused literal dependencies changes the source characters ranked for mangling on another pass"
-	},
-	{
 		"relation": "second pass",
-		"contains": "({item:console.log(",
+		"contains": "let e={item:console.readLiteral()};retur",
 		"presets": [
 			"default"
 		],
-		"why": "known gap: collapsing an impure literal leaves its wrapper around the initializer effects until another pass"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

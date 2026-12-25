@@ -86,13 +86,13 @@ var calls=[];function events(name){switch(name){case"paste":return null;case"key
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=[];function events(name){if(name==="keypress")calls.push(name);else return null;return calls.length}console.log(events("paste"),events("keypress"),events("x"),calls.join());
+var calls=[];function events(name){if(name!=="keypress")return null;return calls.push(name),calls.length}console.log(events("paste"),events("keypress"),events("x"),calls.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var calls=[];function events(name){if(name===`keypress`)calls.push(name);else return null;return calls.length}console.log(events(`paste`),events(`keypress`),events(`x`),calls.join());
+var calls=[];function events(name){if(name!==`keypress`)return null;return calls.push(name),calls.length}console.log(events(`paste`),events(`keypress`),events(`x`),calls.join());
 ```
 
 ## prints {"mode":"copy"}: code

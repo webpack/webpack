@@ -227,13 +227,13 @@ function charAt(){const s="abc";return s[1]}function charAtKey(){const s="abc";r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("b","b",void 0,!0,"string","undefined",void 0,void 0,[console.log("side"),2][5],delete"abc"[5]);
+console.log("b","b",void 0,!0,"string","undefined",void 0,void 0,void console.log("side"),delete"abc"[5]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function charAt(){return"b"}function charAtKey(){return"b"}function pastString(){return void 0}function compareChar(){return!0}function typeofChar(){return"string"}function typeofPastString(){return"undefined"}function pastArray(){return void 0}function arrayHole(){return void 0}function sideEffectArray(){return[console.log("side"),2][5]}function deletePastString(){return delete"abc"[5]}console.log(charAt(),charAtKey(),pastString(),compareChar(),typeofChar(),typeofPastString(),pastArray(),arrayHole(),sideEffectArray(),deletePastString());
+function charAt(){return"b"}function charAtKey(){return"b"}function pastString(){}function compareChar(){return!0}function typeofChar(){return"string"}function typeofPastString(){return"undefined"}function pastArray(){}function arrayHole(){}function sideEffectArray(){return void console.log("side")}function deletePastString(){return delete"abc"[5]}console.log(charAt(),charAtKey(),pastString(),compareChar(),typeofChar(),typeofPastString(),pastArray(),arrayHole(),sideEffectArray(),deletePastString());
 ```
 
 ## prints {"mode":"copy"}: code

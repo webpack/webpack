@@ -49,13 +49,6 @@ function f(t,a,b){return t?(a|0)!==0:(b|0)!==0}
 function f(t,a,b){return!!(t?a|0:b|0)}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(t,a,b){return t?(a|0)!==0:(b|0)!==0}
-
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
 
 ```
@@ -77,4 +70,11 @@ function f(t,a,b){return!!(t?a|0:b|0)}
 1:31 0: <- 1:30
 1:33 b| <- 1:38 b
 1:35 0)} <- 1:40
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,a,b){return t?(a|0)!==0:(b|0)!==0}
+
 ```

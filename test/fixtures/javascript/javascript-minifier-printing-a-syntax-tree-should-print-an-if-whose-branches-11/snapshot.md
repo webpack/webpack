@@ -42,7 +42,7 @@ if(function(){h()}())g();else g();
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-(function(){h()})(),g();
+!function(){h()}(),g();
 ```
 
 ## prints {"mode":"copy"}: code

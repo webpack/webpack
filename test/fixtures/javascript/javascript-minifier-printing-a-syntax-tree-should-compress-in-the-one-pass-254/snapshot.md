@@ -44,7 +44,7 @@ function f(a,b){if(!(a||b))return;if(b)g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f,b){if((f||b)&&b)g()}
+function f(f,b){if(f||b)b&&g()}
 ```
 
 ## prints {"mode":"copy"}: code

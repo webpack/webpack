@@ -109,7 +109,7 @@ var log=[];function run(value){console.log(value);return value}function returned
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(value){return console.log(value),value}console.log((run(1),2),3,function(x){return x.a?x=(run(3),x.b):0}({a:1,b:4}),0);
+function run(value){return console.log(value),value}console.log((run(1),2),3,function(x){return x.a?(run(3),x.b):0}({a:1,b:4}),0);
 ```
 
 ## prints {"mode":"copy"}: code

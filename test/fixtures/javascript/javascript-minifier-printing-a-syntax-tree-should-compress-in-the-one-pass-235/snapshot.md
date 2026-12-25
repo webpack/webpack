@@ -119,7 +119,7 @@ x=(3,6);let y=(2,a[b]);f((1,2),...(0,c));z=[(1,()=>1)];w={a:(1,b?c:d),[(1,e)]:1,
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=6;let y=a[b];f(2,...c),z=[()=>1],w={a:b?c:d,[e]:1,b:()=>1,c:class{}},v=`${a}`,u=()=>1;for(var t=(1,a in b);;);
+x=6;let y=a[b];f(2,...c),z=[()=>1],w={a:b?c:d,[e]:1,b:()=>1,c:class{}},v=`${a}`,u=()=>1;for(var t=(a in b);;);
 ```
 
 ## prints {"mode":"copy"}: code

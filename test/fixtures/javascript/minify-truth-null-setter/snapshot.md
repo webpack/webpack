@@ -93,7 +93,7 @@ var seen=[],object={get value(){seen.push("get");return 2},set value(v){seen.pus
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var seen=[],object={get value(){return seen.push(`get`),2},set value(v){seen.push(`set:`+v)}};if(object.value+=3)seen.push(`body`);console.log(JSON.stringify(seen));
+var seen=[],object={get value(){return seen.push(`get`),2},set value(v){seen.push(`set:`+v)}};(object.value+=3)&&seen.push(`body`),console.log(JSON.stringify(seen));
 ```
 
 ## prints {"mode":"copy"}: code

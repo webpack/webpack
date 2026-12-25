@@ -22,7 +22,7 @@ module.exports = {
 		);
 		expect(code).toContain("void(track(`hole`))");
 		expect(code).toContain(
-			"var pattern=/a/,fn=`function`,runs=[track(`made`)]&&`runs`,unset={size:1}.size;return[`array`,typeof pattern,fn,`object`,runs,unset]"
+			"var pattern=/a/,fn=`function`,runs=[track(`made`)]&&`runs`,unset=1;return[`array`,typeof pattern,fn,`object`,runs,unset]"
 		);
 		expect(code).toContain("return[!0,!0,!0,(object.p,!0),(flag&&object.p,!0)");
 		expect(code).toContain("var first,named,last,rest,key;return");
@@ -42,7 +42,7 @@ module.exports = {
 			"function neverCalled(){for(;;);do{track(`loop`)}while(/*! kept */1)}"
 		);
 		expect(code).toContain(
-			"log.push(`before`),log.push(`one`),done||log.push(`two`);if(done){log.push(`bare`);if(log.length)log.push(`again`)}log.push(`try`);"
+			"log.push(`before`),log.push(`one`),done||log.push(`two`);if(done)log.push(`bare`),log.length&&log.push(`again`);log.push(`try`);"
 		);
 		const chunk = files.find(
 			(file) => file !== "bundle0.js" && file.endsWith(".js")

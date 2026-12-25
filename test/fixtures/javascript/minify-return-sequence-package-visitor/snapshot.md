@@ -249,7 +249,7 @@ function defaultVisitor(value,key,path){let arr=value;if(utils$1.isReactNative(f
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
 
 ```
-function defaultVisitor(value,key,path){let arr=value;if(utils$1.isReactNative(formData)&&utils$1.isReactNativeBlob(value))return formData.append(renderKey(path,key,dots),convertValue(value)),!1;if(value&&!path&&"object"==typeof value)if(utils$1.endsWith(key,"{}"))key=metaTokens?key:key.slice(0,-2),value=stringifyWithDepthLimit(value,1);else if(utils$1.isArray(value)&&isFlatArray(value)||(utils$1.isFileList(value)||utils$1.endsWith(key,"[]"))&&(arr=utils$1.toArray(value)))return key=removeBrackets(key),arr.forEach(function(el,index){!utils$1.isUndefined(el)&&el!==null&&formData.append(indexes===!0?renderKey([key],index,dots):indexes===null?key:key+"[]",convertValue(el))}),!1;return isVisitable(value)?!0:(formData.append(renderKey(path,key,dots),convertValue(value)),!1)}
+function defaultVisitor(value,key,path){let arr=value;if(utils$1.isReactNative(formData)&&utils$1.isReactNativeBlob(value))return formData.append(renderKey(path,key,dots),convertValue(value)),!1;if(value&&!path&&"object"==typeof value)if(utils$1.endsWith(key,"{}"))key=metaTokens?key:key.slice(0,-2),value=stringifyWithDepthLimit(value,1);else if(utils$1.isArray(value)&&isFlatArray(value)||(utils$1.isFileList(value)||utils$1.endsWith(key,"[]"))&&(arr=utils$1.toArray(value)))return key=removeBrackets(key),arr.forEach(function(el,index){utils$1.isUndefined(el)||el===null||formData.append(indexes===!0?renderKey([key],index,dots):indexes===null?key:key+"[]",convertValue(el))}),!1;return isVisitable(value)?!0:(formData.append(renderKey(path,key,dots),convertValue(value)),!1)}
 ```
 
 ## prints {"mode":"copy"}: code

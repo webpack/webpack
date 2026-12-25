@@ -50,5 +50,5 @@ throws: The keyword 'let' is reserved (1:55)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(r,a){return[r.x(a),r.b.c,2..x,(0,let).x]}
+function f(r,a){return[r.x(a),r.b.c,2..x,let.x]}
 ```

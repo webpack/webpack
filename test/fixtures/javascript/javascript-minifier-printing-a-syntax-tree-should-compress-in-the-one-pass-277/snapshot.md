@@ -51,7 +51,7 @@ function f(y){(function(x){if(x)return;if(g(x))return 3})(y)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){!function(n){if(!n)g(n)}(n)}
+function f(n){!function(n){n||g(n)}(n)}
 ```
 
 ## prints {"mode":"copy"}: code

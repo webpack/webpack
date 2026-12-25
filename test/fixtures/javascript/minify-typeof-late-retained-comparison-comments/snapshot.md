@@ -61,7 +61,7 @@ Program[0,138] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"format":{"comments":"all"},"mode":"minify"}: code
 
 ```
-!function(){function check(value){return typeof value/* keep RHS */!==`undefined`}console.log(check(void 0),check({}))}();
+!function(){function check(value){return typeof value/* keep RHS */!=`undefined`}console.log(check(void 0),check({}))}();
 ```
 
 ## prints {"mode":"copy"}: code

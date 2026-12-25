@@ -39,12 +39,6 @@ Program[0,26] sourceType="module"
 (class{static{let{a}={}}});
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{});
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

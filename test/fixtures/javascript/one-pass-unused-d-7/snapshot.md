@@ -151,7 +151,7 @@ function a(x){if(x)return 42;return x}function b(x){if(x)return 1;else return x}
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function a(x){return x&&42}function b(x){return x&&1}function c(x){return x&&(g(),y)}function d(x){return x?p||q:x}function e(x){return x?42:y}function k(x){return x&&h}function m(x){return x?function(){}():x}function n(x){return x?function(){g()}():x}
+function a(x){return x&&42}function b(x){return x&&1}function c(x){return x?(g(),y):x}function d(x){return x?p||q:x}function e(x){return x?42:y}function k(x){return x&&h}function m(x){return x&&void 0}function n(x){return x&&function(){g()}()}
 ```
 
 ## prints {"mode":"copy"}: code

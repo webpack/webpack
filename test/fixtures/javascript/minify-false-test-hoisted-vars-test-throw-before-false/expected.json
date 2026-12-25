@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "throw\"boom\"}(),0)var n",
+		"contains": "!function(){e.push(\"test\");throw\"boom\"}();var n}catch(n){e.p",
 		"presets": [
 			"default"
 		],
-		"why": "The first pass now folds typeof of the hoisted uninitialized binding to \"undefined\", leaving the false branch only to declare a binding whose reads have disappeared. A second pass removes that unread declaration and the false-test wrapper while retaining the test effects and throws."
+		"why": "The first pass now folds typeof of the hoisted uninitialized binding to \"undefined\", leaving a declaration whose reads have disappeared. A second pass removes that unread declaration while retaining the test effects and throws."
 	}
 ]

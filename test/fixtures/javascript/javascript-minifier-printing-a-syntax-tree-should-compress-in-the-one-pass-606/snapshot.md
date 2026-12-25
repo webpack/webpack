@@ -50,7 +50,7 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-Object(function(){g()})(1);
+!function(){g()}(1);
 ```
 
 ## prints {"mode":"copy"}: code

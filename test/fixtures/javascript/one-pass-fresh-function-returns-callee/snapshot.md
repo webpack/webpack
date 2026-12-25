@@ -313,13 +313,13 @@ var object = {
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-({prop:function(){console.log("PASS")}}).prop();({prop:function(){console.log(typeof this)}}).prop();!function(fn){console.log(fn().length,fn()[0])}(function(){return"ab"}),console.log(function(){var count=arguments.length;return function(value){return value+count}}()(2));(function(strings){console.log(strings[0])})`tagged`;var object={method:function(){console.log(this===object)}};(0,object.method)();new function(){console.log("constructed",typeof this)},console.log((object.method.length+1).toFixed(1));
+!function(){console.log("PASS")}(),{prop:function(){console.log(typeof this)}}.prop(),function(fn){console.log(fn().length,fn()[0])}(function(){return"ab"}),console.log(function(){var count=arguments.length;return function(value){return value+count}}()(2)),(function(strings){console.log(strings[0])})`tagged`;var object={method:function(){console.log(this===object)}};(0,object.method)(),new function(){console.log("constructed",typeof this)},console.log((object.method.length+1).toFixed(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-({prop:function(){console.log("PASS")}}).prop();({prop:function(){console.log(typeof this)}}).prop();!function(fn){console.log(fn().length,fn()[0])}(function(){return"ab"}),console.log(function(){var count=arguments.length;return function(value){return value+count}}()(2));(function(strings){console.log(strings[0])})`tagged`;var object={method:function(){console.log(this===object)}};(0,object.method)();new function(){console.log("constructed",typeof this)},console.log((object.method.length+1).toFixed(1));
+!function(){console.log("PASS")}(),{prop:function(){console.log(typeof this)}}.prop(),function(fn){console.log(fn().length,fn()[0])}(function(){return"ab"}),console.log(function(){var count=arguments.length;return function(value){return value+count}}()(2)),(function(strings){console.log(strings[0])})`tagged`;var object={method:function(){console.log(this===object)}};(0,object.method)(),new function(){console.log("constructed",typeof this)},console.log((object.method.length+1).toFixed(1));
 ```
 
 ## prints {"mode":"copy"}: code

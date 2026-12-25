@@ -79,7 +79,7 @@ console.log(report(5, 100), report(15, 200), report(25, 300));
 ```
 "use strict";function o(o,e){let t=o+e;return console.log(t),t}console.log(o(5,100),o(15,200),o(25,300));
 ── map
-{"version":3,"file":"index.js","sources":["index.js"],"sourcesContent":["\"use strict\";\n\nfunction report(longOriginalName, offset) {\n\tconst adjusted = longOriginalName + offset;\n\tconsole.log(adjusted);\n\treturn adjusted;\n}\n\nconsole.log(report(5, 100), report(15, 200), report(25, 300));\n"],"names":["report","longOriginalName","offset","adjusted","console"],"mappings":"AAAA,aAEA,SAASA,EAAOC,EAAkBC,GACjC,IAAMC,EAAWF,EAAmBC,SACpCE,YAAYD,GACLA,EAGRC,YAAYJ,EAAO,EAAG,KAAMA,EAAO,GAAI,KAAMA,EAAO,GAAI"}
+{"version":3,"file":"index.js","sources":["index.js"],"sourcesContent":["\"use strict\";\n\nfunction report(longOriginalName, offset) {\n\tconst adjusted = longOriginalName + offset;\n\tconsole.log(adjusted);\n\treturn adjusted;\n}\n\nconsole.log(report(5, 100), report(15, 200), report(25, 300));\n"],"names":["report","longOriginalName","offset","adjusted","console"],"mappings":"AAAA,aAEA,SAASA,EAAOC,EAAkBC,GACjC,IAAMC,EAAWF,EAAmBC,EAEpC,OADAE,YAAYD,GACLA,EAGRC,YAAYJ,EAAO,EAAG,KAAMA,EAAO,GAAI,KAAMA,EAAO,GAAI"}
 ```
 
 ## prints {"mode":"copy"}: code

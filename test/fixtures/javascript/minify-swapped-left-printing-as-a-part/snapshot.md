@@ -193,13 +193,13 @@ var log=[];function make(value){log.push("make"+String(value));return value?0:"m
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}function hit(e){return log.push("hit"+String(e)),e}function nullish(e){(e=make(e)??1)&&!1}function plain(e){return(e=make(e)||1)&&!1,e}[null,0,1,"text"].forEach(function(e){log.push(String(nullish(e))),log.push(String(plain(e)))}),console.log(log.join());
+var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}function hit(e){return log.push("hit"+String(e)),e}function nullish(e){e=make(e)??1}function plain(e){return e=make(e)||1}[null,0,1,"text"].forEach(function(e){log.push(String(nullish(e))),log.push(String(plain(e)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function l(l){return e.push("make"+String(l)),l?0:"made"}function u(l){return e.push("hit"+String(l)),l}[null,0,1,"text"].forEach(function(a){e.push(String(function(e){(e=l(e)??1)&&!1}(a))),e.push(String(function(e){return(e=l(e)||1)&&!1,e}(a)))}),console.log(e.join());
+var e=[];function l(l){return e.push("make"+String(l)),l?0:"made"}function u(l){return e.push("hit"+String(l)),l}[null,0,1,"text"].forEach(function(a){e.push(String(function(e){e=l(e)??1}(a))),e.push(String(function(e){return e=l(e)||1}(a)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

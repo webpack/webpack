@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(){h()}();if(!x)if(y)z();x,f(),x=(g(),1);",
+		"contains": "!function(){h()}();if(!x&&y)z();x,f(),x=(g(),1);",
 		"presets": [
 			"default"
 		],

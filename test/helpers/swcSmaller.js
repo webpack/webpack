@@ -134,6 +134,18 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",
 		[]
+	],
+	[
+		"webpack joins a sum among an array's elements into the joined string (-23 B raw, +6 B gzip on its own output before); keeping such an array costs 173 B gzip over the fixtures",
+		["terser compress: arrays/constant_join"]
+	],
+	[
+		"swc keeps the call of an empty arrow in `await(()=>{})()`; webpack prints `await(void 0)` (-2 B raw, +2 B gzip on its own output before), no fix tried",
+		["swc minifier: fixture/issues/6837/2/input.js"]
+	],
+	[
+		"webpack keeps `if(!a)b=c` where it printed `a||(b=c)` before (+11 B raw, +4 B gzip), as the `if`s of functions moved to their one read are counted; not counting them left the case bigger and cost 75 B gzip over the packages. Why swc is 142 B raw shorter is not known",
+		["swc minifier: fixture/issues/react-instancesearch/002/input.js"]
 	]
 ];
 

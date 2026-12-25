@@ -1,18 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "The next pass ranks names from the already compressed source, changing only local spellings."
-  },
-  {
-    "relation": "second pass",
-    "contains": "(0,f)(\"console.log(foo);\")}();",
-    "presets": [
-      "default"
-    ],
-    "why": "The first pass retains an indirect-call sequence while renaming a local callee. A second parse sees the resulting local identifier call and removes the redundant zero prefix."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
+	},
+	{
+		"relation": "behavior",
+		"contains": "threw <TypeError> (0 , foo) is not a function\n      -> threw <TypeError> foo is not a function",
+		"presets": [
+			"{\"compress\":{\"defaults\":false,\"side_effects\":true},\"mangle\":false,\"mode\":\"minify\"}"
+		],
+		"why": "`(0,foo)()` prints as `foo()`, which calls the same, and the engine's error message quotes the call as written"
+	}
 ]

@@ -62,7 +62,7 @@ var key="call";switch(1){case function(){return 1}[key]():console.log("matched")
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var key=`call`;if(function(){return 1}[key]()===1)console.log(`matched`);else console.log(`missed`);
+var key=`call`;(function(){return 1})[key]()===1?console.log(`matched`):console.log(`missed`);
 ```
 
 ## prints {"mode":"copy"}: code

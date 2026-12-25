@@ -101,7 +101,7 @@ function defaults(options,fallback){options.level||(options.level=fallback);opti
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2021}: code
 
 ```
-function defaults(options,fallback){return options.level||=fallback,options.name??=`anonymous`,options.mode&&=`strict`,options}function first(value,fallback){return value||=fallback,value}console.log(defaults({mode:`loose`},2),first(0,3));
+function defaults(options,fallback){return options.level||=fallback,options.name??(options.name=`anonymous`),options.mode&&=`strict`,options}function first(value,fallback){return value||=fallback,value}console.log(defaults({mode:`loose`},2),first(0,3));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

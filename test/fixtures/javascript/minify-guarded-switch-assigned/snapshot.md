@@ -60,13 +60,13 @@ if(a)switch(b=1){case c():run(2)}if(a)if(b)switch(c=1){case run():run(3)}
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-if(a)switch(b=1){case c():run(2)}if(a&&b)switch(c=1){case run():run(3)}
+a&&(b=1)===c()&&run(2),a&&b&&(c=1)===run()&&run(3);
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-if(a)switch(b=1){case c():run(2)}if(a&&b)switch(c=1){case run():run(3)}
+a&&(b=1)===c()&&run(2),a&&b&&(c=1)===run()&&run(3);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -220,7 +220,7 @@ function inBlock(x){class BlockReader{read(){return x}}{let x=2;console.log(x);r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){class BlockReader{read(){return 1}}console.log(2);return(new BlockReader).read()}()),console.log(function(){class CatchReader{read(){return 1}}try{throw 2}catch(x){return(new CatchReader).read()}}()),console.log(function(){class CaseReader{read(){return 1}}{let[x]=[7];return(new CaseReader).read()+x}}()),console.log(function(){return(new class{read(){return 1}}).read()+2}());
+console.log(function(){class BlockReader{read(){return 1}}console.log(2);return(new BlockReader).read()}()),console.log(function(){class CatchReader{read(){return 1}}try{throw 2}catch(x){return(new CatchReader).read()}}()),console.log(function(){class CaseReader{read(){return 1}}{let[x]=[7];return(new CaseReader).read()+x}}()),console.log((new class{read(){return 1}}).read()+2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

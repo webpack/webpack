@@ -95,7 +95,7 @@ do {
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(void g()),x=+{}/2,+function(){},a(),b(),x||c(),g();
+g(),x=+{}/2,+function(){},a(),b(),x||c(),g();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -107,5 +107,5 @@ f(void g()),x=+{}/2,+function(){},a(),b(),x||c(),g();
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-f(void g()),x=+{}/2,+function(){},a(),b(),x||c(),g();
+g(),x=+{}/2,+function(){},a(),b(),x||c(),g();
 ```

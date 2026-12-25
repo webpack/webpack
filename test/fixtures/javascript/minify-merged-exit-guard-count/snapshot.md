@@ -141,6 +141,53 @@ var foo=Math.random()>2;var bar=Math.random()>2;var baz=Math.random()>2;var baa=
 var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log("f1"),console.log("f2"))}function g(){foo||bar||baz||baa||(console.log("g1"),console.log("g2"))}f(),g(),f(),g();
 ```
 
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: code
+
+```
+var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log(`f1`),console.log(`f2`))}function g(){foo||bar||baz||baa||(console.log(`g1`),console.log(`g2`))}f(),g(),f(),g();
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: map
+
+```
+1:0 var  <- 1:0
+1:4 foo= <- 1:4 foo
+1:8 Math.random()> <- 1:10 Math
+1:22 2, <- 1:26
+1:24 bar= <- 2:4 bar
+1:28 Math.random()> <- 2:10 Math
+1:42 2, <- 2:26
+1:44 baz= <- 3:4 baz
+1:48 Math.random()> <- 3:10 Math
+1:62 2, <- 3:26
+1:64 baa= <- 4:4 baa
+1:68 Math.random()> <- 4:10 Math
+1:82 2; <- 4:26
+1:84 function  <- 5:0
+1:93 f(){ <- 5:9 f
+1:97 foo|| <- 6:5 foo
+1:102 ( <- 7:1
+1:103 console.log( <- 7:1 console
+1:115 `f1`), <- 7:13
+1:121 console.log( <- 8:1 console
+1:133 `f2`))} <- 8:13
+1:140 function  <- 10:0
+1:149 g(){ <- 10:9 g
+1:153 foo|| <- 11:5 foo
+1:158 bar|| <- 12:5 bar
+1:163 baz|| <- 13:5 baz
+1:168 baa|| <- 14:5 baa
+1:173 ( <- 15:1
+1:174 console.log( <- 15:1 console
+1:186 `g1`), <- 15:13
+1:192 console.log( <- 16:1 console
+1:204 `g2`))} <- 16:13
+1:211 f(), <- 18:0 f
+1:215 g(), <- 19:0 g
+1:219 f(), <- 20:0 f
+1:223 g(); <- 21:0 g
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -166,49 +213,4 @@ g();
 f();
 g();
 
-```
-
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: code
-
-```
-var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log(`f1`),console.log(`f2`))}function g(){foo||bar||baz||baa||(console.log(`g1`),console.log(`g2`))}f(),g(),f(),g();
-```
-
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: map
-
-```
-1:0 var  <- 1:0
-1:4 foo= <- 1:4 foo
-1:8 Math.random()> <- 1:10 Math
-1:22 2, <- 1:26
-1:24 bar= <- 2:4 bar
-1:28 Math.random()> <- 2:10 Math
-1:42 2, <- 2:26
-1:44 baz= <- 3:4 baz
-1:48 Math.random()> <- 3:10 Math
-1:62 2, <- 3:26
-1:64 baa= <- 4:4 baa
-1:68 Math.random()> <- 4:10 Math
-1:82 2; <- 4:26
-1:84 function  <- 5:0
-1:93 f(){ <- 5:9 f
-1:97 foo||( <- 6:5 foo
-1:103 console.log( <- 7:1 console
-1:115 `f1`), <- 7:13
-1:121 console.log( <- 8:1 console
-1:133 `f2`))} <- 8:13
-1:140 function  <- 10:0
-1:149 g(){ <- 10:9 g
-1:153 foo|| <- 11:5 foo
-1:158 bar|| <- 12:5 bar
-1:163 baz|| <- 13:5 baz
-1:168 baa||( <- 14:5 baa
-1:174 console.log( <- 15:1 console
-1:186 `g1`), <- 15:13
-1:192 console.log( <- 16:1 console
-1:204 `g2`))} <- 16:13
-1:211 f(), <- 18:0 f
-1:215 g(), <- 19:0 g
-1:219 f(), <- 20:0 f
-1:223 g(); <- 21:0 g
 ```

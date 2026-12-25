@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": ".push(\"after\"),console.log(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a call running nothing, left by a class nothing reads, goes only in a second pass"
+	}
+]

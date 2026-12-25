@@ -73,7 +73,7 @@ var a=foo,x=bar;x?a||=1:a||=2;f()?a||=1:a||=2;x?a||=1:a&&=2;x?a+=1:a+=2;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-var a=foo,x=bar;a||=x?1:2,f()?a||=1:a||=2,x?a||=1:a&&=2,a+=x?1:2;
+var a=foo,x=bar;a||=!x+1,f()?a||=1:a||=2,x?a||=1:a&&=2,a+=!x+1;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -124,7 +124,7 @@ function choose(first,stop,second,last){if(stop)return;if(first){if(second)retur
 ## prints {"mode":"minify","compress":true,"mangle":false}: code
 
 ```
-function choose(first,stop,second,last){if(!stop){if(first?second:last)return;return stop==second||(stop&&first(),second&&last()),!0}}console.log(choose(!0,!1,!0,!1)),console.log(choose(!1,!1,1,()=>console.log("skip"))),console.log(choose(!1,!1,!1,!0)),console.log(choose(!0,!1,!1,!1));
+function choose(first,stop,second,last){if(!stop&&!(first?second:last))return stop==second||(stop&&first(),second&&last()),!0}console.log(choose(!0,!1,!0,!1)),console.log(choose(!1,!1,1,()=>console.log("skip"))),console.log(choose(!1,!1,!1,!0)),console.log(choose(!0,!1,!1,!1));
 ```
 
 ## prints {"mode":"copy"}: code

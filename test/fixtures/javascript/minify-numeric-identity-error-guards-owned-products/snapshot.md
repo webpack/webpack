@@ -332,7 +332,7 @@ function retainedProductOne(){return 1}globalThis.ownedProductChecks={late(value
 1:128 copied( <- 15:1
 1:135 value){ <- 15:8 value
 1:142 return  <- 19:2
-1:149 value* <- 16:18
+1:149 value* <- 16:18 value
 1:155 2}, <- 19:21
 1:158 unary( <- 21:1
 1:164 value){ <- 21:7 value

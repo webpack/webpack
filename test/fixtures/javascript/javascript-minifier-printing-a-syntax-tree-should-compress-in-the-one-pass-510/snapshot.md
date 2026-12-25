@@ -100,7 +100,7 @@ var c;(c?foo:foo)("x");(c()?foo:foo)("y");(c?eval:eval)("z");(c?o.f:o.f)("w");(c
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-var c;foo("x"),(c(),foo)("y"),(0,eval)("z"),(0,o.f)("w"),foo`t`,(c(),foo)`v`,new(c?F:F),(c?a:b)`u`;
+var c;foo("x"),(c(),foo)("y"),(0,eval)("z"),(0,o.f)("w"),foo`t`,(c(),foo)`v`,new F,(c?a:b)`u`;
 ```
 
 ## prints {"mode":"copy"}: code

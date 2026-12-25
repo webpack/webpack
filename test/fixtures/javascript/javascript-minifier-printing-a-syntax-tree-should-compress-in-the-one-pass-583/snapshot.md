@@ -110,7 +110,7 @@ x=a?b?c:d:d;x=a?b:c?b:d;x=a?!b?c:d:c;x=(a=1)?b||e?c:d:d;x=a||f?b?c:d:d;x=a?b:c||
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=a&&b?c:d,x=a||c?b:d,x=a?b?d:c:c,x=(a=1,b||e?c:d),x=(a||f)&&b?c:d,x=a||c||e?b:d,x=a?b?c:d:e;
+x=a&&b?c:d,x=a||c?b:d,x=a&&b?d:c,x=(a=1,b||e?c:d),x=(a||f)&&b?c:d,x=a||c||e?b:d,x=a?b?c:d:e;
 ```
 
 ## prints {"mode":"copy"}: code

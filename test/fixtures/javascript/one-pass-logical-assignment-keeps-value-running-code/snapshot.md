@@ -168,13 +168,13 @@ var log=[];function effect(name){log.push(name);return 2}function or(a){var b=ef
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function effect(name){return log.push(name),2}function or(a){var b=effect("or");return a||=b}function and(a){var b=effect("and");return a&&=b}function nullish(a){var b=effect("nullish");return a??=b}function pure(a){return a||=3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(","));
+var log=[];function effect(name){return log.push(name),2}function or(a){var b=effect("or");return a||b}function and(a){var b=effect("and");return a&&b}function nullish(a){var b=effect("nullish");return a??b}function pure(a){return a||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||=r}function e(n){var r=a("and");return n&&=r}function o(n){var r=a("nullish");return n??=r}function u(n){return n||=3}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(u(0),u(1),n.join(","));
+var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||r}function e(n){var r=a("and");return n&&r}function o(n){var r=a("nullish");return n??r}function u(n){return n||3}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(u(0),u(1),n.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

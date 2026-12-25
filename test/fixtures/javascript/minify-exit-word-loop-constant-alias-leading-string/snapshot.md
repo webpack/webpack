@@ -75,7 +75,7 @@ function f(){const directive="use strict";do{directive;mark("continue");continue
 ## prints {"mode":"minify","ecma":5,"compress":{"side_effects":false,"ecma":5},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function f(){let directive="use strict";do{directive,mark("continue")}while(0);return this===void 0}function mark(value){console.log(value)}console.log(f());
+function f(){let directive="use strict";{directive,mark("continue")}return this===void 0}function mark(value){console.log(value)}console.log(f());
 ```
 
 ## prints {"mode":"copy"}: code
