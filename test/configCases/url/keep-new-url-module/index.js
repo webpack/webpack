@@ -42,7 +42,6 @@ it("should not treat a constructor other than URL as a worker URL", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// a local function, so a minimizer can't fold the needle into one literal
-	const join = (...parts) => parts.join(" ");
-	expect(bundle).not.toContain(join("/* worker", "import */"));
+	// a pattern that never matches its own text, which this bundle holds too
+	expect(bundle).not.toMatch(/\/\* worker[ ]import \*\//);
 });
