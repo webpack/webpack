@@ -78,6 +78,9 @@ const RETOUCH_DELAY = 1000;
 const RETOUCH_LIMIT = 5;
 // how often a suspended watching checks whether its watcher received the step
 const RECEIVE_INTERVAL = 10;
+// for how long after a write watchpack reports each event of the file, even
+// when its time is the same: the accuracy it assumes for a file's time
+const REPORT_WINDOW = 10;
 
 /**
  * @param {string} file file
@@ -647,9 +650,16 @@ const describeCases = (config) => {
 							 * @param {NonNullable<Compiler["watching"]>[]} watchings suspended watchings
 							 * @param {Set<string>} pending changes of the step not received yet
 							 * @param {number} deadline when to resume even with changes missing
+							 * @param {number=} receivedAt when the last change was seen received
 							 */
-							const resumeWhenReceived = (watchings, pending, deadline) => {
+							const resumeWhenReceived = (
+								watchings,
+								pending,
+								deadline,
+								receivedAt = Date.now()
+							) => {
 								if (failed) return;
+								const waiting = pending.size > 0;
 								const received = [...receivedChanges];
 								for (const watching of watchings) {
 									// a paused watcher still collects what arrives after its last report
@@ -674,9 +684,12 @@ const describeCases = (config) => {
 								}
 								// a case may hide a change from its watcher, so stop waiting
 								// before the retouches give up on it
-								if (pending.size > 0 && Date.now() < deadline) {
+								const now = Date.now();
+								if (waiting) receivedAt = now;
+								// a change reported no earlier than its build starts is built again
+								if (now < deadline && now <= receivedAt + REPORT_WINDOW) {
 									timer = setTimeout(
-										() => resumeWhenReceived(watchings, pending, deadline),
+										() => resumeWhenReceived(watchings, pending, deadline, receivedAt),
 										RECEIVE_INTERVAL
 									);
 									return;
