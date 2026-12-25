@@ -1,5 +1,63 @@
 # webpack
 
+## 5.114.4
+
+### Patch Changes
+
+- Fix stale CSS module class names after a transitively composed module changes. (by [@alexander-akait](https://github.com/alexander-akait) in [#24469](https://github.com/webpack/webpack/pull/24469))
+
+- Let loaders and `ManifestPlugin` name the type of their data with a generic. (by [@alexander-akait](https://github.com/alexander-akait) in [#24479](https://github.com/webpack/webpack/pull/24479))
+
+- Call the function that a value moved into its arguments may replace. (by [@alexander-akait](https://github.com/alexander-akait) in [#24460](https://github.com/webpack/webpack/pull/24460))
+
+- Keep sequences, inlined calls and `if`s in a minified `?:` branch valid and in place. (by [@alexander-akait](https://github.com/alexander-akait) in [#24477](https://github.com/webpack/webpack/pull/24477))
+
+- Fix analyzable ESM output where `__webpack_public_path__` is reassigned. (by [@alexander-akait](https://github.com/alexander-akait) in [#24487](https://github.com/webpack/webpack/pull/24487))
+
+- Isolate `SourceProcessor` plugins, accept an array of them, wait for `async` visitors in `processAsync` and report misuse. (by [@alexander-akait](https://github.com/alexander-akait) in [#24461](https://github.com/webpack/webpack/pull/24461))
+
+- Fix source maps near moved comments and `default:;`, and Markdown runs after `stop()`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24483](https://github.com/webpack/webpack/pull/24483))
+
+- Fix watch graph reuse after a removed file with `bail` or an uncacheable import. (by [@bjohansebas](https://github.com/bjohansebas) in [#24463](https://github.com/webpack/webpack/pull/24463))
+
+- Report a failed build queue hook instead of crashing on the unbuilt module. (by [@bjohansebas](https://github.com/bjohansebas) in [#24493](https://github.com/webpack/webpack/pull/24493))
+
+- Fix wrong and invalid JavaScript minifier output, and map merged modules. (by [@alexander-akait](https://github.com/alexander-akait) in [#24454](https://github.com/webpack/webpack/pull/24454))
+
+- Rebuild when a multi-compiler watch resumes after several changes. (by [@alexander-akait](https://github.com/alexander-akait) in [#24501](https://github.com/webpack/webpack/pull/24501))
+
+- Print and visit CSS as edited when a `SourceProcessor` visitor removes nodes. (by [@alexander-akait](https://github.com/alexander-akait) in [#24476](https://github.com/webpack/webpack/pull/24476))
+
+- Minify CSS and HTML alike when a visitor only reads the tree. (by [@alexander-akait](https://github.com/alexander-akait) in [#24473](https://github.com/webpack/webpack/pull/24473))
+
+- Run a CLI with `"type": "module"` on Windows from the `webpack` executable. (by [@alexander-akait](https://github.com/alexander-akait) in [#24492](https://github.com/webpack/webpack/pull/24492))
+
+- Keep the runtime working when an entry declares a name that it reads. (by [@alexander-akait](https://github.com/alexander-akait) in [#24462](https://github.com/webpack/webpack/pull/24462))
+
+- Fix `in` checks for a CommonJS module re-exported as a namespace. (by [@alexander-akait](https://github.com/alexander-akait) in [#24459](https://github.com/webpack/webpack/pull/24459))
+
+- Shrink JavaScript minified in one pass: loop exits, switch breaks and inlining. (by [@alexander-akait](https://github.com/alexander-akait) in [#24472](https://github.com/webpack/webpack/pull/24472))
+
+- Inline constants into functions of modules that no import cycle reaches. (by [@alexander-akait](https://github.com/alexander-akait) in [#24486](https://github.com/webpack/webpack/pull/24486))
+
+- Speed up JavaScript beautify printing. (by [@alexander-akait](https://github.com/alexander-akait) in [#24478](https://github.com/webpack/webpack/pull/24478))
+
+- Reuse the watch graph when only a loader read the file or `entry` is a function. (by [@bjohansebas](https://github.com/bjohansebas) in [#24466](https://github.com/webpack/webpack/pull/24466))
+
+- Close sooner after a thread stringified a source map's sources content. (by [@alexander-akait](https://github.com/alexander-akait) in [#24460](https://github.com/webpack/webpack/pull/24460))
+
+- Keep absolute paths out of source map names for ignored modules. (by [@msuozzo](https://github.com/msuozzo) in [#24450](https://github.com/webpack/webpack/pull/24450))
+
+- Print a Babel default parameter once when its function is inlined. (by [@alexander-akait](https://github.com/alexander-akait) in [#24502](https://github.com/webpack/webpack/pull/24502))
+
+- Speed up watch rebuilds that reuse the module graph, and use less memory. (by [@alexander-akait](https://github.com/alexander-akait) in [#24474](https://github.com/webpack/webpack/pull/24474))
+
+- Speed up the seal steps of watch rebuilds: ids, split chunks, HMR and hints. (by [@alexander-akait](https://github.com/alexander-akait) in [#24467](https://github.com/webpack/webpack/pull/24467))
+
+- Speed up the `cacheUnaffected` check of watch rebuilds. (by [@alexander-akait](https://github.com/alexander-akait) in [#24475](https://github.com/webpack/webpack/pull/24475))
+
+- Fold a minified value past the `;` that module concatenation leaves before its read. (by [@alexander-akait](https://github.com/alexander-akait) in [#24488](https://github.com/webpack/webpack/pull/24488))
+
 ## 5.114.3
 
 ### Patch Changes
