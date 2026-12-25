@@ -245,7 +245,7 @@ var log=[];function load(){log.push("load");return 5}function pair(a,b){return[a
 ```
 var log=[],written;function load(){return log.push(`load`),5}function pair(a,b){return[a,b]}function nested(){return load()+1}function chosen(w){var u;switch(w){case 1:u=1;break;
 //! a kept comment
-default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var flag=1,other=2;function unlikeUndefined(){let value=load();return value==null}var paired=function(){var x=load();return pair(x,x)}();console.log(unlikeUndefined(),nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
+default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var flag=1,other=2;function unlikeUndefined(){let value=load();return value==null}var paired=(x=>pair(x,x))(load());console.log(unlikeUndefined(),nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false}: code

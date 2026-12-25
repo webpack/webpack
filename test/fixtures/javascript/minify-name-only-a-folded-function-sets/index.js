@@ -27,6 +27,16 @@ function outer() {
 		return [local, !local];
 	};
 	note(local());
+	// As minified packages write it.
+	var a = function () {
+		var a,
+			b = function () {
+				a = 3;
+			};
+		b();
+		return a;
+	};
+	note(a());
 	const never = (never) => {
 		const set = () => {
 			never = 1;

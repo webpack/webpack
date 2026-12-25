@@ -20,9 +20,9 @@ exports[`ConfigTestCases optimization minify-javascript exported tests minify-tr
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 2`] = `"function e(e){let t=[];for(var a=0;a<e.length;a++){var r=e[a];!function(){var e=r;t.push(()=>e.value+e.value)}()}return t}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 1`] = `"function*capture(values){for(var source of values)yield function(){var copy=source;return()=>copy.value+copy.value}()}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 1`] = `"function*capture(values){for(var source of values)yield(copy=>()=>copy.value+copy.value)(source)}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 2`] = `"function*e(e){for(var t of e)yield function(){var e=t;return()=>e.value+e.value}()}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 2`] = `"function*e(e){for(var t of e)yield(e=>()=>e.value+e.value)(t)}"`;
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){var value;return object.value+(value=other.value+other.value,other.value=7,value+other.value)+object.value}"`;
 
