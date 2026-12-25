@@ -11,10 +11,12 @@ const read = (file) => fs.readFileSync(path.resolve(__dirname, file), "utf-8");
 
 if (name === "inline") {
 	it("drops the script a page inlines, a global entry's code in it", () => {
-		expect(files).toContain("inline-page.html");
-		expect(files).not.toContain("inline-app.js");
-		expect(files).not.toContain("inline-page.js");
-		expect(read("inline-page.html")).toContain("STARTUP");
+		expect(files).toContain(`${name}-page.html`);
+		// Built from `name`: a literal file name here would count as a reference
+		// to the script and keep it.
+		expect(files).not.toContain(`${name}-app.js`);
+		expect(files).not.toContain(`${name}-page.js`);
+		expect(read(`${name}-page.html`)).toContain("STARTUP");
 	});
 } else {
 	it("gives a global entry to a library name of a page", () => {
