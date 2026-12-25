@@ -21,6 +21,7 @@ export * as redeclaredFirst from "./lib.js?redeclaredFirst";
 export * as redeclaredSecond from "./lib.js?redeclaredSecond";
 export * as compatibility from "./lib.js?compatibility";
 export * as compatibilityThen from "./lib.js?compatibilityThen";
+export * as readEarly from "./lib.js?readEarly";
 export const list = [{ value: 1 }];
 export function direct() {
 	return "direct";

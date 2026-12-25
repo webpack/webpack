@@ -123,3 +123,45 @@ it("should keep renaming variables named as webpack's own", async () => {
 		expect(__webpack_exports__.used).toBe("used");
 	});
 });
+
+it("should keep the members read before the declaration", async () => {
+	const readUnused = () => readEarly.unused;
+	const { readEarly } = await import("./barrel.js");
+	expect(readEarly.used).toBe("used");
+	expect(readUnused()).toBe("unused");
+});
+
+it("should keep every export a callback can read through `arguments`", async () => {
+	await import("./arguments.js").then(function ({ throughArguments }) {
+		expect(throughArguments.used).toBe("used");
+		expect(arguments[0].throughArguments.unused).toBe("unused");
+	});
+	await import("./arguments.js").then(function ({ throughArrow }) {
+		const readUnused = () => arguments[0].throughArrow.unused;
+		expect(throughArrow.used).toBe("used");
+		expect(readUnused()).toBe("unused");
+	});
+	await import("./lib.js?identifier").then(function (namespace) {
+		const [first] = arguments;
+		expect(namespace.used).toBe("used");
+		expect(first.unused).toBe("unused");
+	});
+	await import("./lib.js?flat").then(function ({ used }) {
+		expect(used).toBe("used");
+		expect(arguments[0].method()).toBe("unused");
+	});
+});
+
+it("should keep narrowing beside a callback that reads `arguments`", async () => {
+	await import("./lib.js?outer").then(async (outer) => {
+		await import("./lib.js?inner").then(function (inner) {
+			expect(arguments[0]).toBe(inner);
+		});
+		expect(outer.used).toBe("used");
+		expect(outer.usedExports).toEqual(narrowed);
+	});
+	await import("./lib.js?after").then(function (after) {
+		expect(after.used).toBe("used");
+		expect(after.usedExports).toEqual(narrowed);
+	});
+});
