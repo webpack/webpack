@@ -60,5 +60,7 @@ module.exports = [
 			),
 			new webpack.HotModuleReplacementPlugin()
 		]
-	}
+	},
+	// Reassigned to a value a url spells the same way, so the href is written out.
+	base(4, "cdn")
 ];

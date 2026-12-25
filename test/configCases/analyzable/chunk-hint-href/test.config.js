@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const { fileURLToPath } = require("url");
 
-const NAMES = ["auto", "hashed", "override", "hmr"];
+const NAMES = ["auto", "hashed", "override", "hmr", "cdn"];
 
 module.exports = {
 	// The case reads the runtime and specifiers webpack generates.

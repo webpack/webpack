@@ -20528,6 +20528,13 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		| YieldExpression;
 
 	/**
+	 * Whether `expression` is a statement of the module body's own, so it runs exactly
+	 * when the module does. One inside a function runs when something calls it, and one
+	 * inside a branch or a loop when something chooses it.
+	 */
+	isUnconditionalStatement(expression: number): boolean;
+
+	/**
 	 * Checks whether this javascript parser is asi position.
 	 */
 	isAsiPosition(pos: number): boolean;
@@ -36231,12 +36238,28 @@ declare abstract class RuntimeTemplate {
 	classicWorkerBailout(module?: Module, runtime?: RuntimeSpec): boolean;
 
 	/**
+	 * The one value `__webpack_public_path__` is reassigned to in every runtime the
+	 * reference belongs to, which a baked specifier of `form` can spell in its place.
+	 * Code generation bakes it, so whatever hashes a generated result reads it too.
+	 */
+	settledPublicPath(
+		form: AnalyzableForm,
+		chunkGraph?: ChunkGraph,
+		module?: Module,
+		runtime?: RuntimeSpec
+	): undefined | string;
+
+	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
 	 * `__webpack_require__.p` for a value that never changes. `undefined` when only the
-	 * hash could say, or when a runtime reassigns `__webpack_public_path__` - then the
-	 * global is the only thing that knows.
+	 * hash could say, or when a runtime reassigns `__webpack_public_path__` to no one
+	 * value - then the global is the only thing that knows.
 	 */
-	constantPublicPath(): undefined | string;
+	constantPublicPath(
+		chunkGraph?: ChunkGraph,
+		module?: Module,
+		runtime?: RuntimeSpec
+	): undefined | string;
 	supportTemplateLiteral(): boolean;
 	supportNodePrefixForCoreModules(): boolean;
 
@@ -43271,9 +43294,9 @@ declare namespace exports {
 		needCreateRequire?: boolean;
 
 		/**
-		 * module reassigns `__webpack_public_path__` at runtime, using in APIPlugin
+		 * the value the module reassigns `__webpack_public_path__` to, or `true` when that is nothing a specifier can spell, using in APIPlugin
 		 */
-		usingPublicPathOverride?: boolean;
+		usingPublicPathOverride?: string | true;
 
 		/**
 		 * module code reads `__webpack_require__` itself, so it may call any of its helpers, using in APIPlugin
