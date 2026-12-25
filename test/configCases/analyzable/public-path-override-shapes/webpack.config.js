@@ -16,7 +16,10 @@ module.exports = {
 		templated: "./templated.js",
 		urldep: "./urldep.js",
 		badscheme: "./badscheme.js",
-		rulepath: "./rulepath.js"
+		rulepath: "./rulepath.js",
+		constbind: "./constbind.js",
+		letbind: "./letbind.js",
+		constlate: "./constlate.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	module: {

@@ -20535,6 +20535,14 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	isUnconditionalStatement(expression: number): boolean;
 
 	/**
+	 * What a top-level `const` the expression reads holds, where the declaration
+	 * ran before the read. No statement of the module can write such a name.
+	 */
+	evaluateTopLevelConstant(
+		expression: number
+	): undefined | BasicEvaluatedExpression;
+
+	/**
 	 * Checks whether this javascript parser is asi position.
 	 */
 	isAsiPosition(pos: number): boolean;
