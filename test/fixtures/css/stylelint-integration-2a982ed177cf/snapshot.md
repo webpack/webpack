@@ -42,11 +42,8 @@ warning[78,79]:newline-in-string warning[83,84]:newline-in-string warning[160,16
 /* stylelint-disable string-no-newline */
 .foo {
   content: "horse 
-
-  "; }
-
-  /* stylelint-enable string-no-newline */
-  .foo {
+ "; }
+ /* stylelint-enable string-no-newline */ .foo {
     content: "horse 
  "; }
 ;

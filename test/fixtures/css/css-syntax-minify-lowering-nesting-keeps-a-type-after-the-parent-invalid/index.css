@@ -1,0 +1,3 @@
+.a { &div { color: red } &* { color: red } &|b { color: red } :is(&div, .b) { top: 0 } }
+[x] { :is(&div, .b) { top: 0 } }
+* { :is(&div, .b) { top: 0 } &.c { top: 0 } & .d { top: 0 } }

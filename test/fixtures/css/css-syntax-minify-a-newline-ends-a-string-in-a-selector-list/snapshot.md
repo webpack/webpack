@@ -37,9 +37,7 @@ warning[4,5]:newline-in-string
 
 ```
 .z"x
-,
-"a,.a{}body{display:none}.c{",
-.b {
+ , "a,.a{}body{display:none}.c{", .b {
   top: 0;
 }
 .q {

@@ -53,29 +53,29 @@ Root[0,99]
 
 ## prints {"mode":"beautify"}: code
 
-```
+````
 \`\`\` `
 ===
 
 foo
-\`\`\`a`b
+```a`b
 ---
 
 - foo
-  \`\`\` `
+  ``` `
 
 paragraph
 
 * bar
-  \`\`\` `
+  ``` `
   ---
 
 paragraph
 
 + baz
-  \`\`\` `
+  ``` `
   qux
-```
+````
 
 ## prints {"mode":"copy"}: code
 

@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[3].children[0].children: [{\"type\":\"text\",\"value\":\"foo\"}] !== undefined",
+    "why": "`[ref[bar]]` is no label, so `[foo]` stands as a shortcut reference, as in commonmark.js; micromark reads neither."
+  }
+]

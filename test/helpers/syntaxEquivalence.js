@@ -1004,6 +1004,8 @@ const installHelpers = (generics) => {
 			for (const closed of inert.querySelectorAll(
 				'template[shadowrootmode="closed" i]'
 			)) {
+				// A `<template>` in `<svg>` or `<math>` is no template and holds no content.
+				if (closed.namespaceURI !== NS_HTML) continue;
 				const content = /** @type {HTMLTemplateElement} */ (closed).content;
 				facets.shadows.push(spaced(closed, renderedTextOf(content)));
 				collect(content, 0, true);

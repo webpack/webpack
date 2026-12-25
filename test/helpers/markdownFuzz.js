@@ -54,7 +54,10 @@ const markdownDifference = (reference, source, options) => {
 			code = processor.process(source, { mode, ...options }).code;
 		}
 		const actual = reference.compare(code, actualTree, options);
-		if (actual.html !== expected.html) {
+		if (
+			actual.html !== expected.html &&
+			!reference.rendersAlike(source, code, options)
+		) {
 			return {
 				finding: `HTML in ${mode}`,
 				message: `Printed: ${JSON.stringify(

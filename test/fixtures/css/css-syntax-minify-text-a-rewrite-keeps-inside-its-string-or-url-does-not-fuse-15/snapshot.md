@@ -41,14 +41,14 @@ Stylesheet[0,56]
 .a{&url(/*){color:red}}.w{content:"*/}.x{color:red}.z{"}
 ```
 
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+.w{content:"*/}.x{color:red}.z{"}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 .a{&url(/*){color:red}}.w{content:"*/}.x{color:red}.z{"}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-:is(.a)url(/*){color:red}.w{content:"*/}.x{color:red}.z{"}
 ```

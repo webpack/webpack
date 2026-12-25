@@ -101,7 +101,7 @@ a {
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-@namespace url(urn:html);@namespace s url(urn:svg);s|a{}:is(s|a){color:red}:is(*|a){color:red}.b :is(|a){color:red}a{color:blue}
+@namespace url(urn:html);@namespace s url(urn:svg);s|a{}:is(s|a){color:red}.b :is(|a){color:red}a{color:blue}
 ```
 
 ## prints {"mode":"copy"}: code

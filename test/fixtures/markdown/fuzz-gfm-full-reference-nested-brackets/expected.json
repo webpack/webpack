@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[1].children[1].value: \"\\n\" !== \"\\n[foo][ref[bar]]\"",
+    "why": "`[ref[bar]]` is no label, so `[foo]` stands as a shortcut reference, as in commonmark.js; micromark reads neither."
+  }
+]

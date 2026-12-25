@@ -39,9 +39,3 @@ p{&div{color:red}}
 ```
 p{&div{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-div:is(p){color:red}
-```

@@ -40,9 +40,3 @@ Stylesheet[0,18]
 ```
 .a{&-x{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
--x.a{color:red}
-```

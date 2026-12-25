@@ -64,16 +64,55 @@ const hasHtml = (node) =>
 	node.type === "html" || ("children" in node && node.children.some(hasHtml));
 
 /**
- * @param {MdastNode} node a semantic node
- * @returns {MdastNode} it with the `\n` line endings commonmark.js reads
+ * @param {string} url a decoded destination
+ * @returns {string} it percent-encoded as commonmark.js stores one
  */
-const withLineFeeds = (node) => ({
+const encodeDestination = (url) =>
+	url
+		.replace(/\p{Surrogate}/gu, "\uFFFD")
+		.split(/(%[0-9a-f]{2})/i)
+		.map((part, i) => (i % 2 === 1 ? part : encodeURI(part)))
+		.join("");
+
+/**
+ * @param {MdastNode} node a semantic node
+ * @returns {MdastNode} it with the `\n` line endings and encoded destinations commonmark.js reads
+ */
+const asCommonmark = (node) => ({
 	...node,
+	url: node.url && encodeDestination(node.url),
 	value: node.value && node.value.replace(/\r\n/g, "\n"),
 	alt: node.alt && node.alt.replace(/\r\n/g, "\n"),
 	title: node.title && node.title.replace(/\r\n/g, "\n"),
-	children: node.children && node.children.map(withLineFeeds)
+	children: node.children && node.children.map(asCommonmark)
 });
+
+/**
+ * Read each code span again from its source, without the indent micromark keeps
+ * at a continuation line. One a container's markers cut stays as it was read.
+ * @param {import("mdast").Nodes} node a reference node
+ * @param {string} source the Markdown it was read from
+ * @returns {MdastNode} it with the code spans CommonMark describes
+ */
+const withoutCodeIndent = (node, source) => {
+	/** @type {MdastNode} */
+	const out = { ...node };
+	if (node.type === "inlineCode" && node.position !== undefined) {
+		const text = source
+			.slice(node.position.start.offset, node.position.end.offset)
+			.replace(/^`+|`+$/g, "")
+			.replace(/(?:\r\n?|\n)[ \t]*/g, " ");
+		if (text.replace(/\s/g, "") === node.value.replace(/\s/g, "")) {
+			out.value = /^ .*[^ ].* $/.test(text) ? text.slice(1, -1) : text;
+		}
+	}
+	if ("children" in node) {
+		out.children = node.children.map((child) =>
+			withoutCodeIndent(child, source)
+		);
+	}
+	return out;
+};
 
 /**
  * Normalize physical line endings and remove one formatting newline at the root.
@@ -97,7 +136,7 @@ const normalizeHtml = (html) => {
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
- * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string, confirms: (source: string, actual: MdastNode, options: MarkdownParseOptions) => boolean }>} the reference parsers and renderer
+ * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string, confirms: (source: string, actual: MdastNode, options: MarkdownParseOptions) => boolean, rendersAlike: (source: string, code: string, options: MarkdownParseOptions) => boolean }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
 	const [
@@ -315,6 +354,18 @@ const loadMarkdownReference = async () => {
 		}
 		if ("content" in node) normalizeTree(node.content);
 	};
+	/**
+	 * @param {string} source Markdown
+	 * @param {MarkdownParseOptions} options fixture options
+	 * @returns {boolean} whether it holds no syntax commonmark.js lacks
+	 */
+	const isCommonmark = (source, options) =>
+		!options.frontmatter &&
+		(options.dialect !== "gfm" ||
+			mdastFirstDiff(
+				parse(source, options),
+				parse(source, { ...options, dialect: "commonmark" })
+			) === null);
 	return {
 		parse,
 		compare,
@@ -322,20 +373,38 @@ const loadMarkdownReference = async () => {
 		renderProfile,
 		/**
 		 * @param {string} source Markdown
+		 * @param {string} code its print
+		 * @param {MarkdownParseOptions} options fixture options
+		 * @returns {boolean} whether commonmark.js can judge both and renders them alike
+		 */
+		rendersAlike: (source, code, options) =>
+			isCommonmark(source, options) &&
+			isCommonmark(code, options) &&
+			normalizeHtml(renderCommonmark(source)) ===
+				normalizeHtml(renderCommonmark(code)),
+		/**
+		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {boolean} whether commonmark.js reads it so too, a source holding GFM syntax being none it can judge
+		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent
 		 */
-		confirms: (source, actual, options) =>
-			(options.dialect !== "gfm" ||
+		confirms: (source, actual, options) => {
+			if (isCommonmark(source, options)) {
+				return (
+					mdastFirstDiff(
+						asCommonmark(semanticTree(actual)),
+						parseCommonmark(source)
+					) === null
+				);
+			}
+			// micromark keeps a continuation line's indent in a code span (#266).
+			return (
 				mdastFirstDiff(
-					parse(source, options),
-					parse(source, { ...options, dialect: "commonmark" })
-				) === null) &&
-			mdastFirstDiff(
-				withLineFeeds(semanticTree(actual)),
-				parseCommonmark(source)
-			) === null,
+					actual,
+					withoutCodeIndent(parse(source, options), source)
+				) === null
+			);
+		},
 		/**
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree

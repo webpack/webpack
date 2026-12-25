@@ -42,9 +42,3 @@ Stylesheet[0,24]
 ```
 .a{&svg|rect{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-svg|rect.a{color:red}
-```

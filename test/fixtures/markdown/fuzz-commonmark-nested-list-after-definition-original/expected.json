@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[3].children[0].children[0].children[0].children[0].children[0].checked: null !== undefined",
+    "why": "An ordered marker opens a list inside a new item whatever ended before it, as in commonmark.js; micromark carries a definition's interruption state into the item (micromark#252)."
+  }
+]
