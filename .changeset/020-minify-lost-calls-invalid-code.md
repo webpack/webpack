@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix lost calls, a wrong `this` and invalid code in JavaScript minifier output.
+Fix lost calls, wrong `this`, early `let` reads and invalid minified JavaScript.
