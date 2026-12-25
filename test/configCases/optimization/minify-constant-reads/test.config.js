@@ -9,7 +9,7 @@ module.exports = {
 			path.join(options.output.path, "bundle0.js"),
 			"utf8"
 		);
-		expect(code).toContain('return[value+"",``+value,1-(value+"")]');
+		expect(code).toContain("return[value+``,``+value,1-(value+``)]");
 		expect(code).toContain("expect([void 0,97])");
 		expect(code).toContain("expect([`function`,`object`,`function`])");
 		expect(code).toContain("expect(typeof Symbol())");

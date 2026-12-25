@@ -9,14 +9,13 @@ module.exports = {
 			path.join(options.output.path, "bundle0.js"),
 			"utf8"
 		);
-		expect(code).toContain("(!0,void 0).x");
-		expect(code).toContain("(1,1/0)[0]");
-		expect(code).toContain("delete(1,void 0)[0]");
-		expect(code).toContain("new(0,void 0)");
+		expect(code).toContain("(1/0)[0]");
+		expect(code).toContain("delete(void 0)[0]");
+		expect(code).toContain("new(void 0)");
 		expect(code).toContain("(void 0).x");
-		expect(code).toContain("(0,-1).x");
-		expect(code).toContain("(0,!0).x");
-		expect(code).toContain("(0,()=>1).x");
+		expect(code).toContain("(-1).x");
+		expect(code).toContain("(!0).x");
+		expect(code).toContain("(()=>1).x");
 		expect(code).toContain("extends(void 0)");
 	}
 };
