@@ -65,6 +65,14 @@ const OXC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
+		"webpack keeps a function called in place whose body declares a `var`: as an arrow taking it for a parameter, it lost what the body runs",
+		[
+			"swc exec: terser_properties_join_object_assignments_return_2",
+			"swc exec: terser_reduce_vars_unsafe_evaluate_side_effect_free_1",
+			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_1"
+		]
+	],
+	[
 		"oxc joins a hoisted var and the assignment to its catch binding before a call",
 		[]
 	],
