@@ -114,7 +114,6 @@
 				"0;\nc: d"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a label"
 	},
 	{
@@ -125,7 +124,6 @@
 				"(4 / 2)"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a division"
 	},
 	{

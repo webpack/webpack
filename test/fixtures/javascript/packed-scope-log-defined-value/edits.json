@@ -18,7 +18,109 @@
 				"(function () { x?.y; lbl: f(); })()"
 			]
 		],
-		"refused": true,
 		"why": "a label after an optional chain"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"Object(function webpackMissingModule() { const e = new Error(\"a\"); e.code = \"MODULE_NOT_FOUND\"; throw e; }())"
+			]
+		],
+		"why": "a named function expression declaring in its body"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"(function () { a: for (;;) break a; return 1; })()"
+			]
+		],
+		"why": "a label and the `break` naming it"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"() => { let s; return s; }"
+			]
+		],
+		"why": "a declaration without a value in a body the text opens"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"() => { let a, b; return a; }"
+			]
+		],
+		"refused": true,
+		"why": "two declarators in a body the text opens"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"/^a[/]b\\/c$/i"
+			]
+		],
+		"why": "a regular expression holding a slash"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"typeof /a/"
+			]
+		],
+		"why": "a regular expression after a keyword"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"Math.PI / 2"
+			]
+		],
+		"why": "a division after a property"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"function () {} / 1"
+			]
+		],
+		"refused": true,
+		"why": "a slash after a brace"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"String.raw`a\\b`"
+			]
+		],
+		"why": "a template without substitutions"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
+				"`${1}`"
+			]
+		],
+		"refused": true,
+		"why": "a template with a substitution"
 	}
 ]

@@ -22,6 +22,12 @@ import {
 	definedSpread,
 } from "./defined";
 import { value as definedDivision } from "./defined-division";
+import {
+	matches as definedRegExp,
+	kind as definedTypeofRegExp,
+	ratio as definedNameDivision,
+	raw as definedTemplate
+} from "./defined-regexp";
 import { value as definedObject } from "./defined-object";
 import { value as definedFunction } from "./defined-function";
 import { value as definedArrow } from "./defined-arrow";
@@ -39,7 +45,7 @@ import {
 	AnonymousClass as DefinedClass,
 	array
 } from "./defined-functions";
-import { labelBody, declaringBody } from "./defined-refused";
+import { labelBody, declaringBody, slashAfterBrace } from "./defined-refused";
 
 const commonjs = require("./commonjs");
 const commonjsUnused = require("./commonjs-unused");
@@ -80,6 +86,10 @@ it("should read the values a define inserts", () => {
 	expect(definedLineComment).toBe(1);
 	expect(definedSpread).toEqual([1, 2]);
 	expect(definedDivision).toBe(2);
+	expect(definedRegExp).toBe(true);
+	expect(definedTypeofRegExp).toBe("object");
+	expect(definedNameDivision).toBe(1);
+	expect(definedTemplate).toBe("a\\b");
 	expect(definedObject).toEqual({ a: 1 });
 	expect(definedFunction()).toBe(1);
 	expect(definedArrow()).toBe(1);
@@ -113,4 +123,5 @@ it("should read the functions, methods and classes a define inserts", () => {
 	expect(array).toEqual([1, Math.max, 2]);
 	expect(labelBody()).toBe(1);
 	expect(declaringBody()).toBe(1);
+	expect(slashAfterBrace).toBeNaN();
 });

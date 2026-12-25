@@ -16,7 +16,9 @@ module.exports = {
 		}
 	},
 	plugins: [
-		new DefinePlugin({ MATCHER: "/^c$/" }),
+		new DefinePlugin({
+			MATCHER: "(function () {} / 2, /^c$/)"
+		}),
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				let batches = 0;

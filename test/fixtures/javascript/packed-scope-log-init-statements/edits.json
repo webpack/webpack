@@ -1,0 +1,33 @@
+[
+	{
+		"edits": [
+			[
+				160,
+				175,
+				";"
+			]
+		],
+		"why": "a declaration replaced by a semicolon after a statement a line break ends"
+	},
+	{
+		"edits": [
+			[
+				160,
+				175,
+				"void 0"
+			]
+		],
+		"why": "a declaration replaced by words that name nothing"
+	},
+	{
+		"edits": [
+			[
+				160,
+				175,
+				"var other"
+			]
+		],
+		"refused": true,
+		"why": "a declaration replaced by another"
+	}
+]
