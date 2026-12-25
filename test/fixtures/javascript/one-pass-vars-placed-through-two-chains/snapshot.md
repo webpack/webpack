@@ -108,7 +108,7 @@ function outer(){function first(){function inner(){var count=2;while(console.log
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-for(var n=2;console.log(n)&&--n>0;);for(var n=2;console.log(n)&&--n>0;);
+for(var n=2;console.log(n)&&--n>0;);for(var o=2;console.log(o)&&--o>0;);
 ```
 
 ## prints {"mode":"copy"}: code
