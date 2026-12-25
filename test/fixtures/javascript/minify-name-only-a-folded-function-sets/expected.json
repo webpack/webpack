@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: the mangler ranks its names by the source, so a second pass of the output renames, nothing else moving"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(function(){e=3})()",
+		"presets": ["default"],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
