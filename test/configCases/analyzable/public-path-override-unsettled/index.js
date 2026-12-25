@@ -54,3 +54,9 @@ it("should keep the runtime form when a pattern unpacks the value into the slot"
 	expect(read("destructured.mjs")).not.toMatch(importMap);
 	expect(read("unpacked.mjs")).not.toMatch(importMap);
 });
+
+it("should keep the runtime form when the const converts an object to a string", () => {
+	// Only the program knows what converting a regular expression gives, since
+	// it can replace the conversion before the declaration runs.
+	expect(read("converted.mjs")).not.toMatch(importMap);
+});
