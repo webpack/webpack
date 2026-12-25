@@ -22,6 +22,10 @@ module.exports = {
 			DEFINED_LINE_COMMENT: "1 // one\n",
 			DEFINED_SPREAD: "[...[1, 2]]",
 			DEFINED_DIVISION: "4 / 2",
+			DEFINED_REGEXP: "/^a[/]b\\/c$/i",
+			DEFINED_TYPEOF_REGEXP: "typeof /a/",
+			DEFINED_NAME_DIVISION: "Math.PI / Math.PI",
+			DEFINED_TEMPLATE: "String.raw`a\\b`",
 			DEFINED_OBJECT: "{ a: 1 }",
 			DEFINED_FUNCTION: "function () { return 1; }",
 			DEFINED_ARROW: "() => 1",
@@ -37,7 +41,8 @@ module.exports = {
 			DEFINED_CLASS: "null || class {}",
 			DEFINED_ARRAY: "[1, Math.max, 2]",
 			DEFINED_LABEL_BODY: "function () { a: for (;;) break a; return 1; }",
-			DEFINED_DECLARING_BODY: "() => { const sheet = 1; return sheet; }"
+			DEFINED_DECLARING_BODY: "() => { const sheet = 1; return sheet; }",
+			DEFINED_SLASH_AFTER_BRACE: "function () {} / 2"
 		})
 	]
 };

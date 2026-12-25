@@ -33,5 +33,56 @@
 			]
 		],
 		"why": "a call closed by text that opens another call with arguments"
+	},
+	{
+		"edits": [
+			[
+				19,
+				18,
+				"g(1)("
+			],
+			[
+				20,
+				19,
+				")"
+			]
+		],
+		"why": "a call put before an argument"
+	},
+	{
+		"edits": [
+			[
+				23,
+				22,
+				", 1"
+			]
+		],
+		"why": "an argument added after the last"
+	},
+	{
+		"edits": [
+			[
+				19,
+				18,
+				"x, y, ",
+				[]
+			]
+		],
+		"why": "names a generator logged before an argument"
+	},
+	{
+		"edits": [
+			[
+				22,
+				21,
+				"Object.assign({}, "
+			],
+			[
+				23,
+				22,
+				", { type: undefined })"
+			]
+		],
+		"why": "an argument added after the last of a call an edit opened"
 	}
 ]

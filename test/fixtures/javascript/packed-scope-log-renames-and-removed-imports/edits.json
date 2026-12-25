@@ -33,5 +33,16 @@
 			]
 		],
 		"why": "renames and removed imports"
+	},
+	{
+		"edits": [
+			[
+				37,
+				36,
+				", y"
+			]
+		],
+		"refused": true,
+		"why": "a parameter added after the last"
 	}
 ]
