@@ -123,7 +123,7 @@
     "types:cover": "node tooling/type-coverage.js",
     "types:cover:report": "rimraf coverage && yarn types:cover && yarn report:cover && open-cli coverage/lcov-report/index.html",
     "cover": "yarn cover:all && yarn report:cover",
-    "cover:base": "node --expose-gc --max-old-space-size=4096 --experimental-vm-modules node_modules/jest-cli/bin/jest --workerIdleMemoryLimit=512MB --logHeapUsage",
+    "cover:base": "node --expose-gc --max-old-space-size=4096 --max-semi-space-size=32 --experimental-vm-modules node_modules/jest-cli/bin/jest --workerIdleMemoryLimit=512MB --logHeapUsage",
     "cover:all": "yarn cover:base --coverage",
     "cover:unit": "yarn cover:base --parts=8 --testMatch \"<rootDir>/test/unitCases/**/*.unittest.js\" --coverage",
     "cover:basic": "yarn cover:base --parts=8 --testMatch \"<rootDir>/test/*.basictest.js\" --coverage",

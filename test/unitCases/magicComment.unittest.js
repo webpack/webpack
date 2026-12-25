@@ -1,5 +1,6 @@
 "use strict";
 
+const vm = require("vm");
 const {
 	createMagicCommentContext,
 	getCommentsInRange,
@@ -38,6 +39,14 @@ describe("parseMagicComment", () => {
 				context
 			)
 		).toEqual({ webpackChunkName: "foo", webpackPrefetch: true });
+	});
+
+	it("makes the vm context once a comment needs evaluating", () => {
+		const context = createMagicCommentContext();
+		parseMagicComment("webpackIgnore: true", context);
+		expect(vm.isContext(context)).toBe(false);
+		parseMagicComment('webpackChunkName: "foo"', context);
+		expect(vm.isContext(context)).toBe(true);
 	});
 
 	it("detaches RegExp and object values from the vm context", () => {
