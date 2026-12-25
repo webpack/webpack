@@ -37,6 +37,10 @@
 		"presets": [
 			"{\"compress\":{\"passes\":2,\"ecma\":2020},\"mangle\":false,\"ecma\":2020,\"mode\":\"minify\"}"
 		],
+		"runtimes": [
+			"node",
+			"deno"
+		],
 		"why": "`(0,foo)()` prints as `foo()`, which calls the same, and the engine's error message quotes the call as written"
 	}
 ]

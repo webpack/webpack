@@ -13,6 +13,10 @@
 		"presets": [
 			"{\"compress\":{\"defaults\":false,\"side_effects\":true},\"mangle\":false,\"mode\":\"minify\"}"
 		],
+		"runtimes": [
+			"node",
+			"deno"
+		],
 		"why": "`(0,foo)()` prints as `foo()`, which calls the same, and the engine's error message quotes the call as written"
 	}
 ]
