@@ -338,12 +338,6 @@ describe("fuzz css", () => {
 					presets: ["default"],
 					when: holdsRaw,
 					why: "input both productions reject is kept as a `NodeType.Raw` node and printed as authored, escape included (lib/css/syntax-parser.js:3517-3522), as the fixtures/css/css-syntax-minify-keeps-input-the-grammar-rejects-* fixtures file; this skips escape respellings for a whole source holding a Raw node, and a source without one stays fully checked"
-				},
-				{
-					relation: "meaning",
-					contains: '["Semicolon ;"]]',
-					presets: ["beautify"],
-					why: "laying out a `{}` value writes a terminator after its last declaration, as fixtures/css/css-syntax-minify-input-that-once-threw-prints-a-rule-whose-value-holds-a-block files"
 				}
 			]
 		});

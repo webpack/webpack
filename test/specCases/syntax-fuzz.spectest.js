@@ -25,6 +25,7 @@ session.post("Profiler.startPreciseCoverage", {
 
 const { GENERIC_FONT_FAMILIES } = require("../../lib/css/data");
 const { SourceProcessor: CssSourceProcessor } = require("../../lib/css/syntax");
+const { TokenType, Tokenizer } = require("../../lib/css/syntax-tokenizer");
 const {
 	builtinEmbeddedRenderer
 } = require("../../lib/html/builtinEmbeddedRenderer");
@@ -355,6 +356,35 @@ const browserRules = (sheets) =>
 		element.remove();
 		return rules;
 	});
+
+/** @type {Map<number, string>} */
+const CLOSERS = new Map([
+	[TokenType.Function, ")"],
+	[TokenType.LeftParenthesis, ")"],
+	[TokenType.LeftSquareBracket, "]"],
+	[TokenType.LeftCurlyBracket, "}"]
+]);
+
+/**
+ * @param {string} css a stylesheet
+ * @returns {string} it with every block its end leaves open closed
+ */
+const closeBlocks = (css) => {
+	const stream = new Tokenizer(css);
+	/** @type {string[]} */
+	const open = [];
+	for (;;) {
+		const { type, start } = stream.consume();
+		if (type === TokenType.EOF) break;
+		const closer = CLOSERS.get(type);
+		if (closer !== undefined) {
+			open.push(closer);
+		} else if (open[open.length - 1] === css[start]) {
+			open.pop();
+		}
+	}
+	return css + open.reverse().join("");
+};
 
 /**
  * Runs in the page: each document's facets, as `htmlFacets` reports them.
@@ -762,12 +792,16 @@ describe("syntax fuzz in real chrome", () => {
 				out.push({ relation: "styles", preset: report.name, what: lines[0] });
 			}
 		}
-		const [before, after] = await page.evaluate(browserRules, [
+		const [before, closed, after] = await page.evaluate(browserRules, [
 			source,
+			closeBlocks(source),
 			beautifyCss(source)
 		]);
 		const what = ruleDifference(before, after);
-		if (what !== "") out.push({ relation: "cssom", preset: "beautify", what });
+		// A custom property left open is echoed open, and a print closes it.
+		if (what !== "" && ruleDifference(closed, after) !== "") {
+			out.push({ relation: "cssom", preset: "beautify", what });
+		}
 		return out;
 	};
 

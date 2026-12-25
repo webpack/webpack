@@ -207,6 +207,26 @@ const tokenizedAttributeSites = (html, scripting) => {
 };
 
 /**
+ * @param {string} html a document
+ * @returns {Set<number>} where each attribute its tree holds starts
+ */
+const parsedAttributeStarts = (html) => {
+	/** @type {Set<number>} */
+	const starts = new Set();
+	const pending = [parseHtml(html, 0)];
+	while (pending.length !== 0) {
+		const node = /** @type {number} */ (pending.pop());
+		if (A.type(node) === NodeType.Element) {
+			for (let i = 0; i < A.fieldCount(Field.attributes, node); i++) {
+				starts.add(A.start(A.field(i, Field.attributes, node)));
+			}
+		}
+		pending.push(...A.children(node));
+	}
+	return starts;
+};
+
+/**
  * The attributes a reader with scripting on and one with it off both report.
  * Where a `noscript` holds markup, one reads as text what the other reads as
  * an attribute, and respelling that text changes the page the other gets.
@@ -214,7 +234,12 @@ const tokenizedAttributeSites = (html, scripting) => {
  * @returns {Site[]} the sites, in source order
  */
 const attributeSites = (html) => {
-	const sites = tokenizedAttributeSites(html, true);
+	let sites = tokenizedAttributeSites(html, true);
+	if (/<(?:svg|math)[\s\S]*<(?:script|style)/i.test(html)) {
+		// Only the tree knows which namespace a `<script>` or `<style>` is in.
+		const parsed = parsedAttributeStarts(html);
+		sites = sites.filter((site) => parsed.has(site.start));
+	}
 	if (!/<noscript/i.test(html)) return sites;
 	const off = new Set(
 		tokenizedAttributeSites(html, false).map(

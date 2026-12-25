@@ -134,7 +134,7 @@ Stylesheet[0,196]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-*:is(:host,.a){color:red}*:where(:host){color:red}:not(.a){color:red}*:is(:host,.b){color:red}:not(.b){color:red}:hover.c{color:red}:hover::host{color:red}*:hover:host{color:red}
+*:is(:host,.a){color:red}:not(.a){color:red}*:is(:host,.b){color:red}:not(.b){color:red}:hover.c{color:red}:hover::host{color:red}*:hover:host{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

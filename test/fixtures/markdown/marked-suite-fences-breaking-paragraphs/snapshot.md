@@ -55,7 +55,7 @@ tilde fences
 ~~~
 
 D paragraph
-\`\`\`~D`
+```~D`
 Invalid use of
 backtick fences
 

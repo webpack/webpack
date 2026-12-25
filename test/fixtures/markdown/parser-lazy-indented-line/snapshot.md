@@ -19,10 +19,10 @@ Root[0,13]
 
 ## prints {"mode":"beautify"}: code
 
-```
+````
 > * !
->   \`\`\`
-```
+>       ```
+````
 
 ## prints {"mode":"copy"}: code
 

@@ -1275,6 +1275,7 @@ const cssMeaning = (css) => {
 	/** @type {boolean[]} */
 	const spaced = [false];
 	const sensitive = [false];
+	const customs = [false];
 	const supports = [false];
 	const testedValues = [false];
 	const selectorPayloads = [true];
@@ -1378,6 +1379,11 @@ const cssMeaning = (css) => {
 					}
 				}
 				sensitive.push(authoredNames);
+				customs.push(
+					kind === NodeType.Declaration
+						? nodePath.name().startsWith("--")
+						: customs[customs.length - 1]
+				);
 				lists.push([]);
 				// An attribute selector's `[]` reads none: `[ a = b ]` is `[a=b]`.
 				spaced.push(
@@ -1402,6 +1408,7 @@ const cssMeaning = (css) => {
 				const mathPayload = mathPayloads.pop();
 				const selector = /** @type {boolean} */ (spaced.pop());
 				const authoredNames = /** @type {boolean} */ (sensitive.pop());
+				const custom = customs.pop();
 				const declarationTest = testedValues.pop();
 				supports.pop();
 				const kind = nodePath.type();
@@ -1418,13 +1425,24 @@ const cssMeaning = (css) => {
 						? ""
 						: nodePath.name(nodePath.parent).toLowerCase();
 				const components =
-					kind === NodeType.Declaration &&
+					(kind === NodeType.Declaration ||
+						(kind === NodeType.Function &&
+							nodePath.within(NodeType.Declaration))) &&
 					!authoredNames &&
-					!property.startsWith("--") &&
+					!custom &&
 					property !== "composes" &&
 					property !== "compose-with" &&
 					!(owner === "property" && property === "initial-value") &&
 					!(owner === "function" && property === "result");
+				if (
+					kind === NodeType.SimpleBlock &&
+					nodePath.value() === "{" &&
+					!authoredNames &&
+					nodePath.within(NodeType.Declaration)
+				) {
+					// Optional, and laying the block out writes it.
+					dropLastTerminator(children);
+				}
 				let parts = withLayout(children, selector, mathPayload, components);
 				if (
 					selectorPayload &&
@@ -1509,6 +1527,22 @@ const meaningHead = (nodePath, kind, children, authoredNames) => {
 	const text = nodePath.source(...nodePath.range());
 	const token = new Tokenizer(text).consume();
 	return `${name} ${canonicalToken(token.type, text, token)}`;
+};
+
+/**
+ * Drops each `;` after the last declaration of a `{}` value.
+ * @param {MeaningPart[]} children the block's parts, a space for each whitespace run
+ * @returns {void}
+ */
+const dropLastTerminator = (children) => {
+	let last = children.length - 1;
+	while (
+		last > 0 &&
+		(children[last] === " " || children[last][0] === "Semicolon ;")
+	) {
+		last--;
+	}
+	children.length = last + 1;
 };
 
 /**

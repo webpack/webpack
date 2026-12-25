@@ -112,6 +112,7 @@ const controlledReference = (parserMismatch, confirmed = false) => {
 		renderPublished: unusedReference,
 		canonicalHtml: unusedReference,
 		confirms: () => confirmed,
+		rendersAlike: () => confirmed,
 		compare: (source) => ({
 			tree,
 			html: source,

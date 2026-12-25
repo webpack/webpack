@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[2].value: \"aaa\" !== \"    aaa    \"",
+    "why": "A paragraph's continuation lines lose their indent before a code span is read, as in commonmark.js; micromark keeps it (micromark#266)."
+  }
+]

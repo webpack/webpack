@@ -295,6 +295,22 @@ const legacyFilterNames = (reference, source) => {
 };
 
 /**
+ * WORKAROUND(css-tree 3.2.1): the token buffer a parse reuses is read one slot
+ * past its text, and an opener left there can make an unmatched closer loop.
+ * @param {Reference} reference the css-tree package
+ * @param {string} source the text
+ * @param {string} context what it is parsed as
+ * @returns {CssNode} its tree
+ */
+const parseReference = (reference, source, context) => {
+	// One `;` for each character and one more leaves no opener in that slot.
+	reference.parse(";".repeat(source.length + 1), {
+		context: "declarationList"
+	});
+	return reference.parse(source, { context });
+};
+
+/**
  * Independently compare case changes through grammar matches. Author-defined
  * identifiers, opaque streams and unsupported grammars retain their spellings.
  * @param {Reference} reference the independent grammar implementation
@@ -303,7 +319,7 @@ const legacyFilterNames = (reference, source) => {
  * @returns {string} its canonical reference tree
  */
 const canonicalMeaning = (reference, source, context = "stylesheet") => {
-	const ast = reference.parse(source, { context });
+	const ast = parseReference(reference, source, context);
 	const { bindings, rules } = moduleBindings(reference, ast);
 	/** @type {CssNode[]} */
 	const stack = [];
@@ -477,7 +493,7 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 					"stylesheet"
 				])) {
 					try {
-						const fragment = reference.parse(raw, { context: entry });
+						const fragment = parseReference(reference, raw, entry);
 						let structured = false;
 						let complete = true;
 						reference.walk(fragment, (part) => {
@@ -555,7 +571,7 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 				reference.generate(node.prelude)
 			);
 			if (named !== null) {
-				const query = reference.parse(named[2], { context: "mediaQueryList" });
+				const query = parseReference(reference, named[2], "mediaQueryList");
 				reference.walk(query, (part) =>
 					normalizeNode(part, bindings, reference)
 				);
