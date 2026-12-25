@@ -1,0 +1,25 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": {},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {},
+		"behavior": true
+	}
+]
