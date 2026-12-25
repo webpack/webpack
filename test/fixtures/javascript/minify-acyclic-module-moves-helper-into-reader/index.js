@@ -1,0 +1,86 @@
+var modules = {
+	1: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Metric(records) {
+			return "total " + total(records);
+		}
+		function Page(records) {
+			return [Metric(records), Metric([1])];
+		}
+	},
+	2: function (module, exports, require) {
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Metric(records) {
+			return "total " + total(records);
+		}
+		function Page(records) {
+			return [Metric(records), Metric([1])];
+		}
+	},
+	3: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		var early = Page([1]);
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Metric(records) {
+			return "total " + total(records);
+		}
+		function Page(records) {
+			return [Metric(records), Metric([1])];
+		}
+	},
+	4: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const make = () => Page([1]);
+		var early = make();
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Page(records) {
+			return "total " + total(records);
+		}
+	},
+	5: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		var rows = Array.from({ length: 2 }, (_, index) => index + 1);
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Page(records) {
+			return "total " + total(records.concat(rows));
+		}
+	},
+	6: function (module, exports, require) {
+		"use strict";
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, ["default", 0, read]);
+		var names = {};
+		require.d(names, { first: () => "first" });
+		class Box {
+			["get" + "Size"]() {
+				return this.size || 2;
+			}
+		}
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function read(records) {
+			return "total " + total(records) + new Box().getSize() + names.first;
+		}
+	},
+	7: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		var count = arguments.length;
+		const total = (records) => records.reduce((sum, record) => sum + record, count);
+		function Page(records) {
+			return "total " + total(records);
+		}
+	}
+};
