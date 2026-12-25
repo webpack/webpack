@@ -5819,9 +5819,9 @@ glob@^13.0.3, glob@^13.0.6:
     path-scurry "^2.0.2"
 
 glob@^15.0.0:
-  version "15.0.10"
-  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.10.tgz#b718f407fbd519cff99f6e674f68fe9c7b9eeb5a"
-  integrity sha512-hl78sqljbrc9wePN2ymY7j+5MHz9cke4ts6N8mz319Iviiky46bDXhtP1mInQgxegnnF87aINzYCv+JKpPxA2Q==
+  version "15.0.11"
+  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.11.tgz#7547123e123adaa1b9cdf30d1525916e0cc8c485"
+  integrity sha512-MmWlt9JQWYHxIdc/963VxCNq92+3+N3urJ5rTzMba3qwHxL8GLUww7++vWLluJiA3B2kUus3/pQpZ0w9r07GyQ==
   dependencies:
     minimatch "^11.0.22"
     path-scurry "^4.1.5"
