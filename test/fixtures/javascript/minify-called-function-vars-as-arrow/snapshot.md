@@ -193,7 +193,7 @@ var log=[];function target(event){return function(){var name=(log.push("read"),e
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function target(event){return name=(log.push(`read`),event.target),kind=event.kind,log.push(kind),name&&name!==`_self`||kind===`modified`;var name,kind}function readers(items){for(var made=[],i=0;i<items.length;i++)made.push((item=>function(){return item.value})(items[i]));return made.map(function(read){return read()})}console.log(target({target:`_blank`,kind:`plain`}),target({target:`_self`,kind:`modified`}),readers([{value:1},{value:2}]).join(),log.join());
+var log=[];function target(event){return name=(log.push(`read`),event.target),kind=event.kind,log.push(kind),name&&name!==`_self`||kind===`modified`;var name,kind}function readers(items){for(var made=[],i=0;i<items.length;i++)made.push(function(){var item=items[i];return function(){return item.value}}());return made.map(function(read){return read()})}console.log(target({target:`_blank`,kind:`plain`}),target({target:`_self`,kind:`modified`}),readers([{value:1},{value:2}]).join(),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
