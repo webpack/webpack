@@ -81,7 +81,7 @@ module.exports = {
 									return (
 										source &&
 										String(source.source()).includes(
-											"module's chunk adds a requirement"
+											"chunk's hook gives plain.js a requirement"
 										)
 									);
 								});
