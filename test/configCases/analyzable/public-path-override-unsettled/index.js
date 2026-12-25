@@ -40,3 +40,23 @@ it("should keep the runtime form when a short-circuit may skip the assignment", 
 it("should keep the runtime form when an update writes the slot after it", () => {
 	expect(read("updating.mjs")).not.toMatch(importMap);
 });
+
+it("should keep the runtime form when a name the const reads is rebound later", () => {
+	// The initializer is evaluated where the assignment sits, so a name bound
+	// since the declaration ran would make the value the module settled on a
+	// different one from the value the const holds.
+	expect(read("rebound.mjs")).not.toMatch(importMap);
+});
+
+it("should keep the runtime form when a pattern unpacks the value into the slot", () => {
+	// Destructuring a string gives the target one character of it, never the
+	// whole value the right side names.
+	expect(read("destructured.mjs")).not.toMatch(importMap);
+	expect(read("unpacked.mjs")).not.toMatch(importMap);
+});
+
+it("should keep the runtime form when the const converts an object to a string", () => {
+	// Only the program knows what converting a regular expression gives, since
+	// it can replace the conversion before the declaration runs.
+	expect(read("converted.mjs")).not.toMatch(importMap);
+});

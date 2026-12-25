@@ -33,6 +33,30 @@ it("should keep the runtime form where the assigned value names no scheme", () =
 	);
 });
 
+it("should spell the string a top-level const the assignment reads binds", () => {
+	expect(read("constbind.mjs")).toContain(
+		'import("https://const.example.com/constbind-lazy_js.mjs")'
+	);
+});
+
+it("should spell a const the module joined from literals alone", () => {
+	expect(read("constjoined.mjs")).toContain(
+		'import("https://joined.example.com/constjoined-lazy_js.mjs")'
+	);
+});
+
+it("should keep the runtime form where a let binds the assigned value", () => {
+	// A `let` can be written again anywhere, including by code this hook never
+	// sees, so the value it holds when the assignment runs is not settled.
+	expect(read("letbind.mjs")).toContain('__webpack_require__.p + "shape.txt"');
+});
+
+it("should keep the runtime form where the const is declared after the assignment", () => {
+	expect(read("constlate.mjs")).toContain(
+		'__webpack_require__.p + "shape.txt"'
+	);
+});
+
 it("should keep a url the asset rule's own public path built", () => {
 	// The program replaces `output.publicPath`, which this url was never built
 	// from: the rule named its own host, and nothing the program assigns is it.
