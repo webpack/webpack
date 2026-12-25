@@ -1,4 +1,4 @@
-import * as ns from "./stub";
+import stub, * as ns from "./stub";
 
 function fn() {}
 
@@ -87,5 +87,13 @@ describe("should not add additional warnings/errors", () => {
 		"a" in ns && ns.a();
 		"a" in ns && "b" in ns && fn(ns.a, ns.b);
 		!("a" in ns) || ns.a();
+	});
+
+	it("compared presence checks", () => {
+		// warning: 94:36-40(a)
+		"a" in ns === false && stub && fn(ns.a);
+		// ↑_____ comparing a presence check is not a guard
+		// warning: 97:37-41(a)
+		if ("a" in ns !== true && stub) fn(ns.a);
 	});
 });
