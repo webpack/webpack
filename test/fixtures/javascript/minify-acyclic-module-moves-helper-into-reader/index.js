@@ -82,5 +82,60 @@ var modules = {
 		function Page(records) {
 			return "total " + total(records);
 		}
+	},
+	8: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		if (module.exports === exports) return;
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Page(records) {
+			return "total " + total(records);
+		}
+	},
+	9: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		var target = new Proxy(
+			{},
+			{
+				defineProperty: function (object, key, descriptor) {
+					if (descriptor.get) descriptor.get();
+					return Reflect.defineProperty(object, key, descriptor);
+				}
+			}
+		);
+		require.d(target, { value: () => Page([1]) });
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Page(records) {
+			return "total " + total(records);
+		}
+	},
+	10: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		class Runner {
+			static run() {
+				return Page([1]);
+			}
+			static {
+				this.run();
+			}
+		}
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Page(records) {
+			return "total " + total(records);
+		}
+	},
+	11: function (module, exports, require) {
+		// /*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const total = (records) => records.reduce((sum, record) => sum + record, 0);
+		function Page(records) {
+			return "total " + total(records);
+		}
 	}
 };

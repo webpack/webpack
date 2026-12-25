@@ -22,7 +22,7 @@ var require = {
 		}
 	}
 };
-[1, 2, 3, 4, 5, 6, 7].forEach(function (id) {
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].forEach(function (id) {
 	var exports = {};
 	try {
 		modules[id]({ exports: exports }, exports, require);
