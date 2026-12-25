@@ -56,5 +56,12 @@
     "mangle": false,
     "module": false,
     "behavior": true
-  }
+  },
+	{
+		"mode": "minify",
+		"compress": { "defaults": true, "inline": 2, "passes": 10 },
+		"mangle": false,
+		"module": false,
+		"map": true
+	}
 ]
