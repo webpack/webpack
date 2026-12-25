@@ -385,6 +385,17 @@ const SKIPPED = {
 // Every input the CSS tests read is a fixture, and each one is read, printed and
 // held to the parser's and printer's own relations; a new fixture needs no code.
 describe("CSS syntax — invariants", () => {
+	it("minifies zero-length shadow offsets on the first pass", () => {
+		const minify = (css) =>
+			new SourceProcessor().process(css, {
+				mode: "minify",
+				mergeDistantRules: true
+			}).code;
+
+		const first = minify("{box-shadow:0 0 inset,0 0em,0 0");
+		expect(first).toBe("{box-shadow:inset 0 0,0 0,0 0}");
+		expect(minify(first)).toBe(first);
+	});
 	afterAll(saveFixtureSnapshots);
 	const all = fixtures("css");
 	// Launched by the first marked set only, so a run marking none opens none.
