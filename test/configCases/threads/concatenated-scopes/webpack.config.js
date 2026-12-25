@@ -3,7 +3,7 @@
 const {
 	dependencies: { ConstDependency }
 } = require("../../../../");
-const WorkerPool = require("../../../../lib/worker/WorkerPool");
+const JavascriptParser = require("../../../../lib/javascript/JavascriptParser");
 
 /** @type {import("../../../../").Configuration} */
 module.exports = {
@@ -18,8 +18,7 @@ module.exports = {
 		}
 	},
 	plugins: [
-		// a plugin's text that is no expression on its own, which only a parse
-		// of the module reads
+		// a plugin's texts that are no expression on their own, read together
 		(compiler) => {
 			compiler.hooks.normalModuleFactory.tap("Test", (factory) => {
 				factory.hooks.parser.for("javascript/auto").tap("Test", (parser) => {
@@ -39,31 +38,22 @@ module.exports = {
 				});
 			});
 		},
+		// no inner module's code is parsed again for its scopes
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-				let batches = 0;
-				const originalRun = WorkerPool.prototype.run;
+				const parseScopes = JavascriptParser._parseScopes;
+				let parses = 0;
 				compilation.hooks.beforeCodeGeneration.tap("Test", () => {
-					/**
-					 * @this {WorkerPool}
-					 * @type {WorkerPool["run"]}
-					 */
-					WorkerPool.prototype.run = function run(module, method, args) {
-						if (method === "parseScopesBatch") batches++;
-						return originalRun.call(this, module, method, args);
+					JavascriptParser._parseScopes = (code, options, customParse) => {
+						parses++;
+						return parseScopes(code, options, customParse);
 					};
 				});
 				compilation.hooks.afterCodeGeneration.tap("Test", () => {
-					WorkerPool.prototype.run = originalRun;
-					// A build that restores the code from the cache parses nothing
-					const generated = [...compilation.modules].some(
-						(module) =>
-							module.constructor.name === "ConcatenatedModule" &&
-							compilation.codeGeneratedModules.has(module)
-					);
-					if (generated && batches === 0) {
+					JavascriptParser._parseScopes = parseScopes;
+					if (parses > 0) {
 						compilation.errors.push(
-							new Error("No scope parse was sent to a thread")
+							new Error(`${parses} inner modules were parsed again`)
 						);
 					}
 				});

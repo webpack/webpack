@@ -99,5 +99,40 @@
 			]
 		],
 		"why": "one expression in two places"
+	},
+	{
+		"edits": [
+			[
+				19,
+				18,
+				"(function () {} / 2, "
+			],
+			[
+				19,
+				19,
+				"/^c$/)"
+			]
+		],
+		"why": "a division after a function a text opens, before a text a regular expression opens"
+	},
+	{
+		"edits": [
+			[
+				19,
+				19,
+				"`a${() => `b${c}`}` / 2"
+			]
+		],
+		"why": "nested template substitutions holding an arrow"
+	},
+	{
+		"edits": [
+			[
+				19,
+				19,
+				"1 + { a: 1 } / 2"
+			]
+		],
+		"why": "a division after an object a text opens"
 	}
 ]
