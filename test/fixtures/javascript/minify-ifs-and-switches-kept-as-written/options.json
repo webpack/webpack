@@ -1,0 +1,28 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"evaluate": false,
+			"dead_code": false,
+			"if_return": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"passes": 2
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"toplevel": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	}
+]

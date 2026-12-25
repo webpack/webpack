@@ -1,0 +1,37 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"evaluate": false,
+			"dead_code": false,
+			"if_return": false
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"sequences": false,
+			"conditionals": false,
+			"join_vars": false
+		},
+		"mangle": false,
+		"ecma": 2021,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"inline": false,
+			"reduce_vars": false,
+			"collapse_vars": false
+		},
+		"mangle": true,
+		"ecma": 2021,
+		"behavior": true
+	}
+]

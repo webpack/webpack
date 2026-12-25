@@ -1,0 +1,28 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"ecma": 2020,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {
+			"passes": 2
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"toplevel": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	}
+]
