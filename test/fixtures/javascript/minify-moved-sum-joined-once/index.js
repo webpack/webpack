@@ -32,6 +32,7 @@ api.converted = function (a, b) {
 api.counted = function (a) {
 	0 + !(a && api.given(a));
 	-!(a && api.given(a));
+	0 + (0, !api.given(a));
 };
 api.given = function (a) {
 	log.push("given");
