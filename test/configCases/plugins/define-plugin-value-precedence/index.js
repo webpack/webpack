@@ -54,6 +54,7 @@ it("should print a method where a value is read", async function () {
 	expect([...METHODS.list(1)]).toEqual([1]);
 	expect(METHODS["quoted-name"](1)).toBe(1);
 	expect(await METHODS.commented(1)).toBe(1);
+	expect(METHODS.banner(1)).toBe(1);
 	expect(METHODS.async(1)).toBe(1);
 	expect(METHODS.function(1)).toBe(1);
 	expect(METHODS["computed-]"](1)).toBe(1);
@@ -63,6 +64,13 @@ it("should print a method where a value is read", async function () {
 	const all = METHODS;
 	expect(all.plain(1)).toBe(1);
 	expect([...all.list(1)]).toEqual([1]);
+});
+
+it("should not read a method through its surroundings", function () {
+	const Infinity = 0;
+	expect(METHODS.Infinity()).toBe(1);
+	expect(Infinity).toBe(0);
+	expect(DETACHED()).toBe(true);
 });
 
 it("should be ASI safe", function () {

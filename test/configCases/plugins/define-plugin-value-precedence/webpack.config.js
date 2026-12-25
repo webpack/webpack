@@ -56,6 +56,29 @@ const methods = {
 		return a;
 	},
 	/**
+	 * @param {number} a value
+	 * @returns {number} the value
+	 */
+	// prettier-ignore
+	banner // ////////////////////////////////////////////////////////////////////
+	// A match that reads a run of slashes in many ways never ends.
+	// ////////////////////////////////////////////////////////////////////////////
+	(a) {
+		return a;
+	},
+	/**
+	 * @returns {boolean} whether it is called without a receiver
+	 */
+	detached() {
+		return !this || !this.detached;
+	},
+	/**
+	 * @returns {number} a value
+	 */
+	Infinity() {
+		return 1;
+	},
+	/**
 	 * @returns {string} the inherited text
 	 */
 	inherited() {
@@ -97,7 +120,8 @@ module.exports = {
 			},
 			ARROW: (/** @type {number} */ a) => a,
 			ASYNC_ARROW: async (/** @type {number} */ a) => a,
-			METHODS: methods
+			METHODS: methods,
+			DETACHED: methods.detached
 		})
 	]
 };
