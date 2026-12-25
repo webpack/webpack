@@ -93,6 +93,50 @@ const methods = {
 	}
 };
 
+/** @type {Record<string, () => number>} */
+const keys = {
+	// prettier-ignore
+	[[[[[["nested"]]]][0][0][0][0]].join("-")]() {
+		return 1;
+	},
+	[/[\]"]/.test("]") ? "regexp" : ""]() {
+		return 1;
+	},
+	// prettier-ignore
+	[/* ] */ ["comment"][0]]() {
+		return 1;
+	},
+	// prettier-ignore
+	[// ]"
+	["line"][0]]() {
+		return 1;
+	}
+};
+
+const generators = {
+	/**
+	 * @returns {Generator<number>} the value
+	 */
+	*function() {
+		yield 1;
+	}
+};
+
+class Holder {
+	/**
+	 * @returns {number} a value
+	 */
+	static get accessor() {
+		return 1;
+	}
+}
+
+// what `static #hidden() {}` is, which Node.js 10 cannot parse
+const hidden = Object.defineProperties(() => 1, {
+	name: { value: "#hidden" },
+	toString: { value: () => "#hidden() { return 1; }" }
+});
+
 /** @type {Configuration} */
 module.exports = {
 	target: ["node", "es2020"],
@@ -121,7 +165,13 @@ module.exports = {
 			ARROW: (/** @type {number} */ a) => a,
 			ASYNC_ARROW: async (/** @type {number} */ a) => a,
 			METHODS: methods,
-			DETACHED: methods.detached
+			DETACHED: methods.detached,
+			KEYS: keys,
+			GENERATORS: generators,
+			PRIVATE: hidden,
+			GETTER: /** @type {PropertyDescriptor} */ (
+				Object.getOwnPropertyDescriptor(Holder, "accessor")
+			).get
 		})
 	]
 };
