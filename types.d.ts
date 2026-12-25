@@ -21613,7 +21613,6 @@ declare class JavascriptSyntaxTree {
 	/**
 	 * Puts another node where one a node holds stands.
 	 * @experimental `javascript.syntax` tree; unstable API
-	 * @experimental `javascript.syntax` tree; unstable API
 	 */
 	replaceChild(node: number, child: number, other: number): void;
 
@@ -21631,7 +21630,6 @@ declare class JavascriptSyntaxTree {
 
 	/**
 	 * Copies a node and what it holds.
-	 * @experimental `javascript.syntax` tree; unstable API
 	 * @experimental `javascript.syntax` tree; unstable API
 	 */
 	copy(node: number, copied: (node: number, copy: number) => void): number;
