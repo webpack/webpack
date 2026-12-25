@@ -15,6 +15,8 @@
 //   `*`      never an empty segment, and `a/**` is not `a` itself
 //   case     always sensitive — `path.matchesGlob` reads it off the host, so it
 //            ignores case on macOS and Windows
+//   `[[:print:]]` the printable characters, as POSIX reads the class —
+//            minimatch lists only the controls, `\p{C}`, for it
 //
 // The corpus below therefore stays lowercase, so that comparing
 // it against `path.matchesGlob` answers the same on every host.
@@ -212,7 +214,13 @@ const PATTERNS = [
 	"**/x/../b.js",
 	"**/*/../b.js",
 	"../a/*.js",
-	"./a/../b.js"
+	"./a/../b.js",
+	"[[:digit:]].js",
+	"**/[[:alpha:]]*.js",
+	"[![:digit:]]*.js",
+	"**/[[:alnum:]_].js",
+	"[a[:digit:]][[:xdigit:]].js",
+	"**/[[:punct:]]*"
 ];
 
 const PATHS = [
@@ -346,7 +354,13 @@ const PATHS = [
 	"a/../b.js",
 	"x/b.js",
 	"x/y/b.js",
-	"b.js"
+	"b.js",
+	"1.js",
+	"a1.js",
+	"af.js",
+	"_.js",
+	"x/9.js",
+	"x/_y"
 ];
 
 describe("globUtils", () => {
@@ -1135,6 +1149,43 @@ describe("globUtils", () => {
 			expect(createMatcher("**/x/*/y.js")("x/.d/y.js")).toBe(false);
 			expect(createMatcher("**/x/.*/y.js")("x/.d/y.js")).toBe(true);
 			expect(createMatcher("**/*(a).b")("x/.b")).toBe(true);
+		});
+
+		// as `path.matchesGlob` reads them, with Unicode members; `[:print:]` as
+		// `fnmatch(3)` reads it
+		it("reads POSIX classes inside a class", () => {
+			expect(createMatcher("**/v[[:digit:]].txt")("src/v1.txt")).toBe(true);
+			expect(createMatcher("**/v[[:digit:]].txt")("src/vx.txt")).toBe(false);
+			expect(createMatcher("**/x[![:digit:]]")("a/xa")).toBe(true);
+			expect(createMatcher("**/x[![:digit:]]")("a/x5")).toBe(false);
+			expect(createMatcher("**/x[a[:digit:]b]")("a/x5")).toBe(true);
+			// the `]` after `[:alpha:]` closes the class
+			expect(createMatcher("**/x[[:alpha:]]")("a/xa]")).toBe(false);
+			expect(createMatcher("**/x[[:alpha:]]")("a/xé")).toBe(true);
+			// an astral character is one character
+			expect(createMatcher("**/x[[:alnum:]]")("a/x𝟘")).toBe(true);
+			// never a separator, though `/` is punctuation
+			expect(createMatcher("**/a[[:punct:]]b")("x/a/b")).toBe(false);
+			expect(createMatcher("**/a[![:alpha:]]b")("x/a/b")).toBe(false);
+			// a range ending at a class matches nothing, a `-` after one is a member
+			expect(createMatcher("**/x[a-[:digit:]]")("a/x5")).toBe(false);
+			expect(createMatcher("**/x[[:digit:]-]")("a/x-")).toBe(true);
+			// an unknown name is no class: `[[:foo:]` and then a literal `]`
+			expect(createMatcher("**/x[[:foo:]]")("a/xf]")).toBe(true);
+			expect(createMatcher("**/x[[:print:]]")("a/xa")).toBe(true);
+			expect(createMatcher("**/x[[:print:]]")("a/x\t")).toBe(false);
+			// a listed member and a negated class: either one matches
+			expect(createMatcher("**/x[a[:graph:]]")("a/xb")).toBe(true);
+			expect(createMatcher("**/x[a[:graph:]]")("a/x ")).toBe(false);
+			// the `u` flag a class needs only allows `\-` inside a class
+			expect(globMatchWithOptions("a\\-b[[:digit:]]", "a-b5")).toBe(true);
+			const prefix = createPathGlobPrefixRegExp("v[[:digit:]]", "/ctx");
+			expect(prefix.test("/ctx/x/v1/a.js")).toBe(true);
+			expect(prefix.test("/ctx/x/vx/a.js")).toBe(false);
+			expect(
+				createPathGlobRegExp("**/v[[:digit:]].txt").test("src\\v1.txt")
+			).toBe(true);
+			expect(globMatchWithOptions("v[[:digit:]].txt", "v1.txt")).toBe(true);
 		});
 
 		it("reads a `\\` in the pattern as a separator on every platform", () => {

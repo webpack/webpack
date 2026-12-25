@@ -11,3 +11,8 @@ it("should match a more specific glob first in a oneOf block", function () {
 it("should match an absolute glob built with path.resolve", function () {
 	expect(require("./absolute/e")).toEqual(["e", "?absolute"]);
 });
+
+it("should match a POSIX class in a glob", function () {
+	expect(require("./posix/v1")).toEqual(["v1", "?posix"]);
+	expect(require("./posix/vx")).toEqual(["vx"]);
+});
