@@ -16,7 +16,8 @@ module.exports = {
 			compiler.hooks.compilation.tap(
 				"CheckChunkRequirements",
 				(compilation) => {
-					// the last step adds a requirement to an unchanged module's cached one
+					let adds = false;
+					// step 2 adds a requirement to an unchanged module's cached one
 					compilation.hooks.beforeRuntimeRequirements.tap(
 						"CheckChunkRequirements",
 						() => {
@@ -32,6 +33,7 @@ module.exports = {
 							) {
 								return;
 							}
+							adds = true;
 							for (const module of modules) {
 								if (!/plain\.js$/.test(module.identifier())) continue;
 								for (const runtime of chunkGraph.getModuleRuntimes(module)) {
@@ -51,6 +53,14 @@ module.exports = {
 							for (const chunk of compilation.chunks) {
 								const chunkRequirements =
 									chunkGraph.getChunkRuntimeRequirements(chunk);
+								const { getFullHash } = compiler.webpack.RuntimeGlobals;
+								if (!adds && chunkRequirements.has(getFullHash)) {
+									compilation.errors.push(
+										new compiler.webpack.WebpackError(
+											`chunk ${chunk.id} keeps ${getFullHash}`
+										)
+									);
+								}
 								for (const module of chunkGraph.getChunkModulesIterable(
 									chunk
 								)) {
