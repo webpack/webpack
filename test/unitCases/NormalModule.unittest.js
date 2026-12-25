@@ -639,5 +639,137 @@ describe("NormalModule", () => {
 				expect(modules[i]._isEvaluatingSideEffects).toBe(false);
 			}
 		});
+
+		describe("import cycles", () => {
+			/**
+			 * @param {number[][]} imports for each module, the modules it imports
+			 * @param {number[]=} impure modules with side effects
+			 * @returns {{ modules: InstanceType<typeof NormalModule>[], moduleGraph: ModuleGraph, getReads: () => number }} graph, counting the imports read
+			 */
+			const buildGraph = (imports, impure = []) => {
+				const modules = imports.map((_, i) => {
+					const mod = createModule({
+						type: "javascript/auto",
+						request: `/m${i}`,
+						userRequest: `/m${i}`,
+						rawRequest: `m${i}`,
+						loaders: [],
+						resource: `/m${i}`,
+						parser: new Parser(),
+						generator: null,
+						resolveOptions: {}
+					});
+					mod.buildMeta = { sideEffectFree: !impure.includes(i) };
+					return mod;
+				});
+				/** @type {Map<Dependency, Module>} */
+				const depToModule = new Map();
+				for (const [i, targets] of imports.entries()) {
+					modules[i].dependencies = targets.map((target, order) => {
+						const dep = new ESMImportSideEffectDependency(
+							`m${target}`,
+							order,
+							ImportPhase.Evaluation
+						);
+						depToModule.set(dep, modules[target]);
+						return dep;
+					});
+				}
+				let reads = 0;
+				/** @type {FakeModuleGraph} */
+				const fakeModuleGraph = {
+					getModule: (dep) => {
+						reads++;
+						return depToModule.get(dep);
+					},
+					getOptimizationBailout: () => []
+				};
+				return {
+					modules,
+					moduleGraph: /** @type {ModuleGraph} */ (fakeModuleGraph),
+					getReads: () => reads
+				};
+			};
+
+			it("walks a cycle once, whichever of its modules are asked", () => {
+				const N = 200;
+				// every module is in one cycle, and has a second import into it
+				const { modules, moduleGraph, getReads } = buildGraph(
+					Array.from({ length: N }, (_, i) => [(i + 1) % N, (i * 7 + 3) % N])
+				);
+				for (const mod of modules) {
+					expect(mod.getSideEffectsConnectionState(moduleGraph)).toBe(false);
+				}
+				expect(getReads()).toBe(2 * N);
+			});
+
+			it("walks each of several nested and chained cycles once", () => {
+				const { modules, moduleGraph, getReads } = buildGraph([
+					[1],
+					[2, 3],
+					[1, 0],
+					[4],
+					[5],
+					[3, 6],
+					[]
+				]);
+				for (const mod of modules) {
+					expect(mod.getSideEffectsConnectionState(moduleGraph)).toBe(false);
+				}
+				expect(getReads()).toBe(9);
+			});
+
+			it("keeps side effects reached after a module of the cycle finished", () => {
+				// 1 loops back to 0 and finishes before 0 reaches the impure 3
+				const { modules, moduleGraph } = buildGraph(
+					[[1, 2], [0], [3], []],
+					[3]
+				);
+				for (const mod of modules) {
+					expect(mod.getSideEffectsConnectionState(moduleGraph)).toBe(true);
+				}
+			});
+
+			it("keeps a cycle pure when only its importer has side effects", () => {
+				const { modules, moduleGraph } = buildGraph(
+					[[1, 3], [2], [1], []],
+					[3]
+				);
+				expect(
+					modules.map((mod) => mod.getSideEffectsConnectionState(moduleGraph))
+				).toEqual([true, false, false, true]);
+			});
+
+			it("does not remember a cycle read through a module that is not a normal one", () => {
+				// 0 -> 1 -> 2 -> 1, where 2 also imports a module that asks 0 again
+				const { modules, moduleGraph, getReads } = buildGraph([
+					[1],
+					[2, 2],
+					[1, 3],
+					[]
+				]);
+				const Module = require("../../lib/module/Module");
+
+				const outer = new Module("javascript/auto");
+				outer.getSideEffectsConnectionState = (graph) =>
+					modules[0].getSideEffectsConnectionState(graph);
+				const { getModule } = moduleGraph;
+				moduleGraph.getModule = (dep) => {
+					const mod = getModule(dep);
+					return mod === modules[3] ? outer : mod;
+				};
+				expect(modules[0].getSideEffectsConnectionState(moduleGraph)).toBe(
+					false
+				);
+				const reads = getReads();
+				expect(modules[1].getSideEffectsConnectionState(moduleGraph)).toBe(
+					false
+				);
+				expect(getReads()).toBeGreaterThan(reads);
+				for (const mod of modules) {
+					expect(mod._isEvaluatingSideEffects).toBe(false);
+				}
+			});
+		});
 	});
 });
