@@ -122,6 +122,32 @@ const generators = {
 	}
 };
 
+const words = {
+	/**
+	 * @returns {number} a value
+	 */
+	classify() {
+		return 1;
+	},
+	/**
+	 * @returns {Promise<number>} a value
+	 */
+	async functionality() {
+		return 1;
+	}
+};
+
+/**
+ * @returns {Record<string, () => number>} methods whose keys need a function around them
+ */
+function getContextKeys() {
+	return {
+		[new.target ? "constructed" : "target"]() {
+			return 1;
+		}
+	};
+}
+
 class Holder {
 	/**
 	 * @returns {number} a value
@@ -167,6 +193,8 @@ module.exports = {
 			METHODS: methods,
 			DETACHED: methods.detached,
 			KEYS: keys,
+			WORDS: words,
+			CONTEXT_KEYS: getContextKeys(),
 			GENERATORS: generators,
 			PRIVATE: hidden,
 			GETTER: /** @type {PropertyDescriptor} */ (
