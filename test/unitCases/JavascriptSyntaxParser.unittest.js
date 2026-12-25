@@ -980,6 +980,42 @@ describe("SyntaxTree", () => {
 			});
 		});
 
+		it("copies a node with all it holds, which an edit of the copy leaves alone", () => {
+			const tree = new SyntaxTree();
+			const node = tree.addEstree(parseEstree("f(a, [, b])").ast.body[0]);
+			const call = tree.field(0, Field.expression, node);
+			/** @type {[string, boolean][]} */
+			const copied = [];
+			const copy = tree.copy(call, (from, to) => {
+				copied.push([tree.name(from), from !== to]);
+			});
+			// A node is told after what it holds, the hole of the list not at all.
+			expect(copied).toEqual([
+				["f", true],
+				["a", true],
+				["b", true],
+				["", true],
+				["", true]
+			]);
+			const array = tree.field(1, Field.arguments, copy);
+			tree.replaceChild(
+				array,
+				tree.field(1, Field.elements, array),
+				tree.addValueNode(NodeType.Identifier, 0, 1, "c")
+			);
+			// Read once each, as an object read before the edit stays as it was.
+			for (const [root, last] of /** @type {[number, string][]} */ ([
+				[call, "b"],
+				[copy, "c"]
+			])) {
+				expect(tree.estreeObject(root)).toMatchObject({
+					type: "CallExpression",
+					callee: { name: "f" },
+					arguments: [{ name: "a" }, { elements: [null, { name: last }] }]
+				});
+			}
+		});
+
 		it("refuses an unknown type or field", () => {
 			const tree = new SyntaxTree();
 			expect(() => tree.add(0, 0, 1)).toThrow(/Unknown node type/);
