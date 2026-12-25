@@ -50,6 +50,19 @@ function after() {
 	}
 	return read();
 }
+function later(parts) {
+	parts.forEach(log);
+	const sep = "\r\n",
+		join = (v) => String(v).replace(/\n/g, sep);
+	function log(part) {
+		console.log(part);
+	}
+	function size(header) {
+		header += sep + sep;
+		return header.length + sep.length;
+	}
+	return [join(parts[0]), size(parts[0]), size(parts[1])];
+}
 console.log(logged());
 console.log(assigned());
 console.log(
@@ -62,3 +75,4 @@ console.log(
 	})
 );
 console.log(after());
+console.log(later(["a", "bc"]));
