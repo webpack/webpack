@@ -75,7 +75,7 @@ function sameLabel(a) {
 	}
 }
 
-// A label past a `return` goes with the `if` it holds.
+// A label past a `return` goes with the `if` it holds, a loop with its `break`.
 function pastReturn(a) {
 	(() => {
 		return n(a);
@@ -83,6 +83,10 @@ function pastReturn(a) {
 		else {
 			n("never");
 		}
+	})();
+	(() => {
+		return n(a);
+		for (;;) if (n("never")) break;
 	})();
 }
 
