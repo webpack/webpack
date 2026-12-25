@@ -39,6 +39,12 @@ it("should spell the string a top-level const the assignment reads binds", () =>
 	);
 });
 
+it("should spell a const the module joined from literals alone", () => {
+	expect(read("constjoined.mjs")).toContain(
+		'import("https://joined.example.com/constjoined-lazy_js.mjs")'
+	);
+});
+
 it("should keep the runtime form where a let binds the assigned value", () => {
 	// A `let` can be written again anywhere, including by code this hook never
 	// sees, so the value it holds when the assignment runs is not settled.

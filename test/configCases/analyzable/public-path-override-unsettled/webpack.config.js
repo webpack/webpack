@@ -20,7 +20,10 @@ module.exports = {
 		conditional: "./conditional.js",
 		returning: "./returning.js",
 		optional: "./optional.js",
-		updating: "./updating.js"
+		updating: "./updating.js",
+		rebound: "./rebound.js",
+		destructured: "./destructured.js",
+		unpacked: "./unpacked.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	output: {

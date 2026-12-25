@@ -19,7 +19,8 @@ module.exports = {
 		rulepath: "./rulepath.js",
 		constbind: "./constbind.js",
 		letbind: "./letbind.js",
-		constlate: "./constlate.js"
+		constlate: "./constlate.js",
+		constjoined: "./constjoined.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
 	module: {
