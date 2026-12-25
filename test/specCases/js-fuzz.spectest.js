@@ -103,9 +103,15 @@ const OPTION_SETS = [
 		}
 	},
 	{ safari10: true },
-	{ ecma: 2026 },
+	{ ecma: 2026, compress: { ecma: 2026 } },
 	{ compress: { reduce_funcs: false } },
-	{ compress: { passes: 2 }, mangle: true },
+	// What a production build passes for a modern target, and for ES5.
+	{ ecma: 2020, compress: { passes: 2, ecma: 2020 } },
+	{
+		ecma: 5,
+		compress: { passes: 2, ecma: 5, arrows: false },
+		format: { templateLiteral: false }
+	},
 	STRONGEST
 ];
 
