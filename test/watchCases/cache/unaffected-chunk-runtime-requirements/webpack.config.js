@@ -70,6 +70,35 @@ module.exports = {
 							}
 						}
 					);
+					compilation.hooks.additionalChunkRuntimeRequirements.tap(
+						"CheckChunkRequirements",
+						(chunk) => {
+							const { chunkGraph } = compilation;
+							const triggers = chunkGraph
+								.getChunkModules(chunk)
+								.some((module) => {
+									const source = module.originalSource();
+									return (
+										source &&
+										String(source.source()).includes(
+											"module's chunk adds a requirement"
+										)
+									);
+								});
+							if (!triggers) return;
+							adds = true;
+							for (const other of compilation.modules) {
+								if (!/plain\.js$/.test(other.identifier())) continue;
+								for (const runtime of chunkGraph.getModuleRuntimes(other)) {
+									chunkGraph.addModuleRuntimeRequirements(
+										other,
+										runtime,
+										new Set([compiler.webpack.RuntimeGlobals.getFullHash])
+									);
+								}
+							}
+						}
+					);
 					compilation.hooks.afterRuntimeRequirements.tap(
 						"CheckChunkRequirements",
 						() => {
