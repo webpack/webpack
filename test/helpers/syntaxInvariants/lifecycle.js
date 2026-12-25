@@ -57,9 +57,47 @@ const { thrownText } = require("./relations");
  */
 
 /**
- * What one run did: each node it entered and left, then what it printed.
- * @typedef {{ seen: string[], code: string | undefined }} Trace
+ * What one run did: each node it entered and left, `STEP` numbers a step, then
+ * what it printed.
+ * @typedef {{ seen: number[], code: string | undefined }} Trace
  */
+
+// A step's type, ordinal, start and end. Numbers rather than text: a run over
+// a large source takes hundreds of thousands of steps.
+const STEP = 4;
+// Stands for the end where a step enters its node.
+const ENTERED = -1;
+
+/**
+ * @param {number[]} seen the steps so far, which gain one
+ * @param {LifecyclePath} path the path entering a node
+ * @returns {void}
+ */
+const logEnter = (seen, path) => {
+	seen.push(path.type(), path.ordinal(), path.start(), ENTERED);
+};
+
+/**
+ * @param {number[]} seen the steps so far, which gain one
+ * @param {LifecyclePath} path the path leaving a node, a streamed one's end known only here
+ * @returns {void}
+ */
+const logExit = (seen, path) => {
+	seen.push(path.type(), path.ordinal(), path.start(), path.end());
+};
+
+/**
+ * @param {number[]} seen the steps of a run
+ * @param {number} at where a step starts
+ * @returns {string} it as text, `/` leading one that leaves its node
+ */
+const stepText = (seen, at) => {
+	if (at < 0 || at >= seen.length) return "undefined";
+	const [type, ordinal, start, end] = seen.slice(at, at + STEP);
+	return end === ENTERED
+		? `${type}#${ordinal}@${start}`
+		: `/${type}#${ordinal}@${start}-${end}`;
+};
 
 const PLANTED = new Error("planted by the lifecycle relation");
 
@@ -71,7 +109,10 @@ const PLANTED = new Error("planted by the lifecycle relation");
 const parting = (a, b) => {
 	const length = Math.max(a.seen.length, b.seen.length);
 	for (let i = 0; i < length; i++) {
-		if (a.seen[i] !== b.seen[i]) return `${a.seen[i]}, then ${b.seen[i]}`;
+		if (a.seen[i] !== b.seen[i]) {
+			const at = i - (i % STEP);
+			return `${stepText(a.seen, at)}, then ${stepText(b.seen, at)}`;
+		}
 	}
 	return a.code === b.code ? "" : `${a.code}\n    then ${b.code}`;
 };
@@ -136,16 +177,11 @@ const lifecycleRelation = (
 		if (on === undefined) {
 			state.processor.use(every, {
 				enter: (path) => {
-					state.trace.seen.push(
-						`${path.type()}#${path.ordinal()}@${path.start()}`
-					);
+					logEnter(state.trace.seen, path);
 					if (state.act !== undefined) state.act(path, state.entered++);
 				},
 				exit: (path) => {
-					// A streamed node's end is known only here.
-					state.trace.seen.push(
-						`/${path.type()}#${path.ordinal()}@${path.start()}-${path.end()}`
-					);
+					logExit(state.trace.seen, path);
 				}
 			});
 		}
@@ -187,22 +223,33 @@ const lifecycleRelation = (
 			if (left !== "") report("a refused source changes the next run", left);
 			continue;
 		}
-		const entered = alone.seen.filter((line) => line[0] !== "/").length;
-		/** @type {string[]} */
+		let entered = 0;
+		// Where the step entering each node still open starts.
+		/** @type {number[]} */
 		const open = [];
-		for (const line of alone.seen) {
-			if (line[0] !== "/") {
-				open.push(line.slice(0, line.indexOf("@")));
+		for (let at = 0; at < alone.seen.length; at += STEP) {
+			if (alone.seen[at + 3] === ENTERED) {
+				entered++;
+				open.push(at);
 				continue;
 			}
 			// An id a streamed walk reuses must not hand on its ordinal.
-			const left = line.slice(1, line.indexOf("@"));
-			const at = open.lastIndexOf(left);
-			if (at !== -1) {
-				open.length = at;
+			let i = open.length - 1;
+			while (
+				i >= 0 &&
+				(alone.seen[open[i]] !== alone.seen[at] ||
+					alone.seen[open[i] + 1] !== alone.seen[at + 1])
+			) {
+				i--;
+			}
+			if (i !== -1) {
+				open.length = i;
 			} else if (options.mode === undefined) {
 				// A print of markup as its source has it enters none of it.
-				report("a node is left as another than entered", line);
+				report(
+					"a node is left as another than entered",
+					stepText(alone.seen, at)
+				);
 			}
 		}
 		let counted = 0;
@@ -219,7 +266,7 @@ const lifecycleRelation = (
 		twice.use(every, counter);
 		twice.use(every, counter);
 		twice.process(source, options);
-		if (counted !== 2 * alone.seen.length) {
+		if (counted !== (2 * alone.seen.length) / STEP) {
 			report("two visitors do not each see every node", String(counted));
 		}
 		if (options.mode !== undefined) {
@@ -309,8 +356,8 @@ const lifecycleRelation = (
 			);
 			// Not what it prints: `stop()` stops the plugins that compress it too.
 			const { seen } = stopped.trace;
-			if (calls !== entered >> 1 || seen[seen.length - 1].startsWith("/")) {
-				report("a stopped run goes on", seen[seen.length - 1]);
+			if (calls !== entered >> 1 || seen[seen.length - 1] !== ENTERED) {
+				report("a stopped run goes on", stepText(seen, seen.length - STEP));
 			}
 			const kept = parting(
 				{ seen: whole.seen.slice(0, seen.length), code: undefined },
@@ -329,9 +376,9 @@ const lifecycleRelation = (
 				"skipChildren",
 				"stop"
 			])) {
-				/** @type {string[]} */
+				/** @type {number[]} */
 				let seen = [];
-				/** @type {string[]} */
+				/** @type {number[]} */
 				let inner = [];
 				let halts = true;
 				let haltedAt = 0;
@@ -339,8 +386,8 @@ const lifecycleRelation = (
 				const processor = create();
 				processor.use(every, {
 					enter: (path) => {
-						seen.push(`${path.type()}#${path.ordinal()}@${path.start()}`);
-						if (!halts || seen.length <= entered >> 1) return;
+						logEnter(seen, path);
+						if (!halts || seen.length / STEP <= entered >> 1) return;
 						halts = false;
 						haltedAt = seen.length;
 						path[halt]();
@@ -352,19 +399,17 @@ const lifecycleRelation = (
 						if (throws) throw PLANTED;
 					},
 					exit: (path) => {
-						seen.push(
-							`/${path.type()}#${path.ordinal()}@${path.start()}-${path.end()}`
-						);
+						logExit(seen, path);
 					}
 				});
 				processor.process(source, options);
 				if (halt === "stop" && seen.length !== haltedAt) {
 					report(
 						"a stopped run goes on after one inside it",
-						seen.slice(haltedAt).join(" ")
+						stepText(seen, haltedAt)
 					);
 				}
-				/** @type {[string, string[]][]} */
+				/** @type {[string, number[]][]} */
 				const runs = [[`inside its own run after ${halt}()`, inner]];
 				seen = [];
 				processor.process(probe, options);
@@ -440,18 +485,16 @@ const lifecycleRelation = (
 			}
 			// On the one processor, whose visitors a skipped node holds back.
 			let skips = true;
-			/** @type {string[]} */
+			/** @type {number[]} */
 			let seen = [];
 			const shared = create();
 			shared.use(every, {
 				enter: (path) => {
-					seen.push(`${path.type()}#${path.ordinal()}@${path.start()}`);
-					if (skips && seen.length > 1) path.skipChildren();
+					logEnter(seen, path);
+					if (skips && seen.length > STEP) path.skipChildren();
 				},
 				exit: (path) => {
-					seen.push(
-						`/${path.type()}#${path.ordinal()}@${path.start()}-${path.end()}`
-					);
+					logExit(seen, path);
 				}
 			});
 			/**
