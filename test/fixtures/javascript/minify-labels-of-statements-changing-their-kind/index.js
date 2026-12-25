@@ -75,6 +75,17 @@ function sameLabel(a) {
 	}
 }
 
+// A label past a `return` goes with the `if` it holds.
+function pastReturn(a) {
+	(() => {
+		return n(a);
+		L: if (0);
+		else {
+			n("never");
+		}
+	})();
+}
+
 const run = (fn, ...args) => {
 	try {
 		log.push(fn(...args));
@@ -89,6 +100,7 @@ for (const value of [0, 1, 2]) {
 	run(breakPastBoth, 3, value);
 	run(throwsFirst, value);
 	run(sameLabel, value);
+	run(pastReturn, value);
 }
 run(twoBreaks);
 
