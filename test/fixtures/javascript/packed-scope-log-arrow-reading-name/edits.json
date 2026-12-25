@@ -40,5 +40,16 @@
 		],
 		"refused": true,
 		"why": "an expression before an arrow"
+	},
+	{
+		"edits": [
+			[
+				17,
+				18,
+				"(a = 1)"
+			]
+		],
+		"refused": true,
+		"why": "a parameter's default before an arrow"
 	}
 ]

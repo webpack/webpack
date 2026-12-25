@@ -4,7 +4,7 @@ import c from "./c";
 
 const name = "index";
 
-it("renames colliding names of modules whose scopes were parsed on a thread", () => {
+it("renames colliding names of modules with threads on, parsing none again", () => {
 	expect(nextA()).toBe("a1");
 	expect(nextB()).toBe("b11");
 	expect(nextA()).toBe("a2");
