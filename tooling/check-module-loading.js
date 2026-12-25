@@ -131,11 +131,13 @@ const LANGUAGE_SCENARIOS = {
 		);
 	},
 	"JavaScript syntax, minified without compression": async () => {
-		const { SourceProcessor, manglePlugin } = webpack().javascript.syntax;
+		const { SourceProcessor, compressionPlugin, manglePlugin } =
+			webpack().javascript.syntax;
 		new SourceProcessor()
-			.use(manglePlugin)
+			.use([compressionPlugin, manglePlugin])
 			.process("function add(first, second) { return first + second; }", {
 				mode: "minify",
+				compress: false,
 				mangle: { toplevel: true }
 			});
 	},
@@ -180,7 +182,7 @@ const LANGUAGE_SCENARIOS = {
 	"JSON minifier": minify("json/json-minify", "a.json", '{ "a": [1, 2] }')
 };
 
-// All a print compresses by: no print without the plugin may load it.
+// All a print compresses by: only a print that compresses may load it.
 const COMPRESSION = path.join(
 	"lib",
 	"javascript",
