@@ -46,6 +46,30 @@ module.exports = {
 							}
 						}
 					);
+					compilation.hooks.additionalModuleRuntimeRequirements.tap(
+						"CheckChunkRequirements",
+						(module) => {
+							const source = module.originalSource();
+							if (
+								!source ||
+								!String(source.source()).includes("adds a requirement to plain")
+							) {
+								return;
+							}
+							adds = true;
+							const { chunkGraph } = compilation;
+							for (const other of compilation.modules) {
+								if (!/plain\.js$/.test(other.identifier())) continue;
+								for (const runtime of chunkGraph.getModuleRuntimes(other)) {
+									chunkGraph.addModuleRuntimeRequirements(
+										other,
+										runtime,
+										new Set([compiler.webpack.RuntimeGlobals.getFullHash])
+									);
+								}
+							}
+						}
+					);
 					compilation.hooks.afterRuntimeRequirements.tap(
 						"CheckChunkRequirements",
 						() => {
