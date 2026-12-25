@@ -10,5 +10,7 @@ Array [
   "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
   "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
   "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
 ]
 `;
