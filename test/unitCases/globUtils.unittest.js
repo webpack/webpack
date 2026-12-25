@@ -1151,41 +1151,50 @@ describe("globUtils", () => {
 			expect(createMatcher("**/*(a).b")("x/.b")).toBe(true);
 		});
 
-		// as `path.matchesGlob` reads them, with Unicode members; `[:print:]` as
-		// `fnmatch(3)` reads it
-		it("reads POSIX classes inside a class", () => {
+		it("reads POSIX classes inside a class as path.matchesGlob does", () => {
 			expect(createMatcher("**/v[[:digit:]].txt")("src/v1.txt")).toBe(true);
 			expect(createMatcher("**/v[[:digit:]].txt")("src/vx.txt")).toBe(false);
 			expect(createMatcher("**/x[![:digit:]]")("a/xa")).toBe(true);
 			expect(createMatcher("**/x[![:digit:]]")("a/x5")).toBe(false);
 			expect(createMatcher("**/x[a[:digit:]b]")("a/x5")).toBe(true);
-			// the `]` after `[:alpha:]` closes the class
-			expect(createMatcher("**/x[[:alpha:]]")("a/xa]")).toBe(false);
-			expect(createMatcher("**/x[[:alpha:]]")("a/xé")).toBe(true);
-			// an astral character is one character
-			expect(createMatcher("**/x[[:alnum:]]")("a/x𝟘")).toBe(true);
-			// never a separator, though `/` is punctuation
-			expect(createMatcher("**/a[[:punct:]]b")("x/a/b")).toBe(false);
-			expect(createMatcher("**/a[![:alpha:]]b")("x/a/b")).toBe(false);
-			// a range ending at a class matches nothing, a `-` after one is a member
-			expect(createMatcher("**/x[a-[:digit:]]")("a/x5")).toBe(false);
-			expect(createMatcher("**/x[[:digit:]-]")("a/x-")).toBe(true);
-			// an unknown name is no class: `[[:foo:]` and then a literal `]`
-			expect(createMatcher("**/x[[:foo:]]")("a/xf]")).toBe(true);
-			expect(createMatcher("**/x[[:print:]]")("a/xa")).toBe(true);
-			expect(createMatcher("**/x[[:print:]]")("a/x\t")).toBe(false);
-			// a listed member and a negated class: either one matches
 			expect(createMatcher("**/x[a[:graph:]]")("a/xb")).toBe(true);
 			expect(createMatcher("**/x[a[:graph:]]")("a/x ")).toBe(false);
-			// the `u` flag a class needs only allows `\-` inside a class
+		});
+
+		it("closes the class at the `]` after a POSIX class", () => {
+			expect(createMatcher("**/x[[:alpha:]]")("a/xa]")).toBe(false);
+			expect(createMatcher("**/x[[:foo:]]")("a/xf]")).toBe(true);
+		});
+
+		it("gives POSIX classes Unicode members", () => {
+			expect(createMatcher("**/x[[:alpha:]]")("a/xé")).toBe(true);
+			expect(createMatcher("**/x[[:alnum:]]")("a/x𝟘")).toBe(true);
+		});
+
+		it("never lets a POSIX class match a path separator", () => {
+			expect(createMatcher("**/a[[:punct:]]b")("x/a/b")).toBe(false);
+			expect(createMatcher("**/a[![:alpha:]]b")("x/a/b")).toBe(false);
+		});
+
+		it("reads a range next to a POSIX class as minimatch does", () => {
+			expect(createMatcher("**/x[a-[:digit:]]")("a/x5")).toBe(false);
+			expect(createMatcher("**/x[[:digit:]-]")("a/x-")).toBe(true);
+		});
+
+		it("reads [[:print:]] as fnmatch(3) does", () => {
+			expect(createMatcher("**/x[[:print:]]")("a/xa")).toBe(true);
+			expect(createMatcher("**/x[[:print:]]")("a/x\t")).toBe(false);
+		});
+
+		it("compiles POSIX classes in every glob regexp", () => {
+			expect(globMatchWithOptions("v[[:digit:]].txt", "v1.txt")).toBe(true);
 			expect(globMatchWithOptions("a\\-b[[:digit:]]", "a-b5")).toBe(true);
-			const prefix = createPathGlobPrefixRegExp("v[[:digit:]]", "/ctx");
-			expect(prefix.test("/ctx/x/v1/a.js")).toBe(true);
-			expect(prefix.test("/ctx/x/vx/a.js")).toBe(false);
 			expect(
 				createPathGlobRegExp("**/v[[:digit:]].txt").test("src\\v1.txt")
 			).toBe(true);
-			expect(globMatchWithOptions("v[[:digit:]].txt", "v1.txt")).toBe(true);
+			const prefix = createPathGlobPrefixRegExp("v[[:digit:]]", "/ctx");
+			expect(prefix.test("/ctx/x/v1/a.js")).toBe(true);
+			expect(prefix.test("/ctx/x/vx/a.js")).toBe(false);
 		});
 
 		it("reads a `\\` in the pattern as a separator on every platform", () => {
