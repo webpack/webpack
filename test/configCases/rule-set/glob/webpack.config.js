@@ -26,6 +26,10 @@ module.exports = {
 				]
 			},
 			{
+				test: { glob: "posix/v-[[:digit:]].js" },
+				use: "./loader?posix"
+			},
+			{
 				// built with `path.resolve`, so `\` on Windows and `/` elsewhere
 				test: { glob: path.resolve(__dirname, "absolute/*.{js,mjs}") },
 				use: "./loader?absolute"

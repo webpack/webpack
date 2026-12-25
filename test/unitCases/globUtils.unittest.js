@@ -12,6 +12,10 @@
 //   `{a,b}`  expanded as `path.matchesGlob` does, so `{a,[b,c]}` is `a`, `[b`
 //            and `c]` — except `[{]`, a literal `{`, since Node.js has no escape,
 //            and a single-item `{b}`, which webpack has always read as `b`
+//   `[[:x:]]` the sets `path.matchesGlob` reads, so `[:print:]` is only the
+//            control and unassigned characters. `a-[[:digit:]]` matches, where
+//            it throws for a `-`, `,`, `#` or space beside a class, and
+//            `[!a[:graph:]]` is neither, where it matches either
 //   `*`      never an empty segment, and `a/**` is not `a` itself
 //   case     always sensitive — `path.matchesGlob` reads it off the host, so it
 //            ignores case on macOS and Windows
@@ -1180,6 +1184,169 @@ describe("globUtils", () => {
 					createPathGlobRegExp(pattern).test("\\\\server\\share\\zzz")
 				).toBe(true);
 			}
+		});
+
+		describe("POSIX character classes", () => {
+			const NAMES = [
+				"alnum",
+				"alpha",
+				"ascii",
+				"blank",
+				"cntrl",
+				"digit",
+				"graph",
+				"lower",
+				"print",
+				"punct",
+				"space",
+				"upper",
+				"word",
+				"xdigit"
+			];
+
+			itAlignsWithNode("reads every class as path.matchesGlob does", () => {
+				/** @type {string[]} */
+				const characters = [];
+				for (let code = 0; code < 0x250; code++) {
+					const character = String.fromCharCode(code);
+					// separators, and a dot has its own rule
+					if (!"/\\".includes(character)) characters.push(character);
+				}
+				characters.push(
+					"\u0663", // decimal digit
+					"\u2160", // letter number
+					"\u0301", // combining mark
+					"\u203F", // connector punctuation
+					"\u2028", // line separator
+					"\u3000", // ideographic space
+					"\uE000", // private use
+					"\u{1F600}", // symbol outside the BMP
+					"\u{1D7D8}" // digit outside the BMP
+				);
+				/** @type {string[]} */
+				const mismatches = [];
+				for (const name of NAMES) {
+					for (const pattern of [
+						`/x[[:${name}:]]`,
+						`/x[![:${name}:]]`,
+						`/x[^[:${name}:]]`,
+						`/x[[:${name}:]_-]`,
+						`/x[[:${name}:]-z]`,
+						`/x[a-c[:${name}:]]y`,
+						`/[[:${name}:]]`,
+						`/x+([[:${name}:]]|_)`,
+						`/x!([[:${name}:]])`
+					]) {
+						const match = createMatcher(pattern);
+						for (const character of characters) {
+							for (const file of [
+								`/x${character}`,
+								`/x${character}y`,
+								`/${character}`
+							]) {
+								const expected = path.posix.matchesGlob(file, pattern);
+								if (match(file) !== expected) {
+									mismatches.push(
+										`${pattern} vs ${JSON.stringify(file)}: expected ${expected}`
+									);
+								}
+							}
+						}
+					}
+				}
+				expect(mismatches).toEqual([]);
+			});
+
+			itAlignsWithNode("scans classes as path.matchesGlob does", () => {
+				const patterns = [
+					"/[[:digit:][:alpha:]]",
+					"/[][:digit:]]",
+					"/[[[:digit:]]",
+					"/[a-[:digit:]]",
+					"/!([a-[:digit:]])",
+					"/[--[:digit:]]",
+					"/[0-9-[:alpha:]]",
+					"/[-[:digit:]]",
+					"/[[:digit:]-]",
+					"/[[:digits:]]",
+					"/[[:DIGIT:]]",
+					"/[[:digit]",
+					"/[:digit:]",
+					"/[[:digit:]",
+					"/{a,[[:digit:]]}",
+					"/@([[:digit:]]|a)",
+					"/[[:punct:]]a",
+					"/[[:digit:]\u{1F600}]"
+				];
+				const files = [
+					..."059amzAZ-:[]_.d",
+					"5]",
+					"[5",
+					"a]",
+					"d]",
+					":]",
+					"55",
+					".a",
+					"_a",
+					"\u{1F600}"
+				];
+				/** @type {string[]} */
+				const mismatches = [];
+				for (const pattern of patterns) {
+					const match = createMatcher(pattern);
+					for (const file of files) {
+						const expected = path.posix.matchesGlob(`/${file}`, pattern);
+						if (match(`/${file}`) !== expected) {
+							mismatches.push(`${pattern} vs /${file}: expected ${expected}`);
+						}
+					}
+				}
+				expect(mismatches).toEqual([]);
+			});
+
+			it("matches beside a character path.matchesGlob throws for", () => {
+				for (const c of ["-", ",", "#", " ", "=", "!", "@", "$", "+", "~"]) {
+					const match = createMatcher(`/a${c}[[:digit:]].js`);
+					expect(match(`/a${c}5.js`)).toBe(true);
+					expect(match(`/a${c}b.js`)).toBe(false);
+				}
+			});
+
+			it("negates a class with every member it holds", () => {
+				const match = createMatcher("/[!a[:graph:]]");
+				expect(match("/a")).toBe(false);
+				expect(match("/b")).toBe(false);
+				expect(match("/ ")).toBe(true);
+			});
+
+			it("never crosses a separator", () => {
+				for (const name of ["ascii", "punct", "graph"]) {
+					const pattern = `/a[[:${name}:]]b`;
+					expect(createMatcher(pattern)("/a/b")).toBe(false);
+					expect(createPathGlobRegExp(pattern).test("/a/b")).toBe(false);
+					expect(createPathGlobRegExp(pattern).test("\\a\\b")).toBe(false);
+				}
+				expect(createMatcher("/a[![:digit:]]b")("/a/b")).toBe(false);
+			});
+
+			it("compiles in every matcher", () => {
+				expect(
+					createPathGlobRegExp("**/v[[:digit:]].js").test("/a/v1.js")
+				).toBe(true);
+				const prefix = createPathGlobPrefixRegExp(
+					"./my-lib[[:digit:]]",
+					"/my-project"
+				);
+				expect(prefix.test("/my-project/my-lib1/a.js")).toBe(true);
+				expect(prefix.test("/my-project/my-libs/a.js")).toBe(false);
+				expect(globMatchWithOptions("a\\-[[:digit:]\\-]", "a--")).toBe(true);
+				expect(globMatchWithOptions("{a,[[:digit:]]}.js", "1.js")).toBe(true);
+				expect(
+					globMatchWithOptions("[[:upper:]].js", "a.js", {
+						caseSensitive: false
+					})
+				).toBe(true);
+			});
 		});
 
 		it("returns null for an un-compilable pattern", () => {
