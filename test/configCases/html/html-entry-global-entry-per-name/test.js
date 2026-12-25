@@ -26,11 +26,7 @@ if (name === "inline") {
 		expect(read(`${name}-app.js`)).toContain("STARTUP");
 	});
 
-	if (name === "library-first") {
-		it("keeps the markup a library name of a page exports", () => {
-			expect(require("./library-first-lib.js")).toContain(
-				"<title>Global entry</title>"
-			);
-		});
-	}
+	it("keeps the markup a library name of a page exports", () => {
+		expect(require(`./${name}-lib.js`)).toContain("<title>Global entry</title>");
+	});
 }
