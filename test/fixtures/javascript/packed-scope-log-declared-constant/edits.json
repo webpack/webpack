@@ -92,7 +92,6 @@
 				"({ c })"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a brace"
 	},
 	{
@@ -167,7 +166,6 @@
 				"`${c}`"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a template's substitution"
 	},
 	{

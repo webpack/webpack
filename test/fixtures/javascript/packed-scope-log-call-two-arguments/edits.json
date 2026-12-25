@@ -84,5 +84,20 @@
 			]
 		],
 		"why": "an argument added after the last of a call an edit opened"
+	},
+	{
+		"edits": [
+			[
+				19,
+				19,
+				"`${b}`"
+			],
+			[
+				22,
+				22,
+				"`${b}`"
+			]
+		],
+		"why": "one expression in two places"
 	}
 ]

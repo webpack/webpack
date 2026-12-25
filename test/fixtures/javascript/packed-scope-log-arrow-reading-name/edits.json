@@ -29,5 +29,16 @@
 		],
 		"refused": true,
 		"why": "a scope opening inside an edit's text"
+	},
+	{
+		"edits": [
+			[
+				17,
+				18,
+				"(a = `${b}`)"
+			]
+		],
+		"refused": true,
+		"why": "an expression before an arrow"
 	}
 ]
