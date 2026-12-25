@@ -82,4 +82,10 @@ describe("should not add additional warnings/errors", () => {
 			console.log(ns.a);
 		}
 	});
+
+	it("logical operators", () => {
+		"a" in ns && ns.a();
+		"a" in ns && "b" in ns && fn(ns.a, ns.b);
+		!("a" in ns) || ns.a();
+	});
 });
