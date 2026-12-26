@@ -1,6 +1,7 @@
 import {
 	calls,
 	commonJsCalls,
+	commonJsReceiverCalls,
 	declarationCalls,
 	namespaceCall
 } from "./helper";
@@ -38,9 +39,42 @@ it("should call a function declaration nothing writes without the wrapper", () =
 	}
 });
 
-it("should keep the wrapper on a CommonJS export", () => {
-	expect(commonJsCalls()).toEqual([10]);
-	expect(source()).toMatch(wrapped("forwarded"));
+it("should call a CommonJS export ignoring its receiver without the wrapper", () => {
+	expect(commonJsCalls()).toEqual([10, 2, 4, 6, 7, 5]);
+	for (const name of [
+		"forwarded",
+		"cjsDeclared",
+		"cjsArrow",
+		"cjsMethod",
+		"cjsProperty",
+		"cjsShorthand"
+	]) {
+		expect(source()).not.toMatch(wrapped(name));
+	}
+});
+
+it("should keep the wrapper on a CommonJS export that may read its receiver", () => {
+	expect(commonJsReceiverCalls()).toEqual([
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare"
+	]);
+	for (const name of [
+		"cjsReading",
+		"cjsNestedArrow",
+		"cjsTwice",
+		"cjsEvaluated",
+		"cjsMethodReading"
+	]) {
+		expect(source()).toMatch(wrapped(name));
+	}
 });
 
 it("should call a re-exported namespace as the bare call does", () => {

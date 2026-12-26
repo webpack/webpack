@@ -43109,7 +43109,7 @@ declare namespace exports {
 		topLevelDeclarations?: Set<string>;
 
 		/**
-		 * the exports that are a `const` bound to an arrow function, which ignores the receiver it is called with
+		 * the exports bound once to a function that never reads its own `this`, so it ignores the receiver it is called with
 		 */
 		receiverFreeExports?: Set<string>;
 

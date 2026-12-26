@@ -1,4 +1,23 @@
-import { forwarded } from "./cjs";
+import {
+	cjsArrow,
+	cjsDeclared,
+	cjsNestedArrow,
+	cjsReading,
+	cjsTwice,
+	forwarded
+} from "./cjs";
+import { cjsDestructured } from "./cjs/destructured";
+import { cjsDuplicate } from "./cjs/duplicate";
+import { cjsEscaped } from "./cjs/escaped";
+import { cjsEscapedId } from "./cjs/escaped-id";
+import { cjsEvaluated } from "./cjs/evaluated";
+import {
+	cjsMethod,
+	cjsMethodReading,
+	cjsProperty,
+	cjsShorthand
+} from "./cjs/object";
+import { cjsShadowed } from "./cjs/shadowed";
 import { declared, rewrite, rewritten } from "./decl";
 import twice, { arrow, evaluated, notArrow, plain, renamed } from "./lib";
 import { namespace, reexported } from "./reexport";
@@ -11,7 +30,27 @@ export const declarationCalls = () => {
 	return [...before, rewritten()];
 };
 
-export const commonJsCalls = () => [forwarded(1)];
+export const commonJsCalls = () => [
+	forwarded(1),
+	cjsDeclared(1),
+	cjsArrow(1),
+	cjsMethod(1),
+	cjsProperty(1),
+	cjsShorthand(1)
+];
+
+export const commonJsReceiverCalls = () => [
+	cjsReading(),
+	cjsNestedArrow(),
+	cjsTwice(),
+	cjsEvaluated(),
+	cjsMethodReading(),
+	cjsDuplicate(),
+	cjsEscaped(),
+	cjsShadowed(),
+	cjsDestructured(),
+	cjsEscapedId()
+];
 
 export const namespaceCall = () => {
 	try {
