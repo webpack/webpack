@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Report conflicting `export *` names when a module re-exports itself.
+Report conflicting `export *` names only when imported, self re-exports included.

@@ -2,17 +2,9 @@
 
 exports[`warnings 1`] = `
 Array [
-  "The requested module './b?3' contains conflicting star exports for the name 'x' with the previous requested module './a?3'",
-  "The requested module './a?4' contains conflicting star exports for the name 'x' with the previous requested module './b?4'",
-  "The requested module './b?6' contains conflicting star exports for the name 'x' with the previous requested module './a?6'",
-  "The requested module './a?7' contains conflicting star exports for the name 'x' with the previous requested module './b?7'",
-  "export 'x' (imported as 'x3') was not found in './3' (module has no exports)",
-  "export 'x' (imported as 'x4') was not found in './4' (module has no exports)",
-  "export 'x' (imported as 'x6') was not found in './6' (possible exports unknown)",
-  "export 'x' (imported as 'x7') was not found in './7' (possible exports unknown)",
-  "The requested module './b?3' contains conflicting star exports for the name 'x' with the previous requested module './a?3'",
-  "The requested module './a?4' contains conflicting star exports for the name 'x' with the previous requested module './b?4'",
-  "The requested module './b?6' contains conflicting star exports for the name 'x' with the previous requested module './a?6'",
-  "The requested module './a?7' contains conflicting star exports for the name 'x' with the previous requested module './b?7'",
+  "export 'x' (imported as 'x3') was not found in './3' (conflicting star exports from './a?3', './b?3')",
+  "export 'x' (imported as 'x4') was not found in './4' (conflicting star exports from './b?4', './a?4')",
+  "export 'x' (imported as 'x6') was not found in './6' (conflicting star exports from './a?6', './b?6')",
+  "export 'x' (imported as 'x7') was not found in './7' (conflicting star exports from './b?7', './a?7')",
 ]
 `;
