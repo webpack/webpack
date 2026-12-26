@@ -1,0 +1,7 @@
+[
+  {"mode":"minify","module":true,"compress":{},"mangle":false,"behavior":true},
+  {"mode":"minify","module":true,"compress":{},"mangle":true,"behavior":true},
+  {"mode":"minify","module":true,"compress":{"inline":false},"mangle":false,"behavior":true},
+  {"mode":"minify","module":true,"compress":{"reduce_vars":false},"mangle":false,"behavior":true},
+  {"mode":"minify","module":true,"compress":false,"mangle":false,"behavior":true}
+]

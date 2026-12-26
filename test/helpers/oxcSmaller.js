@@ -174,21 +174,6 @@ const OXC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"webpack joins a sum among an array's elements into the joined string (-23 B raw, +5 B gzip on its own output before); keeping such an array costs 173 B gzip over the fixtures",
-		["terser compress: arrays/constant_join"]
-	],
-	[
-		"webpack prints a top-level `var` set again as an assignment (-4 B raw, +5 B gzip on its own output before); keeping the `var` saves 19 B gzip but costs 131 B raw over terser's cases and the fixtures",
-		[
-			"terser compress: drop-unused/drop_var",
-			"swc exec: terser_drop_unused_drop_var"
-		]
-	],
-	[
-		"webpack declares a `var` once, at the first one: `var a,c,d;` for `var a;` and a later `var c,d` (-4 B raw, +2 B gzip on its own output before)",
-		["terser compress: sequences/hoist_decl"]
-	],
-	[
 		"webpack prints `0/0` for `1/0*void 0` (-7 B raw, +1 B gzip on its own output before), no fix tried",
 		[]
 	],
@@ -204,13 +189,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",
 		["swc minifier: fixture/projects/backbone/5/input.js"]
-	],
-	[
-		"webpack prints `if(!a)throw i();try{…}` where oxc keeps `if(a)try{…}else throw i()` (-3 B raw, +1 B gzip on its own output before), and shortens yui/13 by 4 B raw for 1 to 3 B gzip",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_try_catch_termination:ed5edc58",
-			"swc minifier: fixture/projects/yui/13/input.js"
-		]
 	],
 	[
 		"webpack keeps `!!(a&&b)` where oxc prints `!(!a||!b)` (+1 B raw, +1 B gzip on its own output before), as keeping it saves 74 B gzip over the packages",

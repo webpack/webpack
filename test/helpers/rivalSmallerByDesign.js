@@ -236,7 +236,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/issues/stylis/1/input.js",
 			"terser compress: collapse_vars/issue_2858",
-			"terser compress: properties/dot_properties_es5",
 			"swc minifier: fixture/issues/7634/1/input.js",
 			"swc minifier: fixture/issues/firebase/2/input.js"
 		]
