@@ -2,12 +2,18 @@
 
 const fs = require("fs");
 const path = require("path");
-const { ReplaceSource, RawSource } = require("webpack-sources");
+const {
+	CachedSource,
+	ConcatSource,
+	ReplaceSource,
+	RawSource
+} = require("webpack-sources");
 const {
 	initLayoutOfLog,
 	initLayoutOfTree,
 	packScopeLog,
 	scopeLogOfEdited,
+	scopeLogOfGenerated,
 	scopeLogOfSource,
 	statementsOf
 } = require("../../lib/javascript/PackedScopeLog");
@@ -17,10 +23,14 @@ const {
 } = require("../../lib/javascript/ScopeAnalyzer");
 const {
 	insertedTextsOf,
+	logFragment,
+	logGenerated,
+	recordFragments,
 	replaceLogged
 } = require("../../lib/javascript/insertedNames");
 const { parseProgram, parsedTree, ScopeLog } =
 	require("../../lib/javascript/syntax").parser;
+const InitFragment = require("../../lib/template/InitFragment");
 const { fixture, fixtures } = require("../helpers/fixture");
 
 /** @typedef {[number, number, string, InsertedName[]?]} Edit start, inclusive end and text of a replacement, and the declarations its generator logged */
@@ -28,6 +38,8 @@ const { fixture, fixtures } = require("../helpers/fixture");
 /** @import { InitLayout } from "../../lib/optimize/ConcatenatedModule" */
 /** @import { SyntaxTree } from "../../lib/javascript/syntax-parser" */
 /** @import { Scope } from "../../lib/javascript/ScopeAnalyzer" */
+/** @import { Source } from "webpack-sources" */
+/** @import { GenerateContext } from "../../lib/module/Generator" */
 /** @typedef {{ source: string, edits: Edit[], prefix?: string, suffix?: string, refused?: boolean, why: string }} EditCase */
 
 // Each case is an entry of a fixture's `edits.json`: the edits code generation
@@ -350,6 +362,74 @@ describe("PackedScopeLog", () => {
 			const { log } = mapEdits(definedValue, [[17, 17, `\`\${b}\` + ${i}`]]);
 			expect(log).toBeDefined();
 		}
+	});
+
+	it("should read the declarations init fragments put before the edited original", () => {
+		const parsed = new RawSource(declared);
+		const buildLog = new ScopeLog();
+		const program = parseProgram(declared, 0, {
+			sourceType: "module",
+			scopes: buildLog
+		});
+		const packed = packScopeLog(buildLog);
+		packed.statements = statementsOf(
+			/** @type {SyntaxTree} */ (parsedTree()),
+			program
+		);
+		/**
+		 * @param {string} text a logged fragment's text
+		 * @param {string} name the name it declares
+		 * @param {string} other text before it no fragment logged
+		 * @param {Source} inner the source it wraps
+		 * @returns {ConcatSource} the source the fragment wraps around the inner one
+		 */
+		const wrap = (text, name, other, inner) => {
+			const fragment = logFragment(new InitFragment(text, 0, 0), [
+				["var", name, true]
+			]);
+			const wrapped = new ConcatSource(other, text, inner);
+			recordFragments(wrapped, [fragment], /** @type {GenerateContext} */ ({}));
+			return wrapped;
+		};
+		// a fragment's text at each of two levels of wrapping, which a cache
+		// keeps from flattening into one
+		const nested = wrap(
+			"var c = 1;\n",
+			"c",
+			"",
+			new CachedSource(wrap("var d = c;\n", "d", "", new ReplaceSource(parsed)))
+		);
+		const nestedCode = /** @type {string} */ (nested.source());
+		const log = scopeLogOfSource(packed, nested, nestedCode, parsed);
+		expect(log).toBeDefined();
+		expect(
+			analyzeScopeLog(/** @type {InstanceType<typeof ScopeLog>} */ (log), 0)
+				.moduleScope
+		).toEqual(analyzeParsed(nestedCode).moduleScope);
+		// a declaration no fragment logged before a logged one
+		const partlyLogged = wrap(
+			"var c = 1;\n",
+			"c",
+			"let e;\n",
+			new ReplaceSource(parsed)
+		);
+		expect(
+			scopeLogOfSource(
+				packed,
+				partlyLogged,
+				/** @type {string} */ (partlyLogged.source()),
+				parsed
+			)
+		).toBeUndefined();
+	});
+
+	it("should leave generated code to a parse unless its log tells every declaration", () => {
+		expect(scopeLogOfGenerated(new RawSource("var a;"), "var a;")).toBe(
+			undefined
+		);
+		const code = "var a; let b;";
+		const source = logGenerated(new RawSource(code), [["var", "a", false]]);
+		expect(scopeLogOfGenerated(source, code)).toBe(undefined);
 	});
 
 	it("should refuse code that does not hold the edited original", () => {

@@ -1,0 +1,17 @@
+[
+	{ "edits": [[17, 17, "!/b/.test(a)"]], "why": "a regular expression after a `!`" },
+	{ "edits": [[17, 17, "a % /b/.lastIndex"]], "why": "a regular expression after a `%`" },
+	{ "edits": [[17, 17, "a & /b/.lastIndex"]], "why": "a regular expression after a `&`" },
+	{ "edits": [[17, 17, "(/b/)"]], "why": "a regular expression after a `(`" },
+	{ "edits": [[17, 17, "\"a\" / 2"]], "why": "a division after a double-quoted string" },
+	{ "edits": [[17, 17, "'a' / 2"]], "why": "a division after a single-quoted string" },
+	{ "edits": [[17, 17, "(a) / 2"]], "why": "a division after a `)`" },
+	{ "edits": [[17, 17, "a / 2"]], "why": "a division after a name" },
+	{ "edits": [[17, 17, "this / 2"]], "why": "a division after a keyword naming a value" },
+	{
+		"edits": [[17, 17, "a"]],
+		"suffix": "export default /a/;\n",
+		"refused": true,
+		"why": "a slash after a keyword only a parse tells"
+	}
+]
