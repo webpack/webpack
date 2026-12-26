@@ -1,0 +1,12 @@
+[
+	{
+		"edits": [[0, 6, ";"]],
+		"refused": true,
+		"why": "text without names in place of a class's keyword and name, which leaves its body a block"
+	},
+	{
+		"edits": [[22, 31, ";"]],
+		"refused": true,
+		"why": "text without names in place of a function's keyword and name, which leaves its parameters an expression"
+	}
+]

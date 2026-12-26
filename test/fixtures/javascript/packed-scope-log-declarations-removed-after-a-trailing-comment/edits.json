@@ -1,0 +1,23 @@
+[
+	{
+		"edits": [
+			[
+				29,
+				46,
+				"// removed by dead control flow\n"
+			]
+		],
+		"why": "a declaration removed as dead code after a trailing comment"
+	},
+	{
+		"edits": [
+			[
+				64,
+				79,
+				"// removed by dead control flow\n"
+			]
+		],
+		"refused": true,
+		"why": "a declaration removed after a line whose `//` may be in a string"
+	}
+]

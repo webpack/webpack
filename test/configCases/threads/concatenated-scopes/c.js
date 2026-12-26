@@ -1,5 +1,5 @@
-// A regexp put in by DefinePlugin is text the build log does not map, so this
-// module's scopes are still parsed on a thread
+// A text a plugin puts in that is no expression on its own is read by a
+// parse of the module, which goes to a thread
 export default function matches(value) {
 	return MATCHER.test(value);
 }

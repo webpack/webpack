@@ -1,0 +1,32 @@
+[
+	{
+		"edits": [[0, -1, "var o = {};\nfor (const k in m) o[k] = {}\n", [["var", "o", true], ["const", "k", true]]]],
+		"refused": true,
+		"why": "a logged loop whose line ends in a brace"
+	},
+	{
+		"edits": [[0, -1, "var o = {};\nfor (const k in m) o[k] = m[k]\n[c]", [["var", "o", true], ["const", "k", true]]]],
+		"refused": true,
+		"why": "a logged loop whose next line goes on with a bracket"
+	},
+	{
+		"edits": [[0, -1, "c = function a\\u0062() {};\n", []]],
+		"refused": true,
+		"why": "a logged function expression whose name holds an escape"
+	},
+	{
+		"edits": [[0, -1, "c = function () { let a\\u0062 = 1; };\n", []]],
+		"refused": true,
+		"why": "a logged declaration in a body whose name holds an escape"
+	},
+	{
+		"edits": [[0, -1, "const y = 1;\n", [["const", "x", true]]]],
+		"refused": true,
+		"why": "a logged declaring keyword followed by a name no generator logged"
+	},
+	{
+		"edits": [[0, -1, "c => c + ", []]],
+		"refused": true,
+		"why": "a logged arrow whose body goes on past its text"
+	}
+]

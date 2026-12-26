@@ -39,6 +39,16 @@
 			[
 				17,
 				17,
+				"(() => (c) + c)"
+			]
+		],
+		"why": "inserted text with a grouped operand starting an arrow's body"
+	},
+	{
+		"edits": [
+			[
+				17,
+				17,
 				"(c ? c : 1)"
 			]
 		],
@@ -82,7 +92,6 @@
 				"({ c })"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a brace"
 	},
 	{
@@ -104,7 +113,6 @@
 				"0;\nc: d"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a label"
 	},
 	{
@@ -115,7 +123,6 @@
 				"(4 / 2)"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a division"
 	},
 	{
@@ -159,7 +166,6 @@
 				"`${c}`"
 			]
 		],
-		"refused": true,
 		"why": "inserted text with a template's substitution"
 	},
 	{

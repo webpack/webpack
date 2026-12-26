@@ -12,6 +12,16 @@
 	{
 		"edits": [
 			[
+				17,
+				23,
+				"/* unused reexport */ 0"
+			]
+		],
+		"why": "an arrow replaced by an expression"
+	},
+	{
+		"edits": [
+			[
 				15,
 				17,
 				"= ("
@@ -19,5 +29,27 @@
 		],
 		"refused": true,
 		"why": "a scope opening inside an edit's text"
+	},
+	{
+		"edits": [
+			[
+				17,
+				18,
+				"(a = `${b}`)"
+			]
+		],
+		"refused": true,
+		"why": "an expression before an arrow"
+	},
+	{
+		"edits": [
+			[
+				17,
+				18,
+				"(a = 1)"
+			]
+		],
+		"refused": true,
+		"why": "a parameter's default before an arrow"
 	}
 ]

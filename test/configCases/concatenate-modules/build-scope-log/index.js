@@ -22,14 +22,33 @@ import {
 	definedSpread,
 } from "./defined";
 import { value as definedDivision } from "./defined-division";
+import {
+	matches as definedRegExp,
+	kind as definedTypeofRegExp,
+	ratio as definedNameDivision,
+	raw as definedTemplate
+} from "./defined-regexp";
 import { value as definedObject } from "./defined-object";
 import { value as definedFunction } from "./defined-function";
 import { value as definedArrow } from "./defined-arrow";
 import { value as definedArrowParameter } from "./defined-arrow-parameter";
 import { value as definedNameBeforeColon } from "./defined-name-before-colon";
 import { value as definedEscape } from "./defined-escape";
+import { inObject, withComment } from "./defined-arrow-follow";
+import { kept } from "./unused-specifier";
+import {
+	arrowParameters,
+	arrowBlock,
+	arrowNameBlock,
+	functionParameter,
+	methods,
+	AnonymousClass as DefinedClass,
+	array
+} from "./defined-functions";
+import { labelBody, declaringBody, slashAfterBrace } from "./defined-parsed";
 
 const commonjs = require("./commonjs");
+const commonjsUnused = require("./commonjs-unused");
 
 const local = "index";
 
@@ -67,6 +86,10 @@ it("should read the values a define inserts", () => {
 	expect(definedLineComment).toBe(1);
 	expect(definedSpread).toEqual([1, 2]);
 	expect(definedDivision).toBe(2);
+	expect(definedRegExp).toBe(true);
+	expect(definedTypeofRegExp).toBe("object");
+	expect(definedNameDivision).toBe(1);
+	expect(definedTemplate).toBe("a\\b");
 	expect(definedObject).toEqual({ a: 1 });
 	expect(definedFunction()).toBe(1);
 	expect(definedArrow()).toBe(1);
@@ -77,4 +100,28 @@ it("should read the values a define inserts", () => {
 
 it("should keep a wrapped CommonJS body's free names global", () => {
 	expect(commonjs.max).toBe(2);
+});
+
+it("should read the names an unused export or import declares", () => {
+	expect(commonjsUnused.used).toBe(1);
+	expect(kept).toBe("kept");
+});
+
+it("should read an inserted arrow before a brace or a comment", () => {
+	expect(inObject.f()).toBe(1);
+	expect(withComment()).toBe(1);
+});
+
+it("should read the functions, methods and classes a define inserts", () => {
+	expect(arrowParameters(1, 2)).toBe(3);
+	expect(arrowBlock(2)).toBe(4);
+	expect(arrowNameBlock(2)).toBe(6);
+	expect(functionParameter(5)).toBe(5);
+	expect(methods.f(7)).toBe(7);
+	expect(methods.g).toBe(2);
+	expect(typeof DefinedClass).toBe("function");
+	expect(array).toEqual([1, Math.max, 2]);
+	expect(labelBody()).toBe(1);
+	expect(declaringBody()).toBe(1);
+	expect(slashAfterBrace).toBeNaN();
 });
