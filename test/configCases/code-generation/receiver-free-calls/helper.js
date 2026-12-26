@@ -17,6 +17,8 @@ import {
 	cjsProperty,
 	cjsShorthand
 } from "./cjs/object";
+import { toString as cjsDeletedToString } from "./cjs/deleted";
+import { cjsReplacedByMethod } from "./cjs/replaced";
 import { cjsShadowed } from "./cjs/shadowed";
 import { declared, rewrite, rewritten } from "./decl";
 import twice, { arrow, evaluated, notArrow, plain, renamed } from "./lib";
@@ -51,6 +53,12 @@ export const commonJsReceiverCalls = () => [
 	cjsDestructured(),
 	cjsEscapedId()
 ];
+
+// A method of the exports object or a `delete` replaces these exports.
+export const commonJsReplacedCalls = () => {
+	require("./cjs/replaced").replace();
+	return [cjsReplacedByMethod(), cjsDeletedToString()];
+};
 
 export const namespaceCall = () => {
 	try {
