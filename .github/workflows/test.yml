@@ -209,6 +209,18 @@ jobs:
           "test:invariants:xml --require-corpus"
           "test:invariants:markdown --require-corpus"
 
+      # The rest of the unit suite runs in `unit`, the longest job of the gate;
+      # its slowest file runs here, and uploads under the same flag.
+      - run: yarn cover:unit:js-invariants --maxWorkers=100% --ci
+        if: ${{ !cancelled() }}
+
+      - name: Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          flags: unit
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
   validate-legacy-node:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -890,7 +902,7 @@ jobs:
   # until this runs, so they are computed once, over every suite below. A new
   # job uploading coverage joins `needs`, or Codecov reports before it does.
   coverage-notify:
-    needs: [unit, test262, spec, syntax-equivalence, integration]
+    needs: [unit, invariants, test262, spec, syntax-equivalence, integration]
     # A failed or skipped suite still gets a report from what did upload.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
