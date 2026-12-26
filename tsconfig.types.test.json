@@ -17,6 +17,7 @@
     "test/*.size.js",
     "test/unitCases/**/*.unittest.js",
     "test/unitCases/**/*.nodetest.js",
+    "test/unitCases/**/*.spectest.js",
     "test/specCases/**/*.spectest.js",
     "test/harness/**/*.js",
     "test/*.leaktest.js",

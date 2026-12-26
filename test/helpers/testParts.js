@@ -12,7 +12,7 @@ const CLAIMS_ENV = "TEST_PARTS_CLAIMS";
 // The test files that split their work across `--parts=<n>`; parts 2 to n run
 // only these, part 1 runs every file. A file missing here runs whole in part 1.
 const PARTED_FILES =
-	/[\\/]test[\\/](?:Config(?:Cache)?TestCases\.basictest|specCases[\\/](?:cssParsing-webpack|html5lib|js-fuzz|lazy-barrel-fuzz|minify-corpora|rebuild-fuzz|syntaxEquivalence|test262|test262-parser)\.spectest|unitCases[\\/](?:css|html|javascript|markdown|xml)[\\/]invariants\.unittest)\.js$/;
+	/[\\/]test[\\/](?:Config(?:Cache)?TestCases\.basictest|specCases[\\/](?:cssParsing-webpack|html5lib|js-fuzz|lazy-barrel-fuzz|minify-corpora|rebuild-fuzz|syntaxEquivalence|test262|test262-parser)\.spectest|unitCases[\\/](?:css|html|javascript|markdown|xml)[\\/]invariants\.spectest)\.js$/;
 
 /**
  * Tells whether a test file splits its work across `--parts=<n>`.

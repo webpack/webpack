@@ -29,7 +29,7 @@ const unitTests = (dir) => {
 	})) {
 		const file = `${dir}/${entry.name}`;
 		if (entry.isDirectory()) out.push(...unitTests(file));
-		else if (entry.name.endsWith(".unittest.js")) out.push(file);
+		else if (/\.(?:unittest|spectest)\.js$/.test(entry.name)) out.push(file);
 	}
 	return out.sort();
 };
