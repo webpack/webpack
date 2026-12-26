@@ -65,7 +65,13 @@ export default make();
 
 ```
 
-## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
+
+```
+export default(function(){let api={run:()=>arguments.length};return()=>api.run()}());
+```
+
+## prints {"mode":"minify","compress":{"arrows":false,"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
 
 ```
 export default(function(){let api={run:()=>arguments.length};return()=>api.run()}());

@@ -88,7 +88,13 @@ export default make();
 
 ```
 
-## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
+
+```
+export default(api=>()=>api.run())({run:function(){return this.value()},value:function(){return 42}});
+```
+
+## prints {"mode":"minify","compress":{"arrows":false,"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
 
 ```
 let api;export default(api={run:function(){return this.value()},value:function(){return 42}},()=>api.run());
