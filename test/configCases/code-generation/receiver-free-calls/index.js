@@ -72,7 +72,8 @@ it("should keep the wrapper on a CommonJS export that may read its receiver", ()
 		"cjsNestedArrow",
 		"cjsTwice",
 		"cjsEvaluated",
-		"cjsMethodReading"
+		"cjsMethodReading",
+		"cjsEscapedId"
 	]) {
 		expect(source()).toMatch(wrapped(name));
 	}
