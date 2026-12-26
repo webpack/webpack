@@ -6,6 +6,8 @@ import {
 	cjsTwice,
 	forwarded
 } from "./cjs";
+import { cjsDuplicate } from "./cjs/duplicate";
+import { cjsEscaped } from "./cjs/escaped";
 import { cjsEvaluated } from "./cjs/evaluated";
 import {
 	cjsMethod,
@@ -13,6 +15,7 @@ import {
 	cjsProperty,
 	cjsShorthand
 } from "./cjs/object";
+import { cjsShadowed } from "./cjs/shadowed";
 import { declared, rewrite, rewritten } from "./decl";
 import twice, { arrow, evaluated, notArrow, plain, renamed } from "./lib";
 import { namespace, reexported } from "./reexport";
@@ -39,7 +42,10 @@ export const commonJsReceiverCalls = () => [
 	cjsNestedArrow(),
 	cjsTwice(),
 	cjsEvaluated(),
-	cjsMethodReading()
+	cjsMethodReading(),
+	cjsDuplicate(),
+	cjsEscaped(),
+	cjsShadowed()
 ];
 
 export const namespaceCall = () => {

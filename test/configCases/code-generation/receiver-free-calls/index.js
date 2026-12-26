@@ -59,6 +59,9 @@ it("should keep the wrapper on a CommonJS export that may read its receiver", ()
 		"bare",
 		"bare",
 		"bare",
+		"bare",
+		"bare",
+		"bare",
 		"bare"
 	]);
 	for (const name of [
