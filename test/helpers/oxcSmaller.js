@@ -251,6 +251,22 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_exit_points.rs:test_try_catch_termination:ed5edc58",
 			"swc minifier: fixture/projects/yui/13/input.js"
 		]
+	],
+	[
+		"webpack keeps `!!(a&&b)` where oxc prints `!(!a||!b)` (+1 B raw, +1 B gzip on its own output before), as keeping it saves 74 B gzip over the packages",
+		[
+			"oxc minifier: peephole/esbuild.rs:js_parser_test:aeb8192d",
+			"oxc minifier: peephole/esbuild.rs:js_parser_test:afd9a1f4",
+			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_negative_cases:fbd2f67a"
+		]
+	],
+	[
+		"webpack quotes strings with a backtick only where the program holds enough templates (+1 B gzip on its own output before), which saves about 950 B gzip over the packages",
+		[
+			"terser compress: class-properties/mangle_class_properties_keep_quoted",
+			"terser compress: object/getter_setter",
+			"terser compress: properties/mangle_properties"
+		]
 	]
 ];
 

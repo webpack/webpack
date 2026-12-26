@@ -93,7 +93,7 @@ var a,seen=[];Object.defineProperty(globalThis,"source",{get(){seen.push("source
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var a,seen=[];Object.defineProperty(globalThis,"source",{get(){seen.push(`source`)},configurable:!0}),(a=source)??seen.push(`fallback`),console.log(JSON.stringify([typeof a,seen]));
+var a,seen=[];Object.defineProperty(globalThis,"source",{get(){seen.push("source")},configurable:!0}),(a=source)??seen.push("fallback"),console.log(JSON.stringify([typeof a,seen]));
 ```
 
 ## prints {"mode":"copy"}: code

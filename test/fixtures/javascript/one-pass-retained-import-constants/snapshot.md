@@ -33,13 +33,13 @@ const bar="some-url";import(bar);
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-const bar=`some-url`;import(`some-url`);
+const bar="some-url";import("some-url");
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-const bar=`some-url`;import(`some-url`);
+const bar="some-url";import("some-url");
 ```
 
 ## prints {"mode":"copy"}: code

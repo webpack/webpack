@@ -152,6 +152,24 @@ export function plain(o) {
 export function keys(o){const KEY="_foo";const NUM=1;const DASH="a-b";const{[KEY]:picked}=o;return[{[KEY]:o[KEY],k:picked},class{[KEY](){return o[KEY]}static[KEY]=1},o[NUM],o[NUM],o[DASH],o[DASH],{[DASH]:1},{[DASH]:2},o.x]}export function plain(o){const NAME="_bar";return[o[NAME],o[NAME],{[o.x]:NAME,k:NAME},NAME.big,NAME[o.i]]}
 ```
 
+## prints {"mode":"minify","compress":{"ecma":2022},"ecma":2022,"module":true}: code
+
+```
+export function keys(t){let{_foo:k}=t;return[{_foo:t._foo,k},class{_foo(){return t._foo}static _foo=1},t[1],t[1],t["a-b"],t["a-b"],{"a-b":1},{"a-b":2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:"_bar",k:"_bar"},"_bar".big,"_bar"[t.i]]}
+```
+
+## prints {"mode":"minify","compress":{"ecma":2022,"computed_props":false},"ecma":2022,"module":true}: code
+
+```
+export function keys(t){let n=`_foo`,{[n]:k}=t;return[{[n]:t[n],k},class{[n](){return t[n]}static[n]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
+```
+
+## prints {"mode":"minify","compress":{"ecma":2022},"ecma":2022,"module":true,"mangle":{"properties":{"regex":{"regexp":"^_"}}}}: code
+
+```
+export function keys(t){let n=`_foo`,{[`_foo`]:k}=t;return[{[`_foo`]:t._foo,k},class{[`_foo`](){return t._foo}static[`_foo`]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -182,22 +200,4 @@ export function plain(o) {
 	return [o[NAME], o[NAME], { [o.x]: NAME, k: NAME }, NAME.big, NAME[o.i]];
 }
 
-```
-
-## prints {"mode":"minify","compress":{"ecma":2022},"ecma":2022,"module":true}: code
-
-```
-export function keys(t){let{_foo:k}=t;return[{_foo:t._foo,k},class{_foo(){return t._foo}static _foo=1},t[1],t[1],t[`a-b`],t[`a-b`],{"a-b":1},{"a-b":2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
-```
-
-## prints {"mode":"minify","compress":{"ecma":2022,"computed_props":false},"ecma":2022,"module":true}: code
-
-```
-export function keys(t){let n=`_foo`,{[n]:k}=t;return[{[n]:t[n],k},class{[n](){return t[n]}static[n]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
-```
-
-## prints {"mode":"minify","compress":{"ecma":2022},"ecma":2022,"module":true,"mangle":{"properties":{"regex":{"regexp":"^_"}}}}: code
-
-```
-export function keys(t){let n=`_foo`,{[`_foo`]:k}=t;return[{[`_foo`]:t._foo,k},class{[`_foo`](){return t._foo}static[`_foo`]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
 ```

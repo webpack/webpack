@@ -78,11 +78,11 @@ z="12"+16..x+15..x
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-var re=/a\/b[/]c/gimsuy,x=/<\/script>/,y=a in/x/;z="12"+16..x+15..x;
+var re=/a\/b[/]c/gimsuy,x=/<\/script>/,y=a in/x/;z=`12`+16..x+15..x;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-var re=/a\/b[/]c/gimsuy,x=/<\/script>/,y=a in/x/;z="12"+16..x+15..x;
+var re=/a\/b[/]c/gimsuy,x=/<\/script>/,y=a in/x/;z=`12`+16..x+15..x;
 ```

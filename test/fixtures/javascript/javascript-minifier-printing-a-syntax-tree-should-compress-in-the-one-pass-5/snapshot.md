@@ -41,7 +41,7 @@ import a from"b"with{type:"json"};a();x="json";
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"sourceType":"module","ecma":2020}: code
 
 ```
-import o from"b"with{type:"json"};o(),x=`json`;
+import o from"b"with{type:"json"};o(),x="json";
 ```
 
 ## prints {"mode":"copy"}: code

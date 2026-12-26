@@ -52,13 +52,19 @@ import"external";
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"unused":false},"mangle":true}: code
 
 ```
-import{value}from"external";function unreadImportEval(){eval(`value`)}
+import{value}from"external";function unreadImportEval(){eval("value")}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"topRetain":["unreadImportEval"]},"mangle":true}: code
 
 ```
-import{value}from"external";function unreadImportEval(){eval(`value`)}
+import{value}from"external";function unreadImportEval(){eval("value")}
+```
+
+## prints {"mode":"minify","compress":{"topRetain":["unreadImportEval"]},"mangle":false,"module":true,"ecma":2020}: code
+
+```
+import{value}from"external";function unreadImportEval(){eval("value")}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -69,10 +75,4 @@ function unreadImportEval() {
 	eval("value");
 }
 
-```
-
-## prints {"mode":"minify","compress":{"topRetain":["unreadImportEval"]},"mangle":false,"module":true,"ecma":2020}: code
-
-```
-import{value}from"external";function unreadImportEval(){eval(`value`)}
 ```

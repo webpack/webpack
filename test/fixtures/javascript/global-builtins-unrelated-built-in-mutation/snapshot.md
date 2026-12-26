@@ -52,13 +52,6 @@ console.log(Math.abs(-1), String.fromCharCode(65));
 globalThis.Math.abs=function(){return 99};console.log(Math.abs(-1),String.fromCharCode(65));
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-globalThis.Math.abs = function () { return 99; }; console.log(Math.abs(-1), String.fromCharCode(65));
-
-```
-
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
@@ -74,11 +67,18 @@ globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1),"A");
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1),"A");
+globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1),`A`);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1),"A");
+globalThis.Math.abs=function(){return 99},console.log(Math.abs(-1),`A`);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.Math.abs = function () { return 99; }; console.log(Math.abs(-1), String.fromCharCode(65));
+
 ```

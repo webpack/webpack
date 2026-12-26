@@ -152,7 +152,7 @@ function quotient(value){return value/Math.sqrt(-2)}function exponent(value){ret
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"module":false,"sourceType":"script"}: code
 
 ```
-function quotient(value){return value/NaN}function exponent(value){return NaN**value}function member(){return"NaN"}function product(value){return value*NaN}console.log(Number.isNaN(quotient(1)),exponent(0),Number.isNaN(exponent(1))),console.log(member(),Number.isNaN(product(2)));try{new(0/0)}catch(error){console.log(error.name)}
+function quotient(value){return value/NaN}function exponent(value){return NaN**value}function member(){return`NaN`}function product(value){return value*NaN}console.log(Number.isNaN(quotient(1)),exponent(0),Number.isNaN(exponent(1))),console.log(member(),Number.isNaN(product(2)));try{new(0/0)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

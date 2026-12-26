@@ -121,7 +121,7 @@ function load(exports,require){exports.run=function(value){return check(value)};
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function load(exports,require){exports.run=function(value){return check(value)},exports.again=function(value){return check(value)},require("lib");var enabled=!0,disabled=0;function check(value){return enabled?disabled===0?`zero`:value:`off`}}var exportsObject={};load(exportsObject,function(){}),console.log(exportsObject.run(1));
+function load(exports,require){exports.run=function(value){return check(value)},exports.again=function(value){return check(value)},require("lib");var enabled=!0,disabled=0;function check(value){return enabled?disabled===0?"zero":value:"off"}}var exportsObject={};load(exportsObject,function(){}),console.log(exportsObject.run(1));
 ```
 
 ## prints {"mode":"copy"}: code

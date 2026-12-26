@@ -40,13 +40,13 @@ console.log(Math.pow(Math.PI,Math.E));
 ## prints {"mode":"minify","ecma":2020,"compress":{"global_defs":{"Math":"bad"}},"mangle":false}: code
 
 ```
-console.log("bad".pow("bad".PI,"bad".E));
+console.log(`bad`.pow(`bad`.PI,`bad`.E));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"global_defs":{"Math.pow":"bad"}},"mangle":false}: code
 
 ```
-console.log("bad"(Math.PI,Math.E));
+console.log(`bad`(Math.PI,Math.E));
 ```
 
 ## prints {"mode":"copy"}: code
