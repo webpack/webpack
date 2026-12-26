@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "a){a=l(\"parameter\")}(1),l(\"local\"),console.log(function(a){r",
+		"contains": "!function(l){l=(a.push(\"parameter\"),\"parameter\")}(1),a.push(\"local\"),c",
 		"presets": [
 			"default"
 		],

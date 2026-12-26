@@ -149,13 +149,13 @@ Program[0,500] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{let lookup=config=>{let result=Object.create(null),groups=config.groups;if(groups)for(let i=0;i<groups.length;i++)result[groups[i]]=!0;return result};globalThis.createConfig=config=>({ids:lookup(config),size:config.size});let early=()=>later;try{early()}catch(error){console.log(error instanceof ReferenceError)}let later=1;console.log(early())}
+{let lookup=config=>{let result=Object.create(null),groups=config.groups;if(groups)for(let i=0;i<groups.length;i++)result[groups[i]]=!0;return result};globalThis.createConfig=config=>({ids:lookup(config),size:config.size});try{later}catch(error){console.log(error instanceof ReferenceError)}let later=1;console.log(1)}
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-{let lookup=config=>{let result=Object.create(null),groups=config.groups;if(groups)for(let i=0;i<groups.length;i++)result[groups[i]]=!0;return result};globalThis.createConfig=config=>({ids:lookup(config),size:config.size});let early=()=>1;try{early()}catch(error){console.log(error instanceof ReferenceError)}console.log(early())}
+{let lookup=config=>{let result=Object.create(null),groups=config.groups;if(groups)for(let i=0;i<groups.length;i++)result[groups[i]]=!0;return result};globalThis.createConfig=config=>({ids:lookup(config),size:config.size});try{later}catch(error){console.log(error instanceof ReferenceError)}let later=1;console.log(1)}
 ```
 
 ## prints {"mode":"copy"}: code

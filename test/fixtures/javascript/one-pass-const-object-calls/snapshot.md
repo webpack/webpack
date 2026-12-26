@@ -127,13 +127,13 @@ const made=()=>null;const pick=()=>made;console.log(pick()===pick());const list=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!0);let list=[],listed=()=>list;console.log(listed()!=listed()),console.log(function(){let box={},boxed=()=>box;return boxed()==boxed()}());let later={},read=()=>later;later=1,console.log(read()===read());
+console.log(!0),console.log(!1),console.log(!0),console.log(!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const made=()=>null,pick=()=>made;console.log(pick()==pick());const list=[],listed=()=>list;console.log(listed()!=listed());function scoped(){let box={},boxed=()=>box;return boxed()==boxed()}console.log(scoped());let later={};const read=()=>later;later=1,console.log(read()===read());
+const made=()=>null,pick=()=>made;console.log(pick()==pick());const list=[],listed=()=>list;console.log(listed()!=listed());function scoped(){return!0}console.log(scoped());let later={};const read=()=>later;later=1,console.log(read()===read());
 ```
 
 ## prints {"mode":"copy"}: code

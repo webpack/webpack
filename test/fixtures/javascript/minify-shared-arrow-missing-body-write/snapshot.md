@@ -121,7 +121,7 @@ let seen=[];const mark=x=>(seen.push(x),x),f=(t,e,n)=>{n=t;return e||n};globalTh
 ## prints {"compress":{"toplevel":true},"mangle":false,"mode":"minify","module":false,"ecma":2020}: code
 
 ```
-let seen=[],mark=x=>(seen.push(x),x),f=(t,e,n)=>e||t;globalThis.result=[f(mark(`a`)),f(mark(`b`)),seen],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
+let seen=[],f=(t,e,n)=>e||t;globalThis.result=[f((seen.push(`a`),`a`)),f((seen.push(`b`),`b`)),seen],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
 ```
 
 ## prints {"mode":"copy"}: code

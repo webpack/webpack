@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n=o();e(n,o(),t)",
+		"contains": "let o=t;e(o,t,t)}console.log(t.join());",
 		"presets": [
 			"default"
 		],
-		"why": "The value joins its one read once the `let` before it stands alone, which a second parse alone sees."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

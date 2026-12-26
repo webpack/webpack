@@ -212,13 +212,13 @@ const log=[];const note=(...values)=>{log.push(values.join("+"))};function calle
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=(...t)=>{log.push(t.join("+"))};function called(){try{throw 1}catch(t){{function t(){return 2}note(typeof t,t(),t())}note(t)}}function pattern(){try{throw{item:3}}catch({item:e}){let{first:o,...n}={first:4,second:5};for(var t in n)note(t,e)}}function closure(){try{throw{item:6}}catch({item:t}){let e=()=>t,o=e();note(o,e(),t)}}called(),pattern(),closure(),console.log(log.join());
+const log=[],note=(...t)=>{log.push(t.join("+"))};function called(){try{throw 1}catch(t){{function t(){return 2}note(typeof t,t(),t())}note(t)}}function pattern(){try{throw{item:3}}catch({item:e}){let{first:o,...n}={first:4,second:5};for(var t in n)note(t,e)}}function closure(){try{throw{item:6}}catch({item:t}){let e=t;note(e,t,t)}}called(),pattern(),closure(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-const log=[],note=(...values)=>{log.push(values.join("+"))};function called(){try{throw 1}catch(item){{function item(){return 2}note(typeof item,item(),item())}note(item)}}function pattern(){try{throw{item:3}}catch({item}){let{first,...others}={first:4,second:5};for(var key in others)note(key,item)}}function closure(){try{throw{item:6}}catch({item}){let read=()=>item,held=read();note(held,read(),item)}}called(),pattern(),closure(),console.log(log.join());
+const log=[],note=(...values)=>{log.push(values.join("+"))};function called(){try{throw 1}catch(item){{function item(){return 2}note(typeof item,item(),item())}note(item)}}function pattern(){try{throw{item:3}}catch({item}){let{first,...others}={first:4,second:5};for(var key in others)note(key,item)}}function closure(){try{throw{item:6}}catch({item}){let held=item;note(held,item,item)}}called(),pattern(),closure(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{}}: code
@@ -230,13 +230,13 @@ const log=[];const note=(...t)=>{log.push(t.join("+"))};function called(){try{th
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let t=[],e=(...e)=>{t.push(e.join("+"))};!function(){try{throw 1}catch(t){{function t(){return 2}e(typeof t,t(),t())}e(t)}}();try{throw{item:3}}catch({item:n}){let{first,...t}={first:4,second:5};for(var o in t)e(o,n)}try{throw{item:6}}catch({item:t}){let o=()=>t,n=o();e(n,o(),t)}console.log(t.join());
+let t=[],e=(...e)=>{t.push(e.join("+"))};!function(){try{throw 1}catch(t){{function t(){return 2}e(typeof t,t(),t())}e(t)}}();try{throw{item:3}}catch({item:n}){let{first,...t}={first:4,second:5};for(var o in t)e(o,n)}try{throw{item:6}}catch({item:t}){let o=t;e(o,t,t)}console.log(t.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"keepFnames":true}}: code
 
 ```
-const log=[],note=(...t)=>{log.push(t.join("+"))};function called(){try{throw 1}catch(item){{function item(){return 2}note(typeof item,item(),item())}note(item)}}function pattern(){try{throw{item:3}}catch({item:e}){let{first:o,...n}={first:4,second:5};for(var t in n)note(t,e)}}function closure(){try{throw{item:6}}catch({item:t}){let read=()=>t,e=read();note(e,read(),t)}}called(),pattern(),closure(),console.log(log.join());
+const log=[],note=(...t)=>{log.push(t.join("+"))};function called(){try{throw 1}catch(item){{function item(){return 2}note(typeof item,item(),item())}note(item)}}function pattern(){try{throw{item:3}}catch({item:e}){let{first:o,...n}={first:4,second:5};for(var t in n)note(t,e)}}function closure(){try{throw{item:6}}catch({item:t}){let e=t;note(e,t,t)}}called(),pattern(),closure(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

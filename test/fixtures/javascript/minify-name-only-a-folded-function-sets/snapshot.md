@@ -260,7 +260,7 @@ const log=[],note=value=>log.push(String(value)),run=callback=>callback();functi
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let e=[],t=t=>e.push(String(t)),n=e=>e();function o(){t((e=>(n(()=>e++),e&&2))()),t((e=>(n(()=>{e=1}),e?"set":"unset"))()),t(function(){let e;n(function(){e=3});return[e,!e]}()),t(function(){var e;return function(){e=3}(),e}()),t("unset")}o();o();console.log(e.join());
+let e=[],t=t=>e.push(String(t));function n(){t((e=>((()=>e++)(),e&&2))()),t((e=>((()=>{e=1})(),e?"set":"unset"))()),t(function(){let e;!function(){e=3}();return[e,!e]}()),t(function(){var e;return function(){e=3}(),e}()),t("unset")}n();n();console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code
