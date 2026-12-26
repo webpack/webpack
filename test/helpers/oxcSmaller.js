@@ -16,7 +16,7 @@ const OXC_SMALLER_BY_REASON = [
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
-		["swc exec: issue_12400_class_decl_self_ref_in_unused_local"]
+		[]
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
@@ -69,8 +69,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
 		[
-			"terser compress: collapse_vars/collapse_vars_constants",
-			"terser compress: issue-281/collapse_vars_constants",
 			"swc minifier: fixture/issues/7241/input.js"
 		]
 	],
@@ -108,7 +106,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/next/47005/input.js",
 			"swc minifier: fixture/projects/jquery/1/input.js"
 		]
 	],
@@ -164,9 +161,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
-		[
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7"
-		]
+		[]
 	],
 	[
 		"oxc runs a sequence's first expressions before the call it is an argument of; webpack leaves the whole sequence in the argument",
@@ -213,19 +208,11 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack keeps `!!(a&&b)` where oxc prints `!(!a||!b)` (+1 B raw, +1 B gzip on its own output before), as keeping it saves 74 B gzip over the packages",
-		[
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:aeb8192d",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:afd9a1f4",
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_negative_cases:fbd2f67a"
-		]
+		[]
 	],
 	[
 		"webpack quotes strings with a backtick only where the program holds enough templates (+1 B gzip on its own output before), which saves about 950 B gzip over the packages",
-		[
-			"terser compress: class-properties/mangle_class_properties_keep_quoted",
-			"terser compress: object/getter_setter",
-			"terser compress: properties/mangle_properties"
-		]
+		[]
 	]
 ];
 

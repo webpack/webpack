@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "The boolean rewrite settles after parameter names are ranked. A later parse ranks the emitted character frequencies differently; only parameter names change."
+	}
+]

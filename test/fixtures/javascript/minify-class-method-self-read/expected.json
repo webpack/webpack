@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "The emitted alias changes character frequencies after names are ranked. A second parse chooses a different alias name; behavior and operations stay the same."
+	}
+]
