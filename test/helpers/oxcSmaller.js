@@ -23,11 +23,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/collapse-vars/cascade-statement/bailouts/input.js",
 			"swc minifier: fixture/issues/6175/1/input.js",
-			"terser compress: collapse_vars/collapse_rhs_boolean_2",
-			"terser compress: collapse_vars/ref_scope",
-			"terser compress: issue-281/ref_scope",
-			"terser compress: dead-code/issue_2233_2",
-			"terser compress: dead-code/issue_2233_3",
 			"swc minifier: benches-full/three.js"
 		]
 	],
@@ -78,11 +73,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
-		[
-			"oxc minifier: peephole/inline.rs:redeclared_falsy_var_is_not_assumed_falsy:852d5570",
-			"oxc minifier: peephole/inline.rs:redeclared_var_facts_are_disabled_before_first_use:5b5f70d3",
-			"terser compress: reduce_vars/issue_3113_3"
-		]
+		[]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
@@ -90,8 +81,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/inline_single_use_variable.rs:integration:4454b44c",
 			"terser compress: collapse_vars/collapse_vars_constants",
 			"terser compress: issue-281/collapse_vars_constants",
-			"swc minifier: fixture/issues/7241/input.js",
-			"terser compress: functions/empty_body"
+			"swc minifier: fixture/issues/7241/input.js"
 		]
 	],
 	[
@@ -118,11 +108,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/styled-components/1/input.js",
 			"swc minifier: projects/files/jquery-1.9.1.js",
 			"swc minifier: fixture/next/31077/static/chunks/1606726a.10299989c08cb523/input.js",
-			"terser compress: issue-1733/function_iife_catch",
-			"terser compress: rename/function_iife_catch",
-			"swc exec: terser_rename_function_iife_catch",
-			"terser compress: issue-1733/function_iife_catch_ie8",
-			"terser compress: rename/function_iife_catch_ie8",
 			"swc minifier: mangle/issue-6345/1/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js"
 		]
@@ -198,7 +183,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7",
-			"swc minifier: fixture/issues/9176/input.js",
 			"terser compress: collapse_vars/optional_chain_call_argument_side_effect"
 		]
 	],
