@@ -5,6 +5,7 @@ require("../helpers/warmup-webpack");
 const path = require("path");
 const { Volume, createFsFromVolume } = require("memfs");
 
+/** @import { IFs } from "memfs" */
 /** @import { OutputFileSystem } from "../../" */
 
 // Browser code bundles the logger: webpack-dev-middleware's hot client logs
@@ -27,8 +28,8 @@ describe("the logger in a bundle for a page", () => {
 			entry: [LOGGER, CONSOLE_LOGGER],
 			output: { path: "/" }
 		});
-		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
-			/** @type {unknown} */ (createFsFromVolume(new Volume()))
+		compiler.outputFileSystem = /** @type {OutputFileSystem & IFs} */ (
+			createFsFromVolume(new Volume())
 		);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
