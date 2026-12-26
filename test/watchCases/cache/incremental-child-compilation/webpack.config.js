@@ -3,7 +3,7 @@
 /** @import { Compiler, Configuration } from "../../../../" */
 
 // A child compilation runs in `make`, as html-webpack-plugin's does, and reads
-// a file the parent imports too.
+// a file and a package the parent imports too.
 class ChildInMake {
 	/**
 	 * @param {Compiler} compiler compiler
