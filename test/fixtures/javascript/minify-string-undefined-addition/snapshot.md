@@ -75,7 +75,7 @@ function a(value){try{throw"Stuff"}catch(undefined){console.log("caught: "+undef
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function a(n){try{throw`Stuff`}catch(n){console.log(`caught: `+n)}return console.log(`undefined is undefined`),n===void 0}console.log(a(),a(1));
+function a(n){return console.log(`caught: Stuff`),console.log(`undefined is undefined`),n===void 0}console.log(a(),a(1));
 ```
 
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":false,"ecma":2020}: code
