@@ -226,5 +226,36 @@ var modules = {
 		function Page() {
 			return [invoke((box.method), 1), invoke((box.method), 2)];
 		}
+	},
+	20: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const reads = [];
+		const source = {
+			get first() {
+				reads.push("first");
+				return 1;
+			},
+			get second() {
+				reads.push("second");
+				return 2;
+			}
+		};
+		const add = (value) => source.first + value;
+		function Page() {
+			add(source.second);
+			add(source.second);
+			return reads;
+		}
+	},
+	21: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const kind = (value) => typeof (value);
+		function Page() {
+			return [kind(1), kind(undeclaredInlineParenthesized)];
+		}
 	}
 };
