@@ -67,7 +67,7 @@ function readAfterArguments(first,second){return(()=>external)(first(),second())
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false}: code
 
 ```
-function readAfterArguments(first,second){return first(),second(),external}function callAfterArgument(first){return(first(),external)()}function spreadArgument(values){return(()=>external)(...values)}
+function readAfterArguments(first,second){return(()=>external)(first(),second())}function callAfterArgument(first){return(()=>external)(first())()}function spreadArgument(values){return(()=>external)(...values)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020,"inline":false},"mangle":false}: code
