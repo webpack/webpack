@@ -1,6 +1,7 @@
 "use strict";
 
 const { isDeepStrictEqual } = require("util");
+const vm = require("vm");
 const { gzipSync } = require("zlib");
 const { parser, scopes } = require("../../lib/javascript/syntax");
 const JavascriptMinifier = require("./JavascriptMinifier");
@@ -54,15 +55,29 @@ const SECOND_PRINT_RELATION = "behavior again";
 /** @import { PlainData } from "./javascriptParse.js" */
 
 /**
- * Whether this runtime's V8 refuses to compile a program, as an older one does
- * syntax newer than it, so a run of it answers nothing.
+ * Whether this runtime's V8 refuses to compile a program as a script and as a
+ * module, as an older one does syntax newer than it, so a run of it answers nothing.
  * @param {string} program the program
- * @param {boolean} module whether it is a module
  * @returns {boolean} whether it is refused
  */
-const refusedHere = (program, module) => {
-	const { transcript } = syntax.behaviorOf(program, module);
-	return typeof transcript === "string" && transcript.startsWith("refused ");
+const refusedHere = (program) => {
+	/**
+	 * @param {() => vm.Script | vm.SourceTextModule} compile compiles the program
+	 * @returns {boolean} whether it compiled
+	 */
+	const compiles = (compile) => {
+		try {
+			compile();
+			return true;
+		} catch (_err) {
+			return false;
+		}
+	};
+	return (
+		!compiles(() => new vm.Script(program)) &&
+		(typeof vm.SourceTextModule !== "function" ||
+			!compiles(() => new vm.SourceTextModule(program)))
+	);
 };
 
 /**
@@ -690,19 +705,19 @@ const describeFixtures = () => {
 											["behavior", code],
 											[SECOND_PRINT_RELATION, again]
 										]) {
-									const module =
-										one.sourceType === "module" && syntax.runsModules();
 									const reports = behaviorDifference(
 										run(source),
 										run(printed),
-										module ? { module: true } : {}
+										one.sourceType === "module" && syntax.runsModules()
+											? { module: true }
+											: {}
 									);
 									// A marked fixture that is never run would hold nothing; Bun runs no
 									// program that may make a promise, and an older V8 refuses newer syntax.
 									if (
 										reports === null &&
 										(process.versions.bun !== undefined ||
-											refusedHere(run(source), module))
+											refusedHere(run(source)))
 									) {
 										return;
 									}
