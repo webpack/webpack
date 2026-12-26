@@ -67,7 +67,7 @@ Object.defineProperty(Object.prototype,"a",{get(){console.log("get");return 3}})
 ## prints {"mode":"minify","module":false,"ecma":2022,"mangle":false,"compress":{"defaults":false,"evaluate":true,"unsafe":true}}: code
 
 ```
-Object.defineProperty(Object.prototype,"a",{get:()=>(console.log(`get`),3)});console.log(`1234`.a+1);
+Object.defineProperty(Object.prototype,"a",{get:()=>(console.log("get"),3)});console.log("1234".a+1);
 ```
 
 ## prints {"mode":"copy"}: code

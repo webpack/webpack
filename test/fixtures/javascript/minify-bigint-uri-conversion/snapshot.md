@@ -20,15 +20,15 @@ Program[0,15] sourceType="module"
 decodeURI(10n);
 ```
 
+## prints {"mode":"minify","compress":{"global_defs":{"decodeURI":"replacement"}},"mangle":false,"ecma":2020}: code
+
+```
+`replacement`(10n);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 decodeURI(10n)
 
-```
-
-## prints {"mode":"minify","compress":{"global_defs":{"decodeURI":"replacement"}},"mangle":false,"ecma":2020}: code
-
-```
-"replacement"(10n);
 ```

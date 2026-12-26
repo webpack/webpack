@@ -183,7 +183,7 @@ a=!!(!b&&c);a=!!(!b||c);a=!!(b&&!c);a=!!(b||!c);a=!!(!b&&!c);a=!!(!b||!c);a=!!(!
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a=!(b||!c),a=!(b&&!c),a=!(!b||c),a=!(!b&&c),a=!b&&!c,a=!b||!c,a=!(b||!c.d),a=!((b,c)||!d),a=!(--b||!c),x=[!(b||!c)],x=-!(b||!c),a=!b,a=!!b,a=b<c,a=!!b;
+a=!b&&!!c,a=!b||!!c,a=!!(b&&!c),a=!!(b||!c),a=!b&&!c,a=!b||!c,a=!b&&!!c.d,a=!(b,c)&&!!d,a=!--b&&!!c,x=[!b&&!!c],x=-!!(!b&&c),a=!b,a=!!b,a=b<c,a=!!b;
 ```
 
 ## prints {"mode":"copy"}: code

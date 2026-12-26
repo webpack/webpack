@@ -88,13 +88,13 @@ o={"if":1,"class":2,"a-b":3,1:4,"01":5," ":7},o["if"],o["a-b"],o[1]
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-o={if:1,class:2,"a-b":3,1:4,"01":5," ":7},o.if,o[`a-b`],o[1];
+o={if:1,class:2,"a-b":3,1:4,"01":5," ":7},o.if,o["a-b"],o[1];
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-o={if:1,class:2,"a-b":3,1:4,"01":5," ":7},o.if,o[`a-b`],o[1];
+o={if:1,class:2,"a-b":3,1:4,"01":5," ":7},o.if,o["a-b"],o[1];
 ```
 
 ## prints {"mode":"copy"}: code

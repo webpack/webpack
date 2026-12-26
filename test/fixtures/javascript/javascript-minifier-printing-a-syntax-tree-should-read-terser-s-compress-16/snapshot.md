@@ -35,7 +35,7 @@ g({DEBUG:DEBUG,VERSION:VERSION});
 ## prints {"mode":"minify","compress":{"global_defs":{"DEBUG":false,"VERSION":"1.2","@code":"x","O":{}}},"mangle":false,"ecma":2015}: code
 
 ```
-g({DEBUG:!1,VERSION:"1.2"});
+g({DEBUG:!1,VERSION:`1.2`});
 ```
 
 ## prints {"mode":"copy"}: code

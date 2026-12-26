@@ -238,19 +238,19 @@ var realm=Function("return this")();var trace=[];var first=true;var second=true;
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"module":false,"sourceType":"script"}: code
 
 ```
-var realm=Function(`return this`)(),trace=[],first=!0,second=!0,fail=!1;Object.defineProperty(realm,"x",{configurable:!0,get:function(){return trace.push(`x`),first}}),Object.defineProperty(realm,"y",{configurable:!0,get:function(){return trace.push(`y`),second},set:function(value){trace.push(`set:`+value);if(fail)throw Error(`set`)}});function f(){x&&(y=0),y&&(y=0)}f(),first=!1,f(),second=!1,f(),first=!0,fail=!0;try{f()}catch(error){trace.push(error.message)}console.log(trace.join(`,`)),delete realm.x,delete realm.y;
+var realm=Function("return this")(),trace=[],first=!0,second=!0,fail=!1;Object.defineProperty(realm,"x",{configurable:!0,get:function(){return trace.push("x"),first}}),Object.defineProperty(realm,"y",{configurable:!0,get:function(){return trace.push("y"),second},set:function(value){trace.push("set:"+value);if(fail)throw Error("set")}});function f(){x&&(y=0),y&&(y=0)}f(),first=!1,f(),second=!1,f(),first=!0,fail=!0;try{f()}catch(error){trace.push(error.message)}console.log(trace.join(",")),delete realm.x,delete realm.y;
 ```
 
 ## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false,"ecma":2020,"module":false,"sourceType":"script"}: code
 
 ```
-var realm=Function(`return this`)(),trace=[],first=!0,second=!0,fail=!1;Object.defineProperty(realm,"x",{configurable:!0,get:function(){return trace.push(`x`),first}}),Object.defineProperty(realm,"y",{configurable:!0,get:function(){return trace.push(`y`),second},set:function(value){trace.push(`set:`+value);if(fail)throw Error(`set`)}});function f(){x&&(y=0),y&&(y=0)}f(),first=!1,f(),second=!1,f(),first=!0,fail=!0;try{f()}catch(error){trace.push(error.message)}console.log(trace.join(`,`)),delete realm.x,delete realm.y;
+var realm=Function("return this")(),trace=[],first=!0,second=!0,fail=!1;Object.defineProperty(realm,"x",{configurable:!0,get:function(){return trace.push("x"),first}}),Object.defineProperty(realm,"y",{configurable:!0,get:function(){return trace.push("y"),second},set:function(value){trace.push("set:"+value);if(fail)throw Error("set")}});function f(){x&&(y=0),y&&(y=0)}f(),first=!1,f(),second=!1,f(),first=!0,fail=!0;try{f()}catch(error){trace.push(error.message)}console.log(trace.join(",")),delete realm.x,delete realm.y;
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false,"ecma":2020,"module":false,"sourceType":"script"}: code
 
 ```
-var realm=Function(`return this`)(),trace=[],first=!0,second=!0,fail=!1;Object.defineProperty(realm,"x",{configurable:!0,get:function(){trace.push(`x`);return first}});Object.defineProperty(realm,"y",{configurable:!0,get:function(){trace.push(`y`);return second},set:function(value){trace.push(`set:`+value);if(fail)throw Error(`set`)}});function f(){x&&(y=0);y&&(y=0)}f();first=!1;f();second=!1;f();first=!0;fail=!0;try{f()}catch(error){trace.push(error.message)}console.log(trace.join(`,`));delete realm.x;delete realm.y;
+var realm=Function("return this")(),trace=[],first=!0,second=!0,fail=!1;Object.defineProperty(realm,"x",{configurable:!0,get:function(){trace.push("x");return first}});Object.defineProperty(realm,"y",{configurable:!0,get:function(){trace.push("y");return second},set:function(value){trace.push("set:"+value);if(fail)throw Error("set")}});function f(){x&&(y=0);y&&(y=0)}f();first=!1;f();second=!1;f();first=!0;fail=!0;try{f()}catch(error){trace.push(error.message)}console.log(trace.join(","));delete realm.x;delete realm.y;
 ```
 
 ## prints {"mode":"copy"}: code

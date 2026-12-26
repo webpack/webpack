@@ -121,13 +121,13 @@ function readKey(target){return[target["2147483647"],target["-2147483648"],targe
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function readKey(target){return[target[0x7fffffff],target[-0x80000000],target[1e6],target[`9007199254740993`],target[`01`],target[`-0`],target[`0x7fffffff`],target[9007199254740993n]]}this.readKey=readKey;const target={2147483647:`positive`,"-2147483648":`negative`,1e6:`million`,"9007199254740993":`precise`,"01":`leading`,"-0":`minus zero`,"0x7fffffff":`hex string`};console.log(0xdeadbeef,readKey(target).join(`,`));
+function readKey(target){return[target[0x7fffffff],target[-0x80000000],target[1e6],target["9007199254740993"],target["01"],target["-0"],target["0x7fffffff"],target[9007199254740993n]]}this.readKey=readKey;const target={2147483647:"positive","-2147483648":"negative",1e6:"million","9007199254740993":"precise","01":"leading","-0":"minus zero","0x7fffffff":"hex string"};console.log(0xdeadbeef,readKey(target).join(","));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function readKey(f){return[f[0x7fffffff],f[-0x80000000],f[1e6],f[`9007199254740993`],f[`01`],f[`-0`],f[`0x7fffffff`],f[9007199254740993n]]}this.readKey=readKey;const target={2147483647:`positive`,"-2147483648":`negative`,1e6:`million`,"9007199254740993":`precise`,"01":`leading`,"-0":`minus zero`,"0x7fffffff":`hex string`};console.log(0xdeadbeef,readKey(target).join(`,`));
+function readKey(f){return[f[0x7fffffff],f[-0x80000000],f[1e6],f["9007199254740993"],f["01"],f["-0"],f["0x7fffffff"],f[9007199254740993n]]}this.readKey=readKey;const target={2147483647:"positive","-2147483648":"negative",1e6:"million","9007199254740993":"precise","01":"leading","-0":"minus zero","0x7fffffff":"hex string"};console.log(0xdeadbeef,readKey(target).join(","));
 ```
 
 ## prints {"mode":"copy"}: code

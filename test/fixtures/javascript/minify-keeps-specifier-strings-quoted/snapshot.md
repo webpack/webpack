@@ -132,7 +132,7 @@ const worker=new Worker(new URL("./worker.js",import.meta.url));const shared=new
 ## prints {"mode":"minify","compress":{},"ecma":2020,"module":true,"mangle":false}: code
 
 ```
-let worker=new Worker(new URL("./worker.js",import.meta.url)),shared=new SharedWorker(new URL("./shared.js",import.meta.url));navigator.serviceWorker.register(new URL("./service-worker.js",import.meta.url)),importScripts("./classic.js"),console.log(worker,shared,import("./lazy.js"),import.meta.resolve("./resolved.js"),require("./required.js"),require.resolve("./path.js"),`label`);export{reexported}from"./reexported.js";
+let worker=new Worker(new URL("./worker.js",import.meta.url)),shared=new SharedWorker(new URL("./shared.js",import.meta.url));navigator.serviceWorker.register(new URL("./service-worker.js",import.meta.url)),importScripts("./classic.js"),console.log(worker,shared,import("./lazy.js"),import.meta.resolve("./resolved.js"),require("./required.js"),require.resolve("./path.js"),"label");export{reexported}from"./reexported.js";
 ```
 
 ## prints {"mode":"copy"}: code

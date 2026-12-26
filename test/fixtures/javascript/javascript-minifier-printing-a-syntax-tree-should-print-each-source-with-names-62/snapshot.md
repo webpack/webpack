@@ -121,13 +121,13 @@ x = 1 + 2 in a;
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-!1 in obj,a+/x/ in b,"object"instanceof y,x=!1 in a,x=-1 in a,(a,/x/)in b,a?b:/c/ in d,/x/ in b,f(/x/)in b,x=3 in a;
+!1 in obj,a+/x/ in b,`object`instanceof y,x=!1 in a,x=-1 in a,(a,/x/)in b,a?b:/c/ in d,/x/ in b,f(/x/)in b,x=3 in a;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-!1 in obj,a+/x/ in b,"object"instanceof y,x=!1 in a,x=-1 in a,(a,/x/)in b,a?b:/c/ in d,/x/ in b,f(/x/)in b,x=3 in a;
+!1 in obj,a+/x/ in b,`object`instanceof y,x=!1 in a,x=-1 in a,(a,/x/)in b,a?b:/c/ in d,/x/ in b,f(/x/)in b,x=3 in a;
 ```
 
 ## prints {"mode":"copy"}: code

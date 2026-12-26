@@ -218,7 +218,7 @@ var held="text",other="2";var either=(first,second)=>!!(first?!0:second);var nei
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var held="text",other="2",either=(e,d)=>!!(e||d),neither=(e,d)=>!(e||!d),compared=(e,d)=>!!(e||d<3),ended=(e,d)=>!!(e<3||1);console.log(either(held,0),either(0,held),neither(0,held),compared(held,1),ended(held,1)),console.log(!!1,!!(held<3||1),!!(other<3&&0),!!(held||other<3),!!held,!!1,!!1===held),(held||other<3)&&console.log("same");
+var held="text",other="2",either=(e,d)=>!!(e||d),neither=(e,d)=>!e&&!!d,compared=(e,d)=>!!(e||d<3),ended=(e,d)=>!!(e<3||1);console.log(either(held,0),either(0,held),neither(0,held),compared(held,1),ended(held,1)),console.log(!!1,!!(held<3||1),!!(other<3&&0),!!(held||other<3),!!held,!!1,!!1===held),(held||other<3)&&console.log("same");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

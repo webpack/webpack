@@ -96,13 +96,13 @@ x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x=`string`,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x=`string`,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 
 ## prints {"mode":"copy"}: code
