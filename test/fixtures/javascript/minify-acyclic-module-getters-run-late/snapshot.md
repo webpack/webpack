@@ -120,7 +120,7 @@ var modules={1:function(module,exports,require){require.r(exports);require.d(exp
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-var modules={1:function(module,exports,require){require.r(exports),require.d(exports,{Metric:()=>Metric,Other:()=>Other});let counts=[1,2,3].map(count=>count*2),format=value=>"Revenue: "+value;function Metric(records){return format(records.length)+counts.join()}function Other(){return"Revenue"}}};
+var modules={1:function(module,exports,require){require.r(exports),require.d(exports,{Metric:()=>Metric,Other:()=>Other});let counts=[1,2,3].map(count=>count*2);function Metric(records){return(value=>"Revenue: "+value)(records.length)+counts.join()}function Other(){return"Revenue"}}};
 ```
 
 ## prints {"mode":"copy"}: code
