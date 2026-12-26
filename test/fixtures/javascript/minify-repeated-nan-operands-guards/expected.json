@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "1/0*void 0",
-    "presets": [
-      "default"
-    ],
-    "why": "The first pass inlines the call with a parameter named NaN. After that binding disappears, the next parse can print the global NaN instead of the non-finite arithmetic."
-  }
+	{
+		"relation": "second pass",
+		"contains": "0/0),console.log(2,3,0/0)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the first pass inlines the call with a parameter named `NaN`; with that binding gone, the next pass prints the global `NaN`"
+	}
 ]

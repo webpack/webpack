@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "for(;!a(\"a\",0);)break;for(;a(\"b\",1)&&!a(\"c\",0);)break;for(;a",
+		"contains": "e){return e=a(\"f\",2)}(1)),console.log(e.join());",
 		"presets": [
 			"default"
 		],

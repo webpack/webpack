@@ -181,7 +181,19 @@ function direct(prefix,left,right){return prefix||!(left&&right)}function commen
 ## prints {"mode":"minify","compress":{"inline":false,"reduce_funcs":false},"mangle":false,"ecma":2020,"format":{"comments":"all"}}: code
 
 ```
-function direct(prefix,left,right){return prefix||!left||!right}function commented(prefix,left,right,next){if(prefix||/* keep grouped negation */!(left&&right))if(next)console.log(`commented`)}function alternate(prefix,left,right,next){if(prefix||!left||!right)console.log(next?`yes`:`no`)}function opposite(prefix,left,right,next){return prefix&&!left&&!right||next}var object={};console.log(direct(object,!0,!0)===object,direct(!1,!0,!0)),commented(!1,!1,!0,!0),alternate(!1,!1,!0,!1),console.log(opposite(!0,!1,!1,`other`),opposite(!0,!0,!1,`other`));
+function direct(prefix,left,right){return prefix||!left||!right}function commented(prefix,left,right,next){if(prefix||/* keep grouped negation */!(left&&right))next&&console.log(`commented`)}function alternate(prefix,left,right,next){!prefix&&left&&right||console.log(next?`yes`:`no`)}function opposite(prefix,left,right,next){return prefix&&!left&&!right||next}var object={};console.log(direct(object,!0,!0)===object,direct(!1,!0,!0)),commented(!1,!1,!0,!0),alternate(!1,!1,!0,!1),console.log(opposite(!0,!1,!1,`other`),opposite(!0,!0,!1,`other`));
+```
+
+## prints {"mode":"minify","compress":{"inline":false,"reduce_funcs":false},"mangle":false,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
+
+```
+function direct(prefix,left,right){return prefix||!left||!right}function commented(prefix,left,right,next){if(prefix||/* keep grouped negation */!(left&&right))next&&console.log(`commented`)}function alternate(prefix,left,right,next){!prefix&&left&&right||console.log(next?`yes`:`no`)}function opposite(prefix,left,right,next){return prefix&&!left&&!right||next}var object={};console.log(direct(object,!0,!0)===object,direct(!1,!0,!0)),commented(!1,!1,!0,!0),alternate(!1,!1,!0,!1),console.log(opposite(!0,!1,!1,`other`),opposite(!0,!0,!1,`other`));
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
+
+```
+function direct(prefix,left,right){return prefix||!(left&&right)}function commented(prefix,left,right,next){if(prefix||/* keep grouped negation */!(left&&right)){if(next)console.log("commented")}}function alternate(prefix,left,right,next){if(prefix||!(left&&right)){if(next)console.log("yes");else console.log("no")}}function opposite(prefix,left,right,next){return prefix&&!(left||right)||next}var object={};console.log(direct(object,true,true)===object,direct(false,true,true));commented(false,false,true,true);alternate(false,false,true,false);console.log(opposite(true,false,false,"other"),opposite(true,true,false,"other"));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -209,16 +221,4 @@ commented(false, false, true, true);
 alternate(false, false, true, false);
 console.log(opposite(true, false, false, "other"), opposite(true, true, false, "other"));
 
-```
-
-## prints {"mode":"minify","compress":{"inline":false,"reduce_funcs":false},"mangle":false,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
-
-```
-function direct(prefix,left,right){return prefix||!left||!right}function commented(prefix,left,right,next){if(prefix||/* keep grouped negation */!(left&&right))if(next)console.log(`commented`)}function alternate(prefix,left,right,next){if(prefix||!left||!right)console.log(next?`yes`:`no`)}function opposite(prefix,left,right,next){return prefix&&!left&&!right||next}var object={};console.log(direct(object,!0,!0)===object,direct(!1,!0,!0)),commented(!1,!1,!0,!0),alternate(!1,!1,!0,!1),console.log(opposite(!0,!1,!1,`other`),opposite(!0,!0,!1,`other`));
-```
-
-## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020,"format":{"comments":"all","ecma":2020}}: code
-
-```
-function direct(prefix,left,right){return prefix||!(left&&right)}function commented(prefix,left,right,next){if(prefix||/* keep grouped negation */!(left&&right)){if(next)console.log("commented")}}function alternate(prefix,left,right,next){if(prefix||!(left&&right)){if(next)console.log("yes");else console.log("no")}}function opposite(prefix,left,right,next){return prefix&&!(left||right)||next}var object={};console.log(direct(object,true,true)===object,direct(false,true,true));commented(false,false,true,true);alternate(false,false,true,false);console.log(opposite(true,false,false,"other"),opposite(true,true,false,"other"));
 ```

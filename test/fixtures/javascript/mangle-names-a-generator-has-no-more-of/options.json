@@ -1,0 +1,53 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {
+			"nthIdentifier": {
+				"fixture": "oneName"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {
+			"nthIdentifier": {
+				"fixture": "reservedWord"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {
+			"nthIdentifier": {
+				"fixture": "threeNames"
+			}
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": false,
+		"mangle": {
+			"properties": {
+				"nthIdentifier": {
+					"fixture": "oneName"
+				},
+				"reserved": [
+					"z"
+				],
+				"regex": {
+					"regexp": "^zone$"
+				}
+			}
+		}
+	}
+]

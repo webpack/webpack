@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "for(;n<3;n++)break",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: a block-scoped function makes the break test known only after loop reduction. The second pass then removes the loop that breaks on its first iteration."
-  }
+	{
+		"relation": "second pass",
+		"contains": "function(n){return n<3,n}(0),function(){let n=0;n:for(let o=",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a block-scoped function makes the break test known only after loop reduction. The second pass then removes the loop that breaks on its first iteration."
+	}
 ]

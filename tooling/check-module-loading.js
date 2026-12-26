@@ -131,11 +131,13 @@ const LANGUAGE_SCENARIOS = {
 		);
 	},
 	"JavaScript syntax, minified without compression": async () => {
-		const { SourceProcessor, manglePlugin } = webpack().javascript.syntax;
+		const { SourceProcessor, compressionPlugin, manglePlugin } =
+			webpack().javascript.syntax;
 		new SourceProcessor()
-			.use(manglePlugin)
+			.use([compressionPlugin, manglePlugin])
 			.process("function add(first, second) { return first + second; }", {
 				mode: "minify",
+				compress: false,
 				mangle: { toplevel: true }
 			});
 	},
@@ -180,12 +182,17 @@ const LANGUAGE_SCENARIOS = {
 	"JSON minifier": minify("json/json-minify", "a.json", '{ "a": [1, 2] }')
 };
 
-// All a print compresses by: no print without the plugin may load it.
-const COMPRESSION = path.join(
-	"lib",
-	"javascript",
-	"syntax-compression-plugin.js"
-);
+// All a print compresses by, and the edits of the tree it makes: only a print
+// that compresses may load them.
+const COMPRESSION = [
+	"syntax-compression-plugin.js",
+	"syntax-tree-edits.js"
+].map((file) => path.join("lib", "javascript", file));
+
+// Every build loads this one early. Over 128 KB V8 keeps a source in its
+// large-object space, and the first full collection comes earlier.
+const TREE_CORE = path.join("lib", "javascript", "syntax-core.js");
+const LARGE_OBJECT_SIZE = 131072;
 
 /** @type {Record<string, () => Promise<void>>} */
 const SCENARIOS = {
@@ -365,7 +372,7 @@ const main = async () => {
 	const outsideLoads = new Map();
 	/** @type {string[]} */
 	const compilerLoads = [];
-	/** @type {string[]} */
+	/** @type {[string, string][]} by scenario, a file it may not load */
 	const compressionLoads = [];
 	for (const name of Object.keys(SCENARIOS)) {
 		const head = await measure(name, ROOT);
@@ -402,11 +409,10 @@ const main = async () => {
 		) {
 			compilerLoads.push(name);
 		}
-		if (
-			name.startsWith("JavaScript syntax") &&
-			head.webpack.includes(COMPRESSION)
-		) {
-			compressionLoads.push(name);
+		if (name.startsWith("JavaScript syntax") || name === "development build") {
+			for (const file of COMPRESSION) {
+				if (head.webpack.includes(file)) compressionLoads.push([name, file]);
+			}
 		}
 		for (const load of head.outsideLoads) {
 			const key = `${load.requester}\n${load.file}`;
@@ -418,6 +424,8 @@ const main = async () => {
 	const failures = [...outsideLoads.values()].filter(
 		(load) => load.reachesIndex
 	);
+	const coreSize = fs.statSync(path.join(ROOT, TREE_CORE)).size;
+	const coreTooLarge = coreSize > LARGE_OBJECT_SIZE;
 
 	const report = [
 		"## Module loading",
@@ -433,9 +441,14 @@ const main = async () => {
 				`🔴 **${name} loads \`lib/Compiler.js\`**: a language's syntax or minifier must not start webpack's compiler.\n`
 		),
 		...compressionLoads.map(
-			(name) =>
-				`🔴 **${name} loads \`lib/javascript/syntax-compression-plugin.js\`**: only a print that compresses may.\n`
+			([name, file]) =>
+				`🔴 **${name} loads \`${file}\`**: only a print that compresses may.\n`
 		),
+		...(coreTooLarge
+			? [
+					`🔴 **\`${TREE_CORE}\` has ${coreSize} bytes, over ${LARGE_OBJECT_SIZE}**: V8 keeps a longer source in its large-object space, so its first full collection comes earlier and repeated builds peak higher. Move what only a minifier needs out of it.\n`
+				]
+			: []),
 		...(changes.length > 0
 			? [
 					"<details><summary>Files behind the changes</summary>",
@@ -471,7 +484,8 @@ const main = async () => {
 	if (
 		(failures.length > 0 ||
 			compilerLoads.length > 0 ||
-			compressionLoads.length > 0) &&
+			compressionLoads.length > 0 ||
+			coreTooLarge) &&
 		!output
 	) {
 		process.exitCode = 1;

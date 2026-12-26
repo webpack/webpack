@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(function(){throw Error(\"effect\")})();var e=function(e){return e",
+		"contains": "!function(){throw Error(\"effect\")}();var e=function(e){retur",
 		"presets": [
 			"default"
 		],

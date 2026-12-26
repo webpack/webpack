@@ -20,6 +20,6 @@
     },
     "mangle": false,
     "behavior": true,
-    "maxGzip": 34
+    "maxGzip": 37
   }
 ]

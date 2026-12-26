@@ -55,5 +55,5 @@ function g(a,b){var r=a?b:1;return{k:r}.k*2}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function g(a,b){return{k:a?b:1}.k*2}
+function g(a,b){return(a?b:1)*2}
 ```

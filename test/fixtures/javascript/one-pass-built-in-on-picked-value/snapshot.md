@@ -149,13 +149,13 @@ console.log({text:"abc"}.text.slice(1),{count:42}.count.toString());console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("bc","42"),console.log("X","2.0");var log=[];console.log({text:"x",other:log.push(1)}.text.repeat(2)),console.log({get text(){return"y"}}.text.toUpperCase()),console.log("ab".repeat(50).length,log);
+console.log("bc","42");console.log("X","2.0");var log=[];console.log({text:"x",other:log.push(1)}.text.repeat(2)),console.log({get text(){return"y"}}.text.toUpperCase()),console.log("ab".repeat(50).length,log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log("bc","42"),console.log("X","2.0");var log=[];console.log({text:"x",other:log.push(1)}.text.repeat(2)),console.log({get text(){return"y"}}.text.toUpperCase()),console.log("ab".repeat(50).length,log);
+console.log("bc","42");console.log("X","2.0");var log=[];console.log({text:"x",other:log.push(1)}.text.repeat(2)),console.log({get text(){return"y"}}.text.toUpperCase()),console.log("ab".repeat(50).length,log);
 ```
 
 ## prints {"mode":"copy"}: code

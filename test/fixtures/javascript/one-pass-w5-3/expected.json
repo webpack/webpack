@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "e:{if(e)break e;return\"labeled\"}return\"rest\"}console.log(fun",
+		"contains": "if(!e)return\"labeled\";return\"rest\"}console.log(function(){fo",
 		"presets": [
 			"default"
 		],

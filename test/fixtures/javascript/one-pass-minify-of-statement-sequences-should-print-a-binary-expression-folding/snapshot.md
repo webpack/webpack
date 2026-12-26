@@ -146,17 +146,17 @@ var a=2;console.log(0x75bcd15/0,2/0,3/0*2,-1e300*1e10,1*"a","a"*2+1,a/(2/0),a- -
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=2;console.log(1/0,2/0,1/0,-1/0,NaN,NaN,a/(2/0),a- -2/0,-2/0,(2/0).toLocaleString(),1/0,a**(2/0),f()/0,a/(1/0),a- -1/0,-1/0,(1/0).toLocaleString(),a**(1/0));
+var a=2;console.log(1/0,2/0,1/0,-1/0,NaN,NaN,a/(2/0),a- -2/0,-1/0,(2/0).toLocaleString(),1/0,a**(2/0),f()/0,a/(1/0),a- -1/0,-1/0,(1/0).toLocaleString(),a**(1/0));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+console.log(1/0,2/0,1/0,-1/0,NaN,NaN,0,1/0,-1/0,(2/0).toLocaleString(),1/0,1/0,f()/0,0,1/0,-1/0,(1/0).toLocaleString(),1/0);
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 var a=2;console.log(123456789/0,2/0,3/0*2,-1e300*1e10,1*"a","a"*2+1,a/(2/0),a-(-2/0),-(2/0),(2/0).toLocaleString(),2**2e3,a**(2/0),f()/0,a/(3/0*2),a-(-3/0*2),-(3/0*2),(3/0*2).toLocaleString(),a**(3/0*2))
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
-
-```
-console.log(1/0,2/0,1/0,-1/0,NaN,NaN,0,1/0,-2/0,(2/0).toLocaleString(),1/0,1/0,f()/0,0,1/0,-1/0,(1/0).toLocaleString(),1/0);
 ```

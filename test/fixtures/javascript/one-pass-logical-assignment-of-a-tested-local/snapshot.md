@@ -254,13 +254,13 @@ var log=[];function make(name){log.push(name);return name}function missing(value
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2021}: code
 
 ```
-var log=[];function make(name){return log.push(name),name}function missing(value){value||=make(`missing`);return value}function present(value){value&&=value.inner;return value}function nullish(value){value??=make(`nullish`);return value}function inExpression(value){return log.push(value||=make(`expression`)),value}function operand(value,other){return value||make(other)||other}function tested(value){return value&&(value=make(`tested`))?value:`none`}function looped(count){for(var total,i=0;i<count;i++)total??=make(i);return total}console.log(missing(0),missing(`kept`),present({inner:1}),present(null),nullish(void 0),nullish(!1),inExpression(``),operand(0,`other`),tested(1),tested(0),looped(3),log);
+var log=[];function make(name){return log.push(name),name}function missing(value){return value||=make(`missing`),value}function present(value){return value&&=value.inner,value}function nullish(value){return value??=make(`nullish`),value}function inExpression(value){return log.push(value||=make(`expression`)),value}function operand(value,other){return value||make(other)||other}function tested(value){return value&&(value=make(`tested`))?value:`none`}function looped(count){for(var total,i=0;i<count;i++)total??=make(i);return total}console.log(missing(0),missing(`kept`),present({inner:1}),present(null),nullish(void 0),nullish(!1),inExpression(``),operand(0,`other`),tested(1),tested(0),looped(3),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2021}: code
 
 ```
-var log=[];function make(n){return log.push(n),n}function missing(n){n||=make(`missing`);return n}function present(n){n&&=n.inner;return n}function nullish(n){n??=make(`nullish`);return n}function inExpression(n){return log.push(n||=make(`expression`)),n}function operand(n,e){return n||make(e)||e}function tested(n){return n&&(n=make(`tested`))?n:`none`}function looped(n){for(var e,i=0;i<n;i++)e??=make(i);return e}console.log(missing(0),missing(`kept`),present({inner:1}),present(null),nullish(void 0),nullish(!1),inExpression(``),operand(0,`other`),tested(1),tested(0),looped(3),log);
+var log=[];function make(n){return log.push(n),n}function missing(n){return n||=make(`missing`),n}function present(n){return n&&=n.inner,n}function nullish(n){return n??=make(`nullish`),n}function inExpression(n){return log.push(n||=make(`expression`)),n}function operand(n,e){return n||make(e)||e}function tested(n){return n&&(n=make(`tested`))?n:`none`}function looped(n){for(var e,i=0;i<n;i++)e??=make(i);return e}console.log(missing(0),missing(`kept`),present({inner:1}),present(null),nullish(void 0),nullish(!1),inExpression(``),operand(0,`other`),tested(1),tested(0),looped(3),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

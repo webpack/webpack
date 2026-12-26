@@ -89,7 +89,7 @@ var events=[];function fail(){events.push("test");throw"boom"}try{if(fail(),fals
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-var events=[];function fail(){events.push(`test`);throw`boom`}try{if(fail(),0)var ignore}catch(e){events.push(e)}console.log(typeof ignore,events.join(`|`));
+var events=[];function fail(){events.push(`test`);throw`boom`}try{fail();var ignore}catch(e){events.push(e)}console.log(typeof ignore,events.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code

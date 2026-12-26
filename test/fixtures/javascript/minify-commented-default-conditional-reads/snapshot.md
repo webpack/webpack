@@ -125,13 +125,13 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(next,n),next=0){return first}report(`legal`,function(){return legal()}),report(`ordinary`,function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(/*! keep-default-test */next?n:n),next=0){return first}function ordinary(first=(next,n),next=0){return first}report(`legal`,function(){return legal()}),report(`ordinary`,function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all"}}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report(`legal`,function(){return legal()}),report(`ordinary`,function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(/*! keep-default-test */next?n:n),next=0){return first}function ordinary(first=(/* keep ordinary default */next?n:n),next=0){return first}report(`legal`,function(){return legal()}),report(`ordinary`,function(){return ordinary()});
 ```
 
 ## prints {"mode":"copy"}: code
@@ -159,13 +159,13 @@ report("ordinary", function () { return ordinary(); });
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(next,n),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(/*! keep-default-test */next?n:n),next=0){return first}function ordinary(first=(next,n),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":false}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(next,n),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(/*! keep-default-test */next?n:n),next=0){return first}function ordinary(first=(next,n),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":false}: code
@@ -177,13 +177,13 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
 
 ```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(()=>/*! keep-default-test */e?n:n)(),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(/*! keep-default-test */e?n:n),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":true}: code
 
 ```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(()=>/*! keep-default-test */e?n:n)(),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(/*! keep-default-test */e?n:n),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":true}: code
@@ -195,25 +195,25 @@ var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.nam
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}()}),report("ordinary",function(){return function(first=(next,2),next=0){return first}()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(/*! keep-default-test */next?2:2),next=0){return first}()}),report("ordinary",function(){return function(first=(next,2),next=0){return first}()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":false}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}()});report("ordinary",function(){return function(first=(next,2),next=0){return first}()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(/*! keep-default-test */next?2:2),next=0){return first}()});report("ordinary",function(){return function(first=(next,2),next=0){return first}()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
 
 ```
-function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(()=>/*! keep-default-test */r?2:2)(),r=0){return n}()}),n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
+function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(/*! keep-default-test */r?2:2),r=0){return n}()}),n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code
 
 ```
-function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(()=>/*! keep-default-test */r?2:2)(),r=0){return n}()});n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
+function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(/*! keep-default-test */r?2:2),r=0){return n}()});n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
@@ -588,11 +588,11 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(/*! keep-default-test */next?n:n),next=0){return first}function ordinary(first=(/* keep ordinary default */next?n:n),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}()}),report("ordinary",function(){return function(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(/*! keep-default-test */next?2:2),next=0){return first}()}),report("ordinary",function(){return function(first=(/* keep ordinary default */next?2:2),next=0){return first}()});
 ```

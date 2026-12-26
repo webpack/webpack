@@ -142,7 +142,7 @@ var seen=[];function make(object){seen.push("made");return object}for(var key in
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];for(var key in seen.push("made"),{a:1})seen.push(key);for(var item of(seen.push("listed"),[2]))seen.push(item);for(var name in(seen.push("picked"),{b:1})?{c:1}:{})seen.push(name);console.log(seen.join());
+var seen=[];for(var key in seen.push("made"),{a:1})seen.push(key);for(var item of(seen.push("listed"),[2]))seen.push(item);for(var name in seen.push("picked"),{c:1})seen.push(name);console.log(seen.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

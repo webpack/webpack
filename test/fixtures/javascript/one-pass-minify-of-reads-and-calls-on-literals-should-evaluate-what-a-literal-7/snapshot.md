@@ -92,7 +92,7 @@ function f(x){return`-${x}-a${x},1${x},${x+"b"}`}function g(x){return[`${x}`,Str
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x){return`-${x}-a${x},1${x},${x+"b"}`}function g(x){return[`${x}`,String(x)].join("")+"a"+[`${x}`,-`${x}`].join()}console.log(f(1),g(2));
+function f(x){return`-${x}-a${x},1${x},${x+"b"}`}function g(x){return[`${x}`,String(x)].join("")+"a"+`${x},${-`${x}`}`}console.log(f(1),g(2));
 ```
 
 ## prints {"mode":"copy"}: code

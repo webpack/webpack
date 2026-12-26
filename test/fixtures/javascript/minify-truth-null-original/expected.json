@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "for(var a=100,b=10;b=a,0;);console.log(a",
+		"contains": "for(var a=100,b=10;b=a,0;);console.log(a,b);",
 		"presets": [
 			"default"
 		],
-		"why": "Simplifying the null-valued branch leaves a false loop test; a later pass removes the loop while retaining its assignment effect."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

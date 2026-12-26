@@ -359,7 +359,7 @@ var log=[];function g(value){log.push(value);return value}function joined(a){swi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}function joined(a){switch(a){case 1:return g(1);case 2:return g(2);default:return g(0)}}function matched(a){switch(a){case 1:return g(3);case 2:default:return g(0);case 2:return g(4)}}function running(a){switch(a){case 1:return g(5);case 2:return g(0);case g(6):return g(7);default:return g(0)}}function moved(a){switch(a){case 1:g(8);break;default:g(9);break;case 3:g(10)}}function repeated(a){switch(a){case 1:g(11);break;case 2:default:g(12);break;case 2:g(13)}}function merged(a){switch(a){case 1:case 4:g(14);break;default:case 3:g(15)}}for(var a=0;a<5;a++)log.push(joined(a),matched(a),running(a)),moved(a),repeated(a),merged(a);console.log(log.join());
+var log=[];function g(value){return log.push(value),value}function joined(a){switch(a){case 1:return g(1);case 2:return g(2);default:return g(0)}}function matched(a){switch(a){case 1:return g(3);case 2:default:return g(0);case 2:return g(4)}}function running(a){switch(a){case 1:return g(5);case 2:return g(0);case g(6):return g(7);default:return g(0)}}function moved(a){switch(a){case 1:g(8);break;default:g(9);break;case 3:g(10)}}function repeated(a){switch(a){case 1:g(11);break;case 2:default:g(12);break;case 2:g(13)}}function merged(a){switch(a){case 1:case 4:g(14);break;default:g(15)}}for(var a=0;a<5;a++)log.push(joined(a),matched(a),running(a)),moved(a),repeated(a),merged(a);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

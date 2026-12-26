@@ -195,7 +195,7 @@ var log=[];function f4(a,b,c,k,x){if(a(),!b(x[0]/2+"'")?k():0,!c(x[0]/2+"'"))k()
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function f4(n,t,o,i,u){n(),!t(u[0]/2+"'")&&i(),o(u[0]/2+"'")||i()}f4(function(){},function(){return 0},function(){return 0},function(){log.push("k")},[4]);function*g5(n,t,o,i){if(n(),!t(yield/'x/)&&i(),!o(1))i()}var it=g5(function(){},function(){return 0},function(){return 0},function(){log.push("k")});it.next(),it.next(),console.log(log.join());
+var log=[];function f4(n,t,o,i,u){n(),t(u[0]/2+"'")||i(),o(u[0]/2+"'")||i()}f4(function(){},function(){return 0},function(){return 0},function(){log.push("k")},[4]);function*g5(n,t,o,i){n(),t(yield/'x/)||i(),o(1)||i()}var it=g5(function(){},function(){return 0},function(){return 0},function(){log.push("k")});it.next(),it.next(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

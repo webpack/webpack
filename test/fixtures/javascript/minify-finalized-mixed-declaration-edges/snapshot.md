@@ -182,14 +182,16 @@ console.checkMixedEdges=function(read){console.log("before");var kept=read();con
 1:124 console.log( <- 6:1 console
 1:136 "between"), <- 6:13
 1:147 console.log( <- 7:15 console
-1:159 "let-head");let  <- 7:27
+1:159 "let-head"); <- 7:27
+1:171 let  <- 7:1
 1:175 held= <- 8:2 held
 1:180 read(); <- 8:9 read
 1:187 console.log( <- 9:1 console
 1:199 held, <- 9:13 held
 1:204 held)}, <- 9:19 held
 1:211 console.checkMixedEdges( <- 11:0 console
-1:235 function(){return  <- 11:24
+1:235 function(){ <- 11:24
+1:246 return  <- 13:1
 1:253 console.log( <- 12:1 console
 1:265 "read"), <- 12:13
 1:273 7}), <- 13:8

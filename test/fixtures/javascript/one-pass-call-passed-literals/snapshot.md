@@ -198,7 +198,7 @@ function compare(){return[!1,!0]}function add(){return[2,3,6,12,"hi!","1!"]}func
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log(function(){return[!1,!0]}(),function(){return[2,3,6,12,"hi!","1!"]}(),5,[6,3,[2,1]]);
+console.log([!1,!0],[2,3,6,12,"hi!","1!"],5,[6,3,[2,1]]);
 ```
 
 ## prints {"mode":"copy"}: code

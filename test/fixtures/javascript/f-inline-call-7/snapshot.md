@@ -158,7 +158,7 @@ function a(c){if(c){y();return}!function(){x();if(b)d()}()}function b2(c){functi
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(c){if(c)y();else{x();if(b)d()}}function b2(c){if(c)y();else{x();if(b)d()}}function e(c){if(!c){x();if(b)d()}}function f(c){if(c){y();return}x();if(b)d()}
+function a(c){c?y():(x(),b&&d())}function b2(c){c?y():(x(),b&&d())}function e(c){if(!c)x(),b&&d()}function f(c){if(c){y();return}x(),b&&d()}
 ```
 
 ## prints {"mode":"copy"}: code

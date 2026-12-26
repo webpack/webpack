@@ -153,7 +153,7 @@ v=a===1||a===null||a===void 0;v=a!==1&&a!==null&&a!==undefined;v=(b=f())===null|
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-v=a===1||a==null,v=a!==1&&a!=null,v=(b=f())==null,v=(b=f())!=null&&b!==1,v=c===1||(b=f())==null,v=b===null||(b=f())===void 0,v=(b=f())===null||b===null,v=a!==1&&a!==null&&a!==void 0;
+v=a===1||a==null,v=a!==1&&a!=null,v=(b=f())==null,v=(b=f())!=null&&b!==1,v=c===1||(b=f())==null,v=b===null||(b=f())===void 0,v=(b=f())===null||b===null,v=a!==1&&a!=null;
 ```
 
 ## prints {"mode":"copy"}: code

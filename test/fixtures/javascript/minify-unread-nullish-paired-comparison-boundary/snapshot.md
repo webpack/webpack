@@ -93,7 +93,7 @@ var seen=[];function check(value){var a;(a=value)!==null&&a!==void 0||seen.push(
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var seen=[];function check(value){var a;(a=value)!=null||seen.push(`fallback`),seen.push(a===value)}check(null),check(void 0),check(0),console.log(JSON.stringify(seen));
+var seen=[];function check(value){var a;(a=value)??seen.push(`fallback`),seen.push(a===value)}check(null),check(void 0),check(0),console.log(JSON.stringify(seen));
 ```
 
 ## prints {"mode":"copy"}: code

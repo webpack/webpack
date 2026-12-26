@@ -44,13 +44,13 @@ function f(){a();(function(){})().x();return b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){a();(void 0).x();return b}
+function f(){return a(),(void 0).x(),b}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-function f(){a();(void 0).x();return b}
+function f(){return a(),(void 0).x(),b}
 ```
 
 ## prints {"mode":"copy"}: code

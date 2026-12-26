@@ -98,7 +98,7 @@ function f(o,t,k){var v,d;if(o.d){d=Object.getOwnPropertyDescriptor(t,k);v=d&&d.
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-function f(e,t,o){var r,a;return r=e.d?(a=Object.getOwnPropertyDescriptor(t,o))&&a.value:t[o],r}console.log(f({d:1},{a:1},"a"),f({},{a:2},"a"));
+function f(e,t,o){var r,a;return r=e.d?(a=Object.getOwnPropertyDescriptor(t,o))&&a.value:t[o]}console.log(f({d:1},{a:1},"a"),f({},{a:2},"a"));
 ```
 
 ## prints {"mode":"copy"}: code

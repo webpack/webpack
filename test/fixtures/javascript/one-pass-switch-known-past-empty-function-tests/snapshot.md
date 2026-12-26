@@ -166,7 +166,7 @@ var seen=[];function empty(){}console.log("declared",void 0),console.log("matche
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[],x,y;function empty(){}function note(value){return seen.push(value),value}switch(1){case empty():case empty():}console.log("declared",x);console.log("matched",y),empty(note("runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
+var seen=[],x,y;function empty(){}function note(value){return seen.push(value),value}switch(1){case empty():case empty():}console.log("declared",x),console.log("matched",y),empty(note("runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
 ```
 
 ## prints {"mode":"copy"}: code

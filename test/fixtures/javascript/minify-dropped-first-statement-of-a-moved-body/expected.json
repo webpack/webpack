@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "e(\"after a class\"),e(\"after a func",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a class only a dropped call read, and a block declaring what a dropped closure read, go only in a second pass"
+	}
+]

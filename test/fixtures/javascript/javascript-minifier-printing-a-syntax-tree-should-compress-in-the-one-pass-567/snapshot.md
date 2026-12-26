@@ -57,7 +57,7 @@ f(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-g(),h(),g(),h(),g();
+g(),h();g(),h();g();
 ```
 
 ## prints {"mode":"copy"}: code

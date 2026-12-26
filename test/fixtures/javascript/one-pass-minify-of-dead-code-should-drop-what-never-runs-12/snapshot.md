@@ -43,7 +43,7 @@ switch(foo){case"bar":break;bar();default:other()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-foo==="bar"||other();
+foo!=="bar"&&other();
 ```
 
 ## prints {"mode":"copy"}: code

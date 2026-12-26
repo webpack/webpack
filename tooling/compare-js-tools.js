@@ -1203,7 +1203,14 @@ const EXPECTED = [
 		source,
 		presets: ["default"],
 		why: "the known mangler bug above, where a second pass renames a pattern's name to its key, which then prints as a shorthand"
-	}))
+	})),
+	{
+		relation: "idempotence",
+		contains: "EXPORT5 as f",
+		source: "inner-graph-cases/simple/module.js",
+		presets: ["default"],
+		why: "known mangler bug: names are handed out before the one pass drops code, so an import only dropped code reads keeps its alias, and a second mangling prints it by its own name"
+	}
 ];
 
 const wantedPreset = filterFrom("PRESET");

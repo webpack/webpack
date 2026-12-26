@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "behavior",
+		"contains": "1\n      -> 0",
+		"presets": [
+			"default"
+		],
+		"why": "the default `pureConversions` policy drops arithmetic nobody reads, whose `valueOf` does not run then"
+	},
+	{
 		"relation": "second pass",
-		"contains": ",n={valueOf:function(){return e++,1}};(2|n)*0;console.log(e)",
+		"contains": ",n={valueOf:function(){return e++,1}};console.log(e);",
 		"presets": [
 			"default"
 		],

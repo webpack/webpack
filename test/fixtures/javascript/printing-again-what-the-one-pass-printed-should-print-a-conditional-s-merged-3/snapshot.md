@@ -48,14 +48,14 @@ function f(e, t, g) {
 function f(e,t,g){x=new(e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(e,t,g){x=new(g(e?"aaaa":"bbbb",e,t,1))}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(e,t,g){x=new (e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(e,t,g){x=new(e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
 ```

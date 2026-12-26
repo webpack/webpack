@@ -150,13 +150,13 @@ var value=2;function run(){if(value=0){if({}??0)return 0}else{var unused=console
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"ecma":2021}: code
 
 ```
-var value=2;function run(){if(value=0){if({})return 0}else console.log(`else`)}run(),console.log(value);function caught(input){try{throw input}catch(error){if(error)console.log(`caught`,error);else if(value=0)return 0}}caught(1),caught(0);function assigned(input){input||=3;return input}console.log(assigned(0),assigned(2));
+var value=2;function run(){if(value=0){if({})return 0}else console.log(`else`)}run(),console.log(value);function caught(input){try{throw input}catch(error){if(error)console.log(`caught`,error);else if(value=0)return 0}}caught(1),caught(0);function assigned(input){return input||=3,input}console.log(assigned(0),assigned(2));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":true,"toplevel":true,"ecma":2024}: code
 
 ```
-var o=2;!function(){if(o=0){if({})return}else console.log(`else`)}(),console.log(o);function e(e){try{throw e}catch(e){if(e)console.log(`caught`,e);else if(o=0)return 0}}e(1),e(0);function n(o){o||=3;return o}console.log(n(0),n(2));
+var o=2;!function(){if(o=0){if({})return}else console.log(`else`)}(),console.log(o);function e(e){try{throw e}catch(e){if(e)console.log(`caught`,e);else if(o=0)return 0}}e(1),e(0);function n(o){return o||=3,o}console.log(n(0),n(2));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"ecma":2026,"format":{"semicolons":false}}: code
@@ -166,8 +166,7 @@ var value=2
 function run(){if(value=0){if({})return 0}else console.log("else")}run(),console.log(value)
 function caught(e){try{throw e}catch(e){if(e)console.log("caught",e)
 else if(value=0)return 0}}caught(1),caught(0)
-function assigned(e){e||=3
-return e}console.log(assigned(0),assigned(2))
+function assigned(e){return e||=3,e}console.log(assigned(0),assigned(2))
 
 ```
 

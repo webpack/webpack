@@ -158,7 +158,7 @@ var parseVersion=function(str){var split=function(value){return value.split(".")
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true}: code
 
 ```
-var parseVersion=function(i){var t=function(i){return i.split(".").map(function(i){return+i==i?+i:i})},e=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(i),r=e[1]?t(e[1]):[];if(e[2])r.length++,r.push.apply(r,t(e[2]));if(e[3])r.push([]),r.push.apply(r,t(e[3]));return r};console.log(JSON.stringify(parseVersion("1.2.3-alpha.1+build.2")));
+var parseVersion=function(i){var t=function(i){return i.split(".").map(function(i){return+i==i?+i:i})},e=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(i),r=e[1]?t(e[1]):[];if(e[2])r.length++,r.push.apply(r,t(e[2]));return e[3]&&(r.push([]),r.push.apply(r,t(e[3]))),r};console.log(JSON.stringify(parseVersion("1.2.3-alpha.1+build.2")));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -54,7 +54,7 @@ var o={p:function(){return{a:1}}};console.log(o.p().a);
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
 
 ```
-/*! keep-declaration */console.log({a:1}.a);
+/*! keep-declaration */console.log(1);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"noComment"}}}: code
@@ -66,7 +66,7 @@ console.log(1);
 ## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
 
 ```
-/*! keep-declaration */console.log({a:1}.a);
+/*! keep-declaration */console.log(1);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"noComment"}}}: code

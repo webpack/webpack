@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "push(\"run\"),",
+		"presets": [
+			"default"
+		],
+		"why": "The call is read once its function's own name and parameter are gone, which a second parse alone sees."
+	}
+]

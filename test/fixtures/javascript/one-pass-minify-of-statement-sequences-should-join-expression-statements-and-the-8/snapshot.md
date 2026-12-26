@@ -52,13 +52,13 @@ function f(){(function(){var y=g();h(y,y)})();return k}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var n=g();h(n,n);return k}
+function f(){var n=g();return h(n,n),k}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-function f(){var n=g();h(n,n);return k}
+function f(){var n=g();return h(n,n),k}
 ```
 
 ## prints {"mode":"copy"}: code

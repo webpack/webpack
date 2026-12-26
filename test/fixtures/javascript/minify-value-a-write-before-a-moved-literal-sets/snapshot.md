@@ -177,7 +177,7 @@ var log=[];function note(e){return log.push(JSON.stringify(e)),e}function update
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function note(value){return log.push(JSON.stringify(value)),value}!function(value){var held={value:value};note("updated"),value++,note([held,1])}(1),function(value){let held={value:value};[(value=5,note({held:held})),value]}(2),function(value){var held=value.key;value.key="after",note([held,1]),value.key}({key:"before"}),console.log(log.join());
+var log=[];function note(value){return log.push(JSON.stringify(value)),value}!function(value){var held={value:value};note("updated"),value++,note([held,1])}(1),function(value){let held={value:value};value=5,note({held:held})}(2),function(value){var held=value.key;value.key="after",note([held,1]),value.key}({key:"before"}),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

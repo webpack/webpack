@@ -1,8 +1,0 @@
-[
-	{
-		"relation": "second pass",
-		"contains": ";(function(){}).prototype.qualified=14;",
-		"presets": ["default"],
-		"why": "The moved constructor keeps the parentheses its statement position required; another pass joins the preceding expression and removes them."
-	}
-]

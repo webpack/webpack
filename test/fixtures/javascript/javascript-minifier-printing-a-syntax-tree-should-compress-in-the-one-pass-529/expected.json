@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(b||c),a=!(b&&c),a=!(b||!c.d),a=!((b,c)||!d),a=!(--b||!c),x=",
+		"contains": "(b||!c),a=!(b&&!c),a=!(!b||c),a=!(!b&&c)",
 		"presets": [
 			"default"
 		],

@@ -67,7 +67,7 @@ var events=[];if(events.push("test"),false){if(unknown())var ignore=(events.push
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-var events=[];if(events.push(`test`),0)var ignore;console.log(typeof ignore,events.join(`|`));
+var events=[],ignore;events.push(`test`);console.log(typeof ignore,events.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -80,17 +80,17 @@ var events=[];if((events.push("test"),false)){if(unknown())var ignore=(events.pu
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-var events=[];if(events.push("test"),0)var ignore;console.log(typeof ignore,events.join("|"));
+var events=[],ignore;events.push("test"),console.log(typeof ignore,events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
-var events=[];if(events.push("test"),0)var ignore;console.log("undefined",events.join("|"));
+var events=[];events.push("test"),console.log("undefined",events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var e=[];if(e.push("test"),0)var n;console.log("undefined",e.join("|"));
+var e=[],n;e.push("test"),console.log("undefined",e.join("|"));
 ```

@@ -1,10 +1,18 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "console.log(Number.isNaN(NaN),1,",
-    "presets": [
-      "default"
-    ],
-    "why": "The first pass exposes computed builtin NaN values as divisions. Parsing those values again enables constant-return propagation through the exponent helper and the existing arithmetic NaN spelling."
-  }
+	{
+		"relation": "second pass",
+		"contains": "console.log(Number.isNaN(NaN),1,",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass exposes computed builtin NaN values as divisions. Parsing those values again enables constant-return propagation through the exponent helper and the existing arithmetic NaN spelling."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	}
 ]

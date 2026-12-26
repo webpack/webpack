@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){return typeof f+\",function\"}()),n.push(function()",
+		"contains": "function(){{function n(){}}return typeof f+typeof f}()),n.pu",
 		"presets": [
 			"default"
 		],

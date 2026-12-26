@@ -64,7 +64,7 @@ x=y?"a$".concat("{b}",z):0;x=y?"\0".concat(1,z):0;x=y?"a$".concat("","{b}",z):0;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2020}: code
 
 ```
-x=y?`a$`.concat(`{b}`,z):0,x=y?`\0`.concat(1,z):0,x=y?`a$`.concat(``,`{b}`,z):0;
+x=y?`a\${b}${z}`:0,x=y?`\x001${z}`:0,x=y?`a\${b}${z}`:0;
 ```
 
 ## prints {"mode":"copy"}: code

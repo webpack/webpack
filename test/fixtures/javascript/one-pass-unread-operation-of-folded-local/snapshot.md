@@ -229,7 +229,7 @@ var log=[];function use(value){log.push(value)}function joined(){use(11)}functio
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2,"pure_conversions":false},"mangle":true}: code
 
 ```
-var log=[];function use(e){log.push(e)}use(11);use(11);use("call"),use(2),function(e){10+e,use(11)}({valueOf:()=>(log.push("valueOf"),1)}),"a"in{a:1},use("ab"),console.log(log);
+var log=[];function use(e){log.push(e)}use(11),use(11),use("call"),use(2),function(e){10+e,use(11)}({valueOf:()=>(log.push("valueOf"),1)}),use("ab"),console.log(log);
 ```
 
 ## prints {"mode":"copy"}: code

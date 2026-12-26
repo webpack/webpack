@@ -222,10 +222,8 @@ it(`[${VARIANT}] keeps the side effects of a target re-exported only unused`, ()
 it(`[${VARIANT}] drops a side-effect-free target re-exported only unused`, () => {
 	expect(keptWithConfig).toBe("kept");
 	const source = fs.readFileSync(__filename, "utf-8");
-	// joined in a call: a minimizer folds a constant `join` into one literal
-	const join = (...parts) => parts.join("_");
-	const marker = join("SIDE_EFFECT_FREE", "MARKER");
-	expect(source.includes(marker)).toBe(!TREE_SHAKES);
+	// a pattern that never matches its own text, which this bundle holds too
+	expect(/SIDE_EFFECT_FREE[_]MARKER/.test(source)).toBe(!TREE_SHAKES);
 });
 
 it(`[${VARIANT}] re-exports a side-effect-free target read only through re-exports`, () => {

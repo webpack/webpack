@@ -65,5 +65,5 @@ console.log((()=>{return[{value:1}][0]})().value,(()=>{return[{value:1}][0].miss
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-console.log({value:1}.value,{value:1}.missing);
+console.log(1,void 0);
 ```

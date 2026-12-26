@@ -90,7 +90,7 @@ if(x){if(true){b();c()}}else d();if(x){if(false){b()}else{c();e()}}else d();whil
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(x){b(),c()}else d();if(x){c(),e()}else d();for(;x;){b(),c()}
+for(x?(b(),c()):d(),x?(c(),e()):d();x;)b(),c();
 ```
 
 ## prints {"mode":"copy"}: code

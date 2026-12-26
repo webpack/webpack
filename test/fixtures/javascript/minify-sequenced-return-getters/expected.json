@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "?c=b:0,c)}console.log(n(),e.join(\",\")),t=!1,e.length=0,console.log(n()",
-    "presets": [
-      "default"
-    ],
-    "why": "Joining the guarded assignment and final return introduces a conditional expression whose discarded false arm becomes a logical AND on another parse. That spelling grows one byte while preserving both global reads and getter order."
-  }
+	{
+		"relation": "second pass",
+		"contains": "?c=b:0,c)}console.log(n(),e.join(\",\")),t",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
 ]

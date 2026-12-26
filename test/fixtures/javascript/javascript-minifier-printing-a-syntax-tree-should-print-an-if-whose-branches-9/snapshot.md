@@ -50,7 +50,7 @@ function f(y){var n=0;if(n++,y)g();else g();return n}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(y){var n=0;return n++,y,g(),n}
+function f(y){var n=0;return n++,g(),n}
 ```
 
 ## prints {"mode":"copy"}: code

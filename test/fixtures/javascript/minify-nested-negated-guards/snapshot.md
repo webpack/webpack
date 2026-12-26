@@ -128,10 +128,8 @@ function visit(first,second,third,effect){first()||second()||third()||effect()}f
 1:21 second, <- 1:22 second
 1:28 third, <- 1:30 third
 1:34 effect){ <- 1:37 effect
-1:42 first() <- 2:6 first
-1:49 || <- 2:15
-1:51 second() <- 2:20 second
-1:59 || <- 2:30
+1:42 first()|| <- 2:6 first
+1:51 second()|| <- 2:20 second
 1:61 third()|| <- 2:35 third
 1:70 effect()} <- 2:44 effect
 1:79 for( <- 4:0

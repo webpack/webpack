@@ -210,7 +210,7 @@ var log=[];function run(w,a,b){(function(){if(!w)return;log.push("call")})();(fu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(w,a,b){return w&&log.push("call"),w.x&&(log.push("member"),log.push("sequence")),a+b&&log.push("sum"),!(a||b)||log.push("grouped"),w&&log.push(a?"a":"b"),w&&(a=a||b),a}log.push(run({x:1},0,1),run(0,1,0),run({},0,0)),console.log(log.join());
+var log=[];function run(w,a,b){return w&&log.push("call"),w.x&&(log.push("member"),log.push("sequence")),a+b&&log.push("sum"),!a&&!b||log.push("grouped"),w&&log.push(a?"a":"b"),w&&(a=a||b),a}log.push(run({x:1},0,1),run(0,1,0),run({},0,0)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

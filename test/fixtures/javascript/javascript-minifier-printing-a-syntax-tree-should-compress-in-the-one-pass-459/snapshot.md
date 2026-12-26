@@ -39,7 +39,7 @@ function f(){switch(g()){case 2:debugger}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(g()===2){}}
+function f(){g()}
 ```
 
 ## prints {"mode":"copy"}: code

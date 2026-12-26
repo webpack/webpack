@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",
-		"contains": "in/'x/)&&",
-		"presets": ["default"],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"contains": "n(),\"q\"in/'x/,o(),i(\"q\"in/'x/)||o()",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: the function passed is called with an argument twice, each call folding only once a second pass reads it where it is called"
 	}
 ]

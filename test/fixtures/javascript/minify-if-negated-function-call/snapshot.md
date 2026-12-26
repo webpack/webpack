@@ -64,7 +64,7 @@ if(console.log("outer")===undefined){console.log("before");if(!function(){consol
 ## prints {"mode":"minify","compress":{"conditionals":false,"evaluate":false,"negate_iife":false,"reduce_vars":true,"sequences":false,"side_effects":false},"mangle":false}: code
 
 ```
-if(console.log("outer")===void 0){console.log("before");if(!function(){console.log("test")}())console.log("after")}
+if(console.log("outer")===void 0)console.log("before"),function(){console.log("test")}()||console.log("after");
 ```
 
 ## prints {"mode":"copy"}: code

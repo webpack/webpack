@@ -130,19 +130,19 @@ var counter={value:0};function run(label){console.log(label);return label}functi
 ## prints {"mode":"minify","compress":{"builtinsEcma":2020},"mangle":false}: code
 
 ```
-var counter={value:0};function run(label){return console.log(label),label}function pick(value){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),void run("inner"),4}console.log(pick(1),member(),zero(),called());
+var counter={value:0};function run(label){return console.log(label),label}function pick(value){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),run("inner"),4}console.log(pick(1),member(),zero(),called());
 ```
 
 ## prints {"mode":"minify","compress":{"builtinsEcma":2020}}: code
 
 ```
-var counter={value:0};function run(e){return console.log(e),e}function pick(e){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),void run("inner"),4}console.log(pick(1),member(),zero(),called());
+var counter={value:0};function run(e){return console.log(e),e}function pick(e){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),run("inner"),4}console.log(pick(1),member(),zero(),called());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-var counter={value:0};function run(label){return console.log(label),label}function pick(value){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),void run("inner"),4}console.log(pick(1),member(),zero(),called());
+var counter={value:0};function run(label){return console.log(label),label}function pick(value){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),run("inner"),4}console.log(pick(1),member(),zero(),called());
 ```
 
 ## prints {"mode":"copy"}: code

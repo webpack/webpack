@@ -249,19 +249,19 @@ console.log(function(a,b){a+=b;return a}(1,2),function(a){return a+=2}(1),functi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(3,3,"yx",-1,function(a,b){return a*=b}(2)),console.log(function(a){return a+=1,arguments[0]}(1),function(a){return a+=1,a+a}(1),function(a){return a+=1}({valueOf:function(){return 5}}),function f(a,n){return a+=1,n?f(5,0)+a:a}(1,1)),console.log(function(a){for(var i=0;i<2;i++)a+=1;return a}(1));
+console.log(3,3,"yx",-1,function(a,b){return a*b}(2)),console.log(function(a){return a+=1,arguments[0]}(1),function(a){return a+=1,a+a}(1),function(a){return a+1}({valueOf:function(){return 5}}),function f(a,n){return a+=1,n?f(5,0)+a:a}(1,1)),console.log(function(a){for(var i=0;i<2;i++)a+=1;return a}(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function loop(a){for(var i=0;i<2;i++)a+=1;return a}console.log(3,3,"yx",-1,function(a,b){return a*=b}(2)),console.log(function(a){return a+=1,arguments[0]}(1),function(a){return a+=1,a+a}(1),function(a){return a+=1}({valueOf:function(){return 5}}),function f(a,n){return a+=1,n?f(5,0)+a:a}(1,1)),console.log(loop(1));
+function loop(a){for(var i=0;i<2;i++)a+=1;return a}console.log(3,3,"yx",-1,function(a,b){return a*b}(2)),console.log(function(a){return a+=1,arguments[0]}(1),function(a){return a+=1,a+a}(1),function(a){return a+1}({valueOf:function(){return 5}}),function f(a,n){return a+=1,n?f(5,0)+a:a}(1,1)),console.log(loop(1));
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fargs":false},"mangle":false}: code
 
 ```
-function loop(a){for(var i=0;i<2;i++)a+=1;return a}console.log(3,3,"yx",-1,function(a,b){return a*=b}(2)),console.log(function(a){return a+=1,arguments[0]}(1),function(a){return a+=1,a+a}(1),function(a){return a+=1}({valueOf:function(){return 5}}),function f(a,n){return a+=1,n?f(5,0)+a:a}(1,1)),console.log(loop(1));
+function loop(a){for(var i=0;i<2;i++)a+=1;return a}console.log(3,3,"yx",-1,function(a,b){return a*b}(2)),console.log(function(a){return a+=1,arguments[0]}(1),function(a){return a+=1,a+a}(1),function(a){return a+1}({valueOf:function(){return 5}}),function f(a,n){return a+=1,n?f(5,0)+a:a}(1,1)),console.log(loop(1));
 ```
 
 ## prints {"mode":"copy"}: code

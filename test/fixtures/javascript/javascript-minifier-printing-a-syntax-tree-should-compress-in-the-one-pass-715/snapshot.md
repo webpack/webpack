@@ -81,7 +81,7 @@ function f(n){switch(n){case 1:switch(a()){case 2:break;default:e()}break;defaul
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function f(c){if(c===1){a()===2||e()}else e()}({a:1})[k()]===1?x():y();
+function f(c){c===1?a()!==2&&e():e()}({a:1})[k()]===1?x():y();
 ```
 
 ## prints {"mode":"copy"}: code

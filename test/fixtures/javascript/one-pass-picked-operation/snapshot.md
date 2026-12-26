@@ -130,13 +130,13 @@ var flag=Math.random()<2;var count=0;console.log({key:"FAIL",key:flag?"PASS":"FA
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var flag=Math.random()<2,count=0;console.log(flag?"PASS":"FAIL"),console.log([flag||"no"],count+=2),console.log({key:flag?1:2}.key+1,count++,count);function read(){return flag&&"yes"}console.log(read(),read());
+var flag=Math.random()<2,count=0;console.log(flag?"PASS":"FAIL"),console.log([flag||"no"],count+=2),console.log(!flag+1+1,count++,count);function read(){return flag&&"yes"}console.log(read(),read());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var flag=Math.random()<2,count=0;console.log(flag?"PASS":"FAIL"),console.log([flag||"no"],count+=2),console.log({key:flag?1:2}.key+1,count++,count);function read(){return flag&&"yes"}console.log(read(),read());
+var flag=Math.random()<2,count=0;console.log(flag?"PASS":"FAIL"),console.log([flag||"no"],count+=2),console.log(!flag+1+1,count++,count);function read(){return flag&&"yes"}console.log(read(),read());
 ```
 
 ## prints {"mode":"copy"}: code

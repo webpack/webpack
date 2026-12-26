@@ -54,7 +54,7 @@ function f() {
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-a,c||0;function f(){c}
+a,c;function f(){c}
 ```
 
 ## prints {"mode":"copy"}: code

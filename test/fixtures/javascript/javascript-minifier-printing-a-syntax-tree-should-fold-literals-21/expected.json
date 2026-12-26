@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "\"\"+(b+\"c\")+d,x=\"a\"+b+\"c\"+d;",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: the joins of ifs are edits made before the print, and this shape only shows once other folds have printed, so a second pass joins or folds it"
+	}
+]

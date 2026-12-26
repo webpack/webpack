@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "for(;n<2;n++)break",
-    "presets": [
-      "default"
-    ],
-    "why": "The default preset removes the now-unused block function after the test folds; a later loop analysis sees the unconditional break."
-  }
+	{
+		"relation": "second pass",
+		"contains": "let n=0;n<2,console.log(n);",
+		"presets": [
+			"default"
+		],
+		"why": "The default preset removes the now-unused block function after the test folds; a later loop analysis sees the unconditional break."
+	}
 ]

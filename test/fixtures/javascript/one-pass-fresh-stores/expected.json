@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var r={};({}).__proto__=r;console.log(\"object\");",
+		"contains": "var r={};({}).__proto__=r,console.log(\"object\");",
 		"presets": [
 			"default"
 		],

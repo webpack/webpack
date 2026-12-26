@@ -51,9 +51,9 @@ const a=(console.log("a"),2);const b=a+3;console.log(a,b);
 
 ```
 //! A
-const a=(/*! INNER */console.log("a"),2);
+const a=(/*! INNER */console.log("a"),2),
 //! B
-const b=5;//! AFTER
+b=5;//! AFTER
 console.log(2,5);
 ```
 
@@ -72,9 +72,9 @@ console.log(a, b);
 
 ```
 //! A
-const a=(/*! INNER */console.log("a"),2);
+const a=(/*! INNER */console.log("a"),2),
 //! B
-const b=5;//! AFTER
+b=5;//! AFTER
 console.log(2,5);
 ```
 
@@ -82,9 +82,9 @@ console.log(2,5);
 
 ```
 //! A
-const a=(/*! INNER */console.log("a"),2);
+const a=(/*! INNER */console.log("a"),2),
 //! B
-const b=5;//! AFTER
+b=5;//! AFTER
 console.log(2,5);
 ```
 

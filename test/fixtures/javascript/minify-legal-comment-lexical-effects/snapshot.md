@@ -85,11 +85,11 @@ console.log(events.join(","), a, b, c);
 ```
 "use strict";var events=[];
 //! A
-const a=(events.push("a"),2);
+const a=(events.push("a"),2),
 //! B
-const b=(events.push("b"),5);
+b=(events.push("b"),5),
 //! C
-const c=(events.push("c"),9);console.log(events.join(","),2,5,9);
+c=(events.push("c"),9);console.log(events.join(","),2,5,9);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -112,11 +112,11 @@ console.log(events.join(","), a, b, c);
 ```
 "use strict";var events=[];
 //! A
-const a=(events.push("a"),2);
+const a=(events.push("a"),2),
 //! B
-const b=(events.push("b"),5);
+b=(events.push("b"),5),
 //! C
-const c=(events.push("c"),9);console.log(events.join(","),2,5,9);
+c=(events.push("c"),9);console.log(events.join(","),2,5,9);
 ```
 
 ## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code

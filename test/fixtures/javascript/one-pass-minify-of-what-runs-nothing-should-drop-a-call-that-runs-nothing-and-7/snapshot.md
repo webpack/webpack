@@ -44,7 +44,7 @@ function f(){return function(x){return 1}(g())?c:d}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){return function(){return 1}(g())?c:d}
+function f(){return g(),c}
 ```
 
 ## prints {"mode":"copy"}: code

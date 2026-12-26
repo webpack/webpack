@@ -50,19 +50,19 @@ new(/*a*/ /*b*/(function(){})())
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-new(function(){}());
+new(void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-new(function(){}());
+new(void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-new(function(){}());
+new(void 0);
 ```
 
 ## prints {"mode":"copy"}: code

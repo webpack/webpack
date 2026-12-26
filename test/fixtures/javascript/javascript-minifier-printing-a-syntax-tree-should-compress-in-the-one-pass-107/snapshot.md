@@ -72,7 +72,7 @@ function f(a,b){if(a)return b,1;return 2}function g(a){if(a){return 1}return voi
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,r){return n?1:2}function g(n){if(n)return 1}function h(n){if(!n)return 1}
+function f(n,r){return!n+1}function g(n){if(n)return 1}function h(n){if(!n)return 1}
 ```
 
 ## prints {"mode":"copy"}: code

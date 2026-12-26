@@ -42,7 +42,7 @@ function f(x,g){return[{a:true}.a**x]}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x,g){return[(!0)**x]}
+function f(x,g){return[true**x]}
 ```
 
 ## prints {"mode":"copy"}: code

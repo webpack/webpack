@@ -158,13 +158,13 @@ Program[0,382] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-({p:"PASS",f:function(){console.log(this.p)}}).f();["PASS",function(){console.log(this[0])}][1](),console.log(1),console.log(2,"number"),console.log(typeof kept,typeof q);
+({p:"PASS",f:function(){console.log(this.p)}}).f(),["PASS",function(){console.log(this[0])}][1](),console.log(1),console.log(2,"number"),console.log(typeof kept,typeof q);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-({p:"PASS",f:function(){console.log(this.p)}}).f();["PASS",function(){console.log(this[0])}][1](),console.log(1),console.log(2,"number"),console.log(typeof kept,typeof q);
+({p:"PASS",f:function(){console.log(this.p)}}).f(),["PASS",function(){console.log(this[0])}][1](),console.log(1),console.log(2,"number"),console.log(typeof kept,typeof q);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -80,7 +80,7 @@ export function guarded(items,skips){for(const item of items){if(skips(item))con
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-export function guarded(i,o){for(let t of i)if(!o(t))0}console.log("after");
+export function guarded(i,o){for(let t of i)!o(t)}console.log("after");
 ```
 
 ## prints {"mode":"copy"}: code

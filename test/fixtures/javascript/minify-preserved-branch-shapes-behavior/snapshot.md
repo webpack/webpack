@@ -274,7 +274,7 @@ function loops(enabled){var x=3;var values=[];if(enabled)do{do{values.push(x)}wh
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-function loops(enabled){var x=3,values=[];if(enabled){do{do{values.push(x)}while(--x)}while(x)}else values.push(`else`);return values.join(`,`)}console.log(loops(!0),loops(!1));let events=[],fail=!1;globalThis.a=!0,globalThis.g=function(){events.push(`g`);if(fail)throw`failed`;return`value`},globalThis.i=function(){events.push(`i`);return`else`},Object.defineProperty(globalThis,"d",{get:()=>(events.push(`d`),1)});function f(){if(a)try{return g()}catch{d}finally{d}else throw i()}console.log(f(),events.join(`,`)),events=[],fail=!0,console.log(f(),events.join(`,`)),events=[],globalThis.a=!1;try{f()}catch(error){console.log(error,events.join(`,`))}
+function loops(enabled){var x=3,values=[];if(enabled){do{do{values.push(x)}while(--x)}while(x)}else values.push(`else`);return values.join(`,`)}console.log(loops(!0),loops(!1));let events=[],fail=!1;globalThis.a=!0,globalThis.g=function(){events.push(`g`);if(fail)throw`failed`;return`value`},globalThis.i=function(){events.push(`i`);return`else`},Object.defineProperty(globalThis,"d",{get:()=>(events.push(`d`),1)});function f(){if(!a)throw i();try{return g()}catch{d}finally{d}}console.log(f(),events.join(`,`)),events=[],fail=!0,console.log(f(),events.join(`,`)),events=[],globalThis.a=!1;try{f()}catch(error){console.log(error,events.join(`,`))}
 ```
 
 ## prints {"mode":"copy"}: code

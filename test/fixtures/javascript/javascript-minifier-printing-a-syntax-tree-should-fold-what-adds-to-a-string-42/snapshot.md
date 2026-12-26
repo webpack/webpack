@@ -41,7 +41,7 @@ function f(b,c){return[""+(b.c="x")]}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(b,c){return[""+(b.c="x")]}
+function f(b,c){return[b.c="x"]}
 ```
 
 ## prints {"mode":"copy"}: code

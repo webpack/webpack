@@ -45,13 +45,13 @@ function f(){a();b();if(c)return 1;return 2}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){return a(),b(),c?1:2}
+function f(){a(),b();return!c+1}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-function f(){return a(),b(),c?1:2}
+function f(){a(),b();return!c+1}
 ```
 
 ## prints {"mode":"copy"}: code

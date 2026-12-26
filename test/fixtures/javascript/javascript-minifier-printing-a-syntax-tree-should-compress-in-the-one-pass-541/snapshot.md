@@ -94,7 +94,7 @@ for(;;)if(1){var x=1;y(x)}else{var z}for(;;)if(1){let q=f();y(q,q)}else{var w}fo
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;;){var x=1;y(x);var z}for(;;){{let e=f();y(e,e)}var w}for(;;){var u}for(;;){a();var t}
+for(;;){var x=1,z;y(x)}for(;;){{let e=f();y(e,e)}var w}for(;;)var u;for(;;){a();var t}
 ```
 
 ## prints {"mode":"copy"}: code

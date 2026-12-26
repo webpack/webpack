@@ -200,7 +200,7 @@ function check(action){try{console.log(action())}catch(error){console.log(error.
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-function check(n){try{console.log(n())}catch(n){console.log(n.name,n.message)}}check(function(){return+2n}),check(function(){return+(+2n)}),check(function(){return 1+(+2n)}),check(function(){return(+2n).valueOf()}),check(function(){return class extends((+2n)){}}),check(function(){return class{static[(+2n)](){}}}),check(function(){return[+2n]}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))});
+function check(n){try{console.log(n())}catch(n){console.log(n.name,n.message)}}check(function(){return+2n}),check(function(){return+2n}),check(function(){return+2n+1}),check(function(){return(+2n).valueOf()}),check(function(){return class extends(+2n){}}),check(function(){return class{static[+2n](){}}}),check(function(){return[+2n]}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))});
 ```
 
 ## prints {"mode":"copy"}: code
@@ -223,5 +223,5 @@ check(function () { return Math.pow(2n, (console.log('argument'), 3n)); });
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-function check(action){try{console.log(action())}catch(error){console.log(error.name,error.message)}}check(function(){return+2n}),check(function(){return+(+2n)}),check(function(){return 1+(+2n)}),check(function(){return(+2n).valueOf()}),check(function(){return class extends((+2n)){}}),check(function(){return class{static[(+2n)](){}}}),check(function(){return[+2n]}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))});
+function check(action){try{console.log(action())}catch(error){console.log(error.name,error.message)}}check(function(){return+2n}),check(function(){return+2n}),check(function(){return+2n+1}),check(function(){return(+2n).valueOf()}),check(function(){return class extends(+2n){}}),check(function(){return class{static[+2n](){}}}),check(function(){return[+2n]}),check(function(){return Math.pow(2n,(console.log(`argument`),3n))});
 ```

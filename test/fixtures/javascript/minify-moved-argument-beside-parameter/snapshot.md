@@ -183,13 +183,13 @@ globalThis.order=[];globalThis.note=function(value){globalThis.order.push(value)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-globalThis.order=[],globalThis.note=function(value){return globalThis.order.push(value),value},globalThis.check0=function(value){return(()=>globalThis.note(value))("wrong"),value},globalThis.check1=function(value){return((first,second)=>{globalThis.note(second)})("wrong",globalThis.note(value)),value},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
+globalThis.order=[],globalThis.note=function(value){return globalThis.order.push(value),value},globalThis.check0=function(value){return globalThis.note(value),value},globalThis.check1=function(value){return((first,second)=>{globalThis.note(second)})("wrong",globalThis.note(value)),value},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-globalThis.order=[],globalThis.note=function(e){return globalThis.order.push(e),e},globalThis.check0=function(e){return(l=>globalThis.note(e))("wrong"),e},globalThis.check1=function(e){return((e,l)=>{globalThis.note(l)})("wrong",globalThis.note(e)),e},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
+globalThis.order=[],globalThis.note=function(e){return globalThis.order.push(e),e},globalThis.check0=function(e){return globalThis.note(e),e},globalThis.check1=function(e){return((e,l)=>{globalThis.note(l)})("wrong",globalThis.note(e)),e},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
 ```
 
 ## prints {"mode":"copy"}: code

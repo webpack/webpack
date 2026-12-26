@@ -106,7 +106,7 @@ var log=[];function pick(x){log.push(x===0?"zero":"other")}pick(0),pick(1),pick(
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function pick(x){x===0?log.push(`zero`):log.push(`other`)}pick(0),pick(1),pick(3),pick(`0`),console.log(JSON.stringify(log));
+var log=[];function pick(x){log.push(x===0?`zero`:`other`)}pick(0),pick(1),pick(3),pick(`0`),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"copy"}: code

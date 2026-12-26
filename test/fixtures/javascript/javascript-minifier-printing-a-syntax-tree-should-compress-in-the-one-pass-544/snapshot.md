@@ -121,7 +121,7 @@ if (c ? !!b : !!d) f();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x&&y&&f(),!x&&y&&f(),(x||y)&&f(),x&&y||f(),!x||y||f(),!x&&y||f(),x&&y&&f(),a=x&&y?1:2,a=!(x&&y);if(c?b:d)f();
+x&&y&&f(),!x&&y&&f(),(x||y)&&f(),x&&y||f(),!x||y||f(),!x&&y||f(),x&&y&&f(),a=x&&y?1:2,a=!x||!y;if(c?b:d)f();
 ```
 
 ## prints {"mode":"copy"}: code

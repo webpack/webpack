@@ -44,7 +44,7 @@ x=(null?.a).b;y=null.a?.b;
 ## prints {"mode":"minify","compress":{"toplevel":false}}: code
 
 ```
-x=(null?.a).b,y=null.a?.b;
+x=(void 0).b,y=null.a?.b;
 ```
 
 ## prints {"mode":"copy"}: code

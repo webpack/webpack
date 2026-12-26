@@ -118,13 +118,13 @@ Program[0,513] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log("first","last"),function(){console.log("ran")}(console.log("runs first")),function(word,unused=1){console.log(word,arguments.length)}("args",2);
+console.log("PASS"),console.log("first","last"),console.log("runs first"),console.log("ran"),function(word,unused=1){console.log(word,arguments.length)}("args",2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log("first","last"),function(){console.log("ran")}(console.log("runs first")),function(word,unused=1){console.log(word,arguments.length)}("args",2);
+console.log("PASS"),console.log("first","last"),console.log("runs first"),console.log("ran"),function(word,unused=1){console.log(word,arguments.length)}("args",2);
 ```
 
 ## prints {"mode":"copy"}: code

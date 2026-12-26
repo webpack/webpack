@@ -1,8 +1,0 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "...[1,2],,]",
-		"presets": ["default"],
-		"why": "Printing a single-use function's returned array exposes a nested literal spread for a later pass to flatten."
-	}
-]

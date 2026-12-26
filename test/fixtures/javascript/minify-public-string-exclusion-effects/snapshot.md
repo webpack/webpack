@@ -223,7 +223,7 @@ const trace=[];function forward(value){trace.push(typeof value);return true}func
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
 
 ```
-const trace=[];function forward(value){trace.push(typeof value);return!0}function allowed(value){return"first"!=value&&"second"!=value&&forward(value)}function strictAllowed(value){return"first"!==value&&"second"!==value&&forward(value)}function alreadyFirst(value){return"first"!=value&&"second"!=value&&forward(value)}function commented(value){return"first"!=value&&"second"!=value}const changing={count:0,valueOf(){return trace.push("coerce"+this.count),this.count++===0?"other":"second"}};console.log(allowed(changing),changing.count,strictAllowed(changing),alreadyFirst("other"),commented("first"));function wrapper(value){return value!="first"&&value!="second"}console.log(wrapper("other"),trace.join(","));
+const trace=[];function forward(value){trace.push(typeof value);return!0}function allowed(value){return"first"!=value&&"second"!=value&&forward(value)}function strictAllowed(value){return"first"!==value&&"second"!==value&&forward(value)}function alreadyFirst(value){return"first"!=value&&"second"!=value&&forward(value)}function commented(value){return"first"!=value&&"second"!=value}const changing={count:0,valueOf(){return trace.push("coerce"+this.count),this.count++===0?"other":"second"}};console.log(allowed(changing),changing.count,strictAllowed(changing),alreadyFirst("other"),commented("first"));function wrapper(value){return"first"!=value&&"second"!=value}console.log(wrapper("other"),trace.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
@@ -241,13 +241,13 @@ const trace=[];function forward(value){trace.push(typeof value);return!0}functio
 ## prints {"mode":"minify","compress":{"defaults":false,"comparisons":true},"mangle":false,"module":false}: code
 
 ```
-const trace=[];function forward(value){trace.push(typeof value);return!0}function allowed(value){return"first"!=value&&"second"!=value&&forward(value)}function strictAllowed(value){return"first"!==value&&"second"!==value&&forward(value)}function alreadyFirst(value){return"first"!=value&&"second"!=value&&forward(value)}function commented(value){return"first"!=value&&"second"!=value}const changing={count:0,valueOf(){trace.push("coerce"+this.count);return this.count++===0?"other":"second"}};console.log(allowed(changing),changing.count,strictAllowed(changing),alreadyFirst("other"),commented("first"));function wrapper(value){return value!="first"&&value!="second"}console.log(wrapper("other"),trace.join(","));
+const trace=[];function forward(value){trace.push(typeof value);return!0}function allowed(value){return"first"!=value&&"second"!=value&&forward(value)}function strictAllowed(value){return"first"!==value&&"second"!==value&&forward(value)}function alreadyFirst(value){return"first"!=value&&"second"!=value&&forward(value)}function commented(value){return"first"!=value&&"second"!=value}const changing={count:0,valueOf(){trace.push("coerce"+this.count);return this.count++===0?"other":"second"}};console.log(allowed(changing),changing.count,strictAllowed(changing),alreadyFirst("other"),commented("first"));function wrapper(value){return"first"!=value&&"second"!=value}console.log(wrapper("other"),trace.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"comments":"all"}}: code
 
 ```
-const trace=[];function forward(value){trace.push(typeof value);return!0}function allowed(value){return"first"!=value&&"second"!=value&&forward(value)}function strictAllowed(value){return"first"!==value&&"second"!==value&&forward(value)}function alreadyFirst(value){return"first"!=value&&"second"!=value&&forward(value)}function commented(value){return value/* keep comparison */!="first"&&value!="second"}const changing={count:0,valueOf(){return trace.push("coerce"+this.count),this.count++===0?"other":"second"}};console.log(allowed(changing),changing.count,strictAllowed(changing),alreadyFirst("other"),commented("first"));function wrapper(value){return value!="first"&&value!="second"}console.log(wrapper("other"),trace.join(","));
+const trace=[];function forward(value){trace.push(typeof value);return!0}function allowed(value){return"first"!=value&&"second"!=value&&forward(value)}function strictAllowed(value){return"first"!==value&&"second"!==value&&forward(value)}function alreadyFirst(value){return"first"!=value&&"second"!=value&&forward(value)}function commented(value){return value/* keep comparison */!="first"&&value!="second"}const changing={count:0,valueOf(){return trace.push("coerce"+this.count),this.count++===0?"other":"second"}};console.log(allowed(changing),changing.count,strictAllowed(changing),alreadyFirst("other"),commented("first"));function wrapper(value){return"first"!=value&&"second"!=value}console.log(wrapper("other"),trace.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

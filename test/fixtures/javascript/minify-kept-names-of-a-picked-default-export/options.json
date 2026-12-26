@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"keep_fnames": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {},
+		"keep_fnames": false
+	}
+]

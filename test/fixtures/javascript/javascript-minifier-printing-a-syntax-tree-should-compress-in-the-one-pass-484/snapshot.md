@@ -180,7 +180,7 @@ try{}catch(e){foo()}a();try{}finally{foo();x()}b();try{}catch(e){foo()}finally{b
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a(),foo(),x(),b(),bar();var v;function f(){g(),a&&b(),c()}if(x)try{}finally{y()}{let r=f();g(r,r)}for(;;)foo();for(var i=0;;i++)k();var w;
+a(),foo(),x(),b(),bar();var v,w;function f(){g(),a&&b(),c()}if(x)try{}finally{y()}{let r=f();g(r,r)}for(;;)foo();for(var i=0;;i++)k();
 ```
 
 ## prints {"mode":"copy"}: code

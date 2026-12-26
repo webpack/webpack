@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{for(;;)x===1?a():y&&b()}else c();if(q){for(;;)x===1&&a()}else c();if(",
+		"contains": "{if(x===1){a();continue}b(),c()}",
 		"presets": [
 			"default"
 		],

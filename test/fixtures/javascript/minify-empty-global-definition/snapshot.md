@@ -90,7 +90,7 @@ globalThis.isDevMode=function(){};if(isDevMode())console.log("unexpected");conso
 ## prints {"mode":"minify","compress":{"global_defs":{"@isDevMode":"function(){}"}},"mangle":false}: code
 
 ```
-globalThis.isDevMode=function(){},console.log(typeof(function(){})),globalThis.check=function(isDevMode){isDevMode()&&console.log("local")},globalThis.check(()=>!0),(function(){})(console.log("argument"));
+globalThis.isDevMode=function(){},console.log(typeof isDevMode),globalThis.check=function(isDevMode){isDevMode()&&console.log("local")},globalThis.check(()=>!0),isDevMode(console.log("argument"));
 ```
 
 ## prints {"mode":"copy"}: code

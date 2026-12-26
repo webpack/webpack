@@ -217,7 +217,7 @@ console.log("reached"),console.log("ab");function e(){this.x=1}new e,console.log
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var kind="test";if(kind==="test"){var meat="beef";console.log(meat==="pork"?"unreachable":"reached")}function joined(){return"ab"}console.log(joined());function Made(){this.x=1}new Made,console.log((new Made).x);var flag=0,calls=[];console.log((log("first"),(flag?log(1):log("second"))),calls.join());function log(value){return calls.push(value),value}function called(read){return read()==="pork"}console.log(called(function(){return"pork"}));
+var kind="test";if(kind==="test"){var meat="beef";console.log(meat==="pork"?"unreachable":"reached")}function joined(){return"ab"}console.log(joined());function Made(){this.x=1}new Made,console.log((new Made).x);var flag=0,calls=[];console.log((log("first"),log(flag?1:"second")),calls.join());function log(value){return calls.push(value),value}function called(read){return read()==="pork"}console.log(called(function(){return"pork"}));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

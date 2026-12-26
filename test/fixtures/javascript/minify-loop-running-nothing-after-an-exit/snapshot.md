@@ -161,13 +161,13 @@ var log=[];function labeled(value){block:{if(value)break block;while(1){1;break}
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function labeled(e){if(!e);return log.push("after"),e}function once(e){do{if(!e)for(;;)break}while(0);return"once"}function each(e){for(var l=0;l<e.length;l++)if(!e[l]){}return l}console.log(labeled(1),labeled(0),once(1),once(0),each([0,1]),log.join());
+var log=[];function labeled(e){return log.push("after"),e}function once(e){if(!e)for(;;)break;return"once"}function each(e){for(var l=0;l<e.length;l++)!e[l];return l}console.log(labeled(1),labeled(0),once(1),once(0),each([0,1]),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function labeled(value){if(!value);return log.push("after"),value}function once(value){do{if(!value)for(;;)break}while(0);return"once"}console.log(labeled(1),labeled(0),once(1),once(0),function(values){for(var i=0;i<values.length;i++)if(!values[i]){}return i}([0,1]),log.join());
+var log=[];function labeled(value){return log.push("after"),value}function once(value){if(!value)for(;;)break;return"once"}console.log(labeled(1),labeled(0),once(1),once(0),function(values){for(var i=0;i<values.length;i++)!values[i];return i}([0,1]),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

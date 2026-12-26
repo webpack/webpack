@@ -46,7 +46,7 @@ switch(a){case 3:for(b of c)y();break;default:z()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if(a===3){for(b of c)y()}else z();
+if(a===3)for(b of c)y();else z();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -147,7 +147,7 @@ function f(o,a){var b={...o}.x,c=(o&&{}).x,d=(o?.p).x,e=function(){}.prototype.x
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o,x){({...o}).x,(o&&{}).x,(o?.p).x,(o+=1).x,(o={}).y,[1][x()],delete o.x,(x?o:{}).x,(()=>1).prototype.x,({}).x}
+function f(o,x){({...o}).x,(o&&{}).x,(o?.p).x,(o+=1).x,(o={}).y,[1][x()],delete o.x,(x?o:{}).x,(()=>1).prototype.x}
 ```
 
 ## prints {"mode":"copy"}: code

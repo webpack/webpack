@@ -61,7 +61,7 @@ void{a:g()}.b;typeof function(){return g()}().x;delete{a:g()}.b.c();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-(g());g().x;({a:g()}).b.c();
+g(),g().x,{a:g()}.b.c();
 ```
 
 ## prints {"mode":"copy"}: code

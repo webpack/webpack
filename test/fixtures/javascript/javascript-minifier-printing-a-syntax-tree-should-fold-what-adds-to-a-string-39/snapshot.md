@@ -39,7 +39,7 @@ function f(b,c){return[""+({}+"x")]}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(b,c){return[""+({}+"x")]}
+function f(b,c){return[{}+"x"]}
 ```
 
 ## prints {"mode":"copy"}: code

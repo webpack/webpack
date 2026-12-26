@@ -126,11 +126,11 @@ function plain(){}console.log(typeof plain);function hoisted(){console.log("func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function read(){}console.log("function"),console.log("function"),console.log("function"),console.log(typeof 1),console.log(typeof"text"),console.log("function",read.length);
+function read(){}console.log("function"),console.log("function"),console.log("function"),console.log("number"),console.log("string"),console.log("function",read.length);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function t(){}console.log("function"),console.log("function"),console.log("function"),console.log(typeof 1),console.log(typeof"text"),console.log(typeof t,t.length);
+function t(){}console.log("function"),console.log("function"),console.log("function"),console.log("number"),console.log("string"),console.log(typeof t,t.length);
 ```

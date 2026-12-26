@@ -255,25 +255,25 @@ Program[0,899] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!async function({value}){try{console.log(value)}catch(error){console.log(error)}}({value:1});({readReceiver:function(){console.log(this.value)},value:2}).readReceiver();{let outsideMethods={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};outsideMethods.invoke(),console.log(outsideMethods.invoked)}!function(){replaceable=function(){console.log(this.value)};function replaceable(){console.log("original")}({replaceable:replaceable,get value(){return"replacement receiver"}}).replaceable()}();
+!async function({value}){try{console.log(value)}catch(error){console.log(error)}}({value:1}),{readReceiver:function(){console.log(this.value)},value:2}.readReceiver();{let outsideMethods={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};outsideMethods.invoke(),console.log(outsideMethods.invoked)}!function(){replaceable=function(){console.log(this.value)};function replaceable(){console.log("original")}({replaceable:replaceable,get value(){return"replacement receiver"}}).replaceable()}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!async function({value:e}){try{console.log(e)}catch(e){console.log(e)}}({value:1});({readReceiver:function(){console.log(this.value)},value:2}).readReceiver();{let e={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};e.invoke(),console.log(e.invoked)}!function(){e=function(){console.log(this.value)};function e(){console.log("original")}({replaceable:e,get value(){return"replacement receiver"}}).replaceable()}();
+!async function({value:e}){try{console.log(e)}catch(e){console.log(e)}}({value:1}),{readReceiver:function(){console.log(this.value)},value:2}.readReceiver();{let e={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};e.invoke(),console.log(e.invoked)}!function(){e=function(){console.log(this.value)};function e(){console.log("original")}({replaceable:e,get value(){return"replacement receiver"}}).replaceable()}();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!async function({value}){try{console.log(value)}catch(error){console.log(error)}}({value:1});({readReceiver:function(){console.log(this.value)},value:2}).readReceiver();{let outsideMethods={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};outsideMethods.invoke(),console.log(outsideMethods.invoked)}replaceable=function(){console.log(this.value)};function replaceable(){console.log("original")}({replaceable:replaceable,get value(){return"replacement receiver"}}).replaceable();
+!async function({value}){try{console.log(value)}catch(error){console.log(error)}}({value:1}),{readReceiver:function(){console.log(this.value)},value:2}.readReceiver();{let outsideMethods={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};outsideMethods.invoke(),console.log(outsideMethods.invoked)}replaceable=function(){console.log(this.value)};function replaceable(){console.log("original")}({replaceable:replaceable,get value(){return"replacement receiver"}}).replaceable();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-!async function({value:e}){try{console.log(e)}catch(e){console.log(e)}}({value:1});({readReceiver:function(){console.log(this.value)},value:2}).readReceiver();{let e={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};e.invoke(),console.log(e.invoked)}e=function(){console.log(this.value)};function e(){console.log("original")}({replaceable:e,get value(){return"replacement receiver"}}).replaceable();
+!async function({value:e}){try{console.log(e)}catch(e){console.log(e)}}({value:1}),{readReceiver:function(){console.log(this.value)},value:2}.readReceiver();{let e={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};e.invoke(),console.log(e.invoked)}e=function(){console.log(this.value)};function e(){console.log("original")}({replaceable:e,get value(){return"replacement receiver"}}).replaceable();
 ```
 
 ## prints {"mode":"copy"}: code

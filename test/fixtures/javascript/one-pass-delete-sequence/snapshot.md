@@ -131,13 +131,13 @@ var calls=0;function run(){calls++}var object={key:1};console.log(delete(run(),u
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var calls=0;function run(){calls++}console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0),1),console.log(!0,calls);
+var calls=0;function run(){calls++}console.log((run(),!0));console.log((run(),!0));console.log((run(),!0));console.log((run(),!0));console.log((run(),!0));console.log((run(),!0),1),console.log(!0,calls);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function run(){calls++}var object={key:1};console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0)),console.log((run(),!0)),console.log((run(),object.key,!0),object.key),console.log(!0,calls);
+var calls=0;function run(){calls++}var object={key:1};console.log((run(),!0));console.log((run(),!0));console.log((run(),!0));console.log((run(),!0));console.log((run(),!0));console.log((run(),object.key,!0),object.key),console.log(!0,calls);
 ```
 
 ## prints {"mode":"copy"}: code

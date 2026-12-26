@@ -243,13 +243,13 @@ var log=[];function run(){log.push("run");return 0}while(0){log.push("never");va
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function run(){return log.push("run"),0}console.log(void 0);var second;run(),console.log(second,log.join());var index=1,other,third;console.log(index,other,third);var fourth;run(),console.log(fourth,log.join());var fifth;run(),console.log(fifth,log.join()),console.log(function(){var sixth;log.length+"0";return typeof sixth}()),console.log("done");
+var log=[],second,third,fourth,fifth;function run(){return log.push("run"),0}console.log(void 0),run(),console.log(second,log.join());var index=1,other;console.log(index,other,third),run(),console.log(fourth,log.join()),run(),console.log(fifth,log.join()),console.log(function(){var sixth;return log.length+"",typeof sixth}()),console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],first,unread;function run(){return log.push("run"),0}console.log(first);var second;run(),console.log(second,log.join());var index=1,other,third;console.log(index,other,third);var fourth;run(),console.log(fourth,log.join());var fifth;run(),console.log(fifth,log.join());function scoped(){var sixth;log.length+"0";return typeof sixth}console.log(scoped()),console.log("done");
+var log=[],first,second,third,fourth,fifth,unread;function run(){return log.push("run"),0}console.log(first),run(),console.log(second,log.join());var index=1,other;console.log(index,other,third),run(),console.log(fourth,log.join()),run(),console.log(fifth,log.join());function scoped(){var sixth;return log.length+"",typeof sixth}console.log(scoped()),console.log("done");
 ```
 
 ## prints {"mode":"copy"}: code

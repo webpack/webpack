@@ -114,13 +114,13 @@ function get(name){console.log(name);return name}function assigned(value){value!
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function get(name){return console.log(name),name}function assigned(value){value??(value=get(`a`)),console.log(value)}function chosen(value,other){value??(get(other?`b`:`c`))}assigned(),assigned(1),chosen(null,1),chosen(void 0,0),chosen(2);
+function get(name){return console.log(name),name}function assigned(value){value??(value=get(`a`)),console.log(value)}function chosen(value,other){value??get(other?`b`:`c`)}assigned(),assigned(1),chosen(null,1),chosen(void 0,0),chosen(2);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"ecma":2020}: code
 
 ```
-function get(n){return console.log(n),n}function assigned(n){n??(n=get(`a`)),console.log(n)}function chosen(n,e){n??(get(e?`b`:`c`))}assigned(),assigned(1),chosen(null,1),chosen(void 0,0),chosen(2);
+function get(n){return console.log(n),n}function assigned(n){n??(n=get(`a`)),console.log(n)}function chosen(n,e){n??get(e?`b`:`c`)}assigned(),assigned(1),chosen(null,1),chosen(void 0,0),chosen(2);
 ```
 
 ## prints {"mode":"copy"}: code

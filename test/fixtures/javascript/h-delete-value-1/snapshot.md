@@ -84,7 +84,7 @@ var a;f(delete(a=1));x=delete(a=2)+1;y=[delete(a,b)];function g(){return delete(
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-var a;f((a=1,!0)),x=(a=2,!0)+1,y=[(b,!0)];function g(){return a=3,!0}z=delete a.b,w=(delete(a=4)).c;
+var a;f((a=1,!0)),x=(a=2,!0)+1,y=[(b,!0)];function g(){return a=3,!0}z=delete a.b,w=(a=4,!0).c;
 ```
 
 ## prints {"mode":"copy"}: code

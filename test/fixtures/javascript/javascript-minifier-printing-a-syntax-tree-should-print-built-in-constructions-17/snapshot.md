@@ -97,7 +97,7 @@ Program[0,105] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a(),b+c,a(),b,c+d,a(),b||c,a(),b.c&&d,a(),b+c+d,(a(),b||c)&&d,a(),b*c+d,a(),b instanceof c;
+a(),b+c,a(),b,c+d,a(),b||c,a(),b.c&&d,a(),b+c+d,a(),(b||c)&&d,a(),b*c+d,a(),b instanceof c;
 ```
 
 ## prints {"mode":"copy"}: code

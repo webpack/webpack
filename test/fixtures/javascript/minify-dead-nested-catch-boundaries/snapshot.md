@@ -259,7 +259,7 @@ function live(){try{throw 1}catch(t){var t=3;console.log(t)}return t}function in
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"unused":false},"mangle":false}: code
 
 ```
-function live(){try{throw 1}catch(a){var a=3;console.log(a)}return a}function initialized(){var value=`before`;var value;return value}function pinned(){var a=1;try{}catch(a){try{}catch(a){var a=3}}return eval(`a`)}function patterned(){try{}catch({value}){var other=value}return other}function surviving(){try{throw 0}catch(y){var y=2;console.log(y)}return y}try{}catch(name){var untouchedGlobal}console.log(live(),initialized(),pinned(),patterned(),surviving()),console.log(Object.prototype.hasOwnProperty.call(globalThis,`untouchedGlobal`));
+function live(){try{throw 1}catch(a){var a=3;console.log(a)}return a}function initialized(){var value=`before`,value;return value}function pinned(){var a=1;try{}catch(a){try{}catch(a){var a=3}}return eval(`a`)}function patterned(){try{}catch({value}){var other=value}return other}function surviving(){try{throw 0}catch(y){var y=2;console.log(y)}return y}try{}catch(name){var untouchedGlobal}console.log(live(),initialized(),pinned(),patterned(),surviving()),console.log(Object.prototype.hasOwnProperty.call(globalThis,`untouchedGlobal`));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ie8":true},"mangle":false}: code

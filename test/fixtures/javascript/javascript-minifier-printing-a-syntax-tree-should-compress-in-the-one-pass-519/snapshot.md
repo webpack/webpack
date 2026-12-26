@@ -137,7 +137,7 @@ if(foo())debugger;if(x)debugger;else foo();label:debugger;for(;;)debugger;if(x);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-foo();if(!x)foo();for(;;);if(!x)foo();if(!x)foo(),bar();if(a!=b)c();if(p){if(!x)foo()}else q();if(!x)if(y)z();x,f(),x=(g(),1);function q(){h()}
+foo();if(!x)foo();for(;;);if(!x)foo();if(!x)foo(),bar();if(a!=b)c();if(p){if(!x)foo()}else q();if(!x&&y)z();x,f(),x=(g(),1);function q(){h()}
 ```
 
 ## prints {"mode":"copy"}: code

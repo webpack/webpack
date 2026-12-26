@@ -43,14 +43,14 @@ switch (function () {}.x) {
 switch(function(){}.x){case 1:f();break;default:g()}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+(function(){}).x===1?f():g();
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 switch(function(){}.x){case 1:f();break;default:g()}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-if(function(){}.x===1)f();else g();
 ```

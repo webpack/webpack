@@ -125,13 +125,13 @@ function f(a,b){if(a==null)a.b();if(a!=null);else b();if(null==a.c){a.c=b;b=0}if
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-function f(a,b){a??a.b(),a??b(),a.c??(a.c=b,b=0),a??(b=a?1:2),a??(b?a():b());if(a==null)b(),a&&b();if(a()==null)b();return b}
+function f(a,b){a??a.b(),a??b(),a.c??(a.c=b,b=0),a??(b=!a+1),a??(b?a():b()),a??(b(),a&&b());if(a()==null)b();return b}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(a,b){if(a==null)a.b();if(a==null)b();if(a.c==null)a.c=b,b=0;if(a==null)b=a?1:2;if(a==null)b?a():b();if(a==null)b(),a&&b();if(a()==null)b();return b}
+function f(a,b){if(a==null)a.b();if(a==null)b();if(a.c==null)a.c=b,b=0;if(a==null)b=!a+1;if(a==null)b?a():b();if(a==null)b(),a&&b();if(a()==null)b();return b}
 ```
 
 ## prints {"mode":"copy"}: code

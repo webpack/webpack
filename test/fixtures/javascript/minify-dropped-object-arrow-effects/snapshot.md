@@ -89,7 +89,7 @@ console.log(function(){var data={value:"first"};console.log(data.value);return d
 ## prints {"mode":"minify","compress":{},"mangle":{},"ecma":2020}: code
 
 ```
-console.log(function(){console.log(`first`);return`first`}()),console.log(function(){console.log(`init`),console.log(`body`);return`end`}());
+console.log((()=>(console.log(`first`),`first`))()),console.log(function(){console.log(`init`),console.log(`body`);return`end`}());
 ```
 
 ## prints {"mode":"copy"}: code

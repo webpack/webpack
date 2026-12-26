@@ -123,13 +123,13 @@ function observe(x){console.log(String(x))}function run(){const o={n:7,r:/x/};ob
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function observe(x){console.log(String(x))}console.log(function(){let o={n:7,r:/x/};return observe(o.r),o.n}()),console.log(function(){var o={n:7,r:/x/};return observe(o.r),o.n}());
+function observe(x){console.log(String(x))}console.log(function(){let o={n:7,r:/x/};return observe(o.r),7}()),console.log(function(){var o={n:7,r:/x/};return observe(o.r),o.n}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o.r),o.n}console.log(run());function run2(){var o={n:7,r:/x/};return observe(o.r),o.n}console.log(run2());
+function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o.r),7}console.log(run());function run2(){var o={n:7,r:/x/};return observe(o.r),o.n}console.log(run2());
 ```
 
 ## prints {"mode":"copy"}: code

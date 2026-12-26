@@ -65,25 +65,20 @@ globalThis.commentProduct=function(value){/* keep-input */return value*/* keep-o
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true,"global_defs":{"OWNED_UNUSED":0}},"mangle":false,"format":{"comments":false}}: code
 
 ```
-globalThis.commentProduct=function(value){return value*1*2};
+globalThis.commentProduct=function(value){return value*2};
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"toplevel":true,"global_defs":{"OWNED_UNUSED":0}},"mangle":false,"format":{"comments":false}}: code
 
 ```
-globalThis.commentProduct=function(value){return value*1*2};
+globalThis.commentProduct=function(value){return value*2};
 ```
 
 ## prints {"mode":"beautify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"format":{"comments":false}}: code
 
 ```
 globalThis.commentProduct = function (value) {
-  return value * 1 *
-    function () {
-      {
-return 2;
-}
-    }();
+  return value * 2;
 };
 ```
 
@@ -91,12 +86,7 @@ return 2;
 
 ```
 globalThis.commentProduct = function (value) {
-  return value * 1 *
-    function () {
-      {
-return 2;
-}
-    }();
+  return value * 2;
 };
 ```
 

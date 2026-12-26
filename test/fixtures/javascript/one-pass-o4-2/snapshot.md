@@ -318,6 +318,12 @@ for (const a of [0, 1]) for (const b of [1, 2]) for (const c of [0, 3]) chains(
 function chains(a,b,c){if(!(a==1||b==2||c==3))console.log("none",a,b,c);if(!(a===1&&b===2&&c===3))console.log("not all",a,b,c);var v=!(a===1||b===2||!c);var w=!(a==1||b==2||c);var u=!(a==1||b<2||c==3);var t=a&&!(a==1||b==2||c==3);var s=a||!(a==1&&b==2&&c==3);var r=a&&!(a==1&&b==2&&c==3);var q=c??!(a==1||b==2||c==3);var p=1+!(a==1||b==2||c==3);var o=c?!(a==1||b==2||c==3):0;var n=!(a==1||b==2||c==3)?1:2;if(!(a<1||b<2||!c))console.log("unlinked",a,b,c);console.log(v,w,u,t,s,r,q,p,o,n)}for(const a of[0,1])for(const b of[1,2])for(const c of[0,3])chains(a,b,c);
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function chains(a,b,c){a==1||b==2||c==3||console.log("none",a,b,c),a===1&&b===2&&c===3||console.log("not all",a,b,c);var w=a!=1&&b!=2&&!c,u=!(a==1||b<2||c==3),t=a&&a!=1&&b!=2&&c!=3,s=a||a!=1||b!=2||c!=3,r=a&&(a!=1||b!=2||c!=3),q=c??(a!=1&&b!=2&&c!=3),p=1+(a!=1&&b!=2&&c!=3),o=c?a!=1&&b!=2&&c!=3:0,n=a==1||b==2||c==3?2:1;a<1||b<2||!c||console.log("unlinked",a,b,c),console.log(a!==1&&b!==2&&!!c,w,u,t,s,r,q,p,o,n)}for(let a of[0,1])for(let b of[1,2])for(let c of[0,3])chains(a,b,c);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -339,10 +345,4 @@ function chains(a, b, c) {
 }
 for (const a of [0, 1]) for (const b of [1, 2]) for (const c of [0, 3]) chains(a, b, c);
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function chains(a,b,c){a!=1&&b!=2&&c!=3&&console.log("none",a,b,c),a===1&&b===2&&c===3||console.log("not all",a,b,c);var w=a!=1&&b!=2&&!c,u=!(a==1||b<2||c==3),t=a&&a!=1&&b!=2&&c!=3,s=a||a!=1||b!=2||c!=3,r=a&&!(a==1&&b==2&&c==3),q=c??!(a==1||b==2||c==3),p=1+!(a==1||b==2||c==3),o=c?!(a==1||b==2||c==3):0,n=a==1||b==2||c==3?2:1;a<1||b<2||!c||console.log("unlinked",a,b,c),console.log(!(a===1||b===2||!c),w,u,t,s,r,q,p,o,n)}for(let a of[0,1])for(let b of[1,2])for(let c of[0,3])chains(a,b,c);
 ```

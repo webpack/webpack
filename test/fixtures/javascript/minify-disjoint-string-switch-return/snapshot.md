@@ -175,5 +175,5 @@ function f1(){sideeffect();switch("Bar"+(g1+g2)/4){case 0:return g9}}function f2
 ## prints {"mode":"minify","compress":{"switches":false},"mangle":false}: code
 
 ```
-function f1(){sideeffect();if("Bar"+(g1+g2)/4===0)return g9}function f2(){var x=g1+g2;sideeffect();if("Bar"+x/4===0)return g9}function f3(x){if(x===1)return 3-x}
+function f1(){if(sideeffect(),"Bar"+(g1+g2)/4===0)return g9}function f2(){var x=g1+g2;if(sideeffect(),"Bar"+x/4===0)return g9}function f3(x){if(x===1)return 3-x}
 ```

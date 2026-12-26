@@ -113,13 +113,13 @@ function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x){if(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x)console.log("WARNING: canvas-size needs to be adjusted"),canvas.width=targetSize.x}function keepsElse(canvas,check){if(canvas.width){if(check)canvas.height=1}else canvas.width=2}module.exports={adjustCanvasSize:adjustCanvasSize,keepsElse:keepsElse};
+function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x)console.log("WARNING: canvas-size needs to be adjusted"),canvas.width=targetSize.x}function keepsElse(canvas,check){canvas.width?check&&(canvas.height=1):canvas.width=2}module.exports={adjustCanvasSize:adjustCanvasSize,keepsElse:keepsElse};
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x)console.log(`WARNING: canvas-size needs to be adjusted`),canvas.width=targetSize.x}function keepsElse(canvas,check){if(canvas.width){if(check)canvas.height=1}else canvas.width=2}module.exports={adjustCanvasSize,keepsElse};
+function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x)console.log(`WARNING: canvas-size needs to be adjusted`),canvas.width=targetSize.x}function keepsElse(canvas,check){canvas.width?check&&(canvas.height=1):canvas.width=2}module.exports={adjustCanvasSize,keepsElse};
 ```
 
 ## prints {"mode":"copy"}: code

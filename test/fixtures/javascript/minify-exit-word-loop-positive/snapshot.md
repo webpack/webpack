@@ -84,7 +84,8 @@ function run(){var events=[];return events.push(`continue`),events.join(`|`)}
 1:9 run(){ <- 1:9 run
 1:15 var  <- 1:15
 1:19 events= <- 1:19 events
-1:26 [];return  <- 1:26
+1:26 []; <- 1:26
+1:29 return  <- 1:78
 1:36 events.push( <- 1:32 events
 1:48 `continue`), <- 1:44
 1:60 events.join( <- 1:85 events

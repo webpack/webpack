@@ -188,13 +188,13 @@ var held=1;function run(a,b){a=(b,a+4);var c={value:0};c.value=(b,a*2);var named
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object={value:a-1,list:[...[a>9?1:2]]};return console.log(a,c,named.name,object.value,object.list,`${a/2}`),a+1}console.log(run(1,2),run(3,4)),console.log(function(a){try{a=(undeclared,a+1)}catch(error){console.log(error.name)}return a}(1));
+function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object={value:a-1,list:[...[a>9?1:2]]};return console.log(a,c,named.name,object.value,object.list,`${a/2}`),a+1}console.log(run(1,2),run(3,4)),console.log(function(a){try{undeclared,a+=1}catch(error){console.log(error.name)}return a}(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var held=1;function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object={value:a-1,list:[...[a>9?1:2]]};return console.log(a,c,named.name,object.value,object.list,`${a/2}`),a+1}console.log(run(1,2),run(3,4));function missing(a){try{a=(undeclared,a+1)}catch(error){console.log(error.name)}return a}console.log(missing(1));
+var held=1;function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object={value:a-1,list:[...[a>9?1:2]]};return console.log(a,c,named.name,object.value,object.list,`${a/2}`),a+1}console.log(run(1,2),run(3,4));function missing(a){try{undeclared,a+=1}catch(error){console.log(error.name)}return a}console.log(missing(1));
 ```
 
 ## prints {"mode":"copy"}: code

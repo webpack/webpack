@@ -83,7 +83,7 @@ var re=/[/]\//g,s=/x/dgimsuy,v=/[a]/v;t=`a${b}c\${x}A`+String.raw`\n${x}\t`,u="l
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-var re=/[/]\//g,s=/x/dgimsuy,v=/[a]/v;t=`a${b}c\${x}A`+String.raw`\n${x}\t`,u=`line\nbreak`,tag`\unicode`;
+var re=/[/]\//g,s=/x/dgimsuy,v=/[a]/v;t=`a${b}c\${x}A`+String.raw`\n${x}\t`,u="line\nbreak",tag`\unicode`;
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code

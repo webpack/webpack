@@ -54,7 +54,7 @@ var count=0;if(count++,false){if(count)var ignore=bad()}console.log(count,typeof
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-var count=0;if(count++,0)var ignore;console.log(count,typeof ignore);
+var count=0,ignore;count++;console.log(count,typeof ignore);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -67,29 +67,29 @@ var count=0;if((count++,false)){if(count)var ignore=bad()}console.log(count,type
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"ecma":2020}: code
 
 ```
-var count=0;if(count++,0)var ignore;console.log(count,typeof ignore);
+var count=0,ignore;count++;console.log(count,typeof ignore);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","ecma":2020}: code
 
 ```
-var count=0;if(count++,0)var ignore;console.log(count,typeof ignore);
+var count=0,ignore;count++,console.log(count,typeof ignore);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script","ecma":2020}: code
 
 ```
-var count=0;if(count++,0)var ignore;console.log(count,typeof ignore);
+var count=0,ignore;count++,console.log(count,typeof ignore);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module","ecma":2020}: code
 
 ```
-var count=0;if(count++,0)var ignore;console.log(count,"undefined");
+var count=0;count++,console.log(count,"undefined");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","ecma":2020}: code
 
 ```
-var o=0;if(o++,0)var a;console.log(o,"undefined");
+var o=0,a;o++,console.log(o,"undefined");
 ```

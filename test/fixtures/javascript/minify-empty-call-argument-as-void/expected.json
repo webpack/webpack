@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){`${e}`}()",
+		"contains": "function(){})[0]),u(void 0),u(void 0),u(void(\"b\"in e)),u(voi",
 		"presets": [
 			"default"
 		],

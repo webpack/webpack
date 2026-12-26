@@ -48,13 +48,13 @@ Program[0,61] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{"nthIdentifier":{"fixture":"nthIdentifier"}},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"x","do":"setName","args":["z"]}]}}: code
 
 ```
-(function(z){return x(z)})(1);
+(function(longParameter){return z(longParameter)})(1);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{"nthIdentifier":{"fixture":"nthIdentifier"}},"visit":{"types":["Identifier"],"exit":false,"at":[{"type":"Identifier","name":"x","do":"setName","args":["z"]}]}}: visits
 
 ```
 Identifier[11,24]
-Identifier[36,37] !setName: javascript syntax: path.setName() sets "z", which mangling already gave another binding
+Identifier[36,37] !setName
 Identifier[38,51]
 ```

@@ -314,13 +314,13 @@ var log=[];function chain(a,b){if(a)return 1;else if(b)return 2;return 3}functio
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],caught;function chain(a,b){return a?1:b?2:3}function nested(a,b,c){return a?1:b?2:c?4:3}function thrown(a){if(a)throw Error("a");return log.push("not a"),log.length}function looped(list){for(var i=0;!(i>=list.length);i++)log.push(list[i]);return i}function scoped(a){if(a)return 1;log.push(2);return a}function declared(a){return a?1:a+1}function emptied(a){a?log.push("a"):log.push("not a")}try{thrown(!0)}catch(error){caught=error.message}console.log(chain(1,0),chain(0,1),chain(0,0),nested(0,0,1),nested(0,1,0),nested(0,0,0),nested(1),thrown(!1),caught,looped([5,6]),scoped(0),declared(0),emptied(1),emptied(0),log);
+var log=[],caught;function chain(a,b){return a?1:b?2:3}function nested(a,b,c){return a?1:b?2:c?4:3}function thrown(a){if(a)throw Error("a");return log.push("not a"),log.length}function looped(list){for(var i=0;!(i>=list.length);i++)log.push(list[i]);return i}function scoped(a){if(a)return 1;return log.push(2),a}function declared(a){return a?1:a+1}function emptied(a){log.push(a?"a":"not a")}try{thrown(!0)}catch(error){caught=error.message}console.log(chain(1,0),chain(0,1),chain(0,0),nested(0,0,1),nested(0,1,0),nested(0,0,0),nested(1),thrown(!1),caught,looped([5,6]),scoped(0),declared(0),emptied(1),emptied(0),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[],caught;function chain(e,r){return e?1:r?2:3}function nested(e,r,t){return e?1:r?2:t?4:3}function thrown(e){if(e)throw Error("a");return log.push("not a"),log.length}function looped(e){for(var r=0;!(r>=e.length);r++)log.push(e[r]);return r}function scoped(e){if(e)return 1;log.push(2);return e}function declared(e){return e?1:e+1}function emptied(e){e?log.push("a"):log.push("not a")}try{thrown(!0)}catch(e){caught=e.message}console.log(chain(1,0),chain(0,1),chain(0,0),nested(0,0,1),nested(0,1,0),nested(0,0,0),nested(1),thrown(!1),caught,looped([5,6]),scoped(0),declared(0),emptied(1),emptied(0),log);
+var log=[],caught;function chain(e,r){return e?1:r?2:3}function nested(e,r,t){return e?1:r?2:t?4:3}function thrown(e){if(e)throw Error("a");return log.push("not a"),log.length}function looped(e){for(var r=0;!(r>=e.length);r++)log.push(e[r]);return r}function scoped(e){if(e)return 1;return log.push(2),e}function declared(e){return e?1:e+1}function emptied(e){log.push(e?"a":"not a")}try{thrown(!0)}catch(e){caught=e.message}console.log(chain(1,0),chain(0,1),chain(0,0),nested(0,0,1),nested(0,1,0),nested(0,0,0),nested(1),thrown(!1),caught,looped([5,6]),scoped(0),declared(0),emptied(1),emptied(0),log);
 ```
 
 ## prints {"mode":"copy"}: code

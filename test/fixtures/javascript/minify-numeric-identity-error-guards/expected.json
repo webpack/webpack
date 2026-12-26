@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "behavior",
+		"contains": "nested bigint TypeError Invalid mix of BigInt and other type in division",
+		"runtimes": [
+			"bun"
+		],
+		"why": "known bug: Bun 1.4.3 throws for `1*value` only once `/1` reads it, naming the division; without the `/1`, which changes no number, it names the conversion. Both throw a TypeError."
+	}
+]

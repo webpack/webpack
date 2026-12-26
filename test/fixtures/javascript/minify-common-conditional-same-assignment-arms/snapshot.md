@@ -46,7 +46,7 @@ function assign(test,object){return test()?object.value+=1:object.value+=1}
 ## prints {"mode":"minify","ecma":2020,"compress":{"defaults":false,"conditionals":true,"evaluate":true,"side_effects":true},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function assign(test,object){return test()?object.value+=1:object.value+=1}
+function assign(test,object){return test(),object.value+=1}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -273,13 +273,13 @@ Program[0,1025] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(()=>{let calls=[],check=(name,result)=>()=>(calls.push(name),result),value=()=>(calls.push("value"),calls.length);function mixed(first,second,third){return first()||second()?value():third()?calls.length*10:value()}console.log(function(first,second,third){return first()||!(second()??third()),value()}(check("l",0),check("m",null),check("n",0)),function(first,second){return first()||second(),value()}(check("a",0),check("b",1)),function(first,second,third){return first()?value():(second()||third(),value())}(check("c",1),check("d",0),check("e",0)),mixed(check("f",1),check("g",0),check("h",1)),mixed(check("i",0),check("j",0),check("k",1)),calls.join())})();
+(()=>{let calls=[],check=(name,result)=>()=>(calls.push(name),result),value=()=>(calls.push("value"),calls.length);function mixed(first,second,third){return first()||second()?value():third()?calls.length*10:value()}console.log(function(first,second,third){return first()||(second()??third()),value()}(check("l",0),check("m",null),check("n",0)),function(first,second){return first()||second(),value()}(check("a",0),check("b",1)),function(first,second,third){return first()||second()||third(),value()}(check("c",1),check("d",0),check("e",0)),mixed(check("f",1),check("g",0),check("h",1)),mixed(check("i",0),check("j",0),check("k",1)),calls.join())})();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-(()=>{let calls=[],check=(name,result)=>()=>(calls.push(name),result),value=()=>(calls.push(`value`),calls.length);function mixed(first,second,third){return first()||second()?value():third()?calls.length*10:value()}console.log(function(first,second,third){return first()||!(second()??third()),value()}(check(`l`,0),check(`m`,null),check(`n`,0)),function(first,second){return first()||second(),value()}(check(`a`,0),check(`b`,1)),function(first,second,third){return first()?value():(second()||third(),value())}(check(`c`,1),check(`d`,0),check(`e`,0)),mixed(check(`f`,1),check(`g`,0),check(`h`,1)),mixed(check(`i`,0),check(`j`,0),check(`k`,1)),calls.join())})();
+(()=>{let calls=[],check=(name,result)=>()=>(calls.push(name),result),value=()=>(calls.push(`value`),calls.length);function mixed(first,second,third){return first()||second()?value():third()?calls.length*10:value()}console.log(function(first,second,third){return first()||(second()??third()),value()}(check(`l`,0),check(`m`,null),check(`n`,0)),function(first,second){return first()||second(),value()}(check(`a`,0),check(`b`,1)),function(first,second,third){return first()||second()||third(),value()}(check(`c`,1),check(`d`,0),check(`e`,0)),mixed(check(`f`,1),check(`g`,0),check(`h`,1)),mixed(check(`i`,0),check(`j`,0),check(`k`,1)),calls.join())})();
 ```
 
 ## prints {"mode":"copy"}: code

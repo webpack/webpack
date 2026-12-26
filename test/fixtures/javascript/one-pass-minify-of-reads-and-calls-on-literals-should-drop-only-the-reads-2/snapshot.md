@@ -200,17 +200,17 @@ x().y = 1; x().y++; delete x().y; x().y(); for (x().y in o); (a &&= b()).c; (a ?
 ## prints {"mode":"minify","compress":{"pure_getters":true},"mangle":false}: code
 
 ```
-x().y=1,x().y++,delete x().y,x().y();for(x().y in o);(a&&=b()).c,(a?null:b()).c,(a=null).b,x()[y()],x();class A{#p;m(){super.x,x(),#p in[f()]}}(class{static{f()}});f(),{...w},i||j,(i||j),f(x().y);
+x().y=1,x().y++,delete x().y,x().y();for(x().y in o);(a&&=b()).c,(a?null:b()).c,(a=null).b,x()[y()],x();class A{#p;m(){super.x,x(),#p in[f()]}}f(),f(),{...w},i||j,i||j,f(x().y);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":true,"side_effects":false},"mangle":false}: code
 
 ```
-x().y=1,x().y++,delete x().y,x().y();for(x().y in o);(a&&=b()).c,(a?null:b()).c,(a=null).b,x()[y()],x()?.y;class A{#p;m(){super.x,this.#p,x().y.z,#p in[f()]}}(class{static{f()}}).u;(void f());({...w}).v;(i||j).k,(i||j).k,f(x().y);
+x().y=1,x().y++,delete x().y,x().y();for(x().y in o);(a&&=b()).c,(a?null:b()).c,(a=null).b,x()[y()],x()?.y;class A{#p;m(){super.x,this.#p,x().y.z,#p in[f()]}}(class{static{f()}}).u,f(),{...w}.v,(i||j).k,(i||j).k,f(x().y);
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-x().y=1,x().y++,delete x().y,x().y();for(x().y in o);(a&&=b()).c,(a?null:b()).c,(a=null).b,x()[y()],x()?.y;class A{#p;m(){super.x,this.#p,x().y.z,#p in[f()]}}(class{static{f()}}).u;(void f());({...w}).v;(i||j).k,(i||j).k,f(x().y);
+x().y=1,x().y++,delete x().y,x().y();for(x().y in o);(a&&=b()).c,(a?null:b()).c,(a=null).b,x()[y()],x()?.y;class A{#p;m(){super.x,this.#p,x().y.z,#p in[f()]}}(class{static{f()}}).u,f(),{...w}.v,(i||j).k,(i||j).k,f(x().y);
 ```

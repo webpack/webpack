@@ -104,7 +104,7 @@ function update(value){value=value.trim();if(this.value===value)return;this.valu
 ## prints {"mode":"minify","compress":true,"mangle":false}: code
 
 ```
-function update(value){if(value=value.trim(),this.value!==value)this.value=value,value&&console.log("changed",value),console.log("updated")}const state={value:"a",update:update};state.update(" a "),state.update(" b "),console.log(state.value);
+function update(value){value=value.trim(),this.value===value||(this.value=value,value&&console.log("changed",value),console.log("updated"))}const state={value:"a",update:update};state.update(" a "),state.update(" b "),console.log(state.value);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -256,7 +256,7 @@ function shifted(flag,value){return flag&&(value>>=5)}console.log(shifted(1,64),
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function shifted(flag,value){return flag&&value>>5}console.log(shifted(1,64),shifted(0,64));function branches(flag,value){return flag?value+1:value-1}console.log(branches(1,4),branches(0,4));function either(flag,value){return flag||value*2}console.log(either(0,4),either(3,4)),console.log(function(value){return 1+(value*=2)}(4));var arrow=(flag,value)=>flag&&value<<1;console.log(arrow(1,3),arrow(0,3)),console.log(function(a,b,c){return a=1,function(){console.log("second")}(),a&&c>>5}(1,2,64)),console.log(function(value){try{return value>>=1}finally{console.log("finally",value)}}(8));
+function shifted(flag,value){return flag&&value>>5}console.log(shifted(1,64),shifted(0,64));function branches(flag,value){return flag?value+1:value-1}console.log(branches(1,4),branches(0,4));function either(flag,value){return flag||value*2}console.log(either(0,4),either(3,4)),console.log(function(value){return 1+(value*=2)}(4));var arrow=(flag,value)=>flag&&value<<1;console.log(arrow(1,3),arrow(0,3)),console.log(function(a,b,c){return a=1,console.log("second"),a&&c>>5}(1,2,64)),console.log(function(value){try{return value>>=1}finally{console.log("finally",value)}}(8));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

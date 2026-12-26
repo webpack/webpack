@@ -8,14 +8,6 @@
 		"why": "Known rename-only difference: character frequencies are ranked from each source before its one-pass reductions. Reparsing the printed code changes that ranking and binding names while leaving the remaining syntax unchanged."
 	},
 	{
-		"relation": "second pass",
-		"contains": "class extends s[0]{m(){return 1}}/2/3",
-		"presets": [
-			"default"
-		],
-		"why": "Known second-pass reduction: retained class expressions keep the original unread division chain on the first pass. Reanalysis knows the inner division produces a number and removes the outer division by 3 while retaining class evaluation."
-	},
-	{
 		"relation": "acorn",
 		"contains": "acorn:",
 		"why": "acorn 8 bug: it reads the `/` after this operand as the start of a regular expression, where V8 and the grammar read a division"

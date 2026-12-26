@@ -71,7 +71,7 @@ function f(flag){if(!flag)return this;console.log("run");return this}console.kee
 ## prints {"compress":true,"mangle":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function f(flag){return!flag||console.log(`run`),this}console.keep=f,console.log(f.call({},!1),f.call({},!0));
+function f(flag){return flag&&console.log(`run`),this}console.keep=f,console.log(f.call({},!1),f.call({},!0));
 ```
 
 ## prints {"mode":"copy"}: code

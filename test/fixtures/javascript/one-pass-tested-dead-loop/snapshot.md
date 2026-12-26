@@ -220,13 +220,13 @@ var count=0;function step(){count++;return count}function show(){console.log([].
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){return count++,count}function show(){console.log([].slice.call(arguments).join())}var first=step(),a=step(),c;step(),show(first,a,c,count);var d=1,e;step(),show(d,e,count),d=step(),step(),show(d,count),step(),show("else",count);var f=step(),g;step(),show(f,g);for(var h in{})for(;step(),0;)var i=1;show(h,i,count);
+var count=0,c,e,g;function step(){return count++,count}function show(){console.log([].slice.call(arguments).join())}var first=step(),a=step();step(),show(first,a,c,count);var d=1;step(),show(d,e,count),d=step(),step(),show(d,count),step(),show("else",count);var f=step();step(),show(f,g);for(var h in{})for(;step(),0;)var i=1;show(h,i,count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0;function step(){return count++,count}function show(){console.log([].slice.call(arguments).join())}var first=step(),a=step(),b=5,c;step(),show(first,a,c,count);var d=1,e;step(),show(d,e,count),d=step(),step(),show(d,count),step(),show("else",count);var f=step(),g;step(),show(f,g);for(var h in{})for(;step(),0;)var i=1;show(h,i,count);
+var count=0,c,e,g;function step(){return count++,count}function show(){console.log([].slice.call(arguments).join())}var first=step(),a=step(),b=5;step(),show(first,a,c,count);var d=1;step(),show(d,e,count),d=step(),step(),show(d,count),step(),show("else",count);var f=step();step(),show(f,g);for(var h in{})for(;step(),0;)var i=1;show(h,i,count);
 ```
 
 ## prints {"mode":"copy"}: code

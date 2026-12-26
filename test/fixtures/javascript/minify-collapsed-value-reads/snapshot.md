@@ -117,13 +117,13 @@ var log=[];function pick(options,make){let made=make();let value=options.value;l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function pick(options,make){let made=make(),value=options.value;return value&&2?"flag":made}function make(){log.push("made");return"made value"}log.push(pick({value:1},make),pick({value:0},make),pick({},make)),console.log(log.join());
+var log=[];function pick(options,make){let made=make(),value=options.value;return value?"flag":made}function make(){log.push("made");return"made value"}log.push(pick({value:1},make),pick({value:0},make),pick({},make)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function pick(options,make){let made=make(),value=options.value;return value&&2?`flag`:made}function make(){log.push(`made`);return`made value`}log.push(pick({value:1},make),pick({value:0},make),pick({},make)),console.log(log.join());
+var log=[];function pick(options,make){let made=make(),value=options.value;return value?`flag`:made}function make(){log.push(`made`);return`made value`}log.push(pick({value:1},make),pick({value:0},make),pick({},make)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

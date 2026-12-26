@@ -113,7 +113,7 @@ console.log(function(){return this===void 0}());
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-"use strict";x,void void g(),x,void[g(),,h()][1];x,void[g(),h()][3];
+"use strict";x,g(),x,g(),h();x,void[g(),h()][3];
 /*! license1 */x,void void g();console.log(function(){return this===void 0}());
 ```
 
@@ -127,7 +127,7 @@ x,g(),x,g(),h();x,g(),h();
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
-x,void void g(),x,void[g(),,h()][1];x,void[g(),h()][3];
+x,g(),x,g(),h();x,void[g(),h()][3];
 /*! license1 */x,void void g();console.log(function(){return this===void 0}());
 ```
 

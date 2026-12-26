@@ -237,5 +237,5 @@ console.log(object(1), object(0), hoisted(1), hoisted(0), folded(() => 1), folde
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const pick=value=>value?"yes":"no",chain=value=>value===1?"one":value===2?"two":"many",object=value=>value?1:2,hoisted=value=>value?void 0:2,folded=value=>({a:value}.a()?1:2);console.log(pick(1),pick(0),chain(1),chain(2),chain(3)),console.log(object(1),object(0),hoisted(1),hoisted(0),folded(()=>1),folded(()=>0));
+const pick=value=>value?"yes":"no",chain=value=>value===1?"one":value===2?"two":"many",object=value=>!value+1,hoisted=value=>value?void 0:2,folded=value=>({a:value}.a()?1:2);console.log(pick(1),pick(0),chain(1),chain(2),chain(3)),console.log(object(1),object(0),hoisted(1),hoisted(0),folded(()=>1),folded(()=>0));
 ```

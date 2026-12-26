@@ -71,7 +71,7 @@ function f(v){if(v===void 0)return;if(c())return v;return d(v)}function g(x){if(
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-function f(r){if(r!==void 0)return c()?r:d(r)}function g(r){if(r)return a(),b?1:2}
+function f(r){if(r!==void 0)return c()?r:d(r)}function g(r){if(r)return a(),!b+1}
 ```
 
 ## prints {"mode":"copy"}: code

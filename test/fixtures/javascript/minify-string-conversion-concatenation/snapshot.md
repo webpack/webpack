@@ -39,7 +39,7 @@ a+``+b;
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"evaluate":false},"mangle":false}: code
 
 ```
-a+``,b+``;
+a+``+b;
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"side_effects":false},"mangle":false}: code
@@ -51,7 +51,7 @@ a+``+b;
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"defaults":false},"mangle":false}: code
 
 ```
-a+``,b+``;
+a+``+b;
 ```
 
 ## prints {"mode":"copy"}: code

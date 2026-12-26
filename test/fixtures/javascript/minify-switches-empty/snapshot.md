@@ -52,7 +52,7 @@ switch(console.log("PASS")){}function receiver(){switch("use strict"){}return th
 ## prints {"mode":"minify","compress":{"defaults":false,"deadCode":false,"switches":true},"mangle":false}: code
 
 ```
-console.log("PASS");function receiver(){("use strict");return this}console.log(receiver()===void 0);
+console.log("PASS");function receiver(){;"use strict";return this}console.log(receiver()===void 0);
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"deadCode":false,"switches":false},"mangle":false}: code

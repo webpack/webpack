@@ -141,7 +141,7 @@ var empty=()=>{"use strict"};var directives=(a,b)=>{"use strict";"other"};var un
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var empty=()=>{},named=function(){"use strict"};console.log(empty(),((a,b)=>{}).length,(()=>{"use strict";return typeof this})(),named(),named.length,void 0);try{console.log(empty.caller)}catch(error){console.log(error.name)}
+var empty=()=>{},named=function(){"use strict"};console.log(empty(),2,(()=>{"use strict";return typeof this})(),named(),named.length,void 0);try{console.log(empty.caller)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

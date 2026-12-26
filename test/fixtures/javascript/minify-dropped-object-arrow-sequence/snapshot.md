@@ -58,7 +58,7 @@ console.log(function(){var point={x:3};console.log(point.x);return point.x}());
 ## prints {"mode":"minify","compress":{},"mangle":{},"ecma":2020}: code
 
 ```
-console.log(function(){return console.log(3),3}());
+console.log((()=>(console.log(3),3))());
 ```
 
 ## prints {"mode":"copy"}: code

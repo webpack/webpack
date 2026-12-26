@@ -143,13 +143,13 @@ var o={};function g(){console.log("g")}(function(){return o}()).x=10;(function()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={};o.x=10;(console.log("g"),o).y=20;({}).z=30;(function(){}).w=40;o.x+=1,console.log(o.x,o.y);
+var o={};o.x=10,(console.log("g"),o).y=20,{}.z=30,function(){}.w=40,o.x+=1,console.log(o.x,o.y);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={};function g(){console.log("g")}o.x=10,(g(),o).y=20;({}).z=30;(function(){}).w=40;o.x+=1,console.log(o.x,o.y);
+var o={};function g(){console.log("g")}o.x=10,(g(),o).y=20,{}.z=30,function(){}.w=40,o.x+=1,console.log(o.x,o.y);
 ```
 
 ## prints {"mode":"copy"}: code

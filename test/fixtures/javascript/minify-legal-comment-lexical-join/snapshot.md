@@ -61,28 +61,28 @@ f(a, b);
 
 ```
 //! A
-const a="x";const b="y";f(a,b);
+const a="x",b="y";f(a,b);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"comments":"/./g"}}: code
 
 ```
 //! A
-const a="x";const b="y";f(a,b);
+const a="x",b="y";f(a,b);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"comments":{"regexp":".","flags":"y"}}}: code
 
 ```
 //! A
-const a="x";const b="y";f(a,b);
+const a="x",b="y";f(a,b);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"comments":"/./y"}}: code
 
 ```
 //! A
-const a="x";const b="y";f(a,b);
+const a="x",b="y";f(a,b);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code

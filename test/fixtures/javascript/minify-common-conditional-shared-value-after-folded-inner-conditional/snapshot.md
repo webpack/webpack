@@ -46,13 +46,6 @@ function choose(flag,effect){return flag?"same":effect()?"sa"+"me":"same"}
 function choose(flag,effect){return flag||effect(),`same`}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function choose(flag,effect){return flag?"same":effect()?"sa"+"me":"same"}
-
-```
-
 ## prints {"mode":"minify","ecma":2020,"compress":{"defaults":false,"conditionals":true,"evaluate":true,"side_effects":true},"mangle":false,"module":false}: code
 
 ```
@@ -76,4 +69,11 @@ function choose(flag,effect){return flag||effect(),`same`}
 1:36 flag|| <- 1:36 flag
 1:42 effect(), <- 1:48 effect
 1:51 `same`} <- 1:41
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function choose(flag,effect){return flag?"same":effect()?"sa"+"me":"same"}
+
 ```

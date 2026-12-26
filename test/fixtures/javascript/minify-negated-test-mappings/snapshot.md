@@ -163,26 +163,6 @@ function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isPro
 function select(e,t,o,n){if(e!="constructor"||!t&&o.call(n,e))for(var r=0;r<2;r++)console.log(e,r)}function repeat(e,t){if(e&&!e(t))for(var o=0;o<2;o++)console.log(t,o)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(e){return e<2},0),repeat(null,0);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function select(key, isProto, hasOwnProperty, object) {
-	if (!(key == "constructor" && (isProto || !hasOwnProperty.call(object, key)))) {
-		for (var index = 0; index < 2; index++) console.log(key, index);
-	}
-}
-function repeat(condition, state) {
-	if (!(!condition || condition(state))) {
-		for (var index = 0; index < 2; index++) console.log(state, index);
-	}
-}
-select("name", false, Object.prototype.hasOwnProperty, {});
-select("constructor", false, Object.prototype.hasOwnProperty, {});
-repeat(function (state) { return state < 2; }, 0);
-repeat(null, 0);
-
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
@@ -206,7 +186,8 @@ function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isPro
 1:43 object){ <- 1:46 object
 1:51 if( <- 2:1
 1:54 key!= <- 2:7 key
-1:59 "constructor"||! <- 2:14
+1:59 "constructor"|| <- 2:14
+1:74 ! <- 2:32
 1:75 isProto&& <- 2:32 isProto
 1:84 hasOwnProperty.call( <- 2:44 hasOwnProperty
 1:104 object, <- 2:64 object
@@ -226,7 +207,8 @@ function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isPro
 1:187 condition, <- 6:16 condition
 1:197 state){ <- 6:27 state
 1:204 if( <- 7:1
-1:207 condition&&! <- 7:8 condition
+1:207 condition&& <- 7:8 condition
+1:218 ! <- 7:21
 1:219 condition( <- 7:21 condition
 1:229 state)) <- 7:31 state
 1:236 for( <- 8:2
@@ -259,4 +241,24 @@ function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isPro
 1:448 repeat( <- 14:0 repeat
 1:455 null, <- 14:7
 1:460 0); <- 14:13
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function select(key, isProto, hasOwnProperty, object) {
+	if (!(key == "constructor" && (isProto || !hasOwnProperty.call(object, key)))) {
+		for (var index = 0; index < 2; index++) console.log(key, index);
+	}
+}
+function repeat(condition, state) {
+	if (!(!condition || condition(state))) {
+		for (var index = 0; index < 2; index++) console.log(state, index);
+	}
+}
+select("name", false, Object.prototype.hasOwnProperty, {});
+select("constructor", false, Object.prototype.hasOwnProperty, {});
+repeat(function (state) { return state < 2; }, 0);
+repeat(null, 0);
+
 ```

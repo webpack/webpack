@@ -1,23 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(\"object\"!=typeof l||!l))),e.push(String",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	},
-	{
-		"relation": "idempotence",
 		"contains": "u(u){e.push(\"hit\"+String(u));return!0}[n",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	},
-	{
-		"relation": "second pass",
-		"contains": "(\"object\"!=typeof l||!l))),e.push(String",
 		"presets": [
 			"default"
 		],

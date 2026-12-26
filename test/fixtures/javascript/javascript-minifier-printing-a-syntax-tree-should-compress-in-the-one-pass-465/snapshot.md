@@ -40,7 +40,7 @@ if(c)switch(d){case 1:x()}else y();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(c)switch(d){case 1:x()}else y();
+c?d===1&&x():y();
 ```
 
 ## prints {"mode":"copy"}: code

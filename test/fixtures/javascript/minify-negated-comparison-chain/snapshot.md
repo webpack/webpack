@@ -317,7 +317,8 @@ function check(a,b,c,d,e,f){if(a!=b&&c!=d||e!=f)throw"miss";return"match"}functi
 1:217 [ <- 13:1
 1:218 { <- 13:2
 1:219 valueOf: <- 13:4
-1:227 ()=>( <- 13:11
+1:227 ()=> <- 13:11
+1:231 ( <- 13:40
 1:232 console.log( <- 13:16 console
 1:244 "convert"), <- 13:28
 1:255 1)}, <- 13:47

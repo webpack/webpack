@@ -86,7 +86,7 @@ x=[(()=>{})(),function(){}(),function(...a){}(),{a:a,...(()=>{})(),b:b},((a={})=
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[void 0,void 0,void 0,{a:a,b:b},((a={})=>{})(),(({a})=>{})(),(async()=>{})(),void 0,[...(()=>{})()]];
+x=[void 0,void 0,void 0,{a:a,b:b},void 0,(({a})=>{})(),(async()=>{})(),void 0,[...void 0]];
 ```
 
 ## prints {"mode":"copy"}: code

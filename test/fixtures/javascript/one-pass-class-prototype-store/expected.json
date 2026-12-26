@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(class{destroy(){}}).prototype.destroy=5;console.log(\"kept v",
+		"contains": "lass{destroy(){}}.prototype.destroy=5,console.log(\"kept valu",
 		"presets": [
 			"default"
 		],

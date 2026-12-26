@@ -87,7 +87,7 @@ function f(){var g=function(){};(g||h)();var k=function(){};k?1:2;var m=function
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){(function(){}||h)();(function(){})`t`;({}).r++}
+function f(){(function(){})`t`,{}.r++}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -10,9 +10,7 @@ module.exports = {
 			"utf8"
 		);
 		expect(code).not.toContain("dead");
-		expect(code).toContain(
-			"return x===1?log.push(`one`):log.push(`other`),log"
-		);
+		expect(code).toContain("return log.push(x===1?`one`:`other`),log");
 		expect(code).toContain("log.push(`tested`),log.push(`first`)");
 		expect(code).toContain(
 			"switch(log.push(`tested`)+5){case 1:case log.push(`second`):}"

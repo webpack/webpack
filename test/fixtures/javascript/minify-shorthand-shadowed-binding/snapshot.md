@@ -73,7 +73,7 @@ function describe(value){const outer={value:value};return[outer.value,[value+1].
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script","format":{"shorthand":true}}: code
 
 ```
-function describe(e){return[{value:e}.value,[e+1].map(e=>({value:e}))[0].value]}console.log(describe(4).join());
+function describe(e){return[e,[e+1].map(e=>({value:e}))[0].value]}console.log(describe(4).join());
 ```
 
 ## prints {"mode":"copy"}: code

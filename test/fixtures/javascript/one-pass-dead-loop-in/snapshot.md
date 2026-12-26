@@ -182,13 +182,13 @@ var o={k:1};for(var x=(a=>"k"in a);0;)console.log("never");console.log(x(o));for
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={k:1},w;var x=a=>"k"in a;console.log(x(o));var y="k"in o,z="q"in o;console.log(y,z),console.log(function(p){return w="k"in p,w}(o));var v="k"in o;console.log(v);try{"k"in null}catch(e){console.log(e.name)}"k"in o,console.log("end");
+var o={k:1},x=a=>"k"in a,w;console.log(x(o));var y="k"in o,z="q"in o;console.log(y,z),console.log(function(p){return w="k"in p}(o));var v="k"in o;console.log(v);try{"k"in null}catch(e){console.log(e.name)}"k"in o,console.log("end");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={k:1},x=a=>"k"in a;console.log(x(o));var y="k"in o,z="q"in o;console.log(y,z);function f(p){return w="k"in p,w}var w;console.log(f(o));var v="k"in o;console.log(v);try{var t="k"in null}catch(e){console.log(e.name)}var unused="k"in o,alsoUnused=1;console.log("end");
+var o={k:1},x=a=>"k"in a,w;console.log(x(o));var y="k"in o,z="q"in o;console.log(y,z);function f(p){return w="k"in p}console.log(f(o));var v="k"in o;console.log(v);try{var t="k"in null}catch(e){console.log(e.name)}var unused="k"in o,alsoUnused=1;console.log("end");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,8 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(n){return n}(3)",
-		"presets": ["default"],
-		"why": "known bug: a call left after its argument printed ahead of its place keeps its function, which a second pass inlines"
+		"contains": "function(n,r){return r}(0,!0)),r(8),r(3),console.log(n.join(\" \"));",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

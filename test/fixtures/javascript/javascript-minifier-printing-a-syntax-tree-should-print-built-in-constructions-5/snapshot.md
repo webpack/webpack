@@ -77,7 +77,7 @@ x=[Array(`a${b}`),Array({}),Array([]),Array(function(){}),Array(()=>1),Array(cla
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[[`a${b}`],[{}],[[]],[function(){}],[()=>1],[class{}],[null],[!0],Array(!0),[/a/]];
+x=[[`a${b}`],[{}],[[]],[function(){}],[()=>1],[class{}],[null],[!0],[!0],[/a/]];
 ```
 
 ## prints {"mode":"copy"}: code

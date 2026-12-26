@@ -40,7 +40,7 @@ function f(){{if(a)return 1}return 2}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){return a?1:2}
+function f(){return!a+1}
 ```
 
 ## prints {"mode":"copy"}: code

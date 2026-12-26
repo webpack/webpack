@@ -72,7 +72,7 @@ function f(w,x,y,z){if(x)return;if(w){if(y)return}else if(z)return;if(x==y)retur
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify","sourceType":"script"}: code
 
 ```
-function f(r,e,f,i){if(!e){if(r?f:i)return;return e==f||(e&&r(),f&&i()),!0}}
+function f(r,e,f,i){if(!e&&!(r?f:i))return e==f||(e&&r(),f&&i()),!0}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -209,5 +209,5 @@ function f1() {
 ## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"sequences":true,"side_effects":true,"unused":true},"mangle":false}: code
 
 ```
-function f1(){return("function"==typeof b?b():b)!==void 0&&c()}function f2(b){return"function"==typeof(b=c())?b():b,!1}function f3(c){var a=b(a/2);if(a<0)return a++,++c/2}function f4(c){var a=b(a/2);if(a<0)return a++,++c/2}
+function f1(){return("function"==typeof b?b():b)!==void 0&&c()}function f2(b){return"function"==typeof(b=c())&&b(),!1}function f3(c){var a=b(a/2);if(a<0)return a++,++c/2}function f4(c){var a=b(a/2);if(a<0)return a++,++c/2}
 ```

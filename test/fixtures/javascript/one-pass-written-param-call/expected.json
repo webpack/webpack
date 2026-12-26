@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "    n+1}());\n      -> NaN}());",
+		"contains": "function(n){return n+1}());",
 		"presets": [
 			"default"
 		],

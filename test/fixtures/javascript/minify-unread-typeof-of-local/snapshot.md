@@ -136,7 +136,7 @@ function collapsed(callback){var value;value=typeof callback==="function"?callba
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function collapsed(callback){return"function"==typeof callback?callback():callback,!1}function deadZone(){try{later;let later=1;return 1}catch(error){return error.name}}function missing(){return"no throw"}console.log(collapsed(()=>(console.log("called"),"string")),collapsed(5),deadZone(),missing());
+function collapsed(callback){return"function"==typeof callback&&callback(),!1}function deadZone(){try{later;let later=1;return 1}catch(error){return error.name}}function missing(){return"no throw"}console.log(collapsed(()=>(console.log("called"),"string")),collapsed(5),deadZone(),missing());
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code

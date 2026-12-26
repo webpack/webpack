@@ -111,7 +111,7 @@ function f(){try{return}catch(e){throw 9}finally{return}}function g(){try{return
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(){}function g(){h()}function k(){try{}catch(e){}finally{return}}for(;;){g()}
+function f(){}function g(){h()}function k(){try{}catch(e){}finally{return}}for(;;)g();
 ```
 
 ## prints {"mode":"copy"}: code

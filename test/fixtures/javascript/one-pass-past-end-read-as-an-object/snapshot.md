@@ -128,13 +128,13 @@ function upper(){var ref=["foo"];var value=ref[1];return value.toUpperCase()}fun
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-[function(){return(void 0).toUpperCase()},function(){return(void 0).x},function(){return new(void 0)}].forEach(function(fn){try{fn()}catch(error){console.log(error.name)}});
+[function(){return(void 0).toUpperCase()},function(){return"ab"[5].x},function(){return new(void 0)}].forEach(function(fn){try{fn()}catch(error){console.log(error.name)}});
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
 
 ```
-[function(){return(void 0).toUpperCase()},function(){return(void 0).x},function(){return new(void 0)}].forEach(function(r){try{r()}catch(r){console.log(r.name)}});
+[function(){return(void 0).toUpperCase()},function(){return"ab"[5].x},function(){return new(void 0)}].forEach(function(r){try{r()}catch(r){console.log(r.name)}});
 ```
 
 ## prints {"mode":"copy"}: code

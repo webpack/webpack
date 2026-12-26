@@ -65,7 +65,7 @@ function run(flag){var events=[];do{if(flag)continue;events.push("work")}while(f
 ## prints {"mode":"minify","ecma":2020,"module":false,"compress":{},"mangle":false}: code
 
 ```
-function run(flag){var events=[];flag||events.push(`work`);return events.push(`tail`),events.join(`|`)}
+function run(flag){var events=[];return flag||events.push(`work`),events.push(`tail`),events.join(`|`)}
 ```
 
 ## prints {"mode":"copy"}: code

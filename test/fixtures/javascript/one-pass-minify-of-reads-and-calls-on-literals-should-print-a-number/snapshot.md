@@ -142,5 +142,5 @@ function before() { return early.toFixed(1); } var one = 1, half = 0.5, zero = 0
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var zero=0,early=0,log=[];1..foo+="",log.push(1..foo,1..bar,"0.5","0.0",0,1e21.foo,early.toFixed(1)),log.push((1..foo,1)),console.log(log.join());
+var zero=0,early=0,log=[];1..foo+="",log.push(1..foo,1..bar,"0.5","0.0",0,1e21.foo,early.toFixed(1)),log.push(1),console.log(log.join());
 ```

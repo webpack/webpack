@@ -381,13 +381,13 @@ function fromLoop(){do{"use strict";console.log("loop")}while(0);return this===u
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function fromLoop(){;"use strict";console.log("loop");return this===void 0}function fromLoopAlone(){;"use strict";return this===void 0}function fromNestedLoop(){;"use strict";console.log("nested");return this===void 0}function fromIf(){;"use strict";console.log("if");return this===void 0}function fromElse(){;"use strict";console.log("else");return this===void 0}function fromTry(){;"use strict";console.log("try");return this===void 0}function fromSwitch(){if(1===1){"use strict";console.log("switch")}return this===void 0}function fromComment(){do{/*! kept */"use strict";console.log("comment")}while(0);return this===void 0}function afterDirective(){;"use strict";console.log("directive");return this===void 0}function afterVar(){;"use strict";console.log("var");return this===void 0}function keepsDirective(){"use strict";;"other";console.log("strict");return this===void 0}var method={read(){;"use strict";console.log("method");return function(){return this===void 0}()}},arrow=()=>{;"use strict";console.log("arrow");return function(){return this===void 0}()};
+function fromLoop(){{"use strict";console.log("loop")}return this===void 0}function fromLoopAlone(){{"use strict"}return this===void 0}function fromNestedLoop(){{"use strict";console.log("nested")}return this===void 0}function fromIf(){{"use strict";console.log("if")}return this===void 0}function fromElse(){{"use strict";console.log("else")}return this===void 0}function fromTry(){{"use strict";console.log("try")}return this===void 0}function fromSwitch(){;"use strict";return console.log("switch"),this===void 0}function fromComment(){do{/*! kept */"use strict";console.log("comment")}while(0);return this===void 0}function afterDirective(){{"use strict";console.log("directive")}return this===void 0}function afterVar(){{"use strict";console.log("var")}return this===void 0}function keepsDirective(){"use strict";{"other";console.log("strict")}return this===void 0}var method={read(){{"use strict";console.log("method")}return function(){return this===void 0}()}},arrow=()=>{{"use strict";console.log("arrow")}return function(){return this===void 0}()};
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false,"sequences":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function fromLoop(){;"use strict";console.log("loop");return this===void 0}function fromLoopAlone(){;"use strict";return this===void 0}function fromNestedLoop(){;"use strict";console.log("nested");return this===void 0}function fromIf(){;"use strict";console.log("if");return this===void 0}function fromElse(){;"use strict";console.log("else");return this===void 0}function fromTry(){;"use strict";console.log("try");return this===void 0}function fromSwitch(){if(1===1){"use strict";console.log("switch")}return this===void 0}function fromComment(){do{/*! kept */"use strict";console.log("comment")}while(0);return this===void 0}function afterDirective(){;"use strict";console.log("directive");return this===void 0}function afterVar(){;"use strict";console.log("var");return this===void 0}function keepsDirective(){"use strict";;"other";console.log("strict");return this===void 0}var method={read(){;"use strict";console.log("method");return function(){return this===void 0}()}},arrow=()=>{;"use strict";console.log("arrow");return function(){return this===void 0}()};
+function fromLoop(){{"use strict";console.log("loop")}return this===void 0}function fromLoopAlone(){{"use strict"}return this===void 0}function fromNestedLoop(){{"use strict";console.log("nested")}return this===void 0}function fromIf(){{"use strict";console.log("if")}return this===void 0}function fromElse(){{"use strict";console.log("else")}return this===void 0}function fromTry(){{"use strict";console.log("try")}return this===void 0}function fromSwitch(){;"use strict";console.log("switch");return this===void 0}function fromComment(){do{/*! kept */"use strict";console.log("comment")}while(0);return this===void 0}function afterDirective(){{"use strict";console.log("directive")}return this===void 0}function afterVar(){{"use strict";console.log("var")}return this===void 0}function keepsDirective(){"use strict";{"other";console.log("strict")}return this===void 0}var method={read(){{"use strict";console.log("method")}return function(){return this===void 0}()}},arrow=()=>{{"use strict";console.log("arrow")}return function(){return this===void 0}()};
 ```
 
 ## prints {"mode":"beautify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
@@ -395,52 +395,48 @@ function fromLoop(){;"use strict";console.log("loop");return this===void 0}funct
 ```
 function fromLoop() {
   {
-"use strict";
-console.log("loop");
-}
+    "use strict";
+    console.log("loop");
+  }
   return this === void 0;
 }
 function fromLoopAlone() {
   {
-"use strict";
-}
+    "use strict";
+  }
   return this === void 0;
 }
 function fromNestedLoop() {
   {
-{
-"use strict";
-console.log("nested");
-}
-}
+    "use strict";
+    console.log("nested");
+  }
   return this === void 0;
 }
 function fromIf() {
-  ;
-
-  "use strict";
-  console.log("if");
+  {
+    "use strict";
+    console.log("if");
+  }
   return this === void 0;
 }
 function fromElse() {
-  ;
-
-  "use strict";
-  console.log("else");
+  {
+    "use strict";
+    console.log("else");
+  }
   return this === void 0;
 }
 function fromTry() {
   {
-"use strict";
-console.log("try");
-}
+    "use strict";
+    console.log("try");
+  }
   return this === void 0;
 }
 function fromSwitch() {
-  if (1 === 1){
-    "use strict";console.log("switch")
-  }
-  return this === void 0;
+  ;"use strict";
+  return console.log("switch"), this === void 0;
 }
 function fromComment() {
   do {
@@ -451,32 +447,32 @@ function fromComment() {
 }
 function afterDirective() {
   {
-"use strict";
-console.log("directive");
-}
+    "use strict";
+    console.log("directive");
+  }
   return this === void 0;
 }
 function afterVar() {
   {
-"use strict";
-console.log("var");
-}
+    "use strict";
+    console.log("var");
+  }
   return this === void 0;
 }
 function keepsDirective() {
   "use strict";
   {
-"other";
-console.log("strict");
-}
+    "other";
+    console.log("strict");
+  }
   return this === void 0;
 }
 var method = {
   read() {
     {
-"use strict";
-console.log("method");
-}
+      "use strict";
+      console.log("method");
+    }
     return function () {
       return this === void 0;
     }();
@@ -484,9 +480,9 @@ console.log("method");
 },
 arrow = () => {
   {
-"use strict";
-console.log("arrow");
-}
+    "use strict";
+    console.log("arrow");
+  }
   return function () {
     return this === void 0;
   }();
@@ -496,37 +492,27 @@ console.log("arrow");
 ## prints {"mode":"minify","compress":{"side_effects":false,"ecma":5},"mangle":true,"module":false,"sourceType":"script","ecma":5}: code
 
 ```
-function fromLoop(){;"use strict";console.log("loop");return this===void 0}function fromLoopAlone(){;"use strict";return this===void 0}function fromNestedLoop(){;"use strict";console.log("nested");return this===void 0}function fromIf(){;"use strict";console.log("if");return this===void 0}function fromElse(){;"use strict";console.log("else");return this===void 0}function fromTry(){;"use strict";console.log("try");return this===void 0}function fromSwitch(){if(1===1){"use strict";console.log("switch")}return this===void 0}function fromComment(){do{/*! kept */"use strict";console.log("comment")}while(0);return this===void 0}function afterDirective(){;"use strict";console.log("directive");return this===void 0}function afterVar(){;"use strict";console.log("var");return this===void 0}function keepsDirective(){"use strict";;"other";console.log("strict");return this===void 0}var method={read(){;"use strict";console.log("method");return function(){return this===void 0}()}},arrow=()=>{;"use strict";console.log("arrow");return function(){return this===void 0}()};
+function fromLoop(){{"use strict";console.log("loop")}return this===void 0}function fromLoopAlone(){{"use strict"}return this===void 0}function fromNestedLoop(){{"use strict";console.log("nested")}return this===void 0}function fromIf(){{"use strict";console.log("if")}return this===void 0}function fromElse(){{"use strict";console.log("else")}return this===void 0}function fromTry(){{"use strict";console.log("try")}return this===void 0}function fromSwitch(){;"use strict";return console.log("switch"),this===void 0}function fromComment(){do{/*! kept */"use strict";console.log("comment")}while(0);return this===void 0}function afterDirective(){{"use strict";console.log("directive")}return this===void 0}function afterVar(){{"use strict";console.log("var")}return this===void 0}function keepsDirective(){"use strict";{"other";console.log("strict")}return this===void 0}var method={read(){{"use strict";console.log("method")}return function(){return this===void 0}()}},arrow=()=>{{"use strict";console.log("arrow")}return function(){return this===void 0}()};
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script","format":{"semicolons":false}}: code
 
 ```
-function fromLoop(){;"use strict"
-console.log("loop")
-return this===void 0}function fromLoopAlone(){;"use strict"
-return this===void 0}function fromNestedLoop(){;"use strict"
-console.log("nested")
-return this===void 0}function fromIf(){;"use strict"
-console.log("if")
-return this===void 0}function fromElse(){;"use strict"
-console.log("else")
-return this===void 0}function fromTry(){;"use strict"
-console.log("try")
-return this===void 0}function fromSwitch(){if(1===1){"use strict"
-console.log("switch")}return this===void 0}function fromComment(){do{/*! kept */"use strict"
+function fromLoop(){{"use strict"
+console.log("loop")}return this===void 0}function fromLoopAlone(){{"use strict"}return this===void 0}function fromNestedLoop(){{"use strict"
+console.log("nested")}return this===void 0}function fromIf(){{"use strict"
+console.log("if")}return this===void 0}function fromElse(){{"use strict"
+console.log("else")}return this===void 0}function fromTry(){{"use strict"
+console.log("try")}return this===void 0}function fromSwitch(){;"use strict"
+return console.log("switch"),this===void 0}function fromComment(){do{/*! kept */"use strict"
 console.log("comment")}while(0)
-return this===void 0}function afterDirective(){;"use strict"
-console.log("directive")
-return this===void 0}function afterVar(){;"use strict"
-console.log("var")
-return this===void 0}function keepsDirective(){"use strict";;"other"
-console.log("strict")
-return this===void 0}var method={read(){;"use strict"
-console.log("method")
-return function(){return this===void 0}()}},arrow=()=>{;"use strict"
-console.log("arrow")
-return function(){return this===void 0}()}
+return this===void 0}function afterDirective(){{"use strict"
+console.log("directive")}return this===void 0}function afterVar(){{"use strict"
+console.log("var")}return this===void 0}function keepsDirective(){"use strict"
+{"other"
+console.log("strict")}return this===void 0}var method={read(){{"use strict"
+console.log("method")}return function(){return this===void 0}()}},arrow=()=>{{"use strict"
+console.log("arrow")}return function(){return this===void 0}()}
 
 ```
 

@@ -363,25 +363,25 @@ Program[0,1039] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{"toplevel":true}}: code
 
 ```
-console.log("callee-reference");try{({a:1}).a(console.log("argument"))}catch(e){console.log(e.name)}console.log("construct-reference");try{new{a:1}.a(console.log("argument"))}catch(e){console.log(e.name)}console.log("tag-reference");try{({a:1}).a`tag${console.log("substitution")}`}catch(e){console.log(e.name)}console.log("delete-reference"),console.log(delete{a:1}.a),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
+console.log("callee-reference");try{1(console.log("argument"))}catch(e){console.log(e.name)}console.log("construct-reference");try{new 1(console.log("argument"))}catch(e){console.log(e.name)}console.log("tag-reference");try{1`tag${console.log("substitution")}`}catch(e){console.log(e.name)}console.log("delete-reference"),console.log(!0),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{"toplevel":true}}: code
 
 ```
-console.log("callee-reference");try{({a:1}).a(console.log("argument"))}catch(o){console.log(o.name)}console.log("construct-reference");try{new{a:1}.a(console.log("argument"))}catch(o){console.log(o.name)}console.log("tag-reference");try{({a:1}).a`tag${console.log("substitution")}`}catch(o){console.log(o.name)}console.log("delete-reference"),console.log(delete{a:1}.a),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
+console.log("callee-reference");try{1(console.log("argument"))}catch(o){console.log(o.name)}console.log("construct-reference");try{new 1(console.log("argument"))}catch(o){console.log(o.name)}console.log("tag-reference");try{1`tag${console.log("substitution")}`}catch(o){console.log(o.name)}console.log("delete-reference"),console.log(!0),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{"toplevel":true}}: code
 
 ```
-console.log("callee-reference");try{({a:1}).a(console.log("argument"))}catch(e){console.log(e.name)}console.log("construct-reference");try{new{a:1}.a(console.log("argument"))}catch(e){console.log(e.name)}console.log("tag-reference");try{({a:1}).a`tag${console.log("substitution")}`}catch(e){console.log(e.name)}console.log("delete-reference"),console.log(delete{a:1}.a),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
+console.log("callee-reference");try{1(console.log("argument"))}catch(e){console.log(e.name)}console.log("construct-reference");try{new 1(console.log("argument"))}catch(e){console.log(e.name)}console.log("tag-reference");try{1`tag${console.log("substitution")}`}catch(e){console.log(e.name)}console.log("delete-reference"),console.log(!0),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{"toplevel":true}}: code
 
 ```
-console.log("callee-reference");try{({a:1}).a(console.log("argument"))}catch(o){console.log(o.name)}console.log("construct-reference");try{new{a:1}.a(console.log("argument"))}catch(o){console.log(o.name)}console.log("tag-reference");try{({a:1}).a`tag${console.log("substitution")}`}catch(o){console.log(o.name)}console.log("delete-reference"),console.log(delete{a:1}.a),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
+console.log("callee-reference");try{1(console.log("argument"))}catch(o){console.log(o.name)}console.log("construct-reference");try{new 1(console.log("argument"))}catch(o){console.log(o.name)}console.log("tag-reference");try{1`tag${console.log("substitution")}`}catch(o){console.log(o.name)}console.log("delete-reference"),console.log(!0),console.log("update-reference"),console.log(++{a:1}.a),console.log("assignment-reference"),console.log({a:1}.a=3);
 ```
 
 ## prints {"mode":"copy"}: code

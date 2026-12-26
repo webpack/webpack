@@ -86,7 +86,7 @@ u()||(!a||b===c)&&d();u()&&((!a||b===c)&&d());u()||(a!==b||c!==d)&&z();u()||x==n
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-u()||a&&b!==c||d(),u()&&(!a||b===c)&&d(),u()||(a!==b||c!==d)&&z(),u()||x==null&&y(),x??y();
+u()||a&&b!==c||d(),u()&&(a&&b!==c||d()),u()||a===b&&c===d||z(),u()||x==null&&y(),x??y();
 ```
 
 ## prints {"mode":"copy"}: code

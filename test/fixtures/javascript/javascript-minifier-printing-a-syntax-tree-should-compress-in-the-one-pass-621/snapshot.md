@@ -170,7 +170,7 @@ function f(){if(x)return;do{for(;;)g();a()}while(0)}function k(){if(x)return;swi
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(!x){for(;;)g();a()}}function k(){if(!x){if(d===1)a();b()}}function m(){for(;;)if(!x){g();if(d===1)a();b()}}function n(){if(!x){for(;;)g();a()}}i:for(let i=0;i<1;i++){if(i===0)continue;break i}for(;;)if(!x)break;
+function f(){if(!x){for(;;)g();a()}}function k(){if(!x){if(d===1)a();b()}}function m(){for(;;)if(!x){g();if(d===1)a();b()}}function n(){if(!x){for(;;)g();a()}}for(let i=0;i<1;i++)if(i!==0)break;for(;;)if(!x)break;
 ```
 
 ## prints {"mode":"copy"}: code

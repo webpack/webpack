@@ -73,7 +73,7 @@ x=[+a===0,+a!==-1,typeof a===`number`,`number`!==typeof a,(b=1)===1,(a|1)===2,`a
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[+a==0,+a!=-1,typeof a=="number","number"!=typeof a,(b=1)==1,(a|1)==2,`a${b}`=="c"];
+x=[+a==0,+a!=-1,"number"==typeof a,"number"!=typeof a,(b=1)==1,(a|1)==2,`a${b}`=="c"];
 ```
 
 ## prints {"mode":"copy"}: code

@@ -155,21 +155,27 @@ if(a()){(function(){})();0}for(;run(1);)run(2);if(a())run(3);else{(()=>0)();0}fo
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-if(a()){/*! branch */}for(;run(1);)run(2);if(a())run(3);else{/*! else */}for(;run(4);)run(5);if(a()===0){/*! case */}else run(6);switch(a()){case b:run(7);
+if(a()){
+/*! branch */}for(;run(1);)run(2);if(a())run(3);else{
+/*! else */}for(;run(4);)run(5);if(a()===0);
+/*! case */else run(6);switch(a()){case b:run(7);
 /*! ending */break;default:run(8)}
 /*! block */try{}finally{}run(11);var one;
-/*! names */var two;if(a()){/*! empty */}run(12);
+/*! names */var two;if(a()){
+/*! empty */}run(12);
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-if(a()){/*! branch */0}for(;run(1);)run(2);if(a())run(3);else{0;
-/*! else */0}for(;run(4);)run(5);if(a()===0){0;
-/*! case */0}else run(6);switch(a()){case b:run(7);
+if(a()){0;
+/*! branch */0}for(;run(1);)run(2);if(a())run(3);else{0;
+/*! else */0}for(;run(4);)run(5);a()===0?(0,
+/*! case */0):run(6);switch(a()){case b:run(7);
 /*! ending */break;default:run(8)}
 /*! block */try{}finally{}run(11);var one;
-/*! names */var two;if(a()){/*! empty */}run(12);
+/*! names */var two;if(a()){
+/*! empty */}run(12);
 ```
 
 ## prints {"mode":"copy"}: code

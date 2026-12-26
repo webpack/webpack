@@ -2,15 +2,9 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
-		"why": "Removing the unread class name changes character frequencies, so reparsing chooses a different short name without changing the structure."
-	},
-	{
-		"relation": "second pass",
-		"contains": ",!class{static{console.log(\"static block\")}}",
 		"presets": [
 			"default"
 		],
-		"why": "The statement planner sees a class declaration before its unread name is removed. Reparsing sees an expression statement and joins it to the preceding expression with a comma at equal raw size."
+		"why": "Removing the unread class name changes character frequencies, so reparsing chooses a different short name without changing the structure."
 	}
 ]

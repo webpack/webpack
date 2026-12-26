@@ -98,7 +98,7 @@ var log=[];function f(v){log.push(v);return v}const a=9;for(const a=1;a<3;f(0))b
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v}const a=9;if(log.length);else f(1);{let c=f(2)}console.log(log.join(),9);
+var log=[];function f(v){return log.push(v),v}const a=9;log.length||f(1);{let c=f(2)}console.log(log.join(),9);
 ```
 
 ## prints {"mode":"copy"}: code

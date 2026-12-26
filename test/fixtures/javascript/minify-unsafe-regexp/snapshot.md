@@ -149,7 +149,7 @@ function split(){var space=/\s/;console.log(space.source);return"a b c".split(sp
 ## prints {"mode":"minify","compress":{"unsafe_regexp":true},"mangle":false}: code
 
 ```
-function split(){console.log(/\s/.source);return"a b c".split(/\s/)[1]}function global(){var letters=/a/g;return letters.test("aa"),letters.lastIndex}function property(){var tagged=/\s/;return tagged.label="kept",tagged.label}function index(){var digits=/\d/;return digits.lastIndex=3,digits.lastIndex}function same(){return!0}console.log(split(),global(),property(),index(),same());
+function split(){console.log("\\s");return"a b c".split(/\s/)[1]}function global(){var letters=/a/g;return letters.test("aa"),letters.lastIndex}function property(){var tagged=/\s/;return tagged.label="kept",tagged.label}function index(){var digits=/\d/;return digits.lastIndex=3,digits.lastIndex}function same(){return!0}console.log(split(),global(),property(),index(),same());
 ```
 
 ## prints {"mode":"copy"}: code

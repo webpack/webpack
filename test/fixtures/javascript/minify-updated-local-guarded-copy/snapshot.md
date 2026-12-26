@@ -181,7 +181,7 @@ var count=0,result=0;function copy(value){if(value==1)return;count++;if(value==2
 ## prints {"compress":{"defaults":false,"conditionals":true,"if_return":true,"sequences":true},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
 
 ```
-var count=0,result=0;function copy(value){if(value!=1)count++,value==2&&(result=count)}copy(0),copy(2),console.log(count,result);let conversions=0;copy({valueOf:()=>(console.log("convert",++conversions),conversions===1?0:2)}),console.log(count,result);try{copy({valueOf(){if(++conversions===4)throw Error("stop");return 0}})}catch(error){console.log(error.message,count,result)}copy(Symbol("value")),console.log(count,result);
+var count=0,result=0;function copy(value){value==1||(count++,value==2&&(result=count))}copy(0),copy(2),console.log(count,result);let conversions=0;copy({valueOf:()=>(console.log("convert",++conversions),conversions===1?0:2)}),console.log(count,result);try{copy({valueOf(){if(++conversions===4)throw Error("stop");return 0}})}catch(error){console.log(error.message,count,result)}copy(Symbol("value")),console.log(count,result);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -227,5 +227,5 @@ console.log(count, result);
 ## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"if_return":true,"sequences":true},"mangle":false}: code
 
 ```
-var count=0,result=0;function copy(value){if(value!=1)count++,value==2&&(result=count)}copy(0),copy(2),console.log(count,result);let conversions=0;copy({valueOf:()=>(console.log("convert",++conversions),conversions===1?0:2)}),console.log(count,result);try{copy({valueOf(){if(++conversions===4)throw Error("stop");return 0}})}catch(error){console.log(error.message,count,result)}copy(Symbol("value")),console.log(count,result);
+var count=0,result=0;function copy(value){value==1||(count++,value==2&&(result=count))}copy(0),copy(2),console.log(count,result);let conversions=0;copy({valueOf:()=>(console.log("convert",++conversions),conversions===1?0:2)}),console.log(count,result);try{copy({valueOf(){if(++conversions===4)throw Error("stop");return 0}})}catch(error){console.log(error.message,count,result)}copy(Symbol("value")),console.log(count,result);
 ```

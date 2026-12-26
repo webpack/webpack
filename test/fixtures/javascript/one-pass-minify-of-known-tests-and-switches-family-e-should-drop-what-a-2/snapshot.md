@@ -157,7 +157,7 @@ var log=console.log,proto={},key="k",source={};const{a}={get a(){return log("get
 ## prints {"mode":"minify","compress":{"ecma":2020,"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-var log=console.log;let{a}={get a(){return log(`getter`)}},{b}={__proto__:{}},{c=log(`default`)}={},{arguments:d}=()=>{},{caller:e}=function(){},{k:f}={},{g}={},{h:{}}={h:{}},[j]=[],{...l}=(log(`value`),[]);
+var log=console.log;let{a}={get a(){return log(`getter`)}},{b}={__proto__:{}},{c=log(`default`)}={},{arguments:d}=()=>{},{caller:e}=function(){},{}={},{}={},{h:{}}={h:{}},[j]=[],{...l}=(log(`value`),[]);
 ```
 
 ## prints {"mode":"copy"}: code

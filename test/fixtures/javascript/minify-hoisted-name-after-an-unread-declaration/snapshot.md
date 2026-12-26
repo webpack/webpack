@@ -147,7 +147,7 @@ globalThis.shared="shared";var log=[];function note(n){return log.push(n),n}func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-globalThis.shared="shared";var log=[];function note(value){return log.push(value),value}!function(){note("first"),note("second"),count1=1,shared,note("logged");var count1}(),console.log(function(){note("unread"),count1=1,shared;return"returned";var count1}(),log.join());
+globalThis.shared="shared";var log=[];function note(value){return log.push(value),value}!function(){var count1;note("first"),note("second"),count1=1,shared,note("logged")}(),console.log(function(){var count1;note("unread"),count1=1,shared;return"returned"}(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

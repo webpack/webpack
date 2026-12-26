@@ -182,25 +182,25 @@ function actions(values){const out=[];for(const value of values){if(value===1){c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function actions(values){let out=[];for(let value of values)value===1?out.push("one"):value===2?out.push("two"):out.push("other");return out.join(",")}console.log(actions([1,2,3,1]));outer:for(let first of[1,2])for(let second of[1,2,3]){if(first===second){console.log("outer",first,second);continue outer}second===1?console.log("inner",first,second):console.log("tail",first,second)}
+function actions(values){let out=[];for(let value of values)value===1?out.push("one"):value===2?out.push("two"):out.push("other");return out.join(",")}console.log(actions([1,2,3,1]));outer:for(let first of[1,2])for(let second of[1,2,3]){if(first===second){console.log("outer",first,second);continue outer}console.log(second===1?"inner":"tail",first,second)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function actions(o){let n=[];for(let t of o)t===1?n.push("one"):t===2?n.push("two"):n.push("other");return n.join(",")}console.log(actions([1,2,3,1]));o:for(let o of[1,2])for(let n of[1,2,3]){if(o===n){console.log("outer",o,n);continue o}n===1?console.log("inner",o,n):console.log("tail",o,n)}
+function actions(o){let n=[];for(let t of o)t===1?n.push("one"):t===2?n.push("two"):n.push("other");return n.join(",")}console.log(actions([1,2,3,1]));o:for(let o of[1,2])for(let n of[1,2,3]){if(o===n){console.log("outer",o,n);continue o}console.log(n===1?"inner":"tail",o,n)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(values){let out=[];for(let value of values)value===1?out.push("one"):value===2?out.push("two"):out.push("other");return out.join(",")}([1,2,3,1]));outer:for(let first of[1,2])for(let second of[1,2,3]){if(first===second){console.log("outer",first,second);continue outer}second===1?console.log("inner",first,second):console.log("tail",first,second)}
+console.log(function(values){let out=[];for(let value of values)value===1?out.push("one"):value===2?out.push("two"):out.push("other");return out.join(",")}([1,2,3,1]));outer:for(let first of[1,2])for(let second of[1,2,3]){if(first===second){console.log("outer",first,second);continue outer}console.log(second===1?"inner":"tail",first,second)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(function(o){let n=[];for(let t of o)t===1?n.push("one"):t===2?n.push("two"):n.push("other");return n.join(",")}([1,2,3,1]));o:for(let o of[1,2])for(let n of[1,2,3]){if(o===n){console.log("outer",o,n);continue o}n===1?console.log("inner",o,n):console.log("tail",o,n)}
+console.log(function(o){let n=[];for(let t of o)t===1?n.push("one"):t===2?n.push("two"):n.push("other");return n.join(",")}([1,2,3,1]));o:for(let o of[1,2])for(let n of[1,2,3]){if(o===n){console.log("outer",o,n);continue o}console.log(n===1?"inner":"tail",o,n)}
 ```
 
 ## prints {"mode":"copy"}: code

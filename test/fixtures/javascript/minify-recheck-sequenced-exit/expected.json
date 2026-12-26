@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e[l]<0)n+=",
+		"contains": "if(l.fallback!==void 0)return l.fallback;n[a]!==!0&&(n[a]=!0",
 		"presets": [
 			"default"
 		],

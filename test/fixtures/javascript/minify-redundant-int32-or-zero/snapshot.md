@@ -153,7 +153,7 @@ function run(a,b){console.log(a|b<<16|0,a|b>>>1|0,a|1|0);console.log((a|b<<1)^0,
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function run(o,r){console.log(o|r<<16,o|r>>>1,o|1),console.log(o|r<<1,(o|r<<1|0)&3);try{console.log(o|r|0)}catch(o){console.log(o.name)}}for(let[o,r]of[[5,3],[-1,1048576],[2.5,-.5],[1n,2n]])try{run(o,r)}catch(o){console.log(o.name)}
+function run(o,r){console.log(o|r<<16,o|r>>>1,o|1),console.log(o|r<<1,(o|r<<1)&3);try{console.log(o|r|0)}catch(o){console.log(o.name)}}for(let[o,r]of[[5,3],[-1,1048576],[2.5,-.5],[1n,2n]])try{run(o,r)}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"copy"}: code

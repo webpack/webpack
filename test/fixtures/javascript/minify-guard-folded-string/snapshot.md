@@ -95,22 +95,28 @@ function run(count){if(count<=0)return;"é".charAt(0)}run(1);run(0);console.log(
 ## prints {"mode":"minify","compress":{"side_effects":false,"directives":false},"mangle":false}: code
 
 ```
-function run(count){count<=0||("é")}run(1),run(0),console.log("done");var ticks=2;console.log(!function(){ticks--<=0||("x")}(),ticks);
+function run(count){count<=0||"é"}run(1),run(0),console.log("done");var ticks=2;console.log(!function(){ticks--<=0||"x"}(),ticks);
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false,"directives":false,"passes":2},"mangle":true}: code
 
 ```
-function run(n){n<=0||("é")}run(1),run(0),console.log("done");var ticks=2;console.log(!function(){ticks--<=0||("x")}(),ticks);
+function run(n){n<=0||"é"}run(1),run(0),console.log("done");var ticks=2;console.log(!function(){ticks--<=0||"x"}(),ticks);
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false,"directives":false},"mangle":true,"format":{"ascii_only":true,"semicolons":false}}: code
 
 ```
-function run(n){n<=0||("\xe9")}run(1),run(0),console.log("done")
+function run(n){n<=0||"\xe9"}run(1),run(0),console.log("done")
 var ticks=2
-console.log(!function(){ticks--<=0||("x")}(),ticks)
+console.log(!function(){ticks--<=0||"x"}(),ticks)
 
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+function n(n){n<0}n(1),n(0),console.log("done");var c=2;console.log(!function(){c--<0}(),c);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -133,10 +139,4 @@ console.log(
 	ticks
 );
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
-
-```
-function n(n){n<0}n(1),n(0),console.log("done");var c=2;console.log(!function(){c--<0}(),c);
 ```

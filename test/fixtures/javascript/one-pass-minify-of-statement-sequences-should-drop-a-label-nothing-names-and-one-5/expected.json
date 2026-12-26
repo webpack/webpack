@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "i:for(var i=0;i<3;i++){if(i===1)break i;console.log(i)}",
+		"contains": ";i++){if(i===1)break;console.log(i)}",
 		"presets": [
 			"default"
 		],

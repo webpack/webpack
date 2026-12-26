@@ -85,7 +85,7 @@ f(true,false);x=true.toString();y=true**b;z=b**true;w={a:false};t=typeof true;ne
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(!0,!1),x="true",y=true**b,z=b**!0,w={a:!1},t=typeof!0,new(!0),true`x`,v=a(!0)(!1);
+f(!0,!1),x="true",y=true**b,z=b**!0,w={a:!1},t=typeof!0,new(!0),(!0)`x`,v=a(!0)(!1);
 ```
 
 ## prints {"mode":"copy"}: code

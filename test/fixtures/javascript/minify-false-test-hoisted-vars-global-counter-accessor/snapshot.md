@@ -53,7 +53,7 @@ if(--counter,false){if(counter)var ignore=bad()}console.log(typeof ignore,events
 ## prints {"mode":"minify","compress":{"defaults":false,"booleans":true,"conditionals":true,"side_effects":true,"dead_code":true},"mangle":false,"module":false,"ecma":2020,"sourceType":"script"}: code
 
 ```
-if(--counter,0)var ignore;console.log(typeof ignore,events.join(`|`));
+--counter;var ignore;console.log(typeof ignore,events.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -66,17 +66,17 @@ if((--counter,false)){if(counter)var ignore=bad()}console.log(typeof ignore,even
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-if(--counter,0)var ignore;console.log(typeof ignore,events.join("|"));
+--counter;var ignore;console.log(typeof ignore,events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
-if(--counter,0)var ignore;console.log("undefined",events.join("|"));
+--counter,console.log("undefined",events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-if(--counter,0)var e;console.log("undefined",events.join("|"));
+--counter,console.log("undefined",events.join("|"));
 ```

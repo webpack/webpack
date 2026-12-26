@@ -39,7 +39,7 @@ x="\ud800".concat(a).concat(b,c());
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-x=`\ud800`.concat(a).concat(b,c());
+x=`\ud800${a}`.concat(b,c());
 ```
 
 ## prints {"mode":"copy"}: code

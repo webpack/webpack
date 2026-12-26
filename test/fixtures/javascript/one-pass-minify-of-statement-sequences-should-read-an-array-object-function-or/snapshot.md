@@ -81,7 +81,7 @@ function x(){console.log("x");return 7}console.log([1]&&2,[]&&x(),/a/||x(),[x()]
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function x(){return console.log("x"),7}console.log(2,x(),/a/,[x()]&&3,4,[],5);
+function x(){return console.log("x"),7}console.log(2,x(),/a/,(x(),3),4,[],5);
 ```
 
 ## prints {"mode":"copy"}: code

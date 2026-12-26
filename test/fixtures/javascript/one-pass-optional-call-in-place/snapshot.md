@@ -133,13 +133,13 @@ function foo(){console.log("foo");return 1}function bar(){console.log("bar");ret
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var obj={prop:(console.log("foo"),console.log("bar"),2),none:null,pair:2};console.log(obj.prop,obj.none,obj.pair),console.log(function(){return"value"}(),"element");
+var obj={prop:(console.log("foo"),console.log("bar"),2),none:null,pair:2};console.log(obj.prop,obj.none,obj.pair),console.log("value","element");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function foo(){return console.log("foo"),1}function bar(){return console.log("bar"),2}var obj={prop:(foo(),bar()),none:null,pair:2};console.log(obj.prop,obj.none,obj.pair);var x=function(){return"value"}();console.log(x,"element");
+function foo(){return console.log("foo"),1}function bar(){return console.log("bar"),2}var obj={prop:(foo(),bar()),none:null,pair:2};console.log(obj.prop,obj.none,obj.pair);var x="value";console.log(x,"element");
 ```
 
 ## prints {"mode":"copy"}: code

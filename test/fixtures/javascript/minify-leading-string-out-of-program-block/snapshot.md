@@ -56,39 +56,40 @@ do{"use strict";console.log("loop")}while(0);console.log(function(){return this=
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-;"use strict";console.log("loop");console.log(function(){return this===void 0}());
+{"use strict";console.log("loop")}console.log(function(){return this===void 0}());
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false,"sequences":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-;"use strict";console.log("loop");console.log(function(){return this===void 0}());
+{"use strict";console.log("loop")}console.log(function(){return this===void 0}());
 ```
 
 ## prints {"mode":"beautify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
 {
-"use strict";
-console.log("loop");
+  "use strict";
+  console.log("loop");
 }
-console.log(function () {
+console.log(
+  function () {
     return this === void 0;
-  }());
+  }()
+);
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false,"ecma":5},"mangle":true,"module":false,"sourceType":"script","ecma":5}: code
 
 ```
-;"use strict";console.log("loop");console.log(function(){return this===void 0}());
+{"use strict";console.log("loop")}console.log(function(){return this===void 0}());
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script","format":{"semicolons":false}}: code
 
 ```
-;"use strict"
-console.log("loop")
-console.log(function(){return this===void 0}())
+{"use strict"
+console.log("loop")}console.log(function(){return this===void 0}())
 
 ```
 

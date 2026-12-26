@@ -47,7 +47,7 @@ function f(a){var b={x:a()};b.y,g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){({x:a()}).y,g()}
+function f(a){a(),g()}
 ```
 
 ## prints {"mode":"copy"}: code

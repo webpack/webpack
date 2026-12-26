@@ -108,7 +108,7 @@ var seen=[],object={set value(v){seen.push("set:"+v)},get value(){throw Error("m
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var seen=[],object={set value(v){seen.push(`set:`+v)},get value(){throw Error(`must not read`)}};function fallback(){seen.push(`fallback`)}(object.value=2)??fallback(),(object.value=null)??fallback(),console.log(JSON.stringify(seen));
+var seen=[],object={set value(v){seen.push(`set:`+v)},get value(){throw Error(`must not read`)}};function fallback(){seen.push(`fallback`)}object.value=2,(object.value=null)??fallback(),console.log(JSON.stringify(seen));
 ```
 
 ## prints {"mode":"copy"}: code

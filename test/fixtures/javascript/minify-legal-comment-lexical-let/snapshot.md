@@ -61,11 +61,11 @@ let a=console.log("a");let b=console.log("b");let c=console.log("c");console.log
 
 ```
 //! A
-let a=console.log("a");
+let a=console.log("a"),
 //! B
-let b=console.log("b");
+b=console.log("b"),
 //! C
-let c=console.log("c");console.log(a,b,c);
+c=console.log("c");console.log(a,b,c);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -85,22 +85,22 @@ console.log(a, b, c);
 
 ```
 //! A
-let a=console.log("a");
+let a=console.log("a"),
 //! B
-let b=console.log("b");
+b=console.log("b"),
 //! C
-let c=console.log("c");console.log(a,b,c);
+c=console.log("c");console.log(a,b,c);
 ```
 
 ## prints {"mode":"minify","compress":{"directives":false},"mangle":true,"module":false}: code
 
 ```
 //! A
-let a=console.log("a");
+let a=console.log("a"),
 //! B
-let b=console.log("b");
+b=console.log("b"),
 //! C
-let c=console.log("c");console.log(a,b,c);
+c=console.log("c");console.log(a,b,c);
 ```
 
 ## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"module":false}: code

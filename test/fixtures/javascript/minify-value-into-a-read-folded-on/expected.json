@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";(new class{start(){return()=>e.push(typeof this)}}).start()",
+		"contains": ";var a=6;e.push(a+7),console.log(\"object\",e.join());",
 		"presets": [
 			"default"
 		],

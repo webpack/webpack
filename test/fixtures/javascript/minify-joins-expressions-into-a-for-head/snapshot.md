@@ -208,7 +208,7 @@ function joined(options){first();second();for(;options.count<2;)options.count++;
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-function joined(options){for(first(),second();options.count<2;)options.count++;return options.count}function started(options){for(first(),second();options.count<3;)options.count++;return options.count}function dropped(options){for(first();options.count<4;)options.count++;return options.count}function apart(options){first("in");for(second();options.count<5;)options.count++;return options.count}function first(value){console.log("first",value)}function second(){console.log("second")}console.log(joined({count:0}),started({count:0}),dropped({count:0}),apart({count:0}));
+function joined(options){for(first(),second();options.count<2;)options.count++;return options.count}function started(options){for(first(),second();options.count<3;)options.count++;return options.count}function dropped(options){for(first();options.count<4;)options.count++;return options.count}function apart(options){for(first("in"),second();options.count<5;)options.count++;return options.count}function first(value){console.log("first",value)}function second(){console.log("second")}console.log(joined({count:0}),started({count:0}),dropped({count:0}),apart({count:0}));
 ```
 
 ## prints {"mode":"copy"}: code

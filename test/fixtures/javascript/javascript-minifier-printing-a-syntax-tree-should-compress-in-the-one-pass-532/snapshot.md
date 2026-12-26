@@ -113,7 +113,7 @@ x = (!a || b === c) && d();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a&&b!==c||d(),a&&b||c(),!a&&b!==c||d(),!a&&!b||c(),a&&b!==c||(d(),e()),a&&b||c||d(),a&&(b||c()),x=(!a||b===c)&&d();
+a&&b!==c||d(),a&&b||c(),!a&&b!==c||d(),!a&&!b||c(),a&&b!==c||(d(),e()),a&&b||c||d(),!a||b||c(),x=(!a||b===c)&&d();
 ```
 
 ## prints {"mode":"copy"}: code

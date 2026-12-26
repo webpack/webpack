@@ -1,0 +1,39 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"passes": 2,
+			"ecma": 2020
+		},
+		"ecma": 2020,
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"passes": 2
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"toplevel": true,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"ecma": 2021,
+		"mangle": false,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	}
+]

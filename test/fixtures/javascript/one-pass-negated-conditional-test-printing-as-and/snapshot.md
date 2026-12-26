@@ -73,13 +73,13 @@ var a=100;var b=10;function g(v){return[v,b]}console.log(g((~a?--b:0)?false:0),g
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=100,b=10;function g(v){return[v,b]}console.log(g(!(~a&&--b)&&0),g(!(~a&&--b)&&1));
+var a=100,b=10;function g(v){return[v,b]}console.log(g(~a&&--b?!1:0),g(~a&&--b?!1:1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var a=100,b=10;function g(a){return[a,b]}console.log(g(!(~a&&--b)&&0),g(!(~a&&--b)&&1));
+var a=100,b=10;function g(a){return[a,b]}console.log(g(~a&&--b?!1:0),g(~a&&--b?!1:1));
 ```
 
 ## prints {"mode":"copy"}: code

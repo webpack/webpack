@@ -141,5 +141,5 @@ var log=[],other;try{null.x}catch(e){log.push(e.name)}try{other.y}catch(e){log.p
 ## prints {"mode":"minify","compress":{"pure_getters":true,"toplevel":true},"mangle":false}: code
 
 ```
-var log=[],other;try{null.x}catch(e){log.push(e.name)}try{other.y}catch(e){log.push(e.name)}!function(){log.push("factory")}(),console.log(log.join());
+var log=[],other;try{null.x}catch(e){log.push(e.name)}try{other.y}catch(e){log.push(e.name)}log.push("factory"),console.log(log.join());
 ```

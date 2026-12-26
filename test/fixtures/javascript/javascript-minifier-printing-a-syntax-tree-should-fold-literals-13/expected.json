@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "(async()=>{})(),void 0,[...void 0]];",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: the mangler ranks the characters it names from by how often the source holds them, so code the one pass drops still counts and a second pass renames"
+	}
+]

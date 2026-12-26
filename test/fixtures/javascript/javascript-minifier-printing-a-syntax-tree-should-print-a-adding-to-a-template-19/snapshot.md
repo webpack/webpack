@@ -42,7 +42,7 @@ function f(x,y,g){return[`a$${`{${x}}`}`]}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(x,y,g){return[`a$${`{${x}}`}`]}
+function f(x,y,g){return[`a\${${x}}`]}
 ```
 
 ## prints {"mode":"copy"}: code

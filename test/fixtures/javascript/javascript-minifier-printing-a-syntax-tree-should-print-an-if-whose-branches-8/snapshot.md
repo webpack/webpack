@@ -37,7 +37,7 @@ function f(y){if(y)return 1;else return 2}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(y){return y?1:2}
+function f(y){return!y+1}
 ```
 
 ## prints {"mode":"copy"}: code

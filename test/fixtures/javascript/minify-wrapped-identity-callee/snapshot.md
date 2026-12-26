@@ -87,7 +87,7 @@ function identity(value){return value}function invoke(){console.log("called")}id
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function invoke(){console.log("called")}invoke(),invoke();try{(null?.(invoke))()}catch(error){console.log(error.name)}
+function invoke(){console.log("called")}invoke(),invoke();try{(void 0)()}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

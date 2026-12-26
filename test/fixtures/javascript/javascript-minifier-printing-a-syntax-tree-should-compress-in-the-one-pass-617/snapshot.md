@@ -146,7 +146,7 @@ do{foo();break}while(0);do{break}while(!new Date);do{foo();break}while(x());if(a
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-foo();foo();if(a){f(),g()}else h();for(;;);{let e=f(),o=g();h(e,o,e,o)}a={};for(;;);do{if(a)break;f();break}while(x);
+for(foo(),foo(),a?(f(),g()):h();;);{let e=f(),o=g();h(e,o,e,o)}for(a={};;);do{if(a)break;f();break}while(x);
 ```
 
 ## prints {"mode":"copy"}: code

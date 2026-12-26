@@ -146,7 +146,7 @@ class KeepThis{static field=this.make()}class KeepSuper extends Base{static fiel
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
 
 ```
-class KeepThis{static field=this.make()}class KeepSuper extends Base{static field=super.make()}class KeepSelfValue{static field=KeepSelfValue.make()}class KeepSelfBlock{static{KeepSelfBlock.make()}}!class{static#value;static{#value in getObject()}};!class{static#value;static{getObject().#value}};first(),second();!class{static{flag&&effect()}};
+class KeepThis{static field=this.make()}class KeepSuper extends Base{static field=super.make()}class KeepSelfValue{static field=KeepSelfValue.make()}class KeepSelfBlock{static{KeepSelfBlock.make()}}!class{static#value;static{#value in getObject()}};!class{static#value;static{getObject().#value}};first(),second(),flag&&effect();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -208,13 +208,13 @@ class KeepThis{static field=this.make()}class KeepSuper extends Base{static fiel
 ## prints {"mode":"minify","compress":{"defaults":false,"toplevel":true},"mangle":false}: code
 
 ```
-class KeepThis{static field=this.make()}class KeepSuper extends Base{static field=super.make()}class KeepSelfValue{static field=KeepSelfValue.make()}class KeepSelfBlock{static{KeepSelfBlock.make()}}class KeepPrivateInBlock{static#value;static{#value in getObject()}}class KeepPrivateAccessInBlock{static#value;static{getObject().#value}}first(),second();class KeepNonExpressionBlock{static{flag&&effect()}}
+class KeepThis{static field=this.make()}class KeepSuper extends Base{static field=super.make()}class KeepSelfValue{static field=KeepSelfValue.make()}class KeepSelfBlock{static{KeepSelfBlock.make()}}class KeepPrivateInBlock{static#value;static{#value in getObject()}}class KeepPrivateAccessInBlock{static#value;static{getObject().#value}}first(),second();flag&&effect();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"keepClassnames":true},"mangle":false}: code
 
 ```
-class KeepThis{static field=this.make()}class KeepSuper extends Base{static field=super.make()}class KeepSelfValue{static field=KeepSelfValue.make()}class KeepSelfBlock{static{KeepSelfBlock.make()}}class KeepPrivateInBlock{static#value;static{#value in getObject()}}class KeepPrivateAccessInBlock{static#value;static{getObject().#value}}first(),second();class KeepNonExpressionBlock{static{flag&&effect()}}
+class KeepThis{static field=this.make()}class KeepSuper extends Base{static field=super.make()}class KeepSelfValue{static field=KeepSelfValue.make()}class KeepSelfBlock{static{KeepSelfBlock.make()}}class KeepPrivateInBlock{static#value;static{#value in getObject()}}class KeepPrivateAccessInBlock{static#value;static{getObject().#value}}first(),second(),flag&&effect();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"unused":false},"mangle":false}: code

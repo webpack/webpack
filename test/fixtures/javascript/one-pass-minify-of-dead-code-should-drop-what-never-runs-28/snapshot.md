@@ -76,7 +76,7 @@ for(var x=0;x<3;x++)for(var y=0;y<2;y++)break;for(var i=0;f();i++)break;for(let 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-for(var x=0;x<3;x++)for(var y=0;y<2;y++)break;for(var i=0;f();i++)break;var k=a in b;
+for(var x=0;x<3;x++){var y=0;y<2}var i=0;f();var k=a in b;
 ```
 
 ## prints {"mode":"copy"}: code

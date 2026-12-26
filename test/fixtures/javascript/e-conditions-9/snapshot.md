@@ -75,7 +75,7 @@ a?b?.c:b?.c;a?b?.():b?.();x=a?b?.[c]:b?.[c];x=(a?b?.c:b?.c)();
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-a,b?.c,a,b?.(),x=(a,b?.[c]),x=(a?b?.c:b?.c)();
+a,b?.c,a,b?.(),x=(a,b?.[c]),x=(a,b?.c)();
 ```
 
 ## prints {"mode":"copy"}: code

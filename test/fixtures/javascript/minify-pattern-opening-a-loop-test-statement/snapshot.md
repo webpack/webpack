@@ -122,7 +122,7 @@ var log=[];function hit(value){log.push(value);return value}var held,listed;whil
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[],held,listed;function hit(e){return log.push(e),e}({held}={held:hit(1)}),hit(held);({held}={held:hit(2)}),hit(held);[listed]=[hit(3)],hit(listed),console.log(log.join(),held,listed);
+var log=[],held,listed;function hit(e){return log.push(e),e}({held}={held:hit(1)}),hit(held),({held}={held:hit(2)}),hit(held),[listed]=[hit(3)],hit(listed),console.log(log.join(),held,listed);
 ```
 
 ## prints {"mode":"copy"}: code

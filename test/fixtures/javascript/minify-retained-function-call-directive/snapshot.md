@@ -77,7 +77,7 @@ console.log("again", receiver() === undefined);
 ## prints {"mode":"minify","module":false,"compress":{"defaults":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true},"mangle":false}: code
 
 ```
-"use strict";function receiver(){return this}console.log("before",function(){return this}()===void 0),console.log("after",receiver()===void 0),console.log("again",receiver()===void 0);
+"use strict";function receiver(){return this}console.log("before",void 0===void 0),console.log("after",receiver()===void 0),console.log("again",receiver()===void 0);
 ```
 
 ## prints {"mode":"copy"}: code

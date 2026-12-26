@@ -133,7 +133,7 @@ var log=[];function f(v){log.push(v);return v}switch(f(1)){default:var b}switch(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],b;function f(v){return log.push(v),v}f(1);f(2),f(3),f(4);var c;if(log.length){f(5),f(6);var d}if(log.length){f(7);var e}console.log(log.join(),b,c,d,e);
+var log=[],b,c;function f(v){return log.push(v),v}f(1),f(2),f(3),f(4);if(log.length){f(5),f(6);var d}if(log.length){f(7);var e}console.log(log.join(),b,c,d,e);
 ```
 
 ## prints {"mode":"copy"}: code

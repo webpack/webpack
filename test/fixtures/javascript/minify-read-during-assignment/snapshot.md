@@ -147,7 +147,7 @@ function first(){var t;t=(h(),4);function h(){console.log(t)}console.log(t)}firs
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function first(){var t=(console.log(t),4);console.log(t)}first();function after(){console.log(4)}after();function nested(){var t=(function(){console.log(t)}(),0);console.log(t)}nested();
+function first(){var t=(console.log(t),4);console.log(t)}first();function after(){console.log(4)}after();function nested(){var t=(console.log(t),0);console.log(t)}nested();
 ```
 
 ## prints {"mode":"copy"}: code

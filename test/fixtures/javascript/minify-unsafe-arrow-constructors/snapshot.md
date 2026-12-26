@@ -131,5 +131,5 @@ throws: Argument name clash (2:40)
 ## prints {"mode":"minify","module":false,"compress":{"unsafe_arrows":true,"ecma":2015,"keep_fargs":true},"mangle":false}: code
 
 ```
-globalThis.constructed=new function(){},globalThis.duplicate=function(value,value){return value},console.log(typeof globalThis.constructed,globalThis.duplicate(1,2)),globalThis.selectConstructors=flag=>{console.log(typeof new(flag?function(){}:function(){})),console.log(typeof new(console.log("before"),function(){})),console.log(typeof new(flag||function(){})),console.log(typeof new(!flag&&function(){})),console.log(typeof new(globalThis.selected=function(){}))},globalThis.selectConstructors(!1);
+globalThis.constructed=new function(){},globalThis.duplicate=function(value,value){return value},console.log(typeof globalThis.constructed,globalThis.duplicate(1,2)),globalThis.selectConstructors=flag=>{console.log(typeof new function(){}),console.log(typeof new(console.log("before"),function(){})),console.log(typeof new(flag||function(){})),console.log(typeof new(!flag&&function(){})),console.log(typeof new(globalThis.selected=function(){}))},globalThis.selectConstructors(!1);
 ```

@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "second pass",
-		"contains": "if(renderingShadows)projectPlanes();else if(uniform.value",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: a second pass recognizes the conditional-expression form after the reset function's body has been folded."
 	}
 ]

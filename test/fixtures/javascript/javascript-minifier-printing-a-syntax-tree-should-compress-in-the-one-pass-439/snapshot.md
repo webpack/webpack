@@ -50,7 +50,7 @@ function f(){if(c){switch(d){case 1:if(a)b()}}else e()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(c)d===1&&a&&b();else e()}
+function f(){c?d===1&&a&&b():e()}
 ```
 
 ## prints {"mode":"copy"}: code

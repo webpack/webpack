@@ -110,7 +110,7 @@ globalThis.c=function(){console.log("c");return true};globalThis.d=function(){co
 ## prints {"mode":"minify","compress":{"defaults":false,"loops":true,"dead_code":true},"mangle":false}: code
 
 ```
-globalThis.c=function(){console.log("c");return!0};globalThis.d=function(){console.log("d");return!0};c();d();if(c())d(),c();d(),c();c();console.log("test");
+globalThis.c=function(){console.log("c");return!0};globalThis.d=function(){console.log("d");return!0};c();d();if(c())d(),c();d();c();c();console.log("test");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

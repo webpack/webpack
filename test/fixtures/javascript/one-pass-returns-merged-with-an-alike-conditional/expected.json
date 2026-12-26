@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function n(n){return n?1:2}function o(n){return n?3:4}consol",
+		"contains": "function n(n){return!n+1}function o(n){return n?3:4}console.",
 		"presets": [
 			"default"
 		],

@@ -42,7 +42,7 @@ if(a)x=b?1:2;else if(c)f();else f();
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-a?x=b?1:2:(c,f());
+a?x=!b+1:(c,f());
 ```
 
 ## prints {"mode":"copy"}: code

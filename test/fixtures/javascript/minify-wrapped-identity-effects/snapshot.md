@@ -101,7 +101,7 @@ function identity(value){return value}function log(value){console.log(value)}fun
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function log(value){console.log(value)}function create(value){return function(){log(value)}}log("called"),log("effect"),(0,create("plain"))(),create("optional")();
+function log(value){console.log(value)}function create(value){return function(){log(value)}}log("called"),log("effect"),create("plain")(),create("optional")();
 ```
 
 ## prints {"mode":"copy"}: code

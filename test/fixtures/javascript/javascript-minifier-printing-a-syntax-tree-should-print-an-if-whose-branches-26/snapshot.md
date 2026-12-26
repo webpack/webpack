@@ -55,7 +55,7 @@ function f(c){if(c){({}).a(),h()}else{({}).a(),h()}}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(c){({}.a(),h())}
+function f(c){({}).a(),h()}
 ```
 
 ## prints {"mode":"copy"}: code

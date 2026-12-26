@@ -113,7 +113,7 @@ export function a(count){const o={};const f=n=>{if(n==="gray")return false;if(!o
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":{"fixture":"keepNoComment"}}}: code
 
 ```
-export function a(count){let o={},f=n=>n==="gray"?!1:!o||Object.keys(o).length===0?!0:n in o;return[f("x"),f("gray"),count(n=>n?1:!o||Object.keys(o).length?2:3)]}
+export function a(count){let o={},f=n=>n==="gray"?!1:(o,Object.keys(o).length===0)||n in o;return[f("x"),f("gray"),count(n=>n?1:(o,Object.keys(o).length)?2:3)]}
 ```
 
 ## prints {"mode":"copy"}: code

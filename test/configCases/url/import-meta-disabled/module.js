@@ -19,9 +19,6 @@ it("should emit assets and workers referenced with import.meta.url and keep bare
 		path.join(__STATS__.children[__STATS_I__].outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// Needles built at runtime so the assertions don't self-match the source.
-	// a local function, so a minimizer can't fold the needle into one literal
-	const join = (...parts) => parts.join("");
 	// a minimizer drops the comments and may change the quotes
 	expect(bundle).toMatch(
 		/new URL\((?:\/\* asset import \*\/ )?["'`]\.\/[0-9a-f]+\.txt["'`],\s*import\.meta\.url\)/
@@ -30,7 +27,8 @@ it("should emit assets and workers referenced with import.meta.url and keep bare
 		/new URL\((?:\/\* worker import \*\/ )?["'`]\.\/[^"'`]+\.mjs["'`],\s*import\.meta\.url\)/
 	);
 	expect(bundle).toMatch(/=\s*import\.meta\.url\b/);
-	expect(bundle).not.toContain(join("file", "://"));
+	// a pattern that never matches its own text, which this bundle holds too
+	expect(bundle).not.toMatch(/file[:]\/\//);
 });
 
 export const dataUrl = new URL("./data.txt", import.meta.url);

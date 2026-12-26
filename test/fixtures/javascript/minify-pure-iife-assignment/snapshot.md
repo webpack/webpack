@@ -39,7 +39,7 @@ var x=(()=>{foo()})();
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=void 0;
+var x;
 ```
 
 ## prints {"mode":"copy"}: code

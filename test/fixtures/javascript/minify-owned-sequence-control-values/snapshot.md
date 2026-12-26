@@ -158,6 +158,35 @@ console.log((console.log("zero"),"unset")),console.log("truthy"),console.log("ke
 console.log((console.log("zero"),"unset")),console.log("truthy"),console.log("kept"),console.log((console.log("or"),7),(console.log("and"),!1));
 ```
 
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: code
+
+```
+console.log((console.log("zero"),"unset")),console.log("truthy"),console.log("kept"),console.log((console.log("or"),7),(console.log("and"),!1));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: map
+
+```
+1:0 console.log( <- 17:0 console
+1:12 ( <- 3:8
+1:13 console.log( <- 2:14 console
+1:25 "zero"), <- 2:26
+1:33 "unset")), <- 3:24
+1:43 console.log( <- 6:14 console
+1:55 "truthy"), <- 6:26
+1:65 console.log( <- 7:10 console
+1:77 "kept"), <- 7:22
+1:85 console.log( <- 19:0 console
+1:97 ( <- 10:14
+1:98 console.log( <- 10:14 console
+1:110 "or"), <- 10:26
+1:116 7), <- 10:33
+1:119 ( <- 14:14
+1:120 console.log( <- 14:14 console
+1:132 "and"), <- 14:26
+1:139 !1)); <- 14:34
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -181,21 +210,4 @@ console.log(zero());
 truthy();
 console.log(keepOrValue(), keepAndValue());
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: code
-
-```
-console.log((console.log("zero"),"unset")),console.log("truthy"),console.log("kept"),console.log((console.log("or"),7),(console.log("and"),!1));
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: map
-
-```
-1:0 console.log( <- 17:0 console
-1:12 (console.log("zero"),"unset")), <- 17:12
-1:43 console.log("truthy"),console.log("kept"), <- 18:0 truthy
-1:85 console.log( <- 19:0 console
-1:97 (console.log("or"),7), <- 19:12
-1:119 (console.log("and"),!1)); <- 19:27
 ```

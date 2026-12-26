@@ -121,7 +121,7 @@ function g(){console.log("g")}(g(),"0b1")!=1?console.log("ne"):console.log("eq")
 ## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
 
 ```
-function g(){console.log("g")}g(),console.log("eq"),console.log((g(),"y")),console.log((g(),"0b1")<2&&"lt"),console.log((g(),"joined")),console.log((g(),"t"));
+function g(){console.log("g")}g(),console.log("eq"),console.log((g(),"y")),console.log((g(),"lt")),console.log((g(),"joined")),console.log((g(),"t"));
 ```
 
 ## prints {"mode":"copy"}: code

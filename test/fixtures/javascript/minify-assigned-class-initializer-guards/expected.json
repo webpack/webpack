@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "The first pass removes or rewrites source text before printing; a later mangling pass ranks characters from that shorter output and changes only local names."
-	},
-	{
-		"relation": "second pass",
-		"contains": "let t=class{field=typeof t",
-		"presets": [
-			"default"
-		],
-		"why": "Inlining the wrapper and joining the class assignment exposes adjacent lexical declarations after declaration-list selection. Reparsing joins them into one let declaration."
 	}
 ]

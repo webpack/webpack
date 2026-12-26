@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!(!(l,g>0)||!l.c&&!l.d))e.push(",
+		"contains": "if((yield 9)&&0)e.push(\"yielded\"),e.push(!1)}().next().value",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a second pass pushes the outer negation through the parenthesized logical expression."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

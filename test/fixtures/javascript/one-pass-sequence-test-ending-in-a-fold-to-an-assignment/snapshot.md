@@ -73,13 +73,13 @@ var c=0;function run(p){(0,1&&(p>>>=0))?g():h(c=1);return p}function g(){}functi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=0;function run(p){return(0,p>>>=0)?g():h(c=1),p}function g(){}function h(){}console.log(run(2),c);
+var c=0;function run(p){return(p>>>=0)?g():h(c=1),p}function g(){}function h(){}console.log(run(2),c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var c=0;function run(n){return(0,n>>>=0)?g():h(c=1),n}function g(){}function h(){}console.log(run(2),c);
+var c=0;function run(n){return(n>>>=0)?g():h(c=1),n}function g(){}function h(){}console.log(run(2),c);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -48,7 +48,7 @@ function f(){if(c){switch(d){case 1:b()}}else e()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(c)d===1&&b();else e()}
+function f(){c?d===1&&b():e()}
 ```
 
 ## prints {"mode":"copy"}: code

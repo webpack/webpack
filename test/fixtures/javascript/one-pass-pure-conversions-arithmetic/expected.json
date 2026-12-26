@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(1n+1n,2)",
+		"contains": ";function t(e,n){return e?n:9}console.lo",
 		"presets": [
 			"default"
 		],

@@ -85,7 +85,7 @@ a&&void(x(),y());a?void(x(),y()):b();a&&!(x=1);a?!(x=1,2):b();a&&(()=>{x();y()})
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-a&&(x(),y()),a?(x(),y()):b(),a&&(x=1),a?(x=1,2):b(),a&&(x(),y());
+a&&(x(),y()),a?(x(),y()):b(),a&&(x=1),a?x=1:b(),a&&(x(),y());
 ```
 
 ## prints {"mode":"copy"}: code

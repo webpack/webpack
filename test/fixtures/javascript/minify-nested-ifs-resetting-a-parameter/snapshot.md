@@ -227,13 +227,13 @@ var log=[];function make(value){log.push("make");return value?"made":value===0?1
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(l){return log.push("make"),l?"made":l===0?1:l}function hit(l){log.push("hit"+String(l));return!0}function twice(l){log.length&&l&&0}function thrice(l){log.length&&l!==1&&l&&0}function follows(l){log.length&&l&&0,hit(1)}function calls(l){if(log.length&&l)l=make(l)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){log.push(String(twice(l))),log.push(String(thrice(l))),log.push(String(follows(l))),log.push(String(calls(l)))}),console.log(log.join());
+var log=[];function make(l){return log.push("make"),l?"made":l===0?1:l}function hit(l){log.push("hit"+String(l));return!0}function twice(l){log.length&&l&&0}function thrice(l){log.length&&l!==1&&l&&0}function follows(l){log.length,hit(1)}function calls(l){if(log.length&&l)l=make(l)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){log.push(String(twice(l))),log.push(String(thrice(l))),log.push(String(follows(l))),log.push(String(calls(l)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var l=[];[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){l.push(String(function(e){l.length&&e&&0}(e))),l.push(String(function(e){l.length&&e!==1&&e&&0}(e))),l.push(String(function(e){l.length&&e&&0,l.push("hit1")}(e))),l.push(String(function(e){if(l.length&&e)e=(l.push("make"),e?"made":e===0?1:e)}(e)))}),console.log(l.join());
+var l=[];[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){l.push(String(function(e){l.length&&e&&0}(e))),l.push(String(function(e){l.length&&e!==1&&e&&0}(e))),l.push(String(function(e){l.length,l.push("hit1")}(e))),l.push(String(function(e){if(l.length&&e)l.push("make"),e=e?"made":e===0?1:e}(e)))}),console.log(l.join());
 ```
 
 ## prints {"mode":"copy"}: code

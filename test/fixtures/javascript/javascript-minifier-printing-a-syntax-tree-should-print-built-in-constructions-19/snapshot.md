@@ -47,7 +47,7 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-({}).x.y(),b+c;(class{}).x(),b+c;
+({}).x.y(),b+c,class{}.x(),b+c;
 ```
 
 ## prints {"mode":"copy"}: code

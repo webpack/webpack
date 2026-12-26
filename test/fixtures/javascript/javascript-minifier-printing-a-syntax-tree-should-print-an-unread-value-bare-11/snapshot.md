@@ -98,7 +98,7 @@ a++&&false&&b?0:0;c()&&0?1:2;(d()||1)&&2;e(),f()&&0||2,g();void 0?h=1:0;i(),void
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-a++,c(),d(),e(),f(),g(),i(),k();for(;;);
+for(a++,c(),d(),e(),f(),g(),i(),k();;);
 ```
 
 ## prints {"mode":"copy"}: code

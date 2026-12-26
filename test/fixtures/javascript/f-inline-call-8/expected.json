@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){return p&&q(),r()}()",
+		"contains": "function(){return p&&q(),r()}()}export f",
 		"presets": [
 			"default"
 		],

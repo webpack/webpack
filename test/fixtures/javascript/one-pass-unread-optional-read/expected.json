@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "?.notAGetter,{a:a(1)}.b;var t=a({a:1})?.a;console.log(e.join",
+		"contains": "{a:a(1)}.b;var t=a({a:1})?.a;console.log(e.join(),t);",
 		"presets": [
 			"default"
 		],

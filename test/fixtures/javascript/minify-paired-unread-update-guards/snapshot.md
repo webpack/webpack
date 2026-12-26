@@ -216,7 +216,7 @@ function unused(value){++value;value--;return value}function live(value){var fir
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-function unused(e){e++;return--e}function live(e){var o=++e;e--;return[o,e]}for(var value of[1,1n,Symbol("x")]){try{console.log(String(unused(value)))}catch(e){console.log(e.name)}try{console.log(String(live(value)))}catch(e){console.log(e.name)}}var record={get x(){return console.log("get"),1},set x(e){console.log("set",e)}};++record.x,record.x--,function(){"use strict";try{Infinity++,Infinity--}catch(e){console.log(e.name)}}();
+function unused(e){return e++,--e}function live(e){var o=++e;e--;return[o,e]}for(var value of[1,1n,Symbol("x")]){try{console.log(String(unused(value)))}catch(e){console.log(e.name)}try{console.log(String(live(value)))}catch(e){console.log(e.name)}}var record={get x(){return console.log("get"),1},set x(e){console.log("set",e)}};++record.x,record.x--,function(){"use strict";try{Infinity++,Infinity--}catch(e){console.log(e.name)}}();
 ```
 
 ## prints {"mode":"copy"}: code

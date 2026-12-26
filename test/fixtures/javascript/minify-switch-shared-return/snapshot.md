@@ -137,25 +137,25 @@ function same(value){switch(value){case 1:return value;default:console.log("defa
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function same(value){value===1||console.log("default");return value}function different(value){if(value===1)return 2;console.log("default");return value}function changes(value){if(value!==1)value=4;return value}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
+function same(value){return value!==1&&console.log("default"),value}function different(value){if(value===1)return 2;return console.log("default"),value}function changes(value){if(value!==1)value=4;return value}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function same(e){e===1||console.log("default");return e}function different(e){if(e===1)return 2;console.log("default");return e}function changes(e){if(e!==1)e=4;return e}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
+function same(e){return e!==1&&console.log("default"),e}function different(e){if(e===1)return 2;return console.log("default"),e}function changes(e){if(e!==1)e=4;return e}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function same(value){value===1||console.log("default");return value}function different(value){if(value===1)return 2;console.log("default");return value}function changes(value){if(value!==1)value=4;return value}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
+function same(value){return value!==1&&console.log("default"),value}function different(value){if(value===1)return 2;return console.log("default"),value}function changes(value){if(value!==1)value=4;return value}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){e===1||console.log("default");return e}function a(e){if(e===1)return 2;console.log("default");return e}function u(e){if(e!==1)e=4;return e}console.log(e(1),e(3),a(1),a(3),u(1),u(3));
+function e(e){return e!==1&&console.log("default"),e}function a(e){if(e===1)return 2;return console.log("default"),e}function u(e){if(e!==1)e=4;return e}console.log(e(1),e(3),a(1),a(3),u(1),u(3));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -61,7 +61,7 @@ Program[0,121] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false,"ie8":true},"mangle":false,"module":false,"ecma":2020,"ie8":true,"mode":"minify"}: code
 
 ```
-!function(){function check(value){return typeof value!==`undefined`}console.log(check(undefined),check({}))}();
+!function(){function check(value){return typeof value<`u`}console.log(check(undefined),check({}))}();
 ```
 
 ## prints {"mode":"copy"}: code

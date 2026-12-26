@@ -201,13 +201,13 @@ function counts(value,callback){var value=0;callback&&callback(value);return val
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function branches(value){if(value>0)value=value*2;else value=-value;return value}console.log(function(value){value=0;return value++}()),console.log(branches(2),branches(-3)),console.log(function(value,read=()=>value){var value=2;return[value,read()].join()}(1)),console.log(function(value){value=2;return arguments[0]}(1)),console.log(function(value){var other=value+1,value=other*2;return[value,other,value].join()}(1));
+function branches(value){return value=value>0?value*2:-value}console.log(function(value){return value=0,value++}()),console.log(branches(2),branches(-3)),console.log(function(value,read=()=>value){var value=2;return[value,read()].join()}(1)),console.log(function(value){return value=2,arguments[0]}(1)),console.log(function(value){var other=value+1;value=other*2;return[value,other,value].join()}(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function counts(value,callback){value=0;return callback&&callback(value),value++}console.log(counts());function branches(value){if(value>0)value=value*2;else value=-value;return value}console.log(branches(2),branches(-3));function defaults(value,read=()=>value){var value=2;return[value,read()].join()}console.log(defaults(1));function mapped(value){value=2;return arguments[0]}console.log(mapped(1));function blocks(value){var other=value+1,value=other*2;return[value,other,value].join()}console.log(blocks(1));
+function counts(value,callback){return value=0,callback&&callback(value),value++}console.log(counts());function branches(value){return value=value>0?value*2:-value}console.log(branches(2),branches(-3));function defaults(value,read=()=>value){var value=2;return[value,read()].join()}console.log(defaults(1));function mapped(value){return value=2,arguments[0]}console.log(mapped(1));function blocks(value){var other=value+1;value=other*2;return[value,other,value].join()}console.log(blocks(1));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -132,13 +132,13 @@ var log=[];function count(){log.push(arguments.length);return[].join.call(argume
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function count(){log.push(arguments.length);return[].join.call(arguments)}function passed(e){return count((e=1,2),e)}function listed(e){return[(e=count(),3),e].length}function keyed(e){return{first:(e=4,5),second:e}.first}console.log(passed(0),listed(0),keyed(0),log.join());
+var log=[];function count(){log.push(arguments.length);return[].join.call(arguments)}function passed(e){return count((e=1,2),e)}function listed(e){return[(e=count(),3),e].length}function keyed(e){return e=4,5}console.log(passed(0),listed(0),keyed(0),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function count(){log.push(arguments.length);return[].join.call(arguments)}console.log(function(value){return count((value=1,2),value)}(0),function(value){return[(value=count(),3),value].length}(0),function(value){return{first:(value=4,5),second:value}.first}(0),log.join());
+var log=[];function count(){log.push(arguments.length);return[].join.call(arguments)}console.log(function(value){return count((value=1,2),value)}(0),function(value){return[(value=count(),3),value].length}(0),function(value){return value=4,5}(0),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

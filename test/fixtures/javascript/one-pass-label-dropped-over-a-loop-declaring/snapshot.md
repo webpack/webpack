@@ -50,7 +50,7 @@ var a=1;L:do{var x=--a}while(0);console.log(a,x);
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var a=1;var x=--a;console.log(a,x);
+var a=1,x=--a;console.log(a,x);
 ```
 
 ## prints {"mode":"copy"}: code

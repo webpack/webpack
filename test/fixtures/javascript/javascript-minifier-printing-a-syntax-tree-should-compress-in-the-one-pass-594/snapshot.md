@@ -123,7 +123,7 @@ for(;;)break;for(a();;)break;for(;b();)break;for(c();d();)break;for(;;e())break;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a(),b(),c(),d(),f(),h(),j(),k(),x(),x();if(a)x();else y();for(var i=0;x;)break;x(),a in b,c;
+a(),b(),c(),d(),f(),h(),j(),k(),x(),x(),a?x():y();var i=0;x,x(),a in b,c;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "].concat(1))}several();several();function afterParam(){return 1+[2,3].",
+		"contains": "!function(...n){console.log({list:n})}(0)}shorthand();",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: after rest arguments become arrays, only a second pass folds the literal-array concat and the numeric-plus-array-join string value."
+		"why": "known gap: a rest parameter read as a shorthand becomes the array it is passed only in a second pass, which reads the key and the name apart."
 	}
 ]

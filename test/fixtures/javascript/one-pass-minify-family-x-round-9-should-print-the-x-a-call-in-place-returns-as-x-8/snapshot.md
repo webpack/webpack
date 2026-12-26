@@ -49,14 +49,14 @@ function f(t, u) {
 function f(t,u){function h(t){return!!(t===u)}if(h(t))k()}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(t,u){function h(t){return !!(t===u)}if(h(t))k()}
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(t,u){t===u&&k()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,u){function h(t){return !!(t===u)}if(h(t))k()}
 ```

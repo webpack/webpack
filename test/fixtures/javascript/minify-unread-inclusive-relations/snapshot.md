@@ -52,7 +52,7 @@ foo<=bar,foo>=bar;
 ## prints {"mode":"minify","compress":{"expression":true},"mangle":false,"module":false}: code
 
 ```
-foo<=bar,foo>=bar;
+foo<bar,foo<bar;
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
@@ -90,7 +90,7 @@ foo<=bar,foo>=bar;
 ## prints {"mode":"minify","compress":{"expression":true},"mangle":false}: code
 
 ```
-foo<=bar,foo>=bar;
+foo<bar,foo<bar;
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"side_effects":true},"mangle":false}: code

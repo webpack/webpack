@@ -42,7 +42,7 @@ switch(1){case bar:bar();case 1:other()}
 ## prints {"compress":{"defaults":false,"dead_code":true,"switches":true,"evaluate":true},"mangle":false,"mode":"minify"}: code
 
 ```
-if(bar===1)bar();other();
+bar===1&&bar();other();
 ```
 
 ## prints {"mode":"copy"}: code

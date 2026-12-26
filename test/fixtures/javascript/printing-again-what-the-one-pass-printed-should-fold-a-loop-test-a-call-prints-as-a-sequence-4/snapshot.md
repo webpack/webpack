@@ -61,6 +61,12 @@ k(c);
 var c=0;function bump(){c++;return 0}if(t()){var b=5;for(;bump(),0;);}k(c);
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+var r=0;t()&&r++,k(r);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -75,10 +81,4 @@ if (t()) {
 }
 k(c);
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
-
-```
-var r=0;if(t())r++;k(r);
 ```

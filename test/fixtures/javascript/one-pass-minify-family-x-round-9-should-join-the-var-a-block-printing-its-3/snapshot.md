@@ -78,5 +78,5 @@ function f(l){var o=[];(function(){var n=l.length;l.forEach(function(i){o.push(i
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(l){var o=[],n=l.length;l.forEach(function(i){o.push(i+n)});return o}
+function f(l){var o=[],n=l.length;return l.forEach(function(i){o.push(i+n)}),o}
 ```

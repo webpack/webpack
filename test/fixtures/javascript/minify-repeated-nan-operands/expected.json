@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "0/0,\"Infinity\",n.toString()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a binding named `NaN` renamed or gone lets the next pass print the global `NaN`"
+	}
+]

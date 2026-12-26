@@ -358,7 +358,7 @@ for(;;)switch(x){case 1:a();continue;default:b()}for(;;)switch(x){case 1:a();bre
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-for(;;)x===1?a():b();for(;;)x===1?a():b();for(;;)x===1||b();for(;;)switch(x){case 1:if(y)break;a();break;default:b()}for(k in o)k!==1&&b(),c();for(;;)x===1?a():b();L:for(;;)for(;;){if(x===1){a();continue L}b()}for(;;)x===1?a():b();do{x===1?a():b()}while(y);while(y)x===1&&a();if(q){for(;;)x===1?a():y&&b()}else c();if(q){for(;;)x===1&&a()}else c();if(q){for(;;)x===1?a():y&&b()}else c();for(;;)switch(x){case 1:a();continue;case 2:c()}for(;;){if(x===1){a();continue}b();c()}
+for(;;)x===1?a():b();for(;;)x===1?a():b();for(;;)x!==1&&b();for(;;)switch(x){case 1:if(y)break;a();break;default:b()}for(k in o)k!==1&&b(),c();for(;;)x===1?a():b();L:for(;;)for(;;){if(x===1){a();continue L}b()}for(;;)x===1?a():b();do{x===1?a():b()}while(y);while(y)x===1&&a();if(q)for(;;)x===1?a():y&&b();else c();if(q)for(;;)x===1&&a();else c();if(q)for(;;)x===1?a():y&&b();else c();for(;;)switch(x){case 1:a();continue;case 2:c()}for(;;){if(x===1){a();continue}b(),c()}
 ```
 
 ## prints {"mode":"copy"}: code

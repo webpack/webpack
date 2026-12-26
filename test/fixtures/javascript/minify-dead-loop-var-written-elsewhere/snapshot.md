@@ -224,7 +224,7 @@ function declaredBefore(){var q=7;while(0)var q;return q}function parameter(q){w
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function declaredBefore(){var e;return 7}function parameter(e){var e;return e}function writtenBefore(){e=3;var e;return e}function updatedAfter(){var e;return++e}function writtenInClosure(){var e;return e=4,e}function declaredAfter(){var e;return 2}function testKnownLater(){e=3;var e;return e}console.log(declaredBefore(),parameter(9),writtenBefore(),updatedAfter(),writtenInClosure(),declaredAfter(),testKnownLater());
+function declaredBefore(){var e;return 7}function parameter(e){var e;return e}function writtenBefore(){e=3;var e;return e}function updatedAfter(){var e;return++e}function writtenInClosure(){var e;return e=4}function declaredAfter(){var e;return 2}function testKnownLater(){e=3;var e;return e}console.log(declaredBefore(),parameter(9),writtenBefore(),updatedAfter(),writtenInClosure(),declaredAfter(),testKnownLater());
 ```
 
 ## prints {"mode":"copy"}: code

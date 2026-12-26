@@ -168,13 +168,13 @@ const log=[];function step(name){log.push(name)}function guarded(ready,value){if
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[];function step(name){log.push(name)}function guarded(ready,value){if(ready&&value)step("first"),step("second")}function chained(ready,value,extra){if(!ready||!value||!extra)return;step("chained")}function nested(ready,value,other){!ready||!other||!value||step("nested")}for(let ready of[!0,!1])for(let value of[0,1])guarded(ready,value),chained(ready,value,value),nested(ready,value,!ready);console.log(log.join(","));
+const log=[];function step(name){log.push(name)}function guarded(ready,value){if(ready&&value)step("first"),step("second")}function chained(ready,value,extra){ready&&value&&extra&&step("chained")}function nested(ready,value,other){ready&&other&&value&&step("nested")}for(let ready of[!0,!1])for(let value of[0,1])guarded(ready,value),chained(ready,value,value),nested(ready,value,!ready);console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-const log=[];function step(name){log.push(name)}function guarded(ready,value){if(ready&&value)step(`first`),step(`second`)}function chained(ready,value,extra){if(!ready||!value||!extra)return;step(`chained`)}function nested(ready,value,other){!ready||!other||!value||step(`nested`)}for(let ready of[!0,!1])for(let value of[0,1])guarded(ready,value),chained(ready,value,value),nested(ready,value,!ready);console.log(log.join(`,`));
+const log=[];function step(name){log.push(name)}function guarded(ready,value){if(ready&&value)step(`first`),step(`second`)}function chained(ready,value,extra){ready&&value&&extra&&step(`chained`)}function nested(ready,value,other){ready&&other&&value&&step(`nested`)}for(let ready of[!0,!1])for(let value of[0,1])guarded(ready,value),chained(ready,value,value),nested(ready,value,!ready);console.log(log.join(`,`));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -82,7 +82,7 @@ f((a&2)==0);f(0===(a&4));f((a&4)!=0);(a&2)==0,g();x=2+((a&2)==0);x=[(a^2)==0];
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(!(a&2)),f(!(a&4)),f(!!(a&4)),a&2,g(),x=2+((a&2)==0),x=[!(a^2)];
+f(!(a&2)),f(!(a&4)),f(!!(a&4)),a&2,g(),x=2+!(a&2),x=[!(a^2)];
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "delete(e=4)).c;",
+		"contains": "e=4,!0).c;",
 		"presets": [
 			"default"
 		],

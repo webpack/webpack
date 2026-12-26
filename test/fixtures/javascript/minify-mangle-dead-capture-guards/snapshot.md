@@ -249,7 +249,7 @@ function record(value){return{live:function(arg){return value+arg},dead:function
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(r){return r}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(r){return function(n){return r+n}}}console.log(nested(99)(1)(2));function structural(n){var r,e=n;r=function(){return 7+e};return r}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
+function record(n){return{live:function(r){return n+r},dead:function(r){return r}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(r){return function(n){return r+n}}}console.log(nested(99)(1)(2));function structural(n){var r,e=n;return r=function(){return 7+e}}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
 ```
 
 ## prints {"compress":false,"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
@@ -261,7 +261,7 @@ function record(n){return{live:function(r){return n+r},dead:function(r){if(false
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function record(value){return{live:function(arg){return value+arg},dead:function(arg){return arg}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(value){return function(first){return function(second){return first+second}}}console.log(nested(99)(1)(2));function structural(value){var out,kept=value;out=function(){return 7+kept};return out}console.log(structural(3)());function caught(value){try{throw 4}catch(error){var saved=error;return function(){return saved+value}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
+function record(value){return{live:function(arg){return value+arg},dead:function(arg){return arg}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(value){return function(first){return function(second){return first+second}}}console.log(nested(99)(1)(2));function structural(value){var out,kept=value;return out=function(){return 7+kept}}console.log(structural(3)());function caught(value){try{throw 4}catch(error){var saved=error;return function(){return saved+value}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -283,5 +283,5 @@ console.log(pinned(5)(6));
 ## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(r){return r}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(r){return function(n){return r+n}}}console.log(nested(99)(1)(2));function structural(n){var r,e=n;r=function(){return 7+e};return r}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
+function record(n){return{live:function(r){return n+r},dead:function(r){return r}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(r){return function(n){return r+n}}}console.log(nested(99)(1)(2));function structural(n){var r,e=n;return r=function(){return 7+e}}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
 ```

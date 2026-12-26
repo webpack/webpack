@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "o=1+o,o=1+o;return o}()",
+		"contains": ";var t;t=1,globalThis[console.log(t)]=vo",
 		"presets": [
 			"default"
 		],

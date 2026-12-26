@@ -87,5 +87,8 @@ console.log((console.log("REQUIRE"),1));
 
 ```
 1:0 console.log( <- 3:1 console
-1:12 (console.log("REQUIRE"),1)); <- 2:11
+1:12 ( <- 2:11
+1:13 console.log( <- 5:2 console
+1:25 "REQUIRE"), <- 5:14
+1:36 1)); <- 6:9
 ```

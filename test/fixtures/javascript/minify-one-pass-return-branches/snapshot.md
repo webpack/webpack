@@ -332,13 +332,13 @@ var log=[];function g(value){log.push(value);return value}function joined(a){if(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}function joined(a){return a?(g(1),g(2)):g(3)}function chained(a,b){return a?(g(4),g(5),g(6)):b?g(7):log.length}var arrow=a=>a?(g(9),g(10)):g(11);function opens(a){if(a)return g(12),function(){g(13)}.call(this),g(14);return g(15)}function labeled(a){return a?(g(19),g(20)):g(21)}function strings(a){return a?g(22):g(23)}function asm(){"use asm";return function(a){if(a){g("p");g("q")}else g("r")}}for(var a=0;a<2;a++)joined(a),chained(a,1-a),arrow(a),opens(a),labeled(a),strings(a),asm()(a);console.log(log.join());
+var log=[];function g(value){return log.push(value),value}function joined(a){return a?(g(1),g(2)):g(3)}function chained(a,b){return a?(g(4),g(5),g(6)):b?g(7):log.length}var arrow=a=>a?(g(9),g(10)):g(11);function opens(a){if(a)return g(12),function(){g(13)}.call(this),g(14);return g(15)}function labeled(a){return a?(g(19),g(20)):g(21)}function strings(a){return g(a?22:23)}function asm(){"use asm";return function(a){if(a){g("p");g("q")}else g("r")}}for(var a=0;a<2;a++)joined(a),chained(a,1-a),arrow(a),opens(a),labeled(a),strings(a),asm()(a);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}function joined(a){return a?(g(1),g(2)):g(3)}function chained(a,b){return a?(g(4),g(5),g(6)):b?g(7):log.length}var arrow=a=>a?(g(9),g(10)):g(11);function opens(a){if(a)return g(12),function(){g(13)}.call(this),g(14);return g(15)}function labeled(a){return a?(g(19),g(20)):g(21)}function strings(a){if(a){;"xy";return g(22)}return g(23)}function asm(){"use asm";return function(a){if(a){g("p");g("q")}else g("r")}}for(var a=0;a<2;a++)joined(a),chained(a,1-a),arrow(a),opens(a),labeled(a),strings(a),asm()(a);console.log(log.join());
+var log=[];function g(value){return log.push(value),value}function joined(a){return a?(g(1),g(2)):g(3)}function chained(a,b){return a?(g(4),g(5),g(6)):b?g(7):log.length}var arrow=a=>a?(g(9),g(10)):g(11);function opens(a){if(a)return g(12),function(){g(13)}.call(this),g(14);return g(15)}function labeled(a){return a?(g(19),g(20)):g(21)}function strings(a){if(a){"xy";return g(22)}return g(23)}function asm(){"use asm";return function(a){if(a){g("p");g("q")}else g("r")}}for(var a=0;a<2;a++)joined(a),chained(a,1-a),arrow(a),opens(a),labeled(a),strings(a),asm()(a);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

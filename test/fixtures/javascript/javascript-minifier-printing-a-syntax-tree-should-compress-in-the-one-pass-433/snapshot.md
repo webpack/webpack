@@ -44,7 +44,7 @@ function f(){switch(a){case 1:b();c()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){a===1&&(b(),c())}
+function f(){if(a===1)b(),c()}
 ```
 
 ## prints {"mode":"copy"}: code

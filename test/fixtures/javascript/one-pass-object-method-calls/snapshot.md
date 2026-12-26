@@ -464,7 +464,7 @@ var log=[];console.log(42),console.log(42),console.log(42),console.log(42),log.p
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[];console.log(function(){return 42}()),console.log(function(){return 42}()),console.log((()=>42)()),console.log(function(){return 42}()),log.push("statement"),console.log(log.join());function moved(x){return{p:function(y){return y*2}}.p(x)}console.log(moved(21));function movedStatement(){log.push("moved")}movedStatement();function movedObject(){return{p:function(){return{a:1}}}.p().a}console.log(movedObject()),console.log(log.join()),console.log((()=>1)()),console.log({p:function(){return this.q},q:1}.p()),console.log((log.push("value"),function(){return 1})()),console.log((()=>3)()),console.log({__proto__:{p:function(){return 4}}}.p()),console.log({p:function(){return arguments.length}}.p(1,2)),console.log(log.join());
+var log=[];console.log(function(){return 42}()),console.log(function(){return 42}()),console.log((()=>42)()),console.log(function(){return 42}()),log.push("statement"),console.log(log.join());function moved(x){return function(y){return y*2}(x)}console.log(moved(21));function movedStatement(){log.push("moved")}movedStatement();function movedObject(){return function(){return{a:1}}().a}console.log(movedObject()),console.log(log.join()),console.log((()=>1)()),console.log({p:function(){return this.q},q:1}.p()),console.log((log.push("value"),function(){return 1})()),console.log((()=>3)()),console.log({__proto__:{p:function(){return 4}}}.p()),console.log({p:function(){return arguments.length}}.p(1,2)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code

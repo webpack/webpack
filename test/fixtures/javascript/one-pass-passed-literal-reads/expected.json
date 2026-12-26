@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "-{a:-1,b:2}.a);try{console.log(o.a+o.b)}catch(c){console.log(\"un",
+		"contains": ";var n={a:1,b:2};console.log(n.a,n.b),console.log(n.a);var a",
 		"presets": [
 			"default"
 		],

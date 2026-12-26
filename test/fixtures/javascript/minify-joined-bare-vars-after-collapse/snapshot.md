@@ -162,7 +162,7 @@ function choose(source){var kept=source.keep;console.log(kept);var inverted=!sou
 ## prints {"compress":{"defaults":true,"toplevel":true},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
 
 ```
-function choose(source){var kept=source.keep,result;console.log(kept),!!source.enabled&&source.other?(result=source.proxy).value=1:result=source.fallback,console.log(kept,result.value)}choose({keep:"first",enabled:!0,other:1,proxy:{},fallback:{value:2}}),choose({keep:"second",enabled:!1,other:1,proxy:{},fallback:{value:3}});
+function choose(source){var kept=source.keep,result;console.log(kept),source.enabled&&source.other?(result=source.proxy).value=1:result=source.fallback,console.log(kept,result.value)}choose({keep:"first",enabled:!0,other:1,proxy:{},fallback:{value:2}}),choose({keep:"second",enabled:!1,other:1,proxy:{},fallback:{value:3}});
 ```
 
 ## prints {"compress":{"defaults":true,"toplevel":true,"join_vars":false},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
@@ -202,5 +202,5 @@ function choose(source){var kept=source.keep;console.log(kept);var use=!!source.
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true},"mangle":false,"module":false}: code
 
 ```
-function choose(source){var kept=source.keep,result;console.log(kept),!!source.enabled&&source.other?(result=source.proxy).value=1:result=source.fallback,console.log(kept,result.value)}choose({keep:"first",enabled:!0,other:1,proxy:{},fallback:{value:2}}),choose({keep:"second",enabled:!1,other:1,proxy:{},fallback:{value:3}});
+function choose(source){var kept=source.keep,result;console.log(kept),source.enabled&&source.other?(result=source.proxy).value=1:result=source.fallback,console.log(kept,result.value)}choose({keep:"first",enabled:!0,other:1,proxy:{},fallback:{value:2}}),choose({keep:"second",enabled:!1,other:1,proxy:{},fallback:{value:3}});
 ```

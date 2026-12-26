@@ -42,7 +42,7 @@ function f(){if(1){"use "+"strict"}return this}
 ## prints {"mode":"minify","compress":{"toplevel":false,"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){;"use strict";return this}
+function f(){{"use strict"}return this}
 ```
 
 ## prints {"mode":"copy"}: code

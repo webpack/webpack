@@ -76,7 +76,7 @@ function f(a){if(!(console.log("test"),a))return this;console.log("one");console
 ## prints {"compress":true,"mangle":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function f(a){return(console.log(`test`),a)&&(console.log(`one`),console.log(`two`)),this}console.keep=f,f(!0),f(!1);
+function f(a){return console.log(`test`),a&&(console.log(`one`),console.log(`two`)),this}console.keep=f,f(!0),f(!1);
 ```
 
 ## prints {"mode":"copy"}: code

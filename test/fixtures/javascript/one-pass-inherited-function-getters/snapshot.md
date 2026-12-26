@@ -127,7 +127,7 @@ var hits=0;Object.defineProperty(Function.prototype,"x",{configurable:true,get:f
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var hits=0;Object.defineProperty(Function.prototype,"x",{configurable:!0,get:function(){return hits++,1}}),function(){}.x,class{}.x;(()=>1).x;(function(){}).x;console.log(hits),delete Function.prototype.x;
+var hits=0;Object.defineProperty(Function.prototype,"x",{configurable:!0,get:function(){return hits++,1}}),function(){}.x,class{}.x,(()=>1).x,function(){}.x,console.log(hits),delete Function.prototype.x;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

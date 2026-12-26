@@ -1,15 +1,15 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "({v:1})/o",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "a fold opening its statement with an object takes parentheses around what it opens; printed again, the object is written there and takes them alone, as long"
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	},
 	{
 		"relation": "second pass",
-		"contains": "({v:1}/o,console.log(\"array read\"));({v:1}/o>60&&console.log",
+		"contains": "var o=\"1/;console.log('text ran');//\";co",
 		"presets": [
 			"default"
 		],

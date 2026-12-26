@@ -90,7 +90,7 @@ x=[(1&&(0,f.g))(),(1&&(1&&f.g))``,typeof(1&&(1&&f)),delete(1?(0,f.g):2),(1&&(1&&
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[(0,f.g)(),(0,f.g)``,typeof(0,f),(f.g,!0),g(),(0,eval)(1),new(a?f:f)];
+x=[(0,f.g)(),(0,f.g)``,typeof(0,f),(f.g,!0),g(),(0,eval)(1),new(a,f)];
 ```
 
 ## prints {"mode":"copy"}: code

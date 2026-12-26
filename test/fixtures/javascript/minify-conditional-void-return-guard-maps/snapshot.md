@@ -51,7 +51,7 @@ function f(selector,yes,no){if(selector()){if(yes())return}else if(no())return;a
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-function f(selector,yes,no){if(selector()?yes():no())return;after()}
+function f(selector,yes,no){(selector()?yes():no())||after()}
 ```
 
 ## prints {"mode":"copy"}: code

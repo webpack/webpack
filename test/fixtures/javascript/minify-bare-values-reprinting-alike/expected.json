@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!==void 0&&n?{plugins:r}:{overrides:r}}function n(e,n){var r=e.k",
+		"contains": ",t=e.key?e.value:n;return console.log(t*2),r+1}console.log(e",
 		"presets": [
 			"default"
 		],

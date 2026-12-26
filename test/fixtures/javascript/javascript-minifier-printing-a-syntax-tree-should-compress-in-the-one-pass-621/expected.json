@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "i:for(let i=0;i<1;i++){if(i===0)continue;break i}for(;;)if(!",
+		"contains": ";i++)if(i!==0)break;for(;;)if(!x)break;",
 		"presets": [
 			"default"
 		],

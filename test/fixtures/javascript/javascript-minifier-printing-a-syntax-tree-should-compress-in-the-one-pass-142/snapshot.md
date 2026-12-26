@@ -67,7 +67,7 @@ function f(b,c){var j="(?:"+b+"|"+c+")",re=j+"?";return[re+re,b+1+"a "+true,b+"a
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(r,e){var b="(?:"+r+"|"+e+")"+"?";return[b+b,r+1+"a true",r+"a1"]}
+function f(r,e){var b="(?:"+r+"|"+e+")?";return[b+b,r+1+"a "+!0,r+"a1"]}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -289,13 +289,13 @@ var log=[];function make(value){log.push("make");return value?"made":value===0?1
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(e){return log.push("make"),e?"made":e===0?1:e}function hit(e){log.push("hit"+String(e));return!0}function other(e){log.push("other"+String(e));return!1}function same(e){e&&(e||hit(e))}function choice(e){!e||(e===1?make(e):other(e))||hit(e)}function writes(e){var u;return e&&((u=make(e))||hit(u)),u}function runs(e){e&&((other(e),make(e))||hit(e))}function nested(e){e&&(make(e)||hit(e))}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(same(e))),log.push(String(choice(e))),log.push(String(writes(e))),log.push(String(runs(e))),log.push(String(nested(e)))}),console.log(log.join());
+var log=[];function make(e){return log.push("make"),e?"made":e===0?1:e}function hit(e){log.push("hit"+String(e));return!0}function other(e){log.push("other"+String(e));return!1}function same(e){!e||e||hit(e)}function choice(e){!e||(e===1?make(e):other(e))||hit(e)}function writes(e){var u;return!e||(u=make(e))||hit(u),u}function runs(e){!e||(other(e),make(e))||hit(e)}function nested(e){!e||make(e)||hit(e)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(same(e))),log.push(String(choice(e))),log.push(String(writes(e))),log.push(String(runs(e))),log.push(String(nested(e)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function u(u){return e.push("make"),u?"made":u===0?1:u}function a(u){e.push("hit"+String(u));return!0}function l(u){e.push("other"+String(u));return!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(t){e.push(String(function(e){e&&(e||a(e))}(t))),e.push(String(function(e){!e||(e===1?u(e):l(e))||a(e)}(t))),e.push(String(function(e){var l;return e&&((l=u(e))||a(l)),l}(t))),e.push(String(function(e){e&&((l(e),u(e))||a(e))}(t))),e.push(String(function(e){e&&(u(e)||a(e))}(t)))}),console.log(e.join());
+var e=[];function u(u){return e.push("make"),u?"made":u===0?1:u}function a(u){e.push("hit"+String(u));return!0}function l(u){e.push("other"+String(u));return!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(t){e.push(String(function(e){!e||e||a(e)}(t))),e.push(String(function(e){!e||(e===1?u(e):l(e))||a(e)}(t))),e.push(String(function(e){var l;return!e||(l=u(e))||a(l),l}(t))),e.push(String(function(e){!e||(l(e),u(e))||a(e)}(t))),e.push(String(function(e){!e||u(e)||a(e)}(t)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -424,5 +424,5 @@ c */? foo : bar : bar;
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-util.inspect.length,util.inspect.length,shouldUseRelativeAssetPaths&&{publicPath:Array(cssFilename.split("/").length).join("../")},shouldUseRelativeAssetPaths&&{publicPath:Array(cssFilename.split("/").length).join("../")},shouldUseRelativeAssetPaths&&{publicPath:Array(cssFilename.split("/").length).join("../")};let{configureStore:o}=process.env.NODE_ENV==="production"?require("./configureProdStore"):require("./configureDevStore");test?foo:bar,test?foo:bar,test||test?foo:bar,test?foo:bar,test?foo:bar,test||test?foo:bar,test||test?foo:bar,test?foo:bar,test&&test?foo:bar;
+util.inspect.length,util.inspect.length,shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../"),shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../"),shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../");let{configureStore:o}=process.env.NODE_ENV==="production"?require("./configureProdStore"):require("./configureDevStore");test?foo:bar,test?foo:bar,test||test?foo:bar,test?foo:bar,test?foo:bar,test||test?foo:bar,test||test?foo:bar,test?foo:bar,test&&test?foo:bar;
 ```

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "1+1;return(r+=\"\").split(\".\")",
+		"contains": "var r=2;return(r+=\"\").split(\".\")",
 		"presets": [
 			"default"
 		],
-		"why": "Known gap: the first pass exposes 1+1 in a retained initializer. A second pass folds that sum and constant parameter compound-write calls."
+		"why": "Known gap: the first pass folds 1+1 in a retained initializer after the name it sets was decided on. A second pass folds that constant and constant parameter compound-write calls."
 	}
 ]

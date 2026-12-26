@@ -265,13 +265,13 @@ var log=[];function make(value){log.push("make");return value?"made":value===0?1
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(u){return log.push("make"),u?"made":u===0?1:u}function hit(u){log.push("hit"+String(u));return!0}function guards(u){u==null&&hit(u)}function first(u){u==null&&hit(u)}function types(u){u==null&&hit(u)}function skips(u){u!=null||hit(u)}function chained(u){!(u=make(u))||u==null||hit(u)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(u){log.push(String(guards(u))),log.push(String(first(u))),log.push(String(types(u))),log.push(String(skips(u))),log.push(String(chained(u)))}),console.log(log.join());
+var log=[];function make(u){return log.push("make"),u?"made":u===0?1:u}function hit(u){log.push("hit"+String(u));return!0}function guards(u){u==null&&hit(u)}function first(u){u==null&&hit(u)}function types(u){u==null&&hit(u)}function skips(u){u!=null||hit(u)}function chained(u){(u=make(u))&&u!=null&&hit(u)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(u){log.push(String(guards(u))),log.push(String(first(u))),log.push(String(types(u))),log.push(String(skips(u))),log.push(String(chained(u)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var u=[];function e(e){u.push("hit"+String(e));return!0}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){u.push(String(function(u){u==null&&e(u)}(l))),u.push(String(function(u){u==null&&e(u)}(l))),u.push(String(function(u){u==null&&e(u)}(l))),u.push(String(function(u){u!=null||e(u)}(l))),u.push(String(function(l){!(l=(u.push("make"),l?"made":l===0?1:l))||l==null||e(l)}(l)))}),console.log(u.join());
+var u=[];function e(e){u.push("hit"+String(e));return!0}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){u.push(String(function(u){u==null&&e(u)}(l))),u.push(String(function(u){u==null&&e(u)}(l))),u.push(String(function(u){u==null&&e(u)}(l))),u.push(String(function(u){u!=null||e(u)}(l))),u.push(String(function(l){(l=(u.push("make"),l?"made":l===0?1:l))&&l!=null&&e(l)}(l)))}),console.log(u.join());
 ```
 
 ## prints {"mode":"copy"}: code

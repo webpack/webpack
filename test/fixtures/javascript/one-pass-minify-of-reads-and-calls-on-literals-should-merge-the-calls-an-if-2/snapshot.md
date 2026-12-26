@@ -87,14 +87,14 @@ g(l, s);
 function f(a){return[a]}function l(x){if(x)return f({a:1,b:2});else return f({c:3,d:4})}function s(x){if(x)return f(...[1]);else return f(...[2])}g(l,s);
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(a){return[a]}function l(x){return f(x?{a:1,b:2}:{c:3,d:4})}function s(x){return f(!x+1)}g(l,s);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(a){return[a]}function l(x){if(x)return f({a:1,b:2});else return f({c:3,d:4})}function s(x){if(x)return f(...[1]);else return f(...[2])}g(l,s);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(a){return[a]}function l(x){return f(x?{a:1,b:2}:{c:3,d:4})}function s(x){return f(x?1:2)}g(l,s);
 ```

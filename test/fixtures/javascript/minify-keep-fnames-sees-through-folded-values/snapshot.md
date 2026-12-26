@@ -161,13 +161,13 @@ let nested=(0,0,function(){});let folded=(0,true?function(){}:0);let logical=(0,
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false,"keep_fnames":true,"keep_classnames":true}: code
 
 ```
-let nested=(0,function(){}),folded=(0,function(){}),logical=(0,function(){}),arrow=(0,()=>1),klass=(0,class{}),last=(function(){},function(){});const object={property:(0,function(){})};let direct=(0,function(){});console.log(JSON.stringify([nested.name,folded.name,logical.name,arrow.name,klass.name,last.name,object.property.name,direct.name]));
+let nested=(0,function(){}),folded=(0,function(){}),logical=(0,function(){}),arrow=(0,()=>1),klass=(0,class{}),last=(0,function(){});const object={property:(0,function(){})};let direct=(0,function(){});console.log(JSON.stringify([nested.name,folded.name,logical.name,arrow.name,klass.name,last.name,object.property.name,direct.name]));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"ecma":2020,"mangle":true,"keep_fnames":true,"keep_classnames":true}: code
 
 ```
-let nested=(0,function(){}),folded=(0,function(){}),logical=(0,function(){}),arrow=(0,()=>1),klass=(0,class{}),last=(function(){},function(){});const object={property:(0,function(){})};let direct=(0,function(){});console.log(JSON.stringify([nested.name,folded.name,logical.name,arrow.name,klass.name,last.name,object.property.name,direct.name]));
+let nested=(0,function(){}),folded=(0,function(){}),logical=(0,function(){}),arrow=(0,()=>1),klass=(0,class{}),last=(0,function(){});const object={property:(0,function(){})};let direct=(0,function(){});console.log(JSON.stringify([nested.name,folded.name,logical.name,arrow.name,klass.name,last.name,object.property.name,direct.name]));
 ```
 
 ## prints {"mode":"copy"}: code

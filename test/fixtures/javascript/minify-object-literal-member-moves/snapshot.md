@@ -236,7 +236,7 @@ var once={list:[1,2],show:function(value){console.log("once",value.length)}};onc
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("once",[1,2].length);var twice={n:1};console.log(twice==twice);for(var looped=[0],boxes=[],i=0;i<2;i++)boxes.push(looped);console.log(boxes[0]===boxes[1]),console.log(function(bag){return bag.count++,bag.count}({count:0}));var nested=[3];function later(){return nested}console.log(later()===later());var pair=[1];console.log(pair===pair);
+console.log("once",2);var twice={n:1};console.log(twice===twice);for(var looped=[0],boxes=[],i=0;i<2;i++)boxes.push(looped);console.log(boxes[0]===boxes[1]),console.log(function(bag){return bag.count++,bag.count}({count:0}));var nested=[3];function later(){return nested}console.log(later()===later());var pair=[1];console.log(pair===pair);
 ```
 
 ## prints {"mode":"copy"}: code

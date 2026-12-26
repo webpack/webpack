@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{i}let a;export{a};",
+		"contains": "class t{x=c;static{d}}e===1&&i;let a;export{a};",
 		"presets": [
 			"default"
 		],

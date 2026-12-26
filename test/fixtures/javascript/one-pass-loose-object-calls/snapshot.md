@@ -136,7 +136,7 @@ function named(){}function returnsName(){return named}console.log(returnsName()=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function named(){}function returnsName(){return named}console.log(returnsName()==returnsName());function returnsFresh(){return function(){}}console.log(returnsFresh()!=returnsFresh());function maybe(){}console.log(maybe()==maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull()),console.log(1===returnsFresh());
+function named(){}function returnsName(){return named}console.log(returnsName()==returnsName());function returnsFresh(){return function(){}}console.log(returnsFresh()!=returnsFresh());function maybe(){}console.log(maybe()==maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull()),console.log(returnsFresh()===1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

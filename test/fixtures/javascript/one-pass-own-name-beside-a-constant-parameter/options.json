@@ -1,0 +1,10 @@
+[
+	{ "mode": "minify", "sourceType": "script", "compress": {}, "mangle": {}, "behavior": true },
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": { "keepFnames": true },
+		"mangle": false,
+		"behavior": true
+	}
+]

@@ -66,7 +66,7 @@ function f(NaN){var a=+"foo",b=x/+"foo";console.log(a,b,(+"foo").toFixed(),NaN)}
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
-function f(NaN){console.log(0/0,x/+`foo`,`NaN`,NaN)}var x=2;f(1);
+function f(NaN){console.log(0/0,x/(0/0),`NaN`,NaN)}var x=2;f(1);
 ```
 
 ## prints {"mode":"copy"}: code

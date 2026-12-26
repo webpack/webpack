@@ -138,13 +138,13 @@ var before=[/x/gi.flags,""+/x/gim,/x/g.global].join(" ");delete RegExp.prototype
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-var before=[/x/gi.flags,""+/x/gim,/x/g.global].join(" ");delete RegExp.prototype.global,delete RegExp.prototype.unicode;function dropIgnoreCase(){delete RegExp.prototype.ignoreCase}dropIgnoreCase(),console.log(before),console.log(JSON.stringify(/x/g.flags),/x/gu.flags,/x/gim.flags),console.log((/x/g)+"",""+/x/gi,/x/gm+"",/x/gu.toString()),console.log(/x/g.global,/x/i.ignoreCase,!0,"x");
+var before=[/x/gi.flags,""+/x/gim,/x/g.global].join(" ");delete RegExp.prototype.global,delete RegExp.prototype.unicode;function dropIgnoreCase(){delete RegExp.prototype.ignoreCase}dropIgnoreCase(),console.log(before),console.log(JSON.stringify(/x/g.flags),/x/gu.flags,/x/gim.flags),console.log(/x/g+"",""+/x/gi,/x/gm+"",/x/gu.toString()),console.log(/x/g.global,/x/i.ignoreCase,!0,"x");
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[/x/gi.flags,""+/x/gim,/x/g.global].join(" ");delete RegExp.prototype.global,delete RegExp.prototype.unicode,delete RegExp.prototype.ignoreCase,console.log(e),console.log(JSON.stringify(/x/g.flags),/x/gu.flags,/x/gim.flags),console.log((/x/g)+"",""+/x/gi,/x/gm+"",/x/gu.toString()),console.log(/x/g.global,/x/i.ignoreCase,!0,"x");
+var e=[/x/gi.flags,""+/x/gim,/x/g.global].join(" ");delete RegExp.prototype.global,delete RegExp.prototype.unicode,delete RegExp.prototype.ignoreCase,console.log(e),console.log(JSON.stringify(/x/g.flags),/x/gu.flags,/x/gim.flags),console.log(/x/g+"",""+/x/gi,/x/gm+"",/x/gu.toString()),console.log(/x/g.global,/x/i.ignoreCase,!0,"x");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

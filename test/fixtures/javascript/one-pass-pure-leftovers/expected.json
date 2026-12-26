@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": "typeof 3n",
-		"presets": [
-			"default"
-		],
-		"why": "The BigInt call prints as a literal before its surrounding typeof sees literal syntax. Reparsing folds typeof 3n, and the existing second pass also removes the unused array wrappers around effects."
 	}
 ]

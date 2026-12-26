@@ -305,7 +305,8 @@ function guarded(value,step,report){value&&(value+=step),report(value)}function 
 1:17 value, <- 1:17 value
 1:23 step, <- 1:24 step
 1:28 report){ <- 1:30 report
-1:36 value&&( <- 2:1
+1:36 value&& <- 2:5 value
+1:43 ( <- 2:12
 1:44 value+= <- 2:12 value
 1:51 step), <- 2:21 step
 1:57 report( <- 3:1 report
@@ -366,7 +367,8 @@ function guarded(value,step,report){value&&(value+=step),report(value)}function 
 1:391 converted= <- 23:6 converted
 1:401 { <- 23:18
 1:402 valueOf: <- 24:1
-1:410 ()=>( <- 24:8
+1:410 ()=> <- 24:8
+1:414 ( <- 26:2
 1:415 console.log( <- 25:2 console
 1:427 "convert"), <- 25:14
 1:438 4)}; <- 26:9

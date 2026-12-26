@@ -130,7 +130,7 @@ Program[0,380] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var target={run:function(enabled){return enabled&&(console.log("first"),!function(value){console.log(value)}((console.log("next"),1))),this}};console.log(target.run(!1)===target,target.run(!0)===target)}();
+!function(){var target={run:function(enabled){return enabled&&(console.log("first"),function(value){console.log(value)}((console.log("next"),1))),this}};console.log(target.run(!1)===target,target.run(!0)===target)}();
 ```
 
 ## prints {"mode":"copy"}: code

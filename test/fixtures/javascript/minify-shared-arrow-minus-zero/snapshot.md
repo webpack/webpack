@@ -90,7 +90,7 @@ const f=x=>1/x;globalThis.result=[f(-0),f(-0)];console.log(JSON.stringify(global
 ## prints {"compress":{"toplevel":true},"mangle":false,"mode":"minify","module":false,"ecma":2020}: code
 
 ```
-globalThis.result=[1/(-0),1/(-0)],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
+globalThis.result=[1/-0,1/-0],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
 ```
 
 ## prints {"mode":"copy"}: code

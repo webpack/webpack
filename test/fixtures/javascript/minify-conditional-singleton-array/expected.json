@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var e;!function(e)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a `var` whose reads all went once a function moved into its call goes only in a second pass"
+	}
+]

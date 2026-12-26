@@ -1,0 +1,5 @@
+const PREFIX_AFTER_PROPERTY = "after-property";
+const PREFIX_AFTER_VALUE = "after-value";
+const PREFIXES = [PREFIX_AFTER_PROPERTY, PREFIX_AFTER_VALUE];
+const OTHERS = [PREFIX_AFTER_VALUE, PREFIX_AFTER_PROPERTY];
+console.log(PREFIXES.join(), OTHERS.join());

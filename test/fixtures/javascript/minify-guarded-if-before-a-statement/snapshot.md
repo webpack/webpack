@@ -197,13 +197,13 @@ var log=[];function labeled(first,second){block:{if(first)break block;if(second)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function labeled(o,e){o||e&&log.push("labeled");return o}function once(o,e){o||e&&log.push("once");log.push(o)}function twice(o,e){o||e&&log.push("one");e||o&&log.push("two");for(var i=0;i<1;i++)log.push("loop")}once(0,1),once(1,1),twice(0,1),twice(1,0),console.log(labeled(0,1),labeled(1,1),log.join());
+var log=[];function labeled(o,e){return o||e&&log.push("labeled"),o}function once(o,e){o||e&&log.push("once"),log.push(o)}function twice(o,e){o||e&&log.push("one"),e||o&&log.push("two");for(var i=0;i<1;i++)log.push("loop")}once(0,1),once(1,1),twice(0,1),twice(1,0),console.log(labeled(0,1),labeled(1,1),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function labeled(first,second){first||second&&log.push("labeled");return first}function once(first,second){first||second&&log.push("once");log.push(first)}function twice(first,second){first||second&&log.push("one");second||first&&log.push("two");for(var i=0;i<1;i++)log.push("loop")}once(0,1),once(1,1),twice(0,1),twice(1,0),console.log(labeled(0,1),labeled(1,1),log.join());
+var log=[];function labeled(first,second){return first||second&&log.push("labeled"),first}function once(first,second){first||second&&log.push("once"),log.push(first)}function twice(first,second){first||second&&log.push("one"),second||first&&log.push("two");for(var i=0;i<1;i++)log.push("loop")}once(0,1),once(1,1),twice(0,1),twice(1,0),console.log(labeled(0,1),labeled(1,1),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

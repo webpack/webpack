@@ -166,7 +166,7 @@ var log=[];var props={get error(){log.push("error")},get pastDelay(){log.push("p
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],props={get error(){log.push("error")},get pastDelay(){return log.push("pastDelay"),log.length>5}},options={loading:function(ref){ref.error;return!ref.pastDelay,null}};function grouped(read,other){return!(read(),other()),1}console.log(options.loading(props),grouped(function(){log.push("read")},function(){log.push("other")}),log.join());
+var log=[],props={get error(){log.push("error")},get pastDelay(){return log.push("pastDelay"),log.length>5}},options={loading:function(ref){return ref.error,ref.pastDelay,null}};function grouped(read,other){return read(),other(),1}console.log(options.loading(props),grouped(function(){log.push("read")},function(){log.push("other")}),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

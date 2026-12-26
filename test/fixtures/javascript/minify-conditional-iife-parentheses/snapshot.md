@@ -68,13 +68,13 @@ function run(flag,value){if(flag){(function(argument){console.log(arguments.leng
 ## prints {"mode":"minify","module":false,"ecma":2020,"mangle":false}: code
 
 ```
-function run(flag,value){flag&&!function(argument){console.log(arguments.length,argument)}(value)}run(!0,`taken`),run(!1,`skipped`);
+function run(flag,value){flag&&function(argument){console.log(arguments.length,argument)}(value)}run(!0,`taken`),run(!1,`skipped`);
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"mangle":true}: code
 
 ```
-function run(n,e){n&&!function(n){console.log(arguments.length,n)}(e)}run(!0,`taken`),run(!1,`skipped`);
+function run(n,e){n&&function(n){console.log(arguments.length,n)}(e)}run(!0,`taken`),run(!1,`skipped`);
 ```
 
 ## prints {"mode":"copy"}: code

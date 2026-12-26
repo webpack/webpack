@@ -141,7 +141,7 @@ console.log(String(a),String(a+b),String(a-b),String(a*b),String(a||b),String(a?
 ## prints {"mode":"minify","compress":{"toplevel":false,"builtinsEcma":2026,"unsafe":true},"mangle":{"toplevel":false}}: code
 
 ```
-console.log(a+"",(a+b)+"",(a-b)+"",(a*b)+"",(a||b)+"",(a?b:c)+"",String(a,b),String(...a),""),x=(a+"").length+(a+"")+typeof(a+""),y=`${a}`+(1-(a+""))+((a!=b)+""==b)+(a+"")**2,z=c?a+"":b+"";
+console.log(a+"",a+b+"",a-b+"",a*b+"",(a||b)+"",(a?b:c)+"",String(a,b),String(...a),""),x=(a+"").length+(a+"")+typeof(a+""),y=`${a}`+(1-(a+""))+((a!=b)+""==b)+(a+"")**2,z=c?a+"":b+"";
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false,"builtinsEcma":2026},"mangle":{"toplevel":false}}: code

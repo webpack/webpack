@@ -151,14 +151,15 @@ console.log("mapped",5),console.log("comment",[...[
 ```
 1:0 console.log( <- 2:0 console
 1:12 "mapped", <- 2:12
-1:21 5), <- 2:22
+1:21 5), <- 1:17
 1:24 console.log( <- 7:0 console
 1:36 "comment", <- 7:12
 1:46 [ <- 7:23
 1:47 ... <- 7:24
 1:50 [\n <- 3:13
 2:0 /*! KEEP initializer */\n <- nothing
-3:0 4,5], <- nothing
+3:0 4, <- 5:1
+3:2 5], <- 5:4
 3:5 2][ <- 7:35
 3:8 1]); <- 7:38
 ```

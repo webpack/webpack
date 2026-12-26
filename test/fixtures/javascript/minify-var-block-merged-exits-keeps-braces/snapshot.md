@@ -242,13 +242,13 @@ function returns(a,b){if(!a){var n=b.p;if(!n)return true;if(n.x)return true;retu
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
 
 ```
-globalThis.returns=function(a,b){if(!a){var n=b.p;return!n||n.x?!0:n.y}return 7},globalThis.throws=function(a,b){if(!a){var n=b.p;throw!n?1:n.x?1:n.y}return 7},globalThis.threeExits=function(a,b){if(!a){var n=b.p;return!n||n.x||n.z?1:n.y}return 7},console.log(globalThis.returns({},{p:null}),globalThis.returns(0,{p:{y:3}}),globalThis.throws({},{p:null}),globalThis.threeExits({},{p:null}),globalThis.threeExits(0,{p:{y:3}}));
+globalThis.returns=function(a,b){if(!a){var n=b.p;return!n||n.x?!0:n.y}return 7},globalThis.throws=function(a,b){if(!a){var n=b.p;throw!n||n.x?1:n.y}return 7},globalThis.threeExits=function(a,b){if(!a){var n=b.p;return!n||n.x||n.z?1:n.y}return 7},console.log(globalThis.returns({},{p:null}),globalThis.returns(0,{p:{y:3}}),globalThis.throws({},{p:null}),globalThis.threeExits({},{p:null}),globalThis.threeExits(0,{p:{y:3}}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"module"}: code
 
 ```
-globalThis.returns=function(r,n){if(!r){var t=n.p;return!t||t.x?!0:t.y}return 7},globalThis.throws=function(r,n){if(!r){var t=n.p;throw!t?1:t.x?1:t.y}return 7},globalThis.threeExits=function(r,n){if(!r){var t=n.p;return!t||t.x||t.z?1:t.y}return 7},console.log(globalThis.returns({},{p:null}),globalThis.returns(0,{p:{y:3}}),globalThis.throws({},{p:null}),globalThis.threeExits({},{p:null}),globalThis.threeExits(0,{p:{y:3}}));
+globalThis.returns=function(r,n){if(!r){var t=n.p;return!t||t.x?!0:t.y}return 7},globalThis.throws=function(r,n){if(!r){var t=n.p;throw!t||t.x?1:t.y}return 7},globalThis.threeExits=function(r,n){if(!r){var t=n.p;return!t||t.x||t.z?1:t.y}return 7},console.log(globalThis.returns({},{p:null}),globalThis.returns(0,{p:{y:3}}),globalThis.throws({},{p:null}),globalThis.threeExits({},{p:null}),globalThis.threeExits(0,{p:{y:3}}));
 ```
 
 ## prints {"mode":"copy"}: code

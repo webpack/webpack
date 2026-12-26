@@ -105,7 +105,7 @@ var b=1,o={c:0};function a(){console.log("a")}(a(),b)?console.log(1):console.log
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-var b=1,o={c:0};function a(){console.log("a")}a(),b?console.log(1):console.log(2),a(),o.c+b?console.log(3):console.log(4),(a(),b)&&o?console.log(5):console.log(6);
+var b=1,o={c:0};function a(){console.log("a")}a(),console.log(!b+1),a(),o.c+b?console.log(3):console.log(4),a(),console.log(b&&o?5:6);
 ```
 
 ## prints {"mode":"copy"}: code
