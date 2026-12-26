@@ -284,13 +284,13 @@ var log=[];function hit(value){log.push("hit"+String(value));return true}functio
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(e){log.push("hit"+String(e));return!0}function other(e){log.push("other"+String(e));return!1}function isPrimitive(e){return"object"!=typeof e||!e}function isBoolean(e){return!!("object"==typeof e&&e)}function isObject(e){return!("object"!=typeof e||!e)}function isObjectLoosely(e){return!("object"!=typeof e||!e)}function guards(e){e&&"object"==typeof e||hit(e)}function leaves(e){if(e&&"object"==typeof e)hit(e),other(e)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(isPrimitive(e))),log.push(String(isBoolean(e))),log.push(String(isObject(e))),log.push(String(isObjectLoosely(e))),log.push(String(guards(e))),log.push(String(leaves(e)))}),console.log(log.join());
+var log=[];function hit(e){log.push("hit"+String(e));return!0}function other(e){log.push("other"+String(e));return!1}function isPrimitive(e){return"object"!=typeof e||!e}function isBoolean(e){return"object"==typeof e&&!!e}function isObject(e){return"object"==typeof e&&!!e}function isObjectLoosely(e){return"object"==typeof e&&!!e}function guards(e){e&&"object"==typeof e||hit(e)}function leaves(e){if(e&&"object"==typeof e)hit(e),other(e)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(isPrimitive(e))),log.push(String(isBoolean(e))),log.push(String(isObject(e))),log.push(String(isObjectLoosely(e))),log.push(String(guards(e))),log.push(String(leaves(e)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function u(u){e.push("hit"+String(u));return!0}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){e.push(String("object"!=typeof l||!l)),e.push(String(!!("object"==typeof l&&l))),e.push(String(!("object"!=typeof l||!l))),e.push(String(!("object"!=typeof l||!l))),e.push(String(function(e){e&&"object"==typeof e||u(e)}(l))),e.push(String(function(l){if(l&&"object"==typeof l)u(l),e.push("other"+String(l))}(l)))}),console.log(e.join());
+var e=[];function u(u){e.push("hit"+String(u));return!0}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){e.push(String("object"!=typeof l||!l)),e.push(String("object"==typeof l&&!!l)),e.push(String("object"==typeof l&&!!l)),e.push(String("object"==typeof l&&!!l)),e.push(String(function(e){e&&"object"==typeof e||u(e)}(l))),e.push(String(function(l){if(l&&"object"==typeof l)u(l),e.push("other"+String(l))}(l)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -408,7 +408,7 @@ let kept;kept=[say(1),delete([say(2),typeof(1&&(1&&nothing)),say(3)]?say(4):2),s
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"ecma":2020},"ecma":2020,"mangle":true}: code
 
 ```
-let kept;kept=[say(1),(say(2),nothing,say(3),say(4),!0),say(5)],kept=[say(1),[...typeof(0,nothing)],say(2)],kept=[say(1),(nothing,given)(1),say(2)],kept=[say(1),!typeof(0,nothing),say(2)],kept=say?[say(1),typeof(0,nothing),say(2)]:given;function countsOnly(a,n){var s=say(1),y=say(2),t=say(3),e=say(4),o=say(5),i=say(6),f=say(7);say(s,y,t,e,o,i,f,!a&&n!=3?1:2)}countsOnly(0,3),[...say([`statement`])],[...say([`passed`])],[...say([1])];function drops(a){}
+let kept;kept=[say(1),(say(2),nothing,say(3),say(4),!0),say(5)],kept=[say(1),[...typeof(0,nothing)],say(2)],kept=[say(1),(nothing,given)(1),say(2)],kept=[say(1),!typeof(0,nothing),say(2)],kept=say?[say(1),typeof(0,nothing),say(2)]:given;function countsOnly(a,n){var s=say(1),y=say(2),t=say(3),e=say(4),o=say(5),i=say(6),f=say(7);say(s,y,t,e,o,i,f,a||n==3?2:1)}countsOnly(0,3),[...say([`statement`])],[...say([`passed`])],[...say([1])];function drops(a){}
 /*! kept */drops();say(1,!1,2),say(3),function(){function a(){}(a=function(){})()}(),typeof say&&say(`typeof is never nullish`);function comparesType(a){return!1}say(comparesType()),function(){var a;a+=2}();
 ```
 
@@ -422,7 +422,7 @@ say(1),say(2),nothing,say(3),say(4),say(5),say(1),[...typeof(0,nothing)],say(2),
 ## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false,"unused":false},"mangle":true}: code
 
 ```
-let kept;kept=[say(1),([say(2),typeof(0,nothing),say(3)],say(4),!0),say(5)],kept=[say(1),[...typeof(0,nothing)],say(2)],kept=[say(1),(typeof(0,nothing)&&given)(1),say(2)],kept=[say(1),!typeof(0,nothing),say(2)],kept=say?[say(1),typeof(0,nothing),say(2)]:given;function countsOnly(t,a){var n=say(1),s=say(2),e=say(3),y=say(4),o=say(5),i=say(6),f=say(7),c=!t&&a!=3?1:2;say(n,s,e,y,o,i,f,c)}countsOnly(0,3),function(){quiet(...say(["statement"]));var t=quiet(...say(["passed"]))}(),(()=>{var t=quiet.call(...say([1]))})();function drops(t){}
+let kept;kept=[say(1),([say(2),typeof(0,nothing),say(3)],say(4),!0),say(5)],kept=[say(1),[...typeof(0,nothing)],say(2)],kept=[say(1),(typeof(0,nothing)&&given)(1),say(2)],kept=[say(1),!typeof(0,nothing),say(2)],kept=say?[say(1),typeof(0,nothing),say(2)]:given;function countsOnly(t,a){var n=say(1),s=say(2),e=say(3),y=say(4),o=say(5),i=say(6),f=say(7),c=t||a==3?2:1;say(n,s,e,y,o,i,f,c)}countsOnly(0,3),function(){quiet(...say(["statement"]));var t=quiet(...say(["passed"]))}(),(()=>{var t=quiet.call(...say([1]))})();function drops(t){}
 /*! kept */drops();!function(){function t(){}say(1,(t=function(){})()===0,2),say(3)}(),function(){function t(){}(t=function(){})()?1:2}(),typeof say&&say("typeof is never nullish");function comparesType(t){return typeof say,!1}say(comparesType()),!function(){var t=1;t+=2}(),function(){var t;t+=2}();
 ```
 

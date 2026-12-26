@@ -71,7 +71,7 @@ const name=1,longer="a much longer string than its name";var keyed={name:1,longe
 ## prints {"mode":"minify","mangle":false,"compress":{"ecma":2015},"ecma":2015}: code
 
 ```
-const name=1,longer=`a much longer string than its name`;var keyed={name:1,longer};console.log(keyed.name,keyed.longer,JSON.stringify({name:1}));
+const name=1,longer=`a much longer string than its name`;var keyed={name,longer};console.log(keyed.name,keyed.longer,JSON.stringify({name}));
 ```
 
 ## prints {"mode":"copy"}: code

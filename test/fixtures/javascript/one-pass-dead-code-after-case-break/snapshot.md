@@ -230,13 +230,13 @@ function pick(x){var log=[];switch(x){case 1:log.push("one");break;log.push("dea
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function pick(x){var log=[];return x===1?log.push("one"):log.push("other"),log.join()}function only(x){var out="";if(x!=="bar")out+="other";return out}function hoists(x){var out="";switch(x){case 1:out+="a";break;var later;default:out+=later}return out}function last(x){var out="";switch(x){case 1:out+="a";break;case 2:out+="b"}return out}console.log(pick(1),pick(2),only("bar"),only(1),hoists(1),hoists(2)),console.log(last(1),last(2),last(3));
+function pick(x){var log=[];return log.push(x===1?"one":"other"),log.join()}function only(x){var out="";if(x!=="bar")out+="other";return out}function hoists(x){var out="";switch(x){case 1:out+="a";break;var later;default:out+=later}return out}function last(x){var out="";switch(x){case 1:out+="a";break;case 2:out+="b"}return out}console.log(pick(1),pick(2),only("bar"),only(1),hoists(1),hoists(2)),console.log(last(1),last(2),last(3));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function pick(x){var log=[];return x===1?log.push("one"):log.push("other"),log.join()}function only(x){var out="";if(x!=="bar")out+="other";return out}function hoists(x){var out="";switch(x){case 1:out+="a";break;var later;default:out+=later}return out}function last(x){var out="";switch(x){case 1:out+="a";break;case 2:out+="b"}return out}console.log(pick(1),pick(2),only("bar"),only(1),hoists(1),hoists(2)),console.log(last(1),last(2),last(3));
+function pick(x){var log=[];return log.push(x===1?"one":"other"),log.join()}function only(x){var out="";if(x!=="bar")out+="other";return out}function hoists(x){var out="";switch(x){case 1:out+="a";break;var later;default:out+=later}return out}function last(x){var out="";switch(x){case 1:out+="a";break;case 2:out+="b"}return out}console.log(pick(1),pick(2),only("bar"),only(1),hoists(1),hoists(2)),console.log(last(1),last(2),last(3));
 ```
 
 ## prints {"mode":"copy"}: code
