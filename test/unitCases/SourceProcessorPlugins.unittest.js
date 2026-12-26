@@ -1,6 +1,14 @@
 "use strict";
 
+const path = require("path");
 const { fixture } = require("../helpers/fixture");
+const {
+	blockCounter,
+	scalingRelation
+} = require("../helpers/syntaxInvariants/relations");
+const {
+	source: deepMarkup
+} = require("../fixtures/html/source-processor-plugins-skip-deep/fixture");
 const VisitorIsolation = require("../../lib/util/VisitorIsolation");
 const webpack = require("../..");
 
@@ -673,6 +681,39 @@ describe("SourceProcessor plugins", () => {
 			.process(fixture("css", "source-processor-plugins-streamed"));
 		expect(names).toEqual(["top"]);
 		expect(declarations).toBe(20001);
+	});
+
+	it("skips deep markup in time proportional to its depth", () => {
+		const counter = blockCounter(path.join(__dirname, "../../lib"));
+		// Only Node.js counts a run.
+		if (counter === null) return;
+		let entered = 0;
+		try {
+			jest.isolateModules(() => {
+				const {
+					SourceProcessor,
+					parser: { NodeType }
+				} = require("../../lib/html/syntax");
+
+				const reports = scalingRelation((size) => {
+					const source = deepMarkup(size);
+					return counter.count(() => {
+						new SourceProcessor()
+							.use([
+								{ [NodeType.Element]: (path) => path.skipChildren() },
+								{
+									[NodeType.Element]: { enter: () => entered++, exit: () => {} }
+								}
+							])
+							.process(source);
+					});
+				}, 500);
+				expect(reports).toEqual([]);
+			});
+		} finally {
+			counter.stop();
+		}
+		expect(entered).toBe(1508);
 	});
 
 	it("takes no skip of an earlier rule for one of the rule reusing its node id", () => {
