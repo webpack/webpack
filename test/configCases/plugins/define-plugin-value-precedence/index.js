@@ -93,3 +93,19 @@ it("should be ASI safe", function () {
 	(donotcallme)
 	METHODS.plain;
 });
+
+it("should keep a method of any key a function", async () => {
+	expect(KEYS.nested()).toBe(1);
+	expect(KEYS.regexp()).toBe(1);
+	expect(KEYS.comment()).toBe(1);
+	expect(KEYS.line()).toBe(1);
+	expect(CONTEXT_KEYS.target()).toBe(1);
+	expect(WORDS.classify()).toBe(1);
+	expect(await WORDS.functionality()).toBe(1);
+	expect(KEYS.line.name).toBe("line");
+	expect([...GENERATORS.function()]).toEqual([1]);
+	expect(PRIVATE()).toBe(1);
+	expect(PRIVATE.name).toBe("#hidden");
+	expect(GETTER()).toBe(1);
+	expect(GETTER.name).toBe("get accessor");
+});
