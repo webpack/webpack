@@ -17,7 +17,7 @@ const CONSOLE_LOGGER = path.resolve(
 );
 
 describe("the logger in a bundle for a page", () => {
-	it("should need no Node.js built-in module", (done) => {
+	it("should need no Node.js built-in module and no other webpack module", (done) => {
 		const webpack = require("../..");
 
 		const compiler = webpack({
@@ -33,9 +33,12 @@ describe("the logger in a bundle for a page", () => {
 		);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
-			const { errors } = /** @type {import("../../").Stats} */ (stats).toJson({
+			const { errors, modules } = /** @type {import("../../").Stats} */ (
+				stats
+			).toJson({
 				all: false,
-				errors: true
+				errors: true,
+				modules: true
 			});
 			compiler.close((closeErr) => {
 				if (closeErr) return done(closeErr);
@@ -45,6 +48,12 @@ describe("the logger in a bundle for a page", () => {
 							(error) => error.message
 						)
 					).toEqual([]);
+					// Clients copy just these two files, so they require only each other.
+					expect(
+						/** @type {import("../../").StatsModule[]} */ (modules)
+							.map((module) => module.identifier)
+							.sort()
+					).toEqual([LOGGER, CONSOLE_LOGGER].sort());
 					done();
 				} catch (assertion) {
 					done(assertion);
