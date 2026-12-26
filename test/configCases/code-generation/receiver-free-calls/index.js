@@ -2,6 +2,7 @@ import {
 	calls,
 	commonJsCalls,
 	commonJsReceiverCalls,
+	commonJsReplacedCalls,
 	declarationCalls,
 	namespaceCall
 } from "./helper";
@@ -75,6 +76,10 @@ it("should keep the wrapper on a CommonJS export that may read its receiver", ()
 	]) {
 		expect(source()).toMatch(wrapped(name));
 	}
+});
+
+it("should keep the wrapper on a CommonJS export the module may replace", () => {
+	expect(commonJsReplacedCalls()).toEqual(["bare", "[object Undefined]"]);
 });
 
 it("should call a re-exported namespace as the bare call does", () => {
