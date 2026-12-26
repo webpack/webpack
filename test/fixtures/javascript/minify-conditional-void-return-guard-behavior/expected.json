@@ -1,18 +1,10 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only:",
-    "presets": [
-      "default"
-    ],
-    "why": "The first pass combines nested return guards. Reading the changed fixed tokens again changes only mangled names."
-  },
-  {
-    "relation": "second pass",
-    "contains": "===\"choose\"&&",
-    "presets": [
-      "default"
-    ],
-    "why": "The tracing helper keeps a guarded assignment before its return. A second pass joins those effects into the returned expression."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass combines nested return guards. Reading the changed fixed tokens again changes only mangled names."
+	}
 ]

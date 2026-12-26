@@ -63,7 +63,7 @@ function f(){if(x){let a=f(),b=g()}else h();for(;;){let q=f();g(q,q)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(x)f(),g();else h();for(;;){let e=f();g(e,e)}}
+function f(){for(x?(f(),g()):h();;){let e=f();g(e,e)}}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -148,7 +148,7 @@ do{c()}while(!0);do{d();e()}while(0);f();do{if(x)break;d()}while(0);do{let q=g()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;;)c();d(),e(),f(),x||d();{let e=g();h(e,e)}d();if(a)d(),e();else f();a===1&&b();for(k in o)break;
+for(;;)c();d(),e(),f(),x||d();{let e=g();h(e,e)}d(),a?(d(),e()):f(),a===1&&b();for(k in o)break;
 ```
 
 ## prints {"mode":"copy"}: code

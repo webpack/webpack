@@ -125,7 +125,7 @@ for(;;)if(x)break;else y();for(;a;){if(x)break;else y();z()}for(;;)if(!x)y();els
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-for(;!x;)y();for(;a&&!x;)y(),z();for(;!x;)y();for(;a&&(x||w);)y(),q();for(;(a||b)&&(c,d);)y();for(;x;){let q=g();y(q,q)}if(a)for(;!x;)y&&z();else w();
+for(;!x;)y();for(;a&&!x;)y(),z();for(;!x;)y();for(;a&&(x||w);)y(),q();for(;(a||b)&&(c,d);)y();for(;x;){let q=g();y(q,q)}if(a){for(;!x;)if(y)z()}else w();
 ```
 
 ## prints {"mode":"copy"}: code

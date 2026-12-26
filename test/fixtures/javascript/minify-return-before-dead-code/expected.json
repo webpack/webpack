@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "globalThis.note(\"before\");return;",
+		"contains": ";globalThis.note(\"dead\")}globalThis.note",
 		"presets": [
 			"default"
 		],

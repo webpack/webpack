@@ -87,7 +87,7 @@ if(x)if(y)foo();else;else bar();if(x)if(y);else foo();else bar();if(x)for(;;)if(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-x?y&&foo():bar();if(x)y||foo();else bar();if(x)for(;;)y&&foo();else bar();x?y&&foo():bar(),x?y?foo():g():bar();
+x?y&&foo():bar(),x?y||foo():bar();if(x)for(;;)y&&foo();else bar();x?y&&foo():bar(),x?y?foo():g():bar();
 ```
 
 ## prints {"mode":"copy"}: code

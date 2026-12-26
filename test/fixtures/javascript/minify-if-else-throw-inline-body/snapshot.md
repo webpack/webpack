@@ -165,7 +165,7 @@ function fail(){if(globalThis.debug){console.log("debug");throw new Error("debug
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-function run(enabled){if(enabled){if(globalThis.debug){console.log("debug");throw Error("debug")}throw Error("unexpected")}if(enabled){if(globalThis.debug){console.log("debug");throw Error("debug")}throw Error("check")}else console.log("skip");if(enabled){if(!globalThis.debug)throw Error("warn");console.log("warn")}console.log("ok")}run(!1);run(!1);
+function run(enabled){if(enabled){if(globalThis.debug){console.log("debug");throw Error("debug")}throw Error("unexpected")}if(enabled){if(globalThis.debug){console.log("debug");throw Error("debug")}throw Error("check")}console.log("skip");if(enabled){if(!globalThis.debug)throw Error("warn");console.log("warn")}console.log("ok")}run(!1);run(!1);
 ```
 
 ## prints {"mode":"copy"}: code

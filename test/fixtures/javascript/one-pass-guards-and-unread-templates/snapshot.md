@@ -254,7 +254,7 @@ var log=[];var watched={toString:function(){log.push("toString");return"text"}};
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],watched={toString:function(){log.push("toString");return"text"}},none;`${watched}`;function guards(first,second,third){first||(second="set");if(first&&third)second="both";return(first||second||third)&&log.push("ran"),second}log.push(guards(0,1,1),guards(1,1,1),guards(1,2,0),guards(0,0,0));function exits(value){for(var i=0;i<3;i++)if(value===i)return"found";else value>2&&log.push(i);return"none"}log.push(exits(1),exits(3),none!=null?none:"nothing");function made(){let kept=[];kept.push("object");return"object"}log.push(made()),console.log(log.join());
+var log=[],watched={toString:function(){log.push("toString");return"text"}},none;`${watched}`;function guards(first,second,third){first||(second="set");if(first&&third)second="both";return(first||second||third)&&log.push("ran"),second}log.push(guards(0,1,1),guards(1,1,1),guards(1,2,0),guards(0,0,0));function exits(value){for(var i=0;i<3;i++){if(value===i)return"found";value>2&&log.push(i)}return"none"}log.push(exits(1),exits(3),none!=null?none:"nothing");function made(){let kept=[];kept.push("object");return"object"}log.push(made()),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

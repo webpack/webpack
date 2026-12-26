@@ -192,7 +192,7 @@ function read(record,name,lookup){var result;if(!record)return;if(record.disable
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(record,name,lookup){var result;if(!record||record.disabled)return;if(!name)lookup=!1;if(record.defaultKey)name=record.defaultKey;if(record.normalize)name=record.normalize(name);if(record.onRead)record.onRead(name);return lookup?(result=record[name])==null&&(result=record.fallback):result=record,result}const data={get key(){return console.log("read"),null},get fallback(){return console.log("fallback"),7},zero:0};console.log(read(data,"key",!0),read(data,"zero",!0),read(data,"",!1)===data);
+function read(record,name,lookup){var result;if(record&&!record.disabled){if(!name)lookup=!1;if(record.defaultKey)name=record.defaultKey;if(record.normalize)name=record.normalize(name);if(record.onRead)record.onRead(name);return lookup?(result=record[name])==null&&(result=record.fallback):result=record,result}}const data={get key(){return console.log("read"),null},get fallback(){return console.log("fallback"),7},zero:0};console.log(read(data,"key",!0),read(data,"zero",!0),read(data,"",!1)===data);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -126,7 +126,7 @@ function f(){try{}finally{let x=foo()}for(;;){const x=y}}function g(){if(x){let 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){for(foo();;)y}function g(){if(x)f();else g();for(;x;)z()}function h(){if(x)f();else h();if(x)f();else h()}
+function f(){for(foo();;)y}function g(){for(x?f():g();x;)z()}function h(){x?f():h(),x?f():h()}
 ```
 
 ## prints {"mode":"copy"}: code

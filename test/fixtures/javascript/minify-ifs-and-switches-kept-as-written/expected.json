@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(s&&e&&t===1)say(\"one\"",
+		"contains": "s&&e===1}function labelHoldsNothing(s,e)",
 		"presets": [
 			"default"
 		],

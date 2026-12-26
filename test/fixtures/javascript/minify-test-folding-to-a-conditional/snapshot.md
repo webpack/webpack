@@ -180,13 +180,13 @@ function collapsed(value){var held;held=value?0:2;if(1,held)return"yes";else ret
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function collapsed(e){return e?"no":"yes"}function called(e,l){return!e||l?"yes":"no"}function kept(e){var l=[];return+!e?l.push("kept"):l.push(e),l.join()}console.log(collapsed(1),collapsed(0),called(1,0),called(1,1),called(0,0),kept(1),kept(0));
+function collapsed(e){return e?"no":"yes"}function called(e,l){return!e||l?"yes":"no"}function kept(e){var l=[];return l.push(+!e?"kept":e),l.join()}console.log(collapsed(1),collapsed(0),called(1,0),called(1,1),called(0,0),kept(1),kept(0));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function collapsed(value){return value?"no":"yes"}function called(value,other){return!value||other?"yes":"no"}function kept(value){var log=[];return+!value?log.push("kept"):log.push(value),log.join()}console.log(collapsed(1),collapsed(0),called(1,0),called(1,1),called(0,0),kept(1),kept(0));
+function collapsed(value){return value?"no":"yes"}function called(value,other){return!value||other?"yes":"no"}function kept(value){var log=[];return log.push(+!value?"kept":value),log.join()}console.log(collapsed(1),collapsed(0),called(1,0),called(1,1),called(0,0),kept(1),kept(0));
 ```
 
 ## prints {"mode":"copy"}: code

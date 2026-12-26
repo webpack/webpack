@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";if(x)y||foo();else bar();if(x)for(;;)y&&foo();else bar();x?",
+		"contains": "(b||c||!d),x=!!(!b&&c).y,!b&&c&&f(),b||c",
 		"presets": [
 			"default"
 		],

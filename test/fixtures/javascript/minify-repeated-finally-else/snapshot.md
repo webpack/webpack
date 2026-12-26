@@ -53,7 +53,7 @@ function f(){if(a)try{return g()}catch{d}finally{d}else throw i()}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function f(){if(a)try{return g()}catch{d}finally{d}else throw i()}
+function f(){if(!a)throw i();try{return g()}catch{d}finally{d}}
 ```
 
 ## prints {"mode":"copy"}: code

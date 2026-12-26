@@ -189,26 +189,23 @@ function run(input){if(input){console.log("yes");(class{static{console.log("clas
 ## prints {"mode":"minify","compress":{"sequences":false,"unused":false},"mangle":false}: code
 
 ```
-function run(input){if(input)console.log("yes"),console.log("class");else console.log("no")}run(!0);run(!1);function alternate(input){if(input)console.log("yes");else console.log("prefix"),console.log("alternate")}alternate(!0);alternate(!1);function first(input){if(input)console.log("first"),console.log("after");else console.log("no")}first(!0);first(!1);
+function run(input){input?(console.log("yes"),console.log("class")):console.log("no")}run(!0);run(!1);function alternate(input){input?console.log("yes"):(console.log("prefix"),console.log("alternate"))}alternate(!0);alternate(!1);function first(input){input?(console.log("first"),console.log("after")):console.log("no")}first(!0);first(!1);
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false,"unused":false,"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-function e(e){if(e)console.log("yes"),console.log("class");else console.log("no")}e(!0);e(!1);function l(e){if(e)console.log("yes");else console.log("prefix"),console.log("alternate")}l(!0);l(!1);function o(e){if(e)console.log("first"),console.log("after");else console.log("no")}o(!0);o(!1);
+function e(e){e?(console.log("yes"),console.log("class")):console.log("no")}e(!0);e(!1);function l(e){e?console.log("yes"):(console.log("prefix"),console.log("alternate"))}l(!0);l(!1);function o(e){e?(console.log("first"),console.log("after")):console.log("no")}o(!0);o(!1);
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":true,"format":{"semicolons":false}}: code
 
 ```
-function run(e){if(e)console.log("yes"),console.log("class")
-else console.log("no")}run(!0)
+function run(e){e?(console.log("yes"),console.log("class")):console.log("no")}run(!0)
 run(!1)
-function alternate(e){if(e)console.log("yes")
-else console.log("prefix"),console.log("alternate")}alternate(!0)
+function alternate(e){e?console.log("yes"):(console.log("prefix"),console.log("alternate"))}alternate(!0)
 alternate(!1)
-function first(e){if(e)console.log("first"),console.log("after")
-else console.log("no")}first(!0)
+function first(e){e?(console.log("first"),console.log("after")):console.log("no")}first(!0)
 first(!1)
 
 ```

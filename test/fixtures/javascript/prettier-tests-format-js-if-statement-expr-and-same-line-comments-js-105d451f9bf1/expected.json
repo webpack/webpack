@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(!o){return 2;var o}}",
+		"contains": "var o;if(!o)return 2}",
 		"presets": [
 			"default"
 		],

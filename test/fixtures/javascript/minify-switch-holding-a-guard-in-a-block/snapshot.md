@@ -171,7 +171,7 @@ const seen={};function block(kind,ends){switch(kind){case 1:break;default:{if(!e
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const seen={};function block(kind,ends){if(kind!==1)if(ends)return"ends";else seen.block=kind}function nested(kind,ends){if(kind!==1)if(ends)return"ends";else seen.nested=kind}console.log(block(1,0),JSON.stringify(seen),nested(1,0),JSON.stringify(seen)),console.log(block(2,1),nested(2,1),JSON.stringify(seen)),console.log(block(3,0),nested(4,0),JSON.stringify(seen));
+const seen={};function block(kind,ends){if(kind!==1){if(ends)return"ends";seen.block=kind}}function nested(kind,ends){if(kind!==1){if(ends)return"ends";seen.nested=kind}}console.log(block(1,0),JSON.stringify(seen),nested(1,0),JSON.stringify(seen)),console.log(block(2,1),nested(2,1),JSON.stringify(seen)),console.log(block(3,0),nested(4,0),JSON.stringify(seen));
 ```
 
 ## prints {"mode":"copy"}: code

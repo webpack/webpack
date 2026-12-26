@@ -81,7 +81,7 @@ function f(y){if(y)return;var y}function g(x,y){while(x){if(y)continue;var y=x()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(y){}function g(x,y){for(;x;)if(!y)y=x()}function h(y){if(y)return;let z=y();use(z)}
+function f(y){}function g(x,y){for(;x;)y||(y=x())}function h(y){if(y)return;let z=y();use(z)}
 ```
 
 ## prints {"mode":"copy"}: code

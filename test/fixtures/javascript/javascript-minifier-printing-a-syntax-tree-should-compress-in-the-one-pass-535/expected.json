@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(p)c&&d===1&&x();else z();",
+		"contains": "(b||!c),y=!(b||!c);",
 		"presets": [
 			"default"
 		],

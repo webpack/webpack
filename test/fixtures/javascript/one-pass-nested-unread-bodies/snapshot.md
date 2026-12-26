@@ -302,7 +302,7 @@ if(Math)console.log("inner"),console.log("outer");if(Math)Math||console.log("ski
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if(Math)console.log("inner"),console.log("outer");if(Math)Math||console.log("skipped"),console.log("after");Math?(console.log("first"),console.log("second")):console.log("else");if(Math)!function(){"use strict";console.log("strict")}(),console.log("kept");if(Math)!function(){console.log(typeof arguments)}(),console.log("arguments");for(var i=0;i<2;i++)console.log(i),i&&console.log("looped");var a=function(){console.log("a")},b=function(){a(),console.log("b")};Math&&b();
+if(Math)console.log("inner"),console.log("outer");if(Math)Math||console.log("skipped"),console.log("after");Math?(console.log("first"),console.log("second")):console.log("else");if(Math)!function(){"use strict";console.log("strict")}(),console.log("kept");if(Math)!function(){console.log(typeof arguments)}(),console.log("arguments");for(var i=0;i<2;i++)console.log(i),i&&console.log("looped");var a=function(){console.log("a")},b=function(){a(),console.log("b")};if(Math)b();
 ```
 
 ## prints {"mode":"copy"}: code

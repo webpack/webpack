@@ -235,7 +235,7 @@ break}}function earlyOfGiven(value){switch(value){case value:if(say(value))break
 ## prints {"mode":"minify","sourceType":"script","compress":{"evaluate":false,"dead_code":false,"if_return":false},"mangle":true}: code
 
 ```
-class Retained{value(){return say(1)}}const word=given;say/*! kept */((new Retained).value(),2);say(new(Object(say(1)).constructor)(1));function early(e){switch(say){case say:if(e)break;say(1)}}function earlyOfGiven(e){switch(e){case e:if(say(e))break}}function branches(e){if(e)say(1);else current=say(2),say(0)||say(3),say(4)}var current;function*takesCase(){switch(1){case 1:}
+class Retained{value(){return say(1)}}const word=given;say/*! kept */((new Retained).value(),2);say(new(Object(say(1)).constructor)(1));function early(e){switch(say){case say:if(e)break;say(1)}}function earlyOfGiven(e){switch(e){case e:if(say(e))break}}function branches(e){e?say(1):(current=say(2),say(0)||say(3),say(4))}var current;function*takesCase(){switch(1){case 1:}
 /*! kept */
 }early(0),early(1),earlyOfGiven(0),branches(0),branches(1),takesCase().next();
 ```

@@ -247,19 +247,19 @@ const log=[];const note=value=>{log.push(value);return value%3};function branch(
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=n=>(log.push(n),n%3);function branch(n,o){if(n)note(1);else note(2),o&&note(3)}function named(n,o){if(n)note(4);else if(o)note(5)}function loop(n){if(n)note(6);else for(let n=0;n<2;n++)note(7)}function label(n){n&&(note(8),note(9))}for(let n of[branch,named,loop,label])n(0,1),n(1,1),n(0,0),log.push("|");console.log(log.join(""));
+const log=[],note=n=>(log.push(n),n%3);function branch(n,o){n?note(1):(note(2),o&&note(3))}function named(n,o){n?note(4):o&&note(5)}function loop(n){if(n)note(6);else for(let n=0;n<2;n++)note(7)}function label(n){n&&(note(8),note(9))}for(let n of[branch,named,loop,label])n(0,1),n(1,1),n(0,0),log.push("|");console.log(log.join(""));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let n=[],o=o=>(n.push(o),o%3);for(let e of[function(n,t){if(n)o(1);else o(2),t&&o(3)},function(n,t){if(n)o(4);else t&&o(5)},function(n){if(n)o(6);else for(let n=0;n<2;n++)o(7)},function(n){n&&(o(8),o(9))}])e(0,1),e(1,1),e(0,0),n.push("|");console.log(n.join(""));
+let n=[],o=o=>(n.push(o),o%3);for(let e of[function(n,t){n?o(1):(o(2),t&&o(3))},function(n,t){n?o(4):t&&o(5)},function(n){if(n)o(6);else for(let n=0;n<2;n++)o(7)},function(n){n&&(o(8),o(9))}])e(0,1),e(1,1),e(0,0),n.push("|");console.log(n.join(""));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"conditionals":false},"mangle":false}: code
 
 ```
-const log=[],note=value=>(log.push(value),value%3);function branch(a,b){if(a)note(1);else note(2),b&&note(3)}function named(a,b){if(a)note(4);else if(b)note(5)}function loop(a){if(a)note(6);else for(let i=0;i<2;i++)note(7)}function label(a){a&&(note(8),note(9))}for(let run of[branch,named,loop,label])run(0,1),run(1,1),run(0,0),log.push("|");console.log(log.join(""));
+const log=[],note=value=>(log.push(value),value%3);function branch(a,b){if(a)note(1);else note(2),b&&note(3)}function named(a,b){if(a)note(4);else b&&note(5)}function loop(a){if(a)note(6);else for(let i=0;i<2;i++)note(7)}function label(a){a&&(note(8),note(9))}for(let run of[branch,named,loop,label])run(0,1),run(1,1),run(0,0),log.push("|");console.log(log.join(""));
 ```
 
 ## prints {"mode":"copy"}: code

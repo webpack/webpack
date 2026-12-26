@@ -37,7 +37,7 @@ if(a){a:;b()}
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":{}}: code
 
 ```
-if(a)b();
+a&&b();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";if(a)d(),e();else f();a===1&&b();for(k in o)break;",
+		"contains": "function(){return p&&q(),r()}()}export f",
 		"presets": [
 			"default"
 		],

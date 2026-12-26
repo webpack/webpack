@@ -17,7 +17,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e)say(1);else say(2),",
+		"contains": ";switch(0){case 0:if(say(0))break}s(0),s",
 		"presets": [
 			"default"
 		],

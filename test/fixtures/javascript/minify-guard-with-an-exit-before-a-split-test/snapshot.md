@@ -288,13 +288,13 @@ const log=[];const call=value=>log.push(value);function each(list,holder){for(co
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>log.push(value);function each(list,holder){for(let item of list)if(item)call(item);else holder.value,call("else")}function once(skip,holder){if(skip){call("skip");return}holder.value,inner("first"),call("second");function inner(value){return call(value),inner}}function nullish(list){for(let item of list)if(item==null)call("null");else item||call("falsy")}nullish([null,0,1]);const holder={get value(){call("read")}};each([1,0,2],holder),once(1,holder),once(0,holder),console.log(log.join());function labeled(skip,list){if(skip)call("labeled");else for(let key in list)call(key)}labeled(1,{a:1}),labeled(0,{b:1}),console.log(log.length,log[log.length-1]);
+const log=[],call=value=>log.push(value);function each(list,holder){for(let item of list)item?call(item):(holder.value,call("else"))}function once(skip,holder){if(skip){call("skip");return}holder.value,inner("first"),call("second");function inner(value){return call(value),inner}}function nullish(list){for(let item of list)item==null?call("null"):item||call("falsy")}nullish([null,0,1]);const holder={get value(){call("read")}};each([1,0,2],holder),once(1,holder),once(0,holder),console.log(log.join());function labeled(skip,list){if(skip)call("labeled");else for(let key in list)call(key)}labeled(1,{a:1}),labeled(0,{b:1}),console.log(log.length,log[log.length-1]);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>log.push(value);function each(list,holder){for(let item of list)if(item)call(item);else holder.value,call(`else`)}function once(skip,holder){if(skip){call(`skip`);return}holder.value,inner(`first`),call(`second`);function inner(value){return call(value),inner}}function nullish(list){for(let item of list)if(item==null)call(`null`);else item||call(`falsy`)}nullish([null,0,1]);const holder={get value(){call(`read`)}};each([1,0,2],holder),once(1,holder),once(0,holder),console.log(log.join());function labeled(skip,list){if(skip)call(`labeled`);else for(let key in list)call(key)}labeled(1,{a:1}),labeled(0,{b:1}),console.log(log.length,log[log.length-1]);
+const log=[],call=value=>log.push(value);function each(list,holder){for(let item of list)item?call(item):(holder.value,call(`else`))}function once(skip,holder){if(skip){call(`skip`);return}holder.value,inner(`first`),call(`second`);function inner(value){return call(value),inner}}function nullish(list){for(let item of list)item==null?call(`null`):item||call(`falsy`)}nullish([null,0,1]);const holder={get value(){call(`read`)}};each([1,0,2],holder),once(1,holder),once(0,holder),console.log(log.join());function labeled(skip,list){if(skip)call(`labeled`);else for(let key in list)call(key)}labeled(1,{a:1}),labeled(0,{b:1}),console.log(log.length,log[log.length-1]);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -342,13 +342,13 @@ var log=[];function g(value){log.push(value)}function h(value){log.push("h"+valu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){log.push(value)}function h(value){return log.push("h"+value),value}function side(){return log.push("side"),2}function chain(a,b){g(1),h(a)||h(b)||(g(2),g(3))}function compare(a,b){a<b||b>1||(g(4),g(5))}function braced(a,b){if(h(a)||h(b))return;g(7);for(var i=0;i<2;i++)g(i)}function unread(){side()}function joined(){side(),g(6)}function folded(){var w=side();g(w)}function split(){var a=side();h(8);var b=side();g(a+b)}for(var a=0;a<2;a++)for(var b=0;b<2;b++)chain(a,b),compare(a,b),braced(a,b);unread(),joined(),folded(),split(),console.log(log.join());
+var log=[];function g(value){log.push(value)}function h(value){return log.push("h"+value),value}function side(){return log.push("side"),2}function chain(a,b){g(1),h(a)||h(b)||(g(2),g(3))}function compare(a,b){a<b||b>1||(g(4),g(5))}function braced(a,b){if(!h(a)&&!h(b)){g(7);for(var i=0;i<2;i++)g(i)}}function unread(){side()}function joined(){side(),g(6)}function folded(){var w=side();g(w)}function split(){var a=side();h(8);var b=side();g(a+b)}for(var a=0;a<2;a++)for(var b=0;b<2;b++)chain(a,b),compare(a,b),braced(a,b);unread(),joined(),folded(),split(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-var n=[];function a(a){n.push(a)}function i(a){return n.push("h"+a),a}function r(){return n.push("side"),2}function e(n,r){a(1),i(n)||i(r)||(a(2),a(3))}function u(n,i){n<i||i>1||(a(4),a(5))}function o(n,r){if(i(n)||i(r))return;a(7);for(var e=0;e<2;e++)a(e)}for(var f=0;f<2;f++)for(var t=0;t<2;t++)e(f,t),u(f,t),o(f,t);r(),r(),a(6),a(r()),function(){var n=r();i(8),a(n+r())}(),console.log(n.join());
+var n=[];function a(a){n.push(a)}function i(a){return n.push("h"+a),a}function r(){return n.push("side"),2}function e(n,r){a(1),i(n)||i(r)||(a(2),a(3))}function u(n,i){n<i||i>1||(a(4),a(5))}function o(n,r){if(!i(n)&&!i(r)){a(7);for(var e=0;e<2;e++)a(e)}}for(var f=0;f<2;f++)for(var t=0;t<2;t++)e(f,t),u(f,t),o(f,t);r(),r(),a(6),a(r()),function(){var n=r();i(8),a(n+r())}(),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

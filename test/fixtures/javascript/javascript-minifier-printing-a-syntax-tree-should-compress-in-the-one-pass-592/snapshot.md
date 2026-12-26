@@ -333,7 +333,7 @@ switch(a){case 1:b();break;default:c()}switch(a){case 1:b();default:c()}switch(a
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a===1?b():c();if(a===1)b();c(),a===1?b():c();if(a!==1)c();b();if(a!==1)b();if(a!==1)b();if(a===1)b();else if(y)z();w();if(a===1){if(y)z()}else w();if(a===1){let a=g();f(a,a)}else h();switch(a){case 1:f();if(x)break;g();break;default:h()}for(;;)a===1?f():g();if(x){if(a===1)f();g()}else h();switch(a){/*! c */case 1:b();break;default:c()}b()===1?c():d(),a===f()?c():d();
+a===1?b():c(),a===1&&b(),c(),a===1?b():c(),a!==1&&c(),b(),a===1||b(),a!==1&&b(),a===1?b():y&&z(),w(),a===1?y&&z():w();if(a===1){let a=g();f(a,a)}else h();switch(a){case 1:f();if(x)break;g();break;default:h()}for(;;)a===1?f():g();x?(a===1&&f(),g()):h();switch(a){/*! c */case 1:b();break;default:c()}b()===1?c():d(),a===f()?c():d();
 ```
 
 ## prints {"mode":"copy"}: code
