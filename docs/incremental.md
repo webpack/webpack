@@ -21,7 +21,9 @@ runs the complete `seal`: chunks, optimizations and output are built again. Ther
   request; it adds the new ones and drops the ones it no longer returns.
 - Keeps the graph when the previous build ran child compilations, as
   html-webpack-plugin's; each child builds its own graph, from its own module
-  cache, so a file only a child reads is no module of the parent's.
+  cache, so a file only a child reads is no module of the parent's. With
+  `cache: false` it builds the graph again, as a fresh graph runs each loader,
+  and the child compilations a loader starts, again.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
