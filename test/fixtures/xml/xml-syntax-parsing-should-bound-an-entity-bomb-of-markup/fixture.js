@@ -1,14 +1,14 @@
 "use strict";
 
 /**
- * @returns {string} a billion-laughs subset whose innermost entity is markup
+ * @returns {string} a billion-laughs subset whose innermost entity is markup, long enough that the expansion budget ends at about 1000 of it
  */
 const source = () => {
 	let subset = '<!ENTITY l0 "&m;">';
 	for (let i = 1; i < 10; i++) {
 		subset += `<!ENTITY l${i} "${`&l${i - 1};`.repeat(10)}">`;
 	}
-	return `<!DOCTYPE r [<!ENTITY m "<m/>">${subset}]><r>&l9;</r>`;
+	return `<!DOCTYPE r [<!ENTITY m "<m a='${"x".repeat(1000)}'/>">${subset}]><r>&l9;</r>`;
 };
 
 /**

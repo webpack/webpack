@@ -2,13 +2,14 @@
 
 // Past the streaming threshold (49152 nodes), so the walk enters open
 // elements, flushes under them and recycles node ids.
+// Its print, without end tags, has to outgrow the columns after ids were reused.
 const BIG = 40000;
 
 /**
- * @returns {string} a `<div>` the input leaves open over 40000 paragraphs
+ * @returns {string} a `<div>` the input leaves open over 40000 paragraphs and a comment that takes the node count guessed from its length past what streaming keeps
  */
 const source = () =>
-	`<div><section>${"<p><b>x</b></p>".repeat(BIG)}`;
+	`<div><section>${"<p><b>x</b></p>".repeat(BIG)}<!--${"x".repeat(100000)}-->`;
 
 /**
  * @param {string[]} log the visit log

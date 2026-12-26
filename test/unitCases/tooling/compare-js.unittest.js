@@ -404,6 +404,17 @@ describe("the behavior relation", () => {
 		).toHaveLength(1);
 	});
 
+	it("should answer alike for a print it already ran", () => {
+		const source = "console.log(1);";
+		const wrong = "console.log(2);";
+		const first = behaviorDifference(source, wrong);
+
+		expect(first).toHaveLength(1);
+		expect(behaviorDifference(source, wrong)).toEqual(first);
+		// Against another source the same print is right.
+		expect(behaviorDifference("console.log(1 + 1);", wrong)).toEqual([]);
+	});
+
 	it("should report a printed script that times out", () => {
 		const [report] =
 			/** @type {import("../../helpers/syntaxInvariants/relations").Report[]} */ (

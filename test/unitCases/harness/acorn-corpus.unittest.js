@@ -13,6 +13,7 @@ const os = require("os");
 const path = require("path");
 const acorn = require("acorn");
 const { acornFindings } = require("../../helpers/acornAgreement");
+const { plainText, samePlainText } = require("../../helpers/javascriptParse");
 
 // webpack's JavaScript parser is a port of acorn, so acorn's own test suite is
 // the corpus it owes the same answers on. What each case expects comes from
@@ -201,6 +202,86 @@ describe("acorn corpus", () => {
 		},
 		CORPUS_TIMEOUT
 	);
+});
+
+describe("acorn agreement", () => {
+	afterEach(() => {
+		jest.restoreAllMocks();
+	});
+
+	it("reports a tree parting from acorn's in one value", () => {
+		const { parse } = acorn;
+		jest.spyOn(acorn, "parse").mockImplementation((code, options) => {
+			const program = parse(code, options);
+			const [statement] = program.body;
+			if (statement.type === "VariableDeclaration") statement.kind = "let";
+			return program;
+		});
+		const findings = acornFindings("var a = 1;");
+		expect(findings.length).toBeGreaterThan(0);
+		for (const { report } of findings) {
+			expect(report.what).toBe("parses otherwise");
+			expect(report.repro).toContain('"kind":"let"');
+		}
+	});
+
+	it("reports a token parting from acorn's in its end", () => {
+		const { tokenizer } = acorn;
+		jest.spyOn(acorn, "tokenizer").mockImplementation((code, options) => {
+			const tokens = [...tokenizer(code, options)];
+			tokens[tokens.length - 1].end++;
+			return /** @type {ReturnType<typeof tokenizer>} */ (
+				/** @type {Iterable<import("acorn").Token>} */ (tokens)
+			);
+		});
+		const findings = acornFindings("var a = 1;");
+		expect(findings.length).toBeGreaterThan(0);
+		for (const { report } of findings) {
+			expect(report.what).toBe("tokenizes otherwise");
+		}
+	});
+
+	it("takes two values as alike only where their text is", () => {
+		const { tokTypes } = acorn;
+		const values = [
+			null,
+			0,
+			-0,
+			"",
+			"a",
+			BigInt(1),
+			/a/,
+			/a/g,
+			/b/,
+			[],
+			[1],
+			[1, 2],
+			{},
+			{ a: 1 },
+			{ a: 2 },
+			{ b: 1 },
+			{ a: 1, b: 2 },
+			{ b: 2, a: 1 },
+			{ a: [{ b: /a/ }] },
+			{ a: [{ b: /a/g }] },
+			{ type: tokTypes.name },
+			{ type: tokTypes.num },
+			{ type: "name" },
+			{ toJSON: () => 1 }
+		];
+		for (const [i, a] of values.entries()) {
+			for (const [j, b] of values.entries()) {
+				if (samePlainText(a, b)) expect(plainText(a)).toBe(plainText(b));
+				if (i === j) expect(samePlainText(a, b)).toBe(true);
+			}
+		}
+		expect(
+			samePlainText(
+				{ type: { ...tokTypes.name }, value: [/a/g, BigInt(1)] },
+				{ type: { ...tokTypes.name }, value: [/a/g, BigInt(1)] }
+			)
+		).toBe(true);
+	});
 });
 
 describe("acorn corpus recording", () => {

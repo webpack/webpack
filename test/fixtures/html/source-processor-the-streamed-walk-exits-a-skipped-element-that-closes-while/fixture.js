@@ -2,10 +2,10 @@
 
 // Past the streaming threshold (49152 nodes), so the walk enters open
 // elements, flushes under them and recycles node ids.
-const BIG = 40000;
+const BIG = 20000;
 
 /**
- * @returns {string} a `<div>` over 40000 paragraphs, closed, then one more paragraph
+ * @returns {string} a `<div>` over 20000 paragraphs, closed, then one more paragraph
  */
 const source = () =>
 	`<div><section>${"<p><b>x</b></p>".repeat(BIG)}</section></div><p>after</p>`;

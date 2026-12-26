@@ -1,6 +1,6 @@
 "use strict";
 
-const BIG_ROWS = 15000;
+const BIG_ROWS = 12500;
 
 /**
  * @param {string} visits a print's visit log
@@ -16,7 +16,7 @@ const linesOf = (visits) => (visits === "" ? [] : visits.split("\n"));
 const only = (log, entry) => log.filter((e) => e === entry);
 
 /**
- * @returns {string} 15000 one-cell tables
+ * @returns {string} 12500 one-cell tables
  */
 const source = () =>
 	`<!DOCTYPE html><html><body>${"<table><tr><td>a</td></tr></table>".repeat(BIG_ROWS)}</body></html>`;

@@ -1953,6 +1953,9 @@ let lastModule;
 let lastExpected = null;
 /** @type {boolean | undefined} */
 let lastContained;
+// What its prints answered: several presets often print it alike.
+/** @type {Map<string, string>} */
+const lastAnswers = new Map();
 
 /**
  * How {@link behaviorDifference} runs a print.
@@ -1983,6 +1986,7 @@ const behaviorDifference = (source, printed, run = {}) => {
 	if (source !== lastSource || module !== lastModule) {
 		lastSource = source;
 		lastModule = module;
+		lastAnswers.clear();
 		// Watching the built-ins doubles a run, so only a compressed print asks.
 		lastContained = run.compressed ? selfContained(source, module) : undefined;
 		const first = behaviorOf(source, module, lastContained === true);
@@ -2027,9 +2031,12 @@ const behaviorDifference = (source, printed, run = {}) => {
 	}
 	// Printed as written, it runs as it does.
 	if (printed === source) return [];
-	const answered = behaviorOf(printed, module).transcript;
+	const known = lastAnswers.get(printed);
+	const answered =
+		known === undefined ? behaviorOf(printed, module).transcript : known;
 	// A print that cannot run here, as it imports, answers for nothing either.
 	if (answered === undefined) return null;
+	if (answered !== null) lastAnswers.set(printed, answered);
 	/**
 	 * @param {string | null | undefined} transcript what a run of the print answers
 	 * @returns {string | null | undefined} it as the print owes it

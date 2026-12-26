@@ -3,7 +3,7 @@
 const acorn = require("acorn");
 const { Parser, WebpackParser } = require("../../lib/javascript/syntax").parser;
 const { INVARIANT_BUDGET, isStackOverflow } = require("./fixture");
-const { estree, plainText } = require("./javascriptParse");
+const { estree, plainText, samePlainText } = require("./javascriptParse");
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { CollectedComment, Options as TokenizerOptions, Token } from "../../lib/javascript/syntax-parser.js" */
@@ -103,16 +103,67 @@ const TOKEN_SETS = [
 ];
 
 /**
- * @param {(source: string, options: Partial<TokenizerOptions>) => Iterable<Token | acorn.Token>} tokenizer reads a source's tokens
+ * What a program was refused with, and where.
+ * @typedef {{ error: string, pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} Refusal
+ */
+
+/**
+ * What a tokenizer or a parser makes of a program, null out of stack.
+ * @template T
+ * @typedef {T | Refusal | null} Outcome
+ */
+
+/**
+ * @template T
+ * @param {Outcome<T>} outcome an answer
+ * @returns {string | null} its text, null out of stack
+ */
+const textOf = (outcome) => {
+	if (outcome === null) return null;
+	try {
+		return plainText(outcome);
+	} catch (err) {
+		if (isStackOverflow(err)) return null;
+		throw err;
+	}
+};
+
+/**
+ * @template O, T
+ * @param {Outcome<O>} ours webpack's answer
+ * @param {Outcome<T>} theirs acorn's
+ * @returns {[string, string] | null} both as text where they part, null where they do not or either is out of stack
+ */
+const partingTexts = (ours, theirs) => {
+	if (ours === null || theirs === null) return null;
+	try {
+		// Writing both as text costs more than reading them, and most are alike.
+		if (samePlainText(/** @type {Outcome<O | T>} */ (ours), theirs)) {
+			return null;
+		}
+	} catch (err) {
+		if (!isStackOverflow(err)) throw err;
+	}
+	const text = textOf(ours);
+	const answer = textOf(theirs);
+	// Which of the two runs out of stack first is the engine's.
+	return text === null || answer === null || text === answer
+		? null
+		: [text, answer];
+};
+
+/**
+ * @template T
+ * @param {(source: string, options: Partial<TokenizerOptions>) => Iterable<T>} tokenizer reads a source's tokens
  * @param {string} source the source
  * @param {Partial<TokenizerOptions>} options how
  * @param {CommentFields[]=} comments what the options collect comments into, compared too
- * @returns {string | null} the tokens and comments, or the error with where it was raised; null out of stack
+ * @returns {Outcome<{ tokens: T[], comments: CommentFields[] }>} the tokens and comments, or the error with where it was raised; null out of stack
  */
 const tokensOf = (tokenizer, source, options, comments = []) => {
 	try {
 		const tokens = [...tokenizer(source, options)];
-		return plainText({
+		return {
 			tokens,
 			comments: comments.map(({ type, value, start, end }) => ({
 				type,
@@ -120,14 +171,14 @@ const tokensOf = (tokenizer, source, options, comments = []) => {
 				start,
 				end
 			}))
-		});
+		};
 	} catch (err) {
 		if (isStackOverflow(err)) return null;
 		const { message, pos, loc, raisedAt } =
 			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
 				err
 			);
-		return plainText({ error: message, pos, loc, raisedAt });
+		return { error: message, pos, loc, raisedAt };
 	}
 };
 
@@ -163,7 +214,8 @@ const tokenDifferences = (source) => {
 		const comments = [];
 		/** @type {CollectedComment[]} */
 		const lazyComments = [];
-		/** @type {[string, string | null, string | null][]} */
+		/** @typedef {ReturnType<typeof tokensOf>} Tokens */
+		/** @type {[string, Tokens, Tokens][]} */
 		const runs = [
 			[
 				"Parser",
@@ -211,9 +263,9 @@ const tokenDifferences = (source) => {
 			]);
 		}
 		for (const [tokenizer, ours, answer] of runs) {
-			// Which of the two runs out of stack first is the engine's.
-			if (ours !== null && answer !== null && ours !== answer) {
-				differences.push([`${name}, ${tokenizer}`, ours, answer]);
+			const parting = partingTexts(ours, answer);
+			if (parting !== null) {
+				differences.push([`${name}, ${tokenizer}`, ...parting]);
 			}
 		}
 	}
@@ -238,14 +290,14 @@ const reportOf = (ours, theirs, what) => {
 };
 
 /**
- * What a parser makes of a program, as one text: its tree, comments, tokens,
+ * What a parser makes of a program: its tree, comments, tokens,
  * inserted semicolons and trailing commas, or the error it threw with where it
  * was raised; null out of stack.
  * @template C, K, T
  * @param {(source: string, options: OptionSet & { onComment: C[], onToken: K[] } & Punctuation) => T} parse the parser, collecting comments of type `C` and tokens of type `K`
  * @param {string} source the program text
  * @param {OptionSet} options parse options
- * @returns {string | null} the outcome
+ * @returns {Outcome<{ ast: T, comments: C[], tokens: K[], punctuation: [string, number, acorn.Position | null][] }>} the outcome
  */
 const outcomeOf = (parse, source, options) => {
 	/** @type {C[]} */
@@ -269,14 +321,14 @@ const outcomeOf = (parse, source, options) => {
 			onInsertedSemicolon: noting("semicolon"),
 			onTrailingComma: noting("comma")
 		});
-		return plainText({ ast, comments, tokens, punctuation });
+		return { ast, comments, tokens, punctuation };
 	} catch (err) {
 		if (isStackOverflow(err)) return null;
 		const { message, pos, loc, raisedAt } =
 			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
 				err
 			);
-		return plainText({ error: message, pos, loc, raisedAt });
+		return { error: message, pos, loc, raisedAt };
 	}
 };
 
@@ -311,11 +363,11 @@ const acornFindings = (source, more = []) => {
 			source,
 			options
 		);
-		// Which of the two runs out of stack first is the engine's.
-		if (ours === null || theirs === null || ours === theirs) continue;
+		const parting = partingTexts(ours, theirs);
+		if (parting === null) continue;
 		findings.push({
 			preset: name,
-			report: reportOf(ours, theirs, "parses otherwise")
+			report: reportOf(...parting, "parses otherwise")
 		});
 	}
 	for (const [preset, ours, theirs] of tokenDifferences(source)) {

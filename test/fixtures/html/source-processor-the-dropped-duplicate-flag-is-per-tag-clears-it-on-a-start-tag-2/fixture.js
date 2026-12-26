@@ -8,7 +8,7 @@ const source = () =>
 	let src = "";
 	for (let i = 0; i < 660; i++) {
 		src += "<i";
-		for (let j = 0; j < 100; j++) src += ` data-${i}-${j}="1"`;
+		for (let j = 0; j < 100; j++) src += ` a${j}`;
 		src += "></i>";
 	}
 	return src;

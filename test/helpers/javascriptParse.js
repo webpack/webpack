@@ -220,6 +220,58 @@ const plainText = (value) =>
 	});
 
 /**
+ * Whether {@link plainText} writes two values alike, told without writing them:
+ * false also where only the text can tell.
+ * @template T
+ * @param {T} a a value
+ * @param {T} b another
+ * @param {string=} key the property they are read from
+ * @returns {boolean} true only where their texts are the same
+ */
+const samePlainText = (a, b, key) => {
+	if (Object.is(a, b)) return true;
+	if (
+		typeof a !== "object" ||
+		typeof b !== "object" ||
+		a === null ||
+		b === null
+	) {
+		return false;
+	}
+	if (a instanceof RegExp || b instanceof RegExp) {
+		return (
+			a instanceof RegExp &&
+			b instanceof RegExp &&
+			a.source === b.source &&
+			a.flags === b.flags
+		);
+	}
+	if (Array.isArray(a) || Array.isArray(b)) {
+		if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
+			return false;
+		}
+		for (let i = 0; i < a.length; i++) {
+			if (!samePlainText(a[i], b[i])) return false;
+		}
+		return true;
+	}
+	if (key === "type" && "label" in a && "label" in b) {
+		return Object.is(a.label, b.label);
+	}
+	if ("toJSON" in a || "toJSON" in b) return false;
+	const names = /** @type {(keyof T)[]} */ (Object.keys(a));
+	const others = Object.keys(b);
+	if (names.length !== others.length) return false;
+	for (let i = 0; i < names.length; i++) {
+		const name = names[i];
+		if (name !== others[i] || !samePlainText(a[name], b[name], name)) {
+			return false;
+		}
+	}
+	return true;
+};
+
+/**
  * What {@link plainText} writes, as plain data.
  * @template T
  * @param {T} value what to convert
@@ -266,5 +318,6 @@ module.exports = {
 	parseEstree,
 	plain,
 	plainText,
+	samePlainText,
 	treeColumns
 };

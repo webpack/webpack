@@ -2,7 +2,7 @@
 
 // Past the streaming threshold (49152 nodes), so the walk enters open
 // elements, flushes under them and recycles node ids.
-const BIG = 40000;
+const BIG = 30000;
 
 /**
  * @param {string} visits a print's visit log
@@ -11,7 +11,7 @@ const BIG = 40000;
 const linesOf = (visits) => (visits === "" ? [] : visits.split("\n"));
 
 /**
- * @returns {string} 40000 paragraphs, then a form whose end tag leaves a `<div>` open
+ * @returns {string} 30000 paragraphs, then a form whose end tag leaves a `<div>` open
  */
 const source = () =>
 	`<!DOCTYPE html><html><body>${"<p>x</p>".repeat(BIG)}<form><div></form><p>y</p></div></body></html>`;

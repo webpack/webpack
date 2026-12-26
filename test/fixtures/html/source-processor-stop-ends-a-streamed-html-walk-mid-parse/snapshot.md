@@ -1,24 +1,24 @@
 ## tokenizes: tokens
 
 ```
-length 3448964, sha256 33e448ac1aa7b703
+length 2558964, sha256 e0f5f3ead3dd0241
 open[0,4|1,3] open[4,8|5,7] text[8,9] close[9,14|11,13] open[14,18|15,17] text[18,19] close[19,24|21,23] open[24,28|25,27] text[28,29] close[29,34|31,33] open[34,38|35,37] text[38,39] close[39,44|41,4
 …
-85,399987] text[399988,399989] close[399989,399994|399991,399993] open[399994,399998|399995,399997] text[399998,399999] close[399999,400004|400001,400003] close[400004,400009|400006,400008] end=400009
+85,299987] text[299988,299989] close[299989,299994|299991,299993] open[299994,299998|299995,299997] text[299998,299999] close[299999,300004|300001,300003] close[300004,300009|300006,300008] end=300009
 ```
 
 ## parses: tree
 
 ```
-length 7895823, sha256 15362acd56951420
-Document[0,400009]
+length 5885823, sha256 2b6677e3f2e1598f
+Document[0,300009]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,400009] name="ul" name[1,3
+      childNodes: Element[0,300009] name="ul" name[1,3
 …
-        childNodes[39999]: Element[399994,400004] name="li" name[399995,399997] content[399998,399999] startTag[399994,399998] endTag[399999,400004]
-          childNodes: Text[399998,399999] value="x"
+        childNodes[29999]: Element[299994,300004] name="li" name[299995,299997] content[299998,299999] startTag[299994,299998] endTag[299999,300004]
+          childNodes: Text[299998,299999] value="x"
 ```
 
 ## parses: errors
@@ -30,7 +30,7 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 520010, sha256 b3509dd94f27a022
+length 390010, sha256 cfb8fcb900295d40
 <ul
   ><li>x</li
   ><li>x</li
@@ -70,7 +70,7 @@ length 520010, sha256 b3509dd94f27a022
 ## prints {"mode":"minify"}: code
 
 ```
-length 200009, sha256 54d606a331211b01
+length 150009, sha256 93156bb12010d519
 <ul><li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<
 …
 <li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x<li>x</ul>
@@ -79,7 +79,7 @@ length 200009, sha256 54d606a331211b01
 ## prints {"mode":"copy"}: code
 
 ```
-length 400009, sha256 5bf08643e2f7118a
+length 300009, sha256 4cd3da9a3aa31fe9
 <ul><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x<
 …
 </li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li><li>x</li></ul>

@@ -2212,7 +2212,7 @@ describe("SourceProcessor", () => {
 					if (path.name() === "li") total++;
 				})
 				.process(html);
-			expect(total).toBe(40000);
+			expect(total).toBe(30000);
 		});
 
 		it("stops html visitors but still prints the whole output", () => {

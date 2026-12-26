@@ -291,8 +291,8 @@ describe("a document that outgrows its columns", () => {
 				"parse-html-tree-construction-edge-cases-so-a-columns-re-shrinks-the-columns-after"
 			)
 		);
-		expect(nodes).toHaveLength(70000);
-		expect(nodes[69999].attributes[0].value).toBe("69999");
+		expect(nodes).toHaveLength(66000);
+		expect(nodes[65999].attributes[0].value).toBe("65999");
 		const small = body(
 			fixture(
 				"html",

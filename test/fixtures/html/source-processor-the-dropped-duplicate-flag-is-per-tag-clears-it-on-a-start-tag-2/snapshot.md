@@ -1,78 +1,118 @@
 ## tokenizes: tokens
 
 ```
-length 4164588, sha256 02f484f7e226cd26
-attr[3,11|13,14|12,13|14,15]" attr[16,24|26,27|25,26|27,28]" attr[29,37|39,40|38,39|40,41]" attr[42,50|52,53|51,52|53,54]" attr[55,63|65,66|64,65|66,67]" attr[68,76|78,79|77,78|79,80]" attr[81,89|91,9
+length 1703520, sha256 fce1a30347fe2bbd
+attr[3,5|-1,-1] attr[6,8|-1,-1] attr[9,11|-1,-1] attr[12,14|-1,-1] attr[15,17|-1,-1] attr[18,20|-1,-1] attr[21,23|-1,-1] attr[24,26|-1,-1] attr[27,29|-1,-1] attr[30,32|-1,-1] attr[33,36|-1,-1] attr[37
 …
-043031|1043029,1043030|1043031,1043032]" attr[1043033,1043038|1043040,1043041|1043039,1043040|1043041,1043042]" open[1043020,1043043|1043021,1043022] close[1043043,1043047|1043045,1043046] end=1043047
+262023,262028|262030,262031|262029,262030|262031,262032]" attr[262033,262038|262040,262041|262039,262040|262041,262042]" open[262020,262043|262021,262022] close[262043,262047|262045,262046] end=262047
 ```
 
 ## parses: tree
 
 ```
-length 7895554, sha256 5aa3794cdfeb9bc2
-Document[0,1043047]
+length 5247356, sha256 9e7df3eafe9687f2
+Document[0,262047]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Element[0,1397] name="i" name[1,
+      childNodes[0]: Element[0,397] name="i" name[1,2]
 …
-1,1043022] content[1043043,1043043] startTag[1043020,1043043] endTag[1043043,1043047]
-        attributes: Attribute[1043023,1043032] name="class" value="c" name[1043023,1043028] value[1043030,1043031]
+b" name[262021,262022] content[262043,262043] startTag[262020,262043] endTag[262043,262047]
+        attributes: Attribute[262023,262032] name="class" value="c" name[262023,262028] value[262030,262031]
 ```
 
 ## parses: errors
 
 ```
-warning[0,1393]:expected-doctype-but-got-start-tag
+warning[0,393]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1175707, sha256 c5d1e9911539b739
+length 394707, sha256 a374ce20068142a9
 <i
-  data-0-0="1"
-  data-0-1="1"
-  data-0-2="1"
-  data-0-3="1"
-  data-0-4="1"
-  data-0-5="1"
-  data-0-6="1"
-  data-0-7="1"
-  data-0-8="1"
-  data-0-9="1"
-  data-0-10="1"
-  data-0-11="1"
-  data-0-12="1"
+  a0
+  a1
+  a2
+  a3
+  a4
+  a5
+  a6
+  a7
+  a8
+  a9
+  a10
+  a11
+  a12
+  a13
+  a14
+  a15
+  a16
+  a17
+  a18
+  a19
+  a20
+  a21
+  a22
+  a23
+  a24
+  a25
+  a26
+  a27
+  a28
+  a29
+  a30
+  a31
+  a32
+  a33
+  a
 …
-0="1"
-  data-659-91="1"
-  data-659-92="1"
-  data-659-93="1"
-  data-659-94="1"
-  data-659-95="1"
-  data-659-96="1"
-  data-659-97="1"
-  data-659-98="1"
-  data-659-99="1"
+  a72
+  a73
+  a74
+  a75
+  a76
+  a77
+  a78
+  a79
+  a80
+  a81
+  a82
+  a83
+  a84
+  a85
+  a86
+  a87
+  a88
+  a89
+  a90
+  a91
+  a92
+  a93
+  a94
+  a95
+  a96
+  a97
+  a98
+  a99
 ></i><b class="c" class="d"></b>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-length 911035, sha256 71544964aabc20cf
-<i data-0-0=1 data-0-1=1 data-0-2=1 data-0-3=1 data-0-4=1 data-0-5=1 data-0-6=1 data-0-7=1 data-0-8=1 data-0-9=1 data-0-10=1 data-0-11=1 data-0-12=1 data-0-13=1 data-0-14=1 data-0-15=1 data-0-16=1 dat
+length 262035, sha256 5159770542d613c7
+<i a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51
 …
-ata-659-87=1 data-659-88=1 data-659-89=1 data-659-90=1 data-659-91=1 data-659-92=1 data-659-93=1 data-659-94=1 data-659-95=1 data-659-96=1 data-659-97=1 data-659-98=1 data-659-99=1></i><b class=c></b>
+ a55 a56 a57 a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68 a69 a70 a71 a72 a73 a74 a75 a76 a77 a78 a79 a80 a81 a82 a83 a84 a85 a86 a87 a88 a89 a90 a91 a92 a93 a94 a95 a96 a97 a98 a99></i><b class=c></b>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-length 1043047, sha256 d58e96215c3483dd
-<i data-0-0="1" data-0-1="1" data-0-2="1" data-0-3="1" data-0-4="1" data-0-5="1" data-0-6="1" data-0-7="1" data-0-8="1" data-0-9="1" data-0-10="1" data-0-11="1" data-0-12="1" data-0-13="1" data-0-14="
+length 262047, sha256 db1b2d04df0c0e7d
+<i a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51
 …
-9-89="1" data-659-90="1" data-659-91="1" data-659-92="1" data-659-93="1" data-659-94="1" data-659-95="1" data-659-96="1" data-659-97="1" data-659-98="1" data-659-99="1"></i><b class="c" class="d"></b>
+ a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68 a69 a70 a71 a72 a73 a74 a75 a76 a77 a78 a79 a80 a81 a82 a83 a84 a85 a86 a87 a88 a89 a90 a91 a92 a93 a94 a95 a96 a97 a98 a99></i><b class="c" class="d"></b>
 ```

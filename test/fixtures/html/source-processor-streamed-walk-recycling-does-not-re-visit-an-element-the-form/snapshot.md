@@ -1,36 +1,36 @@
 ## tokenizes: tokens
 
 ```
-length 3421652, sha256 5c68e57884a3b6e1
+length 2531652, sha256 34c51befb40ff0c4
 doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,33|28,32] open[33,36|34,35] text[36,37] close[37,41|39,40] open[41,44|42,43] text[44,45] close[45,49|47,48] open[49,52|50,51
 …
-[320045,320048|320046,320047] text[320048,320049] close[320049,320053|320051,320052] close[320053,320059|320055,320058] close[320059,320066|320061,320065] close[320066,320073|320068,320072] end=320073
+[240045,240048|240046,240047] text[240048,240049] close[240049,240053|240051,240052] close[240053,240059|240055,240058] close[240059,240066|240061,240065] close[240066,240073|240068,240072] end=240073
 ```
 
 ## parses: tree
 
 ```
-length 7823194, sha256 8951d1caf9df3636
-Document[0,320073]
+length 5823194, sha256 acf34ed49efced0b
+Document[0,240073]
   childNodes[0]: Doctype[0,15] name="html"
-  childNodes[1]: Element[15,320073] name="html" name[16,20] content[21,320066] startTag[15,21] endTag[320066,320073]
+  childNodes[1]: Element[15,240073] name="html" name[16,20] content[21,240066] startTag[15,21] endTag[240066,240073]
     childNodes[0]: El
 …
 59]
-          childNodes: Element[320045,320053] name="p" name[320046,320047] content[320048,320049] startTag[320045,320048] endTag[320049,320053]
-            childNodes: Text[320048,320049] value="y"
+          childNodes: Element[240045,240053] name="p" name[240046,240047] content[240048,240049] startTag[240045,240048] endTag[240049,240053]
+            childNodes: Text[240048,240049] value="y"
 ```
 
 ## parses: errors
 
 ```
-warning[320038,320045]:end-tag-too-early-ignored
+warning[240038,240045]:end-tag-too-early-ignored
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-length 600097, sha256 325b1bbe7d6f1fe3
+length 450097, sha256 cfb1bffee0926025
 <!doctype html><html
   ><body
     ><form
@@ -65,7 +65,7 @@ length 600097, sha256 325b1bbe7d6f1fe3
 ## prints {"mode":"minify"}: code
 
 ```
-length 160063, sha256 95168ae033189734
+length 120063, sha256 c8862f1e9ba04e5b
 <!doctype html><body><form><p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<
 …
 <p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<div><p>y</div></form></body></html>
@@ -74,13 +74,13 @@ length 160063, sha256 95168ae033189734
 ## prints {"visit":{"fixture":"walk"},"check":{"fixture":"divOnce"}}: check
 
 ```
-{"asserted":[["+div"],["-div"],80009]}
+{"asserted":[["+div"],["-div"],60009]}
 ```
 
 ## prints {"visit":{"fixture":"walk"},"check":{"fixture":"divOnce"}}: visits
 
 ```
-length 240063, sha256 18115e70275b24a4
+length 180063, sha256 03cb36982aa767cf
 +html
 +head
 -head
@@ -212,8 +212,8 @@ p
 ## prints {"visit":{"fixture":"walk"},"check":{"fixture":"divBalanced"}}: check
 
 ```
-length 160063, sha256 2a6e52500ebd8925
-{"asserted":[1,80009,"head","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p",
+length 120063, sha256 dfc4d8bea6a2f530
+{"asserted":[1,60009,"head","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p",
 …
 ,"p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","div","form","body","html",[]]}
 ```
@@ -221,7 +221,7 @@ length 160063, sha256 2a6e52500ebd8925
 ## prints {"visit":{"fixture":"walk"},"check":{"fixture":"divBalanced"}}: visits
 
 ```
-length 240063, sha256 18115e70275b24a4
+length 180063, sha256 03cb36982aa767cf
 +html
 +head
 -head
@@ -353,7 +353,7 @@ p
 ## prints {"mode":"copy"}: code
 
 ```
-length 320073, sha256 4d660748c585f1c7
+length 240073, sha256 ff95ef8201a30161
 <!DOCTYPE html><html><body><form><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p
 …
 <p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><div></form><p>y</p></div></body></html>

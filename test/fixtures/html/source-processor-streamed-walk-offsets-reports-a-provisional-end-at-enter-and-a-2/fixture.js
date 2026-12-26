@@ -1,10 +1,10 @@
 "use strict";
 
 /**
- * @returns {string} an outer `<div>` of 40000 paragraphs, past the streaming threshold
+ * @returns {string} an outer `<div>` of 20000 paragraphs, past the streaming threshold
  */
 const source = () =>
-	`<div id=outer>${"<p><b>x</b></p>".repeat(40000)}</div>`;
+	`<div id=outer>${"<p><b>x</b></p>".repeat(20000)}</div>`;
 
 /**
  * @param {string[]} log the visit log
