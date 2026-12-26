@@ -1,5 +1,6 @@
 import { x as ambiguous } from "./amb-export.js";
 import * as unusedConflict from "./amb.js";
+import * as outer from "./amb-outer.js";
 import { x as circular } from "./circ-1.js";
 
 it("should report both link errors as build errors under futureDefaults", () => {
@@ -9,4 +10,8 @@ it("should report both link errors as build errors under futureDefaults", () => 
 
 it("should omit an ambiguous name nobody imports without an error", () => {
 	expect(Object.keys(unusedConflict)).toEqual([]);
+});
+
+it("should name the conflicting sources of a nested ambiguous name", () => {
+	expect(outer.nested.x).toBe(undefined);
 });
