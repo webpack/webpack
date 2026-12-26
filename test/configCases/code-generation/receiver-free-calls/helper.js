@@ -6,8 +6,10 @@ import {
 	cjsTwice,
 	forwarded
 } from "./cjs";
+import { cjsDestructured } from "./cjs/destructured";
 import { cjsDuplicate } from "./cjs/duplicate";
 import { cjsEscaped } from "./cjs/escaped";
+import { cjsEscapedId } from "./cjs/escaped-id";
 import { cjsEvaluated } from "./cjs/evaluated";
 import {
 	cjsMethod,
@@ -45,7 +47,9 @@ export const commonJsReceiverCalls = () => [
 	cjsMethodReading(),
 	cjsDuplicate(),
 	cjsEscaped(),
-	cjsShadowed()
+	cjsShadowed(),
+	cjsDestructured(),
+	cjsEscapedId()
 ];
 
 export const namespaceCall = () => {
