@@ -25,3 +25,24 @@ it("should leave a key that renders to no code unsubstituted", () => {
 	const { EMPTY } = process.env;
 	expect(EMPTY).toBe(undefined);
 });
+
+it("should read the real object when a chained pattern has a rest element", () => {
+	// the dotted keys are not all a rest element reads, chained or not
+	const { TRUTHY: plain, ...others } = process.env;
+	let chained;
+	let sync;
+	let rest;
+	({ TRUTHY: chained, ...rest } = { SYNC: sync } = process.env);
+	expect(chained).toBe(plain);
+	expect(sync).toBe(undefined);
+	expect(rest).toEqual(others);
+	expect(Object.keys(rest)).not.toHaveLength(0);
+});
+
+it("should keep every key of an object when a chained pattern has a rest element", () => {
+	let first;
+	let rest;
+	({ first, ...rest } = { first } = FLAGS);
+	expect(first).toBe(1);
+	expect(rest).toEqual({ second: 2 });
+});

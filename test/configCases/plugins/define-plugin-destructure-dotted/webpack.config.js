@@ -8,6 +8,7 @@ const { DefinePlugin } = require("../../../../");
 module.exports = {
 	plugins: [
 		new DefinePlugin({
+			FLAGS: { first: 1, second: 2 },
 			// every value shape a dotted key can carry, read by destructuring
 			"process.env.TRUTHY": JSON.stringify("truthy"),
 			"process.env.ZERO": 0,
