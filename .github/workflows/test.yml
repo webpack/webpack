@@ -103,7 +103,7 @@ jobs:
   # independently of comparisons with other tools.
   invariants:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -122,7 +122,7 @@ jobs:
       - run: yarn link webpack --frozen-lockfile
 
       # The CSS, HTML and XML sweeps render each print beside its source in the
-      # Chrome playwright-core pins, as the `behavior` fixtures in `unit` do.
+      # Chrome playwright-core pins, as the `behavior` fixtures do.
       - name: Read the pinned browser build
         id: browser-build
         run: echo "id=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -209,9 +209,9 @@ jobs:
           "test:invariants:xml --require-corpus"
           "test:invariants:markdown --require-corpus"
 
-      # The rest of the unit suite runs in `unit`, the longest job of the gate;
-      # its slowest file runs here, and uploads under the same flag.
-      - run: yarn cover:unit:js-invariants --maxWorkers=100% --ci
+      # Every language's fixtures, held to the relations the sweeps above hold
+      # the corpora to; `unit` runs the other unit tests, under the same flag.
+      - run: yarn cover:unit:invariants --maxWorkers=100% --ci
         if: ${{ !cancelled() }}
 
       - name: Codecov
