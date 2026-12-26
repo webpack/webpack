@@ -1,0 +1,34 @@
+[
+	{
+		"edits": [[16, 15, "/a/.test(c);\n"]],
+		"refused": true,
+		"why": "a regular expression put after a block's `}`"
+	},
+	{
+		"edits": [[16, 16, "/a/.test(c)"]],
+		"why": "a regular expression in place of a read after a block's `}`"
+	},
+	{
+		"edits": [[26, 33, "/* g */ function"]],
+		"refused": true,
+		"why": "a function declaration whose keyword an edit put after a comment"
+	},
+	{
+		"edits": [[40, 41, "}\n"]],
+		"refused": true,
+		"why": "a function declaration whose closing brace an edit cut with the line after"
+	},
+	{
+		"edits": [[50, 51, "2;\n"]],
+		"why": "a declaration whose value an edit cut with the semicolon after"
+	},
+	{
+		"edits": [[81, 82, "z;"]],
+		"why": "a pattern's declaration whose value an edit cut with the semicolon after"
+	},
+	{
+		"edits": [[84, 98, "export function"]],
+		"refused": true,
+		"why": "a function declaration whose keyword an edit cut"
+	}
+]
