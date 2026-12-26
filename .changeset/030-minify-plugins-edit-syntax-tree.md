@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Minify JavaScript smaller in plugins editing its syntax tree, fixing bad output.
+Produce smaller JavaScript in plugins that edit its syntax tree, fixing wrong output and preserving evaluation order.

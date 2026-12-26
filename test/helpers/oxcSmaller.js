@@ -210,10 +210,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc keeps the read of a `var` nothing sets, `use(()=>e)`; webpack prints `use(()=>{})` (+1 B raw, +1 B gzip on its own output before), no fix tried",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:a6898fea",
-			"oxc minifier: peephole/remove_dead_code.rs:remove_unreachable:18281f40"
-		]
+		[]
 	],
 	[
 		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
@@ -221,9 +218,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc keeps both `.concat` calls; webpack joins the first into the string (-6 B raw, +1 B gzip on its own output before), no fix tried",
-		[
-			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb"
-		]
+		[]
 	],
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",

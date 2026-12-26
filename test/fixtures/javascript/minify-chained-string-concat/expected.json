@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass chooses parameter names before the emitted call spellings settle. A later mangle-only pass ranks their emitted character frequencies differently."
+	}
+]

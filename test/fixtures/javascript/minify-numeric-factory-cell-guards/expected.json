@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "return e=>t+=e+2",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass substitutes the second local constant after recording the factory shape. A later parse sees one remaining numeric cell and can pass its initializer as a parameter."
+	}
+]
