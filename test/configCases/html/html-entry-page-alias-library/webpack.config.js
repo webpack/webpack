@@ -33,9 +33,10 @@ const copyTest = {
  * @param {string} name the build's name, which prefixes its files
  * @param {EntryObject} entry its entries
  * @param {WebpackPluginInstance[]} plugins plugins besides the test's own
+ * @param {Configuration["module"]} module module options
  * @returns {Configuration} the build
  */
-const config = (name, entry, plugins = []) => ({
+const config = (name, entry, plugins = [], module = undefined) => ({
 	name,
 	target: "web",
 	mode: "development",
@@ -46,6 +47,7 @@ const config = (name, entry, plugins = []) => ({
 		htmlFilename: `${name}-[name].html`,
 		publicPath: ""
 	},
+	module,
 	experiments: { html: true },
 	plugins: [...plugins, copyTest]
 });
@@ -53,12 +55,16 @@ const config = (name, entry, plugins = []) => ({
 const library = { import: "./page.html", library: { type: "commonjs2" } };
 
 // Two names for one page, only one of them a library: the order of the
-// names decides nothing, with hot reloading or without.
+// names decides nothing, with hot reloading or without. An unextracted page
+// is JavaScript under every name.
 /** @type {Configuration[]} */
 module.exports = [
 	config("page-first", { page: "./page.html", lib: library }),
 	config("library-first", { lib: library, page: "./page.html" }),
 	config("hot", { page: "./page.html", lib: library }, [
 		new webpack.HotModuleReplacementPlugin()
-	])
+	]),
+	config("no-extract", { page: "./page.html", lib: library }, [], {
+		generator: { html: { extract: false } }
+	})
 ];
