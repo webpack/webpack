@@ -10,9 +10,10 @@ const MultiWatching = require("../../lib/watch/MultiWatching");
  * @returns {Watching} watching
  */
 const createWatching = () => {
-	/** @type {Pick<Watching, "invalidate" | "suspend" | "resume" | "close">} */
+	/** @type {Pick<Watching, "invalidate" | "invalidateWithChangesAndRemovals" | "suspend" | "resume" | "close">} */
 	const watching = {
 		invalidate: jest.fn(),
+		invalidateWithChangesAndRemovals: jest.fn(),
 		suspend: jest.fn(),
 		resume: jest.fn(),
 		close: jest.fn()
@@ -55,6 +56,39 @@ describe("MultiWatching", () => {
 		it("invalidates each watching", () => {
 			expect(watchings[0].invalidate).toHaveBeenCalledTimes(1);
 			expect(watchings[1].invalidate).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("invalidateWithChangesAndRemovals", () => {
+		const changedFiles = new Set(["/a.js"]);
+		const removedFiles = new Set(["/b.js"]);
+
+		it("passes the files to each watching", () => {
+			myMultiWatching.invalidateWithChangesAndRemovals(
+				changedFiles,
+				removedFiles
+			);
+			for (const watching of watchings) {
+				expect(watching.invalidateWithChangesAndRemovals).toHaveBeenCalledWith(
+					changedFiles,
+					removedFiles
+				);
+			}
+		});
+
+		it("passes the files to each watching with a callback", () => {
+			myMultiWatching.invalidateWithChangesAndRemovals(
+				changedFiles,
+				removedFiles,
+				() => {}
+			);
+			for (const watching of watchings) {
+				expect(watching.invalidateWithChangesAndRemovals).toHaveBeenCalledWith(
+					changedFiles,
+					removedFiles,
+					expect.any(Function)
+				);
+			}
 		});
 	});
 

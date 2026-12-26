@@ -27943,6 +27943,16 @@ declare abstract class MultiWatching {
 	 * Processes the provided error callback.
 	 */
 	invalidate(callback?: (err: null | Error, result?: void) => void): void;
+
+	/**
+	 * Like `invalidate()`, for files the caller changed itself: every build reads
+	 * them from disk, as the watchers may not have reported them yet.
+	 */
+	invalidateWithChangesAndRemovals(
+		changedFiles?: ReadonlySet<string>,
+		removedFiles?: ReadonlySet<string>,
+		callback?: (err: null | Error, result?: void) => void
+	): void;
 	suspend(): void;
 	resume(): void;
 
@@ -41399,6 +41409,16 @@ declare abstract class Watching {
 		files: Iterable<string>,
 		dirs: Iterable<string>,
 		missing: Iterable<string>
+	): void;
+
+	/**
+	 * Like `invalidate()`, for files the caller changed itself: the build reads them
+	 * from disk, as the watcher may not have reported them yet.
+	 */
+	invalidateWithChangesAndRemovals(
+		changedFiles?: ReadonlySet<string>,
+		removedFiles?: ReadonlySet<string>,
+		callback?: (err: null | Error, result?: void) => void
 	): void;
 
 	/**
