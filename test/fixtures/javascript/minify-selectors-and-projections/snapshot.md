@@ -633,7 +633,7 @@ function*selects(){given({item:say(1)})}function selectsMember(){(e=>e[1])({item
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-say(1,function(n){return given(n).own+given(n.inner).other}({own:3,inner:1}),2),say(say((n=>({x:(say(1),n.x),y:n.y}))({x:1,y:2}))),say(say((n=>({x:say,y:n.y}))({get y(){return 1}})).y),function(){say(1),say(2)}(),say({})[given(`k`)]=given(1),say({p:say,p:given}.p(1)),function*(){given({item:say(1)})}().next(),say(1),(t=>given)({item:say(1)});var t=t=>say(1);say(t({value:given(1)})),say(function(n,t,a){return{kind:9,id:1,label:n,data:2,extra:t,meta:a}}(void 0,say(`extra`)).kind);let n=0;!function(t,a,s){n=s}(say(1),given(1),given(2)),console.log(typeof(n=>say)({value:say})),say(say((n=>({x:say,y:n.say}))({get say(){}})));
+say(1,function(n){return given(n).own+given(n.inner).other}({own:3,inner:1}),2),say(say((n=>({x:(say(1),n.x),y:n.y}))({x:1,y:2}))),say(say((n=>({x:say,y:n.y}))({get y(){return 1}})).y),say(1),say(2),say({})[given(`k`)]=given(1),say({p:say,p:given}.p(1)),function*(){given({item:say(1)})}().next(),say(1),(t=>given)({item:say(1)});var t=t=>say(1);say(t({value:given(1)})),say(function(n,t,a){return{kind:9,id:1,label:n,data:2,extra:t,meta:a}}(void 0,say(`extra`)).kind);let n=0;!function(t,a,s){n=s}(say(1),given(1),given(2)),console.log(typeof(n=>say)({value:say})),say(say((n=>({x:say,y:n.say}))({get say(){}})));
 ```
 
 ## prints {"mode":"copy"}: code

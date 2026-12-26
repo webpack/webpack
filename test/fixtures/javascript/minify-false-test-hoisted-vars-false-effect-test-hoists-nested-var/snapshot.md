@@ -85,7 +85,7 @@ var count=0,ignore;count++,console.log(count,typeof ignore);
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module","ecma":2020}: code
 
 ```
-var count=0,ignore;count++,console.log(count,"undefined");
+var count=0;count++,console.log(count,"undefined");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","ecma":2020}: code

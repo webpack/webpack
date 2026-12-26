@@ -241,13 +241,13 @@ const names=[];function attempt(run){try{run();names.push("none")}catch(error){n
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const names=[];function attempt(run){try{run(),names.push("none")}catch(error){names.push(error.name)}}attempt(()=>{1n>>>1}),attempt(()=>{(b=>1n>>>b)(1n)}),attempt(()=>{1n-1}),attempt(()=>{1*1n}),attempt(()=>{+1n}),attempt(()=>{1n-1});function shift(a,b){return a>>>b}attempt(()=>{shift(1n,1)}),attempt(()=>{}),attempt(()=>{(b=>1n-b)(2n)}),console.log(names.join());
+const names=[];function attempt(run){try{run(),names.push("none")}catch(error){names.push(error.name)}}attempt(()=>{1n>>>1}),attempt(()=>{1n>>>1n}),attempt(()=>{1n-1}),attempt(()=>{1*1n}),attempt(()=>{+1n}),attempt(()=>{1n-1});function shift(a,b){return a>>>b}attempt(()=>{shift(1n,1)}),attempt(()=>{}),attempt(()=>{}),console.log(names.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let t=[];function a(a){try{a(),t.push("none")}catch(a){t.push(a.name)}}a(()=>{1n>>>1}),a(()=>{((t,a)=>t>>>a)(1n,1n)}),a(()=>{1n-1}),a(()=>{1*1n}),a(()=>{+1n}),a(()=>{1n-1}),a(()=>{1n>>>1}),a(()=>{}),a(()=>{((t,a)=>t-a)(1n,2n)}),console.log(t.join());
+let t=[];function a(a){try{a(),t.push("none")}catch(a){t.push(a.name)}}a(()=>{1n>>>1}),a(()=>{1n>>>1n}),a(()=>{1n-1}),a(()=>{1*1n}),a(()=>{+1n}),a(()=>{1n-1}),a(()=>{1n>>>1}),a(()=>{}),a(()=>{}),console.log(t.join());
 ```
 
 ## prints {"mode":"copy"}: code

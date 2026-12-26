@@ -195,7 +195,7 @@ const attempt=run=>{try{run()}catch(error){say(error.name)}};class Alpha{num(){}
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let s=s=>{try{s()}catch(s){say(s.name)}};class a{num(){}}let e=say;say(1,(new a).num(),2);say/*! kept */((new class{value(){return say(`kept`)}}).value(),e===say);(s=>given(`static`))(say(`value`)),s(()=>{class s extends(1){}}),s(()=>{class s extends([say]){}}),(s=>given())(say);
+let s=s=>{try{s()}catch(s){say(s.name)}};class a{num(){}}let e=say;say(1,(new a).num(),2);say/*! kept */((new class{value(){return say(`kept`)}}).value(),e===say);say(`value`),given(`static`),s(()=>{class s extends(1){}}),s(()=>{class s extends([say]){}}),say,given();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code

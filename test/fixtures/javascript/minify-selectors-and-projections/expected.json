@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){say(1),say(2)",
+		"contains": "(t=>t[1])({item:say(1)}),(t=>given[1])({item:say(1)});var t=t=>say(1);",
 		"presets": [
 			"default"
 		],

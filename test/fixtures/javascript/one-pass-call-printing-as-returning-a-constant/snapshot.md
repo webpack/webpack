@@ -206,7 +206,7 @@ var seen=[];function a(){seen.push("a")}function b(){seen.push("b")}function pic
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];console.log("PASS"),console.log(2),console.log((function(){seen.push("a")}(),function(){seen.push("b")}(),6)),console.log(["listed"],{key:null},seen.join()),console.log("1.0");
+var seen=[];console.log("PASS"),console.log(2),console.log((seen.push("a"),seen.push("b"),6)),console.log(["listed"],{key:null},seen.join()),console.log("1.0");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

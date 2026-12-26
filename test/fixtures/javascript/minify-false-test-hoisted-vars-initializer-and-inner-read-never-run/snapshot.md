@@ -86,7 +86,7 @@ var events=[],ignore;events.push("test"),console.log(typeof ignore,events.join("
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
-var events=[],ignore;events.push("test"),console.log("undefined",events.join("|"));
+var events=[];events.push("test"),console.log("undefined",events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code

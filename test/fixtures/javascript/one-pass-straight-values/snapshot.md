@@ -549,7 +549,7 @@ function updated(){var a=1,b=2;b++;console.log(a+1);console.log(b+1)}updated();f
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2),console.log(4),console.log(4,6,{b:3},"3.0"),console.log(0,3),console.log(2),function(){console.log(0)}(),function(x){for(;x;)x--;console.log(3)}(2),function(o){var k=2;k++;for(var k in o);console.log(k)}({key:1}),function(r){for(var m;m=r.exec("abcabc");)console.log(m.index)}(/b/g),console.log("ab"),function(x){var a=1,b=1,c=1,d=1;for(a++,x(function(){a=7});x.n--;)b++;try{c=5,x.f()}catch(e){}x.n&&(d=2),console.log(a,b,c,d)}(Object.assign(function(f){f()},{n:2,f:function(){throw 0}}));var a=-1;a--,console.log(a.toFixed(1)),function(o){var a=1;console.log(a),a*=o}({valueOf:function(){return console.log("valueOf"),2}});
+console.log(2),console.log(4),console.log(4,6,{b:3},"3.0"),console.log(0,3),console.log(2),console.log(0),function(x){for(;x;)x--;console.log(3)}(2),function(o){var k=2;k++;for(var k in o);console.log(k)}({key:1}),function(r){for(var m;m=r.exec("abcabc");)console.log(m.index)}(/b/g),console.log("ab"),function(x){var a=1,b=1,c=1,d=1;for(a++,x(function(){a=7});x.n--;)b++;try{c=5,x.f()}catch(e){}x.n&&(d=2),console.log(a,b,c,d)}(Object.assign(function(f){f()},{n:2,f:function(){throw 0}}));var a=-1;a--,console.log(a.toFixed(1)),function(o){var a=1;console.log(a),a*=o}({valueOf:function(){return console.log("valueOf"),2}});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

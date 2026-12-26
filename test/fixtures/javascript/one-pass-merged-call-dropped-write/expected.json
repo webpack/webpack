@@ -1,15 +1,15 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "e(e){return[e]}var n=[]",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the same parentheses, mangled: the second pass also ranks the characters it names from by the shorter output, so the difference shows first as names"
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",
-		"contains": "function a(e){return n.push(e),e}new e(2),a(\"a\"),console.log(fun",
+		"contains": "function a(e){return n.push(e),e}new e(2),a(\"a\"),console.log(e(1),e(2)",
 		"presets": [
 			"default"
 		],

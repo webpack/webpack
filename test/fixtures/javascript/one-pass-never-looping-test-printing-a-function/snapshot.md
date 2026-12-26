@@ -92,13 +92,13 @@ var seen=[];while([void function(){seen.push(1)}()]&&0);for(;{a:void function(){
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];!function(){seen.push(1)}(),function(){seen.push(2)}(),seen.push(3),console.log(seen);
+var seen=[];seen.push(1),seen.push(2),seen.push(3),console.log(seen);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];!function(){seen.push(1)}(),function(){seen.push(2)}(),seen.push(3),console.log(seen);
+var seen=[];seen.push(1),seen.push(2),seen.push(3),console.log(seen);
 ```
 
 ## prints {"mode":"copy"}: code

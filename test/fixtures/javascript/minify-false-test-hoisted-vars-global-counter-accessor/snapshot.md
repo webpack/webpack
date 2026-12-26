@@ -72,11 +72,11 @@ if((--counter,false)){if(counter)var ignore=bad()}console.log(typeof ignore,even
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
---counter;var ignore;console.log("undefined",events.join("|"));
+--counter,console.log("undefined",events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
---counter;var e;console.log("undefined",events.join("|"));
+--counter,console.log("undefined",events.join("|"));
 ```

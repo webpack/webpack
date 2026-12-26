@@ -120,7 +120,7 @@ const log=[];function plain(value){var local=!value;let nothing=void local;log.p
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[];function plain(value){var local=!value;log.push("undefined")}function inlined(value){(()=>{var local=!value;log.push("undefined")})(value,0)}plain(1),inlined(0),console.log(log.join());
+const log=[];function plain(value){log.push("undefined")}function inlined(value){log.push("undefined")}plain(1),inlined(0),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

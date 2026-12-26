@@ -348,7 +348,7 @@ throws: Binding arguments in strict mode (57:10)
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"ecma":2020},"ecma":2020,"mangle":true}: code
 
 ```
-!function(){say(`called`)}();function readsFlag(){say(`unset`)}function readsNothing(){say(1)}function setsNothing(){}function testsFlag(){}function readsThis(n){given(n)}const joined=function(n){};function readsArguments(){}!function(){function arguments(){}say(arguments,typeof arguments)}(1),say(typeof given(3));const own=function n(...t){return given(t.length,typeof n)}(2);function checks(n){!function(n){return!!/*! kept */given(n)}(n)}const trace=(n,t)=>t();let traced;traced=trace(1,()=>{}),say(2),`${given(1)}`;function addsLast(){var n=say(1),t=given(2);return n+--t}readsFlag(),readsNothing(),setsNothing(),testsFlag(),readsThis(1),joined(),readsArguments(),checks(1),say(addsLast());function callsThis(n){!function(){this(say)}()}
+say(`called`);function readsFlag(){say(`unset`)}function readsNothing(){say(1)}function setsNothing(){}function testsFlag(){}function readsThis(n){given(n)}const joined=function(n){};function readsArguments(){}!function(){function arguments(){}say(arguments,typeof arguments)}(1),say(typeof given(3));const own=function n(...t){return given(t.length,typeof n)}(2);function checks(n){!function(n){return!!/*! kept */given(n)}(n)}const trace=(n,t)=>t();let traced;traced=trace(1,()=>{}),say(2),`${given(1)}`;function addsLast(){var n=say(1),t=given(2);return n+--t}readsFlag(),readsNothing(),setsNothing(),testsFlag(),readsThis(1),joined(),readsArguments(),checks(1),say(addsLast());function callsThis(n){!function(){this(say)}()}
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code
@@ -356,5 +356,5 @@ throws: Binding arguments in strict mode (57:10)
 ```
 // A flag no code sets stays what it was made, but where a function reads or
 // sets it where it stands.
-(function(){!function(){say("called")}()})();!function(){function arguments(){}say(arguments,typeof arguments)}(1),say(typeof given(3)),function e(...n){return given(n.length,typeof e)}(2),((e,n)=>n())(1,()=>{}),say(2),`${given(1)}`,say("unset"),say(1),given(1),!!/*! kept */given(1),say(function(){var e=say(1),n=given(2);return e+--n}());
+(function(){say("called")})();!function(){function arguments(){}say(arguments,typeof arguments)}(1),say(typeof given(3)),function e(...n){return given(n.length,typeof e)}(2),((e,n)=>n())(1,()=>{}),say(2),`${given(1)}`,say("unset"),say(1),given(1),!!/*! kept */given(1),say(function(){var e=say(1),n=given(2);return e+--n}());
 ```

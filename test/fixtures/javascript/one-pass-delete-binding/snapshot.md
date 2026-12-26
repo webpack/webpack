@@ -172,23 +172,23 @@ throws: Deleting local variable in strict mode (6:5)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=10;function local(){}local(),console.log(count);function bindings(param){try{throw 1}catch(error){console.log(!1,!1)}console.log(!1,2)}bindings(5),function(){console.log(!1)}(),function named(){console.log(!1,typeof named)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var object={inner:1};with(object)console.log(delete inner);console.log(object.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
+var count=10;function local(){}local(),console.log(count);function bindings(param){try{throw 1}catch(error){console.log(!1,!1)}console.log(!1,2)}bindings(5),console.log(!1),function named(){console.log(!1,typeof named)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var object={inner:1};with(object)console.log(delete inner);console.log(object.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=10;function local(){}local(),console.log(count);function bindings(param){try{throw 1}catch(error){console.log(!1,!1)}console.log(!1,2)}bindings(5),function(){console.log(!1)}(),function named(){console.log(!1,typeof named)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var object={inner:1};with(object)console.log(delete inner);console.log(object.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
+var count=10;function local(){}local(),console.log(count);function bindings(param){try{throw 1}catch(error){console.log(!1,!1)}console.log(!1,2)}bindings(5),console.log(!1),function named(){console.log(!1,typeof named)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var object={inner:1};with(object)console.log(delete inner);console.log(object.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-var count=10;function local(){}local(),console.log(count);function bindings(param){try{throw 1}catch(error){console.log(!1,!1)}console.log(!1,2)}bindings(5),function(){console.log(!1)}(),function named(){console.log(!1,typeof named)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var object={inner:1};with(object)console.log(delete inner);console.log(object.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
+var count=10;function local(){}local(),console.log(count);function bindings(param){try{throw 1}catch(error){console.log(!1,!1)}console.log(!1,2)}bindings(5),console.log(!1),function named(){console.log(!1,typeof named)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var object={inner:1};with(object)console.log(delete inner);console.log(object.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-var count=10;function local(){}local(),console.log(count);function bindings(e){try{throw 1}catch(o){console.log(!1,!1)}console.log(!1,2)}bindings(5),function(){console.log(!1)}(),function e(){console.log(!1,typeof e)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var e={inner:1};with(e)console.log(delete inner);console.log(e.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
+var count=10;function local(){}local(),console.log(count);function bindings(e){try{throw 1}catch(o){console.log(!1,!1)}console.log(!1,2)}bindings(5),console.log(!1),function e(){console.log(!1,typeof e)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var e={inner:1};with(e)console.log(delete inner);console.log(e.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
 ```

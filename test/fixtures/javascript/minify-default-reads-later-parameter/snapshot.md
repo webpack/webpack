@@ -198,7 +198,7 @@ const log=[];const attempt=run=>{try{log.push(run())}catch(error){log.push(error
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],attempt=run=>{try{log.push(run())}catch(error){log.push(error.name)}},later=function(first=(()=>{second})(),second){},returned=function(first=(second,1),second){return first},own=function(first=(value=>value)(first)){return first},earlier=function(first,second=first+1){return second};attempt(()=>{later()}),attempt(()=>returned(void 0,2)),attempt(()=>returned(3,2)),attempt(()=>own()),attempt(()=>earlier(4)),console.log(log.join());
+const log=[],attempt=run=>{try{log.push(run())}catch(error){log.push(error.name)}},later=function(first=(()=>{second})(),second){},returned=function(first=(second,1),second){return first},own=function(first=first){return first},earlier=function(first,second=first+1){return second};attempt(()=>{later()}),attempt(()=>returned(void 0,2)),attempt(()=>returned(3,2)),attempt(()=>own()),attempt(()=>earlier(4)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

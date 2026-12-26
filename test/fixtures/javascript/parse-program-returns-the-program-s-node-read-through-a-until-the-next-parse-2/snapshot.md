@@ -19,12 +19,6 @@ Program[0,3] sourceType="module"
 g();
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":{},"module":true,"enclose":true}: code
-
-```
-!function(){g()}();
-```
-
 ## prints {"mode":"minify","compress":{},"format":{},"output":{}}: code
 
 ```

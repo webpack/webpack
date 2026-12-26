@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";function n(){console.log(n.name)}n(),function(){!function(o",
+		"contains": ";function n(){console.log(n.name)}n(),function(o){o.x||console.log(o)}",
 		"presets": [
 			"default"
 		],
-		"why": "Known gap: helper movement leaves an outer zero-argument IIFE around the remaining call. A second pass removes that wrapper."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

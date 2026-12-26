@@ -100,7 +100,7 @@ var events=[],value={valueOf:()=>(events.push("convert"),3)},ignore;--value,cons
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
-var events=[],value={valueOf:()=>(events.push("convert"),3)},ignore;--value,console.log(value,"undefined",events.join("|"));
+var events=[],value={valueOf:()=>(events.push("convert"),3)};--value,console.log(value,"undefined",events.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code

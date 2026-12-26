@@ -137,7 +137,7 @@ for(var value=5;0;);console.log(value)}();
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-!function(){console.log(5)}(),function(){console.log(5)}(),function(){var value=5;console.log(value,1)}(),function(){console.log("before");var value=5;console.log(value)}();
+console.log(5),console.log(5),function(){var value=5;console.log(value,1)}(),function(){console.log("before");var value=5;console.log(value)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{},"format":{"comments":{"fixture":"everyComment"}}}: code
@@ -154,7 +154,7 @@ for(var o=5;0;);console.log(o)}();
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-!function(){console.log(5)}(),function(){console.log(5)}(),function(){var l=5;console.log(l,1)}(),function(){console.log("before");var o=5;console.log(o)}();
+console.log(5),console.log(5),function(){var l=5;console.log(l,1)}(),function(){console.log("before");var o=5;console.log(o)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{},"format":{"comments":{"fixture":"everyComment"}}}: code
@@ -171,7 +171,7 @@ for(var value=5;0;);console.log(value)}();
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log(5),function(){console.log(5)}(),function(){var value=5;console.log(value,1)}(),function(){console.log("before");var value=5;console.log(value)}();
+console.log(5),console.log(5),function(){var value=5;console.log(value,1)}(),function(){console.log("before");var value=5;console.log(value)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{},"format":{"comments":{"fixture":"everyComment"}}}: code
@@ -188,7 +188,7 @@ for(var o=5;0;);console.log(o)}();
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log(5),function(){console.log(5)}(),function(){var l=5;console.log(l,1)}(),function(){console.log("before");var o=5;console.log(o)}();
+console.log(5),console.log(5),function(){var l=5;console.log(l,1)}(),function(){console.log("before");var o=5;console.log(o)}();
 ```
 
 ## prints {"mode":"copy"}: code

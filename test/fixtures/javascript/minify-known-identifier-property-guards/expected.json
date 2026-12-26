@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only:",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "Folding known property reads changes character frequencies and the names selected for retained bindings."
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(o){return e.b}()",
-		"presets": ["default"],
-		"why": "Removing the parameter assignment exposes a simple IIFE return after function reduction has finished."
+		"contains": ";var r={get a(){return console.log(\"get\"),5}};console.log(r.a);var n={",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

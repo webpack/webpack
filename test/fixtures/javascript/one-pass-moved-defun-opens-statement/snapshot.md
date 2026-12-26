@@ -140,7 +140,7 @@ var called=function(){function inner(){console.log("called")}return inner}();cal
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(){console.log("called")}(),function(){return 1}.x=2,(function(parts){console.log(parts[0])})`tag`,console.log(3);
+console.log("called"),function(){return 1}.x=2,(function(parts){console.log(parts[0])})`tag`,console.log(3);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

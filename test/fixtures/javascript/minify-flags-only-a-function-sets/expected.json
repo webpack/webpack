@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(){say(\"called\"",
+		"contains": "typeof arguments)}(1),say(typeof given(3));const own=function e(...n){",
 		"presets": [
 			"default"
 		],

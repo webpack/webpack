@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){return console.log(\"value\")===void 0}(),1,function(){if(0)f",
+		"contains": "if(0)for(var o of[]);return o+1}(),function(){if(0)for(var o of[]);ret",
 		"presets": [
 			"default"
 		],

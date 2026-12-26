@@ -68,13 +68,13 @@ var seen=[];function f(){var u=function(){}(void void function(){seen.push(1)}()
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function f(){!function(){seen.push(1)}()}f(),console.log(seen);
+var seen=[];function f(){seen.push(1)}f(),console.log(seen);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function f(){!function(){seen.push(1)}()}f(),console.log(seen);
+var seen=[];function f(){seen.push(1)}f(),console.log(seen);
 ```
 
 ## prints {"mode":"copy"}: code
