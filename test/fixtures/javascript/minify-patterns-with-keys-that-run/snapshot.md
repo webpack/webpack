@@ -218,7 +218,7 @@ bar:s=1}=say({})/* comments */ /* RestElement */;let{
 // kept
 ...r}=say({own:1});
 // after
-say(a,e,s,r);{}
+say(a,e,s,r);{/* kept */}
 /* kept too */
 !function*(){{
 /* kept */}}().next();
