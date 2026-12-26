@@ -19,6 +19,9 @@ runs the complete `seal`: chunks, optimizations and output are built again. Ther
   is removed with the others no entry reaches.
 - Keeps the entries a function `entry` returns again under the same name and
   request; it adds the new ones and drops the ones it no longer returns.
+- Keeps the graph when the previous build ran child compilations, as
+  html-webpack-plugin's; each child builds its own graph, from its own module
+  cache, so a file only a child reads is no module of the parent's.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
@@ -72,8 +75,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   build read.
 - A module factory marked a resolution uncacheable, so it resolves that
   request on every build.
-- The previous build had errors or child compilations, executed modules while
-  building (`importModule`), did not finish sealing, or a plugin changed module
+- The previous build had errors, executed modules while building
+  (`importModule`), did not finish sealing, or a plugin changed module
   connections after `make`.
 - The previous build was superseded before its files were watched:
   `watching.invalidate()` ran while it built, or before `Watching` started the
