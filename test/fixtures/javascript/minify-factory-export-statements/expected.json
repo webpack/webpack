@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "return()=>1",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: inlining the object's one method leaves an effect before the returned arrow, which joins into a sequence only when read again"
+	}
+]

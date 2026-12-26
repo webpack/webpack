@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(function(){return e=2,1})",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a function passed as the only argument of a function called in place is inlined into its parameter only once printed there"
+	}
+]

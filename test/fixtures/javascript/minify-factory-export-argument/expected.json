@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(()=>1)()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: unwrapping the factory leaves a call of an arrow in place, which folds to its value only when read again"
+	}
+]
