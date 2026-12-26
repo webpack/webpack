@@ -411,8 +411,10 @@ describe("the behavior relation", () => {
 
 		expect(first).toHaveLength(1);
 		expect(behaviorDifference(source, wrong)).toEqual(first);
-		// Against another source the same print is right.
+		// Against another source the same print is right, each time it is asked.
 		expect(behaviorDifference("console.log(1 + 1);", wrong)).toEqual([]);
+		expect(behaviorDifference("console.log(1 + 1);", wrong)).toEqual([]);
+		expect(behaviorDifference(source, wrong)).toEqual(first);
 	});
 
 	it("should report a printed script that times out", () => {
