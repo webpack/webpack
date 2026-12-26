@@ -25,7 +25,7 @@ module.exports = {
 	optimization: { chunkIds: "named" },
 	experiments: { html: true },
 	plugins: [
-		// Startup code every entry runs, the page's chunk included.
+		// Startup code every entry runs, but not a page-only entry.
 		new webpack.EntryPlugin(__dirname, "./startup.js", { name: undefined }),
 		{
 			apply(compiler) {
