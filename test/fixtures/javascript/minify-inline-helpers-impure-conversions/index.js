@@ -15,6 +15,24 @@ var modules = {
 		function Page() {
 			return [pair(count), pair(count)];
 		}
+	},
+	2: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		let count = 0;
+		const table = {};
+		const toString = RegExp.prototype.toString;
+		const pair = (value) => [table[/x/], value];
+		function Page() {
+			RegExp.prototype.toString = function () {
+				count++;
+				return "x";
+			};
+			const pairs = [pair(count), pair(count)];
+			RegExp.prototype.toString = toString;
+			return pairs;
+		}
 	}
 };
 var require = {
@@ -27,6 +45,8 @@ var require = {
 		}
 	}
 };
-var exports = {};
-modules[1]({ exports: exports }, exports, require);
-console.log(JSON.stringify(exports.default()));
+[1, 2].forEach(function (id) {
+	var exports = {};
+	modules[id]({ exports: exports }, exports, require);
+	console.log(JSON.stringify(exports.default()));
+});

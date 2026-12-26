@@ -257,5 +257,40 @@ var modules = {
 		function Page() {
 			return [kind(1), kind(undeclaredInlineParenthesized)];
 		}
+	},
+	22: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		function Page() {
+			var count = 0;
+			return class Counter {
+				static get next() {
+					count++;
+					return "next";
+				}
+				static read() {
+					const pair = (value) => [Counter.next, value];
+					return [pair(count), pair(count)];
+				}
+			}.read();
+		}
+	},
+	23: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		var count = 0;
+		const base = {
+			get next() {
+				count++;
+				return "next";
+			}
+		};
+		const derived = { "__proto__": base };
+		const pair = (value) => [derived.next, value];
+		function Page() {
+			return [pair(count), pair(count)];
+		}
 	}
 };
