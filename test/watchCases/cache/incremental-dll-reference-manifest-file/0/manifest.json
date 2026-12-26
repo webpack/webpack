@@ -1,0 +1,10 @@
+{
+  "name": "function(id) { return { default: 'dll-default' }; }",
+  "content": {
+    "./item.js": {
+      "id": "./item.js",
+      "buildMeta": { "exportsType": "namespace" },
+      "exports": ["default"]
+    }
+  }
+}

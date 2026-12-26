@@ -78,9 +78,10 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - The previous build was superseded before its files were watched:
   `watching.invalidate()` ran while it built, or before `Watching` started the
   watcher on the next tick (from an `afterDone` tap).
-- A module isn't a normal, external, raw or context module (a `false` in
-  `resolve.fallback` or `resolve.alias` makes a raw one; `require.context` and
-  an `import()` with an expression make a context one) or isn't cacheable, a
+- A module isn't a normal, external, raw, context or delegated module (a
+  `false` in `resolve.fallback` or `resolve.alias` makes a raw one;
+  `require.context` and an `import()` with an expression make a context one;
+  `DllReferencePlugin` makes delegated ones) or isn't cacheable, a
   changed module is side-effect-free (a lazy barrel), or a description file of
   a module changed. A context module builds again when its directory changes,
   as in a fresh build.
