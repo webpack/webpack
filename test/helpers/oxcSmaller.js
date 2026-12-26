@@ -206,9 +206,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc keeps both `.concat` calls; webpack joins the first into the string (-6 B raw, +1 B gzip on its own output before), no fix tried",
-		[
-			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb"
-		]
+		[]
 	],
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",

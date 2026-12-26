@@ -1,0 +1,29 @@
+[
+	{
+		"mode": "minify",
+		"module": true,
+		"ecma": 2020,
+		"compress": {
+			"ecma": 2020
+		},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"module": true,
+		"ecma": 2020,
+		"compress": {
+			"ecma": 2020
+		},
+		"mangle": false,
+		"maps": [
+			[
+				"x)",
+				"x);"
+			],
+			"g()"
+		],
+		"behavior": true
+	}
+]

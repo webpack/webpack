@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(){return this}()===globalThis",
+		"presets": ["default"],
+		"why": "The first pass folds the caught binding's assignment into its call after counting references. A later parse removes the now-unread assignment target."
+	}
+]

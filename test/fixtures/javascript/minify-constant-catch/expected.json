@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function t(t){try{throw 0}",
+		"presets": [
+			"default"
+		],
+		"why": "The ES5 default keeps the catch. Folding the private function length read removes its second use after call ownership was collected; a later parse can move its sole call and remove the unobserved parameter."
+	}
+]
