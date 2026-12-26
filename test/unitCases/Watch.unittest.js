@@ -171,4 +171,42 @@ describe("Watch", () => {
 			});
 		run();
 	});
+
+	it("should not touch a newer watching when an old one is closed again", async () => {
+		/**
+		 * @param {Pick<import("../../").Watching, "close">} target what to close
+		 * @returns {Promise<void>} resolves once it is closed
+		 */
+		const close = (target) =>
+			new Promise((resolve, reject) => {
+				target.close((err) => (err ? reject(err) : resolve()));
+			});
+		const compiler = webpack({ mode: "none", entry: {} });
+		let closed = 0;
+		compiler.hooks.watchClose.tap("Test", () => {
+			closed++;
+		});
+		const first = /** @type {import("../../").Watching} */ (
+			compiler.watch({}, () => {})
+		);
+		await close(first);
+		const second = /** @type {import("../../").Watching} */ (
+			compiler.watch({}, () => {})
+		);
+		try {
+			await close(first);
+			// JavaScript callers can leave the callback out
+			Reflect.apply(first.close, first, []);
+			expect(compiler.watching).toBe(second);
+			expect(compiler.running).toBe(true);
+			expect(compiler.watchMode).toBe(true);
+			expect(closed).toBe(1);
+			await close(compiler);
+			expect(second.closed).toBe(true);
+			expect(closed).toBe(2);
+		} finally {
+			// a watching left open would build after the test ends
+			await close(second);
+		}
+	});
 });
