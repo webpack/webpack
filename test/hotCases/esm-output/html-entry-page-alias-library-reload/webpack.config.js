@@ -22,5 +22,13 @@ module.exports = {
 	},
 	experiments: {
 		html: true
-	}
+	},
+	plugins: [
+		{
+			// The harness gives every build a library; here only `lib` has one.
+			apply(compiler) {
+				compiler.options.output.library = undefined;
+			}
+		}
+	]
 };
