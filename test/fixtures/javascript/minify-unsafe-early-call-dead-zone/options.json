@@ -1,0 +1,26 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"unsafe": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {
+			"unsafe": true,
+			"passes": 2,
+			"ecma": 2020
+		},
+		"ecma": 2020,
+		"mangle": {
+			"toplevel": true
+		},
+		"toplevel": true,
+		"behavior": true
+	}
+]

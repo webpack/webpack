@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: a -> r, r -> n",
+		"presets": [
+			"default"
+		],
+		"why": "the second pass counts the names the first one's output reads, ranks them apart and gives each another name of the same length"
+	}
+]
