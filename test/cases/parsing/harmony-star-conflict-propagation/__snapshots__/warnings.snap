@@ -2,13 +2,9 @@
 
 exports[`warnings 1`] = `
 Array [
-  "The requested module './d.js' contains conflicting star exports for the name 'x' with the previous requested module './e.js'",
-  "The requested module '../nested/d.js' contains conflicting star exports for the name 'x' with the previous requested module '../nested/c.js'",
-  "export 'x' (imported as 'nestedA') was not found in './nested/a.js' (module has no exports)",
-  "export 'x' (imported as 'cycleC') was not found in './cycle/c.js' (module has no exports)",
-  "export 'x' (imported as 'dynamicA') was not found in './dynamic/a.js' (possible exports: y)",
-  "export 'version' (imported as 'selfCore') was not found in './self/core.js' (possible exports: format, show)",
-  "The requested module './d.js' contains conflicting star exports for the name 'x' with the previous requested module './c.js'",
-  "The requested module './utils.js' contains conflicting star exports for the name 'version' with the previous requested module './store.js'",
+  "export 'x' (imported as 'nestedA') was not found in './nested/a.js' (conflicting star exports from './b.js', './c.js')",
+  "export 'x' (imported as 'cycleC') was not found in './cycle/c.js' (conflicting star exports from './e.js', './d.js')",
+  "export 'x' (imported as 'dynamicA') was not found in './dynamic/a.js' (conflicting star exports from './b.js', '../nested/c.js')",
+  "export 'version' (imported as 'selfCore') was not found in './self/core.js' (conflicting star exports from './store.js', './utils.js')",
 ]
 `;

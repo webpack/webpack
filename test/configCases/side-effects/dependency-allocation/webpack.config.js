@@ -14,7 +14,7 @@
  * otherStarExports: readonly ReexportDependency[] | null,
  * _otherStarExports: readonly ReexportDependency[] | number | null,
  * allStarExports: { dependencies: ReexportDependency[] } | null,
- * _discoverActiveExportsFromOtherStarExports(moduleGraph: ModuleGraph): { dependencyIndex: number } | undefined
+ * _discoverActiveExportsFromOtherStarExports(moduleGraph: ModuleGraph): { namesSlice: number } | undefined
  * }} StarReexportDependency
  */
 
@@ -30,7 +30,8 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.compilation.tap("DependencyAllocation", (compilation) => {
 				compilation.hooks.finishModules.tap(
-					"DependencyAllocation",
+					// after the provided exports are known
+					{ name: "DependencyAllocation", stage: 100 },
 					(modules) => {
 						const graph = new compiler.webpack.ModuleGraph();
 						const otherGraph = new compiler.webpack.ModuleGraph();
@@ -72,8 +73,9 @@ module.exports = {
 												star._discoverActiveExportsFromOtherStarExports(
 													compilation.moduleGraph
 												);
-											expect(discovered && discovered.dependencyIndex).toBe(
-												index === 0 ? undefined : index
+											// the first star already provides all three names of value.js
+											expect(discovered && discovered.namesSlice).toBe(
+												index === 0 ? undefined : 3
 											);
 											star.allStarExports = all;
 										} else {
