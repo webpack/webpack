@@ -2,7 +2,7 @@
 
 /** @type {import("../../../templates/DevServerTestCases").DevServerCaseConfig} */
 module.exports = {
-	// The build emits the page, which loads its script as a module script.
+	// The page asks for a module script; classic output loads it with `defer`.
 	page: undefined,
 	steps: [
 		{ expect: [{ selector: "#app", text: "ONE" }] },
