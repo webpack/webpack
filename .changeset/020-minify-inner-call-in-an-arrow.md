@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep what functions called in place run when the output may use arrows.
+Preserve call effects with arrows and drop declarations made unused by calls.

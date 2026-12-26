@@ -80,5 +80,5 @@ console.log("end");
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
 
 ```
-var o=0;console.log("m"),console.log("end");
+console.log("m"),console.log("end");
 ```
