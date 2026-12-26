@@ -135,7 +135,7 @@ Stylesheet[0,675]
 ## prints {"mode":"minify"}: code
 
 ```
-.foo{background-image:linear-gradient(0deg,blue,red),repeating-linear-gradient(90deg,pink,#ff0 20px,green 20px,pink 40px),repeating-linear-gradient(90deg,pink,#ff0 20px,green 20px,pink 40px);box-shadow:2px 2px 4px gray,1000px 1000px 2px#8e8e8e,100px -1px 2px#d3d3d3}
+.foo{background-image:linear-gradient(red,blue),repeating-linear-gradient(90deg,pink,#ff0 20px,green 20px,pink 40px),repeating-linear-gradient(90deg,pink,#ff0 20px,green 20px,pink 40px);box-shadow:2px 2px 4px gray,1000px 1000px 2px#8e8e8e,100px -1px 2px#d3d3d3}
 ```
 
 ## prints {"mode":"copy"}: code
