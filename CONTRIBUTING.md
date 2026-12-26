@@ -24,13 +24,13 @@ that include your webpack.config.js, relevant files, and the full error message 
 
 **If you have discovered a bug or have a feature suggestion, please [create an issue on GitHub](https://github.com/webpack/webpack/issues/new).**
 
-Do you want to fix an issue? Look at the issues with a tag of [Send a PR](https://github.com/webpack/webpack/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Send%20a%20PR%22). Here are some of the key labels you may encounter:
+Do you want to fix an issue? Look at the issues labeled [good first issue](https://github.com/webpack/webpack/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) or [help wanted](https://github.com/webpack/webpack/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22help%20wanted%22). Here are some of the key labels you may encounter:
 
-- **bug**: An unexpected problem or unintended behavior.
-- **enhancement**: A suggestion for a new feature or improvement.
-- **question**: Requests for clarification or more information.
-- **documentation**: Issues related to improving or adding documentation.
-
+- **good first issue**: Scoped and approachable for first-time contributors.
+- **help wanted**: Maintainers welcome a community PR for this.
+- **needs: discussion**: The direction or API needs maintainer consensus.
+- **needs: reproduction**: There is no runnable minimal reproduction yet.
+  
 ## Contributing to the webpack ecosystem
 
 If you have created your own loader/plugin please include it on the relevant documentation pages:
@@ -66,8 +66,7 @@ Patch releases ship as soon as a fix is ready, minor releases every 4 weeks on T
 
 webpack is insanely feature rich and documentation is a huge time sink. We
 greatly appreciate any time spent fixing typos or clarifying sections in the
-documentation. [See a list of issues with the documentation tag](https://github.com/webpack/webpack/labels/documentation),
-or [check out the issues on the documentation website's repository](https://github.com/webpack/webpack.js.org/issues).
+documentation. [Check out the issues on the documentation website's repository](https://github.com/webpack/webpack.js.org/issues).
 
 ## Types
 
