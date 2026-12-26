@@ -38,7 +38,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
-			"swc minifier: fixture/issues/8173/input.js",
 			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
 			"swc minifier: fixture/next/46887/input.js"

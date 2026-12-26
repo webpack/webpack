@@ -211,5 +211,20 @@ var modules = {
 			const empty = null;
 			return [plus(empty.x), plus(empty.x)];
 		}
+	},
+	19: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const invoke = (fn, value) => fn(value);
+		const box = {
+			method: function () {
+				"use strict";
+				return typeof this;
+			}
+		};
+		function Page() {
+			return [invoke((box.method), 1), invoke((box.method), 2)];
+		}
 	}
 };
