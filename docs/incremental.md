@@ -47,8 +47,11 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `thisCompilation`, `compilation` and `make` twice for that rebuild, and
 `finishMake` too when the reason shows only there:
 
-- The changed module requests other exports of side-effect-free modules.
-- A module the rebuild dropped requested exports of side-effect-free modules.
+- The changed module requests other exports of side-effect-free modules that
+  import others.
+- A module the rebuild dropped requested exports of side-effect-free modules
+  that import others. One without imports, as an ignored module, defers nothing
+  in either case.
 - A module requests exports a kept side-effect-free module still defers: a new
   or cached importer, or one an entry added in `finishMake` reaches.
 - A kept side-effect-free module is built again: a file its loader reads
