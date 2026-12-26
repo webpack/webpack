@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep exports read by a rest element in `import().then()` or chained patterns.
+Keep everything a rest element or unknown key can read in `import().then()` and chained patterns.

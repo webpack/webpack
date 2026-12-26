@@ -1,9 +1,13 @@
 "use strict";
 
+const { ProvidePlugin } = require("../../../../");
+
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
 	mode: "production",
-	optimization: { minimize: false, moduleIds: "named" }
+	experiments: { deferImport: true },
+	optimization: { minimize: false, moduleIds: "named" },
+	plugins: [new ProvidePlugin({ PROVIDED: "./common.js?provided" })]
 };
