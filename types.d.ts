@@ -32622,7 +32622,7 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	 * Make room for the handles below `count` before anything is printed, for a
 	 * grammar that knows how many nodes it prints, so the columns grow once.
 	 */
-	reserve(count: number): void;
+	reserve(count: number, epochs?: Int32Array): void;
 
 	/**
 	 * Forget every node's printed text. A node printed in pieces does this once
