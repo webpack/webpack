@@ -1,19 +1,8 @@
 "use strict";
 
-/** @import { Compilation, Configuration } from "webpack" */
+const chunkGraphReuse = require("../../../helpers/chunkGraphReuse");
 
-/**
- * Whether a build logged that it reused the chunk graph.
- * @param {Compilation} compilation a build
- * @returns {boolean} true, when it reused it
- */
-const reusedChunkGraph = (compilation) => {
-	const entries = compilation.logging.get("webpack.Compilation") || [];
-	return entries.some(
-		(entry) =>
-			entry.args !== undefined && entry.args[0] === "Reusing the chunk graph"
-	);
-};
+/** @import { Configuration } from "webpack" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -30,7 +19,7 @@ module.exports = {
 			let builds = 0;
 			compiler.hooks.done.tap("UnknownTap", ({ compilation }) => {
 				builds++;
-				expect(reusedChunkGraph(compilation)).toBe(false);
+				expect(chunkGraphReuse(compilation)).toBe(false);
 				expect(optimized).toBe(builds);
 			});
 		}

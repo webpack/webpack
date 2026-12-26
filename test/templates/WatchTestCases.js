@@ -24,6 +24,7 @@ require("../helpers/warmup-webpack");
  * @property {string=} skipFreshWarnings reason warnings depend on build history
  * @property {string=} skipFreshCompilation reason an independent compilation cannot reproduce this case
  * @property {Record<string, true | string>=} moduleGraphReuse per step, true to require a reused module graph or the fallback reason a rebuild must log
+ * @property {Record<string, boolean>=} chunkGraphReuse per step, whether the build must reuse the previous chunk graph
  */
 
 const path = require("path");
@@ -35,6 +36,7 @@ const { TestRunner } = require("../harness/runner");
 const assertModuleGraph = require("../helpers/assertModuleGraph");
 const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
+const chunkGraphReuse = require("../helpers/chunkGraphReuse");
 const compareWatchCompilation = require("../helpers/compareWatchCompilation");
 const copyDiff = require("../helpers/copyDiff");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -990,19 +992,31 @@ const describeCases = (config) => {
 													);
 												}
 												if (failed) return;
+												const stepBuilds = builds.filter(({ compilation }) =>
+													builtThisStep(compilation.compiler)
+												);
+												/**
+												 * @param {Stats} stepStats a build of this step
+												 * @returns {boolean} true, when its compiler built once in this step
+												 */
+												const builtOnce = ({ compilation: { compiler: child } }) =>
+													(childBuilds.get(child) || 0) -
+														(childBuildsBeforeStep.get(child) || 0) ===
+														1 &&
+													// a watched change it never reported split the batch as well
+													[...droppedChanges].every((file) => !watchedBy(child, file));
 												moduleGraphReuse.assert(
-													builds.filter(({ compilation }) =>
-														builtThisStep(compilation.compiler)
-													),
+													stepBuilds,
 													testName,
 													run.name,
 													testConfig.moduleGraphReuse,
-													// a watched change it never reported split the batch as well
-													({ compilation: { compiler: child } }) =>
-														(childBuilds.get(child) || 0) -
-															(childBuildsBeforeStep.get(child) || 0) ===
-															1 &&
-														[...droppedChanges].every((file) => !watchedBy(child, file))
+													builtOnce
+												);
+												chunkGraphReuse.assert(
+													stepBuilds,
+													run.name,
+													testConfig.chunkGraphReuse,
+													builtOnce
 												);
 												run.stats = stats;
 												lastFileDependencies.clear();

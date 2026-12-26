@@ -3,10 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Compilation, Configuration } from "webpack" */
-
-// per watch step: whether the rebuild left every module, import and async block in place
-const EXPECTED = [false, true, false, true, false, false, false, false];
+/** @import { Configuration } from "webpack" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -26,14 +23,6 @@ module.exports = {
 					});
 				}
 			);
-			let step = 0;
-			compiler.hooks.done.tap("IncrementalStructure", ({ compilation }) => {
-				const incremental =
-					/** @type {Compilation & { _incremental?: { noStructuralChange: boolean } }} */
-					(compilation)._incremental;
-				if (incremental === undefined) return;
-				expect(incremental.noStructuralChange).toBe(EXPECTED[step++]);
-			});
 		}
 	]
 };

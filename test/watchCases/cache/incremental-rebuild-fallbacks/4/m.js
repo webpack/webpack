@@ -1,5 +1,5 @@
 import { h } from "./h";
 
-globalThis.incrementalRebuildFallbacks = true;
+global.incrementalRebuildFallbacks = true;
 const x = () => h();
 export const f = 1;

@@ -3,23 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Compilation, Configuration } from "webpack" */
-
-// per watch step: whether the rebuild reused the previous chunk graph
-const EXPECTED = [false, true];
-
-/**
- * Whether a build logged that it reused the chunk graph.
- * @param {Compilation} compilation a build
- * @returns {boolean} true, when it reused it
- */
-const reusedChunkGraph = (compilation) => {
-	const entries = compilation.logging.get("webpack.Compilation") || [];
-	return entries.some(
-		(entry) =>
-			entry.args !== undefined && entry.args[0] === "Reusing the chunk graph"
-	);
-};
+/** @import { Configuration } from "webpack" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -47,10 +31,6 @@ module.exports = {
 					});
 				}
 			);
-			let step = 0;
-			compiler.hooks.done.tap("IncrementalRebuild", ({ compilation }) => {
-				expect(reusedChunkGraph(compilation)).toBe(EXPECTED[step++]);
-			});
 		}
 	]
 };
