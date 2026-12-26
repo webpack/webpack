@@ -19,8 +19,5 @@ module.exports = {
 				layer: "other-layer"
 			}
 		]
-	},
-	experiments: {
-		cacheUnaffected: true
 	}
 };

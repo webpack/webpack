@@ -14,7 +14,6 @@ module.exports = {
 		cssFilename: "[name].css"
 	},
 	experiments: {
-		css: true,
-		cacheUnaffected: true
+		css: true
 	}
 };

@@ -8,9 +8,6 @@ module.exports = {
 		type: "memory",
 		cacheUnaffected: true
 	},
-	experiments: {
-		cacheUnaffected: true
-	},
 	module: {
 		unsafeCache: true,
 		parser: {

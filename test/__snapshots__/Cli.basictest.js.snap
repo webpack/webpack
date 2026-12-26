@@ -167,13 +167,13 @@ Object {
   "cache-cache-unaffected": Object {
     "configs": Array [
       Object {
-        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules.",
+        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules. It assumes plugins render an unchanged module, and add its runtime requirements, the same way for the whole watch session; set it to false when one does not.",
         "multiple": false,
         "path": "cache.cacheUnaffected",
         "type": "boolean",
       },
     ],
-    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules.",
+    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules. It assumes plugins render an unchanged module, and add its runtime requirements, the same way for the whole watch session; set it to false when one does not.",
     "multiple": false,
     "simpleType": "boolean",
   },
@@ -354,13 +354,13 @@ Object {
   "cache-memory-cache-unaffected": Object {
     "configs": Array [
       Object {
-        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory.",
+        "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module, and add its runtime requirements, the same way for the whole watch session; set it to false when one does not. With maxMemoryGenerations 0 it defaults to false; an explicit true still keeps it.",
         "multiple": false,
         "path": "cache.memoryCacheUnaffected",
         "type": "boolean",
       },
     ],
-    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory.",
+    "description": "Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module, and add its runtime requirements, the same way for the whole watch session; set it to false when one does not. With maxMemoryGenerations 0 it defaults to false; an explicit true still keeps it.",
     "multiple": false,
     "simpleType": "boolean",
   },
@@ -853,19 +853,6 @@ Object {
       },
     ],
     "description": "When set, resources of existing lockfile entries will be fetched and entries will be upgraded when resource content has changed.",
-    "multiple": false,
-    "simpleType": "boolean",
-  },
-  "experiments-cache-unaffected": Object {
-    "configs": Array [
-      Object {
-        "description": "Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.",
-        "multiple": false,
-        "path": "experiments.cacheUnaffected",
-        "type": "boolean",
-      },
-    ],
-    "description": "Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.",
     "multiple": false,
     "simpleType": "boolean",
   },

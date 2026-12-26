@@ -6,7 +6,6 @@
 module.exports = ["memory", "filesystem"].map((type) => ({
 	mode: "development",
 	cache: { type: type === "memory" ? "memory" : "filesystem" },
-	experiments: { cacheUnaffected: true },
 	optimization: {
 		usedExports: true,
 		mangleExports: "deterministic",

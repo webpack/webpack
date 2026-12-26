@@ -16,7 +16,6 @@ module.exports = ["memory", "filesystem"].map((type) => ({
 		trigger: ["./imports.js", "./tick.js"]
 	},
 	cache: { type: type === "memory" ? "memory" : "filesystem" },
-	experiments: { cacheUnaffected: true },
 	output: { filename: `${type}-[name].js`, clean: false },
 	plugins: [
 		(compiler) => {

@@ -11507,13 +11507,6 @@ declare interface Experiments {
 	buildHttp?: HttpUriOptions | HttpUriOptionsAllowedUrisItem[];
 
 	/**
-	 * Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.
-	 * @since 5.54.0
-	 * @experimental
-	 */
-	cacheUnaffected?: boolean;
-
-	/**
 	 * Enable css support. `"auto"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.
 	 * @since 5.66.0
 	 * @experimental
@@ -11601,13 +11594,6 @@ declare interface ExperimentsNormalized {
 	 * @experimental
 	 */
 	buildHttp?: HttpUriOptions;
-
-	/**
-	 * Enable additional in memory caching of modules that are unchanged and reference only unchanged modules.
-	 * @since 5.54.0
-	 * @experimental
-	 */
-	cacheUnaffected?: boolean;
 
 	/**
 	 * Enable css support. `"auto"` (the default) enables the built-in CSS support unless a loader is registered for CSS files.
@@ -12954,7 +12940,7 @@ declare interface FileCacheOptions {
 	maxMemoryGenerations?: number;
 
 	/**
-	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory.
+	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules in memory. It assumes plugins render an unchanged module, and add its runtime requirements, the same way for the whole watch session; set it to false when one does not. With maxMemoryGenerations 0 it defaults to false; an explicit true still keeps it.
 	 */
 	memoryCacheUnaffected?: boolean;
 
@@ -25578,7 +25564,7 @@ type MemCacheValue<K, V> =
  */
 declare interface MemoryCacheOptions {
 	/**
-	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules.
+	 * Additionally cache computation of modules that are unchanged and reference only unchanged modules. It assumes plugins render an unchanged module, and add its runtime requirements, the same way for the whole watch session; set it to false when one does not.
 	 */
 	cacheUnaffected?: boolean;
 

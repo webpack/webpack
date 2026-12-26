@@ -17,7 +17,6 @@ module.exports = {
 	},
 	experiments: {
 		css: true,
-		cacheUnaffected: true,
 		lazyCompilation: {
 			entries: false,
 			imports: true
