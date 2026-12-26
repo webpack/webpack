@@ -4,6 +4,10 @@ import { x as cycleX } from "./cycle/a.js";
 import * as cycleC from "./cycle/c.js";
 import * as shadowParent from "./nested/shadow-parent.js";
 import * as dynamicA from "./dynamic/a.js";
+import "./self/store.js";
+import * as selfCore from "./self/core.js";
+import * as selfUtils from "./self/utils.js";
+import * as selfDynamic from "./self/dynamic.js";
 
 it("should keep a name ambiguous in a nested `export *` source ambiguous", () => {
 	expect("x" in nestedB).toBe(false);
@@ -28,4 +32,18 @@ it("should keep a nested ambiguous name ambiguous next to unknown exports", () =
 	expect("x" in dynamicA).toBe(false);
 	expect(dynamicA.x).toBe(undefined);
 	expect(dynamicA.y).toBe(1);
+});
+
+it("should report a conflict with a star source that re-exports itself", () => {
+	expect("version" in selfCore).toBe(false);
+	expect(selfCore.version).toBe(undefined);
+	expect(Object.keys(selfCore).sort()).toEqual(["format", "show"]);
+	expect(selfCore.show()).toBe("[x]");
+});
+
+it("should ignore `export *` from the module itself", () => {
+	expect(selfUtils.version).toBe("format");
+	expect(Object.keys(selfUtils).sort()).toEqual(["format", "version"]);
+	expect(selfDynamic.own).toBe("own");
+	expect(selfDynamic.fromCjs).toBe("cjs");
 });
