@@ -292,5 +292,15 @@ var modules = {
 		function Page() {
 			return [pair(count), pair(count)];
 		}
+	},
+	24: function (module, exports, require) {
+		/*#__ACYCLIC_MODULE__*/
+		require.r(exports);
+		require.d(exports, { default: () => Page });
+		const invoke = (fn, value) => fn(value);
+		function Page() {
+			var scoped = "local";
+			return [invoke(eval, "typeof scoped"), invoke(eval, "typeof scoped")];
+		}
 	}
 };
