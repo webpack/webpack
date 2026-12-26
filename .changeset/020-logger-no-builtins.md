@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep `Logger` free of Node.js built-ins so a browser bundle can include it.
+Keep the logger free of Node.js built-ins and other webpack modules.
