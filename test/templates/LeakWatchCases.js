@@ -18,6 +18,7 @@ const loadWatchConfig = require("../helpers/loadWatchConfig");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
+const { isInPart } = require("../helpers/testParts");
 
 /** @import { Compiler, Configuration, FileCacheOptions, MultiCompiler, Watching } from "../.." */
 /** @import { Tracked } from "../helpers/leakCheck.js" */
@@ -372,6 +373,7 @@ const describeCases = (config) =>
 				const name = `${category}/${testName}`;
 				const testDirectory = path.join(categoryDirectory, testName);
 				if (filter && !filter.test(name)) continue;
+				if (!isInPart(name)) continue;
 				if (skipped.has(name)) continue;
 				const filterPath = path.join(testDirectory, "test.filter.js");
 				if (
