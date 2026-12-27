@@ -231,6 +231,22 @@ describe("the JavaScript sweep split across processes", () => {
 		expect(log).toMatch(/^printed \d+ sources under 1 presets …$/m);
 	});
 
+	it("should leave a process already below the priority it asks for there", async () => {
+		const job = { relation: "prints", corpus: [] };
+		const [cpu] = os.cpus();
+		const cpus = jest.spyOn(os, "cpus").mockReturnValue([cpu, cpu]);
+		const own = jest.spyOn(os, "getPriority").mockReturnValue(19);
+		const set = jest.spyOn(os, "setPriority").mockImplementation(() => {});
+		try {
+			await expect(runSweepJobs([job, job], false)).resolves.toHaveLength(2);
+			expect(set.mock.calls.map(([, priority]) => priority)).toEqual([19, 19]);
+		} finally {
+			set.mockRestore();
+			own.mockRestore();
+			cpus.mockRestore();
+		}
+	});
+
 	it("should fail where a process ends before its answer", async () => {
 		// A job no relation answers throws in the process that takes it.
 		const unknown = { relation: "none", corpus: [] };

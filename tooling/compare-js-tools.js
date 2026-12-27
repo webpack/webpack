@@ -1642,7 +1642,11 @@ const runSweepJobs = async (jobs, few) => {
 						// last of them would end alone, with the other cores idle.
 						os.setPriority(
 							/** @type {number} */ (child.pid),
-							os.constants.priority.PRIORITY_BELOW_NORMAL
+							// Never above its own, which only a privileged process may raise.
+							Math.max(
+								os.getPriority(),
+								os.constants.priority.PRIORITY_BELOW_NORMAL
+							)
 						);
 						let current = 0;
 						const give = () => {
