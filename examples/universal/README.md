@@ -374,7 +374,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.mjs 1.08 KiB [emitted] [javascript module] [minimized] (name: main)
+asset output.mjs 1.06 KiB [emitted] [javascript module] [minimized] (name: main)
 asset render_js.mjs 185 bytes [emitted] [javascript module] [minimized]
 chunk (runtime: main) output.mjs (main) 1.16 KiB (javascript) 2.58 KiB (runtime) [entry] [rendered]
   > ./example.js main

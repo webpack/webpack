@@ -57,33 +57,33 @@ module.exports = config;
 ## Unoptimized
 
 ```
-asset output.js 3.66 MiB [emitted] (name: main)
+asset output.js 3.91 MiB [emitted] (name: main)
 asset output.css 120 bytes [emitted] (name: main)
-Entrypoint main 3.66 MiB = output.js 3.66 MiB output.css 120 bytes
-chunk (runtime: main) output.js, output.css (main) 2.29 MiB (javascript) 27 bytes (css) 927 bytes (runtime) [entry]
+Entrypoint main 3.91 MiB = output.js 3.91 MiB output.css 120 bytes
+chunk (runtime: main) output.js, output.css (main) 2.52 MiB (javascript) 27 bytes (css) 927 bytes (runtime) [entry]
   > ./example.js main
-  cached modules 2.29 MiB (javascript) 27 bytes (css) 927 bytes (runtime) [cached] 1531 modules
+  cached modules 2.52 MiB (javascript) 27 bytes (css) 927 bytes (runtime) [cached] 1559 modules
 webpack X.X.X compiled successfully
 ```
 
 ## Production mode
 
 ```
-asset output.js 537 KiB [emitted] [minimized] [big] (name: main) 1 related asset
+asset output.js 595 KiB [emitted] [minimized] [big] (name: main) 1 related asset
 asset output.css 20 bytes [emitted] [minimized] (name: main)
-Entrypoint main [big] 537 KiB = output.js 537 KiB output.css 20 bytes
-chunk (runtime: main) output.js, output.css (main) 2.23 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [entry]
+Entrypoint main [big] 595 KiB = output.js 595 KiB output.css 20 bytes
+chunk (runtime: main) output.js, output.css (main) 2.45 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [entry]
   > ./example.js main
-  cached modules 2.23 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [cached] 38 modules
+  cached modules 2.45 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [cached] 42 modules
 
 WARNING[WARN_WEBPACK_ASSETS_OVER_SIZE_LIMIT] in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
 This can impact web performance.
 Assets: 
-  output.js (537 KiB)
+  output.js (595 KiB)
 
 WARNING[WARN_WEBPACK_ENTRYPOINTS_OVER_SIZE_LIMIT] in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
 Entrypoints:
-  main (537 KiB)
+  main (595 KiB)
       output.js
       output.css
 
