@@ -89,7 +89,7 @@ const f=x=>x?"yes":"no";globalThis.result=[f(0),f(1)];console.log(JSON.stringify
 ## prints {"compress":{"toplevel":true},"mangle":false,"mode":"minify","module":false,"ecma":2020}: code
 
 ```
-let f=x=>x?`yes`:`no`;globalThis.result=[`no`,f(1)],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
+globalThis.result=[`no`,`yes`],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
 ```
 
 ## prints {"mode":"copy"}: code

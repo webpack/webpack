@@ -250,7 +250,7 @@ const log=[],note=value=>log.push(JSON.stringify(value)),next=()=>log.length;fun
 ## prints {"mode":"minify","sourceType":"script","ecma":2015,"compress":{"ecma":2015,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let n=[],t=t=>n.push(JSON.stringify(t)),o=()=>n.length;function s(){t(function(){var n={},t=o();return n.first=t,n.second=t,n}()),t((()=>{let n={list:[]};{let{list:t}=n;for(let n=0;n<2;n++)t.push(n+o())}return n})()),t((n=>(n.plain=o(),n))({}))}s();s();console.log(n.join());
+let n=[],t=t=>n.push(JSON.stringify(t));function s(){t(function(){var t={},s=n.length;return t.first=s,t.second=s,t}()),t((()=>{let t={list:[]};{let{list:s}=t;for(let t=0;t<2;t++)s.push(t+n.length)}return t})()),t((t=>(t.plain=n.length,t))({}))}s();s();console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code
