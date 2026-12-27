@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "behavior",
+		"contains": "elements: 41 -> 21",
+		"why": "`removeEmptyElements` drops elements by design; the text a reader sees must still match."
+	}
+]

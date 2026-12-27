@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Drop empty block elements whose adjacent inline siblings are also removed.
+Drop redundant empty HTML blocks, keeping one between inline content.
