@@ -12,6 +12,7 @@ const nodeFs = require("fs");
 const os = require("os");
 const path = require("path");
 const util = require("util");
+const { CachedInputFileSystem } = require("enhanced-resolve");
 const { Volume, createFsFromVolume } = require("memfs");
 const FileSystemInfo = require("../../lib/fs/FileSystemInfo");
 const { fixture } = require("../helpers/fixture");
@@ -167,7 +168,9 @@ describe("FileSystemInfo", () => {
 		return fs;
 	};
 
-	const createFsInfo = (/** @type {IFs} */ fs) => {
+	const createFsInfo = (
+		/** @type {IFs | InstanceType<typeof CachedInputFileSystem>} */ fs
+	) => {
 		const logger = createThrowingLogger();
 		const fsInfo = /** @type {TestFsInfo} */ (
 			new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
@@ -1089,6 +1092,184 @@ ${details(snapshot)}`)
 				});
 			}
 		);
+	});
+
+	describe("missing paths", () => {
+		/**
+		 * Snapshots the paths as missing ones and checks the snapshot, recording the paths `lstat` read.
+		 * @param {IFs} fs file system
+		 * @param {string[]} missing paths the snapshot expects to be missing
+		 * @param {(snapshot: Snapshot, lstatPaths: string[]) => void} callback called with the valid snapshot
+		 * @param {(err?: Error | null) => void} done test callback
+		 */
+		const snapshotMissing = (fs, missing, callback, done) => {
+			/** @type {string[]} */
+			const lstatPaths = [];
+			const originalLstat = fs.lstat.bind(fs);
+			jest.spyOn(fs, "lstat").mockImplementation((path, callback) => {
+				lstatPaths.push(String(path));
+				originalLstat(path, /** @type {LstatCallback} */ (callback));
+			});
+			createFsInfo(fs).createSnapshot(
+				Date.now() + 10000,
+				[],
+				[],
+				missing,
+				{ timestamp: true },
+				(err, snapshot) => {
+					if (err) return done(err);
+					expectSnapshotState(fs, snapshot, true, (err) => {
+						if (err) return done(err);
+						callback(/** @type {Snapshot} */ (snapshot), lstatPaths);
+					});
+				}
+			);
+		};
+
+		it("should not lstat a path stat can't follow", (done) => {
+			const fs = createFs();
+			snapshotMissing(
+				fs,
+				["/path/missing.js", "/path/file.txt/below.js"],
+				(snapshot, lstatPaths) => {
+					expect(lstatPaths).toEqual([]);
+					fs.writeFileSync("/path/missing.js", "");
+					expectSnapshotState(fs, snapshot, false, done);
+				},
+				done
+			);
+		});
+
+		it("should read a path that exists as before", (done) => {
+			const fs = createFs();
+			snapshotMissing(
+				fs,
+				["/path/file.txt"],
+				(snapshot, lstatPaths) => {
+					expect(lstatPaths).toContain("/path/file.txt");
+					fs.unlinkSync("/path/file.txt");
+					expectSnapshotState(fs, snapshot, false, done);
+				},
+				done
+			);
+		});
+
+		// a workspace package linked by path, as `resolve.symlinks: false` keeps it
+		it("should not lstat a path missing below a linked workspace package", (done) => {
+			const fs = createFs();
+			fs.mkdirSync("/path/packages/pkg", { recursive: true });
+			fs.symlinkSync("/path/packages/pkg", "/path/linked");
+			snapshotMissing(
+				fs,
+				["/path/linked/missing.js"],
+				(snapshot, lstatPaths) => {
+					expect(lstatPaths).toEqual([]);
+					fs.writeFileSync("/path/packages/pkg/missing.js", "");
+					expectSnapshotState(fs, snapshot, false, done);
+				},
+				done
+			);
+		});
+
+		// a managed package.json without a name is snapshotted path by path
+		it("should not lstat a path missing in a package without a name", (done) => {
+			const fs = createFs();
+			fs.mkdirSync("/path/node_modules/unversioned", { recursive: true });
+			fs.writeFileSync("/path/node_modules/unversioned/package.json", "{}");
+			snapshotMissing(
+				fs,
+				["/path/node_modules/unversioned/missing.js"],
+				(snapshot, lstatPaths) => {
+					expect(lstatPaths).toEqual([]);
+					fs.writeFileSync("/path/node_modules/unversioned/missing.js", "");
+					expectSnapshotState(fs, snapshot, false, done);
+				},
+				done
+			);
+		});
+
+		// as another package's build writes its output while webpack resolves
+		it("should record the existence resolving saw when the path appears later", (done) => {
+			const fs = createFs();
+			const cachedFs = new CachedInputFileSystem(
+				/** @type {ConstructorParameters<typeof CachedInputFileSystem>[0]} */ (
+					fs
+				),
+				60000
+			);
+			cachedFs.stat("/path/packages/built/index.js", (err) => {
+				expect(err && err.code).toBe("ENOENT");
+				fs.mkdirSync("/path/packages/built", { recursive: true });
+				fs.writeFileSync("/path/packages/built/index.js", "");
+				createFsInfo(cachedFs).createSnapshot(
+					Date.now() + 10000,
+					[],
+					[],
+					["/path/packages/built/index.js"],
+					{ timestamp: true },
+					(err, snapshot) => {
+						if (err) return done(err);
+						// the next build must resolve again, as it finds the file
+						expectSnapshotState(fs, snapshot, false, done);
+					}
+				);
+			});
+		});
+
+		it("should read a path that is a file and a missing path once", (done) => {
+			const fs = createFs();
+			const cachedFs = new CachedInputFileSystem(
+				/** @type {ConstructorParameters<typeof CachedInputFileSystem>[0]} */ (
+					fs
+				),
+				60000
+			);
+			const file = "/path/packages/built/index.js";
+			cachedFs.stat(file, (err) => {
+				expect(err && err.code).toBe("ENOENT");
+				fs.mkdirSync("/path/packages/built", { recursive: true });
+				fs.writeFileSync(file, "");
+				createFsInfo(cachedFs).createSnapshot(
+					Date.now() + 10000,
+					[file],
+					[],
+					[file],
+					{ timestamp: true },
+					(err, snapshot) => {
+						if (err) return done(err);
+						const { fileTimestamps, missingExistence } =
+							/** @type {Snapshot} */ (snapshot);
+						// one read of the path, so both agree that the file exists
+						expect(
+							/** @type {NonNullable<Snapshot["fileTimestamps"]>} */ (
+								fileTimestamps
+							).get(file)
+						).toBeTruthy();
+						expect(
+							/** @type {NonNullable<Snapshot["missingExistence"]>} */ (
+								missingExistence
+							).get(file)
+						).toBe(true);
+						expectSnapshotState(fs, snapshot, true, done);
+					}
+				);
+			});
+		});
+
+		it("should treat a dangling symlink as missing", (done) => {
+			const fs = createFs();
+			fs.symlinkSync("/path/nowhere.js", "/path/dangling.js");
+			snapshotMissing(
+				fs,
+				["/path/dangling.js"],
+				(snapshot, lstatPaths) => {
+					expect(lstatPaths).toEqual([]);
+					fs.writeFileSync("/path/nowhere.js", "");
+					expectSnapshotState(fs, snapshot, false, done);
+				},
+				done
+			);
+		});
 	});
 
 	describe("paths below a file", () => {
