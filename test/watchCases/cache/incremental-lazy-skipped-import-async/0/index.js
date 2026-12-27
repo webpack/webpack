@@ -1,0 +1,11 @@
+import { a } from "./wrap";
+import value from "./value";
+
+it("should keep an async module's importer async", () => {
+	expect(a).toBe("a");
+	expect(value).toBe(`value${WATCH_STEP}`);
+	// requested once `lib` skipped the import of `b.js`, which seal connects
+	return import("./slow-loader!./late").then(({ b }) => {
+		expect(b).toBe("b");
+	});
+});
