@@ -6,10 +6,10 @@ it("should load the entry a page with no script depends on", () => {
 		path.resolve(__dirname, "pages/page.html"),
 		"utf-8"
 	);
-	const scripts = Array.from(
-		page.matchAll(/<script\b[^>]*\bsrc="?([^"\s>]+)/g),
-		(match) => match[1]
-	);
+	const regexp = /<script\b[^>]*\bsrc="?([^"\s>]+)/g;
+	const scripts = [];
+	let match;
+	while ((match = regexp.exec(page)) !== null) scripts.push(match[1]);
 	// Relative to the page's own directory.
 	expect(scripts).toEqual(["../shared.js"]);
 	// With the page's own SRI and `crossorigin`, before `</body>`.
@@ -22,6 +22,8 @@ it("should load the entry a page with no script depends on", () => {
 		`<script crossorigin="anonymous" integrity="${integrity}" src="../shared.js"></script>`
 	);
 	expect(page).toMatch(/<\/script>\s*<\/body>/);
+	// An end tag spelled in a comment is not the page's.
+	expect(page).toContain("<!-- </body> -->");
 
 	require("./shared.js");
 	expect(window.__sharedRuns).toBe(1);

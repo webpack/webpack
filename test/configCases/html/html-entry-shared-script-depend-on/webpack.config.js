@@ -17,12 +17,24 @@ module.exports = {
 		declares: { import: "./declares.html", dependOn: "shared" },
 		plain: "./plain.html",
 		first: { import: "./first.html", dependOn: "one" },
-		second: { import: "./second.html", dependOn: "two" }
+		second: { import: "./second.html", dependOn: "two" },
+		leads: { import: "./leads.html", dependOn: "shared" },
+		follows: "./follows.html",
+		links: { import: "./links.html", dependOn: "shared" },
+		twiceOne: { import: "./twice.html", dependOn: "one" },
+		twiceTwo: { import: "./twice.html", dependOn: "two" }
 	},
 	output: {
 		filename: "[name].js",
 		chunkFilename: "[name].chunk.js",
 		htmlFilename: "[name].html"
+	},
+	module: {
+		parser: {
+			html: {
+				sources: ["...", { tag: "a", attribute: "href", type: "html" }]
+			}
+		}
 	},
 	optimization: { chunkIds: "named" },
 	experiments: { html: true },
