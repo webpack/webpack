@@ -485,7 +485,7 @@ server:
 
 ```
 client:
-  assets by path *.js 217 KiB
+  assets by path *.js 216 KiB
     asset main.js 216 KiB [emitted] [minimized] (name: main) 1 related asset
     asset page_js-page_css.js 597 bytes [emitted] [minimized]
   assets by path *.json 2.07 KiB
@@ -518,7 +518,7 @@ client:
   client (webpack X.X.X) compiled successfully
 
 server:
-  asset main.mjs 4.48 KiB [emitted] [javascript module] [minimized] (name: main)
+  asset main.mjs 4.45 KiB [emitted] [javascript module] [minimized] (name: main)
   asset page_js-page_css.mjs 591 bytes [emitted] [javascript module] [minimized]
   asset page_js-page_css.css 209 bytes [emitted] [minimized]
   chunk (runtime: main) main.mjs (main) 5.07 KiB (javascript) 6.06 KiB (runtime) [entry] [rendered]

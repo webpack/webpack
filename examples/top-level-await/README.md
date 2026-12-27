@@ -553,7 +553,7 @@ __webpack_async_result__();
 ## in production mode:
 
 ```javascript
-"use strict";(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["UserApi_js"],{560(a,e,s){s.a(a,async(a,c)=>{try{s.r(e);var t=s(312),n=a([t]);t=(n.then?(await n)():n)[0],s.d(e,["createUser",0,async a=>{command=`CREATE USER ${a}`,await(0,t.D)({command})}]),c()}catch(a){c(a)}})},312(a,e,s){s.a(a,async(a,c)=>{try{await(async()=>{await new Promise(a=>setTimeout(a,1e3))})(),s.d(e,["D",0,async a=>(await new Promise(a=>setTimeout(a,100)),"fake data")]),c()}catch(a){c(a)}},1)}}]);
+"use strict";(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["UserApi_js"],{560(a,e,s){s.a(a,async(a,c)=>{try{s.r(e);var t=s(312),n=a([t]);t=(n.then?(await n)():n)[0],s.d(e,["createUser",0,async a=>{command=`CREATE USER ${a}`,await t.D({command})}]),c()}catch(a){c(a)}})},312(a,e,s){s.a(a,async(a,c)=>{try{await(async()=>{await new Promise(a=>setTimeout(a,1e3))})(),s.d(e,["D",0,async a=>(await new Promise(a=>setTimeout(a,100)),"fake data")]),c()}catch(a){c(a)}},1)}}]);
 ```
 
 # Info
@@ -587,7 +587,7 @@ webpack X.X.X compiled successfully
 
 ```
 asset output.js 2.88 KiB [emitted] [minimized] (name: main)
-asset UserApi_js.output.js 507 bytes [emitted] [minimized]
+asset UserApi_js.output.js 504 bytes [emitted] [minimized]
 chunk (runtime: main) UserApi_js.output.js 617 bytes [rendered]
   > ./UserApi.js ./Actions.js 22:30-52
   > ./UserApi.js ./Actions.js 2:16-38

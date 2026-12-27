@@ -68,13 +68,13 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset 1d3a2a7df241c372c7c5.js 9.38 KiB [emitted] [immutable] [minimized] (name: main) 1 related asset
-asset 4c514130d513acf6b1b9.js 3.88 KiB [emitted] [immutable] [minimized] 1 related asset
-chunk (runtime: main) 4c514130d513acf6b1b9.js 8.48 KiB [rendered]
+asset 0246de314b888b8c1aea.js 9.38 KiB [emitted] [immutable] [minimized] (name: main) 1 related asset
+asset 6348f9f51c03954543fa.js 3.87 KiB [emitted] [immutable] [minimized] 1 related asset
+chunk (runtime: main) 6348f9f51c03954543fa.js 8.48 KiB [rendered]
   > react-dom ./example.js 2:0-22
   dependent modules 7.15 KiB [dependent] 1 module
   ../../node_modules/react-dom/index.js 1.33 KiB [built] [code generated]
-chunk (runtime: main) 1d3a2a7df241c372c7c5.js (main) 17.8 KiB (javascript) 4.8 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) 0246de314b888b8c1aea.js (main) 17.8 KiB (javascript) 4.8 KiB (runtime) [entry] [rendered]
   > ./example main
   runtime modules 4.8 KiB 6 modules
   dependent modules 17.8 KiB [dependent] 2 modules

@@ -523,7 +523,7 @@ onconnect = function (e) {
 ```
 
 ```javascript
-(()=>{"use strict";let t=[],o=(o,s)=>{t.length>10&&t.shift(),t.push(`${s}: ${o}`)};onconnect=function(s){for(let e of s.ports)e.onmessage=s=>{let c=s.data;switch(c.type){case"message":o(c.content,c.from);case"history":e.postMessage({type:"history",history:t})}}}})();
+(()=>{"use strict";let s=[],t=(t,o)=>{s.length>10&&s.shift(),s.push(`${o}: ${t}`)};onconnect=function(o){for(let e of o.ports)e.onmessage=o=>{let n=o.data;switch(n.type){case"message":t(n.content,n.from);case"history":e.postMessage({type:"history",history:s})}}}})();
 ```
 
 # dist/workers/fibonacci.js
@@ -661,7 +661,7 @@ onmessage = async event => {
 ```
 
 ```javascript
-(()=>{var e={},r={};function t(a){var i=r[a];if(i!==void 0)return i.exports;var o=r[a]={exports:{}};return e[a](o,o.exports,t),o.exports}t.m=e,t.d=(e,r)=>{for(var a in r)t.o(r,a)&&!t.o(e,a)&&Object.defineProperty(e,a,{enumerable:!0,get:r[a]})},t.f={},t.e=e=>{var r=[];return t.f.i(e,r),Promise.all(r)},t.u=e=>e+`.js`,t.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),t.p=`/dist/`;var a={721:1},i=e=>{let[r,i,o]=e;for(var s in i)if(t.o(i,s))t.m[s]=i[s];for(o&&o(t);r.length;)a[r.pop()]=1;n(e)};t.f.i=e=>{if(!a[e])importScripts(t.p+t.u(e))};var o=self.webpackChunk=self.webpackChunk||[],n=o.push.bind(o);o.forEach(i),o.push=i,onmessage=async e=>{let{fibonacci:r}=await t.e(129).then(()=>t(129)),a=JSON.parse(e.data);postMessage(`fib(${a}) = ${r(a)}`)}})();
+(()=>{var e={},r={};function t(a){var i=r[a];if(i!==void 0)return i.exports;var o=r[a]={exports:{}};return e[a](o,o.exports,t),o.exports}t.m=e,t.d=(e,r)=>{for(var a in r)t.o(r,a)&&!t.o(e,a)&&Object.defineProperty(e,a,{enumerable:!0,get:r[a]})},t.f={},t.e=e=>{var r=[];return t.f.i(e,r),Promise.all(r)},t.u=e=>e+`.js`,t.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),t.p=`/dist/`;var a={721:1},i=e=>{let[r,i,o]=e;for(var s in i)if(t.o(i,s))t.m[s]=i[s];for(o&&o(t);r.length;)a[r.pop()]=1;n(e)};t.f.i=e=>{a[e]||importScripts(t.p+t.u(e))};var o=self.webpackChunk=self.webpackChunk||[],n=o.push.bind(o);o.forEach(i),o.push=i,onmessage=async e=>{let{fibonacci:r}=await t.e(129).then(()=>t(129)),a=JSON.parse(e.data);postMessage(`fib(${a}) = ${r(a)}`)}})();
 ```
 
 # dist/129.js
@@ -734,7 +734,7 @@ webpack X.X.X compiled successfully
 
 ```
 asset main.js 3.31 KiB [emitted] [minimized] (name: main)
-asset workers/fibonacci.js 757 bytes [emitted] [minimized] (name: fibonacci)
+asset workers/fibonacci.js 754 bytes [emitted] [minimized] (name: fibonacci)
 asset chat.js 267 bytes [emitted] [minimized] (name: chat)
 asset 129.js 189 bytes [emitted] [minimized]
 chunk (runtime: 9a81d90cfd0dfd13d748, main) 129.js 103 bytes [rendered]
