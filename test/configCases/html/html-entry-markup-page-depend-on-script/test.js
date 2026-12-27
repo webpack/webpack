@@ -18,12 +18,15 @@ it("should load the entry a page with no script depends on", () => {
 		.createHash("sha384")
 		.update(shared)
 		.digest("base64")}`;
-	expect(page).toContain(
-		`<script crossorigin="anonymous" integrity="${integrity}" src="../shared.js"></script>`
+	// A minimized build drops the quotes it can, and the comments.
+	const escaped = integrity.replace(/[+/]/g, "\\$&");
+	expect(page).toMatch(
+		new RegExp(
+			`<script crossorigin="?anonymous"? integrity="${escaped}" src="?\\.\\./shared\\.js"?></script>\\s*</body>`
+		)
 	);
-	expect(page).toMatch(/<\/script>\s*<\/body>/);
 	// An end tag spelled in a comment is not the page's.
-	expect(page).toContain("<!-- </body> -->");
+	expect(page).not.toMatch(/<!--(?:(?!-->)[\s\S])*<script/);
 
 	require("./shared.js");
 	expect(window.__sharedRuns).toBe(1);
