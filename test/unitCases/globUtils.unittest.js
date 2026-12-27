@@ -1354,6 +1354,26 @@ describe("globUtils", () => {
 				expect(createMatcher("/a[![:digit:]]b")("/a/b")).toBe(false);
 			});
 
+			it("keeps literal closing brackets beside POSIX classes", () => {
+				const glob = "{file].js,[[:digit:]].js}";
+				for (const [file, expected] of Object.entries({
+					"file].js": true,
+					"1.js": true,
+					"foo.js": false
+				})) {
+					expect(createMatcher(`/${glob}`)(`/${file}`)).toBe(expected);
+					expect(createPathGlobRegExp(`/${glob}`).test(`/${file}`)).toBe(
+						expected
+					);
+					expect(globMatchWithOptions(glob, file)).toBe(expected);
+					expect(
+						createPathGlobPrefixRegExp(`./${glob}`, "/project").test(
+							`/project/${file}/child.js`
+						)
+					).toBe(expected);
+				}
+			});
+
 			it("compiles in every matcher", () => {
 				expect(
 					createPathGlobRegExp("**/v[[:digit:]].js").test("/a/v1.js")
