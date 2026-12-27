@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep the value a lowered optional chain assigns when its result is read by `typeof` in the minifier.
+Keep the write of a lowered optional chain that `typeof` reads when minifying.
