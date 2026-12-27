@@ -26,6 +26,26 @@ module.exports = {
 				"IncrementalRebuild",
 				(compilation) => {
 					compilation.hooks.processAssets.tap("IncrementalRebuild", () => {
+						// a reused seal skips `beforeChunks`, yet the entries match its chunks
+						const scripts = [...compilation.entries.values()].filter((data) =>
+							data.dependencies.some((dependency) =>
+								/client\.js$/.test(
+									/** @type {import("webpack").dependencies.ModuleDependency} */ (
+										dependency
+									).request
+								)
+							)
+						);
+						if (
+							compilation.globalEntry.dependencies.length !== 0 ||
+							scripts.length !== 1
+						) {
+							compilation.errors.push(
+								new compiler.webpack.WebpackError(
+									"the client is not moved into the page's script entry"
+								)
+							);
+						}
 						compilation.emitAsset(
 							"test.js",
 							new compiler.webpack.sources.RawSource(
