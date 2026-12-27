@@ -66,7 +66,9 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   drop the importer, so a fresh graph decides whether the build fails.
 
 - No file changed, a changed or removed file is neither a module resource nor
-  read by a module's build (a file only a plugin watches),
+  read by a module's build (a file only a plugin watches), a plugin read a
+  changed module resource before `make` (a `DllReferencePlugin` manifest the
+  app imports),
   the changed files are unknown, or resolving a request of another module read
   a changed or removed file, or found missing or listed a path a module's
   build read.
