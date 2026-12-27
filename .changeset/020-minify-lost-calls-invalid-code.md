@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix lost calls, wrong `this`, early `let` reads and invalid minified JavaScript.
+Fix lost calls, wrong `this`, early `let` reads, dead code's `var`s and invalid minified JavaScript.
