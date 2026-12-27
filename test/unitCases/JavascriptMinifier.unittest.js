@@ -3485,7 +3485,8 @@ describe("completed empty switch owners", () => {
 					file,
 					goal
 				];
-				if (report !== undefined) arguments_.push(report);
+				if (goal === "script") arguments_.push("script-global");
+				else if (report !== undefined) arguments_.push(report);
 				const result = require("child_process").spawnSync(
 					process.execPath,
 					arguments_,
@@ -3788,6 +3789,7 @@ describe("newly singleton console alias declarations", () => {
 					expect(result.stdout.startsWith("get-log true\n@@UNCAUGHT ")).toBe(
 						true
 					);
+					/** @type {{ constructor: string, name: string, message: string, typeError: boolean }} */
 					const error = JSON.parse(result.stdout.split("@@UNCAUGHT ")[1]);
 					expect(error.constructor).toBe("TypeError");
 					expect(error.name).toBe("TypeError");

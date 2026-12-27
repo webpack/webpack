@@ -44,6 +44,10 @@ async function main() {
 		} finally {
 			fs.writeFileSync(file, code);
 		}
+	} else if (report === "script-global") {
+		new vm.Script(fs.readFileSync(file, "utf8")).runInThisContext({
+			timeout: 1000
+		});
 	} else {
 		new vm.Script(fs.readFileSync(file, "utf8")).runInNewContext(
 			{ console },
