@@ -1,0 +1,1 @@
+var count=0;function readCount(){return count}if((count++,false)){if(count)var ignore=bad()}console.log(readCount(),typeof ignore);

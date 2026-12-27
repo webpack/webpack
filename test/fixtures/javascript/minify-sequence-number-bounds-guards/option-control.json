@@ -1,0 +1,48 @@
+[
+  {
+    "compress": {
+      "pureFuncs": ["console.log"]
+    },
+    "goal": "script",
+    "code": ""
+  },
+  {
+    "compress": {
+      "pureFuncs": ["console.log"]
+    },
+    "goal": "module",
+    "code": ""
+  },
+  {
+    "compress": {
+      "dropConsole": true
+    },
+    "goal": "script",
+    "code": ""
+  },
+  {
+    "compress": {
+      "dropConsole": true
+    },
+    "goal": "module",
+    "code": ""
+  },
+  {
+    "compress": {
+      "globalDefs": {
+        "Number.MIN_VALUE": 7
+      }
+    },
+    "goal": "script",
+    "code": "console.log(Number.MAX_VALUE),console.log(7);"
+  },
+  {
+    "compress": {
+      "globalDefs": {
+        "Number.MIN_VALUE": 7
+      }
+    },
+    "goal": "module",
+    "code": "console.log(Number.MAX_VALUE),console.log(7);"
+  }
+]

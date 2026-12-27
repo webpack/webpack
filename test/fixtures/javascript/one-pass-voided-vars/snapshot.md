@@ -213,5 +213,5 @@ console.log(`PASS`);function read(){var none;return[`undefined`,{none}]}console.
 ## prints {"mode":"minify","compress":{"ie8":true},"mangle":false}: code
 
 ```
-console.log("PASS");function read(){var none;return["undefined",{none:none}]}console.log(JSON.stringify(read()));function shorthand(){var none;return{none:none}}console.log("none"in shorthand());function deletesNamed(){return!1}console.log(deletesNamed());var outer="outer";function nested(){return;var outer}console.log(nested());function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(kept().join());try{!function(){var thrown;thrown.x}()}catch(error){console.log(error instanceof TypeError)}
+console.log("PASS");function read(){var none;return["undefined",{none:none}]}console.log(JSON.stringify(read()));function shorthand(){var none;return{none:none}}console.log("none"in shorthand());function deletesNamed(){return!1}console.log(deletesNamed());var outer="outer";function nested(){return}console.log(nested());function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(kept().join());try{!function(){var thrown;thrown.x}()}catch(error){console.log(error instanceof TypeError)}
 ```

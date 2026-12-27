@@ -1,0 +1,1 @@
+var count=0;try{if((count++,false)){if(count)var ignore=bad()}console.missing(count,typeof ignore)}catch(error){console.log(error.name,error.message)}

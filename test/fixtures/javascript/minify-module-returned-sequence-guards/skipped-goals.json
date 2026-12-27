@@ -1,0 +1,22 @@
+{
+  "script": {
+    "false": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}());",
+    "true": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}());",
+    "undefined": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}());"
+  },
+  "commonjs": {
+    "false": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}());",
+    "true": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}());",
+    "undefined": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}());"
+  },
+  "event-handler": {
+    "false": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}())",
+    "true": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}())",
+    "undefined": "function readCaller(){console.log(readCaller.caller===null)}console.log(function(){return readCaller(),3}())"
+  },
+  "strict": {
+    "false": "\"use strict\";console.log(\"start\");var readCaller=Function(\"console.log(arguments.callee.caller===null)\");console.log((readCaller(),3)),console.log(\"after\");",
+    "true": "\"use strict\";console.log(\"start\");var readCaller=Function(\"console.log(arguments.callee.caller===null)\");console.log((readCaller(),3)),console.log(\"after\");",
+    "undefined": "\"use strict\";console.log(\"start\");var readCaller=Function(\"console.log(arguments.callee.caller===null)\");console.log((readCaller(),3)),console.log(\"after\");"
+  }
+}

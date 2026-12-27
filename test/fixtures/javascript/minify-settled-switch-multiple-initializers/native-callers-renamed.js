@@ -1,0 +1,1 @@
+var e=12;!function(e){for(let o of[2,1n,Symbol("native"),{valueOf:function(){return console.log("valueOf"),1n}}])try{console.log(o*(e-11))}catch(e){console.log(e.name,e.message)}}(e);var o=1;!function(e){try{console.log(1n*e)}catch(e){console.log(e.name,e.message)}}(o),console.log("after");

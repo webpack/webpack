@@ -1,0 +1,1 @@
+var count=0;eval("count=5");if((count++,false)){if(count)var ignore=bad()}console.log(count,typeof ignore);

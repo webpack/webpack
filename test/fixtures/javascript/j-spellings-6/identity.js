@@ -1,0 +1,1 @@
+(function(){var key="a";console.log(f());function f(){var value={a:2}[key];unused(value);return[value,value]}function unused(){}})();(function(){var key="a";console.log(f());function f(){var value={a:2}[key];unused(value);return[value,value]}function unused(){}})();console.log("identities",seen.length,seen[0]!==seen[1]);

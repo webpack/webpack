@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "let o={n:7,r:/x/};return console.log(String(o[/*! @license examp",
+		"contains": "function(){let o={n:7,r:/x/};return console.log(String(o[/*! @license",
 		"presets": [
 			"default"
 		],

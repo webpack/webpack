@@ -42,7 +42,7 @@ function f(){for(;;){break;var x}return x}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){for(;;){break;var r}}
+function f(){for(;;){break}}
 ```
 
 ## prints {"mode":"copy"}: code

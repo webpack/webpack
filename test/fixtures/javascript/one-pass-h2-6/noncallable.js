@@ -1,0 +1,1 @@
+console.method = 7;

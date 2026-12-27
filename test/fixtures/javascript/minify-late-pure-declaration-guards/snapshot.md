@@ -568,3 +568,31 @@ comments();
 console.log(log.join("|"));
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"actualReferences"}}: code
+
+```
+var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
+/*! retained return */
+return 5}comments(),console.log(log.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"actualReferences"}}: check
+
+```
+{"profiles":124,"actualScript":60,"actualModule":64,"recovered":true}
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"adjacentMotion"}}: code
+
+```
+var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
+/*! retained return */
+return 5}comments(),console.log(log.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"adjacentMotion"}}: check
+
+```
+{"profiles":80,"actualScript":40,"actualModule":40,"recovered":true}
+```

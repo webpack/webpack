@@ -92,5 +92,5 @@ var events=[];events.push("test"),console.log("undefined",events.join("|"));
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var e=[],n;e.push("test"),console.log("undefined",e.join("|"));
+var e=[];e.push("test"),console.log("undefined",e.join("|"));
 ```

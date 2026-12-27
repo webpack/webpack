@@ -1,0 +1,1 @@
+globalThis.b=3;

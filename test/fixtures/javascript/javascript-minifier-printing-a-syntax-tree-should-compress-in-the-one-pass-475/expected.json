@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{if(b){c&&x();continue}y()}for(;;)if(b){x();continue}for(;;){if(",
+		"contains": "if(b){x();continue}for(;;)b?x():(y(),y());for(;;)b||y();",
 		"presets": [
 			"default"
 		],

@@ -209,13 +209,6 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: conditionals/issue_2535_1"]
 	],
 	[
-		"oxc keeps the read of a `var` nothing sets, `use(()=>e)`; webpack prints `use(()=>{})` (+1 B raw, +1 B gzip on its own output before), no fix tried",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:a6898fea",
-			"oxc minifier: peephole/remove_dead_code.rs:remove_unreachable:18281f40"
-		]
-	],
-	[
 		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
 		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
 	],

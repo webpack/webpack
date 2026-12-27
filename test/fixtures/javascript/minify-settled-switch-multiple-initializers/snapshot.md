@@ -74,3 +74,15 @@ let i=1,j=i=2;switch(!0){case i==1:console.log(`bad`);break;case i==2:console.lo
 let i=1,j=(i=2);switch(true){case i==1:console.log('bad');break;case i==2:console.log(i,j)}
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programLiterals"}}: code
+
+```
+console.log(2,2);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programLiterals"}}: check
+
+```
+{"profiles":51,"actualScript":14,"actualModule":37,"recovered":true}
+```

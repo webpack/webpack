@@ -56,3 +56,15 @@ console.log((x=>x+1)(1));
 const id=x=>x;console.log(id(x=>x+1)?.(1));
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"optionalAnswer"}}: code
+
+```
+console.log(2);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"optionalAnswer"}}: check
+
+```
+{"profiles":166,"actualScript":83,"actualModule":83,"recovered":true}
+```

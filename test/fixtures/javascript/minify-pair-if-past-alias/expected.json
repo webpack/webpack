@@ -1,10 +1,8 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "e(0,\"auth\"),e(0,\"serverAuth\"),3);",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"contains": "function e(e,r){return r===\"serverAuth\"?null:r}con",
+		"presets": ["default"],
+		"why": "The remaining literal-argument call returns null. The next pass consumes it and removes its now-unused helper."
 	}
 ]

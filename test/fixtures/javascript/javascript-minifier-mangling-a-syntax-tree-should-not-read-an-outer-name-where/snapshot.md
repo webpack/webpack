@@ -70,3 +70,15 @@ function k(e){let a=e;try{throw 2}catch(e){return a}}result=k(1);
 ```
 function k(e) { let a = e; try { throw 2 } catch (e) { return a } } result = k(1);
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"catchAliases"}}: code
+
+```
+result=function(){try{throw 2}catch(t){return 1}}();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"catchAliases"}}: check
+
+```
+undefined
+```

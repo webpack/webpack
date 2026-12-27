@@ -1,0 +1,1 @@
+globalThis.updateDerived=function(value){var count=0;if((count++,false)){if(count)var ignore=bad()}try{return value*count}catch(error){return error.name+":"+error.message}};

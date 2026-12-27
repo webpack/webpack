@@ -1,0 +1,1 @@
+var seen=[];var nativeLog=console.log.bind(console);Array.prototype.toString=function(){seen.push(this);return Array.prototype.join.call(this,"|")};console.log=function(...values){if(Array.isArray(values[0]))nativeLog("array",String(values[0]),this===console);else nativeLog(...values)};

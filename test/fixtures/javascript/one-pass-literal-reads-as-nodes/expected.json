@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "{quote:{value:6}}.quote.value),console.l",
+		"relation": "idempotence",
+		"contains": "rename-only: e -> n, n -> e",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known naming limitation: source frequencies retain the nested property spellings removed by compression. Remangling only swaps the track and count bindings; their scope graph, references, other syntax and runtime output agree."
 	}
 ]

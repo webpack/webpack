@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "r=e=>!e+1,n=e=>e?void 0:2,t=e=>({a:e}.a(",
+		"contains": "e=e=>e===1?\"one\":e===2?\"two\":\"many\",n=e=>e?void 0:",
 		"presets": [
 			"default"
 		],
-		"why": "known gap: the object arrow first prints as a conditional return; a second pass folds its constant calls and removes that arrow"
+		"why": "Remaining variable arrow declarations and undefined-returning calls simplify further after reparsing."
 	}
 ]

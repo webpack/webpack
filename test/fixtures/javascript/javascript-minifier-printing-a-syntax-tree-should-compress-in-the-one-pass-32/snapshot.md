@@ -136,7 +136,7 @@ function f(a){var x=1,y=g(),z={a:1,b:[2,-3,!0,void 0,typeof 1,`t`]},k={[q]:1},s=
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){g(),q,{...o},`${n}`,g();var t=0;return n}var top=1;function topFunction(){}
+function f(n){g(),q,{...o},`${n}`,g();return n}var top=1;function topFunction(){}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,1 @@
+(function(){var key="a";console.log(f(),g(),h());function f(){var value={a:-0}[key];unused(value);return value+value}function g(){var value={a:"3"}[key];unused(value);return value+value}function h(){var value={a:12}[key];unused(value);return value+value}function unused(){}})();

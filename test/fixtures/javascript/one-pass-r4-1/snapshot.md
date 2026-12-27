@@ -167,7 +167,7 @@ export function keys(t){let n=`_foo`,{[n]:k}=t;return[{[n]:t[n],k},class{[n](){r
 ## prints {"mode":"minify","compress":{"ecma":2022},"ecma":2022,"module":true,"mangle":{"properties":{"regex":{"regexp":"^_"}}}}: code
 
 ```
-export function keys(t){let n=`_foo`,{[`_foo`]:k}=t;return[{[`_foo`]:t._foo,k},class{[`_foo`](){return t._foo}static[`_foo`]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
+export function keys(t){let{[`_foo`]:k}=t;return[{[`_foo`]:t._foo,k},class{[`_foo`](){return t._foo}static[`_foo`]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
 ```
 
 ## prints {"mode":"copy"}: code

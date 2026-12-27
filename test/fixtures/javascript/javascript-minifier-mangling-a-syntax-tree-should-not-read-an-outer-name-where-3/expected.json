@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "let t=1;try{throw 2}catch(e){return t+e}}();",
+		"relation": "idempotence",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known naming-only difference: removing the readonly scalar storage changes character frequency; only the catch binding and its one reference rename, while free names, properties, labels and the remaining syntax stay the same"
 	}
 ]

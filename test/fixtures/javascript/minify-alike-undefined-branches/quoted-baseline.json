@@ -1,0 +1,42 @@
+{
+  "script:false:false": {
+    "first": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(),complete());try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "script:false:true": {
+    "first": "function complete(o){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(o){console.log(config,o)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "next": "function complete(o){}var config=+globalThis.contextValue;console.log(complete(),complete());try{noncallable(function(o){console.log(config,o)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "renamed": "function complete(o){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(o){console.log(config,o)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+  },
+  "script:true:false": {
+    "first": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(),complete());try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "script:true:true": {
+    "first": "function complete(o){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(o){console.log(config,o)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "next": "function complete(o){}var config=+globalThis.contextValue;console.log(complete(),complete());try{noncallable(function(o){console.log(config,o)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "renamed": "function complete(o){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(o){console.log(config,o)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+  },
+  "module:false:false": {
+    "first": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "var config=+globalThis.contextValue;console.log(void 0,void 0);try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "module:false:true": {
+    "first": "function o(o){}var e=+globalThis.contextValue;console.log(o(1),o(0));try{noncallable(function(o){console.log(e,o)})}catch(o){console.log(o.name,o.message)}console.log(e);",
+    "next": "var e=+globalThis.contextValue;console.log(void 0,void 0);try{noncallable(function(o){console.log(e,o)})}catch(o){console.log(o.name,o.message)}console.log(e);",
+    "renamed": "function o(o){}var l=+globalThis.contextValue;console.log(o(1),o(0));try{noncallable(function(o){console.log(l,o)})}catch(o){console.log(o.name,o.message)}console.log(l);"
+  },
+  "module:true:false": {
+    "first": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "var config=+globalThis.contextValue;console.log(void 0,void 0);try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "function complete(flag){}var config=+globalThis.contextValue;console.log(complete(1),complete(0));try{noncallable(function(value){console.log(config,value)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "module:true:true": {
+    "first": "function o(o){}var e=+globalThis.contextValue;console.log(o(1),o(0));try{noncallable(function(o){console.log(e,o)})}catch(o){console.log(o.name,o.message)}console.log(e);",
+    "next": "var e=+globalThis.contextValue;console.log(void 0,void 0);try{noncallable(function(o){console.log(e,o)})}catch(o){console.log(o.name,o.message)}console.log(e);",
+    "renamed": "function o(o){}var l=+globalThis.contextValue;console.log(o(1),o(0));try{noncallable(function(o){console.log(l,o)})}catch(o){console.log(o.name,o.message)}console.log(l);"
+  }
+}

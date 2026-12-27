@@ -152,3 +152,21 @@ function keep(v) {
 console.log(log2(65536), keep(1));
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: code
+
+```
+console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: check
+
+```
+{"profiles":120,"actualScript":60,"actualModule":60,"recovered":true}
+```

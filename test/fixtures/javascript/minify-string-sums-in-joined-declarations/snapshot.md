@@ -144,7 +144,7 @@ function value(){return"v"}var first="5boo",second=value()+2+"X3boo";let third=v
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-var o=`v2X3boo`;let l=`va`,n=`vY4bar5`,t=[`vL1l`],a={sum:`vN6n`,call:`vC7`};console.log(`5boo`,o,l,n,t.join(),a.sum,a.call);
+let t=[`vL1l`],a={sum:`vN6n`,call:`vC7`};console.log(`5boo`,`v2X3boo`,`va`,`vY4bar5`,t.join(),a.sum,a.call);
 ```
 
 ## prints {"mode":"minify","compress":{"unused":false,"reduce_vars":false},"mangle":false}: code

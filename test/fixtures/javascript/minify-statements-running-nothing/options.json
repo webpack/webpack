@@ -1,7 +1,18 @@
 [
-	{
-		"mode": "minify",
-		"compress": {},
-		"mangle": {}
-	}
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": {},
+    "maxGzip": 86
+  },
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "module": true,
+    "compress": {},
+    "mangle": false,
+    "check": {
+      "fixture": "actualCalls"
+    }
+  }
 ]
