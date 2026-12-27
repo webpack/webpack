@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The mangler ranks names before compression removes reads, so printing again changes local names."
+	}
+]

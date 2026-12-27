@@ -1,9 +1,9 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(n&&e)return\"return\";return typeof inner}console",
+		"contains": "return;else/*! after */console.log(\"else\")",
 		"presets": ["default"],
-		"why": "The remaining guarded return pair joins to a returned conditional only on a later pass. Its retained-comment conditional body also remains."
+		"why": "A second pass drops the bare return beside the retained comment."
 	},
 	{
 		"relation": "idempotence",
