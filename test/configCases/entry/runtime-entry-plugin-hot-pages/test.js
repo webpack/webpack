@@ -1,0 +1,24 @@
+const fs = require("fs");
+const path = require("path");
+
+const read = (file) => fs.readFileSync(path.resolve(__dirname, file), "utf-8");
+
+/**
+ * @param {string} page a page's file
+ * @returns {number[]} how many times each script it loads holds the module
+ */
+const clientsPerScript = (page) => {
+	const regexp = /<script\b[^>]*\bsrc="?([^"\s>]+)/g;
+	const counts = [];
+	let match;
+	while ((match = regexp.exec(read(page))) !== null) {
+		counts.push(read(match[1]).split("__runtimeEntry =").length - 1);
+	}
+	return counts;
+};
+
+it("should run the module once in the first script of each page", () => {
+	expect(clientsPerScript("shared.html")).toEqual([1]);
+	expect(clientsPerScript("app.html")).toEqual([1, 0]);
+	expect(clientsPerScript("page.html")).toEqual([1]);
+});

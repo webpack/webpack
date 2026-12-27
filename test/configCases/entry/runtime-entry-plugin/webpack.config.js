@@ -26,7 +26,8 @@ module.exports = {
 	experiments: { css: true, html: true },
 	plugins: [
 		new webpack.RuntimeEntryPlugin(__dirname, "./client.js", {
-			filter: (name) => name !== "skipped"
+			filter: (name, compilation) =>
+				name !== "skipped" && compilation.entries.has(name)
 		}),
 		{
 			apply(compiler) {

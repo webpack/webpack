@@ -35927,7 +35927,7 @@ declare interface RuntimeEntry {
 	/**
 	 * which entry points get it
 	 */
-	filter: (name: string) => boolean;
+	filter: (name: string, compilation: Compilation) => boolean;
 }
 declare class RuntimeEntryPlugin {
 	/**
@@ -35964,7 +35964,7 @@ declare interface RuntimeEntryPluginOptions {
 	/**
 	 * which entry points, by name, get the module; a page with no script of its own is asked for by its own name
 	 */
-	filter?: (name: string) => boolean;
+	filter?: (name: string, compilation: Compilation) => boolean;
 }
 type RuntimeId = string | number;
 declare class RuntimeModule extends Module {
