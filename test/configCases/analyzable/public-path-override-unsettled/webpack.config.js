@@ -22,8 +22,6 @@ module.exports = {
 		optional: "./optional.js",
 		updating: "./updating.js",
 		rebound: "./rebound.js",
-		destructured: "./destructured.js",
-		unpacked: "./unpacked.js",
 		converted: "./converted.js"
 	},
 	optimization: { chunkIds: "named", runtimeChunk: false },
