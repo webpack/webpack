@@ -28,22 +28,32 @@ module.exports = {
 			compiler.hooks.done.tap("IncrementalRebuild", ({ compilation }) => {
 				if (previous !== undefined) {
 					// the previous build's stats still read its own chunks
-					expect(
-						previous.namedChunkGroups
-							.get("lazy")
-							?.origins.map((origin) => origin.request)
-					).toEqual(previousRequests);
+					const previousGroup = previous.namedChunkGroups.get("lazy");
+					if (previousGroup === undefined) {
+						throw new Error("Missing previous lazy chunk group");
+					}
+					expect(previousGroup.origins.map((origin) => origin.request)).toEqual(
+						previousRequests
+					);
 					expect(getFiles(previous)).toEqual(previousFiles);
 					for (const chunk of compilation.chunks) {
 						expect(previous.chunks.has(chunk)).toBe(false);
 					}
 				}
-				const origins = compilation.namedChunkGroups.get("lazy")?.origins;
-				expect(origins).toHaveLength(1);
-				for (const origin of origins || []) {
-					expect(origin.request).toBe(origin.module?.blocks[0]?.request);
+				const group = compilation.namedChunkGroups.get("lazy");
+				if (group === undefined) {
+					throw new Error("Missing lazy chunk group");
 				}
-				previousRequests = origins?.map((origin) => origin.request);
+				const { origins } = group;
+				expect(origins).toHaveLength(1);
+				for (const origin of origins) {
+					const block = origin.module && origin.module.blocks[0];
+					if (!block) {
+						throw new Error("Missing lazy origin block");
+					}
+					expect(origin.request).toBe(block.request);
+				}
+				previousRequests = origins.map((origin) => origin.request);
 				previous = compilation;
 				previousFiles = getFiles(compilation);
 			});
