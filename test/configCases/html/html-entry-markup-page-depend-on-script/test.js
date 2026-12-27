@@ -10,9 +10,18 @@ it("should load the entry a page with no script depends on", () => {
 		page.matchAll(/<script\b[^>]*\bsrc="?([^"\s>]+)/g),
 		(match) => match[1]
 	);
-	// Before `</body>`, relative to the page's own directory.
+	// Relative to the page's own directory.
 	expect(scripts).toEqual(["../shared.js"]);
-	expect(page).toMatch(/<script src="\.\.\/shared\.js"><\/script>\s*<\/body>/);
+	// With the page's own SRI and `crossorigin`, before `</body>`.
+	const shared = fs.readFileSync(path.resolve(__dirname, "shared.js"));
+	const integrity = `sha384-${require("crypto")
+		.createHash("sha384")
+		.update(shared)
+		.digest("base64")}`;
+	expect(page).toContain(
+		`<script crossorigin="anonymous" integrity="${integrity}" src="../shared.js"></script>`
+	);
+	expect(page).toMatch(/<\/script>\s*<\/body>/);
 
 	require("./shared.js");
 	expect(window.__sharedRuns).toBe(1);

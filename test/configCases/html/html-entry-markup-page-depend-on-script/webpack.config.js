@@ -12,12 +12,17 @@ module.exports = {
 	target: "web",
 	entry: {
 		shared: "./shared.js",
-		page: { import: "./page.html", dependOn: "shared" }
+		page: {
+			import: "./page.html",
+			dependOn: "shared",
+			html: { integrity: true }
+		}
 	},
 	output: {
 		filename: "[name].js",
 		chunkFilename: "[name].chunk.js",
-		htmlFilename: "pages/[name].html"
+		htmlFilename: "pages/[name].html",
+		crossOriginLoading: "anonymous"
 	},
 	optimization: { chunkIds: "named" },
 	experiments: { html: true },
