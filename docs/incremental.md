@@ -47,8 +47,11 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `thisCompilation`, `compilation` and `make` twice for that rebuild, and
 `finishMake` too when the reason shows only there:
 
-- The changed module requests other exports of side-effect-free modules.
-- A module the rebuild dropped requested exports of side-effect-free modules.
+- The changed module requests other exports of side-effect-free modules that
+  import others.
+- A module the rebuild dropped requested exports of side-effect-free modules
+  that import others. One without imports, as an ignored module, defers nothing
+  in either case.
 - A module requests exports a kept side-effect-free module still defers: a new
   or cached importer, or one an entry added in `finishMake` reaches.
 - A kept side-effect-free module is built again: a file its loader reads
@@ -75,9 +78,12 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - The previous build was superseded before its files were watched:
   `watching.invalidate()` ran while it built, or before `Watching` started the
   watcher on the next tick (from an `afterDone` tap).
-- A module isn't a normal or external module or isn't cacheable, a changed
-  module is side-effect-free (a lazy barrel), or a description file of a module
-  changed.
+- A module isn't a normal, external, raw or context module (a `false` in
+  `resolve.fallback` or `resolve.alias` makes a raw one; `require.context` and
+  an `import()` with an expression make a context one) or isn't cacheable, a
+  changed module is side-effect-free (a lazy barrel), or a description file of
+  a module changed. A context module builds again when its directory changes,
+  as in a fresh build.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
   `module.unsafeCache` function (only the default one is allowed),
   or `experiments.deferImport` is in use.

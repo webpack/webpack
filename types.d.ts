@@ -6583,6 +6583,7 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -12474,6 +12475,7 @@ declare class ExternalModule extends Module<ExternalModuleState> {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -13527,6 +13529,7 @@ declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -22395,6 +22398,7 @@ declare class JsonpChunkLoadingRuntimeModule extends RuntimeModule {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -23715,6 +23719,7 @@ declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -26189,6 +26194,7 @@ declare class Module<
 			| "external"
 			| "html"
 			| "normal"
+			| "raw"
 			| "remote"
 			| "runtime"
 	>(kind: K): boolean;
@@ -26326,6 +26332,7 @@ declare class Module<
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -26368,6 +26375,7 @@ declare class ModuleChunkLoadingRuntimeModule extends RuntimeModule {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -28620,6 +28628,7 @@ declare class NormalModule<
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -35966,6 +35975,7 @@ declare class RuntimeModule extends Module {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
@@ -38829,6 +38839,7 @@ declare class StartupEntrypointRuntimeModule extends RuntimeModule {
 		| "external"
 		| "html"
 		| "normal"
+		| "raw"
 		| "remote"
 		| "runtime"
 	>;
