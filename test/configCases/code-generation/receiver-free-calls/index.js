@@ -4,7 +4,8 @@ import {
 	commonJsReceiverCalls,
 	commonJsReplacedCalls,
 	declarationCalls,
-	namespaceCall
+	namespaceCall,
+	writtenCalls
 } from "./helper";
 
 const source = () => require("fs").readFileSync(__filename, "utf8");
@@ -40,6 +41,27 @@ it("should call a function declaration nothing writes without the wrapper", () =
 	}
 });
 
+it("should keep the wrapper for a function declaration something writes", () => {
+	expect(writtenCalls()).toEqual([
+		"swapped",
+		"looped",
+		"bumped",
+		"reassigned",
+		"required"
+	]);
+	for (const name of [
+		"required",
+		"reassigned",
+		"swapped",
+		"looped",
+		"bumped",
+		"cjsBlock",
+		"cjsRedeclared"
+	]) {
+		expect(source()).toMatch(wrapped(name));
+	}
+});
+
 it("should call a CommonJS export ignoring its receiver without the wrapper", () => {
 	expect(commonJsCalls()).toEqual([10, 2, 4, 6, 7, 5]);
 	for (const name of [
@@ -56,6 +78,8 @@ it("should call a CommonJS export ignoring its receiver without the wrapper", ()
 
 it("should keep the wrapper on a CommonJS export that may read its receiver", () => {
 	expect(commonJsReceiverCalls()).toEqual([
+		"bare",
+		"bare",
 		"bare",
 		"bare",
 		"bare",

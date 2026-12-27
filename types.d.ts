@@ -44109,6 +44109,11 @@ declare namespace exports {
 		 * a const binding, with its value when inlined
 		 */
 		constBinding: ConstBindingData;
+
+		/**
+		 * the name of a top-level function declaration, whose writes are recorded
+		 */
+		topLevelFunction: string;
 	}
 
 	/**
