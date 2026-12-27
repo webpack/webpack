@@ -1171,8 +1171,8 @@ ${details(snapshot)}`)
 			);
 		});
 
-		// a managed package without a version is snapshotted path by path
-		it("should not lstat a path missing in a package without a version", (done) => {
+		// a managed package.json without a name is snapshotted path by path
+		it("should not lstat a path missing in a package without a name", (done) => {
 			const fs = createFs();
 			fs.mkdirSync("/path/node_modules/unversioned", { recursive: true });
 			fs.writeFileSync("/path/node_modules/unversioned/package.json", "{}");
@@ -1211,6 +1211,46 @@ ${details(snapshot)}`)
 						if (err) return done(err);
 						// the next build must resolve again, as it finds the file
 						expectSnapshotState(fs, snapshot, false, done);
+					}
+				);
+			});
+		});
+
+		it("should read a path that is a file and a missing path once", (done) => {
+			const fs = createFs();
+			const cachedFs = new CachedInputFileSystem(
+				/** @type {ConstructorParameters<typeof CachedInputFileSystem>[0]} */ (
+					fs
+				),
+				60000
+			);
+			const file = "/path/packages/built/index.js";
+			cachedFs.stat(file, (err) => {
+				expect(err && err.code).toBe("ENOENT");
+				fs.mkdirSync("/path/packages/built", { recursive: true });
+				fs.writeFileSync(file, "");
+				createFsInfo(cachedFs).createSnapshot(
+					Date.now() + 10000,
+					[file],
+					[],
+					[file],
+					{ timestamp: true },
+					(err, snapshot) => {
+						if (err) return done(err);
+						const { fileTimestamps, missingExistence } =
+							/** @type {Snapshot} */ (snapshot);
+						// one read of the path, so both agree that the file exists
+						expect(
+							/** @type {NonNullable<Snapshot["fileTimestamps"]>} */ (
+								fileTimestamps
+							).get(file)
+						).toBeTruthy();
+						expect(
+							/** @type {NonNullable<Snapshot["missingExistence"]>} */ (
+								missingExistence
+							).get(file)
+						).toBe(true);
+						expectSnapshotState(fs, snapshot, true, done);
 					}
 				);
 			});
