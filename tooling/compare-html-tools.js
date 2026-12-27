@@ -76,6 +76,7 @@ const {
 	comparisonTools,
 	compress,
 	cutsAt,
+	distinctSources,
 	filterFrom,
 	findingGroups,
 	idempotence,
@@ -1555,7 +1556,9 @@ const invariants = async (write) => {
 	// short of the ones it was never going to read, and the gate answers for the
 	// sweep that happened.
 	_missingFixtures = built.missing.filter((label) => wantedFixture(label));
-	const corpus = built.corpus.filter(([label]) => wantedFixture(label));
+	const corpus = distinctSources(
+		built.corpus.filter(([label]) => wantedFixture(label))
+	);
 	const presets = PRESETS.filter(([name]) => wantedPreset(name));
 	const referenceHeld = agreementInvariant({
 		wanted: wantedRelation("agreement"),

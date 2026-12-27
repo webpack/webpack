@@ -209,9 +209,20 @@ jobs:
           "test:invariants:xml --require-corpus"
           "test:invariants:markdown --require-corpus"
 
+      # Also keeps how long each part took, which Jest starts the longest first by.
+      - name: Cache jest result
+        if: ${{ !cancelled() }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: jest-invariants-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            jest-invariants-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
+            jest-invariants-${{ runner.os }}-
+
       # Every language's fixtures, held to the relations the sweeps above hold
       # the corpora to; `unit` runs the other unit tests, under the same flag.
-      - run: yarn cover:unit:invariants --maxWorkers=100% --ci
+      - run: yarn cover:unit:invariants --maxWorkers=100% --ci --cacheDirectory .jest-cache
         if: ${{ !cancelled() }}
 
       - name: Codecov
