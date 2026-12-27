@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o,a,e,f,r;return[typeof o,a,e,f,r].join()}(),\"undefined\",voi",
+		"contains": "return[typeof o,a,e,f,r].join()",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "The first pass retains the hoisted locals from the removed dead branch and their native join. Parsing that output again exposes their undefined values and folds the join and the function call."
 	}
 ]

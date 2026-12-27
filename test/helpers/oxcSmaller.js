@@ -68,9 +68,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
-		[
-			"swc minifier: fixture/issues/7241/input.js"
-		]
+		["swc minifier: fixture/issues/7241/input.js"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
