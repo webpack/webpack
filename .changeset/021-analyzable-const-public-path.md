@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix analyzable ESM output where `__webpack_public_path__` reads a `const`.
+Fix the public paths analyzable ESM output reads, writes and bakes into worker urls.
