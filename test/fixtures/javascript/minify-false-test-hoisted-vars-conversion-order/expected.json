@@ -1,18 +1,1 @@
-[
-	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
-		"presets": [
-			"default"
-		],
-		"why": "Known naming limitation: the first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
-	},
-	{
-		"relation": "second pass",
-		"contains": ",v;--n,console.log(n,\"undefined\",e.join(\"|\"));",
-		"presets": [
-			"default"
-		],
-		"why": "The first pass now folds typeof of the hoisted uninitialized binding to \"undefined\", leaving a declaration whose reads have disappeared. A second pass removes that unread declaration while retaining the test effects and throws."
-	}
-]
+[]

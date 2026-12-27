@@ -1,0 +1,86 @@
+{
+  "quoted-sibling.js": {
+    "script:false:false": {
+      "first": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "script:false:true": {
+      "first": "function values(o){var e=o+0,n=o+10;return[e,e,e,e,e,n,n,n,n,n].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(o,e,n,t,r,a,i,s){console.log(config,o,e,n,t,r,a,i,s)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "next": "function values(o){var e=o+0,n=o+10;return[e,e,e,e,e,n,n,n,n,n].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(o,e,n,t,r,a,i,s){console.log(config,o,e,n,t,r,a,i,s)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "renamed": "function values(o){var n=o+0,e=o+10;return[n,n,n,n,n,e,e,e,e,e].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(o,n,e,l,a,c,s,g){console.log(config,o,n,e,l,a,c,s,g)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+    },
+    "script:true:false": {
+      "first": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "script:true:true": {
+      "first": "function values(o){var e=o+0,n=o+10;return[e,e,e,e,e,n,n,n,n,n].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(o,e,n,t,r,a,i,s){console.log(config,o,e,n,t,r,a,i,s)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "next": "function values(o){var e=o+0,n=o+10;return[e,e,e,e,e,n,n,n,n,n].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(o,e,n,t,r,a,i,s){console.log(config,o,e,n,t,r,a,i,s)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "renamed": "function values(o){var n=o+0,e=o+10;return[n,n,n,n,n,e,e,e,e,e].join()}console.log(values(1));var config=+globalThis.contextValue;try{noncallable(function(o,n,e,l,a,c,s,g){console.log(config,o,n,e,l,a,c,s,g)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+    },
+    "module:false:false": {
+      "first": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}());var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\");var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}());var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "module:false:true": {
+      "first": "console.log(function(){var e=1,n=11;return[e,e,e,e,e,n,n,n,n,n].join()}());var o=+globalThis.contextValue;try{noncallable(function(e,n,t,r,a,i,s,h){console.log(o,e,n,t,r,a,i,s,h)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\");var o=+globalThis.contextValue;try{noncallable(function(e,n,t,r,a,i,s,h){console.log(o,e,n,t,r,a,i,s,h)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "renamed": "console.log(function(){var o=1,n=11;return[o,o,o,o,o,n,n,n,n,n].join()}());var o=+globalThis.contextValue;try{noncallable(function(n,e,l,a,c,s,t,r){console.log(o,n,e,l,a,c,s,t,r)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+    },
+    "module:true:false": {
+      "first": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}());var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\");var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}());var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "module:true:true": {
+      "first": "console.log(function(){var e=1,n=11;return[e,e,e,e,e,n,n,n,n,n].join()}());var o=+globalThis.contextValue;try{noncallable(function(e,n,t,r,a,i,s,h){console.log(o,e,n,t,r,a,i,s,h)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\");var o=+globalThis.contextValue;try{noncallable(function(e,n,t,r,a,i,s,h){console.log(o,e,n,t,r,a,i,s,h)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "renamed": "console.log(function(){var o=1,n=11;return[o,o,o,o,o,n,n,n,n,n].join()}());var o=+globalThis.contextValue;try{noncallable(function(n,e,l,a,c,s,t,r){console.log(o,n,e,l,a,c,s,t,r)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+    }
+  },
+  "quoted-class.js": {
+    "script:false:false": {
+      "first": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1)),b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "script:false:true": {
+      "first": "function values(o){var e=o+0,t=o+10;return[e,e,e,e,e,t,t,t,t,t].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(o,e,t,n,s,r,a,i){console.log(config,o,e,t,n,s,r,a,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "next": "function values(o){var e=o+0,t=o+10;return[e,e,e,e,e,t,t,t,t,t].join()}console.log(values(1)),b;var config=+globalThis.contextValue;try{noncallable(function(o,e,t,n,s,r,a,i){console.log(config,o,e,t,n,s,r,a,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "renamed": "function values(o){var e=o+0,n=o+10;return[e,e,e,e,e,n,n,n,n,n].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(o,e,n,l,t,a,c,s){console.log(config,o,e,n,l,t,a,c,s)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+    },
+    "script:true:false": {
+      "first": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1)),b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "function values(p){var a=p+0,b=p+10;return[a,a,a,a,a,b,b,b,b,b].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "script:true:true": {
+      "first": "function values(o){var e=o+0,t=o+10;return[e,e,e,e,e,t,t,t,t,t].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(o,e,t,n,s,r,a,i){console.log(config,o,e,t,n,s,r,a,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "next": "function values(o){var e=o+0,t=o+10;return[e,e,e,e,e,t,t,t,t,t].join()}console.log(values(1)),b;var config=+globalThis.contextValue;try{noncallable(function(o,e,t,n,s,r,a,i){console.log(config,o,e,t,n,s,r,a,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+      "renamed": "function values(o){var e=o+0,n=o+10;return[e,e,e,e,e,n,n,n,n,n].join()}console.log(values(1)),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(o,e,n,l,t,a,c,s){console.log(config,o,e,n,l,t,a,c,s)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+    },
+    "module:false:false": {
+      "first": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}()),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\"),b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}()),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "module:false:true": {
+      "first": "console.log(function(){var e=1,t=11;return[e,e,e,e,e,t,t,t,t,t].join()}()),class{static{b}};var o=+globalThis.contextValue;try{noncallable(function(e,t,n,s,r,a,i,l){console.log(o,e,t,n,s,r,a,i,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\"),b;var o=+globalThis.contextValue;try{noncallable(function(e,t,n,s,r,a,i,l){console.log(o,e,t,n,s,r,a,i,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "renamed": "console.log(function(){var o=1,e=11;return[o,o,o,o,o,e,e,e,e,e].join()}()),class{static{b}};var o=+globalThis.contextValue;try{noncallable(function(e,l,t,n,a,c,s,i){console.log(o,e,l,t,n,a,c,s,i)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+    },
+    "module:true:false": {
+      "first": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}()),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\"),b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+      "renamed": "console.log(function(){var a=1,b=11;return[a,a,a,a,a,b,b,b,b,b].join()}()),class{static{b}};var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+    },
+    "module:true:true": {
+      "first": "console.log(function(){var e=1,t=11;return[e,e,e,e,e,t,t,t,t,t].join()}()),class{static{b}};var o=+globalThis.contextValue;try{noncallable(function(e,t,n,s,r,a,i,l){console.log(o,e,t,n,s,r,a,i,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "next": "console.log(\"1,1,1,1,1,11,11,11,11,11\"),b;var o=+globalThis.contextValue;try{noncallable(function(e,t,n,s,r,a,i,l){console.log(o,e,t,n,s,r,a,i,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+      "renamed": "console.log(function(){var o=1,e=11;return[o,o,o,o,o,e,e,e,e,e].join()}()),class{static{b}};var o=+globalThis.contextValue;try{noncallable(function(e,l,t,n,a,c,s,i){console.log(o,e,l,t,n,a,c,s,i)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+    }
+  }
+}

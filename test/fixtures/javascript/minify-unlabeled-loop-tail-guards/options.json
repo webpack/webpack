@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "module": true,
+    "compress": {},
+    "mangle": true,
+    "check": {
+      "fixture": "loopTails"
+    }
+  }
+]

@@ -1,0 +1,1 @@
+var input=12;!function(coefficient){for(let value of[2,1n,Symbol("native"),{valueOf:function(){return console.log("valueOf"),1n}}])try{console.log(value*(coefficient-11))}catch(error){console.log(error.name,error.message)}}(input);var scalar=1;!function(coefficient){try{console.log(1n*coefficient)}catch(error){console.log(error.name,error.message)}}(scalar),console.log("after");

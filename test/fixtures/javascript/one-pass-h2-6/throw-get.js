@@ -1,0 +1,1 @@
+console.throwGet = true;

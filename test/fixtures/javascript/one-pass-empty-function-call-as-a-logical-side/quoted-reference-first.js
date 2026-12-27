@@ -1,0 +1,1 @@
+var c=1,calls=[];function log(name){calls.push(name)}function empty(){}sink(empty);sink(empty);export function probe(handler){try{handler(function(value){function empty(){}return value>=0&&(c=0),value||(c=2),value&&(c=3),value&&(log("a"),log("b")),value&&(value>1?log("c"):log("d")),c})}catch(error){console.log(error.message)}}

@@ -1,0 +1,1 @@
+(function(){var original=console.log;Object.defineProperty(console,"log",{configurable:true,get:function(){record("get log");return function(){record("receiver "+(this===console));return original.apply(this,arguments)}}})})();

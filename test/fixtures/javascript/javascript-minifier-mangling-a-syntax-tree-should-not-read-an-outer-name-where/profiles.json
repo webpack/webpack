@@ -1,0 +1,846 @@
+[
+	{
+		"name": "plain",
+		"goal": "script",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "script",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": false,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "script",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "script",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "module",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "module",
+		"hint": true,
+		"mangle": false,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "add",
+		"goal": "module",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "script",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "script",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "module",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "module",
+		"hint": true,
+		"mangle": false,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "chain",
+		"goal": "module",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "script",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "script",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "module",
+		"hint": false,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "module",
+		"hint": true,
+		"mangle": false,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "empty-helper",
+		"goal": "module",
+		"hint": null,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "capture",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "eval",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "default",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "default-tdz",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "helper-effect",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "written",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "arguments",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "getter",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "finally",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "reflection",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "callback",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "held-arrow",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "eight-sibling",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "eight-sibling",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "eight-sibling",
+		"goal": "script",
+		"hint": false,
+		"mangle": false,
+		"extra": {},
+		"unchanged": true,
+		"label": "unmangled eight-parameter diagnostic",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "eight-sibling",
+		"goal": "module",
+		"hint": false,
+		"mangle": false,
+		"extra": {},
+		"unchanged": true,
+		"label": "unmangled eight-parameter diagnostic",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "exported",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "caught-native-module",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "caught-native-script",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "default",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "comments",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"label": "format.comments:all",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "comments",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"label": "format.comments:all",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "comments",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"format": {
+				"comments": false
+			}
+		},
+		"unchanged": false,
+		"label": "format.comments:False",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "ordinary-comments",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"label": "format.comments:all",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "ordinary-comments",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"format": {
+				"comments": false
+			}
+		},
+		"unchanged": false,
+		"label": "format.comments:False",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": false
+		},
+		"unchanged": true,
+		"label": "{\"compress\":false}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"defaults": false
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"defaults\":false}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"evaluate": false
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"evaluate\":false}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"reduce_vars": false
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"reduce_vars\":false}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"unused": false
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"unused\":false}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"inline": false
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"inline\":false}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"sideEffects": false
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"sideEffects\":false}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"expression": true
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"expression\":true}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"keepFnames": true
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"keepFnames\":true}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"global_defs": {
+					"DEFINED_VALUE": 1
+				}
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"global_defs\":{\"DEFINED_VALUE\":1}}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"pure_funcs": [
+					"neverCalled"
+				]
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"pure_funcs\":[\"neverCalled\"]}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"unsafe": true
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"unsafe\":true}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"compress": {
+				"topRetain": [
+					"k"
+				]
+			}
+		},
+		"unchanged": true,
+		"label": "{\"compress\":{\"topRetain\":[\"k\"]}}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js",
+		"unchangedPhases": [
+			"first",
+			"plain",
+			"renamed",
+			"renamePlain"
+		],
+		"contract": "Literal source name k is retained for the source/first round; the generated name t is not addressed by that option on reread."
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {
+			"mode": "beautify"
+		},
+		"unchanged": true,
+		"label": "{\"mode\":\"beautify\"}",
+		"prefix": "setup.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "strict-script",
+		"goal": "script",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": true,
+		"label": "strict Script remains unsupported",
+		"prefix": "setup-strict.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "setup-readonly.js",
+		"prefix": "setup-readonly.js",
+		"invoke": "invoke.js"
+	},
+	{
+		"name": "plain",
+		"goal": "module",
+		"hint": true,
+		"mangle": true,
+		"extra": {},
+		"unchanged": false,
+		"label": "setup-setter.js",
+		"prefix": "setup-setter.js",
+		"invoke": "invoke.js"
+	}
+]

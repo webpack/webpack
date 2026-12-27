@@ -86,5 +86,23 @@
     "check": {
       "fixture": "reuse"
     }
+  },
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "compress": {},
+    "mangle": true,
+    "check": {
+      "fixture": "actualReferences"
+    }
+  },
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "compress": {},
+    "mangle": true,
+    "check": {
+      "fixture": "adjacentMotion"
+    }
   }
 ]

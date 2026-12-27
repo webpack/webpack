@@ -64,3 +64,15 @@ var truthy = (value) => Boolean(value),
 console.log(truthy(0), truthy("a"), object());
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"variableScalars"}}: code
+
+```
+console.log(!1,!0,!0);
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"variableScalars"}}: check
+
+```
+{"profiles":116,"actualScript":58,"actualModule":58,"recovered":true}
+```

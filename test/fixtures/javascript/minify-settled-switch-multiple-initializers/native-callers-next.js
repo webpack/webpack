@@ -1,0 +1,1 @@
+for(let value of[2,1n,Symbol("native"),{valueOf:function(){return console.log("valueOf"),1n}}])try{console.log(value*1)}catch(error){console.log(error.name,error.message)}!function(){try{console.log(1n*1)}catch(error){console.log(error.name,error.message)}}(),console.log("after");

@@ -861,3 +861,3075 @@ describe("JavaScript beautify layout load", () => {
 		expect(layoutLoaded("beautify")).toEqual({ printDoc: true, layout: true });
 	});
 });
+
+describe("module returned sequence values", () => {
+	const {
+		behaviorOf,
+		runsModules
+	} = require("../helpers/syntaxInvariants/javascript");
+	const {
+		TraceMap,
+		originalPositionFor
+	} = require("@jridgewell/trace-mapping");
+	const { SourceProcessor, compressionPlugin, manglePlugin } =
+		javascript.syntax;
+	const folder = "minify-module-returned-sequence-guards";
+	/** @param {string} name @returns {string} its source */
+	const input = (name) =>
+		fs.readFileSync(
+			path.join(__dirname, "../fixtures/javascript", folder, name),
+			"utf8"
+		);
+	const moduleOptions = {
+		sourceType: /** @type {const} */ ("module"),
+		compress: {},
+		mangle: true
+	};
+	it.each([
+		"minify-moved-function-returned-sequence",
+		"one-pass-parameter-set-to-a-sequence"
+	])("finishes the returned sequence in %s", (name) => {
+		for (const module of [false, true, undefined]) {
+			const options = {
+				...moduleOptions,
+				...(module === undefined ? {} : { module })
+			};
+			const first = minify(js(name), options);
+			expect(minify(first, { ...options, mangle: false })).toBe(first);
+		}
+	});
+	it("keeps the existing sequence route in both goals", () => {
+		for (const module of [false, true, undefined]) {
+			const options = {
+				...(module === undefined ? {} : { module }),
+				compress: {},
+				mangle: false
+			};
+			expect(
+				minify(input("index.js"), { ...options, sourceType: "module" })
+			).toBe('console.log((console.log("step"),3));');
+			expect(
+				minify(input("index.js"), { ...options, sourceType: "script" })
+			).toBe('console.log((console.log("step"),3));');
+		}
+	});
+	it("retains legacy caller frames in script-like goals", () => {
+		/** @type {Record<string, Record<string, string>>} */
+		const expected = JSON.parse(input("skipped-goals.json"));
+		for (const sourceType of /** @type {const} */ ([
+			"script",
+			"commonjs",
+			"event-handler"
+		])) {
+			for (const module of [false, true, undefined]) {
+				const first = minify(input("script-caller.js"), {
+					sourceType,
+					...(module === undefined ? {} : { module }),
+					compress: {},
+					mangle: false
+				});
+				expect(first).toBe(expected[sourceType][String(module)]);
+				if (sourceType === "script") expect(runProgram(first)).toBe("false\n3");
+			}
+		}
+		for (const module of [false, true, undefined]) {
+			const first = minify(input("strict-script.js"), {
+				sourceType: "script",
+				...(module === undefined ? {} : { module }),
+				compress: {},
+				mangle: false
+			});
+			expect(first).toBe(expected.strict[String(module)]);
+		}
+	});
+	const moduleTest = runsModules() ? it : it.skip;
+	moduleTest("keeps strict caller opacity and the retained frame", () => {
+		for (const name of ["module-caller.js", "self-frame.js"]) {
+			const source = input(name);
+			const before = behaviorOf(source, true).transcript;
+			expect(typeof before).toBe("string");
+			for (const module of [false, true, undefined]) {
+				const options = {
+					...moduleOptions,
+					mangle: false,
+					...(module === undefined ? {} : { module })
+				};
+				const first = minify(source, options);
+				expect(behaviorOf(first, true).transcript).toBe(before);
+				expect(behaviorOf(minify(first, options), true).transcript).toBe(
+					before
+				);
+			}
+		}
+	});
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" ? moduleTest : it;
+		check(
+			`preserves sequence effects and native messages in ${sourceType}`,
+			() => {
+				for (const name of ["native.js", "effects.js", "frames.js"]) {
+					const source = input(name);
+					const invoke = name === "native.js" ? input("native-invoke.js") : "";
+					const options = {
+						...moduleOptions,
+						sourceType,
+						module: sourceType !== "module"
+					};
+					const before = behaviorOf(
+						source + "\n" + invoke,
+						sourceType === "module"
+					).transcript;
+					expect(typeof before).toBe("string");
+					const first = minify(source, options);
+					for (const printed of [
+						first,
+						minify(first, { ...options, mangle: false }),
+						minify(first, { ...options, compress: false })
+					]) {
+						expect(
+							behaviorOf(printed + "\n" + invoke, sourceType === "module")
+								.transcript
+						).toBe(before);
+					}
+				}
+			}
+		);
+	}
+	it("leaves the deep scalar-publication negative unchanged", () => {
+		/** @type {Record<string, string>} */
+		const expected = JSON.parse(input("deep-control.json"));
+		for (const sourceType of /** @type {const} */ (["script", "module"])) {
+			expect(
+				minify(input("deep.js"), { sourceType, compress: {}, mangle: false })
+			).toBe(expected[sourceType]);
+		}
+	});
+	it("retains comments and the mapping following the sequence", () => {
+		const source = input("comments.js");
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		const options = {
+			...moduleOptions,
+			mode: /** @type {const} */ ("minify"),
+			format: { comments: /** @type {const} */ ("all") }
+		};
+		const mapped = processor.process(source, {
+			...options,
+			source: "input.js",
+			content: source
+		});
+		expect(mapped.code).toBe(processor.process(source, options).code);
+		expect(mapped.code).toContain("/*! kept */");
+		const column = mapped.code.indexOf('"after"');
+		const generated = mapped.code.slice(0, column).split("\n");
+		const original = source.slice(0, source.indexOf('"after"')).split("\n");
+		expect(
+			originalPositionFor(new TraceMap(mapped.map), {
+				line: generated.length,
+				column: generated[generated.length - 1].length
+			})
+		).toMatchObject({
+			line: original.length,
+			column: original[original.length - 1].length
+		});
+	});
+	it("uses each reused processor's current goal after a failure", () => {
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		const options = { ...moduleOptions, mode: /** @type {const} */ ("minify") };
+		processor.process(input("index.js"), options);
+		expect(() =>
+			processor.process(input("frames.js"), {
+				...options,
+				mangle: {
+					nthIdentifier: {
+						get() {
+							throw new Error("planned failure");
+						}
+					}
+				}
+			})
+		).toThrow("planned failure");
+		const source = input("script-caller.js");
+		const script = {
+			...options,
+			sourceType: /** @type {const} */ ("script"),
+			mangle: false
+		};
+		const first = processor.process(source, script).code;
+		expect(first).toBe(
+			new SourceProcessor()
+				.use(compressionPlugin)
+				.use(manglePlugin)
+				.process(source, script).code
+		);
+		expect(runProgram(first)).toBe("false\n3");
+		const moduleSource = js("minify-moved-function-returned-sequence");
+		expect(processor.process(moduleSource, options).code).toBe(
+			new SourceProcessor()
+				.use(compressionPlugin)
+				.use(manglePlugin)
+				.process(moduleSource, options).code
+		);
+	});
+});
+
+describe("joined call return sequences", () => {
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	(runsModules() ? it : it.skip)(
+		"should consume a completed module body before its call is printed",
+		() => {
+			const source = js("f-inline-call-8");
+			const temporary = fs.mkdtempSync(
+				path.join(require("os").tmpdir(), "webpack-joined-sequence-")
+			);
+			/** @type {Map<string, string>} */
+			const printed = new Map();
+			/** @param {string} text a module @returns {string} its native execution */
+			const execute = (text) => {
+				const found = printed.get(text);
+				if (found !== undefined) return found;
+				const file = path.join(temporary, `${printed.size}.mjs`);
+				fs.writeFileSync(file, text);
+				const result = execFileSync(
+					process.execPath,
+					[
+						path.join(
+							__dirname,
+							"../fixtures/javascript/f-inline-call-8/native.cjs"
+						),
+						file
+					],
+					{ encoding: "utf8", timeout: 5000 }
+				).trim();
+				printed.set(text, result);
+				return result;
+			};
+			const expected = JSON.stringify({
+				values: [
+					"undefined",
+					"undefined",
+					"11",
+					"undefined",
+					"undefined",
+					"undefined",
+					"11",
+					"undefined"
+				],
+				trace: "g1|x|q|r|x|q|x|q|r|q|r|x|r|x|x|r|r|x"
+			});
+			try {
+				expect(execute(source)).toBe(expected);
+				for (const module of [undefined, false, true]) {
+					for (const mangle of [false, true]) {
+						const options = {
+							sourceType: /** @type {const} */ ("module"),
+							module,
+							compress: {},
+							mangle
+						};
+						const first = minify(source, options);
+						expect(first).not.toMatch(/return function\(\)\{return[^}]*\}\(\)/);
+						expect(minify(first, { ...options, mangle: false })).toBe(first);
+						expect(
+							minify(first, { ...options, compress: false, mangle: false })
+						).toBe(first);
+						expect(execute(first)).toBe(expected);
+					}
+				}
+			} finally {
+				for (const file of fs.readdirSync(temporary)) {
+					fs.unlinkSync(path.join(temporary, file));
+				}
+				fs.rmdirSync(temporary);
+			}
+		}
+	);
+
+	it("should keep the script call frame independently of module hints", () => {
+		const source = js("minify-dropped-object-arrow-sequence");
+		expect(runProgram(source)).toBe("3\n3");
+		for (const module of [undefined, false, true]) {
+			for (const mangle of [false, true]) {
+				const first = minify(source, {
+					sourceType: "script",
+					module,
+					compress: {},
+					mangle
+				});
+				expect(first).toMatch(/function\(\)\{return console.log\(3\),3\}\(\)/);
+				expect(runProgram(first)).toBe("3\n3");
+			}
+		}
+	});
+
+	it("should map a joined scalar call to its retained property read", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("minify-dropped-object-arrow-sequence");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: false,
+			compress: {},
+			mangle: false
+		};
+		const first = minify(source, options);
+		expect(first).toBe("console.log((console.log(3),3));");
+		expect(minify(first, options)).toBe(first);
+		expect(runProgram(first)).toBe("3\n3");
+		const mapped = new JavascriptMinifier().process(source, {
+			...options,
+			mode: "minify",
+			source: "scalar.js",
+			content: source
+		});
+		expect(mapped.code).toBe(first);
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		const at = first.indexOf("3");
+		const original = source.indexOf("point.x");
+		const before = source.slice(0, original);
+		expect(originalPositionFor(map, { line: 1, column: at })).toEqual({
+			source: "scalar.js",
+			line: before.split("\n").length,
+			column: original - before.lastIndexOf("\n") - 1,
+			name: null
+		});
+	});
+});
+
+describe("native bounds across sequences", () => {
+	const {
+		behaviorOf,
+		runsModules
+	} = require("../helpers/syntaxInvariants/javascript");
+	const {
+		TraceMap,
+		originalPositionFor
+	} = require("@jridgewell/trace-mapping");
+	const { SourceProcessor, compressionPlugin, manglePlugin } =
+		javascript.syntax;
+	/** @param {string} name @returns {string} its source */
+	const input = (name) =>
+		fs.readFileSync(
+			path.join(
+				__dirname,
+				"../fixtures/javascript/minify-sequence-number-bounds-guards",
+				name
+			),
+			"utf8"
+		);
+	const options = {
+		sourceType: /** @type {const} */ ("module"),
+		compress: {},
+		mangle: true
+	};
+	it.each([
+		"minify-paired-number-bounds",
+		"minify-paired-number-bounds-guards"
+	])("keeps the paired spelling after joining %s", (name) => {
+		const first = minify(js(name), options);
+		expect(minify(first, { ...options, mangle: false })).toBe(first);
+	});
+	const moduleTest = runsModules() ? it : it.skip;
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" ? moduleTest : it;
+		check(`retains joined sequence bounds in ${sourceType}`, () => {
+			const source = input("index.js");
+			for (const module of [false, true, undefined]) {
+				const selected = {
+					...options,
+					sourceType,
+					...(module === undefined ? {} : { module })
+				};
+				const first = minify(source, selected);
+				expect(first).toContain(
+					"console.log(Number.MAX_VALUE),console.log(Number.MIN_VALUE)"
+				);
+				expect(minify(first, { ...selected, mangle: false })).toBe(first);
+				const before = behaviorOf(source, sourceType === "module").transcript;
+				expect(typeof before).toBe("string");
+				expect(before).toContain("after");
+				expect(behaviorOf(first, sourceType === "module").transcript).toBe(
+					before
+				);
+			}
+		});
+		check(
+			`preserves native values, callee effects and local guards in ${sourceType}`,
+			() => {
+				for (const name of ["bounds.js", "local-shadow.js"]) {
+					const source = input(name);
+					const prefix = name === "bounds.js" ? input("invoke-prefix.js") : "";
+					const selected = {
+						...options,
+						sourceType,
+						module: sourceType !== "module"
+					};
+					const before = behaviorOf(
+						prefix + source,
+						sourceType === "module"
+					).transcript;
+					expect(typeof before).toBe("string");
+					if (name === "bounds.js") {
+						expect(before).toContain("get log");
+						expect(before).toContain("RangeError");
+					} else expect(before).toContain("local");
+					const first = minify(source, selected);
+					for (const printed of [
+						first,
+						minify(first, { ...selected, mangle: false }),
+						minify(first, { ...selected, compress: false })
+					]) {
+						expect(
+							behaviorOf(prefix + printed, sourceType === "module").transcript
+						).toBe(before);
+					}
+				}
+			}
+		);
+	}
+	it("preserves the original global definitions and pure call gates", () => {
+		/** @type {{ compress: JavascriptProcessOptions["compress"], goal: "script" | "module", code: string }[]} */
+		const expected = JSON.parse(input("option-control.json"));
+		const source = input("option-source.js");
+		for (const row of expected)
+			expect(
+				minify(source, {
+					...options,
+					sourceType: row.goal,
+					module: row.goal !== "module",
+					compress: row.compress
+				})
+			).toBe(row.code);
+	});
+	it("keeps comments and mapping positions after the bounds", () => {
+		const source = input("comments.js");
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		const selected = {
+			...options,
+			mode: /** @type {const} */ ("minify"),
+			format: { comments: /** @type {const} */ ("all") }
+		};
+		const mapped = processor.process(source, {
+			...selected,
+			source: "input.js",
+			content: source
+		});
+		expect(mapped.code).toBe(processor.process(source, selected).code);
+		expect(mapped.code).toContain("/*! kept bound */");
+		const generated = mapped.code
+			.slice(0, mapped.code.indexOf('"after"'))
+			.split("\n");
+		const original = source.slice(0, source.indexOf('"after"')).split("\n");
+		expect(
+			originalPositionFor(new TraceMap(mapped.map), {
+				line: generated.length,
+				column: generated[generated.length - 1].length
+			})
+		).toMatchObject({
+			line: original.length,
+			column: original[original.length - 1].length
+		});
+	});
+	it("forgets paired node identities on reuse and after failure", () => {
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		const selected = { ...options, mode: /** @type {const} */ ("minify") };
+		for (const fail of [false, true]) {
+			processor.process(input("index.js"), selected);
+			if (fail)
+				expect(() =>
+					processor.process(input("local-shadow.js"), {
+						...selected,
+						mangle: {
+							nthIdentifier: {
+								get() {
+									throw new Error("planned failure");
+								}
+							}
+						}
+					})
+				).toThrow("planned failure");
+			const source = input("reversed.js");
+			const actual = processor.process(source, selected).code;
+			expect(actual).toContain("5e-324");
+			expect(actual).toBe(
+				new SourceProcessor()
+					.use(compressionPlugin)
+					.use(manglePlugin)
+					.process(source, selected).code
+			);
+		}
+	});
+});
+describe("obsolete writes before final declaration removal", () => {
+	const { SourceProcessor, compressionPlugin, manglePlugin } =
+		javascript.syntax;
+	const {
+		TraceMap,
+		originalPositionFor
+	} = require("@jridgewell/trace-mapping");
+	const source = () => js("one-pass-picked-value-beside-accessor");
+	const options = {
+		sourceType: /** @type {const} */ ("module"),
+		compress: {},
+		mangle: false
+	};
+	it("finishes the accessor value after its only writes disappear", () => {
+		for (const module of [false, true])
+			for (const mangle of [false, true]) {
+				const selected = { ...options, module, mangle };
+				const first = minify(source(), selected);
+				expect(first).not.toContain("=null");
+				expect(minify(first, { ...selected, mangle: false })).toBe(first);
+			}
+	});
+	it("keeps declarations when unused removal is disabled", () => {
+		expect(
+			minify(source(), { ...options, compress: { unused: false } })
+		).toContain("=null");
+	});
+	it("maps the final call after removing the obsolete binding", () => {
+		const input = source();
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		const selected = { ...options, mode: /** @type {const} */ ("minify") };
+		const mapped = processor.process(input, {
+			...selected,
+			source: "input.js",
+			content: input
+		});
+		expect(mapped.code).toBe(processor.process(input, selected).code);
+		const generated = mapped.code
+			.slice(0, mapped.code.lastIndexOf("console.log"))
+			.split("\n");
+		const original = input
+			.slice(0, input.lastIndexOf("console.log"))
+			.split("\n");
+		expect(
+			originalPositionFor(new TraceMap(mapped.map), {
+				line: generated.length,
+				column: generated[generated.length - 1].length
+			})
+		).toMatchObject({
+			source: "input.js",
+			line: original.length,
+			column: original[original.length - 1].length
+		});
+	});
+});
+
+describe("joined unread call effects", () => {
+	const {
+		behaviorOf,
+		runsModules
+	} = require("../helpers/syntaxInvariants/javascript");
+	it("finishes the call after its switch disappears", () => {
+		const source = js(`${TREE}compress-in-the-one-pass-546`);
+		for (const module of [false, true, undefined]) {
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					module,
+					compress: {},
+					mangle
+				};
+				const first = minify(source, options);
+				expect(minify(first, { ...options, mangle: false })).toBe(first);
+				expect(
+					minify(first, { ...options, compress: false, mangle: false })
+				).toBe(first);
+			}
+		}
+	});
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !runsModules() ? it.skip : it;
+		check(`preserves unread call effects in ${sourceType}`, () => {
+			const source = js("one-pass-unread-part-void");
+			const before = behaviorOf(source, sourceType === "module").transcript;
+			expect(before).toBe("typeof void 2\nvoid 3\nafter 5\nproperty 6\n6");
+			for (const module of [false, true]) {
+				for (const mangle of [false, true]) {
+					const options = { sourceType, module, compress: {}, mangle };
+					const first = minify(source, options);
+					for (const code of [
+						first,
+						minify(first, { ...options, mangle: false }),
+						minify(first, { ...options, compress: false })
+					]) {
+						expect(behaviorOf(code, sourceType === "module").transcript).toBe(
+							before
+						);
+					}
+				}
+			}
+		});
+	}
+});
+
+describe("opaque Program primitive calls", () => {
+	const { SourceProcessor, compressionPlugin, manglePlugin } =
+		javascript.syntax;
+	const {
+		originalPositionFor,
+		TraceMap
+	} = require("@jridgewell/trace-mapping");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	/** @param {string} name an input @returns {string} the fixture text */
+	const input = (name) =>
+		fs.readFileSync(
+			path.join(
+				__dirname,
+				"../fixtures/javascript/minify-opaque-program-primitive-guards",
+				name
+			),
+			"utf8"
+		);
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		(sourceType === "script" || runsModules() ? it : it.skip)(
+			`keeps primitive arguments and receiver effects in actual ${sourceType}`,
+			() => {
+				const temporary = fs.mkdtempSync(
+					path.join(require("os").tmpdir(), "webpack-opaque-program-")
+				);
+				/** @type {Map<string, string>} */
+				const executions = new Map();
+				/** @param {string} code a program @returns {string} its native output */
+				const execute = (code) => {
+					const found = executions.get(code);
+					if (found !== undefined) return found;
+					const file = path.join(
+						temporary,
+						`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+					);
+					fs.writeFileSync(file, code);
+					const printed = execFileSync(
+						process.execPath,
+						[
+							path.join(
+								__dirname,
+								"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+							),
+							file,
+							sourceType
+						],
+						{ encoding: "utf8", timeout: 5000 }
+					).trim();
+					executions.set(code, printed);
+					return printed;
+				};
+				try {
+					for (const [name, expected] of [
+						["index.js", "2 pq true null Infinity -0\nafter"],
+						[
+							"effects.js",
+							"2 get,receiver\n3\n3\n3\n3\n2\n3\n4\nNaN\nextra\n3\nafter"
+						],
+						["comments.js", "2\n2\n2\n2\nafter"]
+					]) {
+						const source = input(name);
+						expect(execute(source)).toBe(expected);
+						for (const module of [false, true]) {
+							const options = {
+								sourceType,
+								module,
+								compress: {},
+								mangle: false,
+								format: { comments: /** @type {const} */ ("all") }
+							};
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							expect(execute(first)).toBe(expected);
+							expect(execute(next)).toBe(expected);
+							expect(minify(first, { ...options, compress: false })).toBe(
+								first
+							);
+							if (sourceType === "module" && name === "index.js") {
+								expect(first).toBe(
+									'console.log(2,"pq",!0,null,1/0,-0),console.log("after");'
+								);
+								expect(next).toBe(first);
+							}
+							if (name === "comments.js")
+								for (const comment of [
+									"function",
+									"return",
+									"argument",
+									"call"
+								])
+									expect(first).toContain(`/*! ${comment} */`);
+						}
+					}
+				} finally {
+					for (const file of fs.readdirSync(temporary))
+						fs.unlinkSync(path.join(temporary, file));
+					fs.rmdirSync(temporary);
+				}
+			}
+		);
+	}
+	it("maps the retained statement after primitive results", () => {
+		const source = input("index.js");
+		const processor = new SourceProcessor()
+			.use(compressionPlugin)
+			.use(manglePlugin);
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: false
+		};
+		const mapped = processor.process(source, {
+			...options,
+			source: "input.js",
+			content: source
+		});
+		expect(mapped.code).toBe(processor.process(source, options).code);
+		if (!mapped.map) throw new Error("Missing source map");
+		const generated = mapped.code
+			.slice(0, mapped.code.indexOf('"after"'))
+			.split("\n");
+		const original = source.slice(0, source.indexOf('"after"')).split("\n");
+		expect(
+			originalPositionFor(new TraceMap(mapped.map), {
+				line: generated.length,
+				column: generated[generated.length - 1].length
+			})
+		).toMatchObject({
+			line: original.length,
+			column: original[original.length - 1].length
+		});
+	});
+});
+
+describe("Program-owned terminal literal reads", () => {
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`should select only a Program argument in ${sourceType}`, () => {
+			const source = js("one-pass-literal-reads-as-nodes");
+			const temporary = fs.mkdtempSync(
+				path.join(require("os").tmpdir(), "webpack-terminal-literal-")
+			);
+			/** @type {Map<string, string>} */
+			const executions = new Map();
+			/** @param {string} text a fixture's source or output @returns {string} its native execution */
+			const execute = (text) => {
+				const found = executions.get(text);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+				);
+				fs.writeFileSync(file, text);
+				const result = execFileSync(
+					process.execPath,
+					[
+						path.join(
+							__dirname,
+							"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+						),
+						file,
+						sourceType
+					],
+					{ encoding: "utf8", timeout: 5000 }
+				).trim();
+				executions.set(text, result);
+				return result;
+			};
+			try {
+				const expected = [
+					"1",
+					"undefined undefined",
+					'boolean {"spacing":{"type":"boolean","value":true}}',
+					"6",
+					"8",
+					"function 2 3",
+					"function true -9007199254740991",
+					"ReferenceError",
+					"1,2,3,5,7"
+				].join("\n");
+				expect(execute(source)).toBe(expected);
+				for (const module of [undefined, false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const first = minify(source, options);
+						if (sourceType === "module") {
+							expect(first).toContain("console.log(6)");
+							expect(minify(first, { ...options, mangle: false })).toBe(first);
+						} else {
+							expect(first).toContain(".quote.value");
+						}
+						expect(
+							minify(first, { ...options, compress: false, mangle: false })
+						).toBe(first);
+						expect(execute(first)).toBe(expected);
+						expect(execute(minify(first, { ...options, mangle: false }))).toBe(
+							expected
+						);
+					}
+				}
+				const guarded = js("minify-returned-object-call-reads-exposed");
+				const guardedExpected = execute(guarded);
+				expect(guardedExpected).toBe(
+					[
+						"external-change",
+						"external-replacement",
+						"external-callee-get",
+						"external-call",
+						"external-value-get",
+						"219"
+					].join("\n")
+				);
+				const first = minify(guarded, {
+					sourceType,
+					compress: {},
+					mangle: true
+				});
+				expect(execute(first)).toBe(guardedExpected);
+			} finally {
+				for (const file of fs.readdirSync(temporary)) {
+					fs.unlinkSync(path.join(temporary, file));
+				}
+				fs.rmdirSync(temporary);
+			}
+		});
+	}
+
+	it("should map the selected scalar to its owned literal", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("one-pass-literal-reads-as-nodes");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: false
+		};
+		const first = minify(source, options);
+		const at = first.indexOf("console.log(6)") + "console.log(".length;
+		expect(first).toContain("console.log(6)");
+		const mapped = new JavascriptMinifier().process(source, {
+			...options,
+			mode: "minify",
+			source: "nested-literal.js",
+			content: source
+		});
+		expect(mapped.code).toBe(first);
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		const original = source.indexOf("value: 6") + "value: ".length;
+		const before = source.slice(0, original);
+		expect(originalPositionFor(map, { line: 1, column: at })).toEqual({
+			source: "nested-literal.js",
+			line: before.split("\n").length,
+			column: original - before.lastIndexOf("\n") - 1,
+			name: null
+		});
+	});
+});
+
+describe("class motion with literal string keys", () => {
+	const name =
+		"javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-14";
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(
+			`keeps its initializer and caught-error boundaries in ${sourceType}`,
+			() => {
+				const temporary = fs.mkdtempSync(
+					path.join(require("os").tmpdir(), "webpack-class-key-")
+				);
+				/** @type {Map<string, string>} */
+				const executions = new Map();
+				/** @param {string} source an owned fixture or print @returns {string} its native console output */
+				const execute = (source) => {
+					const known = executions.get(source);
+					if (known !== undefined) return known;
+					const input = path.join(temporary, `${executions.size}.mjs`);
+					fs.writeFileSync(input, source);
+					const output = execFileSync(
+						process.execPath,
+						[
+							path.join(
+								__dirname,
+								"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+							),
+							input,
+							sourceType
+						],
+						{ encoding: "utf8", timeout: 5000 }
+					);
+					executions.set(source, output);
+					return output;
+				};
+				try {
+					const source = js(name);
+					expect(execute(source)).toBe("1 2\n");
+					for (const module of [undefined, false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							if (sourceType === "module") {
+								expect(minify(first, { ...options, mangle: false })).toBe(
+									first
+								);
+							}
+							expect(execute(first)).toBe("1 2\n");
+						}
+					}
+					for (const file of ["caught.js", "computed-effects.js"]) {
+						const source = fs.readFileSync(
+							path.join(__dirname, "../fixtures/javascript", name, file),
+							"utf8"
+						);
+						const expected = execute(source);
+						expect(expected.length).toBeGreaterThan(0);
+						const first = minify(source, {
+							sourceType,
+							compress: {},
+							mangle: false
+						});
+						expect(first).toContain("class Thing");
+						expect(execute(first)).toBe(expected);
+					}
+					for (const compress of [
+						{ unused: false },
+						{ keepClassnames: true }
+					]) {
+						const first = minify(source, {
+							sourceType,
+							compress,
+							mangle: false
+						});
+						expect(first).toContain("class A");
+						expect(execute(first)).toBe("1 2\n");
+					}
+				} finally {
+					for (const file of fs.readdirSync(temporary))
+						fs.unlinkSync(path.join(temporary, file));
+					fs.rmdirSync(temporary);
+				}
+			}
+		);
+	}
+	it("maps the moved method literal to its original class", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const result = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			compress: {},
+			mangle: false,
+			source: "class-key.js",
+			content: source
+		});
+		expect(result.code).toContain("new class");
+		const position = result.code.indexOf("return 1") + "return ".length;
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				result.map
+			)
+		);
+		expect(originalPositionFor(map, { line: 1, column: position })).toEqual({
+			source: "class-key.js",
+			line: 1,
+			column: source.indexOf("return 1") + "return ".length,
+			name: null
+		});
+	});
+});
+
+describe("late fresh literal stores", () => {
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`should keep only the fresh store's effects in ${sourceType}`, () => {
+			const source = js("minify-late-fresh-store-guards");
+			const temporary = fs.mkdtempSync(
+				path.join(require("os").tmpdir(), "webpack-fresh-store-")
+			);
+			/** @type {Map<string, string>} */
+			const executions = new Map();
+			/** @param {string} text a fixture's source or output @returns {string} its native execution */
+			const execute = (text) => {
+				const found = executions.get(text);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+				);
+				fs.writeFileSync(file, text);
+				const result = execFileSync(
+					process.execPath,
+					[
+						path.join(
+							__dirname,
+							"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+						),
+						file,
+						sourceType
+					],
+					{ encoding: "utf8", timeout: 5000 }
+				).trim();
+				executions.set(text, result);
+				return result;
+			};
+			try {
+				const expected = [
+					"object",
+					"array",
+					"function",
+					"regexp",
+					"moved",
+					"read 7",
+					"sequence 9",
+					"getter-rhs",
+					"done"
+				].join("\n");
+				expect(execute(source)).toBe(expected);
+				for (const module of [undefined, false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const first = minify(source, options);
+						for (const label of ["object", "array", "function", "regexp"]) {
+							expect(first).not.toContain(`discard=console.log("${label}")`);
+						}
+						expect(first).toContain(".keep=7");
+						expect(first).toContain(".discard=5");
+						expect(execute(first)).toBe(expected);
+						expect(minify(first, { ...options, mangle: false })).toBe(first);
+						expect(
+							minify(first, { ...options, compress: false, mangle: false })
+						).toBe(first);
+					}
+				}
+				const directory = path.join(
+					__dirname,
+					"../fixtures/javascript/minify-late-fresh-store-guards"
+				);
+				const guards = fs.readFileSync(
+					path.join(directory, "guards.js"),
+					"utf8"
+				);
+				const guarded = execute(guards);
+				expect(guarded).toContain("setter-rhs\nsetter undefined");
+				expect(guarded).toContain("proxy discard undefined");
+				expect(guarded).toContain("product error true TypeError");
+				expect(guarded).toContain("call error true TypeError");
+				expect(guarded).toContain("length error true RangeError");
+				expect(guarded).toContain("authored true TypeError authored message");
+				const first = minify(guards, {
+					sourceType,
+					compress: {},
+					mangle: true
+				});
+				expect(first).toContain(".length=-1");
+				expect(first).toContain(".name=");
+				expect(execute(first)).toBe(guarded);
+				expect(
+					execute(minify(first, { sourceType, compress: {}, mangle: false }))
+				).toBe(guarded);
+				const comments = fs.readFileSync(
+					path.join(directory, "comments.js"),
+					"utf8"
+				);
+				const kept = minify(comments, {
+					sourceType,
+					compress: {},
+					mangle: true,
+					format: { comments: "all" }
+				});
+				for (const notice of ["moved function", "value", "body"]) {
+					expect(kept).toContain(`/*! ${notice} */`);
+				}
+				expect(execute(kept)).toBe(execute(comments));
+				const disabled = minify(source, {
+					sourceType,
+					compress: { sideEffects: false },
+					mangle: true
+				});
+				for (const label of ["object", "array", "function", "regexp"]) {
+					expect(disabled).toContain(`discard=console.log("${label}")`);
+				}
+				expect(execute(disabled)).toBe(expected);
+			} finally {
+				for (const file of fs.readdirSync(temporary)) {
+					fs.unlinkSync(path.join(temporary, file));
+				}
+				fs.rmdirSync(temporary);
+			}
+		});
+	}
+
+	it("should map the retained right-hand value to its source", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("minify-late-fresh-store-guards");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: false
+		};
+		const first = minify(source, options);
+		const mapped = new JavascriptMinifier().process(source, {
+			...options,
+			mode: "minify",
+			source: "fresh-store.js",
+			content: source
+		});
+		expect(mapped.code).toBe(first);
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		const original = source.indexOf('"object"');
+		const before = source.slice(0, original);
+		expect(
+			originalPositionFor(map, { line: 1, column: first.indexOf('"object"') })
+		).toEqual({
+			source: "fresh-store.js",
+			line: before.split("\n").length,
+			column: original - before.lastIndexOf("\n") - 1,
+			name: null
+		});
+	});
+});
+describe("quoted callback ownership", () => {
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const check =
+		process.versions.bun !== undefined || runsModules() ? it : it.skip;
+	check("should preserve the existing callback quotation", () => {
+		const directory = path.join(
+			__dirname,
+			"../fixtures/javascript/minify-late-fresh-store-guards"
+		);
+		const source = fs.readFileSync(path.join(directory, "quoted.mjs"), "utf8");
+		const control = fs.readFileSync(
+			path.join(directory, "quoted-control.mjs"),
+			"utf8"
+		);
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-quoted-callback-")
+		);
+		/** @type {Map<string, string>} */
+		const executions = new Map();
+		/** @param {string} text a fixture's source or output @returns {string} its exercised native execution */
+		const execute = (text) => {
+			const found = executions.get(text);
+			if (found !== undefined) return found;
+			const file = path.join(temporary, `${executions.size}.mjs`);
+			fs.writeFileSync(file, text);
+			const result = execFileSync(
+				process.execPath,
+				[
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					"module",
+					"probe"
+				],
+				{ encoding: "utf8", timeout: 5000 }
+			);
+			executions.set(text, result);
+			return result;
+		};
+		try {
+			const expected = execute(control);
+			expect(expected).toContain('namespace ["probe"] function');
+			expect(expected).toContain("is not a function");
+			expect(expected).toContain("positive undefined");
+			const original = execute(source);
+			expect(original).toContain('namespace ["probe"] function');
+			expect(original).toContain("positive undefined");
+			expect(original).toBe(expected);
+			const options = {
+				sourceType: /** @type {const} */ ("module"),
+				compress: {},
+				mangle: false
+			};
+			const first = minify(source, options);
+			expect(execute(first)).toBe(expected);
+			expect(first).toBe(minify(control, { ...options, compress: false }));
+			expect(execute(minify(first, { ...options, compress: false }))).toBe(
+				expected
+			);
+		} finally {
+			for (const file of fs.readdirSync(temporary))
+				fs.unlinkSync(path.join(temporary, file));
+			fs.rmdirSync(temporary);
+		}
+	});
+});
+
+describe("final literal-callee signatures", () => {
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`should retain the ordinary arguments frame in ${sourceType}`, () => {
+			const source = js("minify-identity-returned-function-own-arguments");
+			const temporary = fs.mkdtempSync(
+				path.join(require("os").tmpdir(), "webpack-final-signature-")
+			);
+			/** @type {Map<string, string>} */
+			const executions = new Map();
+			/** @param {string} text a fixture's source or output @returns {string} its native execution */
+			const execute = (text) => {
+				const found = executions.get(text);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+				);
+				fs.writeFileSync(file, text);
+				const result = execFileSync(
+					process.execPath,
+					[
+						path.join(
+							__dirname,
+							"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+						),
+						file,
+						sourceType
+					],
+					{ encoding: "utf8", timeout: 5000 }
+				).trim();
+				executions.set(text, result);
+				return result;
+			};
+			try {
+				expect(execute(source)).toBe("3");
+				for (const module of [undefined, false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const first = minify(source, options);
+						if (sourceType === "module") {
+							expect(first).toBe(
+								"console.log(function(){return arguments[0]}(3));"
+							);
+						} else {
+							expect(first).toMatch(/function\([^)]/);
+						}
+						expect(execute(first)).toBe("3");
+						expect(minify(first, { ...options, mangle: false })).toBe(first);
+						expect(
+							minify(first, { ...options, compress: false, mangle: false })
+						).toBe(first);
+					}
+				}
+				const guarded = fs.readFileSync(
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-identity-returned-function-own-arguments/guards.js"
+					),
+					"utf8"
+				);
+				const expected = "generator 4\nnotice 5\nparameter 6\nasync 3";
+				expect(execute(guarded)).toBe(expected);
+				const first = minify(guarded, {
+					sourceType,
+					compress: {},
+					mangle: true
+				});
+				expect(first).toContain("async function");
+				expect(first).toContain("function*");
+				expect(first).toContain("/*! retained body */");
+				expect(first).toContain("/*! retained parameter */");
+				expect(execute(first)).toBe(expected);
+				expect(
+					execute(minify(first, { sourceType, compress: {}, mangle: false }))
+				).toBe(expected);
+				expect(
+					minify(first, { sourceType, compress: false, mangle: false })
+				).toBe(first);
+				const disabled = minify(source, {
+					sourceType,
+					compress: { unused: false },
+					mangle: true
+				});
+				expect(disabled).toMatch(/function\([^)]/);
+				expect(execute(disabled)).toBe("3");
+			} finally {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		});
+	}
+
+	it("should preserve the actual argument's source map", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("minify-identity-returned-function-own-arguments");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: false
+		};
+		const first = minify(source, options);
+		const mapped = new JavascriptMinifier().process(source, {
+			...options,
+			mode: "minify",
+			source: "arguments-frame.js",
+			content: source
+		});
+		expect(mapped.code).toBe(first);
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		const original = source.lastIndexOf("(3)") + 1;
+		const before = source.slice(0, original);
+		expect(
+			originalPositionFor(map, {
+				line: 1,
+				column: first.lastIndexOf("(3)") + 1
+			})
+		).toEqual({
+			source: "arguments-frame.js",
+			line: before.split("\n").length,
+			column: original - before.lastIndexOf("\n") - 1,
+			name: null
+		});
+	});
+});
+describe("quoted callback ownership", () => {
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const check =
+		process.versions.bun !== undefined || runsModules() ? it : it.skip;
+	check("should preserve the existing callback quotation", () => {
+		const directory = path.join(
+			__dirname,
+			"../fixtures/javascript/minify-identity-returned-function-own-arguments"
+		);
+		const source = fs.readFileSync(path.join(directory, "quoted.mjs"), "utf8");
+		const control = fs.readFileSync(
+			path.join(directory, "quoted-control.mjs"),
+			"utf8"
+		);
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-quoted-callback-")
+		);
+		/** @type {Map<string, string>} */
+		const executions = new Map();
+		/** @param {string} text a fixture's source or output @returns {string} its exercised native execution */
+		const execute = (text) => {
+			const found = executions.get(text);
+			if (found !== undefined) return found;
+			const file = path.join(temporary, `${executions.size}.mjs`);
+			fs.writeFileSync(file, text);
+			const result = execFileSync(
+				process.execPath,
+				[
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					"module",
+					"probe"
+				],
+				{ encoding: "utf8", timeout: 5000 }
+			);
+			executions.set(text, result);
+			return result;
+		};
+		try {
+			const expected = execute(control);
+			expect(expected).toContain('namespace ["probe"] function');
+			expect(expected).toContain("is not a function");
+			expect(expected).toContain("positive 7");
+			const original = execute(source);
+			expect(original).toContain('namespace ["probe"] function');
+			expect(original).toContain("positive 7");
+			// Identity collapse already changes the source quotation in the control.
+			const options = {
+				sourceType: /** @type {const} */ ("module"),
+				compress: {},
+				mangle: false
+			};
+			const first = minify(source, options);
+			expect(execute(first)).toBe(expected);
+			expect(first).toBe(minify(control, { ...options, compress: false }));
+			expect(execute(minify(first, { ...options, compress: false }))).toBe(
+				expected
+			);
+		} finally {
+			for (const file of fs.readdirSync(temporary))
+				fs.unlinkSync(path.join(temporary, file));
+			fs.rmdirSync(temporary);
+		}
+	});
+});
+
+describe("late primitive array factories", () => {
+	const name = "one-pass-undefined-names-keys";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual native goal
+	 * @returns {{ run: (text: string, report?: "probe", prefix?: string) => string, close: () => void }} isolated native execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-array-factory-")
+		);
+		/** @type {Map<string, string>} */
+		const outputs = new Map();
+		return {
+			run(text, report, prefix = "") {
+				const key = `${report || ""}\0${prefix}\0${text}`;
+				const found = outputs.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					outputs.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(file, prefix + "\n" + text);
+				const arguments_ = [
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					goal
+				];
+				if (report !== undefined) arguments_.push(report);
+				const output = execFileSync(process.execPath, arguments_, {
+					encoding: "utf8",
+					timeout: 5000
+				});
+				outputs.set(key, output);
+				return output;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(
+			`keeps fresh allocations and retained frames in ${sourceType}`,
+			() => {
+				const runner = native(sourceType);
+				try {
+					for (const source of [js(name), read("arrays.js")]) {
+						const expected = runner.run(source);
+						expect(expected).toContain("undefined");
+						for (const module of [false, true]) {
+							for (const mangle of [false, true]) {
+								const options = { sourceType, module, compress: {}, mangle };
+								const first = minify(source, options);
+								expect(runner.run(first)).toBe(expected);
+								expect(
+									runner.run(minify(first, { ...options, mangle: false }))
+								).toBe(expected);
+								if (sourceType === "module") {
+									expect(first).not.toContain("function");
+									expect(minify(first, { ...options, mangle: false })).toBe(
+										first
+									);
+								}
+								expect(
+									minify(first, { ...options, compress: false, mangle: false })
+								).toBe(first);
+							}
+						}
+					}
+					const setup = read("identity-setup.js");
+					const identity = read("identity.js");
+					const expected =
+						"first undefined true\nsecond undefined true\nidentities 2 true\n";
+					expect(runner.run(identity, undefined, setup)).toBe(expected);
+					const options = { sourceType, compress: {}, mangle: false };
+					const first = minify(identity, options);
+					expect(runner.run(first, undefined, setup)).toBe(expected);
+					expect(runner.run(minify(first, options), undefined, setup)).toBe(
+						expected
+					);
+					const guards = minify(read("guards.js"), options);
+					const reference = read(`guards-control-${sourceType}.js`).trim();
+					// Existing native diagnostic changes stay pinned to their old first.
+					expect(guards).toBe(reference);
+					expect(runner.run(guards)).toBe(runner.run(reference));
+					const asynchronous = read("async.js");
+					expect(runner.run(minify(asynchronous, options))).toBe(
+						runner.run(asynchronous)
+					);
+					const comments = minify(read("comments.js"), {
+						...options,
+						format: { comments: "all" }
+					});
+					for (const annotation of [
+						"call header",
+						"body",
+						"element",
+						"ordinary arrow"
+					])
+						expect(comments).toContain(annotation);
+					for (const compress of [{ inline: false }, { sideEffects: false }]) {
+						const disabled = minify(js(name), { ...options, compress });
+						expect(disabled).toContain("function");
+					}
+				} finally {
+					runner.close();
+				}
+			}
+		);
+	}
+	it("maps the new array element to the original enumeration", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = read("arrays.js");
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: false
+		};
+		const mapped = new JavascriptMinifier().process(source, {
+			...options,
+			source: "array-factory.js",
+			content: source
+		});
+		expect(mapped.code).toBe(minify(source, options));
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(
+			originalPositionFor(map, {
+				line: 1,
+				column: mapped.code.indexOf('["undefined"]') + 1
+			})
+		).toEqual({
+			source: "array-factory.js",
+			line: 1,
+			column: source.indexOf("Object.keys"),
+			name: null
+		});
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps the callback quotation in its old phase",
+		() => {
+			const runner = native("module");
+			try {
+				const source = read("quoted.mjs");
+				const reference = read("quoted-control.mjs").trim();
+				const referenceNext = read("quoted-next-control.mjs").trim();
+				const expected = runner.run(reference, "probe");
+				expect(expected).toContain('namespace ["probe"] function');
+				expect(expected).toContain("positive undefined");
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				const first = minify(source, options);
+				// The authored catch compares exact stdout, including Bun's quotation.
+				expect(runner.run(first, "probe")).toBe(expected);
+				expect(first).toBe(reference);
+				const next = minify(first, options);
+				expect(runner.run(next, "probe")).toBe(
+					runner.run(referenceNext, "probe")
+				);
+				expect(next).toBe(referenceNext);
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});
+
+describe("completed sole-break loops", () => {
+	const name =
+		"one-pass-minify-of-statement-sequences-should-drop-an-if-branch-that-is-a";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual native goal
+	 * @returns {{ run: (text: string, report?: "probe") => string, close: () => void }} isolated native execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-array-factory-")
+		);
+		/** @type {Map<string, string>} */
+		const outputs = new Map();
+		return {
+			run(text, report) {
+				const key = `${report || ""}\0${text}`;
+				const found = outputs.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					outputs.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(file, text);
+				const arguments_ = [
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					goal
+				];
+				if (report !== undefined) arguments_.push(report);
+				const output = execFileSync(process.execPath, arguments_, {
+					encoding: "utf8",
+					timeout: 5000
+				});
+				outputs.set(key, output);
+				return output;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`keeps loop work and scope in ${sourceType}`, () => {
+			const runner = native(sourceType);
+			try {
+				for (const [source, expected] of [
+					[js(name), "b\nc\n"],
+					[read("bare.js"), "before\nafter\nend\n"],
+					[read("prefix.js"), "b\nc\ndone\n"]
+				]) {
+					expect(runner.run(source)).toBe(expected);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							expect(runner.run(first)).toBe(expected);
+							expect(
+								runner.run(minify(first, { ...options, mangle: false }))
+							).toBe(expected);
+							if (sourceType === "module") {
+								expect(first).not.toContain("for(");
+								expect(minify(first, { ...options, mangle: false })).toBe(
+									first
+								);
+							}
+							expect(
+								minify(first, { ...options, compress: false, mangle: false })
+							).toBe(first);
+						}
+					}
+				}
+				const options = { sourceType, compress: {}, mangle: false };
+				for (const file of ["heads.js", "contexts.js"]) {
+					const source = read(file);
+					const expected = runner.run(source);
+					expect(expected.length).toBeGreaterThan(0);
+					if (file === "heads.js") expect(expected).toContain("head init,test");
+					else {
+						expect(expected).toContain(
+							`frame ${sourceType === "module" ? 1 : 2}`
+						);
+						expect(expected).toContain("tdz true ReferenceError");
+						expect(expected).toContain("message getter\nauthored loop message");
+					}
+					const first = minify(source, options);
+					expect(runner.run(first)).toBe(expected);
+					expect(runner.run(minify(first, options))).toBe(expected);
+				}
+				const comments = minify(read("comments.js"), {
+					...options,
+					format: { comments: "all" }
+				});
+				for (const annotation of ["retained loop", "ordinary loop"])
+					expect(comments).toContain(annotation);
+				expect(comments).toContain("for(");
+				expect(runner.run(comments)).toBe("comments done\n");
+				const directives = read("directives.js");
+				const expected = runner.run(directives);
+				for (const sequences of [false, true]) {
+					const first = minify(directives, {
+						...options,
+						compress: { sequences },
+						format: { comments: "all" }
+					});
+					expect(runner.run(first)).toBe(expected);
+				}
+				for (const compress of [
+					{ deadCode: false },
+					{ sideEffects: false },
+					{ expression: true }
+				]) {
+					const first = minify(read("bare.js"), { ...options, compress });
+					expect(first).toContain("for(");
+					expect(runner.run(first)).toBe("before\nafter\nend\n");
+				}
+				const asm = minify(read("asm.js"), options);
+				expect(asm).toContain("for(");
+				expect(runner.run(asm)).toBe("asm done\n");
+			} finally {
+				runner.close();
+			}
+		});
+	}
+	it("maps a statement after the dropped loop to its source", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = read("bare.js");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			compress: {},
+			mangle: false
+		};
+		const mapped = new JavascriptMinifier().process(source, {
+			...options,
+			mode: "minify",
+			source: "sole-break.js",
+			content: source
+		});
+		expect(mapped.code).toBe(minify(source, options));
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(
+			originalPositionFor(map, {
+				line: 1,
+				column: mapped.code.indexOf('"after"')
+			})
+		).toEqual({ source: "sole-break.js", line: 3, column: 12, name: null });
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps a callback's loop in its old phase",
+		() => {
+			const runner = native("module");
+			try {
+				const source = read("quoted.mjs");
+				const reference = read("quoted-control.mjs").trim();
+				const referenceNext = read("quoted-next-control.mjs").trim();
+				const expected = runner.run(reference, "probe");
+				expect(expected).toContain('namespace ["probe"] function');
+				expect(expected).toContain("positive undefined");
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				const first = minify(source, options);
+				// Bun's authored catch quotes the callback body exactly.
+				expect(runner.run(first, "probe")).toBe(expected);
+				expect(first).toBe(reference);
+				const next = minify(first, options);
+				expect(runner.run(next, "probe")).toBe(
+					runner.run(referenceNext, "probe")
+				);
+				expect(next).toBe(referenceNext);
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});
+
+describe("bare global declaration prefixes", () => {
+	const name = "minify-shared-bare-var-prefix";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	/** @param {string} source a script phase @returns {string} its global binding observations */
+	const observe = (source) => {
+		/** @type {string[]} */
+		const lines = [];
+		new vm.Script(`${source}\n${read("observe.js")}`).runInNewContext({
+			console: {
+				/** @param {(string | boolean)[]} values the observations @returns {void} */
+				log(...values) {
+					lines.push(values.join(" "));
+				}
+			}
+		});
+		return lines.join("\n");
+	};
+	it("keeps retained global spellings at both declaration joins", () => {
+		for (const source of [js(name), read("plain.js")]) {
+			const expected = observe(source);
+			const lines = expected.split("\n");
+			expect(lines.slice(0, 3).join("\n")).toBe(
+				"undefined undefined undefined\ntrue true false\ntrue true false"
+			);
+			expect(lines[3].split(",").sort()).toEqual(["foo", "foobar"]);
+			for (const module of [false, true]) {
+				for (const mangle of [false, true]) {
+					const options = {
+						sourceType: /** @type {const} */ ("script"),
+						module,
+						compress: {},
+						mangle
+					};
+					const first = minify(source, options);
+					expect(first).toBe("var foo;var foobar;");
+					expect(minify(first, { ...options, mangle: false })).toBe(first);
+					expect(
+						minify(first, { ...options, compress: false, mangle: false })
+					).toBe(first);
+					expect(observe(first)).toBe(expected);
+				}
+			}
+		}
+	});
+	it("leaves comment and global-renaming decisions with their owners", () => {
+		const source = read("plain.js");
+		/** @type {[JavascriptProcessOptions, string][]} */
+		const controls = [
+			[{ compress: { joinVars: false }, mangle: false }, "var foo;var foobar;"],
+			[{ compress: { defaults: false }, mangle: false }, "var foo;var foobar;"],
+			[
+				{ compress: { topRetain: ["foo", "foobar"] }, mangle: false },
+				"var foo;var foobar;"
+			],
+			[{ compress: { toplevel: true }, mangle: false }, ""],
+			[{ compress: { unused: false }, mangle: { toplevel: true } }, "var o,a;"],
+			[
+				{ compress: { unused: false }, mangle: { module: true } },
+				"var foo;var foobar;"
+			],
+			[{ format: { beautify: true }, mangle: false }, "var foo,foobar;"]
+		];
+		for (const [control, expected] of controls) {
+			const options = {
+				sourceType: /** @type {const} */ ("script"),
+				...control
+			};
+			const first = minify(source, options);
+			expect(first).toBe(expected);
+			expect(minify(first, { ...options, mangle: false })).toBe(first);
+		}
+		for (const format of /** @type {const} */ ([
+			{ comments: "all" },
+			{ comments: () => true }
+		])) {
+			for (const file of ["ordinary.js", "license.js"]) {
+				const first = minify(read(file), {
+					sourceType: "script",
+					compress: {},
+					mangle: false,
+					format
+				});
+				expect(first).toContain(
+					file === "ordinary.js" ? "// ordinary" : "/*! kept"
+				);
+				expect(observe(first)).toBe(observe(read(file)));
+			}
+		}
+	});
+	it("maps both retained declarations to the original names", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const mapped = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "script",
+			compress: {},
+			mangle: false,
+			source: "bare-prefix.js",
+			content: source
+		});
+		expect(mapped.code).toBe("var foo;var foobar;");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		for (const [
+			column,
+			line,
+			originalColumn,
+			name
+		] of /** @type {[number, number, number, string][]} */ ([
+			[4, 1, 4, "foo"],
+			[12, 3, 12, "foobar"]
+		])) {
+			expect(originalPositionFor(map, { line: 1, column })).toEqual({
+				source: "bare-prefix.js",
+				line,
+				column: originalColumn,
+				name
+			});
+		}
+	});
+});
+
+describe("completed leading loop breaks", () => {
+	const name =
+		"one-pass-minify-of-statement-sequences-should-drop-a-label-nothing-names-and-one-5";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual execution goal
+	 * @returns {{ run: (source: string, report?: "probe") => import("child_process").SpawnSyncReturns<string>, close: () => void }} isolated execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-leading-loop-break-")
+		);
+		/** @type {Map<string, import("child_process").SpawnSyncReturns<string>>} */
+		const results = new Map();
+		return {
+			run(source, report) {
+				const key = `${report || ""}\0${source}`;
+				const found = results.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					results.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(file, source);
+				const arguments_ = [
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					goal
+				];
+				if (report !== undefined) arguments_.push(report);
+				const result = require("child_process").spawnSync(
+					process.execPath,
+					arguments_,
+					{ encoding: "utf8", timeout: 5000 }
+				);
+				results.set(key, result);
+				return result;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`keeps test order and iteration cells in ${sourceType}`, () => {
+			const runner = native(sourceType);
+			try {
+				for (const [source, expected] of [
+					[js(name), "0\n"],
+					[read("lexical.js"), "0,1\n"],
+					[read("guard-closure.js"), "body 0\nbody 1\n0,1,2\n"],
+					[read("getter.js"), "get,body0,get,body1,get,body2\n"],
+					[read("order.js"), "init,test0,guard0,body0,update0,test1,guard1\n"]
+				]) {
+					expect(runner.run(source).status).toBe(0);
+					expect(runner.run(source).stdout).toBe(expected);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							for (const code of [first, next]) {
+								expect(runner.run(code).status).toBe(0);
+								expect(runner.run(code).stdout).toBe(expected);
+							}
+							expect(
+								minify(first, { ...options, compress: false, mangle: false })
+							).toBe(first);
+							if (sourceType === "module") expect(next).toBe(first);
+						}
+					}
+				}
+				const options = { sourceType, compress: {}, mangle: false };
+				const authored = read("authored.js");
+				const expectedError = runner.run(authored);
+				expect(expectedError.status).toBe(0);
+				expect(expectedError.stdout).toContain("ReferenceError");
+				const caught = minify(authored, options);
+				expect(caught).toContain("break");
+				expect(runner.run(caught).stdout).toBe(expectedError.stdout);
+				const tdz = read("body-tdz.js");
+				for (const code of [tdz, minify(tdz, options)]) {
+					const result = runner.run(code);
+					expect(result.status).toBe(1);
+					expect(result.stderr).toContain("ReferenceError");
+				}
+				if (sourceType === "module") {
+					expect(minify(js(name), options)).toBe(
+						"for(var i=0;i<3&&i!==1;i++)console.log(i);"
+					);
+				}
+			} finally {
+				runner.close();
+			}
+		});
+	}
+	it("keeps disabled loops and retained comments with their owners", () => {
+		for (const compress of [
+			{ loops: false },
+			{ deadCode: false },
+			{ defaults: false }
+		]) {
+			expect(
+				minify(js(name), { sourceType: "module", compress, mangle: false })
+			).toContain("break");
+		}
+		for (const file of ["comments.js", "kept.js"]) {
+			const first = minify(read(file), {
+				sourceType: "module",
+				compress: {},
+				mangle: false,
+				format: { comments: "all" }
+			});
+			expect(first).toContain("break");
+			expect(first).toContain(
+				file === "comments.js" ? "/* ordinary" : "/*! kept"
+			);
+		}
+	});
+	it("maps the moved guard read to its original discriminant", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const mapped = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			compress: {},
+			mangle: false,
+			source: "leading-break.js",
+			content: source
+		});
+		expect(mapped.code).toBe("for(var i=0;i<3&&i!==1;i++)console.log(i);");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(
+			originalPositionFor(map, {
+				line: 1,
+				column: mapped.code.indexOf("i!==1")
+			})
+		).toEqual({
+			source: "leading-break.js",
+			line: 1,
+			column: source.indexOf("switch(i)") + "switch(".length,
+			name: "i"
+		});
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps a quoted callback in its old phases",
+		() => {
+			const runner = native("module");
+			try {
+				const source = read("quoted.mjs");
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				const control = minify(read("quoted-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const controlNext = minify(read("quoted-next-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const first = minify(source, options);
+				expect(first).toBe(control);
+				const next = minify(first, options);
+				expect(next).toBe(controlNext);
+				for (const [code, reference] of [
+					[first, control],
+					[next, controlNext]
+				]) {
+					const expected = runner.run(reference, "probe");
+					expect(expected.status).toBe(0);
+					expect(expected.stdout).toContain('namespace ["probe"] function');
+					expect(expected.stdout).toContain("TypeError");
+					expect(expected.stdout).toContain("positive undefined");
+					expect(runner.run(code, "probe").stdout).toBe(expected.stdout);
+				}
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});
+
+describe("merged conditional sequence tests", () => {
+	const name =
+		"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-584";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual execution goal
+	 * @returns {{ run: (source: string, report?: "probe") => import("child_process").SpawnSyncReturns<string>, close: () => void }} isolated execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-conditional-sequence-")
+		);
+		/** @type {Map<string, import("child_process").SpawnSyncReturns<string>>} */
+		const results = new Map();
+		return {
+			run(source, report) {
+				const key = `${report || ""}\0${source}`;
+				const found = results.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					results.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(file, `${read("setup.js")}\n${source}`);
+				const arguments_ = [
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					goal
+				];
+				if (report !== undefined) arguments_.push(report);
+				const result = require("child_process").spawnSync(
+					process.execPath,
+					arguments_,
+					{ encoding: "utf8", timeout: 5000 }
+				);
+				results.set(key, result);
+				return result;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`keeps operands and assignment receivers in ${sourceType}`, () => {
+			const runner = native(sourceType);
+			try {
+				for (const [source, expected] of [
+					[
+						js(name),
+						"global a\nglobal b\nglobal c\nglobal d\nglobal e\nset-x 11\n"
+					],
+					[
+						read("or.js"),
+						"step a true\nstep b true\nstep e true\nset-lhs 11 true\n"
+					],
+					[
+						read("computed.js"),
+						"target true\nstep key true\nstep a true\nstep b true\nstep c true\nstep d true\nstep e true\nkey-string\nset-lhs 11 true\n"
+					],
+					[
+						read("compound.js"),
+						"target true\nstep key true\nkey-string\nget-lhs true\nstep a true\nstep b true\nstep c true\nstep d true\nstep e true\n" +
+							(process.versions.bun === undefined ? "key-string\n" : "") +
+							"set-lhs 16 true\n"
+					],
+					[
+						read("functions.js"),
+						"step a true\nstep b true\nstep c true\nstep d true\nset-lhs function true\nfunction  11\n"
+					],
+					[
+						read("authored.js"),
+						"step a true\nstep b true\ncaught Error authored b\n"
+					]
+				]) {
+					expect(runner.run(source).status).toBe(0);
+					expect(runner.run(source).stdout).toBe(expected);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							for (const code of [first, next]) {
+								expect(runner.run(code).status).toBe(0);
+								expect(runner.run(code).stdout).toBe(expected);
+							}
+							expect(
+								minify(first, { ...options, compress: false, mangle: false })
+							).toBe(first);
+							// The excluded try body retains its preexisting second-pass difference.
+							if (sourceType === "module" && source !== read("authored.js"))
+								expect(next).toBe(first);
+						}
+					}
+				}
+				if (sourceType === "module") {
+					expect(
+						minify(js(name), { sourceType, compress: {}, mangle: false })
+					).toBe("x=(a,b&&(c,d))?e:f;");
+				}
+			} finally {
+				runner.close();
+			}
+		});
+	}
+	it("keeps disabled normalization and retained comments with their owners", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			mangle: false
+		};
+		for (const compress of [{ sequences: false }, { sideEffects: false }]) {
+			expect(minify(read("computed.js"), { ...options, compress })).toContain(
+				"))&&("
+			);
+		}
+		for (const file of ["comments.js", "kept.js"]) {
+			const first = minify(read(file), {
+				...options,
+				compress: {},
+				format: { comments: "all" }
+			});
+			expect(first).toContain(
+				file === "comments.js" ? "/* ordinary" : "/*! kept"
+			);
+			expect(
+				minify(first, {
+					...options,
+					compress: false,
+					format: { comments: "all" }
+				})
+			).toBe(first);
+		}
+	});
+	it("maps the moved left sequence operand to the original read", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const mapped = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			compress: {},
+			mangle: false,
+			source: "conditional-sequence.js",
+			content: source
+		});
+		expect(mapped.code).toBe("x=(a,b&&(c,d))?e:f;");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(
+			originalPositionFor(map, { line: 1, column: mapped.code.indexOf("b&&") })
+		).toEqual({
+			source: "conditional-sequence.js",
+			line: 1,
+			column: source.lastIndexOf("(a,b)") + 3,
+			name: "b"
+		});
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps a quoted callback in its old phases",
+		() => {
+			const runner = native("module");
+			try {
+				const source = read("quoted.mjs");
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				const control = minify(read("quoted-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const controlNext = minify(read("quoted-next-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const first = minify(source, options);
+				expect(first).toBe(control);
+				const next = minify(first, options);
+				expect(next).toBe(controlNext);
+				for (const [code, reference] of [
+					[first, control],
+					[next, controlNext]
+				]) {
+					const expected = runner.run(reference, "probe");
+					expect(expected.status).toBe(0);
+					expect(expected.stdout).toContain('namespace ["probe"] function');
+					expect(expected.stdout).toContain("TypeError");
+					expect(expected.stdout).toContain("positive undefined");
+					expect(runner.run(code, "probe").stdout).toBe(expected.stdout);
+				}
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});
+
+describe("released unread relations", () => {
+	const name = "babel-parser-flow-regression-issue-264-js-e18eefb3cc";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual execution goal
+	 * @returns {{ run: (source: string, report?: "probe", extra?: string) => import("child_process").SpawnSyncReturns<string>, close: () => void }} isolated execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-unread-relation-")
+		);
+		/** @type {Map<string, import("child_process").SpawnSyncReturns<string>>} */
+		const results = new Map();
+		return {
+			run(source, report, extra) {
+				const key = `${report || ""}\0${extra || ""}\0${source}`;
+				const found = results.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					results.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(
+					file,
+					`${read("setup.js")}\n${extra || ""}\n${source}`
+				);
+				const arguments_ = [
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					goal
+				];
+				if (report !== undefined) arguments_.push(report);
+				const result = require("child_process").spawnSync(
+					process.execPath,
+					arguments_,
+					{ encoding: "utf8", timeout: 5000 }
+				);
+				results.set(key, result);
+				return result;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`keeps operand reads and conversions in ${sourceType}`, () => {
+			const runner = native(sourceType);
+			try {
+				for (const [source, expected] of [
+					[js(name), "age\nconvert left\n"],
+					[
+						read("less.js"),
+						"get left true\nget right true\nconvert left\nconvert right\ndone\n"
+					],
+					[
+						read("greater.js"),
+						"get left true\nget right true\nconvert left\nconvert right\ndone\n"
+					],
+					[
+						read("read.js"),
+						"get left true\nget right true\nconvert left\nconvert right\ntrue\n"
+					],
+					[
+						read("assign.js"),
+						"get left true\nget right true\nconvert left\nconvert right\nresult true\n"
+					],
+					[
+						read("authored.js"),
+						"get left true\nget right true\nconvert left\ntrue Error authored left\n"
+					]
+				]) {
+					expect(runner.run(source).status).toBe(0);
+					expect(runner.run(source).stdout).toBe(expected);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							for (const code of [first, next]) {
+								expect(runner.run(code).status).toBe(0);
+								expect(runner.run(code).stdout).toBe(expected);
+							}
+							if (sourceType === "module" && source !== read("authored.js"))
+								expect(next).toBe(first);
+							expect(
+								minify(first, { ...options, compress: false, mangle: false })
+							).toBe(first);
+						}
+					}
+				}
+				const options = { sourceType, compress: {}, mangle: false };
+				const less = read("less.js");
+				for (const code of [less, minify(less, options)]) {
+					const result = runner.run(code, undefined, read("symbol.js"));
+					expect(result.status).toBe(1);
+					expect(result.stdout).toBe(
+						"get left true\nget right true\n" +
+							(process.versions.bun === undefined ? "convert right\n" : "")
+					);
+					expect(result.stderr).toContain("TypeError");
+				}
+				const authored = read("authored.js");
+				for (const code of [authored, minify(authored, options)]) {
+					const result = runner.run(code, undefined, read("custom-message.js"));
+					expect(result.status).toBe(0);
+					expect(result.stdout).toBe(
+						"get left true\nget right true\nmessage-getter\ntrue Error authored own message\n"
+					);
+				}
+				if (sourceType === "module")
+					expect(minify(js(name), options)).toBe("age<17;");
+			} finally {
+				runner.close();
+			}
+		});
+	}
+	it("keeps read comparisons, disabled options and retained comments", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			mangle: false
+		};
+		for (const compress of [
+			{ comparisons: false },
+			{ sideEffects: false },
+			{ unused: false },
+			{ pureConversions: false },
+			{ defaults: false }
+		]) {
+			expect(minify(read("less.js"), { ...options, compress })).toContain("<=");
+		}
+		expect(
+			minify(js(name), { ...options, compress: { expression: true } })
+		).toBe("age<=17;");
+		for (const file of ["read.js", "assign.js", "authored.js"])
+			expect(minify(read(file), { ...options, compress: {} })).toContain("<=");
+		for (const file of ["comments.js", "kept.js"]) {
+			const first = minify(read(file), {
+				...options,
+				compress: {},
+				format: { comments: "all" }
+			});
+			expect(first).toContain(
+				file === "comments.js" ? "/* ordinary" : "/*! kept"
+			);
+			expect(first).toContain("<=");
+		}
+	});
+	it("maps the retained operand to its computed key", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const mapped = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			compress: {},
+			mangle: false,
+			source: "unread-relation.js",
+			content: source
+		});
+		expect(mapped.code).toBe("age<17;");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(originalPositionFor(map, { line: 1, column: 0 })).toEqual({
+			source: "unread-relation.js",
+			line: 2,
+			column: 3,
+			name: "age"
+		});
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps a quoted callback in its old phases",
+		() => {
+			const runner = native("module");
+			try {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				const control = minify(read("quoted-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const controlNext = minify(read("quoted-next-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const first = minify(read("quoted.mjs"), options);
+				expect(first).toBe(control);
+				const next = minify(first, options);
+				expect(next).toBe(controlNext);
+				for (const [code, reference] of [
+					[first, control],
+					[next, controlNext]
+				]) {
+					const expected = runner.run(reference, "probe");
+					expect(expected.status).toBe(0);
+					expect(expected.stdout).toContain('namespace ["probe"] function');
+					expect(expected.stdout).toContain("TypeError");
+					expect(expected.stdout).toContain("positive undefined");
+					expect(runner.run(code, "probe").stdout).toBe(expected.stdout);
+				}
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});
+describe("completed empty switch owners", () => {
+	const name = "scope-analyzer-es6-switch-materialize-scope";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual execution goal
+	 * @returns {{ run: (source: string, report?: "probe", extra?: string) => import("child_process").SpawnSyncReturns<string>, close: () => void }} isolated execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-empty-switch-")
+		);
+		/** @type {Map<string, import("child_process").SpawnSyncReturns<string>>} */
+		const results = new Map();
+		return {
+			run(source, report, extra) {
+				const key = `${report || ""}\0${extra || ""}\0${source}`;
+				const found = results.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					results.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(
+					file,
+					`${read("setup.js")}\n${extra || ""}\n${source}`
+				);
+				const arguments_ = [
+					path.join(
+						__dirname,
+						"../fixtures/javascript/minify-late-pure-declaration-guards/native.cjs"
+					),
+					file,
+					goal
+				];
+				if (report !== undefined) arguments_.push(report);
+				const result = require("child_process").spawnSync(
+					process.execPath,
+					arguments_,
+					{ encoding: "utf8", timeout: 5000 }
+				);
+				results.set(key, result);
+				return result;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`keeps discriminant and case getter order in ${sourceType}`, () => {
+			const runner = native(sourceType);
+			const expected = runner.run(js(name)).stdout;
+			expect(expected).toMatch(/^get ok (true|false)\nget hello \1\n$/);
+			try {
+				for (const source of [
+					js(name),
+					read("default-first.js"),
+					read("no-default.js")
+				]) {
+					expect(runner.run(source).status).toBe(0);
+					expect(runner.run(source).stdout).toBe(expected);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							for (const code of [first, next]) {
+								expect(runner.run(code).status).toBe(0);
+								expect(runner.run(code).stdout).toBe(expected);
+							}
+							if (sourceType === "module") expect(next).toBe(first);
+							expect(
+								minify(first, { ...options, compress: false, mangle: false })
+							).toBe(first);
+						}
+					}
+				}
+				const options = { sourceType, compress: {}, mangle: false };
+				for (const extra of [read("objects.js"), read("symbols.js")]) {
+					for (const code of [js(name), minify(js(name), options)]) {
+						const result = runner.run(code, undefined, extra);
+						expect(result.status).toBe(0);
+						expect(result.stdout).toBe(expected);
+					}
+				}
+				const tdz = read("tdz.js");
+				const firstTdz = minify(tdz, options);
+				expect(firstTdz).toContain("switch");
+				for (const code of [tdz, firstTdz]) {
+					const result = runner.run(code);
+					expect(result.status).toBe(1);
+					expect(result.stdout).toBe(runner.run(tdz).stdout);
+					expect(result.stdout).toMatch(/^get ok (true|false)\n/);
+					expect(result.stderr).toContain("ReferenceError");
+				}
+				const authored = read("authored.js");
+				const firstAuthored = minify(authored, options);
+				expect(firstAuthored).toContain("switch");
+				const expectedError = runner.run(
+					authored,
+					undefined,
+					read("throw-hello.js")
+				);
+				expect(expectedError.status).toBe(0);
+				expect(expectedError.stdout.startsWith(expected)).toBe(true);
+				expect(expectedError.stdout).toContain(
+					"message hello\ntrue Error authored hello\n"
+				);
+				for (const code of [
+					authored,
+					firstAuthored,
+					minify(firstAuthored, options)
+				]) {
+					const result = runner.run(code, undefined, read("throw-hello.js"));
+					expect(result.status).toBe(0);
+					expect(result.stdout).toBe(expectedError.stdout);
+				}
+
+				if (sourceType === "module")
+					expect(minify(js(name), options)).toBe("ok,hello;");
+			} finally {
+				runner.close();
+			}
+		});
+	}
+	it("keeps disabled switches, completion, extra cases and comments", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			mangle: false
+		};
+		for (const compress of [
+			{ switches: false },
+			{ deadCode: false },
+			{ unused: false },
+			{ expression: true }
+		]) {
+			expect(minify(js(name), { ...options, compress })).toContain("switch");
+		}
+		expect(
+			minify(js(name), { ...options, compress: { defaults: false } })
+		).toBe("ok,hello;");
+		expect(
+			minify(read("other-case.js"), { ...options, compress: {} })
+		).toContain("switch");
+		for (const file of ["comments.js", "kept.js"]) {
+			const first = minify(read(file), {
+				...options,
+				compress: {},
+				format: { comments: "all" }
+			});
+			expect(first).toContain("switch");
+			expect(first).toContain(
+				file === "comments.js" ? "/* ordinary" : "/*! kept"
+			);
+		}
+	});
+	it("maps the retained case read to its original label", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const mapped = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			compress: {},
+			mangle: false,
+			source: "empty-switch.js",
+			content: source
+		});
+		expect(mapped.code).toBe("ok,hello;");
+		const prefix = source.slice(0, source.indexOf("hello")).split("\n");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(
+			originalPositionFor(map, {
+				line: 1,
+				column: mapped.code.indexOf("hello")
+			})
+		).toEqual({
+			source: "empty-switch.js",
+			line: prefix.length,
+			column: prefix[prefix.length - 1].length,
+			name: "hello"
+		});
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps an eight-parameter quoted callback in its old phases",
+		() => {
+			const runner = native("module");
+			try {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				const control = minify(read("quoted-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const controlNext = minify(read("quoted-next-control.mjs"), {
+					...options,
+					compress: false
+				});
+				const first = minify(read("quoted.mjs"), options);
+				expect(first).toBe(control);
+				expect(first).toContain("function(a,b,c,d,e,f,g,h)");
+				const next = minify(first, options);
+				expect(next).toBe(controlNext);
+				for (const [code, reference] of [
+					[first, control],
+					[next, controlNext]
+				]) {
+					const expected = runner.run(reference, "probe");
+					expect(expected.status).toBe(0);
+					expect(expected.stdout).toContain('namespace ["probe"] function');
+					expect(expected.stdout).toContain("TypeError");
+					expect(expected.stdout).toContain("positive undefined");
+					expect(runner.run(code, "probe").stdout).toBe(expected.stdout);
+				}
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});
+describe("newly singleton console alias declarations", () => {
+	const name = "one-pass-h2-6";
+	const other =
+		"one-pass-minify-of-reads-and-calls-on-literals-should-evaluate-what-a-literal-6";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	const read = (/** @type {string} */ file) =>
+		fs.readFileSync(path.join(directory, file), "utf8");
+	const { runsModules } = require("../helpers/syntaxInvariants/javascript");
+	const nativeModule = process.versions.bun !== undefined || runsModules();
+	/**
+	 * @param {"script" | "module"} goal the actual execution goal
+	 * @returns {{ run: (source: string, extra?: string, report?: "probe") => import("child_process").SpawnSyncReturns<string>, close: () => void }} isolated execution
+	 */
+	const native = (goal) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-console-alias-")
+		);
+		/** @type {Map<string, import("child_process").SpawnSyncReturns<string>>} */
+		const results = new Map();
+		return {
+			run(source, extra, report) {
+				const key = `${report || ""}\0${extra || ""}\0${source}`;
+				const found = results.get(key);
+				if (found !== undefined) return found;
+				const file = path.join(
+					temporary,
+					results.size + (goal === "module" ? ".mjs" : ".js")
+				);
+				fs.writeFileSync(
+					file,
+					`${read("setup.js")}\n${extra || ""}\n${source}`
+				);
+				const arguments_ = [path.join(directory, "native.cjs"), file, goal];
+				if (report !== undefined) arguments_.push(report);
+				const result = require("child_process").spawnSync(
+					process.execPath,
+					arguments_,
+					{ encoding: "utf8", timeout: 5000 }
+				);
+				results.set(key, result);
+				return result;
+			},
+			close() {
+				for (const file of fs.readdirSync(temporary))
+					fs.unlinkSync(path.join(temporary, file));
+				fs.rmdirSync(temporary);
+			}
+		};
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		const check = sourceType === "module" && !nativeModule ? it.skip : it;
+		check(`keeps getter order and detached receivers in ${sourceType}`, () => {
+			const runner = native(sourceType);
+			try {
+				for (const source of [js(name), js(other), read("minimal.js")]) {
+					const expected = runner.run(source);
+					expect(expected.status).toBe(0);
+					expect(expected.stdout).toMatch(
+						/^get-log true\ncall (true|false) false /
+					);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							for (const code of [first, next]) {
+								expect(runner.run(code).status).toBe(0);
+								expect(runner.run(code).stdout).toBe(expected.stdout);
+							}
+							if (sourceType === "module") {
+								expect(first.startsWith("(0,console.log)(")).toBe(true);
+								expect(next).toBe(first);
+							}
+							expect(
+								minify(first, { ...options, compress: false, mangle: false })
+							).toBe(first);
+						}
+					}
+				}
+				const options = { sourceType, compress: {}, mangle: false };
+				for (const file of [
+					"strict-method.js",
+					"proxy-method.js",
+					"throw-get.js"
+				]) {
+					if (file === "proxy-method.js" && typeof Proxy === "undefined")
+						continue;
+					const extra = read(file);
+					const expected = runner.run(js(name), extra);
+					expect(expected.stdout).toContain("get-log true\n");
+					if (file === "throw-get.js")
+						expect(expected.stdout).toContain('"message":"authored getter"');
+					for (const code of [
+						minify(js(name), options),
+						minify(minify(js(name), options), options)
+					])
+						expect(runner.run(code, extra).stdout).toBe(expected.stdout);
+				}
+				const extra = read("noncallable.js");
+				for (const code of [js(name), minify(js(name), options)]) {
+					const result = runner.run(code, extra);
+					expect(result.status).toBe(0);
+					expect(result.stdout.startsWith("get-log true\n@@UNCAUGHT ")).toBe(
+						true
+					);
+					const error = JSON.parse(result.stdout.split("@@UNCAUGHT ")[1]);
+					expect(error.constructor).toBe("TypeError");
+					expect(error.name).toBe("TypeError");
+					if (sourceType === "module") expect(error.typeError).toBe(true);
+				}
+			} finally {
+				runner.close();
+			}
+		});
+	}
+	it("retains policy, completion, effect and comment barriers", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			mangle: false
+		};
+		for (const compress of [
+			{ collapse_vars: false },
+			{ unused: false },
+			{ deadCode: false },
+			{ sideEffects: false },
+			{ defaults: false },
+			{ expression: true },
+			{ inline: false },
+			{ dropConsole: true },
+			{ pureFuncs: ["console.log"] },
+			{ topRetain: ["foo"] }
+		]) {
+			expect(minify(js(name), { ...options, compress })).toContain(
+				"var foo=console.log"
+			);
+		}
+		expect(
+			minify(js(name), { ...options, compress: { reduce_vars: false } })
+		).toBe('(0,console.log)("11ab","1a5","6b","1ab3");');
+		expect(minify(read("effect-prefix.js"), { ...options, compress: {} })).toBe(
+			'console.record("before"),(0,console.log)("6b","3z");'
+		);
+		expect(minify(read("args-effect.js"), { ...options, compress: {} })).toBe(
+			"var foo=console.log;foo(console.side(),5);"
+		);
+		for (const file of ["comments.js", "kept.js"]) {
+			const first = minify(read(file), {
+				...options,
+				compress: {},
+				format: { comments: "all" }
+			});
+			expect(first).toContain("var foo=console.log");
+			expect(first).toContain(
+				file === "comments.js" ? "/* ordinary alias */" : "/*! kept alias */"
+			);
+		}
+	});
+	it("maps the moved console read to its original initializer", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js(name);
+		const mapped = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			compress: {},
+			mangle: false,
+			source: "console-alias.js",
+			content: source
+		});
+		expect(mapped.code).toBe('(0,console.log)("11ab","1a5","6b","1ab3");');
+		const prefix = source.slice(0, source.indexOf("console.log")).split("\n");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				mapped.map
+			)
+		);
+		expect(
+			originalPositionFor(map, {
+				line: 1,
+				column: mapped.code.indexOf("console")
+			})
+		).toEqual({
+			source: "console-alias.js",
+			line: prefix.length,
+			column: prefix[prefix.length - 1].length,
+			name: "console"
+		});
+	});
+	(nativeModule ? it : it.skip)(
+		"keeps authored catches and eight-parameter callback phases",
+		() => {
+			const runner = native("module");
+			try {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					compress: {},
+					mangle: false
+				};
+				for (const name of ["authored", "quoted"]) {
+					const extension = name === "quoted" ? "mjs" : "js";
+					const source = read(`${name}.${extension}`);
+					const first = minify(source, options);
+					const next = minify(first, options);
+					for (const [phase, code] of [
+						["first", first],
+						["next", next]
+					]) {
+						const control = minify(
+							read(`${name}-${phase}-control.${extension}`),
+							{ ...options, compress: false }
+						);
+						expect(code).toBe(control);
+						if (name === "quoted")
+							expect(code).toContain("function(a,b,c,d,e,f,g,h)");
+						for (const extra of [
+							"",
+							read("noncallable.js"),
+							read("throw-get.js")
+						]) {
+							const expected = runner.run(
+								control,
+								extra,
+								name === "quoted" ? "probe" : undefined
+							);
+							expect(expected.status).toBe(0);
+							if (name === "quoted") {
+								expect(expected.stdout).toContain(
+									'namespace ["probe"] function'
+								);
+								if (extra === "")
+									expect(expected.stdout).toContain("positive undefined");
+							} else
+								expect(expected.stdout).toMatch(
+									/get-log true\n(call|TypeError|Error)/
+								);
+							expect(
+								runner.run(code, extra, name === "quoted" ? "probe" : undefined)
+									.stdout
+							).toBe(expected.stdout);
+						}
+					}
+				}
+			} finally {
+				runner.close();
+			}
+		}
+	);
+});

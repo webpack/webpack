@@ -1,10 +1,14 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "?\"c\":\"d\":\"b\":\"outer\"",
-		"presets": [
-			"default"
-		],
-		"why": "Combining the nested value returns exposes one pure conditional-return function. A later pass evaluates its calls with constant arguments and removes the now-unused function."
+		"contains": "if(n&&e)return\"return\";return typeof inner}console",
+		"presets": ["default"],
+		"why": "The remaining guarded return pair joins to a returned conditional only on a later pass. Its retained-comment conditional body also remains."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "The stock character frequencies change after the first pass removes the scalar helper. A rename-only pass changes two remaining private function bindings; the binding structure, free globals and runtime behavior stay the same."
 	}
 ]

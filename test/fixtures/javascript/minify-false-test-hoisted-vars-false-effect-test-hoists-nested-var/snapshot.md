@@ -78,13 +78,13 @@ var count=0,ignore;count++,console.log(count,typeof ignore);
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module","ecma":2020}: code
 
 ```
-var count=0;count++,console.log(count,`undefined`);
+console.log(1,`undefined`);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","ecma":2020}: code
 
 ```
-var o=0,a;o++,console.log(o,`undefined`);
+console.log(1,`undefined`);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -92,4 +92,16 @@ var o=0,a;o++,console.log(o,`undefined`);
 ```
 var count=0;if((count++,false)){if(count)var ignore=bad()}console.log(count,typeof ignore);
 
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUpdates"}}: code
+
+```
+console.log(1,"undefined");
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUpdates"}}: check
+
+```
+undefined
 ```

@@ -68,3 +68,27 @@ function f(n,c,f){return(n??c)&&f}console.log(f(1,2,3),f(null,0,1));
 ```
 function f(b,c,d){var t=b??c;return t&&d}console.log(f(1,2,3),f(null,0,1))
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
+
+```
+console.log(3,0);
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
+
+```
+console.log(3,0);
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"namedScalars"}}: code
+
+```
+console.log(3,0);
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"namedScalars"}}: check
+
+```
+{"profiles":116,"actualScript":58,"actualModule":58,"recovered":true}
+```

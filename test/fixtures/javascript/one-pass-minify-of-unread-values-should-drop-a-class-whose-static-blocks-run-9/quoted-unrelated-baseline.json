@@ -1,0 +1,42 @@
+{
+  "script:false:false": {
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "script:false:true": {
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,e,t,s,n,r,h,i){console.log(config,o,e,t,s,n,r,h,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(o,e,t,s,n,r,h,i){console.log(config,o,e,t,s,n,r,h,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,n,c,l,e,s,a,t){console.log(config,o,n,c,l,e,s,a,t)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+  },
+  "script:true:false": {
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "script:true:true": {
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,e,t,s,n,r,h,i){console.log(config,o,e,t,s,n,r,h,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(o,e,t,s,n,r,h,i){console.log(config,o,e,t,s,n,r,h,i)})}catch(o){console.log(o.name,o.message)}console.log(config);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,n,c,l,e,s,a,t){console.log(config,o,n,c,l,e,s,a,t)})}catch(o){console.log(o.name,o.message)}console.log(config);"
+  },
+  "module:false:false": {
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "module:false:true": {
+    "first": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(e,t,s,n,r,h,i,c){console.log(o,e,t,s,n,r,h,i,c)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+    "next": "b;var o=+globalThis.contextValue;try{noncallable(function(e,t,s,n,r,h,i,c){console.log(o,e,t,s,n,r,h,i,c)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+    "renamed": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(l,c,e,n,s,a,t,g){console.log(o,l,c,e,n,s,a,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+  },
+  "module:true:false": {
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);"
+  },
+  "module:true:true": {
+    "first": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(e,t,s,n,r,h,i,c){console.log(o,e,t,s,n,r,h,i,c)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+    "next": "b;var o=+globalThis.contextValue;try{noncallable(function(e,t,s,n,r,h,i,c){console.log(o,e,t,s,n,r,h,i,c)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+    "renamed": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(l,c,e,n,s,a,t,g){console.log(o,l,c,e,n,s,a,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+  }
+}

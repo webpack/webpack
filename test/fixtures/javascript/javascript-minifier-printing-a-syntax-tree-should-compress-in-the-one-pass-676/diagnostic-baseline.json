@@ -1,0 +1,390 @@
+{
+  "node": {
+    "quoted|script|false|false": {
+      "first": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|script|false|true": {
+      "first": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(e,n,a,o,i,s,t,c){return e+n+a+o+i+s+t+c}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|script|true|false": {
+      "first": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|script|true|true": {
+      "first": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(e,n,a,o,i,s,t,c){return e+n+a+o+i+s+t+c}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|module|false|false": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "quoted|module|false|true": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(e,n,a,o,s,t,l,r){return e+n+a+o+s+t+l+r})}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "quoted|module|true|false": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "quoted|module|true|true": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(e,n,a,o,s,t,l,r){return e+n+a+o+s+t+l+r})}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "caught|script|false|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|script|false|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|script|true|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|script|true|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|module|false|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    },
+    "caught|module|false|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    },
+    "caught|module|true|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    },
+    "caught|module|true|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError Math.min(...) is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    }
+  },
+  "bun": {
+    "quoted|script|false|false": {
+      "first": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|script|false|true": {
+      "first": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(e,n,a,o,i,s,t,c){return e+n+a+o+i+s+t+c}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|script|true|false": {
+      "first": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight}try{new globalThis.value(diagnostic)}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|script|true|true": {
+      "first": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];function diagnostic(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];function diagnostic(e,n,a,o,i,s,t,c){return e+n+a+o+i+s+t+c}try{new globalThis.value(diagnostic)}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "quoted|module|false|false": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "quoted|module|false|true": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(e,n,a,o,s,t,l,r){return e+n+a+o+s+t+l+r})}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "quoted|module|true|false": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(one,two,three,four,five,six,seven,eight){return one+two+three+four+five+six+seven+eight})}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "quoted|module|true|true": {
+      "first": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "next": "x=[new 1];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "plain": "x=[new 1(3)];try{new globalThis.value(function(e,o,r,n,i,t,s,a){return e+o+r+n+i+t+s+a})}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[new 1(3)];try{new globalThis.value(function(e,n,a,o,s,t,l,r){return e+n+a+o+s+t+l+r})}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "first": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "next": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[],\"error\":{\"name\":\"TypeError\"},\"goal\":\"module\",\"namespace\":null,\"strictProbe\":true}\n"
+      }
+    },
+    "caught|script|false|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new(Math.min(1,2))(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|script|false|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new(Math.min(1,2))(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|script|true|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new(Math.min(1,2))(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|script|true|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new(Math.min(1,2))(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"script\",\"namespace\":null,\"strictProbe\":null}\n"
+      }
+    },
+    "caught|module|false|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new (Math.min(1, 2))(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    },
+    "caught|module|false|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new (Math.min(1, 2))(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    },
+    "caught|module|true|false": {
+      "first": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "next": "try{x=[new 1]}catch(error){console.log(error.name,error.message)}",
+      "plain": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(error){console.log(error.name,error.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new (Math.min(1, 2))(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    },
+    "caught|module|true|true": {
+      "first": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "next": "try{x=[new 1]}catch(r){console.log(r.name,r.message)}",
+      "plain": "try{x=[new 1(3)]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[new 1(3)]}catch(e){console.log(e.name,e.message)}",
+      "transcripts": {
+        "source": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new (Math.min(1, 2))(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "first": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "next": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n",
+        "renamed": "{\"lines\":[\"TypeError 1 is not a constructor (evaluating 'new 1(3)')\"],\"error\":null,\"goal\":\"module\",\"namespace\":[],\"strictProbe\":true}\n"
+      }
+    }
+  }
+}

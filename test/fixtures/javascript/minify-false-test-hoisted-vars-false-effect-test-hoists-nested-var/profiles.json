@@ -1,0 +1,699 @@
+[
+  {
+    "name": "inc",
+    "goal": "script",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": false,
+    "mangle": false,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": false,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": false,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "dec",
+    "goal": "script",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "dec",
+    "goal": "module",
+    "hint": false,
+    "mangle": false,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "dec",
+    "goal": "module",
+    "hint": false,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "dec",
+    "goal": "module",
+    "hint": true,
+    "mangle": false,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "dec",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "extra-numeric",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "comments",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "script",
+    "hint": false,
+    "mangle": false,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "script",
+    "hint": false,
+    "mangle": true,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "script",
+    "hint": true,
+    "mangle": false,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "script",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "module",
+    "hint": false,
+    "mangle": false,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "module",
+    "hint": false,
+    "mangle": true,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "module",
+    "hint": true,
+    "mangle": false,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "quoted-eight",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": "quoted-setup.js",
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "captured",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "caught-callee",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "other-reader",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "late-setup",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "late-branch",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "default"
+  },
+  {
+    "name": "eval",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": null,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "hint omitted"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "sideEffects": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "sideEffects:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "deadCode": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "deadCode:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "conditionals": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "conditionals:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "sequences": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "sequences:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "evaluate": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "evaluate:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "reduce_vars": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "reduce_vars:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "unused": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "unused:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "defaults": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "defaults:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "topRetain": [
+          "count"
+        ]
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "topRetain"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "mangle": {
+        "keepFnames": true
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "keepFnames"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "global_defs": {
+          "count": 5
+        }
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "globalDefs"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "pure_funcs": [
+          "console.log"
+        ]
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "pureFuncs"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "unsafe": true
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "unsafe"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "pristineGlobals": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "pristineGlobals:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "format": {
+        "comments": "all"
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "comments:all"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "format": {
+        "comments": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "comments:false"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "mode": "beautify"
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "beautify"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "compress": {
+        "expression": true
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "expression:true"
+  },
+  {
+    "name": "comments",
+    "goal": "module",
+    "hint": true,
+    "mangle": false,
+    "extra": {
+      "format": {
+        "comments": "all"
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "held comments all"
+  },
+  {
+    "name": "comments",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "format": {
+        "comments": "all"
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "held comments all"
+  },
+  {
+    "name": "comments",
+    "goal": "module",
+    "hint": true,
+    "mangle": false,
+    "extra": {
+      "format": {
+        "comments": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "held comments discard"
+  },
+  {
+    "name": "comments",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {
+      "format": {
+        "comments": false
+      }
+    },
+    "prefix": null,
+    "invoke": null,
+    "unchanged": false,
+    "label": "held comments discard"
+  },
+  {
+    "name": "authored-derived",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": "invoke-derived.js",
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "exported",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "default"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": "getter-setup.js",
+    "invoke": null,
+    "unchanged": false,
+    "label": "getter-setup.js"
+  },
+  {
+    "name": "inc",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": "throw-setup.js",
+    "invoke": null,
+    "unchanged": false,
+    "label": "throw-setup.js"
+  },
+  {
+    "name": "alias-setup",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "actual alias owner"
+  },
+  {
+    "name": "alias-predicate",
+    "goal": "module",
+    "hint": true,
+    "mangle": true,
+    "extra": {},
+    "prefix": null,
+    "invoke": null,
+    "unchanged": true,
+    "label": "actual alias owner"
+  }
+]

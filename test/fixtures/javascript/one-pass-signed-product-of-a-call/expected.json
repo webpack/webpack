@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(o){return 1+-(o*function(){return console.log(\"b\"),",
+		"contains": "function(o){return 1+-(o*(console.log(\"b\"),3)*4)}({valueOf:()=>(consol",
 		"presets": [
 			"default"
 		],

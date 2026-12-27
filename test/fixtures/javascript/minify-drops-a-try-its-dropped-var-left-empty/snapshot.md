@@ -128,7 +128,7 @@ function caught(){try{var unused=1}catch(error){}return 2}function caughtVar(){t
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-function caught(){return 2}function caughtVar(){var kept}function finished(){return done(),2}function throwing(){try{read}catch(error){}return 2}caught(),caughtVar(),finished(),throwing();
+function caught(){return 2}function caughtVar(){}function finished(){return done(),2}function throwing(){try{read}catch(error){}return 2}caught(),caughtVar(),finished(),throwing();
 ```
 
 ## prints {"mode":"copy"}: code

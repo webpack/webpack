@@ -98,3 +98,15 @@ console.log(Object.keys({a:1}).join(),"a","a");
 ```
 console.log(Object.keys({a:1}).join(),Object.keys({get a(){return 1}}).join(),Object.keys({a(){}}).join());
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"nativeKeys"}}: code
+
+```
+console.log("a","a","a");
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"nativeKeys"}}: check
+
+```
+{"profiles":80,"actualScript":40,"actualModule":40,"recovered":true}
+```

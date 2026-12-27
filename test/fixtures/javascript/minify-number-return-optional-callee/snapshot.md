@@ -49,7 +49,7 @@ Program[0,90] sourceType="module"
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false,"ecma":2020}: code
 
 ```
-console.log(`optional`,void 0===null);
+console.log(`optional`,!1);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -60,4 +60,16 @@ console.log(`optional`,void 0===null);
 	console.log("optional", absent?.() === null);
 })();
 
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"comparisons"}}: code
+
+```
+console.log("optional",!1);
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"comparisons"}}: check
+
+```
+{"profiles":40,"actualScript":20,"actualModule":20,"recovered":true}
 ```

@@ -1,0 +1,11 @@
+[
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "module": true,
+    "compress": {},
+    "mangle": true,
+    "behavior": true,
+    "maxGzip": 154
+  }
+]

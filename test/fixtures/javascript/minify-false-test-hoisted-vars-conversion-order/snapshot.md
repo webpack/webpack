@@ -106,5 +106,5 @@ var events=[],value={valueOf:()=>(events.push("convert"),3)};--value,console.log
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var e=[],n={valueOf:()=>(e.push("convert"),3)},v;--n,console.log(n,"undefined",e.join("|"));
+var e=[],n={valueOf:()=>(e.push("convert"),3)};--n,console.log(n,"undefined",e.join("|"));
 ```

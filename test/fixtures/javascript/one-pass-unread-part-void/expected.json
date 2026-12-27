@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){console.log(\"typeof void\",o)}(),o++,console.log(\"",
+		"contains": "var o=0;o+=1,o=1+o,console.log",
 		"presets": [
 			"default"
 		],

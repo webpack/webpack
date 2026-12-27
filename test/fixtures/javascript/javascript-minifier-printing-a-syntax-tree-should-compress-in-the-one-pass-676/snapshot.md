@@ -69,3 +69,15 @@ x=[new"abc1def",new(-1),new 1(3),new(g(1))];
 ```
 x=[new("abc".concat(1,"def")),new(Math.min(-1,2)),new(Math.min(1,2))(3),new(g(1))]
 ```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"literalNew"}}: code
+
+```
+x=[new"abc1def",new(-1),new 1,new(g(1))];
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"literalNew"}}: check
+
+```
+{"profiles":136,"actualScript":68,"actualModule":68,"recovered":true}
+```

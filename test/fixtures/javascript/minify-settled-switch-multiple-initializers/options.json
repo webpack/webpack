@@ -1,11 +1,21 @@
 [
-	{
-		"mode": "minify",
-		"ecma": 2020,
-		"compress": {},
-		"mangle": false,
-		"module": false,
-		"sourceType": "script",
-		"behavior": true
-	}
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "compress": {},
+    "mangle": false,
+    "module": false,
+    "sourceType": "script",
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "sourceType": "module",
+    "module": true,
+    "compress": {},
+    "mangle": true,
+    "check": {
+      "fixture": "programLiterals"
+    }
+  }
 ]

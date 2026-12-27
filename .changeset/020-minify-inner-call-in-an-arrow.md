@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve call effects with arrows and drop declarations made unused by calls.
+Preserve call effects and complete JavaScript folds in the first minifying pass.

@@ -1,0 +1,1 @@
+console.log("functions",Object.keys(globalThis.guardFns).length);for(const key of Object.keys(globalThis.guardFns)){for(const value of [2,1n,Symbol("native"),{valueOf(){console.log("coerce");return 1n}}]){try{console.log(key,globalThis.guardFns[key](value))}catch(error){console.log(key,error.name,error.message)}}}

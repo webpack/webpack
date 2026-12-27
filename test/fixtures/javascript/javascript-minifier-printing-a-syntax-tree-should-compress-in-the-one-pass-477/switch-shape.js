@@ -1,0 +1,1 @@
+var events=[];function yes(i){events.push("yes"+i)}function no(i){events.push("no"+i)}for(let i=0;i<4;i++){switch(i&1){case 1:yes(i);continue;default:no(i)}events.push("tail"+i)}console.log(events.join());
