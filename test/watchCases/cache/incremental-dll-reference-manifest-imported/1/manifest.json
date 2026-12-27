@@ -1,0 +1,10 @@
+{
+  "name": "function(id) { return { default: id }; }",
+  "content": {
+    "./item.js": {
+      "id": "./renamed.js",
+      "buildMeta": { "exportsType": "namespace" },
+      "exports": ["default"]
+    }
+  }
+}

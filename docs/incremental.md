@@ -72,7 +72,9 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   drop the importer, so a fresh graph decides whether the build fails.
 
 - No file changed, a changed or removed file is neither a module resource nor
-  read by a module's build (a file only a plugin watches),
+  read by a module's build (a file only a plugin watches), a plugin read a
+  changed file before `make`, even one a module imports or a loader reads (a
+  `DllReferencePlugin` manifest),
   the changed files are unknown, or resolving a request of another module read
   a changed or removed file, or found missing or listed a path a module's
   build read.
@@ -84,12 +86,13 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - The previous build was superseded before its files were watched:
   `watching.invalidate()` ran while it built, or before `Watching` started the
   watcher on the next tick (from an `afterDone` tap).
-- A module isn't a normal, external, raw or context module (a `false` in
-  `resolve.fallback` or `resolve.alias` makes a raw one; `require.context` and
-  an `import()` with an expression make a context one) or isn't cacheable, a
-  changed module is side-effect-free (a lazy barrel), or a description file of
-  a module changed. A context module builds again when its directory changes,
-  as in a fresh build.
+- A module isn't a normal, external, raw, context, DLL or delegated module (a
+  `false` in `resolve.fallback` or `resolve.alias` makes a raw one;
+  `require.context` and an `import()` with an expression make a context one;
+  `DllPlugin` makes DLL ones, `DllReferencePlugin` delegated ones) or isn't
+  cacheable, a changed module is side-effect-free (a lazy barrel), or a
+  description file of a module changed. A context module builds again when its
+  directory changes, as in a fresh build.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
   `module.unsafeCache` function (only the default one is allowed),
   or `experiments.deferImport` is in use.
