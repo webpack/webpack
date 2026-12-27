@@ -1165,7 +1165,10 @@ const EXPECTED = [
 	{
 		relation: "respelling hex",
 		contains: "0x",
-		source: "asm-js/asm.js",
+		source: [
+			"asm-js/asm.js",
+			"test/fixtures/javascript/minify-unlabeled-loop-tail-guards/directive.js"
+		],
 		why: "asm.js reads a number's spelling, so the printer keeps it as written"
 	},
 	{

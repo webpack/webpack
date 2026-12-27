@@ -2385,8 +2385,8 @@ describe("late primitive array factories", () => {
 					expect(runner.run(minify(first, options), undefined, setup)).toBe(
 						expected
 					);
-					const guards = minify(read("guards.js"), options);
-					const reference = read(`guards-control-${sourceType}.js`).trim();
+					const guards = minify(read("guards.mjs"), options);
+					const reference = read(`guards-control-${sourceType}.mjs`).trim();
 					// Existing native diagnostic changes stay pinned to their old first.
 					expect(guards).toBe(reference);
 					expect(runner.run(guards)).toBe(runner.run(reference));

@@ -129,7 +129,9 @@ module.exports.catchAliases = (result, context) => {
 		for (let index = 0; index < profiles.length; index++) {
 			const profile = profiles[index];
 			if (profile.goal === "module" && !runsModules()) continue;
-			const source = read(profile.name + ".js");
+			const source = read(
+				profile.name + (profile.name === "callback" ? ".mjs" : ".js")
+			);
 			if (profile.name === "eight-sibling") {
 				try {
 					new vm.Script(source);

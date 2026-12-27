@@ -278,7 +278,7 @@ module.exports.readonlyWrites = (result, context) => {
 					actualModule++;
 				}
 		}
-		const omitted = read("void-omission.js");
+		const omitted = read("void-omission.mjs");
 		for (const module of [false, true]) {
 			const first = writer.process(omitted, {
 				mode: "minify",

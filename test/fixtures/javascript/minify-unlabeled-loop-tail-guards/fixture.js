@@ -168,7 +168,7 @@ module.exports.loopTails = (_result, _context) => {
 				}
 			}
 		}
-		const quoted = fs.readFileSync(path.join(__dirname, "quoted.js"), "utf8");
+		const quoted = fs.readFileSync(path.join(__dirname, "quoted.mjs"), "utf8");
 		for (const sourceType of /** @type {const} */ (["script", "module"])) {
 			for (const module of [false, true]) {
 				const options = {
@@ -185,7 +185,7 @@ module.exports.loopTails = (_result, _context) => {
 					["next", next]
 				]) {
 					const reference = fs.readFileSync(
-						path.join(__dirname, "quoted-" + phase + "-" + sourceType + ".js"),
+						path.join(__dirname, "quoted-" + phase + "-" + sourceType + ".mjs"),
 						"utf8"
 					);
 					if (execute(printed, sourceType) !== execute(reference, sourceType))

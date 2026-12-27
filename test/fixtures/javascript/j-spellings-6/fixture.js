@@ -207,7 +207,7 @@ module.exports.ownedArrayReturns = (_result, _context) => {
 		}
 
 		const quoted = fs.readFileSync(
-			path.join(__dirname, "array-quoted.js"),
+			path.join(__dirname, "array-quoted.mjs"),
 			"utf8"
 		);
 		for (const sourceType of /** @type {const} */ (["script", "module"])) {
@@ -226,7 +226,7 @@ module.exports.ownedArrayReturns = (_result, _context) => {
 					["next", next]
 				]) {
 					const reference = fs.readFileSync(
-						path.join(__dirname, "quoted-" + phase + "-" + sourceType + ".js"),
+						path.join(__dirname, "quoted-" + phase + "-" + sourceType + ".mjs"),
 						"utf8"
 					);
 					if (
