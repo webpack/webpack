@@ -67,8 +67,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 
 - No file changed, a changed or removed file is neither a module resource nor
   read by a module's build (a file only a plugin watches), a plugin read a
-  changed module resource before `make` (a `DllReferencePlugin` manifest the
-  app imports),
+  changed file before `make`, even one a module imports or a loader reads (a
+  `DllReferencePlugin` manifest),
   the changed files are unknown, or resolving a request of another module read
   a changed or removed file, or found missing or listed a path a module's
   build read.
