@@ -77,3 +77,89 @@ describe("Logger", () => {
 		expect(entries).toHaveLength(0);
 	});
 });
+
+describe("Logger outside Node.js", () => {
+	/** @type {PropertyDescriptor} */
+	let versions;
+	/** @type {PropertyDescriptor | undefined} */
+	let performanceDescriptor;
+
+	beforeEach(() => {
+		versions = /** @type {PropertyDescriptor} */ (
+			Object.getOwnPropertyDescriptor(process, "versions")
+		);
+		performanceDescriptor = Object.getOwnPropertyDescriptor(
+			globalThis,
+			"performance"
+		);
+		// A page has no `process.versions.node`, so the logger reads `performance`.
+		Object.defineProperty(process, "versions", {
+			value: {},
+			configurable: true
+		});
+	});
+
+	afterEach(() => {
+		Object.defineProperty(process, "versions", versions);
+		if (performanceDescriptor) {
+			Object.defineProperty(globalThis, "performance", performanceDescriptor);
+		}
+		jest.restoreAllMocks();
+	});
+
+	/**
+	 * @param {number[]} times what the clock reads, in milliseconds, call by call
+	 * @param {boolean} hasPerformance whether `performance.now()` is the clock, else `Date.now()`
+	 * @returns {(string | number)[]} what `timeEnd` logged
+	 */
+	const timeBetween = (times, hasPerformance) => {
+		const now = () => /** @type {number} */ (times.shift());
+		if (hasPerformance) {
+			Object.defineProperty(globalThis, "performance", {
+				value: { now },
+				configurable: true
+			});
+		} else {
+			Object.defineProperty(globalThis, "performance", {
+				value: undefined,
+				configurable: true
+			});
+			jest.spyOn(Date, "now").mockImplementation(now);
+		}
+		/** @type {(string | number)[]} */
+		let logged = [];
+		jest.isolateModules(() => {
+			const { Logger: PageLogger } = require("../../lib/logging/Logger");
+
+			const logger = new PageLogger(
+				(type, args) => {
+					logged = args || [];
+				},
+				() => logger
+			);
+			logger.time("build");
+			logger.timeEnd("build");
+		});
+		return logged;
+	};
+
+	it("should time a label with performance.now()", () => {
+		expect(timeBetween([1000.9, 2000.1], true)).toEqual([
+			"build",
+			0,
+			999200000
+		]);
+	});
+
+	it("should carry a rounded-up second", () => {
+		expect(timeBetween([999.9999999, 1000.5], true)).toEqual([
+			"build",
+			0,
+			500000
+		]);
+	});
+
+	it("should time a label with Date.now() without performance", () => {
+		expect(timeBetween([5000, 5003], false)).toEqual(["build", 0, 3000000]);
+	});
+});
