@@ -1,4 +1,4 @@
-import { Worker, isMainThread, parentPort } from "worker_threads";
+import { Worker, parentPort } from "worker_threads";
 import { count, increment } from "./counter";
 
 export { api } from "./exporting-worker";
@@ -10,7 +10,8 @@ const ask = (worker) =>
 		worker.once("error", reject);
 	}).finally(() => worker.terminate());
 
-if (isMainThread) {
+// Not `isMainThread`: the suite may itself run in a worker thread
+if (typeof it === "function") {
 	it("should start a worker with an export only the library uses", async () => {
 		const worker = new Worker(
 			new URL("./exporting-worker.js", import.meta.url),
