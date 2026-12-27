@@ -209,13 +209,13 @@ describe("the JavaScript sweep split across processes", () => {
 	};
 
 	it("should print every source once, however many processes share them", async () => {
-		// 217 files, over the count one process takes alone.
+		// More distinct sources than one process takes alone.
 		const { out, log } = await sweep("notices", "configCases/lazy-barrel/");
 		expect(out).toContain("\n0 findings\n");
 		const [, printed] = /** @type {RegExpExecArray} */ (
 			/^printed (\d+) sources under 4 presets …$/m.exec(log)
 		);
-		expect(Number(printed)).toBeGreaterThan(200);
+		expect(Number(printed)).toBeGreaterThan(150);
 	});
 
 	it("should read few sources in its own process", async () => {

@@ -20,6 +20,7 @@ const {
 	comparisonRow,
 	comparisonTools,
 	cutsAt,
+	distinctSources,
 	exists,
 	filterFrom,
 	findingGroups,
@@ -200,6 +201,20 @@ const rejection = async (entry) => {
 	}
 	throw new Error("expected the measurement to reject");
 };
+
+describe("distinctSources", () => {
+	it("should keep the first of each text read under the same options", () => {
+		expect(
+			distinctSources([
+				["a", "x", undefined],
+				["b", "x", undefined],
+				["c", "x", { ecmaVersion: 5 }],
+				["d", "y", undefined],
+				["e", "x", { ecmaVersion: 5 }]
+			]).map(([label]) => label)
+		).toEqual(["a", "c", "d"]);
+	});
+});
 
 describe("compare-tools-harness", () => {
 	it.each([

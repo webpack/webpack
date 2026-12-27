@@ -65,6 +65,7 @@ const {
 	comparisonTools,
 	compress,
 	cutsAt,
+	distinctSources,
 	filterFrom,
 	findingGroups,
 	idempotence,
@@ -1637,6 +1638,12 @@ const runSweepJobs = async (jobs, few) => {
 							env: process.env,
 							serialization: "advanced"
 						});
+						// The other languages' sweeps, one process each, run beside these: the
+						// last of them would end alone, with the other cores idle.
+						os.setPriority(
+							/** @type {number} */ (child.pid),
+							os.constants.priority.PRIORITY_BELOW_NORMAL
+						);
 						let current = 0;
 						const give = () => {
 							current = next++;
@@ -1688,7 +1695,9 @@ const invariants = async (write) => {
 	// short of the ones it was never going to read, and the gate answers for the
 	// sweep that happened.
 	_missingFixtures = built.missing.filter((label) => wantedFixture(label));
-	const corpus = built.corpus.filter(([label]) => wantedFixture(label));
+	const corpus = distinctSources(
+		built.corpus.filter(([label]) => wantedFixture(label))
+	);
 	const presets = PRESETS.filter(([name]) => wantedPreset(name));
 	// Filtered like the corpus is: an expectation for a relation, fixture or
 	// preset this run was never going to reach matched nothing because nothing

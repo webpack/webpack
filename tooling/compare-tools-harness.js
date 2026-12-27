@@ -1207,6 +1207,24 @@ const wantedRespelling = (name) =>
 	filterFrom("SPELLING")(name);
 
 /**
+ * The sources a sweep has to read: one text under the same options answers every
+ * relation alike, and a quarter of the scripts under `test/` repeat another.
+ * @template {[label: string, source: string] | import("./compare-js-tools").SweptSource} S
+ * @param {readonly S[]} corpus the labelled sources, with what else decides how each is read
+ * @returns {S[]} the first of each, in their order
+ */
+const distinctSources = (corpus) => {
+	/** @type {Set<string>} */
+	const seen = new Set();
+	return corpus.filter((one) => {
+		const key = JSON.stringify(one.slice(1));
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
+};
+
+/**
  * The expectations a run can meet. One for a relation, respelling, fixture or
  * preset the run never reaches matches nothing because nothing asked it to,
  * which is not the divergence having gone away.
@@ -1468,6 +1486,7 @@ module.exports = {
 	comparisonTools,
 	compress,
 	cutsAt,
+	distinctSources,
 	exists,
 	filterFrom,
 	findingGroups,
