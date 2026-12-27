@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "The next pass ranks names without the dropped class, changing only local spellings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "lass a{}console.log(\"end\");",
+		"presets": ["default"],
+		"why": "The first pass keeps the class after folding its only read; the next pass drops it, the case this fixture covers."
+	}
+]
