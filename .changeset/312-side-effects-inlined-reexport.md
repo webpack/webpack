@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Run a module listed in `sideEffects` when its only used export is inlined and re-exported through a barrel.
+Run a module with side effects when a barrel re-exports its inlined export.
