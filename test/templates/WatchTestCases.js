@@ -384,6 +384,13 @@ const describeCases = (config) => {
 							 * @type {Set<string>}
 							 */
 							let droppedChanges = new Set();
+							// whether a step's build is being compared and tested, and what each
+							// watcher reported since
+							let checkingStep = false;
+							/** @type {Map<Compiler, () => void>} */
+							const heldReports = new Map();
+							/** @type {Map<Compiler, number>} */
+							const buildStartTimes = new Map();
 
 							/**
 							 * Adds what a child's last build reported to the current step's reports.
@@ -731,6 +738,86 @@ const describeCases = (config) => {
 									);
 							};
 
+							/**
+							 * Whether a report names only what was written before the last build
+							 * started, which that build has read; a removal is dated by its directory.
+							 * @param {Compiler} child watched compiler
+							 * @param {Iterable<string>} items changed and removed paths
+							 * @returns {boolean} true when the report repeats an earlier one
+							 */
+							const isRepeatedReport = (child, items) => {
+								// a file's time can read earlier than the clock, and a step's build
+								// starts at least this long after the step's last change
+								const startTime =
+									(buildStartTimes.get(child) || 0) - REPORT_WINDOW;
+								for (const item of items) {
+									let written = item;
+									while (!fs.existsSync(written)) written = path.dirname(written);
+									if (fs.statSync(written).mtimeMs >= startTime) return false;
+								}
+								return true;
+							};
+
+							/**
+							 * Keeps repeated reports of a watcher back while a step is checked.
+							 * WHY: macOS can report one write again at any later time, so no wait
+							 * rules the repeat out, and its build changed what the case's plugins
+							 * recorded before the step's tests read it.
+							 * @param {Compiler} child watched compiler
+							 * @returns {void}
+							 */
+							const holdReportsWhileChecking = (child) => {
+								const { watchFileSystem } = child;
+								if (!watchFileSystem) return;
+								const watch = watchFileSystem.watch.bind(watchFileSystem);
+								watchFileSystem.watch = (
+									files,
+									directories,
+									missing,
+									startTime,
+									watchOptions,
+									callback,
+									callbackUndelayed
+								) => {
+									// a build in between started later, so it read the held change
+									heldReports.delete(child);
+									return watch(
+										files,
+										directories,
+										missing,
+										startTime,
+										watchOptions,
+										(...report) => {
+											const [error, , , changes, removals] = report;
+											if (
+												checkingStep &&
+												!error &&
+												isRepeatedReport(child, [
+													...(changes || []),
+													...(removals || [])
+												])
+											) {
+												heldReports.set(child, () => callback(...report));
+											} else {
+												callback(...report);
+											}
+										},
+										callbackUndelayed
+									);
+								};
+							};
+
+							/**
+							 * Delivers the reports held while the step was checked.
+							 * @returns {void}
+							 */
+							const releaseReports = () => {
+								checkingStep = false;
+								const reports = [...heldReports.values()];
+								heldReports.clear();
+								for (const report of reports) report();
+							};
+
 							const startCompiler = () => {
 								try {
 									if (!deprecationTracker) {
@@ -757,6 +844,7 @@ const describeCases = (config) => {
 									for (const child of compilers) {
 										child.hooks.watchRun.tap("WatchTestCasesTest", () => {
 											buildCount.started++;
+											buildStartTimes.set(child, Date.now());
 											childBuilds.set(child, (childBuilds.get(child) || 0) + 1);
 										});
 										child.hooks.finishMake.tap(
@@ -772,6 +860,7 @@ const describeCases = (config) => {
 												recordStepReports(child)
 											);
 										}
+										holdReportsWhileChecking(child);
 									}
 									/**
 									 * @param {Error} error watch or comparison failure
@@ -970,10 +1059,13 @@ const describeCases = (config) => {
 												run.done = true;
 												run.comparing = true;
 												run.lateHash = undefined;
+												checkingStep = true;
 												try {
 													await compare(stats);
 												} catch (error) {
 													run.done = false;
+													// a late report may build what this build left stale
+													releaseReports();
 													await handleWatchError(/** @type {Error} */ (error));
 													run.comparing = false;
 													const pendingStats = run.pendingStats;
@@ -1140,6 +1232,7 @@ const describeCases = (config) => {
 														if (runIdx < runs.length) {
 															run = runs[runIdx];
 															waitMode = true;
+															releaseReports();
 															settleDeadline = Date.now() + RETOUCH_DELAY;
 															/**
 															 * Writes the next step once no build of the last one is running.
