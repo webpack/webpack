@@ -29,17 +29,58 @@ const assertPureNamespaces = () =>
 		});
 	};
 
+/**
+ * Asserts a namespace object keeps `.r` and `.d`, as the environment lacks
+ * what the pure form needs.
+ * @param {string} name asset name
+ * @returns {(this: Compiler) => void} plugin
+ */
+const assertRuntimeNamespaces = (name) =>
+	function apply() {
+		this.hooks.compilation.tap("testcase", (compilation) => {
+			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
+				const source = /** @type {string} */ (assets[name].source());
+				expect(source).not.toContain("/*#__PURE__*/ Object.defineProperties");
+				expect(source).toContain("__webpack_require__.r(foo_namespaceObject)");
+			});
+		});
+	};
+
 /** @type {Configuration} */
-module.exports = {
+const common = {
 	mode: "production",
 	devtool: false,
-	entry: { lib: "./lib.js", dynamic: "./dynamic-lib.js" },
 	target: "node14",
-	output: {
-		filename: "[name].mjs",
-		module: true,
-		library: { type: "module" }
-	},
-	optimization: { concatenateModules: true, minimize: false },
-	plugins: [assertPureNamespaces()]
+	optimization: { concatenateModules: true, minimize: false }
 };
+
+/** @type {Configuration[]} */
+module.exports = [
+	{
+		...common,
+		entry: { lib: "./lib.js", dynamic: "./dynamic-lib.js" },
+		output: {
+			filename: "[name].mjs",
+			module: true,
+			library: { type: "module" }
+		},
+		plugins: [assertPureNamespaces()]
+	},
+	...[
+		// `.r` defines the tag only where `Symbol` exists at runtime
+		["no-symbol", { symbol: false }],
+		// the pure form keys `__proto__` and the tag with computed keys
+		["no-computed-keys", { methodShorthand: false }]
+	].map(([name, environment]) => ({
+		...common,
+		name: /** @type {string} */ (name),
+		entry: { lib: "./lib.js" },
+		output: {
+			filename: `${name}/[name].mjs`,
+			module: true,
+			library: { type: /** @type {const} */ ("module") },
+			environment: /** @type {Record<string, boolean>} */ (environment)
+		},
+		plugins: [assertRuntimeNamespaces(`${name}/lib.mjs`)]
+	}))
+];
