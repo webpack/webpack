@@ -1076,6 +1076,60 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should stop building once a deferred import fails with bail", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			bail: true,
+			context: "/src",
+			mode: "development",
+			entry: "./index.js",
+			output: { path: "/directory", filename: "bundle.js" }
+		});
+		compiler.inputFileSystem = /** @type {InputFileSystem} */ (
+			createFsFromVolume(
+				Volume.fromJSON({
+					"/src/index.js": 'import * as ui from "ui"; "missing" in ui;',
+					"/src/node_modules/ui/package.json": '{ "sideEffects": false }',
+					"/src/node_modules/ui/index.js":
+						'import { a } from "./unresolved"; import { b } from "./late"; export const own = [a, b];',
+					"/src/node_modules/ui/late.js": "export const b = 1;"
+				})
+			)
+		);
+		compiler.outputFileSystem = asOutputFileSystem();
+		/** @type {string[]} */
+		const built = [];
+		/** @type {() => void} */
+		let releaseLate = () => {};
+		compiler.hooks.compilation.tap(
+			"CompilerTest",
+			(compilation, { normalModuleFactory }) => {
+				compilation.hooks.buildModule.tap("CompilerTest", (module) => {
+					built.push(path.posix.basename(module.identifier()));
+				});
+				// `./late` resolves only after the other import failed the build
+				normalModuleFactory.hooks.beforeResolve.tapAsync(
+					"CompilerTest",
+					({ request }, callback) => {
+						if (request !== "./late") return callback();
+						releaseLate = callback;
+					}
+				);
+			}
+		);
+		compiler.run((err) => {
+			expect(/** @type {Error} */ (err).message).toMatch(
+				/Can't resolve '\.\/unresolved'/
+			);
+			releaseLate();
+			setTimeout(() => {
+				expect(built).toEqual(["index.js", "index.js"]);
+				done();
+			}, 100);
+		});
+	});
+
 	it("should deprecate when watch option is used without callback", () => {
 		const tracker = deprecationTracking.start();
 
