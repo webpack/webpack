@@ -60,7 +60,7 @@ Program[0,111] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-console.log((console.log("REQUIRE"),1));
+console.log("REQUIRE"),console.log(1);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -80,15 +80,14 @@ console.log((console.log("REQUIRE"),1));
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
 
 ```
-console.log((console.log("REQUIRE"),1));
+console.log("REQUIRE"),console.log(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
 
 ```
-1:0 console.log( <- 3:1 console
-1:12 ( <- 2:11
-1:13 console.log( <- 5:2 console
-1:25 "REQUIRE"), <- 5:14
-1:36 1)); <- 6:9
+1:0 console.log( <- 5:2 console
+1:12 "REQUIRE"), <- 5:14
+1:23 console.log( <- 3:1 console
+1:35 1); <- 2:11
 ```

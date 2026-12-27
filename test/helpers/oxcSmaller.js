@@ -32,7 +32,7 @@ const OXC_SMALLER_BY_REASON = [
 	["oxc goes further than webpack on what swc's `exec.rs` tests cover", []],
 	[
 		"real-world code under the default minimizer's options: oxc's `&&` and `?:` for guarded `if`s, which webpack's measured `if` rule keeps, `for(;…;)` for `while` and swapped conditional branches; under the test's own `toplevel` options webpack gzips 1577 B to oxc's 1621",
-		["swc exec: emotion_react_1"]
+		[]
 	],
 	[
 		"oxc joins an expression and conditional calls in a loop whose branches all continue",
@@ -44,7 +44,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc moves the script setup into an else after the first callback, removes the unused formal and uses a different sequence and mangled names",
-		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
+		[]
 	],
 	[
 		"mangled-name choice: discounting renamed source identifiers changes webpack's frequency ranking, and the chosen short names gzip worse here",
@@ -69,7 +69,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
 		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:integration:4454b44c",
 			"terser compress: collapse_vars/collapse_vars_constants",
 			"terser compress: issue-281/collapse_vars_constants",
 			"swc minifier: fixture/issues/7241/input.js"
@@ -103,7 +102,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
-		["swc minifier: fixture/issues/8284/input.js"]
+		[]
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
@@ -144,7 +143,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
-		["swc minifier: fixture/projects/jquery/12/input.js"]
+		[]
 	],
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new`",
@@ -171,16 +170,12 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
 		[
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7",
-			"terser compress: collapse_vars/optional_chain_call_argument_side_effect"
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7"
 		]
 	],
 	[
 		"oxc runs a sequence's first expressions before the call it is an argument of; webpack leaves the whole sequence in the argument",
-		[
-			"oxc minifier: peephole/inline.rs:inline_iife_arguments_preserves_side_effects:92ae7a52",
-			"swc minifier: fixture/issues/7287/1/input.js"
-		]
+		[]
 	],
 	[
 		"webpack joins a sum among an array's elements into the joined string (-23 B raw, +5 B gzip on its own output before); keeping such an array costs 173 B gzip over the fixtures",
@@ -199,18 +194,15 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack prints `0/0` for `1/0*void 0` (-7 B raw, +1 B gzip on its own output before), no fix tried",
-		[
-			"terser compress: issue-597/beautify_off_1",
-			"terser compress: issue-597/beautify_on_1"
-		]
+		[]
 	],
 	[
 		"webpack keeps repeated `x()&&y()` statements apart by `;` where commas gzip smaller (0 B raw, +3 B gzip on its own output before); joining them makes terser's evaluate/issue_2535_2 4 B gzip bigger and costs 8 B gzip over terser's cases and 3 over the fixtures",
-		["terser compress: conditionals/issue_2535_1"]
+		[]
 	],
 	[
 		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
-		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
+		[]
 	],
 	[
 		"oxc keeps both `.concat` calls; webpack joins the first into the string (-6 B raw, +1 B gzip on its own output before), no fix tried",

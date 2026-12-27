@@ -308,13 +308,13 @@ Program[0,847] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(x=>effect(x+1))((sideEffect(),1)),(x=>effect(x))({toString:sideEffect()});{let x=sideEffect();effect`${x}`}{let x=getter.value;effect(x)}{let x=[...iterable];effect(x)}{let x=sideEffect();new Effect(x)}Error(sideEffect()),effect(function(){return sideEffect()}),effect(()=>sideEffect()),async function(){let x=await sideEffect();effect(x)}(),function*(){let x=yield;effect(x)}().next();{let y;effect(y=1,()=>y)}!function(use){use(1,[sideEffect()])}(effect),async function(use){use(await sideEffect())}(effect);
+sideEffect(),effect(2),(x=>effect(x))({toString:sideEffect()});{let x=sideEffect();effect`${x}`}{let x=getter.value;effect(x)}{let x=[...iterable];effect(x)}{let x=sideEffect();new Effect(x)}Error(sideEffect()),effect(function(){return sideEffect()}),effect(()=>sideEffect()),async function(){let x=await sideEffect();effect(x)}(),function*(){let x=yield;effect(x)}().next();{let y;effect(y=1,()=>y)}!function(use){use(1,[sideEffect()])}(effect),async function(use){use(await sideEffect())}(effect);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-(e=>effect(e+1))((sideEffect(),1)),(e=>effect(e))({toString:sideEffect()});{let e=sideEffect();effect`${e}`}{let e=getter.value;effect(e)}{let e=[...iterable];effect(e)}{let e=sideEffect();new Effect(e)}Error(sideEffect()),effect(function(){return sideEffect()}),effect(()=>sideEffect()),async function(){let e=await sideEffect();effect(e)}(),function*(){let e=yield;effect(e)}().next();{let e;effect(e=1,()=>e)}!function(e){e(1,[sideEffect()])}(effect),async function(e){e(await sideEffect())}(effect);
+sideEffect(),effect(2),(e=>effect(e))({toString:sideEffect()});{let e=sideEffect();effect`${e}`}{let e=getter.value;effect(e)}{let e=[...iterable];effect(e)}{let e=sideEffect();new Effect(e)}Error(sideEffect()),effect(function(){return sideEffect()}),effect(()=>sideEffect()),async function(){let e=await sideEffect();effect(e)}(),function*(){let e=yield;effect(e)}().next();{let e;effect(e=1,()=>e)}!function(e){e(1,[sideEffect()])}(effect),async function(e){e(await sideEffect())}(effect);
 ```
 
 ## prints {"mode":"copy"}: code
