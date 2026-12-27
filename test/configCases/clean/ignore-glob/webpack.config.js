@@ -10,7 +10,7 @@ const readDir = require("../enabled/readdir");
 module.exports = {
 	output: {
 		clean: {
-			keep: { glob: ["**/*.ext", "!removed/**"] }
+			keep: { glob: ["**/*.ext", "{file].js,[[:digit:]].js}", "!removed/**"] }
 		}
 	},
 	plugins: [
@@ -23,6 +23,10 @@ module.exports = {
 							compilation.options.output.path,
 							{}
 						);
+						fs.mkdirSync(outputPath, { recursive: true });
+						for (const name of ["file].js", "1.js", "foo.js"]) {
+							fs.writeFileSync(path.join(outputPath, name), name);
+						}
 						const keptDir = path.join(outputPath, "kept/dir");
 						const removedDir = path.join(outputPath, "removed/dir");
 						fs.mkdirSync(keptDir, { recursive: true });
@@ -46,7 +50,9 @@ module.exports = {
 			    "kept/dir",
 			  ],
 			  "files": Array [
+			    "1.js",
 			    "bundle0.js",
+			    "file].js",
 			    "kept/dir/file.ext",
 			  ],
 			}
