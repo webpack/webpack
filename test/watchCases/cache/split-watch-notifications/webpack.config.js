@@ -24,9 +24,10 @@ module.exports = () => ({
 				const watch = watchFileSystem.watch.bind(watchFileSystem);
 				let filtered = false;
 				compiler.hooks.watchRun.tap("SplitWatchNotifications", () => {
-					this.reported = Boolean(
-						compiler.modifiedFiles && compiler.modifiedFiles.has(file)
-					);
+					// Kept: a build for the directory alone may follow the file's
+					this.reported =
+						this.reported ||
+						Boolean(compiler.modifiedFiles && compiler.modifiedFiles.has(file));
 				});
 				watchFileSystem.watch = (
 					files,
