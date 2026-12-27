@@ -24,17 +24,12 @@ const SWC_SMALLER_BY_REASON = [
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
 		[
 			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
-			"swc minifier: fixture/reduced/2/input.js",
 			"swc minifier: fixture/issues/react-autosuggest/1/input.js"
 		]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",
 		[
-			"swc minifier: fixture/issues/11871/input.js",
-			"swc minifier: fixture/issues/8271/input.js",
-			"terser compress: functions/issue_2630_3",
-			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
@@ -92,10 +87,6 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc writes the first early exit as a return of void, moves declarations into the loop header and sequences the script setup; webpack keeps the measured guarded if form",
-		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
-	],
-	[
 		"both outputs already remove the caller that supplies three arguments, so reading caller.arguments throws; swc also moves the named callee into its call and gzips one byte smaller",
 		["terser compress: issue-2719/warn"]
 	],
@@ -113,11 +104,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
-		[
-			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/issues/vercel/006/input.js"
-		]
+		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
 	],
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",
