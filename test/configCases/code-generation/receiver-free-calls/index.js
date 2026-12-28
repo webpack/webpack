@@ -118,6 +118,7 @@ it("should keep the wrapper on a CommonJS export another module may replace", ()
 		"bare",
 		"bare",
 		"bare",
+		"bare",
 		"bare"
 	]);
 	for (const name of [
@@ -125,7 +126,8 @@ it("should keep the wrapper on a CommonJS export another module may replace", ()
 		"cjsWrittenBinding",
 		"cjsWrittenObject",
 		"cjsWrittenDefault",
-		"cjsWrittenForwarded"
+		"cjsWrittenForwarded",
+		"cjsWrittenNested"
 	]) {
 		expect(source()).toMatch(wrapped(name));
 	}

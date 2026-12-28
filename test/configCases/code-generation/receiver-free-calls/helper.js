@@ -19,6 +19,7 @@ import { cjsWrittenBinding } from "./cjs/written/binding";
 import { cjsWrittenDefault } from "./cjs/written/default";
 import { cjsWrittenDirect } from "./cjs/written/direct";
 import { cjsWrittenForwarded } from "./cjs/written/forward-impl";
+import { nestedCall } from "./cjs/written/nested";
 import { cjsWrittenObject } from "./cjs/written/object";
 import { cjsThrown, cjsThrownLater, cjsThrownReading } from "./cjs/thrown";
 import {
@@ -98,7 +99,8 @@ export const commonJsWrittenOutsideCalls = () => [
 	cjsWrittenBinding(),
 	cjsWrittenObject(),
 	cjsWrittenDefault(),
-	cjsWrittenForwarded()
+	cjsWrittenForwarded(),
+	nestedCall()
 ];
 
 export const namespaceCall = () => {
