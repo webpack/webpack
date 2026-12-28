@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "defaults": false },
+		"mangle": false,
+		"behavior": true,
+		"maxGzip": 79
+	}
+]

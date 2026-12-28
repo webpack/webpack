@@ -1,0 +1,8 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": ["default"],
+    "why": "The mangler ranks letters using the source before declaration joining, so a second pass can choose different local names."
+  }
+]
