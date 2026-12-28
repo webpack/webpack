@@ -29,10 +29,16 @@ module.exports = {
 				let reportedOnce = false;
 				compilation.hooks.optimizeChunks.tap("test", () => {
 					compilation.warnings.push(new WebpackError("a reported by a seal"));
+					const sameMessage = new WebpackError("c reported in two files");
+					sameMessage.file = "every-seal.js";
+					compilation.warnings.push(sameMessage);
 					// a guard like this one keeps the next seal from reporting it again
 					if (reportedOnce) return;
 					reportedOnce = true;
 					compilation.warnings.push(new WebpackError("b reported once"));
+					const sameMessageOnce = new WebpackError("c reported in two files");
+					sameMessageOnce.file = "first-seal.js";
+					compilation.warnings.push(sameMessageOnce);
 				});
 				compilation.hooks.needAdditionalSeal.tap("test", () => {
 					if (resealed) return false;
