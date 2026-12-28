@@ -3,6 +3,7 @@ import {
 	commonJsCalls,
 	commonJsReceiverCalls,
 	commonJsReplacedCalls,
+	commonJsWrittenOutsideCalls,
 	declarationCalls,
 	namespaceCall,
 	writtenCalls
@@ -109,6 +110,25 @@ it("should keep the wrapper on a CommonJS export that may read its receiver", ()
 
 it("should keep the wrapper on a CommonJS export the module may replace", () => {
 	expect(commonJsReplacedCalls()).toEqual(["bare", "[object Undefined]"]);
+});
+
+it("should keep the wrapper on a CommonJS export another module may replace", () => {
+	expect(commonJsWrittenOutsideCalls()).toEqual([
+		"bare",
+		"bare",
+		"bare",
+		"bare",
+		"bare"
+	]);
+	for (const name of [
+		"cjsWrittenDirect",
+		"cjsWrittenBinding",
+		"cjsWrittenObject",
+		"cjsWrittenDefault",
+		"cjsWrittenForwarded"
+	]) {
+		expect(source()).toMatch(wrapped(name));
+	}
 });
 
 it("should call a re-exported namespace as the bare call does", () => {
