@@ -49,6 +49,12 @@ it("should keep the descriptor attributes of a require binding re-export", () =>
 	expect(hidden.enumerable).toBe(false);
 });
 
+it("should keep a shorthand `value` in the descriptor of a require binding re-export", () => {
+	const shorthand = require("./reexport-cjs-shorthand");
+	expect(shorthand.ns.a).toBe("a");
+	expect(shorthand.ns.b).toBe("b");
+});
+
 it("should keep async and generator getters returning their wrappers", async () => {
 	const descriptor = require("./reexport-cjs-descriptor");
 	const fromAsync = descriptor.asyncGetter;
