@@ -35,3 +35,11 @@ it("should emit a page a script depends on, loading its own script", () => {
 	expect(read("held.html")).toContain("HELD");
 	expect(clientsPerScript("held.html")).toEqual([1]);
 });
+
+it("should start a page under HMR in its script, which imports it only in a function nothing calls", () => {
+	const [script] = /<script\b[^>]*\bsrc="?([^"\s>]+)/.exec(read("lazy.html"))
+		.slice(1);
+	// The page's module runs at startup, wiring its hot reload.
+	const startup = read(script).split("// startup")[1];
+	expect(startup).toContain('__webpack_require__("./lazy.html")');
+});

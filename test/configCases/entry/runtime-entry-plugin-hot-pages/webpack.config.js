@@ -18,7 +18,8 @@ module.exports = {
 		page: "./page.html",
 		styled: "./styled.html",
 		held: "./held.html",
-		"uses-held": { import: "./uses-held.js", dependOn: "held" }
+		"uses-held": { import: "./uses-held.js", dependOn: "held" },
+		lazy: "./lazy.html"
 	},
 	output: {
 		filename: "[name].js",
