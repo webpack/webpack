@@ -616,13 +616,19 @@ const htmlSpans = (html) =>
 	});
 
 /**
- * @typedef {{ what: string, type: number, tag: string, start: number, end: number, size: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }} NodeRun
+ * @typedef {{ what: string, type: number, tag: string, start: number, end: number, size: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean, tabled: boolean }} NodeRun
  */
 
 // §13.2.4.3's formatting elements: the ones the parser rebuilds, with no tag of
 // their own, from the list of active formatting elements.
 const FORMATTING_ELEMENTS = new Set(
 	"a b big code em font i nobr s small strike strong tt u".split(" ")
+);
+
+// What moves a `template` to a table insertion mode (§13.2.6.4.18), which then
+// reads the tags in its other children, and no fragment context hands over.
+const TABLE_PARTS = new Set(
+	"caption col colgroup tbody td tfoot th thead tr".split(" ")
 );
 
 /**
@@ -648,8 +654,9 @@ const SLICE_BUDGET_FACTOR = 4;
  * which is what lets a subtree be read as a run rather than walked again. `lo`
  * and `hi` are how far that subtree reaches, `context` the tag the node sat in,
  * which is what the fragment parsing algorithm needs to read it back,
- * `rebuilt` whether it sits inside a formatting element the parser rebuilt, and
- * `cloned` whether it is one: a clone wrote no start tag and starts at 0.
+ * `rebuilt` whether it sits inside a formatting element the parser rebuilt,
+ * `cloned` whether it is one: a clone wrote no start tag and starts at 0, and
+ * `tabled` whether a table part before it left its `template` in a table mode.
  * @param {string} html a document
  * @param {string=} fragmentContext the element to parse it as the contents of
  * @returns {NodeRun[]} each node, children before parents
@@ -657,7 +664,7 @@ const SLICE_BUDGET_FACTOR = 4;
 const htmlNodeRuns = (html, fragmentContext) => {
 	/** @type {NodeRun[]} */
 	const runs = [];
-	/** @typedef {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }} Frame */
+	/** @typedef {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean, tabled: boolean }} Frame */
 	/** @type {Frame[]} */
 	const stack = [
 		{
@@ -666,7 +673,8 @@ const htmlNodeRuns = (html, fragmentContext) => {
 			hi: 0,
 			context: "",
 			rebuilt: false,
-			cloned: false
+			cloned: false,
+			tabled: false
 		}
 	];
 	/** @type {Record<number, { enter: (nodePath: HtmlPath) => void, exit: (nodePath: HtmlPath) => void }>} */
@@ -687,7 +695,10 @@ const htmlNodeRuns = (html, fragmentContext) => {
 					hi: 0,
 					context: fragmentContextOf(nodePath),
 					rebuilt: stack[stack.length - 1].rebuilt || cloned,
-					cloned
+					cloned,
+					tabled:
+						stack[stack.length - 1].tabled &&
+						nodePath.type() !== NodeType.DocumentFragment
 				});
 			},
 			exit: (nodePath) => {
@@ -703,6 +714,7 @@ const htmlNodeRuns = (html, fragmentContext) => {
 				parent.held += size;
 				parent.lo = Math.min(parent.lo, lo);
 				parent.hi = Math.max(parent.hi, hi);
+				if (parent.context === "" && TABLE_PARTS.has(tag)) parent.tabled = true;
 				runs.push({
 					what: `${NODE_TYPE_NAMES[type]}${tag === "" ? "" : `:${tag}`}`,
 					type,
@@ -714,7 +726,8 @@ const htmlNodeRuns = (html, fragmentContext) => {
 					hi,
 					context: parent.context,
 					rebuilt: frame.rebuilt,
-					cloned: frame.cloned
+					cloned: frame.cloned,
+					tabled: frame.tabled
 				});
 			}
 		};
@@ -831,12 +844,12 @@ const holdsRebuiltContent = (runs, rebuilt, at) => {
  * to the fragment parsing algorithm is the spec's own answer to that, and it is
  * what the browser does for `innerHTML`.
  *
- * Three shapes are left out rather than normalized: an element the parser
+ * Four shapes are left out rather than normalized: an element the parser
  * inserted or cloned wrote no tag to slice, an element whose end is its
  * start tag's — §13.2 leaves it there until an end tag is read — has a range
- * that does not hold its own children, so there is no slice to reparse, and a
- * range holding what a rebuilt formatting element took in depends on a list
- * no fragment context hands over.
+ * that does not hold its own children, so there is no slice to reparse, and
+ * neither the list a rebuilt formatting element's contents depend on nor the
+ * table mode a `template` is left in is a fragment context's to hand over.
  * @param {string} html a document
  * @returns {{ reports: import("./relations").Report[], read: number, skipped: number, capped: number, repeats: number }} what broke, how many answered, and what was left out
  */
@@ -863,6 +876,7 @@ const htmlSlices = (html) => {
 		if (
 			node.end <= node.start ||
 			node.cloned ||
+			node.tabled ||
 			node.start > node.lo ||
 			node.end < node.hi ||
 			node.context === "" ||

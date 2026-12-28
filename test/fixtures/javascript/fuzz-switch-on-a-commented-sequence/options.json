@@ -1,0 +1,13 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"computed_props": false,
+			"if_return": false,
+			"switches": false,
+			"passes": 1
+		},
+		"format": { "comments": "all" },
+		"behavior": true
+	}
+]

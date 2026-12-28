@@ -402,6 +402,15 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 						}
 					}
 				}
+				// Integers and colors alone: no name in it is the author's, valid or not.
+				if (
+					/^override-colors$/i.test(node.property) &&
+					node.value.type === "Value"
+				) {
+					for (const part of node.value.children) {
+						if (part.type === "Identifier") keywords.add(part);
+					}
+				}
 				if (
 					node.value.type === "Raw" &&
 					reference.lexer.matchProperty(node.property, node.value.value)
