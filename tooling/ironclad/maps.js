@@ -102,13 +102,34 @@ function hashOf(kind, low, high) {
  * @param {i32} map a table
  * @param {i32} low a key's first word
  * @param {i32} high its second word
+ * @returns {i32} its hash, for `mapFindHashed` and then `mapAdd`
+ */
+function mapHash(map, low, high) {
+	return hashOf(load32(map + KIND), low, high);
+}
+
+/**
+ * @param {i32} map a table
+ * @param {i32} low a key's first word
+ * @param {i32} high its second word
  * @returns {i32} the live entry with that key, else `0`
  */
 function mapFind(map, low, high) {
+	if (load32(map + CAPACITY) === 0) return 0;
+	return mapFindHashed(map, low, high, mapHash(map, low, high));
+}
+
+/**
+ * @param {i32} map a table
+ * @param {i32} low a key's first word
+ * @param {i32} high its second word
+ * @param {i32} hash its hash, as `mapHash` gives
+ * @returns {i32} the live entry with that key, else `0`
+ */
+function mapFindHashed(map, low, high, hash) {
 	const capacity = load32(map + CAPACITY);
 	if (capacity === 0) return 0;
 	const kind = load32(map + KIND);
-	const hash = hashOf(kind, low, high);
 	const entries = load32(map + ENTRIES);
 	const size = load32(map + ENTRY);
 	let next = load32(load32(map + BUCKETS) + (hash & (capacity - 1)) * 4);
@@ -173,14 +194,14 @@ function grow(map) {
  * @param {i32} map a table
  * @param {i32} low the key's first word
  * @param {i32} high its second word
+ * @param {i32} hash its hash, as `mapHash` gives
  * @returns {i32} the new entry's address
  */
-function mapAdd(map, low, high) {
+function mapAdd(map, low, high, hash) {
 	if (load32(map + USED) === load32(map + CAPACITY)) grow(map);
 	const capacity = load32(map + CAPACITY);
 	const used = load32(map + USED);
 	const entry = load32(map + ENTRIES) + used * load32(map + ENTRY);
-	const hash = hashOf(load32(map + KIND), low, high);
 	const bucket = load32(map + BUCKETS) + (hash & (capacity - 1)) * 4;
 	store32(entry + NEXT, load32(bucket));
 	store32(entry + HASH, hash);
@@ -263,8 +284,10 @@ module.exports = {
 	mapClear,
 	mapEntryAt,
 	mapFind,
+	mapFindHashed,
 	mapFree,
 	mapGet,
+	mapHash,
 	mapNew,
 	mapRemove,
 	mapSize,

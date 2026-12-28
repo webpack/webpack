@@ -485,10 +485,15 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Node ids as integers:** the JavaScript parser's were doubles too, as a list
   that may hold `null` took eight bytes an item. `NonZeroI32`, whose `null` is
   `0`, holds either in four: `typescript.js` took 142.7 ms against 147.7.
+- **Freeing a parse at once,** tried and dropped: releasing the tree's 686,148
+  values took 6.7 of 141.8 ms on `typescript.js`. The drop now walks them with one
+  cursor and tests each tag in place, 4.7 ms, the most a whole free could still
+  save, and that needs proof nothing else holds a string. A key is hashed once
+  for the search and the entry it adds. Both together: 138.7 ms.
 - **TypeScript and older editions** were not compared before. Read with
   `typescript`, the compiled parser stopped where a lookahead popped the context
   stack, a type ended the source or a `function` had no `(`; before ES2021 it
-  read `0xFFFFFFF3` as `-13`. Fixed; 230,758 runs over seven sets of options
+  read `0xFFFFFFF3` as `-13`. Fixed; 230,842 runs over seven sets of options
   give Node.js's trees and errors.
 - **Values read on demand:** `js-parser.js` reads a value out of WebAssembly
   when the path first asks for it, at about 0.44 µs each. Reading all 686,148

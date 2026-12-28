@@ -2379,7 +2379,6 @@ const compile = async (
 				usesLists = true;
 				const element = /** @type {string} */ (listElement(type));
 				const array = () => module.local.get(0, binaryen.i32);
-				const index = () => module.local.get(1, binaryen.i32);
 				/** @type {ExpressionRef[]} */
 				const code = [
 					module.if(module.i32.eqz(array()), module.return()),
@@ -2389,40 +2388,64 @@ const compile = async (
 						module.return()
 					)
 				];
-				const boxed = boxedOf(optionalBase(element) || element) !== null;
-				if (isOwned(element) || isText(element) || boxed) {
-					const slot = module.call(
-						`${ARRAYS_PREFIX}arraySlot`,
-						[array(), index(), module.i32.const(slotOf(element))],
-						binaryen.i32
-					);
+				const box = boxedOf(optionalBase(element) || element);
+				if (isOwned(element) || isText(element) || box !== null) {
+					// A cursor over the items and their end, read once: nothing here grows the array.
+					const bytes = () => module.i32.const(slotOf(element));
+					const cursor = () => module.local.get(1, binaryen.i32);
+					const word = () => module.i32.load(0, 4, cursor());
+					// A boxed item's tag is the upper 16 bits of its double.
+					const tagIs = (/** @type {number} */ wanted) =>
+						module.i32.eq(
+							module.local.get(3, binaryen.i32),
+							module.i32.const(wanted)
+						);
+					/** @type {ExpressionRef[]} */
+					const released = [];
+					if (box === null) {
+						released.push(releaseValue(element, word()));
+					} else {
+						usesStrings = true;
+						released.push(
+							module.local.set(3, module.i32.load16_u(6, 2, cursor())),
+							module.if(
+								tagIs(BOXED_STRING),
+								releaseValue("string", word()),
+								box.pointer === null
+									? undefined
+									: module.if(
+											tagIs(BOXED_POINTER),
+											releaseValue(box.pointer, word())
+										)
+							)
+						);
+					}
 					code.push(
+						module.local.set(1, module.i32.load(12, 4, array())),
+						module.local.set(
+							2,
+							module.i32.add(
+								cursor(),
+								module.i32.mul(
+									module.call(
+										`${ARRAYS_PREFIX}arrayLength`,
+										[array()],
+										binaryen.i32
+									),
+									bytes()
+								)
+							)
+						),
 						module.block("done", [
 							module.loop(
 								"next",
 								module.block(null, [
 									module.br(
 										"done",
-										module.i32.ge_s(
-											index(),
-											module.call(
-												`${ARRAYS_PREFIX}arrayLength`,
-												[array()],
-												binaryen.i32
-											)
-										)
+										module.i32.ge_u(cursor(), module.local.get(2, binaryen.i32))
 									),
-									boxed
-										? module.call(
-												boxedGlue(element),
-												[module.f64.load(0, 8, slot)],
-												binaryen.none
-											)
-										: releaseValue(element, module.i32.load(0, 4, slot)),
-									module.local.set(
-										1,
-										module.i32.add(index(), module.i32.const(1))
-									),
+									...released,
+									module.local.set(1, module.i32.add(cursor(), bytes())),
 									module.br("next")
 								])
 							)
@@ -2436,7 +2459,7 @@ const compile = async (
 					name,
 					binaryen.i32,
 					binaryen.none,
-					[binaryen.i32],
+					[binaryen.i32, binaryen.i32, binaryen.i32],
 					module.block(null, code)
 				);
 				return name;
@@ -11898,6 +11921,8 @@ const compile = async (
 					}
 					const entry = addLocal(binaryen.i32);
 					const at = () => module.local.get(entry, binaryen.i32);
+					// Hashed once, for the search and for the entry it may add.
+					const hash = addLocal(binaryen.i32);
 					/** @type {ExpressionRef[]} */
 					const existing = [];
 					if (isOwned(keyType) || isText(keyType)) {
@@ -11910,10 +11935,23 @@ const compile = async (
 					}
 					code.push(
 						module.local.set(
+							hash,
+							module.call(
+								`${MAPS_PREFIX}mapHash`,
+								[table(), key.low(), key.high()],
+								binaryen.i32
+							)
+						),
+						module.local.set(
 							entry,
 							module.call(
-								`${MAPS_PREFIX}mapFind`,
-								[table(), key.low(), key.high()],
+								`${MAPS_PREFIX}mapFindHashed`,
+								[
+									table(),
+									key.low(),
+									key.high(),
+									module.local.get(hash, binaryen.i32)
+								],
 								binaryen.i32
 							)
 						),
@@ -11923,7 +11961,12 @@ const compile = async (
 								entry,
 								module.call(
 									`${MAPS_PREFIX}mapAdd`,
-									[table(), key.low(), key.high()],
+									[
+										table(),
+										key.low(),
+										key.high(),
+										module.local.get(hash, binaryen.i32)
+									],
 									binaryen.i32
 								)
 							),

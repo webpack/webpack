@@ -7223,13 +7223,19 @@ describe("ironclad/maps", () => {
 		maps.mapFree(maps.mapNew(0, maps.BITS));
 		maps.mapFree(0);
 		for (let i = 0; i < 20; i++) {
-			memory.store32(maps.mapAdd(map, i, i & 1) + maps.VALUE, i * 10);
+			memory.store32(
+				maps.mapAdd(map, i, i & 1, maps.mapHash(map, i, i & 1)) + maps.VALUE,
+				i * 10
+			);
 		}
 		for (let i = 0; i < 20; i += 3)
 			expect(maps.mapRemove(map, i, i & 1)).not.toBe(0);
 		expect(maps.mapRemove(map, 0, 0)).toBe(0);
 		expect(maps.mapFind(map, 1, 0)).toBe(0);
-		memory.store32(maps.mapAdd(map, 100, 0) + maps.VALUE, 1000);
+		memory.store32(
+			maps.mapAdd(map, 100, 0, maps.mapHash(map, 100, 0)) + maps.VALUE,
+			1000
+		);
 		/** @type {number[]} */
 		const order = [];
 		for (let i = 0; i < maps.mapUsed(map); i++) {
@@ -7256,7 +7262,7 @@ describe("ironclad/maps", () => {
 		const other = stringOf("kez", 1);
 		expect(strings.stringHash(narrow)).toBe(strings.stringHash(wide));
 		const map = maps.mapNew(0, maps.STRING);
-		maps.mapAdd(map, narrow, 0);
+		maps.mapAdd(map, narrow, 0, maps.mapHash(map, narrow, 0));
 		expect(maps.mapFind(map, wide, 0)).not.toBe(0);
 		expect(maps.mapFind(map, other, 0)).toBe(0);
 		maps.mapFree(map);
