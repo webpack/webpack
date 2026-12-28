@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce repeated JavaScript minifier scans and shorten prototype calls.
+Reduce JavaScript minifier scans and compress declarations and methods.

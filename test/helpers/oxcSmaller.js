@@ -92,7 +92,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/next/31077/static/chunks/1606726a.10299989c08cb523/input.js",
-			"swc minifier: mangle/issue-6345/1/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js"
 		]
 	],
