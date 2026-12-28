@@ -1020,7 +1020,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"The bitwise operations coerce the results of a, b and c. A returned object can run valueOf even when the numeric result is discarded.",
-		["terser compress: issue-640/conditional"]
+		[]
 	],
 	[
 		"SWC_SMALLER",

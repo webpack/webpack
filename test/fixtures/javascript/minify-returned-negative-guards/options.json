@@ -1,0 +1,33 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "ecma": 2020
+    },
+    "mangle": true,
+    "module": true,
+    "sourceType": "module",
+    "ecma": 2020,
+    "maxGzip": 154
+  },
+  {
+    "mode": "minify",
+    "compress": {},
+    "mangle": false,
+    "module": true,
+    "sourceType": "module",
+    "ecma": 2020,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "if_return": false
+    },
+    "mangle": false,
+    "module": true,
+    "sourceType": "module",
+    "ecma": 2020,
+    "behavior": true
+  }
+]

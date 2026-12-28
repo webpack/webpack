@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Pick quotes and guards that gzip smaller when minifying JavaScript.
+Reduce minified gzip size for quotes, guards and unread masked conditionals.
