@@ -98,8 +98,9 @@ const CASES = {
 		expect: "analyzable",
 		contains: /cssUrls = \{[^}]*"\.\/lazy_css\.[0-9a-f]+\.css"/
 	},
-	// A public path built from the compilation hash is read from neither the chunk's
-	// own file name nor the depth it sits at, so no update brings it to a runtime.
+	// The chunk name is built from the compilation hash too, so the public path in
+	// front of it sits inside a specifier filled in from neither the chunk's own file
+	// name nor the depth it is read from, which is all an update brings to a runtime.
 	"hmr-templated-public-path": {
 		file: "main.mjs",
 		expect: "fallback",

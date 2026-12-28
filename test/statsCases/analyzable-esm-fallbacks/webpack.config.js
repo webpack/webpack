@@ -202,8 +202,9 @@ module.exports = [
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		output: { filename: "js/[name].mjs" }
 	}),
-	// A public path built from the compilation hash is written in front of the chunk's
-	// own file name, which is all an update brings: the map keeps the runtime form.
+	// A public path and a chunk name both built from the compilation hash: the fill
+	// reads neither from the chunk's own file name nor from the depth the asset is read
+	// from, which is all an update brings, so the map keeps the runtime form.
 	base("hmr-templated-public-path", {
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		output: {
