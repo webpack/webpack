@@ -15,7 +15,8 @@ it("should install the hash helper the worker chunk name asks for", () => {
 	);
 
 	// Only the worker chunk name spells the hash, so nothing else asks for the
-	// helper the runtime form calls.
-	expect(bundle).toMatch(/__webpack_require__\.h = \(\) =>/);
-	expect(bundle).toMatch(/\/\* worker import \*\/ "workers\/" \+ __webpack_require__\.u\(/);
+	// helper the runtime form calls. The runtime is named `\w+` and the comment is
+	// dropped, so neither survives minimizing.
+	expect(bundle).toMatch(/\w+\.h\s*=\s*\(\)\s*=>/);
+	expect(bundle).toMatch(/"workers\/"\s*\+\s*\w+\.u\(/);
 });

@@ -17,6 +17,6 @@ it("should keep the baked url where the entry base names no base of its own", ()
 	// An empty baseUri leaves `__webpack_require__.b` at the chunk's own url, which
 	// is what a baked specifier resolves against anyway.
 	expect(bundle).toMatch(
-		/\/\* worker import \*\/ "workers\/worker_js\.mjs", import\.meta\.url/
+		/"workers\/worker_js\.mjs"\s*,\s*import\.meta\.url/
 	);
 });

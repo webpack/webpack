@@ -14,7 +14,7 @@ it("should spell a template the compiler resolved rather than hand it over", () 
 		"utf8"
 	);
 	const specifier = bundle.match(
-		/\/\* worker import \*\/ "(workers\/[^"]+worker_js\.mjs)"/
+		/new URL\(\s*(?:\/\* worker import \*\/\s*)?"(workers\/[^"]+worker_js\.mjs)"/
 	);
 
 	// Known gap: the url is read against the output root rather than the base the

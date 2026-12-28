@@ -14,10 +14,10 @@ it("should keep the baked worklet url under the entry that sets no baseUri", () 
 	// The same module is generated for both runtimes, so one source cannot serve
 	// both: this one resolves against its own url.
 	expect(read("nobase.mjs")).toMatch(
-		/worklet import \*\/ "(?:\.\/)?worklet_js\.mjs", import\.meta\.url/
+		/"(?:\.\/)?worklet_js\.mjs"\s*,\s*import\.meta\.url/
 	);
 	// The entry that sets a base reads the override against it instead.
 	expect(read("withbase.mjs")).toMatch(
-		/addModule\(new URL\("\.\/" \+ __webpack_require__\.u\(/
+		/addModule\(\s*new URL\(\s*"\.\/"\s*\+\s*\w+\.u\(/
 	);
 });

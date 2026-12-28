@@ -13,7 +13,10 @@ it("should keep the baked url where only the emitter can spell the chunk name", 
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	const specifier = bundle.match(/\/\* worker import \*\/ "workers\/([^"]+)"/);
+	// The comment is dropped by a minimizer, so the url is read from `new URL`.
+	const specifier = bundle.match(
+		/new URL\(\s*(?:\/\* worker import \*\/\s*)?"workers\/([^"]+)"/
+	);
 
 	// The filename helper has no runtime of its own, so it would ask for a file
 	// named `_.<chunk>.mjs` while the emitted one carries the runtime.
