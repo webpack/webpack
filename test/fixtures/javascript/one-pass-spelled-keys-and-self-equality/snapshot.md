@@ -111,7 +111,7 @@ var o={null:1,true:2,NaN:3,1:4};console.log(o[null],o[true],o[NaN],o[0/0],o[1]);
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var l={null:1,true:2,NaN:3,1:4};console.log(1,2,3,l.NaN,4);function o(l){return[l==l,l!=l]}console.log(o(NaN).join(),o("1").join()),console.log(!0);
+function l(l){return[l==l,l!=l]}console.log(1,2,3,3,4),console.log(l(NaN).join(),l("1").join()),console.log(!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -123,7 +123,7 @@ var o={null:1,true:2,NaN:3,1:4};console.log(o.null,o.true,o.NaN,o.NaN,o[1]);func
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var o={null:1,true:2,NaN:3,1:4};console.log(1,2,3,o.NaN,4);function self(value){return[value==value,value!=value]}console.log(self(NaN).join(),self("1").join()),console.log(!0);
+console.log(1,2,3,3,4);function self(value){return[value==value,value!=value]}console.log(self(NaN).join(),self("1").join()),console.log(!0);
 ```
 
 ## prints {"mode":"copy"}: code

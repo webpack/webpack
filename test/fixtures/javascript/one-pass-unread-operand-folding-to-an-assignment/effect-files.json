@@ -1,0 +1,10 @@
+[
+  "effect-abrupt-left.mjs",
+  "effect-captured-write.mjs",
+  "effect-effectful-left.mjs",
+  "effect-read-logical-value.mjs",
+  "effect-sequence-left.mjs",
+  "effect-skipped-right.mjs",
+  "effect-unknown-compound.mjs",
+  "effect-unknown-left.mjs"
+]

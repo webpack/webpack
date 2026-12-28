@@ -3935,3 +3935,1006 @@ describe("newly singleton console alias declarations", () => {
 		}
 	);
 });
+describe("settled logical flow in a closed Program", () => {
+	const directory = path.join(
+		__dirname,
+		"../fixtures/javascript/one-pass-unread-operand-folding-to-an-assignment"
+	);
+	/** @type {[string, number][]} */
+	const targets = [
+		["one-pass-unread-operand-folding-to-an-assignment", 1],
+		["one-pass-unread-operand-keeping-an-assignment", 3]
+	];
+	/**
+	 * @param {string} sourceType its actual parsing and execution goal
+	 * @param {(execute: (code: string) => string) => void} check the assertions
+	 * @returns {void}
+	 */
+	const withNative = (sourceType, check) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-logical-flow-")
+		);
+		const native = path.join(temporary, "native.cjs");
+		fs.writeFileSync(
+			native,
+			fs.readFileSync(path.join(directory, "native.cjs"), "utf8")
+		);
+		/** @type {Map<string, string>} */
+		const executions = new Map();
+		/** @param {string} code the exact owned phase @returns {string} its raw report */
+		const execute = (code) => {
+			const found = executions.get(code);
+			if (found !== undefined) return found;
+			const file = path.join(
+				temporary,
+				`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+			);
+			fs.writeFileSync(file, code);
+			const result = execFileSync(
+				process.execPath,
+				[native, file, sourceType],
+				{ encoding: "utf8", timeout: 5000 }
+			).trim();
+			executions.set(code, result);
+			return result;
+		};
+		try {
+			check(execute);
+		} finally {
+			for (const file of fs.readdirSync(temporary)) {
+				fs.unlinkSync(path.join(temporary, file));
+			}
+			fs.rmdirSync(temporary);
+		}
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		it.each(targets)(
+			`follows settled logical assignments in ${sourceType}: %s`,
+			(name, expected) => {
+				const source = js(String(name));
+				withNative(sourceType, (execute) => {
+					const original = execute(source);
+					const report = /** @type {{ lines: string[] }} */ (
+						JSON.parse(original)
+					);
+					expect(report.lines).toEqual([String(expected)]);
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							expect(execute(first)).toBe(original);
+							const next = minify(first, { ...options, mangle: false });
+							expect(execute(next)).toBe(original);
+							if (sourceType === "module") {
+								expect(first).toBe(`console.log(${expected});`);
+								expect(next).toBe(first);
+								expect(
+									minify(first, { ...options, compress: false, mangle: false })
+								).toBe(first);
+							}
+						}
+					}
+				});
+			}
+		);
+		it(`preserves exact failed-counter phases in ${sourceType}`, () => {
+			/** @type {{ name: string, options: JavascriptProcessOptions, first: string, next: string, plain: string, renamed: string, renamePlain: string }[]} */
+			const controls = JSON.parse(
+				fs.readFileSync(path.join(directory, "phase-controls.json"), "utf8")
+			);
+			const setup = fs.readFileSync(
+				path.join(directory, "counter-setup.mjs"),
+				"utf8"
+			);
+			withNative(sourceType, (execute) => {
+				for (const control of controls) {
+					if (
+						control.options.sourceType !== sourceType ||
+						control.options.module
+					) {
+						continue;
+					}
+					const source = fs.readFileSync(
+						path.join(directory, `${control.name}.mjs`),
+						"utf8"
+					);
+					const first = minify(source, control.options);
+					const renamed = minify(first, {
+						...control.options,
+						compress: false,
+						mangle: true
+					});
+					const phases = [
+						[first, control.first],
+						[
+							minify(first, { ...control.options, mangle: false }),
+							control.next
+						],
+						[
+							minify(first, {
+								...control.options,
+								compress: false,
+								mangle: false
+							}),
+							control.plain
+						],
+						[renamed, control.renamed],
+						[
+							minify(renamed, {
+								...control.options,
+								compress: false,
+								mangle: false
+							}),
+							control.renamePlain
+						]
+					];
+					for (const [actual, expected] of phases) {
+						expect(actual).toBe(expected);
+						expect(execute(setup + "\n" + actual)).toBe(
+							execute(setup + "\n" + expected)
+						);
+					}
+				}
+			});
+		});
+		it(`retains left effects and unknown branch flow in ${sourceType}`, () => {
+			/** @type {string[]} */
+			const names = JSON.parse(
+				fs.readFileSync(path.join(directory, "effect-files.json"), "utf8")
+			);
+			withNative(sourceType, (execute) => {
+				for (const name of names) {
+					const source = fs.readFileSync(path.join(directory, name), "utf8");
+					const original = execute(source);
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module: false, compress: {}, mangle };
+						const first = minify(source, options);
+						const renamed = minify(first, {
+							...options,
+							compress: false,
+							mangle: true
+						});
+						for (const code of [
+							first,
+							minify(first, { ...options, mangle: false }),
+							minify(first, { ...options, compress: false, mangle: false }),
+							renamed,
+							minify(renamed, { ...options, compress: false, mangle: false })
+						]) {
+							expect(execute(code)).toBe(original);
+						}
+					}
+				}
+			});
+		});
+	}
+	for (const name of targets.map(([name]) => String(name))) {
+		it(`retains option and comment owners for ${name}`, () => {
+			/** @type {{ name: string, label: string, source: string, options: JavascriptProcessOptions, first: string }[]} */
+			const controls = JSON.parse(
+				fs.readFileSync(path.join(directory, "option-controls.json"), "utf8")
+			);
+			for (const control of controls) {
+				if (control.name === name) {
+					const source = fs.readFileSync(
+						path.join(directory, control.source),
+						"utf8"
+					);
+					const first = minify(source, control.options);
+					expect(first).toBe(control.first);
+					if (control.label === "held-comment") {
+						expect(first).toContain("// ordinary retained owner token");
+					}
+				}
+			}
+		});
+	}
+	it("maps the scalar reader and restores a reused processor", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const name = String(targets[0][0]);
+		const source = js(name);
+		const processor = new JavascriptMinifier();
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: false,
+			compress: {},
+			mangle: true
+		};
+		const result = processor.process(source, {
+			...options,
+			mode: "minify",
+			source: "logical-reader.js",
+			content: source
+		});
+		expect(result.code).toBe("console.log(1);");
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				result.map
+			)
+		);
+		const line = source
+			.split("\n")
+			.findIndex((text) => text.includes("console.log"));
+		expect(originalPositionFor(map, { line: 1, column: 0 })).toMatchObject({
+			source: "logical-reader.js",
+			line: line + 1,
+			column: 0
+		});
+		const quote = fs.readFileSync(
+			path.join(directory, "quoted-callback.mjs"),
+			"utf8"
+		);
+		expect(minify(quote, options, processor)).toBe(minify(quote, options));
+		expect(() =>
+			processor.process(
+				fs.readFileSync(path.join(directory, "invalid.mjs"), "utf8"),
+				{
+					...options,
+					mode: "minify"
+				}
+			)
+		).toThrow();
+		expect(minify(source, options, processor)).toBe(result.code);
+	});
+});
+
+describe("readonly parameter aliases with bare VAR declarations", () => {
+	const name = "one-pass-switch-declaring-again-goes";
+	const directory = path.join(__dirname, "../fixtures/javascript", name);
+	/**
+	 * @param {string} file owned support data
+	 * @returns {string} its source
+	 */
+	const read = (file) => fs.readFileSync(path.join(directory, file), "utf8");
+	/**
+	 * @param {string} sourceType actual parsing and execution goal
+	 * @param {(execute: (code: string) => string) => void} check assertions
+	 * @returns {void}
+	 */
+	const withNative = (sourceType, check) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-readonly-alias-")
+		);
+		const native = path.join(temporary, "native.cjs");
+		fs.writeFileSync(native, read("native.cjs"));
+		/** @type {Map<string, string>} */
+		const executions = new Map();
+		/**
+		 * @param {string} code exact phase bytes
+		 * @returns {string} raw authored report
+		 */
+		const execute = (code) => {
+			const found = executions.get(code);
+			if (found !== undefined) return found;
+			const file = path.join(
+				temporary,
+				`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+			);
+			fs.writeFileSync(file, code);
+			const report = execFileSync(
+				process.execPath,
+				[native, file, sourceType],
+				{ encoding: "utf8", timeout: 5000 }
+			).trim();
+			executions.set(code, report);
+			return report;
+		};
+		try {
+			check(execute);
+		} finally {
+			for (const file of fs.readdirSync(temporary)) {
+				fs.unlinkSync(path.join(temporary, file));
+			}
+			fs.rmdirSync(temporary);
+		}
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		it(`uses the ordinary alias owner in ${sourceType}`, () => {
+			const source = js(name);
+			withNative(sourceType, (execute) => {
+				const original = execute(source);
+				const report = /** @type {{ lines: string[] }} */ (
+					JSON.parse(original)
+				);
+				expect(report.lines).toEqual(["1 2", "log", "log", "1 2"]);
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const first = minify(source, options);
+						const next = minify(first, { ...options, mangle: false });
+						expect(execute(first)).toBe(original);
+						expect(execute(next)).toBe(original);
+						if (sourceType === "module") {
+							expect(first).toBe(next);
+							if (mangle) {
+								expect(first).toBe(
+									'function o(n){return console.log("log"),n}console.log(1,2),console.log(o(1),o(2));'
+								);
+							}
+						}
+					}
+				}
+			});
+		});
+
+		it(`retains qualified binding and effect guards in ${sourceType}`, () => {
+			/** @type {{ name: string, options: JavascriptProcessOptions, first: string, next: string, plain: string, renamed: string, renamePlain: string }[]} */
+			const controls = JSON.parse(read("phase-controls.json"));
+			const setup = read("counter-setup.mjs");
+			withNative(sourceType, (execute) => {
+				for (const control of controls) {
+					if (control.options.sourceType !== sourceType) continue;
+					const source = read(`${control.name}.mjs`);
+					const first = minify(source, control.options);
+					const renamed = minify(first, {
+						...control.options,
+						compress: false,
+						mangle: true
+					});
+					const phases = [
+						[first, control.first],
+						[
+							minify(first, { ...control.options, mangle: false }),
+							control.next
+						],
+						[
+							minify(first, {
+								...control.options,
+								compress: false,
+								mangle: false
+							}),
+							control.plain
+						],
+						[renamed, control.renamed],
+						[
+							minify(renamed, {
+								...control.options,
+								compress: false,
+								mangle: false
+							}),
+							control.renamePlain
+						]
+					];
+					for (const [actual, expected] of phases) {
+						expect(actual).toBe(expected);
+						expect(execute(`${setup}\n${actual}`)).toBe(
+							execute(`${setup}\n${expected}`)
+						);
+					}
+				}
+			});
+		});
+
+		it(`preserves call order beside bare declarations in ${sourceType}`, () => {
+			withNative(sourceType, (execute) => {
+				for (const file of ["branch-binder.mjs", "left-effect.mjs"]) {
+					const source = read(file);
+					const original = execute(source);
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module: false, compress: {}, mangle };
+						const first = minify(source, options);
+						const next = minify(first, { ...options, mangle: false });
+						expect(execute(first)).toBe(original);
+						expect(execute(next)).toBe(original);
+						if (sourceType === "module") expect(first).toBe(next);
+					}
+				}
+			});
+		});
+	}
+
+	it("retains policy, completion, comments and beautify owners", () => {
+		/** @type {{ label: string, options: JavascriptProcessOptions & { mode?: "minify" | "beautify" }, first: string }[]} */
+		const controls = JSON.parse(read("option-controls.json"));
+		const source = js(name);
+		for (const control of controls) {
+			const processor = new JavascriptMinifier();
+			expect(
+				processor.process(source, {
+					...control.options,
+					mode: control.options.mode || "minify"
+				}).code
+			).toBe(control.first);
+		}
+	});
+
+	it("maps the retained read and recovers its original owner", () => {
+		const { TraceMap, eachMapping } = require("@jridgewell/trace-mapping");
+
+		const source = js(name);
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			sourceType: /** @type {const} */ ("module"),
+			module: false,
+			compress: {},
+			mangle: true,
+			source: "readonly-alias.js",
+			content: source
+		};
+		const processor = new JavascriptMinifier();
+		const result = processor.process(source, options);
+		expect(result.code).toBe(
+			'function o(n){return console.log("log"),n}console.log(1,2),console.log(o(1),o(2));'
+		);
+		expect(result.map).toBeDefined();
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				result.map
+			)
+		);
+		let mappings = 0;
+		eachMapping(map, (mapping) => {
+			mappings++;
+			expect(mapping.generatedLine).toBe(1);
+			expect(mapping.generatedColumn).toBeLessThanOrEqual(result.code.length);
+			if (mapping.originalLine !== null) {
+				expect(mapping.source).toBe("readonly-alias.js");
+				expect(mapping.originalLine).toBeGreaterThan(0);
+				expect(mapping.originalLine).toBeLessThanOrEqual(
+					source.split("\n").length
+				);
+			}
+		});
+		expect(mappings).toBeGreaterThan(0);
+		expect(() => processor.process(read("invalid.mjs"), options)).toThrow();
+		expect(processor.process(source, options)).toEqual(result);
+		const quote = read("quoted-eight.mjs");
+		expect(processor.process(quote, { ...options, content: quote })).toEqual(
+			new JavascriptMinifier().process(quote, { ...options, content: quote })
+		);
+		expect(processor.process(source, options)).toEqual(result);
+		let calls = 0;
+		expect(() =>
+			processor.process(source, {
+				...options,
+				mangle: {
+					nthIdentifier: {
+						get() {
+							calls++;
+							throw new Error("owned name failure");
+						}
+					}
+				}
+			})
+		).toThrow("owned name failure");
+		expect(calls).toBeGreaterThan(0);
+		expect(processor.process(source, options)).toEqual(result);
+	});
+});
+
+describe("pure binary constant keys", () => {
+	const directory = path.join(
+		__dirname,
+		"../fixtures/javascript/one-pass-nan-key"
+	);
+	const originals = [
+		"one-pass-nan-key",
+		"one-pass-nan-key-bound",
+		"one-pass-spelled-keys-and-self-equality",
+		"j-spellings-12"
+	];
+	const guards = [
+		"primitive-keys",
+		"coercion",
+		"authored-error",
+		"bigint",
+		"shadowed",
+		"getter",
+		"mutated",
+		"closure-write",
+		"prototype",
+		"optional",
+		"dead-zone",
+		"comments",
+		"effect-key",
+		"shared-object",
+		"written-message",
+		"arguments",
+		"eval",
+		"unary"
+	];
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		for (const name of [...originals, ...guards]) {
+			it(`keeps values, effects and messages for ${name} in ${sourceType}`, () => {
+				const source = originals.includes(name)
+					? js(name)
+					: fs.readFileSync(
+							path.join(directory, `binary-key-${name}.mjs`),
+							"utf8"
+						);
+				const temporary = fs.mkdtempSync(
+					path.join(require("os").tmpdir(), "webpack-binary-key-")
+				);
+				/** @type {Map<string, string>} */
+				const executions = new Map();
+				/** @param {string} code original or printed bytes @returns {string} the complete native transcript */
+				const execute = (code) => {
+					const found = executions.get(code);
+					if (found !== undefined) return found;
+					const file = path.join(temporary, `${executions.size}.js`);
+					fs.writeFileSync(file, code);
+					const flags =
+						process.versions.bun !== undefined
+							? ["--smol"]
+							: ["--max-old-space-size=128", "--experimental-vm-modules"];
+					const report = execFileSync(
+						process.execPath,
+						[
+							...flags,
+							path.join(directory, "binary-key-native.cjs"),
+							file,
+							sourceType
+						],
+						{
+							encoding: "utf8",
+							timeout: 5000,
+							stdio: ["ignore", "pipe", "pipe"]
+						}
+					).trim();
+					executions.set(code, report);
+					return report;
+				};
+				try {
+					const original = execute(source);
+					const receipt =
+						/** @type {{ threw: null, probe: { strict: boolean, arguments: boolean } }} */ (
+							JSON.parse(original)
+						);
+					expect(receipt.threw).toBeNull();
+					if (sourceType === "module")
+						expect(receipt.probe).toEqual({ strict: true, arguments: true });
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							const plain = minify(first, {
+								...options,
+								compress: false,
+								mangle: false
+							});
+							const renamed = minify(first, {
+								...options,
+								compress: false,
+								mangle: true
+							});
+							const renamePlain = minify(renamed, {
+								...options,
+								compress: false,
+								mangle: false
+							});
+							for (const code of [first, next, plain, renamed, renamePlain]) {
+								expect(execute(code)).toBe(original);
+								if (name === "comments") expect(code).toContain("keep key");
+							}
+							if (
+								sourceType === "module" &&
+								module &&
+								(name === "one-pass-nan-key" ||
+									name === "one-pass-spelled-keys-and-self-equality" ||
+									name === "j-spellings-12")
+							) {
+								expect(first).toBe(next);
+							}
+						}
+					}
+				} finally {
+					fs.rmSync(temporary, { recursive: true, force: true });
+				}
+			});
+		}
+	}
+	it("maps a computed replacement to the original member read", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("one-pass-spelled-keys-and-self-equality");
+		const result = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			module: true,
+			compress: {},
+			mangle: true,
+			source: "binary-key-map.js",
+			content: source
+		});
+		const prefix = "console.log(1,2,3,";
+		const column = result.code.indexOf(prefix) + prefix.length;
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				result.map
+			)
+		);
+		expect(originalPositionFor(map, { line: 1, column })).toEqual({
+			source: "binary-key-map.js",
+			line: 4,
+			column: source.split("\n")[3].indexOf("o[0 / 0]"),
+			name: null
+		});
+	});
+	it("reads a shared primitive Binary node on both member edges", () => {
+		const source = fs.readFileSync(
+			path.join(directory, "binary-key-shared.mjs"),
+			"utf8"
+		);
+		/** @type {JavascriptPlugin} */
+		const shared = {
+			option: "compress",
+			stage: -1,
+			/** @param {import("../../lib/javascript/syntax-printer").ParsedTree} parsed the edited tree */
+			apply(parsed) {
+				const { tree, program } = parsed;
+				const statement = tree.field(1, Field.body, program);
+				const call = tree.field(0, Field.expression, statement);
+				const first = tree.field(0, Field.arguments, call);
+				const second = tree.field(1, Field.arguments, call);
+				tree.set(second, "property", tree.field(0, Field.property, first));
+			}
+		};
+		const processor = new javascript.syntax.SourceProcessor()
+			.use(shared)
+			.use(javascript.syntax.compressionPlugin)
+			.use(javascript.syntax.manglePlugin);
+		const result = processor.process(source, {
+			mode: "minify",
+			sourceType: "module",
+			module: true,
+			compress: {},
+			mangle: true
+		});
+		expect(result.code).toBe("console.log(3,3);");
+	});
+	it("releases constant item facts after parse and counter failures", () => {
+		const processor = new JavascriptMinifier();
+		const source = js("one-pass-nan-key");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(source, options, processor);
+		const invalid = fs.readFileSync(
+			path.join(directory, "binary-key-invalid.mjs"),
+			"utf8"
+		);
+		expect(() => minify(invalid, options, processor)).toThrow(
+			"Unexpected token"
+		);
+		expect(minify(source, options, processor)).toBe(first);
+		const written = js("one-pass-spelled-keys-and-self-equality");
+		expect(() =>
+			minify(
+				written,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("computed key counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("computed key counter failure");
+		expect(minify(source, options, processor)).toBe(first);
+		const unrelated = fs.readFileSync(
+			path.join(directory, "binary-key-reuse.mjs"),
+			"utf8"
+		);
+		expect(minify(unrelated, options, processor)).toBe("console.log(17);");
+		expect(minify(source, options, processor)).toBe(first);
+	});
+});
+
+describe("late readonly template locals", () => {
+	const directory = path.join(
+		__dirname,
+		"../fixtures/javascript/one-pass-template-constants"
+	);
+	/**
+	 * @param {string} sourceType the actual execution goal
+	 * @param {(execute: (code: string) => string) => void} check the owned checks
+	 * @returns {void}
+	 */
+	const withNative = (sourceType, check) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-template-local-")
+		);
+		const native = path.join(temporary, "native.cjs");
+		fs.writeFileSync(
+			native,
+			fs.readFileSync(path.join(directory, "native.cjs"))
+		);
+		/** @type {Map<string, string>} */
+		const executions = new Map();
+		/** @param {string} code the exact owned source or phase @returns {string} its raw report */
+		const execute = (code) => {
+			const found = executions.get(code);
+			if (found !== undefined) return found;
+			const file = path.join(
+				temporary,
+				`${executions.size}.${sourceType === "module" ? "mjs" : "js"}`
+			);
+			fs.writeFileSync(file, code);
+			const result = execFileSync(
+				process.execPath,
+				[native, file, sourceType],
+				{
+					encoding: "utf8",
+					timeout: 5000
+				}
+			).trim();
+			executions.set(code, result);
+			return result;
+		};
+		try {
+			check(execute);
+		} finally {
+			for (const file of fs.readdirSync(temporary)) {
+				fs.unlinkSync(path.join(temporary, file));
+			}
+			fs.rmdirSync(temporary);
+		}
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		it(`folds the owned readonly template in ${sourceType}`, () => {
+			const source = js("one-pass-template-constants");
+			withNative(sourceType, (execute) => {
+				const original = execute(source);
+				const report =
+					/** @type {{ lines: string[], namespace: string[] | null, probe: { strict: boolean, unmappedArguments: boolean, completed: boolean } }} */ (
+						JSON.parse(original)
+					);
+				expect(report.lines).toEqual([
+					"A\nLINE 2 bk <c|2> 12",
+					"counted0 toString"
+				]);
+				expect(report.probe.completed).toBe(true);
+				if (sourceType === "module") {
+					expect(report.namespace).toEqual([]);
+					expect(report.probe.strict).toBe(true);
+					expect(report.probe.unmappedArguments).toBe(true);
+				}
+				for (const module of [false, true]) {
+					for (const mangle of [false, true]) {
+						const options = { sourceType, module, compress: {}, mangle };
+						const first = minify(source, options);
+						const next = minify(first, { ...options, mangle: false });
+						const plain = minify(first, {
+							...options,
+							compress: false,
+							mangle: false
+						});
+						const renamed = minify(first, {
+							...options,
+							compress: false,
+							mangle: true
+						});
+						for (const code of [
+							first,
+							next,
+							plain,
+							renamed,
+							minify(renamed, {
+								...options,
+								compress: false,
+								mangle: false
+							})
+						]) {
+							expect(execute(code)).toBe(original);
+						}
+						if (sourceType === "module") {
+							expect(first).toContain('"<c|2>","12"');
+							expect(next).toBe(first);
+							expect(plain).toBe(first);
+						}
+					}
+				}
+			});
+		});
+		it(`preserves encoded, effectful and scoped template readers in ${sourceType}`, () => {
+			/** @type {string[]} */
+			const names = JSON.parse(
+				fs.readFileSync(path.join(directory, "template-guards.json"), "utf8")
+			);
+			withNative(sourceType, (execute) => {
+				for (const name of names) {
+					const source = fs.readFileSync(
+						path.join(directory, `${name}.mjs`),
+						"utf8"
+					);
+					const original = execute(source);
+					const options = {
+						sourceType,
+						module: false,
+						compress: {},
+						mangle: true
+					};
+					const first = minify(source, options);
+					const renamed = minify(first, {
+						...options,
+						compress: false,
+						mangle: true
+					});
+					for (const code of [
+						first,
+						minify(first, { ...options, mangle: false }),
+						minify(first, { ...options, compress: false, mangle: false }),
+						renamed,
+						minify(renamed, { ...options, compress: false, mangle: false })
+					])
+						expect(execute(code)).toBe(original);
+				}
+			});
+		});
+	}
+	it("folds repeated ASCII readers and template quasis", () => {
+		for (const name of [
+			"late-ascii",
+			"late-repeated",
+			"late-quasis",
+			"late-empty",
+			"late-single-quote",
+			"late-backtick"
+		]) {
+			const source = fs.readFileSync(
+				path.join(directory, `${name}.mjs`),
+				"utf8"
+			);
+			const options = {
+				sourceType: /** @type {const} */ ("module"),
+				module: false,
+				compress: {},
+				mangle: true
+			};
+			const first = minify(source, options);
+			expect(first).not.toContain("return`");
+			expect(minify(first, { ...options, mangle: false })).toBe(first);
+		}
+	});
+	it("retains exact encoded, comment and disabled-option phase owners", () => {
+		/** @type {{ name: string, file: string, options: JavascriptProcessOptions, phases: string[] }[]} */
+		const controls = JSON.parse(
+			fs.readFileSync(path.join(directory, "template-controls.json"), "utf8")
+		);
+		for (const control of controls) {
+			const source = fs.readFileSync(
+				path.join(directory, control.file),
+				"utf8"
+			);
+			const first = minify(source, control.options);
+			const renamed = minify(first, {
+				...control.options,
+				compress: false,
+				mangle: true
+			});
+			expect([
+				first,
+				minify(first, { ...control.options, mangle: false }),
+				minify(first, { ...control.options, compress: false, mangle: false }),
+				renamed,
+				minify(renamed, { ...control.options, compress: false, mangle: false })
+			]).toEqual(control.phases);
+			if (control.name === "late-ordinary-comment") {
+				expect(first).toContain("ordinary storage owner");
+			}
+		}
+	});
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		it(`retains the exercised quoted-callback phases in ${sourceType}`, () => {
+			/** @type {{ options: JavascriptProcessOptions, phases: string[] }[]} */
+			const controls = JSON.parse(
+				fs.readFileSync(
+					path.join(directory, "template-quoted-controls.json"),
+					"utf8"
+				)
+			);
+			const source = fs.readFileSync(
+				path.join(directory, "original-quoted-eight.mjs"),
+				"utf8"
+			);
+			withNative(sourceType, (execute) => {
+				const original = /** @type {{ lines: string[] }} */ (
+					JSON.parse(execute(source))
+				);
+				for (const control of controls) {
+					if (control.options.sourceType !== sourceType) continue;
+					const first = minify(source, control.options);
+					const renamed = minify(first, {
+						...control.options,
+						compress: false,
+						mangle: true
+					});
+					const phases = [
+						first,
+						minify(first, { ...control.options, mangle: false }),
+						minify(first, {
+							...control.options,
+							compress: false,
+							mangle: false
+						}),
+						renamed,
+						minify(renamed, {
+							...control.options,
+							compress: false,
+							mangle: false
+						})
+					];
+					expect(phases).toEqual(control.phases);
+					for (let index = 0; index < phases.length; index++) {
+						// The exact phase keeps its full diagnostic. SOURCE Function text is outside the behavior contract.
+						expect(execute(phases[index])).toBe(execute(control.phases[index]));
+						const actual = /** @type {{ lines: string[] }} */ (
+							JSON.parse(execute(phases[index]))
+						);
+						expect(actual.lines.slice(0, 2)).toEqual(
+							original.lines.slice(0, 2)
+						);
+						expect(actual.lines[2]).toMatch(/^TypeError /);
+						expect(actual.lines[3]).toBe(original.lines[3]);
+					}
+				}
+			});
+		});
+	}
+	it("maps the folded call and clears state on processor reuse", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("one-pass-template-constants");
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			sourceType: /** @type {const} */ ("module"),
+			module: false,
+			compress: {},
+			mangle: true,
+			source: "template-local.js",
+			content: source
+		};
+		const processor = new JavascriptMinifier();
+		const result = processor.process(source, options);
+		expect(result.map).toBeDefined();
+		const code = /** @type {string} */ (result.code);
+		expect(code).toContain('"<c|2>","12"');
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				result.map
+			)
+		);
+		expect(
+			originalPositionFor(map, { line: 1, column: code.indexOf('"12"') })
+		).toEqual({
+			source: "template-local.js",
+			line: 32,
+			column: 55,
+			name: null
+		});
+		const invalid = fs.readFileSync(
+			path.join(directory, "parse-error.txt"),
+			"utf8"
+		);
+		expect(() => processor.process(invalid, options)).toThrow();
+		expect(processor.process(source, options)).toEqual(
+			new JavascriptMinifier().process(source, options)
+		);
+		const escaped = fs.readFileSync(
+			path.join(directory, "late-backslash.mjs"),
+			"utf8"
+		);
+		processor.process(escaped, { ...options, content: escaped });
+		expect(processor.process(source, options)).toEqual(
+			new JavascriptMinifier().process(source, options)
+		);
+	});
+});

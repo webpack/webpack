@@ -1,0 +1,1 @@
+x=[parseFloat("bad")];var noncallable=0;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}

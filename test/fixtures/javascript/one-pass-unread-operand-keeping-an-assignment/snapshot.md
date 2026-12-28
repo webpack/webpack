@@ -83,3 +83,9 @@ f() || ((b = 2, b = 3) && 1);
 console.log(b);
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+console.log(3);
+```

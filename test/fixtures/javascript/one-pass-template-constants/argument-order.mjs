@@ -1,0 +1,1 @@
+var seen=[];function mark(value){seen.push(value);return value}function render(text,key){const head=text.slice(0);const tail=key.length;return `${head}${tail}`}console.log(render(mark("1"),mark("ab")),seen.join());

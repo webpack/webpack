@@ -184,3 +184,15 @@ function other(value, next) {
 console.log(divide(2), declared(2), again(1), compound(1), other(1, 5));
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"returnedWriteData"}}: code
+
+```
+console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"returnedWriteData"}}: check
+
+```
+{"profiles":66,"actualScript":33,"actualModule":33,"recovered":true}
+```

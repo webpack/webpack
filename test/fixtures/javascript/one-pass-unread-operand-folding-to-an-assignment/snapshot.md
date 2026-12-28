@@ -70,3 +70,9 @@ f() || (3 && (b = 1) && 0);
 console.log(b);
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+console.log(1);
+```

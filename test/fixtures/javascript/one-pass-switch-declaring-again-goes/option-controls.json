@@ -1,0 +1,110 @@
+[
+  {
+    "label": "compress-off",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": false,
+      "mangle": true
+    },
+    "first": "var n=1,o=2;switch(n){case n:var o;break;case o:break}console.log(n,o);function a(n){var o=n;e();switch(n){case 1:var o}return o}function e(){console.log(\"log\")}console.log(a(1),a(2));"
+  },
+  {
+    "label": "unused-off",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "unused": false
+      },
+      "mangle": true
+    },
+    "first": "var n=1,o=2,o;console.log(n,o);function a(n){var o=n;e();if(n===1)var o;return o}function e(){console.log(\"log\")}console.log(a(1),a(2));"
+  },
+  {
+    "label": "expression",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "expression": true
+      },
+      "mangle": true
+    },
+    "first": "console.log(1,2);function o(n){var o=n;return console.log(\"log\"),o}console.log(o(1),o(2));"
+  },
+  {
+    "label": "pristine-off",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "pristineGlobals": false
+      },
+      "mangle": true
+    },
+    "first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
+  },
+  {
+    "label": "global-defs",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "globalDefs": {
+          "unused": 1
+        }
+      },
+      "mangle": true
+    },
+    "first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
+  },
+  {
+    "label": "pure-funcs",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "pureFuncs": ["noop"]
+      },
+      "mangle": true
+    },
+    "first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
+  },
+  {
+    "label": "unsafe",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "unsafe": true
+      },
+      "mangle": true
+    },
+    "first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
+  },
+  {
+    "label": "comments-all",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true,
+      "format": {
+        "comments": "all"
+      }
+    },
+    "first": "// A `switch` testing what runs nothing, whose cases only declare again a\n// `var` declared before, runs nothing and goes.\nfunction o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
+  },
+  {
+    "label": "actual-beautify-mode",
+    "options": {
+      "mode": "beautify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "console.log(1, 2);\nfunction o(n) {\n  var o = n;\n  return console.log(\"log\"), o;\n}\nconsole.log(o(1), o(2));"
+  }
+]

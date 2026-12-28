@@ -1,0 +1,340 @@
+[
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "compress-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": false
+    },
+    "first": "var f=0;function n(){return false}n()||3&&(f=1)&&0;console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "evaluate-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "evaluate": false
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "reduce-vars-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "reduce_vars": false
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "defaults-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "defaults": false
+      }
+    },
+    "first": "var f=0;f=1;console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "side-effects-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "sideEffects": false
+      }
+    },
+    "first": "var f=0;f=1,0,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "expression",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "expression": true
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "inline-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "inline": false
+      }
+    },
+    "first": "var f=0;function n(){return!1}n()||(f=1),console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "pristine-off",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "pristineGlobals": false
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "unsafe",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "unsafe": true
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "global-defs",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "globalDefs": {
+          "unused": 1
+        }
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "pure-funcs",
+    "source": "index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "pureFuncs": ["noop"]
+      }
+    },
+    "first": "var f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-folding-to-an-assignment",
+    "label": "held-comment",
+    "source": "one-pass-unread-operand-folding-to-an-assignment-comment.mjs",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {},
+      "format": {
+        "comments": "all"
+      }
+    },
+    "first": "// ordinary retained owner token\nvar f=0;f=1,console.log(f);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "compress-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": false
+    },
+    "first": "var b=0;function f(){return false}f()||((b=1)||0);f()||(b=2,b=3)&&1;console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "evaluate-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "evaluate": false
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "reduce-vars-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "reduce_vars": false
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "defaults-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "defaults": false
+      }
+    },
+    "first": "var b=0;b=1;b=2,b=3;console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "side-effects-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "sideEffects": false
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,1,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "expression",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "expression": true
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "inline-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "inline": false
+      }
+    },
+    "first": "var b=0;function f(){return!1}f()||(b=1),f()||(b=2,b=3),console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "pristine-off",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "pristineGlobals": false
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "unsafe",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "unsafe": true
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "global-defs",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "globalDefs": {
+          "unused": 1
+        }
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "pure-funcs",
+    "source": "../one-pass-unread-operand-keeping-an-assignment/index.js",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {
+        "pureFuncs": ["noop"]
+      }
+    },
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
+  },
+  {
+    "name": "one-pass-unread-operand-keeping-an-assignment",
+    "label": "held-comment",
+    "source": "one-pass-unread-operand-keeping-an-assignment-comment.mjs",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "mangle": true,
+      "compress": {},
+      "format": {
+        "comments": "all"
+      }
+    },
+    "first": "// ordinary retained owner token\nvar b=0;b=1,b=2,b=3,console.log(b);"
+  }
+]

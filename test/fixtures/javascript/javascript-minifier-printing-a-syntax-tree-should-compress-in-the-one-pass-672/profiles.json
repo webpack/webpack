@@ -1,0 +1,1029 @@
+[
+	{
+		"name": "authored-error",
+		"file": "authored-error.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"next": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"plain": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"renamed": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"renamePlain": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}"
+		}
+	},
+	{
+		"name": "authored-error",
+		"file": "authored-error.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"next": "Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"plain": "Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"renamed": "Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}",
+			"renamePlain": "Object.defineProperty(String.prototype,\"concat\",{get(){console.log(\"get-before-throw\");var e=Error(\"written concat message\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"exact authored message\")});throw e}});try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"caught\",e.name,e.message)}"
+		}
+	},
+	{
+		"name": "prototype-write",
+		"file": "prototype-write.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "prototype-write",
+		"file": "prototype-write.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"next": "String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"plain": "String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"renamed": "String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "String.prototype.concat=function(t){return\"prototype:\"+t},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "global-write",
+		"file": "global-write.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "global-write",
+		"file": "global-write.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"next": "globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"plain": "globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"renamed": "globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "object-getter",
+		"file": "object-getter.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "object-getter",
+		"file": "object-getter.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"next": "Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"plain": "Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(t){return\"getter:\"+t})}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(o){return\"getter:\"+o})}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "Object.defineProperty(String.prototype,\"concat\",{get:()=>(console.log(\"lookup\"),function(o){return\"getter:\"+o})}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "object-assign",
+		"file": "object-assign.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "object-assign",
+		"file": "object-assign.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"next": "Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"plain": "Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "Object.assign(String.prototype,{concat:a=>\"assigned:\"+a}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "reflect-set",
+		"file": "reflect-set.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "reflect-set",
+		"file": "reflect-set.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"next": "Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"plain": "Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "reflect-define",
+		"file": "reflect-define.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "reflect-define",
+		"file": "reflect-define.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"next": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"plain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "reflect-delete",
+		"file": "reflect-delete.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"next": "var stringAlias=String;Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"plain": "var stringAlias=String;Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"renamed": "var stringAlias=String;Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"renamePlain": "var stringAlias=String;Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}"
+		}
+	},
+	{
+		"name": "reflect-delete",
+		"file": "reflect-delete.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"next": "Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"plain": "Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(r){console.log(\"deleted\",r.name,r.constructor===TypeError)}",
+			"renamed": "Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"deleted\",e.name,e.constructor===TypeError)}",
+			"renamePlain": "Reflect.deleteProperty(String.prototype,\"concat\");try{console.log(\"a\".concat(\"b\"))}catch(e){console.log(\"deleted\",e.name,e.constructor===TypeError)}"
+		}
+	},
+	{
+		"name": "symbol-write",
+		"file": "symbol-write.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));"
+		}
+	},
+	{
+		"name": "symbol-write",
+		"file": "symbol-write.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"next": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"plain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));"
+		}
+	},
+	{
+		"name": "live-alias",
+		"file": "live-alias.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "live-alias",
+		"file": "live-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"next": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"plain": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamed": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "escaped-alias",
+		"file": "escaped-alias.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String,holder={};holder.alias=stringAlias,holder.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String,holder={};holder.alias=stringAlias,holder.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String,holder={};holder.alias=stringAlias,holder.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String,holder={};holder.alias=stringAlias,holder.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String,holder={};holder.alias=stringAlias,holder.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "escaped-alias",
+		"file": "escaped-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=String,l={};l.alias=a,l.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"next": "var a=String,l={};l.alias=a,l.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"plain": "var a=String,l={};l.alias=a,l.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var a=String,o={};o.alias=a,o.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var a=String,o={};o.alias=a,o.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "eval-alias",
+		"file": "eval-alias.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "eval-alias",
+		"file": "eval-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "exported-alias",
+		"file": "exported-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "export const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"next": "export const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"plain": "export const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"renamed": "export const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "export const stringAlias=String;console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "local-alias",
+		"file": "local-alias.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function read(){return\"ab\"}console.log(read());",
+			"next": "function read(){return\"ab\"}console.log(read());",
+			"plain": "function read(){return\"ab\"}console.log(read());",
+			"renamed": "function read(){return\"ab\"}console.log(read());",
+			"renamePlain": "function read(){return\"ab\"}console.log(read());"
+		}
+	},
+	{
+		"name": "local-alias",
+		"file": "local-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(\"ab\");",
+			"next": "console.log(\"ab\");",
+			"plain": "console.log(\"ab\");",
+			"renamed": "console.log(\"ab\");",
+			"renamePlain": "console.log(\"ab\");"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "let-alias",
+		"file": "let-alias.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "let stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"next": "let stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"plain": "let stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"renamed": "let stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "let stringAlias=String;console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "let-alias",
+		"file": "let-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(\"a\".concat(\"b\"));",
+			"next": "console.log(\"ab\");",
+			"plain": "console.log(\"a\".concat(\"b\"));",
+			"renamed": "console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "const-alias",
+		"file": "const-alias.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"next": "const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"plain": "const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"renamed": "const stringAlias=String;console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "const stringAlias=String;console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "const-alias",
+		"file": "const-alias.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(\"a\".concat(\"b\"));",
+			"next": "console.log(\"ab\");",
+			"plain": "console.log(\"a\".concat(\"b\"));",
+			"renamed": "console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "console.log(\"a\".concat(\"b\"));"
+		}
+	},
+	{
+		"name": "explicit-module-toplevel-false",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": false,
+			"compress": {
+				"module": false,
+				"toplevel": false
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "unused-false",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"unused": false
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String,u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
+			"next": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String,u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
+			"plain": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String,u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
+			"renamed": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String,s=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(s.join(\"|\"));",
+			"renamePlain": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String,s=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(s.join(\"|\"));"
+		}
+	},
+	{
+		"name": "retained-name",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"topRetain": "stringAlias"
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{});var a=String;console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"plain": "Object.assign(Math,{});var a=String;console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{});var a=String;console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{});var a=String;console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "evaluate-false",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"evaluate": false
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "nonpristine",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"pristineGlobals": false
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{});var a=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(a.join(\"|\"));",
+			"next": "Object.assign(Math,{});var a=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(a.join(\"|\"));",
+			"plain": "Object.assign(Math,{});var a=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(a.join(\"|\"));",
+			"renamed": "Object.assign(Math,{});var a=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(a.join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{});var a=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(a.join(\"|\"));"
+		}
+	},
+	{
+		"name": "side-effects-false",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"sideEffects": false
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "builtins-modern",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"ecma": 2020
+			},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),!1,\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),!1,\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),!1,\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),!1,\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),!1,\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "compress-off",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": false,
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String;var u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
+			"next": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String;var u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
+			"plain": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String;var u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
+			"renamed": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String;var r=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(r.join(\"|\"));",
+			"renamePlain": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String;var r=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(r.join(\"|\"));"
+		}
+	},
+	{
+		"name": "independent-hint",
+		"file": "positive.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
+		}
+	},
+	{
+		"name": "independent-hint",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"next": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"ab\"].join(\"|\"));",
+			"plain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamed": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));",
+			"renamePlain": "Object.assign(Math,{}),console.log([Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")].join(\"|\"));"
+		}
+	},
+	{
+		"name": "main-symbol-replaced",
+		"file": "main-symbol-replaced.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"ecma": 2020,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let n=Symbol.for(\"marker\");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
+			"next": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let n=Symbol.for(\"marker\");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
+			"plain": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let n=Symbol.for(\"marker\");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
+			"renamed": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let t=Symbol.for(\"marker\");globalThis[t]={abs:function(){return 7}};let l=Math.abs(-1);Symbol.for=o,console.log(l)}();",
+			"renamePlain": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let t=Symbol.for(\"marker\");globalThis[t]={abs:function(){return 7}};let l=Math.abs(-1);Symbol.for=o,console.log(l)}();"
+		}
+	},
+	{
+		"name": "main-symbol-replaced",
+		"file": "main-symbol-replaced.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"ecma": 2020,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}",
+			"next": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}",
+			"plain": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}",
+			"renamed": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let l=Symbol.for(`marker`);globalThis[l]={abs:function(){return 7}};let r=Math.abs(-1);Symbol.for=o,console.log(r)}",
+			"renamePlain": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let l=Symbol.for(`marker`);globalThis[l]={abs:function(){return 7}};let r=Math.abs(-1);Symbol.for=o,console.log(r)}"
+		}
+	},
+	{
+		"name": "main-symbol-constructor",
+		"file": "main-symbol-constructor.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"ecma": 2020,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let n=Symbol(\"marker\");globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
+			"next": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let n=Symbol(\"marker\");globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
+			"plain": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let n=Symbol(\"marker\");globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
+			"renamed": "!function(){\"use strict\";let t=Symbol;Symbol=function(){return\"Math\"};let l=Symbol(\"marker\");globalThis[l]={abs:function(){return 9}};let o=Math.abs(-1);Symbol=t,console.log(o)}();",
+			"renamePlain": "!function(){\"use strict\";let t=Symbol;Symbol=function(){return\"Math\"};let l=Symbol(\"marker\");globalThis[l]={abs:function(){return 9}};let o=Math.abs(-1);Symbol=t,console.log(o)}();"
+		}
+	},
+	{
+		"name": "main-symbol-constructor",
+		"file": "main-symbol-constructor.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"ecma": 2020,
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "{let o=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}",
+			"next": "{let o=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}",
+			"plain": "{let o=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}",
+			"renamed": "{let l=Symbol;Symbol=function(){return`Math`};let o=Symbol(`marker`);globalThis[o]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=l,console.log(t)}",
+			"renamePlain": "{let l=Symbol;Symbol=function(){return`Math`};let o=Symbol(`marker`);globalThis[o]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=l,console.log(t)}"
+		}
+	}
+]

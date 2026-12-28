@@ -1,0 +1,21 @@
+[
+	"late-backslash",
+	"late-newline",
+	"late-tab",
+	"late-nul",
+	"late-non-ascii",
+	"late-surrogate",
+	"late-astral",
+	"effectful-coercion",
+	"custom-message",
+	"callee-getter",
+	"argument-order",
+	"captured-read",
+	"captured-write",
+	"actual-write",
+	"tdz",
+	"default-tdz",
+	"callee-mutation",
+	"sharing",
+	"getter-error"
+]

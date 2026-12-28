@@ -1,0 +1,34 @@
+[
+	{
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"control": {
+			"first": "try{null(function(a,b,c,d,e,f,g,h){var log=[];return log.push(function(value){return value+\"000\"}(1)),log.length+a+b+c+d+e+f+g+h})}catch(error){console.log(\"caught\",error.name,error.message)}",
+			"next": "try{null()}catch(error){console.log(\"caught\",error.name,error.message)}",
+			"plain": "try{null(function(a,b,c,d,e,f,g,h){var log=[];return log.push(function(value){return value+\"000\"}(1)),log.length+a+b+c+d+e+f+g+h})}catch(error){console.log(\"caught\",error.name,error.message)}",
+			"renamed": "try{null(function(r,e,o,l,n,a,g,u){var c=[];return c.push(function(r){return r+\"000\"}(1)),c.length+r+e+o+l+n+a+g+u})}catch(r){console.log(\"caught\",r.name,r.message)}",
+			"renamePlain": "try{null(function(r,e,o,l,n,a,g,u){var c=[];return c.push(function(r){return r+\"000\"}(1)),c.length+r+e+o+l+n+a+g+u})}catch(r){console.log(\"caught\",r.name,r.message)}"
+		}
+	},
+	{
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"control": {
+			"first": "try{null(function(r,e,o,n,l,a,t,f){var c=[];return c.push(function(r){return r+\"000\"}(1)),c.length+r+e+o+n+l+a+t+f})}catch(r){console.log(\"caught\",r.name,r.message)}",
+			"next": "try{null()}catch(r){console.log(\"caught\",r.name,r.message)}",
+			"plain": "try{null(function(r,e,o,n,l,a,t,f){var c=[];return c.push(function(r){return r+\"000\"}(1)),c.length+r+e+o+n+l+a+t+f})}catch(r){console.log(\"caught\",r.name,r.message)}",
+			"renamed": "try{null(function(r,n,t,c,e,a,l,o){var u=[];return u.push(function(r){return r+\"000\"}(1)),u.length+r+n+t+c+e+a+l+o})}catch(r){console.log(\"caught\",r.name,r.message)}",
+			"renamePlain": "try{null(function(r,n,t,c,e,a,l,o){var u=[];return u.push(function(r){return r+\"000\"}(1)),u.length+r+n+t+c+e+a+l+o})}catch(r){console.log(\"caught\",r.name,r.message)}"
+		}
+	}
+]

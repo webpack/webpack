@@ -13,5 +13,15 @@
 		},
 		"mangle": true,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": true,
+		"compress": {},
+		"mangle": true,
+		"check": {
+			"fixture": "returnedWriteData"
+		}
 	}
 ]
