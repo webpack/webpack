@@ -14,7 +14,6 @@ const {
 	snapshot,
 	trackBuild
 } = require("./helpers/leakCheck");
-const { isInPart } = require("./helpers/testParts");
 const { createOptions, variants } = require("./templates/TestCases");
 
 /** @import { Compilation, Compiler } from ".." */
@@ -170,7 +169,6 @@ describe("LeakTestCases", () => {
 						const testDirectory = path.join(categoryDirectory, testName);
 						if (!fs.statSync(testDirectory).isDirectory()) continue;
 						if (filter && !filter.test(name)) continue;
-						if (!isInPart(`${suite.name}/${name}`)) continue;
 						const filterPath = path.join(testDirectory, "test.filter.js");
 						if (fs.existsSync(filterPath) && !require(filterPath)(suite)) {
 							continue;

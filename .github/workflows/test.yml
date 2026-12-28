@@ -349,7 +349,17 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - run: yarn test:leak --ci
+      # Keeps how long each file took, so Jest starts the slowest one first.
+      - name: Cache jest result
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: jest-leak-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            jest-leak-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
+            jest-leak-${{ runner.os }}-
+
+      - run: yarn test:leak --ci --cacheDirectory .jest-cache
         env:
           LEAK_SNAPSHOTS: ${{ runner.temp }}/leak-snapshots
 
@@ -763,10 +773,20 @@ jobs:
           git apply test/patches/jest-worker+30.4.1.patch
           git apply test/patches/jest-runner+30.4.2.patch
 
+      # As in `leak`: the slowest file would otherwise start last and run alone.
+      - name: Cache jest result
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: jest-${{ matrix.runtime }}-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            jest-${{ matrix.runtime }}-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
+            jest-${{ matrix.runtime }}-${{ runner.os }}-
+
       # Both runtimes run the same suites with jest's parallel workers, the
       # HotTestCases and Chrome-driven ones included. Deno takes a worker per
       # core; Bun's threads share one `--smol` heap, so it keeps the default.
-      - run: yarn test:${{ matrix.runtime }} ${{ matrix.runtime == 'deno' && '--maxWorkers=100%' || '' }} --ci
+      - run: yarn test:${{ matrix.runtime }} ${{ matrix.runtime == 'deno' && '--maxWorkers=100%' || '' }} --ci --cacheDirectory .jest-cache
 
   integration:
     needs: [lint, basic, unit, spec, test262, invariants]

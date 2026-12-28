@@ -15,7 +15,6 @@ const {
 	trackBuild
 } = require("./helpers/leakCheck");
 const loadWatchConfig = require("./helpers/loadWatchConfig");
-const { isInPart } = require("./helpers/testParts");
 
 /** @import { Compilation, Compiler, Configuration, FileCacheOptions, MultiCompiler, MultiStats, Stats, StatsOptions } from ".." */
 /** @import { Tracked } from "./helpers/leakCheck.js" */
@@ -195,7 +194,6 @@ describe(SUITE, () => {
 			continue;
 		}
 		if (filter && !filter.test(name)) continue;
-		if (!isInPart(name)) continue;
 		const filterPath = path.join(testDirectory, "test.filter.js");
 		if (fs.existsSync(filterPath) && !require(filterPath)()) continue;
 		const known = KNOWN_LEAKS.get(name);

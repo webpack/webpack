@@ -15,7 +15,6 @@ const {
 } = require("../helpers/leakCheck");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
 const prepareOptions = require("../helpers/prepareOptions");
-const { isInPart } = require("../helpers/testParts");
 
 /** @import { Compilation, Compiler, Configuration, FileCacheOptions, MultiCompiler } from "../.." */
 /** @import { Tracked } from "../helpers/leakCheck.js" */
@@ -230,7 +229,6 @@ describe(config.name, () => {
 					continue;
 				}
 				if (filter && !filter.test(name)) continue;
-				if (!isInPart(name)) continue;
 				if (skipped.has(name)) continue;
 				const filterPath = path.join(testDirectory, "test.filter.js");
 				if (
