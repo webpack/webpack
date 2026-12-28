@@ -13,6 +13,13 @@ import { cjsEscaped } from "./cjs/escaped";
 import { cjsEscapedId } from "./cjs/escaped-id";
 import { cjsEvaluated } from "./cjs/evaluated";
 import { cjsNested } from "./cjs/nested";
+import "./cjs/written/writer";
+import "./cjs/written/default-writer";
+import { cjsWrittenBinding } from "./cjs/written/binding";
+import { cjsWrittenDefault } from "./cjs/written/default";
+import { cjsWrittenDirect } from "./cjs/written/direct";
+import { cjsWrittenForwarded } from "./cjs/written/forward-impl";
+import { cjsWrittenObject } from "./cjs/written/object";
 import { cjsThrown, cjsThrownLater, cjsThrownReading } from "./cjs/thrown";
 import {
 	cjsMethod,
@@ -84,6 +91,15 @@ export const commonJsReplacedCalls = () => {
 	require("./cjs/replaced").replace();
 	return [cjsReplacedByMethod(), cjsDeletedToString()];
 };
+
+// Other modules replace these exports with functions reading their receiver.
+export const commonJsWrittenOutsideCalls = () => [
+	cjsWrittenDirect(),
+	cjsWrittenBinding(),
+	cjsWrittenObject(),
+	cjsWrittenDefault(),
+	cjsWrittenForwarded()
+];
 
 export const namespaceCall = () => {
 	try {
