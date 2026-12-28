@@ -1,0 +1,154 @@
+[
+  {
+    "id": 0,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "script",
+    "control": [
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}function check(value){if(value===1)throw Error(\"one\");return value+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}function check(value){if(value===1)throw Error(\"one\");return value+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}function check(value){if(value===1)throw Error(\"one\");return value+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
+    ]
+  },
+  {
+    "id": 1,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "script",
+    "control": [
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
+    ]
+  },
+  {
+    "id": 2,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "script",
+    "control": [
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}function check(value){if(value===1)throw Error(\"one\");return value+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}function check(value){if(value===1)throw Error(\"one\");return value+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}function check(value){if(value===1)throw Error(\"one\");return value+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
+    ]
+  },
+  {
+    "id": 3,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "script",
+    "control": [
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return r===\"serverAuth\"?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
+    ]
+  },
+  {
+    "id": 4,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "control": [
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}console.log(\"auth\",useAsService(0,\"serverAuth\"),3);",
+      "console.log(\"auth\",null,3);",
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}console.log(\"auth\",useAsService(0,\"serverAuth\"),3);",
+      "function e(e,n){return n===\"serverAuth\"?null:n}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "function e(e,n){return n===\"serverAuth\"?null:n}console.log(\"auth\",e(0,\"serverAuth\"),3);"
+    ]
+  },
+  {
+    "id": 5,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "control": [
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "console.log(\"auth\",null,3);",
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);"
+    ]
+  },
+  {
+    "id": 6,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "control": [
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}console.log(\"auth\",useAsService(0,\"serverAuth\"),3);",
+      "console.log(\"auth\",null,3);",
+      "function useAsService(app,name){return name===\"serverAuth\"?null:name}console.log(\"auth\",useAsService(0,\"serverAuth\"),3);",
+      "function e(e,n){return n===\"serverAuth\"?null:n}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "function e(e,n){return n===\"serverAuth\"?null:n}console.log(\"auth\",e(0,\"serverAuth\"),3);"
+    ]
+  },
+  {
+    "id": 7,
+    "sourceHash": "12b8594df43d5dc384115928310ae1cebaf6f48a1c581c7d3fe2769a9db1219e",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "control": [
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "console.log(\"auth\",null,3);",
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);",
+      "function e(e,r){return r===\"serverAuth\"?null:r}console.log(\"auth\",e(0,\"serverAuth\"),3);"
+    ]
+  }
+]

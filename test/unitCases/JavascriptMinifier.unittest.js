@@ -5274,3 +5274,27 @@ describe("completed original numeric method callees", () => {
 		expect(checks().checkReuse()).toEqual({ mapped: true, recovered: true });
 	});
 });
+
+describe("committed nullable call values", () => {
+	const checks = () =>
+		require("../fixtures/javascript/minify-pair-if-past-alias/nullable-checks.cjs");
+
+	it("consumes the final null read under actual goals and independent hints", () => {
+		expect(checks().checkOriginal(js("minify-pair-if-past-alias"))).toEqual({
+			profiles: 8,
+			maps: 40
+		});
+	});
+
+	it("keeps native null misses, live readers, effects, comments and disabled owners", () => {
+		expect(checks().checkGuards()).toEqual({
+			profiles: 12,
+			maps: 60,
+			unchanged: 5
+		});
+	});
+
+	it("maps authored tokens and recovers its public processor", () => {
+		expect(checks().checkRecovery()).toEqual({ mapped: true, recovered: true });
+	});
+});

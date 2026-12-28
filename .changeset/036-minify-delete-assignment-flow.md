@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fold delete assignments, void expressions with side effects and singleton methods in one pass.
+Fold delete assignments, void expressions with side effects, singleton methods and calls returning null in one pass.

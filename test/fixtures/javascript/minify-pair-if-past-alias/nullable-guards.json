@@ -1,0 +1,299 @@
+[
+  {
+    "id": 2,
+    "name": "short-cost",
+    "file": "nullable-short-cost.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "486888eae54493832db38239daa167da268d1d6dbf639bd9607d5c5cf099d050",
+    "control": [
+      "function f(x){return x===0?null:\"k\"}console.log(f(0),\"k\");",
+      "console.log(null,\"k\");",
+      "function f(x){return x===0?null:\"k\"}console.log(f(0),\"k\");",
+      "function n(n){return n===0?null:\"k\"}console.log(n(0),\"k\");",
+      "function n(n){return n===0?null:\"k\"}console.log(n(0),\"k\");"
+    ],
+    "unchanged": false,
+    "positiveNull": 0,
+    "retainedComment": null
+  },
+  {
+    "id": 0,
+    "name": "null-and-nonnull",
+    "file": "nullable-null-and-nonnull.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "fad9b06e7bb91ddb1f2b11bc56f5269c2f64c0963ea9d41c8c23fefb257072d8",
+    "control": [
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),\"keep\",7);",
+      "console.log(\"custom\",null,\"keep\",7);",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),\"keep\",7);",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),\"keep\",7);",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),\"keep\",7);"
+    ],
+    "unchanged": true,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 6,
+    "name": "null-undefined-false-zero",
+    "file": "nullable-null-undefined-false-zero.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "c1ba407d9e8ba85e31fa52f130c3e25eaf7cf06adc9e98b36ca5cf514f71fb4e",
+    "control": [
+      "function choose(x){return x===0?null:x===1?void 0:x!==2&&0}console.log(choose(0),choose(1),!1,0);",
+      "function choose(x){return x===0?null:x===1?void 0:x!==2&&0}console.log(choose(0),choose(1),!1,0);",
+      "function choose(x){return x===0?null:x===1?void 0:x!==2&&0}console.log(choose(0),choose(1),!1,0);",
+      "function o(o){return o===0?null:o===1?void 0:o!==2&&0}console.log(o(0),o(1),!1,0);",
+      "function o(o){return o===0?null:o===1?void 0:o!==2&&0}console.log(o(0),o(1),!1,0);"
+    ],
+    "unchanged": true,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 10,
+    "name": "native-null-regexp",
+    "file": "nullable-native-null-regexp.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "3d6dee95248d2473c7a54898b0d5b2626589946bba966c7e3fc3dd34ef2c0172",
+    "control": [
+      "console.log(/z/.exec(\"a\"),\"a\".match(/z/),/z/.exec(\"a\")===null);",
+      "console.log(/z/.exec(\"a\"),\"a\".match(/z/),/z/.exec(\"a\")===null);",
+      "console.log(/z/.exec(\"a\"),\"a\".match(/z/),/z/.exec(\"a\")===null);",
+      "console.log(/z/.exec(\"a\"),\"a\".match(/z/),/z/.exec(\"a\")===null);",
+      "console.log(/z/.exec(\"a\"),\"a\".match(/z/),/z/.exec(\"a\")===null);"
+    ],
+    "unchanged": false,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 22,
+    "name": "extra-function-reader",
+    "file": "nullable-extra-function-reader.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "b383cc2d474e2a45b455c7709934045121d1b90bcab0362b70857bf43ea51b65",
+    "control": [
+      "function choose(x){return x===0?null:7}globalThis.saved=choose,console.log(choose(0),globalThis.saved(1)),delete globalThis.saved;",
+      "function choose(x){return x===0?null:7}globalThis.saved=choose,console.log(choose(0),globalThis.saved(1)),delete globalThis.saved;",
+      "function choose(x){return x===0?null:7}globalThis.saved=choose,console.log(choose(0),globalThis.saved(1)),delete globalThis.saved;",
+      "function o(o){return o===0?null:7}globalThis.saved=o,console.log(o(0),globalThis.saved(1)),delete globalThis.saved;",
+      "function o(o){return o===0?null:7}globalThis.saved=o,console.log(o(0),globalThis.saved(1)),delete globalThis.saved;"
+    ],
+    "unchanged": false,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 35,
+    "name": "argument-effects",
+    "file": "nullable-argument-effects.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "sourceHash": "eb7c2c1c595b952f5a0a22a7ecc9fc64a6bcaae78a463ce7b5e102f7eaf64f9a",
+    "control": [
+      "console.log((record(\"argument\"),null));",
+      "console.log((record(\"argument\"),null));",
+      "console.log((record(\"argument\"),null));",
+      "console.log((record(\"argument\"),null));",
+      "console.log((record(\"argument\"),null));"
+    ],
+    "unchanged": false,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 41,
+    "name": "custom-error",
+    "file": "nullable-custom-error.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "cb9a82f98231d3a3414ba33f8c9a2d49d6c14381d0135b217fad8010c3444478",
+    "control": [
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),\"keep\",7);try{throw Error(\"custom exact nullable message\")}catch(error){console.log(error.name,error.message)}",
+      "console.log(\"custom\",null,\"keep\",7);try{throw Error(\"custom exact nullable message\")}catch(error){console.log(error.name,error.message)}",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),\"keep\",7);try{throw Error(\"custom exact nullable message\")}catch(error){console.log(error.name,error.message)}",
+      "function e(e){return e===0?null:e===1?\"keep\":7}console.log(\"custom\",e(0),\"keep\",7);try{throw Error(\"custom exact nullable message\")}catch(e){console.log(e.name,e.message)}",
+      "function e(e){return e===0?null:e===1?\"keep\":7}console.log(\"custom\",e(0),\"keep\",7);try{throw Error(\"custom exact nullable message\")}catch(e){console.log(e.name,e.message)}"
+    ],
+    "unchanged": false,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 29,
+    "name": "context-arguments",
+    "file": "nullable-context-arguments.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "sourceHash": "92ec0238f0b877305673ce0189a8c254f87a695a2848504de3dd0f94cc7424e1",
+    "control": [
+      "console.log(function(o){return arguments.length===1?null:o}(0));",
+      "console.log(function(o){return arguments.length===1?null:o}(0));",
+      "console.log(function(o){return arguments.length===1?null:o}(0));",
+      "console.log(function(n){return arguments.length===1?null:n}(0));",
+      "console.log(function(n){return arguments.length===1?null:n}(0));"
+    ],
+    "unchanged": false,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 77,
+    "name": "option-all-comments",
+    "file": "nullable-option-all-comments.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false,
+      "format": {
+        "comments": "all"
+      }
+    },
+    "sourceType": "module",
+    "sourceHash": "329e4400379be5f2387dc45b229b81de56fd81871329518405c434890a4107f1",
+    "control": [
+      "/*! held license */\n// retained ordinary nullable comment\nfunction choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "/*! held license */\n// retained ordinary nullable comment\nfunction choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "/*! held license */\n// retained ordinary nullable comment\nfunction choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "/*! held license */\n// retained ordinary nullable comment\nfunction o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
+      "/*! held license */\n// retained ordinary nullable comment\nfunction o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
+    ],
+    "unchanged": false,
+    "positiveNull": null,
+    "retainedComment": "retained ordinary nullable comment"
+  },
+  {
+    "id": 55,
+    "name": "option-inline-off",
+    "file": "nullable-option-inline-off.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "inline": false
+      },
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "fad9b06e7bb91ddb1f2b11bc56f5269c2f64c0963ea9d41c8c23fefb257072d8",
+    "control": [
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
+    ],
+    "unchanged": true,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 57,
+    "name": "option-inline-zero",
+    "file": "nullable-option-inline-zero.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "inline": 0
+      },
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "fad9b06e7bb91ddb1f2b11bc56f5269c2f64c0963ea9d41c8c23fefb257072d8",
+    "control": [
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
+    ],
+    "unchanged": true,
+    "positiveNull": null,
+    "retainedComment": null
+  },
+  {
+    "id": 59,
+    "name": "option-evaluate-off",
+    "file": "nullable-option-evaluate-off.mjs",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": false
+    },
+    "sourceType": "module",
+    "sourceHash": "fad9b06e7bb91ddb1f2b11bc56f5269c2f64c0963ea9d41c8c23fefb257072d8",
+    "control": [
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),\"keep\",7);",
+      "console.log(\"custom\",null,\"keep\",7);",
+      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),\"keep\",7);",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),\"keep\",7);",
+      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),\"keep\",7);"
+    ],
+    "unchanged": true,
+    "positiveNull": null,
+    "retainedComment": null
+  }
+]
