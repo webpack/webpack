@@ -2,11 +2,20 @@
 
 const fs = require("fs");
 const path = require("path");
-const { ReplaceSource, RawSource } = require("webpack-sources");
 const {
+	CachedSource,
+	ConcatSource,
+	ReplaceSource,
+	RawSource
+} = require("webpack-sources");
+const {
+	initLayoutOfLog,
+	initLayoutOfTree,
 	packScopeLog,
 	scopeLogOfEdited,
-	scopeLogOfSource
+	scopeLogOfGenerated,
+	scopeLogOfSource,
+	statementsOf
 } = require("../../lib/javascript/PackedScopeLog");
 const {
 	analyzeScope,
@@ -14,14 +23,23 @@ const {
 } = require("../../lib/javascript/ScopeAnalyzer");
 const {
 	insertedTextsOf,
+	logFragment,
+	logGenerated,
+	recordFragments,
 	replaceLogged
 } = require("../../lib/javascript/insertedNames");
-const { parseProgram, ScopeLog } =
+const { parseProgram, parsedTree, ScopeLog } =
 	require("../../lib/javascript/syntax").parser;
+const InitFragment = require("../../lib/template/InitFragment");
 const { fixture, fixtures } = require("../helpers/fixture");
 
 /** @typedef {[number, number, string, InsertedName[]?]} Edit start, inclusive end and text of a replacement, and the declarations its generator logged */
 /** @import { InsertedName } from "../../lib/javascript/insertedNames" */
+/** @import { InitLayout } from "../../lib/optimize/ConcatenatedModule" */
+/** @import { SyntaxTree } from "../../lib/javascript/syntax-parser" */
+/** @import { Scope } from "../../lib/javascript/ScopeAnalyzer" */
+/** @import { Source } from "webpack-sources" */
+/** @import { GenerateContext } from "../../lib/module/Generator" */
 /** @typedef {{ source: string, edits: Edit[], prefix?: string, suffix?: string, refused?: boolean, why: string }} EditCase */
 
 // Each case is an entry of a fixture's `edits.json`: the edits code generation
@@ -39,6 +57,8 @@ const cases = fixtures("javascript").flatMap(({ dir, source }) => {
 
 /** A name spelled with an escape, whose packed log keeps its spelling. */
 const escaped = fixture("javascript", "packed-scope-log-an-escaped-name");
+/** A module whose one read a define replaces. */
+const definedValue = fixture("javascript", "packed-scope-log-defined-value");
 /** A source no edit touches. */
 const declared = fixture("javascript", "packed-scope-log-declared-constant");
 /** A module the build parses, which a render hook may rewrite. */
@@ -57,8 +77,15 @@ const rendered = fixture(
  */
 const mapEdits = (original, edits, prefix = "", suffix = "") => {
 	const buildLog = new ScopeLog();
-	parseProgram(original, 0, { sourceType: "module", scopes: buildLog });
+	const program = parseProgram(original, 0, {
+		sourceType: "module",
+		scopes: buildLog
+	});
 	const packed = packScopeLog(buildLog);
+	packed.statements = statementsOf(
+		/** @type {SyntaxTree} */ (parsedTree()),
+		program
+	);
 	const source = new ReplaceSource(new RawSource(original));
 	for (const [start, end, text, names] of edits) {
 		if (names === undefined) source.replace(start, end, text);
@@ -82,6 +109,74 @@ const mapEdits = (original, edits, prefix = "", suffix = "") => {
  */
 const analyzeParsed = (code) =>
 	analyzeScope(parseProgram(code, 0, { sourceType: "module", scopes: true }));
+
+/**
+ * @param {InitLayout | undefined} layout an init function's layout
+ * @returns {InitLayout | undefined} the layout, its edits in source order
+ */
+const sortedLayout = (layout) =>
+	layout && {
+		...layout,
+		edits: [...layout.edits].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+	};
+
+/**
+ * @param {string} code generated code
+ * @returns {InitLayout | undefined} the init function's layout its parse tells
+ */
+const layoutOfParse = (code) => {
+	const program = parseProgram(code, 0, { sourceType: "module", scopes: true });
+	return initLayoutOfTree(
+		program,
+		analyzeScope(program).moduleScope,
+		code.length
+	);
+};
+
+/** The statements an init function moves, under every statement holding them. */
+const initStatements = fixture(
+	"javascript",
+	"packed-scope-log-init-statements"
+);
+
+/**
+ * @param {Edit[]} edits more edits of the init statements, after their exports'
+ * @returns {{ code: string, log: InstanceType<typeof ScopeLog>, moduleScope: Scope, layout: InitLayout | undefined }} the generated code, its mapped log, the module scope that tells and the layout
+ */
+const mapInitStatements = (edits) => {
+	/** @type {Edit[]} */
+	const all = [
+		[29, 35, ""],
+		[50, 54, "_a__WEBPACK_IMPORTED_MODULE_0__.value"],
+		[57, 63, ""],
+		[124, 130, ""],
+		[269, 275, ""],
+		[
+			433,
+			447,
+			"/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (",
+			[["const", "__WEBPACK_DEFAULT_EXPORT__", true]]
+		],
+		[457, 456, ")"],
+		...edits
+	];
+	const { code, log } = mapEdits(
+		initStatements,
+		all.sort((a, b) => a[0] - b[0])
+	);
+	expect(log).toBeDefined();
+	const analysis = analyzeScopeLog(
+		/** @type {InstanceType<typeof ScopeLog>} */ (log),
+		0
+	);
+	const mappedLog = /** @type {InstanceType<typeof ScopeLog>} */ (log);
+	return {
+		code,
+		log: mappedLog,
+		moduleScope: analysis.moduleScope,
+		layout: initLayoutOfLog(mappedLog, analysis.moduleScope, code.length)
+	};
+};
 
 /**
  * @param {InstanceType<typeof ScopeLog>} log a log
@@ -125,6 +220,16 @@ describe("PackedScopeLog", () => {
 				parsed.shorthandIdentifierStarts
 			);
 			expect(analysis.moduleScope).toEqual(parsed.moduleScope);
+			// where the log tells an init function's layout, it is the parse's
+			expect([undefined, sortedLayout(layoutOfParse(code))]).toContainEqual(
+				sortedLayout(
+					initLayoutOfLog(
+						/** @type {InstanceType<typeof ScopeLog>} */ (log),
+						analysis.moduleScope,
+						code.length
+					)
+				)
+			);
 			// the analysis sorts events by start, in linear time when few come late
 			expect(
 				lateEvents(/** @type {InstanceType<typeof ScopeLog>} */ (log))
@@ -171,6 +276,19 @@ describe("PackedScopeLog", () => {
 		expect(
 			scopeLogOfSource(packed, ownOfBlanked, blankedCode, parsed)
 		).toBeDefined();
+		// a removed statement's `;` and an arrow's moved `)` name nothing
+		for (const content of [";    ", "    )"]) {
+			const marked = new ReplaceSource(parsed);
+			marked.replace(0, 4, content);
+			expect(
+				scopeLogOfSource(
+					packed,
+					new ReplaceSource(marked),
+					/** @type {string} */ (marked.source()),
+					parsed
+				)
+			).toBeDefined();
+		}
 		const rewritten = new ReplaceSource(parsed);
 		rewritten.replace(0, 4, "let  ");
 		expect(
@@ -181,6 +299,137 @@ describe("PackedScopeLog", () => {
 				parsed
 			)
 		).toBeUndefined();
+	});
+
+	it("should lay out an init function from a log as a parse does", () => {
+		const { code, layout } = mapInitStatements([]);
+		expect(layout).toBeDefined();
+		expect(sortedLayout(layout)).toEqual(sortedLayout(layoutOfParse(code)));
+	});
+
+	it.each([
+		{
+			title: "a declaration whose keyword an edit removed",
+			edits: [[247, 250, ""]]
+		},
+		{
+			title: "a declaration an edit put in whose end it does not tell",
+			edits: [
+				[
+					28,
+					27,
+					"var y, z;",
+					[
+						["var", "y", false],
+						["var", "z", false]
+					]
+				]
+			]
+		}
+	])("should leave the layout of $title to a parse", ({ edits }) => {
+		expect(mapInitStatements(/** @type {Edit[]} */ (edits)).layout).toBe(
+			undefined
+		);
+	});
+
+	it("should leave the layout of a declaration an edit put in a scope to a parse", () => {
+		const { code, log, moduleScope } = mapInitStatements([]);
+		// as though the default export's declaration sat in a block
+		log.scope("block", "BlockStatement", 0, 0, code.length, 0, -1);
+		expect(initLayoutOfLog(log, moduleScope, code.length)).toBe(undefined);
+	});
+
+	it("should leave the layout to a parse where the build logged no statements", () => {
+		const buildLog = new ScopeLog();
+		parseProgram(declared, 0, { sourceType: "module", scopes: buildLog });
+		const log = /** @type {InstanceType<typeof ScopeLog>} */ (
+			scopeLogOfEdited(
+				packScopeLog(buildLog),
+				declared,
+				[],
+				undefined,
+				"",
+				declared
+			)
+		);
+		expect(
+			initLayoutOfLog(log, analyzeScopeLog(log, 0).moduleScope, declared.length)
+		).toBe(undefined);
+	});
+
+	it("should map expressions parsed alone past the texts it keeps", () => {
+		for (let i = 0; i < 300; i++) {
+			const { log } = mapEdits(definedValue, [[17, 17, `\`\${b}\` + ${i}`]]);
+			expect(log).toBeDefined();
+		}
+	});
+
+	it("should read the declarations init fragments put before the edited original", () => {
+		const parsed = new RawSource(declared);
+		const buildLog = new ScopeLog();
+		const program = parseProgram(declared, 0, {
+			sourceType: "module",
+			scopes: buildLog
+		});
+		const packed = packScopeLog(buildLog);
+		packed.statements = statementsOf(
+			/** @type {SyntaxTree} */ (parsedTree()),
+			program
+		);
+		/**
+		 * @param {string} text a logged fragment's text
+		 * @param {string} name the name it declares
+		 * @param {string} other text before it no fragment logged
+		 * @param {Source} inner the source it wraps
+		 * @returns {ConcatSource} the source the fragment wraps around the inner one
+		 */
+		const wrap = (text, name, other, inner) => {
+			const fragment = logFragment(new InitFragment(text, 0, 0), [
+				["var", name, true]
+			]);
+			const wrapped = new ConcatSource(other, text, inner);
+			recordFragments(wrapped, [fragment], /** @type {GenerateContext} */ ({}));
+			return wrapped;
+		};
+		// a fragment's text at each of two levels of wrapping, which a cache
+		// keeps from flattening into one
+		const nested = wrap(
+			"var c = 1;\n",
+			"c",
+			"",
+			new CachedSource(wrap("var d = c;\n", "d", "", new ReplaceSource(parsed)))
+		);
+		const nestedCode = /** @type {string} */ (nested.source());
+		const log = scopeLogOfSource(packed, nested, nestedCode, parsed);
+		expect(log).toBeDefined();
+		expect(
+			analyzeScopeLog(/** @type {InstanceType<typeof ScopeLog>} */ (log), 0)
+				.moduleScope
+		).toEqual(analyzeParsed(nestedCode).moduleScope);
+		// a declaration no fragment logged before a logged one
+		const partlyLogged = wrap(
+			"var c = 1;\n",
+			"c",
+			"let e;\n",
+			new ReplaceSource(parsed)
+		);
+		expect(
+			scopeLogOfSource(
+				packed,
+				partlyLogged,
+				/** @type {string} */ (partlyLogged.source()),
+				parsed
+			)
+		).toBeUndefined();
+	});
+
+	it("should leave generated code to a parse unless its log tells every declaration", () => {
+		expect(scopeLogOfGenerated(new RawSource("var a;"), "var a;")).toBe(
+			undefined
+		);
+		const code = "var a; let b;";
+		const source = logGenerated(new RawSource(code), [["var", "a", false]]);
+		expect(scopeLogOfGenerated(source, code)).toBe(undefined);
 	});
 
 	it("should refuse code that does not hold the edited original", () => {

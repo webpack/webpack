@@ -100,5 +100,72 @@
 		"prefix": "for (const k in o) if (f(() => { if (x) g(); }))\nh(k);\n",
 		"refused": true,
 		"why": "a head inside another head"
+	},
+	{
+		"edits": [
+			[
+				0,
+				1,
+				"function g() {}"
+			]
+		],
+		"refused": true,
+		"why": "a function declaration no generator logged"
+	},
+	{
+		"edits": [
+			[
+				0,
+				-1,
+				"var o = {};\nfor (const k in m) o[k] = () => m[k]\n",
+				[
+					[
+						"var",
+						"o",
+						true
+					],
+					[
+						"const",
+						"k",
+						true
+					]
+				]
+			]
+		],
+		"why": "a logged loop binding its own name"
+	},
+	{
+		"edits": [
+			[
+				0,
+				-1,
+				"var o = {};\nfor (const k in m) o[k] = m[k] / 2\n",
+				[
+					[
+						"var",
+						"o",
+						true
+					],
+					[
+						"const",
+						"k",
+						true
+					]
+				]
+			]
+		],
+		"refused": true,
+		"why": "a logged loop holding a slash"
+	},
+	{
+		"edits": [
+			[
+				0,
+				0,
+				"async(`${b}`)"
+			]
+		],
+		"refused": true,
+		"why": "an expression opening with a keyword at a statement's start"
 	}
 ]
