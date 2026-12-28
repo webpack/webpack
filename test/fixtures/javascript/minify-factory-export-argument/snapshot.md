@@ -83,7 +83,7 @@ function make(value){return value}function create(){const api={run:function(){re
 ## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"module":true}: code
 
 ```
-console.log((()=>1)());export default 2;
+console.log(1);export default 2;
 ```
 
 ## prints {"mode":"copy"}: code

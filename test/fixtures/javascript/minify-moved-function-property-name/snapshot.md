@@ -197,13 +197,13 @@ var g="global";function load(module,require){(function(g,factory){module.exports
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var g="global";function load(module,require){module.exports=require.g+"-"+typeof require}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(module){module.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(module){module.exports=function(){return g}()}var third={};shadowing(third),console.log(third.exports);
+var g="global";function load(module,require){module.exports=require.g+"-"+typeof require}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(module){module.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(module){module.exports=g}var third={};shadowing(third),console.log(third.exports);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var g="global";function load(o,r){o.exports=r.g+"-"+typeof r}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(o){o.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(o){o.exports=function(){return g}()}var third={};shadowing(third),console.log(third.exports);
+var g="global";function load(o,r){o.exports=r.g+"-"+typeof r}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(o){o.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(o){o.exports=g}var third={};shadowing(third),console.log(third.exports);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

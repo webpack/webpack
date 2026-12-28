@@ -107,7 +107,7 @@ var log=[];var run=function(name,callback){callback()};function record(value){lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];log.push(1),function(value){log.push(value)}("a,b"),console.log(log.join());
+var log=[];log.push(1),log.push("a,b"),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true,"unused":false},"mangle":false}: code

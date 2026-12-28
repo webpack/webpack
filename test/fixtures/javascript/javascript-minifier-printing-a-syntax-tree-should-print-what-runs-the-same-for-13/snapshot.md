@@ -91,7 +91,7 @@ Program[0,112] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-console.log(8),function(x){console.log(x,2)}([3]);
+console.log(8),console.log([3],2);
 ```
 
 ## prints {"mode":"copy"}: code

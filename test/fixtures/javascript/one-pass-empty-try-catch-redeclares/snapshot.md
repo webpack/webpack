@@ -211,7 +211,7 @@ var a=1;!function(){try{if(false)throw x}catch(a){var a=2;console.log("FAIL")}fi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log(1);var b;console.log(b),console.log(function(){var a;return typeof a}()),console.log(7),console.log(function(){var a;return function(){return a}}()());
+console.log("PASS"),console.log(1);var b;console.log(b),console.log("undefined"),console.log(7),console.log(function(){var a;return function(){return a}}()());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

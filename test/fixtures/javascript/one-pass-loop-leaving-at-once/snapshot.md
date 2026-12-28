@@ -233,13 +233,13 @@ var count=0;function tick(){count++;return 1}function outer(){function inner(){L
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function tick(){return count++,1}console.log(void 0,count),console.log(void tick(),count),console.log(function(){M:{for(;;)break M;tick()}}(),count),console.log(function(){var i=tick()}(),count),console.log(function(){do{}while(count++<3)}(),count),console.log(function*(){}().next().done,count);
+var count=0;function tick(){return count++,1}console.log(void 0,count),console.log(void tick(),count),console.log(function(){M:{for(;;)break M;tick()}}(),count),console.log(void tick(),count),console.log(function(){do{}while(count++<3)}(),count),console.log(function*(){}().next().done,count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0;function tick(){return count++,1}function outer(){}outer(),console.log(void 0,count),console.log(void tick(),count),console.log(function(){M:{for(;;)break M;tick()}}(),count),console.log(function(){var i=tick()}(),count),console.log(function(){do{}while(count++<3)}(),count),console.log(function*(){}().next().done,count);
+var count=0;function tick(){return count++,1}function outer(){}outer(),console.log(void 0,count),console.log(void tick(),count),console.log(function(){M:{for(;;)break M;tick()}}(),count),console.log(void tick(),count),console.log(function(){do{}while(count++<3)}(),count),console.log(function*(){}().next().done,count);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -88,7 +88,7 @@ const twice=value=>value+value;const alias=twice;function identity(value){return
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(value){return value}(value=>value+value).call(0,(console.log("argument"),1)));
+console.log((value=>value+value).call(0,(console.log("argument"),1)));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -113,5 +113,5 @@ console.log(forward(alias).call(0, argument()));
 ## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
 
 ```
-console.log(function(value){return value}(value=>value+value).call(0,(console.log("argument"),1)));
+console.log((value=>value+value).call(0,(console.log("argument"),1)));
 ```

@@ -174,7 +174,7 @@ var log=[];function step(e,a){return log.push(e),a}function always(){step("a",0)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function step(name,value){return log.push(name),value}step("a",0),step("b",1)&&step("c",0),step("d",1)&&step("e",1),log.push(function(value){return value=step("f",2)}(1)),console.log(log.join());
+var log=[];function step(name,value){return log.push(name),value}step("a",0),step("b",1)&&step("c",0),step("d",1)&&step("e",1),log.push(step("f",2)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
