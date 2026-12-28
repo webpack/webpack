@@ -1,0 +1,1 @@
+function render(value){const head=value.toString();const tail=2;return `${head}${tail}`}try{console.log(render({toString(){throw Error("written-template-message")}}))}catch(error){console.log(error.name,error.message)}

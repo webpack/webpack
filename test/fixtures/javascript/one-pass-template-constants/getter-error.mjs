@@ -1,0 +1,1 @@
+function render(value){const head=value.slice(0);const tail=2;return `${head}${tail}`}try{console.log(render({get slice(){throw Error("written-getter-message")}}))}catch(error){console.log(error.name,error.message)}

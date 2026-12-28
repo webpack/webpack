@@ -1,0 +1,1 @@
+var seen=[];function render(value){const head=value.slice(0);const tail=2;return `${head}${tail}`}var object={get slice(){seen.push("get");return function(index){seen.push("call:"+index+":"+(this===object));return "1"}}};console.log(render(object),seen.join());

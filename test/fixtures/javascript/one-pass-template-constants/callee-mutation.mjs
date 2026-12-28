@@ -1,0 +1,1 @@
+var seen=[];String.prototype.slice=function(){seen.push("patched");return "3"};function render(text){const head=text.slice(0);const tail=2;return `${head}${tail}`}console.log(render("1"),seen.join());

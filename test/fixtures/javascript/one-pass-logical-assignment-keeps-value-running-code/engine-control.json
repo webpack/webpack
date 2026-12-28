@@ -1,0 +1,7 @@
+{
+	"first": "function pure(value){return value||3}console.log(pure(0),pure(1));var bad=globalThis.bad;try{bad(),bad()}catch(error){console.log(\"caught\",error.name,error.message)}",
+	"next": "console.log(3,1);var bad=globalThis.bad;try{bad(),bad()}catch(error){console.log(\"caught\",error.name,error.message)}",
+	"plain": "function pure(value){return value||3}console.log(pure(0),pure(1));var bad=globalThis.bad;try{bad(),bad()}catch(error){console.log(\"caught\",error.name,error.message)}",
+	"renamed": "function r(r){return r||3}console.log(r(0),r(1));var e=globalThis.bad;try{e(),e()}catch(r){console.log(\"caught\",r.name,r.message)}",
+	"renamePlain": "function r(r){return r||3}console.log(r(0),r(1));var e=globalThis.bad;try{e(),e()}catch(r){console.log(\"caught\",r.name,r.message)}"
+}

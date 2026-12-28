@@ -209,3 +209,15 @@ console.log(or(1), or(0), and(1), and(0), nullish(1), nullish(null));
 console.log(pure(0), pure(1), log.join(","));
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"namedCurrentReturnData"}}: code
+
+```
+var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||r}function e(n){var r=a("and");return n&&r}function o(n){var r=a("nullish");return n??r}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(3,1,n.join(","));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"namedCurrentReturnData"}}: check
+
+```
+{"profiles":47,"actualScript":9,"actualModule":38,"recovered":true,"engineIdentifierChecks":11}
+```
