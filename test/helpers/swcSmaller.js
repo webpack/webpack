@@ -16,7 +16,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/issues/quagga2/1.4.2/1/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/266-aee26c928109d49d6151/input.js",
 			"swc minifier: fixture/issues/moment/1/input.js"
 		]
 	],
@@ -33,7 +32,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
-			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
 			"swc minifier: fixture/next/46887/input.js"
 		]

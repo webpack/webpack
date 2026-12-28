@@ -9,11 +9,11 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function e(t,e){return t}var a=e(function(){});t.push(function()",
+		"contains": "function e(t,e){return t}var a=e(function(){});t.push(function(t)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "A second pass inlines the remaining identity call around the anonymous function."
 	},
 	{
 		"relation": "behavior again",
