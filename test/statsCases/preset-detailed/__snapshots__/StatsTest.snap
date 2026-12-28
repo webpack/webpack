@@ -16,13 +16,13 @@ asset 226.js X bytes {226} [emitted]
 asset 899.js X bytes {899} [emitted]
 Entrypoint main X KiB = main.js
 chunk {226} (runtime: main) 226.js X bytes <{964}> [rendered]
-  > [964] ./c.js 1:0-52
+  > [C] ./c.js 1:0-52
 chunk {792} (runtime: main) main.js (main) X bytes (javascript) X KiB (runtime) >{899}< >{964}< [entry] [rendered]
   > ./index main
 chunk {899} (runtime: main) 899.js X bytes <{792}> [rendered]
-  > ./b [237] ./index.js 2:0-16
+  > ./b [L] ./index.js 2:0-16
 chunk {964} (runtime: main) 964.js X bytes <{792}> >{226}< [rendered]
-  > ./c [237] ./index.js 3:0-16
+  > ./c [L] ./index.js 3:0-16
 orphan modules X bytes [orphan] 1 module
 runtime modules X KiB
   webpack/runtime/ensure chunk X bytes {792} [code generated]
@@ -44,23 +44,23 @@ runtime modules X KiB
     [no exports]
     [used exports unknown]
 cacheable modules X bytes
-  ./index.js [237] X bytes {792} [depth 0] [built] [code generated]
+  ./index.js [L] X bytes {792} [depth 0] [built] [code generated]
     [no exports used]
     Statement (ExpressionStatement) with side effects in source code at 2:0-17
     ModuleConcatenation bailout: Module is not in strict mode
-  ./b.js [899] X bytes {899} [depth 1] [built] [code generated]
+  ./b.js [J] X bytes {899} [depth 1] [built] [code generated]
     [used exports unknown]
     CommonJS bailout: module.exports is used directly at 1:0-14
     ModuleConcatenation bailout: Module is not in strict mode
-  ./c.js [964] X bytes {964} [depth 1] [built] [code generated]
+  ./c.js [C] X bytes {964} [depth 1] [built] [code generated]
     [used exports unknown]
     Statement (ExpressionStatement) with side effects in source code at 1:0-53
     ModuleConcatenation bailout: Module is not in strict mode
-  ./d.js [425] X bytes {226} [depth 2] [built] [code generated]
+  ./d.js [j] X bytes {226} [depth 2] [built] [code generated]
     [used exports unknown]
     CommonJS bailout: module.exports is used directly at 1:0-14
     ModuleConcatenation bailout: Module is not in strict mode
-  ./e.js [210] X bytes {226} [depth 2] [built] [code generated]
+  ./e.js [A] X bytes {226} [depth 2] [built] [code generated]
     [used exports unknown]
     CommonJS bailout: module.exports is used directly at 1:0-14
     ModuleConcatenation bailout: Module is not in strict mode

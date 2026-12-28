@@ -19,14 +19,14 @@ it("should write relative dynamic-require paths to records", function() {
 		},
 		modules: {
 			byIdentifier: {
-				"./dependencies/bar.js": 666,
-				"./dependencies/foo.js": 147,
-				'./dependencies|sync|/^\\.\\/.*$/': 239,
-				"./test.js": 329,
-				'external node-commonjs "fs"': 896,
-				'external node-commonjs "path"': 928
+				"./dependencies/bar.js": "ae",
+				"./dependencies/foo.js": "R",
+				'./dependencies|sync|/^\\.\\/.*$/': "ab",
+				"./test.js": "P",
+				'external node-commonjs "fs"': "ac",
+				'external node-commonjs "path"': "G"
 			},
-			usedIds: [147, 239, 329, 666, 896, 928]
+			usedIds: ["G", "P", "R", "ab", "ac", "ae"]
 		}
 	});
 });
