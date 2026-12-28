@@ -340,6 +340,36 @@ describe("jsMinify", () => {
 		).rejects.toThrow(SyntaxError);
 	});
 
+	it("should limit comment filtering to the built-in conditions", async () => {
+		const input = {
+			"comments.js": js(
+				"js-minify-should-match-string-comment-patterns-like-reg-exp-conditions"
+			)
+		};
+		const licenses = ["/*! @license first */", "/*! @license last */"];
+		for (const extract of [true, false]) {
+			const result = await jsMinify(input, undefined, {}, extract);
+			expect(result.extractedComments).toEqual(extract ? licenses : []);
+			/** @type {number[]} */
+			const ordinary = [];
+			const custom = await jsMinify(
+				input,
+				undefined,
+				{
+					format: {
+						comments: (_node, comment) => {
+							if (comment.value === " ordinary ") ordinary.push(comment.line);
+							return !extract && comment.value.includes("@license");
+						}
+					}
+				},
+				extract
+			);
+			expect(ordinary).toEqual([2, 2, 2]);
+			expect(custom).toEqual(result);
+		}
+	});
+
 	it("takes the minimizer options as optional", async () => {
 		const { code } = await jsMinify(
 			{ "a.js": js("js-minify-takes-the-minimizer-options-as-optional") },

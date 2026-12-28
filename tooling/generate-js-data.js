@@ -634,26 +634,11 @@ ${sections
 `;
 };
 
-// The words and operators the printer names tokens by, sorted. They are the
-// ported printer's own lists, not the spec's: `KEYWORDS` holds `let` but not
-// `this`, and `??` has a precedence level of its own, loosest first.
+// The printer gives `??` its own precedence level. The loosest level comes first.
 /** @type {Record<string, string[] | string[][]>} */
 const PARSER_TABLES = {
-	KEYWORDS:
-		"break case catch class const continue debugger default delete do else export extends finally for function if in instanceof let new return switch throw try typeof var void while with".split(
-			" "
-		),
-	KEYWORDS_ATOM: "false null true".split(" "),
-	RESERVED_WORDS:
-		"break case catch class const continue debugger default delete do else enum export extends false finally for function if import in instanceof let new null return super switch this throw true try typeof var void while with".split(
-			" "
-		),
 	ALL_RESERVED_WORDS:
 		"break case catch class const continue debugger default delete do else enum export extends false finally for function if implements import in instanceof interface let new null package private protected public return static super switch this throw true try typeof var void while with".split(
-			" "
-		),
-	OPERATORS:
-		"! != !== % %= & && &&= &= * ** **= *= + ++ += - -- -= / /= < << <<= <= = == === > >= >> >>= >>> >>>= ? ?? ??= ^ ^= delete in instanceof new typeof void | |= || ||= ~".split(
 			" "
 		),
 	PRECEDENCE: [
@@ -1554,8 +1539,7 @@ const pureBuiltIns = () => (${JSON.stringify(collectPureBuiltIns())});
  * @returns {string} its source
  */
 const renderParserTables = () => `
-// The tables the printer names tokens by: each a list of words, and
-// \`PRECEDENCE\` the operators of each level, loosest first.
+// Reserved words and operator precedence levels, loosest first.
 /**
  * @returns {Record<string, string[] | string[][]>} the tables, fresh on each call
  */
