@@ -6,21 +6,25 @@ const webpack = require("../../../../");
 /** @import { Configuration } from "../../../../" */
 
 /**
- * @param {boolean} numeric whether the variant asks for numeric ids
+ * @param {"default" | "numeric" | "strict"} kind how the variant gives ids
  * @returns {(env: Env, options: TestOptions) => Configuration} the variant
  */
 const variant =
-	(numeric) =>
+	(kind) =>
 	(env, { testPath }) => ({
 		recordsInputPath: path.resolve(__dirname, "records.json"),
-		recordsOutputPath: path.resolve(testPath, `records-${numeric}.json`),
-		optimization: { moduleIds: numeric ? false : "deterministic" },
+		recordsOutputPath: path.resolve(testPath, `records-${kind}.json`),
+		optimization: { moduleIds: kind === "default" ? "deterministic" : false },
 		plugins: [
-			new webpack.DefinePlugin({ __TEST_NUMERIC__: JSON.stringify(numeric) }),
-			...(numeric
-				? [new webpack.ids.DeterministicModuleIdsPlugin({ maxLength: 3 })]
-				: [])
+			new webpack.DefinePlugin({ __TEST_KIND__: JSON.stringify(kind) }),
+			...(kind === "default"
+				? []
+				: [
+						new webpack.ids.DeterministicModuleIdsPlugin(
+							kind === "numeric" ? { maxLength: 3 } : { failOnConflict: true }
+						)
+					])
 		]
 	});
 
-module.exports = [variant(false), variant(true)];
+module.exports = [variant("default"), variant("numeric"), variant("strict")];
