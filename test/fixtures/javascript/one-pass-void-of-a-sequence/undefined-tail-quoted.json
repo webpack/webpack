@@ -1,0 +1,66 @@
+[
+  {
+    "file": "quoted-eight",
+    "options": {
+      "sourceType": "script",
+      "compress": {},
+      "mangle": true,
+      "module": false
+    },
+    "phases": [
+      "var events=[];function mark(e){return events.push(e),e}var a=void mark(\"a\"),b=void mark(\"b\");console.log(a,b,events),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,a,s){return[e,r,t,n,h,o,a,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var events=[];function mark(e){return events.push(e),e}var a=void mark(\"a\"),b=void mark(\"b\");console.log(a,b,events),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,a,s){return[e,r,t,n,h,o,a,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var events=[];function mark(e){return events.push(e),e}var a=void mark(\"a\"),b=void mark(\"b\");console.log(a,b,events),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,a,s){return[e,r,t,n,h,o,a,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var events=[];function mark(e){return events.push(e),e}var a=void mark(\"a\"),b=void mark(\"b\");console.log(a,b,events),globalThis.handler=null;try{handler(function(e,n,a,o,r,t,s,l){return[e,n,a,o,r,t,s,l]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var events=[];function mark(e){return events.push(e),e}var a=void mark(\"a\"),b=void mark(\"b\");console.log(a,b,events),globalThis.handler=null;try{handler(function(e,n,a,o,r,t,s,l){return[e,n,a,o,r,t,s,l]})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    ]
+  },
+  {
+    "file": "quoted-eight",
+    "options": {
+      "sourceType": "module",
+      "compress": {},
+      "mangle": true,
+      "module": false
+    },
+    "phases": [
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,a,s){return[e,r,t,n,h,o,a,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,a,s){return[e,r,t,n,h,o,a,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,a,s){return[e,r,t,n,h,o,a,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,n,o,a,l,t,s){return[e,r,n,o,a,l,t,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,n,o,a,l,t,s){return[e,r,n,o,a,l,t,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    ]
+  },
+  {
+    "file": "quoted-eight",
+    "options": {
+      "sourceType": "module",
+      "compress": {},
+      "mangle": false,
+      "module": true
+    },
+    "phases": [
+      "var events=[];function mark(name){return events.push(name),name}console.log(void mark(\"a\"),void mark(\"b\"),events),globalThis.handler=null;try{handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return[first,second,third,fourth,fifth,sixth,seventh,eighth]})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "var events=[];function mark(name){return events.push(name),name}console.log(void mark(\"a\"),void mark(\"b\"),events),globalThis.handler=null;try{handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return[first,second,third,fourth,fifth,sixth,seventh,eighth]})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "var events=[];function mark(name){return events.push(name),name}console.log(void mark(\"a\"),void mark(\"b\"),events),globalThis.handler=null;try{handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return[first,second,third,fourth,fifth,sixth,seventh,eighth]})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,s,i){return[e,r,t,n,h,o,s,i]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}console.log(void r(\"a\"),void r(\"b\"),e),globalThis.handler=null;try{handler(function(e,r,t,n,h,o,s,i){return[e,r,t,n,h,o,s,i]})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    ]
+  },
+  {
+    "file": "quoted-eight-boundary",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "phases": [
+      "var e=[];function r(r){return e.push(r),r}r(\"a\"),r(\"b\"),r(\"boundary\"),console.log(void 0,void 0,e),globalThis.handler=null;try{handler(function(e,r,t,n,o,a,h,s){return[e,r,t,n,o,a,h,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}r(\"a\"),r(\"b\"),r(\"boundary\"),console.log(void 0,void 0,e),globalThis.handler=null;try{handler(function(e,r,t,n,o,a,h,s){return[e,r,t,n,o,a,h,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}r(\"a\"),r(\"b\"),r(\"boundary\"),console.log(void 0,void 0,e),globalThis.handler=null;try{handler(function(e,r,t,n,o,a,h,s){return[e,r,t,n,o,a,h,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}r(\"a\"),r(\"b\"),r(\"boundary\"),console.log(void 0,void 0,e),globalThis.handler=null;try{handler(function(e,r,n,o,a,l,t,s){return[e,r,n,o,a,l,t,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "var e=[];function r(r){return e.push(r),r}r(\"a\"),r(\"b\"),r(\"boundary\"),console.log(void 0,void 0,e),globalThis.handler=null;try{handler(function(e,r,n,o,a,l,t,s){return[e,r,n,o,a,l,t,s]})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+function getKeys(Object){return Object.keys();}
+console.log(getKeys({keys(value=console.log("default-effect")){return ["custom"];}}));

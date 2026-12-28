@@ -1,0 +1,2134 @@
+[
+  {
+    "id": 0,
+    "file": "index.js",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": true,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 3,
+    "file": "index.js",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": true,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 4,
+    "file": "index.js",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "script",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function getKeys(Object){return Object.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "next": "function getKeys(Object){return Object.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "plain": "function getKeys(Object){return Object.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "renamed": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "renamePlain": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": false,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 7,
+    "file": "index.js",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "script",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "next": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "plain": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "renamed": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));",
+      "renamePlain": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 8,
+    "file": "../one-pass-retained-singleton-methods/index.js",
+    "sourceHash": "542b2b7d7cbc8657ee0973fc2a56e38e4010ff228ead6b6563fb78561d2f2cb5",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": true,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 11,
+    "file": "../one-pass-retained-singleton-methods/index.js",
+    "sourceHash": "542b2b7d7cbc8657ee0973fc2a56e38e4010ff228ead6b6563fb78561d2f2cb5",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": true,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).join(\",\")),console.log([...{[Symbol.iterator]:()=>({next:()=>({done:!0})})}].length),console.log({task:async()=>await 1}.task.name);"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 12,
+    "file": "../one-pass-retained-singleton-methods/index.js",
+    "sourceHash": "542b2b7d7cbc8657ee0973fc2a56e38e4010ff228ead6b6563fb78561d2f2cb5",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "script",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function getKeys(object){return object.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "next": "function getKeys(object){return object.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "plain": "function getKeys(object){return object.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "renamed": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "renamePlain": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": false,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 15,
+    "file": "../one-pass-retained-singleton-methods/index.js",
+    "sourceHash": "542b2b7d7cbc8657ee0973fc2a56e38e4010ff228ead6b6563fb78561d2f2cb5",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "script",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "next": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "plain": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "renamed": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);",
+      "renamePlain": "function getKeys(e){return e.keys({1:\"x\"})}console.log(getKeys({keys(){return[\"custom\"]}}).join(\",\"));const iterable={[Symbol.iterator]:()=>({next:()=>({done:!0})})};console.log([...iterable].length),console.log({task:async()=>await 1}.task.name);"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 16,
+    "file": "guards/argument-effects.txt",
+    "sourceHash": "4b082cd0b3b8555605d8a7bfdda5407fa6507073f3c3e901647714ff66f80bfc",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys((console.log(\"arg-first\"),{x:(console.log(\"arg-second\"),1)})));",
+      "next": "console.log((()=>[\"custom\"])((console.log(\"arg-first\"),{x:(console.log(\"arg-second\"),1)})));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys((console.log(\"arg-first\"),{x:(console.log(\"arg-second\"),1)})));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys((console.log(\"arg-first\"),{x:(console.log(\"arg-second\"),1)})));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys((console.log(\"arg-first\"),{x:(console.log(\"arg-second\"),1)})));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 18,
+    "file": "guards/argument-custom-throw.txt",
+    "sourceHash": "8c20d62efcfea6c7cd86467e5c95dd70c562574de7c5ef806f160ef1ad7cccf4",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function fail(){console.log(\"throw-argument\");let e=Error(\"authored-value\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-get\"),\"authored-kept\")});throw e}console.log({keys(){return[\"custom\"]}}.keys(fail()));",
+      "next": "console.log((()=>[\"custom\"])(function(){console.log(\"throw-argument\");let e=Error(\"authored-value\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-get\"),\"authored-kept\")});throw e}()));",
+      "plain": "function fail(){console.log(\"throw-argument\");let e=Error(\"authored-value\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-get\"),\"authored-kept\")});throw e}console.log({keys(){return[\"custom\"]}}.keys(fail()));",
+      "renamed": "function e(){console.log(\"throw-argument\");let e=Error(\"authored-value\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-get\"),\"authored-kept\")});throw e}console.log({keys(){return[\"custom\"]}}.keys(e()));",
+      "renamePlain": "function e(){console.log(\"throw-argument\");let e=Error(\"authored-value\");Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-get\"),\"authored-kept\")});throw e}console.log({keys(){return[\"custom\"]}}.keys(e()));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": false,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 20,
+    "file": "guards/fresh-pair.txt",
+    "sourceHash": "a13b8cadb805c996122490d33c7ed1030a58d7de7db7cc8e55af49e1d55a94da",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({one(){return[\"same\"]}}.one({x:1})),console.log({two(){return[\"same\"]}}.two({y:2}));",
+      "next": "console.log((()=>[\"same\"])({x:1})),console.log((()=>[\"same\"])({y:2}));",
+      "plain": "console.log({one(){return[\"same\"]}}.one({x:1})),console.log({two(){return[\"same\"]}}.two({y:2}));",
+      "renamed": "console.log({one(){return[\"same\"]}}.one({x:1})),console.log({two(){return[\"same\"]}}.two({y:2}));",
+      "renamePlain": "console.log({one(){return[\"same\"]}}.one({x:1})),console.log({two(){return[\"same\"]}}.two({y:2}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 22,
+    "file": "guards/receiver-getter.txt",
+    "sourceHash": "4aaacf0d94ea97114a8defc47d0e78f8c56adc4a88135a2199a18bc4bc06bdb7",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "Object.defineProperty(Array.prototype,\"inspect\",{configurable:!0,get(){return console.log(\"get-inspect\"),function(){return console.log(\"array-receiver\",Array.isArray(this),this[0]),this}}}),console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).inspect()),delete Array.prototype.inspect;",
+      "next": "Object.defineProperty(Array.prototype,\"inspect\",{configurable:!0,get(){return console.log(\"get-inspect\"),function(){return console.log(\"array-receiver\",Array.isArray(this),this[0]),this}}}),console.log((()=>[\"custom\"])({1:\"x\"}).inspect()),delete Array.prototype.inspect;",
+      "plain": "Object.defineProperty(Array.prototype,\"inspect\",{configurable:!0,get(){return console.log(\"get-inspect\"),function(){return console.log(\"array-receiver\",Array.isArray(this),this[0]),this}}}),console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).inspect()),delete Array.prototype.inspect;",
+      "renamed": "Object.defineProperty(Array.prototype,\"inspect\",{configurable:!0,get(){return console.log(\"get-inspect\"),function(){return console.log(\"array-receiver\",Array.isArray(this),this[0]),this}}}),console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).inspect()),delete Array.prototype.inspect;",
+      "renamePlain": "Object.defineProperty(Array.prototype,\"inspect\",{configurable:!0,get(){return console.log(\"get-inspect\"),function(){return console.log(\"array-receiver\",Array.isArray(this),this[0]),this}}}),console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}).inspect()),delete Array.prototype.inspect;"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 24,
+    "file": "guards/prototype-write.txt",
+    "sourceHash": "e7f637fb4c86ea506b301f6ea6e1ab6b2df48da8329dcda966cd164d13133335",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "let o=Array.prototype.join;Array.prototype.join=function(e){return console.log(\"join-hook\",this.length),o.call(this,e)},console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"})),Array.prototype.join=o;",
+      "next": "let o=Array.prototype.join;Array.prototype.join=function(e){return console.log(\"join-hook\",this.length),o.call(this,e)},console.log((()=>[\"custom\"])({1:\"x\"})),Array.prototype.join=o;",
+      "plain": "let o=Array.prototype.join;Array.prototype.join=function(e){return console.log(\"join-hook\",this.length),o.call(this,e)},console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"})),Array.prototype.join=o;",
+      "renamed": "let o=Array.prototype.join;Array.prototype.join=function(t){return console.log(\"join-hook\",this.length),o.call(this,t)},console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"})),Array.prototype.join=o;",
+      "renamePlain": "let o=Array.prototype.join;Array.prototype.join=function(t){return console.log(\"join-hook\",this.length),o.call(this,t)},console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"})),Array.prototype.join=o;"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": false,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 28,
+    "file": "guards/directive-string.txt",
+    "sourceHash": "d33d49c898398bee6acff7ed3ed39b6ded1ba1ea48f303136668b9478a9b609c",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"use strict\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"use strict\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"use strict\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"use strict\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"use strict\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 30,
+    "file": "guards/finite-number.txt",
+    "sourceHash": "93d8b39aa788c03131b034c1fb7dab4fe8ce5e38512fafe29edfecfd6d73d15b",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[2.5]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[2.5])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[2.5]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[2.5]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[2.5]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 36,
+    "file": "guards/context-this.txt",
+    "sourceHash": "b75d0684d5b65efd8a54c24e22c2fc60a37c3e6253ca53246dd5e369fd65dedd",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[this]}}.keys({1:\"x\"}));",
+      "next": "console.log({keys(){return[this]}}.keys({1:\"x\"}));",
+      "plain": "console.log({keys(){return[this]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[this]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[this]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 38,
+    "file": "guards/context-arguments.txt",
+    "sourceHash": "8e897e318a07def53dbc5ad7c80827dc852b46779426a2d26c16fbb0178aabd3",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[arguments.length]}}.keys({1:\"x\"}));",
+      "next": "console.log({keys(){return[arguments.length]}}.keys({1:\"x\"}));",
+      "plain": "console.log({keys(){return[arguments.length]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[arguments.length]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[arguments.length]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 40,
+    "file": "guards/mapped-arguments.txt",
+    "sourceHash": "268afd02a98dba12181a5e62a2b8ae1ae1ddea750b3138ce3d1ca699d2902eda",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(e){return[arguments[0]]}}.keys(1));",
+      "next": "console.log({keys(e){return[arguments[0]]}}.keys(1));",
+      "plain": "console.log({keys(e){return[arguments[0]]}}.keys(1));",
+      "renamed": "console.log({keys(e){return[arguments[0]]}}.keys(1));",
+      "renamePlain": "console.log({keys(e){return[arguments[0]]}}.keys(1));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 44,
+    "file": "guards/default-effects.txt",
+    "sourceHash": "d720ead87c000cd3a2a430003c7544655ea30ae047999a56bcd12b4c1609bcf9",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(e=console.log(\"default-effect\")){return[\"custom\"]}}.keys());",
+      "next": "console.log(((e=console.log(\"default-effect\"))=>[\"custom\"])());",
+      "plain": "console.log({keys(e=console.log(\"default-effect\")){return[\"custom\"]}}.keys());",
+      "renamed": "console.log({keys(e=console.log(\"default-effect\")){return[\"custom\"]}}.keys());",
+      "renamePlain": "console.log({keys(e=console.log(\"default-effect\")){return[\"custom\"]}}.keys());"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 46,
+    "file": "guards/getter.txt",
+    "sourceHash": "5892c886b9cb1f3ad8885aa464de18ff094a3a74db5de5a811d6a106949859cc",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({get keys(){return console.log(\"getter\"),function(){return[\"custom\"]}}}.keys(console.log(\"argument\")));",
+      "next": "console.log({get keys(){return console.log(\"getter\"),function(){return[\"custom\"]}}}.keys(console.log(\"argument\")));",
+      "plain": "console.log({get keys(){return console.log(\"getter\"),function(){return[\"custom\"]}}}.keys(console.log(\"argument\")));",
+      "renamed": "console.log({get keys(){return console.log(\"getter\"),function(){return[\"custom\"]}}}.keys(console.log(\"argument\")));",
+      "renamePlain": "console.log({get keys(){return console.log(\"getter\"),function(){return[\"custom\"]}}}.keys(console.log(\"argument\")));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 48,
+    "file": "guards/computed-key.txt",
+    "sourceHash": "693e79005e7bc094522f9f7db9ed3f5f1dadc2c7a7c8cf20ada8592faf9660f6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({[(console.log(\"key-effect\"),\"keys\")](){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log({[(console.log(\"key-effect\"),\"keys\")]:()=>[\"custom\"]}.keys({1:\"x\"}));",
+      "plain": "console.log({[(console.log(\"key-effect\"),\"keys\")](){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({[(console.log(\"key-effect\"),\"keys\")](){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({[(console.log(\"key-effect\"),\"keys\")](){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 50,
+    "file": "guards/header-comment.txt",
+    "sourceHash": "bd6a14339440544cbafbaa266c83b4b863e359b9f02157d855c580fbec601b39",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 52,
+    "file": "guards/body-comment.txt",
+    "sourceHash": "a3a44d37c36273bca9a7df55bb50f2ccb7a3a9e33864d3f0a48042e042403272",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){/*! kept body */return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log({keys:()=>[\"custom\"]}.keys({1:\"x\"}));",
+      "plain": "console.log({keys(){/*! kept body */return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){/*! kept body */return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){/*! kept body */return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 56,
+    "file": "guards/async-method.txt",
+    "sourceHash": "ef811ceda45a94503a31f72e9b56a4822f897ddb44838d98d776bf9337116eb2",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({async keys(){return[\"custom\"]}}.keys({1:\"x\"}).then(e=>console.log(\"async-value\",e)));",
+      "next": "console.log((async()=>[\"custom\"])({1:\"x\"}).then(e=>console.log(\"async-value\",e)));",
+      "plain": "console.log({async keys(){return[\"custom\"]}}.keys({1:\"x\"}).then(e=>console.log(\"async-value\",e)));",
+      "renamed": "console.log({async keys(){return[\"custom\"]}}.keys({1:\"x\"}).then(e=>console.log(\"async-value\",e)));",
+      "renamePlain": "console.log({async keys(){return[\"custom\"]}}.keys({1:\"x\"}).then(e=>console.log(\"async-value\",e)));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 58,
+    "file": "guards/generator-method.txt",
+    "sourceHash": "25f95e2a5b86eb38fa255c7588ee0ba55738be7b7f2d206bcf98fd3bba0df4cc",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({*keys(){return[\"custom\"]}}.keys({1:\"x\"}).next().value);",
+      "next": "console.log({*keys(){return[\"custom\"]}}.keys({1:\"x\"}).next().value);",
+      "plain": "console.log({*keys(){return[\"custom\"]}}.keys({1:\"x\"}).next().value);",
+      "renamed": "console.log({*keys(){return[\"custom\"]}}.keys({1:\"x\"}).next().value);",
+      "renamePlain": "console.log({*keys(){return[\"custom\"]}}.keys({1:\"x\"}).next().value);"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 60,
+    "file": "guards/two-elements.txt",
+    "sourceHash": "48a0a146120d21d297bcef5dda78e02b4b5b8d6f02c34399e0774f043a615e0c",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\",2]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\",2])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\",2]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\",2]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\",2]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 64,
+    "file": "guards/regexp.txt",
+    "sourceHash": "21c114f46fff3ad32c75b1929e720e37653eebf415ca052d7b2411d58ebabed7",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[/x/]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[/x/])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[/x/]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[/x/]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[/x/]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 66,
+    "file": "guards/bigint.txt",
+    "sourceHash": "40e70b8c68c878d69196c8da4ff7fb11b17f5c031a64a5d5d18a753830747394",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[1n]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[1n])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[1n]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[1n]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[1n]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 68,
+    "file": "guards/infinity.txt",
+    "sourceHash": "232e1842f8696df68b5b7f85fd03cdaa292b77800621b5bde569b28e87490b03",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[1/0]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[1/0])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[1/0]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[1/0]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[1/0]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 70,
+    "file": "guards/minus-zero.txt",
+    "sourceHash": "d19af83f5479a354c688344278c2cc035403585032a9c3613fd38b050d87e872",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[-0]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[-0])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[-0]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[-0]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[-0]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 74,
+    "file": "guards/optional-call.txt",
+    "sourceHash": "72294b9472289166f9390f485872ec95c5d3c52ab8f25af562584682f2941151",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys?.(console.log(\"argument\")));",
+      "next": "console.log({keys:()=>[\"custom\"]}.keys?.(console.log(\"argument\")));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys?.(console.log(\"argument\")));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys?.(console.log(\"argument\")));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys?.(console.log(\"argument\")));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 76,
+    "file": "guards/delete-context.txt",
+    "sourceHash": "8287b7c0cb3da62a9380f92d587c602ea511dc0e0fe15cc1ae6ed109a2b2ae54",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log(({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")),!0));",
+      "next": "console.log((console.log(\"argument\"),!0));",
+      "plain": "console.log(({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")),!0));",
+      "renamed": "console.log(({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")),!0));",
+      "renamePlain": "console.log(({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")),!0));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 78,
+    "file": "guards/new-context.txt",
+    "sourceHash": "f1817ece33e02a85b0d623fc44f6c6b8004efc503eeba709ee68326fbe40e593",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "new({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")));",
+      "next": "new((()=>[\"custom\"])(console.log(\"argument\")));",
+      "plain": "new({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")));",
+      "renamed": "new({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")));",
+      "renamePlain": "new({keys(){return[\"custom\"]}}.keys(console.log(\"argument\")));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 80,
+    "file": "guards/tag-context.txt",
+    "sourceHash": "a2e2af0e026f7d8707dfd76acd2e9727d5dbd2c2470c179ec53d69ebd6112bba",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "({keys(){return[\"custom\"]}}).keys(console.log(\"argument\"))`tag`;",
+      "next": "(()=>[\"custom\"])(console.log(\"argument\"))`tag`;",
+      "plain": "({keys(){return[\"custom\"]}}).keys(console.log(\"argument\"))`tag`;",
+      "renamed": "({keys(){return[\"custom\"]}}).keys(console.log(\"argument\"))`tag`;",
+      "renamePlain": "({keys(){return[\"custom\"]}}).keys(console.log(\"argument\"))`tag`;"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 82,
+    "file": "guards/try-carrier.txt",
+    "sourceHash": "e0e8ccdb9e462806017d9ddbdf21fc3e0b534d7596c339aacc63cecaaf1445fb",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "try{console.log({keys(){return[\"custom\"]}}.keys({x:1}))}catch(error){console.log(\"authored-catch\",error.name,error.message)}",
+      "next": "try{console.log((()=>[\"custom\"])({x:1}))}catch(error){console.log(\"authored-catch\",error.name,error.message)}",
+      "plain": "try{console.log({keys(){return[\"custom\"]}}.keys({x:1}))}catch(error){console.log(\"authored-catch\",error.name,error.message)}",
+      "renamed": "try{console.log({keys(){return[\"custom\"]}}.keys({x:1}))}catch(r){console.log(\"authored-catch\",r.name,r.message)}",
+      "renamePlain": "try{console.log({keys(){return[\"custom\"]}}.keys({x:1}))}catch(r){console.log(\"authored-catch\",r.name,r.message)}"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": false,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 86,
+    "file": "guards/option-arrows-false.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "arrows": false
+      },
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 87,
+    "file": "guards/option-inline-false.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "inline": false
+      },
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "next": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "plain": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "renamed": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "renamePlain": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 88,
+    "file": "guards/option-sideEffects-false.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "sideEffects": false
+      },
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 89,
+    "file": "guards/option-properties-false.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "properties": false
+      },
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 90,
+    "file": "guards/option-keepFnames.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "keepFnames": true
+      },
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log({keys:()=>[\"custom\"]}.keys({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 92,
+    "file": "guards/option-defaults-false.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "defaults": false
+      },
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 95,
+    "file": "guards/option-ecma5-direct.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "ecma": 5
+      },
+      "mangle": true,
+      "format": {
+        "ecma": 5
+      }
+    },
+    "sourceType": "module",
+    "unchanged": false,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log((()=>[\"custom\"])({1:\"x\"}));",
+      "plain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 98,
+    "file": "guards/option-comments-all.txt",
+    "sourceHash": "1995ab371224a7741009579624488e2c9293caceeac1e7ab2a340d739e70d30a",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true,
+      "format": {
+        "comments": "all"
+      }
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));",
+      "next": "console.log({keys:()=>[\"custom\"]}.keys({1:\"x\"}));",
+      "plain": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamed": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));",
+      "renamePlain": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 99,
+    "file": "guards/option-beautify.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "beautify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "console.log(\n  {\n    keys() {\n      return [\"custom\"];\n    },\n  }.keys({ 1: \"x\" })\n);",
+      "next": "console.log((() => [\"custom\"])({ 1: \"x\" }));",
+      "plain": "console.log(\n  {\n    keys() {\n      return [\"custom\"];\n    },\n  }.keys({ 1: \"x\" })\n);",
+      "renamed": "console.log(\n  {\n    keys() {\n      return [\"custom\"];\n    },\n  }.keys({ 1: \"x\" })\n);",
+      "renamePlain": "console.log(\n  {\n    keys() {\n      return [\"custom\"];\n    },\n  }.keys({ 1: \"x\" })\n);"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 100,
+    "file": "guards/option-compress-false.txt",
+    "sourceHash": "991191eac43c32ecfeeece57766e5eabddcbffd5e48ae1bf56ee116d8740aade",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": false,
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "next": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "plain": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "renamed": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));",
+      "renamePlain": "function e(e){return e.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}}));"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      },
+      "bun": {
+        "first": true,
+        "next": true,
+        "plain": true,
+        "renamed": true,
+        "renamePlain": true
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 104,
+    "file": "guards/inside-callback-module.txt",
+    "sourceHash": "c51be16a25ac8ff47f8973fba8447b456d62e31b346f748b92b8e05f888145f7",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-callback\",e.name,e.message)}}",
+      "next": "export function probe(e){try{e(function(){console.log((()=>[\"custom\"])({1:\"x\"}))})}catch(e){console.log(\"inside-callback\",e.name,e.message)}}",
+      "plain": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-callback\",e.name,e.message)}}",
+      "renamed": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-callback\",e.name,e.message)}}",
+      "renamePlain": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-callback\",e.name,e.message)}}"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 112,
+    "file": "guards/inside-class-module.txt",
+    "sourceHash": "2489cabecd48d3721b3a64f99cbe698d714914a0fb32580383af5d23b267ce61",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-class\",e.name,e.message)}}",
+      "next": "export function probe(e){try{e(function(){console.log((()=>[\"custom\"])({1:\"x\"}))})}catch(e){console.log(\"inside-class\",e.name,e.message)}}",
+      "plain": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-class\",e.name,e.message)}}",
+      "renamed": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-class\",e.name,e.message)}}",
+      "renamePlain": "export function probe(e){try{e(function(){console.log({keys(){return[\"custom\"]}}.keys({1:\"x\"}))})}catch(e){console.log(\"inside-class\",e.name,e.message)}}"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": false,
+      "plainStable": true,
+      "renameStable": true,
+      "renamePlainStable": true
+    }
+  },
+  {
+    "id": 118,
+    "file": "guards/function-frame-module.txt",
+    "sourceHash": "f442c5065f31d957e134c26193a207faee3c5a5b4c8abbfb06a9dc26a2532c78",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceType": "module",
+    "unchanged": true,
+    "mustChangeFirst": false,
+    "control": {
+      "first": "export function probe(e){function o(e){return e.keys({1:\"x\"})}console.log(o({keys(){return[\"custom\"]}})),console.log(\"function-source\",o.toString())}",
+      "next": "export function probe(e){function o(e){return e.keys({1:\"x\"})}console.log(o({keys(){return[\"custom\"]}})),console.log(\"function-source\",o.toString())}",
+      "plain": "export function probe(e){function o(e){return e.keys({1:\"x\"})}console.log(o({keys(){return[\"custom\"]}})),console.log(\"function-source\",o.toString())}",
+      "renamed": "export function probe(o){function e(o){return o.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}})),console.log(\"function-source\",e.toString())}",
+      "renamePlain": "export function probe(o){function e(o){return o.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}})),console.log(\"function-source\",e.toString())}"
+    },
+    "sourceRelations": {
+      "node": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      },
+      "bun": {
+        "first": false,
+        "next": false,
+        "plain": false,
+        "renamed": false,
+        "renamePlain": false
+      }
+    },
+    "relations": {
+      "compressionStable": true,
+      "plainStable": true,
+      "renameStable": false,
+      "renamePlainStable": true
+    }
+  }
+]

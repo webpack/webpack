@@ -69,3 +69,15 @@ function run(a) {
 run(1);
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"deleteAssignmentEffects"}}: code
+
+```
+console.log(2);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"deleteAssignmentEffects"}}: check
+
+```
+{"profiles":109,"actualScript":44,"actualModule":63,"actualCommonJS":1,"actualEventHandler":1,"maps":545,"sharedIR":1,"engineProfiles":16,"recovered":true}
+```

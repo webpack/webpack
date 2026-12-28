@@ -1,0 +1,2 @@
+var events=[];function mark(name){events.push(name);return name}
+Object.defineProperty(globalThis,"ownedField",{get(){console.log("getter");throw new Error("getter stop")},configurable:true});var a=void ownedField,b=void mark("b");console.log(a,b,events);

@@ -1,0 +1,3 @@
+export function probe(handler){try{handler(function(){function getKeys(Object){return Object.keys({1:"x"});}
+console.log(getKeys({keys(){return ["custom"];}}));
+})}catch(error){console.log("inside-callback",error.name,error.message)}}

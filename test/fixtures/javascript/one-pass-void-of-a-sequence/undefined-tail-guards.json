@@ -1,0 +1,20 @@
+[
+  "tail-boundary",
+  "frontier-boundary",
+  "no-blocker",
+  "dropped-effect-boundary",
+  "alias-frontier-boundary",
+  "coercion-boundary",
+  "getter-boundary",
+  "getter-throw",
+  "custom-message-boundary",
+  "bare-vars-boundary",
+  "throw-boundary",
+  "generator",
+  "for-head",
+  "let",
+  "const",
+  "capture",
+  "eval",
+  "bigint-symbol"
+]

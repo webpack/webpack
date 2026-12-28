@@ -1,0 +1,3 @@
+function fail(){console.log("throw-argument");const e=new Error("authored-value");Object.defineProperty(e,"message",{get(){console.log("message-get");return "authored-kept"}});throw e;}
+function getKeys(Object){return Object.keys(fail());}
+console.log(getKeys({keys(){return ["custom"];}}));

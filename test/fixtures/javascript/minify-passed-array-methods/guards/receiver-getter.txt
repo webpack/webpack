@@ -1,0 +1,4 @@
+Object.defineProperty(Array.prototype,"inspect",{configurable:true,get(){console.log("get-inspect");return function(){console.log("array-receiver",Array.isArray(this),this[0]);return this}}});
+function getKeys(Object){return Object.keys({1:"x"});}
+console.log(getKeys({keys(){return ["custom"];}}).inspect());
+delete Array.prototype.inspect;

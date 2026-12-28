@@ -1,0 +1,3 @@
+export function probe(handler){function getKeys(Object){return Object.keys({1:"x"});}
+console.log(getKeys({keys(){return ["custom"];}}));
+console.log("function-source",getKeys.toString())}

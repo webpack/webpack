@@ -1,0 +1,1 @@
+function getKeys(Object){return Object.keys({x:1})}try{console.log(getKeys({keys(){return ["custom"]}}))}catch(error){console.log("authored-catch",error.name,error.message)}
