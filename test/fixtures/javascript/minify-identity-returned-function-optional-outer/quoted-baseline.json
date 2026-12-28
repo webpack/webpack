@@ -112,7 +112,7 @@
     "module:false:true": {
       "first": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(e,t,n,r,i,c,h,l){console.log(o,e,t,n,r,i,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
       "next": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(e,t,n,r,i,c,h,l){console.log(o,e,t,n,r,i,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
-      "renamed": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(l,n,e,c,t,a,s,g){console.log(o,l,n,e,c,t,a,s,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+      "renamed": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(l,e,n,c,a,s,t,g){console.log(o,l,e,n,c,a,s,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
     },
     "module:true:false": {
       "first": "console.log(function(value){return value+1}(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
@@ -122,7 +122,7 @@
     "module:true:true": {
       "first": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(e,t,n,r,i,c,h,l){console.log(o,e,t,n,r,i,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
       "next": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(e,t,n,r,i,c,h,l){console.log(o,e,t,n,r,i,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
-      "renamed": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(l,n,e,c,t,a,s,g){console.log(o,l,n,e,c,t,a,s,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+      "renamed": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(l,e,n,c,a,s,t,g){console.log(o,l,e,n,c,a,s,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
     }
   },
   "quoted-named.js": {
@@ -154,7 +154,7 @@
     "module:false:true": {
       "first": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(e,n,t,i,r,c,h,l){console.log(o,e,n,t,i,r,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
       "next": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(e,n,t,i,r,c,h,l){console.log(o,e,n,t,i,r,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
-      "renamed": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(l,n,e,c,t,a,s,g){console.log(o,l,n,e,c,t,a,s,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+      "renamed": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(l,e,n,c,a,s,t,g){console.log(o,l,e,n,c,a,s,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
     },
     "module:true:false": {
       "first": "console.log(function(value){return value+1}(1));var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
@@ -164,7 +164,7 @@
     "module:true:true": {
       "first": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(e,n,t,i,r,c,h,l){console.log(o,e,n,t,i,r,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
       "next": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(e,n,t,i,r,c,h,l){console.log(o,e,n,t,i,r,c,h,l)})}catch(o){console.log(o.name,o.message)}console.log(o);",
-      "renamed": "console.log(function(o){return o+1}(1));var o=+globalThis.contextValue;try{noncallable(function(l,n,e,c,t,a,s,g){console.log(o,l,n,e,c,t,a,s,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+      "renamed": "console.log(2);var o=+globalThis.contextValue;try{noncallable(function(l,e,n,c,a,s,t,g){console.log(o,l,e,n,c,a,s,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);"
     }
   }
 }
