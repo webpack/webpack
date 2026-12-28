@@ -54,6 +54,7 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `finishMake` too when the reason shows only there. The modules the
 dropped compilation built are built again, so the fresh one reports their
 problems, infers their unused code and calls its module hooks for them. The
+next build does the same after one that failed before its modules finished. The
 reasons are:
 
 - The changed module requests other exports of side-effect-free modules that
