@@ -5,7 +5,8 @@
 const PLUGIN_NAME = "NestedParsePlugin";
 
 /**
- * Parses other source on reading `void "nested parse"`, as a plugin may.
+ * Parses other source on reading `void "nested parse"`, as a plugin may,
+ * or source whose walk throws on reading `void "nested throw"`.
  * @param {import("../../../../").Compiler} compiler the compiler
  * @returns {void}
  */
@@ -17,13 +18,23 @@ const nestedParse = (compiler) => {
 				.for("javascript/auto")
 				.tap(PLUGIN_NAME, (parser) => {
 					parser.hooks.statement.tap(PLUGIN_NAME, (statement) => {
-						if (
+						const value =
 							statement.type === "ExpressionStatement" &&
 							statement.expression.type === "UnaryExpression" &&
-							statement.expression.argument.type === "Literal" &&
-							statement.expression.argument.value === "nested parse"
-						) {
+							statement.expression.argument.type === "Literal"
+								? statement.expression.argument.value
+								: undefined;
+						if (value === "nested parse") {
 							parser.parse("1;", parser.state);
+						} else if (value === "nested throw") {
+							// the nested walk throws past its `finish` hooks
+							try {
+								parser.parse('void "throw";', parser.state);
+							} catch (_error) {
+								// the outer parse goes on
+							}
+						} else if (value === "throw") {
+							throw new Error("nested walk");
 						}
 					});
 				});
