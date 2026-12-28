@@ -1,0 +1,2874 @@
+[
+  {
+    "id": 0,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function run(a){a+=1,console.log(a)}run(1);",
+      "next": "function run(a){a+=1,console.log(a)}run(1);",
+      "plain": "function run(a){a+=1,console.log(a)}run(1);",
+      "renamed": "function run(a){a+=1,console.log(a)}run(1);",
+      "renamePlain": "function run(a){a+=1,console.log(a)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 1,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1);",
+      "next": "function run(e){e+=1,console.log(e)}run(1);",
+      "plain": "function run(e){e+=1,console.log(e)}run(1);",
+      "renamed": "function run(n){n+=1,console.log(n)}run(1);",
+      "renamePlain": "function run(n){n+=1,console.log(n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 2,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function run(a){a+=1,console.log(a)}run(1);",
+      "next": "function run(a){a+=1,console.log(a)}run(1);",
+      "plain": "function run(a){a+=1,console.log(a)}run(1);",
+      "renamed": "function run(a){a+=1,console.log(a)}run(1);",
+      "renamePlain": "function run(a){a+=1,console.log(a)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 3,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1);",
+      "next": "function run(e){e+=1,console.log(e)}run(1);",
+      "plain": "function run(e){e+=1,console.log(e)}run(1);",
+      "renamed": "function run(n){n+=1,console.log(n)}run(1);",
+      "renamePlain": "function run(n){n+=1,console.log(n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 4,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(a){a+=1,console.log(a)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(a){a+=1,console.log(a)}(1);",
+      "renamed": "!function(a){a+=1,console.log(a)}(1);",
+      "renamePlain": "!function(a){a+=1,console.log(a)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": true
+  },
+  {
+    "id": 5,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": true
+  },
+  {
+    "id": 6,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(a){a+=1,console.log(a)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(a){a+=1,console.log(a)}(1);",
+      "renamed": "!function(a){a+=1,console.log(a)}(1);",
+      "renamePlain": "!function(a){a+=1,console.log(a)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": true
+  },
+  {
+    "id": 7,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": true
+  },
+  {
+    "id": 8,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "next": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0()}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "plain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamed": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamePlain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 9,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 10,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "next": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0()}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "plain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamed": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamePlain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(function(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 11,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 12,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "next": "console.log(2);try{0()}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "plain": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamed": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamePlain": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 13,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,l,n,c,r,a,g){console.log(3,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "next": "console.log(2);try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "plain": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,l,n,c,r,a,g){console.log(3,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,n,c,l,g,a,s){console.log(3,e,o,n,c,l,g,a,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,n,c,l,g,a,s){console.log(3,e,o,n,c,l,g,a,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 14,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "next": "console.log(2);try{0()}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "plain": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamed": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamePlain": "!function(a){a+=1,console.log(a)}(1);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(error){console.log(\"quoted\",error.name,error.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 15,
+    "name": "quoted-sibling",
+    "file": "quoted-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,l,n,c,r,a,g){console.log(3,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "next": "console.log(2);try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "plain": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,l,n,c,r,a,g){console.log(3,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,n,c,l,g,a,s){console.log(3,e,o,n,c,l,g,a,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);try{0(function(e,o,n,c,l,g,a,s){console.log(3,e,o,n,c,l,g,a,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+    },
+    "engineKind": "function",
+    "requiresStable": false
+  },
+  {
+    "id": 16,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "next": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0()}catch(error){console.log(\"class\",error.name,error.message)}",
+      "plain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamed": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamePlain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 17,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
+      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 18,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "next": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0()}catch(error){console.log(\"class\",error.name,error.message)}",
+      "plain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamed": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamePlain": "function run(a){a+=1,console.log(a)}run(1);let config=3;try{0(class{method(a,b,c,d,e,f,g,h){console.log(config,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 19,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
+      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 20,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "next": "console.log(2);try{0()}catch(error){console.log(\"class\",error.name,error.message)}",
+      "plain": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamed": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamePlain": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 21,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,l,n,c,a,r,s){console.log(3,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "next": "console.log(2);try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
+      "plain": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,l,n,c,a,r,s){console.log(3,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,s,c,l,n,a,g){console.log(3,e,o,s,c,l,n,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,s,c,l,n,a,g){console.log(3,e,o,s,c,l,n,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 22,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "next": "console.log(2);try{0()}catch(error){console.log(\"class\",error.name,error.message)}",
+      "plain": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamed": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamePlain": "!function(a){a+=1,console.log(a)}(1);try{0(class{method(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)}})}catch(error){console.log(\"class\",error.name,error.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 23,
+    "name": "class-sibling",
+    "file": "class-sibling.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,l,n,c,a,r,s){console.log(3,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "next": "console.log(2);try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
+      "plain": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,l,n,c,a,r,s){console.log(3,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,s,c,l,n,a,g){console.log(3,e,o,s,c,l,n,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);try{0(class{method(e,o,s,c,l,n,a,g){console.log(3,e,o,s,c,l,n,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+    },
+    "engineKind": "class",
+    "requiresStable": false
+  },
+  {
+    "id": 24,
+    "name": "custom-error",
+    "file": "custom-error.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "e6b5fad95e9a8b0f9a434e0a424b4af58597b2ab18705e9a9105a475b6bfc3d5",
+    "control": {
+      "first": "function run(e){throw e+=1,console.log(e),Error(\"authored delete result\")}try{run(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "next": "function run(e){throw e+=1,console.log(e),Error(\"authored delete result\")}try{run(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "plain": "function run(e){throw e+=1,console.log(e),Error(\"authored delete result\")}try{run(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "renamed": "function run(e){throw e+=1,console.log(e),Error(\"authored delete result\")}try{run(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "renamePlain": "function run(e){throw e+=1,console.log(e),Error(\"authored delete result\")}try{run(1)}catch(e){console.log(\"authored\",e.name,e.message)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 25,
+    "name": "custom-error",
+    "file": "custom-error.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "e6b5fad95e9a8b0f9a434e0a424b4af58597b2ab18705e9a9105a475b6bfc3d5",
+    "control": {
+      "first": "try{!function(e){throw e+=1,console.log(e),Error(\"authored delete result\")}(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "next": "try{!function(e){throw e+=1,console.log(e),Error(\"authored delete result\")}(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "plain": "try{!function(e){throw e+=1,console.log(e),Error(\"authored delete result\")}(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "renamed": "try{!function(e){throw e+=1,console.log(e),Error(\"authored delete result\")}(1)}catch(e){console.log(\"authored\",e.name,e.message)}",
+      "renamePlain": "try{!function(e){throw e+=1,console.log(e),Error(\"authored delete result\")}(1)}catch(e){console.log(\"authored\",e.name,e.message)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 26,
+    "name": "unknown-rhs",
+    "file": "unknown-rhs.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "959b1c9b9161e42dceb60d9a7b0b296d43d0f67cbfa07a346c1de3bae3d5070b",
+    "control": {
+      "first": "function rhs(){return console.log(\"rhs\"),2}function run(e){e+=rhs(),console.log(e)}run(1);",
+      "next": "function rhs(){return console.log(\"rhs\"),2}function run(e){e+=rhs(),console.log(e)}run(1);",
+      "plain": "function rhs(){return console.log(\"rhs\"),2}function run(e){e+=rhs(),console.log(e)}run(1);",
+      "renamed": "function rhs(){return console.log(\"rhs\"),2}function run(n){n+=rhs(),console.log(n)}run(1);",
+      "renamePlain": "function rhs(){return console.log(\"rhs\"),2}function run(n){n+=rhs(),console.log(n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 27,
+    "name": "unknown-rhs",
+    "file": "unknown-rhs.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "959b1c9b9161e42dceb60d9a7b0b296d43d0f67cbfa07a346c1de3bae3d5070b",
+    "control": {
+      "first": "!function(e){e+=(console.log(\"rhs\"),2),console.log(e)}(1);",
+      "next": "!function(e){e+=(console.log(\"rhs\"),2),console.log(e)}(1);",
+      "plain": "!function(e){e+=(console.log(\"rhs\"),2),console.log(e)}(1);",
+      "renamed": "!function(o){o+=(console.log(\"rhs\"),2),console.log(o)}(1);",
+      "renamePlain": "!function(o){o+=(console.log(\"rhs\"),2),console.log(o)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 28,
+    "name": "getter",
+    "file": "getter.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "314b8851ce9b74e40fc90bf8c0897e9a036c9b330f80b02970fbf9ac33d4337a",
+    "control": {
+      "first": "let box={get value(){return console.log(\"getter\"),3}};function run(e){e+=box.value,console.log(e)}run(1);",
+      "next": "let box={get value(){return console.log(\"getter\"),3}};function run(e){e+=box.value,console.log(e)}run(1);",
+      "plain": "let box={get value(){return console.log(\"getter\"),3}};function run(e){e+=box.value,console.log(e)}run(1);",
+      "renamed": "let box={get value(){return console.log(\"getter\"),3}};function run(e){e+=box.value,console.log(e)}run(1);",
+      "renamePlain": "let box={get value(){return console.log(\"getter\"),3}};function run(e){e+=box.value,console.log(e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 29,
+    "name": "getter",
+    "file": "getter.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "314b8851ce9b74e40fc90bf8c0897e9a036c9b330f80b02970fbf9ac33d4337a",
+    "control": {
+      "first": "let e={get value(){return console.log(\"getter\"),3}};!function(o){o+=e.value,console.log(o)}(1);",
+      "next": "let e={get value(){return console.log(\"getter\"),3}};!function(o){o+=e.value,console.log(o)}(1);",
+      "plain": "let e={get value(){return console.log(\"getter\"),3}};!function(o){o+=e.value,console.log(o)}(1);",
+      "renamed": "let e={get value(){return console.log(\"getter\"),3}};!function(o){o+=e.value,console.log(o)}(1);",
+      "renamePlain": "let e={get value(){return console.log(\"getter\"),3}};!function(o){o+=e.value,console.log(o)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 30,
+    "name": "coercion",
+    "file": "coercion.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "0a8a5ecffb3c3a9fc1e88c2de64123f9845c9b6569f6287d7e39cdb0f1dd8616",
+    "control": {
+      "first": "let box={valueOf:()=>(console.log(\"coerce\"),3)};function run(e){e+=box,console.log(e)}run(1);",
+      "next": "let box={valueOf:()=>(console.log(\"coerce\"),3)};function run(e){e+=box,console.log(e)}run(1);",
+      "plain": "let box={valueOf:()=>(console.log(\"coerce\"),3)};function run(e){e+=box,console.log(e)}run(1);",
+      "renamed": "let box={valueOf:()=>(console.log(\"coerce\"),3)};function run(o){o+=box,console.log(o)}run(1);",
+      "renamePlain": "let box={valueOf:()=>(console.log(\"coerce\"),3)};function run(o){o+=box,console.log(o)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 31,
+    "name": "coercion",
+    "file": "coercion.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "0a8a5ecffb3c3a9fc1e88c2de64123f9845c9b6569f6287d7e39cdb0f1dd8616",
+    "control": {
+      "first": "let e={valueOf:()=>(console.log(\"coerce\"),3)};!function(o){o+=e,console.log(o)}(1);",
+      "next": "let e={valueOf:()=>(console.log(\"coerce\"),3)};!function(o){o+=e,console.log(o)}(1);",
+      "plain": "let e={valueOf:()=>(console.log(\"coerce\"),3)};!function(o){o+=e,console.log(o)}(1);",
+      "renamed": "let o={valueOf:()=>(console.log(\"coerce\"),3)};!function(e){e+=o,console.log(e)}(1);",
+      "renamePlain": "let o={valueOf:()=>(console.log(\"coerce\"),3)};!function(e){e+=o,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 32,
+    "name": "abrupt",
+    "file": "abrupt.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "0992913c8ca1f6aa5d65d6719bd9c873c0716febdf4547f4900327fc8fd6ef06",
+    "control": {
+      "first": "function rhs(){console.log(\"rhs\");throw Error(\"authored rhs\")}function run(r){r+=rhs(),console.log(r)}try{run(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "next": "function rhs(){console.log(\"rhs\");throw Error(\"authored rhs\")}function run(r){r+=rhs(),console.log(r)}try{run(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "plain": "function rhs(){console.log(\"rhs\");throw Error(\"authored rhs\")}function run(r){r+=rhs(),console.log(r)}try{run(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "renamed": "function rhs(){console.log(\"rhs\");throw Error(\"authored rhs\")}function run(r){r+=rhs(),console.log(r)}try{run(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "renamePlain": "function rhs(){console.log(\"rhs\");throw Error(\"authored rhs\")}function run(r){r+=rhs(),console.log(r)}try{run(1)}catch(r){console.log(\"caught\",r.name,r.message)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 33,
+    "name": "abrupt",
+    "file": "abrupt.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "0992913c8ca1f6aa5d65d6719bd9c873c0716febdf4547f4900327fc8fd6ef06",
+    "control": {
+      "first": "try{!function(r){r+=function(){console.log(\"rhs\");throw Error(\"authored rhs\")}(),console.log(r)}(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "next": "try{!function(r){r+=function(){console.log(\"rhs\");throw Error(\"authored rhs\")}(),console.log(r)}(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "plain": "try{!function(r){r+=function(){console.log(\"rhs\");throw Error(\"authored rhs\")}(),console.log(r)}(1)}catch(r){console.log(\"caught\",r.name,r.message)}",
+      "renamed": "try{!function(o){o+=function(){console.log(\"rhs\");throw Error(\"authored rhs\")}(),console.log(o)}(1)}catch(o){console.log(\"caught\",o.name,o.message)}",
+      "renamePlain": "try{!function(o){o+=function(){console.log(\"rhs\");throw Error(\"authored rhs\")}(),console.log(o)}(1)}catch(o){console.log(\"caught\",o.name,o.message)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 34,
+    "name": "bigint",
+    "file": "bigint.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2d1f1f4ca5e6ce0bc50c00380e08531a656b5eeb4a29f69a69834b783aeca90f",
+    "control": {
+      "first": "function run(e){e+=1n,console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "next": "function run(e){e+=1n,console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "plain": "function run(e){e+=1n,console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamed": "function run(e){e+=1n,console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamePlain": "function run(e){e+=1n,console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 35,
+    "name": "bigint",
+    "file": "bigint.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2d1f1f4ca5e6ce0bc50c00380e08531a656b5eeb4a29f69a69834b783aeca90f",
+    "control": {
+      "first": "try{!function(e){e+=1n,console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "next": "try{!function(e){e+=1n,console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "plain": "try{!function(e){e+=1n,console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamed": "try{!function(e){e+=1n,console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamePlain": "try{!function(e){e+=1n,console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 36,
+    "name": "symbol",
+    "file": "symbol.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b25cd1b65bb8e248ede035caed71ce02df020de1ffbae56f38690e3f6feee2f2",
+    "control": {
+      "first": "function run(e){e+=Symbol(\"rhs\"),console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "next": "function run(e){e+=Symbol(\"rhs\"),console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "plain": "function run(e){e+=Symbol(\"rhs\"),console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamed": "function run(e){e+=Symbol(\"rhs\"),console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamePlain": "function run(e){e+=Symbol(\"rhs\"),console.log(e)}try{run(1)}catch(e){console.log(\"caught\",e.name)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 37,
+    "name": "symbol",
+    "file": "symbol.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b25cd1b65bb8e248ede035caed71ce02df020de1ffbae56f38690e3f6feee2f2",
+    "control": {
+      "first": "try{!function(e){e+=Symbol(\"rhs\"),console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "next": "try{!function(e){e+=Symbol(\"rhs\"),console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "plain": "try{!function(e){e+=Symbol(\"rhs\"),console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamed": "try{!function(e){e+=Symbol(\"rhs\"),console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}",
+      "renamePlain": "try{!function(e){e+=Symbol(\"rhs\"),console.log(e)}(1)}catch(e){console.log(\"caught\",e.name)}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 38,
+    "name": "extra-followed",
+    "file": "extra-followed.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2cb969cd9f9dda5d9907fd1755bd8bcf14eff4129a501df9cf44e818451216bb",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e,3)}run(1);",
+      "next": "function run(e){e+=1,console.log(e,3)}run(1);",
+      "plain": "function run(e){e+=1,console.log(e,3)}run(1);",
+      "renamed": "function run(n){n+=1,console.log(n,3)}run(1);",
+      "renamePlain": "function run(n){n+=1,console.log(n,3)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 39,
+    "name": "extra-followed",
+    "file": "extra-followed.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2cb969cd9f9dda5d9907fd1755bd8bcf14eff4129a501df9cf44e818451216bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e,3)}(1);",
+      "next": "console.log(2,3);",
+      "plain": "!function(e){e+=1,console.log(e,3)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e,3)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e,3)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 40,
+    "name": "outer-finally",
+    "file": "outer-finally.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "f777c87d7c1d7716dfcfe95ba6959e2853069c951c1ef27b49144bcce7a33387",
+    "control": {
+      "first": "function run(l){l+=1,console.log(l)}try{run(1)}finally{console.log(\"finally\")}",
+      "next": "function run(l){l+=1,console.log(l)}try{run(1)}finally{console.log(\"finally\")}",
+      "plain": "function run(l){l+=1,console.log(l)}try{run(1)}finally{console.log(\"finally\")}",
+      "renamed": "function run(l){l+=1,console.log(l)}try{run(1)}finally{console.log(\"finally\")}",
+      "renamePlain": "function run(l){l+=1,console.log(l)}try{run(1)}finally{console.log(\"finally\")}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 41,
+    "name": "outer-finally",
+    "file": "outer-finally.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "f777c87d7c1d7716dfcfe95ba6959e2853069c951c1ef27b49144bcce7a33387",
+    "control": {
+      "first": "try{!function(l){l+=1,console.log(l)}(1)}finally{console.log(\"finally\")}",
+      "next": "try{console.log(2)}finally{console.log(\"finally\")}",
+      "plain": "try{!function(l){l+=1,console.log(l)}(1)}finally{console.log(\"finally\")}",
+      "renamed": "try{!function(l){l+=1,console.log(l)}(1)}finally{console.log(\"finally\")}",
+      "renamePlain": "try{!function(l){l+=1,console.log(l)}(1)}finally{console.log(\"finally\")}"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 42,
+    "name": "inside-finally",
+    "file": "inside-finally.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "cad84188867d68bfb988349c6b17d5bfe7b92097113ce1e411b25214110fad23",
+    "control": {
+      "first": "function run(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}run(1);",
+      "next": "function run(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}run(1);",
+      "plain": "function run(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}run(1);",
+      "renamed": "function run(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}run(1);",
+      "renamePlain": "function run(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 43,
+    "name": "inside-finally",
+    "file": "inside-finally.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "cad84188867d68bfb988349c6b17d5bfe7b92097113ce1e411b25214110fad23",
+    "control": {
+      "first": "!function(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}(1);",
+      "next": "!function(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}(1);",
+      "plain": "!function(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}(1);",
+      "renamed": "!function(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}(1);",
+      "renamePlain": "!function(l){try{l+=1}finally{console.log(\"finally\",l)}console.log(l)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 44,
+    "name": "read-destination",
+    "file": "read-destination.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "72d4d8ecda7b074bfbc10bac70aaa170a1f93c379dd35dced952244041ca66fc",
+    "control": {
+      "first": "function run(t){console.log((t+=1,!0),t)}run(1);",
+      "next": "function run(t){console.log((t+=1,!0),t)}run(1);",
+      "plain": "function run(t){console.log((t+=1,!0),t)}run(1);",
+      "renamed": "function run(n){console.log((n+=1,!0),n)}run(1);",
+      "renamePlain": "function run(n){console.log((n+=1,!0),n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 45,
+    "name": "read-destination",
+    "file": "read-destination.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "72d4d8ecda7b074bfbc10bac70aaa170a1f93c379dd35dced952244041ca66fc",
+    "control": {
+      "first": "!function(t){console.log((t+=1,!0),t)}(1);",
+      "next": "!function(t){console.log((t+=1,!0),t)}(1);",
+      "plain": "!function(t){console.log((t+=1,!0),t)}(1);",
+      "renamed": "!function(o){console.log((o+=1,!0),o)}(1);",
+      "renamePlain": "!function(o){console.log((o+=1,!0),o)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 46,
+    "name": "return-delete",
+    "file": "return-delete.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "9646512d78a397be6834240de573638f1d5e14fa4c9dedd7963f77d94f726f13",
+    "control": {
+      "first": "function run(n){return n+=1,!0}console.log(run(1));",
+      "next": "function run(n){return n+=1,!0}console.log(run(1));",
+      "plain": "function run(n){return n+=1,!0}console.log(run(1));",
+      "renamed": "function run(n){return n+=1,!0}console.log(run(1));",
+      "renamePlain": "function run(n){return n+=1,!0}console.log(run(1));"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 47,
+    "name": "return-delete",
+    "file": "return-delete.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "9646512d78a397be6834240de573638f1d5e14fa4c9dedd7963f77d94f726f13",
+    "control": {
+      "first": "console.log(function(n){return n+=1,!0}(1));",
+      "next": "console.log(!0);",
+      "plain": "console.log(function(n){return n+=1,!0}(1));",
+      "renamed": "console.log(function(n){return n+=1,!0}(1));",
+      "renamePlain": "console.log(function(n){return n+=1,!0}(1));"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 48,
+    "name": "logical-delete",
+    "file": "logical-delete.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "cafa1e0a7acc8e6823e29cc084f317082b4e6cead9343efc94bcb1cd0abb1836",
+    "control": {
+      "first": "function run(o){o+=1,console.log(\"truth\"),console.log(o)}run(1);",
+      "next": "function run(o){o+=1,console.log(\"truth\"),console.log(o)}run(1);",
+      "plain": "function run(o){o+=1,console.log(\"truth\"),console.log(o)}run(1);",
+      "renamed": "function run(o){o+=1,console.log(\"truth\"),console.log(o)}run(1);",
+      "renamePlain": "function run(o){o+=1,console.log(\"truth\"),console.log(o)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 49,
+    "name": "logical-delete",
+    "file": "logical-delete.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "cafa1e0a7acc8e6823e29cc084f317082b4e6cead9343efc94bcb1cd0abb1836",
+    "control": {
+      "first": "!function(o){o+=1,console.log(\"truth\"),console.log(o)}(1);",
+      "next": "console.log(\"truth\"),console.log(2);",
+      "plain": "!function(o){o+=1,console.log(\"truth\"),console.log(o)}(1);",
+      "renamed": "!function(o){o+=1,console.log(\"truth\"),console.log(o)}(1);",
+      "renamePlain": "!function(o){o+=1,console.log(\"truth\"),console.log(o)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 50,
+    "name": "literal-assignment",
+    "file": "literal-assignment.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "8db0ed854d2aa46d1ba21a36ee2578b5c4ad6db483006fe59479f6449e6953aa",
+    "control": {
+      "first": "function run(e){e=3,console.log(e)}run(1);",
+      "next": "function run(e){console.log(3)}run();",
+      "plain": "function run(e){e=3,console.log(e)}run(1);",
+      "renamed": "function run(n){n=3,console.log(n)}run(1);",
+      "renamePlain": "function run(n){n=3,console.log(n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 51,
+    "name": "literal-assignment",
+    "file": "literal-assignment.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "8db0ed854d2aa46d1ba21a36ee2578b5c4ad6db483006fe59479f6449e6953aa",
+    "control": {
+      "first": "!function(e){e=3,console.log(e)}(1);",
+      "next": "console.log(3);",
+      "plain": "!function(e){e=3,console.log(e)}(1);",
+      "renamed": "!function(e){e=3,console.log(e)}(1);",
+      "renamePlain": "!function(e){e=3,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 52,
+    "name": "reference-replacement",
+    "file": "reference-replacement.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "85e30b5bae95c3b06de11498f9a62245e51ac474ed59128602b8f6abcadf866c",
+    "control": {
+      "first": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "next": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "plain": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "renamed": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "renamePlain": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 53,
+    "name": "reference-replacement",
+    "file": "reference-replacement.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "85e30b5bae95c3b06de11498f9a62245e51ac474ed59128602b8f6abcadf866c",
+    "control": {
+      "first": "let e={get value(){console.log(\"get\");return{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
+      "next": "let e={get value(){console.log(\"get\");return{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
+      "plain": "let e={get value(){console.log(\"get\");return{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
+      "renamed": "let l={get value(){console.log(\"get\");return{field:4}}};!function(e){e=l.value,console.log(e.field,\"field\"in e)}(1);",
+      "renamePlain": "let l={get value(){console.log(\"get\");return{field:4}}};!function(e){e=l.value,console.log(e.field,\"field\"in e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 54,
+    "name": "alias",
+    "file": "alias.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "9b34be80c9d9e7f667e8aaf133ef339c2153837d164d56d19f7ef3f862fc081b",
+    "control": {
+      "first": "function run(e){let o=e;e+=1,console.log(o,e)}run(1);",
+      "next": "function run(e){let o=e;e+=1,console.log(o,e)}run(1);",
+      "plain": "function run(e){let o=e;e+=1,console.log(o,e)}run(1);",
+      "renamed": "function run(e){let o=e;e+=1,console.log(o,e)}run(1);",
+      "renamePlain": "function run(e){let o=e;e+=1,console.log(o,e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 55,
+    "name": "alias",
+    "file": "alias.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "9b34be80c9d9e7f667e8aaf133ef339c2153837d164d56d19f7ef3f862fc081b",
+    "control": {
+      "first": "!function(e){let o=e;e+=1,console.log(o,e)}(1);",
+      "next": "console.log(1,2);",
+      "plain": "!function(e){let o=e;e+=1,console.log(o,e)}(1);",
+      "renamed": "!function(e){let o=e;e+=1,console.log(o,e)}(1);",
+      "renamePlain": "!function(e){let o=e;e+=1,console.log(o,e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 56,
+    "name": "capture",
+    "file": "capture.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "05b5c508159432ef1a598260eff74a77e6d473ef737a71845c1b76bca25d77ef",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e,e)}run(1);",
+      "next": "function run(e){e+=1,console.log(e,e)}run(1);",
+      "plain": "function run(e){e+=1,console.log(e,e)}run(1);",
+      "renamed": "function run(e){e+=1,console.log(e,e)}run(1);",
+      "renamePlain": "function run(e){e+=1,console.log(e,e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 57,
+    "name": "capture",
+    "file": "capture.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "05b5c508159432ef1a598260eff74a77e6d473ef737a71845c1b76bca25d77ef",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e,e)}(1);",
+      "next": "console.log(2,2);",
+      "plain": "!function(e){e+=1,console.log(e,e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e,e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e,e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 58,
+    "name": "arguments",
+    "file": "arguments.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "732a25a27e37af96a53ca76638e41da25ebf9a4b65108574c644a01c6bcdcfbf",
+    "control": {
+      "first": "function run(e){e+=1,console.log(arguments[0],e)}run(1);",
+      "next": "function run(e){e+=1,console.log(arguments[0],e)}run(1);",
+      "plain": "function run(e){e+=1,console.log(arguments[0],e)}run(1);",
+      "renamed": "function run(n){n+=1,console.log(arguments[0],n)}run(1);",
+      "renamePlain": "function run(n){n+=1,console.log(arguments[0],n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 59,
+    "name": "arguments",
+    "file": "arguments.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "732a25a27e37af96a53ca76638e41da25ebf9a4b65108574c644a01c6bcdcfbf",
+    "control": {
+      "first": "!function(e){e+=1,console.log(arguments[0],e)}(1);",
+      "next": "!function(e){e+=1,console.log(arguments[0],e)}(1);",
+      "plain": "!function(e){e+=1,console.log(arguments[0],e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(arguments[0],e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(arguments[0],e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 60,
+    "name": "receiver",
+    "file": "receiver.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "94674528d247232f362d014b509d8f5d92a451707c37017bd2da7b97b7d7cf3a",
+    "control": {
+      "first": "function run(e){e+=1,console.log(this.tag,e)}run.call({tag:\"receiver\"},1);",
+      "next": "function run(e){e+=1,console.log(this.tag,e)}run.call({tag:\"receiver\"},1);",
+      "plain": "function run(e){e+=1,console.log(this.tag,e)}run.call({tag:\"receiver\"},1);",
+      "renamed": "function run(e){e+=1,console.log(this.tag,e)}run.call({tag:\"receiver\"},1);",
+      "renamePlain": "function run(e){e+=1,console.log(this.tag,e)}run.call({tag:\"receiver\"},1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 61,
+    "name": "receiver",
+    "file": "receiver.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "94674528d247232f362d014b509d8f5d92a451707c37017bd2da7b97b7d7cf3a",
+    "control": {
+      "first": "(function(e){e+=1,console.log(this.tag,e)}).call({tag:\"receiver\"},1);",
+      "next": "(function(e){e+=1,console.log(this.tag,e)}).call({tag:\"receiver\"},1);",
+      "plain": "(function(e){e+=1,console.log(this.tag,e)}).call({tag:\"receiver\"},1);",
+      "renamed": "(function(e){e+=1,console.log(this.tag,e)}).call({tag:\"receiver\"},1);",
+      "renamePlain": "(function(e){e+=1,console.log(this.tag,e)}).call({tag:\"receiver\"},1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 62,
+    "name": "new-target",
+    "file": "new-target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "80500d1305692a831c5e1ce14c58391671a615d3802982727cf3006e513401f1",
+    "control": {
+      "first": "function run(e){e+=1,console.log(new.target===run,e)}new run(1);",
+      "next": "function run(e){e+=1,console.log(new.target===run,e)}new run(1);",
+      "plain": "function run(e){e+=1,console.log(new.target===run,e)}new run(1);",
+      "renamed": "function run(n){n+=1,console.log(new.target===run,n)}new run(1);",
+      "renamePlain": "function run(n){n+=1,console.log(new.target===run,n)}new run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 63,
+    "name": "new-target",
+    "file": "new-target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "80500d1305692a831c5e1ce14c58391671a615d3802982727cf3006e513401f1",
+    "control": {
+      "first": "function e(n){n+=1,console.log(new.target===e,n)}new e(1);",
+      "next": "function e(n){n+=1,console.log(new.target===e,n)}new e(1);",
+      "plain": "function e(n){n+=1,console.log(new.target===e,n)}new e(1);",
+      "renamed": "function n(e){e+=1,console.log(new.target===n,e)}new n(1);",
+      "renamePlain": "function n(e){e+=1,console.log(new.target===n,e)}new n(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 64,
+    "name": "eval",
+    "file": "eval.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "e82f9be09ecb4d2d8791ea465818011b84880e527980432f731e0e106ed859cc",
+    "control": {
+      "first": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "next": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "plain": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "renamed": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "renamePlain": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 65,
+    "name": "eval",
+    "file": "eval.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "e82f9be09ecb4d2d8791ea465818011b84880e527980432f731e0e106ed859cc",
+    "control": {
+      "first": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "next": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "plain": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "renamed": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);",
+      "renamePlain": "function run(a){a+=1,console.log(eval(\"a\"),a)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 66,
+    "name": "loop",
+    "file": "loop.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "3dcdd9ec3cd78d705d81fdddf97836eea27e6e452f11c8ed4ca8c309ce3e03ae",
+    "control": {
+      "first": "function run(e){for(let o=0;o<2;o++)e+=1;console.log(e)}run(1);",
+      "next": "function run(e){for(let o=0;o<2;o++)e+=1;console.log(e)}run(1);",
+      "plain": "function run(e){for(let o=0;o<2;o++)e+=1;console.log(e)}run(1);",
+      "renamed": "function run(o){for(let e=0;e<2;e++)o+=1;console.log(o)}run(1);",
+      "renamePlain": "function run(o){for(let e=0;e<2;e++)o+=1;console.log(o)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 67,
+    "name": "loop",
+    "file": "loop.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "3dcdd9ec3cd78d705d81fdddf97836eea27e6e452f11c8ed4ca8c309ce3e03ae",
+    "control": {
+      "first": "!function(e){for(let o=0;o<2;o++)e+=1;console.log(e)}(1);",
+      "next": "!function(e){for(let o=0;o<2;o++)e+=1;console.log(e)}(1);",
+      "plain": "!function(e){for(let o=0;o<2;o++)e+=1;console.log(e)}(1);",
+      "renamed": "!function(o){for(let e=0;e<2;e++)o+=1;console.log(o)}(1);",
+      "renamePlain": "!function(o){for(let e=0;e<2;e++)o+=1;console.log(o)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 68,
+    "name": "prior-write",
+    "file": "prior-write.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "ee7f7ca5e41690c6e8865455df3f227b6175b3312544724d639a82b64676e9ba",
+    "control": {
+      "first": "function run(e){e=4,e+=1,console.log(e)}run(1);",
+      "next": "function run(e){console.log(5)}run();",
+      "plain": "function run(e){e=4,e+=1,console.log(e)}run(1);",
+      "renamed": "function run(e){e=4,e+=1,console.log(e)}run(1);",
+      "renamePlain": "function run(e){e=4,e+=1,console.log(e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 69,
+    "name": "prior-write",
+    "file": "prior-write.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "ee7f7ca5e41690c6e8865455df3f227b6175b3312544724d639a82b64676e9ba",
+    "control": {
+      "first": "!function(e){e=4,e+=1,console.log(e)}(1);",
+      "next": "console.log(5);",
+      "plain": "!function(e){e=4,e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e=4,e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e=4,e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 70,
+    "name": "retained-comment",
+    "file": "retained-comment.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2885c366f46c0ec153a86d3601fa7f1a6b5f93837315dc49c4172698d6503fc4",
+    "control": {
+      "first": "function run(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}run(1);",
+      "next": "function run(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}run(1);",
+      "plain": "function run(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}run(1);",
+      "renamed": "function run(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}run(1);",
+      "renamePlain": "function run(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 71,
+    "name": "retained-comment",
+    "file": "retained-comment.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2885c366f46c0ec153a86d3601fa7f1a6b5f93837315dc49c4172698d6503fc4",
+    "control": {
+      "first": "!function(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}(1);",
+      "next": "!function(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}(1);",
+      "plain": "!function(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}(1);",
+      "renamed": "!function(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}(1);",
+      "renamePlain": "!function(e){if(!delete(/*!keep delete*/e+=1))console.log(\"never\");console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 72,
+    "name": "plain-reference",
+    "file": "plain-reference.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "a08ab2d9ca6d43cba397fbf22e29887b7f45729aff5d47be3f88097baaeec1ad",
+    "control": {
+      "first": "let box={field:3};console.log(delete box.field,\"field\"in box);",
+      "next": "let box={field:3};console.log(delete box.field,\"field\"in box);",
+      "plain": "let box={field:3};console.log(delete box.field,\"field\"in box);",
+      "renamed": "let box={field:3};console.log(delete box.field,\"field\"in box);",
+      "renamePlain": "let box={field:3};console.log(delete box.field,\"field\"in box);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 73,
+    "name": "plain-reference",
+    "file": "plain-reference.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "a08ab2d9ca6d43cba397fbf22e29887b7f45729aff5d47be3f88097baaeec1ad",
+    "control": {
+      "first": "let e={field:3};console.log(delete e.field,\"field\"in e);",
+      "next": "let e={field:3};console.log(delete e.field,\"field\"in e);",
+      "plain": "let e={field:3};console.log(delete e.field,\"field\"in e);",
+      "renamed": "let e={field:3};console.log(delete e.field,\"field\"in e);",
+      "renamePlain": "let e={field:3};console.log(delete e.field,\"field\"in e);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 74,
+    "name": "optional-reference",
+    "file": "optional-reference.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "17df9c4fb3950c6ab30b78e0ccd1326089c008213861b1decc8d034a9a6dd2d8",
+    "control": {
+      "first": "let box=null;console.log(delete box?.field);",
+      "next": "let box=null;console.log(delete box?.field);",
+      "plain": "let box=null;console.log(delete box?.field);",
+      "renamed": "let box=null;console.log(delete box?.field);",
+      "renamePlain": "let box=null;console.log(delete box?.field);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 75,
+    "name": "optional-reference",
+    "file": "optional-reference.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "17df9c4fb3950c6ab30b78e0ccd1326089c008213861b1decc8d034a9a6dd2d8",
+    "control": {
+      "first": "console.log(!0);",
+      "next": "console.log(!0);",
+      "plain": "console.log(!0);",
+      "renamed": "console.log(!0);",
+      "renamePlain": "console.log(!0);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 76,
+    "name": "negative-zero",
+    "file": "negative-zero.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "5e466cbaf9e80d651bcce32a4ca5f6983651e434fd1ae59a9d596b3b5f298843",
+    "control": {
+      "first": "function run(e){e*=-1,console.log(Object.is(e,-0),e)}run(0);",
+      "next": "function run(e){e*=-1,console.log(Object.is(e,-0),e)}run(0);",
+      "plain": "function run(e){e*=-1,console.log(Object.is(e,-0),e)}run(0);",
+      "renamed": "function run(e){e*=-1,console.log(Object.is(e,-0),e)}run(0);",
+      "renamePlain": "function run(e){e*=-1,console.log(Object.is(e,-0),e)}run(0);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 77,
+    "name": "negative-zero",
+    "file": "negative-zero.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "5e466cbaf9e80d651bcce32a4ca5f6983651e434fd1ae59a9d596b3b5f298843",
+    "control": {
+      "first": "!function(e){e*=-1,console.log(Object.is(e,-0),e)}(0);",
+      "next": "!function(e){e*=-1,console.log(Object.is(e,-0),e)}(0);",
+      "plain": "!function(e){e*=-1,console.log(Object.is(e,-0),e)}(0);",
+      "renamed": "!function(e){e*=-1,console.log(Object.is(e,-0),e)}(0);",
+      "renamePlain": "!function(e){e*=-1,console.log(Object.is(e,-0),e)}(0);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 78,
+    "name": "exported",
+    "file": "exported.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "f56daf2783edec59e00f877ee7ee42487d1635aee386d6015145245b06dac583",
+    "control": {
+      "first": "export function run(e){e+=1,console.log(e)}run(1);",
+      "next": "export function run(e){e+=1,console.log(e)}run(1);",
+      "plain": "export function run(e){e+=1,console.log(e)}run(1);",
+      "renamed": "export function run(e){e+=1,console.log(e)}run(1);",
+      "renamePlain": "export function run(e){e+=1,console.log(e)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 79,
+    "name": "default-export",
+    "file": "default-export.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "19b30222a464fb4487cfc287d58492b5468d0b56e0a0b359f384f6f4b185701a",
+    "control": {
+      "first": "function e(e){e+=1,console.log(e)}export default e;e(1);",
+      "next": "function e(e){e+=1,console.log(e)}export default e;e(1);",
+      "plain": "function e(e){e+=1,console.log(e)}export default e;e(1);",
+      "renamed": "function e(e){e+=1,console.log(e)}export default e;e(1);",
+      "renamePlain": "function e(e){e+=1,console.log(e)}export default e;e(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 80,
+    "name": "default-param",
+    "file": "default-param.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "94c010e34c6da6839114c5fabab62762f338fb6bb0bd06743cb65564340a4725",
+    "control": {
+      "first": "function run(e=1){e+=1,console.log(e)}run(1);",
+      "next": "function run(e=1){e+=1,console.log(e)}run(1);",
+      "plain": "function run(e=1){e+=1,console.log(e)}run(1);",
+      "renamed": "function run(n=1){n+=1,console.log(n)}run(1);",
+      "renamePlain": "function run(n=1){n+=1,console.log(n)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 81,
+    "name": "default-param",
+    "file": "default-param.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "94c010e34c6da6839114c5fabab62762f338fb6bb0bd06743cb65564340a4725",
+    "control": {
+      "first": "!function(e=1){e+=1,console.log(e)}(1);",
+      "next": "!function(e=1){e+=1,console.log(e)}(1);",
+      "plain": "!function(e=1){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e=1){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e=1){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 82,
+    "name": "two-arguments",
+    "file": "two-arguments.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "17c381ba46ba90ab81bc45d65998c6ccae201d33ca9b72e544fede9a0f040f07",
+    "control": {
+      "first": "function run(e){e+=1,console.log(e)}run(1,console.log(\"argument\"));",
+      "next": "function run(e){e+=1,console.log(e)}run(1,console.log(\"argument\"));",
+      "plain": "function run(e){e+=1,console.log(e)}run(1,console.log(\"argument\"));",
+      "renamed": "function run(n){n+=1,console.log(n)}run(1,console.log(\"argument\"));",
+      "renamePlain": "function run(n){n+=1,console.log(n)}run(1,console.log(\"argument\"));"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 83,
+    "name": "two-arguments",
+    "file": "two-arguments.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "17c381ba46ba90ab81bc45d65998c6ccae201d33ca9b72e544fede9a0f040f07",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1,console.log(\"argument\"));",
+      "next": "console.log(\"argument\"),console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1,console.log(\"argument\"));",
+      "renamed": "!function(o){o+=1,console.log(o)}(1,console.log(\"argument\"));",
+      "renamePlain": "!function(o){o+=1,console.log(o)}(1,console.log(\"argument\"));"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 84,
+    "name": "two-formals",
+    "file": "two-formals.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "861edd704926f0d57adc4ad1a198337a9740ef857acabe315e3632f447b7c5ab",
+    "control": {
+      "first": "function run(e,n){e+=1,console.log(e,n)}run(1,3);",
+      "next": "function run(e,n){e+=1,console.log(e,n)}run(1,3);",
+      "plain": "function run(e,n){e+=1,console.log(e,n)}run(1,3);",
+      "renamed": "function run(n,e){n+=1,console.log(n,e)}run(1,3);",
+      "renamePlain": "function run(n,e){n+=1,console.log(n,e)}run(1,3);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 85,
+    "name": "two-formals",
+    "file": "two-formals.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "861edd704926f0d57adc4ad1a198337a9740ef857acabe315e3632f447b7c5ab",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e,3)}(1);",
+      "next": "console.log(2,3);",
+      "plain": "!function(e){e+=1,console.log(e,3)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e,3)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e,3)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 86,
+    "name": "arrow",
+    "file": "arrow.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "0075708d699d6cd3c2dcab93c252cb924b659f7217cf42b31de50af32faf1316",
+    "control": {
+      "first": "const run=e=>{e+=1,console.log(e)};run(1);",
+      "next": "const run=e=>{e+=1,console.log(e)};run(1);",
+      "plain": "const run=e=>{e+=1,console.log(e)};run(1);",
+      "renamed": "const run=e=>{e+=1,console.log(e)};run(1);",
+      "renamePlain": "const run=e=>{e+=1,console.log(e)};run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 87,
+    "name": "arrow",
+    "file": "arrow.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "0075708d699d6cd3c2dcab93c252cb924b659f7217cf42b31de50af32faf1316",
+    "control": {
+      "first": "(e=>{e+=1,console.log(e)})(1);",
+      "next": "console.log(2);",
+      "plain": "(e=>{e+=1,console.log(e)})(1);",
+      "renamed": "(e=>{e+=1,console.log(e)})(1);",
+      "renamePlain": "(e=>{e+=1,console.log(e)})(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 88,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": true
+    },
+    "label": "evaluate-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 89,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "reduce_vars": false
+      },
+      "mangle": true
+    },
+    "label": "reduce_vars-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 90,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "conditionals": false
+      },
+      "mangle": true
+    },
+    "label": "conditionals-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 91,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "dead_code": false
+      },
+      "mangle": true
+    },
+    "label": "dead_code-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 92,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "side_effects": false
+      },
+      "mangle": true
+    },
+    "label": "side_effects-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,!0,console.log(e)}(1);",
+      "next": "1,!0,console.log(2);",
+      "plain": "!function(e){e+=1,!0,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,!0,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,!0,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 93,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "unused": false
+      },
+      "mangle": true
+    },
+    "label": "unused-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function e(e){e+=1,console.log(e)}e(1);",
+      "next": "function e(e){e+=1,console.log(e)}e(1);",
+      "plain": "function e(e){e+=1,console.log(e)}e(1);",
+      "renamed": "function e(e){e+=1,console.log(e)}e(1);",
+      "renamePlain": "function e(e){e+=1,console.log(e)}e(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 94,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "inline": false
+      },
+      "mangle": true
+    },
+    "label": "inline-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function e(e){e+=1,console.log(e)}e(1);",
+      "next": "function e(e){e+=1,console.log(e)}e(1);",
+      "plain": "function e(e){e+=1,console.log(e)}e(1);",
+      "renamed": "function e(e){e+=1,console.log(e)}e(1);",
+      "renamePlain": "function e(e){e+=1,console.log(e)}e(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 95,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "booleans": false
+      },
+      "mangle": true
+    },
+    "label": "booleans-false",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 96,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": false,
+      "mangle": true
+    },
+    "label": "compress-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function e(e){if(delete(e+=1));else console.log(\"never\");console.log(e)}e(1);",
+      "next": "function e(e){if(delete(e+=1));else console.log(\"never\");console.log(e)}e(1);",
+      "plain": "function e(e){if(delete(e+=1));else console.log(\"never\");console.log(e)}e(1);",
+      "renamed": "function e(e){if(delete(e+=1));else console.log(\"never\");console.log(e)}e(1);",
+      "renamePlain": "function e(e){if(delete(e+=1));else console.log(\"never\");console.log(e)}e(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 97,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "defaults": false
+      },
+      "mangle": true
+    },
+    "label": "defaults-false",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1;console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1;console.log(e)}(1);",
+      "renamed": "!function(e){e+=1;console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1;console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 98,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "expression": true
+      },
+      "mangle": true
+    },
+    "label": "expression-true",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 99,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "unsafe": true
+      },
+      "mangle": true
+    },
+    "label": "unsafe-true",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 100,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "global_defs": {
+          "irrelevant": 2
+        }
+      },
+      "mangle": true
+    },
+    "label": "global-defs",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 101,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "pure_funcs": [
+          "unusedFunction"
+        ]
+      },
+      "mangle": true
+    },
+    "label": "pure-funcs",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 102,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true,
+      "format": {
+        "beautify": true
+      }
+    },
+    "label": "ignored-format-option",
+    "unchanged": false,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": true
+  },
+  {
+    "id": 103,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "keep_fnames": true
+      },
+      "mangle": {
+        "keep_fnames": true
+      }
+    },
+    "label": "keep-fnames",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function run(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function run(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function run(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function run(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 104,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "commonjs",
+    "options": {
+      "sourceType": "commonjs",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function e(e){e+=1,console.log(e)}e(1);",
+      "next": "function e(e){e+=1,console.log(e)}e(1);",
+      "plain": "function e(e){e+=1,console.log(e)}e(1);",
+      "renamed": "function e(e){e+=1,console.log(e)}e(1);",
+      "renamePlain": "function e(e){e+=1,console.log(e)}e(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 105,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "event-handler",
+    "options": {
+      "sourceType": "event-handler",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "function e(e){e+=1,console.log(e)}e(1)",
+      "next": "function e(e){e+=1,console.log(e)}e(1)",
+      "plain": "function e(e){e+=1,console.log(e)}e(1)",
+      "renamed": "function e(e){e+=1,console.log(e)}e(1)",
+      "renamePlain": "function e(e){e+=1,console.log(e)}e(1)"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 106,
+    "name": "with",
+    "file": "with.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "2826eb165fa9b48d020a6bb3da11e58c3f91485704ad1f014b36769cff567ea6",
+    "control": {
+      "first": "function run(a){with({value:4})a+=value;console.log(a)}run(1);",
+      "next": "function run(a){with({value:4})a+=value;console.log(a)}run(1);",
+      "plain": "function run(a){with({value:4})a+=value;console.log(a)}run(1);",
+      "renamed": "function run(a){with({value:4})a+=value;console.log(a)}run(1);",
+      "renamePlain": "function run(a){with({value:4})a+=value;console.log(a)}run(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 109,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true,
+      "mode": "beautify"
+    },
+    "label": "actual-beautify-mode",
+    "unchanged": true,
+    "observation": null,
+    "shared": null,
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
+      "next": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
+      "plain": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
+      "renamed": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
+      "renamePlain": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  },
+  {
+    "id": 110,
+    "name": "shared",
+    "file": "shared.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "literal-actual-rhs",
+    "unchanged": false,
+    "observation": null,
+    "shared": "literal-actual-rhs",
+    "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
+    "control": {
+      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "next": "console.log(2);",
+      "plain": "!function(e){e+=1,console.log(e)}(1);",
+      "renamed": "!function(e){e+=1,console.log(e)}(1);",
+      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+    },
+    "engineKind": null,
+    "requiresStable": false
+  }
+]

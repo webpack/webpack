@@ -1,0 +1,1 @@
+function rhs(){console.log("rhs");throw Error("authored rhs")}function run(a){if(delete(a+=rhs()));else console.log("never");console.log(a)}try{run(1)}catch(error){console.log("caught",error.name,error.message)}
