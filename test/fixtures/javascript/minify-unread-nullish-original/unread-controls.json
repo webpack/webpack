@@ -1,0 +1,539 @@
+[
+  {
+    "id": 0,
+    "name": "original-script-hint-False-mangle-False",
+    "file": null,
+    "actualGoal": "script",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 1,
+    "name": "original-script-hint-False-mangle-True",
+    "file": null,
+    "actualGoal": "script",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 2,
+    "name": "original-script-hint-True-mangle-False",
+    "file": null,
+    "actualGoal": "script",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 3,
+    "name": "original-script-hint-True-mangle-True",
+    "file": null,
+    "actualGoal": "script",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 4,
+    "name": "original-module-hint-False-mangle-False",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": "_a!=null||b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 5,
+    "name": "original-module-hint-False-mangle-True",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": "_a!=null||b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 6,
+    "name": "original-module-hint-True-mangle-False",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": "_a!=null||b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 7,
+    "name": "original-module-hint-True-mangle-True",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": "_a!=null||b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 8,
+    "name": "equal-alternate",
+    "file": "unread-equal-alternate.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "059f472f89393a1ff08f7d11f598143880c073df5a9ac1911039495e41128db1",
+    "control": [
+      "var a;(a=_a)==null&&b;",
+      "_a==null&&b;",
+      "var a;(a=_a)==null&&b;",
+      "var a;(a=_a)==null&&b;",
+      "var a;(a=_a)==null&&b;"
+    ],
+    "expectedFirst": "_a==null&&b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 9,
+    "name": "null-left",
+    "file": "unread-null-left.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "3af95f7c09dce965701bcf0262652fff2e0960c4d0e28d278332386825646a16",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": "_a!=null||b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 10,
+    "name": "opposite-arm",
+    "file": "unread-opposite-arm.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "481b4500febb429c5ba95edf9784746787e62fa1eceac7f1d1646648d7d16731",
+    "control": [
+      "var a;(a=_a)!=null&&b;",
+      "_a!=null&&b;",
+      "var a;(a=_a)!=null&&b;",
+      "var a;(a=_a)!=null&&b;",
+      "var a;(a=_a)!=null&&b;"
+    ],
+    "expectedFirst": "_a!=null&&b;",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 11,
+    "name": "effect-neighbors",
+    "file": "unread-neighbors.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "237942017cec7b45149dc45e78b63fbfb8da4d33d8fa5f045f73314f2dd9854c",
+    "control": [
+      "console.log(\"before\");var o;(o=_a)!=null||b,console.log(\"after\");",
+      "console.log(\"before\"),_a!=null||b,console.log(\"after\");",
+      "console.log(\"before\");var o;(o=_a)!=null||b,console.log(\"after\");",
+      "console.log(\"before\");var o;(o=_a)!=null||b,console.log(\"after\");",
+      "console.log(\"before\");var o;(o=_a)!=null||b,console.log(\"after\");"
+    ],
+    "expectedFirst": "console.log(\"before\"),_a!=null||b,console.log(\"after\");",
+    "inactive": false,
+    "comment": null
+  },
+  {
+    "id": 12,
+    "name": "extra-original-read",
+    "file": "unread-extra-read.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "786418c0b4a3acfeb253995ecb7ca2b241fab356cc5a5f00714f8c10e4c97f0e",
+    "control": [
+      "var a;(a=_a)!=null||b,console.log(\"value\",a);",
+      "var a;(a=_a)!=null||b,console.log(\"value\",a);",
+      "var a;(a=_a)!=null||b,console.log(\"value\",a);",
+      "var a;(a=_a)!=null||b,console.log(\"value\",a);",
+      "var a;(a=_a)!=null||b,console.log(\"value\",a);"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 13,
+    "name": "extra-original-write",
+    "file": "unread-extra-write.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "e6e07304aae48e5ac0c1a318088217b3e3332c9af268da679e3662222ba649fd",
+    "control": [
+      "var a=1;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a=1;(a=_a)!=null||b;",
+      "var a=1;(a=_a)!=null||b;",
+      "var a=1;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 16,
+    "name": "lexical-kind",
+    "file": "unread-lexical.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "87acf67edf283aa9faecd0035769458d198b9cc3345955192ae0483f5d190c97",
+    "control": [
+      "let a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "let a;(a=_a)!=null||b;",
+      "let a;(a=_a)!=null||b;",
+      "let a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 18,
+    "name": "exported-capture",
+    "file": "unread-capture.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "41bd25ac4e29294386028161654f17823801dd36b55411d4291b556a6204e033",
+    "control": [
+      "var a;(a=_a)!=null||b;export function probe(){console.log(\"captured\",a)}",
+      "var a;(a=_a)!=null||b;export function probe(){console.log(\"captured\",a)}",
+      "var a;(a=_a)!=null||b;export function probe(){console.log(\"captured\",a)}",
+      "var a;(a=_a)!=null||b;export function probe(){console.log(\"captured\",a)}",
+      "var a;(a=_a)!=null||b;export function probe(){console.log(\"captured\",a)}"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 19,
+    "name": "direct-eval-pin",
+    "file": "unread-eval.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "b978f172b44fc3b6016a34ea9536a1728dd8ecb96d1eb1fa5b6b2be008b659d3",
+    "control": [
+      "var a;(a=_a)!=null||b,console.log(\"eval\",eval(\"a\"));",
+      "var a;(a=_a)!=null||b,console.log(\"eval\",eval(\"a\"));",
+      "var a;(a=_a)!=null||b,console.log(\"eval\",eval(\"a\"));",
+      "var a;(a=_a)!=null||b,console.log(\"eval\",eval(\"a\"));",
+      "var a;(a=_a)!=null||b,console.log(\"eval\",eval(\"a\"));"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 20,
+    "name": "retained-license",
+    "file": "unread-kept-comment.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "sourceHash": "762417956c4d77d0c77ceed9e90e87f8667753bd21844221a806856abc4a152c",
+    "control": [
+      "/*! keep */var a;(a=_a)!=null||b;",
+      "/*! keep */_a!=null||b;",
+      "/*! keep */var a;(a=_a)!=null||b;",
+      "/*! keep */var a;(a=_a)!=null||b;",
+      "/*! keep */var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": "keep"
+  },
+  {
+    "id": 22,
+    "name": "option-unused",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {
+        "unused": false
+      },
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 25,
+    "name": "option-expression",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {
+        "expression": true
+      },
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "_a!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 26,
+    "name": "option-topRetain-list",
+    "file": null,
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {
+        "topRetain": ["a"]
+      },
+      "mangle": true
+    },
+    "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
+    "control": [
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;",
+      "var a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": null
+  },
+  {
+    "id": 28,
+    "name": "option-comments-all",
+    "file": "unread-ordinary-comment.mjs",
+    "actualGoal": "module",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true,
+      "format": {
+        "comments": "all"
+      }
+    },
+    "sourceHash": "f830f4e3805ebbd15bcd17ed38571091504d1496c181b9fdfc814dc0c155c2cd",
+    "control": [
+      "// kept ordinary\nvar a;(a=_a)!=null||b;",
+      "// kept ordinary\n_a!=null||b;",
+      "// kept ordinary\nvar a;(a=_a)!=null||b;",
+      "// kept ordinary\nvar a;(a=_a)!=null||b;",
+      "// kept ordinary\nvar a;(a=_a)!=null||b;"
+    ],
+    "expectedFirst": null,
+    "inactive": true,
+    "comment": "kept ordinary"
+  }
+]
