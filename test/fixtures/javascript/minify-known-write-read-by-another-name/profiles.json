@@ -814,7 +814,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function getter(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}console.log(getter());",
-      "next": "function getter(){var width=1.5;return width*{get value(){return console.log(\"get-right\"),2}}.value}console.log(getter());",
+      "next": "function getter(){return 1.5*{get value(){return console.log(\"get-right\"),2}}.value}console.log(getter());",
       "plain": "function getter(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}console.log(getter());",
       "renamed": "function getter(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}console.log(getter());",
       "renamePlain": "function getter(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}console.log(getter());"
@@ -839,7 +839,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function getter(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}console.log(getter());",
-      "next": "function getter(){var t=1.5;return t*{get value(){return console.log(\"get-right\"),2}}.value}console.log(getter());",
+      "next": "function getter(){return 1.5*{get value(){return console.log(\"get-right\"),2}}.value}console.log(getter());",
       "plain": "function getter(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}console.log(getter());",
       "renamed": "function getter(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}console.log(getter());",
       "renamePlain": "function getter(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}console.log(getter());"
@@ -864,7 +864,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());",
-      "next": "console.log(function(){var width=1.5;return width*{get value(){return console.log(\"get-right\"),2}}.value}());",
+      "next": "console.log(1.5*{get value(){return console.log(\"get-right\"),2}}.value);",
       "plain": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());",
       "renamed": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());",
       "renamePlain": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());"
@@ -889,7 +889,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "console.log(function(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}());",
-      "next": "console.log(function(){var t=1.5;return t*{get value(){return console.log(\"get-right\"),2}}.value}());",
+      "next": "console.log(1.5*{get value(){return console.log(\"get-right\"),2}}.value);",
       "plain": "console.log(function(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}());",
       "renamed": "console.log(function(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}());",
       "renamePlain": "console.log(function(){var t=1.5;return t*={get value(){return console.log(\"get-right\"),2}}.value,t}());"
@@ -914,7 +914,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function coerced(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}console.log(coerced());",
-      "next": "function coerced(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*2}console.log(coerced());",
+      "next": "function coerced(){return{valueOf:()=>(console.log(\"coerce-left\"),1.5)}*2}console.log(coerced());",
       "plain": "function coerced(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}console.log(coerced());",
       "renamed": "function coerced(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}console.log(coerced());",
       "renamePlain": "function coerced(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}console.log(coerced());"
@@ -939,7 +939,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function coerced(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}console.log(coerced());",
-      "next": "function coerced(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*2}console.log(coerced());",
+      "next": "function coerced(){return{valueOf:()=>(console.log(\"coerce-left\"),1.5)}*2}console.log(coerced());",
       "plain": "function coerced(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}console.log(coerced());",
       "renamed": "function coerced(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}console.log(coerced());",
       "renamePlain": "function coerced(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}console.log(coerced());"
@@ -964,7 +964,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());",
-      "next": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*2}());",
+      "next": "console.log({valueOf:()=>(console.log(\"coerce-left\"),1.5)}*2);",
       "plain": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());",
       "renamed": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());",
       "renamePlain": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());"
@@ -989,7 +989,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "console.log(function(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}());",
-      "next": "console.log(function(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*2}());",
+      "next": "console.log({valueOf:()=>(console.log(\"coerce-left\"),1.5)}*2);",
       "plain": "console.log(function(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}());",
       "renamed": "console.log(function(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}());",
       "renamePlain": "console.log(function(){var e={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return e*=2,e}());"
@@ -1014,7 +1014,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function mixed(){var width=2n;return width|=0,width}try{console.log(mixed())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
-      "next": "function mixed(){var width=2n;return width|0}try{console.log(mixed())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
+      "next": "function mixed(){return 2n|0}try{console.log(mixed())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
       "plain": "function mixed(){var width=2n;return width|=0,width}try{console.log(mixed())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
       "renamed": "function mixed(){var width=2n;return width|=0,width}try{console.log(mixed())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
       "renamePlain": "function mixed(){var width=2n;return width|=0,width}try{console.log(mixed())}catch(error){console.log(\"bigint-left\",error.name,error.message)}"
@@ -1039,7 +1039,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function mixed(){var e=2n;return e|=0,e}try{console.log(mixed())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
-      "next": "function mixed(){var e=2n;return e|0}try{console.log(mixed())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
+      "next": "function mixed(){return 2n|0}try{console.log(mixed())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
       "plain": "function mixed(){var e=2n;return e|=0,e}try{console.log(mixed())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
       "renamed": "function mixed(){var e=2n;return e|=0,e}try{console.log(mixed())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
       "renamePlain": "function mixed(){var e=2n;return e|=0,e}try{console.log(mixed())}catch(e){console.log(\"bigint-left\",e.name,e.message)}"
@@ -1064,7 +1064,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
-      "next": "try{console.log(function(){var width=2n;return width|0}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
+      "next": "try{console.log(2n|0)}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
       "plain": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
       "renamed": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
       "renamePlain": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}"
@@ -1089,7 +1089,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "try{console.log(function(){var e=2n;return e|=0,e}())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
-      "next": "try{console.log(function(){var e=2n;return e|0}())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
+      "next": "try{console.log(2n|0)}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
       "plain": "try{console.log(function(){var e=2n;return e|=0,e}())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
       "renamed": "try{console.log(function(){var e=2n;return e|=0,e}())}catch(e){console.log(\"bigint-left\",e.name,e.message)}",
       "renamePlain": "try{console.log(function(){var e=2n;return e|=0,e}())}catch(e){console.log(\"bigint-left\",e.name,e.message)}"
@@ -1114,7 +1114,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function mixed(){var width=1.5;return width*=2n,width}try{console.log(mixed())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
-      "next": "function mixed(){var width=1.5;return width*2n}try{console.log(mixed())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
+      "next": "function mixed(){return 1.5*2n}try{console.log(mixed())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
       "plain": "function mixed(){var width=1.5;return width*=2n,width}try{console.log(mixed())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
       "renamed": "function mixed(){var width=1.5;return width*=2n,width}try{console.log(mixed())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
       "renamePlain": "function mixed(){var width=1.5;return width*=2n,width}try{console.log(mixed())}catch(error){console.log(\"bigint-right\",error.name,error.message)}"
@@ -1139,7 +1139,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function mixed(){var r=1.5;return r*=2n,r}try{console.log(mixed())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
-      "next": "function mixed(){var r=1.5;return r*2n}try{console.log(mixed())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
+      "next": "function mixed(){return 1.5*2n}try{console.log(mixed())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
       "plain": "function mixed(){var r=1.5;return r*=2n,r}try{console.log(mixed())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
       "renamed": "function mixed(){var r=1.5;return r*=2n,r}try{console.log(mixed())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
       "renamePlain": "function mixed(){var r=1.5;return r*=2n,r}try{console.log(mixed())}catch(r){console.log(\"bigint-right\",r.name,r.message)}"
@@ -1164,7 +1164,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
-      "next": "try{console.log(function(){var width=1.5;return width*2n}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
+      "next": "try{console.log(1.5*2n)}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
       "plain": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
       "renamed": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
       "renamePlain": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}"
@@ -1189,7 +1189,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "try{console.log(function(){var r=1.5;return r*=2n,r}())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
-      "next": "try{console.log(function(){var r=1.5;return r*2n}())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
+      "next": "try{console.log(1.5*2n)}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
       "plain": "try{console.log(function(){var r=1.5;return r*=2n,r}())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
       "renamed": "try{console.log(function(){var r=1.5;return r*=2n,r}())}catch(r){console.log(\"bigint-right\",r.name,r.message)}",
       "renamePlain": "try{console.log(function(){var r=1.5;return r*=2n,r}())}catch(r){console.log(\"bigint-right\",r.name,r.message)}"
@@ -1214,7 +1214,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function abrupt(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}try{console.log(abrupt())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
-      "next": "function abrupt(){var width=1.5;return width*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()}try{console.log(abrupt())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
+      "next": "function abrupt(){return 1.5*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()}try{console.log(abrupt())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
       "plain": "function abrupt(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}try{console.log(abrupt())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
       "renamed": "function abrupt(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}try{console.log(abrupt())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
       "renamePlain": "function abrupt(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}try{console.log(abrupt())}catch(error){console.log(\"abrupt\",error.name,error.message)}"
@@ -1239,7 +1239,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "function abrupt(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}try{console.log(abrupt())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
-      "next": "function abrupt(){var o=1.5;return o*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()}try{console.log(abrupt())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
+      "next": "function abrupt(){return 1.5*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()}try{console.log(abrupt())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
       "plain": "function abrupt(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}try{console.log(abrupt())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
       "renamed": "function abrupt(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}try{console.log(abrupt())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
       "renamePlain": "function abrupt(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}try{console.log(abrupt())}catch(o){console.log(\"abrupt\",o.name,o.message)}"
@@ -1264,7 +1264,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
-      "next": "try{console.log(function(){var width=1.5;return width*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
+      "next": "try{console.log(1.5*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
       "plain": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
       "renamed": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
       "renamePlain": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}"
@@ -1289,7 +1289,7 @@
     "sharedExpectedFirst": null,
     "control": {
       "first": "try{console.log(function(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
-      "next": "try{console.log(function(){var o=1.5;return o*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()}())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
+      "next": "try{console.log(1.5*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
       "plain": "try{console.log(function(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
       "renamed": "try{console.log(function(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}())}catch(o){console.log(\"abrupt\",o.name,o.message)}",
       "renamePlain": "try{console.log(function(){var o=1.5;return o*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),o}())}catch(o){console.log(\"abrupt\",o.name,o.message)}"
