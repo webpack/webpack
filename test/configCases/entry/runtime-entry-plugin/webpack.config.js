@@ -16,7 +16,9 @@ module.exports = {
 		skipped: "./skipped.js",
 		style: "./style.css",
 		page: "./page.html",
-		markup: "./markup.html"
+		markup: "./markup.html",
+		parent: "./parent.html",
+		child: { import: "./child.html", dependOn: "parent" }
 	},
 	output: {
 		filename: "[name].js",
