@@ -6,19 +6,21 @@ const path = require("path");
 const testDirectory = path.resolve(__dirname, "..");
 const fs = require("graceful-fs");
 const rimraf = require("rimraf");
+const supportsCpuProfiler = require("../helpers/supportsCpuProfiler");
 
 /** @import { Profiler as InspectorProfiler } from "inspector" */
 /** @import { TraceEventFields } from "../../lib/debug/ProfilingPlugin" */
 
 // Bun's Node `inspector` CPU profiler never resolves, hanging this test until timeout.
-const itSkipBun = process.versions.bun ? it.skip : it;
+const itProfiles =
+	process.versions.bun || !supportsCpuProfiler() ? it.skip : it;
 
 // ProfilingPlugin intercepts the deprecated Compilation.hooks.normalModuleLoader
 // hook; that deprecation is asserted in configCases/plugins/profiling-plugin.
 describe("Profiling Plugin", () => {
 	jest.setTimeout(120000);
 
-	itSkipBun("should handle output path with folder creation", (done) => {
+	itProfiles("should handle output path with folder creation", (done) => {
 		const webpack = require("../../");
 
 		const outputPath = path.join(testDirectory, "js/profilingPath");
@@ -92,7 +94,7 @@ describe("Profiling Plugin", () => {
 		});
 	});
 
-	itSkipBun("should finish a second run of the same compiler", (done) => {
+	itProfiles("should finish a second run of the same compiler", (done) => {
 		const webpack = require("../../");
 
 		const finalPath = path.join(testDirectory, "js/profilingRunTwice.json");
@@ -132,7 +134,7 @@ describe("Profiling Plugin", () => {
 		});
 	});
 
-	itSkipBun(
+	itProfiles(
 		"should write the trace when a watching compiler closes",
 		(done) => {
 			const webpack = require("../../");
@@ -168,7 +170,7 @@ describe("Profiling Plugin", () => {
 		}
 	);
 
-	itSkipBun("should end the trace when no CPU profile was taken", (done) => {
+	itProfiles("should end the trace when no CPU profile was taken", (done) => {
 		const webpack = require("../../");
 
 		// what a profiler that could not open an inspector session resolves
@@ -199,7 +201,7 @@ describe("Profiling Plugin", () => {
 		});
 	});
 
-	itSkipBun.each(["before", "after"])(
+	itProfiles.each(["before", "after"])(
 		"should profile the taps of hook maps accessed %s installation",
 		(timing, done) => {
 			const webpack = require("../../");

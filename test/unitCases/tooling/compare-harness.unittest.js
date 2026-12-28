@@ -6,6 +6,7 @@ const os = require("os");
 const path = require("path");
 const { Readable } = require("stream");
 const { INVARIANT_BUDGET, fixture } = require("../../helpers/fixture");
+const supportsCpuProfiler = require("../../helpers/supportsCpuProfiler");
 const { invariantFindings } = require("../../helpers/syntaxInvariants");
 const { pathToFileURL } = require("url");
 const {
@@ -201,6 +202,10 @@ const rejection = async (entry) => {
 	}
 	throw new Error("expected the measurement to reject");
 };
+
+const describeWithCpuProfiler = supportsCpuProfiler()
+	? describe
+	: describe.skip;
 
 describe("distinctSources", () => {
 	it("should keep the first of each text read under the same options", () => {
@@ -512,7 +517,7 @@ describe("compare-tools-harness", () => {
 			expect(result.peak).toBeGreaterThan(0);
 		});
 
-		describe("with PROFILE set", () => {
+		describeWithCpuProfiler("with PROFILE set", () => {
 			const previous = process.env.PROFILE;
 			/** @type {jest.SpyInstance<bigint, []>} */
 			let clock;
