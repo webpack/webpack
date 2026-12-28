@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "The first pass retains the hoisted locals from the removed dead branch and their native join. Parsing that output again exposes their undefined values and folds the join and the function call."
+		"why": "known bug: the first pass retains the hoisted locals from the removed dead branch and their native join. Parsing that output again exposes their undefined values and folds the join and the function call."
 	}
 ]
