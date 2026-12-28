@@ -186,7 +186,7 @@ const OXC_SMALLER_BY_REASON = [
 
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",
-		["swc minifier: fixture/projects/backbone/5/input.js"]
+		[]
 	],
 	[
 		"webpack keeps `!!(a&&b)` where oxc prints `!(!a||!b)` (+1 B raw, +1 B gzip on its own output before), as keeping it saves 74 B gzip over the packages",
