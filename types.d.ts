@@ -20437,8 +20437,9 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Reports whether `identifier` may occur as a word in the source text of
 	 * `range`. A conservative pre-filter for expensive AST scans: `false` means
 	 * it certainly does not occur, while a match inside a comment or a string
-	 * yields `true`. Also `true` when no source text is available (preparsed
-	 * AST), so callers must stay correct without the filter.
+	 * yields `true`, as does any `\u` escape, which can spell it. Also `true`
+	 * when no source text is available (preparsed AST), so callers must stay
+	 * correct without the filter.
 	 */
 	sourceMayContainIdentifier(
 		range: [number, number],
@@ -44190,6 +44191,11 @@ declare namespace exports {
 		 * a const binding, with its value when inlined
 		 */
 		constBinding: ConstBindingData;
+
+		/**
+		 * the name of a top-level function declaration, whose writes are recorded
+		 */
+		topLevelFunction: string;
 	}
 
 	/**

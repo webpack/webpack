@@ -6,11 +6,14 @@ import {
 	cjsTwice,
 	forwarded
 } from "./cjs";
+import { cjsBlock, cjsRedeclared } from "./cjs/block";
 import { cjsDestructured } from "./cjs/destructured";
 import { cjsDuplicate } from "./cjs/duplicate";
 import { cjsEscaped } from "./cjs/escaped";
 import { cjsEscapedId } from "./cjs/escaped-id";
 import { cjsEvaluated } from "./cjs/evaluated";
+import { cjsNested } from "./cjs/nested";
+import { cjsThrown, cjsThrownLater, cjsThrownReading } from "./cjs/thrown";
 import {
 	cjsMethod,
 	cjsMethodReading,
@@ -22,12 +25,20 @@ import { cjsReplacedByMethod } from "./cjs/replaced";
 import { cjsShadowed } from "./cjs/shadowed";
 import { declared, rewrite, rewritten } from "./decl";
 import twice, { arrow, evaluated, notArrow, plain, renamed } from "./lib";
+import { escapedEvaluated } from "./escaped-eval";
 import { namespace, reexported } from "./reexport";
+import { bumped, looped, reassigned, required, swapped } from "./writes";
 
 export const calls = () => [arrow(1), renamed(1), twice(2), plain(), notArrow()];
 
 export const declarationCalls = () => {
-	const before = [declared(1), rewritten(), evaluated(1), reexported(2)];
+	const before = [
+		declared(1),
+		rewritten(),
+		evaluated(1),
+		reexported(2),
+		escapedEvaluated(1)
+	];
 	rewrite();
 	return [...before, rewritten()];
 };
@@ -51,7 +62,21 @@ export const commonJsReceiverCalls = () => [
 	cjsEscaped(),
 	cjsShadowed(),
 	cjsDestructured(),
-	cjsEscapedId()
+	cjsEscapedId(),
+	cjsBlock(),
+	cjsRedeclared(),
+	cjsNested(),
+	cjsThrown(),
+	cjsThrownReading(),
+	cjsThrownLater()
+];
+
+export const writtenCalls = () => [
+	swapped(),
+	looped(),
+	bumped(),
+	reassigned(),
+	required()
 ];
 
 // A method of the exports object or a `delete` replaces these exports.
