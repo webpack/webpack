@@ -16,6 +16,7 @@ const EXPECTED = {
 	fixed: ["library-fixed", "library-fixed", "library-fixed"],
 	// Hashes are known only after the code is generated
 	chunkhash: ["app-[chunkhash]", "app-[chunkhash]", "app-[chunkhash]"],
+	"additional-seal": ["app-[fullhash]", "app-[fullhash]", "app-[fullhash]"],
 	concatenated: ["library-alpha", "library-beta", "library-alpha+beta"],
 	"runtime-chunk": ["library-runtime", "library-runtime", "library-runtime"]
 };

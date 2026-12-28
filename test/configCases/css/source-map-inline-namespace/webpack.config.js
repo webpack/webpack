@@ -1,6 +1,24 @@
 "use strict";
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
+
+/** Seals a second time, when the hash of the first seal is already known. */
+class AdditionalSealPlugin {
+	/**
+	 * @param {Compiler} compiler compiler
+	 * @returns {void}
+	 */
+	apply(compiler) {
+		compiler.hooks.compilation.tap("AdditionalSealPlugin", (compilation) => {
+			let sealed = false;
+			compilation.hooks.needAdditionalSeal.tap("AdditionalSealPlugin", () => {
+				if (sealed) return;
+				sealed = true;
+				return true;
+			});
+		});
+	}
+}
 
 /**
  * @param {string} name configuration name
@@ -35,6 +53,9 @@ module.exports = [
 	createConfig("unique", "[uniqueName]-[id]"),
 	createConfig("fixed", "library-fixed"),
 	createConfig("chunkhash", "[uniqueName]-[chunkhash]"),
+	createConfig("additional-seal", "[uniqueName]-[fullhash]", {
+		plugins: [new AdditionalSealPlugin()]
+	}),
 	createConfig("concatenated", "library-[name]", {
 		optimization: { concatenateModules: true, usedExports: true }
 	}),
