@@ -26,8 +26,13 @@ module.exports = {
 						new WebpackError("z reported before the seal")
 					);
 				});
+				let reportedOnce = false;
 				compilation.hooks.optimizeChunks.tap("test", () => {
 					compilation.warnings.push(new WebpackError("a reported by a seal"));
+					// a guard like this one keeps the next seal from reporting it again
+					if (reportedOnce) return;
+					reportedOnce = true;
+					compilation.warnings.push(new WebpackError("b reported once"));
 				});
 				compilation.hooks.needAdditionalSeal.tap("test", () => {
 					if (resealed) return false;
