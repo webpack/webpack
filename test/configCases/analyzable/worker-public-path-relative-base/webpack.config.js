@@ -20,5 +20,9 @@ module.exports = {
 		publicPath: "auto",
 		workerPublicPath: "workers/",
 		workerChunkFilename: "[name].mjs"
+	},
+	performance: {
+		hints: "warning",
+		analyzableBailouts: true
 	}
 };
