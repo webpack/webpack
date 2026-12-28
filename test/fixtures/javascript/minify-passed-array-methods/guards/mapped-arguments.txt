@@ -1,0 +1,2 @@
+function getKeys(Object){return Object.keys(1);}
+console.log(getKeys({keys(value){value=2;return [arguments[0]];}}));

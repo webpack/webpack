@@ -1,0 +1,1 @@
+function getKeys(Object){return Object.keys(console.log("argument"))}console.log(delete(getKeys({keys(){return ["custom"]}})));

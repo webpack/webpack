@@ -1,0 +1,4 @@
+const saved=Array.prototype.join;Array.prototype.join=function(separator){console.log("join-hook",this.length);return saved.call(this,separator)};
+function getKeys(Object){return Object.keys({1:"x"});}
+console.log(getKeys({keys(){return ["custom"];}}));
+Array.prototype.join=saved;

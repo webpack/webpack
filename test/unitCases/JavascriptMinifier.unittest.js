@@ -5157,3 +5157,42 @@ describe("late effectful undefined declaration tails", () => {
 		expect(processor.process(source, options)).toEqual(result);
 	});
 });
+
+describe("completed singleton method callees", () => {
+	it.each([
+		"minify-passed-array-methods",
+		"one-pass-retained-singleton-methods"
+	])(
+		"compresses %s in one print while preserving the original fixture",
+		(name) => {
+			const source = js(name);
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					module: true,
+					compress: {},
+					mangle
+				};
+				const first = minify(source, options);
+				expect(first).toContain("=>");
+				expect(minify(first, { ...options, mangle: false })).toBe(first);
+				expect(
+					minify(first, { ...options, compress: false, mangle: false })
+				).toBe(first);
+			}
+		}
+	);
+	it("keeps singleton method context, argument effects and fresh arrays", () => {
+		const source = js("minify-passed-array-methods");
+		expect(
+			require("../fixtures/javascript/minify-passed-array-methods/checks.cjs").check(
+				source
+			)
+		).toEqual({
+			profiles: 48,
+			maps: 240,
+			goals: ["module", "script"],
+			recovered: true
+		});
+	});
+});
