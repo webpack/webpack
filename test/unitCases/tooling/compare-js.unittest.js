@@ -168,6 +168,10 @@ describe("the JavaScript tool comparison", () => {
 });
 
 describe("the JavaScript sweep split across processes", () => {
+	// Each sweep forks workers and prints whole sources, past the default
+	// timeout on a loaded runner, most under Bun's `--smol`.
+	const SWEEP_TIMEOUT = 120000;
+
 	/**
 	 * Sweeps the test cases one filter names, `RELATION` and `FIXTURE` being read
 	 * as the script loads.
@@ -208,28 +212,40 @@ describe("the JavaScript sweep split across processes", () => {
 		return { out: out.join(""), log: log.join("") };
 	};
 
-	it("should print every source once, however many processes share them", async () => {
-		// More distinct sources than one process takes alone.
-		const { out, log } = await sweep("notices", "configCases/lazy-barrel/");
-		expect(out).toContain("\n0 findings\n");
-		const [, printed] = /** @type {RegExpExecArray} */ (
-			/^printed (\d+) sources under 4 presets …$/m.exec(log)
-		);
-		expect(Number(printed)).toBeGreaterThan(150);
-	});
+	it(
+		"should print every source once, however many processes share them",
+		async () => {
+			// More distinct sources than one process takes alone.
+			const { out, log } = await sweep("notices", "configCases/lazy-barrel/");
+			expect(out).toContain("\n0 findings\n");
+			const [, printed] = /** @type {RegExpExecArray} */ (
+				/^printed (\d+) sources under 4 presets …$/m.exec(log)
+			);
+			expect(Number(printed)).toBeGreaterThan(150);
+		},
+		SWEEP_TIMEOUT
+	);
 
-	it("should read few sources in its own process", async () => {
-		const { out, log } = await sweep("", "configCases/lazy-barrel/basic/");
-		expect(out).toContain("\n0 findings\n");
-		expect(log).toMatch(/^read ranges over \d+ sources/m);
-		expect(log).toMatch(/^read \d+ sources twice over …$/m);
-		expect(log).toMatch(/^printed \d+ sources under 4 presets …$/m);
-	});
+	it(
+		"should read few sources in its own process",
+		async () => {
+			const { out, log } = await sweep("", "configCases/lazy-barrel/basic/");
+			expect(out).toContain("\n0 findings\n");
+			expect(log).toMatch(/^read ranges over \d+ sources/m);
+			expect(log).toMatch(/^read \d+ sources twice over …$/m);
+			expect(log).toMatch(/^printed \d+ sources under 4 presets …$/m);
+		},
+		SWEEP_TIMEOUT
+	);
 
-	it("should count only the presets a relation is asked of", async () => {
-		const { log } = await sweep("residue", "configCases/lazy-barrel/basic/");
-		expect(log).toMatch(/^printed \d+ sources under 1 presets …$/m);
-	});
+	it(
+		"should count only the presets a relation is asked of",
+		async () => {
+			const { log } = await sweep("residue", "configCases/lazy-barrel/basic/");
+			expect(log).toMatch(/^printed \d+ sources under 1 presets …$/m);
+		},
+		SWEEP_TIMEOUT
+	);
 
 	it("should leave a process already below the priority it asks for there", async () => {
 		const job = { relation: "prints", corpus: [] };
