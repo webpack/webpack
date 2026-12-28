@@ -98,7 +98,7 @@ var result;console.log(result),console.log("rhs");
 ## prints {"compress":{"pristineGlobals":false},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
 
 ```
-var result=function(){(function(){}).prototype.disposable=function(){}}();console.log(result),function(){var captured={value:1};(function(){return captured}).prototype.disposable=console.log("rhs")}();
+var result=void(function(){}.prototype.disposable=function(){});console.log(result),function(){var captured={value:1};(function(){return captured}).prototype.disposable=console.log("rhs")}();
 ```
 
 ## prints {"compress":{},"mangle":false,"module":false,"sourceType":"script","mode":"minify","format":{"comments":"all"}}: code
@@ -107,6 +107,26 @@ var result=function(){(function(){}).prototype.disposable=function(){}}();consol
 var result=function(){function Unused(){
 // constructor details
 }Unused.prototype.disposable=function(){}}();console.log(result),console.log("rhs");
+```
+
+## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false,"module":false}: code
+
+```
+var result=void(function(){}.prototype.disposable=function(){});console.log(result),function(){var captured={value:1};(function(){return captured}).prototype.disposable=console.log("rhs")}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"comments":"all"}}: code
+
+```
+var result=function(){function Unused(){
+// constructor details
+}Unused.prototype.disposable=function(){}}();console.log(result),console.log("rhs");
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+var result;console.log(result),console.log("rhs");
 ```
 
 ## prints {"mode":"copy"}: code
@@ -128,24 +148,4 @@ console.log(result);
 	UnusedWithEffect.prototype.disposable = console.log("rhs");
 })();
 
-```
-
-## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false,"module":false}: code
-
-```
-var result=function(){(function(){}).prototype.disposable=function(){}}();console.log(result),function(){var captured={value:1};(function(){return captured}).prototype.disposable=console.log("rhs")}();
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"comments":"all"}}: code
-
-```
-var result=function(){function Unused(){
-// constructor details
-}Unused.prototype.disposable=function(){}}();console.log(result),console.log("rhs");
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
-
-```
-var result;console.log(result),console.log("rhs");
 ```

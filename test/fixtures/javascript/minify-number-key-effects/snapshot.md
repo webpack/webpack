@@ -145,13 +145,13 @@ function element(){console.log("element")}function key(){console.log("key");retu
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{},"format":{"comments":"all"}}: code
 
 ```
-console.log(void function(){console.log("element")}()),console.log([1,2][console.log("key"),NaN],[1,2][console.log("sequence"),NaN]),console.log([1,2][+void console.log("numeric key")]),console.log(void 0,void 0,void 0);
+console.log(void void console.log("element")),console.log([1,2][console.log("key"),NaN],[1,2][console.log("sequence"),NaN]),console.log([1,2][+void console.log("numeric key")]),console.log(void 0,void 0,void 0);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{"defaults":false},"format":{"comments":"all"}}: code
 
 ```
-console.log(void function(){console.log("element")}());console.log([1,2][console.log("key"),NaN],[1,2][console.log("sequence"),NaN]);console.log([1,2][+void console.log("numeric key")]);console.log(void 0,void 0,void 0);
+console.log(void void console.log("element"));console.log([1,2][console.log("key"),NaN],[1,2][console.log("sequence"),NaN]);console.log([1,2][+void console.log("numeric key")]);console.log(void 0,void 0,void 0);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":false,"format":{"comments":"all"}}: code

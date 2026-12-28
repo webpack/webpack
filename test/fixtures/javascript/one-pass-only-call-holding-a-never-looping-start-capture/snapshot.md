@@ -57,25 +57,25 @@ var later=function(){for(var value=5;0;);return function(){return value}}();cons
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{}}: code
 
 ```
-var later=function(){var value=5;return function(){return value}}();console.log(later());
+var later=function(){return 5};console.log(later());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{}}: code
 
 ```
-var later=function(){var r=5;return function(){return r}}();console.log(later());
+var later=function(){return 5};console.log(later());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{}}: code
 
 ```
-var later=function(){var value=5;return function(){return value}}();console.log(later());
+console.log(5);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{}}: code
 
 ```
-var r=function(){var r=5;return function(){return r}}();console.log(r());
+console.log(5);
 ```
 
 ## prints {"mode":"copy"}: code

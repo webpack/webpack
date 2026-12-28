@@ -138,7 +138,7 @@ var log=[];function count(){log.push(arguments.length);return[].join.call(argume
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function count(){log.push(arguments.length);return[].join.call(arguments)}console.log(function(value){return count((value=1,2),value)}(0),function(value){return[(value=count(),3),value].length}(0),function(value){return value=4,5}(0),log.join());
+var log=[];function count(){log.push(arguments.length);return[].join.call(arguments)}console.log(function(value){return count((value=1,2),value)}(0),function(value){return[(value=count(),3),value].length}(0),5,log.join());
 ```
 
 ## prints {"mode":"copy"}: code

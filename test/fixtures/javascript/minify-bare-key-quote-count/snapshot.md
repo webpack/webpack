@@ -52,7 +52,7 @@ class Foo{bar="bar";static zzz="zzz";toString(){return this.bar+Foo.zzz}}
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-class Foo{bar="bar";static zzz="zzz";toString(){return this.bar+Foo.zzz}}
+class Foo{bar=`bar`;static zzz=`zzz`;toString(){return this.bar+Foo.zzz}}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false,"format":{"keepQuotedProps":true}}: code

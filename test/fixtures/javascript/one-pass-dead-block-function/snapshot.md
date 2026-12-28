@@ -153,7 +153,7 @@ const OFF=false;if(OFF){console.log("unreachable");var kept;function hoisted(){}
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o,e;console.log("undefined",typeof o),console.log("taken"),console.log(typeof e),console.log(function(){var o;return typeof o}()),console.log(typeof blocked),console.log(typeof later);
+var o,e;console.log("undefined",typeof o),console.log("taken"),console.log(typeof e),console.log("undefined"),console.log(typeof blocked),console.log(typeof later);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

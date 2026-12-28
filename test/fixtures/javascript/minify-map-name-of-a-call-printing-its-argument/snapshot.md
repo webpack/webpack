@@ -89,13 +89,13 @@ function outer(value){function around(x){return console.log(x===x,called(x))}fun
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-function outer(o){!function(o){console.log(!0,o)}(null),console.log(o)}console.log(typeof outer(1)),console.log(typeof outer(2));
+function outer(o){console.log(!0,null),console.log(o)}console.log(typeof outer(1)),console.log(typeof outer(2));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"map":true}: code
 
 ```
-function outer(o){!function(o){console.log(!0,o)}(null),console.log(o)}console.log(typeof outer(1)),console.log(typeof outer(2));
+function outer(o){console.log(!0,null),console.log(o)}console.log(typeof outer(1)),console.log(typeof outer(2));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"map":true}: map
@@ -104,29 +104,25 @@ function outer(o){!function(o){console.log(!0,o)}(null),console.log(o)}console.l
 1:0 function  <- 3:0
 1:9 outer( <- 3:9 outer
 1:15 o){ <- 3:15 value
-1:18 ! <- 10:1
-1:19 function( <- 4:1
-1:28 o){ <- 4:17 x
-1:31 console.log( <- 5:9 console
-1:43 !0, <- 5:21
-1:46 o)}( <- 5:37 x
-1:50 null), <- 10:8
-1:56 console.log( <- 11:1 console
-1:68 o)} <- 11:13 value
-1:71 console.log( <- 13:0 console
-1:83 typeof  <- 13:12
-1:90 outer( <- 13:19 outer
-1:96 1)), <- 13:25
-1:100 console.log( <- 14:0 console
-1:112 typeof  <- 14:12
-1:119 outer( <- 14:19 outer
-1:125 2)); <- 14:25
+1:18 console.log( <- 5:9 console
+1:30 !0, <- 5:21
+1:33 null), <- 10:8
+1:39 console.log( <- 11:1 console
+1:51 o)} <- 11:13 value
+1:54 console.log( <- 13:0 console
+1:66 typeof  <- 13:12
+1:73 outer( <- 13:19 outer
+1:79 1)), <- 13:25
+1:83 console.log( <- 14:0 console
+1:95 typeof  <- 14:12
+1:102 outer( <- 14:19 outer
+1:108 2)); <- 14:25
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"map":true}: code
 
 ```
-function outer(value){!function(x){console.log(!0,x)}(null),console.log(value)}console.log(typeof outer(1)),console.log(typeof outer(2));
+function outer(value){console.log(!0,null),console.log(value)}console.log(typeof outer(1)),console.log(typeof outer(2));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false,"map":true}: map
@@ -135,23 +131,19 @@ function outer(value){!function(x){console.log(!0,x)}(null),console.log(value)}c
 1:0 function  <- 3:0
 1:9 outer( <- 3:9 outer
 1:15 value){ <- 3:15 value
-1:22 ! <- 10:1
-1:23 function( <- 4:1
-1:32 x){ <- 4:17 x
-1:35 console.log( <- 5:9 console
-1:47 !0, <- 5:21
-1:50 x)}( <- 5:37 x
-1:54 null), <- 10:8
-1:60 console.log( <- 11:1 console
-1:72 value)} <- 11:13 value
-1:79 console.log( <- 13:0 console
-1:91 typeof  <- 13:12
-1:98 outer( <- 13:19 outer
-1:104 1)), <- 13:25
-1:108 console.log( <- 14:0 console
-1:120 typeof  <- 14:12
-1:127 outer( <- 14:19 outer
-1:133 2)); <- 14:25
+1:22 console.log( <- 5:9 console
+1:34 !0, <- 5:21
+1:37 null), <- 10:8
+1:43 console.log( <- 11:1 console
+1:55 value)} <- 11:13 value
+1:62 console.log( <- 13:0 console
+1:74 typeof  <- 13:12
+1:81 outer( <- 13:19 outer
+1:87 1)), <- 13:25
+1:91 console.log( <- 14:0 console
+1:103 typeof  <- 14:12
+1:110 outer( <- 14:19 outer
+1:116 2)); <- 14:25
 ```
 
 ## prints {"mode":"copy"}: code

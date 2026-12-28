@@ -284,17 +284,17 @@ console.log("comment",e)}():console.log("unreachable-comment")},console.checkUnr
 ## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-console.checkUnreadNative=function(value){!function(){+value,console.log("native-after",typeof value)}()},console.checkUnreadComments=function(value){!function(){
+console.checkUnreadNative=function(value){+value,console.log("native-after",typeof value)},console.checkUnreadComments=function(value){!function(){
 /*! kept unread branch */
-console.log("comment",value)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():function(){console.log("unreachable-eval")}()},console.checkUnreadDefault=function(value){!function(argument=value){console.log("default",argument)}()},console.checkUnreadReceiver=function(value){!function(){value.method(),console.log("receiver-tail",value.label)}()};
+console.log("comment",value)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():void console.log("unreachable-eval")},console.checkUnreadDefault=function(value){!function(argument=value){console.log("default",argument)}()},console.checkUnreadReceiver=function(value){value.method(),console.log("receiver-tail",value.label)};
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false},"mangle":true,"format":{"comments":"all"}}: code
 
 ```
-console.checkUnreadNative=function(e){!function(){+e,console.log("native-after",typeof e)}()},console.checkUnreadComments=function(e){!function(){
+console.checkUnreadNative=function(e){+e,console.log("native-after",typeof e)},console.checkUnreadComments=function(e){!function(){
 /*! kept unread branch */
-console.log("comment",e)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():function(){console.log("unreachable-eval")}()},console.checkUnreadDefault=function(e){!function(l=e){console.log("default",l)}()},console.checkUnreadReceiver=function(e){!function(){e.method(),console.log("receiver-tail",e.label)}()};
+console.log("comment",e)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():void console.log("unreachable-eval")},console.checkUnreadDefault=function(e){!function(l=e){console.log("default",l)}()},console.checkUnreadReceiver=function(e){e.method(),console.log("receiver-tail",e.label)};
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":false,"format":{"comments":"all"}}: code
@@ -348,17 +348,17 @@ console.log("comment",e)}():console.log("unreachable-comment")},console.checkUnr
 ## prints {"mode":"minify","sourceType":"module","compress":{"side_effects":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-console.checkUnreadNative=function(value){!function(){+value,console.log("native-after",typeof value)}()},console.checkUnreadComments=function(value){!function(){
+console.checkUnreadNative=function(value){+value,console.log("native-after",typeof value)},console.checkUnreadComments=function(value){!function(){
 /*! kept unread branch */
-console.log("comment",value)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():function(){console.log("unreachable-eval")}()},console.checkUnreadDefault=function(value){!function(argument=value){console.log("default",argument)}()},console.checkUnreadReceiver=function(value){!function(){value.method(),console.log("receiver-tail",value.label)}()};
+console.log("comment",value)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():void console.log("unreachable-eval")},console.checkUnreadDefault=function(value){!function(argument=value){console.log("default",argument)}()},console.checkUnreadReceiver=function(value){value.method(),console.log("receiver-tail",value.label)};
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"side_effects":false},"mangle":true,"format":{"comments":"all"}}: code
 
 ```
-console.checkUnreadNative=function(e){!function(){+e,console.log("native-after",typeof e)}()},console.checkUnreadComments=function(e){!function(){
+console.checkUnreadNative=function(e){+e,console.log("native-after",typeof e)},console.checkUnreadComments=function(e){!function(){
 /*! kept unread branch */
-console.log("comment",e)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():function(){console.log("unreachable-eval")}()},console.checkUnreadDefault=function(e){!function(l=e){console.log("default",l)}()},console.checkUnreadReceiver=function(e){!function(){e.method(),console.log("receiver-tail",e.label)}()};
+console.log("comment",e)}()},console.checkUnreadEval=function(value){var local=value,flag=1;flag?function(){eval("console.log('eval', local)")}():void console.log("unreachable-eval")},console.checkUnreadDefault=function(e){!function(l=e){console.log("default",l)}()},console.checkUnreadReceiver=function(e){e.method(),console.log("receiver-tail",e.label)};
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":false,"format":{"comments":"all"}}: code

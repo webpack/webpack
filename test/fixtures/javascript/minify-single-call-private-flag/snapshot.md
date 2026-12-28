@@ -155,13 +155,13 @@ function named(){console.log("named")}function immediate(){console.log("immediat
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("named"),console.log("immediate"),function(){var observedFlag=!1;observedFlag||(observedFlag=!0),console.log(observedFlag)}();
+console.log("named"),console.log("immediate");var observedFlag=!1;observedFlag||(observedFlag=!0),console.log(observedFlag);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("named"),console.log("immediate"),function(){var e=!1;e||(e=!0),console.log(e)}();
+console.log("named"),console.log("immediate");var e=!1;e||(e=!0),console.log(e);
 ```
 
 ## prints {"mode":"copy"}: code

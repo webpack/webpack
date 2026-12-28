@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var r=[1,2],e;return[e,r]}()))}catch(r){",
+		"contains": "var r;return[r,[1,2]]}()))}catch(r){e=r.name+\":\"+r.message}var a={trac",
 		"presets": [
 			"default"
 		],

@@ -21,10 +21,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
-		[
-			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
-			"swc minifier: fixture/issues/react-autosuggest/1/input.js"
-		]
+		["swc minifier: fixture/issues/react-autowhatever/1/input.js"]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",

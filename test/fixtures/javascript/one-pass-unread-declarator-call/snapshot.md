@@ -241,7 +241,7 @@ var count=0;function step(){return++count}function plain(){var unused=function()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){return++count}console.log((count+=1,count=1+count)),console.log((step(),step(),count)),console.log(void step()),console.log((count>100||step(),count)),console.log(function(x){return x=5}(1)),console.log((function named(){return step(),named}(),count));
+var count=0;function step(){return++count}console.log((count+=1,count=1+count)),console.log((step(),step(),count)),console.log(void step()),console.log((count>100||step(),count)),console.log(5),console.log((function named(){return step(),named}(),count));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

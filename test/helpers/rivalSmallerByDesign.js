@@ -1178,6 +1178,16 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"Folding `-(2/3)` writes 12 more characters. The digits still gzip 2 bytes smaller here.",
 		[]
+	],
+	[
+		"SWC_SMALLER",
+		"webpack prints the call of a function returning nothing as `void(n--&&h())`, 9 bytes shorter than swc's `function(){n--&&h()}()`. The `function` it drops repeated the one `function h` keeps, so deflate codes 1 byte more.",
+		["terser compress: reduce_vars/issue_3140_5"]
+	],
+	[
+		"OXC_SMALLER",
+		"webpack moves `f4`'s only read of `a` into its return as `return b*c`, 8 bytes shorter. The `var a=b;` it drops repeated the one `f1` keeps, so deflate codes 1 byte more.",
+		["terser compress: drop-unused/issue_2226_1"]
 	]
 ];
 

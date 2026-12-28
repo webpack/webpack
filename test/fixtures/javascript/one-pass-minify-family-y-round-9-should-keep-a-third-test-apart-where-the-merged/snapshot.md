@@ -55,5 +55,5 @@ f(a==null?void 0:b==null?void 0:c==null?void 0:c.d)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-f(a==null?void 0:b==null||c==null?void 0:c.d);
+f(a==null||b==null||c==null?void 0:c.d);
 ```

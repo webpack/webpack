@@ -148,7 +148,7 @@ function use(value){console.log(value)}if(0){var k=1}else use(k);function inside
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function use(value){console.log(value)}use(void 0),console.log(function(){use(d);var d;return[void 0,void 0,void 0,d]}()),function(){use(w);if(0)var w;else w=2;use(w)}();
+function use(value){console.log(value)}use(void 0),console.log(function(){use(d);var d;return[void 0,void 0,void 0,d]}()),use(w);if(0)var w;else w=2;use(w);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

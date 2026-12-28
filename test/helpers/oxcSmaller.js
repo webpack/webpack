@@ -92,7 +92,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/next/31077/static/chunks/1606726a.10299989c08cb523/input.js",
-			"swc minifier: mangle/issue-6345/1/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js"
 		]
 	],
@@ -194,11 +193,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack quotes strings with a backtick only where the program holds enough templates (+1 B gzip on its own output before), which saves about 950 B gzip over the packages",
-		[
-			"terser compress: class-properties/mangle_class_properties_keep_quoted",
-			"terser compress: object/getter_setter",
-			"terser compress: properties/mangle_properties"
-		]
+		[]
 	]
 ];
 

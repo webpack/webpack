@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var n=g();return n}function d(n){return n+n}function e(){y=y",
+		"contains": "    let n=g();return n}function i(x){with(o)x=x;return x}function j(n){ret\n      -> return g()}function i(x){with(o)x=x;return x}function j(n){return n}fu",
 		"presets": [
 			"default"
 		],

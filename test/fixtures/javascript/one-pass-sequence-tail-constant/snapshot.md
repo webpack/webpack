@@ -280,7 +280,7 @@ function plain(){var t=(console.log("ran"),4);return[t,t+t]}function pair(){var 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];out.push(0),console.log(function(){console.log("ran");return[4,8]}(),6,function(){function k(){return t}var t=(console.log(k()),4);return[t,k()]}(),function(){var t=(console.log("in",t),4);return t+1}(),function(){let t=(function(){try{console.log(t)}catch(e){console.log("tdz")}}(),1);return 2}()),console.log(function(){for(var i=0;i<2;i++)var t=(console.log(i),5);return t}(),branch(0),branch(1),2,out);
+function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];out.push(0),console.log((console.log("ran"),[4,8]),6,function(){function k(){return t}var t=(console.log(k()),4);return[t,k()]}(),function(){var t=(console.log("in",t),4);return t+1}(),function(){let t=(function(){try{console.log(t)}catch(e){console.log("tdz")}}(),1);return 2}()),console.log(function(){for(var i=0;i<2;i++)var t=(console.log(i),5);return t}(),branch(0),branch(1),2,out);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

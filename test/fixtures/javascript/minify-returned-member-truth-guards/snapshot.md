@@ -154,7 +154,7 @@ console.log("conditional"),console.log("logical"),function(){console.log("prefix
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-console.log(void 0?"wrong":"conditional"),void 0||console.log("logical"),(console.log("prefix"),void 0)?console.log("wrong"):console.log("prefixed"),(console.log("argument"),{a:1}).b||console.log("argument fallback");
+console.log(void 0?"wrong":"conditional"),0,console.log("logical"),(console.log("prefix"),void 0)?console.log("wrong"):console.log("prefixed"),(console.log("argument"),{a:1}).b||console.log("argument fallback");
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false,"sourceType":"script"}: code

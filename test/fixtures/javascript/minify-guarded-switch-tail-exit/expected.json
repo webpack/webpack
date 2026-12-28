@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "1&&e.push(\"read\")}(),s(1),s(2),console.log(e.join());",
+		"contains": "1&&e.push(\"read\"),s(1),s(2),console.log(e.join());",
 		"presets": [
 			"default"
 		],

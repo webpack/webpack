@@ -11,10 +11,10 @@ module.exports = {
 		);
 		expect(code).toContain("var{x:left}={x:1,y:2},[,kept,last]=[3,4,5]");
 		expect(code).toContain("var{a,b,...others}=o");
-		expect(code).toContain("function(value){return note(value)}");
+		expect(code).toContain("expect(note(8))");
 		expect(code).toContain("expect([7,void 0])");
 		expect(code).toContain("function unreadRest(first){return first}");
-		expect(code).toContain("function(unused,used){return used}(0,");
+		expect(code).toContain("expect(note(`spread`))");
 		expect(code).toContain("expect((note(`extra`),1))");
 	}
 };

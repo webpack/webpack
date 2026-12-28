@@ -58,25 +58,25 @@ var value=7;(function(read=()=>value){for(var value=5;0;);console.log(read(),val
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{}}: code
 
 ```
-var value=7;!function(read=()=>value){var value=5;console.log(read(),value)}();
+var value=7;!function(read=()=>value){console.log(read(),5)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{}}: code
 
 ```
-var value=7;!function(a=()=>value){var e=5;console.log(a(),e)}();
+var value=7;!function(a=()=>value){console.log(a(),5)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{}}: code
 
 ```
-!function(read=()=>7){var value=5;console.log(read(),value)}();
+!function(read=()=>7){console.log(read(),5)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{}}: code
 
 ```
-!function(a=()=>7){var e=5;console.log(a(),e)}();
+!function(a=()=>7){console.log(a(),5)}();
 ```
 
 ## prints {"mode":"copy"}: code

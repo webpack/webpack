@@ -190,7 +190,7 @@ const log=[],note=value=>log.push(typeof value);function dead(){var named;note(n
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let n=[],e=e=>n.push(typeof e);function o(n){var o;e(o);if(n){function o(){return 2}}e(o)}!function(){var n;e(n)}(),o(0),o(1),e(a);function a(){return 3}e(function(){var n;return n}()),console.log(n.join());
+let n=[],e=e=>n.push(typeof e);function o(n){var o;e(o);if(n){function o(){return 2}}e(o)}!function(){var n;e(n)}(),o(0),o(1),e(a);function a(){return 3}e(void 0),console.log(n.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"ecma":2020,"passes":2},"mangle":{}}: code

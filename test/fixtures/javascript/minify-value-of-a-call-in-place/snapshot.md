@@ -694,15 +694,15 @@ var log=[];function note(value){log.push(value);return value}function returns(a,
 ```
 var log=[];function note(value){return log.push(value),value}function returns(a,b){return(a?1:b)+1}note(returns(1,5)),note(returns(0,5));function either(a,b){return a||!b+1}note(either(0,1)),note(either(0,0));function passed(a){return note(`passed`),a?3:2}note(passed(1));function own(a){var local;return local=note(`local`),a?local:note(local)}note(own(1)),note(function(){return typeof this>`u`?1:arguments.length+2}(1,2)),note(typeof function self(again){return again?self:1}(1));function runs(a){a?(note(`zero`),note(`one`),note(`two`)):note(`none`)}runs(1),runs(0);function counts(){note(`before`);var count=1;keep(function(){return count++}),note(`counted`),note(`after`)}var kept=[];function keep(callback){kept.push(callback)}counts();counts();note([kept[0](),kept[0](),kept[1]()].join());function attempt(run){try{run(),note(`none`)}catch(error){note(error.name)}}attempt(function(){}),attempt(function(){`x`in 1});{note(`after a class`)}var target={run:function(on){if(!on)return this;note(`on`);var item=note(`item`);return note(item),note(item),this}};note(target.run(0)===target&&target.run(1)===target);function folded(value){note(`undefined`)}folded(1),folded(0);function commented(value){
 /*! kept */
-var local=!value;note(`undefined`)}commented(1),commented(0);function opens(){!function(){note(`called`)}()?note(`right`):note(`wrong`)}opens();opens();note(target===target),console.log(log.join(`|`));
+var local=!value;note(`undefined`)}commented(1),commented(0);function opens(){void note(`called`)?note(`wrong`):note(`right`)}opens();opens();note(target===target),console.log(log.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020,"module":true},"ecma":2020,"module":true,"sourceType":"module","mangle":true}: code
 
 ```
-var n=[];function t(t){return n.push(t),t}function r(n,t){return(n?1:t)+1}t(r(1,5)),t(r(0,5));function u(n,t){return n||!t+1}t(u(0,1)),t(u(0,0)),t((t(`passed`),3)),t(t(`local`)),t(function(){return typeof this>`u`?1:arguments.length+2}(1,2)),t(typeof function n(t){return t?n:1}(1));function o(n){n?(t(`zero`),t(`one`),t(`two`)):t(`none`)}o(1),o(0);function e(){t(`before`);var n=1;!function(n){i.push(n)}(function(){return n++}),t(`counted`),t(`after`)}var i=[];e();e();t([i[0](),i[0](),i[1]()].join());function f(n){try{n(),t(`none`)}catch(n){t(n.name)}}f(function(){}),f(function(){`x`in 1});{t(`after a class`)}var c={run:function(n){if(!n)return this;t(`on`);var r=t(`item`);return t(r),t(r),this}};t(c.run(0)===c&&c.run(1)===c);function a(n){t(`undefined`)}a(1),a(0);function s(n){
+var n=[];function t(t){return n.push(t),t}function r(n,t){return(n?1:t)+1}t(r(1,5)),t(r(0,5));function u(n,t){return n||!t+1}t(u(0,1)),t(u(0,0)),t((t(`passed`),3)),t(t(`local`)),t(function(){return typeof this>`u`?1:arguments.length+2}(1,2)),t(typeof function n(t){return t?n:1}(1));function o(n){n?(t(`zero`),t(`one`),t(`two`)):t(`none`)}o(1),o(0);function e(){t(`before`);var n=1;i.push(function(){return n++}),t(`counted`),t(`after`)}var i=[];e();e();t([i[0](),i[0](),i[1]()].join());function f(n){try{n(),t(`none`)}catch(n){t(n.name)}}f(function(){}),f(function(){`x`in 1});{t(`after a class`)}var c={run:function(n){if(!n)return this;t(`on`);var r=t(`item`);return t(r),t(r),this}};t(c.run(0)===c&&c.run(1)===c);function a(n){t(`undefined`)}a(1),a(0);function s(n){
 /*! kept */
-var r=!n;t(`undefined`)}s(1),s(0);function l(){!function(){t(`called`)}()?t(`right`):t(`wrong`)}l();l();t(c===c),console.log(n.join(`|`));
+var r=!n;t(`undefined`)}s(1),s(0);function l(){void t(`called`)?t(`wrong`):t(`right`)}l();l();t(c===c),console.log(n.join(`|`));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"ecma":2020},"ecma":2020,"mangle":true}: code
@@ -710,7 +710,7 @@ var r=!n;t(`undefined`)}s(1),s(0);function l(){!function(){t(`called`)}()?t(`rig
 ```
 var log=[];function note(n){return log.push(n),n}function returns(n,t){return(n?1:t)+1}note(returns(1,5)),note(returns(0,5));function either(n,t){return n||!t+1}note(either(0,1)),note(either(0,0));function passed(n){return note(`passed`),n?3:2}note(passed(1));function own(n){return(t=>n?t:note(t))(note(`local`))}note(own(1)),note(function(){return typeof this>`u`?1:arguments.length+2}(1,2)),note(typeof function n(t){return t?n:1}(1));function runs(n){n?(note(`zero`),note(`one`),note(`two`)):note(`none`)}runs(1),runs(0);function counts(){note(`before`);var n=1;keep(function(){return n++}),note(`counted`),note(`after`)}var kept=[];function keep(n){kept.push(n)}counts();counts();note([kept[0](),kept[0](),kept[1]()].join());function attempt(n){try{n(),note(`none`)}catch(n){note(n.name)}}attempt(function(){}),attempt(function(){`x`in 1});{note(`after a class`)}var target={run:function(n){if(!n)return this;note(`on`);var t=note(`item`);return note(t),note(t),this}};note(target.run(0)===target&&target.run(1)===target);function folded(n){note(`undefined`)}folded(1),folded(0);function commented(n){
 /*! kept */
-var t=!n;note(`undefined`)}commented(1),commented(0);function opens(){!function(){note(`called`)}()?note(`right`):note(`wrong`)}opens();opens();note(target===target),console.log(log.join(`|`));
+var t=!n;note(`undefined`)}commented(1),commented(0);function opens(){void note(`called`)?note(`wrong`):note(`right`)}opens();opens();note(target===target),console.log(log.join(`|`));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"ecma":5},"ecma":5,"mangle":true}: code
@@ -718,7 +718,7 @@ var t=!n;note(`undefined`)}commented(1),commented(0);function opens(){!function(
 ```
 var log=[];function note(n){return log.push(n),n}function returns(n,t){return(n?1:t)+1}note(returns(1,5)),note(returns(0,5));function either(n,t){return n||!t+1}note(either(0,1)),note(either(0,0));function passed(n){return note("passed"),n?3:2}note(passed(1));function own(n){return function(){var t=note("local");return n?t:note(t)}()}note(own(1)),note(function(){return typeof this>"u"?1:arguments.length+2}(1,2)),note(typeof function n(t){return t?n:1}(1));function runs(n){n?(note("zero"),note("one"),note("two")):note("none")}runs(1),runs(0);function counts(){note("before");var n=1;keep(function(){return n++}),note("counted"),note("after")}var kept=[];function keep(n){kept.push(n)}counts();counts();note([kept[0](),kept[0](),kept[1]()].join());function attempt(n){try{n(),note("none")}catch(n){note(n.name)}}attempt(function(){}),attempt(function(){"x"in 1});{note("after a class")}var target={run:function(n){if(!n)return this;note("on");var t=note("item");return note(t),note(t),this}};note(target.run(0)===target&&target.run(1)===target);function folded(n){note("undefined")}folded(1),folded(0);function commented(n){
 /*! kept */
-var t=!n;note("undefined")}commented(1),commented(0);function opens(){!function(){note("called")}()?note("right"):note("wrong")}opens();opens();note(target===target),console.log(log.join("|"));
+var t=!n;note("undefined")}commented(1),commented(0);function opens(){void note("called")?note("wrong"):note("right")}opens();opens();note(target===target),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"copy"}: code

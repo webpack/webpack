@@ -117,7 +117,7 @@ const events=[];function record(value){events.push(value)}const{value=class{stat
 ## prints {"mode":"minify","compress":{"defaults":true,"unused":true,"pure_getters":true,"passes":10},"mangle":false}: code
 
 ```
-const events=[];function record(value){events.push(value)}const{value=class{static field=function(){record(!0)}()}}={};try{let{value=class{static field=missing=1}}={}}catch{record("strict-assignment-throws")}console.log(events.join(","));
+const events=[];function record(value){events.push(value)}const{value=class{static field=void record(!0)}}={};try{let{value=class{static field=missing=1}}={}}catch{record("strict-assignment-throws")}console.log(events.join(","));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -150,5 +150,5 @@ console.log(events.join(","));
 ## prints {"mode":"minify","compress":{"defaults":true,"unused":true,"pure_getters":true,"passes":10},"mangle":false,"module":false}: code
 
 ```
-const events=[];function record(value){events.push(value)}const{value=class{static field=function(){record(!0)}()}}={};try{let{value=class{static field=missing=1}}={}}catch{record("strict-assignment-throws")}console.log(events.join(","));
+const events=[];function record(value){events.push(value)}const{value=class{static field=void record(!0)}}={};try{let{value=class{static field=missing=1}}={}}catch{record("strict-assignment-throws")}console.log(events.join(","));
 ```

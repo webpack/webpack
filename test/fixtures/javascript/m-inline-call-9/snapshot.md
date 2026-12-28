@@ -80,7 +80,7 @@ var result=[];var named=function foo(){result.push(foo)};[0,1].map(()=>named());
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var result=[],named=function foo(){result.push(foo)};[0,1].map(()=>named()),[0,1].map(()=>function(){result.push(1)}());
+var result=[],named=function foo(){result.push(foo)};[0,1].map(()=>named()),[0,1].map(()=>void result.push(1));
 ```
 
 ## prints {"mode":"copy"}: code
