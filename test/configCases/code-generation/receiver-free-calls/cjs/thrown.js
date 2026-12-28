@@ -15,3 +15,13 @@ function cjsThrownReading() {
 	return this === undefined ? "bare" : "receiver";
 }
 exports.cjsThrownReading = cjsThrownReading;
+
+// Written after the nested walk threw, in the outer module's scope.
+function cjsThrownLater() {
+	return "first";
+}
+void "nested throw";
+cjsThrownLater = function () {
+	return this === undefined ? "bare" : "receiver";
+};
+exports.cjsThrownLater = cjsThrownLater;

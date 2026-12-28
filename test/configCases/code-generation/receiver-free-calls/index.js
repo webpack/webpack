@@ -31,12 +31,12 @@ it("should keep the wrapper where the export may read its receiver", () => {
 });
 
 it("should call a function declaration nothing writes without the wrapper", () => {
-	expect(declarationCalls()).toEqual([6, 1, 5, 7, "bare"]);
+	expect(declarationCalls()).toEqual([6, 1, 5, 7, 9, "bare"]);
 	for (const name of ["declared", "reexported"]) {
 		expect(source()).not.toMatch(wrapped(name));
 	}
 	// one written later, or in a module calling eval(), keeps it
-	for (const name of ["rewritten", "evaluated"]) {
+	for (const name of ["rewritten", "evaluated", "escapedEvaluated"]) {
 		expect(source()).toMatch(wrapped(name));
 	}
 });
@@ -78,6 +78,7 @@ it("should call a CommonJS export ignoring its receiver without the wrapper", ()
 
 it("should keep the wrapper on a CommonJS export that may read its receiver", () => {
 	expect(commonJsReceiverCalls()).toEqual([
+		"bare",
 		"bare",
 		"bare",
 		"bare",
