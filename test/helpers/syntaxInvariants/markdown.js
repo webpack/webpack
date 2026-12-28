@@ -342,7 +342,6 @@ const LIFECYCLE = {
 		};
 	},
 	direct: {
-		always: true,
 		enums: parser,
 		parse: (input) => parser.parseMarkdown(input),
 		take: parser.takeParsedTree,

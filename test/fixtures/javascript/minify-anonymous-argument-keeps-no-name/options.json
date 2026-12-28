@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "compress": { "keep_fnames": true, "keep_classnames": true, "toplevel": true }, "keep_fnames": true, "keep_classnames": true, "mangle": false, "behavior": true },
+	{ "mode": "minify", "compress": { "keep_fnames": true, "keep_classnames": true, "toplevel": true }, "keep_fnames": true, "keep_classnames": true, "mangle": true, "behavior": true }
+]
