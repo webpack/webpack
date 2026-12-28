@@ -2390,7 +2390,7 @@ const compile = async (
 				if (isOwned(element) || isText(element) || boxed) {
 					const slot = module.call(
 						`${ARRAYS_PREFIX}arraySlot`,
-						[array(), index()],
+						[array(), index(), module.i32.const(slotOf(element))],
 						binaryen.i32
 					);
 					code.push(
@@ -6857,7 +6857,7 @@ const compile = async (
 														listed,
 														module.call(
 															`${ARRAYS_PREFIX}arrayPush`,
-															[get(array)],
+															[get(array), module.i32.const(slotOf(listed))],
 															binaryen.i32
 														),
 														absentValue(listed)
@@ -6868,7 +6868,11 @@ const compile = async (
 										),
 										module.call(
 											`${ARRAYS_PREFIX}arraySlotForWrite`,
-											[get(array), get(index)],
+											[
+												get(array),
+												get(index),
+												module.i32.const(slotOf(listed))
+											],
 											binaryen.i32
 										)
 									],
@@ -6881,7 +6885,11 @@ const compile = async (
 							// A write at the length appends, as JavaScript's does.
 							address: module.call(
 								`${ARRAYS_PREFIX}${writes ? "arraySlotForWrite" : "arraySlot"}`,
-								[holder(), valueAs(site.field(0, Field.property, node), "i32")],
+								[
+									holder(),
+									valueAs(site.field(0, Field.property, node), "i32"),
+									module.i32.const(slotOf(listed))
+								],
 								binaryen.i32
 							),
 							element: listed
@@ -7066,7 +7074,11 @@ const compile = async (
 											element,
 											module.call(
 												`${ARRAYS_PREFIX}arraySlot`,
-												[get(array), get(index)],
+												[
+													get(array),
+													get(index),
+													module.i32.const(slotOf(element))
+												],
 												binaryen.i32
 											)
 										),
@@ -8143,6 +8155,11 @@ const compile = async (
 								expression: module.i32.store(0, 4, arg(0), arg(1)),
 								type: "void"
 							};
+						case "copyBytes":
+							return {
+								expression: module.memory.copy(arg(0), arg(1), arg(2)),
+								type: "void"
+							};
 						case "f64FromBits":
 							return {
 								expression: module.f64.reinterpret(valueAs(args[0], "i64")),
@@ -9071,7 +9088,11 @@ const compile = async (
 						if (property === "pop" && count === 0) {
 							const popped = loadAt(
 								listed,
-								module.call(`${ARRAYS_PREFIX}arrayPop`, [get()], binaryen.i32)
+								module.call(
+									`${ARRAYS_PREFIX}arrayPop`,
+									[get(), module.i32.const(slotOf(listed))],
+									binaryen.i32
+								)
 							);
 							// The item moves out: a string comes with its reference, an owner
 							// whole; an empty array of owners gives none, the null pointer.
@@ -9557,7 +9578,7 @@ const compile = async (
 												"string",
 												module.call(
 													`${ARRAYS_PREFIX}arrayPush`,
-													[get()],
+													[get(), module.i32.const(slotOf("string"))],
 													binaryen.i32
 												),
 												module.i32.const(
@@ -12127,7 +12148,11 @@ const compile = async (
 						module.local.set(value, ownedItem(item, element)),
 						storeAt(
 							element,
-							module.call(`${ARRAYS_PREFIX}arrayPush`, [array], binaryen.i32),
+							module.call(
+								`${ARRAYS_PREFIX}arrayPush`,
+								[array, module.i32.const(slotOf(element))],
+								binaryen.i32
+							),
 							module.local.get(value, wasm)
 						)
 					]);
@@ -12333,7 +12358,7 @@ const compile = async (
 						);
 					const popped = module.call(
 						`${ARRAYS_PREFIX}arrayPop`,
-						[get(array)],
+						[get(array), module.i32.const(slotOf(listed))],
 						binaryen.i32
 					);
 					const label = `#truncate${site.start(target)}`;
@@ -12352,7 +12377,7 @@ const compile = async (
 													listed,
 													module.call(
 														`${ARRAYS_PREFIX}arrayPush`,
-														[get(array)],
+														[get(array), module.i32.const(slotOf(listed))],
 														binaryen.i32
 													),
 													optionalBase(listed) !== null
@@ -12504,7 +12529,7 @@ const compile = async (
 						typed === undefined
 							? module.call(
 									`${ARRAYS_PREFIX}arraySlot`,
-									[get(array), get(index)],
+									[get(array), get(index), module.i32.const(slotOf(element))],
 									binaryen.i32
 								)
 							: module.i32.add(
@@ -12723,7 +12748,11 @@ const compile = async (
 										listed,
 										module.call(
 											`${ARRAYS_PREFIX}arraySlot`,
-											[get(array), get(index)],
+											[
+												get(array),
+												get(index),
+												module.i32.const(slotOf(listed))
+											],
 											binaryen.i32
 										)
 									)
@@ -12790,7 +12819,7 @@ const compile = async (
 								"string",
 								module.call(
 									`${ARRAYS_PREFIX}arrayPush`,
-									[get(array)],
+									[get(array), module.i32.const(slotOf("string"))],
 									binaryen.i32
 								),
 								get(piece)
@@ -12891,7 +12920,7 @@ const compile = async (
 										element,
 										module.call(
 											`${ARRAYS_PREFIX}arraySlot`,
-											[get(), at()],
+											[get(), at(), module.i32.const(slotOf(element))],
 											binaryen.i32
 										)
 									)
@@ -12912,7 +12941,11 @@ const compile = async (
 								: []),
 							storeAt(
 								element,
-								module.call(`${ARRAYS_PREFIX}arrayPush`, [array], binaryen.i32),
+								module.call(
+									`${ARRAYS_PREFIX}arrayPush`,
+									[array, module.i32.const(slotOf(element))],
+									binaryen.i32
+								),
 								module.local.get(held, wasm)
 							)
 						]);
@@ -13072,7 +13105,7 @@ const compile = async (
 													element,
 													module.call(
 														`${ARRAYS_PREFIX}arrayPush`,
-														[get(array)],
+														[get(array), module.i32.const(slotOf(element))],
 														binaryen.i32
 													),
 													absentValue(element)
@@ -13452,7 +13485,8 @@ const compile = async (
 										`${ARRAYS_PREFIX}arraySlot`,
 										[
 											module.local.get(holder, binaryen.i32),
-											module.i32.const(Number(key))
+											module.i32.const(Number(key)),
+											module.i32.const(slotOf(bound))
 										],
 										binaryen.i32
 									)
@@ -13856,7 +13890,11 @@ const compile = async (
 								copied,
 								module.call(
 									`${ARRAYS_PREFIX}arraySlot`,
-									[module.local.get(array, binaryen.i32), at()],
+									[
+										module.local.get(array, binaryen.i32),
+										at(),
+										module.i32.const(slotOf(copied))
+									],
 									binaryen.i32
 								)
 							);
@@ -14661,7 +14699,7 @@ const compile = async (
 									4,
 									module.call(
 										`${ARRAYS_PREFIX}arraySlot`,
-										[items(), at()],
+										[items(), at(), module.i32.const(4)],
 										binaryen.i32
 									)
 								)
@@ -14693,7 +14731,7 @@ const compile = async (
 								listed,
 								module.call(
 									`${ARRAYS_PREFIX}arraySlot`,
-									[items(), at()],
+									[items(), at(), module.i32.const(slotOf(listed))],
 									binaryen.i32
 								)
 							),
@@ -15749,7 +15787,7 @@ const compile = async (
 					const slot = (/** @type {ExpressionRef} */ at) =>
 						module.call(
 							`${ARRAYS_PREFIX}arraySlot`,
-							[get(items), at],
+							[get(items), at, module.i32.const(slotOf(listed))],
 							binaryen.i32
 						);
 					const length = () =>
@@ -15885,7 +15923,7 @@ const compile = async (
 								element,
 								module.call(
 									`${ARRAYS_PREFIX}arrayPush`,
-									[get(made)],
+									[get(made), module.i32.const(slotOf(element))],
 									binaryen.i32
 								),
 								module.local.get(value, wasm)
@@ -18457,6 +18495,7 @@ const compile = async (
 		const shrinkLevel = binaryen.getShrinkLevel();
 		const alwaysInline = binaryen.getAlwaysInlineMaxSize();
 		const flexibleInline = binaryen.getFlexibleInlineMaxSize();
+		const lowMemoryUnused = binaryen.getLowMemoryUnused();
 		binaryen.setOptimizeLevel(3);
 		binaryen.setShrinkLevel(0);
 		// Inlines string and array helpers too, which V8 leaves as calls: up to 8% faster
@@ -18468,12 +18507,21 @@ const compile = async (
 		if (options.sourceMap) binaryen.setDebugInfo(true);
 		try {
 			module.optimize();
+			// Folds a field's offset into its load or store, as no pointer is near 2^32
+			// to wrap round. Once, at the end: throughout, compiling takes 1.6 times as long.
+			binaryen.setLowMemoryUnused(true);
+			module.runPasses([
+				"optimize-added-constants",
+				"optimize-instructions",
+				"vacuum"
+			]);
 		} finally {
 			binaryen.setDebugInfo(debugInfo);
 			binaryen.setOptimizeLevel(optimizeLevel);
 			binaryen.setShrinkLevel(shrinkLevel);
 			binaryen.setAlwaysInlineMaxSize(alwaysInline);
 			binaryen.setFlexibleInlineMaxSize(flexibleInline);
+			binaryen.setLowMemoryUnused(lowMemoryUnused);
 		}
 		/** @type {string[]} */
 		const functions = [];

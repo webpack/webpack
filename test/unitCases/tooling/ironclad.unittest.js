@@ -3116,6 +3116,32 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	}, 240000);
 
+	it("matches Node.js on strings copied, compared and hashed by the word and arrays moved whole", async () => {
+		const text = "The quick brown fox jumps over the lazy dog, then the end.";
+		const [prefix] = text.split(",");
+		expect(
+			await differences("word-copies", [
+				...callsOf("sliced", [
+					[text, "\u0100"],
+					["\u00e9\u00ff ab", "\u0100"]
+				]),
+				...callsOf("changed", [
+					[prefix, "#"],
+					[prefix, "\u0100"]
+				]),
+				...callsOf("keyed", [[text, "\u0100"]]),
+				...callsOf("moved", [
+					[0, 0, 0],
+					[9, 0, 0],
+					[9, 4, 1],
+					[9, 4, 2],
+					[40, 3, 30],
+					[9, 9, 1]
+				])
+			])
+		).toEqual([]);
+	}, 240000);
+
 	it("matches Node.js on the Markdown parser compiled whole", async () => {
 		const documents = [
 			"",
@@ -5713,6 +5739,9 @@ describe("ironclad/heap", () => {
 		expect(memory.load8(1)).toBe(0xff);
 		memory.store32(4, -2);
 		expect(memory.load32(4)).toBe(-2);
+		// The ranges overlap, as a splice's do.
+		memory.copyBytes(6, 4, 4);
+		expect(memory.load32(6)).toBe(-2);
 		const pages = memory.memoryPages();
 		expect(memory.growMemory(1)).toBe(pages);
 		expect(memory.growMemory(memory.MAXIMUM_PAGES)).toBe(-1);
@@ -6447,15 +6476,16 @@ describe("ironclad/arrays", () => {
 	it("runs on Node.js: grows by doubling, checks bounds, pops, and frees its blocks", () => {
 		const live = heap.liveBlocks();
 		const list = arrays.arrayNew(4);
-		for (let i = 0; i < 10; i++) memory.store32(arrays.arrayPush(list), i * i);
+		for (let i = 0; i < 10; i++)
+			memory.store32(arrays.arrayPush(list, 4), i * i);
 		expect(arrays.arrayLength(list)).toBe(10);
-		expect(memory.load32(arrays.arraySlot(list, 7))).toBe(49);
-		expect(() => arrays.arraySlot(list, 10)).toThrow("unreachable");
-		expect(() => arrays.arraySlot(list, -1)).toThrow("unreachable");
-		expect(memory.load32(arrays.arrayPop(list))).toBe(81);
+		expect(memory.load32(arrays.arraySlot(list, 7, 4))).toBe(49);
+		expect(() => arrays.arraySlot(list, 10, 4)).toThrow("unreachable");
+		expect(() => arrays.arraySlot(list, -1, 4)).toThrow("unreachable");
+		expect(memory.load32(arrays.arrayPop(list, 4))).toBe(81);
 		expect(arrays.arrayLength(list)).toBe(9);
 		const empty = arrays.arrayNew(8);
-		expect(() => arrays.arrayPop(empty)).toThrow("unreachable");
+		expect(() => arrays.arrayPop(empty, 8)).toThrow("unreachable");
 		arrays.arrayFree(list);
 		arrays.arrayFree(empty);
 		arrays.arrayFree(0);
@@ -6483,7 +6513,7 @@ describe("ironclad/arrays", () => {
 				const list = arrays.arrayNew(slot);
 				const expected = [10, 11, 12, 13, 14, 15];
 				for (const item of expected) {
-					memory.store32(arrays.arrayPush(list), item);
+					memory.store32(arrays.arrayPush(list, slot), item);
 				}
 				expected.splice(start, count, ...added);
 				const opened = arrays.arraySplice(list, start, count, added.length);
@@ -6493,7 +6523,7 @@ describe("ironclad/arrays", () => {
 				/** @type {number[]} */
 				const actual = [];
 				for (let i = 0; i < arrays.arrayLength(list); i++) {
-					actual.push(memory.load32(arrays.arraySlot(list, i)));
+					actual.push(memory.load32(arrays.arraySlot(list, i, slot)));
 				}
 				expect(actual).toEqual(expected);
 				arrays.arrayFree(list);
@@ -6513,7 +6543,7 @@ describe("ironclad/arrays", () => {
 			}));
 			const isolated = require("../../../tooling/ironclad/arrays");
 			const list = isolated.arrayNew(4);
-			expect(() => isolated.arrayPush(list)).toThrow("unreachable");
+			expect(() => isolated.arrayPush(list, 4)).toThrow("unreachable");
 		});
 		jest.unmock("../../../tooling/ironclad/heap");
 	});
@@ -7254,8 +7284,8 @@ describe("ironclad/runtime linking", () => {
 		expect(await run()).toBe(97);
 		const readFileSync = fs.readFileSync;
 		const changed = readFileSync(STRINGS, "utf8").replace(
-			"	return unitAt(text, index);\n",
-			"	return unitAt(text, index) + 1;\n"
+			"	if (index >>> 0 < length >>> 0) return unitAt(text, index);\n",
+			"	if (index >>> 0 < length >>> 0) return unitAt(text, index) + 1;\n"
 		);
 		jest
 			.spyOn(fs, "readFileSync")

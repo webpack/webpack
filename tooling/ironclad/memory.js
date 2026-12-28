@@ -81,6 +81,17 @@ const find16 = (address, count, unit) => {
 };
 
 /**
+ * Copies bytes, right even where the two ranges overlap: `memory.copy`.
+ * @param {i32} to where they go
+ * @param {i32} from where they are
+ * @param {i32} count how many
+ * @returns {void}
+ */
+const copyBytes = (to, from, count) => {
+	new Uint8Array(memory.buffer).copyWithin(to, from, from + count);
+};
+
+/**
  * @returns {i32} how many 64 KiB pages the memory has
  */
 const memoryPages = () => memory.buffer.byteLength >> 16;
@@ -130,6 +141,7 @@ const trap = () => {
 
 module.exports = {
 	MAXIMUM_PAGES,
+	copyBytes,
 	f64Bits,
 	f64FromBits,
 	find16,

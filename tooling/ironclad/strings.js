@@ -21,6 +21,7 @@ const {
 	release
 } = require("./heap");
 const {
+	copyBytes,
 	find16,
 	find8,
 	load16,
@@ -44,6 +45,8 @@ const TO_END = 2147483647;
 // A slice longer than this comes from the heap's region. Shorter ones are
 // left out: a program may cache them, and one cached block keeps its chunk.
 const REGION_SLICE = 12;
+// Up to this many bytes, `copyUnits` copies words itself.
+const LONG_COPY = 48;
 
 /**
  * @param {i32} length how many characters
@@ -165,9 +168,10 @@ function unitAt(text, index) {
  */
 function stringCharCodeAt(text, index) {
 	const length = load32(text + LENGTH);
-	if (index === length) return 0;
-	if (index >>> 0 >= length >>> 0) trap();
-	return unitAt(text, index);
+	// In range first: one compare for nearly every read.
+	if (index >>> 0 < length >>> 0) return unitAt(text, index);
+	if (index !== length) trap();
+	return 0;
 }
 
 /**
@@ -179,10 +183,27 @@ function stringEquals(first, second) {
 	if (first === second) return true;
 	const length = load32(first + LENGTH);
 	if (length !== load32(second + LENGTH)) return false;
-	for (let i = 0; i < length; i++) {
-		if (unitAt(first, i) !== unitAt(second, i)) return false;
+	const width = load32(first + WIDTH);
+	if (width !== load32(second + WIDTH)) {
+		for (let i = 0; i < length; i++) {
+			if (unitAt(first, i) !== unitAt(second, i)) return false;
+		}
+		return true;
 	}
-	return true;
+	const count = length * width;
+	const left = first + CHARACTERS;
+	const right = second + CHARACTERS;
+	if (count < 4) {
+		for (let i = 0; i < count; i++) {
+			if (load8(left + i) !== load8(right + i)) return false;
+		}
+		return true;
+	}
+	// The last word overlaps the one before it.
+	for (let i = 0; i < count - 4; i += 4) {
+		if (load32(left + i) !== load32(right + i)) return false;
+	}
+	return load32(left + count - 4) === load32(right + count - 4);
 }
 
 /**
@@ -217,17 +238,30 @@ function stringPointLength(text, index) {
 }
 
 /**
- * FNV-1a over the UTF-16 units, so equal strings hash alike whatever their width.
+ * Four units at a time, so equal strings hash alike whatever their width.
  * @param {i32} text a string
  * @returns {i32} its hash
  */
 function stringHash(text) {
 	const length = load32(text + LENGTH);
-	let hash = -2128831035;
-	for (let i = 0; i < length; i++) {
-		hash = Math.imul(hash ^ unitAt(text, i), 16777619);
+	const narrow = load32(text + WIDTH) === 1;
+	let hash = length;
+	let i = 0;
+	for (; i + 4 <= length; i += 4) {
+		const word = narrow
+			? load32(text + CHARACTERS + i)
+			: unitAt(text, i) ^
+				(unitAt(text, i + 1) << 8) ^
+				(unitAt(text, i + 2) << 16) ^
+				(unitAt(text, i + 3) << 24);
+		hash = Math.imul(hash ^ word, -1640531535);
+		// The high bits, which every unit reaches, into the low ones a bucket uses.
+		hash ^= hash >>> 15;
 	}
-	return hash;
+	let rest = 0;
+	for (; i < length; i++) rest = (rest << 8) ^ unitAt(text, i);
+	hash = Math.imul(hash ^ rest, -1640531535);
+	return hash ^ (hash >>> 15);
 }
 
 /**
@@ -239,14 +273,28 @@ function stringHash(text) {
  * @returns {void}
  */
 function copyUnits(from, start, count, to, at) {
-	const narrow = load32(to + WIDTH) === 1;
-	for (let i = 0; i < count; i++) {
-		const unit = unitAt(from, start + i);
-		if (narrow) {
-			store8(to + CHARACTERS + at + i, unit);
-		} else {
-			store16(to + CHARACTERS + (at + i) * 2, unit);
+	const width = load32(to + WIDTH);
+	if (width !== load32(from + WIDTH)) {
+		// Only a wider string takes in one of another width.
+		for (let i = 0; i < count; i++) {
+			store16(to + CHARACTERS + (at + i) * 2, unitAt(from, start + i));
 		}
+		return;
+	}
+	const bytes = count * width;
+	const source = from + CHARACTERS + start * width;
+	const target = to + CHARACTERS + at * width;
+	// A short run costs less than calling the engine's copy.
+	if (bytes > LONG_COPY) {
+		copyBytes(target, source, bytes);
+	} else if (bytes < 4) {
+		for (let i = 0; i < bytes; i++) store8(target + i, load8(source + i));
+	} else {
+		for (let i = 0; i < bytes - 4; i += 4) {
+			store32(target + i, load32(source + i));
+		}
+		// The last word overlaps the one before it.
+		store32(target + bytes - 4, load32(source + bytes - 4));
 	}
 }
 
@@ -587,8 +635,10 @@ function stringRepeat(text, count) {
  */
 function stringScanClass(text, from, bits0, bits1, bits2, bits3, beyond, stop) {
 	const length = load32(text + LENGTH);
+	const narrow = load32(text + WIDTH) === 1;
+	const units = text + CHARACTERS;
 	for (let i = from; i < length; i++) {
-		const unit = unitAt(text, i);
+		const unit = narrow ? load8(units + i) : load16(units + i * 2);
 		let member = beyond;
 		if (unit < 128) {
 			const word =

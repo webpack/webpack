@@ -14,7 +14,7 @@
 /** @import { i32 } from "./numbers.d.ts" */
 
 const { allocate, release } = require("./heap");
-const { load32, store32, trap } = require("./memory");
+const { copyBytes, load32, store32, trap } = require("./memory");
 
 // The header's fields, by offset.
 const LENGTH = 0;
@@ -53,11 +53,13 @@ function arrayLength(array) {
 /**
  * @param {i32} array an array
  * @param {i32} index a position
+ * @param {i32} slot bytes per item, 4 or 8, a constant the compiler folds
  * @returns {i32} the address of the item there; out of range stops the program
  */
-function arraySlot(array, index) {
-	if (index < 0 || index >= load32(array + LENGTH)) trap();
-	return load32(array + DATA) + index * load32(array + SLOT);
+function arraySlot(array, index, slot) {
+	// Unsigned, a negative index is past any length: one compare for both ends.
+	if (index >>> 0 >= load32(array + LENGTH) >>> 0) trap();
+	return load32(array + DATA) + index * slot;
 }
 
 /**
@@ -76,11 +78,10 @@ function reserve(array, needed) {
 	const data = allocate(grown * slot);
 	if (data === 0) trap();
 	const old = load32(array + DATA);
-	const length = load32(array + LENGTH);
-	for (let offset = 0; offset < length * slot; offset += 4) {
-		store32(data + offset, load32(old + offset));
+	if (old !== 0) {
+		copyBytes(data, old, load32(array + LENGTH) * slot);
+		release(old);
 	}
-	if (old !== 0) release(old);
 	store32(array + DATA, data);
 	store32(array + CAPACITY, grown | (word & LENT));
 }
@@ -88,38 +89,41 @@ function reserve(array, needed) {
 /**
  * Makes room for one more item at the end, doubling the data block when full.
  * @param {i32} array an array
+ * @param {i32} slot bytes per item, 4 or 8
  * @returns {i32} the address of the new last item, for the caller to write
  */
-function arrayPush(array) {
+function arrayPush(array, slot) {
 	const length = load32(array + LENGTH);
 	reserve(array, length + 1);
 	store32(array + LENGTH, length + 1);
-	return load32(array + DATA) + length * load32(array + SLOT);
+	return load32(array + DATA) + length * slot;
 }
 
 /**
  * @param {i32} array an array
  * @param {i32} index a position, at most its length
+ * @param {i32} slot bytes per item, 4 or 8
  * @returns {i32} the address of the item there, a new last one at its length, zeroed for the write to let go; past it stops the program
  */
-function arraySlotForWrite(array, index) {
-	if (index !== load32(array + LENGTH)) return arraySlot(array, index);
-	const slot = arrayPush(array);
-	store32(slot, 0);
-	if (load32(array + SLOT) === 8) store32(slot + 4, 0);
-	return slot;
+function arraySlotForWrite(array, index, slot) {
+	if (index !== load32(array + LENGTH)) return arraySlot(array, index, slot);
+	const address = arrayPush(array, slot);
+	store32(address, 0);
+	if (slot === 8) store32(address + 4, 0);
+	return address;
 }
 
 /**
  * Takes the last item off; the caller reads it from the address before the next push.
  * @param {i32} array an array
+ * @param {i32} slot bytes per item, 4 or 8
  * @returns {i32} where the item was; an empty array stops the program
  */
-function arrayPop(array) {
+function arrayPop(array, slot) {
 	const length = load32(array + LENGTH);
 	if (length === 0) trap();
 	store32(array + LENGTH, length - 1);
-	return load32(array + DATA) + (length - 1) * load32(array + SLOT);
+	return load32(array + DATA) + (length - 1) * slot;
 }
 
 /**
@@ -141,19 +145,11 @@ function arraySplice(array, start, count, added) {
 	reserve(array, length - removed + added);
 	const slot = load32(array + SLOT);
 	const data = load32(array + DATA);
-	// The items after move by `added - removed` slots, from the far end when up.
+	// The items after move by `added - removed` slots.
 	const tail = (length - from - removed) * slot;
 	const source = data + (from + removed) * slot;
 	const target = data + (from + added) * slot;
-	if (target < source) {
-		for (let offset = 0; offset < tail; offset += 4) {
-			store32(target + offset, load32(source + offset));
-		}
-	} else {
-		for (let offset = tail - 4; offset >= 0; offset -= 4) {
-			store32(target + offset, load32(source + offset));
-		}
-	}
+	if (tail !== 0 && target !== source) copyBytes(target, source, tail);
 	store32(array + LENGTH, length - removed + added);
 	return data + from * slot;
 }
@@ -178,11 +174,11 @@ function arraySlice(array, start, end) {
 	const copy = arrayNew(slot);
 	if (to <= from) return copy;
 	reserve(copy, to - from);
-	const source = load32(array + DATA) + from * slot;
-	const target = load32(copy + DATA);
-	for (let offset = 0; offset < (to - from) * slot; offset += 4) {
-		store32(target + offset, load32(source + offset));
-	}
+	copyBytes(
+		load32(copy + DATA),
+		load32(array + DATA) + from * slot,
+		(to - from) * slot
+	);
 	store32(copy + LENGTH, to - from);
 	return copy;
 }

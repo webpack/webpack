@@ -182,7 +182,9 @@ const loadJsParser = async (compiled) => {
 	const lazyValues = (count) => {
 		const parse = parses;
 		/** @type {TreeValue[]} */
-		const values = Array.from({ length: count });
+		const values = [];
+		// Holes until read: filling them took a tenth of a large parse.
+		values.length = count;
 		const read = new Uint8Array(count);
 		/**
 		 * @param {string | symbol} key a property
@@ -228,12 +230,19 @@ const loadJsParser = async (compiled) => {
 	const builtLiterals = (tree, input) => {
 		const literal = javascript.NodeType.Literal;
 		const slot = tree._valueSlots[literal];
+		const types = tree._types.subarray(0, tree._nodeCount + 1);
+		const bases = tree._bases;
+		const slots = tree._slots;
+		const starts = tree._starts;
 		// Ids run from `1`, `0` standing for no node.
-		for (let node = 1; node <= tree._nodeCount; node++) {
-			if (tree._types[node] !== literal) continue;
-			const value = tree._slots[tree._bases[node] + slot];
+		for (
+			let node = types.indexOf(literal, 1);
+			node !== -1;
+			node = types.indexOf(literal, node + 1)
+		) {
+			const value = slots[bases[node] + slot];
 			if (value === 0) continue;
-			const start = tree._starts[node];
+			const start = starts[node];
 			const end = tree._ends[node];
 			const first = input.charCodeAt(start);
 			// A BigInt literal holds its digits there, a `bigint` on Node.js.
