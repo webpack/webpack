@@ -23698,7 +23698,11 @@ declare interface LoadScriptCompilationHooks {
 	createScript: SyncWaterfallHook<[string, Chunk], string>;
 }
 declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
-	constructor(withCreateScriptUrl?: boolean, withFetchPriority?: boolean);
+	constructor(
+		withCreateScriptUrl?: boolean,
+		withFetchPriority?: boolean,
+		loader?: "import-scripts" | "script" | "unavailable"
+	);
 
 	/**
 	 * The answer a runtime module gives when it installs no chunk handler at all
