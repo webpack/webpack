@@ -40,7 +40,6 @@ const { thrownText } = require("./relations");
  * @property {(input: string, options?: { parseError: () => void }) => number} parse parses it, answering its root and calling `parseError` for each error it reports
  * @property {() => KeptTree | null} take takes the last parse's tree out
  * @property {(tree: KeptTree) => void} read lends a taken tree back
- * @property {boolean=} always true where a take with no parse to hand out answers an empty tree, not null
  */
 
 /**
@@ -578,7 +577,7 @@ const lifecycleRelation = (
 	}
 	// A tree's text indents by depth, so a large deep one passes the longest string.
 	if (direct !== undefined && source.length <= INVARIANT_BUDGET) {
-		const { enums, parse, take, read, always = false } = direct;
+		const { enums, parse, take, read } = direct;
 		/**
 		 * @param {string} what what broke
 		 * @param {string} detail how
@@ -599,7 +598,7 @@ const lifecycleRelation = (
 			const root = parse(input);
 			const text = syntaxTreeText(enums, [root]);
 			const tree = /** @type {KeptTree} */ (take());
-			if (!always && take() !== null) report("a tree is taken twice", input);
+			if (take() !== null) report("a tree is taken twice", input);
 			return {
 				tree,
 				same: (when) => {
@@ -625,7 +624,7 @@ const lifecycleRelation = (
 		// A run writes over the tree of the parse before it, which is then gone.
 		parse(probe);
 		run(probe, {});
-		if (!always && take() !== null) report("a run's tree is taken", "");
+		if (take() !== null) report("a run's tree is taken", "");
 		first.same("after a run");
 		second.same("after another was lent");
 		first.same("lent again");

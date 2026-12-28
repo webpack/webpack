@@ -1,0 +1,14 @@
+/* each `random()` picks its own value, so two alike are not one */
+.sides { margin: random(1px, 2px) random(1px, 2px); }
+.nested { padding: calc(random(1px, 2px) * 2) calc(random(1px, 2px) * 2); }
+.color { border-color: rgb(random(1, 255) 0 0) rgb(random(1, 255) 0 0); }
+.radius { border-radius: random(1px, 2px) / random(1px, 2px); }
+.shape { clip-path: inset(random(1px, 2px) random(1px, 2px)); }
+.upper { inset: RANDOM(1px, 2px) Random(1px, 2px); }
+.longhands {
+	padding-top: random(1px, 2px);
+	padding-right: random(1px, 2px);
+	padding-bottom: random(1px, 2px);
+	padding-left: random(1px, 2px);
+}
+.fixed { margin: max(1px, 2vw) max(1px, 2vw); }

@@ -46359,7 +46359,7 @@ declare namespace exports {
 				export let referenceTypeOf: (
 					n: number
 				) => "collapsed" | "full" | "shortcut";
-				export let takeParsedTree: () => MarkdownSyntaxTree;
+				export let takeParsedTree: () => null | MarkdownSyntaxTree;
 				export let tokenize: (
 					input: string,
 					pos?: number,
