@@ -5226,3 +5226,51 @@ describe("completed singleton method callees", () => {
 		});
 	});
 });
+
+describe("completed original numeric method callees", () => {
+	const checks = () =>
+		require("../fixtures/javascript/minify-escaping-single-method/numeric-checks.cjs");
+
+	it("consumes the original methods under both name modes and independent module hints", () => {
+		const source = js("minify-escaping-single-method");
+		for (const module of [false, true]) {
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					module,
+					compress: {},
+					mangle
+				};
+				const first = minify(source, options);
+				expect(first).toBe("console.log(3,2),console.log(3);");
+				expect(minify(first, { ...options, mangle: false })).toBe(first);
+				expect(
+					minify(first, { ...options, compress: false, mangle: false })
+				).toBe(first);
+				expect(
+					minify(first, { ...options, compress: false, mangle: true })
+				).toBe(first);
+			}
+		}
+	});
+
+	it("keeps a shared original method FunctionExpression constructable", () => {
+		expect(checks().checkSharedFunction()).toEqual({
+			goals: ["script", "module"],
+			maps: 12,
+			editedTrees: 4
+		});
+	});
+
+	it("retains method context, actual effects and disabled owners", () => {
+		expect(checks().checkGuards()).toEqual({
+			profiles: 12,
+			maps: 85,
+			refusals: 5
+		});
+	});
+
+	it("maps the retained sink and recovers its processor after a parse failure", () => {
+		expect(checks().checkReuse()).toEqual({ mapped: true, recovered: true });
+	});
+});

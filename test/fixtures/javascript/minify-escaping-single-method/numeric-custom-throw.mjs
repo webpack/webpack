@@ -1,0 +1,1 @@
+function make(){return{value(a,b){return a+b}}}function fail(){record("before");throw new Error("custom actual")}try{console.log(make().value(fail(),2))}catch(error){console.log(error.name,error.message)}

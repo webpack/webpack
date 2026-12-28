@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fold assignments under `delete`, `void` initializers with effects and methods returning arrays during the first JavaScript minification pass.
+Fold delete assignments, void expressions with side effects and singleton methods in one pass.
