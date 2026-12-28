@@ -194,7 +194,11 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack quotes strings with a backtick only where the program holds enough templates (+1 B gzip on its own output before), which saves about 950 B gzip over the packages",
-		[]
+		[
+			"terser compress: class-properties/mangle_class_properties_keep_quoted",
+			"terser compress: object/getter_setter",
+			"terser compress: properties/mangle_properties"
+		]
 	]
 ];
 
