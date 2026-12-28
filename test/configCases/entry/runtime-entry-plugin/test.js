@@ -48,3 +48,9 @@ it("should give a page with no script of its own one running it", () => {
 	expect(scripts).toEqual(["markup.runtime.chunk.js"]);
 	expect(read(scripts[0])).toContain(MARKER);
 });
+
+it("should run it in the script of a page with none that only pages depend on", () => {
+	expect(scriptsOf(read("parent.html"))).toEqual(["parent.js"]);
+	expect(scriptsOf(read("child.html"))).toEqual(["parent.js"]);
+	expect(read("parent.js")).toContain(MARKER);
+});
