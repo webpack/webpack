@@ -10,6 +10,6 @@ it("should fill in the devtoolNamespace placeholders of the fallback source name
     expect(b).toBe(1);
     expect(sources).toHaveLength(2);
     for (const source of sources) {
-        expect(source).not.toContain("[name]");
+        expect(source).toContain("webpack://library-main/./mod.js");
     }
 });
