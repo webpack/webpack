@@ -3,17 +3,21 @@
 const fs = require("fs");
 const path = require("path");
 
-const ALL = ["Array", "BigInt", "BigInt64Array", "Proxy"];
+const ALL = ["Array", "BigInt", "BigInt64Array", "Proxy", "Uint8Array"];
 /** @type {Record<string, string[]>} the guards each build keeps, by its name */
 const KEPT = {
-	"ie-9": ["BigInt", "BigInt64Array", "Proxy"],
-	"safari-9": ["BigInt", "BigInt64Array", "Proxy"],
+	"ie-9": ["BigInt", "BigInt64Array", "Proxy", "Uint8Array"],
+	"safari-9": ["BigInt", "BigInt64Array", "Proxy", "Uint8Array"],
 	"safari-10": ["BigInt", "BigInt64Array"],
 	"safari-13": ["BigInt", "BigInt64Array"],
 	"safari-14": ["BigInt64Array"],
 	ecma: ["BigInt64Array"],
 	"builtins-ecma": ["BigInt64Array"],
 	"builtins-ecma-camel-case": ["BigInt64Array"],
+	"own-plugin-ie-9": ["BigInt", "BigInt64Array", "Proxy", "Uint8Array"],
+	"own-plugin-safari-9": ["BigInt", "BigInt64Array", "Proxy", "Uint8Array"],
+	"own-plugin-safari-13": ["BigInt", "BigInt64Array"],
+	"own-plugin-builtins-ecma": ["BigInt64Array"],
 	"compress-true": ["BigInt", "BigInt64Array"],
 	"no-compress": ALL
 };

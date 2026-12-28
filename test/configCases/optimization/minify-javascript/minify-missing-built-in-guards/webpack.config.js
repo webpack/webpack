@@ -1,5 +1,8 @@
 "use strict";
 
+const MinimizerPlugin = require("minimizer-webpack-plugin");
+const { jsMinify } = require("../../../../../").javascript;
+
 /** @import { Configuration } from "../../../../../" */
 
 /** @type {[string, string, NonNullable<Configuration["optimization"]>["minimize"]][]} */
@@ -41,3 +44,36 @@ module.exports = builds.map(([name, target, minimize]) => ({
 	output: { filename: `${name}.js` },
 	optimization: { minimizer: ["..."], minimize }
 }));
+
+// A plugin the user adds hands the minifier the edition alone.
+/** @type {[string, string, Record<string, Record<string, number>>][]} */
+const ownPlugins = [
+	["own-plugin-ie-9", "browserslist:ie 9", {}],
+	["own-plugin-safari-9", "browserslist:safari 9", {}],
+	["own-plugin-safari-13", "browserslist:safari 13", {}],
+	[
+		"own-plugin-builtins-ecma",
+		"browserslist:safari 13",
+		{ compress: { builtins_ecma: 2020 } }
+	]
+];
+
+for (const [name, target, minimizerOptions] of ownPlugins) {
+	module.exports.push({
+		name,
+		mode: "production",
+		target,
+		output: { filename: `${name}.js` },
+		optimization: {
+			minimize: true,
+			minimizer: [
+				new MinimizerPlugin({
+					// Keep coverage counters in the process running the tests.
+					parallel: false,
+					minify: jsMinify,
+					minimizerOptions
+				})
+			]
+		}
+	});
+}
