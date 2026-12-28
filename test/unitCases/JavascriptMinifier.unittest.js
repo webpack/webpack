@@ -4413,7 +4413,8 @@ describe("pure binary constant keys", () => {
 	const originals = [
 		"one-pass-nan-key",
 		"one-pass-nan-key-bound",
-		"one-pass-spelled-keys-and-self-equality"
+		"one-pass-spelled-keys-and-self-equality",
+		"j-spellings-12"
 	];
 	const guards = [
 		"primitive-keys",
@@ -4432,7 +4433,8 @@ describe("pure binary constant keys", () => {
 		"shared-object",
 		"written-message",
 		"arguments",
-		"eval"
+		"eval",
+		"unary"
 	];
 	for (const sourceType of /** @type {const} */ (["script", "module"])) {
 		for (const name of [...originals, ...guards]) {
@@ -4512,7 +4514,8 @@ describe("pure binary constant keys", () => {
 								sourceType === "module" &&
 								module &&
 								(name === "one-pass-nan-key" ||
-									name === "one-pass-spelled-keys-and-self-equality")
+									name === "one-pass-spelled-keys-and-self-equality" ||
+									name === "j-spellings-12")
 							) {
 								expect(first).toBe(next);
 							}
