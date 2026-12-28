@@ -129,5 +129,15 @@ module.exports = [
 			},
 			runtimeChunk: { name: (entrypoint) => `runtime~${entrypoint.name}` }
 		}
+	},
+	{
+		target: "web",
+		entry: { first: "./index-3.js", second: "./shared.js" },
+		experiments: { css: true },
+		output: {
+			filename: "[name].js",
+			cssFilename: "[contenthash].css"
+		},
+		plugins: [new webpack.ManifestPlugin({ prefix: "" })]
 	}
 ];
