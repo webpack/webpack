@@ -157,13 +157,13 @@ var c=0;!function(a){a=0}([{0:c=c+1,length:c=1+c},typeof void function(){console
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var c=0;c+=1,c=1+c,function(){console.log("typeof void",c)}(),c++,console.log("void",c),c++,c++,console.log("after",c),c++,console.log("property",c),console.log(c);
+var c=0;c+=1,c=1+c,console.log("typeof void",c),c++,console.log("void",c),c++,c++,console.log("after",c),c++,console.log("property",c),console.log(c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=0;c+=1,c=1+c,function(){console.log("typeof void",c)}(),c++,console.log("void",c),c++,c++,console.log("after",c),c++,console.log("property",c),console.log(c);
+var c=0;c+=1,c=1+c,console.log("typeof void",c),c++,console.log("void",c),c++,c++,console.log("after",c),c++,console.log("property",c),console.log(c);
 ```
 
 ## prints {"mode":"copy"}: code

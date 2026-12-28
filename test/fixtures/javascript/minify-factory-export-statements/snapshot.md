@@ -62,7 +62,7 @@ function make(){console.log("make");const api={run:function(){return 1}};return(
 ## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"module":true}: code
 
 ```
-export default(function(){console.log("make");return()=>1}());
+export default(console.log("make"),()=>1);
 ```
 
 ## prints {"mode":"copy"}: code

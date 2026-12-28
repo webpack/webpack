@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){console.log(\"ran\");return[4,8]}(),6,function(){fu",
+		"contains": "t+1}(),function(){let t=(function(){try{console.log(t)}catch(t){consol",
 		"presets": [
 			"default"
 		],

@@ -115,7 +115,7 @@ function kind(value){return typeof value}console.log(kind(void 0));function unse
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("undefined"),console.log("undefined","undefined",typeof void function(){console.log("effect")}());
+console.log("undefined"),console.log("undefined","undefined",typeof void void console.log("effect"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

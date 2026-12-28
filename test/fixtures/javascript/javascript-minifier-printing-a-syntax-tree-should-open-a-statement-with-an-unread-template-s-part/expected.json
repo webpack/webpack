@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "class n{constructor({a:n,...t}={}){g()||function(){h()||g()}",
+		"contains": "class n{constructor({a:n,...t}={}){g()||void(h()||g())}}new n,g()||(h(",
 		"presets": [
 			"default"
 		],

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "n){o(n)}({loading:6})),console.log(function(){o({loading:7})",
+		"contains": "function(n){o(n)}({loading:6})),console.log(void o({loading:7})),conso",
 		"presets": [
 			"default"
 		],

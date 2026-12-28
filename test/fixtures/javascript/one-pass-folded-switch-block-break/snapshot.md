@@ -262,7 +262,7 @@ var log=[];function step(name,value){return log.push(name),value}function pick(t
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];function step(e,a){return log.push(e),a}step("id"+step("start",3)),step("after");function early(e){switch("a"){case"a":if(e)break;step("early")}}console.log((step("returned"),1),function(){for(var e=0;!(++e>2);)step("loop"+e);return step("text break"),e}(),function(){step("labeled"),step("after labeled")}(),early(0),early(1),log);
+var log=[];function step(e,a){return log.push(e),a}step("id"+step("start",3)),step("after");function early(e){switch("a"){case"a":if(e)break;step("early")}}console.log((step("returned"),1),function(){for(var e=0;!(++e>2);)step("loop"+e);return step("text break"),e}(),void(step("labeled"),step("after labeled")),early(0),early(1),log);
 ```
 
 ## prints {"mode":"copy"}: code

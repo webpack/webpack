@@ -244,19 +244,19 @@ function f1(x){var b=x.prop,d=sideeffect1(),e=sideeffect2();return b+function(){
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020,"collapse_vars":false},"mangle":false}: code
 
 ```
-function f1(x){var b=x.prop;return b+(sideeffect1()-4*sideeffect2()-5)}function f2(x){var b=x.prop,e=(sideeffect1(),sideeffect2());return b+(-4*e-5)}function earlyRead(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}function earlyClosure(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}
+function f1(x){return x.prop+(sideeffect1()-4*sideeffect2()-5)}function f2(x){var b=x.prop,e=(sideeffect1(),sideeffect2());return b+(-4*e-5)}function earlyRead(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}function earlyClosure(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020,"evaluate":false},"mangle":false}: code
 
 ```
-function f1(x){var b=x.prop;return b+(sideeffect1()-4*sideeffect2()-5)}function f2(x){var b=x.prop,e=(sideeffect1(),sideeffect2());return b+(-4*e-5)}function earlyRead(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}function earlyClosure(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}
+function f1(x){return x.prop+(sideeffect1()-4*sideeffect2()-5)}function f2(x){var b=x.prop,e=(sideeffect1(),sideeffect2());return b+(-4*e-5)}function earlyRead(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}function earlyClosure(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020,"reduce_vars":false},"mangle":false}: code
 
 ```
-function f1(x){var b=x.prop;return b+(sideeffect1()-4*sideeffect2()-5)}function f2(x){var b=x.prop,e=(sideeffect1(),sideeffect2());return b+(-4*e-5)}function earlyRead(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}function earlyClosure(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}
+function f1(x){return x.prop+(sideeffect1()-4*sideeffect2()-5)}function f2(x){var b=x.prop,e=(sideeffect1(),sideeffect2());return b+(-4*e-5)}function earlyRead(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}function earlyClosure(x){var before=a,a=4,b=x.prop,d=sideeffect1(),e=sideeffect2();return before+b+(d-a*e-5)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -167,7 +167,7 @@ function a(){~function(){}(b)}function c(){-function(){}(b,d())}function e(){+fu
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(){b}function c(){b,d()}function e(){g()}function h(){g()}function i(){b}function j(){}function k(){b,d()}function l(){~function(){g()}()}function m(){[...b]}function n(){~g()}function o(){x=~void b}
+function a(){b}function c(){b,d()}function e(){g()}function h(){g()}function i(){b}function j(){}function k(){b,d()}function l(){~void g()}function m(){[...b]}function n(){~g()}function o(){x=~void b}
 ```
 
 ## prints {"mode":"copy"}: code

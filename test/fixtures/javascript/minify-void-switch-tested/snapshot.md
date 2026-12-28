@@ -62,7 +62,7 @@ const result=function(){switch(Date.now()>0?1:2){case 1:console.log("one")}}();c
 ## prints {"mode":"minify","compress":{"passes":1},"module":false,"mangle":true}: code
 
 ```
-const result=function(){(Date.now()>0?1:2)===1&&console.log("one")}();console.log(result);
+const result=void((Date.now()>0?1:2)===1&&console.log("one"));console.log(result);
 ```
 
 ## prints {"mode":"copy"}: code

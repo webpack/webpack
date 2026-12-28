@@ -64,7 +64,7 @@ var log=console.log;var outer=function(unused){{var inner=function(){log("first"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=console.log,outer=function(){log("first"),log("second")}();
+var log=console.log,outer=void(log("first"),log("second"));
 ```
 
 ## prints {"mode":"copy"}: code

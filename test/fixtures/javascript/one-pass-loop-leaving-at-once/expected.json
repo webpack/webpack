@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){n()}(),o),console.log(function(){o:{for(;;)break ",
+		"contains": "function(){var o=n()}(),o),console.log(function(){do{}while(o++<3)}(),",
 		"presets": [
 			"default"
 		],
