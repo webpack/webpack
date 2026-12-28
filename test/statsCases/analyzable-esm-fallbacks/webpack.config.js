@@ -151,8 +151,8 @@ module.exports = [
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		output: { cssChunkFilename: "[name].[contenthash].css" }
 	}),
-	// The entry's own stylesheet is hashed after its runtime module is generated, so no
-	// update could carry that name: the map keeps the runtime form.
+	// Also analyzable: the entry's own stylesheet is hashed after its runtime module is
+	// generated, so the name is filled in from the asset and the update carries the map.
 	base("hmr-hashed-css-entry", {
 		entry: "./index-css-own",
 		experiments: { css: true },
@@ -162,8 +162,8 @@ module.exports = [
 			cssChunkFilename: "[name].[contenthash].css"
 		}
 	}),
-	// A name built from the compilation hash exists in no round a chunk is hashed in, so
-	// nothing settles it before the runtime module: the map keeps the runtime form.
+	// Also analyzable: a name built from the compilation hash exists in no round a chunk
+	// is hashed in, so it is filled in later and the update carries the map again.
 	base("hmr-fullhash-css", {
 		entry: "./index-css",
 		experiments: { css: true },
@@ -201,6 +201,16 @@ module.exports = [
 		experiments: { css: true },
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		output: { filename: "js/[name].mjs" }
+	}),
+	// A public path and a chunk name both built from the compilation hash: the fill
+	// reads neither from the chunk's own file name nor from the depth the asset is read
+	// from, which is all an update brings, so the map keeps the runtime form.
+	base("hmr-templated-public-path", {
+		plugins: [new webpack.HotModuleReplacementPlugin()],
+		output: {
+			publicPath: "/assets/[fullhash]/",
+			chunkFilename: "[name].[fullhash].mjs"
+		}
 	}),
 	// A chunk both initial and loaded through a public path needing a base is at two
 	// urls, which no one literal fits — the bailout names the public paths that would.

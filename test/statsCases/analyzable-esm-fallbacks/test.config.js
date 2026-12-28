@@ -83,17 +83,28 @@ const CASES = {
 		expect: "analyzable",
 		contains: /cssUrls = \{[^}]*"\.\/lazy_css\.[0-9a-f]+\.css"/
 	},
+	// Also analyzable: the entry's own stylesheet is hashed after the runtime module
+	// that names it is generated, so the name is filled in from the asset - and the
+	// update a rebuild ships carries the map again with the one it settled on.
 	"hmr-hashed-css-entry": {
 		file: "main.mjs",
-		expect: "partial",
-		bailout: "a hot update can move this name",
-		lacks: "cssUrls = {"
+		expect: "analyzable",
+		contains: /cssUrls = \{[^}]*"\.\/main\.[0-9a-f]+\.css"/
 	},
+	// Also analyzable: a name built from the compilation hash is filled in the same
+	// way, and moves on every rebuild - every one of which ships that update.
 	"hmr-fullhash-css": {
 		file: "main.mjs",
-		expect: "partial",
-		bailout: "a hot update can move this name",
-		lacks: "cssUrls = {"
+		expect: "analyzable",
+		contains: /cssUrls = \{[^}]*"\.\/lazy_css\.[0-9a-f]+\.css"/
+	},
+	// The chunk name is built from the compilation hash too, so the public path in
+	// front of it sits inside a specifier filled in from neither the chunk's own file
+	// name nor the depth it is read from, which is all an update brings to a runtime.
+	"hmr-templated-public-path": {
+		file: "main.mjs",
+		expect: "fallback",
+		bailout: "written out of more than the chunk's own file name"
 	},
 	"hmr-hashed-css-depth": {
 		file: "js/main.mjs",

@@ -36319,6 +36319,14 @@ declare abstract class RuntimeTemplate {
 	recordAnalyzableDemandOf(source: Source): void;
 
 	/**
+	 * Whether a hot update has to carry this runtime module again for the names it
+	 * writes to be the ones this build gave them. A stand-in still in its code is
+	 * filled in from the asset after hashing, so the name it ends up spelling moves
+	 * without the code a rebuild compares moving with it.
+	 */
+	analyzableNamesNeedHotUpdate(module: Module, runtime: RuntimeSpec): boolean;
+
+	/**
 	 * Reapplies the bailouts a cached code generation result was stored with, so a
 	 * restored module reports the same reasons a generated one does.
 	 */
