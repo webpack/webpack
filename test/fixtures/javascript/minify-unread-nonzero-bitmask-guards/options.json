@@ -1,0 +1,48 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "pure_funcs": [
+        "pure"
+      ],
+      "side_effects": true
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pure_funcs": [
+        "pure"
+      ]
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pure_funcs": [
+        "pure"
+      ],
+      "side_effects": false
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pure_funcs": [
+        "pure"
+      ]
+    },
+    "mangle": false,
+    "format": {
+      "comments": "all"
+    },
+    "behavior": true
+  }
+]

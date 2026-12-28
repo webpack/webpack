@@ -1,0 +1,27 @@
+[
+  {
+    "mode": "minify",
+    "compress": {
+      "defaults": false,
+      "expression": true,
+      "pure_funcs": [
+        "pure"
+      ],
+      "side_effects": true
+    },
+    "mangle": false,
+    "behavior": true,
+    "maxGzip": 40
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pure_funcs": [
+        "pure"
+      ],
+      "side_effects": false
+    },
+    "mangle": false,
+    "behavior": true
+  }
+]

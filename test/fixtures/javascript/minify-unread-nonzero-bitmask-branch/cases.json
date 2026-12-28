@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "number"
+  },
+  {
+    "variant": "fraction"
+  },
+  {
+    "variant": "negative"
+  },
+  {
+    "variant": "infinity"
+  },
+  {
+    "variant": "a-bigint"
+  },
+  {
+    "variant": "b-bigint"
+  },
+  {
+    "variant": "symbol"
+  },
+  {
+    "variant": "throw"
+  }
+]
