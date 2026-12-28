@@ -33,7 +33,7 @@ it("should bake the chunk name into the runtime under hmr", () => {
 		path.join(STATS_JSON.outputPath, "bundle.mjs"),
 		"utf8"
 	);
-	expect(bundle).toContain(`${"chunkUrls"} =`);
+	expect(bundle).toContain(`${"chunkImports"} =`);
 	expect(bundle).toContain(lazyName());
 });
 
