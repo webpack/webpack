@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "event-handler",
+		"compress": {},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"sourceType": "script",
+		"compress": {},
+		"mangle": false
+	}
+]
