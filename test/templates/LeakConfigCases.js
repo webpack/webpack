@@ -59,15 +59,28 @@ const SKIPPED = byCase([]);
  * @param {Compiler | MultiCompiler} compiler what to run
  * @returns {Promise<void>} resolves once it ran, whether the build failed or not
  */
-const run = (compiler) =>
-	new Promise((resolve) => {
-		try {
-			compiler.run(() => resolve());
-		} catch (_err) {
-			// a tap that throws on purpose abandons the build: nothing calls back
-			resolve();
-		}
-	});
+const run = async (compiler) => {
+	await /** @type {Promise<void>} */ (
+		new Promise((resolve) => {
+			try {
+				compiler.run(() => resolve());
+			} catch (_err) {
+				// a tap that throws on purpose abandons the build: nothing calls back
+				resolve();
+			}
+		})
+	);
+	// A `MultiCompiler` calls back at its first failure while others still build,
+	// and refuses to run again until they end: the rebuild would never happen.
+	const compilers = "compilers" in compiler ? compiler.compilers : [compiler];
+	while (compilers.some((each) => each.running)) {
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
+	}
+};
 
 /**
  * @param {string} testDirectory the case
@@ -92,6 +105,16 @@ const buildTwice = async (testDirectory, outputDirectory, name, config) => {
 	const list = /** @type {Configuration[]} */ (
 		Array.isArray(options) ? options : [options]
 	);
+	const cacheDirectory = path.join(
+		__dirname,
+		"..",
+		"js",
+		".cache",
+		config.name,
+		name
+	);
+	// a cache an earlier run left would change what the case builds
+	rimraf.sync(cacheDirectory);
 	// the config case runner's defaults, which a case's own assertions expect
 	for (const [index, each] of list.entries()) {
 		if (!each.context) each.context = testDirectory;
@@ -117,7 +140,7 @@ const buildTwice = async (testDirectory, outputDirectory, name, config) => {
 		if (config.cache) {
 			// as the config case runner does, one cache per compiler of the case
 			each.cache = {
-				cacheDirectory: path.join(__dirname, "..", "js", ".cache", config.name, name),
+				cacheDirectory,
 				name:
 					each.cache && each.cache !== true
 						? /** @type {FileCacheOptions} */ (each.cache).name
