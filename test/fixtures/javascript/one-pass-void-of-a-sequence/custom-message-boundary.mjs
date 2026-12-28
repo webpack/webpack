@@ -1,0 +1,2 @@
+var events=[];function mark(name){events.push(name);return name}
+var a=void mark("a"),b=void mark("b");mark("boundary");console.log(a,b,events);try{throw {name:"Custom",get message(){events.push("message");return "literal custom message"}}}catch(error){console.log(error.name,error.message,events)}

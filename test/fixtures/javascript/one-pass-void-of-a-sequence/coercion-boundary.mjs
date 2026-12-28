@@ -1,0 +1,2 @@
+var events=[];function mark(name){events.push(name);return name}
+var value=1;var a=void(value+={valueOf(){events.push("coerce");return 2}}),b=void mark("b");mark("boundary");console.log(a,b,value,events);

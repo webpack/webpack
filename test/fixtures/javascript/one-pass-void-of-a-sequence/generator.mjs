@@ -1,0 +1,2 @@
+var events=[];function mark(name){events.push(name);return name}
+function* generate(){var a=void(yield mark("a")),b=void(yield mark("b"));console.log("inside",a,b,events)}var it=generate();console.log(it.next(),it.next("one"),it.next("two"),events);

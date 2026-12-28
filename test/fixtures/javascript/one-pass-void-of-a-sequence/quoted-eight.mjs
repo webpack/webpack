@@ -1,0 +1,2 @@
+var events=[];function mark(name){events.push(name);return name}
+var a=void mark("a"),b=void mark("b");console.log(a,b,events);globalThis.handler=null;try{handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return[first,second,third,fourth,fifth,sixth,seventh,eighth]})}catch(error){console.log("quoted",error.name,error.message)}

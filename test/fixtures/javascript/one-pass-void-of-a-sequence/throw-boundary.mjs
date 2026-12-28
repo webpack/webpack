@@ -1,0 +1,1 @@
+var events=[];function mark(name){console.log("effect",name);if(name==="b")throw new Error("authored stop");events.push(name);return name}var a=void mark("a"),b=void mark("b"),c=void mark("c");mark("boundary");console.log(a,b,c,events);

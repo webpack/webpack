@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fold values assigned inside `delete` expressions during the first JavaScript minification pass.
+Fold assignments under `delete` and bindings initialized to `void` expressions with effects during the first JavaScript minification pass.

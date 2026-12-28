@@ -1,0 +1,2 @@
+var events=[];function mark(name){events.push(name);return name}
+Object.defineProperty(globalThis,"ownedField",{get(){events.push("get");return 9},configurable:true});var a=void ownedField,b=void mark("b");mark("boundary");console.log(a,b,events);

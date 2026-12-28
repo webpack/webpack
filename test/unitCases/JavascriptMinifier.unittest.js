@@ -4938,3 +4938,222 @@ describe("late readonly template locals", () => {
 		);
 	});
 });
+
+describe("late effectful undefined declaration tails", () => {
+	const directory = path.join(
+		__dirname,
+		"../fixtures/javascript/one-pass-void-of-a-sequence"
+	);
+	/** @param {string} name the owned support input @returns {string} its exact source */
+	const input = (name) =>
+		fs.readFileSync(path.join(directory, `${name}.mjs`), "utf8");
+	/** @param {string} source the source @param {JavascriptProcessOptions} options the actual options @returns {string[]} all five exact phases */
+	const phases = (source, options) => {
+		/** @param {string} text the current input @param {JavascriptProcessOptions} given its phase options @returns {string} its exact output */
+		const print = (text, given) =>
+			/** @type {string} */ (
+				new JavascriptMinifier().process(text, { mode: "minify", ...given })
+					.code
+			);
+		const first = print(source, options);
+		const renamed = print(first, { ...options, compress: false, mangle: true });
+		return [
+			first,
+			print(first, { ...options, mangle: false }),
+			print(first, { ...options, compress: false, mangle: false }),
+			renamed,
+			print(renamed, { ...options, compress: false, mangle: false })
+		];
+	};
+	/** @param {string} goal the actual execution goal @param {(execute: (code: string) => string) => void} check the owned checks @returns {void} */
+	const withNative = (goal, check) => {
+		const temporary = fs.mkdtempSync(
+			path.join(require("os").tmpdir(), "webpack-undefined-tail-")
+		);
+		const native = path.join(temporary, "native.cjs");
+		fs.writeFileSync(
+			native,
+			fs.readFileSync(path.join(directory, "native.cjs"))
+		);
+		fs.writeFileSync(
+			path.join(temporary, "goal-bootstrap.mjs"),
+			fs.readFileSync(path.join(directory, "goal-bootstrap.mjs"))
+		);
+		/** @type {Map<string, string>} */
+		const executions = new Map();
+		/** @param {string} code the exact owned source or phase @returns {string} its raw stdout and execution record */
+		const execute = (code) => {
+			const found = executions.get(code);
+			if (found !== undefined) return found;
+			const file = path.join(temporary, `${executions.size}.json`);
+			const report = path.join(temporary, `${executions.size}-report.json`);
+			fs.writeFileSync(file, JSON.stringify({ code, goal }));
+			const args = Object.prototype.hasOwnProperty.call(process.versions, "bun")
+				? [native, file, report]
+				: ["--experimental-vm-modules", "--no-warnings", native, file, report];
+			const stdout = execFileSync(process.execPath, args, {
+				encoding: "utf8",
+				timeout: 5000
+			});
+			const metadata = /** @type {{ infrastructureError: string | null }} */ (
+				JSON.parse(fs.readFileSync(report, "utf8"))
+			);
+			expect(metadata.infrastructureError).toBeNull();
+			const result = JSON.stringify({ stdout, metadata });
+			executions.set(code, result);
+			return result;
+		};
+		try {
+			check(execute);
+		} finally {
+			for (const file of fs.readdirSync(temporary))
+				fs.unlinkSync(path.join(temporary, file));
+			fs.rmdirSync(temporary);
+		}
+	};
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		it(`publishes the owned suffix and preserves the original effects in ${sourceType}`, () => {
+			const source = js("one-pass-void-of-a-sequence");
+			withNative(sourceType, (execute) => {
+				const original = execute(source);
+				const observed =
+					/** @type {{ stdout: string, metadata: { completed: boolean, probe: boolean[] | null, namespace: string[] | null } }} */ (
+						JSON.parse(original)
+					);
+				expect(observed.metadata.completed).toBe(true);
+				expect(observed.stdout).toContain("assigned");
+				if (sourceType === "module") {
+					expect(observed.metadata.probe).toEqual([true, true]);
+					expect(observed.metadata.namespace).toEqual([]);
+				}
+				for (const module of [false, true])
+					for (const mangle of [false, true]) {
+						const printed = phases(source, {
+							sourceType,
+							module,
+							compress: {},
+							mangle
+						});
+						for (const code of printed) expect(execute(code)).toBe(original);
+						if (sourceType === "module") expect(printed[1]).toBe(printed[0]);
+					}
+			});
+		});
+		it(`preserves trailing effects, frontiers and abrupt completion in ${sourceType}`, () => {
+			/** @type {string[]} */
+			const names = JSON.parse(
+				fs.readFileSync(
+					path.join(directory, "undefined-tail-guards.json"),
+					"utf8"
+				)
+			);
+			withNative(sourceType, (execute) => {
+				for (const name of names) {
+					const source = input(name),
+						original = execute(source);
+					for (const code of phases(source, {
+						sourceType,
+						module: false,
+						compress: {},
+						mangle: true
+					}))
+						expect(execute(code)).toBe(original);
+				}
+			});
+		});
+		it(`retains the exact exercised callback diagnostic phase in ${sourceType}`, () => {
+			/** @type {{ file: string, options: JavascriptProcessOptions, phases: string[] }[]} */
+			const controls = JSON.parse(
+				fs.readFileSync(
+					path.join(directory, "undefined-tail-quoted.json"),
+					"utf8"
+				)
+			);
+			withNative(sourceType, (execute) => {
+				for (const control of controls) {
+					if (control.options.sourceType !== sourceType) continue;
+					const source = input(control.file);
+					const original = /** @type {{ stdout: string }} */ (
+						JSON.parse(execute(source))
+					);
+					const printed = phases(source, control.options);
+					expect(printed).toEqual(control.phases);
+					for (let i = 0; i < printed.length; i++) {
+						// Exact compiled phases retain their raw diagnostics; SOURCE Function text is outside the contract.
+						expect(execute(printed[i])).toBe(execute(control.phases[i]));
+						const actual = /** @type {{ stdout: string }} */ (
+							JSON.parse(execute(printed[i]))
+						);
+						expect(actual.stdout.split("\n")[0]).toBe(
+							original.stdout.split("\n")[0]
+						);
+						expect(actual.stdout).toContain("quoted TypeError");
+					}
+				}
+			});
+		});
+	}
+	it("keeps the exact disabled, lexical, retained-comment and loop-head owners", () => {
+		/** @type {{ name: string, file: string, options: JavascriptProcessOptions, phases: string[] }[]} */
+		const controls = JSON.parse(
+			fs.readFileSync(
+				path.join(directory, "undefined-tail-controls.json"),
+				"utf8"
+			)
+		);
+		for (const control of controls) {
+			const source =
+				control.file === "index"
+					? js("one-pass-void-of-a-sequence")
+					: input(control.file);
+			const printed = phases(source, control.options);
+			expect(printed).toEqual(control.phases);
+			if (control.name === "ordinary-comment-boundary")
+				expect(printed[0]).toContain("declaration owner ordinary");
+		}
+	});
+	it("maps omitted storage effects and clears packets after errors and reuse", () => {
+		const source = js("one-pass-void-of-a-sequence");
+		const options = {
+			mode: /** @type {const} */ ("minify"),
+			sourceType: /** @type {const} */ ("module"),
+			module: false,
+			compress: {},
+			mangle: true,
+			source: "undefined-tail.js",
+			content: source
+		};
+		const processor = new JavascriptMinifier();
+		const result = processor.process(source, options);
+		expect(result.map).toBeDefined();
+		expect(result).toEqual(new JavascriptMinifier().process(source, options));
+		const { TraceMap, eachMapping } = require("@jridgewell/trace-mapping");
+		let mapped = 0;
+		eachMapping(
+			new TraceMap(
+				/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+					result.map
+				)
+			),
+			(mapping) => {
+				mapped++;
+				expect(mapping.generatedLine).toBeGreaterThan(0);
+				expect(mapping.generatedColumn).toBeLessThanOrEqual(result.code.length);
+				if (mapping.originalLine !== null)
+					expect(mapping.originalLine).toBeLessThanOrEqual(
+						source.split("\n").length
+					);
+			}
+		);
+		expect(mapped).toBeGreaterThan(10);
+		const invalid = fs.readFileSync(
+			path.join(directory, "invalid-parse.txt"),
+			"utf8"
+		);
+		expect(() => processor.process(invalid, options)).toThrow();
+		expect(processor.process(source, options)).toEqual(result);
+		const unrelated = input("no-blocker");
+		processor.process(unrelated, { ...options, content: unrelated });
+		expect(processor.process(source, options)).toEqual(result);
+	});
+});
