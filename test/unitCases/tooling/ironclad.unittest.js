@@ -1504,6 +1504,47 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
+	it("matches Node.js on values left out: an instance's fields, a step of one and a default standing in for one", async () => {
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/absent-fields.js"
+		);
+		const mismatches = await compare(filename, [
+			["written", [0]],
+			["written", [1]],
+			["defaulted", [true]],
+			["defaulted", [false]],
+			["stepped", [5]]
+		]);
+		expect(mismatches.map(formatMismatch)).toEqual([]);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(filename, "utf8"), filename)
+		);
+		const real = require("../../fixtures/ironclad-programs/absent-fields");
+		for (const name of /** @type {const} */ (["absent", "given"])) {
+			const expected = real[name]();
+			const got = /** @type {typeof expected} */ (compiled[name]());
+			expect([...got.values]).toEqual(expected.values);
+			for (const field of /** @type {const} */ ([
+				"boxed",
+				"count",
+				"half",
+				"whole",
+				"small",
+				"flag",
+				"answer",
+				"name"
+			])) {
+				expect([field, got[field]]).toEqual([field, expected[field]]);
+			}
+		}
+	});
+
 	it("returns a tree as a facade over its memory: one walk reads it and Node.js's alike, with no copy", async () => {
 		const {
 			compile,
@@ -3120,6 +3161,14 @@ describe("ironclad/compiled programs", () => {
 		const live = parser["ironclad.liveBlocks"]();
 		for (const input of documents) parser.parsed(input);
 		expect(parser["ironclad.liveBlocks"]()).toBe(live);
+		// What a document's tree holds is given back once the next one is parsed.
+		parser.parsed("");
+		const empty = parser["ironclad.liveBlocks"]();
+		for (const input of documents) {
+			parser.parsed(input);
+			parser.parsed("");
+			expect(parser["ironclad.liveBlocks"]()).toBe(empty);
+		}
 	}, 240000);
 
 	it("parses Markdown through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {

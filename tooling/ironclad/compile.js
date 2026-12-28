@@ -2743,6 +2743,18 @@ const compile = async (
 			 * @returns {ExpressionRef} the constant
 			 */
 			const constant = (type, value) => {
+				// A `T | undefined` holds a number as its `f64` or `i64` does.
+				const base = optionalBase(type);
+				if (base !== null) {
+					return constant(
+						isFloatHeld(base)
+							? "f64"
+							: OPTIONAL_INTEGERS.has(base)
+								? "i64"
+								: base,
+						value
+					);
+				}
 				if (type === "i64" || type === "u64") {
 					// Binaryen's `i64.const` takes a bigint; its declarations still say number.
 					const i64 = /** @type {{ const(value: bigint): ExpressionRef }} */ (
@@ -7608,6 +7620,19 @@ const compile = async (
 				};
 
 				/**
+				 * @param {string} type a counted value's type, perhaps one that may be `undefined`
+				 * @returns {{ type: string, literal: boolean, emit: () => ExpressionRef }} the `1` a step adds or takes away
+				 */
+				const oneOf = (type) => {
+					const counted = unwrapped(type) || type;
+					return {
+						type: counted,
+						literal: false,
+						emit: () => constant(counted, 1)
+					};
+				};
+
+				/**
 				 * @param {number} node `x++`, `x--`, `++x` or `--x`
 				 * @returns {Lowered} its code and type
 				 */
@@ -7623,34 +7648,14 @@ const compile = async (
 						return lowerAccessorWrite(
 							argument,
 							setter,
-							(old) =>
-								lowerBinary(
-									operator,
-									old,
-									{
-										type: old.type,
-										literal: false,
-										emit: () => constant(old.type, 1)
-									},
-									node
-								),
+							(old) => lowerBinary(operator, old, oneOf(old.type), node),
 							!site.flag(Flag.prefix, node)
 						);
 					}
 					if (site.type(argument) === NodeType.MemberExpression) {
 						return lowerElementWrite(
 							argument,
-							(old) =>
-								lowerBinary(
-									operator,
-									old,
-									{
-										type: old.type,
-										literal: false,
-										emit: () => constant(old.type, 1)
-									},
-									node
-								),
+							(old) => lowerBinary(operator, old, oneOf(old.type), node),
 							!site.flag(Flag.prefix, node)
 						);
 					}
@@ -7660,13 +7665,13 @@ const compile = async (
 					const counted = writable(argument);
 					const { type } = counted;
 					const wasm = wasmType(type, binaryen);
-					const one = { type, literal: false, emit: () => constant(type, 1) };
 					const current = {
 						type,
 						literal: false,
 						emit: () => readBinding(counted, wasm)
 					};
-					const next = lowerBinary(operator, current, one, node).expression;
+					const stepped = lowerBinary(operator, current, oneOf(type), node);
+					const next = convert(stepped.expression, stepped.type, type, node);
 					if (site.flag(Flag.prefix, node)) {
 						return { expression: teeBinding(counted, next, wasm), type };
 					}
@@ -11434,6 +11439,37 @@ const compile = async (
 								lookup(site.name(arg), arg).type) === boxedParameter.pointer
 						) {
 							return boxPointer(moveValue(arg, lent), BOXED_POINTER);
+						}
+						// A default stands in for a number that is `undefined` when passed.
+						const defaulted =
+							called.defaults !== undefined &&
+							called.defaults[i] !== undefined &&
+							optionalBase(type) === null;
+						if (defaulted && isUndefined(arg)) {
+							return leftOutArgument(called, i);
+						}
+						const passed = defaulted ? typeAt(arg) : type;
+						if (defaulted && optionalBase(passed) !== null) {
+							const wasm = wasmType(passed, binaryen);
+							const held = addLocal(wasm);
+							const get = () => module.local.get(held, wasm);
+							return module.block(
+								null,
+								[
+									module.local.set(held, valueAs(arg, passed)),
+									module.if(
+										isAbsent(get(), passed),
+										leftOutArgument(called, i),
+										convert(
+											unwrapValue(get(), passed),
+											/** @type {string} */ (optionalBase(passed)),
+											type,
+											arg
+										)
+									)
+								],
+								wasmType(type, binaryen)
+							);
 						}
 						if (!isOwned(type)) return valueAs(arg, type);
 						// `undefined` where an owner may be left out: the null pointer, `None`.
@@ -18846,6 +18882,26 @@ const instantiate = (compiled) => {
 		const memory = memoryBytes();
 		const base = optionalBase(type);
 		const named = base === null ? type : base;
+		// Nothing reads as the declared one: `null` for a `T | null`.
+		const nothing =
+			/\|\s*null\b/.test(type) && !/\bundefined\b/.test(type)
+				? null
+				: undefined;
+		// A number that may be absent takes eight bytes, a boolean a third value.
+		if (base !== null) {
+			if (OPTIONAL_INTEGERS.has(base)) {
+				const held = memory.readBigInt64LE(at);
+				return held === ABSENT_INTEGER ? nothing : Number(held);
+			}
+			if (base === "f64" || base === "f32") {
+				return memory.readBigUInt64LE(at) === ABSENT_FLOAT_BITS
+					? nothing
+					: memory.readDoubleLE(at);
+			}
+			if (base === "bool" && memory.readInt32LE(at) === ABSENT_BOOL) {
+				return nothing;
+			}
+		}
 		switch (named) {
 			case "bool":
 				return memory.readInt32LE(at) !== 0;
@@ -18886,12 +18942,7 @@ const instantiate = (compiled) => {
 			return memory.readDoubleLE(at);
 		}
 		const pointer = memory.readInt32LE(at);
-		// Nothing reads as the declared one: `null` for a `T | null`.
-		if (pointer === 0) {
-			return /\|\s*null\b/.test(type) && !/\bundefined\b/.test(type)
-				? null
-				: undefined;
-		}
+		if (pointer === 0) return nothing;
 		if (named === "string") return read(pointer);
 		const View = VIEWS[named];
 		if (View !== undefined) {

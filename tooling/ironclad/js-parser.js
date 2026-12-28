@@ -193,7 +193,8 @@ const loadJsParser = async (compiled) => {
 	const builtLiterals = (tree, input) => {
 		const literal = javascript.NodeType.Literal;
 		const slot = tree._valueSlots[literal];
-		for (let node = 0; node < tree._nodeCount; node++) {
+		// Ids run from `1`, `0` standing for no node.
+		for (let node = 1; node <= tree._nodeCount; node++) {
 			if (tree._types[node] !== literal) continue;
 			const value = tree._slots[tree._bases[node] + slot];
 			if (value === 0) continue;
@@ -320,7 +321,7 @@ const loadJsParser = async (compiled) => {
 					if (wasm.hasLegacyAsserts()) {
 						/** @type {Set<number>} */
 						const marked = new Set();
-						for (let node = 0; node < tree._nodeCount; node++) {
+						for (let node = 1; node <= tree._nodeCount; node++) {
 							if (wasm.isLegacyAssert(node)) marked.add(node);
 						}
 						tree._legacyAsserts = marked;

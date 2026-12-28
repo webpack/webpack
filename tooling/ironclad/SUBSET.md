@@ -305,7 +305,8 @@ callback given an instance reads it through a facade, live while it runs.
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,
 `const { mode = "plain", label } = options`, each name reading its member, a
-string left out taking its default.
+string left out taking its default. A `number | undefined` passed there takes
+it too where it is `undefined`.
 
 A module-level object of instances, `{ num: new TokenType(…), _if: kw("if") }`
 as acorn's `tokTypes`, is a record the program builds at start; one whose type
