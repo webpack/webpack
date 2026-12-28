@@ -19,6 +19,9 @@ it("should run the modules in a page a script depends on, holding its runtime", 
 	expect(read("held.js")).toContain('__webpack_require__("./client.js")');
 	expect(read("held.js")).toContain('__webpack_require__("./other/client.js")');
 	expect(read("uses-held.js")).not.toContain("./client.js");
+	expect(/<script\b[^>]*\bsrc="?([^"\s>]+)/.exec(read("held.html"))[1]).toBe(
+		"held.js"
+	);
 });
 
 it("should follow a script's dependOn through a page to the runtime it runs on", () => {

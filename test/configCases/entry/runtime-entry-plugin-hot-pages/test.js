@@ -22,3 +22,11 @@ it("should run the module once in the first script of each page", () => {
 	expect(clientsPerScript("app.html")).toEqual([1, 0]);
 	expect(clientsPerScript("page.html")).toEqual([1]);
 });
+
+it("should give a page's stylesheet the runtime of the script it was given", () => {
+	const [script] = /<script\b[^>]*\bsrc="?([^"\s>]+)/.exec(read("styled.html"))
+		.slice(1);
+	expect(script).toBe("styled.runtime.chunk.js");
+	// The runtime that applies its hot updates knows its chunk.
+	expect(read(script)).toContain('"styled-0": 0');
+});
