@@ -3807,6 +3807,59 @@ describe("WorkerPool", () => {
 			}
 		);
 
+		it("retires only one worn thread when a loader cannot pack below max", async () => {
+			const pool = createKeptPool({ max: 4, loaderParallelJobs: 2 });
+			const flag = new Int32Array(new SharedArrayBuffer(8));
+			const rpc = () => undefined;
+			/** @type {Promise<CloneableValue>[]} */
+			const jobs = [];
+			/** @type {(() => void)[]} */
+			const restore = [];
+			try {
+				const first = pool._spawn();
+				const [firstId] = await infoTimes(pool, OTHER, 8);
+				const second = pool._spawn();
+				const [secondId] = await infoTimes(pool, OTHER, 8);
+				expect(firstId).not.toBe(secondId);
+
+				pool._spawn();
+				const running = pool.runJob(TARGET, "loaderWaitForSignal", [flag], {
+					rpc,
+					parallelJobs: 1
+				});
+				jobs.push(running);
+
+				// Keep exits pending until the running thread can take the queued
+				// job. Both selection passes then see the same pool size.
+				const terminate = [first, second].map(({ thread }) => {
+					const spy = jest
+						.spyOn(thread, "terminate")
+						.mockImplementation(() => new Promise(() => {}));
+					restore.push(() => spy.mockRestore());
+					return spy;
+				});
+				const queued = pool.runJob(TARGET, "info", [], { rpc });
+				jobs.push(queued);
+				expect(pool.stats.queued).toBe(1);
+				expect(
+					terminate[0].mock.calls.length + terminate[1].mock.calls.length
+				).toBe(1);
+
+				Atomics.store(flag, 1, 1);
+				await expect(queued).resolves.toEqual(await running);
+				const reused = await pool.runJob(OTHER, "info", [], { rpc });
+				expect([firstId, secondId]).toContain(
+					/** @type {Info} */ (reused).threadId
+				);
+			} finally {
+				for (const fn of restore) fn();
+				Atomics.store(flag, 1, 1);
+				const settled = Promise.all(jobs.map((call) => call.catch(() => {})));
+				await pool.end({ force: true });
+				await settled;
+			}
+		});
+
 		it("replaces a worn loader thread when termination emits exit synchronously", async () => {
 			const pool = createKeptPool({ max: 2, idleTimeout: 1 });
 			try {

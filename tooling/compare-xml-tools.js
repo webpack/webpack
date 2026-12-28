@@ -78,6 +78,7 @@ const {
 	comparisonTools,
 	compress,
 	cutsAt,
+	distinctSources,
 	filterFrom,
 	findingGroups,
 	idempotence,
@@ -1232,7 +1233,9 @@ const EXPECTED = [];
 const invariants = async (write, parseXml) => {
 	const built = invariantFixtures();
 	_missingFixtures = built.missing.filter((label) => wantedFixture(label));
-	const corpus = built.corpus.filter(([label]) => wantedFixture(label));
+	const corpus = distinctSources(
+		built.corpus.filter(([label]) => wantedFixture(label))
+	);
 	const presets = PRESETS.filter(([name]) => wantedPreset(name));
 	const referenceHeld = agreementInvariant({
 		wanted: wantedRelation("agreement"),

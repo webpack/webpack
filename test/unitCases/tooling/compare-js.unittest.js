@@ -209,13 +209,13 @@ describe("the JavaScript sweep split across processes", () => {
 	};
 
 	it("should print every source once, however many processes share them", async () => {
-		// 217 files, over the count one process takes alone.
+		// More distinct sources than one process takes alone.
 		const { out, log } = await sweep("notices", "configCases/lazy-barrel/");
 		expect(out).toContain("\n0 findings\n");
 		const [, printed] = /** @type {RegExpExecArray} */ (
 			/^printed (\d+) sources under 4 presets …$/m.exec(log)
 		);
-		expect(Number(printed)).toBeGreaterThan(200);
+		expect(Number(printed)).toBeGreaterThan(150);
 	});
 
 	it("should read few sources in its own process", async () => {
@@ -229,6 +229,22 @@ describe("the JavaScript sweep split across processes", () => {
 	it("should count only the presets a relation is asked of", async () => {
 		const { log } = await sweep("residue", "configCases/lazy-barrel/basic/");
 		expect(log).toMatch(/^printed \d+ sources under 1 presets …$/m);
+	});
+
+	it("should leave a process already below the priority it asks for there", async () => {
+		const job = { relation: "prints", corpus: [] };
+		const [cpu] = os.cpus();
+		const cpus = jest.spyOn(os, "cpus").mockReturnValue([cpu, cpu]);
+		const own = jest.spyOn(os, "getPriority").mockReturnValue(19);
+		const set = jest.spyOn(os, "setPriority").mockImplementation(() => {});
+		try {
+			await expect(runSweepJobs([job, job], false)).resolves.toHaveLength(2);
+			expect(set.mock.calls.map(([, priority]) => priority)).toEqual([19, 19]);
+		} finally {
+			set.mockRestore();
+			own.mockRestore();
+			cpus.mockRestore();
+		}
 	});
 
 	it("should fail where a process ends before its answer", async () => {

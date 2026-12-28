@@ -534,6 +534,9 @@ const describeFixtures = () => {
 						).toEqual([]);
 					});
 
+					// What each set printed, for the source map test to read.
+					/** @type {Map<PrintOptionSet, string>} */
+					const plain = new Map();
 					it.each(options.map((one) => [JSON.stringify(one), one]))(
 						"prints %s",
 						async (_title, one) => {
@@ -546,6 +549,7 @@ const describeFixtures = () => {
 							}
 							const print = printFixture(processorOf, source, one);
 							const code = answerOf(print.code);
+							plain.set(one, code);
 							snapshotEntries(dir, [
 								["code", snapshotOf(source, snapshotText(code))],
 								[
@@ -586,15 +590,18 @@ const describeFixtures = () => {
 								);
 								return withMap.code;
 							});
-							const plainly = answerOf(
-								() =>
-									/** @type {{ code: string }} */ (
-										new JavascriptMinifier().process(
-											source,
-											printOptions(one).options
-										)
-									).code
-							);
+							// Printed here where a filter ran this test alone.
+							const plainly =
+								plain.get(one) ||
+								answerOf(
+									() =>
+										/** @type {{ code: string }} */ (
+											new JavascriptMinifier().process(
+												source,
+												printOptions(one).options
+											)
+										).code
+								);
 							/** @type {Report[]} */
 							const reports =
 								code === plainly
