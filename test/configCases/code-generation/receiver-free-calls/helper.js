@@ -13,7 +13,7 @@ import { cjsEscaped } from "./cjs/escaped";
 import { cjsEscapedId } from "./cjs/escaped-id";
 import { cjsEvaluated } from "./cjs/evaluated";
 import { cjsNested } from "./cjs/nested";
-import { cjsThrown } from "./cjs/thrown";
+import { cjsThrown, cjsThrownReading } from "./cjs/thrown";
 import {
 	cjsMethod,
 	cjsMethodReading,
@@ -59,7 +59,8 @@ export const commonJsReceiverCalls = () => [
 	cjsBlock(),
 	cjsRedeclared(),
 	cjsNested(),
-	cjsThrown()
+	cjsThrown(),
+	cjsThrownReading()
 ];
 
 export const writtenCalls = () => [
