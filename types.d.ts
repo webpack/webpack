@@ -35922,6 +35922,67 @@ declare class RuntimeChunkPlugin {
 }
 type RuntimeCondition =
 	undefined | string | boolean | SortableSet<string, string>;
+declare interface RuntimeEntry {
+	/**
+	 * context path
+	 */
+	context: string;
+
+	/**
+	 * the module's request
+	 */
+	request: string;
+
+	/**
+	 * which entry points get it
+	 */
+	filter: (name: string, compilation: Compilation) => boolean;
+}
+declare class RuntimeEntryPlugin {
+	/**
+	 * Adds a module that runs first wherever an entry point runs JavaScript,
+	 * once per runtime: an entry point depending on another runs it there.
+	 * A page with no script of its own gets a script running it.
+	 */
+	constructor(
+		context: string,
+		request: string,
+		options?: RuntimeEntryPluginOptions
+	);
+	context: string;
+	request: string;
+	options: RuntimeEntryPluginOptions;
+
+	/**
+	 * Applies the plugin by registering its hooks on the compiler.
+	 */
+	apply(compiler: Compiler): void;
+
+	/**
+	 * Creates the dependency an entry point runs a module of this plugin through.
+	 */
+	static createDependency(
+		runtimeEntry: RuntimeEntry,
+		name?: string
+	): EntryDependency;
+
+	/**
+	 * Whether this plugin added a dependency, rather than the entry point's own.
+	 */
+	static isRuntimeEntryDependency(dependency: Dependency): boolean;
+
+	/**
+	 * The modules a compilation's entry points get, for a page with no script
+	 * of its own to run.
+	 */
+	static getRuntimeEntries(compilation: Compilation): RuntimeEntry[];
+}
+declare interface RuntimeEntryPluginOptions {
+	/**
+	 * which entry points, by name, get the module; a page with no script of its own is asked for by its own name
+	 */
+	filter?: (name: string, compilation: Compilation) => boolean;
+}
 type RuntimeId = string | number;
 declare class RuntimeModule extends Module {
 	/**
@@ -46858,6 +46919,7 @@ declare namespace exports {
 		/** Resolves one request eagerly at build time. @deprecated use `prefetch.PrefetchPlugin` - TODO in the next major release: remove */ PrefetchPlugin,
 		ProgressPlugin,
 		ProvidePlugin,
+		RuntimeEntryPlugin,
 		/** The base class every emitted runtime module extends. @deprecated use `runtime.RuntimeModule` - TODO in the next major release: remove */ RuntimeModule,
 		EntryPlugin as SingleEntryPlugin,
 		SSRManifestPlugin,
