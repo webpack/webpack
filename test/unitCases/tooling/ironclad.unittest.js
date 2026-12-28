@@ -3326,6 +3326,32 @@ describe("ironclad/compiled programs", () => {
 		expect(() => facade.parseProgram(invalid)).toThrow(
 			"numbers out of order in {} quantifier (1:1)"
 		);
+		/**
+		 * @param {typeof real} parser the parser
+		 * @param {string} source an invalid program
+		 * @returns {string} where its error says it is
+		 */
+		const errorPlace = (parser, source) => {
+			try {
+				parser.parseProgram(source);
+			} catch (err) {
+				const { loc, pos } =
+					/** @type {SyntaxError & { loc: { line: number, column: number }, pos: number }} */ (
+						err
+					);
+				return JSON.stringify([loc, pos]);
+			}
+			return "";
+		};
+		// The last two put the error on line 3, after a bare carriage return.
+		for (const name of [
+			"reg-exp-validator-pattern-12",
+			"babel-parser-core-uncategorised-438-js-03035217b2",
+			"babel-parser-core-uncategorised-442-js-f4d0908088"
+		]) {
+			const source = fixture("javascript", name);
+			expect(errorPlace(facade, source)).toBe(errorPlace(real, source));
+		}
 		expect(() => values[values.length - 1]).toThrow(
 			"a tree's values are gone once the next parse starts"
 		);

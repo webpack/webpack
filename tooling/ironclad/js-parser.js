@@ -26,6 +26,8 @@ const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
 // Every function the parser reaches compiles: none stays a trap.
 /** @type {string[]} */
 const STUBS = [];
+// JavaScript's line terminators, `\r\n` one of them.
+const LINE_BREAK_REGEXP = /\r\n?|[\n\u2028\u2029]/g;
 
 /**
  * A comment the compiled parse collected, copied out as `LazyComment` shows
@@ -110,6 +112,39 @@ const loadJsParser = async (compiled) => {
 	const javascript = /** @type {JavascriptParserExports} */ (
 		/** @type {unknown} */ (loadFresh(PARSER))
 	);
+	/**
+	 * Runs a parse, giving the error it throws its `pos` and `loc`: only an
+	 * error's name and message leave WebAssembly, its message ending in both.
+	 * @template T
+	 * @param {string} input the source parsed
+	 * @param {() => T} call the parse
+	 * @returns {T} what it returns
+	 */
+	const located = (input, call) => {
+		try {
+			return guarded(call);
+		} catch (error) {
+			const at =
+				error instanceof SyntaxError
+					? / \((\d+):(\d+)\)$/.exec(error.message)
+					: null;
+			if (at !== null) {
+				const line = Number(at[1]);
+				const column = Number(at[2]);
+				let start = 0;
+				for (let i = 1; i < line; i++) {
+					LINE_BREAK_REGEXP.lastIndex = start;
+					LINE_BREAK_REGEXP.exec(input);
+					start = LINE_BREAK_REGEXP.lastIndex;
+				}
+				Object.assign(/** @type {SyntaxError} */ (error), {
+					pos: start + column,
+					loc: new javascript.ParserPosition(line, column)
+				});
+			}
+			throw error;
+		}
+	};
 	// Counts the parses, so a tree's values are read from its own parse only.
 	let parses = 0;
 	/**
@@ -248,7 +283,8 @@ const loadJsParser = async (compiled) => {
 					/** @type {ReportedComment[]} */
 					const lentReported = [];
 					parses++;
-					const program = guarded(
+					const program = located(
+						input,
 						() =>
 							/** @type {number} */ (
 								wasm.parse(
