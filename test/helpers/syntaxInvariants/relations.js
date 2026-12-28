@@ -437,6 +437,9 @@ const sliceRelation = (candidates) => {
 	return { reports, read, skipped };
 };
 
+// How many characters a digest gathers before it hashes them.
+const HASHER_BUFFER = 65536;
+
 /**
  * An incremental digest, so a source's whole tree never has to be held as one
  * string to be compared with another run of it.
@@ -444,11 +447,17 @@ const sliceRelation = (candidates) => {
  */
 const hasher = () => {
 	const hash = createHash("sha256");
+	// Each call into the hash costs more than a short text does, so they join.
+	let pending = "";
 	return {
 		update: (text) => {
-			hash.update(text);
+			pending += text;
+			if (pending.length > HASHER_BUFFER) {
+				hash.update(pending);
+				pending = "";
+			}
 		},
-		hex: () => hash.digest("hex")
+		hex: () => hash.update(pending).digest("hex")
 	};
 };
 
@@ -768,9 +777,16 @@ const blockCounter = (dir) => {
 			}
 			lineStarts.set(file, starts);
 		}
-		let line = 0;
-		while (line + 1 < starts.length && starts[line + 1] <= offset) line++;
-		return line + 1;
+		// The first line starting past the offset, whose index is the number of
+		// the line before it.
+		let low = 0;
+		let high = starts.length;
+		while (low < high) {
+			const middle = (low + high) >> 1;
+			if (starts[middle] <= offset) low = middle + 1;
+			else high = middle;
+		}
+		return low;
 	};
 	/**
 	 * @returns {import("inspector").Profiler.ScriptCoverage[]} every count since the last take, which resets them

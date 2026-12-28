@@ -24,6 +24,20 @@ const Sequencer = require(
  */
 class PartsSequencer extends Sequencer {
 	/**
+	 * Keeps the timings of each part in a file of its own, as the parts share the
+	 * id Jest names that file by.
+	 * @param {Test["context"]} testContext the part's context
+	 * @returns {string} the path of its timings
+	 */
+	_getCachePath(testContext) {
+		const part = /** @type {[number, number] | undefined} */ (
+			testContext.config.globals.__TEST_PART__
+		);
+		const cachePath = super._getCachePath(testContext);
+		return part ? `${cachePath}-${part.join("-")}` : cachePath;
+	}
+
+	/**
 	 * @param {Test[]} tests the test files of every part
 	 * @returns {Test[] | Promise<Test[]>} the ones to run, in Jest's order
 	 */

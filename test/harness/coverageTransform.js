@@ -13,6 +13,13 @@ const crypto = require("crypto");
 const fs = require("fs");
 const { createRequire } = require("module");
 const path = require("path");
+const v8 = require("v8");
+
+// V8 never optimizes a function past 60 KB of bytecode, which the counters take
+// the HTML tokenizer's scan over; Node.js 10 has no such flag.
+if (Number.parseInt(process.versions.node, 10) >= 12) {
+	v8.setFlagsFromString("--max-optimized-bytecode-size=1000000");
+}
 
 // The Babel and istanbul plugin Jest itself instruments with, so what is
 // counted stays what Jest counts.
