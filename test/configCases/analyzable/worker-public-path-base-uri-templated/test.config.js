@@ -1,0 +1,12 @@
+"use strict";
+
+module.exports = {
+	// The baked url carries the worker public path, so it names where the chunk is
+	// served rather than where it was emitted: no literal here reaches the file.
+	analyzableConformanceExpected: [
+		/no literal specifier reaches worker_js\.mjs/
+	],
+	findBundle() {
+		return ["./bundle0.mjs"];
+	}
+};
