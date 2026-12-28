@@ -231,11 +231,11 @@
       "compress": {},
       "mangle": false
     },
-    "first": "var a=1,b=2;console.log(a,b);function f(x){var y=x;return y}console.log(f(1),f(2));",
+    "first": "var a=1,b=2;console.log(a,b);function f(x){return x}console.log(f(1),f(2));",
     "next": "var a=1,b=2;console.log(a,b);function f(x){return x}console.log(f(1),f(2));",
-    "plain": "var a=1,b=2;console.log(a,b);function f(x){var y=x;return y}console.log(f(1),f(2));",
-    "renamed": "var a=1,b=2;console.log(a,b);function f(o){var n=o;return o}console.log(f(1),f(2));",
-    "renamePlain": "var a=1,b=2;console.log(a,b);function f(o){var n=o;return o}console.log(f(1),f(2));"
+    "plain": "var a=1,b=2;console.log(a,b);function f(x){return x}console.log(f(1),f(2));",
+    "renamed": "var a=1,b=2;console.log(a,b);function f(o){return o}console.log(f(1),f(2));",
+    "renamePlain": "var a=1,b=2;console.log(a,b);function f(o){return o}console.log(f(1),f(2));"
   },
   {
     "name": "captured-alias",
@@ -245,11 +245,11 @@
       "compress": {},
       "mangle": true
     },
-    "first": "var a=1,b=2;console.log(a,b);function f(a){var r=a;return r}console.log(f(1),f(2));",
+    "first": "var a=1,b=2;console.log(a,b);function f(a){return a}console.log(f(1),f(2));",
     "next": "var a=1,b=2;console.log(a,b);function f(a){return a}console.log(f(1),f(2));",
-    "plain": "var a=1,b=2;console.log(a,b);function f(a){var r=a;return r}console.log(f(1),f(2));",
-    "renamed": "var a=1,b=2;console.log(a,b);function f(o){var a=o;return o}console.log(f(1),f(2));",
-    "renamePlain": "var a=1,b=2;console.log(a,b);function f(o){var a=o;return o}console.log(f(1),f(2));"
+    "plain": "var a=1,b=2;console.log(a,b);function f(a){return a}console.log(f(1),f(2));",
+    "renamed": "var a=1,b=2;console.log(a,b);function f(o){return o}console.log(f(1),f(2));",
+    "renamePlain": "var a=1,b=2;console.log(a,b);function f(o){return o}console.log(f(1),f(2));"
   },
   {
     "name": "captured-alias",
@@ -259,11 +259,11 @@
       "compress": {},
       "mangle": false
     },
-    "first": "function f(x){var y=x;return y}console.log(1,2),console.log(f(1),f(2));",
-    "next": "function f(x){return x}console.log(1,2),console.log(f(1),f(2));",
-    "plain": "function f(x){var y=x;return y}console.log(1,2),console.log(f(1),f(2));",
-    "renamed": "function o(o){var n=o;return o}console.log(1,2),console.log(o(1),o(2));",
-    "renamePlain": "function o(o){var n=o;return o}console.log(1,2),console.log(o(1),o(2));"
+    "first": "function f(x){return x}console.log(1,2),console.log(f(1),f(2));",
+    "next": "console.log(1,2),console.log(1,2);",
+    "plain": "function f(x){return x}console.log(1,2),console.log(f(1),f(2));",
+    "renamed": "function o(o){return o}console.log(1,2),console.log(o(1),o(2));",
+    "renamePlain": "function o(o){return o}console.log(1,2),console.log(o(1),o(2));"
   },
   {
     "name": "captured-alias",
@@ -273,11 +273,11 @@
       "compress": {},
       "mangle": true
     },
-    "first": "function r(a){var r=a;return r}console.log(1,2),console.log(r(1),r(2));",
-    "next": "function r(a){return a}console.log(1,2),console.log(r(1),r(2));",
-    "plain": "function r(a){var r=a;return r}console.log(1,2),console.log(r(1),r(2));",
-    "renamed": "function r(r){var o=r;return r}console.log(1,2),console.log(r(1),r(2));",
-    "renamePlain": "function r(r){var o=r;return r}console.log(1,2),console.log(r(1),r(2));"
+    "first": "function r(a){return a}console.log(1,2),console.log(r(1),r(2));",
+    "next": "console.log(1,2),console.log(1,2);",
+    "plain": "function r(a){return a}console.log(1,2),console.log(r(1),r(2));",
+    "renamed": "function o(o){return o}console.log(1,2),console.log(o(1),o(2));",
+    "renamePlain": "function o(o){return o}console.log(1,2),console.log(o(1),o(2));"
   },
   {
     "name": "captured-write",
@@ -288,7 +288,7 @@
       "mangle": false
     },
     "first": "var a=1,b=2;console.log(a,b);function f(x){var y=x;return x=7,y}console.log(f(1),f(2));",
-    "next": "var a=1,b=2;console.log(a,b);function f(x){var y=x;return y}console.log(f(1),f(2));",
+    "next": "var a=1,b=2;console.log(a,b);function f(x){return x}console.log(f(1),f(2));",
     "plain": "var a=1,b=2;console.log(a,b);function f(x){var y=x;return x=7,y}console.log(f(1),f(2));",
     "renamed": "var a=1,b=2;console.log(a,b);function f(o){var n=o;return o=7,n}console.log(f(1),f(2));",
     "renamePlain": "var a=1,b=2;console.log(a,b);function f(o){var n=o;return o=7,n}console.log(f(1),f(2));"
@@ -302,7 +302,7 @@
       "mangle": true
     },
     "first": "var a=1,b=2;console.log(a,b);function f(a){var o=a;return a=7,o}console.log(f(1),f(2));",
-    "next": "var a=1,b=2;console.log(a,b);function f(a){var o=a;return o}console.log(f(1),f(2));",
+    "next": "var a=1,b=2;console.log(a,b);function f(a){return a}console.log(f(1),f(2));",
     "plain": "var a=1,b=2;console.log(a,b);function f(a){var o=a;return a=7,o}console.log(f(1),f(2));",
     "renamed": "var a=1,b=2;console.log(a,b);function f(o){var a=o;return o=7,a}console.log(f(1),f(2));",
     "renamePlain": "var a=1,b=2;console.log(a,b);function f(o){var a=o;return o=7,a}console.log(f(1),f(2));"
@@ -316,7 +316,7 @@
       "mangle": false
     },
     "first": "function f(x){var y=x;return x=7,y}console.log(1,2),console.log(f(1),f(2));",
-    "next": "function f(x){var y=x;return y}console.log(1,2),console.log(f(1),f(2));",
+    "next": "function f(x){return x}console.log(1,2),console.log(f(1),f(2));",
     "plain": "function f(x){var y=x;return x=7,y}console.log(1,2),console.log(f(1),f(2));",
     "renamed": "function o(o){var n=o;return o=7,n}console.log(1,2),console.log(o(1),o(2));",
     "renamePlain": "function o(o){var n=o;return o=7,n}console.log(1,2),console.log(o(1),o(2));"
@@ -330,7 +330,7 @@
       "mangle": true
     },
     "first": "function o(a){var o=a;return a=7,o}console.log(1,2),console.log(o(1),o(2));",
-    "next": "function o(a){var o=a;return o}console.log(1,2),console.log(o(1),o(2));",
+    "next": "function o(a){return a}console.log(1,2),console.log(o(1),o(2));",
     "plain": "function o(a){var o=a;return a=7,o}console.log(1,2),console.log(o(1),o(2));",
     "renamed": "function o(o){var n=o;return o=7,n}console.log(1,2),console.log(o(1),o(2));",
     "renamePlain": "function o(o){var n=o;return o=7,n}console.log(1,2),console.log(o(1),o(2));"
