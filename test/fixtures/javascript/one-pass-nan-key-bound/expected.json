@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var o={NaN:1};console.log(o.NaN,0/0);try",
+		"contains": "0/0);try{throw 7}catch",
 		"presets": [
 			"default"
 		],

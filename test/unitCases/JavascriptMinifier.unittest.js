@@ -4404,3 +4404,231 @@ describe("readonly parameter aliases with bare VAR declarations", () => {
 		expect(processor.process(source, options)).toEqual(result);
 	});
 });
+
+describe("pure binary constant keys", () => {
+	const directory = path.join(
+		__dirname,
+		"../fixtures/javascript/one-pass-nan-key"
+	);
+	const originals = [
+		"one-pass-nan-key",
+		"one-pass-nan-key-bound",
+		"one-pass-spelled-keys-and-self-equality"
+	];
+	const guards = [
+		"primitive-keys",
+		"coercion",
+		"authored-error",
+		"bigint",
+		"shadowed",
+		"getter",
+		"mutated",
+		"closure-write",
+		"prototype",
+		"optional",
+		"dead-zone",
+		"comments",
+		"effect-key",
+		"shared-object",
+		"written-message",
+		"arguments",
+		"eval"
+	];
+	for (const sourceType of /** @type {const} */ (["script", "module"])) {
+		for (const name of [...originals, ...guards]) {
+			it(`keeps values, effects and messages for ${name} in ${sourceType}`, () => {
+				const source = originals.includes(name)
+					? js(name)
+					: fs.readFileSync(
+							path.join(directory, `binary-key-${name}.mjs`),
+							"utf8"
+						);
+				const temporary = fs.mkdtempSync(
+					path.join(require("os").tmpdir(), "webpack-binary-key-")
+				);
+				/** @type {Map<string, string>} */
+				const executions = new Map();
+				/** @param {string} code original or printed bytes @returns {string} the complete native transcript */
+				const execute = (code) => {
+					const found = executions.get(code);
+					if (found !== undefined) return found;
+					const file = path.join(temporary, `${executions.size}.js`);
+					fs.writeFileSync(file, code);
+					const flags =
+						process.versions.bun !== undefined
+							? ["--smol"]
+							: ["--max-old-space-size=128", "--experimental-vm-modules"];
+					const report = execFileSync(
+						process.execPath,
+						[
+							...flags,
+							path.join(directory, "binary-key-native.cjs"),
+							file,
+							sourceType
+						],
+						{
+							encoding: "utf8",
+							timeout: 5000,
+							stdio: ["ignore", "pipe", "pipe"]
+						}
+					).trim();
+					executions.set(code, report);
+					return report;
+				};
+				try {
+					const original = execute(source);
+					const receipt =
+						/** @type {{ threw: null, probe: { strict: boolean, arguments: boolean } }} */ (
+							JSON.parse(original)
+						);
+					expect(receipt.threw).toBeNull();
+					if (sourceType === "module")
+						expect(receipt.probe).toEqual({ strict: true, arguments: true });
+					for (const module of [false, true]) {
+						for (const mangle of [false, true]) {
+							const options = { sourceType, module, compress: {}, mangle };
+							const first = minify(source, options);
+							const next = minify(first, { ...options, mangle: false });
+							const plain = minify(first, {
+								...options,
+								compress: false,
+								mangle: false
+							});
+							const renamed = minify(first, {
+								...options,
+								compress: false,
+								mangle: true
+							});
+							const renamePlain = minify(renamed, {
+								...options,
+								compress: false,
+								mangle: false
+							});
+							for (const code of [first, next, plain, renamed, renamePlain]) {
+								expect(execute(code)).toBe(original);
+								if (name === "comments") expect(code).toContain("keep key");
+							}
+							if (
+								sourceType === "module" &&
+								module &&
+								(name === "one-pass-nan-key" ||
+									name === "one-pass-spelled-keys-and-self-equality")
+							) {
+								expect(first).toBe(next);
+							}
+						}
+					}
+				} finally {
+					fs.rmSync(temporary, { recursive: true, force: true });
+				}
+			});
+		}
+	}
+	it("maps a computed replacement to the original member read", () => {
+		const {
+			TraceMap,
+			originalPositionFor
+		} = require("@jridgewell/trace-mapping");
+		const source = js("one-pass-spelled-keys-and-self-equality");
+		const result = new JavascriptMinifier().process(source, {
+			mode: "minify",
+			sourceType: "module",
+			module: true,
+			compress: {},
+			mangle: true,
+			source: "binary-key-map.js",
+			content: source
+		});
+		const prefix = "console.log(1,2,3,";
+		const column = result.code.indexOf(prefix) + prefix.length;
+		const map = new TraceMap(
+			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
+				result.map
+			)
+		);
+		expect(originalPositionFor(map, { line: 1, column })).toEqual({
+			source: "binary-key-map.js",
+			line: 4,
+			column: source.split("\n")[3].indexOf("o[0 / 0]"),
+			name: null
+		});
+	});
+	it("reads a shared primitive Binary node on both member edges", () => {
+		const source = fs.readFileSync(
+			path.join(directory, "binary-key-shared.mjs"),
+			"utf8"
+		);
+		/** @type {JavascriptPlugin} */
+		const shared = {
+			option: "compress",
+			stage: -1,
+			/** @param {import("../../lib/javascript/syntax-printer").ParsedTree} parsed the edited tree */
+			apply(parsed) {
+				const { tree, program } = parsed;
+				const statement = tree.field(1, Field.body, program);
+				const call = tree.field(0, Field.expression, statement);
+				const first = tree.field(0, Field.arguments, call);
+				const second = tree.field(1, Field.arguments, call);
+				tree.set(second, "property", tree.field(0, Field.property, first));
+			}
+		};
+		const processor = new javascript.syntax.SourceProcessor()
+			.use(shared)
+			.use(javascript.syntax.compressionPlugin)
+			.use(javascript.syntax.manglePlugin);
+		const result = processor.process(source, {
+			mode: "minify",
+			sourceType: "module",
+			module: true,
+			compress: {},
+			mangle: true
+		});
+		expect(result.code).toBe("console.log(3,3);");
+	});
+	it("releases constant item facts after parse and counter failures", () => {
+		const processor = new JavascriptMinifier();
+		const source = js("one-pass-nan-key");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(source, options, processor);
+		const invalid = fs.readFileSync(
+			path.join(directory, "binary-key-invalid.mjs"),
+			"utf8"
+		);
+		expect(() => minify(invalid, options, processor)).toThrow(
+			"Unexpected token"
+		);
+		expect(minify(source, options, processor)).toBe(first);
+		const written = js("one-pass-spelled-keys-and-self-equality");
+		expect(() =>
+			minify(
+				written,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("computed key counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("computed key counter failure");
+		expect(minify(source, options, processor)).toBe(first);
+		const unrelated = fs.readFileSync(
+			path.join(directory, "binary-key-reuse.mjs"),
+			"utf8"
+		);
+		expect(minify(unrelated, options, processor)).toBe("console.log(17);");
+		expect(minify(source, options, processor)).toBe(first);
+	});
+});

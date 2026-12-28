@@ -100,7 +100,7 @@ var obj={undefined:1,NaN:2,Infinity:3,"-Infinity":4,null:5};console.log(obj[void
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var obj={undefined:1,NaN:2,Infinity:3,"-Infinity":4,null:5};console.log(1,obj.NaN,2,2,obj[1/0],5),console.log(2,NaN,[NaN].indexOf(NaN));
+console.log(1,2,2,2,3,5),console.log(2,NaN,[NaN].indexOf(NaN));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

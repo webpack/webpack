@@ -1,0 +1,1 @@
+var object={NaN:3};console.log(object[0/0],object[1/0]);
