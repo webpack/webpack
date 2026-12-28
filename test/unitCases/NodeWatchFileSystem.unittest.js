@@ -228,7 +228,7 @@ describe("NodeWatchFileSystem", () => {
 		expect([...watcher.fileWatchers.keys()]).toEqual([file]);
 	});
 
-	it.each(["change", "replace", "paused"])(
+	it.each(["change", "replace", "rename", "paused"])(
 		"purges a watched file correctly after %s",
 		(scenario) => {
 			/** @type {Parameters<import("../../lib/fs/fs").Purge>[]} */
@@ -254,6 +254,10 @@ describe("NodeWatchFileSystem", () => {
 				wfs.watcher
 			);
 			watcher.emit("change", file, 0, "change", "change");
+			if (scenario === "rename") {
+				// what watchpack emits when a symlink to a directory is renamed over the file
+				watcher.emit("change", file, 0, "rename", "change");
+			}
 			if (scenario === "replace") {
 				watcher.emit("remove", file, "rename");
 				watcher.emit("change", file, 0, "rename", "add");
