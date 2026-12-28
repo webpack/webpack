@@ -35950,6 +35950,14 @@ declare class RuntimeEntryPlugin {
 	apply(compiler: Compiler): void;
 
 	/**
+	 * Creates the dependency an entry point runs a module of this plugin through.
+	 */
+	static createDependency(
+		runtimeEntry: RuntimeEntry,
+		name?: string
+	): EntryDependency;
+
+	/**
 	 * Whether this plugin added a dependency, rather than the entry point's own.
 	 */
 	static isRuntimeEntryDependency(dependency: Dependency): boolean;
