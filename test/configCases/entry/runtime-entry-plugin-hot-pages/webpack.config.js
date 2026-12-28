@@ -10,13 +10,15 @@ const webpack = require("../../../../");
 module.exports = {
 	mode: "development",
 	target: "web",
-	// Pages `output.html` writes for scripts, an HTML entry point and one linking
-	// only a stylesheet, under HMR, where a page's module builds JavaScript too.
+	// Pages `output.html` writes for scripts, and HTML entry points: one linking
+	// only a stylesheet, one a script depends on; under HMR, as JavaScript too.
 	entry: {
 		shared: "./shared.js",
 		app: { import: "./app.js", dependOn: "shared" },
 		page: "./page.html",
-		styled: "./styled.html"
+		styled: "./styled.html",
+		held: "./held.html",
+		"uses-held": { import: "./uses-held.js", dependOn: "held" }
 	},
 	output: {
 		filename: "[name].js",

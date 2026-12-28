@@ -30,3 +30,8 @@ it("should give a page's stylesheet the runtime of the script it was given", () 
 	// The runtime that applies its hot updates knows its chunk.
 	expect(read(script)).toContain('"styled-0": 0');
 });
+
+it("should emit a page a script depends on, loading its own script", () => {
+	expect(read("held.html")).toContain("HELD");
+	expect(clientsPerScript("held.html")).toEqual([1]);
+});
