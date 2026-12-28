@@ -36348,6 +36348,15 @@ declare abstract class RuntimeTemplate {
 	analyzableUrlReadsBaseUri(): boolean;
 
 	/**
+	 * Whether a baked worker url resolves against the entry `baseUri` at all. A worker's
+	 * own public path that reaches the same place from any base never reads `.b`, and an
+	 * empty one reads as none set. Where this is false, what `baseUri` is set to cannot
+	 * reach the generated code, so it must not reach the module hash either:
+	 * `WorkerDependency.updateHash` asks this before contributing one.
+	 */
+	analyzableWorkerUrlReadsBaseUri(overridePublicPath?: string): boolean;
+
+	/**
 	 * Static literal specifier (already quoted) for the `new URL(<here>, import.meta.url)`
 	 * an asset reference bakes to, or `null` to keep the runtime form. Unlike a wasm
 	 * binary, the runtime resolves an asset url against `__webpack_require__.b` - the
