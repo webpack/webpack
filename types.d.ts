@@ -3671,6 +3671,7 @@ declare abstract class CommonJsRequireDependency extends ModuleDependency {
 	usedByExports?: boolean | Set<string>;
 	callNew: boolean;
 	asiSafe?: boolean;
+	writtenExports?: string[][];
 
 	/**
 	 * Whether this require only evaluates the module (no exports read).
@@ -11727,13 +11728,20 @@ declare abstract class ExportInfo {
 	 * undefined: it was not determined whether the export is pure
 	 */
 	pureProvide?: boolean;
+
+	/**
+	 * true: a module other than the one providing it may replace the export's value,
+	 * by writing it or through the whole exports object
+	 * false: no such write was seen
+	 */
+	writtenUse: boolean;
 	get canMangle(): boolean;
 	canInline(): undefined | InlinedValue;
 
 	/**
 	 * Sets used in unknown way.
 	 */
-	setUsedInUnknownWay(runtime: RuntimeSpec): boolean;
+	setUsedInUnknownWay(runtime: RuntimeSpec, written?: boolean): boolean;
 
 	/**
 	 * Sets used without info.
@@ -12031,7 +12039,7 @@ declare abstract class ExportsInfo {
 	/**
 	 * Sets used in unknown way.
 	 */
-	setUsedInUnknownWay(runtime: RuntimeSpec): boolean;
+	setUsedInUnknownWay(runtime: RuntimeSpec, written?: boolean): boolean;
 
 	/**
 	 * Sets used without info.
@@ -34178,6 +34186,11 @@ declare interface ReferencedExport {
 	 * when false, the referenced export can not be substituted with an inlined literal at this site, defaults to true
 	 */
 	canInline?: boolean;
+
+	/**
+	 * whether this site may replace the referenced export's value from outside its module; defaults to false for a named export and to true for the whole exports object, which escapes
+	 */
+	written?: boolean;
 }
 
 /**
@@ -34504,6 +34517,11 @@ declare interface RequireBindingData {
 	 * dependency for the `require()` call, null until the `require()` is walked; kept so a later whole-namespace use can null its list directly
 	 */
 	dep: null | CommonJsRequireDependency;
+
+	/**
+	 * member paths a write targets, shared with `dep` as `referencedExports` is
+	 */
+	writtenExports?: string[][];
 }
 
 /**
