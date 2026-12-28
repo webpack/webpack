@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "css-tree rule --:, tool nothing",
+		"why": "a rule whose prelude starts with a dashed name and a colon is dropped (§5.5.3); css-tree keeps it"
+	}
+]

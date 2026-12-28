@@ -457,6 +457,40 @@ const CSS_STRING = /"(?:[^"\\]|\\.)*"/g;
 const LOOSE_COMMENT =
 	/(?<=^|[\s([{,;:)\]}])\s*\/\*(?:[^*]|\*(?!\/))*\*\/\s*|\s*\/\*(?:[^*]|\*(?!\/))*\*\/\s*(?=$|[\s)\]},;])/g;
 
+// Where a custom property's value opens a `{}` block.
+const BLOCK_VALUE = /(?<![\w-])--[^\s:;{}]*:\s*\{/g;
+
+/**
+ * A serialized rule with each block a custom property holds on one line: an
+ * engine echoes its spaces, which a beautified print lays out.
+ * @param {string} rule a rule, its strings emptied
+ * @returns {string} the rule, those blocks spaced one way
+ */
+const withoutBlockLayout = (rule) => {
+	let out = "";
+	let from = 0;
+	for (const match of rule.matchAll(BLOCK_VALUE)) {
+		if (match.index < from) continue;
+		const start = match.index + match[0].length - 1;
+		let end = start;
+		let depth = 0;
+		do {
+			if (rule[end] === "{") depth++;
+			else if (rule[end] === "}") depth--;
+			end++;
+		} while (depth > 0 && end < rule.length);
+		out +=
+			rule.slice(from, start) +
+			rule
+				.slice(start, end)
+				.replace(/\s+/g, " ")
+				.replace(/ ?([{}:;]) ?/g, "$1")
+				.replace(/;\}/g, "}");
+		from = end;
+	}
+	return out + rule.slice(from);
+};
+
 /**
  * A serialized rule's text outside its strings, each comment no tokens would
  * join across dropped, with the space around it.
@@ -464,9 +498,11 @@ const LOOSE_COMMENT =
  * @returns {string} what it says outside its strings
  */
 const ruleTokens = (rule) =>
-	rule
-		.replace(CSS_STRING, '""')
-		.replace(LOOSE_COMMENT, (comment) => (/^\s|\s$/.test(comment) ? " " : ""));
+	withoutBlockLayout(
+		rule
+			.replace(CSS_STRING, '""')
+			.replace(LOOSE_COMMENT, (comment) => (/^\s|\s$/.test(comment) ? " " : ""))
+	);
 
 /**
  * Two serialized rules alike: their strings exactly, the rest within the
