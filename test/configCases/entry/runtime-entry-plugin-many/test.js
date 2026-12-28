@@ -14,3 +14,9 @@ it("should leave a module out of the script a page refusing it gets", () => {
 	require(`./${script}`);
 	expect(window.__many).toEqual(["client"]);
 });
+
+it("should run the modules in a page a script depends on, holding its runtime", () => {
+	expect(read("held.js")).toContain('__webpack_require__("./client.js")');
+	expect(read("held.js")).toContain('__webpack_require__("./other/client.js")');
+	expect(read("uses-held.js")).not.toContain("./client.js");
+});

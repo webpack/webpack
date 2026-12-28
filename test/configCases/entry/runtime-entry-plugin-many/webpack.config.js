@@ -11,10 +11,13 @@ module.exports = {
 	mode: "development",
 	target: "web",
 	// An entry point listing the module itself, a second plugin with the same
-	// request from another context, and one refusing a page with no script.
+	// request from another context, one refusing a page with no script, and a
+	// page a script depends on, which holds their runtime.
 	entry: {
 		a: ["./a.js", "./client.js"],
-		markup: "./markup.html"
+		markup: "./markup.html",
+		held: "./held.html",
+		"uses-held": { import: "./uses-held.js", dependOn: "held" }
 	},
 	output: {
 		filename: "[name].js",
