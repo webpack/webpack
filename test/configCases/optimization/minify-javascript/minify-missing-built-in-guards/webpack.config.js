@@ -12,12 +12,15 @@ const builds = [
 	["safari-10", "browserslist:safari 10", true],
 	["safari-13", "browserslist:safari 13", true],
 	["safari-14", "browserslist:safari 14", true],
+	// It has `BigInt`, but `globalThis` only from 71 on.
+	["chrome-67", "browserslist:chrome 67", true],
 	// What the caller states about the built-ins wins over the target.
 	[
 		"ecma",
 		"browserslist:safari 13",
 		{ javascript: { compress: { ecma: 2020 } } }
 	],
+	["ecma-5", "browserslist:ie 9", { javascript: { compress: { ecma: 5 } } }],
 	[
 		"builtins-ecma",
 		"browserslist:safari 13",
