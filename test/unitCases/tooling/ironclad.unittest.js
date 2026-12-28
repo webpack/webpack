@@ -3346,8 +3346,8 @@ describe("ironclad/compiled programs", () => {
 		// The last two put the error on line 3, after a bare carriage return.
 		for (const name of [
 			"reg-exp-validator-pattern-12",
-			"babel-parser-core-uncategorised-438-js-03035217b2",
-			"babel-parser-core-uncategorised-442-js-f4d0908088"
+			"babel-parser-esprima-invalid-syntax-migrated_0156-js-847d2c071d",
+			"babel-parser-esprima-invalid-syntax-migrated_0158-js-a7d1e07cac"
 		]) {
 			const source = fixture("javascript", name);
 			expect(errorPlace(facade, source)).toBe(errorPlace(real, source));
