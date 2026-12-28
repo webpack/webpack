@@ -9,5 +9,11 @@ it("should build the page and run the module in a script it loads", () => {
 	while ((match = regexp.exec(html)) !== null) {
 		sources.push(fs.readFileSync(path.resolve(__dirname, match[1]), "utf-8"));
 	}
-	expect(sources.join("\n")).toContain("__runtimeEntry =");
+	// One of them runs it at startup: a chunk apart from its runtime starts its
+	// entry modules with `__webpack_exec__`.
+	expect(
+		sources.some((source) =>
+			source.includes('__webpack_exec__("./client.js")')
+		)
+	).toBe(true);
 });
