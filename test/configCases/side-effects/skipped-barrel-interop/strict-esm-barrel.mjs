@@ -1,0 +1,10 @@
+export { default as named, a as namedA } from "./targets/named.js";
+export { default as flagged, a as flaggedA } from "./targets/flagged.js";
+export { default as dynamic } from "./targets/dynamic.js";
+export { default as redirect } from "./targets/redirect.js";
+export { default as json } from "./targets/data.json";
+export { default as text } from "./targets/text.txt";
+export { default as defaultBarrel } from "./default-barrel.js";
+export * as namedNamespace from "./targets/named.js";
+export * as flaggedNamespace from "./targets/flagged.js";
+export * as esmNamespace from "./targets/esm.js";
