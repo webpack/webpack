@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep constructors, throws, names and legal comments in minified JavaScript.
+Preserve constructors, throws, names, closures and legal comments in minified JS.
