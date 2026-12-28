@@ -8,6 +8,8 @@ module.exports = {
 
 		if (i === 2) return "./first.js";
 
+		if (i === 3) return "./main.js";
+
 		return [
 			"runtime~nested-shared.js",
 			"nested-shared.js",

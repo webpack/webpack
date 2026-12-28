@@ -139,5 +139,20 @@ module.exports = [
 			cssFilename: "[contenthash].css"
 		},
 		plugins: [new webpack.ManifestPlugin({ prefix: "" })]
+	},
+	{
+		entry: "./index-4.js",
+		output: {
+			filename: "[name].js",
+			chunkFilename: "chunks/[id].[contenthash:8].js"
+		},
+		optimization: {
+			chunkIds: "size"
+		},
+		plugins: [
+			new webpack.ManifestPlugin({
+				filename: "chunk-id-zero.json"
+			})
+		]
 	}
 ];
