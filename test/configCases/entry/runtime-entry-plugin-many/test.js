@@ -27,5 +27,10 @@ it("should follow a script's dependOn through a page to the runtime it runs on",
 });
 
 it("should run the modules in an HTML entry point asking for exports", () => {
-	expect(read("library.js")).toContain('__webpack_require__("./client.js")');
+	const source = read("library.js");
+	const client = source.indexOf('__webpack_require__("./client.js")');
+	expect(client).toBeGreaterThan(-1);
+	expect(client).toBeLessThan(
+		source.indexOf('__webpack_require__("./library.html")')
+	);
 });
