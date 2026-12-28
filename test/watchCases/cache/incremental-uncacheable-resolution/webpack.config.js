@@ -28,8 +28,9 @@ module.exports = {
 			compiler.hooks.finishMake.tap("Select", (compilation) => {
 				if (!compiler.watchMode || currentWatchStep.step !== "1") return;
 				const entries = compilation.logging.get("webpack.Incremental") || [];
+				// the kept importer resolves the request again and gets the new target
 				expect(entries.map((entry) => (entry.args || []).join(" "))).toEqual([
-					"Rebuilding the module graph: a module factory resolves a request on every build"
+					"Reusing the module graph"
 				]);
 			});
 		}
