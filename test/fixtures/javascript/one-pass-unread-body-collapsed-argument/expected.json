@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "o){console.log(typeof o,2)}({}),function(o){console.log(type",
+		"contains": "function(o){console.log(typeof o)}(function(){}),function(o){console.l",
 		"presets": [
 			"default"
 		],

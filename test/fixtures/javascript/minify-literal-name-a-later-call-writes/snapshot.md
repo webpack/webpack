@@ -236,7 +236,7 @@ var log=[];function run(callback){log.push("run");return callback()}var held={fi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function run(callback){return log.push("run"),callback()}console.log(function(taken){return taken.first+taken.second}({first:1,second:2})),function(){var list=[1];run(()=>{list=[1,2]}),log.push(list.length)}(),function(){var list=[1];run(()=>{}),log.push(list.length),run(()=>{list=[1,2]})}(),console.log(function(){var list=[1];return run(()=>{list=[1,2,3]}),function(taken){return list=[],taken.length}(list)}(),log.join());
+var log=[];function run(callback){return log.push("run"),callback()}console.log(function(taken){return taken.first+taken.second}({first:1,second:2}));var list=[1];run(()=>{list=[1,2]}),log.push(list.length),function(){var list=[1];run(()=>{}),log.push(list.length),run(()=>{list=[1,2]})}(),console.log(function(){var list=[1];return run(()=>{list=[1,2,3]}),function(taken){return list=[],taken.length}(list)}(),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

@@ -50,16 +50,6 @@ Program[0,69] sourceType="module"
 console.log(5);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-(function () {
-	for (var start = 5; 0; );
-	console.log(start);
-})();
-
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","map":true}: code
 
 ```
@@ -173,7 +163,7 @@ console.log(5);
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-!function(){var start=5;console.log(start)}();
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":false,"sourceType":"script"}: code
@@ -185,7 +175,7 @@ console.log(5);
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-!function(){var o=5;console.log(o)}();
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":false,"sourceType":"script"}: code
@@ -197,7 +187,7 @@ console.log(5);
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
-var start=5;console.log(start);
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"module":true,"sourceType":"module"}: code
@@ -209,11 +199,21 @@ for(var start=5;0;);console.log(start);
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
-var o=5;console.log(o);
+console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
 for(var o=5;0;);console.log(o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	for (var start = 5; 0; );
+	console.log(start);
+})();
+
 ```

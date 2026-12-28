@@ -269,19 +269,19 @@ var log=[];var b={valueOf:function(){log.push("valueOf");return 1}};+function(){
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[],u={valueOf:function(){return n.push("valueOf"),1}};n.push(1),n.push(2),n.push(3),+function(n,u){return u}(1,n.push(4)),+function(n){return n}(u,n.push(5)),+function(){return u}(n.push(6));try{+function(){return 1n}(n.push(7))}catch(u){n.push(u.name)}+function*(){return 1}(n.push(8)),+async function(){return 1}(n.push(9)),console.log(n.join());var o=[];+((n,u)=>u)(1,{valueOf:()=>(o.push("valueOf"),2)}),console.log(o.join());
+var n=[],u={valueOf:function(){return n.push("valueOf"),1}};n.push(1),n.push(2),n.push(3),+n.push(4),+function(n){return n}(u,n.push(5)),+function(){return u}(n.push(6));try{+function(){return 1n}(n.push(7))}catch(u){n.push(u.name)}+function*(){return 1}(n.push(8)),+async function(){return 1}(n.push(9)),console.log(n.join());var o=[];+{valueOf:()=>(o.push("valueOf"),2)},console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],b={valueOf:function(){return log.push("valueOf"),1}};log.push(1),log.push(2),log.push(3),+function(a,c){return c}(1,log.push(4)),+function(a){return a}(b,log.push(5)),+function(){return b}(log.push(6));try{+function(){return 1n}(log.push(7))}catch(e){log.push(e.name)}+function*(){return 1}(log.push(8)),+async function(){return 1}(log.push(9)),console.log(log.join());var spreadLog=[];+((a,b)=>b)(1,{valueOf:()=>(spreadLog.push("valueOf"),2)}),console.log(spreadLog.join());
+var log=[],b={valueOf:function(){return log.push("valueOf"),1}};log.push(1),log.push(2),log.push(3),+log.push(4),+function(a){return a}(b,log.push(5)),+function(){return b}(log.push(6));try{+function(){return 1n}(log.push(7))}catch(e){log.push(e.name)}+function*(){return 1}(log.push(8)),+async function(){return 1}(log.push(9)),console.log(log.join());var spreadLog=[];+{valueOf:()=>(spreadLog.push("valueOf"),2)},console.log(spreadLog.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[],b={valueOf:function(){return log.push("valueOf"),1}};log.push(1),log.push(2),log.push(3),+function(a,c){return c}(1,log.push(4)),+function(a){return a}(b,log.push(5)),+function(){return b}(log.push(6));try{+function(){return 1n}(log.push(7))}catch(e){log.push(e.name)}+function*(){return 1}(log.push(8)),+async function(){return 1}(log.push(9)),console.log(log.join());var spreadLog=[];+((a,b)=>b)(1,{valueOf:()=>(spreadLog.push("valueOf"),2)}),console.log(spreadLog.join());
+var log=[],b={valueOf:function(){return log.push("valueOf"),1}};log.push(1),log.push(2),log.push(3),+log.push(4),+function(a){return a}(b,log.push(5)),+function(){return b}(log.push(6));try{+function(){return 1n}(log.push(7))}catch(e){log.push(e.name)}+function*(){return 1}(log.push(8)),+async function(){return 1}(log.push(9)),console.log(log.join());var spreadLog=[];+{valueOf:()=>(spreadLog.push("valueOf"),2)},console.log(spreadLog.join());
 ```
 
 ## prints {"mode":"copy"}: code

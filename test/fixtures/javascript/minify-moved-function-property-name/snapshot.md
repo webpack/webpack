@@ -197,25 +197,25 @@ var g="global";function load(module,require){(function(g,factory){module.exports
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var g="global";function load(module,require){module.exports=require.g+"-"+typeof require}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(module){module.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(module){!function(g,factory){module.exports=factory()}(0,function(){return g})}var third={};shadowing(third),console.log(third.exports);
+var g="global";function load(module,require){module.exports=require.g+"-"+typeof require}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(module){module.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(module){module.exports=function(){return g}()}var third={};shadowing(third),console.log(third.exports);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var g="global";function load(o,r){o.exports=r.g+"-"+typeof r}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(o){o.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(o){!function(r,e){o.exports=e()}(0,function(){return g})}var third={};shadowing(third),console.log(third.exports);
+var g="global";function load(o,r){o.exports=r.g+"-"+typeof r}var first={};load(first,{g:"property"}),console.log(first.exports);function labelled(o){o.exports="label"}var second={};labelled(second),console.log(second.exports);function shadowing(o){o.exports=function(){return g}()}var third={};shadowing(third),console.log(third.exports);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var first={};!function(module,require){module.exports=require.g+"-"+typeof require}(first,{g:"property"}),console.log(first.exports);var second={};!function(module){module.exports="label"}(second),console.log(second.exports);var third={};!function(module){!function(g,factory){module.exports=factory()}(0,function(){return"global"})}(third),console.log(third.exports);
+var first={};!function(module,require){module.exports=require.g+"-"+typeof require}(first,{g:"property"}),console.log(first.exports);var second={};!function(module){module.exports="label"}(second),console.log(second.exports);var third={};!function(module){module.exports="global"}(third),console.log(third.exports);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o={};!function(o,r){o.exports=r.g+"-"+typeof r}(o,{g:"property"}),console.log(o.exports);var r={};!function(o){o.exports="label"}(r),console.log(r.exports);var e={};!function(o){!function(r,e){o.exports=e()}(0,function(){return"global"})}(e),console.log(e.exports);
+var o={};!function(o,r){o.exports=r.g+"-"+typeof r}(o,{g:"property"}),console.log(o.exports);var r={};!function(o){o.exports="label"}(r),console.log(r.exports);var e={};!function(o){o.exports="global"}(e),console.log(e.exports);
 ```
 
 ## prints {"mode":"copy"}: code

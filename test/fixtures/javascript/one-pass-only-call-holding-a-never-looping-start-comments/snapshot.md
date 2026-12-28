@@ -127,7 +127,7 @@ Program[0,415] sourceType="module"
 
 ```
 /* matching outer */
-(function(){var value=5;console.log(value)})();!function(){for(var value=/* matching initializer */5;0;);console.log(value)}(),function(){
+(function(){console.log(5)})();!function(){for(var value=/* matching initializer */5;0;);console.log(value)}(),function(){
 /* nonmatching parameters */
 for(var value=5;0;);console.log(value,1)}(),function(){console.log("before");
 /* nonmatching earlier call */
@@ -137,14 +137,14 @@ for(var value=5;0;);console.log(value)}();
 ## prints {"mode":"minify","sourceType":"script","mangle":false,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log(5),console.log(5),function(){var value=5;console.log(value,1)}(),function(){console.log("before");var value=5;console.log(value)}();
+console.log(5),console.log(5),console.log(5,1),console.log("before"),console.log(5);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{},"format":{"comments":{"fixture":"everyComment"}}}: code
 
 ```
 /* matching outer */
-(function(){var o=5;console.log(o)})();!function(){for(var o=/* matching initializer */5;0;);console.log(o)}(),function(){
+(function(){console.log(5)})();!function(){for(var o=/* matching initializer */5;0;);console.log(o)}(),function(){
 /* nonmatching parameters */
 for(var l=5;0;);console.log(l,1)}(),function(){console.log("before");
 /* nonmatching earlier call */
@@ -154,14 +154,14 @@ for(var o=5;0;);console.log(o)}();
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log(5),console.log(5),function(){var l=5;console.log(l,1)}(),function(){console.log("before");var o=5;console.log(o)}();
+console.log(5),console.log(5),console.log(5,1),console.log("before"),console.log(5);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{},"format":{"comments":{"fixture":"everyComment"}}}: code
 
 ```
 /* matching outer */
-(function(){var value=5;console.log(value)})();for(var value=/* matching initializer */5;0;);console.log(value),function(){
+(function(){console.log(5)})();for(var value=/* matching initializer */5;0;);console.log(value),function(){
 /* nonmatching parameters */
 for(var value=5;0;);console.log(value,1)}(),function(){console.log("before");
 /* nonmatching earlier call */
@@ -171,14 +171,14 @@ for(var value=5;0;);console.log(value)}();
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log(5),console.log(5),function(){var value=5;console.log(value,1)}(),function(){console.log("before");var value=5;console.log(value)}();
+console.log(5),console.log(5),console.log(5,1),console.log("before"),console.log(5);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{},"format":{"comments":{"fixture":"everyComment"}}}: code
 
 ```
 /* matching outer */
-(function(){var o=5;console.log(o)})();for(var o=/* matching initializer */5;0;);console.log(o),function(){
+(function(){console.log(5)})();for(var o=/* matching initializer */5;0;);console.log(o),function(){
 /* nonmatching parameters */
 for(var l=5;0;);console.log(l,1)}(),function(){console.log("before");
 /* nonmatching earlier call */
@@ -188,7 +188,7 @@ for(var o=5;0;);console.log(o)}();
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{},"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log(5),console.log(5),function(){var l=5;console.log(l,1)}(),function(){console.log("before");var o=5;console.log(o)}();
+console.log(5),console.log(5),console.log(5,1),console.log("before"),console.log(5);
 ```
 
 ## prints {"mode":"copy"}: code

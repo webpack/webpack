@@ -58,7 +58,7 @@ function f(){for(var i=g(),j=1;0;i++)h(i);for(let k=g();0;);return j}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){g();var j=1;for(let k=g();0;);return j}
+function f(){g();for(let k=g();0;);return 1}
 ```
 
 ## prints {"mode":"copy"}: code

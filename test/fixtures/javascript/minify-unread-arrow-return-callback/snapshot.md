@@ -65,6 +65,18 @@ Program[0,201] sourceType="module"
 ((unused,callback)=>callback())(0,()=>console.log("effect"));((unused,callback)=>callback())(0,()=>{console.log("before error");throw new Error("stop")});
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+throw console.log("effect"),console.log("before error"),Error("stop");
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+throw console.log("effect"),console.log("before error"),Error("stop");
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -79,16 +91,4 @@ Program[0,201] sourceType="module"
 	throw new Error("stop");
 });
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-console.log("effect"),(()=>{console.log("before error");throw Error("stop")})();
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-console.log("effect"),(()=>{console.log("before error");throw Error("stop")})();
 ```

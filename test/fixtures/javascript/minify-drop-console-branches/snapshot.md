@@ -162,13 +162,13 @@ export function branches(a,b,run){if(a)if(b())console.log("nested");if(a)run(1);
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":{}}: code
 
 ```
-export function branches(o,e,n){o&&e(),o?n(1):e(),o||n(2),e()}export function calls(o){function e(o){}let n=o(4);return o(5),o(6),n}export function commented(o,e){if(o)e(7);else/*! kept */;}
+export function branches(o,e,n){o&&e(),o?n(1):e(),o||n(2),e()}export function calls(o){let e=o(4);return o(5),o(6),e}export function commented(o,e){if(o)e(7);else/*! kept */;}
 ```
 
 ## prints {"mode":"minify","compress":{"drop_console":true,"side_effects":false},"mangle":false}: code
 
 ```
-export function branches(a,b,run){a&&b(),a?run(1):b(),a||run(2),b()}export function calls(run){function log(value){}let value=(log(),run(4));return run(5),log(),run(6),log(),value}export function commented(a,run){if(a)run(7);else/*! kept */;}
+export function branches(a,b,run){a&&b(),a?run(1):b(),a||run(2),b()}export function calls(run){let value=(0,run(4));return run(5),0,run(6),0,value}export function commented(a,run){if(a)run(7);else/*! kept */;}
 ```
 
 ## prints {"mode":"copy"}: code

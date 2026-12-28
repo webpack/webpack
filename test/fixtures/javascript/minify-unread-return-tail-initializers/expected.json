@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the one pass leaves parentheses a second print of its output drops"
-	},
-	{
-		"relation": "second pass",
-		"contains": "function(){t++>0||(n=1)}(),n}console.log(r(0),r(1));function",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]
