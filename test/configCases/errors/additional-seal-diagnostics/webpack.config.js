@@ -13,15 +13,21 @@ module.exports = {
 	},
 	plugins: [
 		/**
-		 * Reports a warning while chunks are optimized and asks for one more seal.
+		 * Reports a warning before the seal and one while chunks are optimized, then asks for one more seal.
 		 * @param {Compiler} compiler compiler
 		 */
 		(compiler) => {
 			const { WebpackError } = compiler.webpack;
 			compiler.hooks.compilation.tap("test", (compilation) => {
 				let resealed = false;
+				// sorted after the seal's own warning, so the seal moves it
+				compilation.hooks.finishModules.tap("test", () => {
+					compilation.warnings.push(
+						new WebpackError("z reported before the seal")
+					);
+				});
 				compilation.hooks.optimizeChunks.tap("test", () => {
-					compilation.warnings.push(new WebpackError("reported by a seal"));
+					compilation.warnings.push(new WebpackError("a reported by a seal"));
 				});
 				compilation.hooks.needAdditionalSeal.tap("test", () => {
 					if (resealed) return false;

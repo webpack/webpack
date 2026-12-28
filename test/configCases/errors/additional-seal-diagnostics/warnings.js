@@ -1,3 +1,3 @@
 "use strict";
 
-module.exports = [[/reported by a seal/]];
+module.exports = [[/a reported by a seal/], [/z reported before the seal/]];
