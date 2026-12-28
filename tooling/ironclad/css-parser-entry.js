@@ -68,7 +68,7 @@ function componentValue(input, pos, options) {
 }
 
 /**
- * @param {Borrowed<number[]>} nodes nodes
+ * @param {Borrowed<i32[]>} nodes nodes
  * @returns {string} their ids, each after a comma: an array is not shared with JavaScript yet
  */
 const listed = (nodes) => {
