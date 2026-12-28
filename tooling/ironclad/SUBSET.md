@@ -499,7 +499,9 @@ const { load32, store32 } = require("../../tooling/ironclad/memory");
 
 A `string` is immutable and reference counted, as the plan's memory section
 says: a binding owns one reference, released when its scope ends; copying a
-binding or returning one adds a reference; a parameter borrows. A new string
+binding or returning one adds a reference; a parameter borrows. One read from
+a field or an array adds none where nothing can let the stored one go while it
+is in use, which changes no result. A new string
 read only inside an expression, as in `(a + b).length`, is released when its
 statement ends. Each one is stored with one byte per character when every
 character fits, else with two (UTF-16); literals are placed once, before the

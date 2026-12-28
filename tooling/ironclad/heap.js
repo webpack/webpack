@@ -37,6 +37,8 @@ const SMALL_LIMIT = 1024;
 const SMALL_CLASSES = 64;
 const LARGEST = 1073741824;
 const PAGE = 65536;
+// What stays free past the last block, so a vector read at any byte of one is in the memory.
+const VECTOR = 16;
 
 /**
  * @param {i32} size bytes asked for, from 1 to `LARGEST`
@@ -76,7 +78,10 @@ function allocate(size) {
 		// An `end` past 2^31 wraps below `block`: no memory is that large.
 		if (end < block) return 0;
 		const available = memoryPages() * PAGE;
-		if (end > available && growMemory((end - available + PAGE - 1) >> 16) < 0) {
+		if (
+			end + VECTOR > available &&
+			growMemory((end + VECTOR - available + PAGE - 1) >> 16) < 0
+		) {
 			return 0;
 		}
 		store32(BUMP, end);

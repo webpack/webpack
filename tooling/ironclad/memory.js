@@ -81,6 +81,41 @@ const find16 = (address, count, unit) => {
 };
 
 /**
+ * @param {i32} address where the bytes start, one more than `count` of them
+ * @param {i32} count how many places to look at
+ * @param {i32} first the byte looked for
+ * @param {i32} second the byte after it
+ * @returns {i32} the offset of the two from `address`, `-1` when absent
+ */
+const findPair8 = (address, count, first, second) => {
+	for (let i = 0; i < count; i++) {
+		if (load8(address + i) === first && load8(address + i + 1) === second) {
+			return i;
+		}
+	}
+	return -1;
+};
+
+/**
+ * @param {i32} address where the 16-bit units start, one more than `count` of them
+ * @param {i32} count how many places to look at
+ * @param {i32} first the unit looked for
+ * @param {i32} second the unit after it
+ * @returns {i32} the index of the two from `address`, `-1` when absent
+ */
+const findPair16 = (address, count, first, second) => {
+	for (let i = 0; i < count; i++) {
+		if (
+			load16(address + i * 2) === first &&
+			load16(address + i * 2 + 2) === second
+		) {
+			return i;
+		}
+	}
+	return -1;
+};
+
+/**
  * Copies bytes, right even where the two ranges overlap: `memory.copy`.
  * @param {i32} to where they go
  * @param {i32} from where they are
@@ -146,6 +181,8 @@ module.exports = {
 	f64FromBits,
 	find16,
 	find8,
+	findPair16,
+	findPair8,
 	growMemory,
 	load16,
 	load32,

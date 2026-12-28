@@ -24,6 +24,8 @@ const {
 	copyBytes,
 	find16,
 	find8,
+	findPair16,
+	findPair8,
 	load16,
 	load32,
 	load8,
@@ -35,6 +37,7 @@ const {
 
 // The header's fields, by offset; a literal's count is `-1`, never freed.
 const LENGTH = 4;
+// The width is the low byte; the others hold the hash, `0` until a table asks.
 const WIDTH = 8;
 const CHARACTERS = 12;
 const LITERAL = -1;
@@ -156,7 +159,7 @@ function stringLength(text) {
  * @returns {i32} the UTF-16 unit there
  */
 function unitAt(text, index) {
-	if (load32(text + WIDTH) === 1) return load8(text + CHARACTERS + index);
+	if (load8(text + WIDTH) === 1) return load8(text + CHARACTERS + index);
 	return load16(text + CHARACTERS + index * 2);
 }
 
@@ -175,24 +178,41 @@ function stringCharCodeAt(text, index) {
 }
 
 /**
+ * Kept small enough to inline: most comparisons end at the address or the length.
  * @param {i32} first a string
  * @param {i32} second another
  * @returns {boolean} whether they have the same characters
  */
 function stringEquals(first, second) {
 	if (first === second) return true;
+	if (load32(first + LENGTH) !== load32(second + LENGTH)) return false;
+	return sameUnits(first, second);
+}
+
+/**
+ * @param {i32} first a string
+ * @param {i32} second another of its length
+ * @returns {boolean} whether they have the same characters
+ */
+function sameUnits(first, second) {
 	const length = load32(first + LENGTH);
-	if (length !== load32(second + LENGTH)) return false;
-	const width = load32(first + WIDTH);
-	if (width !== load32(second + WIDTH)) {
+	const width = load8(first + WIDTH);
+	if (width !== load8(second + WIDTH)) {
 		for (let i = 0; i < length; i++) {
 			if (unitAt(first, i) !== unitAt(second, i)) return false;
 		}
 		return true;
 	}
-	const count = length * width;
-	const left = first + CHARACTERS;
-	const right = second + CHARACTERS;
+	return sameBytes(first + CHARACTERS, second + CHARACTERS, length * width);
+}
+
+/**
+ * @param {i32} left where some bytes start
+ * @param {i32} right where others do
+ * @param {i32} count how many
+ * @returns {boolean} whether they are the same
+ */
+function sameBytes(left, right, count) {
 	if (count < 4) {
 		for (let i = 0; i < count; i++) {
 			if (load8(left + i) !== load8(right + i)) return false;
@@ -240,11 +260,11 @@ function stringPointLength(text, index) {
 /**
  * Four units at a time, so equal strings hash alike whatever their width.
  * @param {i32} text a string
- * @returns {i32} its hash
+ * @returns {i32} a hash of its units
  */
-function stringHash(text) {
+function computeHash(text) {
 	const length = load32(text + LENGTH);
-	const narrow = load32(text + WIDTH) === 1;
+	const narrow = load8(text + WIDTH) === 1;
 	let hash = length;
 	let i = 0;
 	for (; i + 4 <= length; i += 4) {
@@ -265,6 +285,20 @@ function stringHash(text) {
 }
 
 /**
+ * Its hash, computed once and kept beside the width: a name is looked up many times.
+ * @param {i32} text a string
+ * @returns {i32} its hash, 24 bits and never `0`
+ */
+function stringHash(text) {
+	const word = load32(text + WIDTH);
+	if (word >>> 8 !== 0) return word >>> 8;
+	const computed = computeHash(text) >>> 8;
+	const hash = computed === 0 ? 1 : computed;
+	store32(text + WIDTH, (hash << 8) | word);
+	return hash;
+}
+
+/**
  * @param {i32} from a string to copy from
  * @param {i32} start its first character to copy
  * @param {i32} count how many characters
@@ -273,8 +307,8 @@ function stringHash(text) {
  * @returns {void}
  */
 function copyUnits(from, start, count, to, at) {
-	const width = load32(to + WIDTH);
-	if (width !== load32(from + WIDTH)) {
+	const width = load8(to + WIDTH);
+	if (width !== load8(from + WIDTH)) {
 		// Only a wider string takes in one of another width.
 		for (let i = 0; i < count; i++) {
 			store16(to + CHARACTERS + (at + i) * 2, unitAt(from, start + i));
@@ -306,8 +340,8 @@ function copyUnits(from, start, count, to, at) {
 function stringConcat(first, second) {
 	const firstLength = load32(first + LENGTH);
 	const secondLength = load32(second + LENGTH);
-	const firstWidth = load32(first + WIDTH);
-	const secondWidth = load32(second + WIDTH);
+	const firstWidth = load8(first + WIDTH);
+	const secondWidth = load8(second + WIDTH);
 	const width = firstWidth > secondWidth ? firstWidth : secondWidth;
 	const text = stringNew(firstLength + secondLength, width);
 	copyUnits(first, 0, firstLength, text, 0);
@@ -326,14 +360,16 @@ function stringConcat(first, second) {
 function stringAppend(first, second) {
 	const firstLength = load32(first + LENGTH);
 	const secondLength = load32(second + LENGTH);
-	const width = load32(first + WIDTH);
+	const width = load8(first + WIDTH);
 	if (
 		load32(first) === 1 &&
-		width >= load32(second + WIDTH) &&
+		width >= load8(second + WIDTH) &&
 		CHARACTERS + (firstLength + secondLength) * width <= blockSize(first)
 	) {
 		copyUnits(second, 0, secondLength, first, firstLength);
 		store32(first + LENGTH, firstLength + secondLength);
+		// Its hash was the shorter string's.
+		store32(first + WIDTH, width);
 		return first;
 	}
 	const text = stringConcat(first, second);
@@ -365,7 +401,7 @@ function stringSlice(text, start, end) {
 	if (count === 1 && unitAt(text, from) < 256) {
 		return stringOfByte(unitAt(text, from));
 	}
-	const width = load32(text + WIDTH);
+	const width = load8(text + WIDTH);
 	const slice =
 		count > REGION_SLICE
 			? stringInRegion(count, width)
@@ -388,7 +424,7 @@ function stringIndexOf(text, search, from) {
 	if (searchLength === 1) {
 		if (start >= length) return -1;
 		const unit = unitAt(search, 0);
-		const narrow = load32(text + WIDTH) === 1;
+		const narrow = load8(text + WIDTH) === 1;
 		// A unit past one byte is in no one-byte string; the vector compares bytes.
 		if (narrow && unit > 0xff) return -1;
 		const found = narrow
@@ -396,15 +432,29 @@ function stringIndexOf(text, search, from) {
 			: find16(text + CHARACTERS + start * 2, length - start, unit);
 		return found < 0 ? -1 : start + found;
 	}
-	for (let i = start; i + searchLength <= length; i++) {
-		let matched = true;
-		for (let j = 0; j < searchLength; j++) {
-			if (unitAt(text, i + j) !== unitAt(search, j)) {
-				matched = false;
-				break;
-			}
+	if (searchLength === 0) return start <= length ? start : -1;
+	// The first two units by a vector scan, then the rest where both are.
+	const first = unitAt(search, 0);
+	const second = unitAt(search, 1);
+	const narrow = load8(text + WIDTH) === 1;
+	if (narrow && (first > 0xff || second > 0xff)) return -1;
+	const places = length - searchLength + 1;
+	let at = start;
+	while (at < places) {
+		const found = narrow
+			? findPair8(text + CHARACTERS + at, places - at, first, second)
+			: findPair16(text + CHARACTERS + at * 2, places - at, first, second);
+		if (found < 0) return -1;
+		at += found;
+		let matched = 2;
+		while (
+			matched < searchLength &&
+			unitAt(text, at + matched) === unitAt(search, matched)
+		) {
+			matched++;
 		}
-		if (matched) return i;
+		if (matched === searchLength) return at;
+		at++;
 	}
 	return -1;
 }
@@ -420,6 +470,14 @@ function stringStartsWith(text, search, position) {
 	const searchLength = load32(search + LENGTH);
 	const start = position < 0 ? 0 : position > length ? length : position;
 	if (start + searchLength > length) return false;
+	const width = load8(text + WIDTH);
+	if (width === load8(search + WIDTH)) {
+		return sameBytes(
+			text + CHARACTERS + start * width,
+			search + CHARACTERS,
+			searchLength * width
+		);
+	}
 	for (let i = 0; i < searchLength; i++) {
 		if (unitAt(text, start + i) !== unitAt(search, i)) return false;
 	}
@@ -612,7 +670,7 @@ function stringTrim(text, start, end) {
 function stringRepeat(text, count) {
 	if (count < 0) trap();
 	const length = load32(text + LENGTH);
-	const width = load32(text + WIDTH);
+	const width = load8(text + WIDTH);
 	const repeated = stringNew(length * count, width);
 	for (let i = 0; i < count; i++) {
 		copyUnits(text, 0, length, repeated, i * length);
@@ -635,7 +693,7 @@ function stringRepeat(text, count) {
  */
 function stringScanClass(text, from, bits0, bits1, bits2, bits3, beyond, stop) {
 	const length = load32(text + LENGTH);
-	const narrow = load32(text + WIDTH) === 1;
+	const narrow = load8(text + WIDTH) === 1;
 	const units = text + CHARACTERS;
 	for (let i = from; i < length; i++) {
 		const unit = narrow ? load8(units + i) : load16(units + i * 2);

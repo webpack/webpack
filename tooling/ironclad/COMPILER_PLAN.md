@@ -440,20 +440,19 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 
 | Input                       | Size         | Node.js  | Wasm     | Node.js peak | Wasm peak |
 | --------------------------- | ------------ | -------- | -------- | ------------ | --------- |
-| HTML, 7000 sections         | 2.45 M units | 31.9 ms  | 41.6 ms  | 23 MB        | 51 MB     |
-| HTML fragment, `tr` context | 0.26 M units | 4.6 ms   | 6.4 ms   | 12 MB        | 33 MB     |
-| SVG, 4000 groups            | 1.38 M units | 8.1 ms   | 9.3 ms   | 13 MB        | 23 MB     |
-| tailwind.min.css            | 1.97 M units | 15.7 ms  | 20.3 ms  | 39 MB        | 41 MB     |
-| typescript.js               | 9.14 M units | 126.8 ms | 142.8 ms | 80 MB        | 106 MB    |
-| three.module.js             | 0.66 M units | 7.3 ms   | 9.2 ms   | 10 MB        | 23 MB     |
-| react-dom.development.js    | 0.02 M units | 0.6 ms   | 0.4 ms   | 1 MB         | 6 MB      |
-| lodash.js                   | 0.55 M units | 3.7 ms   | 5.6 ms   | 7 MB         | 22 MB     |
-| lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.4 ms   | 0 MB         | 9 MB      |
-| rxjs/CHANGELOG.md           | 0.26 M units | 14.3 ms  | 9.3 ms   | 17 MB        | 33 MB     |
+| HTML, 7000 sections         | 2.45 M units | 31.1 ms  | 35.6 ms  | 23 MB        | 48 MB     |
+| HTML fragment, `tr` context | 0.26 M units | 4.6 ms   | 5.7 ms   | 11 MB        | 35 MB     |
+| SVG, 4000 groups            | 1.38 M units | 8.1 ms   | 8.1 ms   | 11 MB        | 24 MB     |
+| tailwind.min.css            | 1.97 M units | 15.9 ms  | 16.4 ms  | 40 MB        | 42 MB     |
+| typescript.js               | 9.14 M units | 127.0 ms | 124.5 ms | 77 MB        | 107 MB    |
+| three.module.js             | 0.66 M units | 7.3 ms   | 8.3 ms   | 8 MB         | 24 MB     |
+| react-dom.development.js    | 0.02 M units | 0.7 ms   | 0.4 ms   | 1 MB         | 5 MB      |
+| lodash.js                   | 0.55 M units | 3.8 ms   | 4.7 ms   | 10 MB        | 26 MB     |
+| lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.4 ms   | 1 MB         | 8 MB      |
+| rxjs/CHANGELOG.md           | 0.26 M units | 10.9 ms  | 8.6 ms   | 15 MB        | 31 MB     |
 
-- **Time:** on inputs over 0.1 M units the compiled parse takes 1.1 to 1.5 times
-  as long as on Node.js; the Markdown parse, 0.6 times. Markdown's compiled peak is a
-  median of nine processes: one gave 38 MB.
+- **Time:** on inputs over 0.1 M units the compiled parse takes 1.0 to 1.3 times
+  as long as on Node.js; the Markdown parse, 0.8 times.
 - **Nested brackets in Markdown:** 8,000 pairs nested 400 deep took 89.7 ms
   compiled against 32.2 ms, each enclosing bracket's text normalized to look
   it up; text no definition can spell is not looked up now, 0.95 ms against
@@ -490,6 +489,18 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   cursor and tests each tag in place, 4.7 ms, the most a whole free could still
   save, and that needs proof nothing else holds a string. A key is hashed once
   for the search and the entry it adds. Both together: 138.7 ms.
+- **Sixteen units a step:** a run of one character class and a search for two
+  units or more are vector scans, as V8's are. The class scan took 15% off
+  `tailwind.min.css`; the search, for `*/`, took most of 11% off `lodash.js`.
+- **Strings lent, not counted:** a string read from a field or an array, or
+  given by a function that only returns one stored, takes a reference only where
+  a call or a write until its last use may let the stored one go, decided once
+  every function is lowered. Before, one HTML parse made 2.5 M retains, a
+  `typescript.js` parse 5.0 M and `tailwind.min.css` 0.64 M, all but a few
+  of its `input`. HTML took 36.2 ms against 37.1, `typescript.js` 2 to 3% less.
+  Counting no string at all, unsafe and only a bound, saved a quarter of a `<p>x</p>`.
+- **Smaller helpers:** a hash is kept in the string, a short literal compared in
+  place, and a write no longer reads the item it replaces.
 - **TypeScript and older editions** were not compared before. Read with
   `typescript`, the compiled parser stopped where a lookahead popped the context
   stack, a type ended the source or a `function` had no `(`; before ES2021 it

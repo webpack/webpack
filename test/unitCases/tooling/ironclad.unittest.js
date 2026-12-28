@@ -3793,6 +3793,85 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on searches, prefixes, character runs and names at every length around a vector's 16 units", async () => {
+		/** @type {unknown[][]} */
+		const finds = [];
+		/** @type {unknown[][]} */
+		const prefixes = [];
+		/** @type {unknown[][]} */
+		const runs = [];
+		// A `*` or `/` alone is a near miss of what is looked for.
+		for (const filler of [
+			"a* /",
+			"\u00e9*/\u00e9".replace("*/", "/*"),
+			"\u2192*"
+		]) {
+			for (const length of [0, 1, 7, 14, 15, 16, 17, 30, 31, 32, 33, 47]) {
+				const before = filler.repeat(length).slice(0, length);
+				for (const after of ["", "x", "*/", before]) {
+					const text = `${before}*/${after}`;
+					for (const search of ["", "/", "*/", "*/x", "*/*/", "*/\u2192"]) {
+						finds.push([text, search, 0], [text, search, length + 1]);
+						prefixes.push([text, search, length], [text, before, 0]);
+					}
+				}
+				const name = "aZ_09-\u00e9".repeat(length).slice(0, length);
+				runs.push([name, 0], [`${name} b`, 0], [`${name}\u2192b c`, 0]);
+			}
+		}
+		// Each name, one a unit off at either end, and one of its length past one byte.
+		const names = [
+			"",
+			"p",
+			"li",
+			"td",
+			"td\u00e9",
+			"body",
+			"small",
+			"strong",
+			"article",
+			"fieldset",
+			"template",
+			"blockquote",
+			"figcaption!",
+			"0123456789abcde",
+			"0123456789abcdef",
+			"0123456789abcdefg",
+			"\u2192"
+		].flatMap((name) => [
+			[name],
+			[`${name.slice(0, -1)}~`],
+			[`~${name.slice(1)}`],
+			[`${name.slice(0, -1)}\u2192`]
+		]);
+		expect(
+			await differences("string-scans", [
+				...callsOf("find", finds),
+				...callsOf("startsAt", prefixes),
+				...callsOf("nameEnd", runs),
+				...callsOf("named", names),
+				...callsOf("switched", names),
+				...callsOf("maybeNamed", [...names, [undefined]]),
+				...callsOf("lookedUp", [
+					["name", "-more"],
+					["a", "b"],
+					["a-name-past-sixteen-units", "\u2192"]
+				])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on a stored string that a call, a closure or a free lets go of while it is read", async () => {
+		expect(
+			await differences(
+				"text-loans",
+				["loans", "items"].flatMap((name) =>
+					callsOf(name, [["a"], ["some text"], ["\u2192 wide text"]])
+				)
+			)
+		).toEqual([]);
+	});
+
 	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
 		const fs = require("fs");
 		const {
