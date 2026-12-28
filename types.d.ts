@@ -4011,7 +4011,7 @@ declare class Compilation {
 	dependencyTemplates: DependencyTemplates;
 	childrenCounters: Record<string, number>;
 	usedChunkIds: null | Set<number>;
-	usedModuleIds: null | Set<ModuleId>;
+	usedModuleIds: null | Set<number>;
 	needAdditionalPass: boolean;
 	builtModules: WeakSet<Module>;
 	codeGeneratedModules: WeakSet<Module>;
@@ -34124,8 +34124,8 @@ declare interface RecordsChunks {
  * Defines the records modules type used by this module.
  */
 declare interface RecordsModules {
-	byIdentifier?: Record<string, ModuleId>;
-	usedIds?: ModuleId[];
+	byIdentifier?: Record<string, number>;
+	usedIds?: number[];
 }
 type RecursiveArrayOrRecord<T> =
 	| T
@@ -43694,6 +43694,11 @@ declare namespace exports {
 		aggressiveSplits?: SplitData[];
 		chunks?: RecordsChunks;
 		modules?: RecordsModules;
+
+		/**
+		 * the short ids `deterministic` gave modules, by module name
+		 */
+		hashedModuleIds?: Record<string, string>;
 		hash?: string;
 		hotIndex?: number;
 		hotContentHash?: string;

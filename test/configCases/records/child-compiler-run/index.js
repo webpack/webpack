@@ -4,7 +4,7 @@ it("should write the child's records into the parent's records file", () => {
 	const records = JSON.parse(
 		fs.readFileSync(path.join(__dirname, "records.json"), "utf8")
 	);
-	expect(Object.keys(records.ChildRunPlugin[0].modules.byIdentifier)).toEqual([
+	expect(Object.keys(records.ChildRunPlugin[0].hashedModuleIds)).toEqual([
 		"./child.js"
 	]);
 });

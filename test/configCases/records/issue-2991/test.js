@@ -19,14 +19,11 @@ it("should write relative paths to records", function() {
 			},
 			usedIds: [792]
 		},
-		modules: {
-			byIdentifier: {
-				"./test.js": "P",
-				'external node-commonjs "fs"': "ac",
-				'external node-commonjs "path"': "G",
-				"ignored|./.|pkgs/somepackage/foo": "J"
-			},
-			usedIds: ["G", "J", "P", "ac"]
+		hashedModuleIds: {
+			"./test.js": "P",
+			'external node-commonjs "fs"': "ac",
+			'external node-commonjs "path"': "G",
+			"ignored|./.|pkgs/somepackage/foo": "J"
 		}
 	});
 });
