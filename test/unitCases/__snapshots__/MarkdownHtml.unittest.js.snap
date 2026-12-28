@@ -167,9 +167,9 @@ Inline&#32;\\\\<img src\\\\=x onerror\\\\=alert\\\\(1\\\\)\\\\>&#32;HTML\\\\.
 
 - \\\\<b\\\\>in an item\\\\<\\\\/b\\\\>
 
-[script](<>)&#32;[entity](<>)&#32;[tab](<>)&#10;[upper](<>)&#32;[data](<>)&#32;[autolink](<>)&#32;[javascript\\\\:alert\\\\(1\\\\)](<>)
+[script](<>)&#32;[entity](<>)&#32;[tab](<>)&#10;[upper](<>)&#32;[data](<>)&#32;[autolink](<>) [javascript\\\\:alert\\\\(1\\\\)](<>)
 
-[relative](a/b:c)&#32;[query](?a:b)&#32;[hash](#a:b)&#32;[secure](HTTPS://example.com)&#32;[mail](mailto:a@b.c)&#32;<a@b.c>
+[relative](a/b:c)&#32;[query](?a:b)&#32;[hash](#a:b)&#32;[secure](HTTPS://example.com)&#32;[mail](mailto:a@b.c) <a@b.c>
 
 ![data](<>)&#32;![mail](<>)&#32;![ok](https://example.com/a.png)
 
