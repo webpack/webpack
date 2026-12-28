@@ -149,6 +149,9 @@ module.exports =
 				projects: Array.from({ length: parts }, (_, index) => ({
 					...projectConfig,
 					rootDir: __dirname,
+					// Jest keeps what it transforms by this id, so the parts share it;
+					// Jest 27 calls the option `name`.
+					...(jestMajor >= 28 && { id: "parts" }),
 					displayName: `part ${index + 1}/${parts}`,
 					globals: { ...config.globals, __TEST_PART__: [index + 1, parts] },
 					...(index > 0 && {
