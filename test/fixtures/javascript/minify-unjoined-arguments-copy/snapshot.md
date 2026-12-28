@@ -188,13 +188,13 @@ var log=[];function all(){var rest=[];for(var index=0;index<arguments.length;ind
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function all(){var rest=[].slice.call(arguments);return rest}function past(first){var rest=[].slice.call(arguments,1);return[first,rest]}function between(){var rest=[];log.push(rest.length);for(var index=0;index<arguments.length;index++)rest[index]=arguments[index];return rest}log.push(all(),all(1,2),past(),past(1,2,3),between(4,5)),console.log(JSON.stringify(log));
+var log=[];function all(){return[].slice.call(arguments)}function past(first){var rest=[].slice.call(arguments,1);return[first,rest]}function between(){var rest=[];log.push(rest.length);for(var index=0;index<arguments.length;index++)rest[index]=arguments[index];return rest}log.push(all(),all(1,2),past(),past(1,2,3),between(4,5)),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function all(){var rest=[...arguments];return rest}function past(first){var rest=[...arguments].slice(1);return[first,rest]}function between(){var rest=[];log.push(rest.length);for(var index=0;index<arguments.length;index++)rest[index]=arguments[index];return rest}log.push(all(),all(1,2),past(),past(1,2,3),between(4,5)),console.log(JSON.stringify(log));
+var log=[];function all(){return[...arguments]}function past(first){var rest=[...arguments].slice(1);return[first,rest]}function between(){var rest=[];log.push(rest.length);for(var index=0;index<arguments.length;index++)rest[index]=arguments[index];return rest}log.push(all(),all(1,2),past(),past(1,2,3),between(4,5)),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"copy"}: code
