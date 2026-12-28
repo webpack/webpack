@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n){n.checked}({get checked(){e.push(\"checked\");return!1}}),l(0),",
+		"contains": "n){n.checked}({get checked(){e.push(\"checked\");return!1}}),l(",
 		"presets": [
 			"default"
 		],

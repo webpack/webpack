@@ -674,11 +674,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let cell=2;return cell}());",
+      "first": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
       "next": "console.log(\"positive\",0),console.log(\"captured\",2);",
-      "plain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let cell=2;return cell}());",
-      "renamed": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let n=2;return n}());",
-      "renamePlain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let n=2;return n}());"
+      "plain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
+      "renamed": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
+      "renamePlain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());"
     }
   },
   {
@@ -696,11 +696,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let e=2;return e}());",
+      "first": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
       "next": "console.log(\"positive\",0),console.log(\"captured\",2);",
-      "plain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let e=2;return e}());",
-      "renamed": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let n=2;return n}());",
-      "renamePlain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){let n=2;return n}());"
+      "plain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
+      "renamed": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
+      "renamePlain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());"
     }
   },
   {
