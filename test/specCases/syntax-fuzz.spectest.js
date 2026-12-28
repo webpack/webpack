@@ -460,6 +460,11 @@ const LOOSE_COMMENT =
 // Where a custom property's value opens a `{}` block.
 const BLOCK_VALUE = /(?<![\w-])--[^\s:;{}]*:\s*\{/g;
 
+// What a block holds: an unquoted `url()` or an escape, kept as it is and
+// captured, or a brace, a separator or CSS whitespace, which layout moves.
+const BLOCK_PART =
+	/((?<![\w-])url\((?:\\[^]|[^\\)"'])*\)|\\[^])|[\t\n\f\r ]*([{}:;])[\t\n\f\r ]*|[\t\n\f\r ]+/gi;
+
 /**
  * A serialized rule with each block a custom property holds on one line: an
  * engine echoes its spaces, which a beautified print lays out.
@@ -472,25 +477,28 @@ const withoutBlockLayout = (rule) => {
 	for (const match of rule.matchAll(BLOCK_VALUE)) {
 		if (match.index < from) continue;
 		const start = match.index + match[0].length - 1;
-		let end = start;
+		out += rule.slice(from, start);
+		from = start;
 		let depth = 0;
+		// Where the last `;` ended, when nothing has followed it.
+		let end = -1;
+		BLOCK_PART.lastIndex = start;
 		do {
-			if (rule[end] === "\\") end++;
-			else if (rule[end] === "{") depth++;
-			else if (rule[end] === "}") depth--;
-			end++;
-		} while (depth > 0 && end < rule.length);
-		out +=
-			rule.slice(from, start) +
-			rule
-				.slice(start, end)
-				// An escape stays, as does the space after it, which ends a name.
-				.replace(/\\[^]|[\t\n\f\r ]+/g, (part) =>
-					part[0] === "\\" ? part : " "
-				)
-				.replace(/(\\[^])| ?([{}:;]) ?/g, "$1$2")
-				.replace(/(\\[^])|;(?=\})/g, "$1");
-		from = end;
+			const part = BLOCK_PART.exec(rule);
+			if (part === null) break;
+			const [text, kept, mark] = part;
+			out += rule.slice(from, part.index);
+			from = part.index + text.length;
+			if (mark === "{") {
+				depth++;
+			} else if (mark === "}") {
+				depth--;
+				// The last declaration's `;` is layout, an escaped one is not.
+				if (end === part.index) out = out.slice(0, -1);
+			}
+			end = mark === ";" ? from : -1;
+			out += kept || mark || " ";
+		} while (depth > 0);
 	}
 	return out + rule.slice(from);
 };
