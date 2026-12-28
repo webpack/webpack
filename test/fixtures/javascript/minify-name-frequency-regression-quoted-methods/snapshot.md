@@ -82,7 +82,7 @@ var obj={a(){},b(){},get c(){return"c"},get d(){return"d"},set e(a){doSomething(
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-var obj={a(){},b(){},get c(){return`c`},get d(){return`d`},set e(e){doSomething(e)},set f(e){doSomething(b)}};
+var obj={a(){},b(){},get c(){return"c"},get d(){return"d"},set e(e){doSomething(e)},set f(e){doSomething(b)}};
 ```
 
 ## prints {"mode":"copy"}: code

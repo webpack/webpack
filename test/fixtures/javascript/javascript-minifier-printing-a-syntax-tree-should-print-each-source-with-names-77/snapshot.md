@@ -124,13 +124,13 @@ x={["__proto__"]:__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={[`__proto__`]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={["__proto__"]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={[`__proto__`]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={["__proto__"]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
 ```
 
 ## prints {"mode":"copy"}: code
