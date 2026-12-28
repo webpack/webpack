@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "minify",
+    "module": false,
+    "sourceType": "script",
+    "compress": {
+      "keep_fargs": true
+    },
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "module": false,
+    "sourceType": "script",
+    "compress": false,
+    "mangle": false,
+    "behavior": true
+  }
+]

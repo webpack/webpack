@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Removing the empty declaration changes the names counted before mangling. A second parse ranks the emitted spellings differently; only the two binding names change."
+	}
+]

@@ -1,0 +1,6 @@
+[
+	{"mode":"minify","compress":{"defaults":false,"evaluate":true,"properties":true},"mangle":false,"format":{"ie8":false},"behavior":true,"maps":["a.你好"]},
+	{"mode":"minify","ecma":2020,"compress":{},"mangle":false,"behavior":true},
+	{"mode":"minify","ecma":2020,"compress":{},"mangle":false,"format":{"safari10":true},"behavior":true},
+	{"mode":"minify","compress":false,"mangle":false,"behavior":true}
+]

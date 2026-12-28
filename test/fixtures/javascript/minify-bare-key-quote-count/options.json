@@ -1,0 +1,6 @@
+[
+	{"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":true,"behavior":true},
+	{"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false,"format":{"keepQuotedProps":true},"behavior":true},
+	{"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false,"format":{"quoteKeys":true},"behavior":true},
+	{"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false,"format":{"quoteStyle":1},"behavior":true}
+]

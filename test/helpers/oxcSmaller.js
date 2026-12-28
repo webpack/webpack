@@ -16,7 +16,7 @@ const OXC_SMALLER_BY_REASON = [
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
-		["swc exec: issue_12400_class_decl_self_ref_in_unused_local"]
+		[]
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
@@ -68,11 +68,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
-		[
-			"terser compress: collapse_vars/collapse_vars_constants",
-			"terser compress: issue-281/collapse_vars_constants",
-			"swc minifier: fixture/issues/7241/input.js"
-		]
+		["swc minifier: fixture/issues/7241/input.js"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
@@ -108,7 +104,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/next/47005/input.js",
 			"swc minifier: fixture/projects/jquery/1/input.js"
 		]
 	],
@@ -157,18 +152,17 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",
 		[]
 	],
-	[
-		"oxc inlines a function declared in a nested block and simplifies what is left",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4"
-		]
-	],
+
 	[
 		"oxc writes an update and the read after it as one, `return++n` for `return n++,n`",
 		[]
 	],
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
+		[]
+	],
+	[
+		"webpack keeps a free global read inside an arrow: a getter may observe the arrow as its caller",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7"
 		]
@@ -176,21 +170,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc runs a sequence's first expressions before the call it is an argument of; webpack leaves the whole sequence in the argument",
 		[]
-	],
-	[
-		"webpack joins a sum among an array's elements into the joined string (-23 B raw, +5 B gzip on its own output before); keeping such an array costs 173 B gzip over the fixtures",
-		["terser compress: arrays/constant_join"]
-	],
-	[
-		"webpack prints a top-level `var` set again as an assignment (-4 B raw, +5 B gzip on its own output before); keeping the `var` saves 19 B gzip but costs 131 B raw over terser's cases and the fixtures",
-		[
-			"terser compress: drop-unused/drop_var",
-			"swc exec: terser_drop_unused_drop_var"
-		]
-	],
-	[
-		"webpack declares a `var` once, at the first one: `var a,c,d;` for `var a;` and a later `var c,d` (-4 B raw, +2 B gzip on its own output before)",
-		["terser compress: sequences/hoist_decl"]
 	],
 	[
 		"webpack prints `0/0` for `1/0*void 0` (-7 B raw, +1 B gzip on its own output before), no fix tried",
@@ -204,30 +183,14 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
 		[]
 	],
-	[
-		"oxc keeps both `.concat` calls; webpack joins the first into the string (-6 B raw, +1 B gzip on its own output before), no fix tried",
-		[
-			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb"
-		]
-	],
+
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",
 		["swc minifier: fixture/projects/backbone/5/input.js"]
 	],
 	[
-		"webpack prints `if(!a)throw i();try{…}` where oxc keeps `if(a)try{…}else throw i()` (-3 B raw, +1 B gzip on its own output before), and shortens yui/13 by 4 B raw for 1 to 3 B gzip",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_try_catch_termination:ed5edc58",
-			"swc minifier: fixture/projects/yui/13/input.js"
-		]
-	],
-	[
 		"webpack keeps `!!(a&&b)` where oxc prints `!(!a||!b)` (+1 B raw, +1 B gzip on its own output before), as keeping it saves 74 B gzip over the packages",
-		[
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:aeb8192d",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:afd9a1f4",
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_negative_cases:fbd2f67a"
-		]
+		[]
 	],
 	[
 		"webpack quotes strings with a backtick only where the program holds enough templates (+1 B gzip on its own output before), which saves about 950 B gzip over the packages",
