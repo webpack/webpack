@@ -6,6 +6,8 @@ module.exports = {
 			return ["bundle0.js"];
 		}
 
+		if (i === 2) return "./first.js";
+
 		return [
 			"runtime~nested-shared.js",
 			"nested-shared.js",
