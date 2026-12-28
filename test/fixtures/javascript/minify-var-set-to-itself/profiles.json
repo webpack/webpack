@@ -1,0 +1,2278 @@
+[
+  {
+    "id": 0,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "next": "console.log(void 0,3,2,function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "plain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamed": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamePlain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 1,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 2,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": true,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "next": "console.log(void 0,3,2,function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "plain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamed": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamePlain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 3,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": true,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 4,
+    "name": "quoted-call",
+    "file": "quoted-call.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "3da942eda10937d092b5c1490144541c5b2dbfe1d2b115de73c9ba9dcbafb29b",
+    "control": {
+      "first": "function sample(){var value=value=2;return value}function probe(handler){try{handler(sample())}catch(error){console.log(\"caught\",error.name,error.message)}}probe(null);",
+      "next": "function sample(){return 2}function probe(handler){try{handler(sample())}catch(error){console.log(\"caught\",error.name,error.message)}}probe(null);",
+      "plain": "function sample(){var value=value=2;return value}function probe(handler){try{handler(sample())}catch(error){console.log(\"caught\",error.name,error.message)}}probe(null);",
+      "renamed": "function sample(){var value=value=2;return value}function probe(handler){try{handler(sample())}catch(error){console.log(\"caught\",error.name,error.message)}}probe(null);",
+      "renamePlain": "function sample(){var value=value=2;return value}function probe(handler){try{handler(sample())}catch(error){console.log(\"caught\",error.name,error.message)}}probe(null);"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 5,
+    "name": "quoted-call",
+    "file": "quoted-call.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "3da942eda10937d092b5c1490144541c5b2dbfe1d2b115de73c9ba9dcbafb29b",
+    "control": {
+      "first": "function sample(){var e=e=2;return e}function probe(e){try{e(sample())}catch(e){console.log(\"caught\",e.name,e.message)}}probe(null);",
+      "next": "function sample(){return 2}function probe(e){try{e(sample())}catch(e){console.log(\"caught\",e.name,e.message)}}probe(null);",
+      "plain": "function sample(){var e=e=2;return e}function probe(e){try{e(sample())}catch(e){console.log(\"caught\",e.name,e.message)}}probe(null);",
+      "renamed": "function sample(){var e=e=2;return e}function probe(e){try{e(sample())}catch(e){console.log(\"caught\",e.name,e.message)}}probe(null);",
+      "renamePlain": "function sample(){var e=e=2;return e}function probe(e){try{e(sample())}catch(e){console.log(\"caught\",e.name,e.message)}}probe(null);"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 6,
+    "name": "quoted-call",
+    "file": "quoted-call.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "3da942eda10937d092b5c1490144541c5b2dbfe1d2b115de73c9ba9dcbafb29b",
+    "control": {
+      "first": "try{null(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "next": "try{null()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "plain": "try{null(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamed": "try{null(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamePlain": "try{null(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 7,
+    "name": "quoted-call",
+    "file": "quoted-call.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "3da942eda10937d092b5c1490144541c5b2dbfe1d2b115de73c9ba9dcbafb29b",
+    "control": {
+      "first": "try{null(function(){var e=e=2;return e}())}catch(e){console.log(\"caught\",e.name,e.message)}",
+      "next": "try{null()}catch(e){console.log(\"caught\",e.name,e.message)}",
+      "plain": "try{null(function(){var e=e=2;return e}())}catch(e){console.log(\"caught\",e.name,e.message)}",
+      "renamed": "try{null(function(){var e=e=2;return e}())}catch(e){console.log(\"caught\",e.name,e.message)}",
+      "renamePlain": "try{null(function(){var e=e=2;return e}())}catch(e){console.log(\"caught\",e.name,e.message)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 8,
+    "name": "custom-error",
+    "file": "custom-error.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "25f4dfe9f26a900b6020cda1cc9c81f272b7ecc0bb45d6a0161a319637a9de93",
+    "control": {
+      "first": "var effects=[];function sample(){var value=value=2;return value}function probe(handler){try{effects.push(\"before\"),handler(sample())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}}probe(function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")});",
+      "next": "var effects=[];function sample(){return 2}function probe(handler){try{effects.push(\"before\"),handler(sample())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}}probe(function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")});",
+      "plain": "var effects=[];function sample(){var value=value=2;return value}function probe(handler){try{effects.push(\"before\"),handler(sample())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}}probe(function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")});",
+      "renamed": "var effects=[];function sample(){var value=value=2;return value}function probe(handler){try{effects.push(\"before\"),handler(sample())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}}probe(function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")});",
+      "renamePlain": "var effects=[];function sample(){var value=value=2;return value}function probe(handler){try{effects.push(\"before\"),handler(sample())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}}probe(function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")});"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 9,
+    "name": "custom-error",
+    "file": "custom-error.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "25f4dfe9f26a900b6020cda1cc9c81f272b7ecc0bb45d6a0161a319637a9de93",
+    "control": {
+      "first": "var effects=[];function sample(){var e=e=2;return e}function probe(e){try{effects.push(\"before\"),e(sample())}catch(e){console.log(\"caught\",e.name,e.message,effects.join(\"|\"))}}probe(function(e){effects.push(\"value:\"+e);throw Error(\"authored-number:3\")});",
+      "next": "var effects=[];function sample(){return 2}function probe(e){try{effects.push(\"before\"),e(sample())}catch(e){console.log(\"caught\",e.name,e.message,effects.join(\"|\"))}}probe(function(e){effects.push(\"value:\"+e);throw Error(\"authored-number:3\")});",
+      "plain": "var effects=[];function sample(){var e=e=2;return e}function probe(e){try{effects.push(\"before\"),e(sample())}catch(e){console.log(\"caught\",e.name,e.message,effects.join(\"|\"))}}probe(function(e){effects.push(\"value:\"+e);throw Error(\"authored-number:3\")});",
+      "renamed": "var effects=[];function sample(){var e=e=2;return e}function probe(e){try{effects.push(\"before\"),e(sample())}catch(e){console.log(\"caught\",e.name,e.message,effects.join(\"|\"))}}probe(function(e){effects.push(\"value:\"+e);throw Error(\"authored-number:3\")});",
+      "renamePlain": "var effects=[];function sample(){var e=e=2;return e}function probe(e){try{effects.push(\"before\"),e(sample())}catch(e){console.log(\"caught\",e.name,e.message,effects.join(\"|\"))}}probe(function(e){effects.push(\"value:\"+e);throw Error(\"authored-number:3\")});"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 10,
+    "name": "custom-error",
+    "file": "custom-error.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "25f4dfe9f26a900b6020cda1cc9c81f272b7ecc0bb45d6a0161a319637a9de93",
+    "control": {
+      "first": "var effects=[];try{effects.push(\"before\"),function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")}(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}",
+      "next": "var effects=[];try{effects.push(\"before\"),function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")}(2)}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}",
+      "plain": "var effects=[];try{effects.push(\"before\"),function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")}(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}",
+      "renamed": "var effects=[];try{effects.push(\"before\"),function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")}(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}",
+      "renamePlain": "var effects=[];try{effects.push(\"before\"),function(value){effects.push(\"value:\"+value);throw Error(\"authored-number:3\")}(function(){var value=value=2;return value}())}catch(error){console.log(\"caught\",error.name,error.message,effects.join(\"|\"))}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 11,
+    "name": "custom-error",
+    "file": "custom-error.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "25f4dfe9f26a900b6020cda1cc9c81f272b7ecc0bb45d6a0161a319637a9de93",
+    "control": {
+      "first": "var e=[];try{e.push(\"before\"),function(r){e.push(\"value:\"+r);throw Error(\"authored-number:3\")}(function(){var e=e=2;return e}())}catch(r){console.log(\"caught\",r.name,r.message,e.join(\"|\"))}",
+      "next": "var e=[];try{e.push(\"before\"),function(r){e.push(\"value:\"+r);throw Error(\"authored-number:3\")}(2)}catch(r){console.log(\"caught\",r.name,r.message,e.join(\"|\"))}",
+      "plain": "var e=[];try{e.push(\"before\"),function(r){e.push(\"value:\"+r);throw Error(\"authored-number:3\")}(function(){var e=e=2;return e}())}catch(r){console.log(\"caught\",r.name,r.message,e.join(\"|\"))}",
+      "renamed": "var e=[];try{e.push(\"before\"),function(r){e.push(\"value:\"+r);throw Error(\"authored-number:3\")}(function(){var e=e=2;return e}())}catch(r){console.log(\"caught\",r.name,r.message,e.join(\"|\"))}",
+      "renamePlain": "var e=[];try{e.push(\"before\"),function(r){e.push(\"value:\"+r);throw Error(\"authored-number:3\")}(function(){var e=e=2;return e}())}catch(r){console.log(\"caught\",r.name,r.message,e.join(\"|\"))}"
+    },
+    "alphaName": true
+  },
+  {
+    "id": 12,
+    "name": "argument-effects",
+    "file": "argument-effects.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "8912d0ba4ff7ff51ffa393ad3ca5a0b4b4fd293e0260754db0595fd05999f740",
+    "control": {
+      "first": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}function sample(){var value=value=2;return value}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "next": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}function sample(){return 2}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "plain": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}function sample(){var value=value=2;return value}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "renamed": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}function sample(){var value=value=2;return value}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}function sample(){var value=value=2;return value}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 13,
+    "name": "argument-effects",
+    "file": "argument-effects.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "8912d0ba4ff7ff51ffa393ad3ca5a0b4b4fd293e0260754db0595fd05999f740",
+    "control": {
+      "first": "var effects=[];function mark(e){return effects.push(\"arg:\"+e),e}function sample(){var e=e=2;return e}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "next": "var effects=[];function mark(e){return effects.push(\"arg:\"+e),e}function sample(){return 2}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "plain": "var effects=[];function mark(e){return effects.push(\"arg:\"+e),e}function sample(){var e=e=2;return e}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "renamed": "var effects=[];function mark(e){return effects.push(\"arg:\"+e),e}function sample(){var e=e=2;return e}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function mark(e){return effects.push(\"arg:\"+e),e}function sample(){var e=e=2;return e}console.log(sample(mark(1),mark(2)),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 14,
+    "name": "argument-effects",
+    "file": "argument-effects.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "8912d0ba4ff7ff51ffa393ad3ca5a0b4b4fd293e0260754db0595fd05999f740",
+    "control": {
+      "first": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}console.log(function(){var value=value=2;return value}(mark(1),mark(2)),effects.join(\"|\"));",
+      "next": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}console.log((mark(1),mark(2),2),effects.join(\"|\"));",
+      "plain": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}console.log(function(){var value=value=2;return value}(mark(1),mark(2)),effects.join(\"|\"));",
+      "renamed": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}console.log(function(){var value=value=2;return value}(mark(1),mark(2)),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function mark(value){return effects.push(\"arg:\"+value),value}console.log(function(){var value=value=2;return value}(mark(1),mark(2)),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 15,
+    "name": "argument-effects",
+    "file": "argument-effects.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "8912d0ba4ff7ff51ffa393ad3ca5a0b4b4fd293e0260754db0595fd05999f740",
+    "control": {
+      "first": "var e=[];function a(a){return e.push(\"arg:\"+a),a}console.log(function(){var e=e=2;return e}(a(1),a(2)),e.join(\"|\"));",
+      "next": "var e=[];function a(a){return e.push(\"arg:\"+a),a}console.log((a(1),a(2),2),e.join(\"|\"));",
+      "plain": "var e=[];function a(a){return e.push(\"arg:\"+a),a}console.log(function(){var e=e=2;return e}(a(1),a(2)),e.join(\"|\"));",
+      "renamed": "var a=[];function e(e){return a.push(\"arg:\"+e),e}console.log(function(){var a=a=2;return a}(e(1),e(2)),a.join(\"|\"));",
+      "renamePlain": "var a=[];function e(e){return a.push(\"arg:\"+e),e}console.log(function(){var a=a=2;return a}(e(1),e(2)),a.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 16,
+    "name": "digits",
+    "file": "digits.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "64ebd6fa0c2e65c6b1e82ded58326f8dbeb77c7c0fda10598f58784de9a73bf8",
+    "control": {
+      "first": "function zero(){var value=value=0;return value}function nine(){var value=value=9;return value}console.log(zero(),nine());",
+      "next": "function zero(){return 0}function nine(){return 9}console.log(zero(),nine());",
+      "plain": "function zero(){var value=value=0;return value}function nine(){var value=value=9;return value}console.log(zero(),nine());",
+      "renamed": "function zero(){var value=value=0;return value}function nine(){var value=value=9;return value}console.log(zero(),nine());",
+      "renamePlain": "function zero(){var value=value=0;return value}function nine(){var value=value=9;return value}console.log(zero(),nine());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 17,
+    "name": "digits",
+    "file": "digits.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "64ebd6fa0c2e65c6b1e82ded58326f8dbeb77c7c0fda10598f58784de9a73bf8",
+    "control": {
+      "first": "function zero(){var e=e=0;return e}function nine(){var e=e=9;return e}console.log(zero(),nine());",
+      "next": "function zero(){return 0}function nine(){return 9}console.log(zero(),nine());",
+      "plain": "function zero(){var e=e=0;return e}function nine(){var e=e=9;return e}console.log(zero(),nine());",
+      "renamed": "function zero(){var e=e=0;return e}function nine(){var e=e=9;return e}console.log(zero(),nine());",
+      "renamePlain": "function zero(){var e=e=0;return e}function nine(){var e=e=9;return e}console.log(zero(),nine());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 18,
+    "name": "digits",
+    "file": "digits.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "64ebd6fa0c2e65c6b1e82ded58326f8dbeb77c7c0fda10598f58784de9a73bf8",
+    "control": {
+      "first": "console.log(function(){var value=value=0;return value}(),function(){var value=value=9;return value}());",
+      "next": "console.log(0,9);",
+      "plain": "console.log(function(){var value=value=0;return value}(),function(){var value=value=9;return value}());",
+      "renamed": "console.log(function(){var value=value=0;return value}(),function(){var value=value=9;return value}());",
+      "renamePlain": "console.log(function(){var value=value=0;return value}(),function(){var value=value=9;return value}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 19,
+    "name": "digits",
+    "file": "digits.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "64ebd6fa0c2e65c6b1e82ded58326f8dbeb77c7c0fda10598f58784de9a73bf8",
+    "control": {
+      "first": "console.log(function(){var e=e=0;return e}(),function(){var e=e=9;return e}());",
+      "next": "console.log(0,9);",
+      "plain": "console.log(function(){var e=e=0;return e}(),function(){var e=e=9;return e}());",
+      "renamed": "console.log(function(){var e=e=0;return e}(),function(){var e=e=9;return e}());",
+      "renamePlain": "console.log(function(){var e=e=0;return e}(),function(){var e=e=9;return e}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 20,
+    "name": "alias",
+    "file": "alias.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "cce4bb40696ac6be16221804bb388ff5afef6985fc50746818507aa3ae3fa9e0",
+    "control": {
+      "first": "function sample(){var value=value=2;return value}console.log(sample());",
+      "next": "function sample(){return 2}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return value}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return value}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return value}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 21,
+    "name": "alias",
+    "file": "alias.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "cce4bb40696ac6be16221804bb388ff5afef6985fc50746818507aa3ae3fa9e0",
+    "control": {
+      "first": "console.log(function(){var value=value=2;return value}());",
+      "next": "console.log(2);",
+      "plain": "console.log(function(){var value=value=2;return value}());",
+      "renamed": "console.log(function(){var value=value=2;return value}());",
+      "renamePlain": "console.log(function(){var value=value=2;return value}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 22,
+    "name": "retained-read",
+    "file": "retained-read.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "1e93ca3e359e96b277c00231c695e180cc8b99a5ff7fd7ba3403be3e621b287e",
+    "control": {
+      "first": "function sample(){var value=value=2;return console.log(\"held\",value),value}console.log(sample());",
+      "next": "function sample(){return console.log(\"held\",2),2}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return console.log(\"held\",value),value}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return console.log(\"held\",value),value}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return console.log(\"held\",value),value}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 23,
+    "name": "retained-read",
+    "file": "retained-read.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "1e93ca3e359e96b277c00231c695e180cc8b99a5ff7fd7ba3403be3e621b287e",
+    "control": {
+      "first": "console.log(function(){var value=value=2;return console.log(\"held\",value),value}());",
+      "next": "console.log((console.log(\"held\",2),2));",
+      "plain": "console.log(function(){var value=value=2;return console.log(\"held\",value),value}());",
+      "renamed": "console.log(function(){var value=value=2;return console.log(\"held\",value),value}());",
+      "renamePlain": "console.log(function(){var value=value=2;return console.log(\"held\",value),value}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 24,
+    "name": "captured",
+    "file": "captured.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b88f27af56b07a5ef9b421c9dc17876a21eb52d9b87dbd66b13868bd4890a1fd",
+    "control": {
+      "first": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "next": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "plain": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "renamed": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "renamePlain": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 25,
+    "name": "captured",
+    "file": "captured.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b88f27af56b07a5ef9b421c9dc17876a21eb52d9b87dbd66b13868bd4890a1fd",
+    "control": {
+      "first": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "next": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "plain": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "renamed": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());",
+      "renamePlain": "function sample(){return function(){return 3}}var callback=sample();console.log(callback(),callback());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 26,
+    "name": "captured",
+    "file": "captured.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b88f27af56b07a5ef9b421c9dc17876a21eb52d9b87dbd66b13868bd4890a1fd",
+    "control": {
+      "first": "console.log(3,3);",
+      "next": "console.log(3,3);",
+      "plain": "console.log(3,3);",
+      "renamed": "console.log(3,3);",
+      "renamePlain": "console.log(3,3);"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 27,
+    "name": "captured",
+    "file": "captured.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b88f27af56b07a5ef9b421c9dc17876a21eb52d9b87dbd66b13868bd4890a1fd",
+    "control": {
+      "first": "console.log(3,3);",
+      "next": "console.log(3,3);",
+      "plain": "console.log(3,3);",
+      "renamed": "console.log(3,3);",
+      "renamePlain": "console.log(3,3);"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 28,
+    "name": "coercion",
+    "file": "coercion.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "1f2790798568afdc01c1637b2535a5132d3ece20b550604a617ef8aa40ea434a",
+    "control": {
+      "first": "var effects=[];function sample(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}console.log(+sample(),effects.join(\"|\"));",
+      "next": "var effects=[];function sample(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}console.log(+sample(),effects.join(\"|\"));",
+      "plain": "var effects=[];function sample(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}console.log(+sample(),effects.join(\"|\"));",
+      "renamed": "var effects=[];function sample(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}console.log(+sample(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function sample(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}console.log(+sample(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 29,
+    "name": "coercion",
+    "file": "coercion.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "1f2790798568afdc01c1637b2535a5132d3ece20b550604a617ef8aa40ea434a",
+    "control": {
+      "first": "var effects=[];console.log(+function(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}(),effects.join(\"|\"));",
+      "next": "var effects=[];console.log(+function(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}(),effects.join(\"|\"));",
+      "plain": "var effects=[];console.log(+function(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}(),effects.join(\"|\"));",
+      "renamed": "var effects=[];console.log(+function(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];console.log(+function(){var value=value={get valueOf(){return effects.push(\"get\"),function(){return effects.push(\"convert\"),2}}};return value}(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 30,
+    "name": "bigint",
+    "file": "bigint.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "87b92c54aa5a7bd0413ec6c37d397c14e5eaf0c6a5519197e121f62895a2c0fd",
+    "control": {
+      "first": "function sample(){var value=value=2n;return value}try{console.log(sample()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "next": "function sample(){var value=value=2n;return value}try{console.log(sample()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "plain": "function sample(){var value=value=2n;return value}try{console.log(sample()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "renamed": "function sample(){var value=value=2n;return value}try{console.log(sample()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "renamePlain": "function sample(){var value=value=2n;return value}try{console.log(sample()+1)}catch(error){console.log(\"kind\",error.name)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 31,
+    "name": "bigint",
+    "file": "bigint.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "87b92c54aa5a7bd0413ec6c37d397c14e5eaf0c6a5519197e121f62895a2c0fd",
+    "control": {
+      "first": "try{console.log(function(){var value=value=2n;return value}()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "next": "try{console.log(function(){var value=value=2n;return value}()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "plain": "try{console.log(function(){var value=value=2n;return value}()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "renamed": "try{console.log(function(){var value=value=2n;return value}()+1)}catch(error){console.log(\"kind\",error.name)}",
+      "renamePlain": "try{console.log(function(){var value=value=2n;return value}()+1)}catch(error){console.log(\"kind\",error.name)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 32,
+    "name": "minus-zero",
+    "file": "minus-zero.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "88ff9dd1e3c0969099476581dfc17e32ef48cfef1f416307db2de701d4e83ab6",
+    "control": {
+      "first": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "next": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "plain": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "renamed": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "renamePlain": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 33,
+    "name": "minus-zero",
+    "file": "minus-zero.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "88ff9dd1e3c0969099476581dfc17e32ef48cfef1f416307db2de701d4e83ab6",
+    "control": {
+      "first": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "next": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "plain": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "renamed": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());",
+      "renamePlain": "function sample(){var value=value=-0;return value}console.log(Object.is(sample(),-0),1/sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 34,
+    "name": "number-divisions",
+    "file": "number-divisions.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "15a72a790cf061f628ce3aaa274f6461588fc14b754e4af3620e0736cded5ae7",
+    "control": {
+      "first": "function sample(){var value=value=NaN;return value}console.log(Number.isNaN(sample()));",
+      "next": "function sample(){var value=value=NaN;return value}console.log(Number.isNaN(sample()));",
+      "plain": "function sample(){var value=value=NaN;return value}console.log(Number.isNaN(sample()));",
+      "renamed": "function sample(){var value=value=NaN;return value}console.log(Number.isNaN(sample()));",
+      "renamePlain": "function sample(){var value=value=NaN;return value}console.log(Number.isNaN(sample()));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 35,
+    "name": "number-divisions",
+    "file": "number-divisions.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "15a72a790cf061f628ce3aaa274f6461588fc14b754e4af3620e0736cded5ae7",
+    "control": {
+      "first": "console.log(Number.isNaN(function(){var value=value=NaN;return value}()));",
+      "next": "console.log(Number.isNaN(function(){var value=value=NaN;return value}()));",
+      "plain": "console.log(Number.isNaN(function(){var value=value=NaN;return value}()));",
+      "renamed": "console.log(Number.isNaN(function(){var value=value=NaN;return value}()));",
+      "renamePlain": "console.log(Number.isNaN(function(){var value=value=NaN;return value}()));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 36,
+    "name": "unknown-rhs",
+    "file": "unknown-rhs.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "1e0ae50b5bd238eb1feb255d047be56374b88185e70e2692611710625713b2ac",
+    "control": {
+      "first": "var effects=[];function load(){return effects.push(\"load\"),2}function sample(){var value=value=load();return value}console.log(sample(),effects.join(\"|\"));",
+      "next": "var effects=[];function load(){return effects.push(\"load\"),2}function sample(){var value=value=load();return value}console.log(sample(),effects.join(\"|\"));",
+      "plain": "var effects=[];function load(){return effects.push(\"load\"),2}function sample(){var value=value=load();return value}console.log(sample(),effects.join(\"|\"));",
+      "renamed": "var effects=[];function load(){return effects.push(\"load\"),2}function sample(){var value=value=load();return value}console.log(sample(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function load(){return effects.push(\"load\"),2}function sample(){var value=value=load();return value}console.log(sample(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 37,
+    "name": "unknown-rhs",
+    "file": "unknown-rhs.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "1e0ae50b5bd238eb1feb255d047be56374b88185e70e2692611710625713b2ac",
+    "control": {
+      "first": "var effects=[];console.log(function(){var value=value=(effects.push(\"load\"),2);return value}(),effects.join(\"|\"));",
+      "next": "var effects=[];console.log(function(){var value=value=(effects.push(\"load\"),2);return value}(),effects.join(\"|\"));",
+      "plain": "var effects=[];console.log(function(){var value=value=(effects.push(\"load\"),2);return value}(),effects.join(\"|\"));",
+      "renamed": "var effects=[];console.log(function(){var value=value=(effects.push(\"load\"),2);return value}(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];console.log(function(){var value=value=(effects.push(\"load\"),2);return value}(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 38,
+    "name": "abrupt-rhs",
+    "file": "abrupt-rhs.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "a49429e15ab049863de0586d23fb0673b2df63987159562fd5d3b43106258cae",
+    "control": {
+      "first": "function fail(){throw Error(\"authored-rhs\")}function sample(){var value=value=fail();return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "next": "function fail(){throw Error(\"authored-rhs\")}function sample(){var value=value=fail();return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "plain": "function fail(){throw Error(\"authored-rhs\")}function sample(){var value=value=fail();return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamed": "function fail(){throw Error(\"authored-rhs\")}function sample(){var value=value=fail();return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamePlain": "function fail(){throw Error(\"authored-rhs\")}function sample(){var value=value=fail();return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 39,
+    "name": "abrupt-rhs",
+    "file": "abrupt-rhs.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "a49429e15ab049863de0586d23fb0673b2df63987159562fd5d3b43106258cae",
+    "control": {
+      "first": "try{var value=value=function(){throw Error(\"authored-rhs\")}()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "next": "try{!function(){throw Error(\"authored-rhs\")}()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "plain": "try{var value=value=function(){throw Error(\"authored-rhs\")}()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamed": "try{var value=value=function(){throw Error(\"authored-rhs\")}()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamePlain": "try{var value=value=function(){throw Error(\"authored-rhs\")}()}catch(error){console.log(\"caught\",error.name,error.message)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 40,
+    "name": "multiple-declarations",
+    "file": "multiple-declarations.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "7f75dd28a05f895eebcfaffc5894b71c30496e19a78e21492560e164dc67e476",
+    "control": {
+      "first": "var effects=[];function sample(){var value=value=2;return effects.push(\"extra\"),value}console.log(sample(),effects.join(\"|\"));",
+      "next": "var effects=[];function sample(){return effects.push(\"extra\"),2}console.log(sample(),effects.join(\"|\"));",
+      "plain": "var effects=[];function sample(){var value=value=2;return effects.push(\"extra\"),value}console.log(sample(),effects.join(\"|\"));",
+      "renamed": "var effects=[];function sample(){var value=value=2;return effects.push(\"extra\"),value}console.log(sample(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function sample(){var value=value=2;return effects.push(\"extra\"),value}console.log(sample(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 41,
+    "name": "multiple-declarations",
+    "file": "multiple-declarations.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "7f75dd28a05f895eebcfaffc5894b71c30496e19a78e21492560e164dc67e476",
+    "control": {
+      "first": "var effects=[];console.log(function(){var value=value=2;return effects.push(\"extra\"),value}(),effects.join(\"|\"));",
+      "next": "var effects=[];console.log((effects.push(\"extra\"),2),effects.join(\"|\"));",
+      "plain": "var effects=[];console.log(function(){var value=value=2;return effects.push(\"extra\"),value}(),effects.join(\"|\"));",
+      "renamed": "var effects=[];console.log(function(){var value=value=2;return effects.push(\"extra\"),value}(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];console.log(function(){var value=value=2;return effects.push(\"extra\"),value}(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 42,
+    "name": "not-adjacent",
+    "file": "not-adjacent.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "59a6dc19d7e419fde1c030ce6420d57f0835bbecb1ac1f3e59290530375698a2",
+    "control": {
+      "first": "var effects=[];function mark(){effects.push(\"middle\")}function sample(){return mark(),2}console.log(sample(),effects.join(\"|\"));",
+      "next": "var effects=[];function mark(){effects.push(\"middle\")}function sample(){return mark(),2}console.log(sample(),effects.join(\"|\"));",
+      "plain": "var effects=[];function mark(){effects.push(\"middle\")}function sample(){return mark(),2}console.log(sample(),effects.join(\"|\"));",
+      "renamed": "var effects=[];function mark(){effects.push(\"middle\")}function sample(){return mark(),2}console.log(sample(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function mark(){effects.push(\"middle\")}function sample(){return mark(),2}console.log(sample(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 43,
+    "name": "not-adjacent",
+    "file": "not-adjacent.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "59a6dc19d7e419fde1c030ce6420d57f0835bbecb1ac1f3e59290530375698a2",
+    "control": {
+      "first": "var effects=[];console.log((effects.push(\"middle\"),2),effects.join(\"|\"));",
+      "next": "var effects=[];console.log((effects.push(\"middle\"),2),effects.join(\"|\"));",
+      "plain": "var effects=[];console.log((effects.push(\"middle\"),2),effects.join(\"|\"));",
+      "renamed": "var effects=[];console.log((effects.push(\"middle\"),2),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];console.log((effects.push(\"middle\"),2),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 44,
+    "name": "loop",
+    "file": "loop.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "c4fdeb9ee36ea253b664a8de0fd653b29f7978773b9f20a0e03f98bc4f058618",
+    "control": {
+      "first": "function sample(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}console.log(sample().join(\"|\"));",
+      "next": "function sample(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}console.log(sample().join(\"|\"));",
+      "plain": "function sample(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}console.log(sample().join(\"|\"));",
+      "renamed": "function sample(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}console.log(sample().join(\"|\"));",
+      "renamePlain": "function sample(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}console.log(sample().join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 45,
+    "name": "loop",
+    "file": "loop.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "c4fdeb9ee36ea253b664a8de0fd653b29f7978773b9f20a0e03f98bc4f058618",
+    "control": {
+      "first": "console.log(function(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}().join(\"|\"));",
+      "next": "console.log(function(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}().join(\"|\"));",
+      "plain": "console.log(function(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}().join(\"|\"));",
+      "renamed": "console.log(function(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}().join(\"|\"));",
+      "renamePlain": "console.log(function(){for(var seen=[],i=0;i<3;i++){var value=value=2;seen.push(value)}return seen}().join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 46,
+    "name": "tdz",
+    "file": "tdz.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "2f8e9dff33bf7fcc6a00de8e7fd8152ea5943b36d5b1cd5b056a2e2ace075114",
+    "control": {
+      "first": "function sample(){let value=value=2;return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "next": "function sample(){let value=value=2;return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "plain": "function sample(){let value=value=2;return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamed": "function sample(){let value=value=2;return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamePlain": "function sample(){let value=value=2;return value}try{sample()}catch(error){console.log(\"caught\",error.name,error.message)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 47,
+    "name": "tdz",
+    "file": "tdz.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "2f8e9dff33bf7fcc6a00de8e7fd8152ea5943b36d5b1cd5b056a2e2ace075114",
+    "control": {
+      "first": "try{let value=value=2}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "next": "try{let value=value=2}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "plain": "try{let value=value=2}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamed": "try{let value=value=2}catch(error){console.log(\"caught\",error.name,error.message)}",
+      "renamePlain": "try{let value=value=2}catch(error){console.log(\"caught\",error.name,error.message)}"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 48,
+    "name": "default-param",
+    "file": "default-param.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "51c87b066ddcc5e9b464339fea01cbdd3079432ba513c5616f9831f9fe412342",
+    "control": {
+      "first": "var effects=[];function mark(){return effects.push(\"default\"),1}function sample(argument=mark()){var value=value=2;return value}console.log(sample(),effects.join(\"|\"));",
+      "next": "var effects=[];function mark(){return effects.push(\"default\"),1}function sample(argument=mark()){return 2}console.log(sample(),effects.join(\"|\"));",
+      "plain": "var effects=[];function mark(){return effects.push(\"default\"),1}function sample(argument=mark()){var value=value=2;return value}console.log(sample(),effects.join(\"|\"));",
+      "renamed": "var effects=[];function mark(){return effects.push(\"default\"),1}function sample(argument=mark()){var value=value=2;return value}console.log(sample(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];function mark(){return effects.push(\"default\"),1}function sample(argument=mark()){var value=value=2;return value}console.log(sample(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 49,
+    "name": "default-param",
+    "file": "default-param.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "51c87b066ddcc5e9b464339fea01cbdd3079432ba513c5616f9831f9fe412342",
+    "control": {
+      "first": "var effects=[];console.log(function(argument=(effects.push(\"default\"),1)){var value=value=2;return value}(),effects.join(\"|\"));",
+      "next": "var effects=[];console.log(function(argument=(effects.push(\"default\"),1)){return 2}(),effects.join(\"|\"));",
+      "plain": "var effects=[];console.log(function(argument=(effects.push(\"default\"),1)){var value=value=2;return value}(),effects.join(\"|\"));",
+      "renamed": "var effects=[];console.log(function(argument=(effects.push(\"default\"),1)){var value=value=2;return value}(),effects.join(\"|\"));",
+      "renamePlain": "var effects=[];console.log(function(argument=(effects.push(\"default\"),1)){var value=value=2;return value}(),effects.join(\"|\"));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 50,
+    "name": "arguments-frame",
+    "file": "arguments-frame.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "4708206f52eba2d46e7ff2da5f41e77ba059800fa764f43e2e1a0c8595b91d84",
+    "control": {
+      "first": "function sample(){var value=value=2;return value+arguments.length}console.log(sample(10,20));",
+      "next": "function sample(){return 2+arguments.length}console.log(sample(10,20));",
+      "plain": "function sample(){var value=value=2;return value+arguments.length}console.log(sample(10,20));",
+      "renamed": "function sample(){var value=value=2;return value+arguments.length}console.log(sample(10,20));",
+      "renamePlain": "function sample(){var value=value=2;return value+arguments.length}console.log(sample(10,20));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 51,
+    "name": "arguments-frame",
+    "file": "arguments-frame.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "4708206f52eba2d46e7ff2da5f41e77ba059800fa764f43e2e1a0c8595b91d84",
+    "control": {
+      "first": "console.log(function(){var value=value=2;return value+arguments.length}(10,20));",
+      "next": "console.log(function(){return 2+arguments.length}(10,20));",
+      "plain": "console.log(function(){var value=value=2;return value+arguments.length}(10,20));",
+      "renamed": "console.log(function(){var value=value=2;return value+arguments.length}(10,20));",
+      "renamePlain": "console.log(function(){var value=value=2;return value+arguments.length}(10,20));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 52,
+    "name": "receiver-frame",
+    "file": "receiver-frame.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "595c817a6718aac21e563556853945860f8560121abdb8357159dec1d327c063",
+    "control": {
+      "first": "function sample(){var value=value=2;return value+this.flag}var holder={flag:7,run:sample};console.log(holder.run());",
+      "next": "function sample(){return 2+this.flag}var holder={flag:7,run:sample};console.log(holder.run());",
+      "plain": "function sample(){var value=value=2;return value+this.flag}var holder={flag:7,run:sample};console.log(holder.run());",
+      "renamed": "function sample(){var value=value=2;return value+this.flag}var holder={flag:7,run:sample};console.log(holder.run());",
+      "renamePlain": "function sample(){var value=value=2;return value+this.flag}var holder={flag:7,run:sample};console.log(holder.run());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 53,
+    "name": "receiver-frame",
+    "file": "receiver-frame.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "595c817a6718aac21e563556853945860f8560121abdb8357159dec1d327c063",
+    "control": {
+      "first": "console.log({flag:7,run:function(){var value=value=2;return value+this.flag}}.run());",
+      "next": "console.log({flag:7,run:function(){return 2+this.flag}}.run());",
+      "plain": "console.log({flag:7,run:function(){var value=value=2;return value+this.flag}}.run());",
+      "renamed": "console.log({flag:7,run:function(){var value=value=2;return value+this.flag}}.run());",
+      "renamePlain": "console.log({flag:7,run:function(){var value=value=2;return value+this.flag}}.run());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 54,
+    "name": "retained-comment",
+    "file": "retained-comment.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "0cc30aaa12e715306ee9faac40602e6d709603cadafb695f6223dcd220340c21",
+    "control": {
+      "first": "function sample(){/*! retain this owner */value=2;var value=value;return value}console.log(sample());",
+      "next": "function sample(){/*! retain this owner */value=2;var value=value;return value}console.log(sample());",
+      "plain": "function sample(){/*! retain this owner */value=2;var value=value;return value}console.log(sample());",
+      "renamed": "function sample(){/*! retain this owner */value=2;var value=value;return value}console.log(sample());",
+      "renamePlain": "function sample(){/*! retain this owner */value=2;var value=value;return value}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 55,
+    "name": "retained-comment",
+    "file": "retained-comment.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "0cc30aaa12e715306ee9faac40602e6d709603cadafb695f6223dcd220340c21",
+    "control": {
+      "first": "console.log(function(){/*! retain this owner */value=2;var value=value;return value}());",
+      "next": "console.log(function(){/*! retain this owner */value=2;var value=value;return value}());",
+      "plain": "console.log(function(){/*! retain this owner */value=2;var value=value;return value}());",
+      "renamed": "console.log(function(){/*! retain this owner */value=2;var value=value;return value}());",
+      "renamePlain": "console.log(function(){/*! retain this owner */value=2;var value=value;return value}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 56,
+    "name": "eval",
+    "file": "eval.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b8b793e681cb5f36312e4eff1b7144d6ceff163775575ebd80ed878fa6e9a634",
+    "control": {
+      "first": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "next": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 57,
+    "name": "eval",
+    "file": "eval.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b8b793e681cb5f36312e4eff1b7144d6ceff163775575ebd80ed878fa6e9a634",
+    "control": {
+      "first": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "next": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 58,
+    "name": "eval",
+    "file": "eval.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b8b793e681cb5f36312e4eff1b7144d6ceff163775575ebd80ed878fa6e9a634",
+    "control": {
+      "first": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "next": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 59,
+    "name": "eval",
+    "file": "eval.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b8b793e681cb5f36312e4eff1b7144d6ceff163775575ebd80ed878fa6e9a634",
+    "control": {
+      "first": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "next": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return eval(\"value\")}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 60,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "next": "console.log(void 0,3,2,function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "plain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamed": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamePlain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 61,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "compress": {},
+      "mangle": false,
+      "module": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "next": "console.log(void 0,3,2,function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "plain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamed": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamePlain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 62,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 63,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "compress": {},
+      "mangle": true,
+      "module": false
+    },
+    "label": "default",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 64,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "compress": {},
+      "mangle": false
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": true,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "next": "console.log(void 0,3,2,function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "plain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamed": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamePlain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 65,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "compress": {},
+      "mangle": false,
+      "module": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": true,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "next": "console.log(void 0,3,2,function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "plain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamed": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());",
+      "renamePlain": "console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 66,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "compress": {},
+      "mangle": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": true,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 67,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "compress": {},
+      "mangle": true,
+      "module": true
+    },
+    "label": "default",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": true,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 68,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": true
+    },
+    "label": "evaluate-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 69,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": true
+    },
+    "label": "evaluate-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 70,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "reduce_vars": false
+      },
+      "mangle": true
+    },
+    "label": "reduce-vars-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 71,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "reduce_vars": false
+      },
+      "mangle": true
+    },
+    "label": "reduce-vars-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 72,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "inline": false
+      },
+      "mangle": true
+    },
+    "label": "inline-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "(()=>{function e(){}function n(e){return e=e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3))})();",
+      "next": "(()=>{function e(){}function n(e){return e}function u(){return 2}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3))})();",
+      "plain": "(()=>{function e(){}function n(e){return e=e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3))})();",
+      "renamed": "(()=>{function n(){}function e(n){return n=n}function t(){var n=n=2;return n}function u(n){let e=[];for(var t=0;t<n;t++){var u=u;e.push(u),u=t}return e}console.log(n(),e(3),t(),u(3))})();",
+      "renamePlain": "(()=>{function n(){}function e(n){return n=n}function t(){var n=n=2;return n}function u(n){let e=[];for(var t=0;t<n;t++){var u=u;e.push(u),u=t}return e}console.log(n(),e(3),t(),u(3))})();"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 73,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "inline": false
+      },
+      "mangle": true
+    },
+    "label": "inline-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "function e(){}function n(e){return e=e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3));",
+      "next": "function e(){}function n(e){return e}function u(){return 2}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3));",
+      "plain": "function e(){}function n(e){return e=e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3));",
+      "renamed": "function n(){}function e(n){return n=n}function t(){var n=n=2;return n}function u(n){let e=[];for(var t=0;t<n;t++){var u=u;e.push(u),u=t}return e}console.log(n(),e(3),t(),u(3));",
+      "renamePlain": "function n(){}function e(n){return n=n}function t(){var n=n=2;return n}function u(n){let e=[];for(var t=0;t<n;t++){var u=u;e.push(u),u=t}return e}console.log(n(),e(3),t(),u(3));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 74,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "unused": false
+      },
+      "mangle": true
+    },
+    "label": "unused-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "(()=>{function e(){var e=e;return e}function n(e){var e=e;return e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3))})();",
+      "next": "(()=>{function e(){var e=e;return e}function n(e){var e=e;return e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3))})();",
+      "plain": "(()=>{function e(){var e=e;return e}function n(e){var e=e;return e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3))})();",
+      "renamed": "(()=>{function e(){var e=e;return e}function n(e){var e=e;return e}function t(){var e=e=2;return e}function u(e){let n=[];for(var t=0;t<e;t++){var u=u;n.push(u),u=t}return n}console.log(e(),n(3),t(),u(3))})();",
+      "renamePlain": "(()=>{function e(){var e=e;return e}function n(e){var e=e;return e}function t(){var e=e=2;return e}function u(e){let n=[];for(var t=0;t<e;t++){var u=u;n.push(u),u=t}return n}console.log(e(),n(3),t(),u(3))})();"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 75,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "unused": false
+      },
+      "mangle": true
+    },
+    "label": "unused-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "function e(){var e=e;return e}function n(e){var e=e;return e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3));",
+      "next": "function e(){var e=e;return e}function n(e){var e=e;return e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3));",
+      "plain": "function e(){var e=e;return e}function n(e){var e=e;return e}function u(){var e=e=2;return e}function t(e){let n=[];for(var u=0;u<e;u++){var t=t;n.push(t),t=u}return n}console.log(e(),n(3),u(),t(3));",
+      "renamed": "function e(){var e=e;return e}function n(e){var e=e;return e}function t(){var e=e=2;return e}function u(e){let n=[];for(var t=0;t<e;t++){var u=u;n.push(u),u=t}return n}console.log(e(),n(3),t(),u(3));",
+      "renamePlain": "function e(){var e=e;return e}function n(e){var e=e;return e}function t(){var e=e=2;return e}function u(e){let n=[];for(var t=0;t<e;t++){var u=u;n.push(u),u=t}return n}console.log(e(),n(3),t(),u(3));"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 76,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "collapse_vars": false
+      },
+      "mangle": true
+    },
+    "label": "collapse-off",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 77,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "collapse_vars": false
+      },
+      "mangle": true
+    },
+    "label": "collapse-off",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 78,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "keep_fnames": true
+      },
+      "mangle": true
+    },
+    "label": "keep-functions",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function writtenFirst(){var e=e=2;return e}(),function inLoop(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function inLoop(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function writtenFirst(){var e=e=2;return e}(),function inLoop(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function n(){var t=t=2;return t}(),function n(){let t=[];for(var r=0;r<3;r++){var o=o;t.push(o),o=r}return t}());",
+      "renamePlain": "console.log(void 0,3,function n(){var t=t=2;return t}(),function n(){let t=[];for(var r=0;r<3;r++){var o=o;t.push(o),o=r}return t}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 79,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "keep_fnames": true
+      },
+      "mangle": true
+    },
+    "label": "keep-functions",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function writtenFirst(){var e=e=2;return e}(),function inLoop(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function inLoop(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function writtenFirst(){var e=e=2;return e}(),function inLoop(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function n(){var t=t=2;return t}(),function n(){let t=[];for(var r=0;r<3;r++){var o=o;t.push(o),o=r}return t}());",
+      "renamePlain": "console.log(void 0,3,function n(){var t=t=2;return t}(),function n(){let t=[];for(var r=0;r<3;r++){var o=o;t.push(o),o=r}return t}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 80,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true,
+      "mode": "beautify"
+    },
+    "label": "beautify",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(\n  void 0,\n  3,\n  function () {\n    var e = e = 2;\n    return e;\n  }(),\n  function () {\n    let n = [];\n    for (var u = 0; u < 3; u++) {\n      var t = t;\n      n.push(t), t = u;\n    }\n    return n;\n  }()\n);",
+      "next": "console.log(\n  void 0,\n  3,\n  2,\n  function () {\n    let n = [];\n    for (var u = 0; u < 3; u++) {\n      var t = t;\n      n.push(t), t = u;\n    }\n    return n;\n  }()\n);",
+      "plain": "console.log(\n  void 0,\n  3,\n  function () {\n    var e = e = 2;\n    return e;\n  }(),\n  function () {\n    let n = [];\n    for (var u = 0; u < 3; u++) {\n      var t = t;\n      n.push(t), t = u;\n    }\n    return n;\n  }()\n);",
+      "renamed": "console.log(\n  void 0,\n  3,\n  function () {\n    var n = n = 2;\n    return n;\n  }(),\n  function () {\n    let n = [];\n    for (var t = 0; t < 3; t++) {\n      var u = u;\n      n.push(u), u = t;\n    }\n    return n;\n  }()\n);",
+      "renamePlain": "console.log(\n  void 0,\n  3,\n  function () {\n    var n = n = 2;\n    return n;\n  }(),\n  function () {\n    let n = [];\n    for (var t = 0; t < 3; t++) {\n      var u = u;\n      n.push(u), u = t;\n    }\n    return n;\n  }()\n);"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 81,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true,
+      "mode": "beautify"
+    },
+    "label": "beautify",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(\n  void 0,\n  3,\n  function () {\n    var e = e = 2;\n    return e;\n  }(),\n  function () {\n    let n = [];\n    for (var u = 0; u < 3; u++) {\n      var t = t;\n      n.push(t), t = u;\n    }\n    return n;\n  }()\n);",
+      "next": "console.log(\n  void 0,\n  3,\n  2,\n  function () {\n    let n = [];\n    for (var u = 0; u < 3; u++) {\n      var t = t;\n      n.push(t), t = u;\n    }\n    return n;\n  }()\n);",
+      "plain": "console.log(\n  void 0,\n  3,\n  function () {\n    var e = e = 2;\n    return e;\n  }(),\n  function () {\n    let n = [];\n    for (var u = 0; u < 3; u++) {\n      var t = t;\n      n.push(t), t = u;\n    }\n    return n;\n  }()\n);",
+      "renamed": "console.log(\n  void 0,\n  3,\n  function () {\n    var n = n = 2;\n    return n;\n  }(),\n  function () {\n    let n = [];\n    for (var t = 0; t < 3; t++) {\n      var u = u;\n      n.push(u), u = t;\n    }\n    return n;\n  }()\n);",
+      "renamePlain": "console.log(\n  void 0,\n  3,\n  function () {\n    var n = n = 2;\n    return n;\n  }(),\n  function () {\n    let n = [];\n    for (var t = 0; t < 3; t++) {\n      var u = u;\n      n.push(u), u = t;\n    }\n    return n;\n  }()\n);"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 82,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {
+        "expression": true
+      },
+      "mangle": true
+    },
+    "label": "expression",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 83,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "expression": true
+      },
+      "mangle": true
+    },
+    "label": "expression",
+    "unchanged": false,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 86,
+    "name": "shared",
+    "file": "shared.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "shared-read-return",
+    "unchanged": true,
+    "shared": "read-return",
+    "requiresStable": false,
+    "sourceHash": "f0f7df9f8705721e4a75506ec9bd237af3734815e2169af2380ca40750b67524",
+    "control": {
+      "first": "function sample(){var value=value=2;return 2}console.log(sample());",
+      "next": "function sample(){return 2}console.log(sample());",
+      "plain": "function sample(){var value=value=2;return 2}console.log(sample());",
+      "renamed": "function sample(){var value=value=2;return 2}console.log(sample());",
+      "renamePlain": "function sample(){var value=value=2;return 2}console.log(sample());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 87,
+    "name": "shared",
+    "file": "shared.mjs",
+    "sourceType": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "shared-read-return",
+    "unchanged": true,
+    "shared": "read-return",
+    "requiresStable": false,
+    "sourceHash": "f0f7df9f8705721e4a75506ec9bd237af3734815e2169af2380ca40750b67524",
+    "control": {
+      "first": "console.log(function(){var value=value=2;return 2}());",
+      "next": "console.log(2);",
+      "plain": "console.log(function(){var value=value=2;return 2}());",
+      "renamed": "console.log(function(){var value=value=2;return 2}());",
+      "renamePlain": "console.log(function(){var value=value=2;return 2}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 88,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "commonjs",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "commonjs",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 89,
+    "name": "target",
+    "file": "target.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "event-handler",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "label": "event-handler",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "b3b0992b770b4458db2a07430e7a03631900b27972ccb8289fa6abb33b6c092e",
+    "control": {
+      "first": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}())",
+      "next": "console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}())",
+      "plain": "console.log(void 0,3,function(){var e=e=2;return e}(),function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}())",
+      "renamed": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}())",
+      "renamePlain": "console.log(void 0,3,function(){var n=n=2;return n}(),function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}())"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 90,
+    "name": "with",
+    "file": "with.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "with-script",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "c893b7ff836c7ffaa8f8ae5e417a001fa78c5a44f558e6163e41cd7438033482",
+    "control": {
+      "first": "with({value:99})console.log(function(){var value=value=2;return value}());",
+      "next": "with({value:99})console.log(2);",
+      "plain": "with({value:99})console.log(function(){var value=value=2;return value}());",
+      "renamed": "with({value:99})console.log(function(){var value=value=2;return value}());",
+      "renamePlain": "with({value:99})console.log(function(){var value=value=2;return value}());"
+    },
+    "alphaName": false
+  },
+  {
+    "id": 91,
+    "name": "with",
+    "file": "with.mjs",
+    "sourceType": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "label": "with-script",
+    "unchanged": true,
+    "shared": null,
+    "requiresStable": false,
+    "sourceHash": "c893b7ff836c7ffaa8f8ae5e417a001fa78c5a44f558e6163e41cd7438033482",
+    "control": {
+      "first": "with({value:99})console.log(function(){var value=value=2;return value}());",
+      "next": "with({value:99})console.log(2);",
+      "plain": "with({value:99})console.log(function(){var value=value=2;return value}());",
+      "renamed": "with({value:99})console.log(function(){var value=value=2;return value}());",
+      "renamePlain": "with({value:99})console.log(function(){var value=value=2;return value}());"
+    },
+    "alphaName": false
+  }
+]

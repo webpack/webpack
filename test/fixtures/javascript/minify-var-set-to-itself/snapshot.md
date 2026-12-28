@@ -176,3 +176,15 @@ console.log(void 0,3,function(){var value=value=2;return value}(),function(){let
 })();
 
 ```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: code
+
+```
+console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: check
+
+```
+{"profiles":90,"actualScript":45,"actualModule":43,"actualCommonJS":1,"actualEventHandler":1,"maps":450,"sharedIR":2,"engineProfiles":4,"alphaNameCases":1,"recovered":true}
+```
