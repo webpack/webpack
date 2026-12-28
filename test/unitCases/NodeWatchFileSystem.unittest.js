@@ -228,6 +228,57 @@ describe("NodeWatchFileSystem", () => {
 		expect([...watcher.fileWatchers.keys()]).toEqual([file]);
 	});
 
+	it.each(["change", "replace", "paused"])(
+		"purges a watched file correctly after %s",
+		(scenario) => {
+			/** @type {Parameters<import("../../lib/fs/fs").Purge>[]} */
+			const purges = [];
+			const wfs = new NodeWatchFileSystem(
+				/** @type {import("../../lib/fs/fs").InputFileSystem} */ ({
+					purge: (items, options) => {
+						purges.push([items, options]);
+					}
+				})
+			);
+			const handle = wfs.watch(
+				[file],
+				[],
+				[],
+				Date.now(),
+				{},
+				() => {},
+				() => {}
+			);
+			watchers.push(handle);
+			const watcher = /** @type {InstanceType<typeof import("watchpack")>} */ (
+				wfs.watcher
+			);
+			watcher.emit("change", file, 0, "change", "change");
+			if (scenario === "replace") {
+				watcher.emit("remove", file, "rename");
+				watcher.emit("change", file, 0, "rename", "add");
+				// An edit after the replacement must not undo the prefix purge.
+				watcher.emit("change", file, 0, "change", "change");
+			}
+			if (scenario === "paused") {
+				handle.pause();
+				watcher.aggregatedChanges.add(file);
+				if (!handle.getInfo) throw new Error("Missing getInfo");
+				handle.getInfo();
+			} else {
+				watcher.emit("aggregated", new Set([file]), new Set());
+			}
+			expect(purges).toEqual([
+				[
+					file,
+					scenario === "change"
+						? { exact: true, readdirPrefix: true }
+						: undefined
+				]
+			]);
+		}
+	);
+
 	it("leaves an unsupported ignored option to watchpack", () => {
 		expect(() =>
 			watch({
