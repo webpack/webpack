@@ -358,6 +358,43 @@ const loadMarkdownReference = async () => {
 		if ("content" in node) normalizeTree(node.content);
 	};
 	/**
+	 * @param {MdastNode} node a tree
+	 * @returns {string[]} the target of every link in it
+	 */
+	const linkUrls = (node) => {
+		/** @type {string[]} */
+		const urls = [];
+		if (node.type === "link" && node.url !== undefined) urls.push(node.url);
+		if ("children" in node && node.children !== undefined) {
+			for (const child of node.children) urls.push(...linkUrls(child));
+		}
+		return urls;
+	};
+	/**
+	 * @param {string} source Markdown
+	 * @param {string[]} urls link targets without mdast's second pass
+	 * @param {string[]} linked link targets with it
+	 * @returns {boolean} whether it adds only emails the source spells after a `[`
+	 */
+	const addsBracketEmailsOnly = (source, urls, linked) => {
+		const known = [...urls];
+		const afterBracket = source.slice(source.indexOf("[") + 1);
+		return (
+			source.includes("[") &&
+			linked.every((url) => {
+				const index = known.indexOf(url);
+				if (index !== -1) {
+					known.splice(index, 1);
+					return true;
+				}
+				return (
+					url.startsWith("mailto:") &&
+					afterBracket.includes(url.slice("mailto:".length))
+				);
+			})
+		);
+	};
+	/**
 	 * @param {string} source Markdown
 	 * @param {MarkdownParseOptions} options fixture options
 	 * @returns {boolean} whether it holds no syntax commonmark.js lacks
@@ -404,12 +441,12 @@ const loadMarkdownReference = async () => {
 			if (options.dialect !== "gfm") return false;
 			// micromark keeps a continuation line's indent in a code span (#266), and
 			// an email after an open `[` as text, which cmark-gfm links.
-			return [false, true].some(
-				(linksText) =>
-					mdastFirstDiff(
-						actual,
-						withoutCodeIndent(parse(source, options, linksText), source)
-					) === null
+			const tree = parse(source, options);
+			const linked = parse(source, options, true);
+			return (
+				mdastFirstDiff(actual, withoutCodeIndent(tree, source)) === null ||
+				(addsBracketEmailsOnly(source, linkUrls(tree), linkUrls(linked)) &&
+					mdastFirstDiff(actual, withoutCodeIndent(linked, source)) === null)
 			);
 		},
 		/**

@@ -98,6 +98,23 @@ describe("Markdown editor ownership", () => {
 		tree.release();
 	});
 
+	it("spells out a tab a plugin leaves opening the line before a link", () => {
+		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+			const { code } = new SourceProcessor()
+				.use({
+					[NodeType.Text]: (path) => {
+						if (path.within(NodeType.Paragraph) && path.value() === "x ") {
+							path.setValue("\t");
+						}
+					}
+				})
+				.process(fixture("markdown", "editor-text-before-a-link").trimEnd(), {
+					mode
+				});
+			expect(code.trimEnd()).toBe("&#9;<https://example.com>");
+		}
+	});
+
 	it("rejects changing a node the printer already consumed", () => {
 		let first = 0;
 		const result = new SourceProcessor()

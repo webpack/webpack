@@ -475,7 +475,8 @@ const withoutBlockLayout = (rule) => {
 		let end = start;
 		let depth = 0;
 		do {
-			if (rule[end] === "{") depth++;
+			if (rule[end] === "\\") end++;
+			else if (rule[end] === "{") depth++;
 			else if (rule[end] === "}") depth--;
 			end++;
 		} while (depth > 0 && end < rule.length);
@@ -483,9 +484,12 @@ const withoutBlockLayout = (rule) => {
 			rule.slice(from, start) +
 			rule
 				.slice(start, end)
-				.replace(/\s+/g, " ")
-				.replace(/ ?([{}:;]) ?/g, "$1")
-				.replace(/;\}/g, "}");
+				// An escape stays, as does the space after it, which ends a name.
+				.replace(/\\[^]|[\t\n\f\r ]+/g, (part) =>
+					part[0] === "\\" ? part : " "
+				)
+				.replace(/(\\[^])| ?([{}:;]) ?/g, "$1$2")
+				.replace(/(\\[^])|;(?=\})/g, "$1");
 		from = end;
 	}
 	return out + rule.slice(from);
