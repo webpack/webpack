@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix CSS, HTML and Markdown output for invalid nesting, malformed input and templated tags.
+Fix CSS, HTML, Markdown and JavaScript output for invalid nesting, malformed input and templated tags.
