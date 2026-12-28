@@ -1,0 +1,1374 @@
+[
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamePlain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamePlain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamePlain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamePlain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamePlain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamePlain": "var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var n=2;if(n++===n)var o=1;console.log(1,n,o);function r(n){if(--n===1)return\"one\";return\"other\"}console.log(r(2),r(5));",
+			"renamePlain": "var n=2;if(n++===n)var o=1;console.log(1,n,o);function r(n){if(--n===1)return\"one\";return\"other\"}console.log(r(2),r(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){if(--n===1)return\"one\";return\"other\"}console.log(c(2),c(5));",
+			"next": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){return--n===1?\"one\":\"other\"}console.log(c(2),c(5));",
+			"plain": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){if(--n===1)return\"one\";return\"other\"}console.log(c(2),c(5));",
+			"renamed": "var o=2;if(o++===o)var n=1;console.log(1,o,n);function r(o){if(--o===1)return\"one\";return\"other\"}console.log(r(2),r(5));",
+			"renamePlain": "var o=2;if(o++===o)var n=1;console.log(1,o,n);function r(o){if(--o===1)return\"one\";return\"other\"}console.log(r(2),r(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var n=2;if(n++===n)var o=1;console.log(1,n,o);function r(n){if(--n===1)return\"one\";return\"other\"}console.log(r(2),r(5));",
+			"renamePlain": "var n=2;if(n++===n)var o=1;console.log(1,n,o);function r(n){if(--n===1)return\"one\";return\"other\"}console.log(r(2),r(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){if(--n===1)return\"one\";return\"other\"}console.log(c(2),c(5));",
+			"next": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){return--n===1?\"one\":\"other\"}console.log(c(2),c(5));",
+			"plain": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){if(--n===1)return\"one\";return\"other\"}console.log(c(2),c(5));",
+			"renamed": "var o=2;if(o++===o)var n=1;console.log(1,o,n);function r(o){if(--o===1)return\"one\";return\"other\"}console.log(r(2),r(5));",
+			"renamePlain": "var o=2;if(o++===o)var n=1;console.log(1,o,n);function r(o){if(--o===1)return\"one\";return\"other\"}console.log(r(2),r(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"next": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){return--n===1?\"one\":\"other\"}console.log(down(2),down(5));",
+			"plain": "var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return\"one\";return\"other\"}console.log(down(2),down(5));",
+			"renamed": "var n=2;if(n++===n)var o=1;console.log(1,n,o);function r(n){if(--n===1)return\"one\";return\"other\"}console.log(r(2),r(5));",
+			"renamePlain": "var n=2;if(n++===n)var o=1;console.log(1,n,o);function r(n){if(--n===1)return\"one\";return\"other\"}console.log(r(2),r(5));"
+		}
+	},
+	{
+		"name": "original",
+		"file": "index.js",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){if(--n===1)return\"one\";return\"other\"}console.log(c(2),c(5));",
+			"next": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){return--n===1?\"one\":\"other\"}console.log(c(2),c(5));",
+			"plain": "var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){if(--n===1)return\"one\";return\"other\"}console.log(c(2),c(5));",
+			"renamed": "var o=2;if(o++===o)var n=1;console.log(1,o,n);function r(o){if(--o===1)return\"one\";return\"other\"}console.log(r(2),r(5));",
+			"renamePlain": "var o=2;if(o++===o)var n=1;console.log(1,o,n);function r(o){if(--o===1)return\"one\";return\"other\"}console.log(r(2),r(5));"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function choose(o){if(--o===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"renamePlain": "function choose(o){if(--o===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(o){if(--o===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(o){return--o===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(o){if(--o===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function choose(o){if(--o===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"renamePlain": "function choose(o){if(--o===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "positive",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "prefix",
+		"file": "prefix.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function prefix(value){if(--value===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(value){switch(--value){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"next": "function prefix(value){return--value===1?(console.log(\"case\"),\"hit\"):\"miss\"}function fallback(value){switch(--value){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"plain": "function prefix(value){if(--value===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(value){switch(--value){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"renamed": "function prefix(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"renamePlain": "function prefix(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));"
+		}
+	},
+	{
+		"name": "prefix",
+		"file": "prefix.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function prefix(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"next": "function prefix(e){return--e===1?(console.log(\"case\"),\"hit\"):\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"plain": "function prefix(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"renamed": "function prefix(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"renamePlain": "function prefix(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));"
+		}
+	},
+	{
+		"name": "prefix",
+		"file": "prefix.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function prefix(value){if(--value===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(value){switch(--value){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"next": "function prefix(value){return--value===1?(console.log(\"case\"),\"hit\"):\"miss\"}function fallback(value){switch(--value){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"plain": "function prefix(value){if(--value===1)return console.log(\"case\"),\"hit\";return\"miss\"}function fallback(value){switch(--value){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(prefix(2),prefix(5),fallback(2),fallback(5));",
+			"renamed": "function e(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));",
+			"renamePlain": "function e(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));"
+		}
+	},
+	{
+		"name": "prefix",
+		"file": "prefix.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function e(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));",
+			"next": "function e(e){return--e===1?(console.log(\"case\"),\"hit\"):\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));",
+			"plain": "function e(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));",
+			"renamed": "function e(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));",
+			"renamePlain": "function e(e){if(--e===1)return console.log(\"case\"),\"hit\";return\"miss\"}function l(e){switch(--e){case 1:return\"hit\";default:console.log(\"default\")}return\"miss\"}console.log(e(2),e(5),l(2),l(5));"
+		}
+	},
+	{
+		"name": "values",
+		"file": "values.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function big(value){if(--value===1)return 1n;return 2n}function object(value){if(--value===1)return{hit:!0};return{hit:!1}}function regexp(value){if(--value===1)return/hit/;return/miss/}function omitted(value){if(--value!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"next": "function big(value){return--value===1?1n:2n}function object(value){return--value===1?{hit:!0}:{hit:!1}}function regexp(value){return--value===1?/hit/:/miss/}function omitted(value){if(--value!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"plain": "function big(value){if(--value===1)return 1n;return 2n}function object(value){if(--value===1)return{hit:!0};return{hit:!1}}function regexp(value){if(--value===1)return/hit/;return/miss/}function omitted(value){if(--value!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"renamed": "function big(e){if(--e===1)return 1n;return 2n}function object(e){if(--e===1)return{hit:!0};return{hit:!1}}function regexp(e){if(--e===1)return/hit/;return/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"renamePlain": "function big(e){if(--e===1)return 1n;return 2n}function object(e){if(--e===1)return{hit:!0};return{hit:!1}}function regexp(e){if(--e===1)return/hit/;return/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));"
+		}
+	},
+	{
+		"name": "values",
+		"file": "values.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function big(e){if(--e===1)return 1n;return 2n}function object(e){if(--e===1)return{hit:!0};return{hit:!1}}function regexp(e){if(--e===1)return/hit/;return/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"next": "function big(e){return--e===1?1n:2n}function object(e){return--e===1?{hit:!0}:{hit:!1}}function regexp(e){return--e===1?/hit/:/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"plain": "function big(e){if(--e===1)return 1n;return 2n}function object(e){if(--e===1)return{hit:!0};return{hit:!1}}function regexp(e){if(--e===1)return/hit/;return/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"renamed": "function big(e){if(--e===1)return 1n;return 2n}function object(e){if(--e===1)return{hit:!0};return{hit:!1}}function regexp(e){if(--e===1)return/hit/;return/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"renamePlain": "function big(e){if(--e===1)return 1n;return 2n}function object(e){if(--e===1)return{hit:!0};return{hit:!1}}function regexp(e){if(--e===1)return/hit/;return/miss/}function omitted(e){if(--e!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));"
+		}
+	},
+	{
+		"name": "values",
+		"file": "values.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function big(value){if(--value===1)return 1n;return 2n}function object(value){if(--value===1)return{hit:!0};return{hit:!1}}function regexp(value){if(--value===1)return/hit/;return/miss/}function omitted(value){if(--value!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"next": "function big(value){return--value===1?1n:2n}function object(value){return--value===1?{hit:!0}:{hit:!1}}function regexp(value){return--value===1?/hit/:/miss/}function omitted(value){if(--value!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"plain": "function big(value){if(--value===1)return 1n;return 2n}function object(value){if(--value===1)return{hit:!0};return{hit:!1}}function regexp(value){if(--value===1)return/hit/;return/miss/}function omitted(value){if(--value!==1)return\"miss\"}console.log(big(2),big(5),object(2),object(5),regexp(2),regexp(5),omitted(2),omitted(5));",
+			"renamed": "function e(e){if(--e===1)return 1n;return 2n}function t(e){if(--e===1)return{hit:!0};return{hit:!1}}function i(e){if(--e===1)return/hit/;return/miss/}function u(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),t(2),t(5),i(2),i(5),u(2),u(5));",
+			"renamePlain": "function e(e){if(--e===1)return 1n;return 2n}function t(e){if(--e===1)return{hit:!0};return{hit:!1}}function i(e){if(--e===1)return/hit/;return/miss/}function u(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),t(2),t(5),i(2),i(5),u(2),u(5));"
+		}
+	},
+	{
+		"name": "values",
+		"file": "values.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function e(e){if(--e===1)return 1n;return 2n}function t(e){if(--e===1)return{hit:!0};return{hit:!1}}function u(e){if(--e===1)return/hit/;return/miss/}function r(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),t(2),t(5),u(2),u(5),r(2),r(5));",
+			"next": "function e(e){return--e===1?1n:2n}function t(e){return--e===1?{hit:!0}:{hit:!1}}function u(e){return--e===1?/hit/:/miss/}function r(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),t(2),t(5),u(2),u(5),r(2),r(5));",
+			"plain": "function e(e){if(--e===1)return 1n;return 2n}function t(e){if(--e===1)return{hit:!0};return{hit:!1}}function u(e){if(--e===1)return/hit/;return/miss/}function r(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),t(2),t(5),u(2),u(5),r(2),r(5));",
+			"renamed": "function e(e){if(--e===1)return 1n;return 2n}function n(e){if(--e===1)return{hit:!0};return{hit:!1}}function r(e){if(--e===1)return/hit/;return/miss/}function t(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),n(2),n(5),r(2),r(5),t(2),t(5));",
+			"renamePlain": "function e(e){if(--e===1)return 1n;return 2n}function n(e){if(--e===1)return{hit:!0};return{hit:!1}}function r(e){if(--e===1)return/hit/;return/miss/}function t(e){if(--e!==1)return\"miss\"}console.log(e(2),e(5),n(2),n(5),r(2),r(5),t(2),t(5));"
+		}
+	},
+	{
+		"name": "lexical",
+		"file": "lexical.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function lexical(value){switch(--value){case 1:let word=\"hit\";return word}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"next": "function lexical(value){switch(--value){case 1:let word=\"hit\";return word}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"plain": "function lexical(value){switch(--value){case 1:let word=\"hit\";return word}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"renamed": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"renamePlain": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));"
+		}
+	},
+	{
+		"name": "lexical",
+		"file": "lexical.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"next": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"plain": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"renamed": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"renamePlain": "function lexical(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(lexical(2),lexical(5));"
+		}
+	},
+	{
+		"name": "lexical",
+		"file": "lexical.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function lexical(value){switch(--value){case 1:let word=\"hit\";return word}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"next": "function lexical(value){switch(--value){case 1:let word=\"hit\";return word}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"plain": "function lexical(value){switch(--value){case 1:let word=\"hit\";return word}return\"miss\"}console.log(lexical(2),lexical(5));",
+			"renamed": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));",
+			"renamePlain": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));"
+		}
+	},
+	{
+		"name": "lexical",
+		"file": "lexical.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));",
+			"next": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));",
+			"plain": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));",
+			"renamed": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));",
+			"renamePlain": "function l(l){switch(--l){case 1:let l=\"hit\";return l}return\"miss\"}console.log(l(2),l(5));"
+		}
+	},
+	{
+		"name": "adjacency",
+		"file": "adjacency.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"next": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"plain": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamed": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamePlain": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));"
+		}
+	},
+	{
+		"name": "adjacency",
+		"file": "adjacency.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"next": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"plain": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamed": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamePlain": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));"
+		}
+	},
+	{
+		"name": "adjacency",
+		"file": "adjacency.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"next": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"plain": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamed": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"renamePlain": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));"
+		}
+	},
+	{
+		"name": "adjacency",
+		"file": "adjacency.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"next": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"plain": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"renamed": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"renamePlain": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));"
+		}
+	},
+	{
+		"name": "dynamic",
+		"file": "dynamic.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(value){if(--value===1)return()=>value;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"next": "function observed(value){var saved=arguments;return--value===1?eval(\"saved[0]\"):\"miss\"}function captured(value){return--value===1?()=>value:()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"plain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(value){if(--value===1)return()=>value;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamed": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamePlain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());"
+		}
+	},
+	{
+		"name": "dynamic",
+		"file": "dynamic.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"next": "function observed(value){var saved=arguments;return--value===1?eval(\"saved[0]\"):\"miss\"}function captured(e){return--e===1?()=>e:()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"plain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamed": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamePlain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());"
+		}
+	},
+	{
+		"name": "dynamic",
+		"file": "dynamic.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(value){if(--value===1)return()=>value;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"next": "function observed(value){var saved=arguments;return--value===1?eval(\"saved[0]\"):\"miss\"}function captured(value){return--value===1?()=>value:()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"plain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(value){if(--value===1)return()=>value;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamed": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamePlain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());"
+		}
+	},
+	{
+		"name": "dynamic",
+		"file": "dynamic.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"next": "function observed(value){var saved=arguments;return--value===1?eval(\"saved[0]\"):\"miss\"}function captured(e){return--e===1?()=>e:()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"plain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamed": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());",
+			"renamePlain": "function observed(value){var saved=arguments;if(--value===1)return eval(\"saved[0]\");return\"miss\"}function captured(e){if(--e===1)return()=>e;return()=>\"miss\"}console.log(observed(2),observed(5),captured(2)(),captured(5)());"
+		}
+	},
+	{
+		"name": "getter",
+		"file": "getter.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){if(source.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"next": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){return source.next===1?\"hit\":\"miss\"}console.log(choose(value),choose(value));",
+			"plain": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){if(source.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"renamed": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(o){if(o.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"renamePlain": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(o){if(o.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));"
+		}
+	},
+	{
+		"name": "getter",
+		"file": "getter.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"next": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(e){return e.next===1?\"hit\":\"miss\"}console.log(choose(value),choose(value));",
+			"plain": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"renamed": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"renamePlain": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));"
+		}
+	},
+	{
+		"name": "getter",
+		"file": "getter.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){if(source.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"next": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){return source.next===1?\"hit\":\"miss\"}console.log(choose(value),choose(value));",
+			"plain": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){if(source.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
+			"renamed": "var o=0,e={get next(){return console.log(\"get\",++o),o}};function n(o){if(o.next===1)return\"hit\";return\"miss\"}console.log(n(e),n(e));",
+			"renamePlain": "var o=0,e={get next(){return console.log(\"get\",++o),o}};function n(o){if(o.next===1)return\"hit\";return\"miss\"}console.log(n(e),n(e));"
+		}
+	},
+	{
+		"name": "getter",
+		"file": "getter.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function c(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(c(o),c(o));",
+			"next": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function c(e){return e.next===1?\"hit\":\"miss\"}console.log(c(o),c(o));",
+			"plain": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function c(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(c(o),c(o));",
+			"renamed": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function n(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(n(o),n(o));",
+			"renamePlain": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function n(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(n(o),n(o));"
+		}
+	},
+	{
+		"name": "quoted-eight",
+		"file": "quoted-eight.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){if(--a===1)return\"hit\";return\"miss\"})}catch(error){console.log(\"caught\",error.message)}try{handler(class{method(value){if(--value===1)return\"hit\";return\"miss\"}})}catch(error){console.log(\"class\",error.message)}}",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return--a===1?\"hit\":\"miss\"})}catch(error){console.log(\"caught\",error.message)}try{handler(class{method(value){return--value===1?\"hit\":\"miss\"}})}catch(error){console.log(\"class\",error.message)}}",
+			"plain": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){if(--a===1)return\"hit\";return\"miss\"})}catch(error){console.log(\"caught\",error.message)}try{handler(class{method(value){if(--value===1)return\"hit\";return\"miss\"}})}catch(error){console.log(\"class\",error.message)}}",
+			"renamed": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,o,s,t,n,c,a){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"renamePlain": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,o,s,t,n,c,a){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}"
+		}
+	},
+	{
+		"name": "quoted-eight",
+		"file": "quoted-eight.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,s,o,c,t,a,n){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"next": "function e(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,s,o,c,t,a,n){return--e===1?\"hit\":\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){return--e===1?\"hit\":\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"plain": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,s,o,c,t,a,n){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"renamed": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,t,s,r,n,o,c,i){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"renamePlain": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,t,s,r,n,o,c,i){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}"
+		}
+	},
+	{
+		"name": "quoted-eight",
+		"file": "quoted-eight.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){if(--a===1)return\"hit\";return\"miss\"})}catch(error){console.log(\"caught\",error.message)}try{handler(class{method(value){if(--value===1)return\"hit\";return\"miss\"}})}catch(error){console.log(\"class\",error.message)}}",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return--a===1?\"hit\":\"miss\"})}catch(error){console.log(\"caught\",error.message)}try{handler(class{method(value){return--value===1?\"hit\":\"miss\"}})}catch(error){console.log(\"class\",error.message)}}",
+			"plain": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){if(--a===1)return\"hit\";return\"miss\"})}catch(error){console.log(\"caught\",error.message)}try{handler(class{method(value){if(--value===1)return\"hit\";return\"miss\"}})}catch(error){console.log(\"class\",error.message)}}",
+			"renamed": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,o,s,t,n,c,a){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"renamePlain": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,o,s,t,n,c,a){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}"
+		}
+	},
+	{
+		"name": "quoted-eight",
+		"file": "quoted-eight.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,s,o,c,t,a,n){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"next": "function e(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,s,o,c,t,a,n){return--e===1?\"hit\":\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){return--e===1?\"hit\":\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"plain": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,r,s,o,c,t,a,n){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"renamed": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,t,s,r,n,o,c,i){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}",
+			"renamePlain": "function e(e){if(--e===1)return\"hit\";return\"miss\"}console.log(e(2),e(5));export function probe(e){try{e(function(e,t,s,r,n,o,c,i){if(--e===1)return\"hit\";return\"miss\"})}catch(e){console.log(\"caught\",e.message)}try{e(class{method(e){if(--e===1)return\"hit\";return\"miss\"}})}catch(e){console.log(\"class\",e.message)}}"
+		}
+	},
+	{
+		"name": "authored",
+		"file": "authored.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
+			"plain": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
+			"renamed": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"renamePlain": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+		}
+	},
+	{
+		"name": "authored",
+		"file": "authored.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"next": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"plain": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"renamed": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"renamePlain": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+		}
+	},
+	{
+		"name": "authored",
+		"file": "authored.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
+			"plain": "function choose(value){if(--value===1)return\"hit\";return\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
+			"renamed": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"renamePlain": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+		}
+	},
+	{
+		"name": "authored",
+		"file": "authored.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true
+		},
+		"unchanged": true,
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"next": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"plain": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"renamed": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
+			"renamePlain": "function r(r){if(--r===1)return\"hit\";return\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+		}
+	},
+	{
+		"name": "comments-all",
+		"file": "comments.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false,
+			"module": false,
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(value){switch(--value){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(value){switch(--value){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(value){switch(--value){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"renamePlain": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));"
+		}
+	},
+	{
+		"name": "comments-all",
+		"file": "comments.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true,
+			"module": false,
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"renamePlain": "function choose(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));"
+		}
+	},
+	{
+		"name": "comments-all",
+		"file": "comments.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false,
+			"module": true,
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(value){switch(--value){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(value){switch(--value){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(value){switch(--value){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "comments-all",
+		"file": "comments.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": true,
+			"format": {
+				"comments": "all"
+			}
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){switch(--o){case 1:return\"hit\"}\n/* ordinary exit owner */\nreturn\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-conditionals",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"conditionals": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-if-return",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"if_return": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-dead-code",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"deadCode": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-effects",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"sideEffects": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-reduce",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"reduce_vars": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-inline",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"inline": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "no-unused",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"unused": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": false,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "defaults-false",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"defaults": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "expression",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"expression": true
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "nonpristine",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {
+				"pristineGlobals": false
+			},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"next": "function o(o){return--o===1?\"hit\":\"miss\"}console.log(o(2),o(5));",
+			"plain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamed": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){if(--o===1)return\"hit\";return\"miss\"}console.log(o(2),o(5));"
+		}
+	},
+	{
+		"name": "beautify",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "beautify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function o(o) {\n  if (--o === 1) return \"hit\";\n  return \"miss\";\n}\nconsole.log(o(2), o(5));",
+			"next": "function o(o) {\n  return --o === 1 ? \"hit\" : \"miss\";\n}\nconsole.log(o(2), o(5));",
+			"plain": "function o(o) {\n  if (--o === 1) return \"hit\";\n  return \"miss\";\n}\nconsole.log(o(2), o(5));",
+			"renamed": "function o(o) {\n  if (--o === 1) return \"hit\";\n  return \"miss\";\n}\nconsole.log(o(2), o(5));",
+			"renamePlain": "function o(o) {\n  if (--o === 1) return \"hit\";\n  return \"miss\";\n}\nconsole.log(o(2), o(5));"
+		}
+	},
+	{
+		"name": "format",
+		"file": "positive.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": false,
+			"mangle": false,
+			"module": false
+		},
+		"unchanged": true,
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function choose(value){switch(--value){case 1:return\"hit\"}return\"miss\"}console.log(choose(2),choose(5));",
+			"next": "function choose(value){switch(--value){case 1:return\"hit\"}return\"miss\"}console.log(choose(2),choose(5));",
+			"plain": "function choose(value){switch(--value){case 1:return\"hit\"}return\"miss\"}console.log(choose(2),choose(5));",
+			"renamed": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));",
+			"renamePlain": "function o(o){switch(--o){case 1:return\"hit\"}return\"miss\"}console.log(o(2),o(5));"
+		}
+	}
+]

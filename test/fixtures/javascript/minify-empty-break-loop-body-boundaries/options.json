@@ -17,5 +17,15 @@
 		"mangle": false,
 		"ecma": 2020,
 		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": true,
+		"compress": {},
+		"mangle": true,
+		"check": {
+			"fixture": "closedFormalData"
+		}
 	}
 ]

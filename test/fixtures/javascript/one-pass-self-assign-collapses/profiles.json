@@ -1,0 +1,1422 @@
+[
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": false
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": false
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": false
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": false
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": false
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": false
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var n=e+1;return[n=t,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,n,o,r,a,l,u){console.log(config,e,t,n,o,r,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var n=e+1;return[n=t,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,n,o,r,a,l,u){console.log(config,e,t,n,o,r,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var o=e+1;return[o=n,o]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,n,o,t,r,a,l,c){console.log(config,e,n,o,t,r,a,l,c)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var o=e+1;return[o=n,o]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,n,o,t,r,a,l,c){console.log(config,e,n,o,t,r,a,l,c)})}catch(e){console.log(e.name,e.message)}console.log(config);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var n=e+1;return[n=t,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,n,o,r,a,l,u){console.log(config,e,t,n,o,r,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var n=e+1;return[n=t,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,n,o,r,a,l,u){console.log(config,e,t,n,o,r,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var o=e+1;return[o=n,o]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,n,o,t,r,a,l,c){console.log(config,e,n,o,t,r,a,l,c)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var o=e+1;return[o=n,o]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,n,o,t,r,a,l,c){console.log(config,e,n,o,t,r,a,l,c)})}catch(e){console.log(e.name,e.message)}console.log(config);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var n=e+1;return[n=t,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,n,o,r,a,l,u){console.log(config,e,t,n,o,r,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var n=e+1;return[n=t,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,n,o,r,a,l,u){console.log(config,e,t,n,o,r,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,t,r,n,o,a,l,u){console.log(config,e,t,r,n,o,a,l,u)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var o=e+1;return[o=n,o]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,n,o,t,r,a,l,c){console.log(config,e,n,o,t,r,a,l,c)})}catch(e){console.log(e.name,e.message)}console.log(config);",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var o=e+1;return[o=n,o]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));var b=3;globalThis.contextValue=1;var noncallable=0,config=+globalThis.contextValue;try{noncallable(function(e,n,o,t,r,a,l,c){console.log(config,e,n,o,t,r,a,l,c)})}catch(e){console.log(e.name,e.message)}console.log(config);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0()}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}()),globalThis.contextValue=1;var t=+globalThis.contextValue;try{0(function(e,o,r,n,i,s,c,h){console.log(t,e,o,r,n,i,s,c,h)})}catch(t){console.log(t.name,t.message)}console.log(t);",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}()),globalThis.contextValue=1;var t=+globalThis.contextValue;try{0(function(e,o,r,n,i,s,c,h){console.log(t,e,o,r,n,i,s,c,h)})}catch(t){console.log(t.name,t.message)}console.log(t);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0(function(t,r,n,o,a,l,u,c){console.log(e,t,r,n,o,a,l,u,c)})}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"next": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),4,function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0()}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"plain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0(function(t,r,n,o,a,l,u,c){console.log(e,t,r,n,o,a,l,u,c)})}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"renamed": "console.log(3/2,6,function(){var o=2;return(o=o)+o}(),function(){var o=2;return o+o}(),function(){var o=2;return[o=5,o]}()),globalThis.contextValue=1;var o=+globalThis.contextValue;try{0(function(t,e,n,l,r,c,a,u){console.log(o,t,e,n,l,r,c,a,u)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+			"renamePlain": "console.log(3/2,6,function(){var o=2;return(o=o)+o}(),function(){var o=2;return o+o}(),function(){var o=2;return[o=5,o]}()),globalThis.contextValue=1;var o=+globalThis.contextValue;try{0(function(t,e,n,l,r,c,a,u){console.log(o,t,e,n,l,r,c,a,u)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0()}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}()),globalThis.contextValue=1;var t=+globalThis.contextValue;try{0(function(e,o,r,n,i,s,c,h){console.log(t,e,o,r,n,i,s,c,h)})}catch(t){console.log(t.name,t.message)}console.log(t);",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}()),globalThis.contextValue=1;var t=+globalThis.contextValue;try{0(function(e,o,r,n,i,s,c,h){console.log(t,e,o,r,n,i,s,c,h)})}catch(t){console.log(t.name,t.message)}console.log(t);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0(function(t,r,n,o,a,l,u,c){console.log(e,t,r,n,o,a,l,u,c)})}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"next": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),4,function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0()}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"plain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0(function(t,r,n,o,a,l,u,c){console.log(e,t,r,n,o,a,l,u,c)})}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"renamed": "console.log(3/2,6,function(){var o=2;return(o=o)+o}(),function(){var o=2;return o+o}(),function(){var o=2;return[o=5,o]}()),globalThis.contextValue=1;var o=+globalThis.contextValue;try{0(function(t,e,n,l,r,c,a,u){console.log(o,t,e,n,l,r,c,a,u)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+			"renamePlain": "console.log(3/2,6,function(){var o=2;return(o=o)+o}(),function(){var o=2;return o+o}(),function(){var o=2;return[o=5,o]}()),globalThis.contextValue=1;var o=+globalThis.contextValue;try{0(function(t,e,n,l,r,c,a,u){console.log(o,t,e,n,l,r,c,a,u)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0()}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}()),globalThis.contextValue=1;var config=+globalThis.contextValue;try{0(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}()),globalThis.contextValue=1;var t=+globalThis.contextValue;try{0(function(e,o,r,n,i,s,c,h){console.log(t,e,o,r,n,i,s,c,h)})}catch(t){console.log(t.name,t.message)}console.log(t);",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}()),globalThis.contextValue=1;var t=+globalThis.contextValue;try{0(function(e,o,r,n,i,s,c,h){console.log(t,e,o,r,n,i,s,c,h)})}catch(t){console.log(t.name,t.message)}console.log(t);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "quoted-sibling",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "default",
+		"file": "quoted-sibling.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0(function(t,r,n,o,a,l,u,c){console.log(e,t,r,n,o,a,l,u,c)})}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"next": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),4,function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0()}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"plain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}()),globalThis.contextValue=1;var e=+globalThis.contextValue;try{0(function(t,r,n,o,a,l,u,c){console.log(e,t,r,n,o,a,l,u,c)})}catch(e){console.log(e.name,e.message)}console.log(e);",
+			"renamed": "console.log(3/2,6,function(){var o=2;return(o=o)+o}(),function(){var o=2;return o+o}(),function(){var o=2;return[o=5,o]}()),globalThis.contextValue=1;var o=+globalThis.contextValue;try{0(function(t,e,n,l,r,c,a,u){console.log(o,t,e,n,l,r,c,a,u)})}catch(o){console.log(o.name,o.message)}console.log(o);",
+			"renamePlain": "console.log(3/2,6,function(){var o=2;return(o=o)+o}(),function(){var o=2;return o+o}(),function(){var o=2;return[o=5,o]}()),globalThis.contextValue=1;var o=+globalThis.contextValue;try{0(function(t,e,n,l,r,c,a,u){console.log(o,t,e,n,l,r,c,a,u)})}catch(o){console.log(o.name,o.message)}console.log(o);"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": false,
+			"mangle": false
+		},
+		"label": "false",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){var share=3/count;return share=share}function declared(value){var tripled=value*3;var copy=tripled=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){var share=3/count;return share=share}function declared(value){var tripled=value*3;var copy=tripled=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){var share=3/count;return share=share}function declared(value){var tripled=value*3;var copy=tripled=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){var r=3/e;return r=r}function declared(e){var r=e*3;var t=r=r;return t}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+=r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){var r=3/e;return r=r}function declared(e){var r=e*3;var t=r=r;return t}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+=r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"inline": false
+			},
+			"mangle": false
+		},
+		"label": "{\"inline\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"side_effects": false
+			},
+			"mangle": false
+		},
+		"label": "{\"side_effects\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"unused": false
+			},
+			"mangle": false
+		},
+		"label": "{\"unused\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){var share=3/count;return share}function declared(value){var tripled=value*3,copy=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){var share=3/count;return share}function declared(value){var tripled=value*3,copy=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){var share=3/count;return share}function declared(value){var tripled=value*3,copy=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){var t=3/e;return t}function declared(e){var t=e*3,u=t;return u}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+=t}function other(e,t){var u=e+1;return[u=t,u]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){var t=3/e;return t}function declared(e){var t=e*3,u=t;return u}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+=t}function other(e,t){var u=e+1;return[u=t,u]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"evaluate": false
+			},
+			"mangle": false
+		},
+		"label": "{\"evaluate\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"reduce_vars": false
+			},
+			"mangle": false
+		},
+		"label": "{\"reduce_vars\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"collapse_vars": false
+			},
+			"mangle": false
+		},
+		"label": "{\"collapse_vars\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": true,
+			"compress": {
+				"defaults": false
+			},
+			"mangle": false
+		},
+		"label": "{\"defaults\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": false,
+			"mangle": false
+		},
+		"label": "false",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){var share=3/count;return share=share}function declared(value){var tripled=value*3;var copy=tripled=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){var share=3/count;return share=share}function declared(value){var tripled=value*3;var copy=tripled=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){var share=3/count;return share=share}function declared(value){var tripled=value*3;var copy=tripled=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function e(e){var r=3/e;return r=r}function r(e){var r=e*3;var t=r=r;return t}function t(e){var r=e+1;return(r=r)+r}function u(e){var r=e+1;return r+=r}function n(e,r){var t=e+1;return[t=r,t]}console.log(e(2),r(2),t(1),u(1),n(1,5));",
+			"renamePlain": "function e(e){var r=3/e;return r=r}function r(e){var r=e*3;var t=r=r;return t}function t(e){var r=e+1;return(r=r)+r}function u(e){var r=e+1;return r+=r}function n(e,r){var t=e+1;return[t=r,t]}console.log(e(2),r(2),t(1),u(1),n(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"inline": false
+			},
+			"mangle": false
+		},
+		"label": "{\"inline\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function e(e){return 3/e}function u(e){return e*3}function n(e){var u=e+1;return(u=u)+u}function t(e){var u=e+1;return u+u}function a(e,u){var n=e+1;return[n=u,n]}console.log(e(2),u(2),n(1),t(1),a(1,5));",
+			"renamePlain": "function e(e){return 3/e}function u(e){return e*3}function n(e){var u=e+1;return(u=u)+u}function t(e){var u=e+1;return u+u}function a(e,u){var n=e+1;return[n=u,n]}console.log(e(2),u(2),n(1),t(1),a(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"side_effects": false
+			},
+			"mangle": false
+		},
+		"label": "{\"side_effects\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"unused": false
+			},
+			"mangle": false
+		},
+		"label": "{\"unused\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "function divide(count){var share=3/count;return share}function declared(value){var tripled=value*3,copy=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){var share=3/count;return share}function declared(value){var tripled=value*3,copy=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){var share=3/count;return share}function declared(value){var tripled=value*3,copy=tripled;return copy}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+=sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function e(e){var t=3/e;return t}function t(e){var t=e*3,u=t;return u}function u(e){var t=e+1;return(t=t)+t}function n(e){var t=e+1;return t+=t}function r(e,t){var u=e+1;return[u=t,u]}console.log(e(2),t(2),u(1),n(1),r(1,5));",
+			"renamePlain": "function e(e){var t=3/e;return t}function t(e){var t=e*3,u=t;return u}function u(e){var t=e+1;return(t=t)+t}function n(e){var t=e+1;return t+=t}function r(e,t){var u=e+1;return[u=t,u]}console.log(e(2),t(2),u(1),n(1),r(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"evaluate": false
+			},
+			"mangle": false
+		},
+		"label": "{\"evaluate\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"reduce_vars": false
+			},
+			"mangle": false
+		},
+		"label": "{\"reduce_vars\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"collapse_vars": false
+			},
+			"mangle": false
+		},
+		"label": "{\"collapse_vars\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "self-assign",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": true,
+			"compress": {
+				"defaults": false
+			},
+			"mangle": false
+		},
+		"label": "{\"defaults\":false}",
+		"file": "index.js",
+		"sourceEquivalent": true,
+		"control": {
+			"first": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.log(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "callbackArgument",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "callbackArgument.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),function(e,t,r,n,u,i,a,o){return e+t+r+n+u+i+a+o});",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),function(e,t,r,n,u,i,a,o){return e+t+r+n+u+i+a+o});",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var t=e+1;return(t=t)+t}function compound(e){var t=e+1;return t+t}function other(e,t){var r=e+1;return[r=t,r]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),function(e,t,r,n,u,i,a,o){return e+t+r+n+u+i+a+o});",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var t=e+1;return[t=n,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),function(e,n,t,r,o,u,i,a){return e+n+t+r+o+u+i+a});",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var n=e+1;return(n=n)+n}function compound(e){var n=e+1;return n+n}function other(e,n){var t=e+1;return[t=n,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),function(e,n,t,r,o,u,i,a){return e+n+t+r+o+u+i+a});"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "callbackArgument",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "callbackArgument.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}(),function(e,t,r,n,u,i,a,o){return e+t+r+n+u+i+a+o});",
+			"next": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),4,function(){var r=2;return[r=5,r]}(),function(e,t,r,n,u,i,a,o){return e+t+r+n+u+i+a+o});",
+			"plain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var r=2;return[r=5,r]}(),function(e,t,r,n,u,i,a,o){return e+t+r+n+u+i+a+o});",
+			"renamed": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}(),function(t,r,n,u,o,e,i,a){return t+r+n+u+o+e+i+a});",
+			"renamePlain": "console.log(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}(),function(t,r,n,u,o,e,i,a){return t+r+n+u+o+e+i+a});"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "classArgument",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "classArgument.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),class{});",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),class{});",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),class{});",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),class{});",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5),class{});"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "classArgument",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "classArgument.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}(),class{});",
+			"next": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}(),class{});",
+			"plain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}(),class{});",
+			"renamed": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}(),class{});",
+			"renamePlain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}(),class{});"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "unknownBefore",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "unknownBefore.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}bad(),console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}bad(),console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}bad(),console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}bad(),console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}bad(),console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "unknownBefore",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "unknownBefore.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "bad(),console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "bad(),console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "bad(),console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "bad(),console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "bad(),console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "unknownAfter",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "unknownAfter.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5)),bad();",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5)),bad();",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5)),bad();",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5)),bad();",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5)),bad();"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "unknownAfter",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "unknownAfter.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}()),bad();",
+			"next": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}()),bad();",
+			"plain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}()),bad();",
+			"renamed": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}()),bad();",
+			"renamePlain": "console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}()),bad();"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "optionalSink",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "optionalSink.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console?.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console?.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console?.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console?.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console?.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "optionalSink",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "optionalSink.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console?.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console?.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console?.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console?.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console?.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "receiverSink",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "receiverSink.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log.call(console,divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log.call(console,divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log.call(console,divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log.call(console,divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.log.call(console,divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "receiverSink",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negative",
+		"file": "receiverSink.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "console.log.call(console,3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.log.call(console,3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.log.call(console,3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.log.call(console,3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.log.call(console,3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "retainedComment",
+		"sourceType": "script",
+		"options": {
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true,
+			"format": {
+				"comments": "all"
+			}
+		},
+		"label": "negative",
+		"file": "retainedComment.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction divide(e){return 3/e}function declared(e){return e*3}\n// One read again, or set to something else, keeps the name.\nfunction again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;/*! @license keep compound */return r+=r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction divide(e){return 3/e}function declared(e){return e*3}\n// One read again, or set to something else, keeps the name.\nfunction again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;/*! @license keep compound */return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction divide(e){return 3/e}function declared(e){return e*3}\n// One read again, or set to something else, keeps the name.\nfunction again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;/*! @license keep compound */return r+=r}function other(e,r){var t=e+1;return[t=r,t]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction divide(r){return 3/r}function declared(r){return r*3}\n// One read again, or set to something else, keeps the name.\nfunction again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;/*! @license keep compound */return e+=e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction divide(r){return 3/r}function declared(r){return r*3}\n// One read again, or set to something else, keeps the name.\nfunction again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;/*! @license keep compound */return e+=e}function other(r,e){var n=r+1;return[n=e,n]}console.log(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "retainedComment",
+		"sourceType": "module",
+		"options": {
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true,
+			"format": {
+				"comments": "all"
+			}
+		},
+		"label": "negative",
+		"file": "retainedComment.mjs",
+		"sourceEquivalent": false,
+		"control": {
+			"first": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction e(){return 3/2}\n// One read again, or set to something else, keeps the name.\nfunction r(){var r=2;return(r=r)+r}console.log(e(),6,r(),function(){var r=2;/*! @license keep compound */return r+=r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction e(){return 3/2}\n// One read again, or set to something else, keeps the name.\nfunction r(){var r=2;return(r=r)+r}console.log(e(),6,r(),function(){var r=2;/*! @license keep compound */return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"plain": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction e(){return 3/2}\n// One read again, or set to something else, keeps the name.\nfunction r(){var r=2;return(r=r)+r}console.log(e(),6,r(),function(){var r=2;/*! @license keep compound */return r+=r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction r(){return 3/2}\n// One read again, or set to something else, keeps the name.\nfunction n(){var r=2;return(r=r)+r}console.log(r(),6,n(),function(){var r=2;/*! @license keep compound */return r+=r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "// `x=x` printing as its read takes the value a declarator before sets.\nfunction r(){return 3/2}\n// One read again, or set to something else, keeps the name.\nfunction n(){var r=2;return(r=r)+r}console.log(r(),6,n(),function(){var r=2;/*! @license keep compound */return r+=r}(),function(){var r=2;return[r=5,r]}());"
+		},
+		"unchanged": true
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": false
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(count){return 3/count}function declared(value){return value*3}function again(value){var kept=value+1;return(kept=kept)+kept}function compound(value){var sum=value+1;return sum+sum}function other(value,next){var kept=value+1;return[kept=next,kept]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var u=e+1;return(u=u)+u}function compound(e){var u=e+1;return u+u}function other(e,u){var n=e+1;return[n=u,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "script",
+		"options": {
+			"mode": "minify",
+			"sourceType": "script",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"next": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"plain": "function divide(e){return 3/e}function declared(e){return e*3}function again(e){var r=e+1;return(r=r)+r}function compound(e){var r=e+1;return r+r}function other(e,r){var t=e+1;return[t=r,t]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamed": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));",
+			"renamePlain": "function divide(r){return 3/r}function declared(r){return r*3}function again(r){var e=r+1;return(e=e)+e}function compound(r){var e=r+1;return e+e}function other(r,e){var n=r+1;return[n=e,n]}console.trace(divide(2),declared(2),again(1),compound(1),other(1,5));"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": false
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.trace(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.trace(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.trace(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.trace(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": false,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": false
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"next": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),4,function(){var kept=2;return[kept=5,kept]}());",
+			"plain": "console.trace(3/2,6,function(){var kept=2;return(kept=kept)+kept}(),function(){var sum=2;return sum+sum}(),function(){var kept=2;return[kept=5,kept]}());",
+			"renamed": "console.trace(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());",
+			"renamePlain": "console.trace(3/2,6,function(){var t=2;return(t=t)+t}(),function(){var t=2;return t+t}(),function(){var t=2;return[t=5,t]}());"
+		}
+	},
+	{
+		"input": "trace",
+		"file": "console-trace.mjs",
+		"sourceType": "module",
+		"options": {
+			"mode": "minify",
+			"sourceType": "module",
+			"module": true,
+			"compress": {},
+			"mangle": true
+		},
+		"label": "negativeSink",
+		"sourceEquivalent": false,
+		"unchanged": true,
+		"control": {
+			"first": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"next": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());",
+			"plain": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());",
+			"renamed": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());",
+			"renamePlain": "console.trace(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var r=2;return[r=5,r]}());"
+		}
+	}
+]

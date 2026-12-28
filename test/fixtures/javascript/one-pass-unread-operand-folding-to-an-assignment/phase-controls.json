@@ -1,0 +1,338 @@
+[
+  {
+    "name": "local-bad-before-logical",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "next": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "plain": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "renamed": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "renamePlain": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);"
+  },
+  {
+    "name": "local-bad-before-logical",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "next": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "plain": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "renamed": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);",
+    "renamePlain": "var bad=globalThis.bad,b=0;function f(){return!1}bad(),f()||(b=1),console.log(b);"
+  },
+  {
+    "name": "local-bad-before-logical",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var bad=globalThis.bad,b=0;bad(),b=1,console.log(b);",
+    "next": "var bad=globalThis.bad;bad(),console.log(1);",
+    "plain": "var bad=globalThis.bad,b=0;bad(),b=1,console.log(b);",
+    "renamed": "var b=globalThis.bad,a=0;b(),a=1,console.log(a);",
+    "renamePlain": "var b=globalThis.bad,a=0;b(),a=1,console.log(a);"
+  },
+  {
+    "name": "local-bad-before-logical",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var a=globalThis.bad,b=0;a(),b=1,console.log(b);",
+    "next": "var a=globalThis.bad;a(),console.log(1);",
+    "plain": "var a=globalThis.bad,b=0;a(),b=1,console.log(b);",
+    "renamed": "var a=globalThis.bad,b=0;a(),b=1,console.log(b);",
+    "renamePlain": "var a=globalThis.bad,b=0;a(),b=1,console.log(b);"
+  },
+  {
+    "name": "local-bad-before-console",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "next": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "plain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "renamed": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "renamePlain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);"
+  },
+  {
+    "name": "local-bad-before-console",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "next": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "plain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "renamed": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);",
+    "renamePlain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),bad(),console.log(b);"
+  },
+  {
+    "name": "local-bad-before-console",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var bad=globalThis.bad,b=0;b=1,bad(),console.log(b);",
+    "next": "var bad=globalThis.bad;bad(),console.log(1);",
+    "plain": "var bad=globalThis.bad,b=0;b=1,bad(),console.log(b);",
+    "renamed": "var b=globalThis.bad,a=0;a=1,b(),console.log(a);",
+    "renamePlain": "var b=globalThis.bad,a=0;a=1,b(),console.log(a);"
+  },
+  {
+    "name": "local-bad-before-console",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var a=globalThis.bad,b=0;b=1,a(),console.log(b);",
+    "next": "var a=globalThis.bad;a(),console.log(1);",
+    "plain": "var a=globalThis.bad,b=0;b=1,a(),console.log(b);",
+    "renamed": "var a=globalThis.bad,b=0;b=1,a(),console.log(b);",
+    "renamePlain": "var a=globalThis.bad,b=0;b=1,a(),console.log(b);"
+  },
+  {
+    "name": "local-bad-after-console",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "next": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "plain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "renamed": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "renamePlain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();"
+  },
+  {
+    "name": "local-bad-after-console",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "next": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "plain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "renamed": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();",
+    "renamePlain": "var bad=globalThis.bad,b=0;function f(){return!1}f()||(b=1),console.log(b),bad();"
+  },
+  {
+    "name": "local-bad-after-console",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var bad=globalThis.bad,b=0;b=1,console.log(b),bad();",
+    "next": "var bad=globalThis.bad;console.log(1),bad();",
+    "plain": "var bad=globalThis.bad,b=0;b=1,console.log(b),bad();",
+    "renamed": "var b=globalThis.bad,a=0;a=1,console.log(a),b();",
+    "renamePlain": "var b=globalThis.bad,a=0;a=1,console.log(a),b();"
+  },
+  {
+    "name": "local-bad-after-console",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var a=globalThis.bad,b=0;b=1,console.log(b),a();",
+    "next": "var a=globalThis.bad;console.log(1),a();",
+    "plain": "var a=globalThis.bad,b=0;b=1,console.log(b),a();",
+    "renamed": "var a=globalThis.bad,b=0;b=1,console.log(b),a();",
+    "renamePlain": "var a=globalThis.bad,b=0;b=1,console.log(b),a();"
+  },
+  {
+    "name": "quoted-callback",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "function handler(callback){return console.log(callback.toString()),callback()}handler(function(){var b=0;b=1,console.log(b)});",
+    "next": "function handler(callback){return console.log(callback.toString()),callback()}handler(function(){console.log(1)});",
+    "plain": "function handler(callback){return console.log(callback.toString()),callback()}handler(function(){var b=0;b=1,console.log(b)});",
+    "renamed": "function handler(l){return console.log(l.toString()),l()}handler(function(){var l=0;l=1,console.log(l)});",
+    "renamePlain": "function handler(l){return console.log(l.toString()),l()}handler(function(){var l=0;l=1,console.log(l)});"
+  },
+  {
+    "name": "quoted-callback",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "function handler(l){return console.log(l.toString()),l()}handler(function(){var l=0;l=1,console.log(l)});",
+    "next": "function handler(l){return console.log(l.toString()),l()}handler(function(){console.log(1)});",
+    "plain": "function handler(l){return console.log(l.toString()),l()}handler(function(){var l=0;l=1,console.log(l)});",
+    "renamed": "function handler(l){return console.log(l.toString()),l()}handler(function(){var l=0;l=1,console.log(l)});",
+    "renamePlain": "function handler(l){return console.log(l.toString()),l()}handler(function(){var l=0;l=1,console.log(l)});"
+  },
+  {
+    "name": "quoted-callback",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "!function(callback){console.log(callback.toString()),callback()}(function(){var b=0;b=1,console.log(b)});",
+    "next": "!function(callback){console.log(callback.toString()),callback()}(function(){console.log(1)});",
+    "plain": "!function(callback){console.log(callback.toString()),callback()}(function(){var b=0;b=1,console.log(b)});",
+    "renamed": "!function(c){console.log(c.toString()),c()}(function(){var c=0;c=1,console.log(c)});",
+    "renamePlain": "!function(c){console.log(c.toString()),c()}(function(){var c=0;c=1,console.log(c)});"
+  },
+  {
+    "name": "quoted-callback",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});",
+    "next": "!function(l){console.log(l.toString()),l()}(function(){console.log(1)});",
+    "plain": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});",
+    "renamed": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});",
+    "renamePlain": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});"
+  },
+  {
+    "name": "scope-quoted-eight-sibling",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "plain": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,t,e,r,c,n,s,i){console.log(config,o,t,e,r,c,n,s,i)})}catch(o){console.log(o.name,o.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "renamePlain": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,t,e,r,c,n,s,i){console.log(config,o,t,e,r,c,n,s,i)})}catch(o){console.log(o.name,o.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);"
+  },
+  {
+    "name": "scope-quoted-eight-sibling",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(e,o,t,r,n,c,s,i){console.log(config,e,o,t,r,n,c,s,i)})}catch(e){console.log(e.name,e.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(e,o,t,r,n,c,s,i){console.log(config,e,o,t,r,n,c,s,i)})}catch(e){console.log(e.name,e.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "plain": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(e,o,t,r,n,c,s,i){console.log(config,e,o,t,r,n,c,s,i)})}catch(e){console.log(e.name,e.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "renamed": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,c,e,n,l,a,t,s){console.log(config,o,c,e,n,l,a,t,s)})}catch(o){console.log(o.name,o.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);",
+    "renamePlain": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(o,c,e,n,l,a,t,s){console.log(config,o,c,e,n,l,a,t,s)})}catch(o){console.log(o.name,o.message)}console.log(config);var tracked=0;function f(){return!1}f()||(tracked=1),console.log(tracked);"
+  },
+  {
+    "name": "scope-quoted-eight-sibling",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);var tracked=0;tracked=1,console.log(tracked);",
+    "next": "b;var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config),console.log(1);",
+    "plain": "(class{static{b}});var config=+globalThis.contextValue;try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(config,first,second,third,fourth,fifth,sixth,seventh,eighth)})}catch(error){console.log(error.name,error.message)}console.log(config);var tracked=0;tracked=1,console.log(tracked);",
+    "renamed": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(e,t,r,c,s,n,h,i){console.log(o,e,t,r,c,s,n,h,i)})}catch(o){console.log(o.name,o.message)}console.log(o);var e=0;e=1,console.log(e);",
+    "renamePlain": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(e,t,r,c,s,n,h,i){console.log(o,e,t,r,c,s,n,h,i)})}catch(o){console.log(o.name,o.message)}console.log(o);var e=0;e=1,console.log(e);"
+  },
+  {
+    "name": "scope-quoted-eight-sibling",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "(class{static{b}});var e=+globalThis.contextValue;try{noncallable(function(o,t,r,n,c,s,i,l){console.log(e,o,t,r,n,c,s,i,l)})}catch(e){console.log(e.name,e.message)}console.log(e);var o=0;o=1,console.log(o);",
+    "next": "b;var e=+globalThis.contextValue;try{noncallable(function(o,t,r,n,c,s,i,l){console.log(e,o,t,r,n,c,s,i,l)})}catch(e){console.log(e.name,e.message)}console.log(e),console.log(1);",
+    "plain": "(class{static{b}});var e=+globalThis.contextValue;try{noncallable(function(o,t,r,n,c,s,i,l){console.log(e,o,t,r,n,c,s,i,l)})}catch(e){console.log(e.name,e.message)}console.log(e);var o=0;o=1,console.log(o);",
+    "renamed": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(l,e,c,n,s,a,t,g){console.log(o,l,e,c,n,s,a,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);var l=0;l=1,console.log(l);",
+    "renamePlain": "(class{static{b}});var o=+globalThis.contextValue;try{noncallable(function(l,e,c,n,s,a,t,g){console.log(o,l,e,c,n,s,a,t,g)})}catch(o){console.log(o.name,o.message)}console.log(o);var l=0;l=1,console.log(l);"
+  },
+  {
+    "name": "scope-empty-class-sibling",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "next": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "plain": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "renamed": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "renamePlain": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}"
+  },
+  {
+    "name": "scope-empty-class-sibling",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "next": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "plain": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "renamed": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}",
+    "renamePlain": "var b=0;function f(){return!1}f()||(b=1),console.log(b);class Empty{}"
+  },
+  {
+    "name": "scope-empty-class-sibling",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "first": "var b=0;b=1,console.log(b);",
+    "next": "console.log(1);",
+    "plain": "var b=0;b=1,console.log(b);",
+    "renamed": "var b=0;b=1,console.log(b);",
+    "renamePlain": "var b=0;b=1,console.log(b);"
+  },
+  {
+    "name": "scope-empty-class-sibling",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "first": "var f=0;f=1,console.log(f);",
+    "next": "console.log(1);",
+    "plain": "var f=0;f=1,console.log(f);",
+    "renamed": "var f=0;f=1,console.log(f);",
+    "renamePlain": "var f=0;f=1,console.log(f);"
+  }
+]
