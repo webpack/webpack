@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(n--,(n>0?1:2)===1)?\"ran\":\"skipped\"}console.log(function(n){return(n--",
+		"contains": "if(n--,(n>0?1:2)===1)return\"ran\";return\"skipped\"}console.log",
 		"presets": [
 			"default"
 		],

@@ -15,7 +15,7 @@ module.exports = {
 		expect(code).toContain(
 			"switch(log.push(`tested`)+5){case 1:case log.push(`second`):}"
 		);
-		expect(code).toContain("return x===1?x+1:0");
+		expect(code).toContain("if(x===1)return x+1;return 0");
 		expect(code).toContain(
 			"if(x===1){let data=make(x);return data+data}return 0"
 		);

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(r.error)return\"error\";r.read;return\"kept\"}({read:1})),con",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

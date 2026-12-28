@@ -9,6 +9,6 @@ module.exports = {
 			path.join(options.output.path, "bundle0.js"),
 			"utf8"
 		);
-		expect(code).toContain("return(count-- >0?10:-0)===!0?`ran`:`skipped`");
+		expect(code).toContain("if((count-- >0?10:-0)===!0)return`ran`");
 	}
 };

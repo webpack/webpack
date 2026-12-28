@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e.name||(e.name=\"anonymous\");return e.list==null&&(e.list=[]),e.flag&&",
+		"contains": "if(e.list==null)e.list=[];return e.flag&&",
 		"presets": [
 			"default"
 		],

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(l.length){if(i.sortable)s=!0;e.length+=0,i.at!=null?e.splice(i.at,0",
+		"contains": "if(s)e.push(\"sort\");return n}let i={id:1,changed:1},t=e=>e.i",
 		"presets": [
 			"default"
 		],

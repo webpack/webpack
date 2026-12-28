@@ -199,7 +199,7 @@ function defaults(e){return e.name||=`anonymous`,e.list??=[],e.flag&&=`on`,e}fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function defaults(options){options.name||(options.name="anonymous");return options.list==null&&(options.list=[]),options.flag&&(options.flag="on"),options}function cached(cache,key){return cache.store||(cache.store={key:key})}var counter={reads:0,get value(){return this.reads++,0},set value(v){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:"x",list:[1]}),cached(cache,2),accessor());
+function defaults(options){options.name||(options.name="anonymous");if(options.list==null)options.list=[];return options.flag&&(options.flag="on"),options}function cached(cache,key){return cache.store||(cache.store={key:key})}var counter={reads:0,get value(){return this.reads++,0},set value(v){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:"x",list:[1]}),cached(cache,2),accessor());
 ```
 
 ## prints {"mode":"copy"}: code

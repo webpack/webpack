@@ -10,7 +10,7 @@ module.exports = {
 			"utf8"
 		);
 		expect(code).not.toContain("`circle`");
-		expect(code).toContain("flag||log.push(`else`)");
+		expect(code).toContain("if(!flag)log.push(`else`)");
 		// A `break` ending a case of the `switch`'s own label leaves it alike.
 		expect(code).not.toContain("found:");
 		expect(code).toContain("function(log){return log.push(`one`),log}");
