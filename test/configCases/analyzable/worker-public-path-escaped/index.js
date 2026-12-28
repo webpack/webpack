@@ -6,7 +6,7 @@ import path from "path";
 const spawn = (globalThis.spawnWorker = () =>
 	new Worker(new URL("./worker.js", import.meta.url), { type: "module" }));
 
-it("should escape a quote in the worker public path the runtime form spells", () => {
+it("should escape a quote in the worker public path it bakes", () => {
 	// The bundle running at all is half the assertion: an unescaped quote closes the
 	// literal, and the module fails to parse.
 	expect(typeof spawn).toBe("function");
@@ -16,5 +16,9 @@ it("should escape a quote in the worker public path the runtime form spells", ()
 		"utf8"
 	);
 
-	expect(bundle).toContain('"workers/\\"quoted\\"/" + __webpack_require__.u(');
+	// A regexp, so the needle's own source cannot match it: `new URL` resolves the
+	// quote to `%22` rather than leaving it to the literal's escaping.
+	expect(bundle).toMatch(
+		/"https:\/\/base\.example\.com\/app\/workers\/%22quoted%22\/worker_js\.mjs"/
+	);
 });

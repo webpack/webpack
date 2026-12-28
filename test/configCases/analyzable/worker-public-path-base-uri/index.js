@@ -6,7 +6,7 @@ import path from "path";
 const spawn = (globalThis.spawnWorker = () =>
 	new Worker(new URL("./worker.js", import.meta.url), { type: "module" }));
 
-it("should keep the runtime form for a relative worker public path under a baseUri", () => {
+it("should resolve a relative worker public path against the entry baseUri", () => {
 	expect(typeof spawn).toBe("function");
 
 	const bundle = fs.readFileSync(
@@ -14,13 +14,12 @@ it("should keep the runtime form for a relative worker public path under a baseU
 		"utf8"
 	);
 
-	// A baked specifier would resolve `workers/` against the bundle's own url, where
-	// the runtime form reads it against the base the entry set.
-	expect(bundle).not.toMatch(/\/\* worker import \*\/ "workers\/[^"]+\.mjs"/);
+	// `workers/` is read against the base the entry set, so the literal names that
+	// base rather than the bundle's own url - and nothing reads `.b` or `.u` for it.
 	expect(bundle).toMatch(
-		/__webpack_require__\.b = "https:\/\/base\.example\.com\/app\/"/
+		/"https:\/\/base\.example\.com\/app\/workers\/worker_js\.mjs"\s*,\s*import\.meta\.url/
 	);
-	expect(bundle).toMatch(
-		/\/\* worker import \*\/ "workers\/" \+ __webpack_require__\.u\(/
-	);
+	// Built at runtime so the assertions don't self-match this file's source.
+	expect(bundle).not.toContain(`${"__webpack_require__"}.u(`);
+	expect(bundle).not.toContain(`${"__webpack_require__"}.b`);
 });

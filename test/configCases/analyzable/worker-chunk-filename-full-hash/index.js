@@ -6,7 +6,7 @@ import path from "path";
 const spawn = (globalThis.spawnWorker = () =>
 	new Worker(new URL("./worker.js", import.meta.url), { type: "module" }));
 
-it("should install the hash helper the worker chunk name asks for", () => {
+it("should fill a hashed worker chunk name into the url it resolves", () => {
 	expect(typeof spawn).toBe("function");
 
 	const bundle = fs.readFileSync(
@@ -14,9 +14,11 @@ it("should install the hash helper the worker chunk name asks for", () => {
 		"utf8"
 	);
 
-	// Only the worker chunk name spells the hash, so nothing else asks for the
-	// helper the runtime form calls. The runtime is named `\w+` and the comment is
-	// dropped, so neither survives minimizing.
-	expect(bundle).toMatch(/\w+\.h\s*=\s*\(\)\s*=>/);
-	expect(bundle).toMatch(/"workers\/"\s*\+\s*\w+\.u\(/);
+	// The hash is spelled by the pass that fills the name in, which resolves the
+	// whole url against the base rather than leaving a hash to open a scheme.
+	const specifier = bundle.match(
+		/"https:\/\/base\.example\.com\/app\/workers\/([0-9a-f]+\.worker_js\.mjs)"/
+	);
+	expect(specifier).not.toBe(null);
+	expect(__STATS__.assets.map((asset) => asset.name)).toContain(specifier[1]);
 });
