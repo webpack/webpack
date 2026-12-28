@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fill in `output.devtoolNamespace` placeholders in every source map source name.
+Use each chunk's own `output.devtoolNamespace` in source map source names.
