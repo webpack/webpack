@@ -10,14 +10,20 @@ const webpack = require("../../../../");
 module.exports = {
 	mode: "development",
 	target: "web",
-	// An entry point listing the module itself, a second plugin with the same
-	// request from another context, one refusing a page with no script, and a
-	// page a script depends on, which holds their runtime.
+	// A module listed by hand, a second plugin from another context, a refused
+	// page, pages a script depends on (directly or through a page), a library.
 	entry: {
 		a: ["./a.js", "./client.js"],
 		markup: "./markup.html",
 		held: "./held.html",
-		"uses-held": { import: "./uses-held.js", dependOn: "held" }
+		"uses-held": { import: "./uses-held.js", dependOn: "held" },
+		root: "./root.css",
+		middle: { import: "./middle.html", dependOn: "root" },
+		chained: { import: "./chained.js", dependOn: "middle" },
+		library: {
+			import: "./library.html",
+			library: { type: "var", name: "pageLibrary" }
+		}
 	},
 	output: {
 		filename: "[name].js",
