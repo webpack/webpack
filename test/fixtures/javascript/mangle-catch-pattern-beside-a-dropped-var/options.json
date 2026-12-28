@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": true,
+		"toplevel": true,
+		"compress": { "passes": 2 },
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"module": true,
+		"toplevel": true,
+		"compress": { "passes": 2 },
+		"mangle": { "keepFnames": true },
+		"behavior": true
+	}
+]
