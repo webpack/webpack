@@ -111,6 +111,14 @@ and computes what Node.js does:
   anything else stops the program. A typed array's element is the exception: it
   wraps the value, as JavaScript's does.
 
+`NonZeroI32` is Rust's `NonZero<i32>`: an `i32` that is never `0`, as a node's
+id. `NonZeroI32 | null` keeps `0` for `null`, so it takes four bytes where an
+`i32 | null` takes eight, and an array of either is laid out alike. It computes
+as an `i32`. A `0` going into one stops the program; a literal `0`, `++` and `--`
+are refused. A cast passes the word as it is, as `NonZero::new` and `map_or(0)`
+do: `/** @type {NonZeroI32 | null} */ (n)` is absent where `n` is `0`, and
+`/** @type {i32} */ (id)` is `0` where `id` is absent.
+
 The result types follow what Node.js computes, so a compiled program gives the
 same answer:
 

@@ -11,6 +11,8 @@ type i8 = number;
 type i16 = number;
 type i32 = number;
 type i64 = bigint;
+// An `i32` that is never `0`, Rust's `NonZero`.
+type NonZeroI32 = number;
 type u8 = number;
 type u16 = number;
 type u32 = number;

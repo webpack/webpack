@@ -444,11 +444,11 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 | HTML fragment, `tr` context | 0.26 M units | 4.6 ms   | 6.4 ms   | 12 MB        | 33 MB     |
 | SVG, 4000 groups            | 1.38 M units | 8.1 ms   | 9.3 ms   | 13 MB        | 23 MB     |
 | tailwind.min.css            | 1.97 M units | 15.7 ms  | 20.3 ms  | 39 MB        | 41 MB     |
-| typescript.js               | 9.14 M units | 123.4 ms | 148.5 ms | 80 MB        | 106 MB    |
-| three.module.js             | 0.66 M units | 7.2 ms   | 9.4 ms   | 10 MB        | 26 MB     |
-| react-dom.development.js    | 0.02 M units | 0.6 ms   | 0.5 ms   | 1 MB         | 6 MB      |
-| lodash.js                   | 0.55 M units | 3.8 ms   | 5.6 ms   | 9 MB         | 20 MB     |
-| lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.4 ms   | 1 MB         | 9 MB      |
+| typescript.js               | 9.14 M units | 126.8 ms | 142.8 ms | 80 MB        | 106 MB    |
+| three.module.js             | 0.66 M units | 7.3 ms   | 9.2 ms   | 10 MB        | 23 MB     |
+| react-dom.development.js    | 0.02 M units | 0.6 ms   | 0.4 ms   | 1 MB         | 6 MB      |
+| lodash.js                   | 0.55 M units | 3.7 ms   | 5.6 ms   | 7 MB         | 22 MB     |
+| lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.4 ms   | 0 MB         | 9 MB      |
 | rxjs/CHANGELOG.md           | 0.26 M units | 14.3 ms  | 9.3 ms   | 17 MB        | 33 MB     |
 
 - **Time:** on inputs over 0.1 M units the compiled parse takes 1.1 to 1.5 times
@@ -482,9 +482,14 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   unsafe and only a bound, saved about 6%. Names read from the input instead of
   stored as strings saved 1 to 4% compiled and nothing on Node.js: dropped.
   Every `try` stripped saved 0.6%.
-- **Next:** the JavaScript parser's node ids are still doubles. As `i32`, a list
-  that may hold `null` takes eight bytes an item and a list of nodes four, so
-  they need a node id whose `0` is none.
+- **Node ids as integers:** the JavaScript parser's were doubles too, as a list
+  that may hold `null` took eight bytes an item. `NonZeroI32`, whose `null` is
+  `0`, holds either in four: `typescript.js` took 142.7 ms against 147.7.
+- **TypeScript and older editions** were not compared before. Read with
+  `typescript`, the compiled parser stopped where a lookahead popped the context
+  stack, a type ended the source or a `function` had no `(`; before ES2021 it
+  read `0xFFFFFFF3` as `-13`. Fixed; 230,758 runs over seven sets of options
+  give Node.js's trees and errors.
 - **Values read on demand:** `js-parser.js` reads a value out of WebAssembly
   when the path first asks for it, at about 0.44 µs each. Reading all 686,148
   of `typescript.js` after the parse took 305 ms, more than the parse's 196 ms;
@@ -505,7 +510,7 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Memory:** the compiled parse grows the resident set more on every input
   but the CSS one, up to 3.3 times on the HTML fragment. Not profiled yet.
 - **Size:** HTML 1,446,413 bytes, compiled in 261 s; CSS 502,474 bytes, 51 s;
-  JavaScript 711,944 bytes, 19 s; Markdown 641,928 bytes, 89 s.
+  JavaScript 704,623 bytes, 19 s; Markdown 641,928 bytes, 89 s.
 - **Compared on the final code,** each through its facade, tree, comments and
   errors with their `pos` and `loc`: 31,293 CSS inputs, 19,397 HTML and XML
   ones, 86,984 JavaScript ones, every test262 file among them, and 89,499

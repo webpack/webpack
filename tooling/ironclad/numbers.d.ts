@@ -11,6 +11,8 @@ export type i8 = number;
 export type i16 = number;
 export type i32 = number;
 export type i64 = bigint;
+// An `i32` that is never `0`, Rust's `NonZero`: `NonZeroI32 | null` keeps `0` for `null`.
+export type NonZeroI32 = number;
 export type u8 = number;
 export type u16 = number;
 export type u32 = number;

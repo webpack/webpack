@@ -87,7 +87,7 @@ node tooling/ironclad/compile.js <file> -o <module.wasm>
 ```
 
 Number types come from `numbers.d.ts`: `i8`, `i16`, `i32`, `i64`, `u8`, `u16`,
-`u32`, `u64`, `isize`, `usize`, `f32` and `f64`, brought in with
+`u32`, `u64`, `isize`, `usize`, `f32`, `f64` and `NonZeroI32`, brought in with
 `/** @import { i32 } from ".../tooling/ironclad/numbers" */`. TypeScript reads
 each as `number` (`bigint` for the 64-bit integers); `typecheck.js` reads the
 name each declaration is written with, through `@typedef` and `@import`, and

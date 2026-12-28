@@ -221,6 +221,7 @@ const SMALL_INTEGER_BITS = new Map([
 	["i16", 16],
 	["u16", 16],
 	["i32", 32],
+	["NonZeroI32", 32],
 	["u32", 32]
 ]);
 
@@ -287,6 +288,7 @@ const TEXT_NUMBERS = new Set([
 	"i8",
 	"i16",
 	"i32",
+	"NonZeroI32",
 	"i64",
 	"u8",
 	"u16",
@@ -648,7 +650,8 @@ const wasmType = (type, binaryen) => {
 const TABLE = "ironclad.table";
 
 // How a `T | undefined` marks `undefined` where `T` is no pointer: a number
-// outside an integer's range, a NaN no arithmetic makes, `2` for a boolean.
+// outside an integer's range, a NaN no arithmetic makes, `2` for a boolean. A
+// `NonZeroI32` is left out: like a pointer, it keeps `0` for it.
 const OPTIONAL_INTEGERS = new Set(["i8", "i16", "i32", "u8", "u16", "u32"]);
 const ABSENT_INTEGER = BigInt(4294967296);
 const ABSENT_FLOAT_BITS = BigInt("0x7ff4000000000001");
@@ -4932,6 +4935,10 @@ const compile = async (
 						return convert(expression, from, "f64", node);
 					}
 					if (floatUnion(from) && to === "f64") return expression;
+					// Its number, checked: the NaN of anything else it holds stops the program.
+					if (floatUnion(from) && SMALL_INTEGER_BITS.has(to)) {
+						return convert(expression, "f64", to, node);
+					}
 					const fromBase = optionalBase(from);
 					const toBase = optionalBase(to);
 					// Used as what it holds, a `T | undefined` stops the program at `undefined`, as `unwrap`.
@@ -4947,6 +4954,27 @@ const compile = async (
 					// Down a family only where `instanceof` narrowed it, as the checker reads it.
 					if (extendsClass(from, to) || extendsClass(to, from)) {
 						return expression;
+					}
+					// Checked where it is made: a `0` stops the program.
+					if (to === "NonZeroI32") {
+						const integer = addLocal(binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.if(
+									module.i32.eqz(
+										module.local.tee(
+											integer,
+											convert(expression, from, "i32", node),
+											binaryen.i32
+										)
+									),
+									module.unreachable()
+								),
+								module.local.get(integer, binaryen.i32)
+							],
+							binaryen.i32
+						);
 					}
 					if (SMALL_INTEGER_BITS.has(from) && SMALL_INTEGER_BITS.has(to)) {
 						return checkedInteger(expression, from, to);
@@ -6148,6 +6176,14 @@ const compile = async (
 					) {
 						return convert(lowered.expression, "f64", type, node);
 					}
+					// Between an `i32` and a `NonZeroI32 | null`: the same word, `0` for none.
+					if (
+						facts.rawCasts.has(rangeKey(site, node)) &&
+						(optionalBase(lowered.type) === "NonZeroI32" ||
+							optionalBase(typeAt(node)) === "NonZeroI32")
+					) {
+						return convert(lowered.expression, typeAt(node), type, node);
+					}
 					// A new string only read here is released when its statement ends.
 					if (lowered.fresh) {
 						const temporary = addLocal(binaryen.i32);
@@ -6378,14 +6414,13 @@ const compile = async (
 				 */
 				const operationType = (written, other, node) => {
 					// A `T | undefined` takes part as its `T`, as the checker reads it.
-					const left = {
-						...written,
-						type: /** @type {string} */ (unwrapped(written.type))
-					};
-					const right = {
-						...other,
-						type: /** @type {string} */ (unwrapped(other.type))
-					};
+					// A `NonZeroI32` is computed as the `i32` it is.
+					const computed = (/** @type {string | null} */ type) =>
+						unwrapped(type) === "NonZeroI32"
+							? "i32"
+							: /** @type {string} */ (unwrapped(type));
+					const left = { ...written, type: computed(written.type) };
+					const right = { ...other, type: computed(other.type) };
 					if (left.literal && right.literal) {
 						const type = typeAt(node);
 						return type === "bool" ? "f64" : type;
@@ -13144,7 +13179,10 @@ const compile = async (
 						const base = optionalBase(type) || type;
 						const item = listElement(base);
 						// An array of numbers or booleans is cloned whole, as `slice()` clones it.
-						if (item !== null && /^(?:f64|i32|u32|u16|u8|bool)$/.test(item)) {
+						if (
+							item !== null &&
+							/^(?:f64|i32|NonZeroI32|u32|u16|u8|bool)$/.test(item)
+						) {
 							usesLists = true;
 							const held = addLocal(binaryen.i32);
 							const get = () => module.local.get(held, binaryen.i32);
@@ -18950,6 +18988,9 @@ const instantiate = (compiled) => {
 			if (base === "bool" && memory.readInt32LE(at) === ABSENT_BOOL) {
 				return nothing;
 			}
+			if (base === "NonZeroI32" && memory.readInt32LE(at) === 0) {
+				return nothing;
+			}
 		}
 		switch (named) {
 			case "bool":
@@ -18975,6 +19016,7 @@ const instantiate = (compiled) => {
 				return memory.readBigUInt64LE(at);
 			case "i32":
 			case "isize":
+			case "NonZeroI32":
 				return memory.readInt32LE(at);
 			default:
 				break;

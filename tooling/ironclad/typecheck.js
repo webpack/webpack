@@ -152,7 +152,8 @@ const parameterType = (doc, name) => {
 };
 
 // The number types a JSDoc names, which an optional parameter may leave out.
-const NUMBER_TYPE_NAMES = /^(?:number|[iu](?:8|16|32|64|size)|f(?:32|64))$/;
+const NUMBER_TYPE_NAMES =
+	/^(?:number|[iu](?:8|16|32|64|size)|f(?:32|64)|NonZeroI32)$/;
 
 /**
  * @param {string} doc a function's JSDoc
@@ -380,6 +381,8 @@ const SMALL_INTEGERS = new Map([
 	["i8", [-128, 127]],
 	["i16", [-32768, 32767]],
 	["i32", [-2147483648, 2147483647]],
+	// Never `0`, which `fits` refuses.
+	["NonZeroI32", [-2147483648, 2147483647]],
 	["u8", [0, 255]],
 	["u16", [0, 65535]],
 	["u32", [0, 4294967295]]
@@ -411,9 +414,13 @@ const WIDENS_TO = new Map([
 	["i16", ["i32", "f32", "f64"]],
 	["u16", ["i32", "u32", "f32", "f64"]],
 	["i32", ["f64"]],
+	["NonZeroI32", ["i32", "f64"]],
 	["u32", ["f64"]],
 	["f32", ["f64"]]
 ]);
+
+// A number or string TypeScript tells apart by a field it never has, `i32 & { readonly treeNode?: T }`.
+const BRANDED = /^(number|string|i32|NonZeroI32)\s*&\s*\{[^]*\}$/;
 
 // Operators whose result is a `bool` from two operands of one type.
 const COMPARISONS = new Set(["<", ">", "<=", ">=", "===", "!==", "==", "!="]);
@@ -818,7 +825,8 @@ const fits = (target, value) => {
 				!value.float &&
 				Number.isInteger(literal) &&
 				literal >= small[0] &&
-				literal <= small[1]
+				literal <= small[1] &&
+				(literal !== 0 || target !== "NonZeroI32")
 			);
 		}
 		if (target === "f32") return Math.fround(literal) === literal;
@@ -1358,7 +1366,7 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
  * @property {Set<string>} diverging each `return f()` of a call that never returns, by the call's `start:end` range
  * @property {Set<string>} implemented each class another file declares that an impl block here, `class C$impl`, adds methods to
- * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, by its `start:end` range: its double read as it is
+ * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, or of an `i32` to a `NonZeroI32 | null`, by its `start:end` range: read as it is
  * @property {Map<string, boolean>} cfgFolded each condition a `@ironclad null` function decides, `x !== null` of its result, by its `start:end` range
  * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
  * @property {Set<string>} cfgNull each `const` holding a `@ironclad null` function's result, by its `start:end` range: never built
@@ -1419,7 +1427,7 @@ const functionType = (written) => {
 						const type = parameter.slice(named[0].length);
 						return named[1] === "?" &&
 							!/\|\s*undefined\s*$/.test(type) &&
-							!/^(?:[iuf](?:8|16|32|64)|[iu]size|number|boolean)$/.test(
+							!/^(?:[iuf](?:8|16|32|64)|[iu]size|NonZeroI32|number|boolean)$/.test(
 								type.trim()
 							)
 							? `(${type}) | undefined`
@@ -2314,8 +2322,8 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			return addRecord(chosen);
 		}
-		// A branded number, `number & { readonly treeNode?: T }`: the number.
-		const branded = /^(number|string)\s*&\s*\{[^]*\}$/.exec(trimmed);
+		// A branded number, `i32 & { readonly treeNode?: T }`: the number.
+		const branded = BRANDED.exec(trimmed);
 		if (branded !== null) return typeIn(branded[1]);
 		// A generic alias of one, `TreeOf<Program>`, or of a conditional giving one.
 		const aliasCall = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(trimmed);
@@ -2363,7 +2371,7 @@ const checkNumbers = (code, filename, facts) => {
 			);
 			const aliased = chosen === null ? genericAlias.type : chosen[1];
 			const called = /** @type {RegExpExecArray} */ (aliasCall)[1];
-			if (/^(?:number|string)\s*&\s*\{/.test(aliased) || chosen !== null) {
+			if (BRANDED.test(aliased) || chosen !== null) {
 				resolving.add(called);
 				try {
 					return typeIn(aliased);
@@ -4672,7 +4680,7 @@ const checkNumbers = (code, filename, facts) => {
 				}
 			}
 			// An array of `T` goes where one of `T | null` does when both are held
-			// alike: a double's `null` is a NaN of its own, a pointer's is `0`.
+			// alike: a double's `null` is a NaN of its own, a pointer's or a `NonZeroI32`'s is `0`.
 			const wantedItem = listElement(target);
 			const givenItem = listElement(value.type);
 			// The other way only by a cast, `/** @type {T[]} */ (scratch)`, unchecked.
@@ -4687,9 +4695,7 @@ const checkNumbers = (code, filename, facts) => {
 				wider !== null &&
 				narrower !== null &&
 				optionalBase(wider) === narrower &&
-				(narrower === "f64" ||
-					classes.has(narrower) ||
-					narrower.startsWith("record#"))
+				heldAlike(narrower)
 			) {
 				return;
 			}
@@ -5609,6 +5615,21 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				return of("f64");
 			}
+			// A `NonZeroI32 | null` cast to an `i32`, `0` where absent, or an `i32`
+			// cast to one, absent where `0`, as Rust's `NonZero::new` gives: one word.
+			const word = castOf(node);
+			if (
+				value.type !== null &&
+				value.literal === null &&
+				((word === "i32" && optionalBase(value.type) === "NonZeroI32") ||
+					(value.type === "i32" && optionalBase(word) === "NonZeroI32"))
+			) {
+				if (facts) {
+					facts.types.set(rangeKey(site, node), word);
+					facts.rawCasts.add(rangeKey(site, node));
+				}
+				return of(/** @type {string} */ (word));
+			}
 			// A cast of a boxed value to a type it holds, `/** @type {string} */ (value)`.
 			const box =
 				value.type === null
@@ -5640,9 +5661,7 @@ const checkNumbers = (code, filename, facts) => {
 				if (
 					narrowed !== null &&
 					optionalBase(item) === narrowed &&
-					(narrowed === "f64" ||
-						classes.has(narrowed) ||
-						narrowed.startsWith("record#"))
+					heldAlike(narrowed)
 				) {
 					if (facts) facts.types.set(rangeKey(site, node), down);
 					return of(down);
@@ -5673,6 +5692,16 @@ const checkNumbers = (code, filename, facts) => {
 			const doc = docBefore(code, comments, open.length - 1);
 			return doc === "" ? null : typeIn(types.tagType(doc, "type"));
 		};
+
+		/**
+		 * @param {string} type an array's item type `T`
+		 * @returns {boolean} whether an item takes the same bytes as a `T | null`
+		 */
+		const heldAlike = (type) =>
+			type === "f64" ||
+			type === "NonZeroI32" ||
+			classes.has(type) ||
+			type.startsWith("record#");
 
 		/**
 		 * @param {number} node an expression
@@ -5757,14 +5786,24 @@ const checkNumbers = (code, filename, facts) => {
 					// `typeof x`, compared with a literal: what the compiler tells from the type.
 					if (operator === "typeof") return of("string");
 					if (operator === "-") {
+						if (argument.type === "NonZeroI32") return of("i32");
 						return argument.literal === null
 							? argument
 							: { ...argument, literal: -argument.literal };
 					}
 					return UNKNOWN;
 				}
-				case NodeType.UpdateExpression:
-					return of(typeOf(site.field(0, Field.argument, node)).type);
+				case NodeType.UpdateExpression: {
+					const { type } = typeOf(site.field(0, Field.argument, node));
+					if (unwrapped(type) === "NonZeroI32") {
+						report(
+							"mismatched-types",
+							site.start(node),
+							"a `NonZeroI32` is not counted up or down, as it could reach `0`"
+						);
+					}
+					return of(type);
+				}
 				case NodeType.BinaryExpression: {
 					const operator = /** @type {string} */ (
 						site.textOf(Part.operator, node)
@@ -6428,6 +6467,8 @@ const checkNumbers = (code, filename, facts) => {
 			const shared = unify(left, right, node);
 			const type = shared.type;
 			if (type === null) return UNKNOWN;
+			// Two that are never `0` may still add up to it.
+			if (type === "NonZeroI32") return of(operator === "/" ? "f64" : "i32");
 			// JavaScript divides integers to a fraction and computes `f32` in double.
 			if (operator === "/" && SMALL_INTEGERS.has(type)) return of("f64");
 			if (operator === "**" && !BIG_INTEGERS.has(type)) return of("f64");

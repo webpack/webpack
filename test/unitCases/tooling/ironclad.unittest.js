@@ -3116,6 +3116,41 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	}, 240000);
 
+	it("matches Node.js on ids that are never 0, whose null is, alone, in records and in lists", async () => {
+		expect(
+			await differences("non-zero", [
+				...callsOf("lists", [[0], [5]]),
+				...callsOf("entry", [[-3], [0], [1], [2], [7]]),
+				...callsOf("slots", [[0], [4]]),
+				...callsOf("narrowed", [[4]])
+			])
+		).toEqual([]);
+		const fs = require("fs");
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+
+		// Where Node.js reads a `0` or a fraction as an id, the program stops.
+		/**
+		 * @param {string} name a fixture
+		 * @returns {Promise<import("../../../tooling/ironclad/compile").CompiledModule>} its module
+		 */
+		const compiled = (name) => {
+			const filename = path.join(
+				__dirname,
+				`../../fixtures/ironclad-programs/${name}.js`
+			);
+			return compile(fs.readFileSync(filename, "utf8"), `${name}.js`, filename);
+		};
+		const { narrowed } = instantiate(await compiled("non-zero"));
+		expect(() => narrowed(0)).toThrow("unreachable");
+		expect(() => narrowed(1.5)).toThrow("unreachable");
+		await expect(compiled("refused-non-zero")).rejects.toThrow(
+			/`0` does not fit in `NonZeroI32`[^]*a `NonZeroI32` is not counted up or down/
+		);
+	}, 240000);
+
 	it("matches Node.js on strings copied, compared and hashed by the word and arrays moved whole", async () => {
 		const text = "The quick brown fox jumps over the lazy dog, then the end.";
 		const [prefix] = text.split(",");
@@ -3334,7 +3369,17 @@ describe("ironclad/compiled programs", () => {
 			[
 				"babel-parser-experimental-template-literal-invalid-escapes-tagged-17-js-03ed9ecfe0",
 				{ sourceType: "script" }
-			]
+			],
+			// A class field without a value.
+			["babel-parser-es2022-class-properties-computed-js-d1aaba1308", {}],
+			// A lookahead that leaves fewer contexts than it found, and a type ending the source.
+			[
+				"babel-parser-core-categorized-02-regex-js-fbfa0c1934",
+				{ typescript: true }
+			],
+			["babel-parser-flow-array-types-1-js-a4bb4635ef", { typescript: true }],
+			// A hexadecimal literal past 2 ** 31, as an older edition reads it.
+			["one-pass-integer-or-zero", { ecmaVersion: 5 }]
 		];
 		for (const [name, options] of programs) {
 			const source = fixture("javascript", name);
@@ -3355,11 +3400,12 @@ describe("ironclad/compiled programs", () => {
 		/**
 		 * @param {typeof real} parser the parser
 		 * @param {string} source an invalid program
+		 * @param {import("../../../lib/javascript/syntax-parser").JavascriptParseOptions=} options what to read it as
 		 * @returns {string} where its error says it is
 		 */
-		const errorPlace = (parser, source) => {
+		const errorPlace = (parser, source, options) => {
 			try {
-				parser.parseProgram(source);
+				parser.parseProgram(source, 0, options);
 			} catch (err) {
 				const { loc, pos } =
 					/** @type {SyntaxError & { loc: { line: number, column: number }, pos: number }} */ (
@@ -3378,6 +3424,14 @@ describe("ironclad/compiled programs", () => {
 			const source = fixture("javascript", name);
 			expect(errorPlace(facade, source)).toBe(errorPlace(real, source));
 		}
+		// A `function` with no `(`, read as TypeScript.
+		const unopened = fixture(
+			"javascript",
+			"parser-parses-like-acorn-for-every-program-as-script-latest-721"
+		);
+		expect(errorPlace(facade, unopened, { typescript: true })).toBe(
+			errorPlace(real, unopened, { typescript: true })
+		);
 		expect(() => values[values.length - 1]).toThrow(
 			"a tree's values are gone once the next parse starts"
 		);
