@@ -115,9 +115,19 @@ const withNative = (check) => {
 		fs.writeFileSync(file, code);
 		const args = process.versions.bun
 			? ["--smol"]
-			: ["--max-old-space-size=128"];
+			: process.versions.deno
+				? [
+						"run",
+						"--allow-read",
+						"--allow-write",
+						"--allow-env",
+						"--allow-sys",
+						"--v8-flags=--max-old-space-size=128"
+					]
+				: ["--max-old-space-size=128"];
 		if (
 			!process.versions.bun &&
+			!process.versions.deno &&
 			Number(process.versions.node.split(".")[0]) < 13
 		)
 			args.push("--experimental-modules");
