@@ -13,4 +13,9 @@ Inline <img src=x onerror=alert(1)> HTML.
 
 [reference] ![reference]
 
+![linked][contact] [linked][contact] ![contact][] ![Contact] ![first][twice]
+
 [reference]: javascript:alert(1) "Title"
+[contact]: mailto:a@b.c "Mail"
+[twice]: https://example.com/b.png
+[twice]: mailto:a@b.c

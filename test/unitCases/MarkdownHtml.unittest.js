@@ -1,6 +1,6 @@
 "use strict";
 
-const { markdown } = require("webpack");
+const { css, html, javascript, markdown } = require("webpack");
 const { fixture } = require("../helpers/fixture");
 const { loadMarkdownCorpus } = require("../helpers/markdownCorpus");
 
@@ -170,6 +170,16 @@ describe("Markdown htmlPlugin", () => {
 		const plain = new SourceProcessor();
 		plain.process(source, { mode: "beautify" });
 		expect(plain.process(source, { mode: "copy" }).code).toBe(source);
+	});
+
+	it("is refused by the languages that print with more than a node printer", () => {
+		for (const refuse of [
+			() => new css.syntax.SourceProcessor().use({ printer: () => "" }),
+			() => new html.syntax.SourceProcessor().use({ printer: () => "" }),
+			() => new javascript.syntax.SourceProcessor().use({ printer: () => "" })
+		]) {
+			expect(refuse).toThrow("this language applies no printer plugins");
+		}
 	});
 });
 

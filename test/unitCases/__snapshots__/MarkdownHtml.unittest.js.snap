@@ -157,7 +157,8 @@ exports[`Markdown sanitizePlugin escapes raw HTML and empties unsafe URLs: HTML 
 <a href=\\"\\">upper</a> <a href=\\"\\">data</a> <a href=\\"\\">autolink</a> <a href=\\"\\">javascript:alert(1)</a></p>
 <p><a href=\\"a/b:c\\">relative</a> <a href=\\"?a:b\\">query</a> <a href=\\"#a:b\\">hash</a> <a href=\\"HTTPS://example.com\\">secure</a> <a href=\\"mailto:a@b.c\\">mail</a> <a href=\\"mailto:a@b.c\\">a@b.c</a></p>
 <p><img src=\\"\\" alt=\\"data\\" /> <img src=\\"\\" alt=\\"mail\\" /> <img src=\\"https://example.com/a.png\\" alt=\\"ok\\" /></p>
-<p><a href=\\"\\" title=\\"Title\\">reference</a> <img src=\\"\\" alt=\\"reference\\" title=\\"Title\\" /></p>"
+<p><a href=\\"\\" title=\\"Title\\">reference</a> <img src=\\"\\" alt=\\"reference\\" title=\\"Title\\" /></p>
+<p><img src=\\"\\" alt=\\"linked\\" title=\\"Mail\\" /> <a href=\\"mailto:a@b.c\\" title=\\"Mail\\">linked</a> <img src=\\"\\" alt=\\"contact\\" title=\\"Mail\\" /> <img src=\\"\\" alt=\\"Contact\\" title=\\"Mail\\" /> <img src=\\"https://example.com/b.png\\" alt=\\"first\\" /></p>"
 `;
 
 exports[`Markdown sanitizePlugin escapes raw HTML and empties unsafe URLs: Markdown 1`] = `
@@ -175,5 +176,13 @@ Inline&#32;\\\\<img src\\\\=x onerror\\\\=alert\\\\(1\\\\)\\\\>&#32;HTML\\\\.
 
 [reference]&#32;![reference]
 
-[reference]: <> \\"Title\\""
+![linked](<> \\"Mail\\")&#32;[linked][contact]&#32;![contact](<> \\"Mail\\")&#32;![Contact](<> \\"Mail\\")&#32;![first][twice]
+
+[reference]: <> \\"Title\\"
+
+[contact]: mailto:a@b.c \\"Mail\\"
+
+[twice]: https://example.com/b.png
+
+[twice]: mailto:a@b.c"
 `;
