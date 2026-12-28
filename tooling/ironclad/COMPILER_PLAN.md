@@ -440,19 +440,19 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 
 | Input                       | Size         | Node.js  | Wasm     | Node.js peak | Wasm peak |
 | --------------------------- | ------------ | -------- | -------- | ------------ | --------- |
-| HTML, 7000 sections         | 2.45 M units | 31.1 ms  | 35.6 ms  | 23 MB        | 48 MB     |
-| HTML fragment, `tr` context | 0.26 M units | 4.6 ms   | 5.7 ms   | 11 MB        | 35 MB     |
-| SVG, 4000 groups            | 1.38 M units | 8.1 ms   | 8.1 ms   | 11 MB        | 24 MB     |
-| tailwind.min.css            | 1.97 M units | 15.9 ms  | 16.4 ms  | 40 MB        | 42 MB     |
-| typescript.js               | 9.14 M units | 127.0 ms | 124.5 ms | 77 MB        | 107 MB    |
-| three.module.js             | 0.66 M units | 7.3 ms   | 8.3 ms   | 8 MB         | 24 MB     |
-| react-dom.development.js    | 0.02 M units | 0.7 ms   | 0.4 ms   | 1 MB         | 5 MB      |
-| lodash.js                   | 0.55 M units | 3.8 ms   | 4.7 ms   | 10 MB        | 26 MB     |
-| lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.4 ms   | 1 MB         | 8 MB      |
-| rxjs/CHANGELOG.md           | 0.26 M units | 10.9 ms  | 8.6 ms   | 15 MB        | 31 MB     |
+| HTML, 7000 sections         | 2.45 M units | 31.2 ms  | 33.5 ms  | 22 MB        | 44 MB     |
+| HTML fragment, `tr` context | 0.26 M units | 4.5 ms   | 5.6 ms   | 10 MB        | 32 MB     |
+| SVG, 4000 groups            | 1.38 M units | 8.1 ms   | 7.8 ms   | 12 MB        | 24 MB     |
+| tailwind.min.css            | 1.97 M units | 15.6 ms  | 16.0 ms  | 39 MB        | 39 MB     |
+| typescript.js               | 9.14 M units | 126.0 ms | 127.2 ms | 80 MB        | 104 MB    |
+| three.module.js             | 0.66 M units | 7.3 ms   | 8.4 ms   | 11 MB        | 27 MB     |
+| react-dom.development.js    | 0.02 M units | 0.6 ms   | 0.4 ms   | 1 MB         | 5 MB      |
+| lodash.js                   | 0.55 M units | 3.7 ms   | 4.6 ms   | 9 MB         | 19 MB     |
+| lodash-es/lodash.js         | 0.02 M units | 0.3 ms   | 0.4 ms   | 1 MB         | 8 MB      |
+| rxjs/CHANGELOG.md           | 0.26 M units | 15.5 ms  | 8.9 ms   | 18 MB        | 30 MB     |
 
 - **Time:** on inputs over 0.1 M units the compiled parse takes 1.0 to 1.3 times
-  as long as on Node.js; the Markdown parse, 0.8 times.
+  as long as on Node.js; the Markdown parse, 0.6 times.
 - **Nested brackets in Markdown:** 8,000 pairs nested 400 deep took 89.7 ms
   compiled against 32.2 ms, each enclosing bracket's text normalized to look
   it up; text no definition can spell is not looked up now, 0.95 ms against
@@ -499,6 +499,14 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   `typescript.js` parse 5.0 M and `tailwind.min.css` 0.64 M, all but a few
   of its `input`. HTML took 36.2 ms against 37.1, `typescript.js` 2 to 3% less.
   Counting no string at all, unsafe and only a bound, saved a quarter of a `<p>x</p>`.
+- **Loans that end at the last use:** a string lent to a `const` is counted only
+  for a write before its last use, not before its function ends; a function
+  returning such a `const` lends it on; a call through the table is taken to run
+  only functions of its signature; and a literal is never counted. HTML took
+  33.7 ms against 35.0, its module 1,370 KB against 1,561.
+- **Long decimals:** one past 15 digits or 10^22 went to big integers:
+  `1.7976931348623157e+308` took 78 µs, against 0.4 on Node.js. Two doubles, about
+  100 bits, now decide all but those next to halfway, in 0.9 µs.
 - **Smaller helpers:** a hash is kept in the string, a short literal compared in
   place, and a write no longer reads the item it replaces.
 - **TypeScript and older editions** were not compared before. Read with

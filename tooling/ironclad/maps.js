@@ -150,6 +150,33 @@ function mapFindHashed(map, low, high, hash) {
 }
 
 /**
+ * `mapFind` of a table keyed by strings.
+ * @param {i32} map the table
+ * @param {i32} text a string
+ * @returns {i32} the live entry with that key, else `0`
+ */
+function mapFindText(map, text) {
+	const capacity = load32(map + CAPACITY);
+	if (capacity === 0) return 0;
+	const hash = stringHash(text);
+	const entries = load32(map + ENTRIES);
+	const size = load32(map + ENTRY);
+	let next = load32(load32(map + BUCKETS) + (hash & (capacity - 1)) * 4);
+	while (next !== 0) {
+		const entry = entries + (next - 1) * size;
+		if (
+			load32(entry + HASH) === hash &&
+			load32(entry + LIVE) === 1 &&
+			stringEquals(load32(entry + LOW), text)
+		) {
+			return entry;
+		}
+		next = load32(entry + NEXT);
+	}
+	return 0;
+}
+
+/**
  * Moves the live entries into blocks with room for twice as many, in order.
  * @param {i32} map a full table
  * @returns {void}
@@ -285,6 +312,7 @@ module.exports = {
 	mapEntryAt,
 	mapFind,
 	mapFindHashed,
+	mapFindText,
 	mapFree,
 	mapGet,
 	mapHash,

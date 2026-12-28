@@ -283,8 +283,11 @@ function bigSetWide(big, value) {
  * @returns {void}
  */
 function bigMultiply(big, factor) {
+	// Past the last limb set, only the carry has anything to add.
+	let used = big.length;
+	while (used > 0 && big[used - 1] === 0) used--;
 	let carry = 0;
-	for (let i = 0; i < big.length; i++) {
+	for (let i = 0; i < big.length && (i < used || carry !== 0); i++) {
 		const product = big[i] * factor + carry;
 		big[i] = product & LIMB_MASK;
 		carry = product >> LIMB_BITS;
@@ -964,6 +967,89 @@ function compareHalfway(digits, count, exponent, guess, upper) {
 }
 
 /**
+ * @param {f64} first a factor
+ * @param {f64} second another
+ * @param {f64} product their product, rounded
+ * @returns {f64} what the rounding left out, exactly, as Dekker splits the factors
+ */
+function productError(first, second, product) {
+	const firstSplit = first * 134217729;
+	const firstHigh = firstSplit - (firstSplit - first);
+	const firstLow = first - firstHigh;
+	const secondSplit = second * 134217729;
+	const secondHigh = secondSplit - (secondSplit - second);
+	const secondLow = second - secondHigh;
+	return (
+		firstLow * secondLow -
+		(product -
+			firstHigh * secondHigh -
+			firstLow * secondHigh -
+			firstHigh * secondLow)
+	);
+}
+
+/**
+ * Reads a decimal as the sum of two doubles, about 100 bits, which decides its
+ * rounding unless it is next to halfway between two doubles.
+ * @param {Borrowed<Int32Array>} digits its digits
+ * @param {i32} count how many
+ * @param {i32} exponent the power of ten they are scaled by
+ * @returns {f64} the nearest double, NaN when this cannot tell
+ */
+function nearestOf(digits, count, exponent) {
+	// Past these the second double has too few digits, or is below the least one.
+	if (count > 30 || count + exponent < -270) return Number.NaN;
+	const leading = count < 15 ? count : 15;
+	/** @type {f64} */
+	let high = 0;
+	for (let i = 0; i < leading; i++) high = high * 10 + Number(digits[i]);
+	/** @type {f64} */
+	let low = 0;
+	if (count > leading) {
+		/** @type {f64} */
+		let rest = 0;
+		for (let i = leading; i < count; i++) rest = rest * 10 + Number(digits[i]);
+		const scaled = exactPow10(count - leading);
+		const product = high * scaled;
+		const error = productError(high, scaled, product);
+		high = product + rest;
+		low = error + (rest - (high - product));
+	}
+	// A large one is read 2^128 times smaller, so that no step overflows.
+	const shrunk = count + exponent > 270;
+	if (shrunk) {
+		high *= 2.938735877055719e-39;
+		low *= 2.938735877055719e-39;
+	}
+	let power = exponent;
+	while (power > 0) {
+		const step = power > 22 ? 22 : power;
+		const factor = exactPow10(step);
+		const product = high * factor;
+		const error = productError(high, factor, product) + low * factor;
+		high = product + error;
+		low = error - (high - product);
+		power -= step;
+	}
+	while (power < 0) {
+		const step = power < -22 ? 22 : -power;
+		const divisor = exactPow10(step);
+		const quotient = high / divisor;
+		const product = quotient * divisor;
+		const left =
+			high - product - productError(quotient, divisor, product) + low;
+		const error = left / divisor;
+		high = quotient + error;
+		low = error - (high - quotient);
+		power += step;
+	}
+	// Ziv's test: a little more of the second double still rounds to the first.
+	const nearest = high + low;
+	if (nearest !== high || high + low * 1.0000001 !== high) return Number.NaN;
+	return shrunk ? high * 3.402823669209385e38 : high;
+}
+
+/**
  * The double closest to `digits × 10^exponent`, a tie going to the even one:
  * exact in doubles when both fit, else a guess moved a place at a time.
  * @param {Borrowed<Int32Array>} digits significant digits, no leading or trailing zero
@@ -983,6 +1069,8 @@ function strtod(digits, count, exponent) {
 	if (count <= 15 && power >= -22 && power <= 22) {
 		return power >= 0 ? guess * exactPow10(power) : guess / exactPow10(-power);
 	}
+	const nearest = nearestOf(digits, count, exponent);
+	if (!Number.isNaN(nearest)) return nearest;
 	while (power > 0) {
 		const step = power > 22 ? 22 : power;
 		guess *= exactPow10(step);

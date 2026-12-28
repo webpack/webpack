@@ -216,6 +216,104 @@ const eitherAt = (index) =>
 const both = (first, second) => `${first},${second}`;
 
 /**
+ * @param {i32} index which
+ * @returns {string} its name as a memo gives it, or stored there now
+ */
+const memoized = (index) => {
+	/** @type {MutablyBorrowed<Names>} */
+	const names = /** @type {Names} */ (STATE.current);
+	/** @type {MutablyBorrowed<string[]>} */
+	const memo = names.others;
+	const cached = memo[index];
+	if (cached.length > 12) return cached;
+	return (memo[index] = `${cached}-memoized-memoized`);
+};
+
+/**
+ * @param {i32} index which
+ * @returns {string} its name, written once it is read
+ */
+const readThenWritten = (index) => {
+	/** @type {MutablyBorrowed<Names>} */
+	const names = /** @type {Names} */ (STATE.current);
+	const name = names.names[index];
+	names.names[index] = `written-${index}-after-it-is-read`;
+	return name;
+};
+
+/**
+ * @param {i32} index which
+ * @returns {string} its name, a `finally` writing it on the way out
+ */
+const finallyWritten = (index) => {
+	/** @type {MutablyBorrowed<Names>} */
+	const names = /** @type {Names} */ (STATE.current);
+	try {
+		return names.names[index];
+	} finally {
+		names.names[index] = `${index}-on-the-way-out`;
+		names.others[index] = `${lengthAfter(names.names[index])}-after`;
+	}
+};
+
+/**
+ * @param {boolean} early whether to leave before the write
+ * @returns {string} a name used last in a branch left early, or after a write
+ */
+const branched = (early) => {
+	/** @type {MutablyBorrowed<Names>} */
+	const names = /** @type {Names} */ (STATE.current);
+	const name = names.names[2];
+	if (early) {
+		return `${name}!`;
+	}
+	names.names[2] = `${name}-past-the-branch`;
+	return `${lengthAfter(name)}:${name}`;
+};
+
+/**
+ * @param {() => void} run what to run
+ * @returns {string} a name, read around a function value writing it
+ */
+const around = (run) => {
+	const name = nameAt(1);
+	run();
+	return `${lengthAfter(name)}:${name}`;
+};
+
+/**
+ * @returns {void}
+ */
+const renameSecond = () => {
+	/** @type {MutablyBorrowed<Names>} */
+	const names = /** @type {Names} */ (STATE.current);
+	names.names[1] = "written-by-a-function-value";
+};
+
+/**
+ * @param {i32} times how many turns
+ * @returns {string} a name read on every turn, written at the end of each
+ */
+const looped = (times) => {
+	/** @type {MutablyBorrowed<Names>} */
+	const names = /** @type {Names} */ (STATE.current);
+	let all = "";
+	const name = names.names[2];
+	let i = 0;
+	while (i < times && name.length > 0) {
+		all += name;
+		names.names[2] = `turn-${i}-turn-${i}-turn`;
+		all += `${lengthAfter(names.names[2])}`;
+		i++;
+	}
+	for (const other = names.names[2]; i > 0 && other.length > 0; i--) {
+		all += `${lengthAfter(other)}${other}`;
+		names.names[2] = `back-${i}-back-${i}-back`;
+	}
+	return all;
+};
+
+/**
  * @param {string} given a stored name, lent
  * @returns {string} it, after what stores it is written
  */
@@ -243,6 +341,14 @@ const items = (name) => {
 		if (nameAt(i) === `${name}1`) all += "found ";
 		all += `${eitherAt(i)} ${/** @type {Names} */ (STATE.current).nameOf(i)};`;
 	}
+	const once = memoized(1);
+	all += once === memoized(1) ? once : "another";
+	const written = readThenWritten(1);
+	all += `${lengthAfter(written)}${written}`;
+	const finished = finallyWritten(1);
+	all += `${lengthAfter(finished)}${finished}`;
+	all += around(renameSecond);
+	all += `${branched(true)}${branched(false)}${looped(3)}`;
 	// Kept across writes of it, of another array's and of its array.
 	const first = nameAt(0);
 	const direct = /** @type {Names} */ (STATE.current).names[0];

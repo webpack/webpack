@@ -875,11 +875,19 @@ const addFindHelpers = (module, binaryen) => {
  * @property {string[]} places where it is stored: a field's name, or `[]` and an array's
  * @property {string=} lender the function returning it, whose places these are
  * @property {boolean} outlived whether the object holding it cannot be freed before the loan ends
+ * @property {boolean} rooted whether that object outlives the call, so the string may be returned as it is
  * @property {string[]} events what its function calls and lets go of, in order
  * @property {number} from where in them it starts
  * @property {number=} to where it ends, the function's end when left out
  * @property {boolean} kept whether a reference is taken whatever runs
  * @property {() => boolean} captured whether a closure reads it too, perhaps later
+ */
+
+/**
+ * A function returning only stored strings.
+ * @typedef {object} TextLender
+ * @property {string[]} places where they are stored
+ * @property {TextLoan[]} loans the loans it passes on, each to need no reference
  */
 
 /**
@@ -902,18 +910,10 @@ const releasesOf = (place, outlived) => {
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
  * @param {TextLoan[]} loans every loan of the program
- * @param {Map<string, string[]>} lenders each function lending what it returns, with where that is stored
+ * @param {Map<string, TextLender>} lenders each function lending what it returns, those that cannot taken out
  * @param {Map<string, string[]>} effects each function's calls and what it lets go of
- * @param {string[]} valueFunctions what a call through the table may run
  */
-const addLoanFlags = (
-	module,
-	binaryen,
-	loans,
-	lenders,
-	effects,
-	valueFunctions
-) => {
+const addLoanFlags = (module, binaryen, loans, lenders, effects) => {
 	const flag = (/** @type {string} */ name, /** @type {boolean} */ value) =>
 		module.addGlobal(
 			name,
@@ -923,14 +923,14 @@ const addLoanFlags = (
 		);
 	/** @type {Map<string, Set<string>>} */
 	const causes = new Map();
-	for (const [name, events] of [...effects, [TABLE, valueFunctions]]) {
-		for (const event of /** @type {string[]} */ (events)) {
+	for (const [name, events] of effects) {
+		for (const event of events) {
 			let from = causes.get(event);
 			if (from === undefined) {
 				from = new Set();
 				causes.set(event, from);
 			}
-			from.add(/** @type {string} */ (name));
+			from.add(name);
 		}
 	}
 	/** @type {Map<string, Set<string>>} */
@@ -952,22 +952,33 @@ const addLoanFlags = (
 		}
 		return reaching;
 	};
+	/**
+	 * @param {TextLoan} loan a loan
+	 * @param {string[]} places where its string is stored
+	 * @returns {boolean} whether the stored one may go before it ends
+	 */
+	const mayGo = ({ captured, events, from, outlived, to }, places) =>
+		captured() ||
+		places.some((place) => {
+			const reaching = reachingOf(place, outlived);
+			return events
+				.slice(from, to)
+				.some((event) => event === STARTS + place || reaching.has(event));
+		});
+	for (const [name, { loans: passed }] of lenders) {
+		if (passed.some((loan) => mayGo(loan, loan.places))) lenders.delete(name);
+	}
 	for (const loan of loans) {
-		const { outlived, events, from, to, lender } = loan;
-		const places = lender === undefined ? loan.places : lenders.get(lender);
-		const counted =
-			places === undefined ||
-			loan.kept ||
-			loan.captured() ||
-			places.some((place) => {
-				const reaching = reachingOf(place, outlived);
-				return events
-					.slice(from, to)
-					.some((event) => event === STARTS + place || reaching.has(event));
-			});
+		const { lender } = loan;
+		if (lender === undefined) {
+			flag(loan.flag, mayGo(loan, loan.places));
+			continue;
+		}
+		const lent = lenders.get(lender);
 		// What a function not lending returns is a reference already.
-		flag(loan.flag, counted && (lender === undefined || places !== undefined));
-		if (lender !== undefined) flag(`${loan.flag}.held`, counted);
+		const held = lent === undefined || loan.kept || mayGo(loan, lent.places);
+		flag(loan.flag, held && lent !== undefined);
+		flag(`${loan.flag}.held`, held);
 	}
 };
 
@@ -1753,7 +1764,7 @@ const compile = async (
 		const textLoans = [];
 		// Where what each function returns is stored, when it returns only stored
 		// strings: its calls then take the reference, those that need one.
-		/** @type {Map<string, string[]>} */
+		/** @type {Map<string, TextLender>} */
 		const textLenders = new Map();
 		// Every function with a `return` of a stored string, lending it or not.
 		/** @type {Set<string>} */
@@ -4699,6 +4710,19 @@ const compile = async (
 				// Where every string returned so far is stored, `null` once one is not.
 				/** @type {Set<string> | null} */
 				let returnedPlaces = new Set();
+				// The stored strings lent to a `const`, each with where it is last used.
+				/** @type {{ loan: TextLoan, last: number }[]} */
+				const boundLoans = [];
+				/** @type {Map<Binding, TextLoan>} */
+				const lentBindings = new Map();
+				// The loans each `return` of such a `const` passes on.
+				/** @type {TextLoan[]} */
+				const passedLoans = [];
+				// What each `const` of an array or object is, by where it is declared.
+				/** @type {Map<number, number>} */
+				const aliases = new Map();
+				// How many `finally` blocks may yet be lowered, out of the source's order.
+				let finallyDepth = 0;
 				// The stored strings lent until this statement ends.
 				/** @type {TextLoan[]} */
 				const openLoans = [];
@@ -6693,7 +6717,10 @@ const compile = async (
 						type,
 						node
 					);
-					if (lowered.fresh) return expression;
+					// A literal is never freed, so it is not counted.
+					if (lowered.fresh || literalOf(expression) !== undefined) {
+						return expression;
+					}
 					const text = addLocal(binaryen.i32);
 					return module.block(
 						null,
@@ -6709,12 +6736,27 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node an identifier
+				 * @returns {number} the field it is a `const` borrow of, `0` when it is none
+				 */
+				const aliasOf = (node) => {
+					const named = site.name(node);
+					if (!lookupLocal(named)) return 0;
+					const binding = lookup(named, node);
+					return binding.owned || !binding.mode.startsWith("borrow")
+						? 0
+						: aliases.get(binding.start) || 0;
+				};
+
+				/**
 				 * @param {number} node an expression giving an array
 				 * @returns {string} how `TextLoan` names its items: by its field or global, `[]` when it has no one name
 				 */
 				const itemsOf = (node) => {
 					if (site.type(node) === NodeType.Identifier) {
 						const named = site.name(node);
+						const alias = aliasOf(node);
+						if (alias !== 0) return itemsOf(alias);
 						return !lookupLocal(named) && globals.has(named)
 							? `[]${prefix}${named}`
 							: "[]";
@@ -6820,6 +6862,7 @@ const compile = async (
 						outlived:
 							!isShared(unwrapped(holderType) || holderType) &&
 							isLentHere(holder),
+						rooted: isRooted(node),
 						events,
 						from: events.length,
 						to: undefined,
@@ -6848,6 +6891,7 @@ const compile = async (
 						places: [],
 						lender: target,
 						outlived: false,
+						rooted: false,
 						events,
 						from: events.length,
 						to: undefined,
@@ -6919,6 +6963,60 @@ const compile = async (
 						],
 						binaryen.i32
 					);
+				};
+
+				/**
+				 * Where a `const` is used last: a use in a loop begun after it lasts to the
+				 * loop's end, and one of a `for`'s own to the end of that.
+				 * @param {string} bound the `const`
+				 * @param {number} declared where its declaration ends
+				 * @returns {number} the position
+				 */
+				const lastUseOf = (bound, declared) => {
+					let last = declared;
+					/**
+					 * @param {number} node a node
+					 * @param {number} loopEnd the end of the outermost loop it repeats in, `-1` outside one
+					 */
+					const visit = (node, loopEnd) => {
+						for (const child of site.children(node)) {
+							if (site.end(child) <= declared) continue;
+							const type = site.type(child);
+							const init =
+								type === NodeType.ForStatement
+									? site.field(0, Field.init, child)
+									: 0;
+							const repeats =
+								type === NodeType.ForStatement ||
+								type === NodeType.ForOfStatement ||
+								type === NodeType.ForInStatement ||
+								type === NodeType.WhileStatement ||
+								type === NodeType.DoWhileStatement;
+							const end =
+								loopEnd === -1 &&
+								repeats &&
+								(site.start(child) > declared ||
+									(init !== 0 && site.end(init) >= declared))
+									? site.end(child)
+									: loopEnd;
+							if (type === NodeType.Identifier && site.name(child) === bound) {
+								last = Math.max(last, end, site.end(child));
+							}
+							visit(child, end);
+						}
+					};
+					visit(fn, -1);
+					return last;
+				};
+
+				/**
+				 * Ends each loan to a `const` used no more, as Rust's borrows end.
+				 * @param {number} end where the statement just lowered ends
+				 */
+				const endLoans = (end) => {
+					for (const { loan, last } of boundLoans) {
+						if (loan.to === undefined && end >= last) loan.to = events.length;
+					}
 				};
 
 				/**
@@ -12707,13 +12805,16 @@ const compile = async (
 					const key = keyWords(valueAs(args[0], keyType), keyType);
 					code.push(key.code);
 					const words = () => [table(), key.low(), key.high()];
+					const found = () =>
+						keyType === "string"
+							? module.call(
+									`${MAPS_PREFIX}mapFindText`,
+									[table(), key.low()],
+									binaryen.i32
+								)
+							: module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32);
 					if (property === "has") {
-						code.push(
-							module.i32.ne(
-								module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32),
-								module.i32.const(0)
-							)
-						);
+						code.push(module.i32.ne(found(), module.i32.const(0)));
 						return {
 							expression: module.block(null, code, binaryen.i32),
 							type: "bool"
@@ -12730,10 +12831,7 @@ const compile = async (
 						const entry = addLocal(binaryen.i32);
 						const at = () => module.local.get(entry, binaryen.i32);
 						code.push(
-							module.local.set(
-								entry,
-								module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32)
-							),
+							module.local.set(entry, found()),
 							module.if(
 								module.i32.eqz(at()),
 								module.i32.const(0),
@@ -12749,12 +12847,7 @@ const compile = async (
 						// A missing key gives `undefined`, as Rust's `get` gives `None`.
 						const optional = `${valueType} | undefined`;
 						const entry = addLocal(binaryen.i32);
-						code.push(
-							module.local.set(
-								entry,
-								module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32)
-							)
-						);
+						code.push(module.local.set(entry, found()));
 						const present = loadAt(
 							valueType,
 							module.i32.add(
@@ -13281,8 +13374,11 @@ const compile = async (
 									module.i32.add(get(array), module.i32.const(4)),
 									module.i32.shl(get(index), module.i32.const(shiftOf(type)))
 								);
+					const filled = valueAs(args[0], element);
+					const isLiteralText =
+						isText(element) && literalOf(filled) !== undefined;
 					code.push(
-						module.local.set(value, valueAs(args[0], element)),
+						module.local.set(value, filled),
 						module.local.set(
 							index,
 							args.length > 1
@@ -13305,9 +13401,11 @@ const compile = async (
 												stringCall("stringRelease", [
 													loadAt(element, address())
 												]),
-												stringCall("stringRetain", [
-													module.local.get(value, wasm)
-												])
+												isLiteralText
+													? module.nop()
+													: stringCall("stringRetain", [
+															module.local.get(value, wasm)
+														])
 											]
 										: boxedOf(optionalBase(element) || element) !== null
 											? [
@@ -15844,21 +15942,23 @@ const compile = async (
 							/** @type {string} */ (passed.returns),
 							binaryen
 						);
-						module.addFunction(
-							trampoline,
-							binaryen.createType([
-								binaryen.i32,
-								...types,
-								...ignored.map((type) => wasmType(type, binaryen))
-							]),
-							result,
-							[],
-							module.call(
-								target,
-								types.map((type, i) => module.local.get(i + 1, type)),
-								result
+						separately(() =>
+							module.addFunction(
+								trampoline,
+								binaryen.createType([
+									binaryen.i32,
+									...types,
+									...ignored.map((type) => wasmType(type, binaryen))
+								]),
+								result,
+								[],
+								module.call(
+									target,
+									types.map((type, i) => module.local.get(i + 1, type)),
+									result
+								)
 							)
-						);
+						)();
 					}
 					return trampoline;
 				};
@@ -16089,20 +16189,22 @@ const compile = async (
 					const types = lifted.signature.parameters.map((type) =>
 						wasmType(/** @type {string} */ (type), binaryen)
 					);
-					module.addFunction(
-						target,
-						binaryen.createType([binaryen.i32, ...types]),
-						wasmType(
-							/** @type {string} */ (lifted.signature.returns),
-							binaryen
-						),
-						[],
-						callFromFrame(
-							lifted,
-							0,
-							types.map((type, i) => module.local.get(i + 1, type))
+					separately(() =>
+						module.addFunction(
+							target,
+							binaryen.createType([binaryen.i32, ...types]),
+							wasmType(
+								/** @type {string} */ (lifted.signature.returns),
+								binaryen
+							),
+							[],
+							callFromFrame(
+								lifted,
+								0,
+								types.map((type, i) => module.local.get(i + 1, type))
+							)
 						)
-					);
+					)();
 					return target;
 				};
 
@@ -16382,35 +16484,37 @@ const compile = async (
 					if (hostTrampolines.has(name)) return name;
 					hostTrampolines.add(name);
 					const returns = /** @type {string} */ (member.returns);
-					module.addFunction(
-						name,
-						binaryen.createType([
-							binaryen.i32,
-							...parameters.map((type) => wasmType(type, binaryen))
-						]),
-						wasmType(returns, binaryen),
-						[],
-						module.call(
-							imported,
-							[
-								module.local.get(0, binaryen.i32),
-								module.i32.const(parameters.length),
-								...all.map((type, i) => {
-									const wasm = wasmType(type, binaryen);
-									if (i < parameters.length) {
-										return module.local.get(i + 1, wasm);
-									}
-									// Not passed: the host sees only as many as the count says.
-									return wasm === binaryen.i64
-										? module.i64.const(BigInt(0))
-										: wasm === binaryen.f64
-											? module.f64.const(0)
-											: module.i32.const(0);
-								})
-							],
-							wasmType(returns, binaryen)
+					separately(() =>
+						module.addFunction(
+							name,
+							binaryen.createType([
+								binaryen.i32,
+								...parameters.map((type) => wasmType(type, binaryen))
+							]),
+							wasmType(returns, binaryen),
+							[],
+							module.call(
+								imported,
+								[
+									module.local.get(0, binaryen.i32),
+									module.i32.const(parameters.length),
+									...all.map((type, i) => {
+										const wasm = wasmType(type, binaryen);
+										if (i < parameters.length) {
+											return module.local.get(i + 1, wasm);
+										}
+										// Not passed: the host sees only as many as the count says.
+										return wasm === binaryen.i64
+											? module.i64.const(BigInt(0))
+											: wasm === binaryen.f64
+												? module.f64.const(0)
+												: module.i32.const(0);
+									})
+								],
+								wasmType(returns, binaryen)
+							)
 						)
-					);
+					)();
 					return name;
 				};
 
@@ -16462,7 +16566,11 @@ const compile = async (
 					}
 					callsTable = true;
 					const values = argumentsOf(args, calledSignature, []);
-					events.push(TABLE);
+					const called = binaryen.createType([
+						binaryen.i32,
+						...types.map((type) => wasmType(type, binaryen))
+					]);
+					events.push(`${TABLE} ${called} ${wasmType(returnType, binaryen)}`);
 					return spilledCall(
 						values,
 						types,
@@ -17241,6 +17349,22 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node an expression naming a place, `a.b[c].d`
+				 * @returns {boolean} whether what holds it outlives the call: `this`, a borrowed parameter or a static
+				 */
+				const isRooted = (node) => {
+					let root = node;
+					while (site.type(root) === NodeType.MemberExpression) {
+						root = site.field(0, Field.object, root);
+					}
+					if (isLentHere(root)) return true;
+					if (site.type(root) !== NodeType.Identifier) return false;
+					if (!lookupLocal(site.name(root))) return true;
+					const alias = aliasOf(root);
+					return alias !== 0 && isRooted(alias);
+				};
+
+				/**
 				 * @param {number} given what a function returns
 				 * @returns {string[] | null} each place it may be stored, outliving the call, `null` when it may be elsewhere
 				 */
@@ -17257,17 +17381,23 @@ const compile = async (
 							? null
 							: [...first, ...second];
 					}
-					const place = textPlaceOf(node);
-					if (place === null) return null;
-					let root = node;
-					while (site.type(root) === NodeType.MemberExpression) {
-						root = site.field(0, Field.object, root);
+					if (
+						site.type(node) === NodeType.Identifier &&
+						lookupLocal(site.name(node))
+					) {
+						const loan = lentBindings.get(lookup(site.name(node), node));
+						if (loan === undefined || !loan.rooted) return null;
+						passedLoans.push(loan);
+						return loan.places;
 					}
-					return isLentHere(root) ||
-						(site.type(root) === NodeType.Identifier &&
-							!lookupLocal(site.name(root)))
-						? [place]
-						: null;
+					// `return (memo[slot] = hit)`: what is stored now.
+					const stored =
+						site.type(node) === NodeType.AssignmentExpression &&
+						site.textOf(Part.operator, node) === "="
+							? site.field(0, Field.left, node)
+							: node;
+					const place = textPlaceOf(stored);
+					return place !== null && isRooted(stored) ? [place] : null;
 				};
 
 				/**
@@ -17275,7 +17405,14 @@ const compile = async (
 				 * @returns {ExpressionRef} it, its reference taken by the caller when every `return` lends a stored one
 				 */
 				const returnedText = (argument) => {
-					const places = lentPlacesOf(argument);
+					// A `finally` or a disposal still to run may let the stored one go.
+					const places =
+						finalizers.length > 0 ||
+						scopes.some((scope) =>
+							[...scope.values()].some(({ using }) => using === true)
+						)
+							? null
+							: lentPlacesOf(argument);
 					if (places === null || returnedPlaces === null) {
 						returnedPlaces = null;
 						return ownedString(argument, returns);
@@ -17410,10 +17547,12 @@ const compile = async (
 					flushTemps();
 					// Each enclosing `finally` runs, innermost first, once the value is computed.
 					const enclosing = finalizers.splice(0);
+					finallyDepth++;
 					for (const { node: finalizer } of [...enclosing].reverse()) {
 						lowerStatement(finalizer);
 						flushTemps();
 					}
+					finallyDepth--;
 					finalizers.push(...enclosing);
 					releaseDownTo(0, moved === null ? -1 : moved.index);
 					current.terminator = { kind: "return", value };
@@ -17433,6 +17572,7 @@ const compile = async (
 					const block = current;
 					const before = block.code.length;
 					lowerStatementCode(node);
+					if (finallyDepth === 0) endLoans(site.end(node));
 					if (!options.sourceMap) return;
 					// A nested statement's own position wins: it was mapped first.
 					for (let i = before; i < block.code.length; i++) {
@@ -17549,6 +17689,14 @@ const compile = async (
 										"a variable needs a number type and an initial value",
 										site.start(id)
 									);
+								}
+								if (
+									init !== 0 &&
+									isOwned(type) &&
+									site.type(init) === NodeType.MemberExpression &&
+									site.textOf(Part.kind, node) === "const"
+								) {
+									aliases.set(site.start(id), init);
 								}
 								// `let x;`: E0381 holds each read until a write, so its start is unread.
 								if (init === 0) {
@@ -17909,6 +18057,11 @@ const compile = async (
 										start: site.start(id)
 									};
 									loan.captured = () => tree.homes.has(binding);
+									boundLoans.push({
+										loan,
+										last: lastUseOf(site.name(id), site.end(declarator))
+									});
+									if (place !== null) lentBindings.set(binding, loan);
 									const scope = scopes[scopes.length - 1];
 									declare(scope, site.name(id), binding);
 									declare(scope, `#kept:${site.name(id)}`, {
@@ -18147,9 +18300,13 @@ const compile = async (
 							current = newBlock();
 							break;
 						}
-						case NodeType.TryStatement:
+						case NodeType.TryStatement: {
+							const ends = site.field(0, Field.finalizer, node) !== 0;
+							if (ends) finallyDepth++;
 							lowerTry(node);
+							if (ends) finallyDepth--;
 							break;
+						}
 						case NodeType.LabeledStatement:
 							pendingLabel = site.name(site.field(0, Field.label, node));
 							lowerStatement(site.field(0, Field.body, node));
@@ -18575,7 +18732,10 @@ const compile = async (
 				);
 				events = outerEvents;
 				if (returnedPlaces !== null && returnedPlaces.size > 0) {
-					textLenders.set(ownName(name, thisType), [...returnedPlaces]);
+					textLenders.set(ownName(name, thisType), {
+						places: [...returnedPlaces],
+						loans: passedLoans
+					});
 				}
 				if (options.sourceMap) {
 					let fileIndex = debugFiles.get(filename);
@@ -19349,6 +19509,16 @@ const compile = async (
 				textLenders.delete(name);
 			}
 		}
+		// A call through the table may run any function of its signature.
+		for (const name of new Set(valueFunctions)) {
+			const found = module.getFunction(name);
+			if (found === 0) continue;
+			const { params, results } = binaryen.getFunctionInfo(found);
+			const through = `${TABLE} ${params} ${results}`;
+			const runs = effects.get(through) || [];
+			effects.set(through, [...runs, name]);
+		}
+		addLoanFlags(module, binaryen, textLoans, textLenders, effects);
 		for (const name of textReturners) {
 			module.addGlobal(
 				`ironclad.gives.${name}`,
@@ -19357,14 +19527,6 @@ const compile = async (
 				module.i32.const(textLenders.has(name) ? 0 : 1)
 			);
 		}
-		addLoanFlags(
-			module,
-			binaryen,
-			textLoans,
-			textLenders,
-			effects,
-			valueFunctions
-		);
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);
 		// A stub the exports or the start function still reach: its function is refused.
