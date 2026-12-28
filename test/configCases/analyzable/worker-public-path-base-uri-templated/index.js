@@ -14,12 +14,11 @@ it("should spell a template the compiler resolved rather than hand it over", () 
 		"utf8"
 	);
 	const specifier = bundle.match(
-		/new URL\(\s*(?:\/\* worker import \*\/\s*)?"(workers\/[^"]+worker_js\.mjs)"/
+		/new URL\(\s*(?:\/\* worker import \*\/\s*)?"(https:\/\/base\.example\.com\/app\/workers\/[^"]+worker_js\.mjs)"/
 	);
 
-	// Known gap: the url is read against the output root rather than the base the
-	// entry set, which only a baked base would reach. A fallback would be worse: it
-	// writes the option as configured, naming a directory spelled with the template.
+	// A fallback would write the option as configured, naming a directory spelled
+	// with the template rather than the one the compiler resolved.
 	expect(specifier).not.toBe(null);
 	expect(specifier[1]).not.toContain("[runtime]");
 });

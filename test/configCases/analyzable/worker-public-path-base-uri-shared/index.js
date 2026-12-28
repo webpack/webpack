@@ -4,13 +4,15 @@ import path from "path";
 const read = (name) =>
 	fs.readFileSync(path.join(__STATS__.outputPath, name), "utf8");
 
-it("should decide per runtime whether the worker url can be baked", () => {
-	// The entry with a base reads the relative path against it, so only the entry
-	// without one may name the file outright.
+it("should bake each runtime's url against the base that runtime reads", () => {
+	// One module in both runtimes: the entry with a base reads the relative path
+	// against it, the one without names the file beside its own url.
 	expect(read("withbase.mjs")).toMatch(
-		/\/\* worker import \*\/ "workers\/" \+ __webpack_require__\.u\(/
+		/"https:\/\/base\.example\.com\/app\/workers\/worker_js\.mjs"\s*,\s*import\.meta\.url/
 	);
 	expect(read("nobase.mjs")).toMatch(
-		/\/\* worker import \*\/ "workers\/[^"]+\.mjs"/
+		/"workers\/worker_js\.mjs"\s*,\s*import\.meta\.url/
 	);
+	// Built at runtime so the assertion doesn't self-match this file's source.
+	expect(read("nobase.mjs")).not.toContain(`${"__webpack_require__"}.u(`);
 });

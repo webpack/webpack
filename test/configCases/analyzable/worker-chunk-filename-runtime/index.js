@@ -15,7 +15,7 @@ it("should keep the baked url where only the emitter can spell the chunk name", 
 	);
 	// The comment is dropped by a minimizer, so the url is read from `new URL`.
 	const specifier = bundle.match(
-		/new URL\(\s*(?:\/\* worker import \*\/\s*)?"workers\/([^"]+)"/
+		/new URL\(\s*(?:\/\* worker import \*\/\s*)?"https:\/\/base\.example\.com\/app\/workers\/([^"]+)"/
 	);
 
 	// The filename helper has no runtime of its own, so it would ask for a file
