@@ -54,14 +54,16 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `finishMake` too when the reason shows only there. The modules the
 dropped compilation built are built again, so the fresh one reports their
 problems, infers their unused code and calls its module hooks for them. The
-next build does the same after one that failed before its modules finished. The
-reasons are:
+next build does the same after one that failed before its modules finished.
+What a dropped or failed compilation read is read again. The reasons are:
 
 - The changed module requests other exports of side-effect-free modules that
   import others.
 - A module the rebuild dropped requested exports of side-effect-free modules
   that import others. One without imports, as an ignored module, defers nothing
   in either case.
+- A module lost an import, and may only be reachable through a side-effect-free
+  module that it requested exports of, as in an import cycle through a barrel.
 - A module requests exports a kept side-effect-free module still defers: a new
   or cached importer, or one an entry added in `finishMake` reaches.
 - A kept side-effect-free module is built again: a file its loader reads
