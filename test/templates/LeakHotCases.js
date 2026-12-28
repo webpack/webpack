@@ -180,12 +180,22 @@ const buildUpdates = async (
 			/** @type {FileCacheOptions} */ (options.cache).type === "filesystem"
 				? /** @type {FileCacheOptions} */ (options.cache)
 				: undefined;
+		const cacheDirectory = path.join(
+			__dirname,
+			"..",
+			"js",
+			".cache",
+			config.name,
+			name
+		);
+		// a cache an earlier run left would change what the case builds
+		rimraf.sync(cacheDirectory);
 		// the suite's cache under the case's own options
 		options.cache = {
 			...config.cache,
 			...ownCache,
 			type: "filesystem",
-			cacheDirectory: path.join(__dirname, "..", "js", ".cache", config.name, name)
+			cacheDirectory
 		};
 	}
 	options.infrastructureLogging = { level: "none" };
