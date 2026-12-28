@@ -51,7 +51,10 @@ Most reasons are known before `make`. Some show only once the changed modules
 are rebuilt; webpack then drops that compilation and starts a fresh one. Plugins
 see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `thisCompilation`, `compilation` and `make` twice for that rebuild, and
-`finishMake` too when the reason shows only there:
+`finishMake` too when the reason shows only there. The modules the
+dropped compilation built are built again, so the fresh one reports their
+problems, infers their unused code and calls its module hooks for them. The
+reasons are:
 
 - The changed module requests other exports of side-effect-free modules that
   import others.
