@@ -27,7 +27,8 @@ module.exports = {
 		},
 		d: { import: "./d.js", dependOn: "a", publicPath: "/d/" },
 		e: { import: "./e.js", runtime: "other" },
-		f: { import: "./f.js", runtime: "other", baseUri: "https://f.example/" }
+		f: { import: "./f.js", runtime: "other", baseUri: "https://f.example/" },
+		g: { import: "./g.js", runtime: "other", baseUri: "" }
 	},
 	output: {
 		filename: "[name].js"
