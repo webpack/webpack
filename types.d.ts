@@ -10608,6 +10608,14 @@ declare class EnableWasmLoadingPlugin {
 	 */
 	static checkEnabled(compiler: Compiler, type: string): void;
 }
+
+/**
+ * The nodes found inside one, and the epoch of the tree they were found in.
+ */
+declare interface EnclosedNodes {
+	epoch: number;
+	nodes: Set<number>;
+}
 type EncodingOptionFs =
 	| undefined
 	| null
@@ -29474,6 +29482,29 @@ declare interface Open {
 }
 
 /**
+ * A run that can be left half way: its state is the language's only between
+ * `resume` and `suspend`.
+ */
+declare interface OpenedRun {
+	/**
+	 * the run
+	 */
+	steps: Required<Iterator<PromiseLike<void>, void, void>> & {
+		[Symbol.iterator](): Iterator<PromiseLike<void>, void, void>;
+	};
+
+	/**
+	 * puts the run's state in place
+	 */
+	resume: () => void;
+
+	/**
+	 * parks it, putting back what was there
+	 */
+	suspend: () => void;
+}
+
+/**
  * Enables/Disables integrated optimizations.
  */
 declare interface Optimization {
@@ -46024,6 +46055,13 @@ declare namespace exports {
 				export let isLetter: (cc: number) => boolean;
 				export let isSimpleIdentifier: (value: string) => boolean;
 				export let normalizeUrl: (str: string, isString: boolean) => string;
+				export let openRun: (
+					input: string | KeptTree,
+					visits: NodeVisits,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,
+					options: CssProcessOptions,
+					path: CssSyntaxPath
+				) => OpenedRun;
 				export let parseABlocksContents: (
 					input: string | CssTokenizer,
 					pos?: number,
@@ -46099,6 +46137,15 @@ declare namespace exports {
 				export let unescapeIdentifier: MakeCacheableResult<string> & {
 					bindCache: BindCache<string>;
 				};
+				export namespace visitedTree {
+					export let nodeTypes: Readonly<Record<string, number>>;
+					export let encloses: (
+						node: number,
+						memo: { inside?: EnclosedNodes }
+					) => boolean;
+					export let edits: () =>
+						undefined | Pick<EditContext, "isLeft" | "isWalking">;
+				}
 				export { CssSyntaxParser as Parser, CssTokenizer as Tokenizer };
 			}
 			/** exposed as `webpack.css.syntax.printer`; unstable API @experimental */ export namespace printer {
@@ -46308,6 +46355,13 @@ declare namespace exports {
 				) => string;
 				export let metaTag: (name: string, content: string) => string;
 				export let namespaceOf: (el: number) => number;
+				export let openRun: (
+					input: string | KeptTree,
+					visits: NodeVisits,
+					writer: PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>,
+					options: HtmlProcessOptions,
+					path: HtmlSyntaxPath
+				) => OpenedRun;
 				export let parseCssUrls: (input: string) => [string, number, number][];
 				export let parseHtml: (
 					input: string,
@@ -46340,6 +46394,15 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: HtmlTokenCallbacks
 				) => number;
+				export namespace visitedTree {
+					export let nodeTypes: Readonly<Record<string, number>>;
+					export let encloses: (
+						node: number,
+						memo: { inside?: EnclosedNodes }
+					) => boolean;
+					export let edits: () =>
+						undefined | Pick<EditContext, "isLeft" | "isWalking">;
+				}
 				export let xmlCharacterData: (text: string, cdata?: boolean) => string;
 				export { HtmlSyntaxParser as Parser };
 			}
@@ -46497,6 +46560,17 @@ declare namespace exports {
 					options: MarkdownProcessOptions,
 					path?: MarkdownSyntaxPath
 				) => undefined | MarkdownSyntaxTree;
+				export let openRun: (
+					input: string | KeptTree,
+					visits: NodeVisits,
+					writer: PrintContext<
+						MarkdownSyntaxPath,
+						number,
+						MarkdownPrintOptions
+					>,
+					options: MarkdownProcessOptions,
+					path: MarkdownSyntaxPath
+				) => OpenedRun;
 				export let parseMarkdown: (
 					input: string,
 					pos?: number,
@@ -46512,6 +46586,15 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: MarkdownTokenCallbacks
 				) => number;
+				export namespace visitedTree {
+					export let nodeTypes: Readonly<Record<string, number>>;
+					export let encloses: (
+						node: number,
+						memo: { inside?: EnclosedNodes }
+					) => boolean;
+					export let edits: () =>
+						undefined | Pick<EditContext, "isLeft" | "isWalking">;
+				}
 				export {
 					MarkdownSyntaxParser as Parser,
 					MarkdownSyntaxTree as SyntaxTree,

@@ -85,7 +85,7 @@ const INPUTS = [
 	{
 		name: "typescript.js",
 		language: "javascript",
-		source: () => packageFile("typescript", "lib/typescript.js"),
+		source: () => packageFile("typescript6", "lib/typescript.js"),
 		options: { sourceType: "script" }
 	},
 	{

@@ -4146,11 +4146,13 @@ const describeViolation = ({
 	if (privateAccess) {
 		const { name, kind } = privateAccess;
 		const owner = /** @type {ClassFacts} */ (privateAccess.owner);
-		return `\`${name}\` is a private ${kind} of \`${owner.name}\`, declared in ${
-			owner.file
-		}, and was reached from here ${times(
+		return `\`${name}\` is a private ${kind} of \`${
+			owner.name
+		}\`, declared in ${owner.file}, and was reached from here ${times(
 			objects
-		)}, but Rust lets only its own module reach it; make it public — drop the \`_\` and document it — or move this use into ${owner.file}`;
+		)}, but Rust lets only its own module reach it; make it public — drop the \`_\` and document it — or move this use into ${
+			owner.file
+		}`;
 	}
 	if (unassignedBinding) {
 		const { name } = unassignedBinding;

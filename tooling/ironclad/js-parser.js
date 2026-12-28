@@ -27,14 +27,17 @@ const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
 /** @type {string[]} */
 const STUBS = [];
 
-const kValue = Symbol("value");
-const kRange = Symbol("range");
-
 /**
  * A comment the compiled parse collected, copied out as `LazyComment` shows
  * one: its kind and offsets its own fields, its text and range getters.
  */
 class CopiedComment {
+	/** @type {string} */
+	#value;
+
+	/** @type {[number, number] | undefined} */
+	#range;
+
 	/**
 	 * @param {"Block" | "Line"} type its kind
 	 * @param {number} start where it starts
@@ -45,27 +48,24 @@ class CopiedComment {
 		this.type = type;
 		this.start = start;
 		this.end = end;
-		/** @type {string} */
-		this[kValue] = value;
-		/** @type {[number, number] | undefined} */
-		this[kRange] = undefined;
+		this.#value = value;
 	}
 
 	/**
 	 * @returns {string} its text
 	 */
 	get value() {
-		return this[kValue];
+		return this.#value;
 	}
 
 	/**
 	 * @returns {[number, number]} where it starts and ends
 	 */
 	get range() {
-		let range = this[kRange];
+		let range = this.#range;
 		if (range === undefined) {
 			range = /** @type {[number, number]} */ ([this.start, this.end]);
-			this[kRange] = range;
+			this.#range = range;
 		}
 		return range;
 	}

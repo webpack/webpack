@@ -4839,7 +4839,7 @@ describe("ironclad/compiled programs", () => {
 describe("ironclad/number types", () => {
 	const fs = require("fs");
 	const path = require("path");
-	const ts = require("typescript");
+	const ts = require("typescript6");
 	const { declarationTypes } = require("../../../tooling/ironclad/typecheck");
 	const types = require("../../../tooling/ironclad/types");
 

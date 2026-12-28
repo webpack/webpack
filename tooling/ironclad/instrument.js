@@ -49,7 +49,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 /** @import { CollectedComment as Comment, JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
 /** @typedef {ReturnType<typeof syntax.scopes.analyzeScope>} ScopeAnalysis */
 /** @typedef {ScopeAnalysis["globalScope"]} Scope */
-/** @typedef {Parameters<InstanceType<typeof JavascriptSourceProcessor>["use"]>[0]} VisitorMap */
+/** @typedef {Record<number, (site: JavascriptPath) => void>} VisitorMap */
 /** @typedef {{ position: number, text: string, depth: number, open: boolean }} Insertion */
 /** @import { CoveragePlan } from "./coverage.js" */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
@@ -4548,9 +4548,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	}
 	// `x._y` from outside `this`: Rust's private field or method, reachable only
 	// from the module, the file, its class is declared in.
-	const ownMember = /** @type {(site: JavascriptPath) => void} */ (
-		visitors[NodeType.MemberExpression]
-	);
+	const ownMember = visitors[NodeType.MemberExpression];
 	visitors[NodeType.MemberExpression] = (site) => {
 		ownMember(site);
 		const property = child(site, site.node, Field.property);
@@ -4604,9 +4602,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		surround(site, object, `${RUNTIME_GLOBAL}.reach(`, `, ${id})`);
 	};
 	// A read of a `let x;`: innermost, so every other wrapper sees its value.
-	const ownIdentifier = /** @type {(site: JavascriptPath) => void} */ (
-		visitors[NodeType.Identifier]
-	);
+	const ownIdentifier = visitors[NodeType.Identifier];
 	visitors[NodeType.Identifier] = (site) => {
 		ownIdentifier(site);
 		const id = unassigned.reads.get(site.start());
@@ -4625,9 +4621,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	};
 	// `list.map(() => …)` with a capture to drop: was `map` the built-in? Inside
 	// the wrappers the call put around its receiver, outside its receiver's own.
-	const ownCall = /** @type {(site: JavascriptPath) => void} */ (
-		visitors[NodeType.CallExpression]
-	);
+	const ownCall = visitors[NodeType.CallExpression];
 	visitors[NodeType.CallExpression] = (site) => {
 		ownCall(site);
 		const frames = guardFrames.get(memberKey(site, site.node));

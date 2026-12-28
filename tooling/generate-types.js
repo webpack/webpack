@@ -29,8 +29,8 @@ const is = require("typescript/ast/is");
 const {
 	getCombinedModifierFlags,
 	unescapeLeadingUnderscores
-} = require("typescript7/ast/utils");
-const { serverFS } = require("typescript7/fs");
+} = require("typescript/ast/utils");
+const { serverFS } = require("typescript/fs");
 const {
 	API,
 	ElementFlags,
