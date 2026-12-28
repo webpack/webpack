@@ -10,7 +10,7 @@ const load = () => import(/* webpackChunkName: "lazy" */ "./lazy");
  * @returns {string} its file name
  */
 const lazyName = () => {
-	const asset = STATS_JSON.assets.find((one) => /^lazy\./.test(one.name));
+	const asset = STATS_JSON.assets.find((one) => /^lazy\.[^.]+\.mjs$/.test(one.name));
 	expect(asset).toBeDefined();
 	return asset.name;
 };
