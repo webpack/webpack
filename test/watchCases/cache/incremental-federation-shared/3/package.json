@@ -1,0 +1,6 @@
+{
+  "name": "app",
+  "dependencies": {
+    "package": "^1.2.0"
+  }
+}
