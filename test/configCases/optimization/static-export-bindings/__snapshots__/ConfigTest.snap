@@ -5,7 +5,7 @@ exports[`ConfigTestCases optimization static-export-bindings static-export-bindi
 /******/ 	\\"use strict\\";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 462
+/***/ \\"U\\"
 /*!**************************!*\\\\
   !*** ./const-default.js ***!
   \\\\**************************/
@@ -23,7 +23,7 @@ const constDefault = \\"const-default\\";
 
 /***/ },
 
-/***/ 660
+/***/ \\"ao\\"
 /*!**************************!*\\\\
   !*** ./const-exports.js ***!
   \\\\**************************/
@@ -54,7 +54,7 @@ const aliased = \\"aliased\\";
 
 /***/ },
 
-/***/ 797
+/***/ \\"a9\\"
 /*!********************!*\\\\
   !*** ./cycle-a.js ***!
   \\\\********************/
@@ -65,7 +65,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   cyclicConst: () => (/* binding */ cyclicConst),
 /* harmony export */   readViaB: () => (/* binding */ readViaB)
 /* harmony export */ });
-/* harmony import */ var _cycle_b__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cycle-b */ 100);
+/* harmony import */ var _cycle_b__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cycle-b */ \\"S\\");
 
 
 const cyclicConst = \\"cyclic\\";
@@ -77,7 +77,7 @@ function readViaB() {
 
 /***/ },
 
-/***/ 100
+/***/ \\"S\\"
 /*!********************!*\\\\
   !*** ./cycle-b.js ***!
   \\\\********************/
@@ -87,7 +87,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   readFromB: () => (/* binding */ readFromB)
 /* harmony export */ });
-/* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cycle-a */ 797);
+/* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cycle-a */ \\"a9\\");
 
 
 function readFromB() {
@@ -97,7 +97,7 @@ function readFromB() {
 
 /***/ },
 
-/***/ 260
+/***/ \\"e\\"
 /*!****************************!*\\\\
   !*** ./default-binding.js ***!
   \\\\****************************/
@@ -118,7 +118,7 @@ function bumpDefault() {
 
 /***/ },
 
-/***/ 262
+/***/ \\"E\\"
 /*!*************************!*\\\\
   !*** ./default-expr.js ***!
   \\\\*************************/
@@ -134,7 +134,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 72
+/***/ \\"a\\"
 /*!****************************!*\\\\
   !*** ./default-fn-anon.js ***!
   \\\\****************************/
@@ -150,7 +150,7 @@ __webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
 
 /***/ },
 
-/***/ 914
+/***/ \\"a6\\"
 /*!****************************!*\\\\
   !*** ./default-fn-decl.js ***!
   \\\\****************************/
@@ -165,7 +165,7 @@ function fn() { return \\"default-fn\\"; }
 
 /***/ },
 
-/***/ 103
+/***/ \\"aX\\"
 /*!*****************************!*\\\\
   !*** ./function-exports.js ***!
   \\\\*****************************/
@@ -187,7 +187,7 @@ function fn2() {
 
 /***/ },
 
-/***/ 245
+/***/ \\"a1\\"
 /*!****************************!*\\\\
   !*** ./mutable-exports.js ***!
   \\\\****************************/
@@ -207,7 +207,7 @@ function increment() {
 
 /***/ },
 
-/***/ 381
+/***/ \\"v\\"
 /*!**************************!*\\\\
   !*** ./mutable-forms.js ***!
   \\\\**************************/
@@ -234,7 +234,7 @@ function mutateAll() {
 
 /***/ },
 
-/***/ 670
+/***/ \\"w\\"
 /*!***************************!*\\\\
   !*** ./reexport-chain.js ***!
   \\\\***************************/
@@ -246,8 +246,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   chainedIncrement: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_1__.increment),
 /* harmony export */   chainedLiteral: () => (/* reexport safe */ _reexport__WEBPACK_IMPORTED_MODULE_0__.literal)
 /* harmony export */ });
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ 660);
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport */ 245);
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport */ \\"ao\\");
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport */ \\"a1\\");
 // Re-export chain: this file re-exports from reexport.js which re-exports from const-exports.js
 
 // A mutable binding re-exported through two hops must stay live
@@ -256,7 +256,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 770
+/***/ \\"ae\\"
 /*!******************************!*\\\\
   !*** ./reexport-circular.js ***!
   \\\\******************************/
@@ -266,14 +266,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   reCircular: () => (/* reexport safe */ _cycle_a__WEBPACK_IMPORTED_MODULE_0__.cyclicConst)
 /* harmony export */ });
-/* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cycle-a */ 797);
+/* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cycle-a */ \\"a9\\");
 // Re-export from a circular module — should use getter
 
 
 
 /***/ },
 
-/***/ 992
+/***/ \\"y\\"
 /*!***************************!*\\\\
   !*** ./reexport-mixed.js ***!
   \\\\***************************/
@@ -287,9 +287,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   reFn: () => (/* reexport safe */ _function_exports__WEBPACK_IMPORTED_MODULE_1__.fn),
 /* harmony export */   reIncrement: () => (/* reexport safe */ _mutable_exports__WEBPACK_IMPORTED_MODULE_2__.increment)
 /* harmony export */ });
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
-/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mutable-exports */ 245);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ \\"ao\\");
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ \\"aX\\");
+/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mutable-exports */ \\"a1\\");
 // Mixed: direct const export + re-exports in the same module
 const ownConst = \\"own\\";
 
@@ -299,7 +299,7 @@ const ownConst = \\"own\\";
 
 /***/ },
 
-/***/ 787
+/***/ \\"an\\"
 /*!**************************!*\\\\
   !*** ./reexport-star.js ***!
   \\\\**************************/
@@ -311,8 +311,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fn2: () => (/* reexport safe */ _function_exports__WEBPACK_IMPORTED_MODULE_1__.fn2),
 /* harmony export */   namedConst: () => (/* reexport safe */ _const_exports__WEBPACK_IMPORTED_MODULE_0__.literal)
 /* harmony export */ });
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ \\"ao\\");
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ \\"aX\\");
 // Star export mixed with named re-export — star export should prevent value binding
 
 
@@ -320,7 +320,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 618
+/***/ \\"c\\"
 /*!*********************!*\\\\
   !*** ./reexport.js ***!
   \\\\*********************/
@@ -336,9 +336,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   literal: () => (/* reexport safe */ _const_exports__WEBPACK_IMPORTED_MODULE_0__.literal),
 /* harmony export */   renamed: () => (/* reexport safe */ _const_exports__WEBPACK_IMPORTED_MODULE_0__.renamed)
 /* harmony export */ });
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ 103);
-/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mutable-exports */ 245);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const-exports */ \\"ao\\");
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./function-exports */ \\"aX\\");
+/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mutable-exports */ \\"a1\\");
 
 
 
@@ -346,7 +346,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 973
+/***/ \\"L\\"
 /*!***********************!*\\\\
   !*** ./self-const.js ***!
   \\\\***********************/
@@ -357,7 +357,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   readSelf: () => (/* binding */ readSelf),
 /* harmony export */   selfConst: () => (/* binding */ selfConst)
 /* harmony export */ });
-/* harmony import */ var _self_const__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./self-const */ 973);
+/* harmony import */ var _self_const__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./self-const */ \\"L\\");
 // Self-cycle: const must fall back to a getter so reading via the namespace works
 
 
@@ -370,7 +370,7 @@ function readSelf() {
 
 /***/ },
 
-/***/ 990
+/***/ \\"aG\\"
 /*!*************************!*\\\\
   !*** ./star-mutable.js ***!
   \\\\*************************/
@@ -381,7 +381,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   counter: () => (/* reexport safe */ _mutable_exports__WEBPACK_IMPORTED_MODULE_0__.counter),
 /* harmony export */   increment: () => (/* reexport safe */ _mutable_exports__WEBPACK_IMPORTED_MODULE_0__.increment)
 /* harmony export */ });
-/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./mutable-exports */ 245);
+/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./mutable-exports */ \\"a1\\");
 // \`export *\` of a mutable binding must stay live
 
 
@@ -463,23 +463,23 @@ let __webpack_exports__ = {};
   !*** ./index.js ***!
   \\\\******************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport-star */ 660);
-/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport-star */ 103);
-/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./star-mutable */ 245);
-/* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./reexport-circular */ 797);
-/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./reexport */ 618);
-/* harmony import */ var _reexport_chain__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./reexport-chain */ 670);
-/* harmony import */ var _reexport_mixed__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./reexport-mixed */ 992);
-/* harmony import */ var _reexport_star__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./reexport-star */ 787);
-/* harmony import */ var _reexport_circular__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./reexport-circular */ 770);
-/* harmony import */ var _default_binding__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./default-binding */ 260);
-/* harmony import */ var _const_default__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./const-default */ 462);
-/* harmony import */ var _default_expr__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./default-expr */ 262);
-/* harmony import */ var _default_fn_decl__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./default-fn-decl */ 914);
-/* harmony import */ var _default_fn_anon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./default-fn-anon */ 72);
-/* harmony import */ var _star_mutable__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./star-mutable */ 990);
-/* harmony import */ var _self_const__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./self-const */ 973);
-/* harmony import */ var _mutable_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./mutable-forms */ 381);
+/* harmony import */ var _const_exports__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reexport-star */ \\"ao\\");
+/* harmony import */ var _function_exports__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./reexport-star */ \\"aX\\");
+/* harmony import */ var _mutable_exports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./star-mutable */ \\"a1\\");
+/* harmony import */ var _cycle_a__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./reexport-circular */ \\"a9\\");
+/* harmony import */ var _reexport__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./reexport */ \\"c\\");
+/* harmony import */ var _reexport_chain__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./reexport-chain */ \\"w\\");
+/* harmony import */ var _reexport_mixed__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./reexport-mixed */ \\"y\\");
+/* harmony import */ var _reexport_star__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./reexport-star */ \\"an\\");
+/* harmony import */ var _reexport_circular__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./reexport-circular */ \\"ae\\");
+/* harmony import */ var _default_binding__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./default-binding */ \\"e\\");
+/* harmony import */ var _const_default__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./const-default */ \\"U\\");
+/* harmony import */ var _default_expr__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./default-expr */ \\"E\\");
+/* harmony import */ var _default_fn_decl__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./default-fn-decl */ \\"a6\\");
+/* harmony import */ var _default_fn_anon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./default-fn-anon */ \\"a\\");
+/* harmony import */ var _star_mutable__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./star-mutable */ \\"aG\\");
+/* harmony import */ var _self_const__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./self-const */ \\"L\\");
+/* harmony import */ var _mutable_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./mutable-forms */ \\"v\\");
 
 
 

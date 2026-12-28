@@ -14,7 +14,7 @@ globalThis.__preloadLoaded = true;
 exports[`ConfigCacheTestCases html modulepreload-esm exported tests should emit module-format chunks (no IIFE wrapper) when output.module is enabled 2`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 492
+/***/ \\"_\\"
 /*!********************!*\\\\
   !*** ./preload.js ***!
   \\\\********************/
@@ -92,7 +92,7 @@ let __webpack_exports__ = {};
 /*!******************!*\\\\
   !*** ./entry.js ***!
   \\\\******************/
-/* harmony import */ var _preload_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./preload.js */ 492);
+/* harmony import */ var _preload_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./preload.js */ \\"_\\");
 
 
 globalThis.__entryResult = \`entry: \${_preload_js__WEBPACK_IMPORTED_MODULE_0__/* [\\"default\\"] */ .A}\`;

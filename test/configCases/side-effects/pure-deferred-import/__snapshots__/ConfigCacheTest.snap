@@ -3,7 +3,7 @@
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should compile: bundle0.mjs 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 174
+/***/ \\"U\\"
 /*!****************!*\\\\
   !*** ./lib.js ***!
   \\\\****************/
@@ -12,8 +12,8 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   n: () => (/* binding */ readLazy)
 /* harmony export */ });
-/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ 896, /* default-with-named */ 2);
-/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ 270);
+/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ \\"y\\", /* default-with-named */ 2);
+/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ \\"E\\");
 
 
 
@@ -24,7 +24,7 @@ function readLazy(a, b) {
 
 /***/ },
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -37,7 +37,7 @@ exports.l = function (a, b) {
 
 /***/ },
 
-/***/ 270
+/***/ \\"E\\"
 /*!*****************!*\\\\
   !*** ./side.js ***!
   \\\\*****************/
@@ -134,7 +134,7 @@ function extra(a) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ 174);
+/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ \\"U\\");
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
@@ -147,7 +147,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should compile: bundle0.mjs 2`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 174
+/***/ \\"U\\"
 /*!****************!*\\\\
   !*** ./lib.js ***!
   \\\\****************/
@@ -156,8 +156,8 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   n: () => (/* binding */ readLazy)
 /* harmony export */ });
-/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ 896, /* default-with-named */ 2);
-/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ 270);
+/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ \\"y\\", /* default-with-named */ 2);
+/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ \\"E\\");
 
 
 
@@ -168,7 +168,7 @@ function readLazy(a, b) {
 
 /***/ },
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -181,7 +181,7 @@ exports.l = function (a, b) {
 
 /***/ },
 
-/***/ 270
+/***/ \\"E\\"
 /*!*****************!*\\\\
   !*** ./side.js ***!
   \\\\*****************/
@@ -278,7 +278,7 @@ function extra(a) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ 174);
+/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ \\"U\\");
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
@@ -291,7 +291,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should compile: bundle1.mjs 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -374,7 +374,7 @@ exports.l = function (a, b) {
   \\\\******************************/
 
 // DEFERRED EXTERNAL MODULE: ./pure-cjs.js
-var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(896, /* default-with-named */ 2);
+var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(\\"y\\", /* default-with-named */ 2);
 ;// ./side.js
 function extra(a) {
 	return a + 1;
@@ -401,7 +401,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should compile: bundle1.mjs 2`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -484,7 +484,7 @@ exports.l = function (a, b) {
   \\\\******************************/
 
 // DEFERRED EXTERNAL MODULE: ./pure-cjs.js
-var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(896, /* default-with-named */ 2);
+var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(\\"y\\", /* default-with-named */ 2);
 ;// ./side.js
 function extra(a) {
 	return a + 1;
@@ -511,7 +511,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should pre-compile to fill disk cache (1st): bundle0.mjs 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 174
+/***/ \\"U\\"
 /*!****************!*\\\\
   !*** ./lib.js ***!
   \\\\****************/
@@ -520,8 +520,8 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   n: () => (/* binding */ readLazy)
 /* harmony export */ });
-/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ 896, /* default-with-named */ 2);
-/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ 270);
+/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ \\"y\\", /* default-with-named */ 2);
+/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ \\"E\\");
 
 
 
@@ -532,7 +532,7 @@ function readLazy(a, b) {
 
 /***/ },
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -545,7 +545,7 @@ exports.l = function (a, b) {
 
 /***/ },
 
-/***/ 270
+/***/ \\"E\\"
 /*!*****************!*\\\\
   !*** ./side.js ***!
   \\\\*****************/
@@ -642,7 +642,7 @@ function extra(a) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ 174);
+/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ \\"U\\");
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
@@ -655,7 +655,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should pre-compile to fill disk cache (1st): bundle1.mjs 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -738,7 +738,7 @@ exports.l = function (a, b) {
   \\\\******************************/
 
 // DEFERRED EXTERNAL MODULE: ./pure-cjs.js
-var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(896, /* default-with-named */ 2);
+var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(\\"y\\", /* default-with-named */ 2);
 ;// ./side.js
 function extra(a) {
 	return a + 1;
@@ -765,7 +765,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should pre-compile to fill disk cache (2nd): bundle0.mjs 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 174
+/***/ \\"U\\"
 /*!****************!*\\\\
   !*** ./lib.js ***!
   \\\\****************/
@@ -774,8 +774,8 @@ exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-im
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   n: () => (/* binding */ readLazy)
 /* harmony export */ });
-/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ 896, /* default-with-named */ 2);
-/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ 270);
+/* deferred harmony import */ var _pure_cjs__WEBPACK_DEFERRED_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__.zO(/*! ./pure-cjs */ \\"y\\", /* default-with-named */ 2);
+/* harmony import */ var _side_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./side.js */ \\"E\\");
 
 
 
@@ -786,7 +786,7 @@ function readLazy(a, b) {
 
 /***/ },
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -799,7 +799,7 @@ exports.l = function (a, b) {
 
 /***/ },
 
-/***/ 270
+/***/ \\"E\\"
 /*!*****************!*\\\\
   !*** ./side.js ***!
   \\\\*****************/
@@ -896,7 +896,7 @@ function extra(a) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ 174);
+/* harmony import */ var _lib_js__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./lib.js */ \\"U\\");
 
 
 it(\\"should evaluate the deferred module on access\\", () => {
@@ -909,7 +909,7 @@ it(\\"should evaluate the deferred module on access\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-deferred-import pure-deferred-import should pre-compile to fill disk cache (2nd): bundle1.mjs 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 896
+/***/ \\"y\\"
 /*!*********************!*\\\\
   !*** ./pure-cjs.js ***!
   \\\\*********************/
@@ -992,7 +992,7 @@ exports.l = function (a, b) {
   \\\\******************************/
 
 // DEFERRED EXTERNAL MODULE: ./pure-cjs.js
-var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(896, /* default-with-named */ 2);
+var pure_cjs_deferred = /*#__PURE__*/__webpack_require__.zO(\\"y\\", /* default-with-named */ 2);
 ;// ./side.js
 function extra(a) {
 	return a + 1;

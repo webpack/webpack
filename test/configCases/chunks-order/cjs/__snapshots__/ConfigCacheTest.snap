@@ -7,7 +7,7 @@ var exports = {};
 exports.ids = [\\"foo\\"];
 exports.modules = {
 
-/***/ 552
+/***/ \\"O\\"
 /*!****************************!*\\\\
   !*** ./foo.js + 2 modules ***!
   \\\\****************************/
@@ -18,7 +18,7 @@ exports.modules = {
 const external_fs_namespaceObject = require(\\"fs\\");
 var external_fs_default = /*#__PURE__*/__webpack_require__.n(external_fs_namespaceObject);
 // EXTERNAL MODULE: ./dependency.js
-var dependency = __webpack_require__(784);
+var dependency = __webpack_require__(\\"af\\");
 ;// ./foo.js
 
 
@@ -42,7 +42,7 @@ it(\\"The dependOn chunk must be loaded before the common chunk.\\", () => {
 var __webpack_require__ = require(\\"./runtime~nested-shared.js\\");
 __webpack_require__.C(exports);
 var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
-var __webpack_exports__ = __webpack_require__.X(0, [\\"shared\\",\\"nested-shared\\",\\"commons-dependency_js\\"], () => (__webpack_exec__(552)));
+var __webpack_exports__ = __webpack_require__.X(0, [\\"shared\\",\\"nested-shared\\",\\"commons-dependency_js\\"], () => (__webpack_exec__(\\"O\\")));
 const __webpack_export_target__ = exports;
 for(var __webpack_i__ in __webpack_exports__) __webpack_export_target__[__webpack_i__] = __webpack_exports__[__webpack_i__];
 if(__webpack_exports__.__esModule) Object.defineProperty(__webpack_export_target__, \\"__esModule\\", { value: true });

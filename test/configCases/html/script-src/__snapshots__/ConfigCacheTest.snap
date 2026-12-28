@@ -14,7 +14,7 @@ const value = \\"module entry\\";
 exports[`ConfigCacheTestCases html script-src exported tests should bundle classic <script src> through CommonJS resolution 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 97
+/***/ \\"H\\"
 /*!******************!*\\\\
   !*** ./entry.js ***!
   \\\\******************/
@@ -114,7 +114,7 @@ module.exports = \\"first entry\\";
 /******/ // startup
 /******/ // Load entry module and return exports
 /******/ // This entry module is referenced by other modules so it can't be inlined
-/******/ let __webpack_exports__ = __webpack_require__(97);
+/******/ let __webpack_exports__ = __webpack_require__(\\"H\\");
 /******/ 
 "
 `;
