@@ -5,6 +5,7 @@ const fs = require("graceful-fs");
 const rimraf = require("rimraf");
 const ProfilingPlugin = require("../../lib/debug/ProfilingPlugin");
 const launchBrowser = require("../helpers/launchBrowser");
+const supportsCpuProfiler = require("../helpers/supportsCpuProfiler");
 
 describe("Profiling Plugin", () => {
 	it("should persist the passed output path", () => {
@@ -66,7 +67,11 @@ describe("Profiling Plugin", () => {
  * @typedef {{ name: string, args: { data: { frames: TraceFrame[] } } }} TraceEvent
  */
 
-describe("ProfilingPlugin in real Chrome", () => {
+const describeWithCpuProfiler = supportsCpuProfiler()
+	? describe
+	: describe.skip;
+
+describeWithCpuProfiler("ProfilingPlugin in real Chrome", () => {
 	/** @type {import("playwright-core").Browser} */
 	let browser;
 
