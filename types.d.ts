@@ -38187,6 +38187,11 @@ declare class SortableSet<T, C = never> extends Set<T> {
 	getFromUnorderedCache<R extends C>(fn: (set: SortableSet<T, C>) => R): R;
 
 	/**
+	 * Drops all cached data, after an item it was computed from changed in place.
+	 */
+	clearCache(): void;
+
+	/**
 	 * Returns the raw array.
 	 */
 	toJSON(): T[];

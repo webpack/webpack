@@ -77,6 +77,15 @@ module.exports = [
 	},
 	{
 		...base,
+		name: "concatenated-user",
+		mode: "production",
+		// The second step edits the entry together with the concatenated module using it.
+		entry: { main: ["./first.js", "./concatenated.js"], first: "./first.js" },
+		output: { clean: false, filename: "concatenated-user/[name].js" },
+		optimization: { minimize: false }
+	},
+	{
+		...base,
 		name: "module-library-names",
 		entry: { first: "./first.js", leaf: "./leaf.js" },
 		output: {
