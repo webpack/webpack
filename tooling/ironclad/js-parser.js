@@ -87,6 +87,20 @@ const compileJsParser = () =>
 		}
 	);
 
+// The tables of where each node type keeps its fields: constants of the
+// library, which a tree made here holds already.
+const LAYOUT_FIELDS = new Set([
+	"_slotCounts",
+	"_fieldSlots",
+	"_partSlots",
+	"_nameSlots",
+	"_valueSlots",
+	"_childFrom",
+	"_childSlots",
+	"_fieldStride",
+	"_partStride"
+]);
+
 /**
  * @param {CompiledModule=} compiled the entry compiled before, else compiled here
  * @returns {Promise<JavascriptParserExports>} the parser's exports, its `parseProgram` compiled
@@ -272,7 +286,8 @@ const loadJsParser = async (compiled) => {
 				type !== null &&
 				!type.includes("=>") &&
 				name !== "_values" &&
-				name !== "_legacyAsserts"
+				name !== "_legacyAsserts" &&
+				!LAYOUT_FIELDS.has(name)
 		)
 		.map(({ name }) => name);
 	return {

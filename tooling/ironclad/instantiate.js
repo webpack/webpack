@@ -82,6 +82,8 @@ const ERROR_CLASSES = new Map([
 	["URIError", URIError]
 ]);
 
+// How many typed array views each type keeps, by address.
+const VIEWS_KEPT = 64;
 // A code unit past one byte, which makes a string two bytes a character.
 const WIDE_REGEXP = /[^\0-\xFF]/;
 
@@ -425,7 +427,7 @@ const instantiate = (compiled) => {
 						};
 	}
 	// A typed array field, a view over linear memory: each type's constructor.
-	/** @type {Record<string, new (buffer: ArrayBuffer, offset: number, length: number) => ArrayBufferView>} */
+	/** @type {Record<string, new (buffer: ArrayBuffer, offset: number, length: number) => ArrayBufferView & { length: number }>} */
 	const VIEWS = {
 		Int8Array,
 		Uint8Array,
@@ -498,14 +500,30 @@ const instantiate = (compiled) => {
 		if (type === "string") {
 			pointed = read;
 		} else if (View !== undefined) {
+			// A tree keeps its columns from one parse to the next, and a view costs
+			// more than looking up the one made before.
+			/** @type {Map<number, ArrayBufferView & { length: number }>} */
+			const views = new Map();
 			pointed = (pointer) => {
 				const memory = memoryBytes();
+				const length = memory.readInt32LE(pointer);
+				const made = views.get(pointer);
+				if (
+					made !== undefined &&
+					made.length === length &&
+					made.buffer === memory.buffer
+				) {
+					return made;
+				}
+				if (views.size === VIEWS_KEPT) views.clear();
 				// The module's memory is never shared, so its buffer is an `ArrayBuffer`.
-				return new View(
+				const view = new View(
 					/** @type {ArrayBuffer} */ (memory.buffer),
 					pointer + 4,
-					memory.readInt32LE(pointer)
+					length
 				);
+				views.set(pointer, view);
+				return view;
 			};
 		} else if (element !== null) {
 			pointed = (pointer, root) => listFacade(element, pointer, root);
