@@ -1,5 +1,8 @@
 {
   "browserslist": {
+    "defaults": [
+      "Chrome >= 80"
+    ],
     "development": [
       "last 1 version"
     ],
