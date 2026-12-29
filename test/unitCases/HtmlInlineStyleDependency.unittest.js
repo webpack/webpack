@@ -2,11 +2,11 @@
 
 const { RawSource, ReplaceSource } = require("webpack-sources");
 const HtmlInlineStyleDependency = require("../../lib/dependencies/html/HtmlInlineStyleDependency");
+const CodeGenerationResults = require("../../lib/module/CodeGenerationResults");
 
 /** @import { DependencyTemplateContext } from "../../lib/template/DependencyTemplate" */
 /** @import Module, { CodeGenerationResult } from "../../lib/module/Module" */
 /** @import ModuleGraph from "../../lib/graph/ModuleGraph" */
-/** @import CodeGenerationResults from "../../lib/module/CodeGenerationResults" */
 
 describe("HtmlInlineStyleDependency", () => {
 	/**
@@ -25,19 +25,19 @@ describe("HtmlInlineStyleDependency", () => {
 		const moduleGraph = { getModule: () => module };
 		/** @type {Pick<CodeGenerationResult, "sources">} */
 		const result = { sources: new Map([["css-text", new RawSource(css)]]) };
-		/** @type {Pick<CodeGenerationResults, "get">} */
-		const codeGenerationResults = {
-			get: () => /** @type {CodeGenerationResult} */ (result)
-		};
+		const codeGenerationResults = new CodeGenerationResults("md4");
+		codeGenerationResults.add(
+			module,
+			undefined,
+			/** @type {CodeGenerationResult} */ (result)
+		);
 		// only what the template reads
 		/** @type {Pick<DependencyTemplateContext, "module" | "moduleGraph" | "runtime" | "codeGenerationResults">} */
 		const partialContext = {
 			module: /** @type {Module} */ ({ buildInfo: {} }),
 			moduleGraph: /** @type {ModuleGraph} */ (moduleGraph),
 			runtime: undefined,
-			codeGenerationResults: /** @type {CodeGenerationResults} */ (
-				codeGenerationResults
-			)
+			codeGenerationResults
 		};
 		const templateContext = /** @type {DependencyTemplateContext} */ (
 			partialContext
