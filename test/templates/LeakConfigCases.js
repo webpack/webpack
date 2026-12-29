@@ -5,19 +5,17 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { TestRunner } = require("../harness/runner");
 const {
-	activeResources,
 	byCase,
 	close,
-	collect,
-	leftOpen,
-	snapshot,
+	inBatches,
+	leaksOf,
 	trackBuild
 } = require("../helpers/leakCheck");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
 const prepareOptions = require("../helpers/prepareOptions");
 
 /** @import { Compilation, Compiler, Configuration, FileCacheOptions, MultiCompiler } from "../.." */
-/** @import { Tracked } from "../helpers/leakCheck.js" */
+/** @import { Built, LeakCase, Tracked } from "../helpers/leakCheck.js" */
 /** @typedef {[string, string[]][]} CaseGroups reasons, each with the `category/name` cases it covers */
 /** @typedef {{ name: string, cache?: Partial<FileCacheOptions>, knownLeaks?: CaseGroups, skipped?: CaseGroups }} LeakConfig the suite, the filesystem cache it builds with, and what leaks or is skipped in this suite alone */
 
@@ -85,9 +83,9 @@ const run = async (compiler) => {
 /**
  * @param {string} testDirectory the case
  * @param {string} outputDirectory where it emits
- * @param {string} name `category/name`, for its heap snapshot
+ * @param {string} name `category/name`, for its cache
  * @param {LeakConfig} config the suite
- * @returns {Promise<{ heldPrevious: number, all: Tracked[] }>} how many of the first build's compilations the open compiler kept after the second, and everything both builds made
+ * @returns {Promise<Built>} what both builds made, and the compiler, still open
  */
 const buildTwice = async (testDirectory, outputDirectory, name, config) => {
 	const webpack = require("../..");
@@ -168,7 +166,7 @@ const buildTwice = async (testDirectory, outputDirectory, name, config) => {
 		else compiler = webpack(list[0]);
 	} catch (_err) {
 		// an invalid configuration is the case's subject: nothing was built
-		return { heldPrevious: 0, all };
+		return { compiler: undefined, previous: [], all };
 	}
 	/**
 	 * @param {Compilation} compilation a build's compilation
@@ -189,36 +187,11 @@ const buildTwice = async (testDirectory, outputDirectory, name, config) => {
 		await run(compiler);
 		previous.push(...current.splice(0));
 		await run(compiler);
-		// a rebuild must free the build before it while the compiler is still open
-		const heldPrevious = await collect(previous);
-		if (heldPrevious > 0) snapshot(config.name, `${name}-rebuild`);
-		return { heldPrevious, all };
-	} finally {
+		return { compiler, previous, all };
+	} catch (err) {
 		await close(compiler);
+		throw err;
 	}
-};
-
-/**
- * @param {string} testDirectory the case
- * @param {string} outputDirectory where it emits
- * @param {string} name `category/name`, for its heap snapshot
- * @param {LeakConfig} config the suite
- * @returns {Promise<{ heldPrevious: number, alive: number, open: string[] }>} how many of the first build's compilations the rebuild kept, how many compilers and compilations outlived closing, and what it left running
- */
-const leaked = async (testDirectory, outputDirectory, name, config) => {
-	const before = activeResources();
-	rimraf.sync(outputDirectory);
-	// as the config case runner does: a case's hook may write there first
-	fs.mkdirSync(outputDirectory, { recursive: true });
-	const { heldPrevious, all } = await buildTwice(
-		testDirectory,
-		outputDirectory,
-		name,
-		config
-	);
-	const alive = await collect(all);
-	if (alive > 0) snapshot(config.name, name);
-	return { heldPrevious, alive, open: leftOpen(before) };
 };
 
 /**
@@ -245,6 +218,8 @@ describe(config.name, () => {
 		if (!fs.statSync(categoryDirectory).isDirectory()) continue;
 
 		describe(category, () => {
+			/** @type {LeakCase[]} */
+			const cases = [];
 			for (const testName of fs.readdirSync(categoryDirectory).sort()) {
 				const name = `${category}/${testName}`;
 				const testDirectory = path.join(categoryDirectory, testName);
@@ -270,19 +245,29 @@ describe(config.name, () => {
 				);
 				const known = knownLeaks.get(name);
 
-				(known === undefined ? it : it.skip)(
-					known === undefined
-						? `${testName} frees every compiler and compilation`
-						: `${testName} leaks: ${known}`,
-					async () => {
-						expect(await leaked(testDirectory, outputDirectory, name, config)).toEqual({
-							heldPrevious: 0,
-							alive: 0,
-							open: []
-						});
-					},
-					120000
-				);
+				if (known !== undefined) {
+					// eslint-disable-next-line jest/no-disabled-tests
+					it.skip(`${testName} leaks: ${known}`, () => {});
+
+					continue;
+				}
+				cases.push({
+					name,
+					build: () => {
+						rimraf.sync(outputDirectory);
+						// as the config case runner does: a case's hook may write there first
+						fs.mkdirSync(outputDirectory, { recursive: true });
+						return buildTwice(testDirectory, outputDirectory, name, config);
+					}
+				});
+			}
+			for (const batch of inBatches(cases)) {
+				it(`${batch.map(({ name }) => name).join(", ")} free every compiler and compilation`, async () => {
+					expect(await leaksOf(config.name, batch)).toEqual({
+						leaks: {},
+						open: []
+					});
+				}, 240000);
 			}
 		});
 	}
