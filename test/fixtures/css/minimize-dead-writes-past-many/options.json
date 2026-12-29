@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"dropOverriddenDeclarations": true
+	},
+	{
+		"mode": "minify",
+		"dropOverriddenDeclarations": true,
+		"behavior": true
+	}
+]
