@@ -41,10 +41,10 @@
 	--a: 3;
 }
 .dead-write-inside-a-family {
-	overflow-y: 6rem;
-	overflow-x: 10rem;
+	overflow-y: auto;
+	overflow-x: scroll;
 	top: 1px;
-	overflow-x: 69rem;
+	overflow-x: hidden;
 }
 .dead-write-inside-a-placement {
 	grid-row: 1;

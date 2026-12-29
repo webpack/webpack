@@ -66,7 +66,7 @@ Stylesheet[0,198]
 ## prints {"mode":"minify"}: code
 
 ```
-.a{grid-row:1/ *}.b{grid-template:1px/ *}.c{grid-template:"a"1px/ *}.d{color:red}
+.a{grid-row-start:1;grid-row-end:*}.b{grid-template:1px/ *}.c{grid-template:"a"1px/ *}.d{color:red}
 ```
 
 ## prints {"mode":"copy"}: code
