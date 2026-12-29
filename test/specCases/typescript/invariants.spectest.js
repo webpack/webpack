@@ -1,6 +1,6 @@
 "use strict";
 
-const { parser } = require("../../../lib/javascript/syntax");
+const { parser, scopes } = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
 const { PrintContext } = require("../../../lib/util/SourceProcessor");
 const {
@@ -426,6 +426,14 @@ describe("TypeScript fixtures", () => {
 				scopes: true
 			})
 		).toThrow(/reads no scopes of a full TypeScript tree/);
+		const program = parser.parseProgram(
+			fixture("typescript", "enums-and-namespaces"),
+			0,
+			{ typescript: true }
+		);
+		expect(() => scopes.analyzeScope(program)).toThrow(
+			/reads no scopes of a full TypeScript tree/
+		);
 	});
 
 	it("keeps a full tree whose ESTree objects nothing read", () => {
