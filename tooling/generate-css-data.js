@@ -1028,6 +1028,29 @@ const acceptedValues = (syntax, strict = false) => {
 };
 
 /**
+ * A slot's list with each `<'property'>` in it spelled out, sorted.
+ * @param {string[]} slot the list, as `SUPPLEMENT.slotValues` states it
+ * @returns {string[]} the words, calls and types it names
+ */
+const expandSlot = (slot) => {
+	/** @type {Set<string>} */
+	const out = new Set();
+	for (const entry of slot) {
+		const reference = /^<'(.+)'>$/.exec(entry);
+		if (reference === null) {
+			out.add(entry);
+			continue;
+		}
+		const { keywords, classes } = acceptedValues(
+			/** @type {string} */ (properties[reference[1]].syntax)
+		);
+		for (const keyword of keywords) out.add(keyword);
+		for (const name of classes) out.add(`<${name}>`);
+	}
+	return [...out].sort();
+};
+
+/**
  * The spellings stated for a class no dataset writes out, or `null`.
  * @param {string} name the class name
  * @returns {string[] | null} the spellings, or `null` if none are stated
@@ -4594,9 +4617,9 @@ const SUPPLEMENT = {
 	// Newer than the longhands they merge, so the merge would lose both
 	// declarations. Named because `mdn-data` states no version.
 	placeShorthands: ["place-content", "place-items", "place-self"],
-	// What the longhands of a merged shorthand read: a word, a `name()` call or a
-	// `<type>`, less each `!word`. One list stands for every slot, more are one a
-	// slot. `mdn-data` lags the newer keywords, so the specs' own are spelled out.
+	// What the longhands of a merged shorthand read: a word, a `name()` call, a
+	// `<type>` or what a `<'property'>` reads, less each `!word`; one list for all
+	// slots or one a slot. Words spelled out are ones no grammar states standing alone.
 	slotValues: [
 		[
 			["border-block-color", "border-color", "border-inline-color"],
@@ -4604,34 +4627,21 @@ const SUPPLEMENT = {
 		],
 		[
 			["border-block-style", "border-inline-style", "border-style"],
-			[
-				[
-					"dashed",
-					"dotted",
-					"double",
-					"groove",
-					"hidden",
-					"inset",
-					"none",
-					"outset",
-					"ridge",
-					"solid"
-				]
-			]
+			[["<'border-top-style'>"]]
 		],
 		[
 			["border-block-width", "border-inline-width", "border-width"],
-			[["<length>", "medium", "thick", "thin"]]
+			[["<'border-top-width'>"]]
 		],
 		[
 			["border-radius", "padding", "padding-block", "padding-inline"],
-			[["<length>", "<percentage>"]]
+			[["<'padding-top'>"]]
 		],
 		[
 			["container"],
 			[
 				["!and", "!default", "!not", "!or", "<custom-ident>"],
-				["inline-size", "normal", "scroll-state", "size"]
+				["<'container-type'>"]
 			]
 		],
 		[["contain-intrinsic-size"], [["<length>", "none"]]],
@@ -4647,64 +4657,32 @@ const SUPPLEMENT = {
 				"corner-shape",
 				"corner-top-shape"
 			],
-			[
-				[
-					"bevel",
-					"notch",
-					"round",
-					"scoop",
-					"square",
-					"squircle",
-					"superellipse()"
-				]
-			]
+			[["<'corner-top-left-shape'>", "superellipse()"]]
 		],
 		[
 			["flex"],
 			[
 				["<number>"],
 				["<number>"],
-				[
-					"<length>",
-					"<percentage>",
-					"auto",
-					"content",
-					"fit-content",
-					"fit-content()",
-					"max-content",
-					"min-content",
-					"stretch"
-				]
+				["<'flex-basis'>", "fit-content()", "stretch"]
 			]
 		],
-		[["gap"], [["<length>", "<percentage>", "normal"]]],
+		[["gap"], [["<'row-gap'>"]]],
 		[
 			["grid-area", "grid-column", "grid-row"],
 			[["!default", "!span", "<custom-ident>", "<integer>", "<negative>"]]
 		],
 		[
 			["inset", "inset-block", "inset-inline"],
-			[
-				[
-					"<length>",
-					"<negative>",
-					"<percentage>",
-					"anchor()",
-					"anchor-size()",
-					"auto"
-				]
-			]
+			[["<'top'>", "<negative>", "anchor()", "anchor-size()"]]
 		],
-		[["interest-delay"], [["<time>", "normal"]]],
+		[["interest-delay"], [["<'interest-delay-start'>"]]],
 		[
 			["margin", "margin-block", "margin-inline"],
-			[["<length>", "<negative>", "<percentage>", "anchor-size()", "auto"]]
+			[["<'margin-top'>", "<negative>", "anchor-size()"]]
 		],
-		[
-			["overflow"],
-			[["auto", "clip", "hidden", "overlay", "scroll", "visible"]]
-		],
-		[["overscroll-behavior"], [["auto", "chain", "contain", "none"]]],
+		[["overflow"], [["<'overflow-x'>", "overlay"]]],
+		[["overscroll-behavior"], [["<'overscroll-behavior-x'>", "chain"]]],
 		[
 			["place-content"],
 			[
@@ -4761,13 +4739,14 @@ const SUPPLEMENT = {
 		],
 		[
 			["scroll-margin", "scroll-margin-block", "scroll-margin-inline"],
-			[["<length>", "<negative>"]]
+			[["<'scroll-margin-top'>", "<negative>"]]
 		],
 		[
 			["scroll-padding", "scroll-padding-block", "scroll-padding-inline"],
-			[["<length>", "<percentage>", "auto"]]
+			[["<'scroll-padding-top'>"]]
 		]
 	],
+
 	// SVG 2 §13.5 reads a stroke length's bare <number> as user units, which are
 	// CSS px; `mdn-data` writes the same grammar for `line-height`, where a number
 	// scales the font size instead, so the grammar alone cannot name these.
@@ -8118,7 +8097,8 @@ const PLACE_SHORTHANDS = ${setLiteral(SUPPLEMENT.placeShorthands)};
 const SLOT_VALUES = new Map([${SUPPLEMENT.slotValues
 		.flatMap(([shorthands, slots]) =>
 			shorthands.map(
-				(name) => `["${name}", [${slots.map(setLiteral).join(", ")}]]`
+				(name) =>
+					`["${name}", [${slots.map((slot) => setLiteral(expandSlot(slot))).join(", ")}]]`
 			)
 		)
 		.sort()

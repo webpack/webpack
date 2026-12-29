@@ -40,7 +40,7 @@ a{inset:calc(1px + 1%)anchor(top)}
 ## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
 
 ```
-a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}
+a{inset:calc(1px + 1%)anchor(top)}
 ```
 
 ## prints {"mode":"copy"}: code
