@@ -89,14 +89,6 @@ var values=[NaN,1/0,-1/0,1/-0,0/0];console.log(values.map(value=>Number.isNaN(va
 var values=[0/0,1/0,-1/0,-1/0,0/0];console.log(values.map(value=>Number.isNaN(value)?"nan":value===1/0?"+inf":value===-1/0?"-inf":String(value)).join());
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var values = [NaN, 1 / 0, -1 / 0, 1 / -0, 0 / 0];
-console.log(values.map(value => Number.isNaN(value) ? "nan" : value === Infinity ? "+inf" : value === -Infinity ? "-inf" : String(value)).join());
-
-```
-
 ## prints {"mode":"minify","compress":{"ie8":true},"mangle":false,"module":false}: code
 
 ```
@@ -106,7 +98,7 @@ var values=[NaN,1/0,-1/0,1/-0,0/0];console.log(values.map(value=>Number.isNaN(va
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"format":{"keepNumbers":true}}: code
 
 ```
-var values=[NaN,1/0,-1/0,1/-0,0/0];console.log(values.map(value=>Number.isNaN(value)?"nan":value===1/0?"+inf":value===-1/0?"-inf":String(value)).join());
+var values=[NaN,1/0,-1/0,1/-0,NaN];console.log(values.map(value=>Number.isNaN(value)?"nan":value===1/0?"+inf":value===-1/0?"-inf":String(value)).join());
 ```
 
 ## prints {"mode":"beautify","compress":{},"mangle":false,"module":false}: code
@@ -138,4 +130,12 @@ console.log([0/0,1/0,-1/0,-1/0,0/0].map(value=>Number.isNaN(value)?`nan`:value==
 
 ```
 var values=[0/0,1/0,-1/0,-1/0,0/0];console.log(values.map(value=>Number.isNaN(value)?`nan`:value===1/0?`+inf`:value===-1/0?`-inf`:String(value)).join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var values = [NaN, 1 / 0, -1 / 0, 1 / -0, 0 / 0];
+console.log(values.map(value => Number.isNaN(value) ? "nan" : value === Infinity ? "+inf" : value === -Infinity ? "-inf" : String(value)).join());
+
 ```

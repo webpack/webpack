@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known gap: removed factory declarations change the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": ";var o={get value(){a++;return\"getter\"}};console.log(o.value,a);functi",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

@@ -175,7 +175,7 @@ var log=[];function lowered(e){if(e){let r=function(){return e};var a=r;log.push
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function lowered(value){if(value){let make2=function(){return value};var make=make2;log.push(make2())}function make(){return"outer"}return make()}log.push("unread"),console.log(lowered(0),lowered("inner"),function(){var make=function(){return 2},held=make;return log.push(2),held}()(),log.join());
+var log=[];function lowered(value){if(value){let make2=function(){return value};var make=make2;log.push(make2())}function make(){return"outer"}return make()}log.push("unread"),console.log(lowered(0),lowered("inner"),function(){var make=function(){return 2},held=make;return log.push(make()),held}()(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

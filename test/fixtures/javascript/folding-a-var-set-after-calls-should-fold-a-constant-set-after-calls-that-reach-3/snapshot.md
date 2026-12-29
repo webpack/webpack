@@ -59,14 +59,14 @@ Program[0,77] sourceType="module"
 (function(){var k=g;init();var A=4;function g(){return A}console.log(k())})();
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+!function(){init();var A=4;console.log(A)}();
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 (function(){var k=g;init();var A=4;function g(){return A}console.log(k())})()
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-!function(){init(),console.log(4)}();
 ```

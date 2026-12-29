@@ -1,0 +1,7 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "dead_code": false, "side_effects": false },
+		"mangle": false
+	}
+]

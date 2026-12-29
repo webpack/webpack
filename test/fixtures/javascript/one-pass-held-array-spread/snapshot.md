@@ -222,6 +222,18 @@ console.log.apply(console,[1,2,3,4]),console.log(0,5,6),console.log("none");var 
 var values=[2,3];console.log.apply(console,[1,...values,4]);var passed=[5,6];console.log(0,...passed);var none=[];console.log(...none,"none");var holes=[2,,3];console.log([1,...holes,4].length,1 in[0,...holes]);var nested=[[1],[2,[3]]];console.log(...nested);var brackets=["]","]"];console.log([0,...brackets]);function Pair(a,b){this.sum=a+b}var built=[5,6];console.log(new Pair(...built).sum);var object={a:1};console.log({...object});var copied=[7,8],copy=[...copied];console.log(copy);
 ```
 
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
+
+```
+console.log.apply(console,[1,2,3,4]),console.log(0,5,6),console.log("none");var holes=[2,,3];console.log([1,...holes,4].length,1 in[0,...holes]),console.log([1],[2,[3]]),console.log([0,"]","]"]),console.log(new function(o,e){this.sum=o+e}(5,6).sum),console.log({a:1});var copy=[7,8];console.log(copy);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+console.log.apply(console,[1,2,3,4]),console.log(0,5,6),console.log("none");var o=[2,,3];console.log([1,...o,4].length,1 in[0,...o]),console.log([1],[2,[3]]),console.log([0,"]","]"]),console.log(new function(o,e){this.sum=o+e}(5,6).sum),console.log({a:1});var e=[7,8];console.log(e);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -248,16 +260,4 @@ var copied = [7, 8];
 var copy = [...copied];
 console.log(copy);
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
-
-```
-console.log.apply(console,[1,2,3,4]),console.log(0,5,6),console.log("none");var holes=[2,,3];console.log([1,...holes,4].length,1 in[0,...holes]),console.log([1],[2,[3]]),console.log([0,"]","]"]),console.log(new function(o,e){this.sum=o+e}(5,6).sum),console.log({a:1});var copy=[7,8];console.log(copy);
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-console.log.apply(console,[1,2,3,4]),console.log(0,5,6),console.log("none");var o=[2,,3];console.log([1,...o,4].length,1 in[0,...o]),console.log([1],[2,[3]]),console.log([0,"]","]"]),console.log(new function(o,e){this.sum=o+e}(5,6).sum),console.log({a:1}),console.log([7,8]);
 ```

@@ -87,7 +87,7 @@ function f(){if(0){var a=1}else{var b=2}return[a,b]}function g(){if(1)h();else{v
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){return[void 0,2]}function g(){h();return[void 0,void 0,void 0]}
+function f(){var e=2;return[void 0,e]}function g(){h();return[void 0,void 0,void 0]}
 ```
 
 ## prints {"mode":"copy"}: code

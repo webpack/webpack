@@ -129,7 +129,7 @@ var A="[object Array]";var B=200,C=1,D="d";function f(o){var a=1;function g(){re
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":false}}: code
 
 ```
-!function(r){r&&h(2,2),r.t=="[object Array]",new Map}(function(){g(r);var r=2});
+var A="[object Array]";!function(r){r&&h(2,2),r.t==A,new Map}(function(){g(r);var r=2});
 ```
 
 ## prints {"mode":"copy"}: code

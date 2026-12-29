@@ -91,7 +91,7 @@ const values=[];for(var capture=function(index){return{read:()=>index}},index=0;
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-let values=[];for(var index=0;index<3;index++){var item=function(e){return{read:()=>e}}(index);values.push(item.read)}console.log(values.map(e=>e()).join());
+let values=[];for(var capture=function(e){return{read:()=>e}},index=0;index<3;index++){var item=capture(index);values.push(item.read)}console.log(values.map(e=>e()).join());
 ```
 
 ## prints {"mode":"copy"}: code

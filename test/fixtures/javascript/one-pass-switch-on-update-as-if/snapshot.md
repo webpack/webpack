@@ -135,5 +135,5 @@ var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){return--n===1?"one":
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: check
 
 ```
-throws: values changed an excluded switch owner
+{"profiles":64,"actualScript":22,"actualModule":42,"recovered":true}
 ```

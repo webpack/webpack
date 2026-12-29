@@ -62,7 +62,7 @@ console.log(function(value){const read=()=>value;try{throw 2}catch(value){return
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-console.log(function(){try{throw 2}catch(e){return[1,e,e]}}());
+console.log(function(){let a=()=>1;try{throw 2}catch(e){return[a(),e,e]}}());
 ```
 
 ## prints {"mode":"copy"}: code

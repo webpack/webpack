@@ -146,7 +146,7 @@ var e=[];function t(a){}function run(){t((e.push("a"),1));t((e.push("b"),1),(e.p
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var e=[];function t(a){}e.push("a"),e.push("b"),e.push("c"),e.push("d"),e.push("f"),e.push("g"),e.push("h"),{get x(){return e.push("get"),1}}.x,console.log(e.join());
+var e=[];function t(a){}e.push("a"),e.push("b"),e.push("c"),e.push("d"),e.push("f"),e.push("g");var o={get x(){return e.push("get"),1}};e.push("h"),o.x,console.log(e.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

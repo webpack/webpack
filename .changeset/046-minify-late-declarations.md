@@ -2,7 +2,7 @@
 "webpack": patch
 ---
 
-Fold JavaScript loop helpers, single-use declarations, unused arguments and guarded returns in one minification pass.
+Fold more single-use values, unused arguments and exits in one minify pass.
 
 <!-- cspell:ignore aryanraj -->
 

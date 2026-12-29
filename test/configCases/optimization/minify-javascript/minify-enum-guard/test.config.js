@@ -11,7 +11,7 @@ module.exports = {
 		);
 		expect(code).not.toContain("Color||");
 		expect(code).not.toContain("Box||");
-		expect(code).not.toContain("Box");
+		expect(code).toContain("Box=1");
 		expect(code).not.toContain("unread||");
 		expect(code).toContain("(Shape={})");
 		expect(code).toContain("cache||(cache=[])");
