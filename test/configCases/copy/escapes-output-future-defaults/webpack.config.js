@@ -14,6 +14,11 @@ module.exports = {
 				from: path.resolve(__dirname, "outside-future.txt"),
 				context: path.resolve(__dirname, "inside")
 			},
+			// names the parent directory itself
+			{
+				from: path.resolve(__dirname, "inside/ok.txt"),
+				filename: "nested/../.."
+			},
 			"inside"
 		]
 	}

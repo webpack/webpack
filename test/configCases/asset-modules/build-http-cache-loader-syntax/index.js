@@ -29,3 +29,8 @@ it("should read a context request as a file name after createRequire moved a rem
 			"remote-cache/http_localhost_9990/create-require-context.js"
 		)
 	).rejects.toThrow(/Cannot find module/));
+
+it("should read a request as a file name in a cache subdirectory whose name starts with two dots", () =>
+	expect(import("remote-cache/..pkg/request.js")).rejects.toThrow(
+		/Cannot find module/
+	));
