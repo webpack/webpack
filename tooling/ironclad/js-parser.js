@@ -17,7 +17,7 @@ const path = require("path");
 const { loadFresh } = require("./compare");
 const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./instantiate.js" */
+/** @import { CompiledModule, FieldCopier } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/javascript/syntax-parser")} JavascriptParserExports */
 /** @import { CollectedComment, ReportedComment, SyntaxTree, TreeValue } from "../../lib/javascript/syntax-parser.js" */
 
@@ -108,6 +108,9 @@ const LAYOUT_FIELDS = new Set([
 const loadJsParser = async (compiled) => {
 	const module = compiled || (await compileJsParser());
 	let wasm = instantiate(module);
+	// Copies a tree's fields, made from the instance's first tree.
+	/** @type {ReturnType<FieldCopier> | undefined} */
+	let copyTree;
 	/**
 	 * Runs a call into WebAssembly; a trap ends that instance, as a panic ends
 	 * a Rust program, so the next call gets a fresh one.
@@ -125,6 +128,7 @@ const loadJsParser = async (compiled) => {
 				error instanceof RangeError
 			) {
 				wasm = instantiate(module);
+				copyTree = undefined;
 			}
 			throw error;
 		}
@@ -280,16 +284,18 @@ const loadJsParser = async (compiled) => {
 	};
 	// The tree's fields copied as they are; a rebuild callback is the editor's,
 	// unset after a parse.
-	const copied = module.classes.SyntaxTree.fields
-		.filter(
-			({ name, type }) =>
-				type !== null &&
-				!type.includes("=>") &&
-				name !== "_values" &&
-				name !== "_legacyAsserts" &&
-				!LAYOUT_FIELDS.has(name)
-		)
-		.map(({ name }) => name);
+	const copied = new Set(
+		module.classes.SyntaxTree.fields
+			.filter(
+				({ name, type }) =>
+					type !== null &&
+					!type.includes("=>") &&
+					name !== "_values" &&
+					name !== "_legacyAsserts" &&
+					!LAYOUT_FIELDS.has(name)
+			)
+			.map(({ name }) => name)
+	);
 	return {
 		...javascript,
 		/**
@@ -370,11 +376,15 @@ const loadJsParser = async (compiled) => {
 					// The path reads a tree of its own module whose columns are the compiled
 					// parse's; its values are copied once, as each read of them copies all.
 					const tree = new javascript.SyntaxTree();
-					for (const name of copied) {
+					if (copyTree === undefined) {
+						copyTree = /** @type {FieldCopier} */ (lent.copier)(copied);
+					}
+					copyTree(
+						lent,
 						/** @type {Record<string, unknown>} */ (
 							/** @type {unknown} */ (tree)
-						)[name] = lent[name];
-					}
+						)
+					);
 					tree._values = lazyValues(
 						tree._valueCount,
 						builtLiterals(tree, input)

@@ -18,7 +18,7 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { loadFresh } = require("./compare");
 const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./instantiate.js" */
+/** @import { CompiledModule, FieldCopier } from "./instantiate.js" */
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
 /** @import { MarkdownFrontmatterKind } from "../../lib/markdown/syntax-core.js" */
 /** @typedef {typeof import("../../lib/markdown/syntax-parser")} MarkdownParserExports */
@@ -94,6 +94,7 @@ const loadMarkdownParser = async (compiled) => {
 				wasm = instantiate(module);
 				lentTree = /** @type {Record<string, unknown>} */ (wasm.tree());
 				lentState = /** @type {Record<string, unknown>} */ (wasm.state());
+				copyScalars = copyState();
 			}
 			throw error;
 		}
@@ -123,13 +124,19 @@ const loadMarkdownParser = async (compiled) => {
 			get: column.bind(null, name)
 		});
 	}
+	const scalars = new Set(
+		module.classes.SyntaxParser.fields
+			.filter(({ name, type }) => SCALARS.has(type))
+			.map(({ name }) => name)
+	);
+	const copyState = () =>
+		/** @type {FieldCopier} */ (lentState.copier)(scalars);
+	let copyScalars = copyState();
 	/**
 	 * Copies what the compiled parse left in its state, for the path's helpers.
 	 */
 	const settle = () => {
-		for (const { name, type } of module.classes.SyntaxParser.fields) {
-			if (SCALARS.has(type)) state[name] = lentState[name];
-		}
+		copyScalars(lentState, state);
 		// The path's own converter, over the same text: a line and column is all it asks.
 		state._locConverter = new LocConverter(
 			/** @type {string} */ (state._input),

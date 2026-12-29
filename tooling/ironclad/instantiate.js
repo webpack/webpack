@@ -57,6 +57,11 @@ const {
  */
 
 /**
+ * What `copier` of an instance's facade does, given which fields to copy.
+ * @typedef {(names: Set<string>) => (from: Record<string, unknown>, to: Record<string, unknown>) => void} FieldCopier
+ */
+
+/**
  * What a parameter is when a call leaves it out: a number, `"object"` for `{}`, or
  * `null` for no default.
  * @typedef {number | "object" | null} ParameterDefault
@@ -140,6 +145,17 @@ const instantiate = (compiled) => {
 		const { buffer } = /** @type {WebAssembly.Memory} */ (raw.memory);
 		if (bytes.buffer !== buffer) bytes = Buffer.from(buffer);
 		return bytes;
+	};
+	let words = new Int32Array(0);
+	/**
+	 * @returns {Int32Array} the memory as it is now, as words
+	 */
+	const memoryWords = () => {
+		const { buffer } = memoryBytes();
+		if (words.buffer !== buffer) {
+			words = new Int32Array(/** @type {ArrayBuffer} */ (buffer));
+		}
+		return words;
 	};
 	/**
 	 * @param {string} text a JavaScript string
@@ -652,23 +668,77 @@ const instantiate = (compiled) => {
 					}
 				});
 			}
-			const { drop } = compiled.classes[className];
-			Object.defineProperty(prototype, "release", {
-				/**
-				 * Frees the instance and what its fields own; only the facade a call returned owns them.
-				 * @this {Record<string, unknown>}
-				 * @returns {void}
-				 */
-				value() {
-					const state =
-						/** @type {{ address: number, root: { live: boolean }, owned: boolean }} */ (
-							facades.get(this)
-						);
-					if (!state.owned || !state.root.live) {
-						throw new Error("only a live instance a call returned is released");
+			const { drop, fields } = compiled.classes[className];
+			Object.defineProperties(prototype, {
+				copier: {
+					/**
+					 * Makes what copies fields as they are, one line each: a hundred getters
+					 * a parse cost more than parsing a short stylesheet.
+					 * @param {Set<string>} names which fields
+					 * @returns {(from: Record<string, unknown>, to: Record<string, unknown>) => void} copies them from an instance of the class
+					 */
+					value(names) {
+						/** @type {string[]} */
+						const lines = [];
+						/** @type {ReturnType<typeof readerOf>[]} */
+						const slow = [];
+						for (const { name, offset, type } of fields) {
+							if (!names.has(name)) continue;
+							const word = `words[(address + ${offset}) >> 2]`;
+							lines.push(
+								`to[${JSON.stringify(name)}] = ${
+									type === "i32"
+										? word
+										: type === "bool"
+											? `${word} !== 0`
+											: `slow[${slow.push(readerOf(type)) - 1}](address + ${offset}, root)`
+								};`
+							);
+						}
+						const copy =
+							/** @type {(to: Record<string, unknown>, words: Int32Array, address: number, slow: ReturnType<typeof readerOf>[], root: { live: boolean }) => void} */ (
+								// eslint-disable-next-line no-new-func
+								new Function(
+									"to",
+									"words",
+									"address",
+									"slow",
+									"root",
+									lines.join("\n")
+								)
+							);
+						return (
+							/** @type {Record<string, unknown>} */ from,
+							/** @type {Record<string, unknown>} */ to
+						) => {
+							const { address, root } =
+								/** @type {{ address: number, root: { live: boolean } }} */ (
+									facades.get(from)
+								);
+							if (!root.live) throw new Error("the tree was released");
+							copy(to, memoryWords(), address, slow, root);
+						};
 					}
-					/** @type {(address: number) => void} */ (raw[drop])(state.address);
-					state.root.live = false;
+				},
+				release: {
+					/**
+					 * Frees the instance and what its fields own; only the facade a call returned owns them.
+					 * @this {Record<string, unknown>}
+					 * @returns {void}
+					 */
+					value() {
+						const state =
+							/** @type {{ address: number, root: { live: boolean }, owned: boolean }} */ (
+								facades.get(this)
+							);
+						if (!state.owned || !state.root.live) {
+							throw new Error(
+								"only a live instance a call returned is released"
+							);
+						}
+						/** @type {(address: number) => void} */ (raw[drop])(state.address);
+						state.root.live = false;
+					}
 				}
 			});
 			prototypes.set(className, prototype);

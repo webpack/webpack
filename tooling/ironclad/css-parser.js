@@ -18,7 +18,7 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { loadFresh } = require("./compare");
 const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./instantiate.js" */
+/** @import { CompiledModule, FieldCopier } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/css/syntax-parser")} CssParserExports */
 
 const ENTRY = path.join(__dirname, "css-parser-entry.js");
@@ -90,6 +90,7 @@ const loadCssParser = async (compiled) => {
 				wasm = instantiate(module);
 				lentTree = /** @type {Record<string, unknown>} */ (wasm.tree());
 				lentState = /** @type {Record<string, unknown>} */ (wasm.state());
+				copyScalars = copyState();
 			}
 			throw error;
 		}
@@ -115,13 +116,19 @@ const loadCssParser = async (compiled) => {
 			get: column.bind(null, name)
 		});
 	}
+	const scalars = new Set(
+		module.classes.SyntaxParser.fields
+			.filter(({ name, type }) => SCALARS.has(type))
+			.map(({ name }) => name)
+	);
+	const copyState = () =>
+		/** @type {FieldCopier} */ (lentState.copier)(scalars);
+	let copyScalars = copyState();
 	/**
 	 * Copies what the compiled parse left in its state, for the path's helpers.
 	 */
 	const settle = () => {
-		for (const { name, type } of module.classes.SyntaxParser.fields) {
-			if (SCALARS.has(type)) state[name] = lentState[name];
-		}
+		copyScalars(lentState, state);
 		// The path's own converter, over the same text: a line and column is all it asks.
 		state._locConverter = new LocConverter(state._input, "css");
 		state.locConverter = state._locConverter;

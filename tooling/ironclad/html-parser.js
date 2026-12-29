@@ -17,7 +17,7 @@ const path = require("path");
 const { loadFresh } = require("./compare");
 const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./instantiate.js" */
+/** @import { CompiledModule, FieldCopier } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/html/syntax-parser")} HtmlParserExports */
 
 const ENTRY = path.join(__dirname, "html-parser-entry.js");
@@ -78,6 +78,7 @@ const loadHtmlParser = async (compiled) => {
 				wasm = instantiate(module);
 				lentTree = /** @type {Record<string, unknown>} */ (wasm.tree());
 				lentState = /** @type {Record<string, unknown>} */ (wasm.state());
+				copyScalars = copyState();
 			}
 			throw error;
 		}
@@ -120,16 +121,20 @@ const loadHtmlParser = async (compiled) => {
 		 */
 		get: (node) => /** @type {string | undefined} */ (wasm.piTarget(node))
 	};
+	const scalars = new Set(
+		module.classes.SyntaxParser.fields
+			.filter(({ name, type }) => SCALARS.has(type) && !OWN_FIELDS.has(name))
+			.map(({ name }) => name)
+	);
+	const copyState = () =>
+		/** @type {FieldCopier} */ (lentState.copier)(scalars);
+	let copyScalars = copyState();
 	/**
 	 * Copies what the compiled parse left in its state, for the path's helpers.
 	 * @param {string} input the source parsed
 	 */
 	const settle = (input) => {
-		for (const { name, type } of module.classes.SyntaxParser.fields) {
-			if (SCALARS.has(type) && !OWN_FIELDS.has(name)) {
-				state[name] = lentState[name];
-			}
-		}
+		copyScalars(lentState, state);
 		state._input = input;
 		// What the path decoded and kept read the tree that is gone.
 		state._xmlAttributeValues.length = 0;

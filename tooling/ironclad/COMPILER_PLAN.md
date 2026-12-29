@@ -546,18 +546,28 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   | Markdown   | 1.4 ms      | 12.1 ms | 407 KB | 741 KB   |
   | JavaScript | 1.7 ms      | 9.1 ms  | 620 KB | 864 KB   |
 
+- **Copying a parse's state:** the facades read each field through a getter, a
+  hundred a parse. `copier` writes one function of them instead. What the
+  shortest file costs, on Node.js, now and before:
+
+  | Parser     | Node.js | Now    | Before  |
+  | ---------- | ------- | ------ | ------- |
+  | HTML       | 0.6 µs  | 2.4 µs | 12.5 µs |
+  | CSS        | 0.8 µs  | 1.9 µs | 11.2 µs |
+  | Markdown   | 0.5 µs  | 1.8 µs | 3.1 µs  |
+  | JavaScript | 0.4 µs  | 4.6 µs | 5.9 µs  |
+
 - **Files parsed once each,** loading counted, from `node_modules` and the test
-  cases. The CSS and HTML ones hold some 150 to 200 bytes, where the 6 µs a call
-  costs decides:
+  cases; the CSS and HTML ones hold some 150 to 200 bytes:
 
   | Files             | Node.js | Compiled |
   | ----------------- | ------- | -------- |
-  | JavaScript, 50    | 54 ms   | 35 ms    |
-  | JavaScript, 1,500 | 201 ms  | 169 ms   |
-  | JavaScript, 6,000 | 543 ms  | 576 ms   |
-  | Markdown, 2,306   | 772 ms  | 436 ms   |
-  | HTML, 4,198       | 90 ms   | 110 ms   |
-  | CSS, 6,000        | 67 ms   | 119 ms   |
+  | JavaScript, 50    | 53 ms   | 35 ms    |
+  | JavaScript, 1,500 | 209 ms  | 172 ms   |
+  | JavaScript, 6,000 | 548 ms  | 568 ms   |
+  | Markdown, 2,306   | 807 ms  | 436 ms   |
+  | HTML, 4,198       | 92 ms   | 84 ms    |
+  | CSS, 6,000        | 69 ms   | 67 ms    |
 
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,
