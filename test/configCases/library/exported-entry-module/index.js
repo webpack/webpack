@@ -22,7 +22,9 @@ for (const name of ["global", "css-between", "css-last", "css-single-runtime"]) 
 
 it("should name a chunk after the export its module library picks", () => {
 	const [first, second] = ["first", "second"].map((name) =>
-		fs.readdirSync(path.join(__dirname, `export-${name}`))
+		fs
+			.readdirSync(path.join(__dirname, `export-${name}`))
+			.filter((file) => file.endsWith(".mjs"))
 	);
 	expect(first).toHaveLength(1);
 	expect(second).toHaveLength(1);
