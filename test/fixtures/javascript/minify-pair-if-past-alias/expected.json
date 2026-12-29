@@ -1,8 +1,1 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "function e(e,r){return r===\"serverAuth\"?null:r}con",
-		"presets": ["default"],
-		"why": "The remaining literal-argument call returns null. The next pass consumes it and removes its now-unused helper."
-	}
-]
+[]

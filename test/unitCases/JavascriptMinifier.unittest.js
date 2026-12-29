@@ -5226,3 +5226,111 @@ describe("completed singleton method callees", () => {
 		});
 	});
 });
+
+describe("completed original numeric method callees", () => {
+	const checks = () =>
+		require("../fixtures/javascript/minify-escaping-single-method/numeric-checks.cjs");
+
+	it("consumes the original methods under both name modes and independent module hints", () => {
+		const source = js("minify-escaping-single-method");
+		for (const module of [false, true]) {
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					module,
+					compress: {},
+					mangle
+				};
+				const first = minify(source, options);
+				expect(first).toBe("console.log(3,2),console.log(3);");
+				expect(minify(first, { ...options, mangle: false })).toBe(first);
+				expect(
+					minify(first, { ...options, compress: false, mangle: false })
+				).toBe(first);
+				expect(
+					minify(first, { ...options, compress: false, mangle: true })
+				).toBe(first);
+			}
+		}
+	});
+
+	it("keeps a shared original method FunctionExpression constructable", () => {
+		expect(checks().checkSharedFunction()).toEqual({
+			goals: ["script", "module"],
+			maps: 12,
+			editedTrees: 4
+		});
+	});
+
+	it("retains method context, actual effects and disabled owners", () => {
+		expect(checks().checkGuards()).toEqual({
+			profiles: 12,
+			maps: 85,
+			refusals: 5
+		});
+	});
+
+	it("maps the retained sink and recovers its processor after a parse failure", () => {
+		expect(checks().checkReuse()).toEqual({ mapped: true, recovered: true });
+	});
+});
+
+describe("committed nullable call values", () => {
+	const checks = () =>
+		require("../fixtures/javascript/minify-pair-if-past-alias/nullable-checks.cjs");
+
+	it("consumes the final null read under actual goals and independent hints", () => {
+		expect(checks().checkOriginal(js("minify-pair-if-past-alias"))).toEqual({
+			profiles: 8,
+			maps: 40
+		});
+	});
+
+	it("keeps native null misses, live readers, effects, comments and disabled owners", () => {
+		expect(checks().checkGuards()).toEqual({
+			profiles: 12,
+			maps: 60,
+			unchanged: 5
+		});
+	});
+
+	it("maps authored tokens and recovers its public processor", () => {
+		expect(checks().checkRecovery()).toEqual({ mapped: true, recovered: true });
+	});
+});
+
+describe("committed unread nullish arms", () => {
+	const checks = () =>
+		require("../fixtures/javascript/minify-unread-nullish-original/unread-checks.cjs");
+	it("finishes actual Module owners and preserves Script tuples independently of hints", () => {
+		expect(checks().checkOutputs(js("minify-unread-nullish-original"))).toEqual(
+			{
+				profiles: 12,
+				maps: 60,
+				inactiveScript: 4
+			}
+		);
+	});
+	it("retains other readers, captured values, comments and disabled owners", () => {
+		expect(checks().checkGuards(js("minify-unread-nullish-original"))).toEqual({
+			profiles: 10,
+			maps: 50
+		});
+	});
+	it("preserves Module getter order, nullish values, Symbol and authored throws", () => {
+		expect(checks().checkNative(js("minify-unread-nullish-original"))).toEqual({
+			programs: 2,
+			scenarios: 8,
+			maps: 10
+		});
+	});
+	it("maps retained reads and restores the public processor after errors", () => {
+		expect(
+			checks().checkRecovery(js("minify-unread-nullish-original"))
+		).toEqual({
+			mapped: true,
+			recovered: true,
+			callback: true
+		});
+	});
+});
