@@ -62,6 +62,11 @@ it("should keep what climbs above an explicit context inside the output", () => 
 	).toEqual([]);
 });
 
+it("should climb above a context whose name starts with two dots", () => {
+	expect(copied("dots-climb")).toEqual(["dots-climb/top.txt"]);
+	expect(read("dots-climb/top.txt")).toBe("climbed");
+});
+
 it("should walk a subtree a leading '**' covers once", () => {
 	expect(copied("chain")).toEqual([
 		"chain/a.txt",

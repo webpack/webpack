@@ -4,6 +4,8 @@ const webpack = require("../../..");
 const value = require("../../js/buildDepsInput/config-dependency");
 
 require("dep#with#hash/#.js");
+// the name starts like a directory of `module.paths`, which it is not in
+require("./node_modules-local/dep");
 
 process.exitCode = 1;
 

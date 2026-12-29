@@ -38,6 +38,8 @@ const output = {
 		},
 		// the base climbs above the explicit context with the `..`
 		{ context: "tree/assets", from: "**/../*.txt", to: "context-climb" },
+		// a context whose name starts with two dots is still below that base
+		{ context: "tree/climb/..pkg", from: "**/../*.txt", to: "dots-climb" },
 		{ from: "tree/chain/d1/**/../**/*.txt", to: "chain" },
 		{
 			// `**` from `assets` does not enter `.hidden`, so it is walked itself

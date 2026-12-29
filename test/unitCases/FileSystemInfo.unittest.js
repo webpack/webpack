@@ -1932,6 +1932,47 @@ ${details(snapshot)}`)
 		});
 	});
 
+	it("reads only the files of a managed item without a package.json, not of one whose name it starts", (done) => {
+		const fs = createFsFromVolume(new Volume());
+		fs.mkdirSync("/path/node_modules/foo", { recursive: true });
+		fs.mkdirSync("/path/node_modules/foo-bar", { recursive: true });
+		fs.writeFileSync("/path/node_modules/foo/index.js", "foo");
+		fs.writeFileSync("/path/node_modules/foo-bar/index.js", "foo-bar");
+		fs.writeFileSync(
+			"/path/node_modules/foo-bar/package.json",
+			JSON.stringify({ name: "foo-bar", version: "1.0.0" })
+		);
+		createFsInfo(fs).createSnapshot(
+			Date.now() + 10000,
+			[
+				"/path/node_modules/foo/index.js",
+				"/path/node_modules/foo-bar/index.js"
+			],
+			[],
+			[],
+			{ timestamp: true },
+			(err, snapshot) => {
+				if (err) return done(err);
+				try {
+					const { fileTimestamps, managedItemInfo } = /** @type {Snapshot} */ (
+						snapshot
+					);
+					expect([
+						.../** @type {NonNullable<Snapshot["fileTimestamps"]>} */ (
+							fileTimestamps
+						).keys()
+					]).toEqual(["/path/node_modules/foo/index.js"]);
+					expect(managedItemInfo).toEqual(
+						new Map([["/path/node_modules/foo-bar", "foo-bar@1.0.0"]])
+					);
+				} catch (assertionError) {
+					return done(assertionError);
+				}
+				done();
+			}
+		);
+	});
+
 	describe("snapshot optimization", () => {
 		it("reuses a whole shared snapshot and splits it on partial overlap", (done) => {
 			const fs = createFs();
