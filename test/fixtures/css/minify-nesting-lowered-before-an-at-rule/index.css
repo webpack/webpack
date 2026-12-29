@@ -5,3 +5,6 @@
 .f { .e { .r { color: red; } } @media (min-width: 100px) { .r { color: blue; } } }
 .g { & { color: red; } @media (min-width: 100px) { color: blue; } }
 .h { .r { color: red; } .s { color: tan; } @media (min-width: 100px) { .r {} } }
+.i { .r { color: red; } @layer x { .r { color: blue; } } .s { color: tan; } @layer x { .s { color: blue; } } }
+.j { .r { @layer y { color: red; } } @layer z { .r { color: blue; } } }
+.k { @layer z { .r { color: blue; } } .r { @layer y { color: red; } } }
