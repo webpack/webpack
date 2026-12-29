@@ -5354,3 +5354,35 @@ describe("native NaN array values", () => {
 		});
 	});
 });
+
+describe("missing argument typeof facts", () => {
+	const checks = () =>
+		require("../fixtures/javascript/one-pass-negated-typeof-undefined/typeof-checks.cjs");
+	it("folds only actual Module owners with independent module hints and names", () => {
+		expect(
+			checks().checkOriginal(js("one-pass-negated-typeof-undefined"))
+		).toEqual({
+			profiles: 8,
+			maps: 40,
+			inactiveScript: 4
+		});
+	});
+	it("retains other reads, initializer effects and disabled options", () => {
+		expect(checks().checkGuards()).toEqual({
+			profiles: 20,
+			maps: 100,
+			mapRefusals: 1
+		});
+	});
+	it("rejects a nested walk and restores ordinary public processors", () => {
+		expect(
+			checks().checkRecovery(js("one-pass-negated-typeof-undefined"))
+		).toEqual({
+			mapped: true,
+			parse: true,
+			callback: true,
+			nested: true,
+			uncompressed: true
+		});
+	});
+});
