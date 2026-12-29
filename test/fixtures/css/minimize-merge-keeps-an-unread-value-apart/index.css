@@ -1,0 +1,45 @@
+/* A value the longhand never reads loses that declaration alone, and a shorthand holding it is dropped whole. */
+.joined-rules { margin-top: unknown(1); margin-right: 1px }
+.joined-rules { margin-bottom: 1px; margin-left: 3px }
+
+.pair-of-a-call { row-gap: unknown(1); column-gap: 1px }
+.pair-of-a-word { overflow-x: unknown; overflow-y: hidden }
+.pair-of-a-length { overflow-x: 1px; overflow-y: hidden }
+.pair-of-an-alignment { align-items: unknown(1); justify-items: center }
+.pair-of-a-logical-side { margin-block-start: unknown(1); margin-block-end: 1px }
+.pair-of-a-border-style { border-block-start-style: unknown; border-block-end-style: solid }
+.pair-of-a-corner { corner-start-start-shape: unknown(1); corner-start-end-shape: round }
+
+.pair-of-a-time { row-gap: 1px; column-gap: 1s }
+.pair-of-a-color { margin-block-start: #abc; margin-block-end: 1px }
+.pair-of-an-anchor { scroll-margin-block-start: 1px; scroll-margin-block-end: anchor(top) }
+.box-of-a-negative { padding-top: 1px; padding-right: -1px; padding-bottom: 2px; padding-left: 3px }
+
+.flex-grow { flex-grow: unknown; flex-shrink: 1; flex-basis: 0 }
+.flex-grow-length { flex-grow: 1px; flex-shrink: 1; flex-basis: 0 }
+.flex-basis { flex-grow: 1; flex-shrink: 1; flex-basis: unknown(1) }
+
+.grid-line { grid-row-start: unknown(1); grid-row-end: 2 }
+.grid-line-fraction { grid-row-start: 1.5; grid-row-end: 2 }
+.container { container-name: card; container-type: unknown }
+
+.box-of-an-unknown-unit { margin-top: 1foo; margin-right: 1px; margin-bottom: 2px; margin-left: 3px }
+.flex-shrink-length { flex-grow: 0; flex-shrink: max(1px, 2vw); flex-basis: 0 }
+.grid-line-keyword { grid-row-start: span; grid-row-end: 3 }
+.grid-line-length { grid-column-start: 2; grid-column-end: calc(1px + 1vw) }
+
+/* What the longhands do read still merges. */
+.read-joined-rules { margin-top: auto; margin-right: 1px }
+.read-joined-rules { margin-bottom: calc(1px + 1vw); margin-left: 3px }
+.read-box-of-negatives { margin-top: -1px; margin-right: 1px; margin-bottom: -2%; margin-left: anchor-size(width) }
+.read-box-of-an-escaped-unit { margin-top: 1p\78; margin-right: 1px; margin-bottom: 2px; margin-left: 3px }
+.read-pair-of-calls { row-gap: max(1px, 2vw); column-gap: normal }
+.read-pair-of-words { overflow-x: clip; overflow-y: hidden }
+.read-pair-of-alignments { align-items: stretch; justify-items: center }
+.read-pair-of-colors { border-block-start-color: currentcolor; border-block-end-color: light-dark(red, blue) }
+.read-pair-of-times { interest-delay-start: 1s; interest-delay-end: 200ms }
+.read-pair-of-corners { corner-start-start-shape: superellipse(3); corner-start-end-shape: round }
+.read-flex-basis { flex-grow: 3; flex-shrink: 2; flex-basis: calc(1px + 1vw) }
+.read-grid-line { grid-row-start: header; grid-row-end: -1 }
+.read-grid-line-math { grid-column-start: 2; grid-column-end: calc(1 * sibling-index()) }
+.read-container { container-name: card; container-type: inline-size }

@@ -1028,6 +1028,29 @@ const acceptedValues = (syntax, strict = false) => {
 };
 
 /**
+ * A slot's list with each `<'property'>` in it spelled out, sorted.
+ * @param {string[]} slot the list, as `SUPPLEMENT.slotValues` states it
+ * @returns {string[]} the words, calls and types it names
+ */
+const expandSlot = (slot) => {
+	/** @type {Set<string>} */
+	const out = new Set();
+	for (const entry of slot) {
+		const reference = /^<'(.+)'>$/.exec(entry);
+		if (reference === null) {
+			out.add(entry);
+			continue;
+		}
+		const { keywords, classes } = acceptedValues(
+			/** @type {string} */ (properties[reference[1]].syntax)
+		);
+		for (const keyword of keywords) out.add(keyword);
+		for (const name of classes) out.add(`<${name}>`);
+	}
+	return [...out].sort();
+};
+
+/**
  * The spellings stated for a class no dataset writes out, or `null`.
  * @param {string} name the class name
  * @returns {string[] | null} the spellings, or `null` if none are stated
@@ -4130,7 +4153,7 @@ const eighthTurnEntries = (values) => {
 // Spec prose no dataset states: an equivalence between two spellings, or a
 // judgement about what a construct still does. Each carries the reason it has to
 // be written out rather than derived.
-/** @type {{ mediaRangeFeatures: string[], cssWideKeywords: string[], declarationFamilies: string[][], legacyShorthandAliases: [string, string][], cubicBezierKeywords: [string, string][], flexKeywords: [string, string][], fontWeightNumbers: [string, string][], fontStretchPercentages: [string, string][], filterFunctionOmitted: [string, string][], positionKeywordPercentages: [string, string][], legacyPseudoElements: string[], compoundContinuations: string[], featurelessPseudoClasses: string[], initialValueKeywords: [string, string][], initialKeywordsAnEngineReadsApart: string[], unmergeableSlotKeywords: [string, string][], zeroUnitKeepingProperties: string[], calcRejectingProperties: string[], numberOnlyOutsideCalcProperties: string[], clampedValueRanges: [string, string, number, number][], stepPositionMinimumCounts: [string, number][], autoSecondValueProperties: string[], defaultGradientDirections: string[], defaultGradientPositions: string[], reversedGradientDirections: string[], gradientSideAngles: [string, string][], xAxisTransforms: [string, string][], negativeAcceptingProperties: string[], placeShorthands: string[], svgUserUnitProperties: string[], legacyBoxProperties: string[], legacyBoxDisplays: string[], oneValuePairShorthands: string[], familyShorthands: string[], orderedShorthands: string[], omittableInitialKeywords: string[], pairLonghandOverrides: [string, string[]][], droppableWhenEmptyAtRules: string[], replacedByNameAtRules: string[], classSpellings: [string, string[]][], absoluteUnitScale: [string, string, number][], unitConversionTargets: string[], angleUnits: string[], colorSpacePrimitives: [string, string][], oklabMatrices: number[][], systemUiStack: string[], colorTransfers: [string, string][], predefinedColorSpaces: [string, string, string, string][], colorPrimaries: [string, number[]][], colorWhitePoints: [string, number[]][], enginesDisagreeOnTransfer: string[], calcConstantValues: [string, string][], quarterTurnAngle: [string, number][], eighthTurnSine: (number | null)[], eighthTurnTangent: (number | null)[], mathFunctionFold: [string, string, string, string, string | null, boolean][], mathPrimitives: [string, string][], predefinedCounterStyles: string[], predefinedCounterNames: string[], cssModulesKeywordSupplement: [string, string, number][] }} */
+/** @type {{ mediaRangeFeatures: string[], cssWideKeywords: string[], declarationFamilies: string[][], legacyShorthandAliases: [string, string][], cubicBezierKeywords: [string, string][], flexKeywords: [string, string][], fontWeightNumbers: [string, string][], fontStretchPercentages: [string, string][], filterFunctionOmitted: [string, string][], positionKeywordPercentages: [string, string][], legacyPseudoElements: string[], compoundContinuations: string[], featurelessPseudoClasses: string[], initialValueKeywords: [string, string][], initialKeywordsAnEngineReadsApart: string[], unmergeableSlotKeywords: [string, string][], zeroUnitKeepingProperties: string[], calcRejectingProperties: string[], numberOnlyOutsideCalcProperties: string[], clampedValueRanges: [string, string, number, number][], stepPositionMinimumCounts: [string, number][], autoSecondValueProperties: string[], defaultGradientDirections: string[], defaultGradientPositions: string[], reversedGradientDirections: string[], gradientSideAngles: [string, string][], xAxisTransforms: [string, string][], negativeAcceptingProperties: string[], placeShorthands: string[], slotValues: [string[], string[][]][], svgUserUnitProperties: string[], legacyBoxProperties: string[], legacyBoxDisplays: string[], oneValuePairShorthands: string[], familyShorthands: string[], orderedShorthands: string[], omittableInitialKeywords: string[], pairLonghandOverrides: [string, string[]][], droppableWhenEmptyAtRules: string[], replacedByNameAtRules: string[], classSpellings: [string, string[]][], absoluteUnitScale: [string, string, number][], unitConversionTargets: string[], angleUnits: string[], colorSpacePrimitives: [string, string][], oklabMatrices: number[][], systemUiStack: string[], colorTransfers: [string, string][], predefinedColorSpaces: [string, string, string, string][], colorPrimaries: [string, number[]][], colorWhitePoints: [string, number[]][], enginesDisagreeOnTransfer: string[], calcConstantValues: [string, string][], quarterTurnAngle: [string, number][], eighthTurnSine: (number | null)[], eighthTurnTangent: (number | null)[], mathFunctionFold: [string, string, string, string, string | null, boolean][], mathPrimitives: [string, string][], predefinedCounterStyles: string[], predefinedCounterNames: string[], cssModulesKeywordSupplement: [string, string, number][] }} */
 
 const SUPPLEMENT = {
 	// Media Queries 4 range features accept the legacy min-/max- prefixes.
@@ -4594,6 +4617,136 @@ const SUPPLEMENT = {
 	// Newer than the longhands they merge, so the merge would lose both
 	// declarations. Named because `mdn-data` states no version.
 	placeShorthands: ["place-content", "place-items", "place-self"],
+	// What the longhands of a merged shorthand read: a word, a `name()` call, a
+	// `<type>` or what a `<'property'>` reads, less each `!word`; one list for all
+	// slots or one a slot. Words spelled out are ones no grammar states standing alone.
+	slotValues: [
+		[
+			["border-block-color", "border-color", "border-inline-color"],
+			[["<color>"]]
+		],
+		[
+			["border-block-style", "border-inline-style", "border-style"],
+			[["<'border-top-style'>"]]
+		],
+		[
+			["border-block-width", "border-inline-width", "border-width"],
+			[["<'border-top-width'>"]]
+		],
+		[
+			["border-radius", "padding", "padding-block", "padding-inline"],
+			[["<'padding-top'>"]]
+		],
+		[
+			["container"],
+			[
+				["!and", "!default", "!not", "!or", "<custom-ident>"],
+				["<'container-type'>"]
+			]
+		],
+		[["contain-intrinsic-size"], [["<length>", "none"]]],
+		[
+			[
+				"corner-block-end-shape",
+				"corner-block-start-shape",
+				"corner-bottom-shape",
+				"corner-inline-end-shape",
+				"corner-inline-start-shape",
+				"corner-left-shape",
+				"corner-right-shape",
+				"corner-shape",
+				"corner-top-shape"
+			],
+			[["<'corner-top-left-shape'>", "superellipse()"]]
+		],
+		[
+			["flex"],
+			[
+				["<number>"],
+				["<number>"],
+				["<'flex-basis'>", "fit-content()", "stretch"]
+			]
+		],
+		[["gap"], [["<'row-gap'>"]]],
+		[
+			["grid-area", "grid-column", "grid-row"],
+			[["!default", "!span", "<custom-ident>", "<integer>", "<negative>"]]
+		],
+		[
+			["inset", "inset-block", "inset-inline"],
+			[["<'top'>", "<negative>", "anchor()", "anchor-size()"]]
+		],
+		[["interest-delay"], [["<'interest-delay-start'>"]]],
+		[
+			["margin", "margin-block", "margin-inline"],
+			[["<'margin-top'>", "<negative>", "anchor-size()"]]
+		],
+		[["overflow"], [["<'overflow-x'>", "overlay"]]],
+		[["overscroll-behavior"], [["<'overscroll-behavior-x'>", "chain"]]],
+		[
+			["place-content"],
+			[
+				[
+					"center",
+					"end",
+					"flex-end",
+					"flex-start",
+					"normal",
+					"space-around",
+					"space-between",
+					"space-evenly",
+					"start",
+					"stretch"
+				]
+			]
+		],
+		[
+			["place-items"],
+			[
+				[
+					"anchor-center",
+					"baseline",
+					"center",
+					"end",
+					"flex-end",
+					"flex-start",
+					"normal",
+					"self-end",
+					"self-start",
+					"start",
+					"stretch"
+				]
+			]
+		],
+		[
+			["place-self"],
+			[
+				[
+					"anchor-center",
+					"auto",
+					"baseline",
+					"center",
+					"end",
+					"flex-end",
+					"flex-start",
+					"normal",
+					"self-end",
+					"self-start",
+					"start",
+					"stretch"
+				]
+			]
+		],
+		[
+			["scroll-margin", "scroll-margin-block", "scroll-margin-inline"],
+			[["<'scroll-margin-top'>", "<negative>"]]
+		],
+		[
+			["scroll-padding", "scroll-padding-block", "scroll-padding-inline"],
+			[["<'scroll-padding-top'>"]]
+		]
+	],
+
 	// SVG 2 §13.5 reads a stroke length's bare <number> as user units, which are
 	// CSS px; `mdn-data` writes the same grammar for `line-height`, where a number
 	// scales the font size instead, so the grammar alone cannot name these.
@@ -7938,6 +8091,19 @@ const ONE_VALUE_PAIR_SHORTHANDS = ${setLiteral(oneValuePairShorthands)};
 // the longhands they merge.
 const PLACE_SHORTHANDS = ${setLiteral(SUPPLEMENT.placeShorthands)};
 
+// What the longhands of a merged shorthand read: words, \`name()\` calls and
+// \`<type>\`s, less each \`!word\`. One set stands for every slot, more are one a slot.
+/** @type {Map<string, Set<string>[]>} */
+const SLOT_VALUES = new Map([${SUPPLEMENT.slotValues
+		.flatMap(([shorthands, slots]) =>
+			shorthands.map(
+				(name) =>
+					`["${name}", [${slots.map((slot) => setLiteral(expandSlot(slot))).join(", ")}]]`
+			)
+		)
+		.sort()
+		.join(", ")}]);
+
 // The stroke lengths a bare number writes in px, the unit it is read in.
 const SVG_USER_UNIT_PROPERTIES = ${setLiteral(
 		SUPPLEMENT.svgUserUnitProperties
@@ -8810,7 +8976,7 @@ module.exports.getPrefixedValues = getPrefixedValues;
 module.exports.getPrefixWindows = getPrefixWindows;\nmodule.exports.PREFIX_WINDOW_STARTS = PREFIX_WINDOW_STARTS;
 module.exports.QUARTER_TURN_ANGLE = QUARTER_TURN_ANGLE;
 module.exports.RATIO_PROPERTIES = RATIO_PROPERTIES;\nmodule.exports.REPEAT_STYLE_KEYWORDS = REPEAT_STYLE_KEYWORDS;\nmodule.exports.REPEAT_STYLE_PROPERTIES = REPEAT_STYLE_PROPERTIES;\nmodule.exports.RGB_TO_NAME = RGB_TO_NAME;
-module.exports.SELECTOR_FUNCTIONS = SELECTOR_FUNCTIONS;\nmodule.exports.getSelectorSupportedFrom = getSelectorSupportedFrom;\nmodule.exports.SHADOW_PROPERTIES = SHADOW_PROPERTIES;\nmodule.exports.getShorthandInitialKeywords = getShorthandInitialKeywords;\nmodule.exports.getShorthandLonghands = getShorthandLonghands;\nmodule.exports.SLASH_BOX_SHORTHANDS = SLASH_BOX_SHORTHANDS;\nmodule.exports.SLASH_LONGHANDS = SLASH_LONGHANDS;\nmodule.exports.SRGB_SPACE = SRGB_SPACE;
+module.exports.SELECTOR_FUNCTIONS = SELECTOR_FUNCTIONS;\nmodule.exports.getSelectorSupportedFrom = getSelectorSupportedFrom;\nmodule.exports.SHADOW_PROPERTIES = SHADOW_PROPERTIES;\nmodule.exports.SLOT_VALUES = SLOT_VALUES;\nmodule.exports.getShorthandInitialKeywords = getShorthandInitialKeywords;\nmodule.exports.getShorthandLonghands = getShorthandLonghands;\nmodule.exports.SLASH_BOX_SHORTHANDS = SLASH_BOX_SHORTHANDS;\nmodule.exports.SLASH_LONGHANDS = SLASH_LONGHANDS;\nmodule.exports.SRGB_SPACE = SRGB_SPACE;
 module.exports.STEPPED_FUNCTIONS = STEPPED_FUNCTIONS;\nmodule.exports.STEP_POSITION_MINIMUM_COUNTS = STEP_POSITION_MINIMUM_COUNTS;
 module.exports.SUBSTITUTION_FUNCTIONS = SUBSTITUTION_FUNCTIONS;\nmodule.exports.SUPPORTED_FROM = SUPPORTED_FROM;\nmodule.exports.SUPPORT_BROWSERS = SUPPORT_BROWSERS;\nmodule.exports.UNSTATED_BROWSER_PREFIXES = UNSTATED_BROWSER_PREFIXES;\nmodule.exports.getSupportProfiles = getSupportProfiles;\nmodule.exports.SVG_USER_UNIT_PROPERTIES = SVG_USER_UNIT_PROPERTIES;\nmodule.exports.SYSTEM_UI_STACK = SYSTEM_UI_STACK;\nmodule.exports.THROUGH_MATRIX = THROUGH_MATRIX;\nmodule.exports.THROUGH_TRANSFER = THROUGH_TRANSFER;\nmodule.exports.TRANSITION_BEHAVIORS = TRANSITION_BEHAVIORS;
 module.exports.UNIT_CONVERSION_TARGETS = UNIT_CONVERSION_TARGETS;

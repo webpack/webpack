@@ -113,7 +113,7 @@ a{scale:0-1 .5}b{scale:0-1-2 .5}c{scale:.5-1 .5}d{width:0-1 %}e{inset:0-.5px}f{i
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
 
 ```
-a{scale:0-1 .5}b{scale:0-1-2 .5}c{scale:.5-1 .5}d{width:0-1 %}e{top:0;right:-.5px;bottom:0;left:-.5px}f{top:0;right:-1;bottom:-.5px;left:-1}g{content:p0 -1}.p0-1.c{color:red}
+a{scale:0-1 .5}b{scale:0-1-2 .5}c{scale:.5-1 .5}d{width:0-1 %}e{top:0;right:-.5px;bottom:0;left:-.5px}f{inset:0-1-.5px}g{content:p0 -1}.p0-1.c{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

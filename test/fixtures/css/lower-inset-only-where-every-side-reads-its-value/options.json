@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["chrome 70"] }
+	},
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["chrome 70"] },
+		"transforms": { "rewriteEscapes": false }
+	}
+]

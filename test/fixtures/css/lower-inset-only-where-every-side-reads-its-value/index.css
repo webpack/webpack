@@ -1,0 +1,15 @@
+/* An escaped unit is the unit it spells. */
+.escaped-unit { inset: 1p\78 }
+.escaped-unit-of-two { inset: 1\70x 2px }
+.exponent { inset: 1e3px -1px }
+.math { inset: 0 auto 5% calc(1px + 1vw) }
+
+/* Split into longhands, the sides that are read would apply where the shorthand does not. */
+.bare-number { inset: 0 5 }
+.unknown-unit { inset: 0 1foo }
+.unknown-word { inset: 0 unknown }
+
+/* A target reading an anchor reads the shorthand too. */
+.anchor { inset: anchor(top) auto 5% 0 }
+.anchor-in-math { inset: 0 calc(anchor-size(width) + 1px) }
+.anchor-escaped { inset: \61nchor(top) auto 5% 0 }
