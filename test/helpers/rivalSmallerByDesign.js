@@ -852,11 +852,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Using parentheses around the call and different local names costs 1 raw byte but saves 2 gzip bytes.",
-		["swc exec: terser_arguments_modified"]
-	],
-	[
-		"OXC_SMALLER",
 		"Both forms use 171 bytes. Reversing the equality test and swapping its branches saves one gzip byte here.",
 		["terser compress: reduce_vars/escape_await"]
 	],
@@ -933,11 +928,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Joining declarations and negating function calls saves 8 raw bytes but costs 3 gzip bytes here.",
 		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Keeping if statements costs 14 raw bytes but saves 1 gzip byte.",
-		["terser compress: blocks/keep_some_blocks"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1149,11 +1139,6 @@ const BY_DESIGN = [
 		["terser compress: drop-unused/issue_2768"]
 	],
 
-	[
-		"OXC_SMALLER",
-		"The rival uses other mangled names and a parenthesized immediate call. Substituting only its names reduces webpack from 119 to 117 gzip bytes.",
-		["terser compress: arguments/modified"]
-	],
 	[
 		"OXC_SMALLER",
 		"The rival uses other mangled names and a parenthesized immediate call. Neither change alone saves gzip bytes here, but together they save 1.",
