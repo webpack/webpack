@@ -1,0 +1,22 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"side_effects": true,
+			"unused": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"side_effects": true,
+			"unused": false
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

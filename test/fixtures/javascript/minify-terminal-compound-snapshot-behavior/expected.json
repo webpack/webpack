@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "The mangler ranks source letters before simplifying terminal writes, so another pass can choose a different local name."
+	}
+]

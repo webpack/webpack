@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"side_effects": true,
+			"unused": true
+		},
+		"mangle": false,
+		"maxGzip": 89
+	},
+	{
+		"mode": "minify",
+		"compress": { "passes": 2, "ecma": 2020 },
+		"mangle": true,
+		"module": false,
+		"ecma": 2020,
+		"maxGzip": 95
+	}
+]

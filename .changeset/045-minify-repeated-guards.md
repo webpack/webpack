@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Shrink repeated guards and writes to redeclared parameters when minifying.
+Shrink repeated guards, parameter writes and temporary variable initializers.

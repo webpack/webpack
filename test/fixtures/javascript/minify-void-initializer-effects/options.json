@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "defaults": false, "evaluate": true, "reduce_vars": true },
+		"mangle": false,
+		"behavior": true,
+		"maxGzip": 100
+	}
+]
