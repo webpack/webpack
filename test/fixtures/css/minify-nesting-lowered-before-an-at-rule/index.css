@@ -1,0 +1,10 @@
+.a { .r { color: red; } @media (min-width: 100px) { .r { color: blue; } } }
+.b { .r { color: red; } @media (min-width: 100px) { & .r { @supports (display: grid) { color: blue; } } } .s { color: tan; } }
+.c { @media (min-width: 100px) { .r { color: blue; } } .r { color: red; } }
+.d { .e { .r { color: red; } @media (min-width: 100px) { .r { color: blue; } } } .s { color: tan; } }
+.f { .e { .r { color: red; } } @media (min-width: 100px) { .r { color: blue; } } }
+.g { & { color: red; } @media (min-width: 100px) { color: blue; } }
+.h { .r { color: red; } .s { color: tan; } @media (min-width: 100px) { .r {} } }
+.i { .r { color: red; } @layer x { .r { color: blue; } } .s { color: tan; } @layer x { .s { color: blue; } } }
+.j { .r { @layer y { color: red; } } @layer z { .r { color: blue; } } }
+.k { @layer z { .r { color: blue; } } .r { @layer y { color: red; } } }
