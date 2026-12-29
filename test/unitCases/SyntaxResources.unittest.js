@@ -304,7 +304,10 @@ describe("a document that outgrows its columns", () => {
 	});
 
 	it("keeps every node of a document denser than its columns were sized for", () => {
-		const paragraphs = "<p>x".repeat(40000);
+		const paragraphs = fixture(
+			"html",
+			"parse-html-grows-the-node-columns-past-what-a-dense-document-predicts"
+		);
 		const { code } = new SourceProcessor().process(paragraphs, {
 			mode: "minify"
 		});

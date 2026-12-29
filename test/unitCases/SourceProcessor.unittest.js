@@ -200,8 +200,6 @@ describe("SourceProcessor", () => {
 		});
 	});
 
-	// Dropping the store has to let go of the text, not just stop answering for
-	// it: a stylesheet prints ~300k nodes, which is the output over again.
 	describe("emitted output", () => {
 		/**
 		 * @param {number} count how many pieces to emit
@@ -245,12 +243,14 @@ describe("SourceProcessor", () => {
 
 		it("stands other text in place of a long output", () => {
 			const { context } = emitted(1000);
-			context.replaceAll("all");
-			context.emitStreamed("end");
-			expect(context.result()).toBe("allend");
+			context.replaceAll("other");
+			context.emitStreamed(";");
+			expect(context.result()).toBe("other;");
 		});
 	});
 
+	// Dropping the store has to let go of the text, not just stop answering for
+	// it: a stylesheet prints ~300k nodes, which is the output over again.
 	describe("printed-text store", () => {
 		/**
 		 * @param {NullPathContext} context print context
