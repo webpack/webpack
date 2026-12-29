@@ -11844,8 +11844,12 @@ declare abstract class ExportInfo {
 		moduleGraph: ModuleGraph,
 		resolveTargetFilter: (target: TargetItemWithConnection) => boolean,
 		updateOriginalConnection?: (
+			target: TargetItemWithConnection,
+			exportName?: string[]
+		) => undefined | ModuleGraphConnection,
+		getExportName?: (
 			target: TargetItemWithConnection
-		) => undefined | ModuleGraphConnection
+		) => undefined | false | string[]
 	): undefined | TargetItemWithConnection;
 
 	/**

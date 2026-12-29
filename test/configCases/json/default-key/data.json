@@ -1,0 +1,4 @@
+{
+  "default": { "default": "inner", "other": "other" },
+  "unused": "unused value"
+}

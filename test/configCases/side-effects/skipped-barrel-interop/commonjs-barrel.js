@@ -1,0 +1,13 @@
+exports.named = require("./targets/named");
+exports.flagged = require("./targets/flagged");
+exports.dynamic = require("./targets/dynamic");
+exports.func = require("./targets/function");
+exports.primitive = require("./targets/primitive");
+exports.redirect = require("./targets/redirect");
+exports.esm = require("./targets/esm");
+exports.strict = require("./targets/strict.mjs");
+exports.unwrapped = require("./targets/unwrapped.mjs");
+exports.json = require("./targets/data.json");
+exports.text = require("./targets/text.txt");
+exports.style = require("./targets/style.module.css");
+exports.external = require("external");
