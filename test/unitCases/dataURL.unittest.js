@@ -28,6 +28,12 @@ describe("dataURL", () => {
 		expect(/** @type {Buffer} */ (decoded).toString()).toBe("hello world");
 	});
 
+	it("should preserve Unicode line and paragraph separators in the payload", () => {
+		const text = "a\u2028b\u2029c";
+		const uri = `data:text/plain,${encodeDataURIPayload(text)}`;
+		expect(decodeDataURI(uri)).toEqual(Buffer.from(text));
+	});
+
 	it("should keep a malformed percent escape as written", () => {
 		const decoded = decodeDataURI("data:text/plain,100%25%20done%");
 		expect(/** @type {Buffer} */ (decoded).toString()).toBe("100% done%");
