@@ -32,10 +32,28 @@ module.exports = {
   ]
 }
 `;
+// An environment whose name is a valid query too
+const QUERY_NAMED_ENVIRONMENT = `
+module.exports = {
+  defaults: [
+    'chrome 80'
+  ],
+  'node 18': [
+    'chrome 120',
+  ]
+}
+`;
+const QUERIES_ONLY = `
+module.exports = [
+  'chrome 80'
+]
+`;
 const PACKAGES = new Map([
 	["browserslist-config-mycompany", DEVELOPMENT_AND_PRODUCTION],
 	["browserslist-config-mycompany1", DEVELOPMENT_AND_TEST],
-	["browserslist-config-mycompany2", DEVELOPMENT_AND_TEST]
+	["browserslist-config-mycompany2", DEVELOPMENT_AND_TEST],
+	["browserslist-config-mycompany3", QUERY_NAMED_ENVIRONMENT],
+	["browserslist-config-mycompany4", QUERIES_ONLY]
 ]);
 
 /**
