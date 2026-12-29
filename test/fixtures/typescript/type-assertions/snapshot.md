@@ -7,7 +7,7 @@ error[10,11]:unsupported-typescript-syntax
 ## writes TypeScript's nodes: tree
 
 ```
-Program[0,352] sourceType="module"
+Program[0,438] sourceType="module"
   body[0]: VariableDeclaration[0,24] kind="const"
     declarations: VariableDeclarator[6,23]
       id: Identifier[6,7] name="a"
@@ -119,4 +119,43 @@ Program[0,352] sourceType="module"
       expression: Identifier[337,338] name="a"
     right: Identifier[343,347] name="list"
     body: BlockStatement[349,351]
+  body[12]: ExpressionStatement[352,364]
+    expression: AssignmentExpression[352,363] operator="="
+      left: TSNonNullExpression[352,355]
+        expression: TSNonNullExpression[352,354]
+          expression: Identifier[352,353] name="a"
+      right: Identifier[358,363] name="value"
+  body[13]: ExpressionStatement[365,387]
+    expression: AssignmentExpression[365,386] operator="="
+      left: TSAsExpression[366,377]
+        expression: TSAsExpression[366,372]
+          expression: Identifier[366,367] name="a"
+          typeAnnotation: TSTypeReference[371,372]
+            typeName: Identifier[371,372] name="T"
+        typeAnnotation: TSTypeReference[376,377]
+          typeName: Identifier[376,377] name="U"
+      right: Identifier[381,386] name="value"
+  body[14]: ExpressionStatement[388,410]
+    expression: AssignmentExpression[388,409] operator="="
+      left: ArrayPattern[388,402]
+        elements[0]: TSNonNullExpression[389,392]
+          expression: TSNonNullExpression[389,391]
+            expression: Identifier[389,390] name="a"
+        elements[1]: TSNonNullExpression[394,401]
+          expression: TSTypeAssertion[395,399]
+            typeAnnotation: TSTypeReference[396,397]
+              typeName: Identifier[396,397] name="T"
+            expression: Identifier[398,399] name="b"
+      right: Identifier[405,409] name="list"
+  body[15]: ExpressionStatement[411,437]
+    expression: AssignmentExpression[412,435] operator="="
+      left: ObjectPattern[412,426]
+        properties: Property[414,424] kind="init"
+          key: Identifier[414,415] name="a"
+          value: TSAsExpression[417,424]
+            expression: TSNonNullExpression[417,419]
+              expression: Identifier[417,418] name="b"
+            typeAnnotation: TSTypeReference[423,424]
+              typeName: Identifier[423,424] name="T"
+      right: Identifier[429,435] name="object"
 ```

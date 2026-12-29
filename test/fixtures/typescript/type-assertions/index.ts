@@ -10,3 +10,7 @@ const f = <const T extends U = V>(value: T): T => value;
 ({ a: a!, b: (b satisfies any) } = object);
 a! += 1;
 for (a! of list) {}
+a!! = value;
+(a as T as U) = value;
+[a!!, (<T>b)!] = list;
+({ a: b! as T } = object);

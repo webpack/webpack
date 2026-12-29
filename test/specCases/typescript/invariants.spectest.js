@@ -221,6 +221,11 @@ describe("TypeScript fixtures", () => {
 				expect(treeFindings(source, typescript.GOAL)).toEqual([]);
 			});
 
+			it("writes a full tree alike from ESTree objects", () => {
+				if (typescript.fullTree.spans(source) === null) return;
+				expect(treeFindings(source, typescript.FULL_GOAL)).toEqual([]);
+			});
+
 			it("holds the parser's invariants", () => {
 				expect(
 					unexplained(
@@ -405,6 +410,15 @@ describe("TypeScript fixtures", () => {
 				scopes: true
 			})
 		).toThrow(/reads no scopes of a full TypeScript tree/);
+	});
+
+	it("keeps a full tree whose ESTree objects nothing read", () => {
+		const source = fixture("typescript", "class-members-in-full").repeat(20);
+		const program = parser.parseProgram(source, 0, { typescript: true });
+		const estree = /** @type {import("estree").Program} */ (
+			parser.toEstreeObject(program)
+		);
+		expect(parser.fromEstreeObject(estree, source)).toBe(program);
 	});
 
 	it("keeps the ESTree objects of a released tree", () => {

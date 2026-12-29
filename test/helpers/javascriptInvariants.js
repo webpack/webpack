@@ -278,7 +278,9 @@ const treeFindings = (source, goal = syntax.goalFor(source)) => {
 			for (let i = 0, n = tree.fieldCount(field, node); i < n; i++) {
 				const child = tree.field(i, field, node);
 				if (child === 0) continue;
-				if (child >= node || children.has(child)) {
+				// a full TypeScript tree gives a name its annotation once it is read
+				const late = child >= node && !tree._typescript;
+				if (late || children.has(child)) {
 					findings.push(`${child} in ${node}`);
 				}
 				children.add(child);
@@ -288,8 +290,8 @@ const treeFindings = (source, goal = syntax.goalFor(source)) => {
 	const copy = /** @type {EstreeSource} */ (
 		copyOf(/** @type {EstreeSource} */ (tree.estree(program)))
 	);
-	const compiled = new parser.SyntaxTree();
-	const twoPass = new parser.SyntaxTree();
+	const compiled = new parser.SyntaxTree(tree._typescript);
+	const twoPass = new parser.SyntaxTree(tree._typescript);
 	try {
 		compiled.addEstree(copy, source);
 		twoPass._addEstreeInOrder(copy, source, false);
