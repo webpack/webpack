@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";var u={};o.push(typeof u),console.log(o.join());",
+		"contains": "typeof{}),console.log(o.join());",
 		"presets": [
 			"default"
 		],

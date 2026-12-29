@@ -167,13 +167,13 @@ function plain(){const make=()=>(console.log("made"),2);var holder={value:make?.
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log((console.log("made"),2)),console.log(function(a){return console.log("add",a),a+1}(4)),console.log((()=>({x:3}))().x),console.log(function(){let make=()=>12;return[make?.(),"function"]}().join());
+console.log((console.log("made"),2)),console.log(function(a){return console.log("add",a),a+1}(4)),console.log((()=>({x:3}))().x),console.log(function(){return[(()=>12)?.(),"function"]}().join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plain(){return console.log("made"),2}console.log(plain());function declared(){return[function(a){return console.log("add",a),a+1}(4)]}console.log(declared()[0]);function chained(){return(()=>({x:3}))().x}console.log(chained());function kept(){let make=()=>12;return[make?.(),"function"]}console.log(kept().join());
+function plain(){return console.log("made"),2}console.log(plain());function declared(){return[function(a){return console.log("add",a),a+1}(4)]}console.log(declared()[0]);function chained(){return(()=>({x:3}))().x}console.log(chained());function kept(){return[(()=>12)?.(),"function"]}console.log(kept().join());
 ```
 
 ## prints {"mode":"copy"}: code

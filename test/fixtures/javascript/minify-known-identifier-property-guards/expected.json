@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Folding known property reads changes character frequencies and the names selected for retained bindings."
-	},
-	{
-		"relation": "second pass",
-		"contains": ";var r={get a(){return console.log(\"get\"),5}};console.log(r.a);var n={",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

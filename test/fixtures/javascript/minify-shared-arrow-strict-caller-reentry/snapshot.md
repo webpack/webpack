@@ -63,7 +63,7 @@ Program[0,92] sourceType="module"
 ## prints {"compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script","ecma":2020,"mode":"minify"}: code
 
 ```
-"use strict";{let f=x=>(g(),2);console.log(f(2),f(2),reentryValue)}
+"use strict";{let f=x=>(g(),2);console.log(f(),f(),reentryValue)}
 ```
 
 ## prints {"mode":"copy"}: code

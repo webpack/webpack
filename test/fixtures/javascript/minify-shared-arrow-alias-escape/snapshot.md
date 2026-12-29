@@ -98,7 +98,7 @@ const f=x=>x+1;globalThis.g=f;globalThis.result=[f(2),f(2),g(9)];console.log(JSO
 ## prints {"compress":{"toplevel":true},"mangle":false,"mode":"minify","module":false,"ecma":2020}: code
 
 ```
-let f=x=>x+1;globalThis.g=f,globalThis.result=[3,3,g(9)],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
+globalThis.g=x=>x+1,globalThis.result=[3,3,g(9)],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
 ```
 
 ## prints {"mode":"copy"}: code

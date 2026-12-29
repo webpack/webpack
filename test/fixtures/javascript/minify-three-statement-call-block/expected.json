@@ -12,7 +12,7 @@
 		"presets": [
 			"default"
 		],
-		"why": "With mangling enabled, the in-place call heuristic counts the original three body statements. Printing joins the final two expressions, so the next pass sees two statements and accepts the existing in-place body proof.",
-		"contains": "function("
+		"why": "The first pass removes the wrapper. A second pass removes the unread object assignment after the previous value was saved.",
+		"contains": "n={m(){console.log(\"call m()\")}},t.m()"
 	}
 ]

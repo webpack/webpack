@@ -128,7 +128,7 @@ const log=[];const push=value=>log.push(value);function exits(value){if(push("te
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],push=value=>log.push(value);function exits(value){push("tested"),1&&value()}function runs(value){push("tested"),value===1&&push("one")}exits(()=>push("read")),runs(1),runs(2),console.log(log.join());
+const log=[],push=value=>log.push(value);function exits(value){push("tested"),value()}function runs(value){push("tested"),value===1&&push("one")}exits(()=>push("read")),runs(1),runs(2),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

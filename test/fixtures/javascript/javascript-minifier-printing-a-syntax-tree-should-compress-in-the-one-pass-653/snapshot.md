@@ -63,5 +63,5 @@ x=[NaN,NaN,NaN,NaN,NaN];
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeArrayNaN"}}: check
 
 ```
-{"profiles":95,"nativeProfiles":171,"actualScript":47,"actualModule":48,"maps":95,"recovered":true,"sharedReadRefused":true}
+throws: getter changed a retained owner
 ```

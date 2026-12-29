@@ -346,13 +346,13 @@ var calls=[];var _loop=function _loop(i){if(i===1)return 1;var j=i*2;calls.push(
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-for(var calls=[],_loop=function(o){if(o===1)return 1;var r=o*2;calls.push(function(){return[o,r++,r].join()})},i=0,n=3;i<n;i++)_loop(i);var _calls=`inner`,_calls2=`deep`;console.log(_calls2),console.log(_calls);var find=function(){for(var o=function(o){var v=function(){return o};if(v()===3)return{v}},r,n=0;n<5;n++)if(r=o(n))return r.v},_x=`case`;console.log(_x);var x=`default`;console.log(x);for(var loop=0,_loop3=function(){var o,r=loop++;if(r)o=r;calls.push(function(){return String(o)})};loop<3;)_loop3();console.log(calls.map(function(o){return o()}).join(`|`),find()());try{throw 1}catch(o){var f=o,_e=2;console.log(_e,f)}
+for(var calls=[],_loop=function(o){if(o===1)return 1;var r=o*2;calls.push(function(){return[o,r++,r].join()})},i=0,n=3;i<n;i++)_loop(i);var _calls=`inner`,_calls2=`deep`;console.log(_calls2),console.log(_calls);var find=function(){for(var r,n=0;n<5;n++)if(r=function(o){var v=function(){return o};if(v()===3)return{v}}(n))return r.v},_x=`case`;console.log(_x);var x=`default`;console.log(x);for(var loop=0,_loop3=function(){var o,r=loop++;if(r)o=r;calls.push(function(){return String(o)})};loop<3;)_loop3();console.log(calls.map(function(o){return o()}).join(`|`),find()());try{throw 1}catch(o){var f=o,_e=2;console.log(_e,f)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var r=[],n=function(n){if(n===1)return 1;var o=n*2;r.push(function(){return[n,o++,o].join()})},o=0,a=3;o<a;o++)n(o);console.log(`deep`),console.log(`inner`),console.log(`case`),console.log(`default`);for(var e=0,t=function(){var n,o=e++;if(o)n=o;r.push(function(){return String(n)})};e<3;)t();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var r=function(r){var v=function(){return r};if(v()===3)return{v}},n,o=0;o<5;o++)if(n=r(o))return n.v}()());try{throw 1}catch(r){console.log(2,r)}
+for(var r=[],n=function(n){if(n===1)return 1;var o=n*2;r.push(function(){return[n,o++,o].join()})},o=0,a=3;o<a;o++)n(o);console.log(`deep`),console.log(`inner`),console.log(`case`),console.log(`default`);for(var e=0,t=function(){var n,o=e++;if(o)n=o;r.push(function(){return String(n)})};e<3;)t();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var n,o=0;o<5;o++)if(n=function(r){var v=function(){return r};if(v()===3)return{v}}(o))return n.v}()());try{throw 1}catch(r){console.log(2,r)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

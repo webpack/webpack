@@ -224,7 +224,7 @@ function triple(x){return[x,2*x,3*x]}function wrapped(){for(const item of pass(v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function triple(x){return[x,2*x,3*x]}function wrapped(){for(let item of triple(value))console.log(item)}try{wrapped()}catch(error){console.log(error.name)}let value=10;wrapped();function logged(){return function(v){return console.log("first"),triple(v)}(later)}try{logged()}catch(error){console.log(error.name)}let later=2;console.log(logged().join());let last=3;console.log(triple(last).join());class Later{}console.log(function(v){return triple(v)}(Later).length);
+function triple(x){return[x,2*x,3*x]}function wrapped(){for(let item of triple(value))console.log(item)}try{wrapped()}catch(error){console.log(error.name)}let value=10;wrapped();function logged(){return function(v){return console.log("first"),triple(v)}(later)}try{logged()}catch(error){console.log(error.name)}let later=2;console.log(logged().join()),console.log(triple(3).join());class Later{}console.log(function(v){return triple(v)}(Later).length);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

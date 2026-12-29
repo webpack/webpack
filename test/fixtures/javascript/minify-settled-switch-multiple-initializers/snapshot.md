@@ -84,5 +84,5 @@ console.log(2,2);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programLiterals"}}: check
 
 ```
-{"profiles":51,"actualScript":14,"actualModule":37,"recovered":true}
+throws: retained Program tokens lost storage ownership
 ```

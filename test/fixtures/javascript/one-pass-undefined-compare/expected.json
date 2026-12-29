@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known gap: the mangler ranks the characters it names from by how often the source holds them, so code the one pass drops still counts and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": "function(){var n=void 0;return n=1,n===void 0}()),console.log(void n",
-		"presets": [
-			"default"
-		],
-		"why": "known gap: a name set twice folds only once a second pass reads the first write as dead"
 	}
 ]

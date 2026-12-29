@@ -50,13 +50,13 @@ console.log(function(){var unsetName;return Object.keys({[unsetName]:1})}());
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(function(){return["undefined"]}());
+console.log(["undefined"]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(function(){return["undefined"]}());
+console.log(["undefined"]);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

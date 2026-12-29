@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "?c=b:0,c)}console.log(n(),e.join(\",\")),t",
+		"contains": "?c=b:0,c)}console.log(n(),e.join(\",\")),t=!1,e.length=0,console.log(n()",
 		"presets": [
 			"default"
 		],

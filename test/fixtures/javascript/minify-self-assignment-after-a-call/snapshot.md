@@ -120,7 +120,7 @@ const log=[];const call=value=>(log.push(value),value);function parameter(a){a=c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>(log.push(value),value);function parameter(a){a=call("parameter")}function local(){call("local")}function read(a){return call("read")}parameter(1),local(),console.log(read(1),log.join());
+const log=[],call=value=>(log.push(value),value);function parameter(a){a=call("parameter")}function local(){call("local")}function read(a){return call("read")}parameter(1),local(),console.log(read(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

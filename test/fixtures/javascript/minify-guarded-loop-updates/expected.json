@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(t&&e.length)r&&(u=1),u+=e.length,u>1&&r&&r(u);return u}fo",
+		"contains": "if(t&&e.length)r&&(u=1),u+=e.length,u>1&&r&&r(u);return u}for(let t of",
 		"presets": [
 			"default"
 		],

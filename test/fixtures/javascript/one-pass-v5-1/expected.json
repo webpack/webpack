@@ -7,7 +7,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";function v(l){var e;if(!l)return 2;return e=1}con",
+		"contains": ";function v(l){var e;return!l?2:e=1}console.log(v(1),v(0));function r(",
 		"presets": ["default"],
 		"why": "The first scalar helper is gone. Other guarded assignments and local declarations still fold only on a later pass."
 	}

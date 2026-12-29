@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Removing unread class names changes character frequencies, so reparsing chooses different short names without changing the structure."
-	},
-	{
-		"relation": "second pass",
-		"contains": "!class{static#e;static{#e in getObject()}};!class{static#e;s",
-		"presets": [
-			"default"
-		],
-		"why": "The statement planner sees class declarations before their names are removed. Reparsing sees expression statements and joins their separators into commas at equal raw size."
 	}
 ]

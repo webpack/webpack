@@ -60,5 +60,5 @@ function f(y){var x;return y?x=function(){}:x=2,x}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(y){var x;return x=y?function(){}:2}
+function f(y){return y?function(){}:2}
 ```

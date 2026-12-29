@@ -14,10 +14,5 @@
 			"default"
 		],
 		"why": "A second pass inlines the remaining identity call around the anonymous function."
-	},
-	{
-		"relation": "behavior again",
-		"contains": "3,7,11,8,,7\n      -> 3,7,11,8,named,7",
-		"why": "Printing the print again inlines the identity call it kept, and the anonymous function takes the name of the variable holding it."
 	}
 ]

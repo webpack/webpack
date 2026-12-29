@@ -190,7 +190,6 @@ const BY_DESIGN = [
 		[
 			"swc exec: issue_12397_hoist_props_destructuring_member_targets",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:d6562713",
-			"swc minifier: fixture/projects/jquery/5/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
 			"terser compress: reduce_vars/var_assign_5",

@@ -111,11 +111,11 @@ throws: The keyword 'yield' is reserved (1:4)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1),console.log(function(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}()),console.log(function(){let read=()=>"name";return read()}());
+console.log(1),console.log(function(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}()),console.log(function(){return(()=>"name")()}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var yield="name";function nested(){return 1}console.log(nested());function written(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}console.log(written());function named(){let read=()=>yield;return read()}console.log(named());
+var yield="name";function nested(){return 1}console.log(nested());function written(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}console.log(written());function named(){return(()=>yield)()}console.log(named());
 ```

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(e){return new(n(\"make\"))}(n).value,n(\"again\")===e);",
+		"contains": "function(){return new(n(\"make\"))}().value,n(\"again\")===e);",
 		"presets": [
 			"default"
 		],

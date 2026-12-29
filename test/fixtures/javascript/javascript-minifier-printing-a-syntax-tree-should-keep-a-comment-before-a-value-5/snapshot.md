@@ -55,8 +55,8 @@ function h(c){if(c){return 1}else{return 2}}console.log(h(0),h(1));
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function h(e){//@license
-return e?1:2}console.log(h(0),h(1));
+function h(e){return!//@license
+e+1}console.log(h(0),h(1));
 ```
 
 ## prints {"mode":"copy"}: code

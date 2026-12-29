@@ -134,11 +134,11 @@ throws: Binding arguments in strict mode (3:10)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function declared(){return"function"}function read(a){var first=function(){}[0];return[first,a]}function param(arguments){function arguments(){}return typeof arguments}function set(){arguments=2;function arguments(){}return typeof arguments}function redeclared(){var arguments;function arguments(){}return typeof arguments}function nested(){{function arguments(){}}return typeof arguments}function defaulted(a=arguments){function arguments(){}return a.length}console.log(declared(),read(1),param(1),set(),redeclared(),nested()),console.log(defaulted(),defaulted(void 0,2));
+function declared(){return"function"}function read(a){return[function(){}[0],a]}function param(arguments){function arguments(){}return typeof arguments}function set(){arguments=2;function arguments(){}return typeof arguments}function redeclared(){var arguments;function arguments(){}return typeof arguments}function nested(){{function arguments(){}}return typeof arguments}function defaulted(a=arguments){function arguments(){}return a.length}console.log(declared(),read(1),param(1),set(),redeclared(),nested()),console.log(defaulted(),defaulted(void 0,2));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function defaulted(n=arguments){function arguments(){}return n.length}console.log("function",function(n){var e=function(){}[0];return[e,n]}(1),function(arguments){function arguments(){}return typeof arguments}(1),function(){arguments=2;function arguments(){}return typeof arguments}(),function(){var arguments;function arguments(){}return typeof arguments}(),function(){{function arguments(){}}return typeof arguments}()),console.log(defaulted(),defaulted(void 0,2));
+function defaulted(n=arguments){function arguments(){}return n.length}console.log("function",function(n){return[function(){}[0],n]}(1),function(arguments){function arguments(){}return typeof arguments}(1),function(){arguments=2;function arguments(){}return typeof arguments}(),function(){var arguments;function arguments(){}return typeof arguments}(),function(){{function arguments(){}}return typeof arguments}()),console.log(defaulted(),defaulted(void 0,2));
 ```

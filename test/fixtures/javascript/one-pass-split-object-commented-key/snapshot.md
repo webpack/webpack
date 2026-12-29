@@ -75,13 +75,13 @@ function observe(x){console.log(String(x))}function run(){const o={n:7,r:/x/};ob
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){let o={n:7,r:/x/};return console.log(String(o[/*! @license example */"r"])),7}());
+console.log(function(){return console.log(String({n:7,r:/x/}[/*! @license example */"r"])),7}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o[/*! @license example */"r"]),7}console.log(run());
+function observe(x){console.log(String(x))}function run(){return observe({n:7,r:/x/}[/*! @license example */"r"]),7}console.log(run());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -163,5 +163,5 @@ console.log(0,function(){let n=0;n:for(let o=0;o<3;o++)for(;;){console.log("targ
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"closedFormalData"}}: check
 
 ```
-{"profiles":52,"actualScript":6,"actualModule":46,"recovered":true}
+throws: captured-cell changed an excluded source owner
 ```

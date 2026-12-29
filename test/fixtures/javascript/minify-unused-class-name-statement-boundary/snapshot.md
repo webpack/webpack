@@ -80,16 +80,14 @@ var events=[];function getObject(){events.push("object");return{}}class UnreadBo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"format":{"semicolons":true}}: code
 
 ```
-var events=[];!class{static#value;static{#value in(events.push("object"),{})}};console.log(events.join(","));
+var events=[];(class{static#value;static{#value in(events.push("object"),{})}}),console.log(events.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"format":{"semicolons":false}}: code
 
 ```
-var events=[]
-!class{static#value
-static{#value in(events.push("object"),{})}}
-console.log(events.join(","))
+var events=[];(class{static#value
+static{#value in(events.push("object"),{})}}),console.log(events.join(","))
 
 ```
 
