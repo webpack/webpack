@@ -1,9 +1,16 @@
 import fs from "fs";
 import * as ns from "./barrel";
 import { hasFormat, hasParse } from "./cycle-barrel";
+import {
+	hasAdded,
+	hasMissing,
+	ownHasAdded,
+	ownHasMissing
+} from "./extended";
 import * as externalNs from "./external-barrel";
 import * as keysNs from "./keys-barrel";
 import { lateHasFormat, lateHasParse } from "./late-target";
+import { movedHasParse, read, value } from "./moved";
 import { nested } from "./namespace-barrel";
 import * as outerNs from "./outer-barrel";
 import * as strictNs from "./strict-barrel";
@@ -48,6 +55,16 @@ it("should check a barrel that runs before the module it re-exports", () => {
 	expect(lateHasFormat).toBe(false);
 });
 
+it("should find an export added before the export star runs", () => {
+	expect([hasAdded, ownHasAdded]).toEqual([true, true]);
+	expect([hasMissing, ownHasMissing]).toEqual([false, false]);
+});
+
+it("should check at the same place when a later import moves a module", () => {
+	expect(movedHasParse).toBe(true);
+	expect([read(), value]).toEqual([1, 1]);
+});
+
 it("should find an export of a re-exported external", () => {
 	expect("readFileSync" in externalNs).toBe(true);
 	expect("own" in externalNs).toBe(true);
@@ -68,4 +85,7 @@ it("should keep the barrels hoisted", () => {
 	expect(source).toContain(marker("keys-barrel"));
 	expect(source).toContain(marker("cycle-barrel"));
 	expect(source).toContain(marker("late-barrel"));
+	expect(source).toContain(marker("extended/barrel"));
+	expect(source).toContain(marker("extended/own-barrel"));
+	expect(source).toContain(marker("moved/barrel"));
 });
