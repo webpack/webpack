@@ -10,7 +10,7 @@ module.exports = {
 	module: {
 		rules: [
 			{ mimetype: "text/plain", type: "asset/source" },
-			{ mimetype: "text/css", type: "asset/inline" }
+			{ mimetype: "text/csv", type: "asset/inline" }
 		]
 	}
 };
