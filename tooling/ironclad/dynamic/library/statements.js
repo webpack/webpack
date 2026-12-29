@@ -83,12 +83,28 @@ runtime.HAS_IN_WITH((object, name) => {
 	return !(runtime.isObject(hidden) && hidden[name]);
 });
 
+runtime.GET_IN_WITH((object, name, isStrict) => {
+	const key = runtime.toKey(name);
+	if (!runtime.has(object, key)) {
+		if (isStrict) throw new ReferenceError(`${name} is not defined`);
+		return undefined;
+	}
+	return runtime.get(object, key);
+});
+
+runtime.SET_IN_WITH((object, name, value, isStrict) => {
+	const key = runtime.toKey(name);
+	if (!runtime.has(object, key) && isStrict) {
+		throw new ReferenceError(`${name} is not defined`);
+	}
+	runtime.set(object, key, value, isStrict ? 1 : 0);
+});
+
 runtime.ENUMERATE((value) => {
 	const names = [];
 	if (value === undefined || value === null) return names;
 	let object = runtime.toObject(value);
 	let seen;
-	let count = 0;
 	while (object !== null) {
 		const own = runtime.ownKeys(object);
 		const above = runtime.getPrototype(object);
@@ -103,7 +119,7 @@ runtime.ENUMERATE((value) => {
 				if (seen === undefined) seen = runtime.newObject(null, 0);
 				runtime.defineData(seen, key, true, PLAIN);
 			}
-			if (isEnumerable) names[count++] = name;
+			if (isEnumerable) runtime.push(names, name);
 		}
 		object = above;
 	}
@@ -133,10 +149,8 @@ runtime.NEW_TEMPLATE((cooked, raw) => {
 
 runtime.NEW_ARGUMENTS((values, callee) => {
 	const object = runtime.newObject(runtime.OBJECT_PROTOTYPE(), CLASS_ARGUMENTS);
-	for (let i = 0; i < values.length; i++) {
-		runtime.defineData(object, i, values[i], PLAIN);
-	}
 	defineValue(object, "length", values.length, HIDDEN);
+	runtime.moveElements(object, values);
 	defineValue(
 		object,
 		runtime.SYMBOL_ITERATOR(),

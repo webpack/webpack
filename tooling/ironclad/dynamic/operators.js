@@ -17,11 +17,18 @@ const { f64Bits, f64FromBits, load64, low32, store64 } = require("../memory");
 const { stringFromNumber, stringToNumber } = require("../numerals");
 const { stringCompare } = require("../strings");
 const {
+	bigIntArithmetic,
+	bigIntText,
+	bigIntUnary,
+	compareBigInt,
+	isBigIntTrue
+} = require("./bigints");
+const {
 	TAG_BIGINT,
 	TAG_BOOLEAN,
 	concat,
+	flagsOf,
 	fromBoolean,
-	fromInt,
 	fromNumber,
 	fromText,
 	intern,
@@ -38,9 +45,11 @@ const {
 	textOf,
 	undefinedValue
 } = require("./cells");
+const { pow } = require("./math");
 const {
-	callHook,
+	IS_BOUND,
 	callWith,
+	dataOf,
 	elementPlace,
 	extraOf,
 	fail,
@@ -49,8 +58,10 @@ const {
 	has,
 	intrinsic,
 	isCallable,
+	isFast,
 	isTrue,
 	protect,
+	push,
 	sameValue,
 	set,
 	toKey,
@@ -77,19 +88,12 @@ const KEY_PROTOTYPE = 14;
 // The well-known symbols the operators read.
 const SYMBOL_TO_PRIMITIVE = 96;
 const SYMBOL_HAS_INSTANCE = 97;
-// The functions of `library/` called here: big integers, then `**`.
-const HOOK_BIGINT_BINARY = 48;
-const HOOK_BIGINT_UNARY = 49;
-const HOOK_BIGINT_TEXT = 50;
-const HOOK_BIGINT_COMPARE = 51;
-const HOOK_POWER = 52;
-const HOOK_BIGINT_TRUTH = 53;
-
 // Which hint `ToPrimitive` gives.
 const HINT_DEFAULT = 0;
 const HINT_NUMBER = 1;
 const HINT_STRING = 2;
 
+const FAIL_NOT_FUNCTION = 1;
 const FAIL_SYMBOL_TO_STRING = 11;
 const FAIL_SYMBOL_TO_NUMBER = 12;
 const FAIL_NO_PRIMITIVE = 13;
@@ -134,19 +138,7 @@ function toBoolean(value) {
 	if (tagOf(value) === TAG_BOOLEAN) return isTrue(value);
 	if (isString(value)) return lengthOf(value) !== 0;
 	if (isNullish(value)) return false;
-	if (isBigInt(value)) {
-		return isTrue(
-			callHook(
-				HOOK_BIGINT_TRUTH,
-				1,
-				value,
-				undefinedValue(),
-				undefinedValue(),
-				undefinedValue()
-			)
-		);
-	}
-	return true;
+	return !isBigInt(value) || isBigIntTrue(value);
 }
 
 /**
@@ -174,6 +166,9 @@ function toPrimitive(value, hint) {
 	const top = protect(value);
 	const method = get(value, intrinsic(SYMBOL_TO_PRIMITIVE));
 	if (!isNullish(method)) {
+		if (!isCallable(method)) {
+			fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+		}
 		const result = callWith(
 			method,
 			value,
@@ -232,14 +227,7 @@ function primitiveText(value) {
 	if (value === undefinedValue()) return intrinsic(WORD_UNDEFINED);
 	if (value === nullValue()) return intrinsic(WORD_NULL);
 	if (isBigInt(value)) {
-		return callHook(
-			HOOK_BIGINT_TEXT,
-			1,
-			value,
-			undefinedValue(),
-			undefinedValue(),
-			undefinedValue()
-		);
+		return bigIntText(value, 10);
 	}
 	fail(FAIL_SYMBOL_TO_STRING, value, undefinedValue());
 	return value;
@@ -421,14 +409,7 @@ function arithmetic(operator, left, right) {
 		if (!isBigInt(first) || !isBigInt(second)) {
 			fail(FAIL_MIXED_BIGINT, first, second);
 		}
-		return callHook(
-			HOOK_BIGINT_BINARY,
-			3,
-			fromInt(operator),
-			first,
-			second,
-			undefinedValue()
-		);
+		return bigIntArithmetic(operator, first, second);
 	}
 	return fromNumber(compute(operator, numberOf(first), numberOf(second)));
 }
@@ -445,7 +426,7 @@ function compute(operator, left, right) {
 	if (operator === MULTIPLY) return left * right;
 	if (operator === DIVIDE) return left / right;
 	if (operator === REMAINDER) return remainder(left, right);
-	if (operator === POWER) return power(left, right);
+	if (operator === POWER) return pow(left, right);
 	const first = toInt32(left);
 	const second = toInt32(right);
 	if (operator === AND) return first & second;
@@ -458,24 +439,6 @@ function compute(operator, left, right) {
 }
 
 /**
- * @param {f64} base a number
- * @param {f64} exponent another
- * @returns {f64} the power
- */
-function power(base, exponent) {
-	return numberOf(
-		callHook(
-			HOOK_POWER,
-			2,
-			fromNumber(base),
-			fromNumber(exponent),
-			undefinedValue(),
-			undefinedValue()
-		)
-	);
-}
-
-/**
  * `-`, `~`, `++` and `--` of a big integer.
  * @param {i32} operator `1` to negate, `2` for `~`, `3` for `++`, `4` for `--`
  * @param {i64} value a value of `toNumeric`
@@ -483,14 +446,7 @@ function power(base, exponent) {
  */
 function unary(operator, value) {
 	if (isBigInt(value)) {
-		return callHook(
-			HOOK_BIGINT_UNARY,
-			2,
-			fromInt(operator),
-			value,
-			undefinedValue(),
-			undefinedValue()
-		);
+		return bigIntUnary(operator, value);
 	}
 	const number = numberOf(value);
 	return fromNumber(
@@ -518,26 +474,6 @@ function strictEquals(left, right) {
 		return compareBigInt(left, right) === 0;
 	}
 	return sameValue(left, right);
-}
-
-/**
- * @param {i64} left a big integer, or a primitive value it is compared with
- * @param {i64} right another, one of them a big integer
- * @returns {i32} below, at or above `0` as the first is less, equal or greater; `2` when neither
- */
-function compareBigInt(left, right) {
-	return (
-		numberOf(
-			callHook(
-				HOOK_BIGINT_COMPARE,
-				2,
-				left,
-				right,
-				undefinedValue(),
-				undefinedValue()
-			)
-		) | 0
-	);
 }
 
 /**
@@ -630,6 +566,9 @@ function instanceOf(value, target) {
 		if (!isCallable(target)) fail(FAIL_INSTANCEOF, target, undefinedValue());
 		is = ordinaryHasInstance(target, value);
 	} else {
+		if (!isCallable(method)) {
+			fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+		}
 		is = toBoolean(
 			callWith(
 				method,
@@ -653,6 +592,9 @@ function instanceOf(value, target) {
  */
 function ordinaryHasInstance(target, value) {
 	if (!isCallable(target)) return false;
+	if ((flagsOf(low32(target)) & IS_BOUND) !== 0) {
+		return instanceOf(value, extraOf(target));
+	}
 	if (!isObject(value)) return false;
 	const top = protect(value);
 	const prototype = get(target, intrinsic(KEY_PROTOTYPE));
@@ -719,6 +661,14 @@ function setValue(value, name, held, strict) {
 		store64(place, held);
 		return;
 	}
+	if (
+		isNumber(name) &&
+		isFast(value) &&
+		numberOf(dataOf(value)) === numberOf(name)
+	) {
+		push(value, held);
+		return;
+	}
 	if (isNumber(name) || isString(name)) {
 		set(value, toKey(name), held, strict);
 		return;
@@ -776,7 +726,6 @@ module.exports = {
 	join,
 	looseEquals,
 	ordinaryHasInstance,
-	power,
 	primitiveNumber,
 	primitiveText,
 	remainder,

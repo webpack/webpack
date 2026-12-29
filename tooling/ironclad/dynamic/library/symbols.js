@@ -15,8 +15,9 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { TypeError } = require("./errors");
+const { TypeError, showPlain } = require("./errors");
 
+const PLAIN = 7;
 const CLASS_SYMBOL = 7;
 
 const prototype = runtime.newObject(runtime.OBJECT_PROTOTYPE(), 0);
@@ -30,7 +31,7 @@ const SymbolClass = defineConstructor(
 			throw new TypeError("Symbol is not a constructor");
 		}
 		return runtime.newSymbol(
-			description === undefined ? undefined : `${description}`
+			description === undefined ? undefined : runtime.toText(description)
 		);
 	},
 	prototype
@@ -62,16 +63,17 @@ const keys = runtime.newObject(null, 0);
 
 defineMethods(SymbolClass, {
 	for(key) {
-		const name = runtime.toKey(`${key}`);
+		const text = runtime.toText(key);
+		const name = runtime.toKey(text);
 		if (runtime.getOwn(registry, name)) return runtime.foundValue();
-		const symbol = runtime.newSymbol(`${key}`);
-		runtime.defineData(registry, name, symbol, 7);
-		runtime.defineData(keys, symbol, `${key}`, 7);
+		const symbol = runtime.newSymbol(text);
+		runtime.defineData(registry, name, symbol, PLAIN);
+		runtime.defineData(keys, symbol, text, PLAIN);
 		return symbol;
 	},
 	keyFor(symbol) {
 		if (typeof symbol !== "symbol") {
-			throw new TypeError(`${typeof symbol} is not a symbol`);
+			throw new TypeError(`${showPlain(symbol)} is not a symbol`);
 		}
 		return runtime.getOwn(keys, symbol) ? runtime.foundValue() : undefined;
 	}
@@ -79,31 +81,34 @@ defineMethods(SymbolClass, {
 
 /**
  * @param {unknown} value `this` of a method
+ * @param {string} name how an error names the method
  * @returns {symbol} the symbol it is, or wraps
  */
-const symbolOf = (value) => {
+const symbolOf = (value, name) => {
 	if (typeof value === "symbol") return value;
 	if (runtime.classOf(value) !== CLASS_SYMBOL) {
-		throw new TypeError("not a symbol");
+		throw new TypeError(
+			`Symbol.prototype${name} requires that 'this' be a Symbol`
+		);
 	}
 	return runtime.dataOf(value);
 };
 
 defineMethods(prototype, {
 	toString() {
-		const description = runtime.symbolDescription(symbolOf(this));
+		const description = runtime.symbolDescription(symbolOf(this, ".toString"));
 		return `Symbol(${description === undefined ? "" : description})`;
 	},
 	valueOf() {
-		return symbolOf(this);
+		return symbolOf(this, ".valueOf");
 	},
 	get description() {
-		return runtime.symbolDescription(symbolOf(this));
+		return runtime.symbolDescription(symbolOf(this, ".description"));
 	}
 });
 const methods = {
 	[runtime.SYMBOL_TO_PRIMITIVE()](_hint) {
-		return symbolOf(this);
+		return symbolOf(this, " [ @@toPrimitive ]");
 	}
 };
 defineValue(

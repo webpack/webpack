@@ -54,6 +54,7 @@ const {
 	OBJECT_SIZE,
 	OBJECT_SLOTS,
 	OBJECT_SLOT_CAPACITY,
+	SCOPE_SLOTS,
 	SCRATCH,
 	SHAPE_CHILD,
 	SHAPE_COUNT,
@@ -92,11 +93,13 @@ const {
 	lengthOf,
 	newBlock,
 	newCell,
+	newScope,
 	newSymbol,
 	nullValue,
 	numberOf,
 	openReserve,
 	pack,
+	sameBigInt,
 	tagOf,
 	textOf,
 	undefinedValue
@@ -113,11 +116,17 @@ const LENGTH_READONLY = 64;
 const IS_CLASS = 128;
 // Its constructor makes `this` itself: a derived class's or a built-in's.
 const MAKES_THIS = 256;
+// It is what `bind` returned, whose second internal slot is what it calls.
+const IS_BOUND = 512;
 
 // A shape one object has to itself, changed in place.
 const IS_DICTIONARY = 1;
 const SHAPE_DELETED = 28;
 const SHAPE_LIMIT = 256;
+
+// Flags of a function whose call makes a coroutine, which the library runs.
+const IS_GENERATOR = 4096;
+const IS_ASYNC = 8192;
 
 // The classes the runtime itself tells apart; `library/` numbers the others.
 const CLASS_OBJECT = 0;
@@ -128,6 +137,11 @@ const CLASS_NUMBER = 5;
 const CLASS_STRING = 6;
 const CLASS_SYMBOL = 7;
 const CLASS_BIGINT = 8;
+const CLASS_ARGUMENTS = 9;
+const CLASS_PROXY = 40;
+// The payload, with a slot added, of what an element of `arguments` holds
+// when that slot of a scope, a parameter's, has its value.
+const MAPPED = 8;
 
 // A property's attributes.
 const WRITABLE = 1;
@@ -163,6 +177,11 @@ const KEY_PROTOTYPE = 14;
 const KEY_CONSTRUCTOR = 15;
 const GLOBAL_LEXICALS = 16;
 const CLASS_SHAPE = 17;
+const GENERATOR_SHAPE = 210;
+const ASYNC_SHAPE = 211;
+const ASYNC_GENERATOR_SHAPE = 212;
+const GENERATOR_PROTOTYPE = 213;
+const ASYNC_GENERATOR_PROTOTYPE = 214;
 // The functions of `library/` the runtime calls.
 const HOOK_FAIL = 32;
 const HOOK_GET_OWN = 33;
@@ -176,6 +195,7 @@ const HOOK_GET_PROTOTYPE = 40;
 const HOOK_SET_PROTOTYPE = 41;
 const HOOK_IS_EXTENSIBLE = 42;
 const HOOK_PREVENT_EXTENSIONS = 43;
+const HOOK_ARRAY_LENGTH = 150;
 
 // What went wrong, which `library/errors.js` puts in words.
 const FAIL_NOT_FUNCTION = 1;
@@ -195,6 +215,7 @@ const FAIL_PROTOTYPE = 31;
 const FAIL_NO_PRIVATE = 32;
 const FAIL_PRIVATE_TWICE = 33;
 const FAIL_PRIVATE_READONLY = 34;
+const FAIL_REVOKED = 40;
 
 /**
  * @param {i32} index a place in the table of intrinsics
@@ -556,6 +577,62 @@ function newArray(count, from) {
 }
 
 /**
+ * @param {i32} flags what a function may do
+ * @returns {i64} the shape it starts with
+ */
+function functionShape(flags) {
+	if ((flags & (IS_GENERATOR | IS_ASYNC)) !== 0) {
+		const shape = intrinsic(
+			(flags & IS_GENERATOR) === 0
+				? ASYNC_SHAPE
+				: (flags & IS_ASYNC) === 0
+					? GENERATOR_SHAPE
+					: ASYNC_GENERATOR_SHAPE
+		);
+		// Before the library made them, a plain function's.
+		return shape === undefinedValue() ? intrinsic(FUNCTION_SHAPE) : shape;
+	}
+	return intrinsic(
+		(flags & IS_CONSTRUCTOR) === 0
+			? FUNCTION_SHAPE
+			: (flags & IS_CLASS) === 0
+				? CONSTRUCTOR_SHAPE
+				: CLASS_SHAPE
+	);
+}
+
+/**
+ * Shapes the functions made from here on as the library's prototypes ask.
+ * @param {i64} generator the prototype of generator functions
+ * @param {i64} asynchronous that of async functions
+ * @param {i64} both that of async generator functions
+ * @returns {void}
+ */
+function shapeCoroutines(generator, asynchronous, both) {
+	setIntrinsic(GENERATOR_SHAPE, coroutineShape(generator, true));
+	setIntrinsic(ASYNC_SHAPE, coroutineShape(asynchronous, false));
+	setIntrinsic(ASYNC_GENERATOR_SHAPE, coroutineShape(both, true));
+}
+
+/**
+ * @param {i64} prototype the prototype of some functions
+ * @param {boolean} hasPrototype whether each has a `prototype` of its own
+ * @returns {i64} the shape they start with
+ */
+function coroutineShape(prototype, hasPrototype) {
+	const length = shapeWith(
+		rootShape(prototype),
+		intrinsic(KEY_LENGTH),
+		CONFIGURABLE
+	);
+	const name = shapeWith(length, intrinsic(KEY_NAME), CONFIGURABLE);
+	return pack(
+		TAG_INTERNAL,
+		hasPrototype ? shapeWith(name, intrinsic(KEY_PROTOTYPE), WRITABLE) : name
+	);
+}
+
+/**
  * A function of the program. A constructor has a `prototype`, made once read.
  * @param {i32} index its place in the table of functions
  * @param {i32} scope the variables it closes over, `0` for none
@@ -565,16 +642,7 @@ function newArray(count, from) {
  * @returns {i64} the function
  */
 function newFunction(index, scope, name, length, flags) {
-	const shape = low32(
-		intrinsic(
-			(flags & IS_CONSTRUCTOR) === 0
-				? FUNCTION_SHAPE
-				: (flags & IS_CLASS) === 0
-					? CONSTRUCTOR_SHAPE
-					: CLASS_SHAPE
-		)
-	);
-	const object = newObjectOf(shape, CLASS_FUNCTION);
+	const object = newObjectOf(low32(functionShape(flags)), CLASS_FUNCTION);
 	addFlags(object, flags | IS_CALLABLE);
 	store32(object + OBJECT_DATA, index);
 	store32(object + OBJECT_DATA + 4, scope);
@@ -592,13 +660,26 @@ function newFunction(index, scope, name, length, flags) {
  * @returns {i64} the `prototype` it is given once something reads it
  */
 function materialize(value) {
-	const prototype = newPlain();
-	addProperty(
-		low32(prototype),
-		intrinsic(KEY_CONSTRUCTOR),
-		WRITABLE | CONFIGURABLE,
-		value
-	);
+	const flags = flagsOf(low32(value));
+	const isGenerator = (flags & IS_GENERATOR) !== 0;
+	const prototype = isGenerator
+		? newObject(
+				intrinsic(
+					(flags & IS_ASYNC) === 0
+						? GENERATOR_PROTOTYPE
+						: ASYNC_GENERATOR_PROTOTYPE
+				),
+				CLASS_OBJECT
+			)
+		: newPlain();
+	if (!isGenerator) {
+		addProperty(
+			low32(prototype),
+			intrinsic(KEY_CONSTRUCTOR),
+			WRITABLE | CONFIGURABLE,
+			value
+		);
+	}
 	store64(load32(low32(value) + OBJECT_SLOTS) + 16, prototype);
 	return prototype;
 }
@@ -923,9 +1004,11 @@ function getOwn(value, key) {
 		if ((flags & SLOW_ELEMENTS) === 0) {
 			const index = numberOf(key);
 			if (index < load32(object + OBJECT_ELEMENT_COUNT)) {
-				const place = load32(object + OBJECT_ELEMENTS) + (index | 0) * 8;
-				const element = load64(place);
-				if (element !== holeValue()) return found(element, PLAIN, place);
+				const at = load32(object + OBJECT_ELEMENTS) + (index | 0) * 8;
+				if (load64(at) !== holeValue()) {
+					const place = kind === CLASS_ARGUMENTS ? mappedPlace(object, at) : at;
+					return found(load64(place), PLAIN, place);
+				}
 			}
 			if (kind !== CLASS_STRING) return false;
 		}
@@ -951,10 +1034,44 @@ function getOwn(value, key) {
 	const shape = load32(object + OBJECT_SHAPE);
 	const index = findEntry(shape, key);
 	if (index === -1) return false;
-	const place = load32(object + OBJECT_SLOTS) + index * 8;
+	let place = load32(object + OBJECT_SLOTS) + index * 8;
+	if (kind === CLASS_ARGUMENTS) place = mappedPlace(object, place);
 	let held = load64(place);
 	if (held === pack(TAG_EMPTY, 4)) held = materialize(value);
 	return found(held, load32(entryAt(shape, index) + 8), place);
+}
+
+/**
+ * Makes an element of a function's `arguments` one with its parameter.
+ * @param {i64} value the `arguments`, just made
+ * @param {i32} index the parameter's place
+ * @param {i64} scope the scope that holds it
+ * @param {i32} slot its slot there
+ * @returns {void}
+ */
+function mapArgument(value, index, scope, slot) {
+	const object = low32(value);
+	if (index >= load32(object + OBJECT_ELEMENT_COUNT)) return;
+	store64(object + OBJECT_EXTRA, scope);
+	store64(
+		load32(object + OBJECT_ELEMENTS) + index * 8,
+		pack(TAG_EMPTY, MAPPED + slot)
+	);
+}
+
+/**
+ * @param {i32} object a function's `arguments`
+ * @param {i32} place where one of its properties is
+ * @returns {i32} where its value is: there, or where the parameter it is one with is
+ */
+function mappedPlace(object, place) {
+	const held = load64(place);
+	if (tagOf(held) !== TAG_EMPTY || low32(held) < MAPPED) return place;
+	return (
+		low32(load64(object + OBJECT_EXTRA)) +
+		SCOPE_SLOTS +
+		(low32(held) - MAPPED) * 8
+	);
 }
 
 /**
@@ -1405,7 +1522,18 @@ function setArrayLength(object, length) {
  * @returns {f64} it as an array's length, which it must be
  */
 function toArrayLength(value) {
-	const length = isNumber(value) ? numberOf(value) : -1;
+	const length = numberOf(
+		isNumber(value)
+			? value
+			: callHook(
+					HOOK_ARRAY_LENGTH,
+					1,
+					value,
+					undefinedValue(),
+					undefinedValue(),
+					undefinedValue()
+				)
+	);
 	if (!(length >= 0 && length <= 4294967295 && Math.floor(length) === length)) {
 		fail(FAIL_ARRAY_LENGTH, value, undefinedValue());
 	}
@@ -1437,7 +1565,7 @@ function define(value, key, given, first, second) {
 	}
 	const isArray = load32(object + OBJECT_CLASS) === CLASS_ARRAY;
 	if (isArray && key === intrinsic(KEY_LENGTH)) {
-		return defineLength(object, given, first);
+		return defineLength(value, given, first);
 	}
 	const isAccessor = (given & (HAS_GETTER | HAS_SETTER)) !== 0;
 	if (!getOwn(value, key)) {
@@ -1539,18 +1667,31 @@ function define(value, key, given, first, second) {
 	const shape = ownShape(object);
 	const index = findEntry(shape, key);
 	store32(entryAt(shape, index) + 8, next);
-	store64(load32(object + OBJECT_SLOTS) + index * 8, kept);
+	const at = load32(object + OBJECT_SLOTS) + index * 8;
+	const mapped =
+		load32(object + OBJECT_CLASS) === CLASS_ARGUMENTS
+			? mappedPlace(object, at)
+			: at;
+	if (mapped !== at && !isAccessor) store64(mapped, kept);
+	// An element that cannot be written is no longer one with its parameter.
+	if (mapped === at || (next & WRITABLE) === 0) store64(at, kept);
 	if ((flagsOf(object) & IS_PROTOTYPE) !== 0) changeEpoch();
 	return true;
 }
 
 /**
- * @param {i32} object an array
+ * `ArraySetLength`.
+ * @param {i64} value an array
  * @param {i32} given a descriptor's attributes, and which fields it has
- * @param {i64} value its value
+ * @param {i64} held its value
  * @returns {boolean} whether its `length` could be defined so
  */
-function defineLength(object, given, value) {
+function defineLength(value, given, held) {
+	const object = low32(value);
+	const top = protect(value);
+	const hasValue = (given & HAS_VALUE) !== 0;
+	const length = hasValue ? toArrayLength(held) : 0;
+	unprotect(top);
 	if (
 		(given & (HAS_GETTER | HAS_SETTER)) !== 0 ||
 		(given & (ENUMERABLE | CONFIGURABLE)) !== 0
@@ -1561,8 +1702,7 @@ function defineLength(object, given, value) {
 	if (isReadonly && (given & HAS_WRITABLE) !== 0 && (given & WRITABLE) !== 0) {
 		return false;
 	}
-	const done =
-		(given & HAS_VALUE) === 0 || setArrayLength(object, toArrayLength(value));
+	const done = !hasValue || setArrayLength(object, length);
 	if ((given & HAS_WRITABLE) !== 0 && (given & WRITABLE) === 0) {
 		addFlags(object, LENGTH_READONLY);
 	}
@@ -1581,6 +1721,9 @@ function sameValue(first, second) {
 		const other = numberOf(second);
 		// Every NaN is the same, whatever its bits.
 		return one !== one && other !== other;
+	}
+	if (tagOf(first) === TAG_BIGINT && tagOf(second) === TAG_BIGINT) {
+		return sameBigInt(first, second);
 	}
 	return (
 		isString(first) &&
@@ -1827,7 +1970,47 @@ function elementPlace(value, name) {
 	const at = index | 0;
 	if (at !== index || (flagsOf(object) & HAS_HOOKS) !== 0) return 0;
 	const place = load32(object + OBJECT_ELEMENTS) + at * 8;
-	return load64(place) === holeValue() ? 0 : place;
+	const held = load64(place);
+	if (tagOf(held) !== TAG_EMPTY) return place;
+	return held === holeValue() ? 0 : mappedPlace(object, place);
+}
+
+/**
+ * @param {i64} value any value
+ * @returns {boolean} whether it is an array whose elements can be read and written in place, unseen
+ */
+function isFast(value) {
+	if (!isObject(value)) return false;
+	const object = low32(value);
+	if (
+		load32(object + OBJECT_CLASS) !== CLASS_ARRAY ||
+		(flagsOf(object) &
+			(NOT_EXTENSIBLE | HAS_HOOKS | SLOW_ELEMENTS | LENGTH_READONLY)) !==
+			0 ||
+		arrayLength(object) !== load32(object + OBJECT_ELEMENT_COUNT)
+	) {
+		return false;
+	}
+	return hasNoElementsAbove(object);
+}
+
+/**
+ * @param {i32} object an object
+ * @returns {boolean} whether no prototype of it has an element, which a hole would show
+ */
+function hasNoElementsAbove(object) {
+	let above = load32(load32(object + OBJECT_SHAPE) + SHAPE_PROTOTYPE);
+	while (above !== 0) {
+		if (
+			load32(above + OBJECT_ELEMENT_COUNT) !== 0 ||
+			load32(above + OBJECT_CLASS) === CLASS_STRING ||
+			(flagsOf(above) & (HAS_HOOKS | SLOW_ELEMENTS)) !== 0
+		) {
+			return false;
+		}
+		above = load32(load32(above + OBJECT_SHAPE) + SHAPE_PROTOTYPE);
+	}
+	return true;
 }
 
 /**
@@ -1853,7 +2036,9 @@ function remove(value, key) {
 	if (!getOwn(value, key)) return true;
 	if ((foundFlags() & CONFIGURABLE) === 0) return false;
 	if (isNumber(key) && (flagsOf(object) & SLOW_ELEMENTS) === 0) {
-		store64(foundPlace(), holeValue());
+		// Not where it was found: that may be a parameter.
+		const index = numberOf(key) | 0;
+		store64(load32(object + OBJECT_ELEMENTS) + index * 8, holeValue());
 		return true;
 	}
 	removeProperty(object, findEntry(load32(object + OBJECT_SHAPE), key));
@@ -2289,10 +2474,103 @@ function setObjectFlags(value, flags) {
 	store16(low32(value) + FLAGS, flags);
 }
 
+/**
+ * Makes an object run a function's code when it is called.
+ * @param {i64} target the object, whose own first internal slot goes
+ * @param {i64} source the function
+ * @returns {void}
+ */
+function copyCode(target, source) {
+	const object = low32(target);
+	store64(object + OBJECT_DATA, load64(low32(source) + OBJECT_DATA));
+	addFlags(object, IS_CALLABLE);
+}
+
+/**
+ * Hands an array's elements over to another object, without copying them.
+ * @param {i64} target an object without elements
+ * @param {i64} array an array nothing else uses
+ * @returns {void}
+ */
+function moveElements(target, array) {
+	const to = low32(target);
+	const from = low32(array);
+	store32(to + OBJECT_ELEMENTS, load32(from + OBJECT_ELEMENTS));
+	store32(to + OBJECT_ELEMENT_COUNT, load32(from + OBJECT_ELEMENT_COUNT));
+	store32(to + OBJECT_ELEMENT_CAPACITY, load32(from + OBJECT_ELEMENT_CAPACITY));
+	store32(from + OBJECT_ELEMENTS, 0);
+	store32(from + OBJECT_ELEMENT_COUNT, 0);
+	store32(from + OBJECT_ELEMENT_CAPACITY, 0);
+	store64(from + OBJECT_DATA, fromInt(0));
+}
+
+/**
+ * @param {i64} target what the proxy stands for
+ * @param {i64} handler the object with its traps
+ * @param {i64} code the function a call of it runs, `undefined` for none
+ * @returns {i64} a proxy, whose second internal slot holds both
+ */
+function newProxy(target, handler, code) {
+	const proxy = newObject(nullValue(), CLASS_PROXY);
+	const object = low32(proxy);
+	const record = newScope(0, 2, handler);
+	store64(record + SCOPE_SLOTS, target);
+	store64(object + OBJECT_EXTRA, pack(TAG_INTERNAL, record));
+	// So that no cached access to an object without a prototype fits it.
+	ownShape(object);
+	addFlags(object, HAS_HOOKS);
+	store64(object + OBJECT_DATA, target);
+	if (isObject(code)) copyCode(proxy, code);
+	if (isConstructor(target)) addFlags(object, IS_CONSTRUCTOR | MAKES_THIS);
+	return proxy;
+}
+
+/**
+ * @param {i64} proxy a proxy
+ * @returns {i64} what it stands for, `null` once revoked
+ */
+function proxyTarget(proxy) {
+	return load64(low32(extraOf(proxy)) + SCOPE_SLOTS);
+}
+
+/**
+ * @param {i64} proxy a proxy
+ * @returns {i64} the object with its traps, `null` once revoked
+ */
+function proxyHandler(proxy) {
+	return load64(low32(extraOf(proxy)) + SCOPE_SLOTS + 8);
+}
+
+/**
+ * @param {i64} proxy a proxy, whose every operation throws from now on
+ * @returns {void}
+ */
+function revokeProxy(proxy) {
+	const record = low32(extraOf(proxy));
+	store64(record + SCOPE_SLOTS, nullValue());
+	store64(record + SCOPE_SLOTS + 8, nullValue());
+	if (!isCallable(proxy)) setData(proxy, nullValue());
+}
+
+/**
+ * `IsArray`.
+ * @param {i64} value any value
+ * @returns {boolean} whether it is an array, or a proxy of one
+ */
+function isArray(value) {
+	let at = value;
+	while (classOf(at) === CLASS_PROXY) {
+		at = proxyTarget(at);
+		if (!isObject(at)) fail(FAIL_REVOKED, undefinedValue(), undefinedValue());
+	}
+	return classOf(at) === CLASS_ARRAY;
+}
+
 module.exports = {
 	CLASS_ARRAY,
 	CLASS_FUNCTION,
 	HAS_HOOKS,
+	IS_BOUND,
 	addPrivate,
 	addProperty,
 	arrayLength,
@@ -2302,6 +2580,7 @@ module.exports = {
 	classOf,
 	classPrototype,
 	construct,
+	copyCode,
 	createFrom,
 	dataOf,
 	define,
@@ -2328,25 +2607,34 @@ module.exports = {
 	hasPrivate,
 	intrinsic,
 	invoke,
+	isArray,
 	isCallable,
 	isConstructor,
 	isExtensible,
+	isFast,
 	isTrue,
 	keyValue,
 	linkClass,
+	mapArgument,
+	moveElements,
 	newAccessor,
 	newArray,
 	newFunction,
 	newObject,
 	newPlain,
 	newPrivate,
+	newProxy,
 	objectFlags,
 	ownKeys,
 	preventExtensions,
 	protect,
+	proxyHandler,
+	proxyTarget,
 	push,
 	remove,
 	removeOwn,
+	reserveElements,
+	revokeProxy,
 	sameValue,
 	set,
 	setCached,
@@ -2360,6 +2648,7 @@ module.exports = {
 	setPrivate,
 	setPrototype,
 	setterOf,
+	shapeCoroutines,
 	startKeys,
 	startObjects,
 	toKey,

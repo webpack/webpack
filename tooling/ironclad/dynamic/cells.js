@@ -61,6 +61,7 @@ const KIND_SHAPE = 5;
 const KIND_TABLE = 6;
 const KIND_SCOPE = 7;
 const KIND_ACCESSOR = 8;
+const KIND_COLLECTION = 12;
 
 // A cell's header: its kind, its mark, 16 flags, then the next cell.
 const MARK = 1;
@@ -123,6 +124,24 @@ const ACCESSOR_GETTER = 8;
 const ACCESSOR_SETTER = 16;
 const ACCESSOR_SIZE = 24;
 
+// What a `Map` or a `Set` holds, in the order it was added: see `collections.js`.
+// Its entries, then its buckets, are one block; a weak one keeps no key alive.
+const COLLECTION_ENTRIES = 8;
+const COLLECTION_CAPACITY = 12;
+const COLLECTION_USED = 16;
+const COLLECTION_LIVE = 20;
+const COLLECTION_FIRST = 24;
+const COLLECTION_ORDER = 28;
+const COLLECTION_NEXT_WEAK = 32;
+const COLLECTION_SIZE = 40;
+const COLLECTION_IS_WEAK = 1;
+// An entry: its key and value, the next one of its bucket, and its number.
+const HELD_KEY = 0;
+const HELD_VALUE = 8;
+const HELD_NEXT = 16;
+const HELD_ORDER = 20;
+const HELD_SIZE = 24;
+
 const SYMBOL_DESCRIPTION = 8;
 const SYMBOL_SIZE = 16;
 
@@ -154,12 +173,17 @@ const SCRATCH = DYNAMIC_STATE + 76;
 const EPOCH = DYNAMIC_STATE + 80;
 // Whether to collect at every chance, which finds a value nothing kept alive.
 const IS_STRESSED = DYNAMIC_STATE + 84;
+// The weak collections a collection has reached, and how many have run.
+const WEAK_COLLECTIONS = DYNAMIC_STATE + 128;
+const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
 
-const INTRINSIC_COUNT = 192;
+const INTRINSIC_COUNT = 512;
 // Compiled frames take up to three times as much of the engine's own stack.
 const STACK_BYTES = 327680;
 // What stays past the limit, for the error that says it is reached.
 const STACK_RESERVE = 65536;
+// 64 bytes of `objects.js`, the 85 doubles of `math.js`, 24 bytes of `unicode.js`.
+const SCRATCH_BYTES = 768;
 const FIRST_THRESHOLD = 4194304;
 
 /**
@@ -282,7 +306,7 @@ function startCells() {
 	const intrinsics = allocatePermanent(INTRINSIC_COUNT * 8);
 	const atoms = allocatePermanent(1024 * 4);
 	const units = allocatePermanent(256 * 8);
-	const scratch = allocatePermanent(64);
+	const scratch = allocatePermanent(SCRATCH_BYTES);
 	if (scratch === 0) trap();
 	store32(STACK_BASE, stack);
 	store32(STACK_TOP, stack);
@@ -296,6 +320,7 @@ function startCells() {
 	store32(ATOM_CAPACITY, 1024);
 	for (let i = 0; i < 256; i++) store64(units + i * 8, BigInt(0));
 	store32(UNITS, units);
+	clearWords(scratch, SCRATCH_BYTES);
 	store32(SCRATCH, scratch);
 	store32(THRESHOLD, FIRST_THRESHOLD);
 	store32(EPOCH, 1);
@@ -496,6 +521,24 @@ function fromUnit(unit) {
 	const text = stringNew(1, 2);
 	store16(text + CHARACTERS, unit);
 	return fromText(text);
+}
+
+/**
+ * @param {i64} first a big integer of `bigints.js`
+ * @param {i64} second another
+ * @returns {boolean} whether they are the same integer
+ */
+function sameBigInt(first, second) {
+	const left = low32(first);
+	const right = low32(second);
+	const count = load32(left + 8);
+	if (count !== load32(right + 8) || flagsOf(left) !== flagsOf(right)) {
+		return false;
+	}
+	for (let i = 0; i < count; i++) {
+		if (load32(left + 12 + i * 4) !== load32(right + 12 + i * 4)) return false;
+	}
+	return true;
 }
 
 /**
@@ -821,6 +864,114 @@ function trace(cell) {
 		mark(load64(cell + ACCESSOR_SETTER));
 	} else if (kind === KIND_SYMBOL) {
 		mark(load64(cell + SYMBOL_DESCRIPTION));
+	} else if (kind === KIND_COLLECTION) {
+		if ((flagsOf(cell) & COLLECTION_IS_WEAK) !== 0) {
+			store32(cell + COLLECTION_NEXT_WEAK, load32(WEAK_COLLECTIONS));
+			store32(WEAK_COLLECTIONS, cell);
+			return;
+		}
+		const entries = load32(cell + COLLECTION_ENTRIES);
+		const used = load32(cell + COLLECTION_USED);
+		for (let i = 0; i < used; i++) {
+			mark(load64(entries + i * HELD_SIZE + HELD_KEY));
+			mark(load64(entries + i * HELD_SIZE + HELD_VALUE));
+		}
+	}
+}
+
+/**
+ * Traces every cell marked so far, and those each one holds.
+ * @returns {void}
+ */
+function traceAll() {
+	while (load32(PENDING_COUNT) !== 0) trace(popPending());
+}
+
+/**
+ * Keeps the values of weak collections whose keys something else reaches,
+ * until that reaches no other key.
+ * @returns {void}
+ */
+function traceWeak() {
+	let isDone = false;
+	while (!isDone) {
+		let cell = load32(WEAK_COLLECTIONS);
+		while (cell !== 0) {
+			const entries = load32(cell + COLLECTION_ENTRIES);
+			const used = load32(cell + COLLECTION_USED);
+			for (let i = 0; i < used; i++) {
+				const entry = entries + i * HELD_SIZE;
+				if (isReached(load64(entry))) mark(load64(entry + HELD_VALUE));
+			}
+			cell = load32(cell + COLLECTION_NEXT_WEAK);
+		}
+		isDone = load32(PENDING_COUNT) === 0;
+		traceAll();
+	}
+}
+
+/**
+ * @param {i64} key a key of a weak collection, or the hole a removed one leaves
+ * @returns {boolean} whether it is marked
+ */
+function isReached(key) {
+	return key !== holeValue() && load8(low32(key) + MARK) !== 0;
+}
+
+/**
+ * Takes the entries of the keys nothing reaches off the weak collections.
+ * @returns {void}
+ */
+function forgetWeak() {
+	let cell = load32(WEAK_COLLECTIONS);
+	store32(WEAK_COLLECTIONS, 0);
+	while (cell !== 0) {
+		const entries = load32(cell + COLLECTION_ENTRIES);
+		const used = load32(cell + COLLECTION_USED);
+		let kept = 0;
+		for (let i = 0; i < used; i++) {
+			const entry = entries + i * HELD_SIZE;
+			if (!isReached(load64(entry))) continue;
+			if (i !== kept) copyBytes(entries + kept * HELD_SIZE, entry, HELD_SIZE);
+			kept++;
+		}
+		if (kept !== used) {
+			store32(cell + COLLECTION_USED, kept);
+			store32(cell + COLLECTION_LIVE, kept);
+			store32(cell + COLLECTION_FIRST, 0);
+			linkBuckets(cell);
+		}
+		cell = load32(cell + COLLECTION_NEXT_WEAK);
+	}
+}
+
+/**
+ * @param {i64} key a collection's key: a number, an atom, or another cell's value
+ * @returns {i32} a hash of it
+ */
+function hashKey(key) {
+	if (tagOf(key) === TAG_BIGINT) return 1;
+	const mixed = Math.imul(low32(key), 0x2c1b3c6d) ^ low32(key >> BigInt(32));
+	const spread = Math.imul(mixed ^ (mixed >>> 15), 0x297a2d39);
+	return spread ^ (spread >>> 15);
+}
+
+/**
+ * Puts every entry of a collection, none of them removed, in its bucket.
+ * @param {i32} cell the collection
+ * @returns {void}
+ */
+function linkBuckets(cell) {
+	const entries = load32(cell + COLLECTION_ENTRIES);
+	const capacity = load32(cell + COLLECTION_CAPACITY);
+	const used = load32(cell + COLLECTION_USED);
+	const buckets = entries + capacity * HELD_SIZE;
+	for (let i = 0; i < capacity; i++) store32(buckets + i * 4, -1);
+	for (let i = 0; i < used; i++) {
+		const entry = entries + i * HELD_SIZE;
+		const bucket = buckets + (hashKey(load64(entry)) & (capacity - 1)) * 4;
+		store32(entry + HELD_NEXT, load32(bucket));
+		store32(bucket, i);
 	}
 }
 
@@ -846,6 +997,8 @@ function freeCell(cell) {
 		if (entries !== 0) release(entries);
 		const buckets = load32(cell + TABLE_BUCKETS);
 		if (buckets !== 0) release(buckets);
+	} else if (kind === KIND_COLLECTION) {
+		release(load32(cell + COLLECTION_ENTRIES));
 	}
 	// Under stress, what still points here must not find what was.
 	if (load32(IS_STRESSED) !== 0) store64(cell, BigInt(-1));
@@ -924,7 +1077,10 @@ function collect() {
 		markAll(load32(range), load32(range + 4));
 		range = load32(range + 8);
 	}
-	while (load32(PENDING_COUNT) !== 0) trace(popPending());
+	traceAll();
+	traceWeak();
+	forgetWeak();
+	store32(COLLECTIONS_RUN, load32(COLLECTIONS_RUN) + 1);
 	forgetShapes();
 	range = load32(CACHES);
 	while (range !== 0) {
@@ -960,6 +1116,13 @@ function stress() {
 }
 
 /**
+ * @returns {i32} how often the collector has run
+ */
+function collectionsRun() {
+	return load32(COLLECTIONS_RUN);
+}
+
+/**
  * @returns {i32} how many cells are live
  */
 function liveCells() {
@@ -992,14 +1155,28 @@ module.exports = {
 	ACCESSOR_GETTER,
 	ACCESSOR_SETTER,
 	ACCESSOR_SIZE,
+	COLLECTION_CAPACITY,
+	COLLECTION_ENTRIES,
+	COLLECTION_FIRST,
+	COLLECTION_IS_WEAK,
+	COLLECTION_LIVE,
+	COLLECTION_ORDER,
+	COLLECTION_SIZE,
+	COLLECTION_USED,
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
+	HELD_KEY,
+	HELD_NEXT,
+	HELD_ORDER,
+	HELD_SIZE,
+	HELD_VALUE,
 	INLINE_SLOTS,
 	INTRINSICS,
 	IS_CALLABLE,
 	KIND_ACCESSOR,
 	KIND_BIGINT,
+	KIND_COLLECTION,
 	KIND_OBJECT,
 	KIND_SHAPE,
 	KIND_TABLE,
@@ -1014,6 +1191,7 @@ module.exports = {
 	OBJECT_SIZE,
 	OBJECT_SLOTS,
 	OBJECT_SLOT_CAPACITY,
+	SCOPE_SLOTS,
 	SCRATCH,
 	SHAPE_CHILD,
 	SHAPE_COUNT,
@@ -1040,6 +1218,7 @@ module.exports = {
 	addFlags,
 	addRoots,
 	collect,
+	collectionsRun,
 	concat,
 	copyScope,
 	countBytes,
@@ -1049,6 +1228,7 @@ module.exports = {
 	fromNumber,
 	fromText,
 	fromUnit,
+	hashKey,
 	holeValue,
 	indexOfText,
 	intern,
@@ -1058,6 +1238,7 @@ module.exports = {
 	isString,
 	isSymbol,
 	lengthOf,
+	linkBuckets,
 	liveCells,
 	makeLiterals,
 	newBlock,
@@ -1068,11 +1249,13 @@ module.exports = {
 	numberOf,
 	openReserve,
 	pack,
+	sameBigInt,
 	sameText,
 	startCells,
 	stress,
 	symbolDescription,
 	tagOf,
 	textOf,
-	undefinedValue
+	undefinedValue,
+	writeText
 };

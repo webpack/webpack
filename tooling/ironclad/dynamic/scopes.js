@@ -14,9 +14,12 @@ const syntax = require("../../../lib/javascript/syntax");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
 
-/** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
 
-/** @typedef {"var" | "let" | "const" | "class" | "function" | "param" | "catch" | "self" | "hidden"} VariableKind */
+// The binding of what `export default` gives, when that has no name itself.
+const DEFAULT_NAME = "*default*";
+
+/** @typedef {"var" | "let" | "const" | "class" | "function" | "param" | "catch" | "self" | "hidden" | "import"} VariableKind */
 /** @typedef {"function" | "arrow" | "method" | "getter" | "setter" | "constructor" | "derived" | "fields" | "static" | "program"} FunctionKind */
 /** @typedef {"function" | "body" | "block" | "switch" | "with" | "class" | "program"} ScopeKind */
 
@@ -49,13 +52,27 @@ class Variable {
 		// Its place in its scope's cell when captured, else its local.
 		/** @type {number} */
 		this.place = -1;
+		// Whether other modules see it, so that it lives among the program's statics.
+		/** @type {boolean} */
+		this.isShared = false;
+		// Its place there, for an import that of the variable it stands for.
+		/** @type {number} */
+		this.slot = -1;
+		// For an import of a namespace, the place of the module it is of.
+		/** @type {number} */
+		this.namespaceOf = -1;
+		// For an import, whether what it stands for may be uninitialized.
+		/** @type {boolean} */
+		this.isLate = false;
 	}
 
 	/**
 	 * @returns {boolean} whether an assignment to it throws
 	 */
 	get isConstant() {
-		return this.kind === "const" || this.kind === "self";
+		return (
+			this.kind === "const" || this.kind === "self" || this.kind === "import"
+		);
 	}
 
 	/**
@@ -139,6 +156,9 @@ class FunctionInfo {
 		// Whether every parameter is a plain name.
 		/** @type {boolean} */
 		this.isSimple = true;
+		// The parameters its `arguments` are one with, by place: none unless it can tell.
+		/** @type {(Variable | undefined)[]} */
+		this.mapped = [];
 		/** @type {Scope} */
 		this.scope = new Scope(
 			kind === "program" ? "program" : "function",
@@ -191,7 +211,7 @@ class FunctionInfo {
  */
 
 /**
- * @param {JavascriptPath} site the path
+ * @param {SyntaxTree} site the tree
  * @param {number} node a statement
  * @returns {boolean} whether it is `"use strict"`
  */
@@ -200,7 +220,7 @@ const isUseStrict = (site, node) =>
 	site.textOf(Part.directive, node) === "use strict";
 
 /**
- * @param {JavascriptPath} site the path
+ * @param {SyntaxTree} site the tree
  * @param {number} field a list's field
  * @param {number} node a node
  * @returns {number[]} what the list holds, `0` for a hole
@@ -214,7 +234,7 @@ const listOf = (site, field, node) => {
 };
 
 /**
- * @param {JavascriptPath} site the path
+ * @param {SyntaxTree} site the tree
  * @param {number} field a field
  * @param {number} node a node
  * @returns {number} what the field holds, `0` for nothing
@@ -222,7 +242,7 @@ const listOf = (site, field, node) => {
 const fieldOf = (site, field, node) => site.field(0, field, node);
 
 /**
- * @param {JavascriptPath} site the path
+ * @param {SyntaxTree} site the tree
  * @param {number} body a function's body or a program
  * @returns {boolean} whether its directives ask for strict mode
  */
@@ -247,7 +267,7 @@ const asksStrict = (site, body) => {
 
 /**
  * Names a pattern binds, each by its node.
- * @param {JavascriptPath} site the path
+ * @param {SyntaxTree} site the tree
  * @param {number} pattern a binding pattern, `0` for a hole
  * @param {number[]} into where the names' nodes go
  * @returns {number[]} them
@@ -285,12 +305,153 @@ const namesOf = (site, pattern, into = []) => {
 };
 
 /**
- * @param {JavascriptPath} site the path of a visit of the program
+ * What an assignment's left side writes: names and members.
+ * @param {SyntaxTree} site the tree
+ * @param {number} target a pattern, a name, a member or a declaration
+ * @param {Set<number>} into where their nodes go
+ * @returns {void}
+ */
+const targetsOf = (site, target, into) => {
+	if (target === 0) return;
+	switch (site.type(target)) {
+		case NodeType.VariableDeclaration:
+			for (const item of listOf(site, Field.declarations, target)) {
+				targetsOf(site, fieldOf(site, Field.id, item), into);
+			}
+			break;
+		case NodeType.ArrayPattern:
+			for (const item of listOf(site, Field.elements, target)) {
+				targetsOf(site, item, into);
+			}
+			break;
+		case NodeType.ObjectPattern:
+			for (const item of listOf(site, Field.properties, target)) {
+				targetsOf(
+					site,
+					site.type(item) === NodeType.Property
+						? fieldOf(site, Field.value, item)
+						: item,
+					into
+				);
+			}
+			break;
+		case NodeType.AssignmentPattern:
+			targetsOf(site, fieldOf(site, Field.left, target), into);
+			break;
+		case NodeType.RestElement:
+			targetsOf(site, fieldOf(site, Field.argument, target), into);
+			break;
+		case NodeType.ParenthesizedExpression:
+			targetsOf(site, fieldOf(site, Field.expression, target), into);
+			break;
+		default:
+			into.add(target);
+	}
+};
+
+/**
+ * Finds which parameters the code can tell from copies in `arguments`: one of
+ * them is written, or something else than a read of an element is done with it.
+ * @param {SyntaxTree} site the tree
+ * @param {FunctionInfo} info a function outside strict mode that reads `arguments`
+ * @returns {(Variable | undefined)[]} the parameters by place, none when it cannot tell
+ */
+const mappedParameters = (site, info) => {
+	const { node, scope } = info;
+	const names = listOf(site, Field.params, node).map((param) =>
+		site.name(param)
+	);
+	/** @type {Set<number>} */
+	const targets = new Set();
+	/** @type {Set<number>} */
+	const called = new Set();
+	/** @type {number[]} */
+	const members = [];
+	/** @type {number[]} */
+	const identifiers = [];
+	let isRead = false;
+	site.findNode(fieldOf(site, Field.body, node), (inner) => {
+		switch (site.type(inner)) {
+			case NodeType.Identifier:
+				if (site.name(inner) === "arguments") identifiers.push(inner);
+				else if (names.includes(site.name(inner))) isRead = true;
+				break;
+			case NodeType.MemberExpression:
+				members.push(inner);
+				break;
+			case NodeType.AssignmentExpression:
+			case NodeType.ForInStatement:
+			case NodeType.ForOfStatement:
+				targetsOf(site, fieldOf(site, Field.left, inner), targets);
+				break;
+			case NodeType.UpdateExpression:
+				targetsOf(site, fieldOf(site, Field.argument, inner), targets);
+				break;
+			case NodeType.UnaryExpression:
+				if (site.textOf(Part.operator, inner) === "delete") {
+					targetsOf(site, fieldOf(site, Field.argument, inner), targets);
+				}
+				break;
+			// The object of a method called is what `this` is there.
+			case NodeType.CallExpression:
+				called.add(fieldOf(site, Field.callee, inner));
+				break;
+			case NodeType.TaggedTemplateExpression:
+				called.add(fieldOf(site, Field.tag, inner));
+				break;
+			case NodeType.VariableDeclarator:
+				if (fieldOf(site, Field.init, inner) !== 0) {
+					targetsOf(site, fieldOf(site, Field.id, inner), targets);
+				}
+				break;
+			case NodeType.FunctionDeclaration:
+				targetsOf(site, fieldOf(site, Field.id, inner), targets);
+				break;
+		}
+	});
+	const isWritten = [...targets].some(
+		(target) =>
+			site.type(target) === NodeType.Identifier &&
+			names.includes(site.name(target))
+	);
+	/** @type {Set<number>} */
+	const read = new Set();
+	for (const member of members) {
+		if (targets.has(member) || called.has(member)) continue;
+		read.add(fieldOf(site, Field.object, member));
+	}
+	const isShared = identifiers.some((name) => !read.has(name));
+	if (!isWritten && !(isRead && isShared)) return [];
+	return names.map((name, i) => {
+		// Of two of one name, the last is the variable.
+		if (names.lastIndexOf(name) !== i) return undefined;
+		const variable = /** @type {Variable} */ (scope.variables.get(name));
+		variable.captured = true;
+		return variable;
+	});
+};
+
+/**
+ * @param {SyntaxTree} site the tree
+ * @param {number} node what `export default` gives
+ * @returns {boolean} whether it binds no name of its own: an expression, or a function or class without one
+ */
+const isNameless = (site, node) => {
+	const type = site.type(node);
+	return (
+		(type !== NodeType.FunctionDeclaration &&
+			type !== NodeType.ClassDeclaration) ||
+		fieldOf(site, Field.id, node) === 0
+	);
+};
+
+/**
+ * @param {SyntaxTree} site the tree of the program
  * @param {number} root the program's node
- * @param {{ goal: Goal, parameters: string[] }} options its goal, and the names a `commonjs` file's function takes
+ * @param {{ goal: Goal, parameters: string[], shared?: Set<string> }} options its goal, the names a `commonjs` file's function takes and those a module exports
  * @returns {Analysis} its scopes
  */
-const analyze = (site, root, { goal, parameters }) => {
+const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 	const program = new FunctionInfo(
 		root,
 		"program",
@@ -365,9 +526,24 @@ const analyze = (site, root, { goal, parameters }) => {
 	const declareStatements = (statements, scope, isTop) => {
 		for (let statement of statements) {
 			if (statement === 0) continue;
-			if (site.type(statement) === NodeType.ExportNamedDeclaration) {
+			const isDefault =
+				site.type(statement) === NodeType.ExportDefaultDeclaration;
+			if (
+				isDefault ||
+				site.type(statement) === NodeType.ExportNamedDeclaration
+			) {
 				statement = fieldOf(site, Field.declaration, statement);
 				if (statement === 0) continue;
+			}
+			if (isDefault && isNameless(site, statement)) {
+				scope.declare(
+					DEFAULT_NAME,
+					site.type(statement) === NodeType.FunctionDeclaration
+						? "function"
+						: "class",
+					site.end(statement)
+				);
+				continue;
 			}
 			while (site.type(statement) === NodeType.LabeledStatement) {
 				statement = fieldOf(site, Field.body, statement);
@@ -444,20 +620,20 @@ const analyze = (site, root, { goal, parameters }) => {
 		info.isSimple = params.every(
 			(param) => site.type(param) === NodeType.Identifier
 		);
-		for (const param of params) declarePattern(param, "param", info.scope, -1);
-		for (const param of params) walkPattern(param, info.scope);
-		if (
-			params.some((param) =>
-				site.findNode(param, (inner) =>
-					site.type(inner) === NodeType.AssignmentPattern ||
-					site.flag(Flag.computed, inner)
-						? true
-						: undefined
-				)
+		const hasExpression = params.some((param) =>
+			site.findNode(param, (inner) =>
+				site.type(inner) === NodeType.AssignmentPattern ||
+				site.flag(Flag.computed, inner)
+					? true
+					: undefined
 			)
-		) {
-			info.body = new Scope("body", info.scope, info);
+		);
+		for (const param of params) {
+			const ready = hasExpression ? site.end(param) : -1;
+			declarePattern(param, "param", info.scope, ready);
 		}
+		for (const param of params) walkPattern(param, info.scope);
+		if (hasExpression) info.body = new Scope("body", info.scope, info);
 		if (site.type(body) === NodeType.BlockStatement) {
 			const statements = listOf(site, Field.body, body);
 			declareStatements(statements, info.body, true);
@@ -769,7 +945,7 @@ const analyze = (site, root, { goal, parameters }) => {
 			case NodeType.ImportDeclaration:
 				for (const item of listOf(site, Field.specifiers, node)) {
 					const local = fieldOf(site, Field.local, item);
-					scope.declare(site.name(local), "const");
+					scope.declare(site.name(local), "import");
 				}
 				return;
 			case NodeType.ExportNamedDeclaration:
@@ -783,7 +959,10 @@ const analyze = (site, root, { goal, parameters }) => {
 			case NodeType.ExportAllDeclaration:
 				return;
 		}
-		for (const child of site.children(node)) walk(child, scope);
+		/** @type {number[]} */
+		const children = [];
+		site.pushChildren(node, children);
+		for (const child of children) walk(child, scope);
 	};
 
 	/**
@@ -862,15 +1041,36 @@ const analyze = (site, root, { goal, parameters }) => {
 			receiver.scope.declare("arguments", "hidden");
 		}
 	}
+	for (const receiver of readsArguments) {
+		if (
+			receiver.isSimple &&
+			!receiver.strict &&
+			receiver.kind !== "program" &&
+			/** @type {Variable} */ (receiver.scope.variables.get("arguments"))
+				.kind === "hidden"
+		) {
+			receiver.mapped = mappedParameters(site, receiver);
+		}
+	}
 	for (const reference of all) bind(reference, goal);
+	for (const variable of program.scope.variables.values()) {
+		if (variable.kind === "import" || shared.has(variable.name)) {
+			variable.isShared = true;
+			variable.captured = false;
+		}
+	}
 	/** @type {Set<Scope>} */
 	const placed = new Set();
-	for (const { variable } of all) {
-		if (variable === null || placed.has(variable.scope)) continue;
-		placed.add(variable.scope);
-		for (const kept of variable.scope.variables.values()) {
-			if (kept.captured) kept.place = variable.scope.captures++;
+	const placeIn = (/** @type {Scope} */ scope) => {
+		if (placed.has(scope)) return;
+		placed.add(scope);
+		for (const kept of scope.variables.values()) {
+			if (kept.captured) kept.place = scope.captures++;
 		}
+	};
+	for (const { variable, objects } of all) {
+		if (variable !== null) placeIn(variable.scope);
+		for (const object of objects) placeIn(object.scope);
 	}
 	return {
 		program,
@@ -933,6 +1133,16 @@ const bind = (reference, goal) => {
 			) {
 				reference.variable = variable;
 				if (at.owner !== scope.owner) variable.captured = true;
+				// An expression among the parameters may read one before its turn.
+				if (
+					variable.kind === "param" &&
+					start !== 0 &&
+					start < variable.ready
+				) {
+					reference.checked = true;
+					variable.checked = true;
+				}
+				if (variable.kind === "import") reference.checked = true;
 				if (variable.isLexical) {
 					reference.checked =
 						at.owner !== scope.owner ||
@@ -947,6 +1157,7 @@ const bind = (reference, goal) => {
 	}
 };
 
+module.exports.DEFAULT_NAME = DEFAULT_NAME;
 module.exports.FunctionInfo = FunctionInfo;
 module.exports.Scope = Scope;
 module.exports.Variable = Variable;
@@ -954,5 +1165,6 @@ module.exports.analyze = analyze;
 module.exports.asksStrict = asksStrict;
 module.exports.fieldOf = fieldOf;
 module.exports.isCopied = isCopied;
+module.exports.isNameless = isNameless;
 module.exports.listOf = listOf;
 module.exports.namesOf = namesOf;

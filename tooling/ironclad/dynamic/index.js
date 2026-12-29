@@ -46,10 +46,12 @@ const MEMORY = "memory";
 const KEYS = ["length", "name", "prototype", "constructor"];
 // The runtime's functions the host calls: see `host.js`.
 const HOST_FUNCTIONS = [
+	"bigIntOfText",
 	"callArray",
 	"classOf",
 	"dataOf",
 	"defineData",
+	"extraOf",
 	"fromText",
 	"get",
 	"intrinsic",
@@ -63,6 +65,7 @@ const HOST_FUNCTIONS = [
 	"stress",
 	"textOf",
 	"toKey",
+	"toText",
 	"unprotect"
 ];
 
@@ -94,7 +97,18 @@ const kindOf = (type) => {
 const findCollecting = () => {
 	/** @type {Map<string, string[]>} */
 	const calls = new Map();
-	for (const file of ["cells.js", "objects.js", "operators.js", "runtime.js"]) {
+	for (const file of [
+		"arrays.js",
+		"cells.js",
+		"unicode.js",
+		"math.js",
+		"bigints.js",
+		"texts.js",
+		"collections.js",
+		"objects.js",
+		"operators.js",
+		"runtime.js"
+	]) {
 		const code = fs.readFileSync(path.join(__dirname, file), "utf8");
 		const parts = code.split(/^function (\w+)\(/m);
 		for (let i = 1; i < parts.length; i += 2) {
@@ -295,11 +309,11 @@ const addProgram = (
 		/** @type {number} */ type
 	) => module.call(runtime.nameOf(name), args, type);
 	const nothing = () => emitter.word(BigInt("0x7ff4000000000001"));
-	const entry = (/** @type {number} */ i) =>
+	const entry = (/** @type {number} */ index) =>
 		call(
 			"newFunction",
 			[
-				module.i32.const(program.entries[i] + tableBase),
+				module.i32.const(index + tableBase),
 				module.i32.const(0),
 				nothing(),
 				module.i32.const(0),
@@ -317,13 +331,14 @@ const addProgram = (
 			call("startKeys", [module.global.get(`${prefix}base`, i32)], none)
 		);
 	}
-	const run = (/** @type {number} */ i) =>
+	const run = (/** @type {number} */ index) =>
 		module.drop(
 			call(
 				"callArray",
 				[
-					entry(i),
-					nothing(),
+					entry(index),
+					// A script's `this` is the global object, in strict mode too.
+					call("intrinsic", [module.i32.const(INTRINSICS.GLOBAL_OBJECT)], i64),
 					call("newArray", [module.i32.const(0), module.i32.const(0)], i64)
 				],
 				i64
@@ -344,13 +359,27 @@ const addProgram = (
 		module.i64.reinterpret(module.f64.const(first + i));
 	/** @type {number[]} */
 	const requires = [];
+	// Whatever runs first may import any of the modules.
+	if (program.linker !== -1) steps.push(run(program.linker));
 	for (const [i, unit] of units.entries()) {
-		// The library's first file makes what the others are registered with.
-		if (unit.goal !== "commonjs" || (isLibrary && i === 0)) {
-			steps.push(run(i));
+		if (unit.goal === "module") {
+			if (!unit.isImported) {
+				steps.push(
+					module.drop(
+						hook("RUN_MODULES", [module.i64.reinterpret(module.f64.const(i))])
+					)
+				);
+			}
 			continue;
 		}
-		steps.push(module.drop(hook("REGISTER", [place(i), entry(i)])));
+		// The library's first file makes what the others are registered with.
+		if (unit.goal !== "commonjs" || (isLibrary && i === 0)) {
+			steps.push(run(program.entries[i]));
+			continue;
+		}
+		steps.push(
+			module.drop(hook("REGISTER", [place(i), entry(program.entries[i])]))
+		);
 		if (requires.length === 0) {
 			requires.push(
 				call(
@@ -500,6 +529,8 @@ const buildLibrary = async () => {
 		module.addFunctionExport(start, "startLibrary");
 		addHook(module, binaryen, "RUN_JOBS", "runJobs");
 		addHook(module, binaryen, "DESCRIBE", "describe");
+		addHook(module, binaryen, "RUN_TIMERS", "runTimers");
+		addHook(module, binaryen, "WATCH", "watch");
 		module.addTableExport(TABLE, "table");
 		if (!module.validate()) {
 			throw new Error("the dynamic library is not valid WebAssembly");
@@ -599,8 +630,10 @@ const compileDynamic = async (
 			...HOST_FUNCTIONS,
 			"describe",
 			"runJobs",
+			"runTimers",
 			"startLibrary",
 			"startProgram",
+			"watch",
 			"ironclad.stringNew",
 			"ironclad.liveBlocks"
 		]);

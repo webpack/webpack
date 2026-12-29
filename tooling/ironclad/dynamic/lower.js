@@ -12,12 +12,21 @@
  */
 
 const syntax = require("../../../lib/javascript/syntax");
-const { analyze, fieldOf, isCopied, listOf } = require("./scopes");
+const { describeModule, linkModules, phaseOf } = require("./modules");
+const {
+	DEFAULT_NAME,
+	analyze,
+	fieldOf,
+	isCopied,
+	isNameless,
+	listOf
+} = require("./scopes");
 const scopes = require("./scopes");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
 
-/** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { LinkedModules, ModuleShape } from "./modules.js" */
+/** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
 /** @import { Analysis, FunctionInfo, FunctionKind, Goal, Reference, Scope, Variable } from "./scopes.js" */
 
 /**
@@ -55,6 +64,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {number[]} entries each file's own function
  * @property {string[]} strings its string literals
  * @property {number} statics how many values are kept once made, a template's objects
+ * @property {number} linker the function that names the modules to the library, `-1` without any
  */
 
 /**
@@ -65,6 +75,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Goal} goal how its own names are bound
  * @property {boolean=} isLibrary whether it may call the runtime
  * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
+ * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
+ * @property {boolean=} isImported whether it is a module that runs only once another file imports it
  */
 
 /**
@@ -90,6 +102,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 const IS_CONSTRUCTOR = 4;
 const IS_CLASS = 128;
 const MAKES_THIS = 256;
+const IS_GENERATOR = 4096;
+const IS_ASYNC = 8192;
 // A property's attributes, and a descriptor's fields.
 const METHOD = 5;
 const PLAIN = 7;
@@ -190,6 +204,31 @@ class ProgramLowering {
 		this.statics = 0;
 		/** @type {number} */
 		this.labels = 0;
+		// The static that keeps each module's namespace, by the module's place.
+		/** @type {Map<number, number>} */
+		this.namespaces = new Map();
+	}
+
+	/**
+	 * @param {number} target a module's place, or below `-1` that of a deferred one
+	 * @returns {Code} its namespace object
+	 */
+	namespace(target) {
+		let index = this.namespaces.get(target);
+		if (index === undefined) {
+			index = this.statics++;
+			this.namespaces.set(target, index);
+		}
+		return code("static", {
+			index,
+			items: [
+				library(
+					"NEW_NAMESPACE",
+					number(target < 0 ? -2 - target : target),
+					boolean(target < 0)
+				)
+			]
+		});
 	}
 
 	/**
@@ -212,33 +251,6 @@ class ProgramLowering {
 	label(name) {
 		return `${name}${this.labels++}`;
 	}
-
-	/**
-	 * @param {Unit} unit a file
-	 * @returns {number} its own function's place
-	 */
-	add(unit) {
-		let entry = -1;
-		new syntax.SourceProcessor()
-			.use({
-				[NodeType.Program]: (site) => {
-					const parameters =
-						unit.goal === "commonjs"
-							? ["exports", "require", "module", "__filename", "__dirname"]
-							: [];
-					const analysis = analyze(site, site.node, {
-						goal: unit.goal,
-						parameters
-					});
-					const file = new FileLowering(this, site, analysis, unit);
-					entry = file.lowerProgram(site.node, parameters);
-				}
-			})
-			.process(unit.code, {
-				sourceType: unit.goal === "module" ? "module" : "script"
-			});
-		return entry;
-	}
 }
 
 /**
@@ -247,19 +259,39 @@ class ProgramLowering {
 class FileLowering {
 	/**
 	 * @param {ProgramLowering} program the program it is part of
-	 * @param {JavascriptPath} site the path of a visit of its program
+	 * @param {SyntaxTree} site its tree
 	 * @param {Analysis} analysis its scopes
 	 * @param {Unit} unit the file
+	 * @param {number} place its place among the program's files
 	 */
-	constructor(program, site, analysis, unit) {
+	constructor(program, site, analysis, unit, place) {
 		/** @type {ProgramLowering} */
 		this.program = program;
-		/** @type {JavascriptPath} */
+		/** @type {SyntaxTree} */
 		this.site = site;
 		/** @type {Analysis} */
 		this.analysis = analysis;
 		/** @type {Unit} */
 		this.unit = unit;
+		/** @type {number} */
+		this.place = place;
+		// Whether it has an `import()`, so that the library must know what it may import.
+		/** @type {boolean} */
+		this.isImporting = false;
+		// Whether its own statements await.
+		/** @type {boolean} */
+		this.hasAwait = false;
+		// The static that keeps its `import.meta`.
+		/** @type {number} */
+		this.metaSlot = -1;
+	}
+
+	/**
+	 * @returns {number} the static that keeps its `import.meta`
+	 */
+	meta() {
+		if (this.metaSlot === -1) this.metaSlot = this.program.statics++;
+		return this.metaSlot;
 	}
 
 	/**
@@ -271,12 +303,9 @@ class FileLowering {
 		const { program } = this.analysis;
 		const lowering = new FunctionLowering(this, program, null);
 		const statements = listOf(this.site, Field.body, root);
-		return lowering.finish(
-			this.unit.file,
-			parameters.length,
-			0,
-			lowering.lowerFile(statements, parameters)
-		).index;
+		const body = lowering.lowerFile(statements, parameters);
+		({ hasAwait: this.hasAwait } = lowering);
+		return lowering.finish(this.unit.file, parameters.length, 0, body).index;
 	}
 
 	/**
@@ -308,7 +337,7 @@ class FunctionLowering {
 		this.file = file;
 		/** @type {ProgramLowering} */
 		this.program = file.program;
-		/** @type {JavascriptPath} */
+		/** @type {SyntaxTree} */
 		this.site = file.site;
 		/** @type {FunctionInfo} */
 		this.info = info;
@@ -329,6 +358,12 @@ class FunctionLowering {
 		this.chain = null;
 		/** @type {string} */
 		this.name = "";
+		// The local with what the scope must dispose of.
+		/** @type {number} */
+		this.resources = -1;
+		// Whether it awaits, which decides how a module is evaluated.
+		/** @type {boolean} */
+		this.hasAwait = false;
 	}
 
 	/**
@@ -347,20 +382,25 @@ class FunctionLowering {
 	 */
 	finish(name, length, flags, body) {
 		const { isGenerator, isAsync } = this.info;
+		// A module stops once its functions are made, then wherever it awaits.
+		const isModule =
+			this.info.kind === "program" && this.file.unit.goal === "module";
 		/** @type {LoweredFunction} */
 		const lowered = {
 			name,
 			index: this.program.functions.length,
 			length,
 			flags,
-			isResumable: isGenerator || isAsync,
+			isResumable: isGenerator || isAsync || isModule,
 			starter: isGenerator
 				? isAsync
 					? "START_ASYNC_GENERATOR"
 					: "START_GENERATOR"
 				: isAsync
 					? "START_ASYNC"
-					: null,
+					: isModule
+						? "START_MODULE"
+						: null,
 			locals: this.locals,
 			code: body
 		};
@@ -421,6 +461,13 @@ class FunctionLowering {
 			);
 		}
 		for (const variable of scope.variables.values()) {
+			if (variable.isShared) {
+				// It starts as the hole, like every static.
+				if (variable.kind === "var") {
+					steps.push(this.writeVariable(variable, scope, undefinedCode()));
+				}
+				continue;
+			}
 			if (!variable.captured) variable.place = this.local();
 			if (variable.kind === "var" && !variable.captured) {
 				steps.push(setLocal(variable.place, undefinedCode()));
@@ -439,6 +486,10 @@ class FunctionLowering {
 	 * @returns {Code} its value
 	 */
 	readVariable(variable, from) {
+		if (variable.namespaceOf !== -1) {
+			return this.program.namespace(variable.namespaceOf);
+		}
+		if (variable.slot !== -1) return code("shared", { index: variable.slot });
 		if (!variable.captured) return local(variable.place);
 		return code("scoped", {
 			...this.pathTo(from, variable.scope),
@@ -453,6 +504,9 @@ class FunctionLowering {
 	 * @returns {Code} what sets it, giving nothing
 	 */
 	writeVariable(variable, from, value) {
+		if (variable.slot !== -1) {
+			return code("setShared", { index: variable.slot, items: [value] });
+		}
 		if (!variable.captured) return setLocal(variable.place, value);
 		return code("setScoped", {
 			...this.pathTo(from, variable.scope),
@@ -497,18 +551,74 @@ class FunctionLowering {
 	 * @returns {Code} its value
 	 */
 	readReference(reference) {
-		let value = this.readBound(reference);
-		for (let i = reference.objects.length - 1; i >= 0; i--) {
-			const object = this.readVariable(reference.objects[i], this.scope);
-			value = choose(
-				truth(
-					library("HAS_IN_WITH", object, this.program.string(reference.name))
-				),
-				this.member(object, reference.name),
-				value
+		if (reference.objects.length === 0) return this.readBound(reference);
+		const { before, target } = this.resolveWith(reference);
+		return valueOf(before, this.readResolved(reference, target));
+	}
+
+	/**
+	 * Finds which object of a `with` has a name, asking the nearest first.
+	 * @param {Reference} reference a name with a `with` around it
+	 * @returns {{ before: Code, target: number }} what finds it, and the local with the object, `undefined` for none
+	 */
+	resolveWith({ name, objects }) {
+		const target = this.local();
+		/** @type {Code} */
+		let find = setLocal(target, undefinedCode());
+		for (let i = objects.length - 1; i >= 0; i--) {
+			const object = this.readVariable(objects[i], this.scope);
+			find = when(
+				truth(library("HAS_IN_WITH", object, this.program.string(name))),
+				setLocal(target, object),
+				find
 			);
 		}
-		return value;
+		return { before: find, target };
+	}
+
+	/**
+	 * @param {Reference} reference a name with a `with` around it
+	 * @param {number} target the local with the object that has it
+	 * @returns {Code} its value
+	 */
+	readResolved(reference, target) {
+		return choose(
+			same(local(target), undefinedCode()),
+			this.readBound(reference),
+			library(
+				"GET_IN_WITH",
+				local(target),
+				this.program.string(reference.name),
+				boolean(this.info.strict)
+			)
+		);
+	}
+
+	/**
+	 * @param {Reference} reference a name with a `with` around it
+	 * @param {number} target the local with the object that has it
+	 * @param {number} held the local with its new value
+	 * @param {boolean} isInitial whether this initializes it
+	 * @returns {Code} what sets it, giving nothing
+	 */
+	writeResolved(reference, target, held, isInitial) {
+		return when(
+			same(local(target), undefinedCode()),
+			this.writeReference(
+				{ ...reference, objects: [] },
+				local(held),
+				isInitial
+			),
+			drop(
+				library(
+					"SET_IN_WITH",
+					local(target),
+					this.program.string(reference.name),
+					local(held),
+					boolean(this.info.strict)
+				)
+			)
+		);
 	}
 
 	/**
@@ -525,7 +635,7 @@ class FunctionLowering {
 			});
 		}
 		const value = this.readVariable(variable, this.scope);
-		return reference.checked
+		return reference.checked && (variable.kind !== "import" || variable.isLate)
 			? run("checkReady", value, this.program.string(name))
 			: value;
 	}
@@ -540,32 +650,13 @@ class FunctionLowering {
 		const { variable, name, objects } = reference;
 		if (objects.length > 0) {
 			// Which object has the name is settled before the value is computed.
-			const target = this.local();
+			const { before, target } = this.resolveWith(reference);
 			const held = this.local();
-			/** @type {Code[]} */
-			const steps = [setLocal(target, undefinedCode())];
-			for (let i = objects.length - 1; i >= 0; i--) {
-				const object = this.readVariable(objects[i], this.scope);
-				steps.push(
-					when(
-						truth(library("HAS_IN_WITH", object, this.program.string(name))),
-						setLocal(target, object)
-					)
-				);
-			}
-			steps.push(
+			return seq([
+				before,
 				setLocal(held, value),
-				when(
-					same(local(target), undefinedCode()),
-					this.writeReference(
-						{ ...reference, objects: [] },
-						local(held),
-						isInitial
-					),
-					this.setMember(local(target), name, local(held))
-				)
-			);
-			return seq(steps);
+				this.writeResolved(reference, target, held, isInitial)
+			]);
 		}
 		if (variable === null) {
 			return drop(
@@ -641,6 +732,17 @@ class FunctionLowering {
 		}
 		if (this.file.unit.goal === "script") {
 			this.declareGlobals(statements, steps);
+		} else if (this.file.unit.goal === "module") {
+			this.hoist(statements, steps);
+			steps.push(
+				drop(code("yield", { index: STOP_INITIAL, items: [undefinedCode()] }))
+			);
+			this.lowerDisposing(statements, steps, (inner) => {
+				for (const statement of statements) {
+					this.lowerStatement(statement, inner);
+				}
+			});
+			return seq(steps);
 		}
 		this.lowerStatements(statements, steps);
 		return seq(steps);
@@ -715,6 +817,18 @@ class FunctionLowering {
 					)
 				)
 			);
+			for (const [index, variable] of this.info.mapped.entries()) {
+				if (variable === undefined) continue;
+				steps.push(
+					run(
+						"mapArgument",
+						this.readVariable(args, this.scope),
+						int(index),
+						local(this.info.scope.local),
+						int(variable.place)
+					)
+				);
+			}
 		}
 	}
 
@@ -791,7 +905,9 @@ class FunctionLowering {
 			length,
 			(makes ? IS_CONSTRUCTOR : 0) |
 				(isClass ? IS_CLASS : 0) |
-				(info.kind === "derived" ? MAKES_THIS : 0),
+				(info.kind === "derived" ? MAKES_THIS : 0) |
+				(info.isGenerator ? IS_GENERATOR : 0) |
+				(info.isAsync ? IS_ASYNC : 0),
 			seq(steps)
 		);
 	}
@@ -1401,6 +1517,19 @@ class FunctionLowering {
 		}
 		if (type === NodeType.Identifier) {
 			const reference = this.referenceOf(node);
+			if (reference.objects.length > 0) {
+				const { before, target } = this.resolveWith(reference);
+				const held = this.local();
+				return {
+					before: [before],
+					read: () => this.readResolved(reference, target),
+					write: (value) =>
+						seq([
+							setLocal(held, value),
+							this.writeResolved(reference, target, held, false)
+						])
+				};
+			}
 			return {
 				before: [],
 				read: () => this.readReference(reference),
@@ -1557,58 +1686,50 @@ class FunctionLowering {
 		const { site } = this;
 		const iterator = this.local();
 		steps.push(setLocal(iterator, run("startIterator", value)));
-		/** @type {Code[]} */
-		const inner = [];
 		const next = () => run("orUndefined", run("stepIterator", local(iterator)));
-		for (const item of listOf(site, Field.elements, pattern)) {
-			if (item === 0) {
-				inner.push(drop(run("stepIterator", local(iterator))));
-				continue;
-			}
-			if (site.type(item) === NodeType.RestElement) {
-				const target = fieldOf(site, Field.argument, item);
-				const place =
-					!isBinding && site.type(target) === NodeType.MemberExpression
-						? this.place(target)
-						: null;
-				if (place !== null) inner.push(...place.before);
-				const rest = run("restOf", local(iterator));
-				if (place !== null) inner.push(place.write(rest));
-				else this.bindPattern(target, rest, isBinding, inner);
-				continue;
-			}
-			const target =
-				site.type(item) === NodeType.AssignmentPattern
-					? fieldOf(site, Field.left, item)
-					: item;
-			if (!isBinding && site.type(target) === NodeType.MemberExpression) {
-				const place = this.place(target);
-				inner.push(...place.before);
-				const held = this.local();
-				inner.push(setLocal(held, next()));
-				if (target !== item) {
-					inner.push(
-						when(
-							same(local(held), undefinedCode()),
-							setLocal(held, this.lower(fieldOf(site, Field.right, item)))
-						)
-					);
+		// Lowered inside, so that a `yield` among them closes it too.
+		const bind = (/** @type {Code[]} */ inner) => {
+			for (const item of listOf(site, Field.elements, pattern)) {
+				if (item === 0) {
+					inner.push(drop(run("stepIterator", local(iterator))));
+					continue;
 				}
-				inner.push(place.write(local(held)));
-				continue;
+				if (site.type(item) === NodeType.RestElement) {
+					const target = fieldOf(site, Field.argument, item);
+					const place =
+						!isBinding && site.type(target) === NodeType.MemberExpression
+							? this.place(target)
+							: null;
+					if (place !== null) inner.push(...place.before);
+					const rest = run("restOf", local(iterator));
+					if (place !== null) inner.push(place.write(rest));
+					else this.bindPattern(target, rest, isBinding, inner);
+					continue;
+				}
+				const target =
+					site.type(item) === NodeType.AssignmentPattern
+						? fieldOf(site, Field.left, item)
+						: item;
+				if (!isBinding && site.type(target) === NodeType.MemberExpression) {
+					const place = this.place(target);
+					inner.push(...place.before);
+					const held = this.local();
+					inner.push(setLocal(held, next()));
+					if (target !== item) {
+						inner.push(
+							when(
+								same(local(held), undefinedCode()),
+								setLocal(held, this.lower(fieldOf(site, Field.right, item)))
+							)
+						);
+					}
+					inner.push(place.write(local(held)));
+					continue;
+				}
+				this.bindPattern(item, next(), isBinding, inner);
 			}
-			this.bindPattern(item, next(), isBinding, inner);
-		}
-		steps.push(
-			this.closing(
-				iterator,
-				null,
-				(body) => {
-					body.push(...inner);
-				},
-				true
-			)
-		);
+		};
+		steps.push(this.closing(iterator, null, bind, true));
 	}
 
 	/**
@@ -1769,7 +1890,7 @@ class FunctionLowering {
 	/**
 	 * Runs code, then more code however it ends: a `finally`.
 	 * @param {(steps: Code[]) => void} body adds the code
-	 * @param {(mode: number, steps: Code[]) => void} after adds what runs after it, given the local saying how it ended: `0` at its end, `1` thrown, above for a jump
+	 * @param {(mode: number, steps: Code[], held: number) => void} after adds what runs after it, given the local saying how it ended: `0` at its end, `1` thrown, above for a jump; and the one with what it threw
 	 * @returns {Code} what does it
 	 */
 	protect(body, after) {
@@ -1800,7 +1921,7 @@ class FunctionLowering {
 				})
 			)
 		];
-		after(mode, steps);
+		after(mode, steps, held);
 		steps.push(
 			when(
 				same(local(mode), number(1)),
@@ -1929,6 +2050,7 @@ class FunctionLowering {
 	 * @returns {Code} what it settles with
 	 */
 	await(value) {
+		this.hasAwait = true;
 		const held = this.local();
 		return valueOf(
 			setLocal(held, code("yield", { index: STOP_AWAIT, items: [value] })),
@@ -1978,14 +2100,9 @@ class FunctionLowering {
 		const again = this.program.label("again");
 		/** @type {Code[]} */
 		const leave = [];
-		this.returnRaw(isAsync ? local(received) : local(received), leave);
-		const step = library(
-			"DELEGATE",
-			run("iteratorTarget", local(iterator)),
-			run("iteratorMethod", local(iterator)),
-			local(mode),
-			local(received)
-		);
+		this.returnRaw(local(received), leave);
+		const target = () => run("iteratorTarget", local(iterator));
+		const method = this.local();
 		return valueOf(
 			setLocal(
 				iterator,
@@ -2000,16 +2117,41 @@ class FunctionLowering {
 				loop(
 					again,
 					seq([
-						setLocal(result, step),
-						// The iterator has no `return`: only this generator returns.
 						when(
-							same(local(result), undefinedCode()),
+							same(local(mode), number(0)),
+							setLocal(method, run("iteratorMethod", local(iterator))),
 							seq([
-								...(isAsync
-									? [setLocal(received, this.await(local(received)))]
-									: []),
-								seq(leave)
+								setLocal(
+									method,
+									choose(
+										same(local(mode), number(1)),
+										this.member(target(), "throw"),
+										this.member(target(), "return")
+									)
+								),
+								when(
+									run("isNullish", local(method)),
+									seq([
+										when(
+											same(local(mode), number(1)),
+											seq([
+												isAsync
+													? this.closeAsync(iterator, true)
+													: run("closeIterator", local(iterator), int(1)),
+												drop(library("FAIL_DELEGATE"))
+											])
+										),
+										...(isAsync
+											? [setLocal(received, this.await(local(received)))]
+											: []),
+										seq(leave)
+									])
+								)
 							])
+						),
+						setLocal(
+							result,
+							this.call(local(method), target(), [local(received)])
 						),
 						...(isAsync ? [setLocal(result, this.await(local(result)))] : []),
 						this.checkObject(local(result)),
@@ -2031,6 +2173,21 @@ class FunctionLowering {
 							})
 						),
 						setLocal(mode, code("mode")),
+						...(isAsync
+							? [
+									when(
+										same(local(mode), number(2)),
+										// A rejected value is thrown into the inner iterator instead.
+										code("try", {
+											index: received,
+											items: [
+												setLocal(received, this.await(local(received))),
+												setLocal(mode, number(1))
+											]
+										})
+									)
+								]
+							: []),
 						jump(again)
 					])
 				)
@@ -2048,7 +2205,118 @@ class FunctionLowering {
 	 */
 	lowerStatements(statements, steps) {
 		this.hoist(statements, steps);
-		for (const statement of statements) this.lowerStatement(statement, steps);
+		this.lowerDisposing(statements, steps, (inner) => {
+			for (const statement of statements) this.lowerStatement(statement, inner);
+		});
+	}
+
+	/**
+	 * Lowers what a scope runs, then disposes of what its `using` declarations bound.
+	 * @param {number[]} statements the scope's statements
+	 * @param {Code[]} steps where the code goes
+	 * @param {(steps: Code[]) => void} body adds what the scope runs
+	 * @returns {void}
+	 */
+	lowerDisposing(statements, steps, body) {
+		const { site } = this;
+		const kinds = new Set(
+			statements.map((statement) =>
+				site.type(statement) === NodeType.VariableDeclaration
+					? site.textOf(Part.kind, statement)
+					: null
+			)
+		);
+		const isAsync = kinds.has("await using");
+		if (!isAsync && !kinds.has("using")) {
+			body(steps);
+			return;
+		}
+		const outer = this.resources;
+		const resources = this.local();
+		steps.push(
+			setLocal(resources, undefinedCode()),
+			this.protect(
+				(inner) => {
+					this.resources = resources;
+					body(inner);
+					this.resources = outer;
+				},
+				(mode, after, held) => {
+					after.push(
+						when(
+							not(same(local(resources), undefinedCode())),
+							this.dispose(resources, mode, held, isAsync)
+						)
+					);
+				}
+			)
+		);
+	}
+
+	/**
+	 * @param {number} resources the local with what a scope must dispose of
+	 * @param {number} mode the local saying how the scope ended
+	 * @param {number} held the local with what it threw
+	 * @param {boolean} isAsync whether disposing may wait
+	 * @returns {Code} what disposes of them, the last one first
+	 */
+	dispose(resources, mode, held, isAsync) {
+		const start = library(
+			"DISPOSE_RESOURCES",
+			local(resources),
+			same(local(mode), number(1)),
+			local(held),
+			boolean(false)
+		);
+		if (!isAsync) return drop(start);
+		const label = this.program.label("disposed");
+		const again = this.program.label("again");
+		const value = this.local();
+		const isFailed = this.local();
+		const error = this.local();
+		return seq([
+			setLocal(value, start),
+			block(
+				label,
+				loop(
+					again,
+					seq([
+						when(same(local(value), holeCode()), jump(label)),
+						setLocal(isFailed, boolean(false)),
+						code("try", {
+							index: error,
+							items: [
+								drop(this.await(local(value))),
+								setLocal(isFailed, boolean(true))
+							]
+						}),
+						setLocal(
+							value,
+							library(
+								"DISPOSE_RESOURCES",
+								local(resources),
+								local(isFailed),
+								local(error),
+								boolean(true)
+							)
+						),
+						jump(again)
+					])
+				)
+			)
+		]);
+	}
+
+	/**
+	 * @param {Code} value what a `using` declaration is given
+	 * @param {boolean} isAsync whether it is an `await using` one
+	 * @returns {Code} what has the scope dispose of it
+	 */
+	addResource(value, isAsync) {
+		return setLocal(
+			this.resources,
+			library("ADD_RESOURCE", local(this.resources), value, boolean(isAsync))
+		);
 	}
 
 	/**
@@ -2072,7 +2340,17 @@ class FunctionLowering {
 			}
 			if (site.type(statement) !== NodeType.FunctionDeclaration) continue;
 			const id = fieldOf(site, Field.id, statement);
-			if (id === 0) continue;
+			if (id === 0) {
+				steps.push(
+					this.writeDefault(
+						this.closure(
+							this.lowerFunction(statement, "default"),
+							this.program.string("default")
+						)
+					)
+				);
+				continue;
+			}
 			const reference = this.referenceOf(id);
 			steps.push(
 				this.writeReference(
@@ -2085,6 +2363,19 @@ class FunctionLowering {
 				)
 			);
 		}
+	}
+
+	/**
+	 * @param {Code} value what a module's `export default` gives
+	 * @returns {Code} what sets it
+	 */
+	writeDefault(value) {
+		const { scope } = this.info;
+		return this.writeVariable(
+			/** @type {Variable} */ (scope.variables.get(DEFAULT_NAME)),
+			scope,
+			value
+		);
 	}
 
 	/**
@@ -2132,7 +2423,30 @@ class FunctionLowering {
 				return;
 			case NodeType.EmptyStatement:
 			case NodeType.DebuggerStatement:
+			case NodeType.ImportDeclaration:
+			case NodeType.ExportAllDeclaration:
 				return;
+			case NodeType.ExportNamedDeclaration: {
+				const declaration = fieldOf(site, Field.declaration, node);
+				if (declaration !== 0) this.lowerStatement(declaration, steps);
+				return;
+			}
+			case NodeType.ExportDefaultDeclaration: {
+				const declaration = fieldOf(site, Field.declaration, node);
+				if (!isNameless(site, declaration)) {
+					this.lowerStatement(declaration, steps);
+				} else if (site.type(declaration) !== NodeType.FunctionDeclaration) {
+					const name = this.program.string("default");
+					steps.push(
+						this.writeDefault(
+							site.type(declaration) === NodeType.ClassDeclaration
+								? this.lowerClass(declaration, name)
+								: this.lowerNamed(declaration, name, "default")
+						)
+					);
+				}
+				return;
+			}
 			case NodeType.VariableDeclaration:
 				this.lowerDeclaration(node, steps);
 				return;
@@ -2175,10 +2489,8 @@ class FunctionLowering {
 			}
 			case NodeType.ReturnStatement: {
 				const argument = fieldOf(site, Field.argument, node);
-				this.returnValue(
-					argument === 0 ? undefinedCode() : this.lower(argument),
-					steps
-				);
+				if (argument === 0) this.returnRaw(undefinedCode(), steps);
+				else this.returnValue(this.lower(argument), steps);
 				return;
 			}
 			case NodeType.ThrowStatement:
@@ -2331,9 +2643,7 @@ class FunctionLowering {
 	lowerDeclaration(node, steps) {
 		const { site } = this;
 		const kind = site.textOf(Part.kind, node);
-		if (kind !== "var" && kind !== "let" && kind !== "const") {
-			throw this.file.refusal(`\`${kind}\``, node);
-		}
+		const isUsing = kind === "using" || kind === "await using";
 		for (const declarator of listOf(site, Field.declarations, node)) {
 			const id = fieldOf(site, Field.id, declarator);
 			const init = fieldOf(site, Field.init, declarator);
@@ -2345,7 +2655,15 @@ class FunctionLowering {
 			}
 			if (site.type(id) === NodeType.Identifier) {
 				const name = site.name(id);
-				const value = this.lowerNamed(init, this.program.string(name), name);
+				let value = this.lowerNamed(init, this.program.string(name), name);
+				if (isUsing) {
+					const resource = this.local();
+					steps.push(
+						setLocal(resource, value),
+						this.addResource(local(resource), kind === "await using")
+					);
+					value = local(resource);
+				}
 				// A `var` inside `with` may be the object's property.
 				steps.push(
 					this.writeReference(this.referenceOf(id), value, kind !== "var")
@@ -2405,6 +2723,22 @@ class FunctionLowering {
 		const outer = this.scope;
 		steps.push(...this.enter(scope));
 		const init = fieldOf(site, Field.init, node);
+		this.lowerDisposing(init === 0 ? [] : [init], steps, (inner) => {
+			this.lowerForSteps(node, scope, names, inner);
+		});
+		this.scope = outer;
+	}
+
+	/**
+	 * @param {number} node a `for` statement
+	 * @param {Scope} scope its scope, just entered
+	 * @param {string[]} names the labels before it
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerForSteps(node, scope, names, steps) {
+		const { site } = this;
+		const init = fieldOf(site, Field.init, node);
 		if (init !== 0) {
 			if (site.type(init) === NodeType.VariableDeclaration) {
 				this.lowerDeclaration(init, steps);
@@ -2437,7 +2771,6 @@ class FunctionLowering {
 				);
 			})
 		);
-		this.scope = outer;
 	}
 
 	/**
@@ -2455,8 +2788,8 @@ class FunctionLowering {
 			return;
 		}
 		const kind = site.textOf(Part.kind, left);
-		if (kind !== "var" && kind !== "let" && kind !== "const") {
-			throw this.file.refusal(`\`${kind}\``, left);
+		if (kind === "using" || kind === "await using") {
+			steps.push(this.addResource(value, kind === "await using"));
 		}
 		this.bindPattern(
 			fieldOf(site, Field.id, fieldOf(site, Field.declarations, left)),
@@ -2597,8 +2930,14 @@ class FunctionLowering {
 						(inner) => {
 							const outer = this.scope;
 							inner.push(...this.enter(scope));
-							this.bindLoop(node, local(value), inner);
-							inner.push(body(fieldOf(site, Field.body, node)));
+							this.lowerDisposing(
+								[fieldOf(site, Field.left, node)],
+								inner,
+								(once) => {
+									this.bindLoop(node, local(value), once);
+									once.push(body(fieldOf(site, Field.body, node)));
+								}
+							);
 							this.scope = outer;
 						},
 						false,
@@ -2801,9 +3140,21 @@ class FunctionLowering {
 				if (site.name(fieldOf(site, Field.meta, node)) === "new") {
 					return this.hidden("new.target");
 				}
-				break;
-			case NodeType.ImportExpression:
-				return library("IMPORT", this.lower(fieldOf(site, Field.source, node)));
+				return code("static", {
+					index: this.file.meta(),
+					items: [run("newObject", nullCode(), int(0))]
+				});
+			case NodeType.ImportExpression: {
+				this.file.isImporting = true;
+				const options = fieldOf(site, Field.options, node);
+				return library(
+					"IMPORT",
+					this.lower(fieldOf(site, Field.source, node)),
+					options === 0 ? undefinedCode() : this.lower(options),
+					number(this.file.place),
+					number(phaseOf(site, node))
+				);
+			}
 		}
 		throw this.file.refusal(
 			Object.keys(NodeType).find(
@@ -2871,8 +3222,8 @@ class FunctionLowering {
 			);
 		}
 		return this.once(
-			library(
-				"NEW_BIGINT",
+			run(
+				"bigIntOfText",
 				this.program.string(raw.slice(0, -1).replace(/_/g, ""))
 			)
 		);
@@ -3468,30 +3819,12 @@ class FunctionLowering {
 		if (site.type(inner) === NodeType.Identifier) {
 			const reference = this.referenceOf(inner);
 			if (reference.objects.length > 0) {
-				const receiver = this.local();
-				const target = this.local();
-				const steps = [
-					setLocal(receiver, undefinedCode()),
-					setLocal(target, this.readReference(reference))
-				];
-				for (let i = reference.objects.length - 1; i >= 0; i--) {
-					const object = this.readVariable(reference.objects[i], this.scope);
-					steps.push(
-						when(
-							truth(
-								library(
-									"HAS_IN_WITH",
-									object,
-									this.program.string(reference.name)
-								)
-							),
-							setLocal(receiver, object)
-						)
-					);
-				}
+				const { before, target } = this.resolveWith(reference);
+				const held = this.local();
 				return valueOf(
-					...steps,
-					finish(this.optional(node, local(target)), local(receiver))
+					before,
+					setLocal(held, this.readResolved(reference, target)),
+					finish(this.optional(node, local(held)), local(target))
 				);
 			}
 		}
@@ -3535,19 +3868,228 @@ class FunctionLowering {
 }
 
 /**
+ * A file parsed, with what its names mean.
+ * @typedef {object} ParsedUnit
+ * @property {Unit} unit the file
+ * @property {SyntaxTree} site its tree
+ * @property {number} root its program's node
+ * @property {string[]} parameters the names its function takes
+ * @property {Analysis} analysis its scopes
+ * @property {ModuleShape | null} shape what it imports and exports, `null` for one that is no module
+ */
+
+/**
+ * @param {Unit} unit a file
+ * @returns {ParsedUnit} it, parsed; what is wrong with it is thrown
+ */
+const parseUnit = (unit) => {
+	const { goal } = unit;
+	const root = syntax.parser.parseProgram(unit.code, 0, {
+		sourceType: goal,
+		importPhases: true
+	});
+	const site = /** @type {SyntaxTree} */ (syntax.parser.takeParsedTree());
+	const parameters =
+		goal === "commonjs"
+			? ["exports", "require", "module", "__filename", "__dirname"]
+			: [];
+	const shape = goal === "module" ? describeModule(site, root) : null;
+	const analysis = analyze(site, root, {
+		goal,
+		parameters,
+		shared: shape === null ? undefined : shape.shared
+	});
+	return { unit, site, root, parameters, analysis, shape };
+};
+
+/**
+ * The function that tells the library of each module: how it is run, what it
+ * imports, and where each name it exports is.
+ * @param {ProgramLowering} program the program
+ * @param {LinkedModules} linked its modules
+ * @param {(FileLowering | null)[]} files its files, lowered
+ * @param {number[]} entries each file's own function
+ * @returns {number} its place, `-1` when there is nothing to tell
+ */
+const lowerLinker = (program, linked, files, entries) => {
+	/** @type {Code[]} */
+	const steps = [];
+	const list = (/** @type {Code[]} */ items) => code("array", { items });
+	const names = (/** @type {Iterable<string>} */ items) =>
+		list(Array.from(items, (item) => program.string(item)));
+	const places = (/** @type {Iterable<number>} */ items) =>
+		list(Array.from(items, number));
+	for (const [place, file] of files.entries()) {
+		const module = linked.modules[place];
+		if (module !== null) {
+			const isBroken = module.failure !== null || file === null;
+			const exported = isBroken ? [] : [...module.exports];
+			steps.push(
+				drop(
+					library(
+						"ADD_MODULE",
+						number(place),
+						isBroken
+							? undefinedCode()
+							: code("call", {
+									name: "",
+									items: [
+										code("function", {
+											target: program.functions[entries[place]],
+											items: [code("noScope"), program.string("")]
+										}),
+										undefinedCode()
+									]
+								}),
+						places(isBroken ? [] : module.requests),
+						names(exported.map(([name]) => name)),
+						list(
+							exported.map(([, { slot, namespaceOf }]) =>
+								namespaceOf === -1
+									? code("sharedAddress", { index: slot })
+									: number(
+											namespaceOf < 0
+												? 2 * (namespaceOf + 1)
+												: -1 - 2 * namespaceOf
+										)
+							)
+						),
+						boolean(file !== null && file.hasAwait),
+						module.failure === null
+							? undefinedCode()
+							: program.string(module.failure.message),
+						module.failure === null
+							? undefinedCode()
+							: program.string(module.failure.name)
+					)
+				)
+			);
+		}
+		if (file !== null && file.isImporting) {
+			const imports = file.unit.imports || new Map();
+			steps.push(
+				drop(
+					library(
+						"ADD_IMPORTS",
+						number(place),
+						names(imports.keys()),
+						places(imports.values())
+					)
+				)
+			);
+		}
+	}
+	if (steps.length === 0) return -1;
+	program.functions.push({
+		name: "modules",
+		index: program.functions.length,
+		length: 0,
+		flags: 0,
+		isResumable: false,
+		starter: null,
+		locals: 0,
+		code: seq(steps)
+	});
+	return program.functions.length - 1;
+};
+
+/**
  * @param {Unit[]} units a program's files, in the order they run
  * @param {string[]=} strings the literals that come first
  * @returns {LoweredProgram} the program
  */
 const lowerProgram = (units, strings = []) => {
 	const program = new ProgramLowering(strings);
-	const entries = units.map((unit) => program.add(unit));
-	return {
-		functions: program.functions,
-		entries,
-		strings: [...program.strings.keys()],
-		statics: program.statics
+	program.string("");
+	/** @type {(ParsedUnit | null)[]} */
+	const parsed = [];
+	try {
+		/** @type {(Error | null)[]} */
+		const failures = [];
+		for (const unit of units) {
+			try {
+				parsed.push(parseUnit(unit));
+				failures.push(null);
+			} catch (err) {
+				if (unit.goal !== "module") throw err;
+				parsed.push(null);
+				failures.push(/** @type {Error} */ (err));
+			}
+		}
+		const linked = linkModules(
+			units,
+			parsed.map((file) => file && file.shape),
+			failures
+		);
+		for (const [place, unit] of units.entries()) {
+			const module = linked.modules[place];
+			if (module !== null && module.failure !== null && !unit.isImported) {
+				throw module.failure;
+			}
+		}
+		shareVariables(program, parsed, linked);
+		/** @type {(FileLowering | null)[]} */
+		const files = [];
+		const entries = parsed.map((file, place) => {
+			const module = linked.modules[place];
+			if (file === null || (module !== null && module.failure !== null)) {
+				files.push(null);
+				return 0;
+			}
+			const { site, analysis, unit, root, parameters } = file;
+			const lowering = new FileLowering(program, site, analysis, unit, place);
+			files.push(lowering);
+			return lowering.lowerProgram(root, parameters);
+		});
+		const linker = lowerLinker(program, linked, files, entries);
+		return {
+			functions: program.functions,
+			entries,
+			strings: [...program.strings.keys()],
+			statics: program.statics,
+			linker
+		};
+	} finally {
+		for (const file of parsed) if (file !== null) file.site.release();
+	}
+};
+
+/**
+ * Places the variables modules share, and points each import at its own.
+ * @param {ProgramLowering} program the program
+ * @param {(ParsedUnit | null)[]} parsed its files
+ * @param {LinkedModules} linked its modules
+ * @returns {void}
+ */
+const shareVariables = (program, parsed, linked) => {
+	const variablesOf = (/** @type {number} */ place) =>
+		/** @type {ParsedUnit} */ (parsed[place]).analysis.program.scope.variables;
+	/**
+	 * @param {number} place a module's place
+	 * @param {string} name one of its variables
+	 * @returns {Variable} the variable, placed
+	 */
+	const sharedOf = (place, name) => {
+		const variable = /** @type {Variable} */ (variablesOf(place).get(name));
+		if (variable.slot === -1) variable.slot = program.statics++;
+		return variable;
 	};
+	for (const [place, module] of linked.modules.entries()) {
+		if (module === null || module.failure !== null) continue;
+		for (const target of module.exports.values()) {
+			if (target.namespaceOf === -1) {
+				target.slot = sharedOf(target.place, target.name).slot;
+			}
+		}
+		for (const [name, target] of module.imports) {
+			const variable = /** @type {Variable} */ (variablesOf(place).get(name));
+			variable.namespaceOf = target.namespaceOf;
+			if (target.namespaceOf !== -1) continue;
+			const source = sharedOf(target.place, target.name);
+			variable.slot = source.slot;
+			variable.isLate = source.isLexical;
+		}
+	}
 };
 
 module.exports = {

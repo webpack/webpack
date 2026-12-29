@@ -6,73 +6,164 @@
 "use strict";
 
 /**
- * `Function.prototype`.
+ * `Function` and its prototype.
  */
 
-const { CONFIGURABLE, defineMethods, defineValue } = require("./define");
-const { TypeError } = require("./errors");
+const {
+	CONFIGURABLE,
+	defineConstructor,
+	defineMethods,
+	defineValue
+} = require("./define");
+const { EvalError, TypeError, showPlain, showType } = require("./errors");
+
+const CLASS_FUNCTION = 2;
+const IS_CONSTRUCTOR = 4;
+const MAKES_THIS = 256;
+const IS_BOUND = 512;
+// The fields of an accessor property neither listed nor fixed.
+const HIDDEN_ACCESSOR = 0x360 | CONFIGURABLE;
 
 const prototype = runtime.FUNCTION_PROTOTYPE();
+// It can be called itself, and does nothing.
+runtime.copyCode(prototype, () => {});
+defineValue(prototype, "length", 0, CONFIGURABLE);
+defineValue(prototype, "name", "", CONFIGURABLE);
+
+const thrower = () => {
+	throw new TypeError(
+		"'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them"
+	);
+};
+defineValue(thrower, "length", 0, 0);
+defineValue(thrower, "name", "", 0);
+runtime.preventExtensions(thrower);
+runtime.THROW_TYPE_ERROR(thrower);
+runtime.define(
+	prototype,
+	runtime.toKey("caller"),
+	HIDDEN_ACCESSOR,
+	thrower,
+	thrower
+);
+runtime.define(
+	prototype,
+	runtime.toKey("arguments"),
+	HIDDEN_ACCESSOR,
+	thrower,
+	thrower
+);
 
 /**
+ * `CreateListFromArrayLike`.
  * @param {unknown} value any value
  * @returns {unknown[]} an array of what an array-like object holds
  */
 const listOf = (value) => {
-	const list = [];
-	if (value === undefined || value === null) return list;
 	if (!runtime.isObject(value)) {
 		throw new TypeError("CreateListFromArrayLike called on non-object");
 	}
+	const list = [];
 	const length = runtime.toInteger(value.length);
 	for (let i = 0; i < length; i++) runtime.push(list, value[i]);
 	return list;
 };
 
-defineMethods(prototype, {
-	call(receiver, ...args) {
-		if (typeof this !== "function") {
-			throw new TypeError(
-				"Function.prototype.call was called on a non-function"
-			);
+/**
+ * @param {string} unit a character
+ * @returns {boolean} whether a name written in a source may have it anywhere, as far as ASCII goes
+ */
+const isNameUnit = (unit) =>
+	(unit >= "a" && unit <= "z") ||
+	(unit >= "A" && unit <= "Z") ||
+	unit === "$" ||
+	unit === "_" ||
+	unit > "\u007F";
+
+/**
+ * @param {unknown} name a function's name
+ * @returns {string} it when a source could write it there, else nothing
+ */
+const writtenName = (name) => {
+	if (typeof name !== "string") return "";
+	// `get size` and `[Symbol.iterator]` are written so too.
+	let at = 0;
+	let end = name.length;
+	if (end > 4 && name[3] === " " && name[1] === "e" && name[2] === "t") {
+		if (name[0] !== "g" && name[0] !== "s") return "";
+		at = 4;
+	}
+	const isSymbol = name[at] === "[" && name[end - 1] === "]";
+	if (isSymbol) {
+		at++;
+		end--;
+	}
+	for (let i = at; i < end; i++) {
+		const unit = name[i];
+		const isDigit = unit >= "0" && unit <= "9";
+		if (
+			!isNameUnit(unit) &&
+			!((isDigit || (isSymbol && unit === ".")) && i > at)
+		) {
+			return "";
 		}
-		return runtime.callArray(this, receiver, args);
-	},
+	}
+	return at === end ? "" : name;
+};
+
+/**
+ * @param {unknown[]} first an array the program cannot reach
+ * @param {unknown[]} rest another
+ * @returns {unknown[]} an array of what both hold
+ */
+const joined = (first, rest) => {
+	const args = [];
+	for (let i = 0; i < first.length; i++) runtime.push(args, first[i]);
+	for (let i = 0; i < rest.length; i++) runtime.push(args, rest[i]);
+	return args;
+};
+
+defineMethods(prototype, {
 	apply(receiver, args) {
 		if (typeof this !== "function") {
 			throw new TypeError(
-				"Function.prototype.apply was called on a non-function"
+				`Function.prototype.apply was called on ${showPlain(this)}, which is ${showType(this)} and not a function`
 			);
 		}
-		return runtime.callArray(this, receiver, listOf(args));
+		return runtime.callArray(
+			this,
+			receiver,
+			args === undefined || args === null ? [] : listOf(args)
+		);
 	},
 	bind(receiver, ...first) {
 		const target = this;
 		if (typeof target !== "function") {
 			throw new TypeError("Bind must be called on a function");
 		}
-		const joined = (rest) => {
-			const args = [];
-			for (let i = 0; i < first.length; i++) runtime.push(args, first[i]);
-			for (let i = 0; i < rest.length; i++) runtime.push(args, rest[i]);
-			return args;
+		const hasArguments = first.length > 0;
+		// A method, as it has no `prototype` of its own.
+		const { bound } = {
+			bound(...rest) {
+				const args = hasArguments ? joined(first, rest) : rest;
+				if (new.target === undefined) {
+					return runtime.callArray(target, receiver, args);
+				}
+				return runtime.constructArray(
+					target,
+					new.target === bound ? target : new.target,
+					args
+				);
+			}
 		};
-		let bound;
-		if (runtime.isConstructor(target)) {
-			bound = function (...rest) {
-				return new.target === undefined
-					? runtime.callArray(target, receiver, joined(rest))
-					: runtime.constructArray(
-							target,
-							new.target === bound ? target : new.target,
-							joined(rest)
-						);
-			};
-			runtime.setObjectFlags(bound, runtime.objectFlags(bound) | 256);
-			runtime.removePrototype(bound);
-		} else {
-			bound = (...rest) => runtime.callArray(target, receiver, joined(rest));
-		}
+		runtime.setObjectFlags(
+			bound,
+			runtime.objectFlags(bound) |
+				IS_BOUND |
+				MAKES_THIS |
+				(runtime.isConstructor(target) ? IS_CONSTRUCTOR : 0)
+		);
+		runtime.setExtra(bound, target);
 		runtime.setPrototype(bound, runtime.getPrototype(target));
 		let length = 0;
 		if (runtime.getOwn(target, runtime.toKey("length"))) {
@@ -92,13 +183,27 @@ defineMethods(prototype, {
 		);
 		return bound;
 	},
+	call(receiver, ...args) {
+		if (typeof this !== "function") {
+			throw new TypeError(
+				`Function.prototype.call was called on ${showPlain(this)}, which is ${showType(this)} and not a function`
+			);
+		}
+		return runtime.callArray(this, receiver, args);
+	},
 	toString() {
 		if (typeof this !== "function") {
 			throw new TypeError(
 				"Function.prototype.toString requires that 'this' be a Function"
 			);
 		}
-		return `function ${this.name}() { [native code] }`;
+		const name =
+			runtime.classOf(this) === CLASS_FUNCTION &&
+			runtime.getOwn(this, runtime.toKey("name")) &&
+			(runtime.foundFlags() & 8) === 0
+				? writtenName(runtime.foundValue())
+				: "";
+		return `function ${name}() { [native code] }`;
 	}
 });
 defineValue(
@@ -111,7 +216,17 @@ defineValue(
 	}[runtime.SYMBOL_HAS_INSTANCE()],
 	0
 );
-defineValue(prototype, "length", 0, CONFIGURABLE);
-defineValue(prototype, "name", "", CONFIGURABLE);
+
+// A program compiled ahead has nothing that could compile a source.
+defineConstructor(
+	"Function",
+	1,
+	() => {
+		throw new EvalError(
+			"Code generation from strings disallowed for this context"
+		);
+	},
+	prototype
+);
 
 module.exports = { listOf };

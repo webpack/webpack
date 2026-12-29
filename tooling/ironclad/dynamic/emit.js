@@ -749,6 +749,7 @@ class FunctionEmitter {
 			case "number":
 				return "number";
 			case "int":
+			case "sharedAddress":
 				return "int";
 			case "boolean":
 			case "truth":
@@ -794,6 +795,7 @@ class FunctionEmitter {
 			case "drop":
 			case "setLocal":
 			case "setScoped":
+			case "setShared":
 			case "newScope":
 			case "block":
 			case "loop":
@@ -1235,6 +1237,36 @@ class FunctionEmitter {
 					)
 				);
 			}
+			case "shared":
+				return value(
+					module.i64.load(
+						program.stringBytes + index * 8,
+						8,
+						module.global.get(program.base, binaryen.i32)
+					)
+				);
+			case "setShared": {
+				const held = this.addLocal(binaryen.i64);
+				return none(
+					module.block(null, [
+						module.local.set(held, this.as(items[0], "value")),
+						module.i64.store(
+							program.stringBytes + index * 8,
+							8,
+							module.global.get(program.base, binaryen.i32),
+							this.get(held)
+						)
+					])
+				);
+			}
+			case "sharedAddress":
+				return {
+					expression: module.i32.add(
+						module.global.get(program.base, binaryen.i32),
+						this.int(program.stringBytes + index * 8)
+					),
+					kind: "int"
+				};
 			case "noScope":
 				return { expression: this.int(0), kind: "scope" };
 			case "scope":
@@ -1887,7 +1919,7 @@ class FunctionEmitter {
 			case "%":
 				return this.call("remainder", [left, right]).expression;
 			case "**":
-				return this.call("power", [left, right]).expression;
+				return this.call("pow", [left, right]).expression;
 		}
 		const first = this.toInt32(left);
 		const second = this.toInt32(right);
@@ -2074,6 +2106,29 @@ class FunctionEmitter {
 		if (name === "construct") return this.writeConstruct(items);
 		if (name === "hole") {
 			return { expression: this.program.word(HOLE), kind: "value" };
+		}
+		// The arguments of the function that calls, without an array of them.
+		if (name === "argumentCount") {
+			return {
+				expression: this.module.local.get(COUNT, this.binaryen.i32),
+				kind: "int"
+			};
+		}
+		if (name === "argumentsFrom") {
+			return {
+				expression: this.module.i32.add(
+					this.module.local.get(ARGS, this.binaryen.i32),
+					this.module.i32.shl(this.as(items[0], "int"), this.int(3))
+				),
+				kind: "int"
+			};
+		}
+		if (name === "argumentList") {
+			return this.call("restArray", [
+				this.module.local.get(COUNT, this.binaryen.i32),
+				this.module.local.get(ARGS, this.binaryen.i32),
+				this.as(items[0], "int")
+			]);
 		}
 		const place = INTRINSICS[name];
 		if (place !== undefined) {

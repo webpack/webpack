@@ -23,10 +23,42 @@ const {
 	trap
 } = require("../memory");
 const {
+	appendElements,
+	countOf,
+	defineElement,
+	elementAt,
+	fillHoles,
+	findForward,
+	hasPlainSpecies,
+	joinElements,
+	lengthOfObject,
+	newArrayOf,
+	popElement,
+	pushAll,
+	replaceElements,
+	reverseElements,
+	sameValueZero,
+	shiftElement,
+	sliceElements,
+	sortValues
+} = require("./arrays");
+const {
+	bigIntArithmetic,
+	bigIntOfNumber,
+	bigIntOfText,
+	bigIntText,
+	bigIntUnary,
+	compareBigInt,
+	isBigIntTrue,
+	numberOfBigInt,
+	wrapBigInt
+} = require("./bigints");
+const {
 	TAG_INTERNAL,
 	addCaches,
 	addRoots,
 	collect,
+	collectionsRun,
 	copyScope,
 	fromInt,
 	fromNumber,
@@ -51,6 +83,53 @@ const {
 	undefinedValue
 } = require("./cells");
 const {
+	clearHeld,
+	countHeld,
+	cursorKey,
+	cursorValue,
+	deleteHeld,
+	getHeld,
+	hasHeld,
+	moveCursor,
+	newCollection,
+	newCursor,
+	setHeld
+} = require("./collections");
+const {
+	acos,
+	acosh,
+	asin,
+	asinh,
+	atan2,
+	atan,
+	atanh,
+	cbrt,
+	ceil,
+	clz32,
+	cos,
+	cosh,
+	exp,
+	expm1,
+	f16round,
+	floor,
+	fround,
+	imul,
+	lastPlaceOf,
+	log10,
+	log1p,
+	log2,
+	log,
+	pow,
+	round,
+	scaleBy,
+	sin,
+	sinh,
+	sqrt,
+	tan,
+	tanh,
+	trunc
+} = require("./math");
+const {
 	CLASS_ARRAY,
 	addPrivate,
 	call,
@@ -59,12 +138,14 @@ const {
 	classOf,
 	classPrototype,
 	construct,
+	copyCode,
 	createFrom,
 	dataOf,
 	define,
 	defineCached,
 	defineData,
 	deleteProperty,
+	elementPlace,
 	extraOf,
 	fail,
 	failStack,
@@ -83,24 +164,32 @@ const {
 	has,
 	hasPrivate,
 	intrinsic,
+	isArray,
 	isCallable,
 	isConstructor,
 	isExtensible,
+	isFast,
 	keyValue,
 	linkClass,
+	mapArgument,
+	moveElements,
 	newAccessor,
 	newArray,
 	newFunction,
 	newObject,
 	newPlain,
 	newPrivate,
+	newProxy,
 	objectFlags,
 	ownKeys,
 	preventExtensions,
 	protect,
+	proxyHandler,
+	proxyTarget,
 	push,
 	remove,
 	removeOwn,
+	revokeProxy,
 	sameValue,
 	set,
 	setCached,
@@ -114,6 +203,7 @@ const {
 	setPrivate,
 	setPrototype,
 	setterOf,
+	shapeCoroutines,
 	startKeys,
 	startObjects,
 	toKey,
@@ -131,7 +221,6 @@ const {
 	join,
 	looseEquals,
 	ordinaryHasInstance,
-	power,
 	remainder,
 	setValue,
 	strictEquals,
@@ -147,6 +236,29 @@ const {
 	typeOf,
 	unary
 } = require("./operators");
+const {
+	compareText,
+	findLastText,
+	findLoneSurrogate,
+	findText,
+	fixedText,
+	isTextAt,
+	isTextBefore,
+	parseDecimalText,
+	parseIntegerText,
+	pointAt,
+	precisionText,
+	radixText,
+	repeatText,
+	sliceText,
+	splitText,
+	textOfPoint,
+	textOfUnits,
+	trimText,
+	unitAt,
+	unitTextAt
+} = require("./texts");
+const { lowerText, normalizeText, upperText } = require("./unicode");
 
 // Places in the table of intrinsics: see `intrinsics.js`.
 const ARRAY_PROTOTYPE = 2;
@@ -160,6 +272,19 @@ const SYMBOL_ITERATOR = 98;
 const ARRAY_VALUES = 112;
 const ARRAY_ITERATOR_PROTOTYPE = 113;
 const ARRAY_ITERATOR_NEXT = 114;
+const MAP_ENTRIES = 180;
+const SET_VALUES = 181;
+const MAP_ITERATOR_PROTOTYPE = 182;
+const MAP_ITERATOR_NEXT = 183;
+const SET_ITERATOR_PROTOTYPE = 184;
+const SET_ITERATOR_NEXT = 185;
+const ITERATOR_SELF = 186;
+
+// The classes of `library/maps.js` whose first internal slot is a collection or a cursor.
+const CLASS_MAP = 52;
+const CLASS_SET = 53;
+const CLASS_MAP_ITERATOR = 54;
+const CLASS_SET_ITERATOR = 55;
 
 const FAIL_NOT_ITERABLE = 26;
 const FAIL_NOT_AN_OBJECT = 27;
@@ -200,15 +325,70 @@ function isPlainlyIterable(value) {
 	) {
 		return false;
 	}
-	const values = intrinsic(ARRAY_VALUES);
-	const next = intrinsic(ARRAY_ITERATOR_NEXT);
-	return (
-		isObject(values) &&
-		isObject(next) &&
-		get(value, intrinsic(SYMBOL_ITERATOR)) === values &&
-		getOwn(intrinsic(ARRAY_ITERATOR_PROTOTYPE), intrinsic(WORD_NEXT)) &&
-		foundValue() === next
+	return iteratesWith(
+		value,
+		ARRAY_VALUES,
+		ARRAY_ITERATOR_PROTOTYPE,
+		ARRAY_ITERATOR_NEXT
 	);
+}
+
+/**
+ * @param {i64} value an object
+ * @param {i32} method the place of the function that is its `@@iterator`
+ * @param {i32} prototype the place of the prototype of what that returns
+ * @param {i32} next the place of the prototype's own `next`
+ * @returns {boolean} whether the program changed none of them
+ */
+function iteratesWith(value, method, prototype, next) {
+	const expected = intrinsic(next);
+	return (
+		isObject(expected) &&
+		isObject(intrinsic(method)) &&
+		get(value, intrinsic(SYMBOL_ITERATOR)) === intrinsic(method) &&
+		getOwn(intrinsic(prototype), intrinsic(WORD_NEXT)) &&
+		foundValue() === expected &&
+		!has(intrinsic(prototype), intrinsic(WORD_RETURN))
+	);
+}
+
+/**
+ * How to go through a `Map`, a `Set` or an iterator of one without its `next`.
+ * @param {i64} value what is iterated
+ * @returns {i64} what it gives, as `library/maps.js` numbers it, `undefined` when the program would see a difference
+ */
+function heldKind(value) {
+	const kind = classOf(value);
+	if (kind < CLASS_MAP || kind > CLASS_SET_ITERATOR) return undefinedValue();
+	const isSet = kind === CLASS_SET || kind === CLASS_SET_ITERATOR;
+	const isIterator = kind >= CLASS_MAP_ITERATOR;
+	const prototype = isSet ? SET_ITERATOR_PROTOTYPE : MAP_ITERATOR_PROTOTYPE;
+	const next = isSet ? SET_ITERATOR_NEXT : MAP_ITERATOR_NEXT;
+	const method = isIterator ? ITERATOR_SELF : isSet ? SET_VALUES : MAP_ENTRIES;
+	if (
+		!iteratesWith(value, method, prototype, next) ||
+		(isIterator &&
+			(getOwn(value, intrinsic(WORD_NEXT)) ||
+				getPrototype(value) !== intrinsic(prototype)))
+	) {
+		return undefinedValue();
+	}
+	return isIterator ? extraOf(value) : fromInt(isSet ? 0 : 2);
+}
+
+/**
+ * @param {i64} cursor a cursor of a collection
+ * @param {i64} kind what it gives: keys (`0`), values (`1`) or both (`2`)
+ * @returns {i64} the next one, the hole for none
+ */
+function stepCursor(cursor, kind) {
+	if (!moveCursor(cursor)) return holeValue();
+	if (numberOf(kind) === 0) return cursorKey(cursor);
+	if (numberOf(kind) === 1) return cursorValue(cursor);
+	const pair = newArray(0, 0);
+	push(pair, cursorKey(cursor));
+	push(pair, cursorValue(cursor));
+	return pair;
 }
 
 /**
@@ -221,6 +401,15 @@ function startIterator(value) {
 		const record = newScope(0, 5, undefinedValue());
 		store64(record + INDEX, fromInt(0));
 		store64(record + ITEMS, value);
+		return pack(TAG_INTERNAL, record);
+	}
+	const kind = heldKind(value);
+	if (kind !== undefinedValue()) {
+		const held = dataOf(value);
+		const cursor = classOf(value) < CLASS_MAP_ITERATOR ? newCursor(held) : held;
+		const record = newScope(0, 5, undefinedValue());
+		store64(record + INDEX, kind);
+		store64(record + ITEMS, cursor);
 		return pack(TAG_INTERNAL, record);
 	}
 	const method = isNullish(value)
@@ -267,19 +456,46 @@ function stepIterator(iterator) {
 	const record = low32(iterator);
 	if (load64(record + ENDED) !== undefinedValue()) return holeValue();
 	const items = load64(record + ITEMS);
+	if (tagOf(items) === TAG_INTERNAL) {
+		const item = stepCursor(items, load64(record + INDEX));
+		if (item === holeValue()) store64(record + ENDED, fromInt(1));
+		return item;
+	}
 	if (isObject(items)) {
 		const index = numberOf(load64(record + INDEX));
 		if (index < numberOf(dataOf(items))) {
 			store64(record + INDEX, fromNumber(index + 1));
-			return get(items, fromNumber(index));
+			const place = elementPlace(items, fromNumber(index));
+			return place === 0 ? get(items, fromNumber(index)) : load64(place);
 		}
 		store64(record + ENDED, fromInt(1));
 		return holeValue();
 	}
+	const result = nextResult(iterator);
+	if (!isObject(result)) return result;
+	const top = protect(iterator);
+	const value = get(result, intrinsic(WORD_VALUE));
+	unprotect(top);
+	store64(record + ENDED, undefinedValue());
+	return value;
+}
+
+/**
+ * Asks an iterator for its next result, and marks it as ended for as long as
+ * its value was not read: `value` throwing does not close it either.
+ * @param {i64} iterator an iterator's record
+ * @returns {i64} the result, the hole when it says it is done
+ */
+function nextResult(iterator) {
+	const record = low32(iterator);
 	store64(record + ENDED, fromInt(1));
+	const method = load64(record + METHOD);
+	if (!isCallable(method)) {
+		fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+	}
 	const top = protect(iterator);
 	const result = callWith(
-		load64(record + METHOD),
+		method,
 		load64(record + ITERATOR),
 		0,
 		undefinedValue(),
@@ -289,13 +505,22 @@ function stepIterator(iterator) {
 	);
 	if (!isObject(result)) fail(FAIL_NOT_AN_OBJECT, result, undefinedValue());
 	protect(result);
-	let value = holeValue();
-	if (!toBoolean(get(result, intrinsic(WORD_DONE)))) {
-		value = get(result, intrinsic(WORD_VALUE));
-		store64(record + ENDED, undefinedValue());
-	}
+	const isDone = toBoolean(get(result, intrinsic(WORD_DONE)));
 	unprotect(top);
-	return value;
+	return isDone ? holeValue() : result;
+}
+
+/**
+ * `IteratorStep`, whose value nothing reads.
+ * @param {i64} iterator an iterator's record, no plain array's
+ * @returns {boolean} whether it had one more
+ */
+function skipItem(iterator) {
+	const record = low32(iterator);
+	if (load64(record + ENDED) !== undefinedValue()) return false;
+	if (!isObject(nextResult(iterator))) return false;
+	store64(record + ENDED, undefinedValue());
+	return true;
 }
 
 /**
@@ -308,7 +533,7 @@ function closeIterator(iterator, checked) {
 	const record = low32(iterator);
 	if (
 		load64(record + ENDED) !== undefinedValue() ||
-		isObject(load64(record + ITEMS))
+		load64(record + ITEMS) !== undefinedValue()
 	) {
 		return;
 	}
@@ -316,6 +541,9 @@ function closeIterator(iterator, checked) {
 	const target = load64(record + ITERATOR);
 	const method = get(target, intrinsic(WORD_RETURN));
 	if (isNullish(method)) return;
+	if (!isCallable(method)) {
+		fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+	}
 	const result = callWith(
 		method,
 		target,
@@ -337,6 +565,12 @@ function closeIterator(iterator, checked) {
  * @returns {void}
  */
 function spread(array, value) {
+	if (isFast(array) && isFast(value) && isPlainlyIterable(value)) {
+		const from = countOf(array);
+		appendElements(array, value);
+		fillHoles(array, from);
+		return;
+	}
 	const top = protect(array);
 	protect(value);
 	const iterator = startIterator(value);
@@ -678,7 +912,9 @@ function defineField(value, key, held) {
  * @returns {boolean} whether it still has it
  */
 function isStillIn(name, value) {
-	return has(toObject(value), toKey(name));
+	const object = toObject(value);
+	// A proxy was asked for it as it was listed.
+	return (objectFlags(object) & 16) !== 0 || has(object, toKey(name));
 }
 
 /**
@@ -772,6 +1008,14 @@ function isHole(value) {
 }
 
 /**
+ * @param {i32} address where a variable modules share is
+ * @returns {i64} its value, the hole before it is initialized
+ */
+function sharedAt(address) {
+	return load64(address);
+}
+
+/**
  * @param {i64} state a coroutine
  * @returns {i64} the function it runs
  */
@@ -789,46 +1033,86 @@ function removePrototype(value) {
 }
 
 module.exports = {
+	acos,
+	acosh,
 	add,
 	addCaches,
 	addPrivate,
 	addPrivateAccessor,
 	addRoots,
+	appendElements,
 	arithmetic,
+	asin,
+	asinh,
+	atan2,
+	atan,
+	atanh,
+	bigIntArithmetic,
+	bigIntOfNumber,
+	bigIntOfText,
+	bigIntText,
+	bigIntUnary,
 	call,
 	callArray,
 	callHook,
 	calleeOf,
+	cbrt,
+	ceil,
 	checkReady,
 	checkThis,
 	classOf,
 	classPrototype,
+	clearHeld,
 	closeIterator,
+	clz32,
 	collect,
+	collectionsRun,
 	compare,
+	compareBigInt,
+	compareText,
 	construct,
 	constructArray,
+	copyCode,
 	copyProperties,
+	cos,
+	cosh,
+	countHeld,
 	createFrom,
+	cursorKey,
+	cursorValue,
 	dataOf,
 	define,
 	defineCached,
 	defineData,
+	defineElement,
 	defineField,
+	deleteHeld,
 	deleteProperty,
 	deleteValue,
+	elementAt,
+	exp,
+	expm1,
 	extraOf,
+	f16round,
 	fail,
 	failCall,
 	failStack,
+	findForward,
+	findLastText,
+	findLoneSurrogate,
+	findText,
+	fixedText,
+	floor,
 	foundFlags,
 	foundValue,
 	freeBlock,
 	fromText,
+	fround,
 	get,
 	getCached,
 	getFrom,
 	getGlobal,
+	getHeld,
 	getLength,
 	getOwn,
 	getPrivate,
@@ -836,60 +1120,103 @@ module.exports = {
 	getValue,
 	getterOf,
 	has,
+	hasHeld,
+	hasPlainSpecies,
 	hasPrivate,
+	imul,
 	instanceOf,
 	intrinsic,
+	isArray,
 	isBigInt,
+	isBigIntTrue,
 	isCallable,
 	isConstructor,
 	isExtensible,
+	isFast,
 	isHole,
 	isIn,
 	isInternal,
 	isNullish,
 	isObject,
+	isPlainlyIterable,
 	isPrivateIn,
 	isStillIn,
 	isSymbol,
+	isTextAt,
+	isTextBefore,
 	iteratorMethod,
 	iteratorOf,
 	iteratorTarget,
 	join,
+	joinElements,
 	keyFor,
 	keyValue,
+	lastPlaceOf,
+	lengthOfObject,
 	linkClass,
 	liveCells,
+	log10,
+	log1p,
+	log2,
+	log,
 	looseEquals,
+	lowerText,
 	makeLiterals,
+	mapArgument,
+	moveCursor,
+	moveElements,
 	newAccessor,
 	newArray,
+	newArrayOf,
 	newBlock,
+	newCollection,
 	newCoroutine,
+	newCursor,
 	newFunction,
 	newObject,
 	newPlain,
 	newPrivate,
+	newProxy,
 	newScope,
 	newStatics,
 	newSymbol,
 	nextScope,
+	normalizeText,
+	numberOfBigInt,
 	objectFlags,
 	orUndefined,
 	ordinaryHasInstance,
 	ownKeys,
-	power,
+	parseDecimalText,
+	parseIntegerText,
+	pointAt,
+	popElement,
+	pow,
+	precisionText,
 	preventExtensions,
 	protect,
+	proxyHandler,
+	proxyTarget,
 	push,
+	pushAll,
 	pushHole,
+	radixText,
 	remainder,
 	remove,
+	removeOwn,
 	removePrototype,
+	repeatText,
+	replaceElements,
 	restArray,
 	restOf,
 	resume,
 	returnOf,
+	reverseElements,
+	revokeProxy,
+	round,
 	sameValue,
+	sameValueZero,
+	scaleBy,
 	set,
 	setCached,
 	setClass,
@@ -897,6 +1224,7 @@ module.exports = {
 	setExtra,
 	setFound,
 	setFrom,
+	setHeld,
 	setIntrinsic,
 	setLiteralPrototype,
 	setObjectFlags,
@@ -905,8 +1233,19 @@ module.exports = {
 	setSuper,
 	setValue,
 	setterOf,
+	shapeCoroutines,
+	sharedAt,
+	shiftElement,
+	sin,
+	sinh,
+	skipItem,
+	sliceElements,
+	sliceText,
 	sloppyThis,
+	sortValues,
+	splitText,
 	spread,
+	sqrt,
 	start,
 	startIterator,
 	startKeys,
@@ -917,7 +1256,11 @@ module.exports = {
 	strictEquals,
 	superOf,
 	symbolDescription,
+	tan,
+	tanh,
 	textOf,
+	textOfPoint,
+	textOfUnits,
 	toBoolean,
 	toInt32,
 	toInteger,
@@ -928,7 +1271,13 @@ module.exports = {
 	toPrimitive,
 	toPropertyKey,
 	toText,
+	trimText,
+	trunc,
 	typeOf,
 	unary,
-	unprotect
+	unitAt,
+	unitTextAt,
+	unprotect,
+	upperText,
+	wrapBigInt
 };

@@ -426,7 +426,17 @@ export default defineConfig([
 		rules: {
 			"no-self-compare": "off",
 			"unicorn/no-subtraction-comparison": "off",
-			"unicorn/no-double-comparison": "off"
+			"unicorn/no-double-comparison": "off",
+			"unicorn/prefer-minimal-ternary": "off"
+		}
+	},
+	{
+		// Constants written in full, and operations that raise a flag or give a
+		// NaN, as the algorithms they come from write them.
+		files: ["tooling/ironclad/dynamic/math.js"],
+		rules: {
+			"no-loss-of-precision": "off",
+			"unicorn/no-constant-zero-expression": "off"
 		}
 	},
 	{
@@ -440,6 +450,8 @@ export default defineConfig([
 		},
 		rules: {
 			"new-cap": "off",
+			// Its fix calls `Boolean`, which a program may have replaced.
+			"no-implicit-coercion": "off",
 			"no-self-compare": "off",
 			"no-throw-literal": "off",
 			"func-names": "off",
@@ -448,7 +460,11 @@ export default defineConfig([
 			"jsdoc/no-restricted-syntax": "off",
 			"unicorn/no-this-outside-of-class": "off",
 			"unicorn/require-array-join-separator": "off",
-			"unicorn/no-array-push-push": "off"
+			"unicorn/no-array-push-push": "off",
+			"unicorn/no-constant-zero-expression": "off",
+			"unicorn/no-subtraction-comparison": "off",
+			"unicorn/no-thenable": "off",
+			"unicorn/prefer-minimal-ternary": "off"
 		}
 	},
 	{

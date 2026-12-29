@@ -24,7 +24,7 @@ const { INTRINSICS } = require("./intrinsics");
 
 /**
  * @typedef {object} DynamicInstance
- * @property {unknown} exports what its first file exports
+ * @property {unknown} exports what its first file exports, a promise of it when that is a module still waiting
  * @property {() => number} liveCells how many values its collector keeps, after a collection
  * @property {() => number} liveBlocks how many blocks its heap holds
  */
@@ -33,12 +33,17 @@ const SHIFT = BigInt(48);
 const UNDEFINED = BigInt("0x7ff4000000000001");
 const NULL = BigInt("0x7ff4000000000002");
 const FALSE = BigInt("0x7ff3000000000000");
+const BIGINT_TAG = 0x7ff2;
 const STRING_TAG = 0x7ff6;
 const OBJECT_TAG = 0x7ff7;
 const SYMBOL_TAG = 0x7ff5;
 const CLASS_ARRAY = 1;
 const CLASS_FUNCTION = 2;
 const CLASS_ERROR = 3;
+const CLASS_PROMISE = 70;
+// How a promise settled, which its second slot says.
+const FULFILLED = 1;
+const REJECTED = 2;
 const PLAIN = 7;
 
 /** @type {Record<string, ErrorConstructor>} */
@@ -84,6 +89,9 @@ const instantiate = (
 	let memory;
 	/** @type {WebAssembly.Tag} */
 	let tag;
+	// The program's promises it was given, by what settles their copies.
+	/** @type {{ value: bigint, resolve: (value: unknown) => void, reject: (reason: unknown) => void }[]} */
+	const waiting = [];
 
 	/**
 	 * @param {bigint} value a string's value
@@ -142,6 +150,7 @@ const instantiate = (
 		if (bits === NULL) return null;
 		if (bits >> SHIFT === FALSE >> SHIFT) return bits !== FALSE;
 		if (kind === STRING_TAG) return readString(bits);
+		if (kind === BIGINT_TAG) return BigInt(readString(run.toText(bits)));
 		if (kind === SYMBOL_TAG) return Symbol("symbol");
 		if (kind !== OBJECT_TAG) return undefined;
 		const known = seen.get(bits);
@@ -164,6 +173,15 @@ const instantiate = (
 			seen.set(bits, error);
 			return error;
 		}
+		if (type === CLASS_PROMISE) {
+			/** @type {Promise<unknown>} */
+			const promise = new Promise((resolve, reject) => {
+				waiting.push({ value: bits, resolve, reject });
+			});
+			run.watch(bits);
+			seen.set(bits, promise);
+			return promise;
+		}
 		/** @type {Record<string, unknown> | unknown[]} */
 		const copy = type === CLASS_ARRAY ? [] : {};
 		seen.set(bits, copy);
@@ -182,7 +200,7 @@ const instantiate = (
 	};
 
 	/**
-	 * @param {unknown} value a value of Node.js: a primitive, an array or a plain object
+	 * @param {unknown} value a value of Node.js: a primitive but a symbol, an array or a plain object
 	 * @returns {bigint} it as the program's
 	 */
 	const write = (value) => {
@@ -196,6 +214,9 @@ const instantiate = (
 		if (value === null) return NULL;
 		if (typeof value === "boolean") return FALSE + BigInt(value ? 1 : 0);
 		if (typeof value === "string") return writeString(value);
+		if (typeof value === "bigint") {
+			return run.bigIntOfText(writeString(String(value)));
+		}
 		if (Array.isArray(value)) {
 			const array = run.newArray(0, 0);
 			for (const item of value) run.push(array, write(item));
@@ -212,6 +233,40 @@ const instantiate = (
 	};
 
 	/**
+	 * Settles the promises given out that the program's own have settled.
+	 * @returns {void}
+	 */
+	const settle = () => {
+		for (let i = 0; i < waiting.length; i++) {
+			const { value, resolve, reject } = waiting[i];
+			const status = read(run.extraOf(value));
+			if (status !== FULFILLED && status !== REJECTED) continue;
+			waiting.splice(i--, 1);
+			(status === FULFILLED ? resolve : reject)(read(run.dataOf(value)));
+			run.watch(value);
+		}
+	};
+
+	/** @type {NodeJS.Timeout | undefined} */
+	let timer;
+
+	/**
+	 * Has the program's next timer run when it is due.
+	 * @param {bigint} isDue `true` as a value of the program to run those due now first
+	 * @returns {void}
+	 */
+	const schedule = (isDue) => {
+		const wait = /** @type {number} */ (
+			read(/** @type {bigint} */ (guarded(() => run.runTimers(isDue))))
+		);
+		settle();
+		clearTimeout(timer);
+		if (wait !== -1) {
+			timer = setTimeout(schedule, wait, FALSE + BigInt(1));
+		}
+	};
+
+	/**
 	 * @param {bigint} callee a function of the program
 	 * @param {unknown[]} args its arguments
 	 * @returns {unknown} what it returned
@@ -219,9 +274,12 @@ const instantiate = (
 	const callValue = (callee, args) => {
 		const top = run.protect(callee);
 		try {
-			const result = read(run.callArray(callee, UNDEFINED, write(args)));
+			const result = run.callArray(callee, UNDEFINED, write(args));
+			run.protect(result);
 			run.runJobs(UNDEFINED);
-			return result;
+			const copied = read(result);
+			schedule(FALSE);
+			return copied;
 		} finally {
 			run.unprotect(top);
 		}
@@ -276,8 +334,11 @@ const instantiate = (
 				);
 	guarded(() => startProgram());
 	guarded(() => run.runJobs(UNDEFINED));
+	schedule(FALSE);
+	const copied = read(run.intrinsic(INTRINSICS.PROGRAM_EXPORTS));
+	settle();
 	return {
-		exports: read(run.intrinsic(INTRINSICS.PROGRAM_EXPORTS)),
+		exports: copied,
 		liveCells: () => {
 			run.collect();
 			return run.liveCells();

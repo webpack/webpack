@@ -98,6 +98,85 @@ const harnessUnit = (name) => {
 };
 
 /**
+ * @param {string} file a file's absolute path
+ * @param {string} type the `type` attribute it is imported with, `""` for none
+ * @returns {string} its source as a module, one that does not parse when the file is not of that type
+ */
+const readModule = (file, type) => {
+	const text = fs.readFileSync(file, "utf8");
+	if (type === "") return text;
+
+	const { moduleOfText } = require("./modules");
+
+	try {
+		return moduleOfText(text, type);
+	} catch (_error) {
+		return ")";
+	}
+};
+
+/**
+ * Finds the modules a test may import: the files it names, and every fixture
+ * beside it when it has an `import()`, whose argument may be computed.
+ * @param {Unit} main the test's own file
+ * @param {string} file its absolute path
+ * @param {number} first its place among the program's files
+ * @returns {Unit[]} it and those modules, each knowing what it may import
+ */
+const withModules = (main, file, first) => {
+	const { importKey } = require("./modules");
+
+	/** @type {{ unit: Unit, file: string, source: string }[]} */
+	const found = [{ unit: main, file, source: main.code }];
+	/** @type {Map<string, number>} */
+	const places = new Map(
+		main.goal === "module" ? [[importKey(file, ""), first]] : []
+	);
+	for (const { unit, file: from, source } of found) {
+		if (!/\bimport\b|\bfrom\b/.test(source)) continue;
+		const directory = path.dirname(from);
+		const names = [...source.matchAll(/(["'])(\.\.?\/[^"'\n]+)\1/g)].map(
+			([, , name]) => name
+		);
+		if (/\bimport\s*[.(]/.test(source)) {
+			for (const name of fs.readdirSync(directory)) {
+				if (name.includes("_FIXTURE")) names.push(`./${name}`);
+			}
+		}
+		const types = ["", "json", "text"].filter(
+			(type) => type === "" || new RegExp(`["']${type}["']`).test(source)
+		);
+		unit.imports = new Map();
+		for (const name of new Set(names)) {
+			const target = path.join(directory, name);
+			if (!fs.existsSync(target) || !fs.statSync(target).isFile()) continue;
+			for (const type of types) {
+				if (type === "" && !target.endsWith(".js")) continue;
+				const key = importKey(target, type);
+				let place = places.get(key);
+				if (place === undefined) {
+					const code = readModule(target, type);
+					place = first + found.length;
+					places.set(key, place);
+					found.push({
+						unit: {
+							code,
+							file: path.relative(TESTS, target),
+							goal: "module",
+							isImported: true
+						},
+						file: target,
+						source: type === "" ? code : ""
+					});
+				}
+				unit.imports.set(importKey(name, type), place);
+			}
+		}
+	}
+	return found.map(({ unit }) => unit);
+};
+
+/**
  * @param {Test} test a test
  * @param {string} file its path
  * @param {boolean} isStrict whether it runs as strict code
@@ -125,11 +204,15 @@ const runOnce = async (test, file, isStrict) => {
 		const compiled = await compileDynamic(
 			[
 				...units,
-				{
-					code: isStrict ? `"use strict";\n${test.code}` : test.code,
-					file,
-					goal: isModule ? "module" : "script"
-				}
+				...withModules(
+					{
+						code: isStrict ? `"use strict";\n${test.code}` : test.code,
+						file,
+						goal: isModule ? "module" : "script"
+					},
+					path.join(TESTS, file),
+					units.length
+				)
 			],
 			{ optimize: false, isSplit: true }
 		);
@@ -139,11 +222,21 @@ const runOnce = async (test, file, isStrict) => {
 			isStressed: process.env.STRESS === "1"
 		});
 	} catch (err) {
+		// The suite's own error is an object of the program, copied by the host.
 		const { name, message } =
-			err instanceof Error ? err : new Error(String(err));
+			err instanceof Error
+				? err
+				: {
+						name: "Test262Error",
+						message: String(
+							/** @type {{ message?: unknown }} */ (new Object(err)).message
+						)
+					};
 		const isRefused = message.endsWith(" is not supported in dynamic mode yet");
 		if (negative !== null && !isRefused) {
-			const isParse = negative.phase === "parse";
+			// What does not link is refused as the program is compiled, too.
+			const isParse =
+				negative.phase === "parse" || negative.phase === "resolution";
 			if (isParse === (phase === "parse") && name === negative.type) return "";
 			// Webpack's parser throws its own class of syntax error.
 			if (isParse && phase === "parse" && negative.type === "SyntaxError") {

@@ -13,7 +13,6 @@
 const fs = require("fs");
 const { createRequire } = require("module");
 const syntax = require("../../../lib/javascript/syntax");
-const { fieldOf } = require("./scopes");
 
 const { Field, NodeType } = syntax.parser;
 
@@ -39,8 +38,8 @@ const requestsOf = (code) => {
 	new syntax.SourceProcessor()
 		.use({
 			[NodeType.CallExpression]: (site) => {
-				const callee = fieldOf(site, Field.callee, site.node);
-				const request = fieldOf(site, Field.arguments, site.node);
+				const callee = site.field(0, Field.callee, site.node);
+				const request = site.field(0, Field.arguments, site.node);
 				if (
 					site.type(callee) === NodeType.Identifier &&
 					site.name(callee) === "require" &&

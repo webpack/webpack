@@ -27,7 +27,15 @@ describeCompiled("ironclad's dynamic mode", () => {
 				compareDynamic
 			} = require("../../../tooling/ironclad/dynamic/compare");
 
-			expect(await compareDynamic(path.join(FIXTURES, name))).toEqual([]);
+			// Beside the library's module and not optimized, which compiles far
+			// faster; one program is compiled as it would ship.
+			const isShipped = name === "language.js";
+			expect(
+				await compareDynamic(path.join(FIXTURES, name), {
+					optimize: isShipped,
+					isSplit: !isShipped
+				})
+			).toEqual([]);
 		}, 60000);
 	}
 
