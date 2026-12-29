@@ -2405,6 +2405,12 @@ declare class ChunkGraph {
 	isEntryModuleInChunk(module: Module, chunk: Chunk): boolean;
 
 	/**
+	 * Checks whether another chunk of the same runtime runs the module as an entry
+	 * too, so both have to find it in the module registry.
+	 */
+	isEntryModuleInOtherChunk(module: Module, chunk: Chunk): boolean;
+
+	/**
 	 * Connects chunk and entry module.
 	 */
 	connectChunkAndEntryModule(
