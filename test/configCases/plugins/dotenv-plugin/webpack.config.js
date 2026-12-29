@@ -71,5 +71,18 @@ module.exports = [
 		mode: "development",
 		entry: "./basic.js",
 		plugins: [new DotenvPlugin({ prefix: ["WEBPACK_"] })]
+	},
+	// Test 9: Unset mode - defaults to production, so `.env.production` loads
+	{
+		name: "unset-mode",
+		entry: "./mode-specific.js",
+		dotenv: true,
+		plugins: [
+			(compiler) => {
+				// the test harness sets a mode, defaults are applied after plugins
+				compiler.options.mode = undefined;
+			}
+		],
+		ignoreWarnings: [/The 'mode' option has not been set/]
 	}
 ];

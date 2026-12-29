@@ -41997,10 +41997,10 @@ declare interface WebpackOptionsNormalized {
 type WebpackOptionsNormalizedWithDefaults = WebpackOptionsNormalized & {
 	context: string;
 } & { infrastructureLogging: InfrastructureLoggingNormalizedWithDefaults } & {
-	target: NonNullable<undefined | string | false | string[]>;
-} & { output: OutputNormalizedWithDefaults } & {
-	optimization: OptimizationNormalizedWithDefaults;
-} & {
+	mode: NonNullable<undefined | "development" | "none" | "production">;
+} & { target: NonNullable<undefined | string | false | string[]> } & {
+	output: OutputNormalizedWithDefaults;
+} & { optimization: OptimizationNormalizedWithDefaults } & {
 	devtool: NonNullable<
 		| undefined
 		| string

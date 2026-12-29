@@ -1262,7 +1262,7 @@ describe("snapshots", () => {
 
 		@@ ... @@
 		-   "mode": "none",
-		+   "mode": undefined,
+		+   "mode": "production",
 		@@ ... @@
 		-     "avoidEntryIife": false,
 		-     "checkWasmTypes": false,
