@@ -534,15 +534,30 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   files of `node_modules` take 157 ms against 195, and 6,000 take 568 against
   537, loading the module aside, some 50 ms.
 - **Starting a parser:** it loaded the compiler too, some 50 ms. `instantiate.js`
-  loads none of it: 21 to 27 ms, the library it shares with Node.js included,
-  which takes 9 there. With that counted, files of `node_modules` parsed once each:
+  loads none of it. The top-level code then built the tables in one function
+  engines compiled at each start. The compiler runs it once now and keeps the
+  memory and globals it leaves, before optimizing, so an address of a table is
+  a constant. Warm parses took 1 to 3% less.
 
-  | Files | Node.js | Compiled |
-  | ----- | ------- | -------- |
-  | 50    | 54 ms   | 46 ms    |
-  | 300   | 91 ms   | 75 ms    |
-  | 1,500 | 207 ms  | 174 ms   |
-  | 6,000 | 546 ms  | 592 ms   |
+  | Parser     | First start | Before  | Module | Before   |
+  | ---------- | ----------- | ------- | ------ | -------- |
+  | HTML       | 2.1 ms      | 87.6 ms | 788 KB | 1,651 KB |
+  | CSS        | 1.8 ms      | 33.5 ms | 482 KB | 558 KB   |
+  | Markdown   | 1.4 ms      | 12.1 ms | 407 KB | 741 KB   |
+  | JavaScript | 1.7 ms      | 9.1 ms  | 620 KB | 864 KB   |
+
+- **Files parsed once each,** loading counted, from `node_modules` and the test
+  cases. The CSS and HTML ones hold some 150 to 200 bytes, where the 6 µs a call
+  costs decides:
+
+  | Files             | Node.js | Compiled |
+  | ----------------- | ------- | -------- |
+  | JavaScript, 50    | 54 ms   | 35 ms    |
+  | JavaScript, 1,500 | 201 ms  | 169 ms   |
+  | JavaScript, 6,000 | 543 ms  | 576 ms   |
+  | Markdown, 2,306   | 772 ms  | 436 ms   |
+  | HTML, 4,198       | 90 ms   | 110 ms   |
+  | CSS, 6,000        | 67 ms   | 119 ms   |
 
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,

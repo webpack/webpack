@@ -19504,6 +19504,7 @@ const compile = async (
 		if (!module.validate()) {
 			throw new Error(`${file}: ironclad built an invalid module`);
 		}
+		if (starts.length > 0 && hasMemory) keepStarted(module, binaryen);
 		// Every module runs Binaryen's optimizer at -O3; its settings are global: set
 		// for this module, then put back.
 		const optimizeLevel = binaryen.getOptimizeLevel();
@@ -19577,6 +19578,132 @@ const compile = async (
 	} finally {
 		module.dispose();
 	}
+};
+
+// Two runs of bytes this close are one segment: a segment's own header costs as much.
+const SEGMENT_GAP = 16;
+
+/**
+ * @param {Uint8Array} memory a memory
+ * @returns {{ address: number, data: Uint8Array }[]} what of it is not zero
+ */
+const segmentsOf = (memory) => {
+	/** @type {{ address: number, data: Uint8Array }[]} */
+	const segments = [];
+	let start = -1;
+	let end = 0;
+	for (let at = 0; at < memory.length; at++) {
+		if (memory[at] === 0) continue;
+		if (start !== -1 && at - end > SEGMENT_GAP) {
+			segments.push({ address: start, data: memory.slice(start, end) });
+			start = at;
+		} else if (start === -1) {
+			start = at;
+		}
+		end = at + 1;
+	}
+	if (start !== -1) {
+		segments.push({ address: start, data: memory.slice(start, end) });
+	}
+	return segments;
+};
+
+/**
+ * Runs the start function here, once, and keeps the memory and globals it
+ * leaves as the module's own: engines compiled it at each start, 88 ms for the
+ * HTML parser's tables. One that calls the host stays, as the host may differ.
+ * @param {BinaryenModule} module a valid module with a start function
+ * @param {Binaryen} binaryen the Binaryen module
+ * @returns {void}
+ */
+const keepStarted = (module, binaryen) => {
+	const PREFIX = "ironclad.started.";
+	/** @type {{ name: string, type: number }[]} */
+	const globals = [];
+	for (let i = 0; i < module.getNumGlobals(); i++) {
+		const {
+			name,
+			type,
+			mutable,
+			module: from
+		} = binaryen.getGlobalInfo(module.getGlobalByIndex(i));
+		if (mutable && !from) globals.push({ name, type });
+	}
+	// Read through a function: a NaN's payload, which tags a value, crosses as bits.
+	for (const { name, type } of globals) {
+		const isFloat = type === binaryen.f64;
+		const value = module.global.get(name, type);
+		module.addFunction(
+			PREFIX + name,
+			binaryen.none,
+			isFloat ? binaryen.i64 : type,
+			[],
+			isFloat ? module.i64.reinterpret(value) : value
+		);
+		module.addFunctionExport(PREFIX + name, PREFIX + name);
+	}
+	/** @type {WebAssembly.Exports | undefined} */
+	let started;
+	try {
+		const compiled = new WebAssembly.Module(
+			/** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary())
+		);
+		/** @type {WebAssembly.Imports} */
+		const host = {};
+		for (const { module: from, name } of WebAssembly.Module.imports(compiled)) {
+			if (host[from] === undefined) host[from] = {};
+			host[from][name] = () => {
+				throw new Error("the start function calls the host");
+			};
+		}
+		started = new WebAssembly.Instance(compiled, host).exports;
+	} catch (_err) {
+		// It runs where the module starts, as before.
+	}
+	for (const { name, type } of globals) {
+		const read = PREFIX + name;
+		module.removeExport(read);
+		module.removeFunction(read);
+		if (started === undefined) continue;
+		const value = /** @type {() => number | bigint} */ (started[read])();
+		module.removeGlobal(name);
+		module.addGlobal(
+			name,
+			type,
+			true,
+			constantOf(module, binaryen, type, value)
+		);
+	}
+	if (started === undefined) return;
+	const { buffer } = /** @type {WebAssembly.Memory} */ (started.memory);
+	module.removeExport("memory");
+	module.setMemory(
+		buffer.byteLength / 65536,
+		MAXIMUM_PAGES,
+		"memory",
+		segmentsOf(new Uint8Array(buffer)).map(({ address, data }) => ({
+			offset: module.i32.const(address),
+			data,
+			passive: false
+		}))
+	);
+	// Binaryen drops a start function that does nothing.
+	const { name } = binaryen.getFunctionInfo(module.getStart());
+	module.removeFunction(name);
+	module.addFunction(name, binaryen.none, binaryen.none, [], module.nop());
+};
+
+/**
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen the Binaryen module
+ * @param {number} type a global's type
+ * @param {number | bigint} value its value, an `f64`'s as its bits
+ * @returns {ExpressionRef} the constant
+ */
+const constantOf = (module, binaryen, type, value) => {
+	if (type === binaryen.i32) return module.i32.const(Number(value));
+	if (type === binaryen.i64) return module.i64.const(BigInt(value));
+	return module.f64.const_bits(BigInt.asIntN(64, BigInt(value)));
 };
 
 /**

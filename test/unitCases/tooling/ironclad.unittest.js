@@ -924,6 +924,47 @@ describe("ironclad/compile", () => {
 		expect(instantiate(compiled)).toEqual({});
 	});
 
+	it("runs top-level code once, when compiling, unless it calls the host", async () => {
+		const START_SECTION = 8;
+		const FILE = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/start-up.js"
+		);
+		/**
+		 * @param {Uint8Array} binary a WebAssembly module
+		 * @returns {boolean} whether it runs a function when it starts
+		 */
+		const starts = (binary) => {
+			// Past the magic number and version: each section's id and size.
+			for (let at = 8; at < binary.length;) {
+				if (binary[at++] === START_SECTION) return true;
+				let size = 0;
+				let shift = 0;
+				let byte;
+				do {
+					byte = binary[at++];
+					size |= (byte & 127) << shift;
+					shift += 7;
+				} while (byte > 127);
+				at += size;
+			}
+			return false;
+		};
+		const source = fs.readFileSync(FILE, "utf8");
+		const kept = await compile(source, "start-up.js", FILE);
+		expect(starts(kept.binary)).toBe(false);
+		const { at } = instantiate(kept);
+		expect([at(0), at(1), at(2)]).toEqual([7, 8, -1]);
+		const host = await compile(
+			source.replace("= -1;", "= (Math.cos(1) * 1000) | 0;"),
+			"start-up.js",
+			FILE
+		);
+		expect(starts(host.binary)).toBe(true);
+		const { at: atHost } = instantiate(host);
+		expect([atHost(0), atHost(1), atHost(2)]).toEqual([7, 8, 540]);
+	});
+
 	it("refuses a program that breaks a rule of the subset", async () => {
 		await expect(
 			compile(
