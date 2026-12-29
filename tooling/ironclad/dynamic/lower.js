@@ -3244,10 +3244,13 @@ class FunctionLowering {
 		if (raw === "null") return nullCode();
 		if (raw.startsWith("/")) {
 			const end = raw.lastIndexOf("/");
-			return library(
-				"NEW_REGEXP",
-				this.program.string(raw.slice(1, end)),
-				this.program.string(raw.slice(end + 1))
+			const source = this.program.string(raw.slice(1, end));
+			const flags = this.program.string(raw.slice(end + 1));
+			return run(
+				"newRegExp",
+				source,
+				flags,
+				this.once(run("compilePattern", source, flags))
 			);
 		}
 		return this.once(

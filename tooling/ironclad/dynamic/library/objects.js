@@ -20,6 +20,7 @@ const CLASS_BOOLEAN = 4;
 const CLASS_NUMBER = 5;
 const CLASS_STRING = 6;
 const CLASS_ARGUMENTS = 9;
+const CLASS_REGEXP = 60;
 
 // A property's attributes, then which fields a descriptor has.
 const WRITABLE = 1;
@@ -408,6 +409,7 @@ const builtinTag = (object) => {
 	if (kind === CLASS_ERROR) return "Error";
 	if (kind === CLASS_BOOLEAN) return "Boolean";
 	if (kind === CLASS_NUMBER) return "Number";
+	if (kind === CLASS_REGEXP) return "RegExp";
 	return kind === CLASS_STRING ? "String" : "Object";
 };
 

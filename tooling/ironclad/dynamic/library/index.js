@@ -19,6 +19,7 @@ require("./iterators");
 require("./arrays");
 require("./symbols");
 require("./strings");
+require("./regexps");
 require("./booleans");
 require("./numbers");
 require("./bigints");

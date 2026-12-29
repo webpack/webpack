@@ -62,6 +62,8 @@ const KIND_TABLE = 6;
 const KIND_SCOPE = 7;
 const KIND_ACCESSOR = 8;
 const KIND_COLLECTION = 12;
+// A regular expression's words, which hold no value: see `regexps.js`.
+const KIND_PROGRAM = 20;
 
 // A cell's header: its kind, its mark, 16 flags, then the next cell.
 const MARK = 1;
@@ -1178,6 +1180,7 @@ module.exports = {
 	KIND_BIGINT,
 	KIND_COLLECTION,
 	KIND_OBJECT,
+	KIND_PROGRAM,
 	KIND_SHAPE,
 	KIND_TABLE,
 	OBJECT_CLASS,

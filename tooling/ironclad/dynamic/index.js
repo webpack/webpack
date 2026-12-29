@@ -11,8 +11,10 @@
  * added to a copy of them.
  */
 
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const v8 = require("v8");
 const { compile } = require("../compile");
 const { ProgramEmitter } = require("./emit");
 const { INTRINSICS } = require("./intrinsics");
@@ -103,6 +105,9 @@ const findCollecting = () => {
 		"cells.js",
 		"collections.js",
 		"math.js",
+		"regexps.js",
+		"regexp-matcher.js",
+		"regexp-results.js",
 		"objects.js",
 		"operators.js",
 		"runtime.js",
@@ -564,10 +569,60 @@ const features = (binaryen) =>
 	binaryen.Features.ExceptionHandling;
 
 /**
+ * @returns {string} where the library built from the sources as they are is kept
+ */
+const libraryCache = () => {
+	const hash = crypto.createHash("sha256");
+	const compiler = path.join(__dirname, "..");
+	for (const directory of [compiler, __dirname, LIBRARY]) {
+		for (const name of fs.readdirSync(directory).sort()) {
+			if (!name.endsWith(".js")) continue;
+			hash.update(name).update(fs.readFileSync(path.join(directory, name)));
+		}
+	}
+	hash.update(require("binaryen/package.json").version);
+	return path.join(
+		compiler,
+		"../../node_modules/.cache/ironclad",
+		`library-${hash.digest("hex").slice(0, 32)}`
+	);
+};
+
+/**
+ * Reads the library a process before this one built from the same sources.
+ * @returns {Promise<Library>} it, built and kept when there is none
+ */
+const readOrBuildLibrary = async () => {
+	const file = libraryCache();
+	try {
+		return v8.deserialize(fs.readFileSync(file));
+	} catch (_err) {
+		// None yet, or one that cannot be read.
+	}
+	const library = await buildLibrary();
+	const directory = path.dirname(file);
+	try {
+		fs.mkdirSync(directory, { recursive: true });
+		// Only the newest is kept; renamed into place, so no reader sees half of it.
+		for (const name of fs.readdirSync(directory)) {
+			if (name.startsWith("library-")) {
+				fs.unlinkSync(path.join(directory, name));
+			}
+		}
+		const written = `${file}.${process.pid}`;
+		fs.writeFileSync(written, v8.serialize(library));
+		fs.renameSync(written, file);
+	} catch (_err) {
+		// Without the cache the next process builds it again.
+	}
+	return library;
+};
+
+/**
  * @returns {Promise<Library>} the library, compiled the first time
  */
 const loadLibrary = () => {
-	if (building === undefined) building = buildLibrary();
+	if (building === undefined) building = readOrBuildLibrary();
 	return building;
 };
 

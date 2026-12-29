@@ -19,6 +19,12 @@ const itNative =
 	compiler !== undefined && process.platform !== "win32" ? it : it.skip;
 
 describeCompiled("ironclad's dynamic mode", () => {
+	// Each program needs the library, built once from its sources.
+	beforeAll(
+		() => require("../../../tooling/ironclad/dynamic").loadLibrary(),
+		300000
+	);
+
 	for (const name of fs
 		.readdirSync(FIXTURES)
 		.filter((name) => name.endsWith(".js"))) {

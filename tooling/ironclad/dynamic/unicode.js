@@ -357,6 +357,13 @@ function caseTables() {
 }
 
 /**
+ * @returns {i32} the table of runs to upper case
+ */
+function upperTable() {
+	return caseTables() + 4 + (MOST_RUNS + 1) * RUN_BYTES;
+}
+
+/**
  * @param {i64} value a string with a unit past ASCII
  * @param {boolean} isUpper whether to upper case
  * @returns {i64} it in that case, itself when that changes nothing
@@ -674,4 +681,12 @@ function normalizeText(value, isCompatible, isComposed) {
 	return finishPoints();
 }
 
-module.exports = { lowerText, normalizeText, upperText };
+module.exports = {
+	lowerText,
+	newTable,
+	normalizeText,
+	readRuns,
+	runOf,
+	upperTable,
+	upperText
+};
