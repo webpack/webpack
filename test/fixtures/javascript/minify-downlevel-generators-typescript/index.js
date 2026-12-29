@@ -120,14 +120,14 @@ function outer() { var result, i, _a; return __generator(this, function (_b) {
             }
             return [3 /*break*/, 10];
         case 9: return [2 /*return*/, "A"];
-        case 10: return [5 /*yield**/, __values(arguments)];
+        case 10: return [5 /*yield**/, __values([7, 8])];
         case 11:
             _b.sent();
             _b.label = 12;
         case 12: return [2 /*return*/];
     }
 }); }
-var run = function (send) { var it = outer(7, 8), out = []; var step = it.next(); while (!step.done) {
+var run = function (send) { var it = outer(), out = []; var step = it.next(); while (!step.done) {
     out.push(step.value);
     step = it.next(send);
 } return out.concat(step.value).join(); };

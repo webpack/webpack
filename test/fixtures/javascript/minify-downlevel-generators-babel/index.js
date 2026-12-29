@@ -41,10 +41,7 @@ function inner(n) {
   }, _marked, null, [[0, 3, 4, 5]]);
 }
 function outer() {
-  var result,
-    i,
-    _args2 = arguments,
-    _t2;
+  var result, i, _t2;
   return _regenerator().w(function (_context2) {
     while (1) switch (_context2.n) {
       case 0:
@@ -86,14 +83,14 @@ function outer() {
       case 8:
         return _context2.a(2, "A");
       case 9:
-        return _context2.d(_regeneratorValues(_args2), 10);
+        return _context2.d(_regeneratorValues([7, 8]), 10);
       case 10:
         return _context2.a(2);
     }
   }, _marked2);
 }
 var run = function run(send) {
-  var it = outer(7, 8),
+  var it = outer(),
     out = [];
   var step = it.next();
   while (!step.done) {

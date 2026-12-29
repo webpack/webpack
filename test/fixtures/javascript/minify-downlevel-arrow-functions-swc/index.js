@@ -69,7 +69,7 @@ var make = function make(a) {
         b: b
     };
 };
-console.log(make(1), function(x) {
+console.log(JSON.stringify(make(1)), function(x) {
     if (x) return "t";
 }(0));
 function outer() {

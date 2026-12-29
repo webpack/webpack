@@ -38,7 +38,7 @@ var make = function (a, b) {
     if (b === void 0) { b = a; }
     return ({ a: a, b: b });
 };
-console.log(make(1), (function (x) { if (x)
+console.log(JSON.stringify(make(1)), (function (x) { if (x)
     return "t"; })(0));
 function outer() {
     var _this = this;

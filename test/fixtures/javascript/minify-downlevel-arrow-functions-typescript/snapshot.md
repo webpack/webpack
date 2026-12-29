@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-comment[0,81|2,81|0,2]// var[82,85] name[86,93] =[94,95] comment[96,109|98,107|96,98]/* ([110,111] function[111,119] ([120,121] )[121,122] {[123,124] function[129,137] name[138,145] ([145,146] )[146,147] {[148,149] this[158,162] .[162,163] name[163,164] =[165,166] num[167,168] ;[168,169] }[174,175] name[180,186] .[186,187] name[187,201] ([201,202] name[202,209] .[209,210] name[210,219] ,[219,220] string[221,227|222,226]="read" ,[227,228] {[229,230] name[239,249] :[249,250] false[251,256] ,[256,257] name[266,278] :[278,279] true[280,284] ,[284,285] name[294,302] :[302,303] true[304,308] ,[308,309] name[318,323] :[323,324] function[325,333] ([334,335] )[335,336] {[337,338] var[351,354] name[355,360] =[361,362] this[363,367] ;[367,368] return[381,387] [[388,389] num[389,390] ,[390,391] num[392,393] ][393,394] .[394,395] name[395,398] ([398,399] function[399,407] ([408,409] name[409,410] )[410,411] {[412,413] return[414,420] name[421,422] +/-[423,424] name[425,430] .[430,431] name[431,432] ;[432,433] }[434,435] )[435,436] ;[436,437] }[446,447] }[452,453] )[453,454] ;[454,455] name[460,466] .[466,467] name[467,481] ([481,482] name[482,489] .[489,490] name[490,499] ,[499,500] string[501,508|502,507]="later" ,[508,509] {[510,511] name[520,530] :[530,531] false[532,537] ,[537,538] name[547,559] :[559,560] true[561,565] ,[565,566] name[575,583] :[583,584] true[585,589] ,[589,590] name[599,604] :[604,605] function[606,614] ([615,616] )[616,617] {[618,619] var[632,635] name[636,641] =[642,643] this[644,648] ;[648,649] return[662,668] function[669,677] ([678,679] )[679,680] {[681,682] return[683,689] function[690,698] ([699,700] )[700,701] {[702,703] return[704,710] name[711,716] .[716,717] name[717,718] ++/--[718,720] ;[720,721] }[722,723] ;[723,724] }[725,726] ;[726,727] }[736,737] }[742,743] )[743,744] ;[744,745] return[750,756] name[757,764] ;[764,765] }[766,767] ([767,768] )[768,769] )[769,770] ;[770,771] function[772,780] name[781,785] ([785,786] )[786,787] {[788,789] return[790,796] ([797,798] function[798,806] ([807,808] )[808,809] {[810,811] var[816,819] name[820,823] =[824,825] [[826,827] ][827,828] ;[828,829] for[834,837] ([838,839] var[839,842] name[843,845] =[846,847] num[848,849] ;[849,850] name[851,853] </>/<=/>=[854,855] name[856,865] .[865,866] name[866,872] ;[872,873] name[874,876] ++/--[876,878] )[878,879] {[880,881] name[890,893] [[893,894] name[894,896] ][896,897] =[898,899] name[900,909] [[909,910] name[910,912] ][912,913] ;[913,914] }[919,920] return[925,931] name[932,941] .[941,942] name[942,948] +/-[949,950] name[951,954] .[954,955] name[955,961] ;[961,962] }[963,964] )[964,965] ([965,966] num[966,967] ,[967,968] num[969,970] ,[970,971] num[972,973] )[973,974] ;[974,975] }[976,977] var[978,981] name[982,989] =[990,991] new[992,995] name[996,1003] ([1003,1004] )[1004,1005] ;[1005,1006] var[1007,1010] name[1011,1016] =[1017,1018] name[1019,1026] .[1026,1027] name[1027,1032] ([1032,1033] )[1033,1034] ;[1034,1035] name[1036,1041] ([1041,1042] )[1042,1043] ([1043,1044] )[1044,1045] ;[1045,1046] name[1047,1054] .[1054,1055] name[1055,1058] ([1058,1059] name[1059,1066] .[1066,1067] name[1067,1071] ([1071,1072] )[1072,1073] ,[1073,1074] name[1075,1079] ([1079,1080] string[1080,1083|1081,1082]="a" )[1083,1084] ,[1084,1085] name[1086,1091] ([1091,1092] )[1092,1093] ([1093,1094] )[1094,1095] ,[1095,1096] name[1097,1104] .[1104,1105] name[1105,1106] )[1106,1107] ;[1107,1108] var[1109,1112] name[1113,1117] =[1118,1119] function[1120,1128] ([1129,1130] name[1130,1131] ,[1131,1132] name[1133,1134] )[1134,1135] {[1136,1137] if[1142,1144] ([1145,1146] name[1146,1147] ==/!=/===/!==[1148,1151] void[1152,1156] num[1157,1158] )[1158,1159] {[1160,1161] name[1162,1163] =[1164,1165] name[1166,1167] ;[1167,1168] }[1169,1170] return[1175,1181] ([1182,1183] {[1183,1184] name[1185,1186] :[1186,1187] name[1188,1189] ,[1189,1190] name[1191,1192] :[1192,1193] name[1194,1195] }[1196,1197] )[1197,1198] ;[1198,1199] }[1200,1201] ;[1201,1202] name[1203,1210] .[1210,1211] name[1211,1214] ([1214,1215] name[1215,1219] ([1219,1220] num[1220,1221] )[1221,1222] ,[1222,1223] ([1224,1225] function[1225,1233] ([1234,1235] name[1235,1236] )[1236,1237] {[1238,1239] if[1240,1242] ([1243,1244] name[1244,1245] )[1245,1246] return[1251,1257] string[1258,1261|1259,1260]="t" ;[1261,1262] }[1263,1264] )[1264,1265] ([1265,1266] num[1266,1267] )[1267,1268] )[1268,1269] ;[1269,1270] function[1271,1279] name[1280,1285] ([1285,1286] )[1286,1287] {[1288,1289] var[1294,1297] name[1298,1303] =[1304,1305] this[1306,1310] ;[1310,1311] return[1316,1322] ([1323,1324] function[1324,1332] ([1333,1334] )[1334,1335] {[1336,1337] string[1346,1354|1347,1353]="nested" ;[1354,1355] return[1364,1370] ([1371,1372] function[1372,1380] ([1381,1382] )[1382,1383] {[1384,1385] return[1386,1392] name[1393,1398] ;[1398,1399] }[1400,1401] )[1401,1402] ([1402,1403] )[1403,1404] ;[1404,1405] }[1410,1411] )[1411,1412] ([1412,1413] )[1413,1414] ;[1414,1415] }[1416,1417] name[1418,1425] .[1425,1426] name[1426,1429] ([1429,1430] name[1430,1435] .[1435,1436] name[1436,1440] ([1440,1441] string[1441,1444|1442,1443]="s" )[1444,1445] ==/!=/===/!==[1446,1448] string[1449,1452|1450,1451]="s" )[1452,1453] ;[1453,1454] end=1455
+comment[0,81|2,81|0,2]// var[82,85] name[86,93] =[94,95] comment[96,109|98,107|96,98]/* ([110,111] function[111,119] ([120,121] )[121,122] {[123,124] function[129,137] name[138,145] ([145,146] )[146,147] {[148,149] this[158,162] .[162,163] name[163,164] =[165,166] num[167,168] ;[168,169] }[174,175] name[180,186] .[186,187] name[187,201] ([201,202] name[202,209] .[209,210] name[210,219] ,[219,220] string[221,227|222,226]="read" ,[227,228] {[229,230] name[239,249] :[249,250] false[251,256] ,[256,257] name[266,278] :[278,279] true[280,284] ,[284,285] name[294,302] :[302,303] true[304,308] ,[308,309] name[318,323] :[323,324] function[325,333] ([334,335] )[335,336] {[337,338] var[351,354] name[355,360] =[361,362] this[363,367] ;[367,368] return[381,387] [[388,389] num[389,390] ,[390,391] num[392,393] ][393,394] .[394,395] name[395,398] ([398,399] function[399,407] ([408,409] name[409,410] )[410,411] {[412,413] return[414,420] name[421,422] +/-[423,424] name[425,430] .[430,431] name[431,432] ;[432,433] }[434,435] )[435,436] ;[436,437] }[446,447] }[452,453] )[453,454] ;[454,455] name[460,466] .[466,467] name[467,481] ([481,482] name[482,489] .[489,490] name[490,499] ,[499,500] string[501,508|502,507]="later" ,[508,509] {[510,511] name[520,530] :[530,531] false[532,537] ,[537,538] name[547,559] :[559,560] true[561,565] ,[565,566] name[575,583] :[583,584] true[585,589] ,[589,590] name[599,604] :[604,605] function[606,614] ([615,616] )[616,617] {[618,619] var[632,635] name[636,641] =[642,643] this[644,648] ;[648,649] return[662,668] function[669,677] ([678,679] )[679,680] {[681,682] return[683,689] function[690,698] ([699,700] )[700,701] {[702,703] return[704,710] name[711,716] .[716,717] name[717,718] ++/--[718,720] ;[720,721] }[722,723] ;[723,724] }[725,726] ;[726,727] }[736,737] }[742,743] )[743,744] ;[744,745] return[750,756] name[757,764] ;[764,765] }[766,767] ([767,768] )[768,769] )[769,770] ;[770,771] function[772,780] name[781,785] ([785,786] )[786,787] {[788,789] return[790,796] ([797,798] function[798,806] ([807,808] )[808,809] {[810,811] var[816,819] name[820,823] =[824,825] [[826,827] ][827,828] ;[828,829] for[834,837] ([838,839] var[839,842] name[843,845] =[846,847] num[848,849] ;[849,850] name[851,853] </>/<=/>=[854,855] name[856,865] .[865,866] name[866,872] ;[872,873] name[874,876] ++/--[876,878] )[878,879] {[880,881] name[890,893] [[893,894] name[894,896] ][896,897] =[898,899] name[900,909] [[909,910] name[910,912] ][912,913] ;[913,914] }[919,920] return[925,931] name[932,941] .[941,942] name[942,948] +/-[949,950] name[951,954] .[954,955] name[955,961] ;[961,962] }[963,964] )[964,965] ([965,966] num[966,967] ,[967,968] num[969,970] ,[970,971] num[972,973] )[973,974] ;[974,975] }[976,977] var[978,981] name[982,989] =[990,991] new[992,995] name[996,1003] ([1003,1004] )[1004,1005] ;[1005,1006] var[1007,1010] name[1011,1016] =[1017,1018] name[1019,1026] .[1026,1027] name[1027,1032] ([1032,1033] )[1033,1034] ;[1034,1035] name[1036,1041] ([1041,1042] )[1042,1043] ([1043,1044] )[1044,1045] ;[1045,1046] name[1047,1054] .[1054,1055] name[1055,1058] ([1058,1059] name[1059,1066] .[1066,1067] name[1067,1071] ([1071,1072] )[1072,1073] ,[1073,1074] name[1075,1079] ([1079,1080] string[1080,1083|1081,1082]="a" )[1083,1084] ,[1084,1085] name[1086,1091] ([1091,1092] )[1092,1093] ([1093,1094] )[1094,1095] ,[1095,1096] name[1097,1104] .[1104,1105] name[1105,1106] )[1106,1107] ;[1107,1108] var[1109,1112] name[1113,1117] =[1118,1119] function[1120,1128] ([1129,1130] name[1130,1131] ,[1131,1132] name[1133,1134] )[1134,1135] {[1136,1137] if[1142,1144] ([1145,1146] name[1146,1147] ==/!=/===/!==[1148,1151] void[1152,1156] num[1157,1158] )[1158,1159] {[1160,1161] name[1162,1163] =[1164,1165] name[1166,1167] ;[1167,1168] }[1169,1170] return[1175,1181] ([1182,1183] {[1183,1184] name[1185,1186] :[1186,1187] name[1188,1189] ,[1189,1190] name[1191,1192] :[1192,1193] name[1194,1195] }[1196,1197] )[1197,1198] ;[1198,1199] }[1200,1201] ;[1201,1202] name[1203,1210] .[1210,1211] name[1211,1214] ([1214,1215] name[1215,1219] .[1219,1220] name[1220,1229] ([1229,1230] name[1230,1234] ([1234,1235] num[1235,1236] )[1236,1237] )[1237,1238] ,[1238,1239] ([1240,1241] function[1241,1249] ([1250,1251] name[1251,1252] )[1252,1253] {[1254,1255] if[1256,1258] ([1259,1260] name[1260,1261] )[1261,1262] return[1267,1273] string[1274,1277|1275,1276]="t" ;[1277,1278] }[1279,1280] )[1280,1281] ([1281,1282] num[1282,1283] )[1283,1284] )[1284,1285] ;[1285,1286] function[1287,1295] name[1296,1301] ([1301,1302] )[1302,1303] {[1304,1305] var[1310,1313] name[1314,1319] =[1320,1321] this[1322,1326] ;[1326,1327] return[1332,1338] ([1339,1340] function[1340,1348] ([1349,1350] )[1350,1351] {[1352,1353] string[1362,1370|1363,1369]="nested" ;[1370,1371] return[1380,1386] ([1387,1388] function[1388,1396] ([1397,1398] )[1398,1399] {[1400,1401] return[1402,1408] name[1409,1414] ;[1414,1415] }[1416,1417] )[1417,1418] ([1418,1419] )[1419,1420] ;[1420,1421] }[1426,1427] )[1427,1428] ([1428,1429] )[1429,1430] ;[1430,1431] }[1432,1433] name[1434,1441] .[1441,1442] name[1442,1445] ([1445,1446] name[1446,1451] .[1451,1452] name[1452,1456] ([1456,1457] string[1457,1460|1458,1459]="s" )[1460,1461] ==/!=/===/!==[1462,1464] string[1465,1468|1466,1467]="s" )[1468,1469] ;[1469,1470] end=1471
 ```
 
 ## parses: tree
 
 ```
-Program[0,1455] sourceType="module"
+Program[0,1471] sourceType="module"
   body[0]: VariableDeclaration[82,771] kind="var"
     declarations: VariableDeclarator[86,770]
       id: Identifier[86,93] name="Counter"
@@ -208,54 +208,58 @@ Program[0,1455] sourceType="module"
               properties[1]: Property[1191,1195] kind="init"
                 key: Identifier[1191,1192] name="b"
                 value: Identifier[1194,1195] name="b"
-  body[7]: ExpressionStatement[1203,1270]
-    expression: CallExpression[1203,1269]
+  body[7]: ExpressionStatement[1203,1286]
+    expression: CallExpression[1203,1285]
       callee: MemberExpression[1203,1214]
         object: Identifier[1203,1210] name="console"
         property: Identifier[1211,1214] name="log"
-      arguments[0]: CallExpression[1215,1222]
-        callee: Identifier[1215,1219] name="make"
-        arguments: Literal[1220,1221] value=1 raw="1"
-      arguments[1]: CallExpression[1224,1268]
-        callee: FunctionExpression[1225,1264]
-          params: Identifier[1235,1236] name="x"
-          body: BlockStatement[1238,1264]
-            body: IfStatement[1240,1262]
-              test: Identifier[1244,1245] name="x"
-              consequent: ReturnStatement[1251,1262]
-                argument: Literal[1258,1261] value="t" raw="\"t\""
-        arguments: Literal[1266,1267] value=0 raw="0"
-  body[8]: FunctionDeclaration[1271,1417]
-    id: Identifier[1280,1285] name="outer"
-    body: BlockStatement[1288,1417]
-      body[0]: VariableDeclaration[1294,1311] kind="var"
-        declarations: VariableDeclarator[1298,1310]
-          id: Identifier[1298,1303] name="_this"
-          init: ThisExpression[1306,1310]
-      body[1]: ReturnStatement[1316,1415]
-        argument: CallExpression[1323,1414]
-          callee: FunctionExpression[1324,1411]
-            body: BlockStatement[1336,1411]
-              body[0]: ExpressionStatement[1346,1355] directive="nested"
-                expression: Literal[1346,1354] value="nested" raw="\"nested\""
-              body[1]: ReturnStatement[1364,1405]
-                argument: CallExpression[1371,1404]
-                  callee: FunctionExpression[1372,1401]
-                    body: BlockStatement[1384,1401]
-                      body: ReturnStatement[1386,1399]
-                        argument: Identifier[1393,1398] name="_this"
-  body[9]: ExpressionStatement[1418,1454]
-    expression: CallExpression[1418,1453]
-      callee: MemberExpression[1418,1429]
-        object: Identifier[1418,1425] name="console"
-        property: Identifier[1426,1429] name="log"
-      arguments: BinaryExpression[1430,1452] operator="=="
-        left: CallExpression[1430,1445]
-          callee: MemberExpression[1430,1440]
-            object: Identifier[1430,1435] name="outer"
-            property: Identifier[1436,1440] name="call"
-          arguments: Literal[1441,1444] value="s" raw="\"s\""
-        right: Literal[1449,1452] value="s" raw="\"s\""
+      arguments[0]: CallExpression[1215,1238]
+        callee: MemberExpression[1215,1229]
+          object: Identifier[1215,1219] name="JSON"
+          property: Identifier[1220,1229] name="stringify"
+        arguments: CallExpression[1230,1237]
+          callee: Identifier[1230,1234] name="make"
+          arguments: Literal[1235,1236] value=1 raw="1"
+      arguments[1]: CallExpression[1240,1284]
+        callee: FunctionExpression[1241,1280]
+          params: Identifier[1251,1252] name="x"
+          body: BlockStatement[1254,1280]
+            body: IfStatement[1256,1278]
+              test: Identifier[1260,1261] name="x"
+              consequent: ReturnStatement[1267,1278]
+                argument: Literal[1274,1277] value="t" raw="\"t\""
+        arguments: Literal[1282,1283] value=0 raw="0"
+  body[8]: FunctionDeclaration[1287,1433]
+    id: Identifier[1296,1301] name="outer"
+    body: BlockStatement[1304,1433]
+      body[0]: VariableDeclaration[1310,1327] kind="var"
+        declarations: VariableDeclarator[1314,1326]
+          id: Identifier[1314,1319] name="_this"
+          init: ThisExpression[1322,1326]
+      body[1]: ReturnStatement[1332,1431]
+        argument: CallExpression[1339,1430]
+          callee: FunctionExpression[1340,1427]
+            body: BlockStatement[1352,1427]
+              body[0]: ExpressionStatement[1362,1371] directive="nested"
+                expression: Literal[1362,1370] value="nested" raw="\"nested\""
+              body[1]: ReturnStatement[1380,1421]
+                argument: CallExpression[1387,1420]
+                  callee: FunctionExpression[1388,1417]
+                    body: BlockStatement[1400,1417]
+                      body: ReturnStatement[1402,1415]
+                        argument: Identifier[1409,1414] name="_this"
+  body[9]: ExpressionStatement[1434,1470]
+    expression: CallExpression[1434,1469]
+      callee: MemberExpression[1434,1445]
+        object: Identifier[1434,1441] name="console"
+        property: Identifier[1442,1445] name="log"
+      arguments: BinaryExpression[1446,1468] operator="=="
+        left: CallExpression[1446,1461]
+          callee: MemberExpression[1446,1456]
+            object: Identifier[1446,1451] name="outer"
+            property: Identifier[1452,1456] name="call"
+          arguments: Literal[1457,1460] value="s" raw="\"s\""
+        right: Literal[1465,1468] value="s" raw="\"s\""
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -320,7 +324,7 @@ var make = function (a, b) {
   return { a: a, b: b };
 };
 console.log(
-  make(1),
+  JSON.stringify(make(1)),
   function (x) {
     if (x) return "t";
   }(0)
@@ -340,25 +344,25 @@ console.log(outer.call("s") == "s");
 ## prints {"mode":"minify"}: code
 
 ```
-var Counter=function(){function Counter(){this.n=1}Object.defineProperty(Counter.prototype,"read",{enumerable:false,configurable:true,writable:true,value:function(){var _this=this;return[1,2].map(function(x){return x+_this.n})}});Object.defineProperty(Counter.prototype,"later",{enumerable:false,configurable:true,writable:true,value:function(){var _this=this;return function(){return function(){return _this.n++}}}});return Counter}();function args(){return function(){var own=[];for(var _i=0;_i<arguments.length;_i++){own[_i]=arguments[_i]}return arguments.length+own.length}(1,2,3)}var counter=new Counter;var later=counter.later();later()();console.log(counter.read(),args("a"),later()(),counter.n);var make=function(a,b){if(b===void 0){b=a}return{a:a,b:b}};console.log(make(1),function(x){if(x)return"t"}(0));function outer(){var _this=this;return function(){"nested";return function(){return _this}()}()}console.log(outer.call("s")=="s");
+var Counter=function(){function Counter(){this.n=1}Object.defineProperty(Counter.prototype,"read",{enumerable:false,configurable:true,writable:true,value:function(){var _this=this;return[1,2].map(function(x){return x+_this.n})}});Object.defineProperty(Counter.prototype,"later",{enumerable:false,configurable:true,writable:true,value:function(){var _this=this;return function(){return function(){return _this.n++}}}});return Counter}();function args(){return function(){var own=[];for(var _i=0;_i<arguments.length;_i++){own[_i]=arguments[_i]}return arguments.length+own.length}(1,2,3)}var counter=new Counter;var later=counter.later();later()();console.log(counter.read(),args("a"),later()(),counter.n);var make=function(a,b){if(b===void 0){b=a}return{a:a,b:b}};console.log(JSON.stringify(make(1)),function(x){if(x)return"t"}(0));function outer(){var _this=this;return function(){"nested";return function(){return _this}()}()}console.log(outer.call("s")=="s");
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-var Counter=function(){function r(){this.n=1}return Object.defineProperty(r.prototype,"read",{enumerable:!1,configurable:!0,writable:!0,value:function(){var r=this;return[1,2].map(function(e){return e+r.n})}}),Object.defineProperty(r.prototype,"later",{enumerable:!1,configurable:!0,writable:!0,value:function(){var r=this;return function(){return function(){return r.n++}}}}),r}();function args(){return function(){for(var r=[],e=0;e<arguments.length;e++)r[e]=arguments[e];return arguments.length+r.length}(1,2,3)}var counter=new Counter,later=counter.later();later()(),console.log(counter.read(),args(),later()(),counter.n);var make=function(a,b){if(b===void 0)b=a;return{a,b}};console.log(make(1),void 0);function outer(){return this}console.log(outer.call("s")=="s");
+var Counter=function(){function r(){this.n=1}return Object.defineProperty(r.prototype,"read",{enumerable:!1,configurable:!0,writable:!0,value:function(){var r=this;return[1,2].map(function(e){return e+r.n})}}),Object.defineProperty(r.prototype,"later",{enumerable:!1,configurable:!0,writable:!0,value:function(){var r=this;return function(){return function(){return r.n++}}}}),r}();function args(){return function(){for(var r=[],e=0;e<arguments.length;e++)r[e]=arguments[e];return arguments.length+r.length}(1,2,3)}var counter=new Counter,later=counter.later();later()(),console.log(counter.read(),args(),later()(),counter.n);var make=function(a,b){if(b===void 0)b=a;return{a,b}};console.log(JSON.stringify(make(1)),void 0);function outer(){return this}console.log(outer.call("s")=="s");
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var n=function(){function n(){this.n=1}return Object.defineProperty(n.prototype,"read",{enumerable:!1,configurable:!0,writable:!0,value:function(){var n=this;return[1,2].map(function(r){return r+n.n})}}),Object.defineProperty(n.prototype,"later",{enumerable:!1,configurable:!0,writable:!0,value:function(){var n=this;return function(){return function(){return n.n++}}}}),n}(),r=new n,e=r.later();e()(),console.log(r.read(),function(){for(var n=[],r=0;r<arguments.length;r++)n[r]=arguments[r];return arguments.length+n.length}(1,2,3),e()(),r.n),console.log(function(b){if(b===void 0)b=1;return{a:1,b}}(),void 0),console.log(function(){return this}.call("s")=="s");
+var n=function(){function n(){this.n=1}return Object.defineProperty(n.prototype,"read",{enumerable:!1,configurable:!0,writable:!0,value:function(){var n=this;return[1,2].map(function(r){return r+n.n})}}),Object.defineProperty(n.prototype,"later",{enumerable:!1,configurable:!0,writable:!0,value:function(){var n=this;return function(){return function(){return n.n++}}}}),n}(),r=new n,e=r.later();e()(),console.log(r.read(),function(){for(var n=[],r=0;r<arguments.length;r++)n[r]=arguments[r];return arguments.length+n.length}(1,2,3),e()(),r.n),console.log(JSON.stringify(function(b){if(b===void 0)b=1;return{a:1,b}}()),void 0),console.log(function(){return this}.call("s")=="s");
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-var Counter=function(){function Counter(){this.n=1}return Object.defineProperty(Counter.prototype,"read",{enumerable:!1,configurable:!0,writable:!0,value:function(){var _this=this;return[1,2].map(function(x){return x+_this.n})}}),Object.defineProperty(Counter.prototype,"later",{enumerable:!1,configurable:!0,writable:!0,value:function(){var _this=this;return function(){return function(){return _this.n++}}}}),Counter}();function args(){return function(){for(var own=[],_i=0;_i<arguments.length;_i++)own[_i]=arguments[_i];return arguments.length+own.length}(1,2,3)}var counter=new Counter,later=counter.later();later()(),console.log(counter.read(),args(),later()(),counter.n);var make=function(a,b){if(b===void 0)b=a;return{a:a,b:b}};console.log(make(1),void 0);function outer(){return this}console.log(outer.call("s")=="s");
+var Counter=function(){function Counter(){this.n=1}return Object.defineProperty(Counter.prototype,"read",{enumerable:!1,configurable:!0,writable:!0,value:function(){var _this=this;return[1,2].map(function(x){return x+_this.n})}}),Object.defineProperty(Counter.prototype,"later",{enumerable:!1,configurable:!0,writable:!0,value:function(){var _this=this;return function(){return function(){return _this.n++}}}}),Counter}();function args(){return function(){for(var own=[],_i=0;_i<arguments.length;_i++)own[_i]=arguments[_i];return arguments.length+own.length}(1,2,3)}var counter=new Counter,later=counter.later();later()(),console.log(counter.read(),args(),later()(),counter.n);var make=function(a,b){if(b===void 0)b=a;return{a:a,b:b}};console.log(JSON.stringify(make(1)),void 0);function outer(){return this}console.log(outer.call("s")=="s");
 ```
 
 ## prints {"mode":"copy"}: code
@@ -404,7 +408,7 @@ var make = function (a, b) {
     if (b === void 0) { b = a; }
     return ({ a: a, b: b });
 };
-console.log(make(1), (function (x) { if (x)
+console.log(JSON.stringify(make(1)), (function (x) { if (x)
     return "t"; })(0));
 function outer() {
     var _this = this;
