@@ -2,6 +2,7 @@
 
 const ExportsInfo = require("../../lib/graph/ExportsInfo");
 const { InlinedValue } = require("../../lib/optimize/InlineExports");
+const createHash = require("../../lib/util/createHash");
 
 /** @typedef {import("../../lib/graph/Dependency")} Dependency */
 /** @typedef {import("../../lib/graph/ModuleGraphConnection")} ModuleGraphConnection */
@@ -235,5 +236,122 @@ describe("ExportsInfo", () => {
 		// the target belongs to target.module; wiping it would lose usage that
 		// module's own reset/re-trace is responsible for
 		expect(redirectTarget.getExportInfo("foo").canMangleUse).toBe(false);
+	});
+});
+
+describe("ExportsInfo#_hashesLike", () => {
+	/**
+	 * @param {ExportsInfo} exportsInfo exports info
+	 * @returns {string} its hash in runtime "main"
+	 */
+	const hashOf = (exportsInfo) => {
+		const hash = createHash("xxhash64");
+		exportsInfo.updateHash(hash, "main");
+		return /** @type {string} */ (hash.digest("hex"));
+	};
+
+	/**
+	 * @param {ExportsInfo} a one exports info
+	 * @param {ExportsInfo} b the other
+	 * @returns {boolean} whether the walk finds them alike, checked against their hashes when it does
+	 */
+	const alike = (a, b) => {
+		const same = a._hashesLike(b, "main", new Map(), new Map());
+		if (same) expect(hashOf(a)).toBe(hashOf(b));
+		return same;
+	};
+
+	/**
+	 * @returns {ExportsInfo} an exports info providing and using "a" and "b"
+	 */
+	const create = () => {
+		const exportsInfo = new ExportsInfo();
+		exportsInfo.setHasUseInfo();
+		for (const name of ["a", "b"]) {
+			const info = exportsInfo.getExportInfo(name);
+			info.provided = true;
+			info.setUsed(UsageState.Used, "main");
+		}
+		return exportsInfo;
+	};
+
+	it("finds two with the same exports alike", () => {
+		expect(alike(create(), create())).toBe(true);
+	});
+
+	it("skips exports with nothing to hash, as the hash does", () => {
+		const other = create();
+		other.getExportInfo("c");
+		expect(alike(create(), other)).toBe(true);
+		expect(alike(other, create())).toBe(true);
+	});
+
+	it("tells apart each field the hash reads", () => {
+		/** @type {((info: InstanceType<typeof ExportInfo>) => void)[]} */
+		const changes = [
+			(info) => info.setUsed(UsageState.Unused, "main"),
+			(info) => {
+				info.provided = false;
+			},
+			(info) => {
+				info.terminalBinding = true;
+			},
+			(info) => {
+				info.pureProvide = true;
+			},
+			(info) => info.setUsedName("renamed")
+		];
+		for (const change of changes) {
+			const other = create();
+			change(other.getExportInfo("b"));
+			expect(alike(create(), other)).toBe(false);
+		}
+	});
+
+	it("tells apart an export with information on one side only", () => {
+		const other = create();
+		other.getExportInfo("c").provided = true;
+		expect(alike(create(), other)).toBe(false);
+		expect(alike(other, create())).toBe(false);
+	});
+
+	it("compares nested exports infos", () => {
+		const nested = create();
+		nested.getExportInfo("a").createNestedExportsInfo();
+		expect(alike(nested, create())).toBe(false);
+		expect(alike(create(), nested)).toBe(false);
+		const other = create();
+		other.getExportInfo("a").createNestedExportsInfo();
+		expect(alike(nested, other)).toBe(true);
+		/** @type {ExportsInfo} */ (
+			other.getExportInfo("a").exportsInfo
+		).getExportInfo("x").provided = true;
+		expect(alike(nested, other)).toBe(false);
+	});
+
+	it("compares where a walk reaches an exports info again", () => {
+		const cyclic = create();
+		cyclic.getExportInfo("a").exportsInfo = cyclic;
+		const other = create();
+		other.getExportInfo("a").exportsInfo = other;
+		expect(alike(cyclic, other)).toBe(true);
+		const fresh = create();
+		fresh.getExportInfo("a").exportsInfo = create();
+		expect(alike(cyclic, fresh)).toBe(false);
+		expect(alike(fresh, cyclic)).toBe(false);
+	});
+
+	it("compares the exports infos they redirect to", () => {
+		const redirected = create();
+		redirected.setRedirectNamedTo(create());
+		expect(alike(redirected, create())).toBe(false);
+		const other = create();
+		other.setRedirectNamedTo(create());
+		expect(alike(redirected, other)).toBe(true);
+		const target = create();
+		target.getExportInfo("a").setUsed(UsageState.Unused, "main");
+		const changed = create();
+		changed.setRedirectNamedTo(target);
+		expect(alike(redirected, changed)).toBe(false);
 	});
 });
