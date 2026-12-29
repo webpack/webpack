@@ -6,7 +6,8 @@ module.exports = {
 	target: "node",
 	entry: {
 		a: "./a.js",
-		b: "./b.js"
+		b: "./b.js",
+		c: "./c.js"
 	},
 	output: {
 		filename: "[name].js"
