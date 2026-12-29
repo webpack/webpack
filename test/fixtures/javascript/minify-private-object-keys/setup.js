@@ -1,3 +1,4 @@
+String.prototype.first = "from a string";
 function log(...values) {
 	console.log(JSON.stringify(values));
 }

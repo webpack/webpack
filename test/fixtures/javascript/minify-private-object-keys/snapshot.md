@@ -1,17 +1,17 @@
 ## tokenizes: tokens
 
 ```
-([0,1] function[1,9] ([10,11] )[11,12] {[13,14] comment[16,88|18,88|16,18]// function[90,98] name[99,103] ([103,104] )[104,105] {[106,107] return[110,116] [[117,118] name[118,123] .[123,124] name[124,138] ,[138,139] name[140,145] .[145,146] name[146,160] ,[160,161] name[162,167] .[167,168] name[168,182] ][182,183] ;[183,184] }[186,187] name[189,192] ([192,193] string[193,199|194,198]="late" ,[199,200] name[201,208] ([208,209] name[209,213] )[213,214] )[214,215] ;[215,216] const[218,223] name[224,229] =[230,231] {[232,233] name[234,248] :[248,249] name[250,255] ([255,256] num[256,257] )[257,258] ,[258,259] name[260,274] :[274,275] name[276,281] ([281,282] num[282,283] )[283,284] ,[284,285] name[286,287] :[287,288] num[289,290] }[291,292] ;[292,293] name[295,298] ([298,299] string[299,305|300,304]="late" ,[305,306] name[307,314] ([314,315] name[315,319] )[319,320] )[320,321] ;[321,322] const[325,330] name[331,339] =[340,341] {[342,343] name[344,351] :[351,352] name[353,358] ([358,359] num[359,360] )[360,361] ,[361,362] name[363,371] :[371,372] ([373,374] name[374,379] ([379,380] num[380,381] )[381,382] )[382,383] }[384,385] ;[385,386] name[388,396] .[396,397] name[397,404] ++/--[404,406] ;[406,407] [[409,410] name[410,418] .[418,419] name[419,427] ][427,428] =[429,430] [[431,432] name[432,440] .[440,441] name[441,448] +/-[449,450] name[451,459] ?.[459,461] name[461,469] ][469,470] ;[470,471] name[473,476] ([476,477] string[477,486|478,485]="written" ,[486,487] name[488,496] .[496,497] name[497,504] ,[504,505] name[506,514] .[514,515] name[515,523] )[523,524] ;[524,525] comment[528,585|530,585|528,530]// const[587,592] name[593,599] =[600,601] {[602,603] name[604,607] :[607,608] name[609,614] ([614,615] name[615,623] )[623,624] ,[624,625] name[626,630] :[630,631] name[632,637] ([637,638] string[638,646|639,645]="called" )[646,647] }[648,649] ;[649,650] name[652,655] ([655,656] string[656,664|657,663]="called" ,[664,665] name[666,672] .[672,673] name[673,676] ([676,677] )[677,678] ,[678,679] ([680,681] name[681,687] .[687,688] name[688,691] )[691,692] ([692,693] )[693,694] ,[694,695] name[696,702] .[702,703] name[703,707] )[707,708] ;[708,709] const[711,716] name[717,723] =[724,725] {[726,727] name[728,731] :[731,732] name[733,738] ([738,739] name[739,747] )[747,748] ,[748,749] name[750,754] :[754,755] name[756,761] ([761,762] string[762,770|763,769]="tagged" )[770,771] }[772,773] ;[773,774] name[776,779] ([779,780] string[780,788|781,787]="tagged" ,[788,789] name[790,796] .[796,797] name[797,800] `[800,801] template[801,805] `[805,806] ,[806,807] name[808,814] .[814,815] name[815,819] )[819,820] ;[820,821] const[823,828] name[829,836] =[837,838] {[839,840] name[841,846] :[846,847] name[848,853] ([853,854] num[854,855] )[855,856] ,[856,857] name[858,864] :[864,865] name[866,871] ([871,872] num[872,873] )[873,874] }[875,876] ;[876,877] name[879,882] ([882,883] string[883,892|884,891]="deleted" ,[892,893] delete[894,900] name[901,908] .[908,909] name[909,914] ,[914,915] delete[916,922] name[923,930] ?.[930,932] name[932,938] ,[938,939] name[940,947] .[947,948] name[948,953] )[953,954] ;[954,955] const[957,962] name[963,970] =[971,972] {[973,974] name[975,980] :[980,981] name[982,987] ([987,988] num[988,989] )[989,990] ,[990,991] name[992,998] :[998,999] name[1000,1005] ([1005,1006] num[1006,1007] )[1007,1008] }[1009,1010] ;[1010,1011] name[1013,1016] ([1016,1017] string[1017,1026|1018,1025]="missing" ,[1026,1027] name[1028,1035] .[1035,1036] name[1036,1041] ,[1041,1042] typeof[1043,1049] name[1050,1057] .[1057,1058] name[1058,1066] ,[1066,1067] name[1068,1075] .[1075,1076] name[1076,1077] )[1077,1078] ;[1078,1079] const[1081,1086] name[1087,1095] =[1096,1097] {[1098,1099] name[1100,1105] :[1105,1106] name[1107,1112] ([1112,1113] num[1113,1114] )[1114,1115] ,[1115,1116] name[1117,1123] :[1123,1124] name[1125,1130] ([1130,1131] num[1131,1132] )[1132,1133] }[1134,1135] ;[1135,1136] name[1138,1141] ([1141,1142] string[1142,1152|1143,1151]="computed" ,[1152,1153] name[1154,1162] [[1162,1163] name[1163,1168] ([1168,1169] string[1169,1177|1170,1176]="second" )[1177,1178] ][1178,1179] ,[1179,1180] name[1181,1189] .[1189,1190] name[1190,1195] )[1195,1196] ;[1196,1197] const[1199,1204] name[1205,1213] =[1214,1215] {[1216,1217] name[1218,1223] :[1223,1224] name[1225,1230] ([1230,1231] num[1231,1232] )[1232,1233] ,[1233,1234] name[1235,1241] :[1241,1242] name[1243,1248] ([1248,1249] num[1249,1250] )[1250,1251] }[1252,1253] ;[1253,1254] name[1256,1259] ([1259,1260] string[1260,1270|1261,1269]="escaping" ,[1270,1271] name[1272,1280] .[1280,1281] name[1281,1286] ,[1286,1287] name[1288,1294] .[1294,1295] name[1295,1299] ([1299,1300] name[1300,1305] ([1305,1306] name[1306,1314] )[1314,1315] )[1315,1316] )[1316,1317] ;[1317,1318] const[1320,1325] name[1326,1331] =[1332,1333] {[1334,1335] name[1336,1341] :[1341,1342] ([1343,1344] )[1344,1345] =>[1346,1348] num[1349,1350] ,[1350,1351] name[1352,1358] :[1358,1359] name[1360,1365] ([1365,1366] num[1366,1367] )[1367,1368] }[1369,1370] ;[1370,1371] name[1373,1376] ([1376,1377] string[1377,1384|1378,1383]="named" ,[1384,1385] name[1386,1391] ([1391,1392] name[1392,1397] .[1397,1398] name[1398,1403] )[1403,1404] .[1404,1405] name[1405,1409] ,[1409,1410] name[1411,1416] .[1416,1417] name[1417,1423] )[1423,1424] ;[1424,1425] const[1427,1432] name[1433,1439] =[1440,1441] {[1442,1443] string[1444,1455|1445,1454]="first-key" :[1455,1456] name[1457,1462] ([1462,1463] num[1463,1464] )[1464,1465] ,[1465,1466] name[1467,1473] :[1473,1474] name[1475,1480] ([1480,1481] num[1481,1482] )[1482,1483] }[1484,1485] ;[1485,1486] name[1488,1491] ([1491,1492] string[1492,1500|1493,1499]="quoted" ,[1500,1501] name[1502,1508] .[1508,1509] name[1509,1515] )[1515,1516] ;[1516,1517] const[1519,1524] name[1525,1534] =[1535,1536] {[1537,1538] name[1539,1548] :[1548,1549] name[1550,1555] ([1555,1556] {[1556,1557] name[1558,1564] :[1564,1565] num[1566,1567] }[1568,1569] )[1569,1570] ,[1570,1571] name[1572,1577] :[1577,1578] name[1579,1584] ([1584,1585] num[1585,1586] )[1586,1587] }[1588,1589] ;[1589,1590] name[1592,1595] ([1595,1596] string[1596,1607|1597,1606]="inherited" ,[1607,1608] name[1609,1618] .[1618,1619] name[1619,1624] )[1624,1625] ;[1625,1626] const[1628,1633] name[1634,1640] =[1641,1642] {[1643,1644] ...[1645,1648] name[1648,1653] ([1653,1654] {[1654,1655] name[1656,1662] :[1662,1663] num[1664,1665] }[1666,1667] )[1667,1668] ,[1668,1669] name[1670,1675] :[1675,1676] name[1677,1682] ([1682,1683] num[1683,1684] )[1684,1685] }[1686,1687] ;[1687,1688] name[1690,1693] ([1693,1694] string[1694,1702|1695,1701]="spread" ,[1702,1703] name[1704,1710] .[1710,1711] name[1711,1716] )[1716,1717] ;[1717,1718] const[1720,1725] name[1726,1732] =[1733,1734] {[1735,1736] name[1737,1738] :[1738,1739] name[1740,1745] ([1745,1746] num[1746,1747] )[1747,1748] ,[1748,1749] name[1750,1751] :[1751,1752] name[1753,1758] ([1758,1759] num[1759,1760] )[1760,1761] }[1762,1763] ;[1763,1764] name[1766,1769] ([1769,1770] string[1770,1778|1771,1777]="single" ,[1778,1779] name[1780,1786] .[1786,1787] name[1787,1788] ,[1788,1789] name[1790,1796] .[1796,1797] name[1797,1798] )[1798,1799] ;[1799,1800] }[1801,1802] )[1802,1803] ([1803,1804] )[1804,1805] ;[1805,1806] ([1807,1808] function[1808,1816] ([1817,1818] )[1818,1819] {[1820,1821] const[1823,1828] name[1829,1833] =[1834,1835] {[1836,1837] name[1838,1843] :[1843,1844] name[1845,1850] ([1850,1851] num[1851,1852] )[1852,1853] ,[1853,1854] name[1855,1861] :[1861,1862] name[1863,1868] ([1868,1869] num[1869,1870] )[1870,1871] }[1872,1873] ;[1873,1874] name[1876,1879] ([1879,1880] string[1880,1888|1881,1887]="pinned" ,[1888,1889] name[1890,1894] .[1894,1895] name[1895,1900] ,[1900,1901] name[1902,1906] ([1906,1907] string[1907,1920|1908,1919]="seen.second" )[1920,1921] )[1921,1922] ;[1922,1923] }[1924,1925] )[1925,1926] ([1926,1927] )[1927,1928] ;[1928,1929] end=1930
+([0,1] function[1,9] ([10,11] )[11,12] {[13,14] comment[16,88|18,88|16,18]// function[90,98] name[99,103] ([103,104] )[104,105] {[106,107] return[110,116] [[117,118] name[118,123] .[123,124] name[124,138] ,[138,139] name[140,145] .[145,146] name[146,160] ,[160,161] name[162,167] .[167,168] name[168,182] ][182,183] ;[183,184] }[186,187] name[189,192] ([192,193] string[193,199|194,198]="late" ,[199,200] name[201,208] ([208,209] name[209,213] )[213,214] )[214,215] ;[215,216] const[218,223] name[224,229] =[230,231] {[232,233] name[234,248] :[248,249] name[250,255] ([255,256] num[256,257] )[257,258] ,[258,259] name[260,274] :[274,275] name[276,281] ([281,282] num[282,283] )[283,284] ,[284,285] name[286,287] :[287,288] num[289,290] }[291,292] ;[292,293] name[295,298] ([298,299] string[299,305|300,304]="late" ,[305,306] name[307,314] ([314,315] name[315,319] )[319,320] )[320,321] ;[321,322] const[325,330] name[331,339] =[340,341] {[342,343] name[344,351] :[351,352] name[353,358] ([358,359] num[359,360] )[360,361] ,[361,362] name[363,371] :[371,372] ([373,374] name[374,379] ([379,380] num[380,381] )[381,382] )[382,383] }[384,385] ;[385,386] name[388,396] .[396,397] name[397,404] ++/--[404,406] ;[406,407] [[409,410] name[410,418] .[418,419] name[419,427] ][427,428] =[429,430] [[431,432] name[432,440] .[440,441] name[441,448] +/-[449,450] name[451,459] ?.[459,461] name[461,469] ][469,470] ;[470,471] name[473,476] ([476,477] string[477,486|478,485]="written" ,[486,487] name[488,496] .[496,497] name[497,504] ,[504,505] name[506,514] .[514,515] name[515,523] )[523,524] ;[524,525] comment[528,585|530,585|528,530]// const[587,592] name[593,599] =[600,601] {[602,603] name[604,607] :[607,608] name[609,614] ([614,615] name[615,623] )[623,624] ,[624,625] name[626,630] :[630,631] name[632,637] ([637,638] string[638,646|639,645]="called" )[646,647] }[648,649] ;[649,650] name[652,655] ([655,656] string[656,664|657,663]="called" ,[664,665] name[666,672] .[672,673] name[673,676] ([676,677] )[677,678] ,[678,679] ([680,681] name[681,687] .[687,688] name[688,691] )[691,692] ([692,693] )[693,694] ,[694,695] name[696,702] .[702,703] name[703,707] )[707,708] ;[708,709] const[711,716] name[717,723] =[724,725] {[726,727] name[728,731] :[731,732] name[733,738] ([738,739] name[739,747] )[747,748] ,[748,749] name[750,754] :[754,755] name[756,761] ([761,762] string[762,770|763,769]="tagged" )[770,771] }[772,773] ;[773,774] name[776,779] ([779,780] string[780,788|781,787]="tagged" ,[788,789] name[790,796] .[796,797] name[797,800] `[800,801] template[801,805] `[805,806] ,[806,807] name[808,814] .[814,815] name[815,819] )[819,820] ;[820,821] const[823,828] name[829,836] =[837,838] {[839,840] name[841,846] :[846,847] name[848,853] ([853,854] num[854,855] )[855,856] ,[856,857] name[858,864] :[864,865] name[866,871] ([871,872] num[872,873] )[873,874] }[875,876] ;[876,877] name[879,882] ([882,883] string[883,892|884,891]="deleted" ,[892,893] delete[894,900] name[901,908] .[908,909] name[909,914] ,[914,915] delete[916,922] name[923,930] ?.[930,932] name[932,938] ,[938,939] name[940,947] .[947,948] name[948,953] )[953,954] ;[954,955] const[957,962] name[963,970] =[971,972] {[973,974] name[975,980] :[980,981] name[982,987] ([987,988] num[988,989] )[989,990] ,[990,991] name[992,998] :[998,999] name[1000,1005] ([1005,1006] num[1006,1007] )[1007,1008] }[1009,1010] ;[1010,1011] name[1013,1016] ([1016,1017] string[1017,1026|1018,1025]="missing" ,[1026,1027] name[1028,1035] .[1035,1036] name[1036,1041] ,[1041,1042] typeof[1043,1049] name[1050,1057] .[1057,1058] name[1058,1066] ,[1066,1067] name[1068,1075] .[1075,1076] name[1076,1077] )[1077,1078] ;[1078,1079] const[1081,1086] name[1087,1095] =[1096,1097] {[1098,1099] name[1100,1105] :[1105,1106] name[1107,1112] ([1112,1113] num[1113,1114] )[1114,1115] ,[1115,1116] name[1117,1123] :[1123,1124] name[1125,1130] ([1130,1131] num[1131,1132] )[1132,1133] }[1134,1135] ;[1135,1136] name[1138,1141] ([1141,1142] string[1142,1152|1143,1151]="computed" ,[1152,1153] name[1154,1162] [[1162,1163] name[1163,1168] ([1168,1169] string[1169,1177|1170,1176]="second" )[1177,1178] ][1178,1179] ,[1179,1180] name[1181,1189] .[1189,1190] name[1190,1195] )[1195,1196] ;[1196,1197] const[1199,1204] name[1205,1213] =[1214,1215] {[1216,1217] name[1218,1223] :[1223,1224] name[1225,1230] ([1230,1231] num[1231,1232] )[1232,1233] ,[1233,1234] name[1235,1241] :[1241,1242] name[1243,1248] ([1248,1249] num[1249,1250] )[1250,1251] }[1252,1253] ;[1253,1254] name[1256,1259] ([1259,1260] string[1260,1270|1261,1269]="escaping" ,[1270,1271] name[1272,1280] .[1280,1281] name[1281,1286] ,[1286,1287] name[1288,1294] .[1294,1295] name[1295,1299] ([1299,1300] name[1300,1305] ([1305,1306] name[1306,1314] )[1314,1315] )[1315,1316] )[1316,1317] ;[1317,1318] const[1320,1325] name[1326,1331] =[1332,1333] {[1334,1335] name[1336,1341] :[1341,1342] ([1343,1344] )[1344,1345] =>[1346,1348] num[1349,1350] ,[1350,1351] name[1352,1358] :[1358,1359] name[1360,1365] ([1365,1366] num[1366,1367] )[1367,1368] }[1369,1370] ;[1370,1371] name[1373,1376] ([1376,1377] string[1377,1384|1378,1383]="named" ,[1384,1385] name[1386,1391] ([1391,1392] name[1392,1397] .[1397,1398] name[1398,1403] )[1403,1404] .[1404,1405] name[1405,1409] ,[1409,1410] name[1411,1416] .[1416,1417] name[1417,1423] )[1423,1424] ;[1424,1425] const[1427,1432] name[1433,1439] =[1440,1441] {[1442,1443] string[1444,1455|1445,1454]="first-key" :[1455,1456] name[1457,1462] ([1462,1463] num[1463,1464] )[1464,1465] ,[1465,1466] name[1467,1473] :[1473,1474] name[1475,1480] ([1480,1481] num[1481,1482] )[1482,1483] }[1484,1485] ;[1485,1486] name[1488,1491] ([1491,1492] string[1492,1500|1493,1499]="quoted" ,[1500,1501] name[1502,1508] .[1508,1509] name[1509,1515] )[1515,1516] ;[1516,1517] const[1519,1524] name[1525,1534] =[1535,1536] {[1537,1538] name[1539,1548] :[1548,1549] name[1550,1555] ([1555,1556] {[1556,1557] name[1558,1564] :[1564,1565] num[1566,1567] }[1568,1569] )[1569,1570] ,[1570,1571] name[1572,1577] :[1577,1578] name[1579,1584] ([1584,1585] num[1585,1586] )[1586,1587] }[1588,1589] ;[1589,1590] name[1592,1595] ([1595,1596] string[1596,1607|1597,1606]="inherited" ,[1607,1608] name[1609,1618] .[1618,1619] name[1619,1624] )[1624,1625] ;[1625,1626] const[1628,1633] name[1634,1640] =[1641,1642] {[1643,1644] ...[1645,1648] name[1648,1653] ([1653,1654] {[1654,1655] name[1656,1662] :[1662,1663] num[1664,1665] }[1666,1667] )[1667,1668] ,[1668,1669] name[1670,1675] :[1675,1676] name[1677,1682] ([1682,1683] num[1683,1684] )[1684,1685] }[1686,1687] ;[1687,1688] name[1690,1693] ([1693,1694] string[1694,1702|1695,1701]="spread" ,[1702,1703] name[1704,1710] .[1710,1711] name[1711,1716] )[1716,1717] ;[1717,1718] for[1720,1723] ([1724,1725] var[1725,1728] name[1729,1735] =[1736,1737] {[1738,1739] name[1740,1745] :[1745,1746] name[1747,1752] ([1752,1753] num[1753,1754] )[1754,1755] ,[1755,1756] name[1757,1763] :[1763,1764] name[1765,1770] ([1770,1771] num[1771,1772] )[1772,1773] }[1774,1775] in[1776,1778] {[1779,1780] name[1781,1784] :[1784,1785] num[1786,1787] }[1788,1789] )[1789,1790] name[1793,1796] ([1796,1797] string[1797,1805|1798,1804]="looped" ,[1805,1806] name[1807,1813] .[1813,1814] name[1814,1819] ,[1819,1820] name[1821,1827] .[1827,1828] name[1828,1834] )[1834,1835] ;[1835,1836] const[1838,1843] name[1844,1850] =[1851,1852] {[1853,1854] name[1855,1856] :[1856,1857] name[1858,1863] ([1863,1864] num[1864,1865] )[1865,1866] ,[1866,1867] name[1868,1869] :[1869,1870] name[1871,1876] ([1876,1877] num[1877,1878] )[1878,1879] }[1880,1881] ;[1881,1882] name[1884,1887] ([1887,1888] string[1888,1896|1889,1895]="single" ,[1896,1897] name[1898,1904] .[1904,1905] name[1905,1906] ,[1906,1907] name[1908,1914] .[1914,1915] name[1915,1916] )[1916,1917] ;[1917,1918] }[1919,1920] )[1920,1921] ([1921,1922] )[1922,1923] ;[1923,1924] ([1925,1926] function[1926,1934] ([1935,1936] )[1936,1937] {[1938,1939] const[1941,1946] name[1947,1951] =[1952,1953] {[1954,1955] name[1956,1961] :[1961,1962] name[1963,1968] ([1968,1969] num[1969,1970] )[1970,1971] ,[1971,1972] name[1973,1979] :[1979,1980] name[1981,1986] ([1986,1987] num[1987,1988] )[1988,1989] }[1990,1991] ;[1991,1992] name[1994,1997] ([1997,1998] string[1998,2006|1999,2005]="pinned" ,[2006,2007] name[2008,2012] .[2012,2013] name[2013,2018] ,[2018,2019] name[2020,2024] ([2024,2025] string[2025,2038|2026,2037]="seen.second" )[2038,2039] )[2039,2040] ;[2040,2041] }[2042,2043] )[2043,2044] ([2044,2045] )[2045,2046] ;[2046,2047] end=2048
 ```
 
 ## parses: tree
 
 ```
-Program[0,1930] sourceType="module"
-  body[0]: ExpressionStatement[0,1806]
-    expression: CallExpression[0,1805]
-      callee: FunctionExpression[1,1802]
-        body: BlockStatement[13,1802]
+Program[0,2048] sourceType="script"
+  body[0]: ExpressionStatement[0,1924]
+    expression: CallExpression[0,1923]
+      callee: FunctionExpression[1,1920]
+        body: BlockStatement[13,1920]
           body[0]: FunctionDeclaration[90,187]
             id: Identifier[99,103] name="late"
             body: BlockStatement[106,187]
@@ -364,170 +364,103 @@ Program[0,1930] sourceType="module"
               arguments[1]: MemberExpression[1704,1716]
                 object: Identifier[1704,1710] name="spread"
                 property: Identifier[1711,1716] name="first"
-          body[28]: VariableDeclaration[1720,1764] kind="const"
-            declarations: VariableDeclarator[1726,1763]
-              id: Identifier[1726,1732] name="single"
-              init: ObjectExpression[1735,1763]
-                properties[0]: Property[1737,1748] kind="init"
-                  key: Identifier[1737,1738] name="x"
-                  value: CallExpression[1740,1748]
-                    callee: Identifier[1740,1745] name="value"
-                    arguments: Literal[1746,1747] value=1 raw="1"
-                properties[1]: Property[1750,1761] kind="init"
-                  key: Identifier[1750,1751] name="y"
-                  value: CallExpression[1753,1761]
-                    callee: Identifier[1753,1758] name="value"
-                    arguments: Literal[1759,1760] value=2 raw="2"
-          body[29]: ExpressionStatement[1766,1800]
-            expression: CallExpression[1766,1799]
-              callee: Identifier[1766,1769] name="log"
-              arguments[0]: Literal[1770,1778] value="single" raw="\"single\""
-              arguments[1]: MemberExpression[1780,1788]
-                object: Identifier[1780,1786] name="single"
-                property: Identifier[1787,1788] name="x"
-              arguments[2]: MemberExpression[1790,1798]
-                object: Identifier[1790,1796] name="single"
-                property: Identifier[1797,1798] name="y"
-  body[1]: ExpressionStatement[1807,1929]
-    expression: CallExpression[1807,1928]
-      callee: FunctionExpression[1808,1925]
-        body: BlockStatement[1820,1925]
-          body[0]: VariableDeclaration[1823,1874] kind="const"
-            declarations: VariableDeclarator[1829,1873]
-              id: Identifier[1829,1833] name="seen"
-              init: ObjectExpression[1836,1873]
-                properties[0]: Property[1838,1853] kind="init"
-                  key: Identifier[1838,1843] name="first"
-                  value: CallExpression[1845,1853]
-                    callee: Identifier[1845,1850] name="value"
-                    arguments: Literal[1851,1852] value=1 raw="1"
-                properties[1]: Property[1855,1871] kind="init"
-                  key: Identifier[1855,1861] name="second"
-                  value: CallExpression[1863,1871]
-                    callee: Identifier[1863,1868] name="value"
-                    arguments: Literal[1869,1870] value=2 raw="2"
-          body[1]: ExpressionStatement[1876,1923]
-            expression: CallExpression[1876,1922]
-              callee: Identifier[1876,1879] name="log"
-              arguments[0]: Literal[1880,1888] value="pinned" raw="\"pinned\""
-              arguments[1]: MemberExpression[1890,1900]
-                object: Identifier[1890,1894] name="seen"
-                property: Identifier[1895,1900] name="first"
-              arguments[2]: CallExpression[1902,1921]
-                callee: Identifier[1902,1906] name="eval"
-                arguments: Literal[1907,1920] value="seen.second" raw="\"seen.second\""
+          body[28]: ForInStatement[1720,1836]
+            left: VariableDeclaration[1725,1775] kind="var"
+              declarations: VariableDeclarator[1729,1775]
+                id: Identifier[1729,1735] name="looped"
+                init: ObjectExpression[1738,1775]
+                  properties[0]: Property[1740,1755] kind="init"
+                    key: Identifier[1740,1745] name="first"
+                    value: CallExpression[1747,1755]
+                      callee: Identifier[1747,1752] name="value"
+                      arguments: Literal[1753,1754] value=1 raw="1"
+                  properties[1]: Property[1757,1773] kind="init"
+                    key: Identifier[1757,1763] name="second"
+                    value: CallExpression[1765,1773]
+                      callee: Identifier[1765,1770] name="value"
+                      arguments: Literal[1771,1772] value=2 raw="2"
+            right: ObjectExpression[1779,1789]
+              properties: Property[1781,1787] kind="init"
+                key: Identifier[1781,1784] name="key"
+                value: Literal[1786,1787] value=1 raw="1"
+            body: ExpressionStatement[1793,1836]
+              expression: CallExpression[1793,1835]
+                callee: Identifier[1793,1796] name="log"
+                arguments[0]: Literal[1797,1805] value="looped" raw="\"looped\""
+                arguments[1]: MemberExpression[1807,1819]
+                  object: Identifier[1807,1813] name="looped"
+                  property: Identifier[1814,1819] name="first"
+                arguments[2]: MemberExpression[1821,1834]
+                  object: Identifier[1821,1827] name="looped"
+                  property: Identifier[1828,1834] name="second"
+          body[29]: VariableDeclaration[1838,1882] kind="const"
+            declarations: VariableDeclarator[1844,1881]
+              id: Identifier[1844,1850] name="single"
+              init: ObjectExpression[1853,1881]
+                properties[0]: Property[1855,1866] kind="init"
+                  key: Identifier[1855,1856] name="x"
+                  value: CallExpression[1858,1866]
+                    callee: Identifier[1858,1863] name="value"
+                    arguments: Literal[1864,1865] value=1 raw="1"
+                properties[1]: Property[1868,1879] kind="init"
+                  key: Identifier[1868,1869] name="y"
+                  value: CallExpression[1871,1879]
+                    callee: Identifier[1871,1876] name="value"
+                    arguments: Literal[1877,1878] value=2 raw="2"
+          body[30]: ExpressionStatement[1884,1918]
+            expression: CallExpression[1884,1917]
+              callee: Identifier[1884,1887] name="log"
+              arguments[0]: Literal[1888,1896] value="single" raw="\"single\""
+              arguments[1]: MemberExpression[1898,1906]
+                object: Identifier[1898,1904] name="single"
+                property: Identifier[1905,1906] name="x"
+              arguments[2]: MemberExpression[1908,1916]
+                object: Identifier[1908,1914] name="single"
+                property: Identifier[1915,1916] name="y"
+  body[1]: ExpressionStatement[1925,2047]
+    expression: CallExpression[1925,2046]
+      callee: FunctionExpression[1926,2043]
+        body: BlockStatement[1938,2043]
+          body[0]: VariableDeclaration[1941,1992] kind="const"
+            declarations: VariableDeclarator[1947,1991]
+              id: Identifier[1947,1951] name="seen"
+              init: ObjectExpression[1954,1991]
+                properties[0]: Property[1956,1971] kind="init"
+                  key: Identifier[1956,1961] name="first"
+                  value: CallExpression[1963,1971]
+                    callee: Identifier[1963,1968] name="value"
+                    arguments: Literal[1969,1970] value=1 raw="1"
+                properties[1]: Property[1973,1989] kind="init"
+                  key: Identifier[1973,1979] name="second"
+                  value: CallExpression[1981,1989]
+                    callee: Identifier[1981,1986] name="value"
+                    arguments: Literal[1987,1988] value=2 raw="2"
+          body[1]: ExpressionStatement[1994,2041]
+            expression: CallExpression[1994,2040]
+              callee: Identifier[1994,1997] name="log"
+              arguments[0]: Literal[1998,2006] value="pinned" raw="\"pinned\""
+              arguments[1]: MemberExpression[2008,2018]
+                object: Identifier[2008,2012] name="seen"
+                property: Identifier[2013,2018] name="first"
+              arguments[2]: CallExpression[2020,2039]
+                callee: Identifier[2020,2024] name="eval"
+                arguments: Literal[2025,2038] value="seen.second" raw="\"seen.second\""
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-(
-  function () {
-    function late() {
-      return [codes.UNKNOWN_ESCAPE, codes.EXPECTED_TOKEN, codes.UNKNOWN_ESCAPE];
-    }
-    log("late", attempt(late));
-    const codes = { EXPECTED_TOKEN: value(1), UNKNOWN_ESCAPE: value(2), a: 3 };
-    log("late", attempt(late));
-
-    const counters = { started: value(0), finished: value(5) };
-    counters.started++;
-    [counters.finished] = [counters.started + counters?.finished];
-    log("written", counters.started, counters.finished);
-    const called = { run: value(receiver), name: value("called") };
-    log("called", called.run(), called.run(), called.name);
-    const tagged = { run: value(receiver), name: value("tagged") };
-    log("tagged", tagged.run`text`, tagged.name);
-    const deleted = { first: value(1), second: value(2) };
-    log("deleted", delete deleted.first, delete deleted?.second, deleted.first);
-    const missing = { first: value(1), second: value(2) };
-    log("missing", missing.first, typeof missing.toString, missing.a);
-    const computed = { first: value(1), second: value(2) };
-    log("computed", computed[value("second")], computed.first);
-    const escaping = { first: value(1), second: value(2) };
-    log("escaping", escaping.first, Object.keys(value(escaping)));
-    const named = { first: () => 1, second: value(2) };
-    log("named", value(named.first).name, named.second);
-    const quoted = { "first-key": value(1), second: value(2) };
-    log("quoted", quoted.second);
-    const inherited = { __proto__: value({ second: 2 }), first: value(1) };
-    log("inherited", inherited.first);
-    const spread = { ...value({ second: 2 }), first: value(1) };
-    log("spread", spread.first);
-    const single = { x: value(1), y: value(2) };
-    log("single", single.x, single.y);
-  }
-)();
-(
-  function () {
-    const seen = { first: value(1), second: value(2) };
-    log("pinned", seen.first, eval("seen.second"));
-  }
-)();
-```
-
-## prints {"mode":"minify"}: code
-
-```
-(function(){function late(){return[codes.UNKNOWN_ESCAPE,codes.EXPECTED_TOKEN,codes.UNKNOWN_ESCAPE]}log("late",attempt(late));const codes={EXPECTED_TOKEN:value(1),UNKNOWN_ESCAPE:value(2),a:3};log("late",attempt(late));const counters={started:value(0),finished:value(5)};counters.started++;[counters.finished]=[counters.started+counters?.finished];log("written",counters.started,counters.finished);const called={run:value(receiver),name:value("called")};log("called",called.run(),called.run(),called.name);const tagged={run:value(receiver),name:value("tagged")};log("tagged",tagged.run`text`,tagged.name);const deleted={first:value(1),second:value(2)};log("deleted",delete deleted.first,delete deleted?.second,deleted.first);const missing={first:value(1),second:value(2)};log("missing",missing.first,typeof missing.toString,missing.a);const computed={first:value(1),second:value(2)};log("computed",computed[value("second")],computed.first);const escaping={first:value(1),second:value(2)};log("escaping",escaping.first,Object.keys(value(escaping)));const named={first:()=>1,second:value(2)};log("named",value(named.first).name,named.second);const quoted={"first-key":value(1),second:value(2)};log("quoted",quoted.second);const inherited={__proto__:value({second:2}),first:value(1)};log("inherited",inherited.first);const spread={...value({second:2}),first:value(1)};log("spread",spread.first);const single={x:value(1),y:value(2)};log("single",single.x,single.y)})();(function(){const seen={first:value(1),second:value(2)};log("pinned",seen.first,eval("seen.second"))})();
+throws: for-in loop variable declaration may not have an initializer (36:6)
 ```
 
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-!function(){function e(){return[t.e,t.t,t.e]}log("late",attempt(e));let t={t:value(1),e:value(2),s:3};log("late",attempt(e));let s={e:value(0),t:value(5)};s.e++,[s.t]=[s.e+s?.t],log("written",s.e,s.t);let n={run:value(receiver),name:value("called")};log("called",n.run(),n.run(),n.name);let l={run:value(receiver),name:value("tagged")};log("tagged",l.run`text`,l.name);let a={first:value(1),second:value(2)};log("deleted",delete a.first,delete a?.second,a.first);let o={first:value(1),second:value(2)};log("missing",o.first,typeof o.toString,o.a);let d={first:value(1),second:value(2)};log("computed",d[value("second")],d.first);let c={first:value(1),second:value(2)};log("escaping",c.first,Object.keys(value(c)));let i={first:()=>1,second:value(2)};log("named",value(i.first).name,i.second);let u={"first-key":value(1),second:value(2)};log("quoted",u.second);let r={__proto__:value({second:2}),first:value(1)};log("inherited",r.first);let g={...value({second:2}),first:value(1)};log("spread",g.first);let v={x:value(1),y:value(2)};log("single",v.x,v.y)}(),function(){const seen={first:value(1),second:value(2)};log("pinned",seen.first,eval("seen.second"))}();
+!function(){function e(){return[t.e,t.t,t.e]}log("late",attempt(e));let t={t:value(1),e:value(2),s:3};log("late",attempt(e));let s={e:value(0),t:value(5)};s.e++,[s.t]=[s.e+s?.t],log("written",s.e,s.t);let n={run:value(receiver),name:value("called")};log("called",n.run(),n.run(),n.name);let l={run:value(receiver),name:value("tagged")};log("tagged",l.run`text`,l.name);let o={first:value(1),second:value(2)};log("deleted",delete o.first,delete o?.second,o.first);let a={first:value(1),second:value(2)};log("missing",a.first,typeof a.toString,a.a);let d={first:value(1),second:value(2)};log("computed",d[value("second")],d.first);let c={first:value(1),second:value(2)};log("escaping",c.first,Object.keys(value(c)));let i={first:()=>1,second:value(2)};log("named",value(i.first).name,i.second);let u={"first-key":value(1),second:value(2)};log("quoted",u.second);let r={__proto__:value({second:2}),first:value(1)};log("inherited",r.first);let g={...value({second:2}),first:value(1)};log("spread",g.first);for(var v={first:value(1),second:value(2)}in{key:1})log("looped",v.first,v.second);let f={x:value(1),y:value(2)};log("single",f.x,f.y)}(),function(){const seen={first:value(1),second:value(2)};log("pinned",seen.first,eval("seen.second"))}();
 ```
 
 ## prints {"mode":"minify","mangle":{"keep_fnames":true}}: code
 
 ```
-!function(){function late(){return[e.UNKNOWN_ESCAPE,e.EXPECTED_TOKEN,e.UNKNOWN_ESCAPE]}log("late",attempt(late));let e={EXPECTED_TOKEN:value(1),UNKNOWN_ESCAPE:value(2),a:3};log("late",attempt(late));let t={started:value(0),finished:value(5)};t.started++,[t.finished]=[t.started+t?.finished],log("written",t.started,t.finished);let s={run:value(receiver),name:value("called")};log("called",s.run(),s.run(),s.name);let n={run:value(receiver),name:value("tagged")};log("tagged",n.run`text`,n.name);let l={first:value(1),second:value(2)};log("deleted",delete l.first,delete l?.second,l.first);let a={first:value(1),second:value(2)};log("missing",a.first,typeof a.toString,a.a);let o={first:value(1),second:value(2)};log("computed",o[value("second")],o.first);let d={first:value(1),second:value(2)};log("escaping",d.first,Object.keys(value(d)));let c={first:()=>1,second:value(2)};log("named",value(c.first).name,c.second);let i={"first-key":value(1),second:value(2)};log("quoted",i.second);let u={__proto__:value({second:2}),first:value(1)};log("inherited",u.first);let r={...value({second:2}),first:value(1)};log("spread",r.first);let g={x:value(1),y:value(2)};log("single",g.x,g.y)}(),function(){const seen={first:value(1),second:value(2)};log("pinned",seen.first,eval("seen.second"))}();
-```
-
-## prints {"mode":"copy"}: code
-
-```
-(function () {
-	// Read before it is set, so the values cannot be folded into the reads.
-	function late() {
-		return [codes.UNKNOWN_ESCAPE, codes.EXPECTED_TOKEN, codes.UNKNOWN_ESCAPE];
-	}
-	log("late", attempt(late));
-	const codes = { EXPECTED_TOKEN: value(1), UNKNOWN_ESCAPE: value(2), a: 3 };
-	log("late", attempt(late));
-
-	const counters = { started: value(0), finished: (value(5)) };
-	counters.started++;
-	[counters.finished] = [counters.started + counters?.finished];
-	log("written", counters.started, counters.finished);
-
-	// Each of these could tell the keys apart, so they stay.
-	const called = { run: value(receiver), name: value("called") };
-	log("called", called.run(), (called.run)(), called.name);
-	const tagged = { run: value(receiver), name: value("tagged") };
-	log("tagged", tagged.run`text`, tagged.name);
-	const deleted = { first: value(1), second: value(2) };
-	log("deleted", delete deleted.first, delete deleted?.second, deleted.first);
-	const missing = { first: value(1), second: value(2) };
-	log("missing", missing.first, typeof missing.toString, missing.a);
-	const computed = { first: value(1), second: value(2) };
-	log("computed", computed[value("second")], computed.first);
-	const escaping = { first: value(1), second: value(2) };
-	log("escaping", escaping.first, Object.keys(value(escaping)));
-	const named = { first: () => 1, second: value(2) };
-	log("named", value(named.first).name, named.second);
-	const quoted = { "first-key": value(1), second: value(2) };
-	log("quoted", quoted.second);
-	const inherited = { __proto__: value({ second: 2 }), first: value(1) };
-	log("inherited", inherited.first);
-	const spread = { ...value({ second: 2 }), first: value(1) };
-	log("spread", spread.first);
-	const single = { x: value(1), y: value(2) };
-	log("single", single.x, single.y);
-})();
-(function () {
-	const seen = { first: value(1), second: value(2) };
-	log("pinned", seen.first, eval("seen.second"));
-})();
-
+!function(){function late(){return[e.UNKNOWN_ESCAPE,e.EXPECTED_TOKEN,e.UNKNOWN_ESCAPE]}log("late",attempt(late));let e={EXPECTED_TOKEN:value(1),UNKNOWN_ESCAPE:value(2),a:3};log("late",attempt(late));let t={started:value(0),finished:value(5)};t.started++,[t.finished]=[t.started+t?.finished],log("written",t.started,t.finished);let s={run:value(receiver),name:value("called")};log("called",s.run(),s.run(),s.name);let n={run:value(receiver),name:value("tagged")};log("tagged",n.run`text`,n.name);let l={first:value(1),second:value(2)};log("deleted",delete l.first,delete l?.second,l.first);let o={first:value(1),second:value(2)};log("missing",o.first,typeof o.toString,o.a);let a={first:value(1),second:value(2)};log("computed",a[value("second")],a.first);let d={first:value(1),second:value(2)};log("escaping",d.first,Object.keys(value(d)));let c={first:()=>1,second:value(2)};log("named",value(c.first).name,c.second);let i={"first-key":value(1),second:value(2)};log("quoted",i.second);let u={__proto__:value({second:2}),first:value(1)};log("inherited",u.first);let r={...value({second:2}),first:value(1)};log("spread",r.first);for(var g={first:value(1),second:value(2)}in{key:1})log("looped",g.first,g.second);let v={x:value(1),y:value(2)};log("single",v.x,v.y)}(),function(){const seen={first:value(1),second:value(2)};log("pinned",seen.first,eval("seen.second"))}();
 ```

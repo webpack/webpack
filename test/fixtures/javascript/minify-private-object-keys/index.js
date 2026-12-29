@@ -33,6 +33,8 @@
 	log("inherited", inherited.first);
 	const spread = { ...value({ second: 2 }), first: value(1) };
 	log("spread", spread.first);
+	for (var looped = { first: value(1), second: value(2) } in { key: 1 })
+		log("looped", looped.first, looped.second);
 	const single = { x: value(1), y: value(2) };
 	log("single", single.x, single.y);
 })();
