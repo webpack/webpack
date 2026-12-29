@@ -1,0 +1,10 @@
+{
+  "browserslist": {
+    "defaults": [
+      "Chrome >= 80"
+    ],
+    "modern": [
+      "Chrome >= 120"
+    ]
+  }
+}
