@@ -146,6 +146,17 @@ const builds = [
 		}
 	},
 	{
+		name: "redundant separator",
+		entry: {
+			"a/shared": "./shared.js",
+			server: {
+				import: "./server.js",
+				dependOn: "a/shared",
+				filename: "a//[name].[contenthash].js"
+			}
+		}
+	},
+	{
 		name: "directories in names",
 		entry: {
 			"a/shared": "./shared.js",

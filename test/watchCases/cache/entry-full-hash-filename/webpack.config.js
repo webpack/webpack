@@ -24,7 +24,20 @@ const builds = [
 	},
 	{
 		name: "function reading the hash",
-		filename: ({ chunk, hash }) => `${chunk && chunk.name}.${hash}.EXT`
+		// Takes the hash apart, so an empty stand-in would throw.
+		filename: ({ chunk, hash }) =>
+			`${chunk && chunk.name}.${
+				/** @type {RegExpMatchArray} */ (
+					/** @type {string} */ (hash).match(/../g)
+				).join("-")
+			}.EXT`
+	},
+	{
+		name: "function reading the runtime",
+		filename: ({ chunk, runtime }) =>
+			`${chunk && chunk.name}.${
+				/** @type {string} */ (runtime).toString()
+			}.[fullhash].EXT`
 	},
 	{
 		name: "entry named by its content",
