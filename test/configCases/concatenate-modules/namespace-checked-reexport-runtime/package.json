@@ -1,0 +1,3 @@
+{
+  "sideEffects": ["./a.js", "./b.js", "./barrel.js"]
+}
