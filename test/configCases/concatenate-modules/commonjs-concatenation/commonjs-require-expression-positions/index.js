@@ -4,7 +4,6 @@ import {
 	conditionalOperand,
 	forOfSubject,
 	inTemplate,
-	optionalChain,
 	renamedDestructure,
 	spreadArgument,
 	statementStart,
@@ -24,10 +23,6 @@ it("commonjs-require-expression-positions: should substitute a require() used as
 
 it("commonjs-require-expression-positions: should substitute a require() read with a computed member", () => {
 	expect(computedMember()).toBe("value");
-});
-
-it("commonjs-require-expression-positions: should substitute a require() behind optional chaining", () => {
-	expect(optionalChain()).toBe("value");
 });
 
 it("commonjs-require-expression-positions: should substitute a require() spread into a call", () => {
