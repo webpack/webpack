@@ -56,13 +56,14 @@ const SKIPPED = byCase([
 ]);
 
 // how long a step waits for the watcher before it invalidates the watching
-const EVENT_TIMEOUT = 2000;
+const EVENT_TIMEOUT = 1000;
 // how long a build may take
 const BUILD_TIMEOUT = 30000;
-// a quiet spell that shows no further build follows the step
-const SETTLE_DELAY = 100;
-// file times resolve to a millisecond, so a step lands after the build before it
-const STEP_DELAY = 50;
+// how long the watcher groups changes, webpack's default
+const AGGREGATE_TIMEOUT = 20;
+// a quiet spell, longer than the grouping, that shows no further build follows
+// the step; it also gives the next step's files a later time than the build
+const SETTLE_DELAY = 60;
 
 /**
  * @param {number} ms how long to wait
@@ -124,6 +125,11 @@ const applyDefaults = (
 			...config.cache,
 			...ownCache,
 			type: "filesystem",
+			// recording webpack's own sources on close takes longer than most cases
+			buildDependencies: {
+				defaultWebpack: [],
+				...(ownCache && ownCache.buildDependencies)
+			},
 			cacheDirectory: path.join(sourceDirectory, ".cache"),
 			name: `config-${index}`
 		};
@@ -251,7 +257,7 @@ const watchSteps = async (
 	try {
 		// a hook that throws ends the build, the case's subject in some steps
 		const watching = /** @type {Watching} */ (
-			compiler.watch({ aggregateTimeout: 50 }, () => {})
+			compiler.watch({ aggregateTimeout: AGGREGATE_TIMEOUT }, () => {})
 		);
 		if (!(await settled(0, BUILD_TIMEOUT))) {
 			throw new Error(
@@ -259,7 +265,6 @@ const watchSteps = async (
 			);
 		}
 		for (const step of steps.slice(1)) {
-			await delay(STEP_DELAY);
 			/** @type {{ step: string | undefined }} */ (currentWatchStep).step =
 				step;
 			const before = builds.started;

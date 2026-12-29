@@ -8,10 +8,5 @@ const { describeCases } = require("./templates/LeakWatchCases");
 // the memory cache never runs
 describeCases({
 	name: "LeakWatchCacheCases",
-	cache: {
-		type: "filesystem",
-		buildDependencies: {
-			defaultWebpack: []
-		}
-	}
+	cache: { type: "filesystem" }
 });
