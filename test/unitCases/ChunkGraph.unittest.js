@@ -4,6 +4,7 @@ const Chunk = require("../../lib/graph/Chunk");
 const ChunkGraph = require("../../lib/graph/ChunkGraph");
 const Entrypoint = require("../../lib/graph/Entrypoint");
 const Dependency = require("../../lib/graph/Dependency");
+const { UsageState } = require("../../lib/graph/ExportsInfo");
 const ModuleGraph = require("../../lib/graph/ModuleGraph");
 const ModuleGraphConnection = require("../../lib/graph/ModuleGraphConnection");
 const RawModule = require("../../lib/module/RawModule");
@@ -450,6 +451,8 @@ describe("ChunkGraph", () => {
 		 * @property {string[]=} previousSourceTypes source types the build before overwrote
 		 * @property {string[]=} currentSourceTypes source types this build overwrites
 		 * @property {string=} previousHashFunction the hash function of the build before
+		 * @property {boolean=} differentLaterUsage whether one fresh runtime has different usage
+		 * @property {boolean=} multipleRuntimes whether the previous map starts with two runtimes
 		 */
 
 		/**
@@ -477,6 +480,16 @@ describe("ChunkGraph", () => {
 				chunkGraph.connectChunkAndModule(chunk, module);
 				chunkGraph.setModuleId(module, 1);
 				chunkGraph._recordModuleExportsTypes(module);
+				if (options.differentLaterUsage) {
+					const exportsInfo = chunkGraph.moduleGraph.getExportsInfo(module);
+					exportsInfo.setHasUseInfo();
+					const info = exportsInfo.getExportInfo("a");
+					info.provided = true;
+					info.setUsed(UsageState.Used, "main");
+					if (chunkGraph === current) {
+						info.setUsed(UsageState.Used, "later");
+					}
+				}
 				if (sourceTypes !== undefined) {
 					chunkGraph.setChunkModuleSourceTypes(
 						chunk,
@@ -486,6 +499,9 @@ describe("ChunkGraph", () => {
 				}
 			}
 			previous.getModuleGraphHash(module, "main");
+			if (options.multipleRuntimes) {
+				previous.getModuleGraphHash(module, "another");
+			}
 			return { previous, current, module, moduleGraph };
 		};
 
@@ -507,6 +523,58 @@ describe("ChunkGraph", () => {
 		it("keeps them when what they read is the same", () => {
 			expect(keeps()).toBe(true);
 		});
+
+		it.each([
+			[false, false],
+			[false, true],
+			[true, false],
+			[true, true]
+		])(
+			"isolates newly queried runtimes (multiple cached: %s, current first: %s)",
+			(multipleRuntimes, currentFirst) => {
+				const options = { differentLaterUsage: true, multipleRuntimes };
+				const fresh = createGraphs(options);
+				const { previous, current, module } = createGraphs(options);
+				const previousExpected = fresh.previous.getModuleGraphHash(
+					fresh.module,
+					"later",
+					false
+				);
+				const currentExpected = fresh.current.getModuleGraphHash(
+					fresh.module,
+					"later",
+					false
+				);
+				expect(previousExpected).not.toBe(currentExpected);
+				expect(current._hasSameModuleGraphHashes(previous, module)).toBe(true);
+				current._copyModuleGraphHashesWithoutConnections(previous, module);
+				const updateHash = jest.spyOn(
+					current.moduleGraph.getExportsInfo(module),
+					"updateHash"
+				);
+				expect(current.getModuleGraphHash(module, "main", false)).toBe(
+					previous.getModuleGraphHash(module, "main", false)
+				);
+				if (multipleRuntimes) {
+					expect(current.getModuleGraphHash(module, "another", false)).toBe(
+						previous.getModuleGraphHash(module, "another", false)
+					);
+				}
+				expect(updateHash).not.toHaveBeenCalled();
+				const first = currentFirst ? current : previous;
+				const second = currentFirst ? previous : current;
+				expect(first.getModuleGraphHash(module, "later", false)).toBe(
+					currentFirst ? currentExpected : previousExpected
+				);
+				expect(second.getModuleGraphHash(module, "later", false)).toBe(
+					currentFirst ? previousExpected : currentExpected
+				);
+				expect(current.getModuleGraphHash(module, "later", false)).toBe(
+					currentExpected
+				);
+				expect(updateHash).toHaveBeenCalledTimes(1);
+			}
+		);
 
 		it("keeps none when an export changed", () => {
 			const { previous, current, module, moduleGraph } = createGraphs();
