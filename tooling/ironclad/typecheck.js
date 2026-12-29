@@ -779,6 +779,8 @@ const valueType = (written, filename) => {
 	if (named !== null && types.isIntegerConstant(named[1], filename)) {
 		return "i32";
 	}
+	// `0 | 1` holds those integers only.
+	if (/^-?\d{1,9}(?:\s*\|\s*-?\d{1,9})+$/.test(trimmed)) return "i32";
 	// `typeof LIMIT` and `0 | 1` are numbers, as TypeScript reads them where `number` goes.
 	if (
 		/^typeof\s+[A-Za-z_$][\w$]*$/.test(trimmed) ||

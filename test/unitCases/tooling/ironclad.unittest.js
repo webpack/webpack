@@ -1024,6 +1024,45 @@ describe("ironclad/compiled programs", () => {
 	 */
 	const callsOf = (name, inputs) => inputs.map((args) => [name, args]);
 
+	/**
+	 * Fixtures cut short, as a source ending anywhere: a read past the end gives
+	 * JavaScript `NaN`, and stops a compiled program that does not look first.
+	 * @param {"css" | "html" | "javascript" | "xml"} lang which fixtures
+	 * @param {string} file the file each keeps its input in
+	 * @param {number} every how many fixtures to go on by
+	 * @returns {string[]} the starts and the ends of each short one taken
+	 */
+	const cutFixtures = (lang, file, every) => {
+		const fs = require("fs");
+		const root = path.join(__dirname, "../../fixtures", lang);
+		/** @type {Set<string>} */
+		const cuts = new Set();
+		for (const [i, name] of fs.readdirSync(root).sort().entries()) {
+			const at = path.join(root, name, file);
+			if (i % every !== 0 || !fs.existsSync(at)) continue;
+			const source = fs.readFileSync(at, "utf8");
+			if (source.length > 200) continue;
+			for (let end = 0; end < source.length; end++) {
+				cuts.add(source.slice(0, end));
+				if (end % 5 === 0) cuts.add(source.slice(end));
+			}
+		}
+		return [...cuts];
+	};
+
+	/**
+	 * @template T
+	 * @param {() => T} run what to run
+	 * @returns {T | string} what it returns, or the error it throws
+	 */
+	const outcome = (run) => {
+		try {
+			return run();
+		} catch (error) {
+			return `! ${/** @type {Error} */ (error).message}`;
+		}
+	};
+
 	it("matches Node.js on loops, branches and early returns", async () => {
 		expect(
 			await differences("loops", [
@@ -2996,6 +3035,17 @@ describe("ironclad/compiled programs", () => {
 				read(real, real.parseHtml(source, 0, options))
 			);
 		}
+		for (const [lang, file, every, options] of /** @type {const} */ ([
+			["html", "index.html", 40, {}],
+			["xml", "index.xml", 12, { xml: true }]
+		])) {
+			for (const cut of cutFixtures(lang, file, every)) {
+				const [compiled, expected] = [facade, real].map((parser) =>
+					outcome(() => read(parser, parser.parseHtml(cut, 0, options)))
+				);
+				expect([cut, compiled]).toEqual([cut, expected]);
+			}
+		}
 		// A trap ends that instance, and the next parse gets a fresh one.
 		const source = fixture("html", "minimize-collapse-whitespace");
 		expect(() => facade.parseHtml(source, -1)).toThrow(
@@ -3090,6 +3140,12 @@ describe("ironclad/compiled programs", () => {
 		for (const name of names) {
 			const source = fixture("css", name);
 			expect(parses(facade, source)).toEqual(parses(real, source));
+		}
+		for (const cut of cutFixtures("css", "index.css", 150)) {
+			const [compiled, expected] = [facade, real].map((parser) =>
+				outcome(() => parses(parser, cut))
+			);
+			expect([cut, compiled]).toEqual([cut, expected]);
 		}
 		// A token stream is the JavaScript parser's own object, which WebAssembly cannot read.
 		const stream = new real.Tokenizer(fixture("css", names[0]));
@@ -3435,6 +3491,26 @@ describe("ironclad/compiled programs", () => {
 		expect(() => values[values.length - 1]).toThrow(
 			"a tree's values are gone once the next parse starts"
 		);
+		for (const cut of cutFixtures("javascript", "index.js", 60)) {
+			for (const options of [
+				{},
+				{ sourceType: "script" },
+				{ ecmaVersion: 9 }
+			]) {
+				const [compiled, expected] = [facade, real].map((parser) =>
+					outcome(() =>
+						parses(
+							parser,
+							cut,
+							/** @type {import("../../../lib/javascript/syntax-parser").JavascriptParseOptions} */ (
+								options
+							)
+						)
+					)
+				);
+				expect([cut, compiled]).toEqual([cut, expected]);
+			}
+		}
 		// Comments pushed onto an `onComment` array, in acorn's key order.
 		const commented = fixture("javascript", "minify-string-shift-folds");
 		/**

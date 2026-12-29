@@ -521,6 +521,12 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   search for `)` is remembered now, 0.9 ms.
 - **Smaller helpers:** a hash is kept in the string, a short literal compared in
   place, and a write no longer reads the item it replaces.
+- **Integers in the JavaScript parser's state:** positions, depths and the
+  edition were doubles too; typed `i32`, each needs no conversion. A code point
+  read past the end is `NaN` on Node.js, so its functions keep `number`.
+- **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
+  where Node.js goes on. The tests compare fixtures cut at any place: `let q`,
+  `a?.` and `<!DOCTYPE d PUBLIC "` differed, and none of 681,678 do now.
 - **TypeScript and older editions** were not compared before. Read with
   `typescript`, the compiled parser stopped where a lookahead popped the context
   stack, a type ended the source or a `function` had no `(`; before ES2021 it
