@@ -1,16 +1,39 @@
 [
-	{ "mode": "minify", "compress": {}, "mangle": false, "behavior": true },
-	{ "mode": "minify", "compress": {}, "mangle": true, "behavior": true },
 	{
 		"mode": "minify",
-		"compress": { "toplevel": true },
+		"compress": {},
 		"mangle": false,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
-		"compress": { "toplevel": true },
-		"mangle": { "toplevel": true },
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {},
+		"mangle": false,
 		"behavior": true
 	}
 ]
