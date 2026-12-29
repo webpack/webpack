@@ -23,10 +23,16 @@
 .grid-line-fraction { grid-row-start: 1.5; grid-row-end: 2 }
 .container { container-name: card; container-type: unknown }
 
+.box-of-an-unknown-unit { margin-top: 1foo; margin-right: 1px; margin-bottom: 2px; margin-left: 3px }
+.flex-shrink-length { flex-grow: 0; flex-shrink: max(1px, 2vw); flex-basis: 0 }
+.grid-line-keyword { grid-row-start: span; grid-row-end: 3 }
+.grid-line-length { grid-column-start: 2; grid-column-end: calc(1px + 1vw) }
+
 /* What the longhands do read still merges. */
 .read-joined-rules { margin-top: auto; margin-right: 1px }
 .read-joined-rules { margin-bottom: calc(1px + 1vw); margin-left: 3px }
 .read-box-of-negatives { margin-top: -1px; margin-right: 1px; margin-bottom: -2%; margin-left: anchor-size(width) }
+.read-box-of-an-escaped-unit { margin-top: 1p\78; margin-right: 1px; margin-bottom: 2px; margin-left: 3px }
 .read-pair-of-calls { row-gap: max(1px, 2vw); column-gap: normal }
 .read-pair-of-words { overflow-x: clip; overflow-y: hidden }
 .read-pair-of-alignments { align-items: stretch; justify-items: center }
@@ -35,4 +41,5 @@
 .read-pair-of-corners { corner-start-start-shape: superellipse(3); corner-start-end-shape: round }
 .read-flex-basis { flex-grow: 3; flex-shrink: 2; flex-basis: calc(1px + 1vw) }
 .read-grid-line { grid-row-start: header; grid-row-end: -1 }
+.read-grid-line-math { grid-column-start: 2; grid-column-end: calc(1 * sibling-index()) }
 .read-container { container-name: card; container-type: inline-size }

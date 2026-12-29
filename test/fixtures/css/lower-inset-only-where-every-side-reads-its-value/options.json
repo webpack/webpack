@@ -1,0 +1,6 @@
+[
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["chrome 70"] }
+	}
+]
