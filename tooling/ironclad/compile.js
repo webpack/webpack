@@ -4609,6 +4609,23 @@ const compile = async (
 				};
 
 				/**
+				 * @param {ExpressionRef} text a string
+				 * @param {ExpressionRef} search what to find in it
+				 * @param {ExpressionRef} from where to start
+				 * @returns {ExpressionRef} its `indexOf`; one literal unit is looked for itself
+				 */
+				const indexOf = (text, search, from) => {
+					const literal = literalOf(search);
+					return literal !== undefined && literal.length === 1
+						? stringCall("stringIndexOfUnit", [
+								text,
+								module.i32.const(literal.charCodeAt(0)),
+								from
+							])
+						: stringCall("stringIndexOf", [text, search, from]);
+				};
+
+				/**
 				 * @param {ExpressionRef} value an expression
 				 * @returns {string | undefined} the literal's text, when it is the address of one
 				 */
@@ -9906,11 +9923,11 @@ const compile = async (
 								};
 							case "indexOf":
 								return {
-									expression: stringCall("stringIndexOf", [
+									expression: indexOf(
 										text,
 										argument(0, "string", 0),
 										argument(1, "i32", 0)
-									]),
+									),
 									type: "i32"
 								};
 							case "startsWith":
@@ -9925,11 +9942,11 @@ const compile = async (
 							case "includes":
 								return {
 									expression: module.i32.ne(
-										stringCall("stringIndexOf", [
+										indexOf(
 											text,
 											argument(0, "string", 0),
 											argument(1, "i32", 0)
-										]),
+										),
 										module.i32.const(-1)
 									),
 									type: "bool"

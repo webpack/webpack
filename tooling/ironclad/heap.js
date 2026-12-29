@@ -61,10 +61,31 @@ function classSize(index) {
 }
 
 /**
+ * A small block given back before is reused at once, kept apart from the rest
+ * as most calls end there.
  * @param {i32} size how many bytes are needed
  * @returns {i32} the address of a block holding them, `0` when memory runs out
  */
 function allocate(size) {
+	if ((size - 1) >>> 0 < SMALL_LIMIT) {
+		const list = FREE_LISTS + (((size - 1) >> 4) << 2);
+		const block = load32(list);
+		if (block !== 0) {
+			store32(list, load32(block + HEADER));
+			store32(block + 4, ALLOCATED);
+			store32(LIVE, load32(LIVE) + 1);
+			return block + HEADER;
+		}
+	}
+	return allocateAny(size);
+}
+
+/**
+ * `allocate` of any size, from a free list or the bump pointer.
+ * @param {i32} size how many bytes are needed
+ * @returns {i32} the address of a block holding them, `0` when memory runs out
+ */
+function allocateAny(size) {
 	if (size < 1 || size > LARGEST) return 0;
 	if (load32(BUMP) === 0) store32(BUMP, HEAP_START);
 	const index = sizeClass(size);

@@ -355,11 +355,17 @@ function copyUnits(from, start, count, to, at) {
 /**
  * @param {i32} first a string
  * @param {i32} second another
- * @returns {i32} a new string, the two one after the other, as wide as the wider
+ * @returns {i32} a reference to a string, the two one after the other, as wide as the wider
  */
 function stringConcat(first, second) {
 	const firstLength = load32(first + LENGTH);
 	const secondLength = load32(second + LENGTH);
+	// With nothing to join, the other string is the result, one more reference to it.
+	if (firstLength === 0 || secondLength === 0) {
+		const whole = firstLength === 0 ? second : first;
+		stringRetain(whole);
+		return whole;
+	}
 	const firstWidth = load8(first + WIDTH);
 	const secondWidth = load8(second + WIDTH);
 	const width = firstWidth > secondWidth ? firstWidth : secondWidth;
@@ -426,8 +432,35 @@ function stringSlice(text, start, end) {
 		count > REGION_SLICE
 			? stringInRegion(count, width)
 			: stringNew(count, width);
-	copyUnits(text, from, count, slice, 0);
+	const source = text + CHARACTERS + from * width;
+	const bytes = count * width;
+	// A block holds at least 16 bytes, and 32 past that, and one may read past a
+	// string's end: a short slice is one load and store of a word or a vector.
+	if (bytes <= 4) store32(slice + CHARACTERS, load32(source));
+	else if (bytes <= 16) copy16(slice + CHARACTERS, source);
+	else copyUnits(text, from, count, slice, 0);
 	return slice;
+}
+
+/**
+ * `stringIndexOf` of one unit, as a scan to the next `<` or `&` looks for.
+ * @param {i32} text a string
+ * @param {i32} unit the unit to find
+ * @param {i32} from where to start
+ * @returns {i32} where it first is, at `from` or after, `-1` when nowhere
+ */
+function stringIndexOfUnit(text, unit, from) {
+	const length = load32(text + LENGTH);
+	const start = from < 0 ? 0 : from;
+	if (start >= length) return -1;
+	let found = -1;
+	if (load8(text + WIDTH) !== 1) {
+		found = find16(text + CHARACTERS + start * 2, length - start, unit);
+	} else if (unit <= 0xff) {
+		// A unit past one byte is in no one-byte string; the vector compares bytes.
+		found = find8(text + CHARACTERS + start, length - start, unit);
+	}
+	return found < 0 ? -1 : start + found;
 }
 
 /**
@@ -439,19 +472,10 @@ function stringSlice(text, start, end) {
 function stringIndexOf(text, search, from) {
 	const length = load32(text + LENGTH);
 	const searchLength = load32(search + LENGTH);
-	const start = from < 0 ? 0 : from;
-	// One unit, as a scan to the next `<` or `&` looks for: a vector scan.
 	if (searchLength === 1) {
-		if (start >= length) return -1;
-		const unit = unitAt(search, 0);
-		const narrow = load8(text + WIDTH) === 1;
-		// A unit past one byte is in no one-byte string; the vector compares bytes.
-		if (narrow && unit > 0xff) return -1;
-		const found = narrow
-			? find8(text + CHARACTERS + start, length - start, unit)
-			: find16(text + CHARACTERS + start * 2, length - start, unit);
-		return found < 0 ? -1 : start + found;
+		return stringIndexOfUnit(text, unitAt(search, 0), from);
 	}
+	const start = from < 0 ? 0 : from;
 	if (searchLength === 0) return start <= length ? start : -1;
 	// The first two units by a vector scan, then the rest where both are.
 	const first = unitAt(search, 0);
@@ -744,6 +768,7 @@ module.exports = {
 	stringFromCodePoint,
 	stringHash,
 	stringIndexOf,
+	stringIndexOfUnit,
 	stringLastIndexOf,
 	stringLength,
 	stringNew,

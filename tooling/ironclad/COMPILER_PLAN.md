@@ -489,6 +489,13 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   cursor and tests each tag in place, 4.7 ms, the most a whole free could still
   save, and that needs proof nothing else holds a string. A key is hashed once
   for the search and the entry it adds. Both together: 138.7 ms.
+- **A tree cleared, then freed:** a release emptied the values for the next parse,
+  which compiled code never reuses: its drop walked them again. It only drops now:
+  `lodash.js` 3.68 ms against 3.76, a small parse after it 0.13 against 0.20.
+- **Strings borrowed by the tree,** tried and dropped: one array counted none of
+  its strings, those dying meanwhile kept on a list until it went. That small
+  parse took 0.07 ms, but `lodash.js` the same and `three.module.js` 1 to 2% more;
+  with every check left out, unsafe and only a bound, 1.6% less and 2 to 3% more.
 - **Sixteen units a step:** a run of one character class and a search for two
   units or more are vector scans, as V8's are. The class scan took 15% off
   `tailwind.min.css`; the search, for `*/`, took most of 11% off `lodash.js`.
@@ -557,17 +564,25 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   | Markdown   | 0.5 µs  | 1.8 µs | 3.1 µs  |
   | JavaScript | 0.4 µs  | 4.6 µs | 5.9 µs  |
 
+- **Integers as text:** `String(824)` took 5.2 µs through big integers, 0.19 now.
+  A table of numeric keys was most of what files over 32 KB lost: 121 of them
+  took 243 ms, now 187 against 224 on Node.js. A regular expression the host
+  refuses is read once, not twice.
+- **Short strings:** a slice of up to 16 bytes is one load and store, joining
+  nothing gives the other string, one unit is looked for without a string, and
+  a freed small block is taken by a short path. The HTML fragment took 4.44 ms
+  against 4.83, the HTML document 29.9 against 30.9.
 - **Files parsed once each,** loading counted, from `node_modules` and the test
-  cases; the CSS and HTML ones hold some 150 to 200 bytes:
+  cases; the HTML ones hold some 200 bytes:
 
   | Files             | Node.js | Compiled |
   | ----------------- | ------- | -------- |
-  | JavaScript, 50    | 53 ms   | 35 ms    |
-  | JavaScript, 1,500 | 209 ms  | 172 ms   |
-  | JavaScript, 6,000 | 548 ms  | 568 ms   |
-  | Markdown, 2,306   | 807 ms  | 436 ms   |
-  | HTML, 4,198       | 92 ms   | 84 ms    |
-  | CSS, 6,000        | 69 ms   | 67 ms    |
+  | JavaScript, 50    | 54 ms   | 40 ms    |
+  | JavaScript, 1,500 | 208 ms  | 167 ms   |
+  | JavaScript, 6,000 | 549 ms  | 492 ms   |
+  | Markdown, 2,306   | 795 ms  | 425 ms   |
+  | HTML, 4,198       | 94 ms   | 79 ms    |
+  | CSS, 6,000        | 102 ms  | 98 ms    |
 
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,

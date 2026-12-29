@@ -164,10 +164,12 @@ function mapFindText(map, text) {
 	let next = load32(load32(map + BUCKETS) + (hash & (capacity - 1)) * 4);
 	while (next !== 0) {
 		const entry = entries + (next - 1) * size;
+		const key = load32(entry + LOW);
+		// The same string first: a parser's names are mostly the table's own.
 		if (
-			load32(entry + HASH) === hash &&
 			load32(entry + LIVE) === 1 &&
-			stringEquals(load32(entry + LOW), text)
+			(key === text ||
+				(load32(entry + HASH) === hash && stringEquals(key, text)))
 		) {
 			return entry;
 		}

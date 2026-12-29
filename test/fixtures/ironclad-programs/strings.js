@@ -229,6 +229,22 @@ function templates(name, count, ratio) {
 	return `${line}${""}` + `[${`${name}`}]` + `tab\t` + `${count}` + ``;
 }
 
+/**
+ * @param {string} text a string, borrowed
+ * @param {i32} count how many units each slice takes
+ * @returns {string} neighbouring slices, grown after being joined with nothing, and where units are
+ */
+function shortSlices(text, count) {
+	const first = text.slice(0, count);
+	const next = text.slice(count, count * 2);
+	const empty = text.slice(0, 0);
+	let grown = first + empty;
+	grown += "!";
+	let other = empty + next;
+	other += "?";
+	return `${first}|${next}|${grown}|${other}|${text.indexOf("b")},${text.indexOf("\u2192", 1)},${text.indexOf("\u00e9", -3)},${text.indexOf("a", 99)},${text.includes("&")}`;
+}
+
 module.exports = {
 	find,
 	joined,
@@ -238,6 +254,7 @@ module.exports = {
 	readWord,
 	scan,
 	scanSource,
+	shortSlices,
 	starts,
 	templates,
 	upper

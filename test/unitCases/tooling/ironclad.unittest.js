@@ -1484,6 +1484,17 @@ describe("ironclad/compiled programs", () => {
 					["abab", 9],
 					["\ufeff\u3000 x \u2028", 2]
 				]),
+				// Up to 16 bytes, one load and store; past them, a copy.
+				...[0, 1, 4, 5, 8, 9, 12, 13, 16, 17].flatMap((count) =>
+					callsOf("shortSlices", [
+						[`ab&${"0123456789".repeat(4)}`, count],
+						[
+							"\u00e9 \u2192 a&b \u2192 0123456789 \u2192 0123456789 012345",
+							count
+						],
+						["", count]
+					])
+				),
 				...callsOf("upper", [["Hello, World 42"], [""]]),
 				...callsOf("templates", [
 					["caf\u00e9", 3, 0.5],
@@ -2180,6 +2191,12 @@ describe("ironclad/compiled programs", () => {
 				for (const digits of [0, 2, 7]) calls.push(["fixed", [value, digits]]);
 			}
 			for (const digits of [1, 3, 17]) calls.push(["precise", [value, digits]]);
+		}
+		// Integers of 32 and 53 bits are written without the search for digits.
+		for (const edge of [1, 10, 2 ** 31, 2 ** 32, 2 ** 53]) {
+			for (const by of [-1, 0, 1]) {
+				calls.push(["shortest", [edge + by]], ["shortest", [-edge - by]]);
+			}
 		}
 		for (const text of textsOf(doublesOf(200, 11))) {
 			calls.push(["number", [text]], ["float", [text]], ["integer", [text]]);
@@ -3516,7 +3533,9 @@ describe("ironclad/compiled programs", () => {
 		for (const name of [
 			"reg-exp-validator-pattern-12",
 			"babel-parser-esprima-invalid-syntax-migrated_0156-js-847d2c071d",
-			"babel-parser-esprima-invalid-syntax-migrated_0158-js-a7d1e07cac"
+			"babel-parser-esprima-invalid-syntax-migrated_0158-js-a7d1e07cac",
+			// A code point an `i32` would wrap round to `A`.
+			"regexp-code-point-past-32-bits"
 		]) {
 			const source = fixture("javascript", name);
 			expect(errorPlace(facade, source)).toBe(errorPlace(real, source));

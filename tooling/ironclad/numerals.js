@@ -24,10 +24,38 @@ const {
 } = require("./strings");
 
 /**
+ * @param {i32} value an integer above `-2^31`
+ * @returns {i32} it in decimal, a new string
+ */
+function stringFromWord(value) {
+	const negative = value < 0;
+	const magnitude = negative ? -value : value;
+	const first = negative ? 1 : 0;
+	let count = first;
+	let rest = magnitude;
+	do {
+		count++;
+		rest = (rest / 10) | 0;
+	} while (rest !== 0);
+	const text = stringNew(count, 1);
+	if (negative) stringSetUnit(text, 0, 45);
+	rest = magnitude;
+	for (let at = count - 1; at >= first; at--) {
+		const next = (rest / 10) | 0;
+		stringSetUnit(text, at, 48 + rest - next * 10);
+		rest = next;
+	}
+	return text;
+}
+
+/**
  * @param {i64} value an integer
  * @returns {i32} it in decimal, a new string
  */
 function stringFromInteger(value) {
+	if (value > BigInt(-2147483648) && value < BigInt(2147483648)) {
+		return stringFromWord(Number(value) | 0);
+	}
 	const negative = value < BigInt(0);
 	// Counted on the negative side, where the smallest `i64` still fits.
 	const magnitude = negative ? value : -value;
@@ -616,6 +644,19 @@ function writeExponent(units, at, exponent) {
 function stringFromNumber(value) {
 	const word = special(value);
 	if (word !== 0) return word;
+	// An integer below 2^53 needs each of its digits, so no big integer finds them.
+	const magnitude = value < 0 ? -value : value;
+	if (magnitude >= 1 && magnitude < 9007199254740992) {
+		const bits = f64Bits(magnitude);
+		// How many bits of the significand are past the point, 0 to 52.
+		const past = BigInt(1075) - (bits >> BigInt(52));
+		const significand =
+			(bits & BigInt(4503599627370495)) | BigInt(4503599627370496);
+		const integer = significand >> past;
+		if (integer << past === significand) {
+			return stringFromInteger(value < 0 ? -integer : integer);
+		}
+	}
 	/**
 	 * @type {Mutable<Int32Array>}
 	 */
@@ -640,15 +681,7 @@ function stringFromNumber(value) {
 	 * @type {Mutable<Int32Array>}
 	 */
 	const state = new Int32Array(2);
-	scale(
-		value < 0 ? -value : value,
-		true,
-		numerator,
-		denominator,
-		minus,
-		plus,
-		state
-	);
+	scale(magnitude, true, numerator, denominator, minus, plus, state);
 	const count = shortestDigits(
 		digits,
 		numerator,
