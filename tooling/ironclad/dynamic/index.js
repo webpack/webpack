@@ -376,6 +376,41 @@ const addProgram = (
 };
 
 /**
+ * Exports a function of the library the host calls: one that runs the jobs a
+ * program left, or writes what a program threw.
+ * @param {BinaryenModule} module the library's module
+ * @param {Binaryen} binaryen Binaryen
+ * @param {string} hook the intrinsic holding it
+ * @param {string} name the export's name; it takes a value and gives one
+ * @returns {void}
+ */
+const addHook = (module, binaryen, hook, name) => {
+	const { i64 } = binaryen;
+	const value = () => module.local.get(0, i64);
+	module.addFunction(
+		`library:${name}`,
+		i64,
+		i64,
+		[],
+		module.call(
+			/** @type {string} */ (
+				exportedFunctions(module, binaryen).get("callHook")
+			),
+			[
+				module.i32.const(INTRINSICS[hook]),
+				module.i32.const(1),
+				value(),
+				value(),
+				value(),
+				value()
+			],
+			i64
+		)
+	);
+	module.addFunctionExport(`library:${name}`, name);
+};
+
+/**
  * What the library is once compiled.
  * @typedef {object} Library
  * @property {Uint8Array} binary the runtime and the library, its functions named
@@ -463,34 +498,8 @@ const buildLibrary = async () => {
 			isSplit: false
 		});
 		module.addFunctionExport(start, "startLibrary");
-		// The jobs a program leaves, which the host runs once its code returned.
-		const nothing = () =>
-			/** @type {{ const(value: bigint): number }} */ (
-				/** @type {unknown} */ (module.i64)
-			).const(BigInt("0x7ff4000000000001"));
-		module.addFunction(
-			"library:jobs",
-			binaryen.none,
-			binaryen.none,
-			[],
-			module.drop(
-				module.call(
-					/** @type {string} */ (
-						exportedFunctions(module, binaryen).get("callHook")
-					),
-					[
-						module.i32.const(INTRINSICS.RUN_JOBS),
-						module.i32.const(0),
-						nothing(),
-						nothing(),
-						nothing(),
-						nothing()
-					],
-					binaryen.i64
-				)
-			)
-		);
-		module.addFunctionExport("library:jobs", "runJobs");
+		addHook(module, binaryen, "RUN_JOBS", "runJobs");
+		addHook(module, binaryen, "DESCRIBE", "describe");
 		module.addTableExport(TABLE, "table");
 		if (!module.validate()) {
 			throw new Error("the dynamic library is not valid WebAssembly");
@@ -588,6 +597,7 @@ const compileDynamic = async (
 		module.addFunctionExport(start, "startProgram");
 		const kept = new Set([
 			...HOST_FUNCTIONS,
+			"describe",
 			"runJobs",
 			"startLibrary",
 			"startProgram",

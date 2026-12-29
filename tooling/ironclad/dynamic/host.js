@@ -220,7 +220,7 @@ const instantiate = (
 		const top = run.protect(callee);
 		try {
 			const result = read(run.callArray(callee, UNDEFINED, write(args)));
-			run.runJobs();
+			run.runJobs(UNDEFINED);
 			return result;
 		} finally {
 			run.unprotect(top);
@@ -275,7 +275,7 @@ const instantiate = (
 					)
 				);
 	guarded(() => startProgram());
-	guarded(() => run.runJobs());
+	guarded(() => run.runJobs(UNDEFINED));
 	return {
 		exports: read(run.intrinsic(INTRINSICS.PROGRAM_EXPORTS)),
 		liveCells: () => {

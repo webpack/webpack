@@ -20,5 +20,15 @@ const print = (...values) => {
 	runtime.print(text);
 };
 
+// What a program that ends with an error writes of it.
+runtime.DESCRIBE((error) =>
+	runtime.isObject(error) && runtime.classOf(error) !== 3
+		? "[object Object]"
+		: typeof error === "symbol"
+			? "Symbol()"
+			: `${error}`
+);
+
 defineGlobal("print", print);
 defineGlobal("console", { log: print });
+defineGlobal("Date", { now: () => runtime.now() });

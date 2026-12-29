@@ -1,6 +1,8 @@
 "use strict";
 
+const childProcess = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const [major] = process.versions.node.split(".").map(Number);
@@ -9,6 +11,12 @@ const [major] = process.versions.node.split(".").map(Number);
 const describeCompiled = major >= 18 ? describe : describe.skip;
 
 const FIXTURES = path.join(__dirname, "../../fixtures/ironclad-dynamic");
+
+const compiler = ["clang", "gcc"].find(
+	(name) => childProcess.spawnSync(name, ["--version"]).status === 0
+);
+const itNative =
+	compiler !== undefined && process.platform !== "win32" ? it : it.skip;
 
 describeCompiled("ironclad's dynamic mode", () => {
 	for (const name of fs.readdirSync(FIXTURES)) {
@@ -41,4 +49,69 @@ describeCompiled("ironclad's dynamic mode", () => {
 			}
 		}
 	});
+
+	itNative(
+		"builds a native program that writes what Node.js does",
+		async () => {
+			const { buildProgram } = require("../../../tooling/ironclad/native");
+
+			const directory = fs.mkdtempSync(
+				path.join(os.tmpdir(), "ironclad-test-")
+			);
+			try {
+				const code = [
+					path.join(FIXTURES, "language.js"),
+					path.join(FIXTURES, "../ironclad-native/show.js")
+				]
+					.map((file) => fs.readFileSync(file, "utf8"))
+					.join("\n");
+				const source = path.join(directory, "program.js");
+				const output = path.join(directory, "program");
+				fs.writeFileSync(source, code);
+				// Not optimized: the C compiler takes most of the time.
+				await buildProgram(code, source, output, { compiler, level: "-O0" });
+				const native = childProcess.spawnSync(output, { encoding: "utf8" });
+				const node = childProcess.spawnSync(process.execPath, [source], {
+					encoding: "utf8"
+				});
+				expect(native.stdout).toBe(node.stdout);
+				expect(node.stdout).toContain("é ✓");
+				expect([native.status, node.status]).toEqual([1, 1]);
+				expect(native.stderr).toBe("Uncaught RangeError: the end\n");
+			} finally {
+				fs.rmSync(directory, { recursive: true });
+			}
+		},
+		120000
+	);
+
+	it("translates the strict mode's programs to C too", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const { translate } = require("../../../tooling/ironclad/native/wasm-to-c");
+
+		const programs = path.join(FIXTURES, "../ironclad-programs");
+		for (const name of ["gcd.js", "exceptions.js", "strings.js"]) {
+			const file = path.join(programs, name);
+			const { binary } = await compile(
+				fs.readFileSync(file, "utf8"),
+				file,
+				file
+			);
+			const code = translate(binary);
+			expect(code).toContain("module_start");
+			if (compiler === undefined) continue;
+			const { status, stderr } = childProcess.spawnSync(
+				compiler,
+				[
+					"-fsyntax-only",
+					"-x",
+					"c",
+					`-I${path.join(__dirname, "../../../tooling/ironclad/native")}`,
+					"-"
+				],
+				{ input: code, encoding: "utf8" }
+			);
+			expect([name, status, stderr]).toEqual([name, 0, ""]);
+		}
+	}, 60000);
 });
