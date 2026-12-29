@@ -2405,6 +2405,11 @@ declare class ChunkGraph {
 	isEntryModuleInChunk(module: Module, chunk: Chunk): boolean;
 
 	/**
+	 * Returns the chunks the module is an entry module of.
+	 */
+	getModuleEntryChunksIterable(module: Module): Iterable<Chunk>;
+
+	/**
 	 * Connects chunk and entry module.
 	 */
 	connectChunkAndEntryModule(
@@ -3475,6 +3480,12 @@ declare abstract class CodeGenerationResults {
 	 * a single unambiguous result when no runtime is specified.
 	 */
 	has(module: Module, runtime: RuntimeSpec): boolean;
+
+	/**
+	 * Returns the runtime to read a module with from a module of another runtime,
+	 * as `splitChunks` can place only one of both in a chunk several runtimes share.
+	 */
+	getReferencedRuntime(module: Module, runtime: RuntimeSpec): RuntimeSpec;
 
 	/**
 	 * Returns a generated source of the requested source type from a stored code
@@ -44843,6 +44854,19 @@ declare namespace exports {
 				entries: [Module, undefined | Entrypoint][];
 				runtimeChunk: null | Chunk;
 			};
+			export let isEntryModuleRegistered: (
+				entryModule: Module,
+				entrypoint: Entrypoint,
+				chunk: Chunk,
+				chunkGraph: ChunkGraph,
+				moduleGraph: ModuleGraph
+			) => boolean;
+			export let isEntryModuleShared: (
+				entryModule: Module,
+				chunk: Chunk,
+				chunkGraph: ChunkGraph,
+				moduleGraph: ModuleGraph
+			) => boolean;
 		}
 		export function jsMinify(
 			input: { [index: string]: string | Buffer },
@@ -46564,6 +46588,10 @@ declare namespace exports {
 				compilation: Compilation,
 				name: string,
 				options?: EntryOptions
+			) => RuntimeSpec;
+			export let getReferencedRuntime: (
+				runtimes: RuntimeSpec[],
+				runtime: RuntimeSpec
 			) => RuntimeSpec;
 			export let getRuntimeKey: (runtime: RuntimeSpec) => string;
 			export let intersectRuntime: (
