@@ -34,8 +34,16 @@ const unitTests = (dir) => {
 	return out.sort();
 };
 
-/** The test files held to fixtures: every unit test, relative to the root. */
-const FILES = unitTests("test/unitCases");
+/**
+ * The test files held to fixtures: every unit test and each language's
+ * invariants runner, relative to the root.
+ */
+const FILES = [
+	...unitTests("test/specCases").filter((file) =>
+		file.endsWith("/invariants.spectest.js")
+	),
+	...unitTests("test/unitCases")
+];
 
 /**
  * The entry points whose first argument is a source, called by their own name

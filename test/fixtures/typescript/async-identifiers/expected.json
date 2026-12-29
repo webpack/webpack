@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "1),1(1);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass inlines the number `async` holds into its calls, and only a second pass drops the arguments of a call to a number"
+	}
+]

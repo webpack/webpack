@@ -134,7 +134,7 @@ export default defineConfig([
 		"!test/helpers/*.*",
 		"!test/helpers/syntaxInvariants/*.js",
 		"!test/templates/*.js",
-		"!test/specCases/*.js",
+		"!test/specCases/**/*.js",
 		"!test/benchmarkCases/**/*.mjs",
 		// Only what these two directories hold directly: `runner/` and `snapshot/`
 		// carry lint errors of their own, which are not this list's to unblock.
@@ -441,7 +441,8 @@ export default defineConfig([
 		files: [
 			"test/helpers/markdownFuzz.js",
 			"test/helpers/syntaxInvariants/markdown.js",
-			"test/specCases/fuzz.spectest.js"
+			"test/specCases/fuzz.spectest.js",
+			"test/specCases/markdown/invariants.spectest.js"
 		],
 		settings: { "import-x/core-modules": ["webpack"] }
 	},
