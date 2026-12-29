@@ -45,8 +45,10 @@ const REFUSED = [
 	"import-type-forms: refused by typescript-eslint",
 	"invalid-abstract-property-initializer: refused by both",
 	"invalid-as-before-regexp: refused by both",
+	"invalid-async-line-break-before-arrow: refused by webpack",
 	"invalid-line-break-before-arrow: refused by webpack",
 	"invalid-object-method-optional: refused by both",
+	"invalid-pattern-without-initializer: refused by webpack",
 	"invalid-return-type-closes-angle: refused by both",
 	"invalid-return-type-closes-early: refused by both",
 	"invalid-type: refused by both"

@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js writes no JavaScript (unexpected-token)",
+		"nodeBefore": 26,
+		"why": "Node.js before 26 blanks the type parameters and leaves `async` on a line of its own, which no JavaScript parser reads as an arrow; 26 moves the parenthesis up, as this print does"
+	}
+]

@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js writes no JavaScript (unexpected-token)",
+		"why": "Node.js strips the types without refusing the line break before `=>`, which JavaScript does not allow"
+	}
+]
