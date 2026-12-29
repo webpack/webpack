@@ -16,6 +16,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { compileDynamic } = require("../dynamic");
+const { programUnits } = require("../dynamic/program");
 const { translate } = require("./wasm-to-c");
 
 /**
@@ -74,14 +75,13 @@ const buildNative = (binary, sources, output, options) => {
 
 /**
  * Builds a program of plain JavaScript.
- * @param {string} code its source
- * @param {string} file its name
+ * @param {string} file its first file's absolute path
  * @param {string} output the program
  * @param {NativeOptions=} options how
  * @returns {Promise<void>} once it is built
  */
-const buildProgram = async (code, file, output, options) => {
-	const { binary } = await compileDynamic([{ code, file, goal: "commonjs" }]);
+const buildProgram = async (file, output, options) => {
+	const { binary } = await compileDynamic(programUnits(file));
 	buildNative(binary, [path.join(__dirname, "main.c")], output, options);
 };
 
@@ -96,11 +96,7 @@ if (require.main === module) {
 		console.error("usage: node tooling/ironclad/native program.js -o program");
 		process.exitCode = 1;
 	} else {
-		buildProgram(
-			fs.readFileSync(file, "utf8"),
-			file,
-			path.resolve(output)
-		).catch((err) => {
+		buildProgram(path.resolve(file), path.resolve(output)).catch((err) => {
 			console.error(err.message);
 			process.exitCode = 1;
 		});

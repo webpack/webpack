@@ -86,8 +86,13 @@ const loadFresh = (file, cache = new Map()) => {
 	const load = (filename) => {
 		const cached = cache.get(filename);
 		if (cached !== undefined) return cached.exports;
-		const module = { exports: {} };
+		const isJson = filename.endsWith(".json");
+		const module = {
+			exports: isJson ? JSON.parse(fs.readFileSync(filename, "utf8")) : {}
+		};
 		cache.set(filename, module);
+		if (isJson) return module.exports;
+
 		/**
 		 * @param {string} request what the module requires
 		 * @returns {EXPECTED_ANY} its exports

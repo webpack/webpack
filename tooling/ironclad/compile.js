@@ -19844,15 +19844,24 @@ const notSupportedAt = (site, node) =>
  * @returns {Promise<void>} once the module is written
  */
 const main = async (args) => {
+	const flag = args.indexOf("--dynamic");
+	if (flag !== -1) args.splice(flag, 1);
 	const outputIndex = args.indexOf("-o");
 	const input = args.find(
 		(arg, index) => index !== outputIndex + 1 && arg !== "-o"
 	);
 	if (!input || outputIndex === -1 || !args[outputIndex + 1]) {
-		throw new Error("usage: compile.js <file> -o <module.wasm>");
+		throw new Error("usage: compile.js [--dynamic] <file> -o <module.wasm>");
 	}
 	const file = path.resolve(input);
-	const { binary } = await compile(fs.readFileSync(file, "utf8"), input, file);
+	const code = fs.readFileSync(file, "utf8");
+
+	const { asksDynamic, programUnits } = require("./dynamic/program");
+
+	const { binary } =
+		flag !== -1 || asksDynamic(code)
+			? await require("./dynamic").compileDynamic(programUnits(file))
+			: await compile(code, input, file);
 	fs.writeFileSync(path.resolve(args[outputIndex + 1]), binary);
 };
 

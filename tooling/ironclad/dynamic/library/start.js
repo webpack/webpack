@@ -55,6 +55,15 @@ runtime.RUN_JOBS(() => {});
 
 const files = [];
 
+/**
+ * `require` of a name the compiler did not know, or could not find.
+ * @param {string} name the name
+ * @returns {void}
+ */
+const requireUnknown = (name) => {
+	throw new (require("./errors").Error)(`Cannot find module '${name}'`);
+};
+
 runtime.REGISTER((place, run) => {
 	files[place] = { run, module: undefined };
 });
@@ -68,7 +77,7 @@ runtime.REQUIRE((place) => {
 			file.run,
 			module.exports,
 			module.exports,
-			undefined,
+			requireUnknown,
 			module,
 			"",
 			""

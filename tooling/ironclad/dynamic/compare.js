@@ -10,10 +10,10 @@
  * runs on Node.js and compiled, and must return or throw the same.
  */
 
-const fs = require("fs");
 const util = require("util");
 const { loadFresh } = require("../compare");
 const { instantiate } = require("./host");
+const { programUnits } = require("./program");
 const { compileDynamic } = require("./index");
 
 /** @import { DynamicOptions } from "./index.js" */
@@ -44,10 +44,7 @@ const run = (exports, name) => {
 const compareDynamic = async (file, options) => {
 	const javascript = loadFresh(file);
 	const { exports, liveCells } = instantiate(
-		await compileDynamic(
-			[{ code: fs.readFileSync(file, "utf8"), file, goal: "commonjs" }],
-			options
-		)
+		await compileDynamic(programUnits(file), options)
 	);
 	/** @type {string[]} */
 	const mismatches = [];

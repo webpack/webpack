@@ -19,7 +19,9 @@ const itNative =
 	compiler !== undefined && process.platform !== "win32" ? it : it.skip;
 
 describeCompiled("ironclad's dynamic mode", () => {
-	for (const name of fs.readdirSync(FIXTURES)) {
+	for (const name of fs
+		.readdirSync(FIXTURES)
+		.filter((name) => name.endsWith(".js"))) {
 		it(`runs ${name} as Node.js does`, async () => {
 			const {
 				compareDynamic
@@ -69,7 +71,7 @@ describeCompiled("ironclad's dynamic mode", () => {
 				const output = path.join(directory, "program");
 				fs.writeFileSync(source, code);
 				// Not optimized: the C compiler takes most of the time.
-				await buildProgram(code, source, output, { compiler, level: "-O0" });
+				await buildProgram(source, output, { compiler, level: "-O0" });
 				const native = childProcess.spawnSync(output, { encoding: "utf8" });
 				const node = childProcess.spawnSync(process.execPath, [source], {
 					encoding: "utf8"
