@@ -19835,65 +19835,80 @@ const instantiate = (compiled) => {
 	const release = (text) =>
 		/** @type {(text: number) => void} */ (raw["ironclad.stringRelease"])(text);
 	/**
+	 * What a type's text says is asked once: a parse passes some 20 values, and
+	 * reading their types each time cost more than parsing a short module.
 	 * @param {string | null} type a checker type
-	 * @param {unknown} value what the host has
-	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
+	 * @returns {(value: unknown) => unknown} gives the value WebAssembly takes for what the host has; a string is a new copy the program releases
 	 */
-	const toWasm = (type, value) => {
+	const writerOf = (type) => {
+		if (type === null) return (value) => (value === undefined ? 0 : value);
 		// A function or an array: the array lent, else nothing; the program asks for the function.
-		const either =
-			type === null ? null : arrayOrFunctionOf(unwrapped(type) || type);
+		const either = arrayOrFunctionOf(unwrapped(type) || type);
 		if (either !== null) {
-			return Array.isArray(value)
-				? lendArray(value, /** @type {string} */ (listElement(either.list)))
-				: 0;
+			const item = /** @type {string} */ (listElement(either.list));
+			return (value) => (Array.isArray(value) ? lendArray(value, item) : 0);
 		}
 		// A boolean that may be left out: `undefined` 2.
 		if (type === "bool | undefined") {
-			return typeof value === "boolean" ? (value ? 1 : 0) : ABSENT_BOOL;
+			return (value) =>
+				typeof value === "boolean" ? (value ? 1 : 0) : ABSENT_BOOL;
 		}
 		// A boolean union's string is 3, `undefined` 2.
-		if (type !== null && isBoolLiteral(type)) {
-			if (typeof value === "boolean") return value ? 1 : 0;
-			return typeof value === "string" ? 3 : ABSENT_BOOL;
+		if (isBoolLiteral(type)) {
+			return (value) =>
+				typeof value === "boolean"
+					? value
+						? 1
+						: 0
+					: typeof value === "string"
+						? 3
+						: ABSENT_BOOL;
 		}
 		// `bool | C`: `undefined` 0, `true` 1, `false` 2, else the instance a facade reads.
 		if (boolClassOf(type) !== null) {
-			if (value === undefined || value === null) return 0;
-			if (typeof value === "boolean") return value ? 1 : 2;
-			const lent = facades.get(/** @type {Record<string, unknown>} */ (value));
-			if (lent === undefined || !lent.root.live) {
-				throw new Error(
-					"ironclad: only a live instance a call returned is passed in"
+			return (value) => {
+				if (value === undefined || value === null) return 0;
+				if (typeof value === "boolean") return value ? 1 : 2;
+				const lent = facades.get(
+					/** @type {Record<string, unknown>} */ (value)
 				);
-			}
-			return lent.address;
+				if (lent === undefined || !lent.root.live) {
+					throw new Error(
+						"ironclad: only a live instance a call returned is passed in"
+					);
+				}
+				return lent.address;
+			};
 		}
-		const element =
-			type === null ? null : listElement(optionalBase(type) || type);
+		const element = listElement(optionalBase(type) || type);
 		if (element !== null) {
-			return value === undefined || value === null
-				? 0
-				: lendArray(/** @type {unknown[]} */ (value), element);
+			return (value) =>
+				value === undefined || value === null
+					? 0
+					: lendArray(/** @type {unknown[]} */ (value), element);
 		}
 		// A number union's string, or `undefined`, is a NaN of its own, passed as its bits.
-		if (type !== null && isBitsAcross(type)) {
-			if (typeof value === "number") {
-				const bits = new DataView(new ArrayBuffer(8));
-				bits.setFloat64(0, value);
-				return bits.getBigInt64(0);
-			}
-			return BigInt.asIntN(
-				64,
-				typeof value === "string" ? literalFloatBits(value) : ABSENT_FLOAT_BITS
-			);
+		if (isBitsAcross(type)) {
+			return (value) => {
+				if (typeof value === "number") {
+					const bits = new DataView(new ArrayBuffer(8));
+					bits.setFloat64(0, value);
+					return bits.getBigInt64(0);
+				}
+				return BigInt.asIntN(
+					64,
+					typeof value === "string"
+						? literalFloatBits(value)
+						: ABSENT_FLOAT_BITS
+				);
+			};
 		}
 		if (type === "string" || type === "string | undefined") {
-			return value === undefined ? 0 : copyIn(String(value));
+			return (value) => (value === undefined ? 0 : copyIn(String(value)));
 		}
-		if (type === "bool") return value ? 1 : 0;
-		if (type === "void") return undefined;
-		return value === undefined ? 0 : value;
+		if (type === "bool") return (value) => (value ? 1 : 0);
+		if (type === "void") return () => undefined;
+		return (value) => (value === undefined ? 0 : value);
 	};
 	// The host's arrays lent this call, each copied in once and written back when it ends.
 	/** @type {Map<unknown[], { address: number, element: string }>} */
@@ -20024,13 +20039,15 @@ const instantiate = (compiled) => {
 		name,
 		{ kind, property, type, parameters, returns }
 	] of Object.entries(compiled.imports)) {
+		const written = writerOf(type);
+		const returned = writerOf(returns);
 		const objectOf = (/** @type {number} */ handle) =>
 			/** @type {Record<string, unknown>} */ (objects.get(handle));
 		host[name] =
 			kind === "has"
 				? (handle) => (objectOf(handle)[property] !== undefined ? 1 : 0)
 				: kind === "get"
-					? (handle) => toWasm(type, objectOf(handle)[property])
+					? (handle) => written(objectOf(handle)[property])
 					: (handle, count, ...args) => {
 							// The callback sees as many arguments as the call passed; an
 							// instance through a facade, live while the call runs.
@@ -20046,8 +20063,7 @@ const instantiate = (compiled) => {
 							});
 							const object = objectOf(handle);
 							try {
-								return toWasm(
-									returns,
+								return returned(
 									Reflect.apply(
 										/** @type {(...args: unknown[]) => unknown} */ (
 											object[property]
@@ -20076,96 +20092,135 @@ const instantiate = (compiled) => {
 	const facades = new WeakMap();
 	/** @type {Map<string, Record<string, unknown>>} */
 	const prototypes = new Map();
+	// Each type's reader, its text asked once: a tree gives some 30 fields a parse.
+	/** @type {Map<string, (at: number, root: { live: boolean }) => unknown>} */
+	const readers = new Map();
+	/**
+	 * @param {string} type a value's type, no `T | undefined`
+	 * @param {null | undefined} nothing what a null pointer reads as
+	 * @returns {(at: number, root: { live: boolean }) => unknown} reads one where it is
+	 */
+	const presentReader = (type, nothing) => {
+		switch (type) {
+			case "bool":
+				return (at) => memoryBytes().readInt32LE(at) !== 0;
+			case "u8":
+				return (at) => memoryBytes().readUInt8(at);
+			case "i8":
+				return (at) => memoryBytes().readInt8(at);
+			case "u16":
+				return (at) => memoryBytes().readUInt16LE(at);
+			case "i16":
+				return (at) => memoryBytes().readInt16LE(at);
+			case "u32":
+			case "usize":
+				return (at) => memoryBytes().readUInt32LE(at);
+			case "f32":
+				return (at) => memoryBytes().readFloatLE(at);
+			case "f64":
+				return (at) => memoryBytes().readDoubleLE(at);
+			case "i64":
+				return (at) => memoryBytes().readBigInt64LE(at);
+			case "u64":
+				return (at) => memoryBytes().readBigUInt64LE(at);
+			case "i32":
+			case "isize":
+			case "NonZeroI32":
+				return (at) => memoryBytes().readInt32LE(at);
+			default:
+				break;
+		}
+		// A boxed number, string or boolean: the double itself, or a NaN tagged with its kind.
+		const box = boxedOf(type);
+		if (box !== null && box.pointer === null) {
+			return (at) => {
+				const memory = memoryBytes();
+				const bits = memory.readBigUInt64LE(at);
+				if (bits === ABSENT_FLOAT_BITS) return undefined;
+				const tag = Number(bits >> BigInt(48));
+				const low = Number(bits & BigInt(0xffffffff));
+				if (tag === BOXED_STRING) return read(low);
+				if (tag === BOXED_BOOL) return low !== 0;
+				return memory.readDoubleLE(at);
+			};
+		}
+		/** @type {(pointer: number, root: { live: boolean }) => unknown} */
+		let pointed;
+		const View = VIEWS[type];
+		const element = listElement(type);
+		if (type === "string") {
+			pointed = read;
+		} else if (View !== undefined) {
+			pointed = (pointer) => {
+				const memory = memoryBytes();
+				// The module's memory is never shared, so its buffer is an `ArrayBuffer`.
+				return new View(
+					/** @type {ArrayBuffer} */ (memory.buffer),
+					pointer + 4,
+					memory.readInt32LE(pointer)
+				);
+			};
+		} else if (element !== null) {
+			pointed = (pointer, root) => listFacade(element, pointer, root);
+		} else if (type in compiled.classes) {
+			pointed = (pointer, root) => facade(type, pointer, root);
+		} else {
+			pointed = () => {
+				throw new Error(`a \`${type}\` is not shared with JavaScript yet`);
+			};
+		}
+		return (at, root) => {
+			const pointer = memoryBytes().readInt32LE(at);
+			return pointer === 0 ? nothing : pointed(pointer, root);
+		};
+	};
 	/**
 	 * @param {string} type a value's type
-	 * @param {number} at where the value is
-	 * @param {{ live: boolean }} root the facade owning it
-	 * @returns {unknown} what JavaScript reads there: a typed array as a view, an instance as a facade
+	 * @returns {(at: number, root: { live: boolean }) => unknown} reads one where it is, a typed array as a view, an instance as a facade
 	 */
-	const readAt = (type, at, root) => {
-		const memory = memoryBytes();
+	const readerOf = (type) => {
+		const known = readers.get(type);
+		if (known !== undefined) return known;
 		const base = optionalBase(type);
-		const named = base === null ? type : base;
 		// Nothing reads as the declared one: `null` for a `T | null`.
 		const nothing =
 			/\|\s*null\b/.test(type) && !/\bundefined\b/.test(type)
 				? null
 				: undefined;
+		const present = presentReader(base === null ? type : base, nothing);
+		let reader = present;
 		// A number that may be absent takes eight bytes, a boolean a third value.
 		if (base !== null) {
 			if (OPTIONAL_INTEGERS.has(base)) {
-				const held = memory.readBigInt64LE(at);
-				return held === ABSENT_INTEGER ? nothing : Number(held);
-			}
-			if (base === "f64" || base === "f32") {
-				return memory.readBigUInt64LE(at) === ABSENT_FLOAT_BITS
-					? nothing
-					: memory.readDoubleLE(at);
-			}
-			if (base === "bool" && memory.readInt32LE(at) === ABSENT_BOOL) {
-				return nothing;
-			}
-			if (base === "NonZeroI32" && memory.readInt32LE(at) === 0) {
-				return nothing;
+				reader = (at) => {
+					const held = memoryBytes().readBigInt64LE(at);
+					return held === ABSENT_INTEGER ? nothing : Number(held);
+				};
+			} else if (base === "f64" || base === "f32") {
+				reader = (at) => {
+					const memory = memoryBytes();
+					return memory.readBigUInt64LE(at) === ABSENT_FLOAT_BITS
+						? nothing
+						: memory.readDoubleLE(at);
+				};
+			} else if (base === "bool" || base === "NonZeroI32") {
+				const absent = base === "bool" ? ABSENT_BOOL : 0;
+				reader = (at, root) =>
+					memoryBytes().readInt32LE(at) === absent
+						? nothing
+						: present(at, root);
 			}
 		}
-		switch (named) {
-			case "bool":
-				return memory.readInt32LE(at) !== 0;
-			case "u8":
-				return memory.readUInt8(at);
-			case "i8":
-				return memory.readInt8(at);
-			case "u16":
-				return memory.readUInt16LE(at);
-			case "i16":
-				return memory.readInt16LE(at);
-			case "u32":
-			case "usize":
-				return memory.readUInt32LE(at);
-			case "f32":
-				return memory.readFloatLE(at);
-			case "f64":
-				return memory.readDoubleLE(at);
-			case "i64":
-				return memory.readBigInt64LE(at);
-			case "u64":
-				return memory.readBigUInt64LE(at);
-			case "i32":
-			case "isize":
-			case "NonZeroI32":
-				return memory.readInt32LE(at);
-			default:
-				break;
-		}
-		// A boxed number, string or boolean: the double itself, or a NaN tagged with its kind.
-		const box = boxedOf(named);
-		if (box !== null && box.pointer === null) {
-			const bits = memory.readBigUInt64LE(at);
-			if (bits === ABSENT_FLOAT_BITS) return undefined;
-			const tag = Number(bits >> BigInt(48));
-			const low = Number(bits & BigInt(0xffffffff));
-			if (tag === BOXED_STRING) return read(low);
-			if (tag === BOXED_BOOL) return low !== 0;
-			return memory.readDoubleLE(at);
-		}
-		const pointer = memory.readInt32LE(at);
-		if (pointer === 0) return nothing;
-		if (named === "string") return read(pointer);
-		const View = VIEWS[named];
-		if (View !== undefined) {
-			// The module's memory is never shared, so its buffer is an `ArrayBuffer`.
-			return new View(
-				/** @type {ArrayBuffer} */ (memory.buffer),
-				pointer + 4,
-				memory.readInt32LE(pointer)
-			);
-		}
-		const element = listElement(named);
-		if (element !== null) return listFacade(element, pointer, root);
-		if (named in compiled.classes) return facade(named, pointer, root);
-		throw new Error(`a \`${named}\` is not shared with JavaScript yet`);
+		readers.set(type, reader);
+		return reader;
 	};
+	/**
+	 * @param {string} type a value's type
+	 * @param {number} at where the value is
+	 * @param {{ live: boolean }} root the facade owning it
+	 * @returns {unknown} what JavaScript reads there
+	 */
+	const readAt = (type, at, root) => readerOf(type)(at, root);
 	/**
 	 * An `Array<T>` read on access, as an array is: `length`, indexes and iteration.
 	 * @param {string} element its items' type
@@ -20218,6 +20273,8 @@ const instantiate = (compiled) => {
 		if (prototype === undefined) {
 			prototype = {};
 			for (const { name, offset, type } of compiled.classes[className].fields) {
+				/** @type {ReturnType<typeof readerOf> | undefined} */
+				let reader;
 				Object.defineProperty(prototype, name, {
 					get() {
 						const state =
@@ -20225,7 +20282,8 @@ const instantiate = (compiled) => {
 								facades.get(this)
 							);
 						if (!state.root.live) throw new Error("the tree was released");
-						return readAt(type, state.address + offset, state.root);
+						if (reader === undefined) reader = readerOf(type);
+						return reader(state.address + offset, state.root);
 					}
 				});
 			}
@@ -20319,18 +20377,27 @@ const instantiate = (compiled) => {
 		const fn = /** @type {(...args: unknown[]) => unknown} */ (raw[name]);
 		const { parameters, returns } = compiled.exports[name];
 		const defaults = compiled.defaults[name];
+		const hosted = parameters.map(
+			(type) => type !== null && compiled.hostTypes.includes(type)
+		);
+		const texts = parameters.map(
+			(type) => type === "string" || optionalBase(type) === "string"
+		);
+		const returnsClass = returns !== null && returns in compiled.classes;
+		const returnsText =
+			returns === "string" || optionalBase(returns) === "string";
 		functions[name] = (...args) => {
 			// The copies and handles are the caller's: the function only borrows them.
 			/** @type {number[]} */
 			const copies = [];
 			/** @type {number[]} */
 			const handles = [];
-			const values = parameters.map((type, i) => {
+			const values = parameters.map((_type, i) => {
 				let arg = args[i];
 				if (arg === undefined && defaults[i] !== null) {
 					arg = defaults[i] === "object" ? {} : defaults[i];
 				}
-				if (type !== null && compiled.hostTypes.includes(type)) {
+				if (hosted[i]) {
 					const handle = hold(/** @type {Record<string, unknown>} */ (arg));
 					handles.push(handle);
 					return handle;
@@ -20344,7 +20411,7 @@ const instantiate = (compiled) => {
 					if (!lent.root.live) throw new Error("the tree was released");
 					return lent.address;
 				}
-				if (type !== "string" && optionalBase(type) !== "string") return arg;
+				if (!texts[i]) return arg;
 				// `undefined` or `null` crosses as no string.
 				if (arg === undefined || arg === null) return 0;
 				const text = String(arg);
@@ -20357,10 +20424,10 @@ const instantiate = (compiled) => {
 			try {
 				const result = callRaising(fn, values);
 				// A returned instance moves to JavaScript: its facade owns it until released.
-				if (returns !== null && returns in compiled.classes) {
+				if (returnsClass) {
 					return facade(returns, /** @type {number} */ (result), null);
 				}
-				if (returns !== "string" && optionalBase(returns) !== "string") {
+				if (!returnsText) {
 					return fromWasm(/** @type {string} */ (returns), result);
 				}
 				// No string is `undefined`, or `null`, as the return type writes.

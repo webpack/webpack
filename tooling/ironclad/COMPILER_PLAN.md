@@ -528,6 +528,11 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   to build the few `RegExp` and `bigint` values, and kept a flag per value.
   `three.module.js` took 7.3 ms against 7.6, `lodash.js` 3.95 against 4.1.
   Inlining a boxed string's release on top gained under 0.5%: dropped.
+- **What a small file costs:** each call of an export read its types' text again,
+  for every option and field: `a;` took 13.6 µs against 0.9 on Node.js. Each
+  type's reader and writer are made once now, 7.1 µs. Parsed once each, 1,500
+  files of `node_modules` take 157 ms against 195, and 6,000 take 568 against
+  537, loading the module aside, some 50 ms.
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,
   `a?.` and `<!DOCTYPE d PUBLIC "` differed, and none of 681,678 do now.

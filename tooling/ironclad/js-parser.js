@@ -258,6 +258,17 @@ const loadJsParser = async (compiled) => {
 		}
 		return built;
 	};
+	// The tree's fields copied as they are; a rebuild callback is the editor's,
+	// unset after a parse.
+	const copied = module.classes.SyntaxTree.fields
+		.filter(
+			({ name, type }) =>
+				type !== null &&
+				!type.includes("=>") &&
+				name !== "_values" &&
+				name !== "_legacyAsserts"
+		)
+		.map(({ name }) => name);
 	return {
 		...javascript,
 		/**
@@ -338,16 +349,7 @@ const loadJsParser = async (compiled) => {
 					// The path reads a tree of its own module whose columns are the compiled
 					// parse's; its values are copied once, as each read of them copies all.
 					const tree = new javascript.SyntaxTree();
-					for (const { name, type } of module.classes.SyntaxTree.fields) {
-						// A rebuild callback is the editor's, unset after a parse.
-						if (
-							type === null ||
-							type.includes("=>") ||
-							name === "_values" ||
-							name === "_legacyAsserts"
-						) {
-							continue;
-						}
+					for (const name of copied) {
 						/** @type {Record<string, unknown>} */ (
 							/** @type {unknown} */ (tree)
 						)[name] = lent[name];
