@@ -38,3 +38,14 @@ label:;
 label: ;                 
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,26] sourceType="module"
+  body: LabeledStatement[0,25]
+    label: Identifier[0,5] name="label"
+    body: TSInterfaceDeclaration[7,25]
+      id: Identifier[17,22] name="Shape"
+      body: TSInterfaceBody[23,25]
+```

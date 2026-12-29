@@ -170,3 +170,144 @@ class Point    extends Base                                                  {
 }
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,664] sourceType="module"
+  body: ClassDeclaration[0,663]
+    id: Identifier[6,11] name="Point"
+    typeParameters: TSTypeParameterDeclaration[11,14]
+      params: TSTypeParameter[12,13]
+        name: Identifier[12,13] name="T"
+    superClass: Identifier[23,27] name="Base"
+    superTypeArguments: TSTypeParameterInstantiation[27,30]
+      params: TSTypeReference[28,29]
+        typeName: Identifier[28,29] name="T"
+    implements[0]: TSClassImplements[42,62]
+      expression: Identifier[42,52] name="Comparable"
+      typeArguments: TSTypeParameterInstantiation[52,62]
+        params: TSTypeReference[53,61]
+          typeName: Identifier[53,58] name="Point"
+          typeArguments: TSTypeParameterInstantiation[58,61]
+            params: TSTypeReference[59,60]
+              typeName: Identifier[59,60] name="T"
+    implements[1]: TSClassImplements[64,76]
+      expression: Identifier[64,76] name="Serializable"
+    body: ClassBody[77,663]
+      body[0]: PropertyDefinition[80,118] readonly declare
+        key: Identifier[97,102] name="brand"
+        typeAnnotation: TSTypeAnnotation[102,117]
+          typeAnnotation: TSTypeOperator[104,117] operator="unique"
+            typeAnnotation: TSSymbolKeyword[111,117]
+      body[1]: PropertyDefinition[120,142] accessibility="private"
+        key: Identifier[128,129] name="x"
+        typeAnnotation: TSTypeAnnotation[129,137]
+          typeAnnotation: TSNumberKeyword[131,137]
+        value: Literal[140,141] value=0 raw="0"
+      body[2]: PropertyDefinition[144,165] optional accessibility="protected"
+        key: Identifier[154,155] name="y"
+        typeAnnotation: TSTypeAnnotation[156,164]
+          typeAnnotation: TSNumberKeyword[158,164]
+      body[3]: PropertyDefinition[167,185] definite accessibility="public"
+        key: Identifier[174,175] name="z"
+        typeAnnotation: TSTypeAnnotation[176,184]
+          typeAnnotation: TSNumberKeyword[178,184]
+      body[4]: PropertyDefinition[187,202] readonly
+        key: Identifier[196,197] name="w"
+        value: Literal[200,201] value=1 raw="1"
+      body[5]: PropertyDefinition[204,241] static readonly
+        key: Identifier[220,226] name="origin"
+        value: NewExpression[229,240]
+          callee: Identifier[233,238] name="Point"
+      body[6]: PropertyDefinition[243,276] static accessibility="private"
+        key: Identifier[258,263] name="count"
+        typeAnnotation: TSTypeAnnotation[263,271]
+          typeAnnotation: TSNumberKeyword[265,271]
+        value: Literal[274,275] value=0 raw="0"
+      body[7]: PropertyDefinition[278,302] override
+        key: Identifier[287,291] name="name"
+        value: Literal[294,301] value="point" raw="\"point\""
+      body[8]: TSIndexSignature[304,327]
+        parameters: Identifier[305,316] name="key"
+          typeAnnotation: TSTypeAnnotation[308,316]
+            typeAnnotation: TSStringKeyword[310,316]
+        typeAnnotation: TSTypeAnnotation[317,326]
+          typeAnnotation: TSUnknownKeyword[319,326]
+      body[9]: TSIndexSignature[329,360] static
+        parameters: Identifier[337,350] name="other"
+          typeAnnotation: TSTypeAnnotation[342,350]
+            typeAnnotation: TSNumberKeyword[344,350]
+        typeAnnotation: TSTypeAnnotation[351,359]
+          typeAnnotation: TSStringKeyword[353,359]
+      body[10]: PropertyDefinition[362,379] optional
+        key: PrivateIdentifier[362,369] name="secret"
+        typeAnnotation: TSTypeAnnotation[370,378]
+          typeAnnotation: TSStringKeyword[372,378]
+      body[11]: PropertyDefinition[381,400] definite
+        key: PrivateIdentifier[381,390] name="definite"
+        typeAnnotation: TSTypeAnnotation[391,399]
+          typeAnnotation: TSNumberKeyword[393,399]
+      body[12]: MethodDefinition[402,448] kind="constructor" accessibility="public"
+        key: Identifier[409,420] name="constructor"
+        value: FunctionExpression[420,448]
+          params: Identifier[421,431] name="x" optional
+            typeAnnotation: TSTypeAnnotation[423,431]
+              typeAnnotation: TSNumberKeyword[425,431]
+          body: BlockStatement[433,448]
+            body: ExpressionStatement[437,445]
+              expression: CallExpression[437,444]
+                callee: Super[437,442]
+      body[13]: MethodDefinition[450,494] kind="get" accessibility="public"
+        key: Identifier[461,467] name="length"
+        value: FunctionExpression[467,494]
+          returnType: TSTypeAnnotation[469,477]
+            typeAnnotation: TSNumberKeyword[471,477]
+          body: BlockStatement[478,494]
+            body: ReturnStatement[482,491]
+              argument: Literal[489,490] value=0 raw="0"
+      body[14]: MethodDefinition[496,534] kind="set" accessibility="protected"
+        key: Identifier[510,516] name="length"
+        value: FunctionExpression[516,534]
+          params: Identifier[517,530] name="value"
+            typeAnnotation: TSTypeAnnotation[522,530]
+              typeAnnotation: TSNumberKeyword[524,530]
+          body: BlockStatement[532,534]
+      body[15]: MethodDefinition[536,607] kind="method" accessibility="private"
+        key: Identifier[551,556] name="items"
+        value: FunctionExpression[556,607] generator async
+          typeParameters: TSTypeParameterDeclaration[556,559]
+            params: TSTypeParameter[557,558]
+              name: Identifier[557,558] name="U"
+          params[0]: Identifier[560,574] name="this"
+            typeAnnotation: TSTypeAnnotation[564,574]
+              typeAnnotation: TSTypeReference[566,574]
+                typeName: Identifier[566,571] name="Point"
+                typeArguments: TSTypeParameterInstantiation[571,574]
+                  params: TSTypeReference[572,573]
+                    typeName: Identifier[572,573] name="T"
+          params[1]: Identifier[576,584] name="value"
+            typeAnnotation: TSTypeAnnotation[581,584]
+              typeAnnotation: TSTypeReference[583,584]
+                typeName: Identifier[583,584] name="U"
+          returnType: TSTypeAnnotation[585,604]
+            typeAnnotation: TSTypeReference[587,604]
+              typeName: Identifier[587,601] name="AsyncGenerator"
+              typeArguments: TSTypeParameterInstantiation[601,604]
+                params: TSTypeReference[602,603]
+                  typeName: Identifier[602,603] name="U"
+          body: BlockStatement[605,607]
+      body[16]: MethodDefinition[609,629] optional kind="method"
+        key: Identifier[609,617] name="optional"
+        value: FunctionExpression[618,629]
+          returnType: TSTypeAnnotation[620,626]
+            typeAnnotation: TSVoidKeyword[622,626]
+          body: BlockStatement[627,629]
+      body[17]: StaticBlock[631,661]
+        body: ExpressionStatement[642,658]
+          expression: AssignmentExpression[642,657] operator="="
+            left: MemberExpression[642,653]
+              object: Identifier[642,647] name="Point"
+              property: Identifier[648,653] name="count"
+            right: Literal[656,657] value=1 raw="1"
+```

@@ -54,3 +54,31 @@ function f(/* a */ a                 /* c */) /* d */               /* f */ {}
 ;          
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,203] sourceType="module"
+  body[0]: VariableDeclaration[0,52] kind="let"
+    declarations: VariableDeclarator[4,51]
+      id: Identifier[4,35] name="x"
+        typeAnnotation: TSTypeAnnotation[19,35]
+          typeAnnotation: TSTypeReference[34,35]
+            typeName: Identifier[34,35] name="T"
+      init: Literal[50,51] value=1 raw="1"
+  body[1]: FunctionDeclaration[53,131]
+    id: Identifier[62,63] name="f"
+    params: Identifier[72,89] name="a"
+      typeAnnotation: TSTypeAnnotation[73,89]
+        typeAnnotation: TSNumberKeyword[83,89]
+    returnType: TSTypeAnnotation[106,120]
+      typeAnnotation: TSVoidKeyword[116,120]
+    body: BlockStatement[129,131]
+  body[2]: TSInterfaceDeclaration[153,167]
+    id: Identifier[163,164] name="I"
+    body: TSInterfaceBody[165,167]
+  body[3]: TSTypeAliasDeclaration[191,202]
+    id: Identifier[196,197] name="T"
+    typeAnnotation: TSLiteralType[200,201]
+      literal: Literal[200,201] value=1 raw="1"
+```

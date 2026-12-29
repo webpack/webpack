@@ -144,3 +144,125 @@ function* generate()                                   {
 }
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,496] sourceType="module"
+  body[0]: FunctionDeclaration[0,61]
+    id: Identifier[9,12] name="add"
+    params[0]: Identifier[13,22] name="a"
+      typeAnnotation: TSTypeAnnotation[14,22]
+        typeAnnotation: TSNumberKeyword[16,22]
+    params[1]: Identifier[24,33] name="b"
+      typeAnnotation: TSTypeAnnotation[25,33]
+        typeAnnotation: TSNumberKeyword[27,33]
+    returnType: TSTypeAnnotation[34,42]
+      typeAnnotation: TSNumberKeyword[36,42]
+    body: BlockStatement[43,61]
+      body: ReturnStatement[46,59]
+        argument: BinaryExpression[53,58] operator="+"
+          left: Identifier[53,54] name="a"
+          right: Identifier[57,58] name="b"
+  body[1]: FunctionDeclaration[62,134]
+    id: Identifier[71,79] name="optional"
+    params[0]: Identifier[80,90] name="a" optional
+      typeAnnotation: TSTypeAnnotation[82,90]
+        typeAnnotation: TSStringKeyword[84,90]
+    params[1]: AssignmentPattern[92,105]
+      left: Identifier[92,101] name="b"
+        typeAnnotation: TSTypeAnnotation[93,101]
+          typeAnnotation: TSNumberKeyword[95,101]
+      right: Literal[104,105] value=1 raw="1"
+    params[2]: RestElement[107,124]
+      argument: Identifier[110,114] name="rest"
+      typeAnnotation: TSTypeAnnotation[114,124]
+        typeAnnotation: TSArrayType[116,124]
+          elementType: TSStringKeyword[116,122]
+    returnType: TSTypeAnnotation[125,131]
+      typeAnnotation: TSVoidKeyword[127,131]
+    body: BlockStatement[132,134]
+  body[2]: FunctionDeclaration[135,243]
+    id: Identifier[144,156] name="destructured"
+    params[0]: ObjectPattern[157,191]
+      properties[0]: Property[159,160] shorthand kind="init"
+        key: Identifier[159,160] name="x"
+        value: Identifier[159,160] name="x"
+      properties[1]: Property[162,163] shorthand kind="init"
+        key: Identifier[162,163] name="y"
+        value: Identifier[162,163] name="y"
+      typeAnnotation: TSTypeAnnotation[165,191]
+        typeAnnotation: TSTypeLiteral[167,191]
+          members[0]: TSPropertySignature[169,179]
+            key: Identifier[169,170] name="x"
+            typeAnnotation: TSTypeAnnotation[170,178]
+              typeAnnotation: TSNumberKeyword[172,178]
+          members[1]: TSPropertySignature[180,189]
+            key: Identifier[180,181] name="y"
+            typeAnnotation: TSTypeAnnotation[181,189]
+              typeAnnotation: TSNumberKeyword[183,189]
+    params[1]: AssignmentPattern[193,211]
+      left: ArrayPattern[193,206]
+        elements: Identifier[194,195] name="z"
+        typeAnnotation: TSTypeAnnotation[196,206]
+          typeAnnotation: TSArrayType[198,206]
+            elementType: TSNumberKeyword[198,204]
+      right: ArrayExpression[209,211]
+    returnType: TSTypeAnnotation[212,220]
+      typeAnnotation: TSNumberKeyword[214,220]
+    body: BlockStatement[221,243]
+      body: ReturnStatement[224,241]
+        argument: BinaryExpression[231,240] operator="+"
+          left: BinaryExpression[231,236] operator="+"
+            left: Identifier[231,232] name="x"
+            right: Identifier[235,236] name="y"
+          right: Identifier[239,240] name="z"
+  body[3]: VariableDeclaration[244,350] kind="const"
+    declarations: VariableDeclarator[250,349]
+      id: Identifier[250,260] name="expression"
+      init: FunctionExpression[263,349]
+        id: Identifier[272,277] name="named"
+        params: Identifier[278,292] name="value"
+          typeAnnotation: TSTypeAnnotation[283,292]
+            typeAnnotation: TSUnknownKeyword[285,292]
+        returnType: TSTypeAnnotation[293,310]
+          typeAnnotation: TSTypePredicate[295,310]
+            parameterName: Identifier[295,300] name="value"
+            typeAnnotation: TSTypeAnnotation[304,310]
+              typeAnnotation: TSStringKeyword[304,310]
+        body: BlockStatement[311,349]
+          body: ReturnStatement[314,347]
+            argument: BinaryExpression[321,346] operator="==="
+              left: UnaryExpression[321,333] prefix operator="typeof"
+                argument: Identifier[328,333] name="value"
+              right: Literal[338,346] value="string" raw="\"string\""
+  body[4]: FunctionDeclaration[351,426] async
+    id: Identifier[366,370] name="load"
+    params: Identifier[371,382] name="url"
+      typeAnnotation: TSTypeAnnotation[374,382]
+        typeAnnotation: TSStringKeyword[376,382]
+    returnType: TSTypeAnnotation[383,402]
+      typeAnnotation: TSTypeReference[385,402]
+        typeName: Identifier[385,392] name="Promise"
+        typeArguments: TSTypeParameterInstantiation[392,402]
+          params: TSTypeReference[393,401]
+            typeName: Identifier[393,401] name="Response"
+    body: BlockStatement[403,426]
+      body: ReturnStatement[406,424]
+        argument: CallExpression[413,423]
+          callee: Identifier[413,418] name="fetch"
+          arguments: Identifier[419,422] name="url"
+  body[5]: FunctionDeclaration[427,495] generator
+    id: Identifier[437,445] name="generate"
+    returnType: TSTypeAnnotation[447,481]
+      typeAnnotation: TSTypeReference[449,481]
+        typeName: Identifier[449,458] name="Generator"
+        typeArguments: TSTypeParameterInstantiation[458,481]
+          params[0]: TSNumberKeyword[459,465]
+          params[1]: TSVoidKeyword[467,471]
+          params[2]: TSUnknownKeyword[473,480]
+    body: BlockStatement[482,495]
+      body: ExpressionStatement[485,493]
+        expression: YieldExpression[485,492]
+          argument: Literal[491,492] value=1 raw="1"
+```

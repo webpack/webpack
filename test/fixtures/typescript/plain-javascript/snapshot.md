@@ -138,3 +138,76 @@ label: for (const j of [1]) break label;
 const k = /regexp/g.test("x") ? `template ${a}` : null;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,271] sourceType="module"
+  body[0]: ImportDeclaration[0,24] importKind="value"
+    specifiers: ImportSpecifier[9,10] importKind="value"
+      imported: Identifier[9,10] name="a"
+      local: Identifier[9,10] name="a"
+    source: Literal[18,23] value="./a" raw="\"./a\""
+  body[1]: ExportNamedDeclaration[25,58] exportKind="value"
+    declaration: VariableDeclaration[32,58] kind="const"
+      declarations: VariableDeclarator[38,57]
+        id: Identifier[38,39] name="b"
+        init: ConditionalExpression[42,57]
+          test: BinaryExpression[42,47] operator="<"
+            left: Identifier[42,43] name="a"
+            right: Literal[46,47] value=1 raw="1"
+          consequent: Identifier[51,52] name="a"
+          alternate: Literal[56,57] value=2 raw="2"
+  body[2]: FunctionDeclaration[59,106]
+    id: Identifier[68,69] name="c"
+    params[0]: AssignmentPattern[70,75]
+      left: Identifier[70,71] name="d"
+      right: Literal[74,75] value=1 raw="1"
+    params[1]: RestElement[77,81]
+      argument: Identifier[80,81] name="e"
+    body: BlockStatement[83,106]
+      body: ReturnStatement[86,104]
+        argument: ConditionalExpression[93,103]
+          test: Identifier[93,94] name="d"
+          consequent: Identifier[97,98] name="e"
+          alternate: ArrayExpression[101,103]
+  body[3]: ClassDeclaration[107,173]
+    id: Identifier[113,114] name="F"
+    superClass: Identifier[123,124] name="G"
+    body: ClassBody[125,173]
+      body[0]: PropertyDefinition[128,142] static
+        key: PrivateIdentifier[135,137] name="h"
+        value: Literal[140,141] value=1 raw="1"
+      body[1]: MethodDefinition[144,171] kind="get"
+        key: Identifier[148,149] name="i"
+        value: FunctionExpression[149,171]
+          body: BlockStatement[152,171]
+            body: ReturnStatement[156,168]
+              argument: MemberExpression[163,167]
+                object: Identifier[163,164] name="F"
+                property: PrivateIdentifier[165,167] name="h"
+  body[4]: LabeledStatement[174,214]
+    label: Identifier[174,179] name="label"
+    body: ForOfStatement[181,214]
+      left: VariableDeclaration[186,193] kind="const"
+        declarations: VariableDeclarator[192,193]
+          id: Identifier[192,193] name="j"
+      right: ArrayExpression[197,200]
+        elements: Literal[198,199] value=1 raw="1"
+      body: BreakStatement[202,214]
+        label: Identifier[208,213] name="label"
+  body[5]: VariableDeclaration[215,270] kind="const"
+    declarations: VariableDeclarator[221,269]
+      id: Identifier[221,222] name="k"
+      init: ConditionalExpression[225,269]
+        test: CallExpression[225,244]
+          callee: MemberExpression[225,239]
+            object: Literal[225,234] raw="/regexp/g"
+            property: Identifier[235,239] name="test"
+          arguments: Literal[240,243] value="x" raw="\"x\""
+        consequent: TemplateLiteral[247,262]
+          quasis[0]: TemplateElement[248,257] value={"raw":"template ","cooked":"template "}
+          quasis[1]: TemplateElement[261,261] value={"raw":"","cooked":""} tail
+          expressions: Identifier[259,260] name="a"
+        alternate: Literal[265,269] raw="null"
+```

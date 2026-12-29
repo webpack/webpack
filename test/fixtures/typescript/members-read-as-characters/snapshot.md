@@ -205,3 +205,120 @@ class Shape {
 export default Shape;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,597] sourceType="module"
+  body[0]: ClassDeclaration[0,574]
+    id: Identifier[6,11] name="Shape"
+    body: ClassBody[12,574]
+      body[0]: MethodDefinition[15,56] kind="method" accessibility="protected"
+        key: Identifier[25,29] name="size"
+        value: FunctionExpression[29,56]
+          returnType: TSTypeAnnotation[31,39]
+            typeAnnotation: TSNumberKeyword[33,39]
+          body: BlockStatement[40,56]
+            body: ReturnStatement[44,53]
+              argument: Literal[51,52] value=1 raw="1"
+      body[1]: MethodDefinition[58,112] static kind="method" accessibility="public"
+        key: Identifier[72,76] name="make"
+        value: FunctionExpression[76,112]
+          returnType: TSTypeAnnotation[78,85]
+            typeAnnotation: TSTypeReference[80,85]
+              typeName: Identifier[80,85] name="Shape"
+          body: BlockStatement[86,112]
+            body: ReturnStatement[90,109]
+              argument: NewExpression[97,108]
+                callee: Identifier[101,106] name="Shape"
+      body[2]: PropertyDefinition[114,155] readonly accessibility="private"
+        key: Identifier[131,136] name="label"
+        typeAnnotation: TSTypeAnnotation[136,144]
+          typeAnnotation: TSStringKeyword[138,144]
+        value: Literal[147,154] value="shape" raw="\"shape\""
+      body[3]: MethodDefinition[157,180] kind="method" accessibility="protected"
+        key: Identifier[167,171] name="draw"
+        value: TSEmptyBodyFunctionExpression[171,180]
+          returnType: TSTypeAnnotation[173,179]
+            typeAnnotation: TSVoidKeyword[175,179]
+      body[4]: MethodDefinition[182,201] kind="method" accessibility="protected"
+        key: Identifier[192,196] name="draw"
+        value: FunctionExpression[196,201]
+          body: BlockStatement[199,201]
+      body[5]: PropertyDefinition[203,221] static
+        key: PrivateIdentifier[210,216] name="count"
+        value: Literal[219,220] value=0 raw="0"
+      body[6]: MethodDefinition[223,267] kind="method" accessibility="public"
+        key: Literal[230,238] value="quoted" raw="\"quoted\""
+        value: FunctionExpression[238,267]
+          returnType: TSTypeAnnotation[240,248]
+            typeAnnotation: TSStringKeyword[242,248]
+          body: BlockStatement[249,267]
+            body: ReturnStatement[253,264]
+              argument: Literal[260,263] value="q" raw="\"q\""
+      body[7]: MethodDefinition[269,350] computed kind="method" accessibility="public"
+        key: MemberExpression[277,292]
+          object: Identifier[277,283] name="Symbol"
+          property: Identifier[284,292] name="iterator"
+        value: FunctionExpression[293,350]
+          returnType: TSTypeAnnotation[295,313]
+            typeAnnotation: TSTypeReference[297,313]
+              typeName: Identifier[297,305] name="Iterator"
+              typeArguments: TSTypeParameterInstantiation[305,313]
+                params: TSNumberKeyword[306,312]
+          body: BlockStatement[314,350]
+            body: ReturnStatement[318,347]
+              argument: CallExpression[325,346]
+                callee: MemberExpression[325,344] computed
+                  object: ArrayExpression[325,327]
+                  property: MemberExpression[328,343]
+                    object: Identifier[328,334] name="Symbol"
+                    property: Identifier[335,343] name="iterator"
+      body[8]: StaticBlock[352,361]
+      body[9]: MethodDefinition[363,398] kind="get"
+        key: Identifier[367,371] name="area"
+        value: FunctionExpression[371,398]
+          returnType: TSTypeAnnotation[373,381]
+            typeAnnotation: TSNumberKeyword[375,381]
+          body: BlockStatement[382,398]
+            body: ReturnStatement[386,395]
+              argument: Literal[393,394] value=1 raw="1"
+      body[10]: MethodDefinition[400,448] kind="method" accessibility="public"
+        key: Identifier[414,419] name="items"
+        value: FunctionExpression[419,448] generator async
+          returnType: TSTypeAnnotation[421,445]
+            typeAnnotation: TSTypeReference[423,445]
+              typeName: Identifier[423,437] name="AsyncGenerator"
+              typeArguments: TSTypeParameterInstantiation[437,445]
+                params: TSNumberKeyword[438,444]
+          body: BlockStatement[446,448]
+      body[11]: PropertyDefinition[450,468] static
+        key: Identifier[458,463] name="field"
+        value: Literal[466,467] value=1 raw="1"
+      body[12]: MethodDefinition[470,518] kind="method"
+        key: Identifier[470,476] name="method"
+        value: FunctionExpression[476,518]
+          params: AssignmentPattern[477,488]
+            left: Identifier[477,482] name="label"
+            right: TemplateLiteral[485,488]
+              quasis: TemplateElement[486,487] value={"raw":"x","cooked":"x"} tail
+          returnType: TSTypeAnnotation[489,497]
+            typeAnnotation: TSStringKeyword[491,497]
+          body: BlockStatement[498,518]
+            body: ReturnStatement[502,515]
+              argument: Identifier[509,514] name="label"
+      body[13]: MethodDefinition[520,572] kind="method" accessibility="public"
+        key: Identifier[527,530] name="get"
+        value: FunctionExpression[530,572]
+          returnType: TSTypeAnnotation[532,550]
+            typeAnnotation: TSTupleType[534,550]
+              elementTypes[0]: TSNumberKeyword[535,541]
+              elementTypes[1]: TSNumberKeyword[543,549]
+          body: BlockStatement[551,572]
+            body: ReturnStatement[555,569]
+              argument: ArrayExpression[562,568]
+                elements[0]: Literal[563,564] value=1 raw="1"
+                elements[1]: Literal[566,567] value=2 raw="2"
+  body[1]: ExportDefaultDeclaration[575,596] exportKind="value"
+    declaration: Identifier[590,595] name="Shape"
+```

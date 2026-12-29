@@ -2,11 +2,13 @@
 
 const { parser } = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
+const { PrintContext } = require("../../../lib/util/SourceProcessor");
 const {
 	fixture,
 	fixtures,
 	snapshotEntries,
 	snapshotText,
+	syntaxTreeText,
 	unexplained
 } = require("../../helpers/fixture");
 const {
@@ -18,6 +20,11 @@ const { plain } = require("../../helpers/javascriptParse");
 const { invariantFindings } = require("../../helpers/syntaxInvariants");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const typescript = require("../../helpers/syntaxInvariants/typescript");
+const {
+	normalizeTree,
+	supportsTypescriptEstree,
+	typescriptEstree
+} = require("../../helpers/typescriptEstree");
 
 /** @import { JsonObject, JsonValue } from "../../../lib/fs/fs.js" */
 
@@ -25,6 +32,24 @@ const typescript = require("../../helpers/syntaxInvariants/typescript");
 const NODE_RELATION = "node";
 
 const ENTRIES = fixtures("typescript");
+
+// The fixtures either parser refuses: typescript-eslint checks more of
+// TypeScript's grammar than its syntax, and TypeScript reads past a line break
+// before an arrow.
+const REFUSED = [
+	"as-and-satisfies: refused by typescript-eslint",
+	"conditional-contexts-and-closing-angles: refused by typescript-eslint",
+	"declare-initializers-and-patterns: refused by typescript-eslint",
+	"esbuild-type-parameters: refused by both",
+	"import-type-forms: refused by typescript-eslint",
+	"invalid-abstract-property-initializer: refused by both",
+	"invalid-as-before-regexp: refused by both",
+	"invalid-line-break-before-arrow: refused by webpack",
+	"invalid-object-method-optional: refused by both",
+	"invalid-return-type-closes-angle: refused by both",
+	"invalid-return-type-closes-early: refused by both",
+	"invalid-type: refused by both"
+];
 
 /**
  * Node.js's type stripping, which webpack's `typescript` option skips what
@@ -47,7 +72,7 @@ const stripTypeScriptTypes =
 
 /**
  * @param {string} source what to parse, as a module
- * @param {boolean} typescript whether TypeScript's syntax is skipped
+ * @param {boolean | "strip"} typescript whether TypeScript's syntax is read, `"strip"` to skip its types
  * @param {number[]=} typeRanges where the skipped syntax is collected
  * @returns {Read} the tree, or the code of the first error
  */
@@ -158,7 +183,7 @@ describe("TypeScript fixtures", () => {
 			it("blanks into the JavaScript its tree reads", () => {
 				/** @type {number[]} */
 				const typeRanges = [];
-				const actual = read(source, true, typeRanges);
+				const actual = read(source, "strip", typeRanges);
 				if (actual.tree === undefined) return;
 				const blanked = blankTypeScript(source, typeRanges);
 				expect(blanked).toHaveLength(source.length);
@@ -182,7 +207,7 @@ describe("TypeScript fixtures", () => {
 				/** @type {string[]} */
 				const errors = [];
 				parser.parseProgram(source, 0, {
-					typescript: true,
+					typescript: "strip",
 					parseError: (input, code, start, end, severity) => {
 						errors.push(errorText(severity, start, end, code));
 					}
@@ -206,13 +231,41 @@ describe("TypeScript fixtures", () => {
 				).toEqual([]);
 			});
 
+			it("writes TypeScript's nodes", () => {
+				/** @type {string[]} */
+				const errors = [];
+				const program = parser.parseProgram(source, 0, {
+					typescript: true,
+					parseError: (input, code, start, end, severity) => {
+						errors.push(errorText(severity, start, end, code));
+					}
+				});
+				snapshotEntries(dir, [
+					[
+						"tree",
+						program === undefined ? "" : syntaxTreeText(parser, [program])
+					],
+					["errors", errors.join(" ")]
+				]);
+			});
+
+			it("holds the invariants of a full tree", () => {
+				expect(
+					unexplained(
+						invariantFindings(typescript.fullTree, [[name, source]]),
+						[],
+						source
+					)
+				).toEqual([]);
+			});
+
 			(stripTypeScriptTypes === undefined ? it.skip : it)(
 				"is read as Node.js strips it",
 				() => {
 					const strip = /** @type {(code: string) => string} */ (
 						stripTypeScriptTypes
 					);
-					const actual = read(source, true);
+					const actual = read(source, "strip");
 					/** @type {string | undefined} */
 					let stripped;
 					/** @type {string | undefined} */
@@ -275,6 +328,94 @@ describe("TypeScript fixtures", () => {
 		});
 	}
 
+	(supportsTypescriptEstree() ? it : it.skip)(
+		"writes the trees typescript-eslint does",
+		() => {
+			const trees = typescriptEstree(ENTRIES.map(({ source }) => source));
+			/** @type {string[]} */
+			const refused = [];
+			for (const [index, { name, source }] of ENTRIES.entries()) {
+				const { tree } = read(source, true);
+				const expected = trees[index];
+				if (tree === undefined || expected === null) {
+					refused.push(
+						`${name}: refused by ${tree !== undefined ? "typescript-eslint" : expected !== null ? "webpack" : "both"}`
+					);
+					continue;
+				}
+				expect({ name, body: normalizeTree(tree.body) }).toEqual({
+					name,
+					body: normalizeTree(expected.body)
+				});
+			}
+			expect(refused).toEqual(REFUSED);
+		},
+		60000
+	);
+
+	it("walks a full tree as any other, and refuses to print it", () => {
+		const { Field, NodeType } = parser;
+		const source = fixture("typescript", "enums-and-namespaces");
+		const program = parser.parseProgram(source, 0, { typescript: true });
+		const tree =
+			/** @type {import("../../../lib/javascript/syntax-parser").SyntaxTree} */ (
+				parser.takeParsedTree()
+			);
+		/** @type {string[]} */
+		const names = [];
+		/** @type {import("../../../lib/javascript/syntax-parser").JavascriptVisitors} */
+		const visitors = [];
+		visitors[NodeType.TSEnumMember] = {
+			enter: [
+				(path) => {
+					names.push(path.source(path.field(0, Field.id)));
+				}
+			],
+			exit: []
+		};
+		parser.walkSyntaxTree(tree, program, source, visitors);
+		expect(() =>
+			parser.walkSyntaxTree(
+				tree,
+				program,
+				source,
+				[],
+				/** @type {import("../../../lib/javascript/syntax-parser").JavascriptPrintContext} */ (
+					new PrintContext({ mode: "minify" }, () => "")
+				)
+			)
+		).toThrow(/no print writes a full TypeScript tree/);
+		tree.release();
+		expect(names).toEqual([
+			"Up",
+			"Down",
+			'"left-hand"',
+			"Right",
+			"None",
+			"All",
+			"A",
+			"A"
+		]);
+	});
+
+	it("reads no scopes of a full tree", () => {
+		expect(() =>
+			parser.parseProgram(fixture("typescript", "plain-javascript"), 0, {
+				typescript: true,
+				scopes: true
+			})
+		).toThrow(/reads no scopes of a full TypeScript tree/);
+	});
+
+	it("keeps the ESTree objects of a released tree", () => {
+		const source = fixture("typescript", "class-members-in-full");
+		const before = read(source, true);
+		const program = parser.parseProgram(source, 0, { typescript: true });
+		const estree = parser.toEstreeObject(program);
+		parser.parseProgram(fixture("typescript", "plain-javascript"));
+		expect(plain(estree)).toEqual(before.tree);
+	});
+
 	it("reads each fixture alike between all the others", () => {
 		const { reports } = purityRelation(
 			ENTRIES.map(({ name, source }) => ({
@@ -287,7 +428,7 @@ describe("TypeScript fixtures", () => {
 
 	it("reads JavaScript the same with the option as without it", () => {
 		const source = fixture("typescript", "plain-javascript");
-		expect(read(source, true)).toEqual(read(source, false));
+		expect(read(source, "strip")).toEqual(read(source, false));
 	});
 
 	it("refuses TypeScript without the option", () => {
@@ -311,7 +452,7 @@ for (const entry of ENTRIES) {
 		...entry,
 		source: result.code,
 		written: entry.source,
-		reading: { typescript: true },
+		reading: { typescript: "strip" },
 		expected: entry.expected.filter(
 			({ relation }) => relation !== NODE_RELATION
 		)

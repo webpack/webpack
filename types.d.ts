@@ -17839,12 +17839,12 @@ declare interface JavascriptParseOptions {
 	importPhases?: boolean;
 
 	/**
-	 * whether TypeScript's erasable syntax is read and skipped, as Node.js's type stripping removes it; the tree holds the JavaScript alone
+	 * whether to read TypeScript: `true` writes its types, enums, namespaces and every other node into the tree, under typescript-eslint's names; `"strip"` skips its erasable syntax, as Node.js's type stripping removes it, so the tree holds the JavaScript alone
 	 */
-	typescript?: boolean;
+	typescript?: "strip" | boolean;
 
 	/**
-	 * with `typescript`, where to collect what was skipped, three numbers a range: its start, its end and the character its blanking writes at its start (0 for none), so blanking each range keeps the text the JavaScript the tree reads
+	 * with `typescript: "strip"`, where to collect what was skipped, three numbers a range: its start, its end and the character its blanking writes at its start (0 for none), so blanking each range keeps the text the JavaScript the tree reads
 	 */
 	typeRanges?: number[];
 
@@ -21511,7 +21511,7 @@ declare abstract class JavascriptSyntaxPath {
  * @experimental exposed as `webpack.javascript.syntax.parser.SyntaxTree`; unstable API
  */
 declare class JavascriptSyntaxTree {
-	constructor();
+	constructor(typescript?: boolean);
 
 	/**
 	 * Hands the columns back once nothing reads the tree: the next tree reuses
@@ -23106,9 +23106,14 @@ declare interface LazySource {
 	ends: Int32Array;
 
 	/**
-	 * flag bits
+	 * flag bits, the wider for a full TypeScript tree's
 	 */
-	flags: Uint16Array;
+	flags: Int32Array | Uint16Array;
+
+	/**
+	 * whether the nodes are a full TypeScript tree's
+	 */
+	typescript: boolean;
 
 	/**
 	 * first slot of each node
@@ -42105,7 +42110,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 			importPhases?: boolean;
 			moduleFallback?: boolean;
 			syntaxTree?: JavascriptSyntaxTree;
-			typescript?: boolean;
+			typescript?: "strip" | boolean;
 			typeRanges?: number[];
 		},
 		input: string,
@@ -44953,6 +44958,37 @@ declare namespace exports {
 					declaration: 40;
 					exported: 41;
 					meta: 42;
+					typeAnnotation: 43;
+					elementType: 44;
+					typeParameters: 45;
+					returnType: 46;
+					typeArguments: 47;
+					checkType: 48;
+					extendsType: 49;
+					trueType: 50;
+					falseType: 51;
+					members: 52;
+					initializer: 53;
+					moduleReference: 54;
+					qualifier: 55;
+					parameters: 56;
+					objectType: 57;
+					indexType: 58;
+					typeParameter: 59;
+					extends: 60;
+					types: 61;
+					literal: 62;
+					constraint: 63;
+					nameType: 64;
+					parameter: 65;
+					elementTypes: 66;
+					name: 67;
+					default: 68;
+					parameterName: 69;
+					exprName: 70;
+					typeName: 71;
+					superTypeArguments: 72;
+					implements: 73;
 				}>;
 				export let Flag: Readonly<{
 					computed: 1;
@@ -44967,6 +45003,16 @@ declare namespace exports {
 					static: 512;
 					tail: 1024;
 					await: 2048;
+					override: 4096;
+					readonly: 8192;
+					definite: 16384;
+					declare: 32768;
+					abstract: 65536;
+					const: 131072;
+					global: 262144;
+					in: 524288;
+					out: 1048576;
+					asserts: 2097152;
 				}>;
 				export let NodeType: Readonly<{
 					Identifier: 1;
@@ -45042,6 +45088,75 @@ declare namespace exports {
 					ExportAllDeclaration: 71;
 					ExportSpecifier: 72;
 					MetaProperty: 73;
+					TSAbstractMethodDefinition: 74;
+					TSAbstractPropertyDefinition: 75;
+					TSAnyKeyword: 76;
+					TSArrayType: 77;
+					TSAsExpression: 78;
+					TSBigIntKeyword: 79;
+					TSBooleanKeyword: 80;
+					TSCallSignatureDeclaration: 81;
+					TSClassImplements: 82;
+					TSConditionalType: 83;
+					TSConstructSignatureDeclaration: 84;
+					TSConstructorType: 85;
+					TSDeclareFunction: 86;
+					TSEmptyBodyFunctionExpression: 87;
+					TSEnumBody: 88;
+					TSEnumDeclaration: 89;
+					TSEnumMember: 90;
+					TSExportAssignment: 91;
+					TSExternalModuleReference: 92;
+					TSFunctionType: 93;
+					TSImportEqualsDeclaration: 94;
+					TSImportType: 95;
+					TSIndexSignature: 96;
+					TSIndexedAccessType: 97;
+					TSInferType: 98;
+					TSInstantiationExpression: 99;
+					TSInterfaceBody: 100;
+					TSInterfaceDeclaration: 101;
+					TSInterfaceHeritage: 102;
+					TSIntersectionType: 103;
+					TSIntrinsicKeyword: 104;
+					TSLiteralType: 105;
+					TSMappedType: 106;
+					TSMethodSignature: 107;
+					TSModuleBlock: 108;
+					TSModuleDeclaration: 109;
+					TSNamedTupleMember: 110;
+					TSNamespaceExportDeclaration: 111;
+					TSNeverKeyword: 112;
+					TSNonNullExpression: 113;
+					TSNullKeyword: 114;
+					TSNumberKeyword: 115;
+					TSObjectKeyword: 116;
+					TSOptionalType: 117;
+					TSParameterProperty: 118;
+					TSPropertySignature: 119;
+					TSQualifiedName: 120;
+					TSRestType: 121;
+					TSSatisfiesExpression: 122;
+					TSStringKeyword: 123;
+					TSSymbolKeyword: 124;
+					TSTemplateLiteralType: 125;
+					TSThisType: 126;
+					TSTupleType: 127;
+					TSTypeAliasDeclaration: 128;
+					TSTypeAnnotation: 129;
+					TSTypeAssertion: 130;
+					TSTypeLiteral: 131;
+					TSTypeOperator: 132;
+					TSTypeParameter: 133;
+					TSTypeParameterDeclaration: 134;
+					TSTypeParameterInstantiation: 135;
+					TSTypePredicate: 136;
+					TSTypeQuery: 137;
+					TSTypeReference: 138;
+					TSUndefinedKeyword: 139;
+					TSUnionType: 140;
+					TSUnknownKeyword: 141;
+					TSVoidKeyword: 142;
 				}>;
 				export let Part: Readonly<{
 					raw: 1;
@@ -45050,6 +45165,11 @@ declare namespace exports {
 					operator: 4;
 					sourceType: 5;
 					phase: 6;
+					accessibility: 7;
+					importKind: 8;
+					readonly: 9;
+					optional: 10;
+					exportKind: 11;
 				}>;
 				export let STATEMENT_TYPES_WITHOUT_BINDINGS: Set<string>;
 				export let codePointToString: (code: number) => string;

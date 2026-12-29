@@ -105,3 +105,50 @@ function generic()
 }
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,202] sourceType="module"
+  body[0]: VariableDeclaration[0,40] kind="const"
+    declarations[0]: VariableDeclarator[6,18]
+      id: Identifier[6,14] name="abstract"
+      init: Literal[17,18] value=1 raw="1"
+    declarations[1]: VariableDeclarator[20,29]
+      id: Identifier[20,25] name="async"
+      init: Literal[28,29] value=2 raw="2"
+    declarations[2]: VariableDeclarator[31,39]
+      id: Identifier[31,35] name="type"
+      init: Literal[38,39] value=3 raw="3"
+  body[1]: ExpressionStatement[41,49]
+    expression: Identifier[41,49] name="abstract"
+  body[2]: ClassDeclaration[50,64]
+    id: Identifier[56,61] name="Later"
+    body: ClassBody[62,64]
+  body[3]: ExpressionStatement[65,70]
+    expression: Identifier[65,70] name="async"
+  body[4]: FunctionDeclaration[71,90]
+    id: Identifier[80,85] name="after"
+    body: BlockStatement[88,90]
+  body[5]: ExportNamedDeclaration[91,107] exportKind="value"
+    specifiers: ExportSpecifier[100,104] exportKind="value"
+      local: Identifier[100,104] name="type"
+      exported: Identifier[100,104] name="type"
+  body[6]: ExportNamedDeclaration[108,134] exportKind="value"
+    declaration: VariableDeclaration[115,134] kind="const"
+      declarations: VariableDeclarator[121,133]
+        id: Identifier[121,129] name="exported"
+        init: Literal[132,133] value=1 raw="1"
+  body[7]: FunctionDeclaration[135,201]
+    id: Identifier[144,151] name="generic"
+    returnType: TSTypeAnnotation[153,178]
+      typeAnnotation: TSTypeReference[155,178]
+        typeName: Identifier[155,158] name="Map"
+        typeArguments: TSTypeParameterInstantiation[158,178]
+          params[0]: TSStringKeyword[161,167]
+          params[1]: TSNumberKeyword[170,176]
+    body: BlockStatement[179,201]
+      body: ReturnStatement[182,199]
+        argument: NewExpression[189,198]
+          callee: Identifier[193,196] name="Map"
+```

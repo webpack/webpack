@@ -32,6 +32,10 @@ const FIELD_GOALS_TARGET = path.resolve(
 	__dirname,
 	"../lib/javascript/field-goals.js"
 );
+const TYPESCRIPT_DATA_TARGET = path.resolve(
+	__dirname,
+	"../lib/javascript/typescript-data.js"
+);
 const PARSE_ERROR_CODES_TARGET = path.resolve(
 	__dirname,
 	"../lib/javascript/parse-error-codes.js"
@@ -1671,6 +1675,126 @@ const NODE_TYPES = {
 	MetaProperty: "meta:node property:node"
 };
 
+const TYPESCRIPT_FUNCTION_FIELDS = "typeParameters:node returnType:node";
+const TYPESCRIPT_CLASS_FIELDS =
+	"typeParameters:node superTypeArguments:node implements:list abstract:flag declare:flag";
+const TYPESCRIPT_FIELD_FIELDS =
+	"typeAnnotation:node accessibility:optional readonly:flag override:flag optional:flag definite:flag declare:flag";
+const TYPESCRIPT_METHOD_FIELDS =
+	"accessibility:optional override:flag optional:flag";
+const TYPESCRIPT_SIGNATURE_FIELDS =
+	"typeParameters:node params:list returnType:node";
+
+// What a full TypeScript tree's nodes of ESTree's types hold after ESTree's own
+// fields, as typescript-eslint names it.
+/** @type {Record<string, string>} */
+const TYPESCRIPT_FIELDS = {
+	Identifier: "optional:flag typeAnnotation:node",
+	ArrayPattern: "optional:flag typeAnnotation:node",
+	ObjectPattern: "optional:flag typeAnnotation:node",
+	RestElement: "typeAnnotation:node",
+	CallExpression: "typeArguments:node",
+	NewExpression: "typeArguments:node",
+	TaggedTemplateExpression: "typeArguments:node",
+	VariableDeclarator: "definite:flag",
+	VariableDeclaration: "declare:flag",
+	FunctionExpression: TYPESCRIPT_FUNCTION_FIELDS,
+	FunctionDeclaration: `${TYPESCRIPT_FUNCTION_FIELDS} declare:flag`,
+	ArrowFunctionExpression: TYPESCRIPT_FUNCTION_FIELDS,
+	ClassDeclaration: TYPESCRIPT_CLASS_FIELDS,
+	ClassExpression: TYPESCRIPT_CLASS_FIELDS,
+	PropertyDefinition: TYPESCRIPT_FIELD_FIELDS,
+	MethodDefinition: TYPESCRIPT_METHOD_FIELDS,
+	ImportDeclaration: "importKind:string",
+	ImportSpecifier: "importKind:string",
+	ExportNamedDeclaration: "exportKind:string",
+	ExportDefaultDeclaration: "exportKind:string",
+	ExportAllDeclaration: "exportKind:string",
+	ExportSpecifier: "exportKind:string"
+};
+
+// The node types only TypeScript has, as typescript-eslint names them.
+/** @type {Record<string, string>} */
+const TYPESCRIPT_NODE_TYPES = {
+	TSAbstractMethodDefinition: `${NODE_TYPES.MethodDefinition} ${TYPESCRIPT_METHOD_FIELDS}`,
+	TSAbstractPropertyDefinition: `${NODE_TYPES.PropertyDefinition} ${TYPESCRIPT_FIELD_FIELDS}`,
+	TSAnyKeyword: "",
+	TSArrayType: "elementType:node",
+	TSAsExpression: "expression:node typeAnnotation:node",
+	TSBigIntKeyword: "",
+	TSBooleanKeyword: "",
+	TSCallSignatureDeclaration: TYPESCRIPT_SIGNATURE_FIELDS,
+	TSClassImplements: "expression:node typeArguments:node",
+	TSConditionalType:
+		"checkType:node extendsType:node trueType:node falseType:node",
+	TSConstructSignatureDeclaration: TYPESCRIPT_SIGNATURE_FIELDS,
+	TSConstructorType: `abstract:flag ${TYPESCRIPT_SIGNATURE_FIELDS}`,
+	TSDeclareFunction: `${FUNCTION_FIELDS} ${TYPESCRIPT_FUNCTION_FIELDS} declare:flag`,
+	TSEmptyBodyFunctionExpression: `${FUNCTION_FIELDS} ${TYPESCRIPT_FUNCTION_FIELDS}`,
+	TSEnumBody: "members:list",
+	TSEnumDeclaration: "const:flag id:node body:node declare:flag",
+	TSEnumMember: "computed:flag id:node initializer:node",
+	TSExportAssignment: "expression:node",
+	TSExternalModuleReference: "expression:node",
+	TSFunctionType: TYPESCRIPT_SIGNATURE_FIELDS,
+	TSImportEqualsDeclaration: "importKind:string id:node moduleReference:node",
+	TSImportType: "source:node options:node qualifier:node typeArguments:node",
+	TSIndexSignature:
+		"accessibility:optional static:flag readonly:flag parameters:list typeAnnotation:node",
+	TSIndexedAccessType: "objectType:node indexType:node",
+	TSInferType: "typeParameter:node",
+	TSInstantiationExpression: "expression:node typeArguments:node",
+	TSInterfaceBody: "body:list",
+	TSInterfaceDeclaration:
+		"id:node typeParameters:node extends:list body:node declare:flag",
+	TSInterfaceHeritage: "expression:node typeArguments:node",
+	TSIntersectionType: "types:list",
+	TSIntrinsicKeyword: "",
+	TSLiteralType: "literal:node",
+	TSMappedType:
+		"readonly:optional key:node constraint:node nameType:node optional:optional typeAnnotation:node",
+	TSMethodSignature: `readonly:flag computed:flag key:node kind:string optional:flag ${TYPESCRIPT_SIGNATURE_FIELDS}`,
+	TSModuleBlock: "body:list",
+	TSModuleDeclaration: "declare:flag global:flag kind:string id:node body:node",
+	TSNamedTupleMember: "label:node optional:flag elementType:node",
+	TSNamespaceExportDeclaration: "id:node",
+	TSNeverKeyword: "",
+	TSNonNullExpression: "expression:node",
+	TSNullKeyword: "",
+	TSNumberKeyword: "",
+	TSObjectKeyword: "",
+	TSOptionalType: "typeAnnotation:node",
+	TSParameterProperty:
+		"accessibility:optional override:flag readonly:flag parameter:node",
+	TSPropertySignature:
+		"readonly:flag computed:flag key:node optional:flag typeAnnotation:node",
+	TSQualifiedName: "left:node right:node",
+	TSRestType: "typeAnnotation:node",
+	TSSatisfiesExpression: "expression:node typeAnnotation:node",
+	TSStringKeyword: "",
+	TSSymbolKeyword: "",
+	TSTemplateLiteralType: "quasis:list types:list",
+	TSThisType: "",
+	TSTupleType: "elementTypes:list",
+	TSTypeAliasDeclaration:
+		"id:node typeParameters:node typeAnnotation:node declare:flag",
+	TSTypeAnnotation: "typeAnnotation:node",
+	TSTypeAssertion: "typeAnnotation:node expression:node",
+	TSTypeLiteral: "members:list",
+	TSTypeOperator: "operator:string typeAnnotation:node",
+	TSTypeParameter:
+		"const:flag in:flag out:flag name:node constraint:node default:node",
+	TSTypeParameterDeclaration: "params:list",
+	TSTypeParameterInstantiation: "params:list",
+	TSTypePredicate: "asserts:flag parameterName:node typeAnnotation:node",
+	TSTypeQuery: "exprName:node typeArguments:node",
+	TSTypeReference: "typeName:node typeArguments:node",
+	TSUndefinedKeyword: "",
+	TSUnionType: "types:list",
+	TSUnknownKeyword: "",
+	TSVoidKeyword: ""
+};
+
 // before ES2015 acorn sets a function's `expression` once its body is read
 const FUNCTION_EDITIONS = "expression:<6 generator:6 async:8";
 const ATTRIBUTES_EDITION = "attributes:16";
@@ -1717,10 +1841,13 @@ const collectNodeTables = () => {
 	/** @type {Record<string, number>} */
 	const parts = {};
 	let flagCount = 0;
-	for (const name of Object.keys(NODE_TYPES)) {
-		types[name] = Object.keys(types).length + 1;
-		// eslint-disable-next-line unicorn/no-duplicate-loops
-		for (const part of NODE_TYPES[name].split(" ").filter(Boolean)) {
+	/**
+	 * @param {string} spec a node type's fields
+	 * @returns {void}
+	 */
+	const number = (spec) => {
+		if (spec === "") return;
+		for (const part of spec.split(" ")) {
 			const [field, kind] = part.split(":", 2);
 			if (kind === "node" || kind === "list") {
 				if (!(field in fields)) fields[field] = Object.keys(fields).length + 1;
@@ -1730,6 +1857,15 @@ const collectNodeTables = () => {
 				parts[field] = Object.keys(parts).length + 1;
 			}
 		}
+	};
+	for (const table of [NODE_TYPES, TYPESCRIPT_NODE_TYPES]) {
+		for (const name of Object.keys(table)) {
+			types[name] = Object.keys(types).length + 1;
+			number(table[name]);
+		}
+	}
+	for (const name of Object.keys(TYPESCRIPT_FIELDS)) {
+		number(TYPESCRIPT_FIELDS[name]);
 	}
 	return { types, fields, flags, parts };
 };
@@ -1738,14 +1874,23 @@ const collectNodeTables = () => {
  * Each node type's fields as `name:kind:slot`, in the order its objects hold
  * them, with `:edition` where `FIELD_EDITIONS` gives the field one and
  * `:0:edition` where it gives one the field follows the others below.
+ * @param {boolean=} typescript whether to lay out what a full TypeScript tree holds
  * @returns {Record<string, string>} the fields by node type
  */
-const collectNodeFields = () => {
+const collectNodeFields = (typescript = false) => {
 	const { flags } = collectNodeTables();
 	/** @type {Record<string, string>} */
+	const nodeTypes = { ...NODE_TYPES };
+	if (typescript) {
+		for (const name of Object.keys(TYPESCRIPT_FIELDS)) {
+			nodeTypes[name] += ` ${TYPESCRIPT_FIELDS[name]}`;
+		}
+		Object.assign(nodeTypes, TYPESCRIPT_NODE_TYPES);
+	}
+	/** @type {Record<string, string>} */
 	const result = {};
-	for (const name of Object.keys(NODE_TYPES)) {
-		const fields = NODE_TYPES[name]
+	for (const name of Object.keys(nodeTypes)) {
+		const fields = nodeTypes[name]
 			.split(" ")
 			.filter(Boolean)
 			.map((part) => {
@@ -2627,7 +2772,7 @@ const PARSE_ERRORS = [
 		probe: "class A extends B { m() { super() } }",
 		sourceType: "script"
 	},
-	// TypeScript's, raised only with `typescript: true`, which Babel's probes
+	// TypeScript's, raised only with `typescript`, which Babel's probes
 	// here cannot read; Node.js strips none of the first, so Babel has no name
 	{
 		template: "TypeScript * is not supported in strip-only mode",
@@ -2975,6 +3120,29 @@ module.exports.globalNames = globalNames;
 };
 
 /**
+ * Build the module only a full TypeScript parse reads, so a build that strips
+ * types never loads its layouts: the types whose record it lays out itself.
+ * @returns {string} its source
+ */
+const renderTypeScriptData = () => {
+	const javascript = collectNodeFields();
+	const typescript = collectNodeFields(true);
+	/** @type {Record<string, string>} */
+	const own = {};
+	for (const name of Object.keys(typescript)) {
+		if (typescript[name] !== javascript[name]) own[name] = typescript[name];
+	}
+	return `${renderHeader("the node types this script names")}
+// The node types a full TypeScript tree lays out otherwise than \`NODE_FIELDS\`
+// does, or alone holds, written the same way.
+/** @type {Record<string, string>} */
+const TYPESCRIPT_NODE_FIELDS = ${JSON.stringify(own, null, 1)};
+
+module.exports.TYPESCRIPT_NODE_FIELDS = TYPESCRIPT_NODE_FIELDS;
+`;
+};
+
+/**
  * Build the module only the printer reads, so a build that parses without
  * minifying through it never loads these tables.
  * @returns {string} its source
@@ -3116,6 +3284,7 @@ const generate = async () => {
 	await writeGenerated(PRINTER_DATA_TARGET, renderPrinterData());
 	await writeGenerated(PARSE_ERROR_CODES_TARGET, renderParseErrorCodes());
 	await writeGenerated(FIELD_GOALS_TARGET, renderFieldGoals());
+	await writeGenerated(TYPESCRIPT_DATA_TARGET, renderTypeScriptData());
 };
 
 if (require.main === module) {

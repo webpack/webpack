@@ -1214,6 +1214,8 @@ describe("SyntaxTree", () => {
 
 		it("writes every node type it knows, with no field set", () => {
 			for (const type of Object.keys(NodeType)) {
+				// only a full TypeScript tree holds these
+				if (type.startsWith("TS")) continue;
 				expectSameWrite({ type, start: 1, end: 2 }, "abc");
 			}
 		});

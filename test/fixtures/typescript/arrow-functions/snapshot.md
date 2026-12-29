@@ -159,3 +159,174 @@ const genericTwo =                 (x   , y   ) => [x, y];
 const asyncGeneric = async    (x   )             => x;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,599] sourceType="module"
+  body[0]: VariableDeclaration[0,36] kind="const"
+    declarations: VariableDeclarator[6,35]
+      id: Identifier[6,8] name="id"
+      init: ArrowFunctionExpression[11,35] expression
+        params: Identifier[12,21] name="x"
+          typeAnnotation: TSTypeAnnotation[13,21]
+            typeAnnotation: TSNumberKeyword[15,21]
+        returnType: TSTypeAnnotation[22,30]
+          typeAnnotation: TSNumberKeyword[24,30]
+        body: Identifier[34,35] name="x"
+  body[1]: VariableDeclaration[37,101] kind="const"
+    declarations: VariableDeclarator[43,100]
+      id: Identifier[43,51] name="optional"
+      init: ArrowFunctionExpression[54,100] expression
+        params[0]: Identifier[55,65] name="a" optional
+          typeAnnotation: TSTypeAnnotation[57,65]
+            typeAnnotation: TSStringKeyword[59,65]
+        params[1]: AssignmentPattern[67,72]
+          left: Identifier[67,68] name="b"
+          right: Literal[71,72] value=1 raw="1"
+        params[2]: RestElement[74,91]
+          argument: Identifier[77,81] name="rest"
+          typeAnnotation: TSTypeAnnotation[81,91]
+            typeAnnotation: TSArrayType[83,91]
+              elementType: TSNumberKeyword[83,89]
+        body: Identifier[96,100] name="rest"
+  body[2]: VariableDeclaration[102,151] kind="const"
+    declarations: VariableDeclarator[108,150]
+      id: Identifier[108,113] name="typed"
+      init: ArrowFunctionExpression[116,150]
+        params: ObjectPattern[117,137]
+          properties: Property[119,120] shorthand kind="init"
+            key: Identifier[119,120] name="a"
+            value: Identifier[119,120] name="a"
+          typeAnnotation: TSTypeAnnotation[122,137]
+            typeAnnotation: TSTypeLiteral[124,137]
+              members: TSPropertySignature[126,135]
+                key: Identifier[126,127] name="a"
+                typeAnnotation: TSTypeAnnotation[127,135]
+                  typeAnnotation: TSNumberKeyword[129,135]
+        returnType: TSTypeAnnotation[138,144]
+          typeAnnotation: TSVoidKeyword[140,144]
+        body: BlockStatement[148,150]
+  body[3]: VariableDeclaration[152,221] kind="const"
+    declarations: VariableDeclarator[158,220]
+      id: Identifier[158,167] name="predicate"
+      init: ArrowFunctionExpression[170,220] expression
+        params: Identifier[171,181] name="x"
+          typeAnnotation: TSTypeAnnotation[172,181]
+            typeAnnotation: TSUnknownKeyword[174,181]
+        returnType: TSTypeAnnotation[182,195]
+          typeAnnotation: TSTypePredicate[184,195]
+            parameterName: Identifier[184,185] name="x"
+            typeAnnotation: TSTypeAnnotation[189,195]
+              typeAnnotation: TSStringKeyword[189,195]
+        body: BinaryExpression[199,220] operator="==="
+          left: UnaryExpression[199,207] prefix operator="typeof"
+            argument: Identifier[206,207] name="x"
+          right: Literal[212,220] value="string" raw="\"string\""
+  body[4]: VariableDeclaration[222,290] kind="const"
+    declarations: VariableDeclarator[228,289]
+      id: Identifier[228,234] name="nested"
+      init: ArrowFunctionExpression[237,289] expression
+        params: Identifier[238,247] name="a"
+          typeAnnotation: TSTypeAnnotation[239,247]
+            typeAnnotation: TSNumberKeyword[241,247]
+        returnType: TSTypeAnnotation[248,273]
+          typeAnnotation: TSFunctionType[251,272]
+            params: Identifier[252,261] name="b"
+              typeAnnotation: TSTypeAnnotation[253,261]
+                typeAnnotation: TSNumberKeyword[255,261]
+            returnType: TSTypeAnnotation[263,272]
+              typeAnnotation: TSNumberKeyword[266,272]
+        body: ArrowFunctionExpression[277,289] expression
+          params: Identifier[278,279] name="b"
+          body: BinaryExpression[284,289] operator="+"
+            left: Identifier[284,285] name="a"
+            right: Identifier[288,289] name="b"
+  body[5]: VariableDeclaration[291,351] kind="const"
+    declarations: VariableDeclarator[297,350]
+      id: Identifier[297,307] name="asyncArrow"
+      init: ArrowFunctionExpression[310,350] async
+        params: Identifier[317,328] name="url"
+          typeAnnotation: TSTypeAnnotation[320,328]
+            typeAnnotation: TSStringKeyword[322,328]
+        returnType: TSTypeAnnotation[329,344]
+          typeAnnotation: TSTypeReference[331,344]
+            typeName: Identifier[331,338] name="Promise"
+            typeArguments: TSTypeParameterInstantiation[338,344]
+              params: TSVoidKeyword[339,343]
+        body: BlockStatement[348,350]
+  body[6]: VariableDeclaration[352,390] kind="const"
+    declarations: VariableDeclarator[358,389]
+      id: Identifier[358,371] name="asyncOptional"
+      init: ArrowFunctionExpression[374,389] expression async
+        params: Identifier[381,383] name="a" optional
+        body: Identifier[388,389] name="a"
+  body[7]: VariableDeclaration[391,421] kind="const"
+    declarations: VariableDeclarator[397,420]
+      id: Identifier[397,402] name="plain"
+      init: ArrowFunctionExpression[405,420] expression
+        params[0]: Identifier[406,407] name="a"
+        params[1]: Identifier[409,410] name="b"
+        body: BinaryExpression[415,420] operator="+"
+          left: Identifier[415,416] name="a"
+          right: Identifier[419,420] name="b"
+  body[8]: VariableDeclaration[422,448] kind="const"
+    declarations: VariableDeclarator[428,447]
+      id: Identifier[428,441] name="parenthesized"
+      init: Identifier[445,446] name="a"
+  body[9]: VariableDeclaration[449,484] kind="const"
+    declarations: VariableDeclarator[455,483]
+      id: Identifier[455,462] name="generic"
+      init: ArrowFunctionExpression[465,483] expression
+        typeParameters: TSTypeParameterDeclaration[465,469]
+          params: TSTypeParameter[466,467]
+            name: Identifier[466,467] name="T"
+        params: Identifier[470,474] name="x"
+          typeAnnotation: TSTypeAnnotation[471,474]
+            typeAnnotation: TSTypeReference[473,474]
+              typeName: Identifier[473,474] name="T"
+        returnType: TSTypeAnnotation[475,478]
+          typeAnnotation: TSTypeReference[477,478]
+            typeName: Identifier[477,478] name="T"
+        body: Identifier[482,483] name="x"
+  body[10]: VariableDeclaration[485,543] kind="const"
+    declarations: VariableDeclarator[491,542]
+      id: Identifier[491,501] name="genericTwo"
+      init: ArrowFunctionExpression[504,542] expression
+        typeParameters: TSTypeParameterDeclaration[504,520]
+          params[0]: TSTypeParameter[505,506]
+            name: Identifier[505,506] name="T"
+          params[1]: TSTypeParameter[508,519]
+            name: Identifier[508,509] name="U"
+            constraint: TSTypeReference[518,519]
+              typeName: Identifier[518,519] name="T"
+        params[0]: Identifier[521,525] name="x"
+          typeAnnotation: TSTypeAnnotation[522,525]
+            typeAnnotation: TSTypeReference[524,525]
+              typeName: Identifier[524,525] name="T"
+        params[1]: Identifier[527,531] name="y"
+          typeAnnotation: TSTypeAnnotation[528,531]
+            typeAnnotation: TSTypeReference[530,531]
+              typeName: Identifier[530,531] name="U"
+        body: ArrayExpression[536,542]
+          elements[0]: Identifier[537,538] name="x"
+          elements[1]: Identifier[540,541] name="y"
+  body[11]: VariableDeclaration[544,598] kind="const"
+    declarations: VariableDeclarator[550,597]
+      id: Identifier[550,562] name="asyncGeneric"
+      init: ArrowFunctionExpression[565,597] expression async
+        typeParameters: TSTypeParameterDeclaration[571,574]
+          params: TSTypeParameter[572,573]
+            name: Identifier[572,573] name="T"
+        params: Identifier[575,579] name="x"
+          typeAnnotation: TSTypeAnnotation[576,579]
+            typeAnnotation: TSTypeReference[578,579]
+              typeName: Identifier[578,579] name="T"
+        returnType: TSTypeAnnotation[580,592]
+          typeAnnotation: TSTypeReference[582,592]
+            typeName: Identifier[582,589] name="Promise"
+            typeArguments: TSTypeParameterInstantiation[589,592]
+              params: TSTypeReference[590,591]
+                typeName: Identifier[590,591] name="T"
+        body: Identifier[596,597] name="x"
+```

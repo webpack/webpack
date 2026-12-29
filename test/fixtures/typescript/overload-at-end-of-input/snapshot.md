@@ -38,3 +38,18 @@ function last(){}
 function last()       {}
 ;                        
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,50] sourceType="module"
+  body[0]: FunctionDeclaration[0,24]
+    id: Identifier[9,13] name="last"
+    returnType: TSTypeAnnotation[15,21]
+      typeAnnotation: TSVoidKeyword[17,21]
+    body: BlockStatement[22,24]
+  body[1]: TSDeclareFunction[25,50]
+    id: Identifier[34,42] name="overload"
+    returnType: TSTypeAnnotation[44,50]
+      typeAnnotation: TSVoidKeyword[46,50]
+```

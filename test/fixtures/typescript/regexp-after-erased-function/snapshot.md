@@ -64,3 +64,34 @@ let x = y
 /re/g.test(z);
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,69] sourceType="module"
+  body[0]: FunctionDeclaration[0,21]
+    id: Identifier[9,10] name="f"
+    returnType: TSTypeAnnotation[12,18]
+      typeAnnotation: TSVoidKeyword[14,18]
+    body: BlockStatement[19,21]
+  body[1]: ExpressionStatement[22,36]
+    expression: CallExpression[22,35]
+      callee: MemberExpression[22,32]
+        object: Literal[22,27] raw="/re/g"
+        property: Identifier[28,32] name="test"
+      arguments: Identifier[33,34] name="z"
+  body[2]: VariableDeclaration[37,68] kind="let"
+    declarations: VariableDeclarator[41,67]
+      id: Identifier[41,42] name="x"
+      init: BinaryExpression[45,67] operator="/"
+        left: BinaryExpression[45,57] operator="/"
+          left: TSAsExpression[45,53]
+            expression: Identifier[45,46] name="y"
+            typeAnnotation: TSAnyKeyword[50,53]
+          right: Identifier[55,57] name="re"
+        right: CallExpression[58,67]
+          callee: MemberExpression[58,64]
+            object: Identifier[58,59] name="g"
+            property: Identifier[60,64] name="test"
+          arguments: Identifier[65,66] name="z"
+```

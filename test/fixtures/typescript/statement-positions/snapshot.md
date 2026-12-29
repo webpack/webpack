@@ -62,3 +62,40 @@ for (;;) ;
 do ;              while (condition);
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,176] sourceType="module"
+  body[0]: IfStatement[0,30]
+    test: Identifier[4,13] name="condition"
+    consequent: TSTypeAliasDeclaration[15,30]
+      id: Identifier[20,25] name="Alias"
+      typeAnnotation: TSLiteralType[28,29]
+        literal: Literal[28,29] value=1 raw="1"
+  body[1]: IfStatement[31,77]
+    test: Identifier[35,44] name="condition"
+    consequent: BlockStatement[46,48]
+    alternate: VariableDeclaration[54,77] declare kind="const"
+      declarations: VariableDeclarator[68,76]
+        id: Identifier[68,76] name="value"
+          typeAnnotation: TSTypeAnnotation[73,76]
+            typeAnnotation: TSLiteralType[75,76]
+              literal: Literal[75,76] value=1 raw="1"
+  body[2]: WhileStatement[78,114]
+    test: Identifier[85,94] name="condition"
+    body: TSInterfaceDeclaration[96,114]
+      id: Identifier[106,111] name="Shape"
+      body: TSInterfaceBody[112,114]
+  body[3]: ForStatement[115,138]
+    body: TSTypeAliasDeclaration[124,138]
+      id: Identifier[129,133] name="Loop"
+      typeAnnotation: TSLiteralType[136,137]
+        literal: Literal[136,137] value=1 raw="1"
+  body[4]: DoWhileStatement[139,175]
+    body: TSTypeAliasDeclaration[142,156]
+      id: Identifier[147,151] name="Body"
+      typeAnnotation: TSLiteralType[154,155]
+        literal: Literal[154,155] value=1 raw="1"
+    test: Identifier[164,173] name="condition"
+```

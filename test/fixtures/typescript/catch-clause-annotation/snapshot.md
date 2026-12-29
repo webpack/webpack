@@ -72,3 +72,35 @@ try {
 try {} catch ({ message }     ) {}
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,101] sourceType="module"
+  body[0]: TryStatement[0,65]
+    block: BlockStatement[4,17]
+      body: ExpressionStatement[7,15]
+        expression: CallExpression[7,14]
+          callee: Identifier[7,12] name="risky"
+    handler: CatchClause[18,65]
+      param: Identifier[25,39] name="error"
+        typeAnnotation: TSTypeAnnotation[30,39]
+          typeAnnotation: TSUnknownKeyword[32,39]
+      body: BlockStatement[41,65]
+        body: ExpressionStatement[44,63]
+          expression: CallExpression[44,62]
+            callee: MemberExpression[44,55]
+              object: Identifier[44,51] name="console"
+              property: Identifier[52,55] name="log"
+            arguments: Identifier[56,61] name="error"
+  body[1]: TryStatement[66,100]
+    block: BlockStatement[70,72]
+    handler: CatchClause[73,100]
+      param: ObjectPattern[80,96]
+        properties: Property[82,89] shorthand kind="init"
+          key: Identifier[82,89] name="message"
+          value: Identifier[82,89] name="message"
+        typeAnnotation: TSTypeAnnotation[91,96]
+          typeAnnotation: TSAnyKeyword[93,96]
+      body: BlockStatement[98,100]
+```

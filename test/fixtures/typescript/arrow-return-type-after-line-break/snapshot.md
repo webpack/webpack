@@ -54,3 +54,25 @@ const inside = (a
     ) => {};
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,67] sourceType="module"
+  body[0]: VariableDeclaration[0,33] kind="const"
+    declarations: VariableDeclarator[6,32]
+      id: Identifier[6,12] name="before"
+      init: ArrowFunctionExpression[15,32]
+        params: Identifier[16,17] name="a"
+        returnType: TSTypeAnnotation[20,26]
+          typeAnnotation: TSVoidKeyword[22,26]
+        body: BlockStatement[30,32]
+  body[1]: VariableDeclaration[34,66] kind="const"
+    declarations: VariableDeclarator[40,65]
+      id: Identifier[40,46] name="inside"
+      init: ArrowFunctionExpression[49,65]
+        params: Identifier[50,51] name="a"
+        returnType: TSTypeAnnotation[52,59]
+          typeAnnotation: TSVoidKeyword[55,59]
+        body: BlockStatement[63,65]
+```

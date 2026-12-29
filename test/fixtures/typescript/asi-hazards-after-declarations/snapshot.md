@@ -101,3 +101,60 @@ let e;
 (3)
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,158] sourceType="module"
+  body[0]: VariableDeclaration[0,5] kind="let"
+    declarations: VariableDeclarator[4,5]
+      id: Identifier[4,5] name="a"
+  body[1]: TSInterfaceDeclaration[6,24]
+    id: Identifier[16,21] name="Shape"
+    body: TSInterfaceBody[22,24]
+  body[2]: ExpressionStatement[25,28]
+    expression: Literal[26,27] value=1 raw="1"
+  body[3]: VariableDeclaration[29,34] kind="let"
+    declarations: VariableDeclarator[33,34]
+      id: Identifier[33,34] name="b"
+  body[4]: TSTypeAliasDeclaration[35,49]
+    id: Identifier[40,45] name="Alias"
+    typeAnnotation: TSLiteralType[48,49]
+      literal: Literal[48,49] value=1 raw="1"
+  body[5]: ExpressionStatement[50,53]
+    expression: ArrayExpression[50,53]
+      elements: Literal[51,52] value=1 raw="1"
+  body[6]: VariableDeclaration[54,59] kind="let"
+    declarations: VariableDeclarator[58,59]
+      id: Identifier[58,59] name="c"
+  body[7]: VariableDeclaration[60,82] declare kind="const"
+    declarations: VariableDeclarator[74,82]
+      id: Identifier[74,82] name="value"
+        typeAnnotation: TSTypeAnnotation[79,82]
+          typeAnnotation: TSLiteralType[81,82]
+            literal: Literal[81,82] value=1 raw="1"
+  body[8]: ExpressionStatement[83,85]
+    expression: UnaryExpression[83,85] prefix operator="-"
+      argument: Literal[84,85] value=1 raw="1"
+  body[9]: VariableDeclaration[86,91] kind="let"
+    declarations: VariableDeclarator[90,91]
+      id: Identifier[90,91] name="d"
+  body[10]: TSTypeAliasDeclaration[92,107]
+    id: Identifier[97,102] name="First"
+    typeAnnotation: TSLiteralType[105,106]
+      literal: Literal[105,106] value=1 raw="1"
+  body[11]: TSTypeAliasDeclaration[108,123]
+    id: Identifier[113,119] name="Second"
+    typeAnnotation: TSLiteralType[122,123]
+      literal: Literal[122,123] value=2 raw="2"
+  body[12]: ExpressionStatement[124,127]
+    expression: Literal[125,126] value=2 raw="2"
+  body[13]: VariableDeclaration[128,134] kind="let"
+    declarations: VariableDeclarator[132,133]
+      id: Identifier[132,133] name="e"
+  body[14]: TSInterfaceDeclaration[135,153]
+    id: Identifier[145,150] name="Other"
+    body: TSInterfaceBody[151,153]
+  body[15]: ExpressionStatement[154,157]
+    expression: Literal[155,156] value=3 raw="3"
+```

@@ -70,3 +70,52 @@ const first = async(
 const flat = async     (x   ) => x;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,140] sourceType="module"
+  body[0]: VariableDeclaration[0,52] kind="const"
+    declarations: VariableDeclarator[6,51]
+      id: Identifier[6,8] name="id"
+      init: ArrowFunctionExpression[11,51] expression async
+        typeParameters: TSTypeParameterDeclaration[17,40]
+          params: TSTypeParameter[21,38]
+            name: Identifier[21,22] name="T"
+            constraint: TSUnknownKeyword[31,38]
+        params: Identifier[41,45] name="x"
+          typeAnnotation: TSTypeAnnotation[42,45]
+            typeAnnotation: TSTypeReference[44,45]
+              typeName: Identifier[44,45] name="T"
+        body: Identifier[50,51] name="x"
+  body[1]: VariableDeclaration[53,103] kind="const"
+    declarations: VariableDeclarator[59,102]
+      id: Identifier[59,64] name="first"
+      init: ArrowFunctionExpression[67,102] expression async
+        typeParameters: TSTypeParameterDeclaration[72,85]
+          params[0]: TSTypeParameter[76,77]
+            name: Identifier[76,77] name="T"
+          params[1]: TSTypeParameter[81,82]
+            name: Identifier[81,82] name="U"
+        params[0]: Identifier[86,90] name="x"
+          typeAnnotation: TSTypeAnnotation[87,90]
+            typeAnnotation: TSTypeReference[89,90]
+              typeName: Identifier[89,90] name="T"
+        params[1]: Identifier[92,96] name="y"
+          typeAnnotation: TSTypeAnnotation[93,96]
+            typeAnnotation: TSTypeReference[95,96]
+              typeName: Identifier[95,96] name="U"
+        body: Identifier[101,102] name="x"
+  body[2]: VariableDeclaration[104,139] kind="const"
+    declarations: VariableDeclarator[110,138]
+      id: Identifier[110,114] name="flat"
+      init: ArrowFunctionExpression[117,138] expression async
+        typeParameters: TSTypeParameterDeclaration[123,127]
+          params: TSTypeParameter[124,125]
+            name: Identifier[124,125] name="T"
+        params: Identifier[128,132] name="x"
+          typeAnnotation: TSTypeAnnotation[129,132]
+            typeAnnotation: TSTypeReference[131,132]
+              typeName: Identifier[131,132] name="T"
+        body: Identifier[137,138] name="x"
+```
