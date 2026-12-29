@@ -12,3 +12,4 @@
 /* A target reading an anchor reads the shorthand too. */
 .anchor { inset: anchor(top) auto 5% 0 }
 .anchor-in-math { inset: 0 calc(anchor-size(width) + 1px) }
+.anchor-escaped { inset: \61nchor(top) auto 5% 0 }
