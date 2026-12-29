@@ -12,5 +12,5 @@ const RULES = 3400;
 module.exports = function fillerLoader(source) {
 	let filler = "";
 	for (let i = 0; i < RULES; i++) filler += `.f${i}{top:${i + 1}px}`;
-	return source.replace("/* FILLER */", filler);
+	return source.replace(/\/\* FILLER \*\//g, filler);
 };

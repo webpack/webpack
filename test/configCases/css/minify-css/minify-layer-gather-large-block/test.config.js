@@ -21,6 +21,10 @@ module.exports = {
 		expect(css).toContain("@layer solo{.kept{left:0}}");
 		expect(css).toContain("@layer other{.elsewhere{right:0}}");
 
+		// Its selector goes out before its rules, shortened as any other is.
+		expect(css).toContain(".guest,.host>.inner{.f0{top:1px}");
+		expect(css).toContain(".f3399{top:3400px}.end{top:0}}");
+
 		// Which blocks gather does not turn on whether one was small enough to
 		// assemble, so what the printer wrote is what a second pass writes.
 		const again = await cssMinify({ "bundle0.css": css });
