@@ -11,6 +11,19 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 const resourceOf = (module) =>
 	/** @type {{ resource?: string }} */ (module).resource || "";
 
+/**
+ * Makes the target's hash also read the watch step; outside the compilation's scope, so the kept target holds no build.
+ * @param {{ updateHash: Module["updateHash"] }} target a module or dependency
+ * @returns {void}
+ */
+const hashWatchStep = (target) => {
+	const { updateHash } = target;
+	target.updateHash = (hash, context) => {
+		hash.update(String(currentWatchStep.step));
+		updateHash.call(target, hash, context);
+	};
+};
+
 /** @type {Configuration} */
 module.exports = {
 	mode: "development",
@@ -24,23 +37,14 @@ module.exports = {
 				// the overrides read the watch step, which no module input holds
 				compilation.hooks.succeedModule.tap("PluginChanges", (module) => {
 					if (!/dependency-hashed\.js$/.test(resourceOf(module))) return;
-					const [dependency] = module.dependencies;
-					const { updateHash } = dependency;
-					dependency.updateHash = (hash, context) => {
-						hash.update(String(currentWatchStep.step));
-						updateHash.call(dependency, hash, context);
-					};
+					hashWatchStep(module.dependencies[0]);
 				});
 				// replaced once step 1 found the kept module's hash reusable
 				compilation.hooks.shouldRecord.tap("PluginChanges", () => {
 					if (currentWatchStep.step !== "2") return;
 					for (const module of compilation.modules) {
 						if (!/[\\/]hashed\.js$/.test(resourceOf(module))) continue;
-						const { updateHash } = module;
-						module.updateHash = (hash, context) => {
-							hash.update(String(currentWatchStep.step));
-							updateHash.call(module, hash, context);
-						};
+						hashWatchStep(module);
 					}
 				});
 				compilation.hooks.afterHash.tap("PluginChanges", () => {
