@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Use isOutsideDirectory in CopyPlugin and HttpUriPlugin containment checks.
+Fix parent-directory containment checks in CopyPlugin and HttpUriPlugin.

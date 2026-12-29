@@ -6,9 +6,28 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-/** @import { Compiler, ResolveData, Stats } from "../../" */
+/** @import { Compiler, Configuration, ResolveData, Stats, WebpackError } from "../../" */
 
 /** @typedef {Parameters<Parameters<Compiler["hooks"]["normalModuleFactory"]["tap"]>[1]>[0]} Nmf */
+
+/**
+ * Runs webpack with the given configuration and closes the compiler.
+ * @param {Configuration} config webpack configuration
+ * @returns {Promise<Stats>} compilation stats
+ */
+const run = (config) =>
+	new Promise((resolve, reject) => {
+		const webpack = require("../../");
+		/** @type {Compiler} */
+		const compiler = webpack(config);
+		compiler.run((err, stats) => {
+			if (err) return reject(err);
+			compiler.close((closeErr) => {
+				if (closeErr) return reject(closeErr);
+				resolve(/** @type {Stats} */ (stats));
+			});
+		});
+	});
 
 describe("path containment checks", () => {
 	it("escapes inline loaders for HttpUriPlugin issuers under a '..'-prefixed cache subdirectory", async () => {
@@ -83,10 +102,117 @@ describe("path containment checks", () => {
 			});
 
 			expect(stats.hasErrors()).toBe(false);
-			expect(resolvedRequest).toBeDefined();
-			expect(resolvedRequest).not.toBe("raw-loader!./target.txt");
+			expect(resolvedRequest).toBe("raw-loader\0!./target.txt");
 		} finally {
 			fs.rmSync(dir, { recursive: true, force: true });
 		}
 	});
+
+	it("rejects CopyPlugin destinations that normalize to bare '..' while keeping '..dir/file.txt'", async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wp-copy-parent-dir-"));
+		try {
+			const entry = path.join(dir, "index.js");
+			const source = path.join(dir, "copied.txt");
+			fs.writeFileSync(entry, "export default 1;\n");
+			fs.writeFileSync(source, "hello\n");
+
+			const stats = await run({
+				mode: "development",
+				devtool: false,
+				context: dir,
+				entry: "./index.js",
+				output: {
+					path: path.join(dir, "dist"),
+					allowOutside: false,
+					copy: [
+						{ from: source, to: ".." },
+						{ from: source, to: "..dir/file.txt" }
+					]
+				}
+			});
+
+			expect(
+				stats.compilation.errors.some(
+					(error) =>
+						/** @type {WebpackError} */ (error).code ===
+						"ERR_WEBPACK_COPY_OUTSIDE_OUTPUT_PATH"
+				)
+			).toBe(true);
+			expect(
+				stats.compilation.assets["..dir/file.txt/copied.txt"]
+			).toBeDefined();
+		} finally {
+			fs.rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	(process.platform === "win32" ? it.skip : it)(
+		"allows literal backslash names in CopyPlugin on POSIX when allowOutside is false",
+		async () => {
+			const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wp-copy-backslash-"));
+			try {
+				const entry = path.join(dir, "index.js");
+				const source = path.join(dir, "copied.txt");
+				fs.writeFileSync(entry, "export default 1;\n");
+				fs.writeFileSync(source, "hello\n");
+
+				const stats = await run({
+					mode: "development",
+					devtool: false,
+					context: dir,
+					entry: "./index.js",
+					output: {
+						path: path.join(dir, "dist"),
+						allowOutside: false,
+						copy: [{ from: source, filename: "..\\keep.txt" }]
+					}
+				});
+
+				expect(
+					stats.compilation.errors.some(
+						(error) =>
+							/** @type {WebpackError} */ (error).code ===
+							"ERR_WEBPACK_COPY_OUTSIDE_OUTPUT_PATH"
+					)
+				).toBe(false);
+				expect(stats.compilation.assets["..\\keep.txt"]).toBeDefined();
+			} finally {
+				fs.rmSync(dir, { recursive: true, force: true });
+			}
+		}
+	);
+
+	(process.platform === "win32" ? it.skip : it)(
+		"lifts CopyPlugin patternBase across a POSIX directory named 'C:'",
+		async () => {
+			const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wp-copy-drive-dir-"));
+			try {
+				const tree = path.join(dir, "tree");
+				const pkg = path.join(tree, "C:", "pkg");
+				const entry = path.join(dir, "index.js");
+				const target = path.join(tree, "target.txt");
+				fs.mkdirSync(path.join(pkg, "sub"), { recursive: true });
+				fs.writeFileSync(entry, "export default 1;\n");
+				fs.writeFileSync(target, "hello\n");
+				fs.writeFileSync(path.join(pkg, "sub", "a.txt"), "a\n");
+
+				const stats = await run({
+					mode: "development",
+					devtool: false,
+					context: dir,
+					entry: "./index.js",
+					output: {
+						path: path.join(dir, "dist"),
+						allowOutside: false,
+						copy: [{ context: pkg, from: "**/../../*.txt", to: "copied" }]
+					}
+				});
+
+				expect(stats.hasErrors()).toBe(false);
+				expect(stats.compilation.assets["copied/target.txt"]).toBeDefined();
+			} finally {
+				fs.rmSync(dir, { recursive: true, force: true });
+			}
+		}
+	);
 });
