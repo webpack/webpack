@@ -30,6 +30,7 @@ const {
 
 // The relation Node.js's type stripping holds, which only this file asks.
 const NODE_RELATION = "node";
+const NODE_MAJOR = Number.parseInt(process.versions.node, 10);
 
 const ENTRIES = fixtures("typescript");
 
@@ -332,7 +333,9 @@ describe("TypeScript fixtures", () => {
 						}
 					}
 					const known = allowed.find(
-						({ relation }) => relation === NODE_RELATION
+						({ relation, nodeBefore }) =>
+							relation === NODE_RELATION &&
+							(nodeBefore === undefined || NODE_MAJOR < nodeBefore)
 					);
 					if (known === undefined) {
 						expect(actualText).toBe(expectedText);
