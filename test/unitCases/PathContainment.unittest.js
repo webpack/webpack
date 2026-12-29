@@ -182,13 +182,13 @@ describe("path containment checks", () => {
 		}
 	);
 
-	(process.platform === "win32" ? it.skip : it)(
-		"lifts CopyPlugin patternBase across a POSIX directory named 'C:'",
-		async () => {
+	(process.platform === "win32" ? it.skip : it).each(["C:", "..pkg"])(
+		"lifts CopyPlugin patternBase across a POSIX directory named '%s'",
+		async (dirName) => {
 			const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wp-copy-drive-dir-"));
 			try {
 				const tree = path.join(dir, "tree");
-				const pkg = path.join(tree, "C:", "pkg");
+				const pkg = path.join(tree, dirName, "pkg");
 				const entry = path.join(dir, "index.js");
 				const target = path.join(tree, "target.txt");
 				fs.mkdirSync(path.join(pkg, "sub"), { recursive: true });
