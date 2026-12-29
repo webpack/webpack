@@ -66,6 +66,32 @@ describeCompiled("ironclad's dynamic mode", () => {
 		}
 	});
 
+	it("interprets every instruction and runtime call the assembler writes, by the same number", () => {
+		const {
+			OPERATIONS,
+			RUNTIME_CALLS
+		} = require("../../../tooling/ironclad/dynamic/bytecode");
+
+		const code = fs.readFileSync(
+			path.join(__dirname, "../../../tooling/ironclad/dynamic/interpreter.js"),
+			"utf8"
+		);
+		const [, afterCalls] = code.split("function callRuntime(", 2);
+		const [calls, instructions] = afterCalls.split("function interpret(", 2);
+		/**
+		 * @param {string} part a function's source
+		 * @returns {[string, number][]} the name and number of each of its cases
+		 */
+		const casesOf = (part) =>
+			[...part.matchAll(/^\t+case (\d+):(?: \{\n\s*| )\/\/ (\w+)$/gm)].map(
+				([, number, name]) => [name, Number(number)]
+			);
+		expect(casesOf(calls)).toEqual(RUNTIME_CALLS.map((name, i) => [name, i]));
+		expect(new Map(casesOf(instructions))).toEqual(
+			new Map(Object.entries(OPERATIONS))
+		);
+	});
+
 	itNative(
 		"builds a native program that writes what Node.js does",
 		async () => {

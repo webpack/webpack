@@ -40,7 +40,8 @@ const { FAIL_NOT_DEFINED } = require("./lower");
  */
 
 // Fixed addresses: see `cells.js`.
-const COLLECT_DUE = 352;
+const DYNAMIC_STATE = 352;
+const COLLECT_DUE = DYNAMIC_STATE;
 const STACK_TOP = 356;
 const STACK_LIMIT = 360;
 // An object's fields, a function's place and scope, and a scope's own.
@@ -51,6 +52,10 @@ const FUNCTION_SCOPE = 44;
 const SCOPE_PARENT = 8;
 const SCOPE_SLOTS = 16;
 const IS_CALLABLE = 2;
+// The place in the table of what functions of other realms are called through,
+// and whether one of those runs.
+const CROSSING = DYNAMIC_STATE + 276;
+const IS_ABROAD = DYNAMIC_STATE + 284;
 // A coroutine's fields: see `newCoroutine`.
 const STATE_PLACE = 16;
 const STATE_THIS = 32;
@@ -114,6 +119,7 @@ const COMPARISONS = new Map([
  * @property {string} tag the tag a value is thrown with
  * @property {string} memory the memory
  * @property {number} tableBase where its functions start in the table
+ * @property {boolean} isShared whether other realms run it too, so that what it calls may be of another
  */
 
 /**
@@ -2237,7 +2243,7 @@ class FunctionEmitter {
 			module.local.set(cell, module.i32.wrap(this.get(held))),
 			module.call_indirect(
 				program.names.table,
-				module.i32.load(OBJECT_DATA, 4, module.local.get(cell, binaryen.i32)),
+				this.placeOf(cell),
 				[
 					module.local.get(cell, binaryen.i32),
 					load(from + 1),
@@ -2253,6 +2259,26 @@ class FunctionEmitter {
 			expression: module.block(null, steps, binaryen.i64),
 			kind: "value"
 		};
+	}
+
+	/**
+	 * @param {number} cell the local with a function's cell
+	 * @returns {ExpressionRef} the place in the table it is called through
+	 */
+	placeOf(cell) {
+		const { module, program } = this;
+		const own = module.i32.load(
+			OBJECT_DATA,
+			4,
+			module.local.get(cell, this.binaryen.i32)
+		);
+		return program.names.isShared
+			? module.if(
+					module.i32.load(0, 4, this.int(IS_ABROAD)),
+					module.i32.load(0, 4, this.int(CROSSING)),
+					own
+				)
+			: own;
 	}
 
 	/**

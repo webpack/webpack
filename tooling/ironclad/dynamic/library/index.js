@@ -35,6 +35,7 @@ require("./weak");
 require("./console");
 require("./promises");
 require("./async");
+require("./evaluate");
 require("./modules");
 require("./disposables");
 require("./timers");

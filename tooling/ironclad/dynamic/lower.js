@@ -15,11 +15,14 @@ const syntax = require("../../../lib/javascript/syntax");
 const { describeModule, linkModules, phaseOf } = require("./modules");
 const {
 	DEFAULT_NAME,
+	EVAL_VARIABLES,
 	analyze,
 	fieldOf,
 	isCopied,
 	isNameless,
-	listOf
+	listOf,
+	readScopes,
+	writeScopes
 } = require("./scopes");
 const scopes = require("./scopes");
 
@@ -27,7 +30,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { LinkedModules, ModuleShape } from "./modules.js" */
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
-/** @import { Analysis, FunctionInfo, FunctionKind, Goal, Reference, Scope, Variable } from "./scopes.js" */
+/** @import { Analysis, FunctionInfo, FunctionKind, EvalSite, Goal, OuterScopes, Reference, Scope, Variable } from "./scopes.js" */
 
 /**
  * An operation, one of those the functions below make. Those without `op`s of
@@ -42,6 +45,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {number=} slot the variable's place there
  * @property {LoweredFunction=} target the function made
  * @property {boolean=} isValue whether the last item is what it gives
+ * @property {unknown=} value the value itself, in evaluated code
  */
 
 /**
@@ -55,6 +59,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {string | null} starter the library function a call of a resumable one goes to
  * @property {number} locals how many locals it has
  * @property {Code} code what it does
+ * @property {[number, number]} source where its source starts and ends in its file
  */
 
 /**
@@ -65,6 +70,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {string[]} strings its string literals
  * @property {number} statics how many values are kept once made, a template's objects
  * @property {number} linker the function that names the modules to the library, `-1` without any
+ * @property {number} sources the function that tells it each function's source, `-1` unless they are kept
  */
 
 /**
@@ -78,6 +84,12 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
  * @property {boolean=} isStrict whether it is in ironclad's typed subset, compiled by the strict compiler
  * @property {boolean=} isImported whether it is a module that runs only once another file imports it
+ */
+
+/**
+ * Evaluated code: what is around it, and whether it gives its completion value.
+ * @typedef {object} Evaluation
+ * @property {OuterScopes | null} outer the scopes around a direct `eval`
  */
 
 /**
@@ -127,6 +139,11 @@ const FAIL_NO_SUPER = 36;
 const FAIL_DERIVED_RETURN = 37;
 const FAIL_DESTRUCTURE = 38;
 const FAIL_BAD_TARGET = 39;
+
+// The class of the object that keeps the `var`s a direct `eval` added.
+const CLASS_VARIABLES = 113;
+// Added to what `DECLARE_GLOBAL` takes for a name evaluated code declares, which `delete` removes.
+const IS_DELETABLE = 8;
 
 // Why a coroutine stops.
 const STOP_INITIAL = 1;
@@ -210,6 +227,9 @@ class ProgramLowering {
 		// The static that keeps each module's namespace, by the module's place.
 		/** @type {Map<number, number>} */
 		this.namespaces = new Map();
+		// Whether it is code evaluated at run time.
+		/** @type {boolean} */
+		this.isEvaluated = false;
 	}
 
 	/**
@@ -266,8 +286,9 @@ class FileLowering {
 	 * @param {Analysis} analysis its scopes
 	 * @param {Unit} unit the file
 	 * @param {number} place its place among the program's files
+	 * @param {Evaluation | null=} evaluation how it is evaluated, `null` for a file compiled ahead
 	 */
-	constructor(program, site, analysis, unit, place) {
+	constructor(program, site, analysis, unit, place, evaluation = null) {
 		/** @type {ProgramLowering} */
 		this.program = program;
 		/** @type {SyntaxTree} */
@@ -287,6 +308,8 @@ class FileLowering {
 		// The static that keeps its `import.meta`.
 		/** @type {number} */
 		this.metaSlot = -1;
+		/** @type {Evaluation | null} */
+		this.evaluation = evaluation;
 	}
 
 	/**
@@ -300,7 +323,7 @@ class FileLowering {
 	/**
 	 * @param {number} root the program's node
 	 * @param {string[]} parameters the names its function takes
-	 * @returns {number} its function's place
+	 * @returns {LoweredFunction} its function
 	 */
 	lowerProgram(root, parameters) {
 		const { program } = this.analysis;
@@ -308,7 +331,7 @@ class FileLowering {
 		const statements = listOf(this.site, Field.body, root);
 		const body = lowering.lowerFile(statements, parameters);
 		({ hasAwait: this.hasAwait } = lowering);
-		return lowering.finish(this.unit.file, parameters.length, 0, body).index;
+		return lowering.finish(this.unit.file, parameters.length, 0, body);
 	}
 
 	/**
@@ -370,6 +393,12 @@ class FunctionLowering {
 		// Whether it awaits, which decides how a module is evaluated.
 		/** @type {boolean} */
 		this.hasAwait = false;
+		// The local with the completion value of evaluated code, `-1` where nothing takes it.
+		/** @type {number} */
+		this.completion = -1;
+		// Where its source starts and ends.
+		/** @type {[number, number]} */
+		this.source = [0, 0];
 	}
 
 	/**
@@ -408,7 +437,8 @@ class FunctionLowering {
 						? "START_MODULE"
 						: null,
 			locals: this.locals,
-			code: body
+			code: body,
+			source: this.source
 		};
 		this.program.functions.push(lowered);
 		return lowered;
@@ -492,6 +522,9 @@ class FunctionLowering {
 	 * @returns {Code} its value
 	 */
 	readVariable(variable, from) {
+		if (variable.value !== undefined) {
+			return code("constant", { value: variable.value });
+		}
 		if (variable.namespaceOf !== -1) {
 			return this.program.namespace(variable.namespaceOf);
 		}
@@ -737,8 +770,14 @@ class FunctionLowering {
 				)
 			);
 		}
+		if (this.file.evaluation !== null) {
+			this.completion = this.local();
+			steps.push(setLocal(this.completion, undefinedCode()));
+		}
 		if (this.file.unit.goal === "script") {
-			this.declareGlobals(statements, steps);
+			this.declareGlobals(steps);
+		} else if (this.file.unit.goal === "eval") {
+			this.declareAround(steps);
 		} else if (this.file.unit.goal === "module") {
 			this.hoist(statements, steps);
 			steps.push(
@@ -752,36 +791,173 @@ class FunctionLowering {
 			return seq(steps);
 		}
 		this.lowerStatements(statements, steps);
+		if (this.completion !== -1) {
+			steps.push(code("return", { items: [local(this.completion)] }));
+		}
 		return seq(steps);
 	}
 
 	/**
 	 * A script's own names are the global object's, or shared with other scripts.
-	 * @param {number[]} statements the script's statements
 	 * @param {Code[]} steps where what declares them goes
 	 * @returns {void}
 	 */
-	declareGlobals(statements, steps) {
+	declareGlobals(steps) {
+		/** @type {[string, number][]} */
+		const names = [];
 		for (const variable of this.info.scope.variables.values()) {
 			if (variable.kind === "hidden") continue;
-			steps.push(
-				drop(
-					library(
-						"DECLARE_GLOBAL",
-						this.program.string(variable.name),
-						number(
-							variable.isLexical
-								? variable.kind === "const"
-									? 3
-									: 2
-								: variable.kind === "function"
-									? 1
-									: 0
+			names.push([
+				variable.name,
+				variable.isLexical
+					? variable.kind === "const"
+						? 3
+						: 2
+					: variable.kind === "function"
+						? 1
+						: 0
+			]);
+		}
+		this.declareNames(names, steps);
+	}
+
+	/**
+	 * Declares global names once none of them clashes.
+	 * @param {[string, number][]} names each name, and what `DECLARE_GLOBAL` takes for it
+	 * @param {Code[]} steps where what declares them goes
+	 * @returns {void}
+	 */
+	declareNames(names, steps) {
+		// Alone, the name is checked as it is declared.
+		for (const hook of names.length > 1
+			? ["CHECK_GLOBAL", "DECLARE_GLOBAL"]
+			: ["DECLARE_GLOBAL"]) {
+			for (const [name, kind] of names) {
+				steps.push(
+					drop(library(hook, this.program.string(name), number(kind)))
+				);
+			}
+		}
+	}
+
+	/**
+	 * Declares what evaluated code outside strict mode does around it.
+	 * @param {Code[]} steps where what declares it goes
+	 * @returns {void}
+	 */
+	declareAround(steps) {
+		const { outerNames } = this.file.analysis;
+		if (outerNames.size === 0) return;
+		const names = [...outerNames];
+		const varScope = this.varScope();
+		if (varScope === null) {
+			this.declareNames(
+				[
+					...names.filter(([, kind]) => kind === "function"),
+					...names.filter(([, kind]) => kind === "var")
+				].map(([name, kind]) => [
+					name,
+					(kind === "function" ? 1 : 0) + IS_DELETABLE
+				]),
+				steps
+			);
+			return;
+		}
+		const added = /** @type {Variable} */ (
+			varScope.variables.get(EVAL_VARIABLES)
+		);
+		const object = () => this.readVariable(added, this.scope);
+		let isMade = false;
+		for (const [name] of names) {
+			if (varScope.variables.has(name)) continue;
+			if (!isMade) {
+				isMade = true;
+				steps.push(
+					when(
+						same(object(), undefinedCode()),
+						this.writeVariable(
+							added,
+							this.scope,
+							run("newObject", nullCode(), int(CLASS_VARIABLES))
 						)
 					)
+				);
+			}
+			steps.push(
+				when(
+					not(
+						truth(library("HAS_IN_WITH", object(), this.program.string(name)))
+					),
+					this.writeAround(name, undefinedCode())
 				)
 			);
 		}
+	}
+
+	/**
+	 * @returns {Scope | null} where the `var`s of evaluated code go, `null` for the global object
+	 */
+	varScope() {
+		const { evaluation } = this.file;
+		return evaluation === null || evaluation.outer === null
+			? null
+			: evaluation.outer.varScope;
+	}
+
+	/**
+	 * @param {string} name a `var` or function that evaluated code declares around it
+	 * @param {Code} value its new value
+	 * @returns {Code} what sets it, giving nothing
+	 */
+	writeAround(name, value) {
+		const varScope = this.varScope();
+		if (varScope === null) {
+			return drop(
+				library(
+					"SET_GLOBAL",
+					this.program.string(name),
+					value,
+					boolean(false),
+					boolean(true)
+				)
+			);
+		}
+		const known = varScope.variables.get(name);
+		if (known !== undefined) {
+			return this.writeVariable(known, this.scope, value);
+		}
+		return drop(
+			library(
+				"SET_IN_WITH",
+				this.readVariable(
+					/** @type {Variable} */ (varScope.variables.get(EVAL_VARIABLES)),
+					this.scope
+				),
+				this.program.string(name),
+				value,
+				boolean(false)
+			)
+		);
+	}
+
+	/**
+	 * @param {Scope} scope a scope that declares functions
+	 * @returns {boolean} whether those go around evaluated code
+	 */
+	isDeclaredAround(scope) {
+		return (
+			this.file.unit.goal === "eval" &&
+			!this.info.strict &&
+			scope === this.file.analysis.program.scope
+		);
+	}
+
+	/**
+	 * @param {Code} value a statement's completion value
+	 * @returns {Code[]} what keeps it, nothing where none is asked
+	 */
+	complete(value) {
+		return this.completion === -1 ? [] : [setLocal(this.completion, value)];
 	}
 
 	/**
@@ -842,14 +1018,16 @@ class FunctionLowering {
 	/**
 	 * @param {number} node a function's node
 	 * @param {string} name its name, for reports
+	 * @param {number=} source the node its source is, a class or a method for its function
 	 * @returns {LoweredFunction} the function lowered
 	 */
-	lowerFunction(node, name) {
+	lowerFunction(node, name, source = node) {
 		const { site } = this;
 		const info = /** @type {FunctionInfo} */ (
 			this.file.analysis.functions.get(node)
 		);
 		const inner = new FunctionLowering(this.file, info, this);
+		inner.source = this.sourceOf(source);
 		const params = listOf(site, Field.params, node);
 		const steps = inner.enter(info.scope);
 		inner.bindHidden(steps);
@@ -922,6 +1100,27 @@ class FunctionLowering {
 				(info.isAsync ? IS_ASYNC : 0),
 			seq(steps)
 		);
+	}
+
+	/**
+	 * @param {number} node a function, a class or an element of one
+	 * @returns {[number, number]} where its source starts and ends, without `static`
+	 */
+	sourceOf(node) {
+		const { site } = this;
+		let start = site.start(node);
+		if (
+			site.type(node) === NodeType.MethodDefinition &&
+			site.flag(Flag.static, node)
+		) {
+			const [prefix] = /** @type {RegExpExecArray} */ (
+				/^static(?:\s|\/\/.*|\/\*[^]*?\*\/)*/.exec(
+					this.file.unit.code.slice(start, site.end(node))
+				)
+			);
+			start += prefix.length;
+		}
+		return [start, site.end(node)];
 	}
 
 	/**
@@ -1095,8 +1294,12 @@ class FunctionLowering {
 				made,
 				this.closure(
 					constructor === undefined
-						? this.defaultConstructor(superClass !== 0, text)
-						: this.lowerFunction(fieldOf(site, Field.value, constructor), text),
+						? this.defaultConstructor(superClass !== 0, text, node)
+						: this.lowerFunction(
+								fieldOf(site, Field.value, constructor),
+								text,
+								node
+							),
 					name
 				)
 			),
@@ -1143,6 +1346,7 @@ class FunctionLowering {
 			if (site.type(key) === NodeType.PrivateIdentifier) {
 				const own = `#${site.name(key)}`;
 				const method = this.method(
+					element,
 					value,
 					this.program.string(
 						kind === "get" || kind === "set" ? `${kind} ${own}` : own
@@ -1210,9 +1414,10 @@ class FunctionLowering {
 	/**
 	 * @param {boolean} isDerived whether its class extends another
 	 * @param {string} name the class's name
+	 * @param {number} node the class
 	 * @returns {LoweredFunction} the constructor of a class that writes none
 	 */
-	defaultConstructor(isDerived, name) {
+	defaultConstructor(isDerived, name, node) {
 		const info = new scopes.FunctionInfo(
 			0,
 			isDerived ? "derived" : "constructor",
@@ -1221,6 +1426,7 @@ class FunctionLowering {
 		);
 		info.scope.parent = this.scope;
 		const inner = new FunctionLowering(this.file, info, this);
+		inner.source = this.sourceOf(node);
 		/** @type {Code[]} */
 		const steps = [];
 		inner.startConstructor(steps);
@@ -1250,14 +1456,15 @@ class FunctionLowering {
 
 	/**
 	 * A method, tied to the object `super` starts from when it reads that.
+	 * @param {number} element its node
 	 * @param {number} node its function
 	 * @param {Code} name its name
 	 * @param {string} text its name when known, for reports
 	 * @param {Code} home the object it is defined on
 	 * @returns {Code} the method
 	 */
-	method(node, name, text, home) {
-		const lowered = this.lowerFunction(node, text);
+	method(element, node, name, text, home) {
+		const lowered = this.lowerFunction(node, text, element);
 		const info = /** @type {FunctionInfo} */ (
 			this.file.analysis.functions.get(node)
 		);
@@ -1304,7 +1511,7 @@ class FunctionLowering {
 			where = this.key(text);
 			name = this.program.string(prefix + text);
 		}
-		const method = this.method(value, name, text, target);
+		const method = this.method(element, value, name, text, target);
 		steps.push(
 			drop(
 				kind === "get" || kind === "set"
@@ -2381,15 +2588,14 @@ class FunctionLowering {
 				continue;
 			}
 			const reference = this.referenceOf(id);
+			const made = this.closure(
+				this.lowerFunction(statement, site.name(id)),
+				this.program.string(site.name(id))
+			);
 			steps.push(
-				this.writeReference(
-					{ ...reference, objects: [] },
-					this.closure(
-						this.lowerFunction(statement, site.name(id)),
-						this.program.string(site.name(id))
-					),
-					true
-				)
+				this.isDeclaredAround(this.scope)
+					? this.writeAround(site.name(id), made)
+					: this.writeReference({ ...reference, objects: [] }, made, true)
 			);
 		}
 	}
@@ -2447,9 +2653,12 @@ class FunctionLowering {
 		const names = this.labels;
 		if (type !== NodeType.LabeledStatement) this.labels = [];
 		switch (type) {
-			case NodeType.ExpressionStatement:
-				steps.push(drop(this.lower(fieldOf(site, Field.expression, node))));
+			case NodeType.ExpressionStatement: {
+				const value = this.lower(fieldOf(site, Field.expression, node));
+				if (this.completion === -1) steps.push(drop(value));
+				else steps.push(...this.complete(value));
 				return;
+			}
 			case NodeType.EmptyStatement:
 			case NodeType.DebuggerStatement:
 			case NodeType.ImportDeclaration:
@@ -2490,17 +2699,19 @@ class FunctionLowering {
 					const outerVariable = body.variables.get(variable.name);
 					const value = this.readVariable(variable, this.scope);
 					steps.push(
-						this.file.unit.goal === "script" &&
-							variable.scope.owner.kind === "program"
-							? this.writeReference(
-									{ ...reference, variable: null, objects: [] },
-									value
-								)
-							: this.writeVariable(
-									/** @type {Variable} */ (outerVariable),
-									this.scope,
-									value
-								)
+						this.isDeclaredAround(body)
+							? this.writeAround(variable.name, value)
+							: this.file.unit.goal === "script" &&
+								  variable.scope.owner.kind === "program"
+								? this.writeReference(
+										{ ...reference, variable: null, objects: [] },
+										value
+									)
+								: this.writeVariable(
+										/** @type {Variable} */ (outerVariable),
+										this.scope,
+										value
+									)
 					);
 				}
 				return;
@@ -2540,6 +2751,7 @@ class FunctionLowering {
 				return;
 			}
 			case NodeType.IfStatement: {
+				steps.push(...this.complete(undefinedCode()));
 				const alternate = fieldOf(site, Field.alternate, node);
 				const test = truth(this.lower(fieldOf(site, Field.test, node)));
 				const then = this.body(fieldOf(site, Field.consequent, node));
@@ -2588,9 +2800,11 @@ class FunctionLowering {
 				throw this.file.refusal("this jump", node);
 			}
 			case NodeType.ForStatement:
+				steps.push(...this.complete(undefinedCode()));
 				this.lowerFor(node, names, steps);
 				return;
 			case NodeType.WhileStatement: {
+				steps.push(...this.complete(undefinedCode()));
 				const again = this.program.label("again");
 				steps.push(
 					this.looping(names, (body, next) =>
@@ -2606,6 +2820,7 @@ class FunctionLowering {
 				return;
 			}
 			case NodeType.DoWhileStatement: {
+				steps.push(...this.complete(undefinedCode()));
 				const again = this.program.label("again");
 				steps.push(
 					this.looping(names, (body, next) =>
@@ -2624,18 +2839,23 @@ class FunctionLowering {
 				return;
 			}
 			case NodeType.ForInStatement:
+				steps.push(...this.complete(undefinedCode()));
 				this.lowerForIn(node, names, steps);
 				return;
 			case NodeType.ForOfStatement:
+				steps.push(...this.complete(undefinedCode()));
 				this.lowerForOf(node, names, steps);
 				return;
 			case NodeType.SwitchStatement:
+				steps.push(...this.complete(undefinedCode()));
 				this.lowerSwitch(node, steps);
 				return;
 			case NodeType.TryStatement:
+				steps.push(...this.complete(undefinedCode()));
 				this.lowerTry(node, steps);
 				return;
 			case NodeType.WithStatement: {
+				steps.push(...this.complete(undefinedCode()));
 				const scope = /** @type {Scope} */ (
 					this.file.analysis.scopes.get(node)
 				);
@@ -3059,6 +3279,7 @@ class FunctionLowering {
 			const caught = this.enter(scope);
 			const param = fieldOf(site, Field.param, handler);
 			if (param !== 0) this.bindPattern(param, local(thrown), true, caught);
+			caught.push(...this.complete(undefinedCode()));
 			this.lowerStatement(fieldOf(site, Field.body, handler), caught);
 			this.scope = outer;
 			into.push(code("try", { index: thrown, items: [body, seq(caught)] }));
@@ -3069,7 +3290,16 @@ class FunctionLowering {
 		}
 		steps.push(
 			this.protect(guarded, (mode, after) => {
+				// Its own value counts only where it leaves by itself.
+				const held = this.completion === -1 ? -1 : this.local();
+				if (held !== -1) {
+					after.push(
+						setLocal(held, local(this.completion)),
+						...this.complete(undefinedCode())
+					);
+				}
 				after.push(this.statement(finalizer));
+				if (held !== -1) after.push(...this.complete(local(held)));
 			})
 		);
 	}
@@ -3804,9 +4034,11 @@ class FunctionLowering {
 			/** @type {Code} */ target,
 			/** @type {Code} */ receiver
 		) =>
-			makeArgs === null
-				? run("callArray", target, receiver, this.lowerArray(items))
-				: this.call(target, receiver, makeArgs(), this.calleeText(callee));
+			this.file.analysis.evals.has(node)
+				? this.directEval(node, target, receiver, items)
+				: makeArgs === null
+					? run("callArray", target, receiver, this.lowerArray(items))
+					: this.call(target, receiver, makeArgs(), this.calleeText(callee));
 		let inner = callee;
 		while (site.type(inner) === NodeType.ParenthesizedExpression) {
 			inner = fieldOf(site, Field.expression, inner);
@@ -3859,14 +4091,74 @@ class FunctionLowering {
 			if (reference.objects.length > 0) {
 				const { before, target } = this.resolveWith(reference);
 				const held = this.local();
-				return valueOf(
+				/** @type {Code[]} */
+				const steps = [
 					before,
-					setLocal(held, this.readResolved(reference, target)),
+					setLocal(held, this.readResolved(reference, target))
+				];
+				for (const object of reference.objects) {
+					// A `with`'s object is `this`, one with an `eval`'s names is not.
+					if (object.name !== EVAL_VARIABLES) continue;
+					steps.push(
+						when(
+							same(local(target), this.readVariable(object, this.scope)),
+							setLocal(target, undefinedCode())
+						)
+					);
+				}
+				return valueOf(
+					...steps,
 					finish(this.optional(node, local(held)), local(target))
 				);
 			}
 		}
 		return finish(this.optional(node, this.lower(callee)), undefinedCode());
+	}
+
+	/**
+	 * A call of what `eval` names, which reads the scopes around when it is the
+	 * global one.
+	 * @param {number} node the call
+	 * @param {Code} callee what is called
+	 * @param {Code} receiver what `this` is, for any other function
+	 * @param {number[]} items its arguments
+	 * @returns {Code} what it gives
+	 */
+	directEval(node, callee, receiver, items) {
+		const site = /** @type {EvalSite} */ (this.file.analysis.evals.get(node));
+		/** @type {Code[]} */
+		const namespaces = [];
+		const { isEvaluated } = this.program;
+		// Its code may import what the file may.
+		this.file.isImporting = true;
+		const text = writeScopes(
+			site,
+			(variable) => {
+				if (variable.namespaceOf !== -1 || variable.value !== undefined) {
+					namespaces.push(
+						this.program.string(variable.name),
+						this.readVariable(variable, this.scope)
+					);
+					return -2;
+				}
+				return variable.slot === -1
+					? -1
+					: isEvaluated
+						? variable.slot
+						: variable.slot * 8;
+			},
+			this.file.place
+		);
+		return library(
+			"DIRECT_EVAL",
+			callee,
+			receiver,
+			this.lowerArray(items),
+			this.cellAround(this.scope),
+			this.program.string(text),
+			isEvaluated ? number(0) : code("sharedAddress", { index: 0 }),
+			code("array", { items: namespaces })
+		);
 	}
 
 	/**
@@ -3923,7 +4215,7 @@ class FunctionLowering {
 const parseUnit = (unit) => {
 	const { goal } = unit;
 	const root = syntax.parser.parseProgram(unit.code, 0, {
-		sourceType: goal,
+		sourceType: goal === "eval" ? "script" : goal,
 		importPhases: true
 	});
 	const site = /** @type {SyntaxTree} */ (syntax.parser.takeParsedTree());
@@ -4026,17 +4318,60 @@ const lowerLinker = (program, linked, files, entries) => {
 		isResumable: false,
 		starter: null,
 		locals: 0,
-		code: seq(steps)
+		code: seq(steps),
+		source: [0, 0]
 	});
 	return program.functions.length - 1;
 };
 
 /**
+ * The function that tells the library the source of each one, for `toString`.
+ * @param {ProgramLowering} program the program
+ * @param {Unit[]} units its files
+ * @param {number[]} counts how many functions there are once each file is lowered
+ * @returns {number} its place
+ */
+const lowerSources = (program, units, counts) => {
+	const { functions } = program;
+	let unit = 0;
+	const places = functions.map(({ source: [start, end] }, index) => {
+		while (unit < counts.length - 1 && index >= counts[unit]) unit++;
+		return `${unit} ${start} ${end}`;
+	});
+	functions.push({
+		name: "sources",
+		index: functions.length,
+		length: 0,
+		flags: 0,
+		isResumable: false,
+		starter: null,
+		locals: 0,
+		code: drop(
+			library(
+				"KEEP_SOURCES",
+				code("function", {
+					target: functions[0],
+					items: [code("noScope"), program.string("")]
+				}),
+				number(functions.length),
+				code("array", {
+					items: units.map((file) => program.string(file.code))
+				}),
+				program.string(places.join(" "))
+			)
+		),
+		source: [0, 0]
+	});
+	return functions.length - 1;
+};
+
+/**
  * @param {Unit[]} units a program's files, in the order they run
  * @param {string[]=} strings the literals that come first
+ * @param {boolean=} keepSource whether functions give their source as a text
  * @returns {LoweredProgram} the program
  */
-const lowerProgram = (units, strings = []) => {
+const lowerProgram = (units, strings = [], keepSource = false) => {
 	const program = new ProgramLowering(strings);
 	program.string("");
 	/** @type {(ParsedUnit | null)[]} */
@@ -4068,7 +4403,10 @@ const lowerProgram = (units, strings = []) => {
 		shareVariables(program, parsed, linked);
 		/** @type {(FileLowering | null)[]} */
 		const files = [];
+		/** @type {number[]} */
+		const counts = [];
 		const entries = parsed.map((file, place) => {
+			counts.push(program.functions.length);
 			const module = linked.modules[place];
 			if (file === null || (module !== null && module.failure !== null)) {
 				files.push(null);
@@ -4077,20 +4415,109 @@ const lowerProgram = (units, strings = []) => {
 			const { site, analysis, unit, root, parameters } = file;
 			const lowering = new FileLowering(program, site, analysis, unit, place);
 			files.push(lowering);
-			return lowering.lowerProgram(root, parameters);
+			const { index } = lowering.lowerProgram(root, parameters);
+			counts[place] = program.functions.length;
+			return index;
 		});
 		const linker = lowerLinker(program, linked, files, entries);
+		const sources =
+			keepSource && program.functions.length > 0
+				? lowerSources(program, units, counts)
+				: -1;
 		return {
 			functions: program.functions,
 			entries,
 			strings: [...program.strings.keys()],
 			statics: program.statics,
-			linker
+			linker,
+			sources
 		};
 	} finally {
 		for (const file of parsed) if (file !== null) file.site.release();
 	}
 };
+
+/**
+ * Lowers evaluated code.
+ * @param {string} text its source
+ * @param {{ root: number, site: SyntaxTree, goal: "eval" | "script", outer: OuterScopes | null }} parsed its tree, how its names are bound, and the scopes around a direct `eval`
+ * @returns {LoweredFunction} the function that runs it and gives its completion value
+ */
+const lowerEvaluated = (text, { root, site, goal, outer }) => {
+	const program = new ProgramLowering([]);
+	program.isEvaluated = true;
+	const analysis = analyze(site, root, { goal, parameters: [], outer });
+	return new FileLowering(
+		program,
+		site,
+		analysis,
+		{ code: text, file: "", goal },
+		outer === null ? -1 : outer.place,
+		{ outer }
+	).lowerProgram(root, []);
+};
+
+/**
+ * Lowers the function that `Function` makes of a source.
+ * @param {string} text the source, a declaration
+ * @param {SyntaxTree} site its tree
+ * @param {number} root the program's node
+ * @param {number} node the declaration
+ * @returns {LoweredFunction} a function that returns it
+ */
+const lowerFunctionSource = (text, site, root, node) => {
+	const program = new ProgramLowering([]);
+	program.isEvaluated = true;
+	const analysis = analyze(site, root, { goal: "eval", parameters: [] });
+	const file = new FileLowering(
+		program,
+		site,
+		analysis,
+		{ code: text, file: "", goal: "eval" },
+		-1,
+		{ outer: null }
+	);
+	const lowering = new FunctionLowering(file, analysis.program, null);
+	const name = "anonymous";
+	return lowering.finish(
+		"",
+		0,
+		0,
+		code("return", {
+			items: [
+				lowering.closure(
+					lowering.lowerFunction(node, name),
+					program.string(name)
+				)
+			]
+		})
+	);
+};
+
+/**
+ * @param {Unit[]} units a program's files
+ * @returns {boolean} whether one names `eval` or `Function` where nothing of its own has that name
+ */
+const namesEvaluation = (units) =>
+	units.some((unit) => {
+		if (!/\b(?:eval|Function)\b/.test(unit.code)) return false;
+		/** @type {ParsedUnit} */
+		let parsed;
+		try {
+			parsed = parseUnit(unit);
+		} catch (_err) {
+			// Compiling the program says what is wrong with it.
+			return false;
+		}
+		const { site, analysis } = parsed;
+		site.release();
+		for (const { name, variable } of analysis.references.values()) {
+			if (variable === null && (name === "eval" || name === "Function")) {
+				return true;
+			}
+		}
+		return false;
+	});
 
 /**
  * Places the variables modules share, and points each import at its own.
@@ -4135,5 +4562,9 @@ module.exports = {
 	FAIL_NOT_DEFINED,
 	FAIL_NO_SUPER,
 	FAIL_UNINITIALIZED,
-	lowerProgram
+	lowerEvaluated,
+	lowerFunctionSource,
+	lowerProgram,
+	namesEvaluation,
+	readScopes
 };

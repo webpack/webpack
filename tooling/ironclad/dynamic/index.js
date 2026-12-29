@@ -13,6 +13,7 @@
 
 const crypto = require("crypto");
 const fs = require("fs");
+const { createRequire } = require("module");
 const path = require("path");
 const v8 = require("v8");
 const { compile } = require("../compile");
@@ -20,7 +21,8 @@ const { planBoundary } = require("./boundary");
 const { linkBoundary } = require("./crossings");
 const { ProgramEmitter } = require("./emit");
 const { INTRINSICS } = require("./intrinsics");
-const { lowerProgram } = require("./lower");
+const { lowerProgram, namesEvaluation } = require("./lower");
+const { requestsOf } = require("./program");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @import { Boundary } from "./boundary.js" */
@@ -38,15 +40,48 @@ const { lowerProgram } = require("./lower");
  * @property {boolean=} optimize whether Binaryen optimizes the program, at `-O3`; true by default
  * @property {boolean=} keepNames whether functions keep their names, for a profile
  * @property {boolean=} isSplit whether the program is a module of its own beside the library's, which compiles far faster and runs slower; false by default
+ * @property {boolean=} keepSource whether `toString` of a function gives its source, which the program then holds; false by default
+ * @property {boolean=} evaluates whether it is linked with what compiles and runs source text; by default when a file names the global `eval` or `Function`
  */
 
 const RUNTIME_FILE = path.join(__dirname, "runtime.js");
 const LIBRARY = path.join(__dirname, "library");
+const PARSER = path.join(__dirname, "../../../lib");
+// What compiles source text at run time: the first file, then those of the
+// parser and the lowering that it reaches. The others they name are never loaded.
+const EVALUATOR = fs.realpathSync(path.join(__dirname, "evaluator.js"));
+const EVALUATOR_FILES = new Set(
+	[
+		EVALUATOR,
+		path.join(__dirname, "bytecode.js"),
+		path.join(__dirname, "intrinsics.js"),
+		path.join(__dirname, "lower.js"),
+		path.join(__dirname, "modules.js"),
+		path.join(__dirname, "scopes.js"),
+		path.join(PARSER, "javascript/data.js"),
+		path.join(PARSER, "javascript/regexp.js"),
+		path.join(PARSER, "javascript/syntax-core.js"),
+		path.join(PARSER, "javascript/syntax-parser.js"),
+		path.join(PARSER, "javascript/syntax-tokenizer.js"),
+		path.join(PARSER, "javascript/syntax.js"),
+		path.join(PARSER, "util/memoize.js")
+	].map((file) => fs.realpathSync(file))
+);
 const TABLE = "ironclad.dynamic.functions";
 const TAG = "ironclad.dynamic.thrown";
 // How many functions the table has room for: a module read back keeps its size.
 const TABLE_SIZE = 65536;
 const MEMORY = "memory";
+// The functions of the table that run those made from strings, and those of
+// other realms, and where `cells.js` keeps their places.
+const INTERPRETED = "library:interpreted";
+const CROSSING = "library:crossing";
+const DYNAMIC_STATE = 352;
+const INTERPRETER_PLACE = DYNAMIC_STATE + 272;
+const CROSSING_PLACE = DYNAMIC_STATE + 276;
+// The table of intrinsics in use, and whether it is another realm's.
+const INTRINSICS_PLACE = DYNAMIC_STATE + 72;
+const IS_ABROAD = DYNAMIC_STATE + 284;
 // The literals the runtime reads itself, in the order `startKeys` takes them.
 const KEYS = ["length", "name", "prototype", "constructor"];
 // The runtime's functions the host calls: see `host.js`.
@@ -115,6 +150,7 @@ const findCollecting = () => {
 		"bigints.js",
 		"buffers.js",
 		"cells.js",
+		"interpreter.js",
 		"collections.js",
 		"math.js",
 		"regexps.js",
@@ -188,9 +224,10 @@ const withSettings = (binaryen, { debugInfo, optimize }, run) => {
  * Gives the runtime the two functions it leaves to the module it is part of.
  * @param {BinaryenModule} module the runtime's module
  * @param {Binaryen} binaryen Binaryen
+ * @param {boolean} evaluates whether there may be other realms
  * @returns {void}
  */
-const linkRuntime = (module, binaryen) => {
+const linkRuntime = (module, binaryen, evaluates) => {
 	const { i32, i64, none } = binaryen;
 	module.addTag(TAG, i64, none);
 	module.addTagExport(TAG, "thrown");
@@ -209,6 +246,15 @@ const linkRuntime = (module, binaryen) => {
 		module.addFunctionImport(`host.${name}`, "host", name, parameters, results);
 		module.addFunctionExport(`host.${name}`, name);
 	}
+	// Whether the program can compile source text, for the library.
+	module.addFunction(
+		"library:canEvaluate",
+		none,
+		i32,
+		[],
+		module.i32.const(evaluates ? 1 : 0)
+	);
+	module.addFunctionExport("library:canEvaluate", "canEvaluate");
 	const signature = binaryen.createType([i32, i64, i64, i32, i32]);
 	/** @type {string[]} */
 	const imports = [];
@@ -235,7 +281,13 @@ const linkRuntime = (module, binaryen) => {
 				[],
 				module.call_indirect(
 					TABLE,
-					module.i32.load(40, 4, module.local.get(0, i32)),
+					evaluates
+						? module.if(
+								module.i32.load(0, 4, module.i32.const(IS_ABROAD)),
+								module.i32.load(0, 4, module.i32.const(CROSSING_PLACE)),
+								module.i32.load(40, 4, module.local.get(0, i32))
+							)
+						: module.i32.load(40, 4, module.local.get(0, i32)),
 					[
 						module.local.get(0, i32),
 						module.local.get(1, i64),
@@ -249,6 +301,91 @@ const linkRuntime = (module, binaryen) => {
 			);
 		}
 	}
+};
+
+/**
+ * Adds the function that every one made from a string is at run time: it has
+ * `interpreter.js` run the function's code, and go on where that catches what
+ * was thrown.
+ * @param {BinaryenModule} module the runtime's module
+ * @param {Binaryen} binaryen Binaryen
+ * @returns {void}
+ */
+const addInterpreted = (module, binaryen) => {
+	const { i32, i64 } = binaryen;
+	const names = exportedFunctions(module, binaryen);
+	const call = (
+		/** @type {string} */ name,
+		/** @type {number[]} */ args,
+		/** @type {number} */ type
+	) => module.call(/** @type {string} */ (names.get(name)), args, type);
+	const callee = () => module.local.get(0, i32);
+	const receiver = () => module.local.get(1, i64);
+	const count = () => module.local.get(3, i32);
+	const args = () => module.local.get(4, i32);
+	const frame = () => module.local.get(5, i32);
+	const thrown = () => module.local.get(6, i64);
+	module.addFunction(
+		INTERPRETED,
+		binaryen.createType([i32, i64, i64, i32, i32]),
+		i64,
+		[i32, i64],
+		module.block(
+			null,
+			[
+				module.if(
+					module.i32.eqz(
+						module.local.tee(
+							5,
+							call(
+								"enterInterpreted",
+								[
+									callee(),
+									receiver(),
+									module.local.get(2, i64),
+									count(),
+									args()
+								],
+								i32
+							),
+							i32
+						)
+					),
+					module.return(
+						call(
+							"startInterpreted",
+							[callee(), receiver(), count(), args()],
+							i64
+						)
+					)
+				),
+				module.loop(
+					"again",
+					module.block(null, [
+						module.try(
+							"",
+							module.return(call("interpret", [frame()], i64)),
+							[TAG],
+							[
+								module.block(null, [
+									module.local.set(6, module.i64.pop()),
+									module.if(
+										module.i32.eqz(
+											call("catchInterpreted", [frame(), thrown()], i32)
+										),
+										module.throw(TAG, [thrown()])
+									)
+								])
+							]
+						),
+						module.br("again")
+					])
+				),
+				module.unreachable()
+			],
+			i64
+		)
+	);
 };
 
 /**
@@ -269,6 +406,142 @@ const exportedFunctions = (module, binaryen) => {
 };
 
 /**
+ * Adds what goes from one realm to another and back, whatever is thrown: the
+ * function that those of other realms are called through, and `callWithin`.
+ * @param {BinaryenModule} module the runtime's module
+ * @param {Binaryen} binaryen Binaryen
+ * @returns {void}
+ */
+const addCrossing = (module, binaryen) => {
+	const { i32, i64, none } = binaryen;
+	const names = exportedFunctions(module, binaryen);
+	const call = (
+		/** @type {string} */ name,
+		/** @type {number[]} */ args,
+		/** @type {number} */ type
+	) => module.call(/** @type {string} */ (names.get(name)), args, type);
+	const signature = binaryen.createType([i32, i64, i64, i32, i32]);
+	const read = (/** @type {number} */ address) =>
+		module.i32.load(0, 4, module.i32.const(address));
+	/**
+	 * @param {number} first the first of three locals: the realm to go back to, whether that is abroad, and what is given
+	 * @param {number} enter what enters the realm
+	 * @param {number} run what runs there
+	 * @returns {number[]} what does both, then goes back
+	 */
+	const within = (first, enter, run) => {
+		const back = () =>
+			module.block(null, [
+				module.i32.store(
+					0,
+					4,
+					module.i32.const(INTRINSICS_PLACE),
+					module.local.get(first, i32)
+				),
+				module.i32.store(
+					0,
+					4,
+					module.i32.const(IS_ABROAD),
+					module.local.get(first + 1, i32)
+				)
+			]);
+		return [
+			module.local.set(first, read(INTRINSICS_PLACE)),
+			module.local.set(first + 1, read(IS_ABROAD)),
+			enter,
+			module.try(
+				"",
+				module.local.set(first + 2, run),
+				[TAG],
+				[
+					module.block(null, [
+						module.local.set(first + 2, module.i64.pop()),
+						back(),
+						module.throw(TAG, [module.local.get(first + 2, i64)])
+					])
+				]
+			),
+			back(),
+			module.return(module.local.get(first + 2, i64))
+		];
+	};
+	const callee = () => module.local.get(0, i32);
+	const run = () =>
+		module.call_indirect(
+			TABLE,
+			call("functionIndex", [callee()], i32),
+			[
+				callee(),
+				module.local.get(1, i64),
+				module.local.get(2, i64),
+				module.local.get(3, i32),
+				module.local.get(4, i32)
+			],
+			signature,
+			i64
+		);
+	const realm = () => call("homeOf", [callee()], i32);
+	module.addFunction(
+		CROSSING,
+		signature,
+		i64,
+		[i32, i32, i64],
+		module.block(
+			null,
+			[
+				module.if(
+					module.i32.eq(realm(), read(INTRINSICS_PLACE)),
+					module.return(run())
+				),
+				...within(5, call("enterRealm", [realm()], none), run()),
+				module.unreachable()
+			],
+			i64
+		)
+	);
+	module.addFunction(
+		"library:callWithin",
+		binaryen.createType([i32, i64, i64]),
+		i64,
+		[i32, i32, i64],
+		module.block(
+			null,
+			[
+				...within(
+					3,
+					module.block(null, [
+						module.i32.store(
+							0,
+							4,
+							module.i32.const(INTRINSICS_PLACE),
+							module.local.get(0, i32)
+						),
+						module.i32.store(
+							0,
+							4,
+							module.i32.const(IS_ABROAD),
+							module.i32.const(0)
+						)
+					]),
+					call(
+						"callArray",
+						[
+							module.local.get(1, i64),
+							// Which nothing reads there.
+							module.local.get(1, i64),
+							module.local.get(2, i64)
+						],
+						i64
+					)
+				),
+				module.unreachable()
+			],
+			i64
+		)
+	);
+};
+
+/**
  * Adds a program's functions to a module that has the runtime.
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
@@ -284,6 +557,11 @@ const addProgram = (
 ) => {
 	const { i32, i64, none } = binaryen;
 	const names = isSplit ? new Map() : exportedFunctions(module, binaryen);
+	const hasInterpreter = module.getFunction(INTERPRETED) !== 0 && first === 0;
+	if (first === 0) {
+		names.set("callWithin", "library:callWithin");
+		names.set("makeRealm", "library:makeRealm");
+	}
 	const typeOf = (/** @type {Kind} */ kind) =>
 		kind === "value"
 			? i64
@@ -318,13 +596,17 @@ const addProgram = (
 		table: TABLE,
 		tag: TAG,
 		memory: MEMORY,
-		tableBase
+		tableBase,
+		isShared: hasInterpreter
 	});
 	const literals = emitter.emit();
 	module.addActiveElementSegment(
 		TABLE,
 		`${prefix}functions`,
-		emitter.tableFunctions(),
+		[
+			...emitter.tableFunctions(),
+			...(hasInterpreter ? [INTERPRETED, CROSSING] : [])
+		],
 		module.i32.const(tableBase)
 	);
 	const call = (
@@ -349,9 +631,24 @@ const addProgram = (
 	/** @type {number[]} */
 	const steps = [];
 	if (isLibrary) steps.push(call("start", [], none));
+	if (hasInterpreter) {
+		for (const [i, address] of [INTERPRETER_PLACE, CROSSING_PLACE].entries()) {
+			steps.push(
+				module.i32.store(
+					0,
+					4,
+					module.i32.const(address),
+					module.i32.const(tableBase + program.functions.length + i)
+				)
+			);
+		}
+	}
 	steps.push(module.call(literals, [], none));
+	// What fills a realm: the first one's, and any other's.
+	/** @type {number[]} */
+	const fill = [];
 	if (isLibrary) {
-		steps.push(
+		fill.push(
 			call("startKeys", [module.global.get(`${prefix}base`, i32)], none)
 		);
 	}
@@ -383,12 +680,13 @@ const addProgram = (
 		module.i64.reinterpret(module.f64.const(first + i));
 	/** @type {number[]} */
 	const requires = [];
+	if (program.sources !== -1) fill.push(run(program.sources));
 	// Whatever runs first may import any of the modules.
-	if (program.linker !== -1) steps.push(run(program.linker));
+	if (program.linker !== -1) fill.push(run(program.linker));
 	for (const [i, unit] of units.entries()) {
 		if (unit.goal === "module") {
 			if (!unit.isImported) {
-				steps.push(
+				fill.push(
 					module.drop(
 						hook("RUN_MODULES", [module.i64.reinterpret(module.f64.const(i))])
 					)
@@ -398,10 +696,10 @@ const addProgram = (
 		}
 		// The library's first file makes what the others are registered with.
 		if (unit.goal !== "commonjs" || (isLibrary && i === 0)) {
-			steps.push(run(program.entries[i]));
+			fill.push(run(program.entries[i]));
 			continue;
 		}
-		steps.push(
+		fill.push(
 			module.drop(hook("REGISTER", [place(i), entry(program.entries[i])]))
 		);
 		if (requires.length === 0) {
@@ -418,13 +716,74 @@ const addProgram = (
 		}
 	}
 	const start = `${prefix}run`;
+	const filled = `${prefix}fill`;
+	module.addFunction(
+		filled,
+		none,
+		none,
+		[],
+		module.block(null, [...fill, ...requires])
+	);
 	module.addFunction(
 		start,
 		none,
 		none,
 		[],
-		module.block(null, [...steps, ...requires])
+		module.block(null, [...steps, module.call(filled, [], none)])
 	);
+	if (isLibrary) {
+		// For a program that is its own module, as a test's host may be.
+		for (const name of ["callWithin", "makeRealm"]) {
+			module.addFunctionExport(`library:${name}`, name);
+		}
+	}
+	if (isLibrary && !hasInterpreter) {
+		// Nothing calls them without the evaluator.
+		for (const [name, parameters, results] of /** @type {const} */ ([
+			["callWithin", binaryen.createType([i32, i64, i64]), i64],
+			["makeRealm", i32, i32]
+		])) {
+			module.addFunction(
+				`library:${name}`,
+				parameters,
+				results,
+				[],
+				module.unreachable()
+			);
+		}
+	}
+	if (hasInterpreter) {
+		const read = (/** @type {number} */ address) =>
+			module.i32.load(0, 4, module.i32.const(address));
+		module.addFunction(
+			"library:makeRealm",
+			i32,
+			i32,
+			[i32, i32],
+			module.block(
+				null,
+				[
+					module.local.set(1, read(INTRINSICS_PLACE)),
+					module.local.set(2, read(IS_ABROAD)),
+					module.local.set(
+						0,
+						call("newRealm", [module.local.get(0, i32)], i32)
+					),
+					module.call(filled, [], none),
+					...[INTRINSICS_PLACE, IS_ABROAD].map((address, i) =>
+						module.i32.store(
+							0,
+							4,
+							module.i32.const(address),
+							module.local.get(i + 1, i32)
+						)
+					),
+					module.local.get(0, i32)
+				],
+				i32
+			)
+		);
+	}
 	return start;
 };
 
@@ -472,13 +831,49 @@ const addHook = (module, binaryen, hook, name) => {
  * @property {number} units how many files it has
  */
 
-/** @type {Promise<Library> | undefined} */
-let building;
+// Each library, by whether it has the evaluator.
+/** @type {Map<boolean, Promise<Library>>} */
+const building = new Map();
 
 /**
+ * @param {number} first the place of the evaluator's first file among the library's
+ * @returns {Unit[]} the evaluator's files
+ */
+const evaluatorUnits = (first) => {
+	const places = new Map([[EVALUATOR, first]]);
+	/** @type {Unit[]} */
+	const units = [];
+	// The map grows as its files are read, and is read in that order.
+	for (const file of places.keys()) {
+		const text = fs.readFileSync(file, "utf8");
+		const { resolve } = createRequire(file);
+		/** @type {Map<string, number>} */
+		const requires = new Map();
+		for (const request of requestsOf(text)) {
+			const found = resolve(request);
+			if (!EVALUATOR_FILES.has(found)) continue;
+			let place = places.get(found);
+			if (place === undefined) {
+				place = first + places.size;
+				places.set(found, place);
+			}
+			requires.set(request, place);
+		}
+		units.push({
+			code: text,
+			file: `evaluator/${path.basename(file)}`,
+			goal: "commonjs",
+			requires
+		});
+	}
+	return units;
+};
+
+/**
+ * @param {boolean} evaluates whether the evaluator is among them
  * @returns {Unit[]} the library's files: `start.js`, then `index.js`, then the others
  */
-const libraryUnits = () => {
+const libraryUnits = (evaluates) => {
 	const files = fs
 		.readdirSync(LIBRARY)
 		.filter((name) => name.endsWith(".js"))
@@ -492,21 +887,26 @@ const libraryUnits = () => {
 	const requires = new Map(
 		ordered.map((name, i) => [`./${name.slice(0, -3)}`, i])
 	);
-	return ordered.map((name) => ({
-		code: fs.readFileSync(path.join(LIBRARY, name), "utf8"),
-		file: `library/${name}`,
-		goal: "commonjs",
-		isLibrary: true,
-		requires
-	}));
+	if (evaluates) requires.set("../evaluator", ordered.length);
+	return [
+		...ordered.map((name) => ({
+			code: fs.readFileSync(path.join(LIBRARY, name), "utf8"),
+			file: `library/${name}`,
+			goal: /** @type {const} */ ("commonjs"),
+			isLibrary: true,
+			requires
+		})),
+		...(evaluates ? evaluatorUnits(ordered.length) : [])
+	];
 };
 
 /**
  * Compiles the runtime and the library.
+ * @param {boolean} evaluates whether the evaluator is part of it
  * @param {Boundary=} boundary the strict files compiled with them
  * @returns {Promise<Library>} them
  */
-const buildLibrary = async (boundary) => {
+const buildLibrary = async (evaluates, boundary) => {
 	const binaryen = await loadBinaryen();
 	const { binary, exports } =
 		boundary === undefined
@@ -555,13 +955,32 @@ const buildLibrary = async (boundary) => {
 		returns: "number",
 		collects: false
 	});
-	const units = libraryUnits();
+	signatures.set("makeRealm", {
+		parameters: ["int"],
+		returns: "int",
+		collects: true
+	});
+	signatures.set("canEvaluate", {
+		parameters: [],
+		returns: "bool",
+		collects: false
+	});
+	signatures.set("callWithin", {
+		parameters: ["int", "value", "value"],
+		returns: "value",
+		collects: true
+	});
+	const units = libraryUnits(evaluates);
 	const program = lowerProgram(units, KEYS);
 	const module = binaryen.readBinary(binary);
 	try {
 		module.setFeatures(features(binaryen));
 		module.addTable(TABLE, TABLE_SIZE, TABLE_SIZE);
-		linkRuntime(module, binaryen);
+		linkRuntime(module, binaryen, evaluates);
+		if (evaluates) {
+			addInterpreted(module, binaryen);
+			addCrossing(module, binaryen);
+		}
 		if (boundary !== undefined) {
 			for (const [name, signature] of linkBoundary(
 				module,
@@ -594,7 +1013,7 @@ const buildLibrary = async (boundary) => {
 			return {
 				binary: module.emitBinary(),
 				signatures,
-				functions: program.functions.length,
+				functions: program.functions.length + (evaluates ? 2 : 0),
 				units: units.length
 			};
 		});
@@ -618,9 +1037,10 @@ const features = (binaryen) =>
 	binaryen.Features.ExceptionHandling;
 
 /**
+ * @param {boolean} evaluates whether it has the evaluator
  * @returns {string} where the library built from the sources as they are is kept
  */
-const libraryCache = () => {
+const libraryCache = (evaluates) => {
 	const hash = crypto.createHash("sha256");
 	const compiler = path.join(__dirname, "..");
 	for (const directory of [compiler, __dirname, LIBRARY]) {
@@ -630,31 +1050,36 @@ const libraryCache = () => {
 		}
 	}
 	hash.update(require("binaryen/package.json").version);
+	if (evaluates) {
+		for (const file of EVALUATOR_FILES) hash.update(fs.readFileSync(file));
+	}
 	return path.join(
 		compiler,
 		"../../node_modules/.cache/ironclad",
-		`library-${hash.digest("hex").slice(0, 32)}`
+		`${evaluates ? "evaluator" : "library"}-${hash.digest("hex").slice(0, 32)}`
 	);
 };
 
 /**
  * Reads the library a process before this one built from the same sources.
+ * @param {boolean} evaluates whether it has the evaluator
  * @returns {Promise<Library>} it, built and kept when there is none
  */
-const readOrBuildLibrary = async () => {
-	const file = libraryCache();
+const readOrBuildLibrary = async (evaluates) => {
+	const file = libraryCache(evaluates);
 	try {
 		return v8.deserialize(fs.readFileSync(file));
 	} catch (_err) {
 		// None yet, or one that cannot be read.
 	}
-	const library = await buildLibrary();
+	const library = await buildLibrary(evaluates);
 	const directory = path.dirname(file);
 	try {
 		fs.mkdirSync(directory, { recursive: true });
 		// Only the newest is kept; renamed into place, so no reader sees half of it.
+		const [kind] = path.basename(file).split("-", 1);
 		for (const name of fs.readdirSync(directory)) {
-			if (name.startsWith("library-")) {
+			if (name.startsWith(`${kind}-`)) {
 				fs.unlinkSync(path.join(directory, name));
 			}
 		}
@@ -668,11 +1093,16 @@ const readOrBuildLibrary = async () => {
 };
 
 /**
+ * @param {boolean=} evaluates whether it has what compiles and runs source text
  * @returns {Promise<Library>} the library, compiled the first time
  */
-const loadLibrary = () => {
-	if (building === undefined) building = readOrBuildLibrary();
-	return building;
+const loadLibrary = (evaluates = false) => {
+	let library = building.get(evaluates);
+	if (library === undefined) {
+		library = readOrBuildLibrary(evaluates);
+		building.set(evaluates, library);
+	}
+	return library;
 };
 
 // The last library with strict files of a program's own, by what decided it.
@@ -681,11 +1111,13 @@ let mixed;
 
 /**
  * @param {Boundary} boundary the strict files of a program
+ * @param {boolean} evaluates whether it has what compiles and runs source text
  * @returns {Promise<Library>} the library compiled with them, kept until others are
  */
-const loadMixedLibrary = (boundary) => {
-	if (mixed === undefined || mixed.key !== boundary.key) {
-		mixed = { key: boundary.key, library: buildLibrary(boundary) };
+const loadMixedLibrary = (boundary, evaluates) => {
+	const key = `${evaluates} ${boundary.key}`;
+	if (mixed === undefined || mixed.key !== key) {
+		mixed = { key, library: buildLibrary(evaluates, boundary) };
 	}
 	return mixed.library;
 };
@@ -693,10 +1125,11 @@ const loadMixedLibrary = (boundary) => {
 /**
  * Takes a library another process compiled.
  * @param {Library} library what `loadLibrary` gave there
+ * @param {boolean=} evaluates what that was given
  * @returns {void}
  */
-const useLibrary = (library) => {
-	building = Promise.resolve(library);
+const useLibrary = (library, evaluates = false) => {
+	building.set(evaluates, Promise.resolve(library));
 };
 
 /**
@@ -707,16 +1140,24 @@ const useLibrary = (library) => {
  */
 const compileDynamic = async (
 	files,
-	{ optimize = true, isSplit = false, keepNames = !optimize } = {}
+	{
+		optimize = true,
+		isSplit = false,
+		keepNames = !optimize,
+		keepSource = false,
+		evaluates
+	} = {}
 ) => {
 	const binaryen = await loadBinaryen();
 	const boundary = files.some(({ isStrict }) => isStrict)
 		? planBoundary(files)
 		: undefined;
 	const units = boundary === undefined ? files : boundary.units;
+	const isEvaluating =
+		evaluates === undefined ? namesEvaluation(units) : evaluates;
 	const library = await (boundary === undefined
-		? loadLibrary()
-		: loadMixedLibrary(boundary));
+		? loadLibrary(isEvaluating)
+		: loadMixedLibrary(boundary, isEvaluating));
 	const first = library.units;
 	const program = lowerProgram(
 		units.map((unit) => ({
@@ -724,7 +1165,9 @@ const compileDynamic = async (
 			requires:
 				unit.requires &&
 				new Map([...unit.requires].map(([name, i]) => [name, i + first]))
-		}))
+		})),
+		[],
+		keepSource
 	);
 	const module = isSplit
 		? new binaryen.Module()

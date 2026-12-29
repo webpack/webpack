@@ -11,7 +11,7 @@
  */
 
 const { CONFIGURABLE, defineMethods, defineValue } = require("./define");
-const { EvalError, TypeError, show } = require("./errors");
+const { TypeError, show } = require("./errors");
 const { generatorPrototype } = require("./iterators");
 const {
 	Promise: PromiseClass,
@@ -437,8 +437,6 @@ runtime.FAIL_DELEGATE(() => {
 
 // The functions themselves
 
-const { constructor: FunctionClass } = runtime.FUNCTION_PROTOTYPE();
-
 /**
  * @param {string} name the name of a class of functions
  * @param {object | undefined} instances the prototype of what they return, when that is an object of its own
@@ -446,17 +444,6 @@ const { constructor: FunctionClass } = runtime.FUNCTION_PROTOTYPE();
  */
 const functionPrototype = (name, instances) => {
 	const prototype = runtime.newObject(runtime.FUNCTION_PROTOTYPE(), 0);
-	const constructor = function () {
-		throw new EvalError(
-			"Code generation from strings disallowed for this context"
-		);
-	};
-	runtime.setObjectFlags(constructor, runtime.objectFlags(constructor) | 256);
-	runtime.setPrototype(constructor, FunctionClass);
-	defineValue(constructor, "length", 1, CONFIGURABLE);
-	defineValue(constructor, "name", name, CONFIGURABLE);
-	defineValue(constructor, "prototype", prototype, 0);
-	defineValue(prototype, "constructor", constructor, CONFIGURABLE);
 	if (instances !== undefined) {
 		defineValue(prototype, "prototype", instances, CONFIGURABLE);
 		defineValue(instances, "constructor", prototype, CONFIGURABLE);

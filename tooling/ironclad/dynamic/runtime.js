@@ -19,6 +19,7 @@ const {
 	load32,
 	load64,
 	low32,
+	store32,
 	store64,
 	trap
 } = require("../memory");
@@ -84,6 +85,9 @@ const {
 	writeBytes
 } = require("./buffers");
 const {
+	HOME_REALM,
+	INTRINSICS,
+	IS_ABROAD,
 	TAG_INTERNAL,
 	addCaches,
 	addRoots,
@@ -100,6 +104,7 @@ const {
 	liveCells,
 	makeLiterals,
 	newBlock,
+	newIntrinsics,
 	newScope,
 	newSymbol,
 	nullValue,
@@ -125,6 +130,17 @@ const {
 	newCursor,
 	setHeld
 } = require("./collections");
+const {
+	catchInterpreted,
+	edgeOfCode,
+	enterInterpreted,
+	interpret,
+	interpretedCode,
+	newCode,
+	newInterpreted,
+	sourceOfCode,
+	startInterpreted
+} = require("./interpreter");
 const {
 	jsonFailure,
 	jsonPlace,
@@ -183,12 +199,15 @@ const {
 	defineData,
 	deleteProperty,
 	elementPlace,
+	enterRealm,
 	extraOf,
 	fail,
 	failStack,
 	fillAccessor,
 	foundFlags,
 	foundValue,
+	functionIndex,
+	functionPlace,
 	get,
 	getCached,
 	getFrom,
@@ -200,6 +219,7 @@ const {
 	getterOf,
 	has,
 	hasPrivate,
+	homeOf,
 	intrinsic,
 	isArray,
 	isCallable,
@@ -225,6 +245,7 @@ const {
 	proxyHandler,
 	proxyTarget,
 	push,
+	realmOf,
 	remove,
 	removeOwn,
 	revokeProxy,
@@ -341,6 +362,10 @@ const SET_ITERATOR_PROTOTYPE = 184;
 const SET_ITERATOR_NEXT = 185;
 const ITERATOR_SELF = 186;
 const VIEW_VALUES = 268;
+// The symbols of the language.
+const SHARED_FIRST = 96;
+const SHARED_LAST = 111;
+const EVALUATOR_REALM = 303;
 
 // The classes of `library/maps.js` whose first internal slot is a collection or a cursor.
 const CLASS_MAP = 52;
@@ -377,6 +402,35 @@ const FRAME = 7;
 function start() {
 	startCells();
 	startObjects();
+}
+
+/**
+ * Starts another realm, whose library then fills it. Its symbols of the
+ * language are the first one's.
+ * @param {i32} isHidden `1` for one whose functions nothing outside calls but through `callWithin`
+ * @returns {i32} its table of intrinsics
+ */
+function newRealm(isHidden) {
+	newIntrinsics();
+	for (let i = SHARED_FIRST; i <= SHARED_LAST; i++) {
+		setIntrinsic(i, load64(load32(HOME_REALM) + i * 8));
+	}
+	setIntrinsic(
+		EVALUATOR_REALM,
+		load64(load32(HOME_REALM) + EVALUATOR_REALM * 8)
+	);
+	store32(IS_ABROAD, isHidden === 0 ? 1 : 0);
+	startObjects();
+	return load32(INTRINSICS);
+}
+
+/**
+ * @param {i32} realm a realm's table of intrinsics
+ * @param {i32} index a place in it
+ * @returns {i64} what is there
+ */
+function intrinsicOf(realm, index) {
+	return load64(realm + index * 8);
 }
 
 /**
@@ -1186,6 +1240,7 @@ module.exports = {
 	callArray,
 	callHook,
 	calleeOf,
+	catchInterpreted,
 	cbrt,
 	ceil,
 	checkReady,
@@ -1224,7 +1279,10 @@ module.exports = {
 	deleteProperty,
 	deleteValue,
 	detach,
+	edgeOfCode,
 	elementAt,
+	enterInterpreted,
+	enterRealm,
 	escapePattern,
 	exp,
 	expm1,
@@ -1249,6 +1307,8 @@ module.exports = {
 	freeBlock,
 	fromText,
 	fround,
+	functionIndex,
+	functionPlace,
 	get,
 	getCached,
 	getFrom,
@@ -1265,9 +1325,13 @@ module.exports = {
 	hasHeld,
 	hasPlainSpecies,
 	hasPrivate,
+	homeOf,
 	imul,
 	instanceOf,
+	interpret,
+	interpretedCode,
 	intrinsic,
+	intrinsicOf,
 	isArray,
 	isBigInt,
 	isBigIntTrue,
@@ -1326,15 +1390,18 @@ module.exports = {
 	newArrayOf,
 	newBlock,
 	newBytes,
+	newCode,
 	newCollection,
 	newCoroutine,
 	newCursor,
 	newFunction,
+	newInterpreted,
 	newMatch,
 	newObject,
 	newPlain,
 	newPrivate,
 	newProxy,
+	newRealm,
 	newRegExp,
 	newScope,
 	newStatics,
@@ -1367,6 +1434,7 @@ module.exports = {
 	radixText,
 	readBytes,
 	readHexadecimal,
+	realmOf,
 	remainder,
 	remove,
 	removeOwn,
@@ -1415,11 +1483,13 @@ module.exports = {
 	sloppyThis,
 	sortValues,
 	sortView,
+	sourceOfCode,
 	splitByPattern,
 	splitText,
 	spread,
 	sqrt,
 	start,
+	startInterpreted,
 	startIterator,
 	startKeys,
 	startSlowIterator,

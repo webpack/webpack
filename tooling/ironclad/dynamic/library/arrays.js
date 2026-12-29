@@ -57,6 +57,9 @@ const toIndex = (value, length, missing) => {
 	return relative > length ? length : relative;
 };
 
+// Its place among the intrinsics.
+const ARRAY_CONSTRUCTOR = 170;
+
 /**
  * `ArrayCreate`.
  * @param {number} length its length
@@ -78,6 +81,15 @@ const newSpecies = (original, length) => {
 		return newArray(length);
 	}
 	let constructor = original.constructor;
+	if (
+		runtime.isConstructor(constructor) &&
+		constructor !== runtime.ARRAY_CONSTRUCTOR() &&
+		constructor ===
+			runtime.intrinsicOf(runtime.realmOf(constructor), ARRAY_CONSTRUCTOR)
+	) {
+		// Another realm's own `Array` makes this one's arrays.
+		constructor = undefined;
+	}
 	if (runtime.isObject(constructor)) {
 		constructor = constructor[runtime.SYMBOL_SPECIES()];
 		if (constructor === null) constructor = undefined;

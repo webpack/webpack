@@ -121,6 +121,10 @@ const headerOf = (error) => {
 	return first === "" ? message : `${first}: ${message}`;
 };
 
+// The place among the intrinsics of the next class's prototype, from
+// `ERROR_PROTOTYPES` on.
+let nextPrototype = 310;
+
 /**
  * @param {string} name an error class's name
  * @param {Function | undefined} parent the class it extends
@@ -133,10 +137,12 @@ const makeErrorClass = (name, parent, leading = 0, finish = undefined) => {
 		parent === undefined ? runtime.OBJECT_PROTOTYPE() : parent.prototype,
 		0
 	);
+	const place = nextPrototype++;
+	runtime.setIntrinsic(place, prototype);
 	const constructor = function (...args) {
-		const own = (new.target === undefined ? constructor : new.target).prototype;
-		const error = runtime.newObject(
-			runtime.isObject(own) ? own : prototype,
+		const error = runtime.createFrom(
+			new.target === undefined ? constructor : new.target,
+			place,
 			CLASS_ERROR
 		);
 		if (args.length > leading && args[leading] !== undefined) {

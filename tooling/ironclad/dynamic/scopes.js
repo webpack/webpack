@@ -18,9 +18,25 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 // The binding of what `export default` gives, when that has no name itself.
 const DEFAULT_NAME = "*default*";
+// The object with the `var`s a direct `eval` added to a function, once one did.
+const EVAL_VARIABLES = "%vars";
+
+/** @type {VariableKind[]} */
+const VARIABLE_KINDS = [
+	"var",
+	"let",
+	"const",
+	"class",
+	"function",
+	"param",
+	"catch",
+	"self",
+	"hidden",
+	"import"
+];
 
 /** @typedef {"var" | "let" | "const" | "class" | "function" | "param" | "catch" | "self" | "hidden" | "import"} VariableKind */
-/** @typedef {"function" | "arrow" | "method" | "getter" | "setter" | "constructor" | "derived" | "fields" | "static" | "program"} FunctionKind */
+/** @typedef {"function" | "arrow" | "method" | "getter" | "setter" | "constructor" | "derived" | "fields" | "static" | "program" | "eval"} FunctionKind */
 /** @typedef {"function" | "body" | "block" | "switch" | "with" | "class" | "program"} ScopeKind */
 
 /**
@@ -64,6 +80,9 @@ class Variable {
 		// For an import, whether what it stands for may be uninitialized.
 		/** @type {boolean} */
 		this.isLate = false;
+		// For an import of a namespace that evaluated code reads, that namespace.
+		/** @type {unknown} */
+		this.value = undefined;
 	}
 
 	/**
@@ -168,6 +187,12 @@ class FunctionInfo {
 		// Where its `var`s go: a scope of their own when a parameter has an expression.
 		/** @type {Scope} */
 		this.body = this.scope;
+		// Whether a direct `eval` in it may name what it has.
+		/** @type {boolean} */
+		this.hasEval = false;
+		// Whether it is one around evaluated code, compiled before that.
+		/** @type {boolean} */
+		this.isOuter = false;
 	}
 
 	/**
@@ -176,7 +201,12 @@ class FunctionInfo {
 	get receiver() {
 		/** @type {FunctionInfo} */
 		let info = this;
-		while (info.kind === "arrow" && info.parent !== null) info = info.parent;
+		while (
+			(info.kind === "arrow" || info.kind === "eval") &&
+			info.parent !== null
+		) {
+			info = info.parent;
+		}
 		return info;
 	}
 }
@@ -202,12 +232,31 @@ class FunctionInfo {
  * @property {Map<number, Scope>} scopes each block's scope, by its node
  * @property {Map<number, Reference>} references each name, by its node
  * @property {(name: string, scope: Scope) => Reference} hidden a reference to a binding the language keeps
+ * @property {Map<number, EvalSite>} evals each direct `eval`, by its node
+ * @property {Map<string, "var" | "function">} outerNames what evaluated code outside strict mode declares around it
+ */
+
+/**
+ * A direct `eval` in the source.
+ * @typedef {object} EvalSite
+ * @property {Scope} scope the scope it is in
+ * @property {boolean} strict whether it is in strict mode
+ */
+
+/**
+ * The scopes around evaluated code.
+ * @typedef {object} OuterScopes
+ * @property {Scope} scope the one the code is in
+ * @property {boolean} strict whether that is in strict mode
+ * @property {Scope | null} varScope the one its `var`s go to, `null` for the global object
+ * @property {boolean} isInParameters whether the code is among that function's parameters
+ * @property {number} place the place of the file they are in, which its `import()`s start from
  */
 
 /**
  * How a file's own names are bound: `commonjs` as a function's, `script` as
- * the global ones, `module` as a module's.
- * @typedef {"commonjs" | "script" | "module"} Goal
+ * the global ones, `module` as a module's, `eval` as evaluated code's.
+ * @typedef {"commonjs" | "script" | "module" | "eval"} Goal
  */
 
 /**
@@ -421,7 +470,7 @@ const mappedParameters = (site, info) => {
 		read.add(fieldOf(site, Field.object, member));
 	}
 	const isShared = identifiers.some((name) => !read.has(name));
-	if (!isWritten && !(isRead && isShared)) return [];
+	if (!info.hasEval && !isWritten && !(isRead && isShared)) return [];
 	return names.map((name, i) => {
 		// Of two of one name, the last is the variable.
 		if (names.lastIndexOf(name) !== i) return undefined;
@@ -446,18 +495,70 @@ const isNameless = (site, node) => {
 };
 
 /**
+ * @param {Scope} scope a scope
+ * @returns {Scope} the one its `var`s go to
+ */
+const bodyOf = (scope) => {
+	/** @type {Scope} */
+	let body = scope;
+	while (
+		body.kind !== "body" &&
+		body.kind !== "function" &&
+		body.kind !== "program"
+	) {
+		body = /** @type {Scope} */ (body.parent);
+	}
+	return body;
+};
+
+/**
+ * `EvalDeclarationInstantiation`'s first step: a `var` may not go past a name
+ * that a scope in between declares.
+ * @param {string} name the `var`'s name
+ * @param {OuterScopes | null} outer the scopes around evaluated code
+ * @returns {boolean} whether one does
+ */
+const clashesAround = (name, outer) => {
+	if (outer === null) return false;
+	/** @type {Scope | null} */
+	let at = outer.scope;
+	while (at !== null && at !== outer.varScope) {
+		const known = at.variables.get(name);
+		if (known !== undefined && known.kind !== "catch") return true;
+		at = at.parent;
+	}
+	if (at === null) return false;
+	const known = at.variables.get(name);
+	return known !== undefined && (known.isLexical || outer.isInParameters);
+};
+
+/**
  * @param {SyntaxTree} site the tree of the program
  * @param {number} root the program's node
- * @param {{ goal: Goal, parameters: string[], shared?: Set<string> }} options its goal, the names a `commonjs` file's function takes and those a module exports
+ * @param {{ goal: Goal, parameters: string[], shared?: Set<string>, outer?: OuterScopes | null }} options its goal, the names a `commonjs` file's function takes, those a module exports, and what is around code of a direct `eval`
  * @returns {Analysis} its scopes
  */
-const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
+const analyze = (
+	site,
+	root,
+	{ goal, parameters, shared = new Set(), outer = null }
+) => {
 	const program = new FunctionInfo(
 		root,
-		"program",
-		null,
-		goal === "module" || asksStrict(site, root)
+		outer === null ? "program" : "eval",
+		outer === null ? null : outer.scope.owner,
+		goal === "module" ||
+			asksStrict(site, root) ||
+			(outer !== null && outer.strict)
 	);
+	program.scope.kind = "program";
+	program.scope.parent = outer === null ? null : outer.scope;
+	// Outside strict mode, what evaluated code declares goes around it.
+	const isOpen = goal === "eval" && !program.strict;
+	/** @type {Map<string, "var" | "function">} */
+	const outerNames = new Map();
+	/** @type {Map<number, EvalSite>} */
+	const evals = new Map();
 	/** @type {Map<number, FunctionInfo>} */
 	const functions = new Map([[root, program]]);
 	/** @type {Map<number, FunctionInfo>} */
@@ -511,7 +612,12 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 	 */
 	const declarePattern = (pattern, kind, scope, ready) => {
 		for (const name of namesOf(site, pattern)) {
-			scope.declare(site.name(name), kind, ready);
+			const text = site.name(name);
+			if (isOpen && kind === "var" && scope === program.scope) {
+				if (!outerNames.has(text)) outerNames.set(text, "var");
+			} else {
+				scope.declare(text, kind, ready);
+			}
 		}
 	};
 
@@ -570,7 +676,11 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 				if (id === 0) continue;
 				const name = site.name(id);
 				if (isTop) {
-					scope.declare(name, "function");
+					if (isOpen && scope === program.scope) {
+						outerNames.set(name, "function");
+					} else {
+						scope.declare(name, "function");
+					}
 					continue;
 				}
 				scope.declare(name, "function");
@@ -759,7 +869,18 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 				const name = site.name(node);
 				if (name === "arguments") {
 					const { receiver } = scope.owner;
-					if (receiver.kind !== "program" || goal === "commonjs") {
+					if (
+						receiver.isOuter &&
+						(receiver.kind === "fields" || receiver.kind === "static")
+					) {
+						throw new SyntaxError(
+							"'arguments' is not allowed in class field initializer or static initialization block"
+						);
+					}
+					if (
+						!receiver.isOuter &&
+						(receiver.kind !== "program" || goal === "commonjs")
+					) {
 						readsArguments.add(receiver);
 					}
 				}
@@ -786,6 +907,8 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 					referHidden("new.target", scope);
 					// Its class's fields, read as `super()` returns.
 					refer("%fields", 0, scope);
+				} else if (isDirectEval(site, node)) {
+					keepScopes(node, scope);
 				}
 				break;
 			case NodeType.MemberExpression:
@@ -917,7 +1040,13 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 				const clause = new Scope("block", scope, scope.owner);
 				scopes.set(node, clause);
 				if (param !== 0) {
-					declarePattern(param, "catch", clause, -1);
+					// Annex B lets a `var` go past a parameter that is one name.
+					declarePattern(
+						param,
+						site.type(param) === NodeType.Identifier ? "catch" : "param",
+						clause,
+						-1
+					);
 					walkPattern(param, clause);
 				}
 				walk(fieldOf(site, Field.body, node), clause);
@@ -942,6 +1071,12 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 			case NodeType.BreakStatement:
 			case NodeType.ContinueStatement:
 				return;
+			case NodeType.ReturnStatement:
+				// The function evaluated code is parsed in may allow one.
+				if (goal === "eval" && scope.owner === program) {
+					throw new SyntaxError("Illegal return statement");
+				}
+				break;
 			case NodeType.ImportDeclaration:
 				for (const item of listOf(site, Field.specifiers, node)) {
 					const local = fieldOf(site, Field.local, item);
@@ -990,20 +1125,36 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 	const readsArguments = new Set();
 
 	/**
-	 * @param {Scope} scope a scope
-	 * @returns {Scope} the one its `var`s go to
+	 * Has the functions around a direct `eval` keep all that its code may name.
+	 * @param {number} node the call
+	 * @param {Scope} scope the scope it is in
+	 * @returns {void}
 	 */
-	const bodyOf = (scope) => {
-		/** @type {Scope} */
-		let body = scope;
-		while (
-			body.kind !== "body" &&
-			body.kind !== "function" &&
-			body.kind !== "program"
-		) {
-			body = /** @type {Scope} */ (body.parent);
+	const keepScopes = (node, scope) => {
+		const { strict, receiver } = scope.owner;
+		evals.set(node, { scope, strict });
+		for (const name of ["this", "new.target", "%callee"]) {
+			referHidden(name, scope);
 		}
-		return body;
+		refer("%fields", 0, scope);
+		if (
+			!receiver.isOuter &&
+			receiver.kind !== "fields" &&
+			receiver.kind !== "static" &&
+			(receiver.kind !== "program" || goal === "commonjs")
+		) {
+			readsArguments.add(receiver);
+		}
+		/** @type {FunctionInfo | null} */
+		let info = scope.owner;
+		while (info !== null) {
+			info.hasEval = true;
+			info = info.parent;
+		}
+		const body = bodyOf(scope);
+		if (!strict && (body.kind !== "program" || goal === "commonjs")) {
+			body.declare(EVAL_VARIABLES, "hidden");
+		}
 	};
 
 	for (const name of parameters) program.scope.declare(name, "param");
@@ -1011,6 +1162,11 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 	declareStatements(statements, program.scope, true);
 	for (const statement of statements) walk(statement, program.scope);
 
+	for (const name of outerNames.keys()) {
+		if (clashesAround(name, outer)) {
+			throw new SyntaxError(`Identifier '${name}' has already been declared`);
+		}
+	}
 	for (const { name, scope } of hoisted) {
 		const body = bodyOf(scope);
 		let above = /** @type {Scope} */ (scope.parent);
@@ -1022,14 +1178,31 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 			above = /** @type {Scope} */ (above.parent);
 		}
 		const known = body.variables.get(name);
+		const isOutside = isOpen && body === program.scope;
+		if (isOutside && clashesAround(name, outer)) clashes = true;
 		const isParam =
 			body.owner.scope.variables.has(name) &&
 			/** @type {Variable} */ (body.owner.scope.variables.get(name)).kind ===
 				"param";
-		if (clashes || isParam || (known !== undefined && known.isLexical)) {
+		// Beside the parameters, a function has its `arguments`.
+		const isArguments =
+			name === "arguments" &&
+			body.owner.kind !== "arrow" &&
+			body.owner !== program &&
+			(known === undefined || known.kind !== "function");
+		if (
+			clashes ||
+			isParam ||
+			isArguments ||
+			(known !== undefined && known.isLexical)
+		) {
 			continue;
 		}
-		body.declare(name, "var");
+		if (!isOutside) {
+			body.declare(name, "var");
+		} else if (!outerNames.has(name)) {
+			outerNames.set(name, "var");
+		}
 		const own = /** @type {Variable} */ (scope.variables.get(name));
 		copies.add(own);
 	}
@@ -1060,14 +1233,35 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 		}
 	}
 	/** @type {Set<Scope>} */
+	const kept = new Set();
+	for (const { scope } of evals.values()) {
+		/** @type {Scope | null} */
+		let at = scope;
+		while (at !== null && !at.owner.isOuter && !kept.has(at)) {
+			kept.add(at);
+			const isGlobal = at.kind === "program" && goal === "script";
+			for (const variable of at.variables.values()) {
+				if (variable.isShared || (isGlobal && variable.kind !== "hidden")) {
+					continue;
+				}
+				variable.captured = true;
+				if (variable.isLexical || variable.ready !== -1) {
+					variable.checked = true;
+				}
+			}
+			at = at.parent;
+		}
+	}
+	/** @type {Set<Scope>} */
 	const placed = new Set();
 	const placeIn = (/** @type {Scope} */ scope) => {
-		if (placed.has(scope)) return;
+		if (placed.has(scope) || scope.owner.isOuter) return;
 		placed.add(scope);
-		for (const kept of scope.variables.values()) {
-			if (kept.captured) kept.place = scope.captures++;
+		for (const variable of scope.variables.values()) {
+			if (variable.captured) variable.place = scope.captures++;
 		}
 	};
+	for (const scope of kept) placeIn(scope);
 	for (const { variable, objects } of all) {
 		if (variable !== null) placeIn(variable.scope);
 		for (const object of objects) placeIn(object.scope);
@@ -1079,6 +1273,8 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 		statics,
 		scopes,
 		references,
+		evals,
+		outerNames,
 		hidden: (name, scope) => {
 			/** @type {Reference} */
 			const reference = {
@@ -1096,6 +1292,122 @@ const analyze = (site, root, { goal, parameters, shared = new Set() }) => {
 			}
 			return reference;
 		}
+	};
+};
+
+/**
+ * @param {SyntaxTree} site the tree
+ * @param {number} node a call
+ * @returns {boolean} whether it calls `eval` by that name, so that its code sees the scopes around
+ */
+const isDirectEval = (site, node) => {
+	let callee = fieldOf(site, Field.callee, node);
+	while (site.type(callee) === NodeType.ParenthesizedExpression) {
+		callee = fieldOf(site, Field.expression, callee);
+	}
+	return (
+		site.type(callee) === NodeType.Identifier &&
+		site.name(callee) === "eval" &&
+		!site.flag(Flag.optional, node)
+	);
+};
+
+/**
+ * Writes down the scopes around a direct `eval`, for `readScopes` as its code
+ * is lowered.
+ * @param {EvalSite} site the call
+ * @param {(variable: Variable) => number} slotOf where a variable modules share is, `-1` for any other, `-2` for a namespace
+ * @param {number} place the place of the file it is in
+ * @returns {string} a line for the call, then one for each scope, the nearest first
+ */
+const writeScopes = ({ scope, strict }, slotOf, place) => {
+	const body = bodyOf(scope);
+	const { owner } = body;
+	const isInParameters = body === owner.scope && owner.body !== owner.scope;
+	/** @type {string[]} */
+	const lines = [];
+	/** @type {FunctionInfo | null} */
+	let info = null;
+	let varScope = -1;
+	/** @type {Scope | null} */
+	let at = scope;
+	while (at !== null) {
+		const isFirst = at.owner !== info;
+		info = at.owner;
+		if (varScope === -1 && at.variables.has(EVAL_VARIABLES)) {
+			varScope = lines.length;
+		}
+		let line = `${at.kind} ${isFirst ? info.kind : "-"} ${info.strict ? 1 : 0} ${at.captures > 0 ? 1 : 0}`;
+		for (const variable of at.variables.values()) {
+			const slot = slotOf(variable);
+			// What a class keeps for its own elements has a name with a space.
+			if (variable.name.includes(" ") || (!variable.captured && slot === -1)) {
+				continue;
+			}
+			line += `\t${variable.name} ${VARIABLE_KINDS.indexOf(variable.kind)} ${variable.place} ${slot} ${variable.isLate || variable.checked ? 1 : 0}`;
+		}
+		lines.push(line);
+		at = at.parent;
+	}
+	return [
+		`${strict ? 1 : 0} ${varScope} ${isInParameters ? 1 : 0} ${place}`,
+		...lines
+	].join("\n");
+};
+
+/**
+ * @param {string} text what `writeScopes` wrote
+ * @param {number} base what the places of shared variables start from
+ * @returns {OuterScopes} the scopes
+ */
+const readScopes = (text, base) => {
+	const [head, ...lines] = text.split("\n");
+	const [strict, varScope, isInParameters, place] = head.split(" ").map(Number);
+	/** @type {Scope[]} */
+	const scopes = [];
+	/** @type {FunctionInfo | null} */
+	let info = null;
+	for (let i = 0; i < lines.length; i++) {
+		const [first, ...names] = lines[i].split("\t");
+		const [kind, functionKind, isStrict, hasCell] = first.split(" ", 4);
+		if (functionKind !== "-") {
+			/** @type {FunctionInfo} */
+			const around = new FunctionInfo(
+				0,
+				/** @type {FunctionKind} */ (functionKind),
+				null,
+				isStrict === "1"
+			);
+			around.isOuter = true;
+			if (info !== null) info.parent = around;
+			info = around;
+		}
+		const scope = new Scope(
+			/** @type {ScopeKind} */ (kind),
+			null,
+			/** @type {FunctionInfo} */ (info)
+		);
+		scope.captures = Number(hasCell);
+		// The last one of a function is the one it starts with.
+		scope.owner.scope = scope;
+		for (const name of names) {
+			const [own, variableKind, place, slot, isLate] = name.split(" ", 5);
+			const variable = scope.declare(own, VARIABLE_KINDS[Number(variableKind)]);
+			variable.captured = Number(slot) === -1;
+			variable.place = Number(place);
+			variable.isLate = isLate === "1";
+			variable.checked = variable.isLate;
+			if (Number(slot) >= 0) variable.slot = base + Number(slot);
+		}
+		if (i > 0) scopes[i - 1].parent = scope;
+		scopes.push(scope);
+	}
+	return {
+		scope: scopes[0],
+		strict: strict === 1,
+		varScope: varScope === -1 ? null : scopes[varScope],
+		isInParameters: isInParameters === 1,
+		place
 	};
 };
 
@@ -1142,7 +1454,12 @@ const bind = (reference, goal) => {
 					reference.checked = true;
 					variable.checked = true;
 				}
-				if (variable.kind === "import") reference.checked = true;
+				if (
+					variable.kind === "import" ||
+					(at.owner.isOuter && variable.checked)
+				) {
+					reference.checked = true;
+				}
 				if (variable.isLexical) {
 					reference.checked =
 						at.owner !== scope.owner ||
@@ -1152,12 +1469,23 @@ const bind = (reference, goal) => {
 				}
 				return;
 			}
+			const added = at.variables.get(EVAL_VARIABLES);
+			if (added !== undefined && start !== 0) {
+				if (at.owner !== scope.owner) added.captured = true;
+				reference.objects.push(added);
+			}
 		}
 		at = at.parent;
+	}
+	if (name.startsWith("#") && goal === "eval") {
+		throw new SyntaxError(
+			`Private field '${name}' must be declared in an enclosing class`
+		);
 	}
 };
 
 module.exports.DEFAULT_NAME = DEFAULT_NAME;
+module.exports.EVAL_VARIABLES = EVAL_VARIABLES;
 module.exports.FunctionInfo = FunctionInfo;
 module.exports.Scope = Scope;
 module.exports.Variable = Variable;
@@ -1168,3 +1496,5 @@ module.exports.isCopied = isCopied;
 module.exports.isNameless = isNameless;
 module.exports.listOf = listOf;
 module.exports.namesOf = namesOf;
+module.exports.readScopes = readScopes;
+module.exports.writeScopes = writeScopes;

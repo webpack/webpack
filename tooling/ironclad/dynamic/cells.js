@@ -199,6 +199,13 @@ const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
 
 // What `json.js` keeps between its functions, eight words.
 const JSON_STATE = DYNAMIC_STATE + 240;
+// The place in the table of what runs the functions made from strings.
+const INTERPRETER = DYNAMIC_STATE + 272;
+// The place there of what a function of another realm is called through.
+const CROSSING = DYNAMIC_STATE + 276;
+// The first realm's table of intrinsics, and whether another one's code runs.
+const HOME_REALM = DYNAMIC_STATE + 280;
+const IS_ABROAD = DYNAMIC_STATE + 284;
 
 const INTRINSIC_COUNT = 512;
 // Compiled frames take up to three times as much of the engine's own stack.
@@ -326,7 +333,6 @@ function isNullish(value) {
  */
 function startCells() {
 	const stack = allocatePermanent(STACK_BYTES + STACK_RESERVE);
-	const intrinsics = allocatePermanent(INTRINSIC_COUNT * 8);
 	const atoms = allocatePermanent(1024 * 4);
 	const units = allocatePermanent(256 * 8);
 	const scratch = allocatePermanent(SCRATCH_BYTES);
@@ -334,10 +340,6 @@ function startCells() {
 	store32(STACK_BASE, stack);
 	store32(STACK_TOP, stack);
 	store32(STACK_LIMIT, stack + STACK_BYTES);
-	for (let i = 0; i < INTRINSIC_COUNT; i++) {
-		store64(intrinsics + i * 8, undefinedValue());
-	}
-	store32(INTRINSICS, intrinsics);
 	for (let i = 0; i < 1024; i++) store32(atoms + i * 4, 0);
 	store32(ATOMS, atoms);
 	store32(ATOM_CAPACITY, 1024);
@@ -347,8 +349,24 @@ function startCells() {
 	store32(SCRATCH, scratch);
 	store32(THRESHOLD, FIRST_THRESHOLD);
 	store32(EPOCH, 1);
-	addRoots(intrinsics, INTRINSIC_COUNT);
 	addRoots(units, 256);
+	newIntrinsics();
+	store32(HOME_REALM, load32(INTRINSICS));
+	store32(CROSSING, -1);
+}
+
+/**
+ * Starts a realm: from here on, the intrinsics are its own.
+ * @returns {void}
+ */
+function newIntrinsics() {
+	const intrinsics = allocatePermanent(INTRINSIC_COUNT * 8);
+	if (intrinsics === 0) trap();
+	for (let i = 0; i < INTRINSIC_COUNT; i++) {
+		store64(intrinsics + i * 8, undefinedValue());
+	}
+	store32(INTRINSICS, intrinsics);
+	addRoots(intrinsics, INTRINSIC_COUNT);
 }
 
 /**
@@ -1160,6 +1178,13 @@ function stress() {
 }
 
 /**
+ * @returns {boolean} whether the next code to enter a function or repeat a loop must collect
+ */
+function collectIsDue() {
+	return load32(COLLECT_DUE) !== 0;
+}
+
+/**
  * @returns {i32} how often the collector has run
  */
 function collectionsRun() {
@@ -1211,6 +1236,7 @@ module.exports = {
 	COLLECTION_ORDER,
 	COLLECTION_SIZE,
 	COLLECTION_USED,
+	CROSSING,
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
@@ -1219,8 +1245,11 @@ module.exports = {
 	HELD_ORDER,
 	HELD_SIZE,
 	HELD_VALUE,
+	HOME_REALM,
 	INLINE_SLOTS,
+	INTERPRETER,
 	INTRINSICS,
+	IS_ABROAD,
 	IS_CALLABLE,
 	JSON_STATE,
 	KIND_ACCESSOR,
@@ -1276,6 +1305,7 @@ module.exports = {
 	addFlags,
 	addRoots,
 	collect,
+	collectIsDue,
 	collectionsRun,
 	concat,
 	copyScope,
@@ -1302,6 +1332,7 @@ module.exports = {
 	makeLiterals,
 	newBlock,
 	newCell,
+	newIntrinsics,
 	newScope,
 	newSymbol,
 	nullValue,

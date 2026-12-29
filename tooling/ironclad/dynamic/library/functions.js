@@ -9,13 +9,8 @@
  * `Function` and its prototype.
  */
 
-const {
-	CONFIGURABLE,
-	defineConstructor,
-	defineMethods,
-	defineValue
-} = require("./define");
-const { EvalError, TypeError, showPlain, showType } = require("./errors");
+const { CONFIGURABLE, defineMethods, defineValue } = require("./define");
+const { TypeError, showPlain, showType } = require("./errors");
 
 const CLASS_FUNCTION = 2;
 const IS_CONSTRUCTOR = 4;
@@ -121,6 +116,70 @@ const writtenName = (name) => {
 	return at === end ? "" : name;
 };
 
+// Where each program that keeps its functions' sources has them: the place of
+// its first function, how many there are, its files' texts, and for each
+// function its file and where it starts and ends there.
+const kept = [];
+runtime.KEEP_SOURCES((first, count, texts, places) => {
+	runtime.push(kept, {
+		first: runtime.functionPlace(first),
+		count,
+		texts,
+		places,
+		numbers: undefined
+	});
+});
+
+/**
+ * @param {string} text integers with a space between two
+ * @returns {number[]} them
+ */
+const integersOf = (text) => {
+	const numbers = [];
+	let number = 0;
+	for (let i = 0; i <= text.length; i++) {
+		const unit = i === text.length ? 32 : runtime.unitAt(text, i);
+		if (unit === 32) {
+			runtime.push(numbers, number);
+			number = 0;
+		} else {
+			number = number * 10 + unit - 48;
+		}
+	}
+	return numbers;
+};
+
+/**
+ * @param {Function} value a function
+ * @returns {string | undefined} its source, when it has one
+ */
+const sourceOf = (value) => {
+	const code = runtime.interpretedCode(value);
+	if (code !== undefined) {
+		return runtime.sliceText(
+			runtime.sourceOfCode(code),
+			runtime.edgeOfCode(code, false),
+			runtime.edgeOfCode(code, true)
+		);
+	}
+	const place = runtime.functionPlace(value);
+	for (let i = 0; i < kept.length; i++) {
+		const program = kept[i];
+		const at = (place - program.first) * 3;
+		if (at < 0 || at >= program.count * 3) continue;
+		if (program.numbers === undefined) {
+			program.numbers = integersOf(program.places);
+		}
+		const { numbers, texts } = program;
+		return runtime.sliceText(
+			texts[numbers[at]],
+			numbers[at + 1],
+			numbers[at + 2]
+		);
+	}
+	return undefined;
+};
+
 /**
  * @param {unknown[]} first an array the program cannot reach
  * @param {unknown[]} rest another
@@ -207,8 +266,13 @@ defineMethods(prototype, {
 				"Function.prototype.toString requires that 'this' be a Function"
 			);
 		}
-		const name =
+		const isPlain =
 			runtime.classOf(this) === CLASS_FUNCTION &&
+			(runtime.objectFlags(this) & IS_BOUND) === 0;
+		const source = isPlain ? sourceOf(this) : undefined;
+		if (source !== undefined) return source;
+		const name =
+			isPlain &&
 			runtime.getOwn(this, runtime.toKey("name")) &&
 			(runtime.foundFlags() & 8) === 0
 				? writtenName(runtime.foundValue())
@@ -226,13 +290,5 @@ defineValue(
 	}[runtime.SYMBOL_HAS_INSTANCE()],
 	0
 );
-
-// A program compiled ahead has nothing that could compile a source.
-const FunctionClass = function () {
-	throw new EvalError(
-		"Code generation from strings disallowed for this context"
-	);
-};
-defineConstructor("Function", 1, FunctionClass, prototype);
 
 module.exports = { listOf };

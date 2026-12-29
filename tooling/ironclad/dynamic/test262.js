@@ -11,7 +11,8 @@
  *
  * `node test262.js [--out results.json] [--base results.json] [path…]`, each path
  * under `test/`; with a base, the tests whose outcome changed are listed. With
- * `STRESS=1` the collector runs at every chance.
+ * `STRESS=1` the collector runs at every chance; with `EVALUATE=1` each script
+ * is compiled and interpreted by the program itself, as `$262.evalScript` does.
  */
 
 const childProcess = require("child_process");
@@ -26,6 +27,7 @@ const ROOT = path.join(__dirname, "../../../test/external/test262-cases");
 const TESTS = path.join(ROOT, "test");
 // A test that runs longer than this is one that never ends.
 const TIMEOUT = 20000;
+const IS_EVALUATED = process.env.EVALUATE === "1";
 
 /**
  * What a test's front matter says of it.
@@ -82,16 +84,34 @@ const harness = new Map();
 
 // What the suite asks of a host, as far as a program can do it itself.
 const HOST = {
-	code: `var $262 = {
-	global: this,
-	detachArrayBuffer(buffer) {
-		if (!buffer.detached) buffer.transfer();
-	},
-	gc() {}
-};`,
+	code: `var $262 = (() => {
+	const GLOBAL_OBJECT = 8;
+	const EVALUATE_SCRIPT = 301;
+	const hostOf = (global, evalScript) => ({
+		global,
+		evalScript,
+		createRealm() {
+			const realm = runtime.makeRealm(0);
+			return hostOf(
+				runtime.intrinsicOf(realm, GLOBAL_OBJECT),
+				runtime.intrinsicOf(realm, EVALUATE_SCRIPT)
+			);
+		},
+		detachArrayBuffer(buffer) {
+			if (!buffer.detached) buffer.transfer();
+		},
+		gc() {
+			runtime.collect();
+		}
+	});
+	return hostOf(runtime.GLOBAL_OBJECT(), runtime.EVALUATE_SCRIPT());
+})();`,
 	file: "$262.js",
-	goal: /** @type {const} */ ("script")
+	goal: /** @type {const} */ ("script"),
+	isLibrary: true
 };
+// What a test that makes code from a string names, `constructor` for the kinds of functions no global does.
+const EVALUATES = /\b(?:eval|evalScript|createRealm|\w*Function|constructor)\b/;
 
 /**
  * @param {string} name a harness file's name
@@ -200,11 +220,16 @@ const runOnce = async (test, file, isStrict) => {
 	const { instantiate } = require("./host");
 
 	const isModule = test.flags.has("module");
+	const isEvaluated = IS_EVALUATED && !isModule;
+	const text = isStrict ? `"use strict";\n${test.code}` : test.code;
 	const isAsync = test.flags.has("async");
 	const units = test.flags.has("raw")
-		? []
+		? isEvaluated
+			? [HOST]
+			: []
 		: [
-				...(test.code.includes("$262") ||
+				...(isEvaluated ||
+				test.code.includes("$262") ||
 				test.includes.includes("detachArrayBuffer.js")
 					? [HOST]
 					: []),
@@ -220,21 +245,23 @@ const runOnce = async (test, file, isStrict) => {
 	const { negative } = test;
 	let phase = "parse";
 	try {
-		const compiled = await compileDynamic(
-			[
-				...units,
-				...withModules(
-					{
-						code: isStrict ? `"use strict";\n${test.code}` : test.code,
-						file,
-						goal: isModule ? "module" : "script"
-					},
-					path.join(TESTS, file),
-					units.length
-				)
-			],
-			{ optimize: false, isSplit: true }
+		const files = withModules(
+			{
+				code: isEvaluated ? `$262.evalScript(${JSON.stringify(text)});` : text,
+				file,
+				goal: isModule ? "module" : "script"
+			},
+			path.join(TESTS, file),
+			units.length
 		);
+		const compiled = await compileDynamic([...units, ...files], {
+			optimize: false,
+			isSplit: true,
+			evaluates:
+				isEvaluated ||
+				files.some(({ code }) => EVALUATES.test(code)) ||
+				units.some(({ code }) => /\bFunction\(/.test(code))
+		});
 		phase = "runtime";
 		instantiate(compiled, {
 			print: (text) => printed.push(text),
@@ -255,7 +282,8 @@ const runOnce = async (test, file, isStrict) => {
 		if (negative !== null && !isRefused) {
 			// What does not link is refused as the program is compiled, too.
 			const isParse =
-				negative.phase === "parse" || negative.phase === "resolution";
+				!isEvaluated &&
+				(negative.phase === "parse" || negative.phase === "resolution");
 			if (isParse === (phase === "parse") && name === negative.type) return "";
 			// Webpack's parser throws its own class of syntax error.
 			if (isParse && phase === "parse" && negative.type === "SyntaxError") {
@@ -312,7 +340,9 @@ const testsIn = (from, into = []) => {
  * @returns {Promise<Map<string, string>>} each one's failure, `""` for none
  */
 const runAll = async (tests) => {
-	const library = await require("./index").loadLibrary();
+	const { loadLibrary } = require("./index");
+
+	const libraries = [await loadLibrary(false), await loadLibrary(true)];
 	/** @type {Map<string, string>} */
 	const results = new Map();
 	let next = 0;
@@ -327,7 +357,7 @@ const runAll = async (tests) => {
 					serialization: "advanced",
 					stdio: ["ignore", "ignore", "ignore", "ipc"]
 				});
-				child.send(library);
+				child.send(libraries);
 				const give = () => {
 					clearTimeout(timer);
 					if (next === tests.length) {
@@ -418,9 +448,11 @@ const main = async (args) => {
 };
 
 if (process.argv[2] === "--worker") {
-	process.on("message", (/** @type {string | Library} */ test) => {
+	process.on("message", (/** @type {string | Library[]} */ test) => {
 		if (typeof test !== "string") {
-			require("./index").useLibrary(test);
+			for (const [i, library] of test.entries()) {
+				require("./index").useLibrary(library, i === 1);
+			}
 			return;
 		}
 		runTest(test).then(

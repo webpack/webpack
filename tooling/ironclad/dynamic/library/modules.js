@@ -682,7 +682,11 @@ runtime.IMPORT((specifier, options, referrer, phase) => {
 		const text = `${specifier}`;
 		const type = typeOf(options);
 		const known = imports[referrer];
-		const place = known[type === "" ? text : `${type}\n${text}`];
+		// Code of an `eval` called otherwise than by that name knows no module.
+		const place =
+			known === undefined
+				? undefined
+				: known[type === "" ? text : `${type}\n${text}`];
 		enqueue(
 			load,
 			{ promise, specifier: text, phase },

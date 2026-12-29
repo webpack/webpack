@@ -41,11 +41,14 @@ const {
 	ACCESSOR_GETTER,
 	ACCESSOR_SETTER,
 	ACCESSOR_SIZE,
+	CROSSING,
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
+	HOME_REALM,
 	INLINE_SLOTS,
 	INTRINSICS,
+	IS_ABROAD,
 	IS_CALLABLE,
 	KIND_ACCESSOR,
 	KIND_OBJECT,
@@ -125,7 +128,12 @@ const LENGTH_READONLY = 64;
 const IS_CLASS = 128;
 // Its constructor makes `this` itself: a derived class's or a built-in's.
 const MAKES_THIS = 256;
-// `512` is what `bind` returned, `IS_BOUND` of `operators.js`.
+// What `bind` returned.
+const IS_BOUND = 512;
+// What a function of another realm than the first keeps past its first slots:
+// the place of its own code in the table, and its realm.
+const FUNCTION_INDEX = 88;
+const FUNCTION_REALM = 92;
 // `IS_SLOPPY`, 1024, is a function's written outside strict mode, for `library/`.
 
 // It is a typed array, whose elements `buffers.js` reads and writes.
@@ -442,11 +450,9 @@ function createFrom(newTarget, fallback, kind) {
 	const prototype =
 		isThird && isObject(own) ? own : get(newTarget, intrinsic(KEY_PROTOTYPE));
 	if (isObject(prototype)) return newObject(prototype, kind);
-	// `GetFunctionRealm`: there is one realm, but a revoked proxy has none.
-	let realm = newTarget;
-	while (classOf(realm) === CLASS_PROXY) realm = proxyTarget(realm);
-	if (!isObject(realm)) fail(FAIL_REVOKED, fromInt(1), undefinedValue());
-	return newObject(intrinsic(fallback), kind);
+	const realm = realmOf(newTarget);
+	if (realm === 0) fail(FAIL_REVOKED, fromInt(1), undefinedValue());
+	return newObject(load64(realm + fallback * 8), kind);
 }
 
 /**
@@ -556,9 +562,10 @@ function rootShape(prototype) {
  */
 function newObjectOf(shape, kind) {
 	const isView = kind >= CLASS_DATA_VIEW && kind <= CLASS_BIGUINT64_ARRAY;
+	const isAbroad = kind === CLASS_FUNCTION && load32(IS_ABROAD) !== 0;
 	const object = newCell(
 		KIND_OBJECT,
-		OBJECT_SIZE + INLINE_SLOTS * 8 + (isView ? VIEW_SIZE : 0)
+		OBJECT_SIZE + INLINE_SLOTS * 8 + (isView || isAbroad ? VIEW_SIZE : 0)
 	);
 	if (isView && kind !== CLASS_DATA_VIEW) addFlags(object, IS_VIEW);
 	store32(object + OBJECT_SHAPE, shape);
@@ -678,6 +685,12 @@ function newFunction(index, scope, name, length, flags) {
 	const object = newObjectOf(low32(functionShape(flags)), CLASS_FUNCTION);
 	addFlags(object, flags | IS_CALLABLE);
 	store32(object + OBJECT_DATA, index);
+	if (load32(IS_ABROAD) !== 0) {
+		// Called from anywhere, it runs in the realm it was made in.
+		store32(object + OBJECT_DATA, load32(CROSSING));
+		store32(object + FUNCTION_INDEX, index);
+		store32(object + FUNCTION_REALM, load32(INTRINSICS));
+	}
 	store32(object + OBJECT_DATA + 4, scope);
 	store64(object + OBJECT_EXTRA, undefinedValue());
 	const slots = object + OBJECT_SIZE;
@@ -695,16 +708,15 @@ function newFunction(index, scope, name, length, flags) {
 function materialize(value) {
 	const flags = flagsOf(low32(value));
 	const isGenerator = (flags & IS_GENERATOR) !== 0;
-	const prototype = isGenerator
-		? newObject(
-				intrinsic(
-					(flags & IS_ASYNC) === 0
-						? GENERATOR_PROTOTYPE
-						: ASYNC_GENERATOR_PROTOTYPE
-				),
-				CLASS_OBJECT
-			)
-		: newPlain();
+	const parent = !isGenerator
+		? OBJECT_PROTOTYPE
+		: (flags & IS_ASYNC) === 0
+			? GENERATOR_PROTOTYPE
+			: ASYNC_GENERATOR_PROTOTYPE;
+	const prototype = newObject(
+		load64(homeOf(low32(value)) + parent * 8),
+		CLASS_OBJECT
+	);
 	if (!isGenerator) {
 		addProperty(
 			low32(prototype),
@@ -1420,12 +1432,12 @@ function get(value, key) {
  */
 function getCached(value, key, cache) {
 	const tag = tagOf(value);
-	// A string's methods are looked up as if its shape were its tag.
+	// A string's methods are looked up as if its shape were its realm's.
 	const shape =
 		tag === TAG_OBJECT
 			? load32(low32(value) + OBJECT_SHAPE)
 			: tag === TAG_STRING
-				? TAG_STRING
+				? load32(INTRINSICS) + 1
 				: 0;
 	if (shape !== 0 && load32(cache) === shape) {
 		const holder = load32(cache + 8);
@@ -1490,7 +1502,7 @@ function getGlobal(key, cache) {
 		}
 		return foundValue();
 	}
-	if (load32(cache) === 1 && load32(cache + 12) === load32(EPOCH)) {
+	if (load32(cache) === object && load32(cache + 12) === load32(EPOCH)) {
 		return load64(load32(object + OBJECT_SLOTS) + load32(cache + 4));
 	}
 	if (getOwn(global, key)) {
@@ -1498,7 +1510,7 @@ function getGlobal(key, cache) {
 		const place = foundPlace();
 		if ((foundFlags() & ACCESSOR) === 0) {
 			addFlags(object, IS_PROTOTYPE);
-			store32(cache, 1);
+			store32(cache, object);
 			store32(cache + 4, place - load32(object + OBJECT_SLOTS));
 			store32(cache + 12, load32(EPOCH));
 			return held;
@@ -2665,6 +2677,65 @@ function setObjectFlags(value, flags) {
 }
 
 /**
+ * @param {i32} callee a function's cell
+ * @returns {i32} the place in the table of its own code
+ */
+function functionIndex(callee) {
+	const index = load32(callee + OBJECT_DATA);
+	return index === load32(CROSSING) ? load32(callee + FUNCTION_INDEX) : index;
+}
+
+/**
+ * @param {i64} value a function
+ * @returns {i32} the place in the table of its own code
+ */
+function functionPlace(value) {
+	return functionIndex(low32(value));
+}
+
+/**
+ * `GetFunctionRealm`.
+ * @param {i64} value a function, or a proxy of one
+ * @returns {i32} its realm's table of intrinsics, `0` for a revoked proxy
+ */
+function realmOf(value) {
+	let callee = value;
+	for (;;) {
+		if (!isObject(callee)) return 0;
+		const object = low32(callee);
+		if (classOf(callee) === CLASS_PROXY) {
+			callee = proxyTarget(callee);
+		} else if ((flagsOf(object) & IS_BOUND) !== 0) {
+			callee = extraOf(callee);
+		} else if (load32(object + OBJECT_DATA) === load32(CROSSING)) {
+			return load32(object + FUNCTION_REALM);
+		} else {
+			return load32(HOME_REALM);
+		}
+	}
+}
+
+/**
+ * @param {i32} callee a function's cell
+ * @returns {i32} the table of intrinsics of the realm its code runs in
+ */
+function homeOf(callee) {
+	return load32(callee + OBJECT_DATA) === load32(CROSSING)
+		? load32(callee + FUNCTION_REALM)
+		: load32(HOME_REALM);
+}
+
+/**
+ * Has the intrinsics be those of another realm.
+ * @param {i32} realm the realm's table
+ * @returns {void}
+ */
+function enterRealm(realm) {
+	store32(INTRINSICS, realm);
+	store32(IS_ABROAD, realm === load32(HOME_REALM) ? 0 : 1);
+}
+
+/**
  * Makes an object run a function's code when it is called.
  * @param {i64} target the object, whose own first internal slot goes
  * @param {i64} source the function
@@ -2673,6 +2744,8 @@ function setObjectFlags(value, flags) {
 function copyCode(target, source) {
 	const object = low32(target);
 	store64(object + OBJECT_DATA, load64(low32(source) + OBJECT_DATA));
+	// A proxy runs in the realm that calls it.
+	store32(object + OBJECT_DATA, functionIndex(low32(source)));
 	addFlags(object, IS_CALLABLE);
 }
 
@@ -2777,6 +2850,7 @@ module.exports = {
 	defineData,
 	deleteProperty,
 	elementPlace,
+	enterRealm,
 	entryAt,
 	extraOf,
 	fail,
@@ -2786,6 +2860,8 @@ module.exports = {
 	foundFlags,
 	foundPlace,
 	foundValue,
+	functionIndex,
+	functionPlace,
 	get,
 	getCached,
 	getFrom,
@@ -2797,6 +2873,7 @@ module.exports = {
 	getterOf,
 	has,
 	hasPrivate,
+	homeOf,
 	intrinsic,
 	invoke,
 	isArray,
@@ -2825,6 +2902,7 @@ module.exports = {
 	proxyHandler,
 	proxyTarget,
 	push,
+	realmOf,
 	remove,
 	removeOwn,
 	reserveElements,

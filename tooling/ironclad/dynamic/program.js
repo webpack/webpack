@@ -114,4 +114,4 @@ const programUnits = (file, isDynamic = true) => {
 	return units;
 };
 
-module.exports = { programUnits };
+module.exports = { programUnits, requestsOf };

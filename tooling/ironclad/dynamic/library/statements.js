@@ -16,6 +16,8 @@ const { ReferenceError, SyntaxError, TypeError } = require("./errors");
 const PLAIN = 7;
 const WRITABLE_ENUMERABLE = 3;
 const ENUMERABLE = 2;
+const CONFIGURABLE = 4;
+const IS_ACCESSOR = 8;
 const CLASS_ARGUMENTS = 9;
 
 const lexicals = runtime.newObject(null, 0);
@@ -24,34 +26,59 @@ runtime.GLOBAL_LEXICALS(lexicals);
 const constants = runtime.newObject(null, 0);
 
 /**
- * @param {string} name a name a script declares
- * @param {number} kind `0` a `var`, `1` a function, `2` a `let` or class, `3` a `const`
+ * Refuses a global name that clashes with one there.
+ * @param {string} name a name a script or evaluated code declares
+ * @param {number} kind `0` a `var`, `1` a function, `2` a `let` or class, `3` a `const`; `8` more for one that evaluated code declares
  * @returns {void}
  */
-runtime.DECLARE_GLOBAL((name, kind) => {
+const checkGlobal = (name, kind) => {
 	const global = runtime.GLOBAL_OBJECT();
 	const key = runtime.toKey(name);
-	if (runtime.getOwn(lexicals, key)) {
+	const isLexical = kind === 2 || kind === 3;
+	const isKnown = runtime.getOwn(global, key);
+	const flags = isKnown ? runtime.foundFlags() : 0;
+	if (
+		runtime.getOwn(lexicals, key) ||
+		(isLexical && isKnown && (flags & CONFIGURABLE) === 0)
+	) {
 		throw new SyntaxError(`Identifier '${name}' has already been declared`);
 	}
-	if (kind >= 2) {
-		if (runtime.getOwn(global, key) && (runtime.foundFlags() & 4) === 0) {
-			throw new SyntaxError(`Identifier '${name}' has already been declared`);
-		}
+	if (isLexical) return;
+	const isFunction = (kind & 1) !== 0;
+	if (
+		isKnown
+			? isFunction &&
+				(flags & CONFIGURABLE) === 0 &&
+				((flags & IS_ACCESSOR) !== 0 ||
+					(flags & WRITABLE_ENUMERABLE) !== WRITABLE_ENUMERABLE)
+			: !runtime.isExtensible(global)
+	) {
+		throw new TypeError(`Cannot declare global '${name}'`);
+	}
+};
+runtime.CHECK_GLOBAL(checkGlobal);
+
+runtime.DECLARE_GLOBAL((name, kind) => {
+	checkGlobal(name, kind);
+	const global = runtime.GLOBAL_OBJECT();
+	const key = runtime.toKey(name);
+	if (kind === 2 || kind === 3) {
 		runtime.defineData(lexicals, key, runtime.hole(), PLAIN);
 		if (kind === 3) runtime.defineData(constants, key, true, PLAIN);
 		return;
 	}
-	if (runtime.getOwn(global, key)) {
-		if (kind === 1 && (runtime.foundFlags() & 4) !== 0) {
-			runtime.defineData(global, key, undefined, WRITABLE_ENUMERABLE);
-		}
-		return;
+	const isKnown = runtime.getOwn(global, key);
+	if (
+		!isKnown ||
+		((kind & 1) !== 0 && (runtime.foundFlags() & CONFIGURABLE) !== 0)
+	) {
+		runtime.defineData(
+			global,
+			key,
+			undefined,
+			kind >= 8 ? PLAIN : WRITABLE_ENUMERABLE
+		);
 	}
-	if (!runtime.isExtensible(global)) {
-		throw new TypeError(`Cannot declare global '${name}'`);
-	}
-	runtime.defineData(global, key, undefined, WRITABLE_ENUMERABLE);
 });
 
 runtime.SET_GLOBAL((name, value, isStrict, isInitial) => {

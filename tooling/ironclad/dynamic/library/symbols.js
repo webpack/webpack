@@ -58,8 +58,14 @@ for (const [name, symbol] of [
 }
 
 // The symbols of `Symbol.for`, by their keys.
-const registry = runtime.newObject(null, 0);
-const keys = runtime.newObject(null, 0);
+if (runtime.SYMBOL_REGISTRY() === undefined) {
+	runtime.SYMBOL_REGISTRY([
+		runtime.newObject(null, 0),
+		runtime.newObject(null, 0)
+	]);
+}
+const registry = runtime.SYMBOL_REGISTRY()[0];
+const keys = runtime.SYMBOL_REGISTRY()[1];
 
 defineMethods(SymbolClass, {
 	for(key) {

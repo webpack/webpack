@@ -77,6 +77,8 @@ const INTRINSICS = {
 	SYMBOL_SPLIT: 108,
 	SYMBOL_DISPOSE: 109,
 	SYMBOL_ASYNC_DISPOSE: 110,
+	// Those of `Symbol.for` by their names, and their names, which all realms share too.
+	SYMBOL_REGISTRY: 111,
 	ARRAY_VALUES: 112,
 	ARRAY_ITERATOR_PROTOTYPE: 113,
 	ARRAY_ITERATOR_NEXT: 114,
@@ -97,7 +99,6 @@ const INTRINSICS = {
 	DISPOSE: 134,
 	DECLARE_GLOBAL: 135,
 	SET_GLOBAL: 136,
-	EVAL: 137,
 	REGISTER: 138,
 	REQUIRE: 139,
 	PROGRAM_EXPORTS: 140,
@@ -181,7 +182,17 @@ const INTRINSICS = {
 	STRICT_REGISTER: 283,
 	STRICT_IMPORT: 284,
 	STRICT_IMPORTS: 285,
-	STRICT_CROSSED: 286
+	STRICT_CROSSED: 286,
+	// What compiled code and hosts call of `library/evaluate.js`.
+	DIRECT_EVAL: 300,
+	EVALUATE_SCRIPT: 301,
+	CHECK_GLOBAL: 302,
+	// The realm that compiles source text, and what it is asked there.
+	EVALUATOR_REALM: 303,
+	COMPILE_SOURCE: 304,
+	KEEP_SOURCES: 305,
+	FUNCTION_PROTOTYPES: 306,
+	ERROR_PROTOTYPES: 310
 };
 
 module.exports = { INTRINSICS };
