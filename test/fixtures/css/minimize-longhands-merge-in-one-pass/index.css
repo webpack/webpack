@@ -1,0 +1,54 @@
+.fold-after-a-later-fold {
+	margin: -442px;
+	margin-right: 87dvh;
+	margin-top: -496px;
+}
+.fold-past-an-important-one {
+	margin: 34rem;
+	margin-right: 7px !important;
+	margin-left: 29dvh;
+	margin-top: 65rem;
+	margin-bottom: 4rem;
+}
+.box-around-a-repeated-rule {
+	margin-top: 1px;
+	&:hover { top: 0 }
+	margin-right: 2px;
+	margin-bottom: 3px;
+	margin-left: 4px;
+	&:hover { top: 0 }
+}
+.box-around-an-empty-rule {
+	margin-top: 1px;
+	&:hover {}
+	margin-right: 2px;
+	margin-bottom: 3px;
+	margin-left: 4px;
+}
+.placement-around-a-repeated-rule {
+	grid-row: 1;
+	&:hover { top: 0 }
+	grid-column: 2;
+	&:hover { top: 0 }
+}
+.a-rule-that-stays-still-parts-them {
+	margin-top: 1px;
+	&:hover { margin-top: 9px }
+	margin-right: 2px;
+	margin-bottom: 3px;
+	margin-left: 4px;
+}
+.a-positional-rule-still-parts-them {
+	margin-top: 1px;
+	@layer one { top: 0 }
+	margin-right: 2px;
+	margin-bottom: 3px;
+	margin-left: 4px;
+	@layer one { top: 0 }
+}
+.pair-around-a-repeat {
+	overflow-y: auto;
+	overflow-y: auto;
+	margin-bottom: 1px;
+	overflow-x: hidden;
+}
