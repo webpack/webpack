@@ -4,8 +4,8 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 
 /** @import { Configuration, Module } from "webpack" */
 
-/** @type {Configuration} */
-module.exports = {
+/** @type {Configuration[]} */
+module.exports = ["tap", "interceptor"].map((kind) => ({
 	mode: "development",
 	cache: { type: "memory" },
 	plugins: [
@@ -37,8 +37,12 @@ module.exports = {
 					}
 				};
 				compilation.hooks.succeedModule.tap("StillValidTap", printStep);
-				compilation.hooks.stillValidModule.tap("StillValidTap", printStep);
+				if (kind === "tap") {
+					compilation.hooks.stillValidModule.tap("StillValidTap", printStep);
+				} else {
+					compilation.hooks.stillValidModule.intercept({ call: printStep });
+				}
 			});
 		}
 	]
-};
+}));

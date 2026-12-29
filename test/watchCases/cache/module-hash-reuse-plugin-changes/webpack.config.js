@@ -23,20 +23,23 @@ module.exports = {
 			compiler.hooks.compilation.tap("PluginChanges", (compilation) => {
 				// the overrides read the watch step, which no module input holds
 				compilation.hooks.succeedModule.tap("PluginChanges", (module) => {
-					const resource = resourceOf(module);
-					if (/[\\/]hashed\.js$/.test(resource)) {
+					if (!/dependency-hashed\.js$/.test(resourceOf(module))) return;
+					const [dependency] = module.dependencies;
+					const { updateHash } = dependency;
+					dependency.updateHash = (hash, context) => {
+						hash.update(String(currentWatchStep.step));
+						updateHash.call(dependency, hash, context);
+					};
+				});
+				// replaced once step 1 found the kept module's hash reusable
+				compilation.hooks.shouldRecord.tap("PluginChanges", () => {
+					if (currentWatchStep.step !== "2") return;
+					for (const module of compilation.modules) {
+						if (!/[\\/]hashed\.js$/.test(resourceOf(module))) continue;
 						const { updateHash } = module;
 						module.updateHash = (hash, context) => {
 							hash.update(String(currentWatchStep.step));
 							updateHash.call(module, hash, context);
-						};
-					}
-					if (/dependency-hashed\.js$/.test(resource)) {
-						const [dependency] = module.dependencies;
-						const { updateHash } = dependency;
-						dependency.updateHash = (hash, context) => {
-							hash.update(String(currentWatchStep.step));
-							updateHash.call(dependency, hash, context);
 						};
 					}
 				});
@@ -49,7 +52,9 @@ module.exports = {
 						const hash = /** @type {string} */ (
 							compilation.chunkGraph.getModuleHash(module, "main")
 						);
-						if (previousHashes.get(name[1]) === hash) {
+						const changes =
+							name[1] === "hashed" ? currentWatchStep.step === "2" : true;
+						if (changes && previousHashes.get(name[1]) === hash) {
 							compilation.errors.push(
 								new webpack.WebpackError(
 									`${name[1]}.js kept its hash at step ${currentWatchStep.step}`
