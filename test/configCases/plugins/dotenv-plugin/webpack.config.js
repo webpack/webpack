@@ -47,6 +47,19 @@ module.exports = [
 		entry: "./mode-specific.js",
 		dotenv: true
 	},
+	{
+		name: "default-mode",
+		entry: "./mode-specific.js",
+		dotenv: true,
+		plugins: [
+			{
+				apply(compiler) {
+					compiler.options.mode = undefined;
+				}
+			}
+		],
+		ignoreWarnings: [/The 'mode' option has not been set/]
+	},
 	// Test 6: Disabled dir - dir: false disables .env file loading
 	{
 		name: "disabled-dir",
