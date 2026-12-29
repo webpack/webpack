@@ -4,18 +4,19 @@ const { EventEmitter } = require("events");
 const { effects, isInteractive, setup } = require("../../setup/setup");
 
 /**
- * @param {number} exitCode code the process exits with
+ * @param {number | null} exitCode code the process exits with
  * @param {string=} stdout what it writes, for the version check
+ * @param {NodeJS.Signals | null=} signal the signal that terminated the process
  * @returns {EventEmitter} a stand-in for the child process
  */
-const child = (exitCode, stdout) => {
+const child = (exitCode, stdout, signal = null) => {
 	const cp = /** @type {EventEmitter & { stdout: EventEmitter }} */ (
 		new EventEmitter()
 	);
 	cp.stdout = new EventEmitter();
 	process.nextTick(() => {
 		if (stdout !== undefined) cp.stdout.emit("data", Buffer.from(stdout));
-		cp.emit("exit", exitCode);
+		cp.emit("exit", exitCode, signal);
 	});
 	return cp;
 };
@@ -155,6 +156,43 @@ describe("Setup paths", () => {
 			["yarn", "install", "--frozen-lockfile"]
 		]);
 		expect(symlinkSync).toHaveBeenCalledTimes(1);
+	});
+
+	it("should fail setup when the install is terminated by SIGTERM", async () => {
+		process.env.WEBPACK_SETUP = "automated";
+		link(false);
+		/** @type {jest.Mock} */ (effects.spawn).mockImplementation(
+			(command, args) =>
+				args[0] === "-v"
+					? child(0, "1.22.22")
+					: child(null, undefined, "SIGTERM")
+		);
+		const reportError = jest
+			.spyOn(console, "error")
+			.mockImplementation(() => {});
+		try {
+			expect(await setup()).toBe(1);
+			expect(symlinkSync).not.toHaveBeenCalled();
+			expect(reportError).toHaveBeenCalledWith(
+				expect.objectContaining({
+					message: expect.stringMatching(/Install dependencies.*SIGTERM/)
+				})
+			);
+		} finally {
+			reportError.mockRestore();
+		}
+	});
+
+	it("should reject a version check that prints a version before SIGTERM", async () => {
+		process.env.WEBPACK_SETUP = "automated";
+		link(false);
+		/** @type {jest.Mock} */ (effects.spawn).mockImplementation(
+			(command, args) =>
+				args[0] === "-v" ? child(null, "1.22.22", "SIGTERM") : child(0)
+		);
+		expect(await setup()).toBe(1);
+		expect(ran()).toEqual([["yarn", "-v"]]);
+		expect(symlinkSync).not.toHaveBeenCalled();
 	});
 
 	it("should not install a global yarn when automated", async () => {
