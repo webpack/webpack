@@ -36006,6 +36006,15 @@ declare class RuntimeEntryPlugin {
 	static isRuntimeEntryDependency(dependency: Dependency): boolean;
 
 	/**
+	 * Orders an entry's dependencies as its startup runs them: what this plugin
+	 * added goes before the global entry's, the entry's own after.
+	 */
+	static getOrderedDependencies(
+		globalDependencies: Dependency[],
+		dependencies: Dependency[]
+	): Dependency[];
+
+	/**
 	 * The modules a compilation's entry points get, for a page with no script
 	 * of its own to run.
 	 */
