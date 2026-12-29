@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { readSource, redirectOf } = require("./externals");
 const {
 	DROP_METHOD,
 	implementedClass,
@@ -500,6 +501,9 @@ const substituteTemplates = (written, templates, given) =>
 		}
 	);
 
+// The most types reading one leads to; those of the parsers lead to some 6,000.
+const TYPES_READ_LIMIT = 20000;
+
 // Whether each typedef is derived from in the file declaring it, by file and name.
 /** @type {Map<string, Map<string, boolean>>} */
 const DERIVED = new Map();
@@ -520,7 +524,7 @@ const derivesIn = (name, filename) => {
 	/** @type {string} */
 	let text;
 	try {
-		text = fs.readFileSync(filename, "utf8");
+		text = readSource(filename);
 	} catch (_err) {
 		text = "";
 	}
@@ -1121,10 +1125,8 @@ const importOf = (site, declarator, filename) => {
 		}
 		names.push([site.name(key), site.name(local)]);
 	}
-	return {
-		filename: fs.existsSync(`${base}.js`) ? `${base}.js` : base,
-		names
-	};
+	const required = fs.existsSync(`${base}.js`) ? `${base}.js` : base;
+	return { filename: redirectOf(filename, required) || required, names };
 };
 
 // The error classes every program may name, as Rust's prelude gives its types.
@@ -1210,15 +1212,14 @@ const readFiles = new Map();
  * @returns {ModuleFacts | null} what it declares and exports, `null` when it cannot be read
  */
 const moduleFactsOf = (filename) => {
+	// Data declares no function and no type.
+	if (filename.endsWith(".json")) return null;
 	const inCycle = reading.get(filename);
 	if (inCycle !== undefined) return inCycle;
 	/** @type {string} */
 	let code;
 	try {
-		code = withLinkedSteps(
-			withImplBlocks(fs.readFileSync(filename, "utf8")),
-			filename
-		);
+		code = withLinkedSteps(withImplBlocks(readSource(filename)), filename);
 	} catch (_err) {
 		return null;
 	}
@@ -2112,11 +2113,36 @@ const checkNumbers = (code, filename, facts) => {
 		return name;
 	};
 
+	// How many types the one being read has led to so far, and what each that led
+	// to too many was read as.
+	let typesRead = 0;
+	/** @type {Map<string, string | null>} */
+	const cutShort = new Map();
+
 	/**
 	 * @param {string | null} written a JSDoc type
 	 * @returns {string | null} the type the checker reads it as, a class of this file included
 	 */
 	const typeIn = (written) => {
+		if (written === null || resolving.size > 0) return readType(written);
+		const known = cutShort.get(written);
+		if (known !== undefined) {
+			formName = null;
+			return known;
+		}
+		typesRead = 0;
+		const type = readType(written);
+		if (typesRead > TYPES_READ_LIMIT) cutShort.set(written, type);
+		return type;
+	};
+
+	/**
+	 * @param {string | null} written a JSDoc type
+	 * @returns {string | null} what `typeIn` gives for it
+	 */
+	const readType = (written) => {
+		// Records that name each other in many ways would be read along every path.
+		if (++typesRead > TYPES_READ_LIMIT) return null;
 		// A form's name applies to the type read first, not what that reads.
 		const form = formName;
 		formName = null;
@@ -2149,7 +2175,7 @@ const checkNumbers = (code, filename, facts) => {
 				!classes.has(className) &&
 				compiledAs.filename !== filename &&
 				new RegExp(`^class ${className.replace(/\$/g, "\\$")}\\b`, "m").test(
-					fs.readFileSync(compiledAs.filename, "utf8")
+					readSource(compiledAs.filename)
 				)
 			) {
 				classes.set(className, new Map());
@@ -4343,8 +4369,7 @@ const checkNumbers = (code, filename, facts) => {
 					}
 				}
 			}
-			for (let i = 0; i < site.childCount(node); i++) {
-				const child = site.child(i, node);
+			for (const child of site.children(node)) {
 				if (child !== 0) findTestedAbsent(child);
 			}
 		};

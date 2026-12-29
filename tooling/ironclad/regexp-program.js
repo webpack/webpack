@@ -649,9 +649,7 @@ const foldConstants = (code, filename) => {
 						names.add(site.name(node));
 					}
 					// A path's children leave out the empty slots: none is `0`.
-					for (let k = 0; k < site.childCount(node); k++) {
-						collect(site.child(k, node), names);
-					}
+					for (const child of site.children(node)) collect(child, names);
 				};
 				const count = site.fieldCount(Field.body, site.node);
 				for (let i = 0; i < count; i++) {

@@ -16,6 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { isExternal, readSource, withRedirects } = require("./externals");
 const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
@@ -89,6 +90,23 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {string[]=} stubs functions, `name` or `Class.method`, that may stay refused although reached: each traps when called
  * @property {boolean=} sourceMap whether to map the module's code back to each statement's line, for a profiler
  * @property {boolean=} keepNames whether the module names its functions, for a profile or to link more code to it
+ * @property {Map<string, string>=} redirects by `redirectKey` of `externals.js`, the file declaring what a strict file takes of a dynamic one
+ * @property {Trial=} trial set to only find what is refused, and build no module
+ */
+
+/**
+ * What refuses, of the files a report is about.
+ * @typedef {object} Trial
+ * @property {Set<string>} files their absolute paths; of any other, only the top-level code is lowered
+ * @property {Map<string, FileTrial>} found what was refused in each
+ */
+
+/**
+ * @typedef {object} FileTrial
+ * @property {Problem[]} problems where it breaks a rule of the subset
+ * @property {{ start: number, text: string }[]} refused what the compiler refused, with its place as text too
+ * @property {Map<string, string>} classes each class it left out, and why
+ * @property {number[]} lowered where each function it tried to lower starts
  */
 
 /**
@@ -265,6 +283,9 @@ const NUMERALS_PREFIX = "ironclad.numerals.";
 
 // A `throw` outside a comment's own line.
 const THROWS = /^(?!\s*(?:\*|\/[/*])).*\bthrow\b/m;
+
+// The module the functions of a dynamic file a strict one requires are imported from.
+const EXTERNAL_MODULE = "ironclad.external";
 
 // What the dynamic mode's runtime calls of the module it is linked into.
 const DYNAMIC_PREFIX = "ironclad.dynamic.";
@@ -1464,9 +1485,10 @@ const withCompiledBodies = (written) => {
 /**
  * @param {string} code the entry file's source
  * @param {string} filename its absolute path
+ * @param {boolean} isTrial whether a file that is no JavaScript is passed over
  * @returns {ProgramFile[]} every file it requires, at any depth, each after what it requires, as Node.js runs them; the entry last
  */
-const programFiles = (code, filename) => {
+const programFiles = (code, filename, isTrial) => {
 	/** @type {ProgramFile[]} */
 	const files = [];
 	const seen = new Set([filename]);
@@ -1506,11 +1528,9 @@ const programFiles = (code, filename) => {
 	 */
 	const add = (required) => {
 		seen.add(required);
+		if (isTrial && !required.endsWith(".js")) return;
 		const text = withCompiledBodies(
-			withLinkedSteps(
-				withImplBlocks(fs.readFileSync(required, "utf8")),
-				required
-			)
+			withLinkedSteps(withImplBlocks(readSource(required)), required)
 		);
 		visit(text, required);
 		files.push({
@@ -1544,19 +1564,14 @@ const programFiles = (code, filename) => {
 };
 
 /**
+ * @param {Binaryen} binaryen Binaryen
  * @param {string} code the source
  * @param {string} file its name, for messages
- * @param {string=} filename its absolute path, to follow `@import` from
- * @param {CompileOptions=} options how to build it
- * @returns {Promise<CompiledModule>} the WebAssembly module and its exports
+ * @param {string} filename its absolute path, to follow `@import` from
+ * @param {CompileOptions} options how to build it
+ * @returns {CompiledModule} the WebAssembly module and its exports
  */
-const compile = async (
-	code,
-	file,
-	filename = path.resolve(file),
-	options = {}
-) => {
-	const { default: binaryen } = await import("binaryen");
+const buildModule = (binaryen, code, file, filename, options) => {
 	const module = new binaryen.Module();
 	module.setFeatures(
 		binaryen.Features.MVP |
@@ -1659,7 +1674,13 @@ const compile = async (
 		/** @type {Map<string, number>} */
 		const namedCalls = new Map();
 		const { addFunction, addFunctionExport, call: callFunction } = module;
+		// Each function of a dynamic file, and each this module exports.
+		/** @type {string[]} */
+		const externalNames = [];
+		/** @type {string[]} */
+		const exportedNames = [];
 		module.addFunctionExport = (name, exported) => {
+			exportedNames.push(name);
 			// The host takes a reference of its own.
 			textLenders.delete(name);
 			return addFunctionExport(name, exported);
@@ -1915,9 +1936,8 @@ const compile = async (
 					}
 				}
 			}
-			const count = site.childCount(node);
-			for (let i = 0; i < count; i++) {
-				const child = site.child(i, node);
+			// All at once: `child` makes the whole list each time.
+			for (const child of site.children(node)) {
 				if (child === 0) continue;
 				// A template's text, and what `String(flag)` gives for a part.
 				if (site.type(child) === NodeType.TemplateElement) {
@@ -2363,6 +2383,28 @@ const compile = async (
 		const fileGlobals = new Map();
 
 		/**
+		 * Declares a function of a dynamic file, which whoever links the two gives.
+		 * @param {string} name its name in the module
+		 * @param {Signature} signature the types the strict file gives it
+		 * @returns {void}
+		 */
+		const addExternal = (name, { parameters, returns }) => {
+			// `boundary.js` made the file declaring it, and checked its types.
+			module.addFunctionImport(
+				name,
+				EXTERNAL_MODULE,
+				name,
+				binaryen.createType(
+					parameters.map((type) =>
+						wasmType(/** @type {string} */ (type), binaryen)
+					)
+				),
+				wasmType(/** @type {string} */ (returns), binaryen)
+			);
+			externalNames.push(name);
+		};
+
+		/**
 		 * Lowers one file's functions into the module, its names behind a prefix.
 		 * @param {string} code the source
 		 * @param {string} file its name, for messages
@@ -2381,6 +2423,18 @@ const compile = async (
 			 */
 			const sourceOf = (start, end) => code.slice(start, end);
 			const { problems, facts } = checked(code, filename, runtime);
+			const { trial } = options;
+			// What is found of a file a report is about.
+			/** @type {FileTrial | undefined} */
+			const tried =
+				trial !== undefined && trial.files.has(filename)
+					? { problems, refused: [], classes: new Map(), lowered: [] }
+					: undefined;
+			if (tried !== undefined) {
+				/** @type {Trial} */ (trial).found.set(filename, tried);
+			}
+			const leftOutBefore = leftOutClasses.size;
+			const isTried = trial === undefined || tried !== undefined;
 			for (const typeName of facts.hosts.keys()) hostTypes.add(typeName);
 			/** @type {number[]} */
 			const lineStarts = [0];
@@ -3467,17 +3521,20 @@ const compile = async (
 						type === undefined || type === null
 							? null
 							: foldConstant(site, value, type);
-					if (type === undefined || type === null || number === null) {
+					const key = site.field(0, Field.key, property);
+					if (
+						type === undefined ||
+						type === null ||
+						number === null ||
+						site.flag(Flag.computed, property) ||
+						site.type(key) !== NodeType.Identifier
+					) {
 						throw new Refusal(
 							"an object at module level needs constant members, as an enum",
 							site.start(property)
 						);
 					}
-					addConstant(
-						`${name}.${site.name(site.field(0, Field.key, property))}`,
-						type,
-						number
-					);
+					addConstant(`${name}.${site.name(key)}`, type, number);
 				}
 			};
 
@@ -4041,7 +4098,9 @@ const compile = async (
 								site.type(id) === NodeType.Identifier &&
 								init !== 0 &&
 								site.type(init) === NodeType.Identifier &&
-								globals.has(site.name(init))
+								globals.has(site.name(init)) &&
+								// A string is counted, not lent: what it names may be written.
+								!isText(/** @type {string} */ (globals.get(site.name(init))))
 							) {
 								aliases.add(site.name(id));
 							} else if (
@@ -11472,8 +11531,8 @@ const compile = async (
 								return assigned;
 							default: {
 								let after = assigned;
-								for (let i = 0; i < site.childCount(node); i++) {
-									after = expression(site.child(i, node), after);
+								for (const child of site.children(node)) {
+									after = expression(child, after);
 								}
 								return after;
 							}
@@ -15783,8 +15842,7 @@ const compile = async (
 					if (site.type(node) === NodeType.Identifier) {
 						names.add(site.name(node));
 					}
-					const count = site.childCount(node);
-					for (let i = 0; i < count; i++) namesIn(site.child(i, node), names);
+					for (const child of site.children(node)) namesIn(child, names);
 				};
 
 				/**
@@ -19135,13 +19193,13 @@ const compile = async (
 									(node) => start < site.start(node) || start >= site.end(node)
 								)
 						);
-						if (outside.length > 0) {
+						if (outside.length > 0 && tried === undefined) {
 							throw new Error(outside.map(({ text }) => text).join("\n"));
 						}
 						// A function of `@overload`s is compiled as its copies, each with its own types.
 						/** @type {[string, number, string][]} */
 						const lowered = [];
-						for (const [name, fn] of functions) {
+						for (const [name, fn] of isTried ? functions : []) {
 							const copies = facts.specializations.get(name);
 							if (copies === undefined) {
 								lowered.push([name, fn, name]);
@@ -19150,6 +19208,14 @@ const compile = async (
 							}
 						}
 						for (const [name, fn, written] of lowered) {
+							if (isExternal(filename)) {
+								addExternal(
+									prefix + name,
+									/** @type {Signature} */ (facts.signatures.get(name))
+								);
+								continue;
+							}
+							if (tried !== undefined) tried.lowered.push(site.start(fn));
 							const thisType = thisTypes.get(written) || boundThis(written);
 							const found = located.filter(({ start }) =>
 								within(written, fn, start)
@@ -19167,8 +19233,16 @@ const compile = async (
 									if (refused.length === before) continue;
 									module.removeFunction(ownName(name, thisType));
 								} catch (err) {
-									if (!(err instanceof Refusal)) throw err;
-									stopped.push(err);
+									if (err instanceof Refusal) {
+										stopped.push(err);
+									} else if (tried === undefined) {
+										throw err;
+									} else {
+										// A report goes on past what the compiler itself fails on.
+										stopped.push(
+											new Refusal("the compiler fails on it", site.start(fn))
+										);
+									}
 								} finally {
 									facts.types = shared;
 								}
@@ -19370,8 +19444,21 @@ const compile = async (
 					}
 				})
 				.process(code, { sourceType: "script" });
+			if (tried !== undefined) {
+				tried.refused.push(
+					...refused.map(({ start, message }) => {
+						const { line, column } = locations.get(start);
+						return { start, text: `${file}:${line}:${column + 1}: ${message}` };
+					}),
+					...stubbed,
+					...[...unsigned.values()].flat()
+				);
+				for (const [name, why] of [...leftOutClasses].slice(leftOutBefore)) {
+					tried.classes.set(name, why);
+				}
+			}
 			// With what the file refuses outright, every function it stopped, in source order.
-			if (refused.length > 0 || stopsFile) {
+			if (trial === undefined && (refused.length > 0 || stopsFile)) {
 				throw new Error(
 					[
 						...refused.map(({ start, message }) => {
@@ -19401,7 +19488,7 @@ const compile = async (
 			return exports;
 		};
 
-		const files = programFiles(code, filename);
+		const files = programFiles(code, filename, options.trial !== undefined);
 		programThrows = files.some((file) => THROWS.test(file.code));
 		programMutating = mutatingMethods(
 			files.map((file) => ({ code: file.code }))
@@ -19452,12 +19539,30 @@ const compile = async (
 			} catch (err) {
 				// A file only a function requires, whose top-level code refuses, is left
 				// out: a function requiring it refuses, which matters where it is reached.
-				if (!program.lazy || !(err instanceof Error)) throw err;
+				if (
+					(!program.lazy && options.trial === undefined) ||
+					!(err instanceof Error)
+				) {
+					throw err;
+				}
 				starts.length = started;
 				leftOutFiles.set(program.filename, err.message.split("\n", 1)[0]);
 				continue;
 			}
 			if (program.prefix === "") exports = lowered;
+		}
+		if (options.trial !== undefined) {
+			return {
+				binary: new Uint8Array(),
+				exports,
+				functions: [],
+				defaults,
+				unexported,
+				imports: hostImports,
+				hostTypes: [],
+				classes: sharedClasses,
+				trapped: []
+			};
 		}
 		// An export's types are known: the checker refuses one that is not.
 		for (const signature of Object.values(exports)) {
@@ -19650,6 +19755,8 @@ const compile = async (
 			const runs = effects.get(through) || [];
 			effects.set(through, [...runs, name]);
 		}
+		// A dynamic function may call any export, so run what it runs.
+		for (const name of externalNames) effects.set(name, exportedNames);
 		addLoanFlags(module, binaryen, textLoans, textLenders, effects);
 		for (const name of textReturners) {
 			module.addGlobal(
@@ -19766,6 +19873,25 @@ const compile = async (
 	} finally {
 		module.dispose();
 	}
+};
+
+/**
+ * @param {string} code the source
+ * @param {string} file its name, for messages
+ * @param {string=} filename its absolute path, to follow `@import` from
+ * @param {CompileOptions=} options how to build it
+ * @returns {Promise<CompiledModule>} the WebAssembly module and its exports
+ */
+const compile = async (
+	code,
+	file,
+	filename = path.resolve(file),
+	options = {}
+) => {
+	const { default: binaryen } = await import("binaryen");
+	return withRedirects(options.redirects || new Map(), () =>
+		buildModule(binaryen, code, file, filename, options)
+	);
 };
 
 // Two runs of bytes this close are one segment: a segment's own header costs as much.
@@ -19930,12 +20056,12 @@ const main = async (args) => {
 	const file = path.resolve(input);
 	const code = fs.readFileSync(file, "utf8");
 
-	const { asksDynamic, programUnits } = require("./dynamic/program");
+	const { programUnits } = require("./dynamic/program");
 
-	const { binary } =
-		flag !== -1 || asksDynamic(code)
-			? await require("./dynamic").compileDynamic(programUnits(file))
-			: await compile(code, input, file);
+	const units = programUnits(file, flag !== -1);
+	const { binary } = units.some(({ isStrict }) => isStrict === false)
+		? await require("./dynamic").compileDynamic(units)
+		: await compile(code, input, file);
 	fs.writeFileSync(path.resolve(args[outputIndex + 1]), binary);
 };
 

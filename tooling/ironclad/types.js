@@ -13,6 +13,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { readSource } = require("./externals");
 const { compiledAsOf, withoutOwnership } = require("./markers");
 
 /**
@@ -130,7 +131,7 @@ const fileTypes = (filename) => {
 	/** @type {string} */
 	let text;
 	try {
-		text = fs.readFileSync(filename, "utf8");
+		text = readSource(filename);
 	} catch (_err) {
 		cache.set(filename, null);
 		return null;
@@ -437,7 +438,7 @@ const isIntegerConstant = (name, filename) => {
 	if (known !== undefined) return known;
 	// A cycle of files finds it in neither.
 	integerConstants.set(key, false);
-	const code = fs.readFileSync(filename, "utf8");
+	const code = readSource(filename);
 	const word = name.replace(/\$/g, "\\$&");
 	let found = new RegExp(`^const ${word} = -?\\d{1,9};`, "m").test(code);
 	// Named there by the file it is required from, or one whose types it imports.

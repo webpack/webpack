@@ -101,6 +101,66 @@ such as `gcd(12, 18): JavaScript 6, compiled 0`.
 [`SUBSET.md`](./SUBSET.md) lists the subset's rules; `checkSubset` in
 `typecheck.js` reports each place a file breaks one, by its id.
 
+## Mixing strict and dynamic files
+
+A program may be strict files, compiled as above, and dynamic ones, plain
+JavaScript compiled by `dynamic/` with a collector of its own, that `require`
+each other. A file says which it is before its first statement:
+
+| the file opens with        | `compile.js file` | `compile.js --dynamic file` |
+| -------------------------- | ----------------- | --------------------------- |
+| `/** @ironclad strict */`  | strict            | strict                      |
+| `/** @ironclad dynamic */` | dynamic           | dynamic                     |
+| neither                    | strict            | dynamic                     |
+
+A file that would pass `checkSubset` is still dynamic under `--dynamic` until
+it says otherwise: strict code stops the program where JavaScript reads
+`undefined`, past an array's end, so the switch is one to ask for.
+
+**A dynamic file calls a strict one** as any other. Each argument is checked
+against the parameter's type, and one that does not fit throws, such as
+``TypeError: gcd takes an i32 as `a`, not 1.5``. A check costs one comparison: an
+integer's is that the converted number equals the given one, which no other
+value passes. What a strict function throws is caught as an `Error` of its
+class, with its name and message.
+
+**A strict file calls a dynamic one** by the types it gives its functions:
+
+```js
+const { format } =
+	/** @type {{ format: (count: i32, unit?: string) => string }} */ (
+		require("./format")
+	);
+```
+
+What `format` returns is checked in the same way. What it throws goes through
+strict frames as a strict error, so each releases what it owns, and is the same
+value again once a dynamic file catches it; strict code sees its name and
+message. A caught error has a type only in a file that names `Error`, in a
+comment too.
+
+What crosses is a number, a string, a boolean, any of them with `undefined` or
+`null`, and a constant or an enum written with literals. An array, an instance, a 64-bit
+integer or a function is refused as the program compiles, with its place, when a
+dynamic file may read it: `const { gcd } = require("./numbers")` reads one
+export, a `require` passed on reads all. `-0` enters an integer as `0`. Strict top-level code runs as the program compiles, so it calls no dynamic function.
+
+`dynamic/boundary.js` finds what crosses, `dynamic/crossings.js` writes the
+functions between, and `test/fixtures/ironclad-mixed/` compares such programs
+with Node.js. The strict files are compiled with the runtime, so a change to one
+compiles the library again.
+
+### What still blocks a file
+
+```sh
+node tooling/ironclad/dynamic/report.js [--summary] [--json] <file or directory>…
+```
+
+prints, per file and top-level function or method, whether it compiles strict,
+else only dynamic, and the first annotation or rewrite it needs, with the rule's
+id of [`SUBSET.md`](./SUBSET.md) where one is broken; then what most functions
+need first. A function counts as strict by its own code: one it calls may not be.
+
 ## What it reports
 
 Problems, one per line, the way ESLint prints them — exit code `1` when there

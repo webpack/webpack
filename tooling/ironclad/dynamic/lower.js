@@ -76,6 +76,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean=} isLibrary whether it may call the runtime
  * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
  * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
+ * @property {boolean=} isStrict whether it is in ironclad's typed subset, compiled by the strict compiler
  * @property {boolean=} isImported whether it is a module that runs only once another file imports it
  */
 

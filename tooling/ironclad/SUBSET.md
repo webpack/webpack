@@ -460,6 +460,10 @@ file, and two files of a program may not declare classes of the same name;
 `require("./file").name` and a `require` memoized in a `let` are not linked
 yet.
 
+A file of plain JavaScript, compiled in dynamic mode, is required with a type
+for each function taken, `const { f } = /** @type {{ f: (a: i32) => string }} */
+(require("./file"));`: see [README.md](./README.md#mixing-strict-and-dynamic-files).
+
 A syntax core's `parseSteps` object, which its parser fills as it loads,
 `parseSteps.mkEl = mkEl;`, so the core never requires the parser, is
 linked the same way (`steps.js`): a read of `parseSteps.mkEl` calls the

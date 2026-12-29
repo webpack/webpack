@@ -220,7 +220,7 @@ const isUseStrict = (site, node) =>
 	site.textOf(Part.directive, node) === "use strict";
 
 /**
- * @param {SyntaxTree} site the tree
+ * @param {Pick<SyntaxTree, "field" | "fieldCount">} site the tree
  * @param {number} field a list's field
  * @param {number} node a node
  * @returns {number[]} what the list holds, `0` for a hole
@@ -234,7 +234,7 @@ const listOf = (site, field, node) => {
 };
 
 /**
- * @param {SyntaxTree} site the tree
+ * @param {Pick<SyntaxTree, "field" | "fieldCount">} site the tree
  * @param {number} field a field
  * @param {number} node a node
  * @returns {number} what the field holds, `0` for nothing

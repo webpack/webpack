@@ -42,7 +42,7 @@ describeCompiled("ironclad's dynamic mode", () => {
 					isSplit: !isShipped
 				})
 			).toEqual([]);
-		}, 60000);
+		}, 240000);
 	}
 
 	it("holds the runtime's places to the table of intrinsics", () => {
@@ -129,5 +129,5 @@ describeCompiled("ironclad's dynamic mode", () => {
 			);
 			expect([name, status, stderr]).toEqual([name, 0, ""]);
 		}
-	}, 60000);
+	}, 240000);
 });

@@ -8,6 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
+const { redirectOf } = require("./externals");
 const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
@@ -79,41 +80,53 @@ const docBefore = (code, comments, position, cast = false) => {
 };
 
 /**
- * Which methods take `this` as Rust's `&mut self`, inferred as rustc never
- * does: one writes `this`, at any depth short of an interior-mutable field,
- * calls one that does, or lends part of `this` where `&mut` is wanted.
- * @param {ProgramSource[]} sources every file of the program
- * @returns {Set<string>} each such method, as `Class.method`, and each function with `@this` by its name
+ * What a file declares that a method's `this` depends on, or a program's files together.
+ * @typedef {object} Declarations
+ * @property {Map<string, MethodFacts>} methods its methods, and functions with `@this`
+ * @property {Map<string, string | null>} parents each class, with the one it extends
+ * @property {Map<string, Set<number>>} lentMutably each function's and method's parameters lent as `&mut`, by bare name: a call names the callee, never its class
+ * @property {Map<string, string>} aliases each class by another name
+ * @property {Set<string>} sharedClasses the `Shared` ones
+ * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `@unsafe` ones
+ * @property {Set<string>} rawFields `@unsafe` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
+ * @property {{ field: string, type: string }[]} typedFields each field with the class its type names
  */
-const mutatingMethods = (sources) => {
-	/** @type {Map<string, MethodFacts>} */
-	const methods = new Map();
-	/** @type {Map<string, string | null>} */
-	const parents = new Map();
-	// Each function's and method's parameters lent as `&mut`, by bare name: a
-	// call names the callee, never its class.
-	/** @type {Map<string, Set<number>>} */
-	const lentMutably = new Map();
-	/** @type {Map<string, string>} */
-	const aliases = new Map();
-	/** @type {Set<string>} */
-	const sharedClasses = new Set();
-	// Fields a holder writes through `&self`: `RefCell<T>` and `@unsafe` ones.
-	/** @type {Set<string>} */
-	const interiorFields = new Set();
-	// `@unsafe` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`.
-	/** @type {Set<string>} */
-	const rawFields = new Set();
-	// Fields of a `Shared` class: `Rc<T>`, whose data no write reaches, but
-	// whose `&mut self` methods still want the holder's `&mut`.
-	/** @type {Set<string>} */
-	const sharedFields = new Set();
-	/** @type {{ field: string, type: string }[]} */
-	const typedFields = [];
-	// A method's body is walked in a second pass, once every file's declarations are known.
-	const pass = { walking: false };
-	/** @type {(() => void)[]} */
-	const walks = [];
+
+/** @typedef {(facts: MethodFacts, site: JavascriptPath, body: number, docAt: (position: number) => string) => void} BodyVisitor */
+
+/**
+ * @returns {Declarations} none yet
+ */
+const noDeclarations = () => ({
+	methods: new Map(),
+	parents: new Map(),
+	lentMutably: new Map(),
+	aliases: new Map(),
+	sharedClasses: new Set(),
+	interiorFields: new Set(),
+	rawFields: new Set(),
+	typedFields: []
+});
+
+/**
+ * Reads what a file declares.
+ * @param {string} code its source
+ * @param {Comment[]} comments its comments, in source order
+ * @param {Declarations} declarations where that goes
+ * @param {BodyVisitor | null} visitBody what walks each method's body, once every file's declarations are known
+ * @returns {void}
+ */
+const readDeclarations = (code, comments, declarations, visitBody) => {
+	const {
+		methods,
+		parents,
+		lentMutably,
+		aliases,
+		sharedClasses,
+		interiorFields,
+		rawFields,
+		typedFields
+	} = declarations;
 
 	/**
 	 * @param {string} name a callee's bare name
@@ -154,61 +167,53 @@ const mutatingMethods = (sources) => {
 		return names;
 	};
 
-	for (const { code } of sources) {
-		/** @type {Comment[]} */
-		const comments = [];
-		try {
-			parseProgram(code, 0, { sourceType: "script", comments });
-		} catch (_err) {
-			// A source that does not parse declares nothing: its checker says why.
-			continue;
+	for (const comment of comments) {
+		const text = code.slice(comment.start, comment.end);
+		for (const cell of text.matchAll(
+			/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
+		)) {
+			interiorFields.add(cell[1]);
 		}
-		for (const comment of comments) {
-			const text = code.slice(comment.start, comment.end);
-			for (const cell of text.matchAll(
-				/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
-			)) {
-				interiorFields.add(cell[1]);
-			}
+	}
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} fn the function
+	 * @param {string} name its qualified name
+	 * @param {string | null} owner its class
+	 * @param {string} doc its JSDoc
+	 * @param {string} kind `method`, `get`, `set` or `constructor`
+	 */
+	const addMethod = (site, fn, name, owner, doc, kind) => {
+		const bare = name.slice(name.lastIndexOf(".") + 1);
+		recordModes(bare, doc, parameterNames(site, fn));
+		if (kind === "constructor") {
+			recordModes(owner || "", doc, parameterNames(site, fn));
+			return;
 		}
-		/**
-		 * @param {JavascriptPath} site the path
-		 * @param {number} fn the function
-		 * @param {string} name its qualified name
-		 * @param {string | null} owner its class
-		 * @param {string} doc its JSDoc
-		 * @param {string} kind `method`, `get`, `set` or `constructor`
-		 */
-		const addMethod = (site, fn, name, owner, doc, kind) => {
-			const bare = name.slice(name.lastIndexOf(".") + 1);
-			recordModes(bare, doc, parameterNames(site, fn));
-			if (kind === "constructor") {
-				recordModes(owner || "", doc, parameterNames(site, fn));
-				return;
-			}
-			const said = namedMarkers(doc).some(
-				({ kind: said, name }) =>
-					name === "this" && (said === "mut" || said === "borrowMut")
-			);
-			/** @type {MethodFacts} */
-			const facts = {
-				name,
-				owner,
-				// A setter writes, as Rust's `&mut self` setter does; a getter fills
-				// its caches through `&self`, as `Cell` and `OnceCell` do.
-				mutable: said || kind === "set",
-				calls: new Set(),
-				reached: new Set(),
-				getter: kind === "get"
-			};
-			if (pass.walking) {
-				visitBody(facts, site, site.field(0, Field.body, fn), (position) =>
-					docBefore(code, comments, position, true)
-				);
-			}
-			methods.set(name, facts);
+		const said = namedMarkers(doc).some(
+			({ kind: said, name }) =>
+				name === "this" && (said === "mut" || said === "borrowMut")
+		);
+		/** @type {MethodFacts} */
+		const facts = {
+			name,
+			owner,
+			// A setter writes, as Rust's `&mut self` setter does; a getter fills
+			// its caches through `&self`, as `Cell` and `OnceCell` do.
+			mutable: said || kind === "set",
+			calls: new Set(),
+			reached: new Set(),
+			getter: kind === "get"
 		};
-		const processor = new JavascriptSourceProcessor().use({
+		if (visitBody !== null) {
+			visitBody(facts, site, site.field(0, Field.body, fn), (position) =>
+				docBefore(code, comments, position, true)
+			);
+		}
+		methods.set(name, facts);
+	};
+	new JavascriptSourceProcessor()
+		.use({
 			[NodeType.ClassDeclaration]: (site) => {
 				const id = site.field(0, Field.id, site.node);
 				if (id === 0) return;
@@ -316,10 +321,85 @@ const mutatingMethods = (sources) => {
 				const type = /@type\s*\{\s*([A-Za-z_$][\w$]*)/.exec(doc);
 				if (type !== null) typedFields.push({ field, type: type[1] });
 			}
-		});
-		processor.process(code, { sourceType: "script" });
-		// The path lives while a walk runs: bodies are read in a second one.
-		walks.push(() => processor.process(code, { sourceType: "script" }));
+		})
+		.process(code, { sourceType: "script" });
+};
+
+// What each source read declares, which many programs share, by its text.
+/** @type {Map<string, { comments: Comment[], declarations: Declarations } | null>} */
+const declarationsBySource = new Map();
+const SOURCES_KEPT = 1024;
+
+/**
+ * @param {string} code a source
+ * @returns {{ comments: Comment[], declarations: Declarations } | null} its comments and what it declares, `null` when it does not parse
+ */
+const declarationsOf = (code) => {
+	let found = declarationsBySource.get(code);
+	if (found === undefined) {
+		/** @type {Comment[]} */
+		const comments = [];
+		const declarations = noDeclarations();
+		try {
+			parseProgram(code, 0, { sourceType: "script", comments });
+			readDeclarations(code, comments, declarations, null);
+			found = { comments, declarations };
+		} catch (_err) {
+			// A source that does not parse declares nothing: its checker says why.
+			found = null;
+		}
+		if (declarationsBySource.size === SOURCES_KEPT) {
+			declarationsBySource.clear();
+		}
+		declarationsBySource.set(code, found);
+	}
+	return found;
+};
+
+/**
+ * Which methods take `this` as Rust's `&mut self`, inferred as rustc never
+ * does: one writes `this`, at any depth short of an interior-mutable field,
+ * calls one that does, or lends part of `this` where `&mut` is wanted.
+ * @param {ProgramSource[]} sources every file of the program
+ * @returns {Set<string>} each such method, as `Class.method`, and each function with `@this` by its name
+ */
+const mutatingMethods = (sources) => {
+	const program = noDeclarations();
+	const {
+		methods,
+		parents,
+		lentMutably,
+		aliases,
+		sharedClasses,
+		interiorFields,
+		rawFields,
+		typedFields
+	} = program;
+	// Fields of a `Shared` class: `Rc<T>`, whose data no write reaches, but
+	// whose `&mut self` methods still want the holder's `&mut`.
+	/** @type {Set<string>} */
+	const sharedFields = new Set();
+	// The files with methods, whose bodies are walked once every declaration is known.
+	/** @type {{ code: string, comments: Comment[] }[]} */
+	const walked = [];
+	for (const { code } of sources) {
+		const read = declarationsOf(code);
+		if (read === null) continue;
+		const { comments, declarations: own } = read;
+		if (own.methods.size > 0) walked.push({ code, comments });
+		for (const [name, facts] of own.methods) methods.set(name, facts);
+		for (const [name, parent] of own.parents) parents.set(name, parent);
+		for (const [name, places] of own.lentMutably) {
+			lentMutably.set(
+				name,
+				new Set([...(lentMutably.get(name) || []), ...places])
+			);
+		}
+		for (const [name, named] of own.aliases) aliases.set(name, named);
+		for (const name of own.sharedClasses) sharedClasses.add(name);
+		for (const name of own.interiorFields) interiorFields.add(name);
+		for (const name of own.rawFields) rawFields.add(name);
+		typedFields.push(...own.typedFields);
 	}
 	for (const { field, type } of typedFields) {
 		if (sharedClasses.has(type)) sharedFields.add(field);
@@ -469,14 +549,15 @@ const mutatingMethods = (sources) => {
 					}
 				}
 			}
-			for (let i = 0; i < site.childCount(node); i++) {
-				visit(site.child(i, node));
-			}
+			for (const child of site.children(node)) visit(child);
 		};
 		visit(body);
 	};
-	pass.walking = true;
-	for (const walk of walks) walk();
+	// Two files may name one alias or class: the last to declare it stays.
+	const known = { ...program, aliases: new Map(), parents: new Map() };
+	for (const { code, comments } of walked) {
+		readDeclarations(code, comments, known, visitBody);
+	}
 
 	/**
 	 * @param {string} name a class
@@ -550,6 +631,23 @@ const mutatingMethods = (sources) => {
 	return mutating;
 };
 
+// Each required file as a check reads it, while the file stays the same.
+/** @type {Map<string, { written: string, source: string }>} */
+const linkedSources = new Map();
+
+/**
+ * @param {string} filename a required file's absolute path
+ * @returns {string} its source, its impl blocks and steps linked; what cannot be read is thrown
+ */
+const linkedSourceOf = (filename) => {
+	const written = fs.readFileSync(filename, "utf8");
+	const cached = linkedSources.get(filename);
+	if (cached !== undefined && cached.written === written) return cached.source;
+	const source = withLinkedSteps(withImplBlocks(written), filename);
+	linkedSources.set(filename, { written, source });
+	return source;
+};
+
 // Each file's result while the sources it reads stay the same.
 /** @type {Map<string, { sources: string[], mutating: Set<string> }>} */
 const known = new Map();
@@ -584,16 +682,12 @@ const mutatingMethodsOf = (code, filename) => {
 		)) {
 			let required = path.resolve(path.dirname(at), found[1]);
 			if (!required.endsWith(".js")) required += ".js";
-			if (seen.has(required)) continue;
+			if (seen.has(required) || redirectOf(at, required) !== undefined) {
+				continue;
+			}
 			seen.add(required);
 			try {
-				queue.push([
-					required,
-					withLinkedSteps(
-						withImplBlocks(fs.readFileSync(required, "utf8")),
-						required
-					)
-				]);
+				queue.push([required, linkedSourceOf(required)]);
 			} catch (_err) {
 				// One that cannot be read declares nothing here.
 			}

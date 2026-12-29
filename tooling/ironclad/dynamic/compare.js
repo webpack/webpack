@@ -16,6 +16,7 @@ const { instantiate } = require("./host");
 const { programUnits } = require("./program");
 const { compileDynamic } = require("./index");
 
+/** @import { HostOptions } from "./host.js" */
 /** @import { DynamicOptions } from "./index.js" */
 
 /**
@@ -44,12 +45,14 @@ const run = async (exports, name) => {
 /**
  * @param {string} file a CommonJS program's absolute path, whose exports are functions taking nothing
  * @param {DynamicOptions=} options how it is compiled
+ * @param {HostOptions=} hostOptions how it is run
  * @returns {Promise<string[]>} each function that differs, with both outcomes
  */
-const compareDynamic = async (file, options) => {
+const compareDynamic = async (file, options, hostOptions) => {
 	const javascript = loadFresh(file);
-	const { exports, liveCells } = instantiate(
-		await compileDynamic(programUnits(file), options)
+	const { exports, liveBlocks, liveCells } = instantiate(
+		await compileDynamic(programUnits(file), options),
+		hostOptions
 	);
 	/** @type {string[]} */
 	const mismatches = [];
@@ -65,13 +68,20 @@ const compareDynamic = async (file, options) => {
 	};
 	await runAll();
 	if (mismatches.length > 0) return mismatches;
-	// What a second run leaves behind is a leak: the first may fill caches.
-	const kept = liveCells();
-	for (const name of names) await run(exports, name);
-	const left = liveCells();
-	if (left !== kept) {
-		mismatches.push(`${left - kept} values stay after a second run`);
+	// A leak grows with every run; the first ones may fill caches and buffers.
+	let kept = [liveCells(), liveBlocks()];
+	let grown = [0, 0];
+	for (let i = 0; i < 3; i++) {
+		for (const name of names) await run(exports, name);
+		const left = [liveCells(), liveBlocks()];
+		grown = [left[0] - kept[0], left[1] - kept[1]];
+		if (grown[0] === 0 && grown[1] === 0) return mismatches;
+		kept = left;
 	}
+	// What strict files own is no value: a block of the heap alone.
+	mismatches.push(
+		`each run leaves ${grown[0]} values and ${grown[1]} blocks behind`
+	);
 	return mismatches;
 };
 

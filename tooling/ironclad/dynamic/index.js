@@ -16,11 +16,14 @@ const fs = require("fs");
 const path = require("path");
 const v8 = require("v8");
 const { compile } = require("../compile");
+const { planBoundary } = require("./boundary");
+const { linkBoundary } = require("./crossings");
 const { ProgramEmitter } = require("./emit");
 const { INTRINSICS } = require("./intrinsics");
 const { lowerProgram } = require("./lower");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
+/** @import { Boundary } from "./boundary.js" */
 /** @import { Binaryen, Kind, RuntimeLink, RuntimeSignature } from "./emit.js" */
 /** @import { LoweredProgram, Unit } from "./lower.js" */
 
@@ -500,20 +503,30 @@ const libraryUnits = () => {
 
 /**
  * Compiles the runtime and the library.
+ * @param {Boundary=} boundary the strict files compiled with them
  * @returns {Promise<Library>} them
  */
-const buildLibrary = async () => {
+const buildLibrary = async (boundary) => {
 	const binaryen = await loadBinaryen();
-	const { binary, exports } = await compile(
-		fs.readFileSync(RUNTIME_FILE, "utf8"),
-		RUNTIME_FILE,
-		RUNTIME_FILE,
-		{ keepNames: true }
-	);
+	const { binary, exports } =
+		boundary === undefined
+			? await compile(
+					fs.readFileSync(RUNTIME_FILE, "utf8"),
+					RUNTIME_FILE,
+					RUNTIME_FILE,
+					{ keepNames: true }
+				)
+			: await compile(
+					boundary.code,
+					path.basename(boundary.filename),
+					boundary.filename,
+					{ keepNames: true, redirects: boundary.redirects }
+				);
 	const collecting = findCollecting();
 	/** @type {Map<string, RuntimeSignature>} */
 	const signatures = new Map();
 	for (const [name, { parameters, returns }] of Object.entries(exports)) {
+		if (name.startsWith("strict$")) continue;
 		signatures.set(name, {
 			parameters: parameters.map((type) => kindOf(String(type))),
 			returns: kindOf(String(returns)),
@@ -549,6 +562,16 @@ const buildLibrary = async () => {
 		module.setFeatures(features(binaryen));
 		module.addTable(TABLE, TABLE_SIZE, TABLE_SIZE);
 		linkRuntime(module, binaryen);
+		if (boundary !== undefined) {
+			for (const [name, signature] of linkBoundary(
+				module,
+				binaryen,
+				boundary,
+				TAG
+			)) {
+				signatures.set(name, signature);
+			}
+		}
 		const start = addProgram(module, binaryen, program, {
 			units,
 			first: 0,
@@ -652,6 +675,21 @@ const loadLibrary = () => {
 	return building;
 };
 
+// The last library with strict files of a program's own, by what decided it.
+/** @type {{ key: string, library: Promise<Library> } | undefined} */
+let mixed;
+
+/**
+ * @param {Boundary} boundary the strict files of a program
+ * @returns {Promise<Library>} the library compiled with them, kept until others are
+ */
+const loadMixedLibrary = (boundary) => {
+	if (mixed === undefined || mixed.key !== boundary.key) {
+		mixed = { key: boundary.key, library: buildLibrary(boundary) };
+	}
+	return mixed.library;
+};
+
 /**
  * Takes a library another process compiled.
  * @param {Library} library what `loadLibrary` gave there
@@ -663,16 +701,22 @@ const useLibrary = (library) => {
 
 /**
  * Compiles a program of plain JavaScript.
- * @param {Unit[]} units its files, the first `commonjs` one required once the others can be
+ * @param {Unit[]} files its files, the first `commonjs` one required once the others can be; any may be strict
  * @param {DynamicOptions=} options how
  * @returns {Promise<DynamicModule>} the module, for `instantiate` of `host.js`
  */
 const compileDynamic = async (
-	units,
+	files,
 	{ optimize = true, isSplit = false, keepNames = !optimize } = {}
 ) => {
 	const binaryen = await loadBinaryen();
-	const library = await loadLibrary();
+	const boundary = files.some(({ isStrict }) => isStrict)
+		? planBoundary(files)
+		: undefined;
+	const units = boundary === undefined ? files : boundary.units;
+	const library = await (boundary === undefined
+		? loadLibrary()
+		: loadMixedLibrary(boundary));
 	const first = library.units;
 	const program = lowerProgram(
 		units.map((unit) => ({

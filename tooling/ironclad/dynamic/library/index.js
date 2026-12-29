@@ -39,3 +39,4 @@ require("./modules");
 require("./disposables");
 require("./timers");
 require("./atomics");
+require("./strict");
