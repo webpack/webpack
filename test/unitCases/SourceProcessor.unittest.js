@@ -202,6 +202,55 @@ describe("SourceProcessor", () => {
 
 	// Dropping the store has to let go of the text, not just stop answering for
 	// it: a stylesheet prints ~300k nodes, which is the output over again.
+	describe("emitted output", () => {
+		/**
+		 * @param {number} count how many pieces to emit
+		 * @returns {{ context: NullPathContext, output: string }} the context and what it was given
+		 */
+		const emitted = (count) => {
+			/** @type {NullPathContext} */
+			const context = new PrintContext({ mode: "minify" }, () => "");
+			let output = "";
+			for (let i = 0; i < count; i++) {
+				const piece = `${i};`;
+				context.emitStreamed(piece);
+				output += piece;
+			}
+			return { context, output };
+		};
+
+		it.each([1, 300, 5000, 30000])("joins %i pieces in order", (count) => {
+			const { context, output } = emitted(count);
+			expect(context.result() === output).toBe(true);
+		});
+
+		it("reads its start and goes on emitting", () => {
+			const { context, output } = emitted(1000);
+			for (const length of [10, 1024, 2000, 1e6]) {
+				expect(context.emittedStart(length)).toBe(output.slice(0, length));
+			}
+			context.emitStreamed("end");
+			expect(context.result()).toBe(`${output}end`);
+		});
+
+		it("reads a long output's end and goes on emitting", () => {
+			const { context, output } = emitted(1000);
+			expect(context.writesNonAscii(-1)).toBe(false);
+			context.emitStreamed("\u00E9;;");
+			expect(context.writesNonAscii(-1)).toBe(true);
+			context.dropTrailing(0, 0x3b);
+			context.emitStreamed("end");
+			expect(context.result()).toBe(`${output}\u00E9end`);
+		});
+
+		it("stands other text in place of a long output", () => {
+			const { context } = emitted(1000);
+			context.replaceAll("all");
+			context.emitStreamed("end");
+			expect(context.result()).toBe("allend");
+		});
+	});
+
 	describe("printed-text store", () => {
 		/**
 		 * @param {NullPathContext} context print context
