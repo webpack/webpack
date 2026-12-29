@@ -6,13 +6,13 @@ var __webpack_filename__ = __webpack_fileURLToPath__(import.meta.url);
 export const __webpack_esm_ids__ = [\\"foo\\"],
 __webpack_esm_modules__ = {
 
-/***/ 353
+/***/ \\"z\\"
 /*!****************!*\\\\
   !*** ./foo.js ***!
   \\\\****************/
 (__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
-/* harmony import */ var _dependency_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./dependency.js */ 784);
+/* harmony import */ var _dependency_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./dependency.js */ \\"O\\");
 
 
 
@@ -40,7 +40,7 @@ __webpack_require__.C(__webpack_chunk_2__);
 import * as __webpack_chunk_3__ from \\"./commons-dependency_js.mjs\\";
 __webpack_require__.C(__webpack_chunk_3__);
 __webpack_require__.C({ __webpack_esm_ids__, __webpack_esm_modules__ });
-var __webpack_exports__ = __webpack_exec__(353);
+var __webpack_exports__ = __webpack_exec__(\\"z\\");
 
 //# sourceMappingURL=foo.mjs.map"
 `;

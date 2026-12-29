@@ -4,7 +4,19 @@ const fs = require("fs");
 const path = require("path");
 const findOutputFiles = require("../../../helpers/findOutputFiles");
 
-const regex = /^[^\n]*?\b(\d+):\s*\(\)/gm;
+const regex = /^[^\n]*?(?:"([^"\n]+)"|\b(\d+)):\s*\(\)/gm;
+
+/**
+ * Orders ids as the runtime does: numbers before strings, each by value.
+ * @param {string | number} a an id
+ * @param {string | number} b another id
+ * @returns {number} their order
+ */
+const compareIds = (a, b) => {
+	if (typeof a !== typeof b) return typeof a < typeof b ? -1 : 1;
+	if (a < b) return -1;
+	return a > b ? 1 : 0;
+};
 
 module.exports = {
 	// The case reads the code webpack generates.
@@ -26,12 +38,12 @@ module.exports = {
 		let match;
 
 		while ((match = regex.exec(block[1])) !== null) {
-			ids.push(Number(match[1]));
+			ids.push(match[1] !== undefined ? match[1] : Number(match[2]));
 		}
 
 		expect(ids.length).toBeGreaterThan(0);
 
-		const sorted = [...ids].sort((a, b) => a - b);
+		const sorted = [...ids].sort(compareIds);
 		expect(ids).toEqual(sorted);
 
 		return [`./${runtime}`, `./${findOutputFiles(options, /^main\.js$/)[0]}`];

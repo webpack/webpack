@@ -3,7 +3,7 @@
 exports[`ConfigCacheTestCases side-effects commonjs-exports-esm-output commonjs-exports-esm-output should compile 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 849
+/***/ \\"r\\"
 /*!*******************!*\\\\
   !*** ./impure.js ***!
   \\\\*******************/
@@ -17,7 +17,7 @@ exports.y = function (a, b) {
 
 /***/ },
 
-/***/ 163
+/***/ \\"R\\"
 /*!************************!*\\\\
   !*** ./pure-object.js ***!
   \\\\************************/
@@ -32,7 +32,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 647
+/***/ \\"N\\"
 /*!*****************!*\\\\
   !*** ./pure.js ***!
   \\\\*****************/
@@ -81,9 +81,9 @@ exports.l = function (a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ 647);
-/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ 163);
-/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ 849);
+/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ \\"N\\");
+/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ \\"R\\");
+/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ \\"r\\");
 
 
 
@@ -102,7 +102,7 @@ it(\\"should compute through annotated and plain module instantiations\\", () =>
 exports[`ConfigCacheTestCases side-effects commonjs-exports-esm-output commonjs-exports-esm-output should compile 2`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 849
+/***/ \\"r\\"
 /*!*******************!*\\\\
   !*** ./impure.js ***!
   \\\\*******************/
@@ -116,7 +116,7 @@ exports.y = function (a, b) {
 
 /***/ },
 
-/***/ 163
+/***/ \\"R\\"
 /*!************************!*\\\\
   !*** ./pure-object.js ***!
   \\\\************************/
@@ -131,7 +131,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 647
+/***/ \\"N\\"
 /*!*****************!*\\\\
   !*** ./pure.js ***!
   \\\\*****************/
@@ -180,9 +180,9 @@ exports.l = function (a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ 647);
-/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ 163);
-/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ 849);
+/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ \\"N\\");
+/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ \\"R\\");
+/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ \\"r\\");
 
 
 
@@ -201,7 +201,7 @@ it(\\"should compute through annotated and plain module instantiations\\", () =>
 exports[`ConfigCacheTestCases side-effects commonjs-exports-esm-output commonjs-exports-esm-output should pre-compile to fill disk cache (1st) 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 849
+/***/ \\"r\\"
 /*!*******************!*\\\\
   !*** ./impure.js ***!
   \\\\*******************/
@@ -215,7 +215,7 @@ exports.y = function (a, b) {
 
 /***/ },
 
-/***/ 163
+/***/ \\"R\\"
 /*!************************!*\\\\
   !*** ./pure-object.js ***!
   \\\\************************/
@@ -230,7 +230,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 647
+/***/ \\"N\\"
 /*!*****************!*\\\\
   !*** ./pure.js ***!
   \\\\*****************/
@@ -279,9 +279,9 @@ exports.l = function (a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ 647);
-/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ 163);
-/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ 849);
+/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ \\"N\\");
+/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ \\"R\\");
+/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ \\"r\\");
 
 
 
@@ -300,7 +300,7 @@ it(\\"should compute through annotated and plain module instantiations\\", () =>
 exports[`ConfigCacheTestCases side-effects commonjs-exports-esm-output commonjs-exports-esm-output should pre-compile to fill disk cache (2nd) 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 849
+/***/ \\"r\\"
 /*!*******************!*\\\\
   !*** ./impure.js ***!
   \\\\*******************/
@@ -314,7 +314,7 @@ exports.y = function (a, b) {
 
 /***/ },
 
-/***/ 163
+/***/ \\"R\\"
 /*!************************!*\\\\
   !*** ./pure-object.js ***!
   \\\\************************/
@@ -329,7 +329,7 @@ module.exports = {
 
 /***/ },
 
-/***/ 647
+/***/ \\"N\\"
 /*!*****************!*\\\\
   !*** ./pure.js ***!
   \\\\*****************/
@@ -378,9 +378,9 @@ exports.l = function (a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ 647);
-/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ 163);
-/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ 849);
+/* harmony import */ var _pure__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure */ \\"N\\");
+/* harmony import */ var _pure_object__WEBPACK_IMPORTED_MODULE_1__ = /*#__PURE__*/__webpack_require__(/*! ./pure-object */ \\"R\\");
+/* harmony import */ var _impure__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./impure */ \\"r\\");
 
 
 

@@ -1,0 +1,8 @@
+{
+	"hashedModuleIds": {
+		"./a.js": "zz",
+		"./b.js": "zy",
+		"./c.js": "zy",
+		"./gone.js": "zx"
+	}
+}

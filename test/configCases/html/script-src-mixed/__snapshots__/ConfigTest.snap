@@ -19,7 +19,7 @@ exports[`ConfigTestCases html script-src-mixed exported tests should bundle mult
 exports[`ConfigTestCases html script-src-mixed exported tests should chain multiple <script type=module src> via dependOn and share modules across them 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 219
+/***/ \\"R\\"
 /*!*********************!*\\\\
   !*** ./module-a.js ***!
   \\\\*********************/
@@ -144,7 +144,7 @@ globalThis.__moduleA = moduleA;
 /******/ // startup
 /******/ // Load entry module and return exports
 /******/ // This entry module is referenced by other modules so it can't be inlined
-/******/ let __webpack_exports__ = __webpack_require__(219);
+/******/ let __webpack_exports__ = __webpack_require__(\\"R\\");
 /******/ 
 "
 `;
@@ -153,13 +153,13 @@ exports[`ConfigTestCases html script-src-mixed exported tests should chain multi
 "export const __webpack_esm_ids__ = [\\"page-3\\"],
 __webpack_esm_modules__ = {
 
-/***/ 942
+/***/ \\"o\\"
 /*!*********************!*\\\\
   !*** ./module-b.js ***!
   \\\\*********************/
 (__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
-/* harmony import */ var _module_a_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./module-a.js */ 219);
+/* harmony import */ var _module_a_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./module-a.js */ \\"R\\");
 
 
 // module-b imports module-a; under the chained dependOn webpack should
@@ -177,7 +177,7 @@ globalThis.__moduleB = \`module-b sees: \${_module_a_js__WEBPACK_IMPORTED_MODULE
 import { __webpack_require__ } from \\"./module-a.mjs\\";
 var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
 __webpack_require__.C({ __webpack_esm_ids__, __webpack_esm_modules__ });
-var __webpack_exports__ = __webpack_exec__(942);
+var __webpack_exports__ = __webpack_exec__(\\"o\\");
 "
 `;
 
@@ -279,7 +279,7 @@ exports[`ConfigTestCases html script-src-mixed exported tests should chain multi
 "export const __webpack_esm_ids__ = [\\"page-2\\"],
 __webpack_esm_modules__ = {
 
-/***/ 702
+/***/ \\"g\\"
 /*!**********************!*\\\\
   !*** ./classic-b.js ***!
   \\\\**********************/
@@ -299,6 +299,6 @@ globalThis.__classicB = \\"classic-b value\\";
 import { __webpack_require__ } from \\"./classic-a.mjs\\";
 var __webpack_exec__ = (moduleId) => (__webpack_require__(moduleId))
 __webpack_require__.C({ __webpack_esm_ids__, __webpack_esm_modules__ });
-var __webpack_exports__ = __webpack_exec__(702);
+var __webpack_exports__ = __webpack_exec__(\\"g\\");
 "
 `;

@@ -9123,7 +9123,7 @@ declare interface DeterministicModuleIdsPluginOptions {
 	test?: (module: Module) => boolean;
 
 	/**
-	 * maximum id length in digits (used as starting point)
+	 * maximum id length in digits (used as starting point); set, or with `fixedLength`, ids are numbers
 	 */
 	maxLength?: number;
 
@@ -29477,7 +29477,7 @@ declare interface Optimization {
 	)[];
 
 	/**
-	 * Define the algorithm to choose module ids (natural: numeric ids in order of usage, named: readable ids for better debugging, hashed: (deprecated) short hashes as ids for better long term caching, deterministic: numeric hash ids for better long term caching, size: numeric ids focused on minimal initial download size, false: no algorithm used, as custom one can be provided via plugin).
+	 * Define the algorithm to choose module ids (natural: numeric ids in order of usage, named: readable ids for better debugging, hashed: (deprecated) short hashes as ids for better long term caching, deterministic: short hash ids for better long term caching, size: numeric ids focused on minimal initial download size, false: no algorithm used, as custom one can be provided via plugin).
 	 */
 	moduleIds?: "deterministic" | "hashed" | "named" | "natural" | "size" | false;
 
@@ -30250,7 +30250,7 @@ declare interface OptimizationNormalized {
 	)[];
 
 	/**
-	 * Define the algorithm to choose module ids (natural: numeric ids in order of usage, named: readable ids for better debugging, hashed: (deprecated) short hashes as ids for better long term caching, deterministic: numeric hash ids for better long term caching, size: numeric ids focused on minimal initial download size, false: no algorithm used, as custom one can be provided via plugin).
+	 * Define the algorithm to choose module ids (natural: numeric ids in order of usage, named: readable ids for better debugging, hashed: (deprecated) short hashes as ids for better long term caching, deterministic: short hash ids for better long term caching, size: numeric ids focused on minimal initial download size, false: no algorithm used, as custom one can be provided via plugin).
 	 */
 	moduleIds?: "deterministic" | "hashed" | "named" | "natural" | "size" | false;
 
@@ -43748,6 +43748,11 @@ declare namespace exports {
 		aggressiveSplits?: SplitData[];
 		chunks?: RecordsChunks;
 		modules?: RecordsModules;
+
+		/**
+		 * the short ids `deterministic` gave modules, by module name
+		 */
+		hashedModuleIds?: Record<string, string>;
 		hash?: string;
 		hotIndex?: number;
 		hotContentHash?: string;

@@ -19,26 +19,26 @@ asset 226.js X bytes {226} [emitted]
 asset 899.js X bytes {899} [emitted]
 Entrypoint main X KiB = main.js
 chunk {226} (runtime: main) 226.js X bytes <{964}> [rendered]
-  > [964] ./c.js 1:0-52
-  ./d.js [425] X bytes {226} [depth 2] [built] [code generated]
+  > [C] ./c.js 1:0-52
+  ./d.js [j] X bytes {226} [depth 2] [built] [code generated]
     [used exports unknown]
     CommonJS bailout: module.exports is used directly at 1:0-14
     ModuleConcatenation bailout: Module is not in strict mode
-    require.ensure item ./d [964] ./c.js 1:0-52
-    cjs self exports reference [425] ./d.js 1:0-14
-    X ms [237] -> X ms [964] ->
+    require.ensure item ./d [C] ./c.js 1:0-52
+    cjs self exports reference [j] ./d.js 1:0-14
+    X ms [L] -> X ms [C] ->
     X ms (resolving: X ms, restoring: X ms, integration: X ms, building: X ms, storing: X ms)
-  ./e.js [210] X bytes {226} [depth 2] [built] [code generated]
+  ./e.js [A] X bytes {226} [depth 2] [built] [code generated]
     [used exports unknown]
     CommonJS bailout: module.exports is used directly at 1:0-14
     ModuleConcatenation bailout: Module is not in strict mode
-    require.ensure item ./e [964] ./c.js 1:0-52
-    cjs self exports reference [210] ./e.js 1:0-14
-    X ms [237] -> X ms [964] ->
+    require.ensure item ./e [C] ./c.js 1:0-52
+    cjs self exports reference [A] ./e.js 1:0-14
+    X ms [L] -> X ms [C] ->
     X ms (resolving: X ms, restoring: X ms, integration: X ms, building: X ms, storing: X ms)
 chunk {792} (runtime: main) main.js (main) X bytes (javascript) X KiB (runtime) >{899}< >{964}< [entry] [rendered]
   > ./index main
-  ./index.js [237] X bytes {792} [depth 0] [built] [code generated]
+  ./index.js [L] X bytes {792} [depth 0] [built] [code generated]
     [no exports used]
     Statement (ExpressionStatement) with side effects in source code at 2:0-17
     ModuleConcatenation bailout: Module is not in strict mode
@@ -63,23 +63,23 @@ chunk {792} (runtime: main) main.js (main) X bytes (javascript) X KiB (runtime) 
     [no exports]
     [used exports unknown]
 chunk {899} (runtime: main) 899.js X bytes <{792}> [rendered]
-  > ./b [237] ./index.js 2:0-16
-  ./b.js [899] X bytes {899} [depth 1] [built] [code generated]
+  > ./b [L] ./index.js 2:0-16
+  ./b.js [J] X bytes {899} [depth 1] [built] [code generated]
     [used exports unknown]
     CommonJS bailout: module.exports is used directly at 1:0-14
     ModuleConcatenation bailout: Module is not in strict mode
-    cjs self exports reference [899] ./b.js 1:0-14
-    amd require ./b [237] ./index.js 2:0-16
-    X ms [237] ->
+    cjs self exports reference [J] ./b.js 1:0-14
+    amd require ./b [L] ./index.js 2:0-16
+    X ms [L] ->
     X ms (resolving: X ms, restoring: X ms, integration: X ms, building: X ms, storing: X ms)
 chunk {964} (runtime: main) 964.js X bytes <{792}> >{226}< [rendered]
-  > ./c [237] ./index.js 3:0-16
-  ./c.js [964] X bytes {964} [depth 1] [built] [code generated]
+  > ./c [L] ./index.js 3:0-16
+  ./c.js [C] X bytes {964} [depth 1] [built] [code generated]
     [used exports unknown]
     Statement (ExpressionStatement) with side effects in source code at 1:0-53
     ModuleConcatenation bailout: Module is not in strict mode
-    amd require ./c [237] ./index.js 3:0-16
-    X ms [237] ->
+    amd require ./c [L] ./index.js 3:0-16
+    X ms [L] ->
     X ms (resolving: X ms, restoring: X ms, integration: X ms, building: X ms, storing: X ms)
   
 

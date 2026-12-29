@@ -18,8 +18,8 @@ static custom name:
   asset with-manifest.js X KiB [emitted] (name: manifest)
   asset with-580.js X KiB [emitted]
   asset with-main1.js X bytes [emitted] (name: main1)
-  asset with-main2.js X bytes [emitted] (name: main2)
   asset with-main3.js X bytes [emitted] (name: main3)
+  asset with-main2.js X bytes [emitted] (name: main2)
   Entrypoint main1 X KiB = with-manifest.js X KiB with-main1.js X bytes
   Entrypoint main2 X KiB = with-manifest.js X KiB with-main2.js X bytes
   Entrypoint main3 X KiB = with-manifest.js X KiB with-main3.js X bytes
@@ -38,8 +38,8 @@ dynamic custom name:
   asset func-a.js X KiB [emitted] (name: a)
   asset func-580.js X KiB [emitted]
   asset func-main1.js X bytes [emitted] (name: main1)
-  asset func-main2.js X bytes [emitted] (name: main2)
   asset func-main3.js X bytes [emitted] (name: main3)
+  asset func-main2.js X bytes [emitted] (name: main2)
   Entrypoint main1 X KiB = func-b.js X KiB func-main1.js X bytes
   Entrypoint main2 X KiB = func-b.js X KiB func-main2.js X bytes
   Entrypoint main3 X KiB = func-a.js X KiB func-main3.js X bytes

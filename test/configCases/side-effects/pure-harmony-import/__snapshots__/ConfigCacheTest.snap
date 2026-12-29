@@ -3,7 +3,7 @@
 exports[`ConfigCacheTestCases side-effects pure-harmony-import pure-harmony-import should compile 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 351
+/***/ \\"ab\\"
 /*!***********************!*\\\\
   !*** ./impure-esm.js ***!
   \\\\***********************/
@@ -21,7 +21,7 @@ function div(a, b) {
 
 /***/ },
 
-/***/ 217
+/***/ \\"b\\"
 /*!*********************!*\\\\
   !*** ./pure-esm.js ***!
   \\\\*********************/
@@ -87,8 +87,8 @@ function mul(a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ 217);
-/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ 351);
+/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ \\"b\\");
+/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ \\"ab\\");
 
 
 
@@ -103,7 +103,7 @@ it(\\"should compute\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-harmony-import pure-harmony-import should compile 2`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 351
+/***/ \\"ab\\"
 /*!***********************!*\\\\
   !*** ./impure-esm.js ***!
   \\\\***********************/
@@ -121,7 +121,7 @@ function div(a, b) {
 
 /***/ },
 
-/***/ 217
+/***/ \\"b\\"
 /*!*********************!*\\\\
   !*** ./pure-esm.js ***!
   \\\\*********************/
@@ -187,8 +187,8 @@ function mul(a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ 217);
-/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ 351);
+/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ \\"b\\");
+/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ \\"ab\\");
 
 
 
@@ -203,7 +203,7 @@ it(\\"should compute\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-harmony-import pure-harmony-import should pre-compile to fill disk cache (1st) 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 351
+/***/ \\"ab\\"
 /*!***********************!*\\\\
   !*** ./impure-esm.js ***!
   \\\\***********************/
@@ -221,7 +221,7 @@ function div(a, b) {
 
 /***/ },
 
-/***/ 217
+/***/ \\"b\\"
 /*!*********************!*\\\\
   !*** ./pure-esm.js ***!
   \\\\*********************/
@@ -287,8 +287,8 @@ function mul(a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ 217);
-/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ 351);
+/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ \\"b\\");
+/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ \\"ab\\");
 
 
 
@@ -303,7 +303,7 @@ it(\\"should compute\\", () => {
 exports[`ConfigCacheTestCases side-effects pure-harmony-import pure-harmony-import should pre-compile to fill disk cache (2nd) 1`] = `
 "/******/ var __webpack_modules__ = ({
 
-/***/ 351
+/***/ \\"ab\\"
 /*!***********************!*\\\\
   !*** ./impure-esm.js ***!
   \\\\***********************/
@@ -321,7 +321,7 @@ function div(a, b) {
 
 /***/ },
 
-/***/ 217
+/***/ \\"b\\"
 /*!*********************!*\\\\
   !*** ./pure-esm.js ***!
   \\\\*********************/
@@ -387,8 +387,8 @@ function mul(a, b) {
 /*!******************!*\\\\
   !*** ./index.js ***!
   \\\\******************/
-/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ 217);
-/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ 351);
+/* harmony import */ var _pure_esm__WEBPACK_IMPORTED_MODULE_0__ = /*#__PURE__*/__webpack_require__(/*! ./pure-esm */ \\"b\\");
+/* harmony import */ var _impure_esm__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./impure-esm */ \\"ab\\");
 
 
 
