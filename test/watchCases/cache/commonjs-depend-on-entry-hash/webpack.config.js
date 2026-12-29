@@ -48,6 +48,8 @@ const builds =
 			server: { import: "./server.js", dependOn: "styles" }
 		},
 		output: {
+			// Node.js 10 and 12 can't load `node:fs`.
+			environment: { nodePrefixForCoreModules: false },
 			filename: `[name]/${index}.[contenthash].js`,
 			chunkFilename: `[name]/${index}.[contenthash].js`,
 			// Kept, so a stale name loads the former code instead of nothing.

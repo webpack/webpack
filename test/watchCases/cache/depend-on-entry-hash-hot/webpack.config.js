@@ -30,6 +30,8 @@ module.exports = (env, { testPath }) => [
 					filename: "[name].[contenthash].js",
 					chunkFilename: "[name].[contenthash].js",
 					publicPath: "",
+					// Node.js 10 and 12 can't load `node:fs`.
+					environment: { nodePrefixForCoreModules: false },
 					clean: false
 				},
 				plugins: [new HotModuleReplacementPlugin()],

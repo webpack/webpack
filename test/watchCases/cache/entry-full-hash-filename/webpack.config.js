@@ -93,6 +93,8 @@ module.exports = (env, { testPath }) => {
 				output: {
 					path: path.join(testPath, `build-${configurations.length}`),
 					module,
+					// Node.js 10 and 12 can't load `node:fs`.
+					environment: { nodePrefixForCoreModules: false },
 					filename: withExtension(filename, extension),
 					chunkFilename: `[name].[contenthash].${extension}`,
 					// Rebuilds leave no former file a stale name could still load.
