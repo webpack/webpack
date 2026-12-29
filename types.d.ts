@@ -45204,7 +45204,8 @@ declare namespace exports {
 				}
 				export let fromEstreeObject: (
 					program: Program,
-					input: string
+					input: string,
+					options?: { typescript?: boolean }
 				) => number;
 				export let getLineInfo: (input: string, offset: number) => Position;
 				export let getOptions: (

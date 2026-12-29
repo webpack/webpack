@@ -226,6 +226,22 @@ describe("TypeScript fixtures", () => {
 				expect(treeFindings(source, typescript.FULL_GOAL)).toEqual([]);
 			});
 
+			it("reads a full tree back from its ESTree objects", () => {
+				if (typescript.fullTree.spans(source) === null) return;
+				const { tree } = read(source, true);
+				const estree = /** @type {import("estree").Program} */ (
+					parser.toEstreeObject(
+						parser.parseProgram(source, 0, { typescript: true })
+					)
+				);
+				// a list a plugin sets makes a long program written again too
+				estree.body = [...estree.body];
+				const program = parser.fromEstreeObject(estree, source, {
+					typescript: true
+				});
+				expect(plain(parser.toEstreeObject(program))).toEqual(tree);
+			});
+
 			it("holds the parser's invariants", () => {
 				expect(
 					unexplained(
@@ -418,7 +434,9 @@ describe("TypeScript fixtures", () => {
 		const estree = /** @type {import("estree").Program} */ (
 			parser.toEstreeObject(program)
 		);
-		expect(parser.fromEstreeObject(estree, source)).toBe(program);
+		expect(parser.fromEstreeObject(estree, source, { typescript: true })).toBe(
+			program
+		);
 	});
 
 	it("keeps the ESTree objects of a released tree", () => {
