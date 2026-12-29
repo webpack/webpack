@@ -775,6 +775,10 @@ const valueType = (written, filename) => {
 	if (type !== null) return type;
 	const trimmed = written.trim();
 	if (ARRAY_ELEMENTS.has(trimmed) || trimmed === "string") return trimmed;
+	const named = /^typeof\s+([A-Za-z_$][\w$]*)$/.exec(trimmed);
+	if (named !== null && types.isIntegerConstant(named[1], filename)) {
+		return "i32";
+	}
 	// `typeof LIMIT` and `0 | 1` are numbers, as TypeScript reads them where `number` goes.
 	if (
 		/^typeof\s+[A-Za-z_$][\w$]*$/.test(trimmed) ||

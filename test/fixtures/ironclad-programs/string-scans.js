@@ -101,10 +101,33 @@ function switched(text) {
 	}
 }
 
+/**
+ * @param {string} text some text
+ * @param {i32} from where to start
+ * @param {i32} to where to stop
+ * @returns {string} that part, between two others copied after it
+ */
+function part(text, from, to) {
+	const cut = text.slice(from, to);
+	return `<${cut}>${cut}|`;
+}
+
+/**
+ * @param {string} first some text
+ * @param {string} second some more
+ * @returns {i32} whether they are equal, and how one starts the other
+ */
+function alike(first, second) {
+	const same = first === second ? 1 : 0;
+	return same + (first.startsWith(second, 0) ? 2 : 0);
+}
+
+module.exports.alike = alike;
 module.exports.find = find;
 module.exports.lookedUp = lookedUp;
 module.exports.maybeNamed = maybeNamed;
 module.exports.nameEnd = nameEnd;
 module.exports.named = named;
+module.exports.part = part;
 module.exports.startsAt = startsAt;
 module.exports.switched = switched;

@@ -94,7 +94,7 @@ function reserve(array, needed) {
  */
 function arrayPush(array, slot) {
 	const length = load32(array + LENGTH);
-	reserve(array, length + 1);
+	if (length >= (load32(array + CAPACITY) & ~LENT)) reserve(array, length + 1);
 	store32(array + LENGTH, length + 1);
 	return load32(array + DATA) + length * slot;
 }

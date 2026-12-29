@@ -81,6 +81,13 @@ const find16 = (address, count, unit) => {
 };
 
 /**
+ * @param {i32} address where a byte is
+ * @returns {i32} it, `0` past the memory
+ */
+const byteOrZero = (address) =>
+	address < memory.buffer.byteLength ? load8(address) : 0;
+
+/**
  * @param {i32} address where the bytes start, one more than `count` of them
  * @param {i32} count how many places to look at
  * @param {i32} first the byte looked for
@@ -113,6 +120,28 @@ const findPair16 = (address, count, first, second) => {
 		}
 	}
 	return -1;
+};
+
+/**
+ * @param {i32} first where 16 bytes start; past the memory's last, each is `0`
+ * @param {i32} second where 16 others do
+ * @returns {i32} a bit for each byte that differs, the first the lowest
+ */
+const differing16 = (first, second) => {
+	let differing = 0;
+	for (let i = 0; i < 16; i++) {
+		if (byteOrZero(first + i) !== byteOrZero(second + i)) differing |= 1 << i;
+	}
+	return differing;
+};
+
+/**
+ * @param {i32} to where 16 bytes go
+ * @param {i32} from where they are
+ * @returns {void}
+ */
+const copy16 = (to, from) => {
+	new Uint8Array(memory.buffer).copyWithin(to, from, from + 16);
 };
 
 /**
@@ -176,7 +205,9 @@ const trap = () => {
 
 module.exports = {
 	MAXIMUM_PAGES,
+	copy16,
 	copyBytes,
+	differing16,
 	f64Bits,
 	f64FromBits,
 	find16,

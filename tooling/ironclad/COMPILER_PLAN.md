@@ -460,7 +460,7 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Optimizer:** `compile` runs Binaryen at `-O3` on every module. Before it
   ran on the HTML and CSS parsers, they took 108.1 ms and 208 MB on the HTML
   document, 46.2 ms and 36 MB on `tailwind.min.css`.
-- **Inlining:** Binaryen inlines functions up to 24 units, not 10, string and
+- **Inlining:** Binaryen inlined functions up to 24 units, not 10, string and
   array helpers among them. HTML took 56.4 ms before, `typescript.js` 182.5 ms,
   `three.module.js` 12.5 ms. Peaks grew by up to 10 MB, the modules from 1,062 to
   1,461 KB (HTML), 426 to 507 (CSS), 477 to 553 (JavaScript) and 490 to 677
@@ -507,6 +507,18 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Long decimals:** one past 15 digits or 10^22 went to big integers:
   `1.7976931348623157e+308` took 78 µs, against 0.4 on Node.js. Two doubles, about
   100 bits, now decide all but those next to halfway, in 0.9 µs.
+- **Fewer calls:** a parse of the HTML document made 6.0 M calls, one of
+  `typescript.js` 13.3 M. Functions up to 36 units, and those up to 150 that call
+  none, are inlined now: `tailwind.min.css` took 13.6 ms against 15.2. Choosing
+  what to inline by how much the module grows gained nothing more. A push checks
+  for room, and a boxed write for something to let go of, before calling.
+- **What a warm-up hides:** the first parse of `lodash.js` took 15 ms against 35
+  on Node.js, of `three.module.js` 25 against 65. Node.js is ahead on small inputs
+  only after some 15 parses, so the table above favours it.
+- **A bound, measured again:** dropping every `try`, or every bounds check, saves
+  2% of the HTML parse. A string's length and width kept in locals saved nothing.
+- **Failed Markdown links in a row:** 8,000 `[a](` took 5.0 ms against 2.5: a
+  search for `)` is remembered now, 0.9 ms.
 - **Smaller helpers:** a hash is kept in the string, a short literal compared in
   place, and a write no longer reads the item it replaces.
 - **TypeScript and older editions** were not compared before. Read with

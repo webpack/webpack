@@ -21,7 +21,9 @@ const {
 	release
 } = require("./heap");
 const {
+	copy16,
 	copyBytes,
+	differing16,
 	find16,
 	find8,
 	findPair16,
@@ -49,7 +51,7 @@ const TO_END = 2147483647;
 // left out: a program may cache them, and one cached block keeps its chunk.
 const REGION_SLICE = 12;
 // Up to this many bytes, `copyUnits` copies words itself.
-const LONG_COPY = 48;
+const LONG_COPY = 256;
 
 /**
  * @param {i32} length how many characters
@@ -213,17 +215,24 @@ function sameUnits(first, second) {
  * @returns {boolean} whether they are the same
  */
 function sameBytes(left, right, count) {
-	if (count < 4) {
-		for (let i = 0; i < count; i++) {
-			if (load8(left + i) !== load8(right + i)) return false;
-		}
-		return true;
+	// A vector read past the end stays in the memory, and its bits are cut off.
+	return count <= 16
+		? (differing16(left, right) & ((1 << count) - 1)) === 0
+		: sameLongBytes(left, right, count);
+}
+
+/**
+ * @param {i32} left where some bytes start
+ * @param {i32} right where others do
+ * @param {i32} count how many, past 16
+ * @returns {boolean} whether they are the same
+ */
+function sameLongBytes(left, right, count) {
+	for (let i = 0; i < count - 16; i += 16) {
+		if (differing16(left + i, right + i) !== 0) return false;
 	}
-	// The last word overlaps the one before it.
-	for (let i = 0; i < count - 4; i += 4) {
-		if (load32(left + i) !== load32(right + i)) return false;
-	}
-	return load32(left + count - 4) === load32(right + count - 4);
+	// The last 16 overlap those before.
+	return differing16(left + count - 16, right + count - 16) === 0;
 }
 
 /**
@@ -285,17 +294,24 @@ function computeHash(text) {
 }
 
 /**
- * Its hash, computed once and kept beside the width: a name is looked up many times.
+ * @param {i32} text a string whose hash is not kept yet
+ * @returns {i32} it, kept beside the width: 24 bits and never `0`
+ */
+function keepHash(text) {
+	const computed = computeHash(text) >>> 8;
+	const hash = computed === 0 ? 1 : computed;
+	store32(text + WIDTH, (hash << 8) | load8(text + WIDTH));
+	return hash;
+}
+
+/**
+ * Its hash, computed once: a name is looked up many times.
  * @param {i32} text a string
  * @returns {i32} its hash, 24 bits and never `0`
  */
 function stringHash(text) {
-	const word = load32(text + WIDTH);
-	if (word >>> 8 !== 0) return word >>> 8;
-	const computed = computeHash(text) >>> 8;
-	const hash = computed === 0 ? 1 : computed;
-	store32(text + WIDTH, (hash << 8) | word);
-	return hash;
+	const hash = load32(text + WIDTH) >>> 8;
+	return hash === 0 ? keepHash(text) : hash;
 }
 
 /**
@@ -321,6 +337,10 @@ function copyUnits(from, start, count, to, at) {
 	// A short run costs less than calling the engine's copy.
 	if (bytes > LONG_COPY) {
 		copyBytes(target, source, bytes);
+	} else if (bytes >= 16) {
+		for (let i = 0; i < bytes - 16; i += 16) copy16(target + i, source + i);
+		// The last 16 overlap those before.
+		copy16(target + bytes - 16, source + bytes - 16);
 	} else if (bytes < 4) {
 		for (let i = 0; i < bytes; i++) store8(target + i, load8(source + i));
 	} else {

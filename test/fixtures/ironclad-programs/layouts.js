@@ -17,7 +17,7 @@ const END = 3;
  */
 /** @typedef {{ type: i32 }} EndToken */
 /** @typedef {WordToken | MarkToken | EndToken} Token */
-/** @typedef {{ type: number, text: string, span: Span, closing: boolean}} MutableToken */
+/** @typedef {{ type: i32, text: string, span: Span, closing: boolean}} MutableToken */
 
 /**
  * @param {Borrowed<WordToken | MarkToken>} token a word or a mark: one of the layout's members

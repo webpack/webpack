@@ -3844,12 +3844,31 @@ describe("ironclad/compiled programs", () => {
 			[`~${name.slice(1)}`],
 			[`${name.slice(0, -1)}\u2192`]
 		]);
+		// Copies and comparisons a word, 16 bytes and past 256 bytes at a time.
+		const long = "0123456789abcdefghijklmnopqrstuvwxyz".repeat(9);
+		/** @type {unknown[][]} */
+		const parts = [];
+		/** @type {unknown[][]} */
+		const pairs = [];
+		for (const length of [
+			0, 1, 3, 4, 5, 15, 16, 17, 31, 32, 33, 100, 255, 256, 257, 300
+		]) {
+			for (const text of [long, `\u2192${long}`]) {
+				parts.push([text, 3, 3 + length]);
+				const start = text.slice(0, length);
+				pairs.push([start, start.slice()], [start, text]);
+				pairs.push([text, start], [start, `${start.slice(0, -1)}~`]);
+				pairs.push([start, `~${start.slice(1)}`]);
+			}
+		}
 		expect(
 			await differences("string-scans", [
 				...callsOf("find", finds),
 				...callsOf("startsAt", prefixes),
 				...callsOf("nameEnd", runs),
 				...callsOf("named", names),
+				...callsOf("part", parts),
+				...callsOf("alike", pairs),
 				...callsOf("switched", names),
 				...callsOf("maybeNamed", [...names, [undefined]]),
 				...callsOf("lookedUp", [

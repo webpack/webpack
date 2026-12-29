@@ -423,6 +423,35 @@ const literalUnion = (type, filename) => {
 	return literals.length > 1 ? literals : null;
 };
 
+/** @type {Map<string, boolean>} */
+const integerConstants = new Map();
+
+/**
+ * @param {string} name a constant
+ * @param {string} filename the absolute path of the file naming it
+ * @returns {boolean} whether it is written `const NAME = 1;`, there or in a file that one requires or takes types from
+ */
+const isIntegerConstant = (name, filename) => {
+	const key = `${filename}\0${name}`;
+	const known = integerConstants.get(key);
+	if (known !== undefined) return known;
+	// A cycle of files finds it in neither.
+	integerConstants.set(key, false);
+	const code = fs.readFileSync(filename, "utf8");
+	const word = name.replace(/\$/g, "\\$&");
+	let found = new RegExp(`^const ${word} = -?\\d{1,9};`, "m").test(code);
+	// Named there by the file it is required from, or one whose types it imports.
+	for (const [, request] of code.matchAll(
+		/(?:require\(|^\/\*\* @import .* from )"(\.[^"]+)"/gm
+	)) {
+		if (found) break;
+		const from = resolveRequest(filename, request);
+		found = from !== null && isIntegerConstant(name, from);
+	}
+	integerConstants.set(key, found);
+	return found;
+};
+
 /**
  * @param {string} type a JSDoc type
  * @param {string} filename the absolute path of the file it is written in
@@ -566,6 +595,7 @@ module.exports = {
 	allowsUndefined,
 	cellFields,
 	compiledAs,
+	isIntegerConstant,
 	layoutOwner,
 	layoutUnion,
 	literalUnion,

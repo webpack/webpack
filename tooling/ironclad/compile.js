@@ -8604,6 +8604,7 @@ const compile = async (
 						const { address } = placeOf(left, true);
 						const where = addLocal(binaryen.i32);
 						const next = addLocal(binaryen.f64);
+						const held = addLocal(binaryen.f64);
 						const get = () => module.local.get(next, binaryen.f64);
 						return {
 							expression: module.block(null, [
@@ -8615,13 +8616,11 @@ const compile = async (
 										module.i32.wrap(module.i64.reinterpret(get()))
 									])
 								),
-								module.call(
-									boxedGlue(type),
-									[
-										module.f64.load(0, 8, module.local.get(where, binaryen.i32))
-									],
-									binaryen.none
+								module.local.set(
+									held,
+									module.f64.load(0, 8, module.local.get(where, binaryen.i32))
 								),
+								releaseBoxed(held, type),
 								module.f64.store(
 									0,
 									8,
@@ -8982,6 +8981,29 @@ const compile = async (
 									`ironclad.${name}`,
 									args.map((_arg, i) => arg(i)),
 									binaryen.i32
+								),
+								type: "i32"
+							};
+						case "copy16":
+							return {
+								expression: module.v128.store(
+									0,
+									1,
+									arg(0),
+									module.v128.load(0, 1, arg(1))
+								),
+								type: "void"
+							};
+						case "differing16":
+							return {
+								expression: module.i32.xor(
+									module.i8x16.bitmask(
+										module.i8x16.eq(
+											module.v128.load(0, 1, arg(0)),
+											module.v128.load(0, 1, arg(1))
+										)
+									),
+									module.i32.const(0xffff)
 								),
 								type: "i32"
 							};
@@ -13167,6 +13189,68 @@ const compile = async (
 				};
 
 				/**
+				 * Cuts an array of numbers, strings or boxed values: its length written
+				 * at once, then what each string past it held let go.
+				 * @param {number} array the local holding it
+				 * @param {number} wanted the local holding its new, smaller length
+				 * @param {string} listed its items' type
+				 * @param {string} label the loop's name
+				 * @returns {ExpressionRef} the code
+				 */
+				const cutTo = (array, wanted, listed, label) => {
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					const cut = module.i32.store(0, 4, get(array), get(wanted));
+					const boxed = boxedOf(optionalBase(listed) || listed) !== null;
+					if (!isText(listed) && !boxed) return cut;
+					const slot = module.i32.const(slotOf(listed));
+					const at = addLocal(binaryen.i32);
+					const end = addLocal(binaryen.i32);
+					const itemAt = (/** @type {ExpressionRef} */ index) =>
+						module.i32.add(
+							module.i32.load(12, 4, get(array)),
+							module.i32.mul(index, module.i32.const(slotOf(listed)))
+						);
+					const item = boxed ? addLocal(binaryen.f64) : 0;
+					return module.block(null, [
+						module.local.set(end, itemAt(module.i32.load(0, 4, get(array)))),
+						module.local.set(at, itemAt(get(wanted))),
+						cut,
+						module.loop(
+							label,
+							module.block(null, [
+								...(boxed
+									? [
+											module.local.set(item, module.f64.load(0, 8, get(at))),
+											releaseBoxed(item, listed)
+										]
+									: [releaseValue(listed, module.i32.load(0, 4, get(at)))]),
+								module.local.set(at, module.i32.add(get(at), slot)),
+								module.br(label, module.i32.lt_u(get(at), get(end)))
+							])
+						)
+					]);
+				};
+
+				/**
+				 * Lets go of a boxed value. Most hold nothing: only a string's or a
+				 * pointer's tag, or one past them, a negative number's, is worth a call.
+				 * @param {number} local the local holding it
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} the code
+				 */
+				const releaseBoxed = (local, type) => {
+					const get = () => module.local.get(local, binaryen.f64);
+					return module.if(
+						module.i64.ge_u(
+							module.i64.reinterpret(get()),
+							module.i64.const(BigInt(BOXED_STRING) << BigInt(48))
+						),
+						module.call(boxedGlue(type), [get()], binaryen.none)
+					);
+				};
+
+				/**
 				 * `array.length = n`: Rust's `truncate`, each item past `n` released, a boxed one by its glue; a
 				 * longer one Rust's `resize`, each new item its type's default (`""`, `0`,
 				 * absent) where JavaScript leaves a hole, an owned one stopping the program.
@@ -13190,11 +13274,13 @@ const compile = async (
 							[get(array)],
 							binaryen.i32
 						);
-					const popped = module.call(
-						`${ARRAYS_PREFIX}arrayPop`,
-						[get(array), module.i32.const(slotOf(listed))],
-						binaryen.i32
-					);
+					const popped = isOwned(listed)
+						? module.call(
+								`${ARRAYS_PREFIX}arrayPop`,
+								[get(array), module.i32.const(slotOf(listed))],
+								binaryen.i32
+							)
+						: 0;
 					const label = `#truncate${site.start(target)}`;
 					writesItems(object);
 					return {
@@ -13225,24 +13311,21 @@ const compile = async (
 									])
 								)
 							),
-							module.loop(
-								label,
-								module.if(
-									module.i32.gt_u(length(), get(wanted)),
-									module.block(null, [
-										isOwned(listed) || isText(listed)
-											? releaseValue(listed, loadAt(listed, popped))
-											: boxedOf(optionalBase(listed) || listed) !== null
-												? module.call(
-														boxedGlue(listed),
-														[module.f64.load(0, 8, popped)],
-														binaryen.none
-													)
-												: module.drop(popped),
-										module.br(label)
-									])
-								)
-							)
+							isOwned(listed)
+								? module.loop(
+										label,
+										module.if(
+											module.i32.gt_u(length(), get(wanted)),
+											module.block(null, [
+												releaseValue(listed, loadAt(listed, popped)),
+												module.br(label)
+											])
+										)
+									)
+								: module.if(
+										module.i32.gt_u(length(), get(wanted)),
+										cutTo(array, wanted, listed, label)
+									)
 						]),
 						type: "void"
 					};
@@ -13363,6 +13446,7 @@ const compile = async (
 					const index = addLocal(binaryen.i32);
 					const end = addLocal(binaryen.i32);
 					const label = `#fill${site.start(node)}`;
+					const replaced = addLocal(binaryen.f64);
 					const address = () =>
 						typed === undefined
 							? module.call(
@@ -13409,11 +13493,11 @@ const compile = async (
 											]
 										: boxedOf(optionalBase(element) || element) !== null
 											? [
-													module.call(
-														boxedGlue(element),
-														[module.f64.load(0, 8, address())],
-														binaryen.none
+													module.local.set(
+														replaced,
+														module.f64.load(0, 8, address())
 													),
+													releaseBoxed(replaced, element),
 													module.if(
 														boxedIs(
 															module.local.get(value, wasm),
@@ -16938,9 +17022,11 @@ const compile = async (
 							module.if(value(), returns === "void" ? call : module.drop(call))
 						);
 					}
+					const released = releaseValue(binding.type, value());
 					return [
 						...dropped,
-						releaseValue(binding.type, value()),
+						// Nothing to let go of, as one moved out or never set is `0`: no call.
+						isText(binding.type) ? released : module.if(value(), released),
 						module.local.set(binding.index, module.i32.const(0))
 					];
 				};
@@ -19564,10 +19650,10 @@ const compile = async (
 		const lowMemoryUnused = binaryen.getLowMemoryUnused();
 		binaryen.setOptimizeLevel(3);
 		binaryen.setShrinkLevel(0);
-		// Inlines string and array helpers too, which V8 leaves as calls: up to 8% faster
-		// parsing for a larger module; limits above 24 gain nothing more.
-		binaryen.setAlwaysInlineMaxSize(24);
-		binaryen.setFlexibleInlineMaxSize(40);
+		// Inlines string and array helpers too, and larger functions that call none,
+		// which V8 leaves as calls: a parse makes millions. Higher limits only grow the module.
+		binaryen.setAlwaysInlineMaxSize(36);
+		binaryen.setFlexibleInlineMaxSize(150);
 		// Binaryen keeps debug locations through its passes only while asked to.
 		const debugInfo = binaryen.getDebugInfo();
 		if (options.sourceMap) binaryen.setDebugInfo(true);
