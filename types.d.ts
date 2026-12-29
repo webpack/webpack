@@ -18460,11 +18460,18 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		 */
 		memberChainOfCallMemberChain: HookMap<
 			PathTaps<
-				[number, string[], number, string[], [number, number][]],
+				[number, string[], number, string[], [number, number][], boolean[]],
 				void | boolean
 			> &
 				SyncBailHook<
-					[Expression, string[], CallExpression, string[], [number, number][]],
+					[
+						Expression,
+						string[],
+						CallExpression,
+						string[],
+						[number, number][],
+						boolean[]
+					],
 					void | boolean
 				>
 		>;
@@ -18473,7 +18480,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		 */
 		callMemberChainOfCallMemberChain: HookMap<
 			PathTaps<
-				[number, string[], number, string[], [number, number][]],
+				[number, string[], number, string[], [number, number][], boolean[]],
 				void | boolean
 			> &
 				SyncBailHook<
@@ -18482,7 +18489,8 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 						string[],
 						CallExpression,
 						string[],
-						[number, number][]
+						[number, number][],
+						boolean[]
 					],
 					void | boolean
 				>
