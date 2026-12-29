@@ -132,7 +132,10 @@ const invariantFindings = (syntax, sources) => {
 				const { printed, reports } = idempotence({
 					...printer,
 					minify: noting(printer.minify),
-					reprint: noting(printer.reprint || printer.minify),
+					reprint:
+						printer.reprint === undefined || printer.reprint === printer.minify
+							? undefined
+							: noting(printer.reprint),
 					source
 				});
 				// Not a finding: `unlessOverflow` drops the source's relations.
