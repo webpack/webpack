@@ -2,7 +2,14 @@
 
 const currentWatchStep = require("../../../helpers/currentWatchStep");
 
-/** @import { Configuration, Dependency, Module, sources } from "webpack" */
+/** @import { Configuration, Module } from "webpack" */
+
+/**
+ * @param {Module} module module
+ * @returns {string} its resource, or an empty string
+ */
+const resourceOf = (module) =>
+	/** @type {{ resource?: string }} */ (module).resource || "";
 
 /** @type {Configuration} */
 module.exports = {
@@ -11,81 +18,45 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			const { webpack } = compiler;
-			const { DependencyTemplate } = webpack.template;
-			// its hash and code read the watch step, which no module input holds
-			class StepDependency extends webpack.Dependency {
-				/**
-				 * @param {Parameters<Dependency["updateHash"]>[0]} hash hash
-				 * @returns {void}
-				 */
-				updateHash(hash) {
-					hash.update(String(currentWatchStep.step));
-				}
-			}
-			class StepDependencyTemplate extends DependencyTemplate {
-				/**
-				 * @param {Dependency} dependency dependency
-				 * @param {sources.ReplaceSource} source source
-				 * @returns {void}
-				 */
-				apply(dependency, source) {
-					source.insert(
-						0,
-						`var __step = ${JSON.stringify(currentWatchStep.step)};\n`
-					);
-				}
-			}
-			/** @type {string | undefined} */
-			let previousHash;
+			/** @type {Map<string, string>} */
+			const previousHashes = new Map();
 			compiler.hooks.compilation.tap("PluginChanges", (compilation) => {
-				compilation.dependencyTemplates.set(
-					StepDependency,
-					new StepDependencyTemplate()
-				);
-				/**
-				 * @param {Module} module module
-				 * @returns {void}
-				 */
-				const changeModule = (module) => {
-					const resource = /** @type {{ resource?: string }} */ (module)
-						.resource;
-					if (resource === undefined) return;
-					// added from the rebuild after one found the kept module's hash reusable
-					if (
-						/kept\.js$/.test(resource) &&
-						Number(currentWatchStep.step) >= 2 &&
-						(module.presentationalDependencies || []).every(
-							(dependency) => !(dependency instanceof StepDependency)
-						)
-					) {
-						module.addPresentationalDependency(new StepDependency());
-					}
-					if (/hashed\.js$/.test(resource)) {
+				// the overrides read the watch step, which no module input holds
+				compilation.hooks.succeedModule.tap("PluginChanges", (module) => {
+					const resource = resourceOf(module);
+					if (/[\\/]hashed\.js$/.test(resource)) {
 						const { updateHash } = module;
 						module.updateHash = (hash, context) => {
 							hash.update(String(currentWatchStep.step));
 							updateHash.call(module, hash, context);
 						};
 					}
-				};
-				compilation.hooks.stillValidModule.tap("PluginChanges", changeModule);
-				compilation.hooks.succeedModule.tap("PluginChanges", changeModule);
+					if (/dependency-hashed\.js$/.test(resource)) {
+						const [dependency] = module.dependencies;
+						const { updateHash } = dependency;
+						dependency.updateHash = (hash, context) => {
+							hash.update(String(currentWatchStep.step));
+							updateHash.call(dependency, hash, context);
+						};
+					}
+				});
 				compilation.hooks.afterHash.tap("PluginChanges", () => {
 					for (const module of compilation.modules) {
-						const resource = /** @type {{ resource?: string }} */ (module)
-							.resource;
-						if (resource === undefined || !/hashed\.js$/.test(resource)) {
-							continue;
-						}
-						const hash = compilation.chunkGraph.getModuleHash(module, "main");
-						if (hash === previousHash) {
+						const name = /[\\/](dependency-hashed|hashed)\.js$/.exec(
+							resourceOf(module)
+						);
+						if (name === null) continue;
+						const hash = /** @type {string} */ (
+							compilation.chunkGraph.getModuleHash(module, "main")
+						);
+						if (previousHashes.get(name[1]) === hash) {
 							compilation.errors.push(
 								new webpack.WebpackError(
-									`hashed.js kept its hash at step ${currentWatchStep.step}`
+									`${name[1]}.js kept its hash at step ${currentWatchStep.step}`
 								)
 							);
 						}
-						previousHash = hash;
+						previousHashes.set(name[1], hash);
 					}
 				});
 			});
