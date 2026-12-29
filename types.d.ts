@@ -36999,6 +36999,13 @@ declare abstract class RuntimeTemplate {
 	}): string;
 
 	/**
+	 * The path back to the output root from the asset this code lands in, quoted. A hot
+	 * update carries a runtime module's code to a file at its own depth, which is not
+	 * the one its chunk sits at, so the path is left to the fill where it may move.
+	 */
+	analyzableRootOutputDir(chunk: Chunk, perAsset: boolean): string;
+
+	/**
 	 * The `../` path from a chunk's own asset back to the output root. Hashes are
 	 * neutralized first: a runtime module is generated once to be hashed, before any
 	 * hash exists, so resolving one there throws - and `RuntimeModule.updateHash`
