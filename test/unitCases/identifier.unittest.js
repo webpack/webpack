@@ -349,6 +349,11 @@ describe("util/identifier", () => {
 			["/home/user/a#b/c#d/file.js?q=1", "/home/user/a\0#b/c\0#d/file.js?q=1"],
 			["C:\\Users\\proj#1\\file.js?q=1", "C:\\Users\\proj\0#1\\file.js?q=1"],
 			["C:/Users/proj#1/file.js?q=1", "C:/Users/proj\0#1/file.js?q=1"],
+			[
+				"\\\\server\\share\\proj#1\\file.js?q=1",
+				"\\\\server\\share\\proj\0#1\\file.js?q=1"
+			],
+			["\\proj#1\\file.js?q=1", "\\proj\0#1\\file.js?q=1"],
 			["./rel/with#hash/file.js?q=1", "./rel/with\0#hash/file.js?q=1"],
 			["../parent#dir/file.js?q=1", "../parent\0#dir/file.js?q=1"],
 			["./a#b/c#d/file.js?q=1", "./a\0#b/c\0#d/file.js?q=1"],
