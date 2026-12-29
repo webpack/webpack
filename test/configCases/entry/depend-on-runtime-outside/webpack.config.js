@@ -15,7 +15,6 @@ module.exports = (env, { testPath }) => ({
 		base: "./base.js",
 		main: { import: "./index.js", dependOn: "base" }
 	},
-	node: { __filename: false },
 	output: {
 		path: path.join(testPath, "output"),
 		allowOutside: true,
