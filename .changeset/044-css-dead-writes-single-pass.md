@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Drop every overridden CSS declaration in one minifier pass.
+Drop overridden CSS declarations and merge longhands in one minifier pass.
