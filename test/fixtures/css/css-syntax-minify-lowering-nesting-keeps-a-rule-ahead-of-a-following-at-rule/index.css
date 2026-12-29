@@ -1,0 +1,6 @@
+.a {
+	.r { color: red; }
+	@media (min-width: 100px) {
+		.r { color: blue; }
+	}
+}
