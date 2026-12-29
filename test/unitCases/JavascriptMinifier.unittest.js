@@ -5386,3 +5386,89 @@ describe("missing argument typeof facts", () => {
 		});
 	});
 });
+
+describe("already dropped strict directives", () => {
+	it("folds a retained identity call in its actual Module owner", () => {
+		const source = js("minify-unsafe-arrows-directives-header-comment");
+		for (const module of [false, true]) {
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					module,
+					mangle,
+					compress: {}
+				};
+				const first = minify(source, options);
+				expect(first).toContain("console.log(2,3,");
+				expect(minify(first, { ...options, mangle: false })).toBe(first);
+			}
+		}
+	});
+	it("keeps the strict directive in an actual Script owner", () => {
+		const first = minify(js("minify-unsafe-arrows-directives-header-comment"), {
+			sourceType: "script",
+			module: true,
+			mangle: false,
+			compress: { toplevel: true }
+		});
+		expect(first).toContain('"use strict"');
+		expect(first).toContain("console.log(f(2),3,");
+	});
+	it("retains a return of a different binding", () => {
+		const source = fs.readFileSync(
+			path.join(
+				__dirname,
+				"../fixtures/javascript/minify-unsafe-arrows-directives-header-comment/readonly-other-read.mjs"
+			),
+			"utf8"
+		);
+		const first = minify(source, {
+			sourceType: "module",
+			mangle: false,
+			compress: {}
+		});
+		expect(first).toContain("return globalValue");
+		expect(first).toContain("console.log(f(2),");
+	});
+	it("preserves first and extra argument effects in order", () => {
+		/** @param {string} code the fixture or its output @returns {string[]} its effects */
+		const execute = (code) => {
+			/** @type {string[]} */
+			const effects = [];
+			vm.runInNewContext(code, {
+				console: {
+					log: /** @type {(...values: (string | number | boolean)[]) => number} */ (
+						(...values) => effects.push(values.map(String).join(" "))
+					)
+				},
+				/** @param {string} label the observed argument @returns {number} its value */
+				mark: (label) => {
+					effects.push(`mark ${label}`);
+					return 9;
+				}
+			});
+			return effects;
+		};
+		/** @type {[string, string[]][]} */
+		const cases = [
+			["first-effect.mjs", ["mark first", "9 1 true"]],
+			["extra-effect.mjs", ["mark extra", "2 1 true"]]
+		];
+		for (const [file, expected] of cases) {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/minify-unsafe-arrows-directives-header-comment",
+					file
+				),
+				"utf8"
+			);
+			expect(execute(source)).toEqual(expected);
+			expect(
+				execute(
+					minify(source, { sourceType: "module", compress: {}, mangle: true })
+				)
+			).toEqual(expected);
+		}
+	});
+});
