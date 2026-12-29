@@ -1,13 +1,22 @@
 "use strict";
 
+const path = require("path");
+
 /** @import { Configuration } from "../../../../" */
 
 /**
  * @param {string} target target
  * @param {{ node: boolean, hasOwn: boolean, chunkLoading: string }} expected expected defaults
+ * @param {string=} directory directory of the browserslist config
  * @returns {Configuration} configuration
  */
-const createConfig = (target, { node, hasOwn, chunkLoading }) => ({
+const createConfig = (
+	target,
+	{ node, hasOwn, chunkLoading },
+	directory = "."
+) => ({
+	context: path.join(__dirname, directory),
+	entry: path.join(__dirname, "index.js"),
 	target,
 	plugins: [
 		(compiler) => {
@@ -39,5 +48,23 @@ module.exports = [
 		node: false,
 		hasOwn: false,
 		chunkLoading: "jsonp"
-	})
+	}),
+	// an environment of the extended config, even when its name is a query too
+	createConfig(
+		"browserslist:node 18",
+		{ node: false, hasOwn: true, chunkLoading: "jsonp" },
+		"extends-environments"
+	),
+	// a query the extended config declares no environment for
+	createConfig(
+		"browserslist:node 20",
+		{ node: true, hasOwn: true, chunkLoading: "require" },
+		"extends-environments"
+	),
+	// an extended list of queries has no environments
+	createConfig(
+		"browserslist:node 18",
+		{ node: true, hasOwn: true, chunkLoading: "require" },
+		"extends-queries"
+	)
 ];
